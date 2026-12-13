@@ -1,0 +1,74 @@
+# CLAUDE.md — Ecos do Abismo
+
+Instruções para agentes de IA (Claude Code, Antigravity, Codex). Leia este arquivo inteiro antes de qualquer tarefa.
+
+## Projeto
+Metroidvânia 2D com elementos Souls (Soulsvania) em **Godot 4 + GDScript**. O jogador é o Eco-Vagante, um fragmento de alma no Abismo. Fase atual: protótipo técnico (Fase 1 → Fase 2, Player Feel Pass 1).
+
+O desenvolvedor é **júnior**: explique o que mudou e por quê, em português, em passos pequenos.
+
+## Leia antes de agir (nesta ordem)
+1. `docs/04_production/backlog.md` — o que fazer agora (itens abertos)
+2. `docs/02_technical/tech_design.md` — arquitetura, collision layers, sinais, convenções
+3. `docs/01_game_design/gdd.md` — design do jogo (consulte só a seção relevante)
+4. `docs/03_art_animation/art_bible.md` e `animation_bible.md` — apenas para tarefas visuais
+5. `docs/05_ai_handoffs/workflow.md` — fluxo entre áreas
+
+## Regras de trabalho
+- **Uma tarefa do backlog por sessão.** Escolha o menor incremento jogável.
+- Prioridade: jogabilidade testável > legibilidade > feedback > beleza > sofisticação.
+- Nunca redefina a visão macro do jogo sozinho. Decisões de design vão para o desenvolvedor.
+- Faça commits pequenos, com mensagem clara. Não faça commit de código que não abre no Godot.
+- Ao concluir: marque o item no `backlog.md`, registre no `CHANGELOG.md` e atualize `tech_design.md` se a estrutura mudou.
+- Não mexa em arquivos `.uid` e `.import` manualmente.
+- Se algo for ambíguo, pergunte antes de implementar.
+
+## Convenções de código
+- GDScript **tipado** (`var x: int`, `func f() -> void`).
+- Uma cena principal por entidade; script principal com o mesmo nome da cena.
+- Scripts pequenos e com responsabilidade única (evitar scripts monolíticos). Exemplo: `player.gd` integra, `player_combat.gd` ataca, `player_magic.gd` conjura.
+- Cálculo separado de lógica visual. Dano passa por `CombatCalculator` (`scripts/systems/combat_calculator.gd`, classe estática, **não** é autoload).
+- Comunicação por **sinais**, sem polling. A HUD escuta `hp_changed`, `stamina_changed` e `eco_changed` do player.
+- Use nós `Timer` em vez de `await create_timer`.
+- Refatore só quando houver ganho real de clareza.
+
+## Estrutura real do repositório
+- `scenes/` e `scripts/` com subpastas `player`, `enemy`, `ui`, `world`, `projectiles` (e `systems`, `autoload` em scripts)
+- `assets/` (sprites, texturas, vfx, ui), `docs/`
+- Cena de teste: `scenes/world/test_level.tscn` + `scripts/world/test_level.gd`
+- Atenção: o `tech_design.md` descreve `enemies/` como estrutura *desejada*; hoje a pasta se chama `enemy/`. Não renomeie sem pedir.
+
+## Collision layers (não alterar sem registrar)
+| Layer | Valor | Uso |
+|---|---|---|
+| 1 | 1 | Player |
+| 2 | 2 | AttackArea do player |
+| 3 | 4 | (reservado) HurtBox do player |
+| 4 | 8 | Inimigos |
+
+Regras: Player → Layer 1/Mask 1. AttackArea → Layer 2/Mask 8. Inimigo → Layer 8/Mask 2. Ataques inimigos futuros → layer própria, Mask 4.
+
+## Fórmulas de atributos
+- HP = 100 + VIG * 20
+- STA_MAX = 50 + STA * 10
+- ECO_MAX = 30 + (INT + FTH) * 8
+
+## Testes
+- Ainda não há testes automáticos. Ao implementar lógica de cálculo (dano, stats), proponha testes com GdUnit4 ou GUT e peça aprovação antes de adicionar o plugin.
+- Sempre diga ao desenvolvedor **como testar manualmente** no Godot (qual cena abrir, quais teclas apertar, o que deve acontecer).
+
+## Arte (resumo da art_bible)
+- Tom: ruína, melancolia, mistério, espiritualidade corrompida. Evitar fantasia medieval limpa.
+- Paleta base: cinzas frios, preto desbotado, off-white envelhecido, dourado gasto, marrom mineral.
+- Acentos: teal espectral (eco), branco-dourado (Conclave), laranja ígneo (Abismo).
+- Legibilidade acima de detalhe. Silhueta clara em visão lateral.
+- Ao pedir imagens a outra IA: escreva o prompt com a paleta acima, peça fundo sólido liso e salve em `assets/sprites/` com nomes padronizados (`personagem_acao_frame.png`).
+
+## Divisão entre ferramentas
+- Um agente de código por vez no repositório. Faça commit antes de trocar de ferramenta.
+- Geração de imagens fica com ChatGPT/Gemini; o agente de código integra os arquivos ao Godot.
+
+## Próximos itens abertos (ver backlog para a lista atual)
+- Revisar magia simples (`eco_projectile`)
+- Consolidar dummy/inimigo com HurtBox separado
+- Player Feel Pass 1: assets mínimos, AnimationPlayer com máquina de estados, feedback de ataque/dash/cast
