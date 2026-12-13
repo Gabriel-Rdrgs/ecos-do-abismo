@@ -69,8 +69,8 @@ Cada fase só começa quando a anterior estiver estável o suficiente para não 
 
 | Disciplina | Tarefa | Status |
 |---|---|---|
-| Programação | EnemyBase.gd com HP, dano, knockback | ⬜ |
-| Programação | IA simples: patrulha + detecção + ataque | ⬜ |
+| Programação | EnemyBase.gd com HP, dano, knockback | ✅ |
+| Programação | IA simples: patrulha + detecção + ataque | ✅ |
 | Programação | HurtBox do player (Layer 3) | ✅ |
 | Programação | Sistema de knockback no player | ✅ |
 | Assets | Sprite do inimigo básico (Ruínas Cinzentas) | ⬜ |

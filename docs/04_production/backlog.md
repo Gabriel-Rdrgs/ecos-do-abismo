@@ -59,7 +59,7 @@ Itens organizados por prioridade e área. Cada item deve ser pequeno o suficient
 - [ ] Planejar layout inicial das Ruínas Cinzentas
 - [ ] Definir tiles provisórios coerentes com art_bible
 - [ ] Criar primeiro fluxo tutorial
-- [ ] Posicionar primeiro inimigo funcional com IA simples (patrulha + ataque)
+- [x] Posicionar primeiro inimigo funcional com IA simples (patrulha + ataque)
 - [ ] Criar primeiro encontro guiado
 - [ ] Definir primeiro chefe placeholder (Guardião das Sombras)
 

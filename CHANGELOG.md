@@ -30,6 +30,8 @@
 
 - HurtBox do player (Layer 3) com i-frames no dash e 0,6 s após levar dano (sprite pisca) e knockback para longe de quem bateu (`player_defense.gd`)
 - Layer 6 (valor 32) "EnemyAttack" para ataques inimigos
+- `EnemyBase` (HP, gravidade, flash, knockback, morte) e primeiro inimigo `EnemyBasic`: patrulha sem cair de bordas, persegue o player, avisa o golpe ficando laranja (0,45 s), ataca (40 de dano) e fica vulnerável por 0,6 s; colocado na cena de teste
+- `CombatCalculator.calculate_enemy_damage()`
 
 ### Changed
 - `HurtBox` movida para `scripts/systems/` e passa a informar a origem do golpe: `hurt(amount, source_position)`

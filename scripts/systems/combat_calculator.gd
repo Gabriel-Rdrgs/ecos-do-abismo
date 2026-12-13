@@ -26,3 +26,9 @@ static func calculate_spell_damage(
 	)
 
 	return maxi(int(scaled_damage), 1)
+
+## Dano que um ataque inimigo causa no player.
+## Por enquanto é o próprio dano base; quando houver armaduras/defesa (GDD 5.2),
+## a redução entra aqui.
+static func calculate_enemy_damage(base_damage: int) -> int:
+	return maxi(base_damage, 1)

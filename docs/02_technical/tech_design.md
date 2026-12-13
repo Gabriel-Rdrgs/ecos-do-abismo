@@ -85,7 +85,14 @@ res://
 - `scenes/enemy/EnemyDummy.tscn` — dummy de teste. Raiz `CharacterBody2D` (corpo, Layer 0 / Mask 0, sem gravidade por enquanto) + filho `HurtBox` + `HitFlashTimer`
 - `scripts/enemy/enemy_dummy.gd` — HP, flash de dano, sinal `died`. Escuta `HurtBox.hurt`
 - `scripts/systems/hurt_box.gd` — `class_name HurtBox` (Area2D), usada por player e inimigos. Quem ataca chama `take_damage(amount, source_position)`; ela só emite `hurt(amount, source_position)`. O dono decide o que fazer (HP, knockback)
-- (futuro) `EnemyBase.tscn` + `EnemyBase.gd` para herança
+- `scripts/enemy/enemy_base.gd` — `class_name EnemyBase` (`CharacterBody2D`, corpo Layer 0 / Mask 16). Base para inimigos: HP, gravidade, flash de dano, faísca de acerto, knockback, morte (sinal `died`, some após `DeathTimer`). Espera os filhos `Visual` (Node2D espelhado com `set_facing`), `HurtBox`, `HitFlashTimer`, `KnockbackTimer`, `DeathTimer`. Filhos sobrescrevem `_ai_process(delta)`, `_on_damaged()`, `_on_facing_changed(dir)` e `_on_died()`
+- `scenes/enemy/enemy_basic.tscn` + `scripts/enemy/enemy_basic.gd` — `class_name EnemyBasic`, primeiro inimigo (placeholder em polígonos, 90 HP). IA em `enum AiState { PATROL, CHASE, WINDUP, ATTACK, RECOVER }`, avançada pelo nó `StateTimer`:
+  - PATROL: anda devagar e vira ao achar parede (`WallRay`) ou borda (`LedgeRay`)
+  - CHASE: `DetectionArea` (Mask 1) viu o player; persegue sem cair de bordas
+  - WINDUP (0,45 s): para e fica laranja — é o aviso para o jogador esquivar
+  - ATTACK (0,15 s): liga `AttackHitbox` (Layer 32 / Mask 4) e acerta `HurtBox` do player com `CombatCalculator.calculate_enemy_damage` (40)
+  - RECOVER (0,6 s): parado, janela para o jogador revidar
+  - Sem dano por contato (só o golpe machuca). Perde o alvo quando o player sai da detecção ou morre
 
 ### VFX
 - `scripts/vfx/sprite_vfx.gd` (`class_name SpriteVfx`, estende `Sprite2D`): avança os quadros de uma folha horizontal com o nó `FrameTimer` (`fps`, `first_frame`, `last_frame`, `loop`). Sem loop, se apaga no fim.
