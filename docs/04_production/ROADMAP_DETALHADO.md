@@ -64,7 +64,7 @@ Cada fase só começa quando a anterior estiver estável o suficiente para não 
 
 ---
 
-## Fase 3 — Inimigo Base + Primeiro Encontro ⬜
+## Fase 3 — Inimigo Base + Primeiro Encontro ✅
 **Objetivo:** inimigo funcional com IA simples, primeiro encontro jogável.
 
 | Disciplina | Tarefa | Status |
@@ -73,9 +73,9 @@ Cada fase só começa quando a anterior estiver estável o suficiente para não 
 | Programação | IA simples: patrulha + detecção + ataque | ✅ |
 | Programação | HurtBox do player (Layer 3) | ✅ |
 | Programação | Sistema de knockback no player | ✅ |
-| Assets | Sprite do inimigo básico (Ruínas Cinzentas) | ⬜ |
-| Assets | VFX de hit no inimigo | ⬜ |
-| Animação | Idle + Walk + Attack + Death do inimigo | ⬜ |
+| Assets | Sprite do inimigo básico (Ruínas Cinzentas) | ✅ |
+| Assets | VFX de hit no inimigo | ✅ |
+| Animação | Walk + Windup + Attack + Recover + Hurt + Death do inimigo | ✅ |
 
 ---
 

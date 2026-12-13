@@ -1,14 +1,14 @@
 [gd_scene format=3 uid="uid://bl8pxd7jiyeus"]
 
-[ext_resource type="Texture2D" uid="uid://b4a3ahj4n5864" path="res://icon.svg" id="1_8ssiy"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemy/dummy_treino.png" id="1_8ssiy"]
 [ext_resource type="Script" uid="uid://d3y5dqlnal0q1" path="res://scripts/enemy/enemy_dummy.gd" id="1_vtip5"]
 [ext_resource type="Script" path="res://scripts/systems/hurt_box.gd" id="2_hurtb"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_body"]
-size = Vector2(70, 60)
+size = Vector2(56, 62)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_2u3hn"]
-size = Vector2(71, 62.5)
+size = Vector2(56, 62)
 
 [node name="EnemyDummy" type="CharacterBody2D" unique_id=888682927]
 collision_layer = 0
@@ -16,7 +16,8 @@ collision_mask = 0
 script = ExtResource("1_vtip5")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1524996525]
-scale = Vector2(0.546875, 0.46875)
+position = Vector2(0, 1)
+scale = Vector2(0.333, 0.333)
 texture = ExtResource("1_8ssiy")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]

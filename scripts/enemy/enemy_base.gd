@@ -14,6 +14,8 @@ const HIT_VFX: PackedScene = preload("res://scenes/vfx/vfx_hit.tscn")
 @export var max_hp: int = 90
 @export var gravity: float = 980.0
 @export var knockback_speed: float = 140.0
+## Sem animação de morte: fica semitransparente até sumir. Com animação, desligue.
+@export var fade_on_death: bool = true
 
 @onready var visual: Node2D = $Visual
 @onready var hurt_box: HurtBox = $HurtBox
@@ -104,11 +106,12 @@ func _spawn_hit_vfx() -> void:
 	vfx.global_position = hurt_box.global_position + Vector2(randf_range(-8, 8), randf_range(-10, 6))
 	get_parent().add_child.call_deferred(vfx)
 
-## Morre: para de receber dano, some aos poucos e se apaga quando o DeathTimer acaba.
+## Morre: para de receber dano e se apaga quando o DeathTimer acaba.
 func _die() -> void:
 	is_dead = true
 	hurt_box.set_deferred("monitorable", false)
-	visual.modulate = Color(1, 1, 1, 0.4)
+	if fade_on_death:
+		visual.modulate = Color(1, 1, 1, 0.4)
 	_on_died()
 	died.emit()
 	death_timer.start()

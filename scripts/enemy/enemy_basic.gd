@@ -1,27 +1,28 @@
 extends EnemyBase
 class_name EnemyBasic
 
-## Inimigo básico das Ruínas Cinzentas (visual provisório).
+## Inimigo básico das Ruínas Cinzentas: o Oco Cinzento.
 ## IA: patrulha -> persegue ao ver o player -> ataque com aviso -> recuperação (janela de punição).
+## As animações ficam em EnemyBasicVisuals (nó Visual), que escuta ai_state_changed.
 ##
-## Nós extras: DetectionArea, AttackHitbox, AttackVisual, WallRay, LedgeRay, StateTimer.
+## Nós extras: DetectionArea, AttackHitbox, WallRay, LedgeRay, StateTimer.
+
+signal ai_state_changed(state: AiState)
 
 enum AiState { PATROL, CHASE, WINDUP, ATTACK, RECOVER }
 
 @export var patrol_speed: float = 40.0
 @export var chase_speed: float = 90.0
 ## Distância horizontal até o player para começar o ataque.
-@export var attack_range: float = 44.0
+@export var attack_range: float = 40.0
 @export var windup_time: float = 0.45
 @export var attack_active_time: float = 0.15
 @export var recover_time: float = 0.6
 @export var attack_damage: int = 40
-@export var windup_color: Color = Color(1.6, 0.8, 0.4, 1.0)
 
 @onready var detection_area: Area2D = $DetectionArea
 @onready var attack_hitbox: Area2D = $AttackHitbox
 @onready var attack_shape: CollisionShape2D = $AttackHitbox/CollisionShape2D
-@onready var attack_visual: Node2D = $Visual/AttackVisual
 @onready var wall_ray: RayCast2D = $WallRay
 @onready var ledge_ray: RayCast2D = $LedgeRay
 @onready var state_timer: Timer = $StateTimer
@@ -39,7 +40,7 @@ func _ready() -> void:
 	_wall_ray_target = wall_ray.target_position
 	_ledge_ray_offset = ledge_ray.position
 	attack_hitbox.monitoring = false
-	attack_visual.visible = false
+	(visual as EnemyBasicVisuals).setup(self)
 
 	detection_area.body_entered.connect(_on_detection_body_entered)
 	detection_area.body_exited.connect(_on_detection_body_exited)
@@ -51,7 +52,7 @@ func _ai_process(_delta: float) -> void:
 	match ai_state:
 		AiState.PATROL:
 			if target != null:
-				ai_state = AiState.CHASE
+				_set_ai_state(AiState.CHASE)
 				return
 			if _blocked_ahead():
 				set_facing(-facing_direction)
@@ -59,7 +60,7 @@ func _ai_process(_delta: float) -> void:
 
 		AiState.CHASE:
 			if target == null:
-				ai_state = AiState.PATROL
+				_set_ai_state(AiState.PATROL)
 				return
 			var dx := target.global_position.x - global_position.x
 			set_facing(1 if dx > 0.0 else -1)
@@ -77,27 +78,29 @@ func _ai_process(_delta: float) -> void:
 func _blocked_ahead() -> bool:
 	return wall_ray.is_colliding() or not ledge_ray.is_colliding()
 
+func _set_ai_state(state: AiState) -> void:
+	if state == ai_state:
+		return
+	ai_state = state
+	ai_state_changed.emit(state)
+
 func _start_windup() -> void:
-	ai_state = AiState.WINDUP
+	_set_ai_state(AiState.WINDUP)
 	velocity.x = 0.0
-	visual.modulate = windup_color # aviso: brilha laranja antes de bater
 	state_timer.start(windup_time)
 
 func _on_state_timer_timeout() -> void:
 	match ai_state:
 		AiState.WINDUP:
-			ai_state = AiState.ATTACK
-			visual.modulate = Color(1, 1, 1, 1)
-			attack_visual.visible = true
+			_set_ai_state(AiState.ATTACK)
 			attack_hitbox.monitoring = true
 			state_timer.start(attack_active_time)
 		AiState.ATTACK:
-			ai_state = AiState.RECOVER
-			attack_visual.visible = false
+			_set_ai_state(AiState.RECOVER)
 			attack_hitbox.set_deferred("monitoring", false)
 			state_timer.start(recover_time)
 		AiState.RECOVER:
-			ai_state = AiState.CHASE if target != null else AiState.PATROL
+			_set_ai_state(AiState.CHASE if target != null else AiState.PATROL)
 
 func _on_attack_hitbox_area_entered(area: Area2D) -> void:
 	if area is HurtBox:
@@ -124,5 +127,4 @@ func _on_facing_changed() -> void:
 
 func _on_died() -> void:
 	state_timer.stop()
-	attack_visual.visible = false
 	attack_hitbox.set_deferred("monitoring", false)

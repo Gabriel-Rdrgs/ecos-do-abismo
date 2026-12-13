@@ -5,11 +5,14 @@ Uso (na raiz do repositório):
     python3 tools/art/process_art.py
 
 O que faz:
-- Personagem (fundo magenta): remove o fundo "desmisturando" cada pixel em
-  cinza + teal + magenta, o que recupera a transparência das bordas e dos brilhos
-  sem deixar franja rosa. Separa os quadros de cada tira, normaliza a escala entre
-  animações (ANIMS[].altura_em_pe) e monta uma folha única com os pés alinhados.
-  Saída: assets/sprites/player/ecovagante_sheet.png (+ .json com as medidas).
+- Personagens (fundo colorido liso): remove o fundo "desmisturando" cada pixel em
+  cinza + cor de destaque + cor do fundo, o que recupera a transparência das bordas
+  e dos brilhos sem deixar franja rosa. Separa os quadros de cada tira, normaliza a
+  escala entre animações (altura_em_pe) e monta uma folha única com os pés alinhados.
+  - Player (fundo magenta, destaque teal): assets/sprites/player/ecovagante_sheet.png
+  - Oco Cinzento (fundo rosa, destaque laranja): assets/sprites/enemy/oco_sheet.png
+  (+ .json com as medidas de cada folha)
+- Dummy de treino: sprite único, assets/sprites/enemy/dummy_treino.png
 - VFX (fundo preto): alpha = brilho do pixel. Saída: assets/vfx/*.png
 - Chão e fundo: só converte para PNG. Saída: assets/textures/*.png
 
@@ -47,19 +50,45 @@ VFX = [
 ]
 TEXTURES = ["ruinas_chao_01", "ruinas_fundo_longe_01"]
 
-# Modelo por pixel: P = cinza*(1,1,1) + t*TEAL + k*(1,0,1); alpha = 1 - k/255
+# Oco Cinzento (inimigo básico). Cada tira veio numa escala diferente, por isso cada uma
+# tem sua altura_em_pe e sua linha do chão (chao_y) na imagem original.
+# (nome, arquivo, quadros, altura_em_pe, chao_y)
+OCO_ANIMS = [
+    ("walk", "oco_walk_tira.jpg", 6, 579, 734),
+    ("windup", "oco_windup_tira.jpg", 3, 735, 810),
+    ("attack", "oco_attack_tira.jpg", 3, 735, 810),
+    ("recover", "oco_recover_tira.jpg", 2, 735, 811),
+    ("hurt", "oco_hurt_tira.jpg", 2, 735, 811),
+    ("death", "oco_death_tira.jpg", 5, 614, 745),
+]
+OCO_STAND_PX = 180  # 60 px no jogo com escala 1/3
+
 TEAL = np.array([0.2, 0.9, 0.85])
-_MINV = np.linalg.inv(np.array([[1, TEAL[0], 1], [1, TEAL[1], 0], [1, TEAL[2], 1]], dtype=np.float64))
+EMBER = np.array([1.0, 0.5, 0.12])
+MAGENTA = np.array([255.0, 0.0, 255.0])
 
 
-def key_magenta(path: Path) -> np.ndarray:
+def border_color(p: np.ndarray) -> np.ndarray:
+    """Cor do fundo: mediana dos pixels da borda da imagem."""
+    b = np.concatenate([p[:5].reshape(-1, 3), p[-5:].reshape(-1, 3), p[:, :5].reshape(-1, 3), p[:, -5:].reshape(-1, 3)])
+    return np.median(b, axis=0)
+
+
+def key_color(path: Path, accent: np.ndarray, bg: np.ndarray | None = None) -> np.ndarray:
+    """Modelo por pixel: P = cinza*(1,1,1) + t*DESTAQUE + k*FUNDO/255; alpha = 1 - k/255."""
     p = np.asarray(Image.open(path).convert("RGB")).astype(np.float64)
-    k = np.clip((p @ _MINV.T)[..., 2], 0, 255)
+    bg = border_color(p) if bg is None else bg
+    minv = np.linalg.inv(np.array([[1, accent[i], bg[i] / 255.0] for i in range(3)], dtype=np.float64))
+    k = np.clip((p @ minv.T)[..., 2], 0, 255)
     a = 1.0 - k / 255.0
     a = np.where(a < 0.10, 0.0, a)
     a = np.clip((a - 0.10) / 0.90, 0, 1)
-    fg = (p - k[..., None] * np.array([1, 0, 1])) / np.maximum(1.0 - k / 255.0, 0.05)[..., None]
+    fg = (p - k[..., None] * (bg / 255.0)) / np.maximum(1.0 - k / 255.0, 0.05)[..., None]
     return np.dstack([np.clip(fg, 0, 255), a * 255]).astype(np.uint8)
+
+
+def key_magenta(path: Path) -> np.ndarray:
+    return key_color(path, TEAL, MAGENTA)
 
 
 def key_black(path: Path) -> np.ndarray:
@@ -69,8 +98,9 @@ def key_black(path: Path) -> np.ndarray:
     return np.dstack([np.clip(fg, 0, 255), a * 255]).astype(np.uint8)
 
 
-def split_frames(rgba: np.ndarray, n: int, thr: int = 40) -> list:
-    """Cada pedaço desenhado vai inteiro para o quadro onde está a maior parte dele."""
+def split_frames(rgba: np.ndarray, n: int, thr: int = 40, keep_y: bool = False) -> list:
+    """Cada pedaço desenhado vai inteiro para o quadro onde está a maior parte dele.
+    keep_y=True devolve (recorte, y do topo na imagem original) para alinhar pelo chão da tira."""
     mask = rgba[..., 3] > thr
     lab, num = ndimage.label(mask, structure=np.ones((3, 3)))
     w = rgba.shape[1]
@@ -94,8 +124,22 @@ def split_frames(rgba: np.ndarray, n: int, thr: int = 40) -> list:
         fr = rgba.copy()
         fr[..., 3] = np.where(near, fr[..., 3], 0)
         ys2, xs2 = np.nonzero(fr[..., 3] > 0)
-        frames.append(fr[ys2.min():ys2.max() + 1, xs2.min():xs2.max() + 1])
+        crop = fr[ys2.min():ys2.max() + 1, xs2.min():xs2.max() + 1]
+        frames.append((crop, int(ys2.min())) if keep_y else crop)
     return frames
+
+
+def remove_loose_parts(rgba: np.ndarray, below_y: int, min_px: int, max_px: int) -> np.ndarray:
+    """Apaga pedaços soltos (ex.: a espada caída) que começam abaixo de below_y."""
+    mask = rgba[..., 3] > 40
+    lab, num = ndimage.label(mask, structure=np.ones((3, 3)))
+    out = rgba.copy()
+    for c in range(1, num + 1):
+        ys, _ = np.nonzero(lab == c)
+        if ys.min() >= below_y and min_px <= ys.size <= max_px:
+            near = ndimage.binary_dilation(lab == c, iterations=6)
+            out[..., 3] = np.where(near, 0, out[..., 3])
+    return out
 
 
 def anchor_x(fr: np.ndarray) -> float:
@@ -135,6 +179,59 @@ def build_player_sheet() -> None:
     print("folha do player:", sheet.size, meta)
 
 
+def build_oco_sheet() -> None:
+    """Folha do Oco Cinzento. Diferente do player, cada quadro fica na altura em que foi
+    desenhado na tira (chao_y), assim ajoelhar/cair na morte não "pula" para o chão."""
+    anims = {}
+    for name, file, n, stand_h, ground_y in OCO_ANIMS:
+        s = OCO_STAND_PX / stand_h
+        rgba = key_color(SRC / file, EMBER)
+        if name == "death":
+            # espadas caídas ficam abaixo da linha dos pés e "afundariam" no chão do jogo
+            rgba = remove_loose_parts(rgba, below_y=725, min_px=5000, max_px=15000)
+        frames = []
+        for crop, top in split_frames(rgba, n, keep_y=True):
+            im = Image.fromarray(crop).resize(
+                (max(1, round(crop.shape[1] * s)), max(1, round(crop.shape[0] * s))), Image.LANCZOS)
+            fr = np.asarray(im)
+            frames.append((fr, anchor_x(fr), (ground_y - top) * s))
+        anims[name] = frames
+    left = max(ax for v in anims.values() for _, ax, _ in v)
+    right = max(fr.shape[1] - ax for v in anims.values() for fr, ax, _ in v)
+    half = int(np.ceil(max(left, right))) + 4
+    cw = 2 * half
+    above = max(h for v in anims.values() for _, _, h in v)
+    below = max(fr.shape[0] - h for v in anims.values() for fr, _, h in v)
+    base = int(np.ceil(above)) + 4
+    ch = base + max(4, int(np.ceil(below)) + 4)
+    sheet = Image.new("RGBA", (cw * COLUMNS, ch * len(anims)), (0, 0, 0, 0))
+    meta = {"cell_w": cw, "cell_h": ch, "baseline_y": base, "columns": COLUMNS, "rows": {}, "frames": {}}
+    for r, (name, frames) in enumerate(anims.items()):
+        boxes = []
+        for c, (fr, ax, h) in enumerate(frames):
+            x0, y0 = int(round(c * cw + half - ax)), int(round(base - h + r * ch))
+            sheet.alpha_composite(Image.fromarray(fr), (x0, y0))
+            # caixa do desenho relativa aos pés (centro x = tronco, y = chão), em px da folha
+            boxes.append([x0 - c * cw - half, y0 - r * ch - base, x0 - c * cw - half + fr.shape[1], y0 - r * ch - base + fr.shape[0]])
+        meta["rows"][name] = {"row": r, "frames": len(frames)}
+        meta["frames"][name] = boxes
+    out = ROOT / "assets" / "sprites" / "enemy"
+    out.mkdir(parents=True, exist_ok=True)
+    sheet.save(out / "oco_sheet.png", optimize=True)
+    (out / "oco_sheet.json").write_text(json.dumps(meta, indent=2))
+    print("folha do Oco:", sheet.size, {k: v for k, v in meta.items() if k != "frames"})
+
+
+def build_dummy() -> None:
+    rgba = key_color(SRC / "dummy_treino_01.jpg", np.array([0.8, 0.62, 0.38]))
+    ys, xs = np.nonzero(rgba[..., 3] > 0)
+    im = Image.fromarray(rgba[ys.min():ys.max() + 1, xs.min():xs.max() + 1])
+    s = 192 / im.size[1]  # 64 px no jogo com escala 1/3
+    im = im.resize((round(im.size[0] * s), 192), Image.LANCZOS)
+    im.save(ROOT / "assets" / "sprites" / "enemy" / "dummy_treino.png", optimize=True)
+    print("dummy:", im.size)
+
+
 def build_vfx() -> None:
     for file, out_name, n, s in VFX:
         im = Image.fromarray(key_black(SRC / file))
@@ -153,5 +250,7 @@ def build_textures() -> None:
 
 if __name__ == "__main__":
     build_player_sheet()
+    build_oco_sheet()
+    build_dummy()
     build_vfx()
     build_textures()
