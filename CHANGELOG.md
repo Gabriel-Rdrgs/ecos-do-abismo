@@ -21,7 +21,11 @@
 - EcoProjectile: `await create_timer` trocado por nó `LifetimeTimer`; projétil some ao tocar o cenário; dano só em `HurtBox`; acerta no máximo um alvo; `class_name EcoProjectile`
 - Dardo de Eco passa a custar 5 de stamina além de 8 de eco (GDD 6.3); `spell_eco_cost` virou `int`
 
+- Vagante Cinzento: INT inicial 9 → 10 (atende ao requisito INT ≥ 10 do Dardo de Eco). Eco máximo passa de 174 para 182; dano do Dardo de 41 para 42
+- `player.gd` ganhou `class_name Player`
+
 ### Fixed
+- HUD mostrava valores iniciais fixos escritos na cena; agora lê o estado real do player ao conectar
 - Magia lançada para a esquerda nascia do lado direito do player
 - Ataque com espada para a esquerda quase não acertava: a forma da hitbox não era espelhada
 - Hitbox da espada ficava na altura dos pés (abaixo do chão); agora fica no tronco, alcance de 8 a 60 px à frente

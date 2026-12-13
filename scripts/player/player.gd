@@ -1,4 +1,5 @@
 extends CharacterBody2D
+class_name Player
 
 signal hp_changed(current: int, maximum: int)
 signal stamina_changed(current: float, maximum: float)

@@ -5,7 +5,7 @@ class_name PlayerStats
 @export var stamina: int = 11
 @export var strength: int = 12
 @export var dexterity: int = 11
-@export var intelligence: int = 9
+@export var intelligence: int = 10
 @export var faith: int = 9
 
 func get_max_hp() -> int:

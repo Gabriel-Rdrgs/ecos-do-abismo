@@ -1,13 +1,20 @@
 extends CanvasLayer
+class_name Hud
 
 @onready var hp_label: Label = $Panel/StatsList/HPLabel
 @onready var stamina_label: Label = $Panel/StatsList/StaminaLabel
 @onready var eco_label: Label = $Panel/StatsList/EcoLabel
 
-func connect_to_player(player: CharacterBody2D) -> void:
+func connect_to_player(player: Player) -> void:
 	player.hp_changed.connect(_on_hp_changed)
 	player.stamina_changed.connect(_on_stamina_changed)
 	player.eco_changed.connect(_on_eco_changed)
+
+	# O player emite os valores iniciais no _ready() dele, antes desta conexão existir.
+	# Por isso a HUD lê o estado atual uma vez aqui.
+	_on_hp_changed(player.current_hp, player.max_hp)
+	_on_stamina_changed(player.current_stamina, player.max_stamina)
+	_on_eco_changed(player.current_eco, player.max_eco)
 
 func _on_hp_changed(current: int, maximum: int) -> void:
 	hp_label.text = "HP: %d / %d" % [current, maximum]

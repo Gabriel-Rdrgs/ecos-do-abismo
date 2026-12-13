@@ -246,7 +246,7 @@ Todas começam no nível 1, com 10 em cada atributo de base + redistribuição d
 
 1. **Vagante Cinzento** (melee equilibrado)
    - Lore: eco de guerreiro sem causa, perdido nas Ruínas Cinzentas.
-   - Atributos: VIG 12, STA 11, STR 12, DEX 11, INT 9, FTH 9.
+   - Atributos: VIG 12, STA 11, STR 12, DEX 11, INT 10, FTH 9.
    - Equipamento:
      - Espada Longa Cinzenta.
      - Escudo Quebrado.
