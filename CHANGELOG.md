@@ -18,6 +18,9 @@
 
 - Prompts de geração de arte do Player Feel Pass 1 (`docs/05_ai_handoffs/prompts_arte_player_feel_1.md`)
 
+- Artes do Player Feel Pass 1: folha do Eco-Vagante (idle, run, jump, attack, dash, cast, hurt, death), VFX (slash, dash, dardo de eco, hit), chão e fundo das Ruínas Cinzentas
+- `tools/art/process_art.py`: remove o fundo das artes geradas, separa quadros, normaliza escala e monta a folha do player; originais em `assets/source/` (ignorado pelo Godot)
+
 ### Changed
 - Sombra de eco nasce no último chão firme em que o player pisou (antes: exatamente onde morreu, o que podia ser no meio de um buraco)
 - Sombra de eco só reage ao `Player` (antes: qualquer `CharacterBody2D`)

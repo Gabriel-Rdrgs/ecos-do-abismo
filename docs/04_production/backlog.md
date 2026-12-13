@@ -43,7 +43,8 @@ Itens organizados por prioridade e área. Cada item deve ser pequeno o suficient
 
 ## P1 — Player Feel Pass 1
 - [x] Definir assets mínimos para animação (ver animation_bible.md) — prompts em `docs/05_ai_handoffs/prompts_arte_player_feel_1.md`
-- [ ] Gerar assets mínimos no ChatGPT/Gemini usando os prompts (desenvolvedor)
+- [x] Gerar assets mínimos no ChatGPT/Gemini usando os prompts (desenvolvedor)
+- [x] Processar artes para o Godot (fundo removido, folha do player) — `tools/art/process_art.py`
 - [ ] Criar visual provisório do personagem com AnimationPlayer
 - [ ] Criar textura provisória de chão coerente com art_bible
 - [ ] Integrar AnimationPlayer ao player.gd via estado de máquina simples

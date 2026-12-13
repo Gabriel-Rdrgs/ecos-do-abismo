@@ -1,0 +1,36 @@
+{
+  "cell_w": 284,
+  "cell_h": 212,
+  "baseline_y": 208,
+  "columns": 6,
+  "rows": {
+    "idle": {
+      "row": 0,
+      "frames": 4
+    },
+    "run": {
+      "row": 1,
+      "frames": 6
+    },
+    "jump": {
+      "row": 2,
+      "frames": 4
+    },
+    "attack": {
+      "row": 3,
+      "frames": 4
+    },
+    "dash": {
+      "row": 4,
+      "frames": 3
+    },
+    "cast": {
+      "row": 5,
+      "frames": 4
+    },
+    "hurt_death": {
+      "row": 6,
+      "frames": 6
+    }
+  }
+}
