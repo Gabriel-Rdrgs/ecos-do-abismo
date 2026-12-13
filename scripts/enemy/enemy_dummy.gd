@@ -5,6 +5,8 @@ extends CharacterBody2D
 
 signal died
 
+const HIT_VFX: PackedScene = preload("res://scenes/vfx/vfx_hit.tscn")
+
 @export var max_hp: int = 40
 @export var hit_flash_color: Color = Color(1.0, 1.0, 1.0, 1.0)
 
@@ -28,6 +30,7 @@ func _on_hurt(amount: int) -> void:
 	current_hp = maxi(current_hp - amount, 0)
 	print("[EnemyDummy] Levou %d de dano. HP: %d / %d" % [amount, current_hp, max_hp])
 	_play_hit_flash()
+	_spawn_hit_vfx()
 
 	if current_hp <= 0:
 		_die()
@@ -35,6 +38,11 @@ func _on_hurt(amount: int) -> void:
 func _play_hit_flash() -> void:
 	sprite.modulate = hit_flash_color * 2.0 # valores acima de 1 "estouram" para branco
 	hit_flash_timer.start()
+
+func _spawn_hit_vfx() -> void:
+	var vfx := HIT_VFX.instantiate() as Node2D
+	vfx.global_position = hurt_box.global_position + Vector2(randf_range(-10, 10), randf_range(-12, 8))
+	get_parent().add_child.call_deferred(vfx)
 
 func _on_hit_flash_timeout() -> void:
 	sprite.modulate = _base_modulate

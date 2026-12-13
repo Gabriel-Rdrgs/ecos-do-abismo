@@ -86,6 +86,11 @@ res://
 - `scripts/enemy/hurt_box.gd` — `class_name HurtBox` (Area2D). Quem ataca chama `take_damage(amount)` nela; ela só emite `hurt(amount)`. O dono decide o que fazer com o dano. Reutilizável na HurtBox do player (Layer 3)
 - (futuro) `EnemyBase.tscn` + `EnemyBase.gd` para herança
 
+### VFX
+- `scripts/vfx/sprite_vfx.gd` (`class_name SpriteVfx`, estende `Sprite2D`): avança os quadros de uma folha horizontal com o nó `FrameTimer` (`fps`, `first_frame`, `last_frame`, `loop`). Sem loop, se apaga no fim.
+- Cenas em `scenes/vfx/`: `vfx_slash` (criado por `player_visuals.gd` ao entrar em ATTACK, filho do player; a arte é espelhada ao olhar para a direita), `vfx_dash` (ao entrar em DASH, fica no mundo), `vfx_hit` (criado pelo `enemy_dummy.gd` ao levar dano), `vfx_eco_impact` (criado pelo `EcoProjectile` ao acertar alvo ou cenário).
+- O `Sprite2D` do `EcoProjectile` usa `SpriteVfx` em loop (quadros 0–3 de `vfx_eco_dart.png`).
+
 ### Cenário da cena de teste
 - `Floor/Sprite2D`: `assets/textures/ruinas_chao_01.png` repetida na horizontal (`texture_repeat` + `region_rect`), escala 0,25, borda de cima alinhada ao topo da colisão (y 235).
 - `Background` (`CanvasLayer`, layer -10) com `FarRuins`: fundo distante fixo na tela. Quando houver câmera, ele continua parado (efeito de "muito longe"); camadas intermediárias com parallax ficam para a Fase 4.

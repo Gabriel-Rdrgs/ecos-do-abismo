@@ -4,6 +4,11 @@ extends Node
 ## Não decide nada de jogabilidade — só mostra o estado que o player.gd calculou.
 
 const CORPSE_SCENE: PackedScene = preload("res://scenes/player/player_corpse.tscn")
+const SLASH_VFX: PackedScene = preload("res://scenes/vfx/vfx_slash.tscn")
+const DASH_VFX: PackedScene = preload("res://scenes/vfx/vfx_dash.tscn")
+
+## Onde o corte aparece, relativo ao player olhando para a direita (mesma altura da hitbox).
+const SLASH_OFFSET := Vector2(30, -8)
 
 ## Estado do player -> nome da animação no AnimationPlayer.
 const ANIMATION_BY_STATE: Dictionary = {
@@ -32,8 +37,29 @@ func _on_state_changed(_previous: Player.State, current: Player.State) -> void:
 		return
 	animation_player.play(ANIMATION_BY_STATE[current])
 
+	match current:
+		Player.State.ATTACK:
+			_spawn_slash()
+		Player.State.DASH:
+			_spawn_dash_trail()
+
 func _on_facing_changed(direction: int) -> void:
 	sprite.flip_h = direction < 0
+
+## O corte acompanha o player (é filho dele) e dura só ~0,17 s.
+## A arte foi desenhada com a curva para a esquerda, por isso espelha ao olhar para a direita.
+func _spawn_slash() -> void:
+	var slash := SLASH_VFX.instantiate() as Sprite2D
+	slash.position = Vector2(SLASH_OFFSET.x * player.facing_direction, SLASH_OFFSET.y)
+	slash.flip_h = player.facing_direction > 0
+	player.add_child(slash)
+
+## O rastro fica no mundo, onde o dash começou (atrás do player).
+func _spawn_dash_trail() -> void:
+	var trail := DASH_VFX.instantiate() as Sprite2D
+	trail.global_position = player.global_position
+	trail.flip_h = player.facing_direction < 0
+	player.get_tree().current_scene.add_child(trail)
 
 ## O player some e vai para o spawn na hora da morte (ver player.gd/move_to_spawn).
 ## A animação de morte roda num "corpo" separado que fica no lugar e some sozinho.

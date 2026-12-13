@@ -1,0 +1,16 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/vfx/sprite_vfx.gd" id="1_vfx"]
+[ext_resource type="Texture2D" path="res://assets/vfx/vfx_hit.png" id="2_tex"]
+
+[node name="VfxHit" type="Sprite2D"]
+scale = Vector2(0.16, 0.16)
+texture = ExtResource("2_tex")
+hframes = 3
+script = ExtResource("1_vfx")
+fps = 20
+first_frame = 0
+last_frame = -1
+loop = false
+
+[node name="FrameTimer" type="Timer" parent="."]

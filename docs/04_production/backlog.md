@@ -48,9 +48,10 @@ Itens organizados por prioridade e área. Cada item deve ser pequeno o suficient
 - [x] Criar visual provisório do personagem com AnimationPlayer
 - [x] Criar textura provisória de chão coerente com art_bible
 - [x] Integrar AnimationPlayer ao player.gd via estado de máquina simples
-- [ ] Integrar feedback simples de ataque (flash + som placeholder)
-- [ ] Integrar feedback simples de dash (trail + som placeholder)
-- [ ] Integrar feedback simples de cast (VFX eco)
+- [x] Integrar feedback simples de ataque (corte + faísca + flash no alvo)
+- [x] Integrar feedback simples de dash (rastro)
+- [x] Integrar feedback simples de cast (dardo animado + explosão de eco)
+- [ ] Sons placeholder de ataque, dash, cast e acerto (ainda não há arquivos de áudio)
 
 ---
 

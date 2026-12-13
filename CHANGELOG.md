@@ -26,6 +26,8 @@
 
 - Cena de teste com chão de pedra das Ruínas Cinzentas e fundo distante
 
+- VFX: corte da espada, faísca de acerto, rastro do dash, dardo de eco animado e explosão de impacto (`SpriteVfx` genérico com Timer)
+
 ### Changed
 - Player usa a folha do Eco-Vagante (64 px de altura no jogo); colisão 16×32 → 20×56; pulo -380 → -460; hitbox da espada um pouco mais alta (y -8)
 - Sombra de eco nasce no último chão firme em que o player pisou (antes: exatamente onde morreu, o que podia ser no meio de um buraco)
