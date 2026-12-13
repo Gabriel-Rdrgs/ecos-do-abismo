@@ -86,6 +86,10 @@ res://
 - `scripts/enemy/hurt_box.gd` — `class_name HurtBox` (Area2D). Quem ataca chama `take_damage(amount)` nela; ela só emite `hurt(amount)`. O dono decide o que fazer com o dano. Reutilizável na HurtBox do player (Layer 3)
 - (futuro) `EnemyBase.tscn` + `EnemyBase.gd` para herança
 
+### Cenário da cena de teste
+- `Floor/Sprite2D`: `assets/textures/ruinas_chao_01.png` repetida na horizontal (`texture_repeat` + `region_rect`), escala 0,25, borda de cima alinhada ao topo da colisão (y 235).
+- `Background` (`CanvasLayer`, layer -10) com `FarRuins`: fundo distante fixo na tela. Quando houver câmera, ele continua parado (efeito de "muito longe"); camadas intermediárias com parallax ficam para a Fase 4.
+
 ### Morte e renascimento
 - `scripts/autoload/game_manager.gd` (autoload `GameManager`):
   - `set_respawn_point(position)` — cada fase chama no `_ready()` (a `test_level` usa o `Marker2D` `PlayerSpawn`). Checkpoints/Santuário futuros vão chamar a mesma função.

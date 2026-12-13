@@ -24,6 +24,8 @@
 - Máquina de estados do player (`enum State`, sinais `state_changed` e `facing_changed`) e `player_visuals.gd` tocando as animações
 - Animação de dano (HurtTimer) e de morte (`player_corpse.tscn`)
 
+- Cena de teste com chão de pedra das Ruínas Cinzentas e fundo distante
+
 ### Changed
 - Player usa a folha do Eco-Vagante (64 px de altura no jogo); colisão 16×32 → 20×56; pulo -380 → -460; hitbox da espada um pouco mais alta (y -8)
 - Sombra de eco nasce no último chão firme em que o player pisou (antes: exatamente onde morreu, o que podia ser no meio de um buraco)

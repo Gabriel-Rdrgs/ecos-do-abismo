@@ -6,12 +6,22 @@
 [ext_resource type="PackedScene" uid="uid://bl8pxd7jiyeus" path="res://scenes/enemy/EnemyDummy.tscn" id="4_7gmxp"]
 [ext_resource type="PackedScene" uid="uid://bnjhph5ussm8b" path="res://scenes/projectiles/eco_projectile.tscn" id="5_3soa3"]
 [ext_resource type="PackedScene" path="res://scenes/world/kill_zone.tscn" id="6_kz"]
+[ext_resource type="Texture2D" path="res://assets/textures/ruinas_chao_01.png" id="7_chao"]
+[ext_resource type="Texture2D" path="res://assets/textures/ruinas_fundo_longe_01.png" id="8_fundo"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_swvrr"]
 size = Vector2(800, 40)
 
 [node name="TestLevel" type="Node2D" unique_id=1430448256]
 script = ExtResource("1_7gmxp")
+
+[node name="Background" type="CanvasLayer" parent="."]
+layer = -10
+
+[node name="FarRuins" type="Sprite2D" parent="Background"]
+position = Vector2(576, 324)
+scale = Vector2(1.151, 1.151)
+texture = ExtResource("8_fundo")
 
 [node name="Floor" type="StaticBody2D" parent="." unique_id=30830696]
 collision_layer = 16
@@ -21,7 +31,14 @@ collision_mask = 0
 position = Vector2(342, 255)
 shape = SubResource("RectangleShape2D_swvrr")
 
-[node name="Sprite2D" type="Sprite2D" parent="Floor/CollisionShape2D" unique_id=1629940266]
+[node name="Sprite2D" type="Sprite2D" parent="Floor" unique_id=1629940266]
+texture_repeat = 2
+position = Vector2(-58, 233)
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("7_chao")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 3200, 512)
 
 [node name="Player" parent="." unique_id=1697551249 instance=ExtResource("1_2x7fr")]
 position = Vector2(80, 94)
