@@ -21,7 +21,8 @@ signal eco_changed(current: int, maximum: int)
 @export var dash_cooldown: float = 0.50
 @export var dash_stamina_cost: float = 18.0
 
-@export var spell_eco_cost: float = 8.0
+@export var spell_eco_cost: int = 8 # GDD 6.3 — Dardo de Eco
+@export var spell_stamina_cost: float = 5.0 # GDD 6.3 — Dardo de Eco
 @export var spell_cooldown: float = 0.35
 @export var spell_scene: PackedScene
 

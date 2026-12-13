@@ -33,7 +33,7 @@ Itens organizados por prioridade e área. Cada item deve ser pequeno o suficient
 - [x] Substituir `await create_timer` por nós Timer no player
 - [x] Separar lógica de combate em PlayerCombat.gd
 - [x] Separar lógica de magia em PlayerMagic.gd
-- [ ] Revisar magia simples (eco_projectile)
+- [x] Revisar magia simples (eco_projectile)
 - [x] Consolidar dummy/inimigo básico com HurtBox separado
 - [x] Criar GameManager autoload
 - [x] Criar CombatCalculator

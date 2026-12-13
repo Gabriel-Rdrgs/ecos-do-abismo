@@ -86,6 +86,10 @@ res://
 ### Combate
 - `scripts/systems/combat_calculator.gd` — classe estática (`RefCounted` + `class_name CombatCalculator`), **não é autoload**. Centraliza `calculate_physical_damage(stats)` e `calculate_spell_damage(stats, base_damage, int_scaling, fth_scaling)`. Usada por `player_combat.gd` (dano físico) e `eco_projectile.gd` (dano do Dardo de Eco, `base_damage = 35` conforme `gdd.md` 6.3).
 
+### Projéteis
+- `scenes/projectiles/eco_projectile.tscn` + `scripts/projectiles/eco_projectile.gd` — `class_name EcoProjectile` (Area2D, Layer 2, Mask 8 + 16). Dardo de Eco (GDD 6.3): só causa dano em `HurtBox`, some ao tocar o cenário (Layer 16) ou quando o `LifetimeTimer` acaba, acerta no máximo um alvo.
+- Custo do cast fica no player (`spell_eco_cost = 8`, `spell_stamina_cost = 5`). `player_magic.gd` espelha o `SpellSpawnPoint` conforme `facing_direction`.
+
 ### Cena de teste
 - `scenes/world/test_level.tscn`
 - `scripts/world/test_level.gd` — conecta HUD ao player via `hud.connect_to_player(player)`
@@ -154,6 +158,7 @@ Conexão feita em `test_level.gd` via `hud.connect_to_player(player)`.
 - `await create_timer` substituído por nós Timer no player
 - CombatCalculator centralizando dano físico e mágico (usado por PlayerCombat e EcoProjectile)
 - EnemyDummy com HurtBox separado (corpo não recebe dano)
+- Dardo de Eco revisado (Timer, colisão com cenário, custo de stamina, spawn espelhado)
 
 ### Próximo foco
 - Preparar integração com AnimationPlayer

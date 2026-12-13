@@ -4,6 +4,9 @@ var player: CharacterBody2D
 var spell_spawn_point: Marker2D
 var spell_cooldown_timer: Timer
 
+## Posição do SpellSpawnPoint na cena (lado direito). Espelhada quando o player olha para a esquerda.
+var _spawn_offset: Vector2
+
 func setup(
     p_player: CharacterBody2D,
     p_spell_spawn_point: Marker2D,
@@ -12,6 +15,7 @@ func setup(
     player = p_player
     spell_spawn_point = p_spell_spawn_point
     spell_cooldown_timer = p_spell_cooldown_timer
+    _spawn_offset = spell_spawn_point.position
 
     if not spell_cooldown_timer.timeout.is_connected(_on_spell_cooldown_timeout):
         spell_cooldown_timer.timeout.connect(_on_spell_cooldown_timeout)
@@ -21,27 +25,31 @@ func try_cast_spell() -> void:
         return
     if player.current_eco < player.spell_eco_cost:
         return
+    if player.current_stamina < player.spell_stamina_cost:
+        return
     if player.spell_scene == null:
         push_warning("[PlayerMagic] spell_scene está null — configure 'Spell Scene' no Inspector do nó Player")
         return
 
-    player.can_cast_spell = false
-    player._set_eco(player.current_eco - int(player.spell_eco_cost))
-
-    var projectile = player.spell_scene.instantiate()
+    var projectile := player.spell_scene.instantiate() as EcoProjectile
     if projectile == null:
-        push_warning("[PlayerMagic] spell_scene.instantiate() retornou null — devolvendo eco gasto")
-        player._set_eco(player.current_eco + int(player.spell_eco_cost))
-        player.can_cast_spell = true
+        push_warning("[PlayerMagic] spell_scene não é um EcoProjectile — cast cancelado")
         return
 
-    projectile.caster_stats = player.stats
+    player.can_cast_spell = false
+    player._set_eco(player.current_eco - player.spell_eco_cost)
+    player._set_stamina(player.current_stamina - player.spell_stamina_cost)
 
-    player.get_tree().current_scene.add_child(projectile)
+    update_spawn_point_direction()
+    projectile.caster_stats = player.stats
+    projectile.direction = player.facing_direction
     projectile.global_position = spell_spawn_point.global_position
-    projectile.set("direction", player.facing_direction)
+    player.get_tree().current_scene.add_child(projectile)
 
     spell_cooldown_timer.start()
+
+func update_spawn_point_direction() -> void:
+    spell_spawn_point.position = Vector2(_spawn_offset.x * player.facing_direction, _spawn_offset.y)
 
 func _on_spell_cooldown_timeout() -> void:
     player.can_cast_spell = true

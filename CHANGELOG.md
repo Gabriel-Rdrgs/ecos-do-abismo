@@ -18,5 +18,11 @@
 - Collision: nova Layer 5 (valor 16) "World" para chão/paredes; Player passa a ter Mask 16; layers nomeadas no Project Settings
 - test_level: removidas sobrescritas `= null` sem efeito nas propriedades do Player
 
+- EcoProjectile: `await create_timer` trocado por nó `LifetimeTimer`; projétil some ao tocar o cenário; dano só em `HurtBox`; acerta no máximo um alvo; `class_name EcoProjectile`
+- Dardo de Eco passa a custar 5 de stamina além de 8 de eco (GDD 6.3); `spell_eco_cost` virou `int`
+
+### Fixed
+- Magia lançada para a esquerda nascia do lado direito do player
+
 ### Security
 - Removida chave de API que estava exposta no GDD (precisa ser revogada no serviço emissor)
