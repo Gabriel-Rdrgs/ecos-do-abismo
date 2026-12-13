@@ -124,12 +124,23 @@ res://
 
 ### Morte e renascimento
 - `scripts/autoload/game_manager.gd` (autoload `GameManager`):
-  - `set_respawn_point(position)` — cada fase chama no `_ready()` (a `test_level` usa o `Marker2D` `PlayerSpawn`). Checkpoints/Santuário futuros vão chamar a mesma função.
+  - `set_respawn_point(position)` — cada fase chama no `_ready()` (a `test_level` usa o `Marker2D` `PlayerSpawn`).
+  - `rest_at(player, spawn_position)` — chamado pelo checkpoint: troca o ponto de renascimento, chama `player.rest()` e emite `player_rested(player)`.
   - `on_player_death(player)` — se o player tinha eco, guarda o valor, cria a sombra de eco no `last_grounded_position` e zera o eco. Se morrer com 0 de eco, a sombra anterior continua com o valor dela. Depois leva o player ao spawn (`move_to_spawn`) e inicia um `Timer` de 1,5 s.
   - Ao fim do timer chama `player.respawn()` e emite `player_respawned(player)`.
 - Player (`class_name Player`): sinais `died` e `respawned`; `kill()` para morte instantânea; ao morrer fica invisível, sem física e fora de todas as layers (não é apagado, então a HUD continua conectada). O player é movido ao spawn **na morte** e não no renascimento, porque a nova posição só chega ao servidor de física no passo seguinte.
 - `scenes/world/kill_zone.tscn` + `scripts/world/kill_zone.gd` (`class_name KillZone`, Layer 0 / Mask 1): chama `player.kill()`. Na `test_level` fica embaixo do chão.
 - `eco_shadow.gd` só reage a `Player`.
+
+### Checkpoint (altar de descanso)
+- `scenes/world/checkpoint.tscn` + `scripts/world/checkpoint.gd` (`class_name Checkpoint`, `Area2D` Layer 0 / Mask 1). Origem no chão.
+  - Player dentro da área: mostra `Prompt` ("[E] Descansar"). A ação `interact` (tecla **E**) chama `GameManager.rest_at(player, SpawnPoint)`.
+  - Chama apagada (cinza) até o primeiro descanso; depois acesa (teal). Clarão de 0,25 s (`FlashTimer`) a cada descanso.
+  - Visual provisório em polígonos (`Visual/Base`, `Bowl`, `Flame`); prompts de arte em `docs/05_ai_handoffs/prompts_arte_altar_e_letras.md`.
+- `player.rest()`: HP e stamina cheios, sinal `rested`. **O eco não muda** ao descansar.
+- `scripts/world/enemy_respawner.gd` (`class_name EnemyRespawner`): script do nó `Enemies` da fase. Os inimigos ficam como filhos dele; no `_ready()` guarda cena + posição de cada um. Em `GameManager.player_rested` recria todos (mortos voltam, feridos voltam com vida cheia), com o mesmo nome de nó.
+- Hoje os inimigos voltam **só ao descansar** (não ao morrer). Para voltar também na morte, basta o `EnemyRespawner` escutar `player_respawned`.
+- `test_level`: altar em x 960 (logo depois do buraco); renasce em x 982.
 
 ### Sistemas (autoloads futuros)
 - `GameManager.gd` (já existe, ver acima)

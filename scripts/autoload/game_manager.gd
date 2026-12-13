@@ -3,6 +3,8 @@ extends Node
 signal eco_lost(amount: int, position: Vector2)
 signal eco_recovered(amount: int)
 signal player_respawned(player: Player)
+## Player descansou num checkpoint: a fase deve trazer os inimigos de volta (EnemyRespawner).
+signal player_rested(player: Player)
 
 const ECO_SHADOW_SCENE = preload("res://scenes/world/eco_shadow.tscn")
 
@@ -14,7 +16,7 @@ var eco_lost_position: Vector2 = Vector2.ZERO
 var has_lost_eco: bool = false
 
 ## Onde o player renasce. Cada fase define o seu com set_respawn_point();
-## no futuro, checkpoints/Santuário também vão chamar essa função.
+## descansar num checkpoint troca o ponto (rest_at).
 var respawn_position: Vector2 = Vector2.ZERO
 var has_respawn_point: bool = false
 
@@ -32,6 +34,13 @@ func _ready() -> void:
 func set_respawn_point(position: Vector2) -> void:
     respawn_position = position
     has_respawn_point = true
+
+## Descanso no checkpoint: cura o player, vira o novo ponto de renascimento
+## e avisa a fase (sinal player_rested) para trazer os inimigos de volta.
+func rest_at(player: Player, spawn_position: Vector2) -> void:
+    set_respawn_point(spawn_position)
+    player.rest()
+    player_rested.emit(player)
 
 func on_player_death(player: Player) -> void:
     # Se morrer com 0 de eco, a sombra anterior (se existir) continua onde está,

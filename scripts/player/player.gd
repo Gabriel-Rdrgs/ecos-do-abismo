@@ -6,6 +6,7 @@ signal stamina_changed(current: float, maximum: float)
 signal eco_changed(current: int, maximum: int)
 signal died
 signal respawned
+signal rested
 ## Emitido quando o estado muda. Quem cuida do visual (player_visuals.gd) escuta este sinal.
 signal state_changed(previous: State, current: State)
 signal facing_changed(direction: int)
@@ -251,6 +252,15 @@ func respawn() -> void:
 	set_physics_process(true)
 	_update_state()
 	respawned.emit()
+
+## Descanso no checkpoint: HP e stamina cheios. O eco não muda (é recurso e "alma" ao mesmo tempo).
+func rest() -> void:
+	if is_dead:
+		return
+	current_hp = max_hp
+	hp_changed.emit(current_hp, max_hp)
+	_set_stamina(max_stamina)
+	rested.emit()
 
 func _on_death() -> void:
 	is_dead = true

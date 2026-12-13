@@ -34,12 +34,16 @@
 - `CombatCalculator.calculate_enemy_damage()`
 - Câmera `GameCamera`: segue o player com suavização, antecipa na direção do olhar, respeita limites da fase, fica parada na morte e salta para o spawn ao renascer
 - Cena de teste maior: buraco entre dois chãos, plataforma atravessável por baixo, paredes nas pontas; inimigo básico movido para o segundo chão
+- Checkpoint (altar de descanso): tecla **E** (ação `interact`) recupera HP e stamina, vira o ponto de renascimento e traz todos os inimigos da fase de volta (`EnemyRespawner`); chama acende no primeiro descanso
+- `GameManager.rest_at()` e sinal `player_rested`; `Player.rest()` e sinal `rested`
+- Prompts de arte do altar e das letras do jogo (`docs/05_ai_handoffs/prompts_arte_altar_e_letras.md`)
 - Arte do Oco Cinzento (inimigo básico): folha `assets/sprites/enemy/oco_sheet.png` com andar, aviso, golpe, recuperação, dano e morte; `enemy_basic_visuals.gd` toca as animações pelos sinais da IA (`ai_state_changed`)
 - Arte do boneco de treino (`assets/sprites/enemy/dummy_treino.png`) no lugar do ícone do Godot
 - `tools/art/process_art.py` remove qualquer cor de fundo lisa (antes só magenta) e gera a folha do Oco e o dummy
 - Prompts de arte do primeiro inimigo, com proposta de conceito "Oco Cinzento" (`docs/05_ai_handoffs/prompts_arte_inimigo_basico.md`)
 
 ### Changed
+- test_level: inimigos agrupados no nó `Enemies` (com `EnemyRespawner`); caminhos viraram `Enemies/EnemyBasic` e `Enemies/EnemyDummy`
 - Oco Cinzento: área do golpe ajustada à lâmina desenhada (alcance 48 → 36 px; `attack_range` 44 → 40); corpo e HurtBox do tamanho da arte; morte animada (2,2 s) no lugar de ficar semitransparente
 - Dummy: HurtBox 71×62 → 56×62, do tamanho do desenho
 - `HurtBox` movida para `scripts/systems/` e passa a informar a origem do golpe: `hurt(amount, source_position)`

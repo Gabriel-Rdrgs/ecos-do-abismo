@@ -10,6 +10,8 @@
 [ext_resource type="Texture2D" path="res://assets/textures/ruinas_fundo_longe_01.png" id="8_fundo"]
 [ext_resource type="PackedScene" path="res://scenes/enemy/enemy_basic.tscn" id="9_enemy"]
 [ext_resource type="PackedScene" path="res://scenes/world/game_camera.tscn" id="10_cam"]
+[ext_resource type="Script" path="res://scripts/world/enemy_respawner.gd" id="11_resp"]
+[ext_resource type="PackedScene" path="res://scenes/world/checkpoint.tscn" id="12_cp"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_swvrr"]
 size = Vector2(800, 40)
@@ -125,11 +127,17 @@ position = Vector2(80, 94)
 
 [node name="HUD" parent="." unique_id=47098250 instance=ExtResource("2_swvrr")]
 
-[node name="EnemyDummy" parent="." unique_id=1432950796 instance=ExtResource("4_7gmxp")]
+[node name="Enemies" type="Node2D" parent="."]
+script = ExtResource("11_resp")
+
+[node name="EnemyDummy" parent="Enemies" unique_id=1432950796 instance=ExtResource("4_7gmxp")]
 position = Vector2(330, 202)
 
-[node name="EnemyBasic" parent="." instance=ExtResource("9_enemy")]
+[node name="EnemyBasic" parent="Enemies" instance=ExtResource("9_enemy")]
 position = Vector2(1500, 209)
+
+[node name="Checkpoint" parent="." instance=ExtResource("12_cp")]
+position = Vector2(960, 235)
 
 [node name="PlayerSpawn" type="Marker2D" parent="."]
 position = Vector2(80, 200)
