@@ -23,7 +23,6 @@ enum State { IDLE, RUN, JUMP, FALL, ATTACK, DASH, CAST, HURT, DEAD }
 @export var attack_stamina_cost: float = 12.0
 @export var attack_duration: float = 0.15
 @export var attack_cooldown: float = 0.30
-@export var attack_damage: int = 10
 
 @export var dash_speed: float = 420.0
 @export var dash_duration: float = 0.18
@@ -93,6 +92,7 @@ func _ready() -> void:
 	last_grounded_position = global_position
 	_alive_collision_layer = collision_layer
 	_alive_collision_mask = collision_mask
+	_apply_timer_settings()
 
 	combat.setup(
 		self ,
@@ -163,6 +163,14 @@ func _physics_process(delta: float) -> void:
 		last_grounded_position = global_position
 
 	_update_state()
+
+## Os tempos editáveis no Inspector (exports) são a fonte única: copiados para os Timers.
+func _apply_timer_settings() -> void:
+	attack_duration_timer.wait_time = attack_duration
+	attack_cooldown_timer.wait_time = attack_cooldown
+	dash_duration_timer.wait_time = dash_duration
+	dash_cooldown_timer.wait_time = dash_cooldown
+	spell_cooldown_timer.wait_time = spell_cooldown
 
 func _update_state() -> void:
 	var new_state := _compute_state()

@@ -43,7 +43,11 @@
 - Vagante Cinzento: INT inicial 9 → 10 (atende ao requisito INT ≥ 10 do Dardo de Eco). Eco máximo passa de 174 para 182; dano do Dardo de 41 para 42
 - `player.gd` ganhou `class_name Player`
 
+### Removed
+- `attack_damage` (não era usado; o dano vem do `CombatCalculator`), nó `Muzzle` sem uso, conceito antigo `Meshy_AI_...png` e `chao.png` (JPEG com extensão .png)
+
 ### Fixed
+- Exports `attack_duration`, `attack_cooldown`, `dash_duration`, `dash_cooldown` e `spell_cooldown` não tinham efeito (os Timers usavam valores próprios); agora são copiados para os Timers no `_ready()`
 - Ao morrer o player era apagado (`queue_free`) e o jogo travava sem respawn
 - Morrer com 0 de eco zerava o valor guardado na sombra anterior, que continuava no mapa
 - HUD mostrava valores iniciais fixos escritos na cena; agora lê o estado real do player ao conectar

@@ -19,7 +19,8 @@ Por isso o processo é:
    Se a tira sair inconsistente, peça um quadro por vez (ver seção 6).
 
 ### Ponto de partida que já existe
-- `assets/Meshy_AI_e24...png`: conceito do Eco-Vagante (frente, render 3D). **Anexe na primeira geração.**
+- `assets/source/ecovagante_referencia_01.jpg`: folha de referência aprovada (perfil, silhueta e 3/4). **Anexe em todas as gerações.**
+  (O conceito 3D original, `Meshy_AI_...png`, foi removido do repositório; continua no histórico do git.)
   Mantemos: capuz, máscara de pano, olhos teal brilhantes, armadura de pedra rachada com runa teal no
   peito, manto e saia de tecido rasgados, espada com lâmina teal.
 - `assets/chao.png`: textura de pedra cinza-azulada vista de cima. A paleta está certa, mas para
@@ -72,7 +73,7 @@ Readability over detail. The silhouette must read clearly at small size in pure 
 ## 3. Personagem — Eco-Vagante
 
 ### A1. Folha de referência de perfil (FAÇA PRIMEIRO)
-Anexe `assets/Meshy_AI_e24...png`.
+Anexe `assets/source/ecovagante_referencia_01.jpg` (ou o conceito original, se for refazer a referência).
 
 ```
 [paste STYLE GUIDE]
