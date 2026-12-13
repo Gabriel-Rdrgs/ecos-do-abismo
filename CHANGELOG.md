@@ -21,7 +21,11 @@
 - Artes do Player Feel Pass 1: folha do Eco-Vagante (idle, run, jump, attack, dash, cast, hurt, death), VFX (slash, dash, dardo de eco, hit), chão e fundo das Ruínas Cinzentas
 - `tools/art/process_art.py`: remove o fundo das artes geradas, separa quadros, normaliza escala e monta a folha do player; originais em `assets/source/` (ignorado pelo Godot)
 
+- Máquina de estados do player (`enum State`, sinais `state_changed` e `facing_changed`) e `player_visuals.gd` tocando as animações
+- Animação de dano (HurtTimer) e de morte (`player_corpse.tscn`)
+
 ### Changed
+- Player usa a folha do Eco-Vagante (64 px de altura no jogo); colisão 16×32 → 20×56; pulo -380 → -460; hitbox da espada um pouco mais alta (y -8)
 - Sombra de eco nasce no último chão firme em que o player pisou (antes: exatamente onde morreu, o que podia ser no meio de um buraco)
 - Sombra de eco só reage ao `Player` (antes: qualquer `CharacterBody2D`)
 - EnemyDummy: raiz virou `CharacterBody2D` (sem layer, não recebe dano) com filho `HurtBox` (Layer 8 / Mask 2) que recebe os golpes; flash branco ao levar dano (nó `HitFlashTimer`); sinal `died`; sprite e colisão centralizados na origem do nó

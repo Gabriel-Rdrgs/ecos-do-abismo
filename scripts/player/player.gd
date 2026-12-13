@@ -6,6 +6,12 @@ signal stamina_changed(current: float, maximum: float)
 signal eco_changed(current: int, maximum: int)
 signal died
 signal respawned
+## Emitido quando o estado muda. Quem cuida do visual (player_visuals.gd) escuta este sinal.
+signal state_changed(previous: State, current: State)
+signal facing_changed(direction: int)
+
+## Estados do player. Calculados a cada frame em _compute_state(), em ordem de prioridade.
+enum State { IDLE, RUN, JUMP, FALL, ATTACK, DASH, CAST, HURT, DEAD }
 
 @export var move_speed: float = 180.0
 @export var jump_velocity: float = -380.0
@@ -41,6 +47,7 @@ signal respawned
 @onready var spell_cooldown_timer: Timer = $SpellCooldownTimer
 @onready var dash_duration_timer: Timer = $DashDurationTimer
 @onready var dash_cooldown_timer: Timer = $DashCooldownTimer
+@onready var hurt_timer: Timer = $HurtTimer
 
 var max_hp: int
 var max_stamina: float
@@ -61,6 +68,7 @@ var can_dash: bool = true
 var can_cast_spell: bool = true
 
 var facing_direction: int = 1
+var state: State = State.IDLE
 
 var is_dead: bool = false
 ## Última posição em que o player estava no chão. Usada para posicionar a sombra de eco
@@ -126,7 +134,10 @@ func _physics_process(delta: float) -> void:
 	var direction := Input.get_axis("move_left", "move_right")
 
 	if direction != 0 and not is_dashing:
-		facing_direction = int(sign(direction))
+		var new_facing := int(sign(direction))
+		if new_facing != facing_direction:
+			facing_direction = new_facing
+			facing_changed.emit(facing_direction)
 
 	if not is_dashing:
 		velocity.x = direction * move_speed
@@ -151,6 +162,35 @@ func _physics_process(delta: float) -> void:
 	if is_on_floor():
 		last_grounded_position = global_position
 
+	_update_state()
+
+func _update_state() -> void:
+	var new_state := _compute_state()
+	if new_state == state:
+		return
+	var previous := state
+	state = new_state
+	state_changed.emit(previous, state)
+
+## Prioridade: morte > dano > dash > ataque > magia > ar > corrida > parado.
+## ATTACK e CAST duram o golpe/conjuração + recuperação (enquanto o cooldown corre).
+func _compute_state() -> State:
+	if is_dead:
+		return State.DEAD
+	if not hurt_timer.is_stopped():
+		return State.HURT
+	if is_dashing:
+		return State.DASH
+	if not can_attack:
+		return State.ATTACK
+	if not can_cast_spell:
+		return State.CAST
+	if not is_on_floor():
+		return State.JUMP if velocity.y < 0.0 else State.FALL
+	if absf(velocity.x) > 1.0:
+		return State.RUN
+	return State.IDLE
+
 func take_damage(amount: int) -> void:
 	if is_dead:
 		return
@@ -158,6 +198,8 @@ func take_damage(amount: int) -> void:
 	hp_changed.emit(current_hp, max_hp)
 	if current_hp <= 0:
 		_on_death()
+	else:
+		hurt_timer.start()
 
 ## Morte instantânea (queda em buraco, armadilhas letais).
 func kill() -> void:
@@ -185,6 +227,7 @@ func respawn() -> void:
 	collision_layer = _alive_collision_layer
 	collision_mask = _alive_collision_mask
 	set_physics_process(true)
+	_update_state()
 	respawned.emit()
 
 func _on_death() -> void:
@@ -199,6 +242,9 @@ func _on_death() -> void:
 	set_deferred("collision_mask", 0)
 	attack_area.set_deferred("monitoring", false)
 
+	# Atualiza o estado ANTES do GameManager mover o player para o spawn,
+	# para o visual de morte nascer no lugar certo.
+	_update_state()
 	died.emit()
 	GameManager.on_player_death(self)
 

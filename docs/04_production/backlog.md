@@ -45,9 +45,9 @@ Itens organizados por prioridade e área. Cada item deve ser pequeno o suficient
 - [x] Definir assets mínimos para animação (ver animation_bible.md) — prompts em `docs/05_ai_handoffs/prompts_arte_player_feel_1.md`
 - [x] Gerar assets mínimos no ChatGPT/Gemini usando os prompts (desenvolvedor)
 - [x] Processar artes para o Godot (fundo removido, folha do player) — `tools/art/process_art.py`
-- [ ] Criar visual provisório do personagem com AnimationPlayer
+- [x] Criar visual provisório do personagem com AnimationPlayer
 - [ ] Criar textura provisória de chão coerente com art_bible
-- [ ] Integrar AnimationPlayer ao player.gd via estado de máquina simples
+- [x] Integrar AnimationPlayer ao player.gd via estado de máquina simples
 - [ ] Integrar feedback simples de ataque (flash + som placeholder)
 - [ ] Integrar feedback simples de dash (trail + som placeholder)
 - [ ] Integrar feedback simples de cast (VFX eco)

@@ -3,30 +3,192 @@
 [ext_resource type="Script" uid="uid://e4k31tsinh1c" path="res://scripts/player/player.gd" id="1_dovo2"]
 [ext_resource type="Script" uid="uid://bu62kxb7qjpk6" path="res://scripts/player/player_stats.gd" id="2_gmlin"]
 [ext_resource type="PackedScene" uid="uid://bnjhph5ussm8b" path="res://scenes/projectiles/eco_projectile.tscn" id="2_lvxji"]
-[ext_resource type="Texture2D" uid="uid://m6iewekltrem" path="res://assets/Meshy_AI_e24067c62ecd498190d3d8c63b7d71259b0994a8c1a32860a1bece38562157bf.png" id="3_gmlin"]
+[ext_resource type="Texture2D" path="res://assets/sprites/player/ecovagante_sheet.png" id="3_sheet"]
 [ext_resource type="Script" uid="uid://bq5ccor5bo206" path="res://scripts/player/player_combat.gd" id="5_p47bc"]
 [ext_resource type="Script" uid="uid://bqibcpdcyq6td" path="res://scripts/player/player_magic.gd" id="6_75vfm"]
 [ext_resource type="Script" uid="uid://cdecsm7dpfvn1" path="res://scripts/player/player_dash.gd" id="7_0owmy"]
+[ext_resource type="Script" path="res://scripts/player/player_visuals.gd" id="8_vis"]
 
 [sub_resource type="Resource" id="Resource_lvxji"]
 script = ExtResource("2_gmlin")
 metadata/_custom_type_script = "uid://bu62kxb7qjpk6"
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_dovo2"]
-size = Vector2(16, 32)
+size = Vector2(20, 56)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_gmlin"]
 size = Vector2(52, 28)
+
+[sub_resource type="Animation" id="Animation_idle"]
+resource_name = "idle"
+length = 0.8
+loop_mode = 1
+step = 0.01
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 0
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.4, 0.6),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3]
+}
+
+[sub_resource type="Animation" id="Animation_run"]
+resource_name = "run"
+length = 0.6
+loop_mode = 1
+step = 0.01
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 0
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [6, 7, 8, 9, 10, 11]
+}
+
+[sub_resource type="Animation" id="Animation_jump"]
+resource_name = "jump"
+length = 0.2
+loop_mode = 0
+step = 0.01
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 0
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.08),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [12, 13]
+}
+
+[sub_resource type="Animation" id="Animation_fall"]
+resource_name = "fall"
+length = 0.2
+loop_mode = 0
+step = 0.01
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 0
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.12),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [14, 15]
+}
+
+[sub_resource type="Animation" id="Animation_attack"]
+resource_name = "attack"
+length = 0.45
+loop_mode = 0
+step = 0.01
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 0
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.04, 0.15, 0.27),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [18, 19, 20, 21]
+}
+
+[sub_resource type="Animation" id="Animation_dash"]
+resource_name = "dash"
+length = 0.18
+loop_mode = 0
+step = 0.01
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 0
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.04, 0.14),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [24, 25, 26]
+}
+
+[sub_resource type="Animation" id="Animation_cast"]
+resource_name = "cast"
+length = 0.35
+loop_mode = 0
+step = 0.01
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 0
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.07, 0.14, 0.26),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [30, 31, 32, 33]
+}
+
+[sub_resource type="Animation" id="Animation_hurt"]
+resource_name = "hurt"
+length = 0.25
+loop_mode = 0
+step = 0.01
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 0
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.12),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [36, 37]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_player"]
+_data = {
+&"idle": SubResource("Animation_idle"),
+&"run": SubResource("Animation_run"),
+&"jump": SubResource("Animation_jump"),
+&"fall": SubResource("Animation_fall"),
+&"attack": SubResource("Animation_attack"),
+&"dash": SubResource("Animation_dash"),
+&"cast": SubResource("Animation_cast"),
+&"hurt": SubResource("Animation_hurt")
+}
 
 [node name="Player" type="CharacterBody2D" unique_id=1697551249]
 collision_mask = 16
 script = ExtResource("1_dovo2")
 spell_scene = ExtResource("2_lvxji")
+jump_velocity = -460.0
 stats = SubResource("Resource_lvxji")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=2124366718]
-scale = Vector2(0.2, 0.2)
-texture = ExtResource("3_gmlin")
+position = Vector2(0, 28)
+scale = Vector2(0.333, 0.333)
+texture = ExtResource("3_sheet")
+offset = Vector2(0, -102)
+hframes = 6
+vframes = 7
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1822825223]
 shape = SubResource("RectangleShape2D_dovo2")
@@ -39,7 +201,7 @@ collision_mask = 8
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="AttackArea" unique_id=447224740]
 modulate = Color(1, 0, 1, 1)
-position = Vector2(34, 0)
+position = Vector2(34, -8)
 shape = SubResource("RectangleShape2D_gmlin")
 
 [node name="SpellSpawnPoint" type="Marker2D" parent="." unique_id=1036847571]
@@ -73,3 +235,16 @@ script = ExtResource("6_75vfm")
 
 [node name="Dash" type="Node" parent="." unique_id=830612610]
 script = ExtResource("7_0owmy")
+
+[node name="HurtTimer" type="Timer" parent="."]
+wait_time = 0.25
+one_shot = true
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_player")
+}
+autoplay = &"idle"
+
+[node name="Visuals" type="Node" parent="."]
+script = ExtResource("8_vis")

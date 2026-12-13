@@ -68,6 +68,13 @@ res://
 - `scripts/player/player_combat.gd` — ataque físico. Liga a `AttackArea` durante o golpe, espelha a forma da hitbox conforme `facing_direction` e causa dano só em `HurtBox`
 - `scripts/player/player_magic.gd` — cast do Dardo de Eco
 - `scripts/player/player_dash.gd` — dash horizontal com custo de stamina
+- `scripts/player/player_visuals.gd` (nó `Visuals`) — escuta `state_changed` e `facing_changed` e toca as animações do `AnimationPlayer`; na morte cria `scenes/player/player_corpse.tscn` (animação de morte que some sozinha)
+
+### Estados e animação do player
+- `player.gd` tem `enum State { IDLE, RUN, JUMP, FALL, ATTACK, DASH, CAST, HURT, DEAD }`, calculado a cada frame em `_compute_state()` por prioridade: DEAD > HURT (`HurtTimer`, 0,25 s) > DASH > ATTACK (enquanto `can_attack` é falso: golpe + recuperação) > CAST (enquanto `can_cast_spell` é falso) > JUMP/FALL > RUN > IDLE. Mudanças emitem `state_changed(previous, current)`.
+- Visual: `Sprite2D` com `assets/sprites/player/ecovagante_sheet.png` (6 colunas × 7 linhas: idle, run, jump, attack, dash, cast, hurt/death). Célula 284×212, pés na linha 208. `offset = (0, -102)` coloca os pés na origem do Sprite, que fica em `(0, 28)` (base da colisão). Escala 1/3: 192 px na folha → **64 px no jogo**.
+- Colisão do player: 20×56. Pulo: `jump_velocity = -460` (~110 px de altura).
+- Animações no `AnimationPlayer` do `player.tscn` (track discreto em `Sprite2D:frame`). Ataque: espada estendida de 0,04 a 0,27 s, cobrindo a hitbox ativa (0 a 0,15 s).
 
 ### UI
 - `scenes/ui/hud.tscn`
@@ -170,6 +177,7 @@ Conexão feita em `test_level.gd` via `hud.connect_to_player(player)`.
 - EnemyDummy com HurtBox separado (corpo não recebe dano)
 - Dardo de Eco revisado (Timer, colisão com cenário, custo de stamina, spawn espelhado)
 - Renascer ao morrer + KillZone
+- Máquina de estados do player + AnimationPlayer com a folha do Eco-Vagante
 
 ### Próximo foco
 - Preparar integração com AnimationPlayer
