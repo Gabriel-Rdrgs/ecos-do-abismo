@@ -16,6 +16,8 @@
 - KillZone: área de morte instantânea para quedas em buracos
 - Sinais `died` e `respawned` no player; `player_respawned` no GameManager
 
+- Prompts de geração de arte do Player Feel Pass 1 (`docs/05_ai_handoffs/prompts_arte_player_feel_1.md`)
+
 ### Changed
 - Sombra de eco nasce no último chão firme em que o player pisou (antes: exatamente onde morreu, o que podia ser no meio de um buraco)
 - Sombra de eco só reage ao `Player` (antes: qualquer `CharacterBody2D`)
