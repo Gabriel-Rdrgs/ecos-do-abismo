@@ -100,8 +100,20 @@ res://
 - O `Sprite2D` do `EcoProjectile` usa `SpriteVfx` em loop (quadros 0–3 de `vfx_eco_dart.png`).
 
 ### Cenário da cena de teste
-- `Floor/Sprite2D`: `assets/textures/ruinas_chao_01.png` repetida na horizontal (`texture_repeat` + `region_rect`), escala 0,25, borda de cima alinhada ao topo da colisão (y 235).
-- `Background` (`CanvasLayer`, layer -10) com `FarRuins`: fundo distante fixo na tela. Quando houver câmera, ele continua parado (efeito de "muito longe"); camadas intermediárias com parallax ficam para a Fase 4.
+- Geometria (todos `StaticBody2D` Layer 16 / Mask 0, arte = `assets/textures/ruinas_chao_01.png` repetida com `texture_repeat` + `region_rect`, escala 0,25, topo da arte alinhado ao topo da colisão):
+  - `Floor`: chão A, x -58 a 742, topo y 235. Spawn (x 80) e dummy (x 330).
+  - Buraco de x 742 a 862 (120 px, dá para pular), com `KillZone` embaixo.
+  - `FloorB`: chão B, x 862 a 1862. `EnemyBasic` em x 1500.
+  - `Platform`: x 1080 a 1280, topo y 150, 16 px de espessura, `one_way_collision` (atravessa por baixo, pisa por cima). Fica acima da cabeça do player (topo dele em y 179).
+  - `WallLeft` (x -98 a -58) e `WallRight` (x 1862 a 1902), de y -205 a 275.
+- `Background` (`CanvasLayer`, layer -10) com `FarRuins`: fundo distante fixo na tela, não se move com a câmera (efeito de "muito longe"); camadas intermediárias com parallax ficam para a Fase 4.
+
+### Câmera
+- `scenes/world/game_camera.tscn` + `scripts/world/game_camera.gd` (`class_name GameCamera`, `Camera2D`). A fase instancia uma e chama `camera.follow(player)` no `_ready()`.
+- Zoom 1,5 (área visível 768 × 432 numa janela 1152 × 648; o player ocupa ~15% da altura). Suavização nativa (`position_smoothing_speed` 6).
+- Antecipação: adianta `look_ahead_distance` (56 px) na direção do olhar, trocando de lado aos poucos (`facing_changed`). Somada à posição, **não** ao `offset`: no Godot 4 o `offset` ignora os limites.
+- Limites (`limit_*`) definidos na cena de cada fase, nas bordas da geometria.
+- Morte: para de seguir (o jogador vê onde morreu). `respawned`: salta para o player sem suavizar (`reset_smoothing()`).
 
 ### Morte e renascimento
 - `scripts/autoload/game_manager.gd` (autoload `GameManager`):

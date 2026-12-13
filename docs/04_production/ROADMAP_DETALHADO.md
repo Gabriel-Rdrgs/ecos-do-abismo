@@ -85,7 +85,7 @@ Cada fase só começa quando a anterior estiver estável o suficiente para não 
 | Disciplina | Tarefa | Status |
 |---|---|---|
 | Programação | TileMap com tiles de colisão | ⬜ |
-| Programação | Sistema de câmera com limites | ⬜ |
+| Programação | Sistema de câmera com limites | ✅ |
 | Programação | Checkpoints / save básico | ⬜ |
 | Programação | Chefe: Guardião das Sombras (moveset básico) | ⬜ |
 | Assets | Tileset de pedra das Ruínas Cinzentas | ⬜ |

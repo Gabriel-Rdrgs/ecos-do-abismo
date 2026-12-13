@@ -32,6 +32,8 @@
 - Layer 6 (valor 32) "EnemyAttack" para ataques inimigos
 - `EnemyBase` (HP, gravidade, flash, knockback, morte) e primeiro inimigo `EnemyBasic`: patrulha sem cair de bordas, persegue o player, avisa o golpe ficando laranja (0,45 s), ataca (40 de dano) e fica vulnerável por 0,6 s; colocado na cena de teste
 - `CombatCalculator.calculate_enemy_damage()`
+- Câmera `GameCamera`: segue o player com suavização, antecipa na direção do olhar, respeita limites da fase, fica parada na morte e salta para o spawn ao renascer
+- Cena de teste maior: buraco entre dois chãos, plataforma atravessável por baixo, paredes nas pontas; inimigo básico movido para o segundo chão
 - Prompts de arte do primeiro inimigo, com proposta de conceito "Oco Cinzento" (`docs/05_ai_handoffs/prompts_arte_inimigo_basico.md`)
 
 ### Changed
