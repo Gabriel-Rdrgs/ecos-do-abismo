@@ -22,8 +22,10 @@ func _ready() -> void:
 
 func respawn_all() -> void:
 	for record in _records:
-		var old: Node = record["node"]
-		if is_instance_valid(old):
+		# Inimigo morto já é apagado pelo DeathTimer. Checamos ANTES de guardar numa variável
+		# tipada: no Godot 4, atribuir um objeto já apagado a "var x: Node" dá erro.
+		if is_instance_valid(record["node"]):
+			var old: Node = record["node"]
 			old.name = "%s_removido" % old.name # libera o nome para o novo
 			old.queue_free()
 		var enemy := (record["scene"] as PackedScene).instantiate() as Node2D

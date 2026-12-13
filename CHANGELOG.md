@@ -70,6 +70,7 @@
 - `attack_damage` (não era usado; o dano vem do `CombatCalculator`), nó `Muzzle` sem uso, conceito antigo `Meshy_AI_...png` e `chao.png` (JPEG com extensão .png)
 
 ### Fixed
+- Descansar depois que um inimigo morto já tinha sumido dava erro ("previously freed instance") e os inimigos não voltavam (`enemy_respawner.gd`)
 - Exports `attack_duration`, `attack_cooldown`, `dash_duration`, `dash_cooldown` e `spell_cooldown` não tinham efeito (os Timers usavam valores próprios); agora são copiados para os Timers no `_ready()`
 - Ao morrer o player era apagado (`queue_free`) e o jogo travava sem respawn
 - Morrer com 0 de eco zerava o valor guardado na sombra anterior, que continuava no mapa
