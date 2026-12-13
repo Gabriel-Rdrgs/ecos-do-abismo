@@ -489,6 +489,3 @@ Duas opções (decidir na implementação):
    - HP, dano, hitbox, knockback.
 3. Testar parâmetros:
    - Velocidade, i-frames, consumo de stamina, dano médio por acerto.
-
-## API KEY:
-sk-2a8c51c3478146a4aecd9c60ccd0a40a
