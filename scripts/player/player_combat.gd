@@ -65,4 +65,4 @@ func _on_attack_area_area_entered(area: Area2D) -> void:
     if not area is HurtBox:
         return
     var damage := CombatCalculator.calculate_physical_damage(player.stats)
-    (area as HurtBox).take_damage(damage)
+    (area as HurtBox).take_damage(damage, player.global_position)

@@ -10,7 +10,7 @@
 - Magia simples
 - Cena de teste
 - CombatCalculator (dano físico e mágico centralizados, usado por PlayerCombat e EcoProjectile)
-- HurtBox (`scripts/enemy/hurt_box.gd`): área reutilizável que recebe dano e emite o sinal `hurt(amount)`
+- HurtBox (`scripts/systems/hurt_box.gd`): área reutilizável que recebe dano e emite o sinal `hurt(amount)`
 
 - Renascer ao morrer: player renasce no `PlayerSpawn` da fase após 1,5 s, com HP e stamina cheios e eco zerado (o eco fica na sombra)
 - KillZone: área de morte instantânea para quedas em buracos
@@ -28,7 +28,11 @@
 
 - VFX: corte da espada, faísca de acerto, rastro do dash, dardo de eco animado e explosão de impacto (`SpriteVfx` genérico com Timer)
 
+- HurtBox do player (Layer 3) com i-frames no dash e 0,6 s após levar dano (sprite pisca) e knockback para longe de quem bateu (`player_defense.gd`)
+- Layer 6 (valor 32) "EnemyAttack" para ataques inimigos
+
 ### Changed
+- `HurtBox` movida para `scripts/systems/` e passa a informar a origem do golpe: `hurt(amount, source_position)`
 - Player usa a folha do Eco-Vagante (64 px de altura no jogo); colisão 16×32 → 20×56; pulo -380 → -460; hitbox da espada um pouco mais alta (y -8)
 - Sombra de eco nasce no último chão firme em que o player pisou (antes: exatamente onde morreu, o que podia ser no meio de um buraco)
 - Sombra de eco só reage ao `Player` (antes: qualquer `CharacterBody2D`)

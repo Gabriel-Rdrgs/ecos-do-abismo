@@ -68,6 +68,7 @@ res://
 - `scripts/player/player_combat.gd` — ataque físico. Liga a `AttackArea` durante o golpe, espelha a forma da hitbox conforme `facing_direction` e causa dano só em `HurtBox`
 - `scripts/player/player_magic.gd` — cast do Dardo de Eco
 - `scripts/player/player_dash.gd` — dash horizontal com custo de stamina
+- `scripts/player/player_defense.gd` (nó `Defense`) — escuta a `HurtBox` do player. Ignora golpes durante o dash e por `invulnerability_time` (0,6 s) após levar dano; aplica knockback (`knockback_velocity`, `knockback_time`, flag `player.is_knocked_back`) e chama `player.take_damage()`. Emite `invulnerability_changed(active)` (o visual pisca). `kill()` ignora i-frames.
 - `scripts/player/player_visuals.gd` (nó `Visuals`) — escuta `state_changed` e `facing_changed` e toca as animações do `AnimationPlayer`; na morte cria `scenes/player/player_corpse.tscn` (animação de morte que some sozinha)
 
 ### Estados e animação do player
@@ -83,7 +84,7 @@ res://
 ### Inimigos
 - `scenes/enemy/EnemyDummy.tscn` — dummy de teste. Raiz `CharacterBody2D` (corpo, Layer 0 / Mask 0, sem gravidade por enquanto) + filho `HurtBox` + `HitFlashTimer`
 - `scripts/enemy/enemy_dummy.gd` — HP, flash de dano, sinal `died`. Escuta `HurtBox.hurt`
-- `scripts/enemy/hurt_box.gd` — `class_name HurtBox` (Area2D). Quem ataca chama `take_damage(amount)` nela; ela só emite `hurt(amount)`. O dono decide o que fazer com o dano. Reutilizável na HurtBox do player (Layer 3)
+- `scripts/systems/hurt_box.gd` — `class_name HurtBox` (Area2D), usada por player e inimigos. Quem ataca chama `take_damage(amount, source_position)`; ela só emite `hurt(amount, source_position)`. O dono decide o que fazer (HP, knockback)
 - (futuro) `EnemyBase.tscn` + `EnemyBase.gd` para herança
 
 ### VFX
@@ -128,9 +129,10 @@ res://
 |---|---|---|
 | Layer 1 | 1 | Player (CharacterBody2D) |
 | Layer 2 | 2 | AttackArea do player |
-| Layer 3 | 4 | (reservado) HurtBox do player |
+| Layer 3 | 4 | HurtBox do player |
 | Layer 4 | 8 | HurtBox dos inimigos |
 | Layer 5 | 16 | Mundo (chão, paredes, plataformas) |
+| Layer 6 | 32 | Ataques inimigos |
 
 Os nomes das layers estão definidos em Project Settings → Layer Names → 2D Physics.
 
@@ -140,7 +142,8 @@ Os nomes das layers estão definidos em Project Settings → Layer Names → 2D 
 - `AttackArea` → Layer 2, Mask 8
 - `HurtBox` do inimigo → Layer 8, Mask 2 (é ela que recebe o dano)
 - Corpo do inimigo (`CharacterBody2D`) → fora da Layer 8, para não receber o mesmo golpe duas vezes (hoje Layer 0 / Mask 0; o dummy não se move)
-- Futuros ataques inimigos → Layer própria, Mask 4 (HurtBox do player)
+- `HurtBox` do player → Layer 4, Mask 32
+- Ataques inimigos (Area2D) → Layer 32, Mask 4; chamam `HurtBox.take_damage(dano, global_position)`
 
 ---
 

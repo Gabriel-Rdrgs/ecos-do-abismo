@@ -47,7 +47,7 @@ func _on_area_entered(area: Area2D) -> void:
 	var final_damage := CombatCalculator.calculate_spell_damage(
 		caster_stats, base_damage, intelligence_scaling, faith_scaling
 	)
-	(area as HurtBox).take_damage(final_damage)
+	(area as HurtBox).take_damage(final_damage, global_position)
 	_impact()
 
 ## Some com a explosão de eco (acertou um alvo ou o cenário).

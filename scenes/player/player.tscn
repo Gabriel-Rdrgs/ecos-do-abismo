@@ -8,6 +8,8 @@
 [ext_resource type="Script" uid="uid://bqibcpdcyq6td" path="res://scripts/player/player_magic.gd" id="6_75vfm"]
 [ext_resource type="Script" uid="uid://cdecsm7dpfvn1" path="res://scripts/player/player_dash.gd" id="7_0owmy"]
 [ext_resource type="Script" path="res://scripts/player/player_visuals.gd" id="8_vis"]
+[ext_resource type="Script" path="res://scripts/player/player_defense.gd" id="9_def"]
+[ext_resource type="Script" uid="uid://b1va1nqipjkn0" path="res://scripts/systems/hurt_box.gd" id="10_hurt"]
 
 [sub_resource type="Resource" id="Resource_lvxji"]
 script = ExtResource("2_gmlin")
@@ -15,6 +17,9 @@ metadata/_custom_type_script = "uid://bu62kxb7qjpk6"
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_dovo2"]
 size = Vector2(20, 56)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hurt"]
+size = Vector2(16, 48)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_gmlin"]
 size = Vector2(52, 28)
@@ -246,3 +251,25 @@ autoplay = &"idle"
 
 [node name="Visuals" type="Node" parent="."]
 script = ExtResource("8_vis")
+
+[node name="HurtBox" type="Area2D" parent="."]
+collision_layer = 4
+collision_mask = 32
+monitoring = false
+script = ExtResource("10_hurt")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HurtBox"]
+position = Vector2(0, 2)
+shape = SubResource("RectangleShape2D_hurt")
+
+[node name="InvulnerabilityTimer" type="Timer" parent="."]
+one_shot = true
+
+[node name="KnockbackTimer" type="Timer" parent="."]
+one_shot = true
+
+[node name="Defense" type="Node" parent="."]
+script = ExtResource("9_def")
+
+[node name="BlinkTimer" type="Timer" parent="Visuals"]
+wait_time = 0.06

@@ -23,7 +23,7 @@ func _ready() -> void:
 	hurt_box.hurt.connect(_on_hurt)
 	hit_flash_timer.timeout.connect(_on_hit_flash_timeout)
 
-func _on_hurt(amount: int) -> void:
+func _on_hurt(amount: int, _source_position: Vector2) -> void:
 	if current_hp <= 0:
 		return
 

@@ -25,10 +25,13 @@ const ANIMATION_BY_STATE: Dictionary = {
 @onready var player: Player = get_parent() as Player
 @onready var sprite: Sprite2D = player.get_node("Sprite2D")
 @onready var animation_player: AnimationPlayer = player.get_node("AnimationPlayer")
+@onready var blink_timer: Timer = $BlinkTimer
 
 func _ready() -> void:
 	player.state_changed.connect(_on_state_changed)
 	player.facing_changed.connect(_on_facing_changed)
+	player.get_node("Defense").invulnerability_changed.connect(_on_invulnerability_changed)
+	blink_timer.timeout.connect(_on_blink_timer_timeout)
 	_on_facing_changed(player.facing_direction)
 
 func _on_state_changed(_previous: Player.State, current: Player.State) -> void:
@@ -45,6 +48,17 @@ func _on_state_changed(_previous: Player.State, current: Player.State) -> void:
 
 func _on_facing_changed(direction: int) -> void:
 	sprite.flip_h = direction < 0
+
+## Pisca enquanto o player está invulnerável depois de levar dano.
+func _on_invulnerability_changed(active: bool) -> void:
+	if active:
+		blink_timer.start()
+	else:
+		blink_timer.stop()
+		sprite.modulate.a = 1.0
+
+func _on_blink_timer_timeout() -> void:
+	sprite.modulate.a = 0.35 if sprite.modulate.a > 0.5 else 1.0
 
 ## O corte acompanha o player (é filho dele) e dura só ~0,17 s.
 ## A arte foi desenhada com a curva para a esquerda, por isso espelha ao olhar para a direita.

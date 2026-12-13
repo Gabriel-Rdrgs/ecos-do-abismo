@@ -41,12 +41,16 @@ enum State { IDLE, RUN, JUMP, FALL, ATTACK, DASH, CAST, HURT, DEAD }
 @onready var combat: Node = $Combat
 @onready var magic: Node = $Magic
 @onready var dash: Node = $Dash
+@onready var defense: Node = $Defense
+@onready var hurt_box: HurtBox = $HurtBox
 @onready var attack_duration_timer: Timer = $AttackDurationTimer
 @onready var attack_cooldown_timer: Timer = $AttackCooldownTimer
 @onready var spell_cooldown_timer: Timer = $SpellCooldownTimer
 @onready var dash_duration_timer: Timer = $DashDurationTimer
 @onready var dash_cooldown_timer: Timer = $DashCooldownTimer
 @onready var hurt_timer: Timer = $HurtTimer
+@onready var invulnerability_timer: Timer = $InvulnerabilityTimer
+@onready var knockback_timer: Timer = $KnockbackTimer
 
 var max_hp: int
 var max_stamina: float
@@ -70,6 +74,8 @@ var facing_direction: int = 1
 var state: State = State.IDLE
 
 var is_dead: bool = false
+## Enquanto true, o input não controla a velocidade horizontal (ver player_defense.gd).
+var is_knocked_back: bool = false
 ## Última posição em que o player estava no chão. Usada para posicionar a sombra de eco
 ## quando a morte acontece no ar ou num buraco (onde ela ficaria inalcançável).
 var last_grounded_position: Vector2
@@ -113,6 +119,13 @@ func _ready() -> void:
 		dash_cooldown_timer
 	)
 
+	defense.setup(
+		self,
+		hurt_box,
+		invulnerability_timer,
+		knockback_timer
+	)
+
 	hp_changed.emit(current_hp, max_hp)
 	stamina_changed.emit(current_stamina, max_stamina)
 	eco_changed.emit(current_eco, max_eco)
@@ -139,7 +152,7 @@ func _physics_process(delta: float) -> void:
 			facing_direction = new_facing
 			facing_changed.emit(facing_direction)
 
-	if not is_dashing:
+	if not is_dashing and not is_knocked_back:
 		velocity.x = direction * move_speed
 
 	if Input.is_action_just_pressed("jump") and is_on_floor():
@@ -226,6 +239,7 @@ func move_to_spawn(spawn_position: Vector2) -> void:
 ## O eco NÃO volta: ele ficou na sombra de eco e precisa ser recuperado.
 func respawn() -> void:
 	is_dead = false
+	defense.reset()
 
 	current_hp = max_hp
 	hp_changed.emit(current_hp, max_hp)
