@@ -52,6 +52,14 @@ cast_spell={
 ]
 }
 
+[layer_names]
+
+2d_physics/layer_1="Player"
+2d_physics/layer_2="PlayerAttack"
+2d_physics/layer_3="PlayerHurtBox"
+2d_physics/layer_4="EnemyHurtBox"
+2d_physics/layer_5="World"
+
 [physics]
 
 3d/physics_engine="Jolt Physics"

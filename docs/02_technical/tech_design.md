@@ -99,10 +99,14 @@ res://
 | Layer 1 | 1 | Player (CharacterBody2D) |
 | Layer 2 | 2 | AttackArea do player |
 | Layer 3 | 4 | (reservado) HurtBox do player |
-| Layer 4 | 8 | Inimigos |
+| Layer 4 | 8 | HurtBox dos inimigos |
+| Layer 5 | 16 | Mundo (chão, paredes, plataformas) |
+
+Os nomes das layers estão definidos em Project Settings → Layer Names → 2D Physics.
 
 **Regras:**
-- `Player` → Layer 1, Mask 1
+- `Player` → Layer 1, Mask 16 (colide só com o Mundo)
+- Chão/paredes (`StaticBody2D`) → Layer 16, Mask 0
 - `AttackArea` → Layer 2, Mask 8
 - `HurtBox` do inimigo → Layer 8, Mask 2 (é ela que recebe o dano)
 - Corpo do inimigo (`CharacterBody2D`) → fora da Layer 8, para não receber o mesmo golpe duas vezes (hoje Layer 0 / Mask 0; o dummy não se move)

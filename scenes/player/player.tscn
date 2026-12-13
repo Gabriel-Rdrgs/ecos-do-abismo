@@ -19,6 +19,7 @@ size = Vector2(16, 32)
 size = Vector2(83.099884, 18.080282)
 
 [node name="Player" type="CharacterBody2D" unique_id=1697551249]
+collision_mask = 16
 script = ExtResource("1_dovo2")
 spell_scene = ExtResource("2_lvxji")
 stats = SubResource("Resource_lvxji")
