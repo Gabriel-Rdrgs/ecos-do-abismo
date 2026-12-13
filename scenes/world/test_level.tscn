@@ -38,5 +38,5 @@ dash_stamina_cost = null
 
 [node name="HUD" parent="." unique_id=47098250 instance=ExtResource("2_swvrr")]
 
-[node name="Node2D" parent="." unique_id=1432950796 instance=ExtResource("4_7gmxp")]
-position = Vector2(295, 204)
+[node name="EnemyDummy" parent="." unique_id=1432950796 instance=ExtResource("4_7gmxp")]
+position = Vector2(524, 202)

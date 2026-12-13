@@ -34,7 +34,7 @@ Itens organizados por prioridade e área. Cada item deve ser pequeno o suficient
 - [x] Separar lógica de combate em PlayerCombat.gd
 - [x] Separar lógica de magia em PlayerMagic.gd
 - [ ] Revisar magia simples (eco_projectile)
-- [ ] Consolidar dummy/inimigo básico com HurtBox separado
+- [x] Consolidar dummy/inimigo básico com HurtBox separado
 - [x] Criar GameManager autoload
 - [x] Criar CombatCalculator
 

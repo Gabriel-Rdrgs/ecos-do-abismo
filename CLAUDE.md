@@ -46,7 +46,7 @@ O desenvolvedor é **júnior**: explique o que mudou e por quê, em português, 
 | 3 | 4 | (reservado) HurtBox do player |
 | 4 | 8 | Inimigos |
 
-Regras: Player → Layer 1/Mask 1. AttackArea → Layer 2/Mask 8. Inimigo → Layer 8/Mask 2. Ataques inimigos futuros → layer própria, Mask 4.
+Regras: Player → Layer 1/Mask 1. AttackArea → Layer 2/Mask 8. HurtBox do inimigo → Layer 8/Mask 2 (o corpo do inimigo fica fora da Layer 8). Ataques inimigos futuros → layer própria, Mask 4.
 
 ## Fórmulas de atributos
 - HP = 100 + VIG * 20

@@ -73,8 +73,9 @@ res://
 - `scripts/ui/hud.gd` — recebe sinais do player, atualiza display
 
 ### Inimigos
-- `scenes/enemy/EnemyDummy.tscn` — dummy de teste
-- `scripts/enemy/enemy_dummy.gd`
+- `scenes/enemy/EnemyDummy.tscn` — dummy de teste. Raiz `CharacterBody2D` (corpo, Layer 0 / Mask 0, sem gravidade por enquanto) + filho `HurtBox` + `HitFlashTimer`
+- `scripts/enemy/enemy_dummy.gd` — HP, flash de dano, sinal `died`. Escuta `HurtBox.hurt`
+- `scripts/enemy/hurt_box.gd` — `class_name HurtBox` (Area2D). Quem ataca chama `take_damage(amount)` nela; ela só emite `hurt(amount)`. O dono decide o que fazer com o dano. Reutilizável na HurtBox do player (Layer 3)
 - (futuro) `EnemyBase.tscn` + `EnemyBase.gd` para herança
 
 ### Sistemas (autoloads futuros)
@@ -103,7 +104,8 @@ res://
 **Regras:**
 - `Player` → Layer 1, Mask 1
 - `AttackArea` → Layer 2, Mask 8
-- `EnemyDummy` → Layer 8, Mask 2
+- `HurtBox` do inimigo → Layer 8, Mask 2 (é ela que recebe o dano)
+- Corpo do inimigo (`CharacterBody2D`) → fora da Layer 8, para não receber o mesmo golpe duas vezes (hoje Layer 0 / Mask 0; o dummy não se move)
 - Futuros ataques inimigos → Layer própria, Mask 4 (HurtBox do player)
 
 ---
@@ -147,6 +149,7 @@ Conexão feita em `test_level.gd` via `hud.connect_to_player(player)`.
 - GameManager autoload criado
 - `await create_timer` substituído por nós Timer no player
 - CombatCalculator centralizando dano físico e mágico (usado por PlayerCombat e EcoProjectile)
+- EnemyDummy com HurtBox separado (corpo não recebe dano)
 
 ### Próximo foco
 - Preparar integração com AnimationPlayer
