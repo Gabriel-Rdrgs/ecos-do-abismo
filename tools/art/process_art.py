@@ -94,7 +94,8 @@ def key_color(path: Path, accent: np.ndarray, bg: np.ndarray | None = None, soli
     a = np.clip((a - 0.10) / 0.90, 0, 1)
     fg = (p - k[..., None] * (bg / 255.0)) / np.maximum(1.0 - k / 255.0, 0.05)[..., None]
     if solid_core:
-        core = ndimage.binary_erosion(ndimage.binary_fill_holes(a > 0.5), iterations=4)
+        # sem preencher buracos: o miolo de letras (o, d, A) é fundo de verdade
+        core = ndimage.binary_erosion(a > 0.5, iterations=4)
         fg = np.where(core[..., None], p, fg)
         a = np.where(core, 1.0, a)
     return np.dstack([np.clip(fg, 0, 255), a * 255]).astype(np.uint8)

@@ -80,6 +80,12 @@ res://
 ### UI
 - `scenes/ui/hud.tscn`
 - `scripts/ui/hud.gd` — recebe sinais do player, atualiza display
+- `scenes/ui/title_screen.tscn` + `scripts/ui/title_screen.gd` (`class_name TitleScreen`) — **cena principal do jogo** (`run/main_scene`). Fundo das ruínas escurecido, logotipo, partículas teal subindo (`EchoMotes`, `CPUParticles2D`), botões "Começar" e "Sair".
+  - Mouse e teclado: ações padrão `ui_up`/`ui_down`/`ui_accept` (setas, Enter, Espaço). Mouse por cima dá foco ao botão, então há um só "selecionado".
+  - Botão selecionado: texto teal e placa clara (estilo `hover` aplicado como `normal` enquanto tem foco).
+  - "Começar": escurece (`Fade`, 0,5 s) e troca para `first_scene` (export, hoje `test_level.tscn`).
+  - F6 no editor continua abrindo direto a cena aberta; F5 abre o título.
+- Estilo dos botões no `tema_padrao.tres` (placa de pedra como `StyleBoxTexture`; fonte 26).
 
 ### Inimigos
 - `scenes/enemy/EnemyDummy.tscn` — boneco de treino (`assets/sprites/enemy/dummy_treino.png`, 64 px no jogo). Raiz `CharacterBody2D` (corpo, Layer 0 / Mask 0, sem gravidade por enquanto) + filho `HurtBox` (56×62, do tamanho do desenho) + `HitFlashTimer`

@@ -36,6 +36,8 @@
 - Cena de teste maior: buraco entre dois chãos, plataforma atravessável por baixo, paredes nas pontas; inimigo básico movido para o segundo chão
 - Checkpoint (altar de descanso): tecla **E** (ação `interact`) recupera HP e stamina, vira o ponto de renascimento e traz todos os inimigos da fase de volta (`EnemyRespawner`); chama acende no primeiro descanso
 - `GameManager.rest_at()` e sinal `player_rested`; `Player.rest()` e sinal `rested`
+- Tela de título (cena principal do jogo): logotipo, ecos teal subindo, botões "Começar" e "Sair" na placa de pedra, com mouse e teclado
+- Estilo de botão no `tema_padrao.tres`
 - Arte do altar de descanso, chama de eco animada e anel de luz ao descansar
 - Aviso "[E] Descansar" com placa, tecla desenhada e fonte Alegreya SC
 - Fonte Alegreya SC (licença OFL) e tema `assets/ui/tema_padrao.tres`, usados na HUD e no aviso do altar
@@ -70,6 +72,7 @@
 - `attack_damage` (não era usado; o dano vem do `CombatCalculator`), nó `Muzzle` sem uso, conceito antigo `Meshy_AI_...png` e `chao.png` (JPEG com extensão .png)
 
 ### Fixed
+- Logotipo: o miolo das letras (o, d, A) ficava magenta; `solid_core` não preenche mais buracos do desenho
 - Descansar depois que um inimigo morto já tinha sumido dava erro ("previously freed instance") e os inimigos não voltavam (`enemy_respawner.gd`)
 - Exports `attack_duration`, `attack_cooldown`, `dash_duration`, `dash_cooldown` e `spell_cooldown` não tinham efeito (os Timers usavam valores próprios); agora são copiados para os Timers no `_ready()`
 - Ao morrer o player era apagado (`queue_free`) e o jogo travava sem respawn
