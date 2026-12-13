@@ -79,8 +79,17 @@ res://
 - `scripts/enemy/hurt_box.gd` — `class_name HurtBox` (Area2D). Quem ataca chama `take_damage(amount)` nela; ela só emite `hurt(amount)`. O dono decide o que fazer com o dano. Reutilizável na HurtBox do player (Layer 3)
 - (futuro) `EnemyBase.tscn` + `EnemyBase.gd` para herança
 
+### Morte e renascimento
+- `scripts/autoload/game_manager.gd` (autoload `GameManager`):
+  - `set_respawn_point(position)` — cada fase chama no `_ready()` (a `test_level` usa o `Marker2D` `PlayerSpawn`). Checkpoints/Santuário futuros vão chamar a mesma função.
+  - `on_player_death(player)` — se o player tinha eco, guarda o valor, cria a sombra de eco no `last_grounded_position` e zera o eco. Se morrer com 0 de eco, a sombra anterior continua com o valor dela. Depois leva o player ao spawn (`move_to_spawn`) e inicia um `Timer` de 1,5 s.
+  - Ao fim do timer chama `player.respawn()` e emite `player_respawned(player)`.
+- Player (`class_name Player`): sinais `died` e `respawned`; `kill()` para morte instantânea; ao morrer fica invisível, sem física e fora de todas as layers (não é apagado, então a HUD continua conectada). O player é movido ao spawn **na morte** e não no renascimento, porque a nova posição só chega ao servidor de física no passo seguinte.
+- `scenes/world/kill_zone.tscn` + `scripts/world/kill_zone.gd` (`class_name KillZone`, Layer 0 / Mask 1): chama `player.kill()`. Na `test_level` fica embaixo do chão.
+- `eco_shadow.gd` só reage a `Player`.
+
 ### Sistemas (autoloads futuros)
-- `GameManager.gd`
+- `GameManager.gd` (já existe, ver acima)
 - `SaveManager.gd`
 - `SceneFlow.gd`
 
@@ -160,6 +169,7 @@ Conexão feita em `test_level.gd` via `hud.connect_to_player(player)`.
 - CombatCalculator centralizando dano físico e mágico (usado por PlayerCombat e EcoProjectile)
 - EnemyDummy com HurtBox separado (corpo não recebe dano)
 - Dardo de Eco revisado (Timer, colisão com cenário, custo de stamina, spawn espelhado)
+- Renascer ao morrer + KillZone
 
 ### Próximo foco
 - Preparar integração com AnimationPlayer

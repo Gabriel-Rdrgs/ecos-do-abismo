@@ -12,7 +12,13 @@
 - CombatCalculator (dano físico e mágico centralizados, usado por PlayerCombat e EcoProjectile)
 - HurtBox (`scripts/enemy/hurt_box.gd`): área reutilizável que recebe dano e emite o sinal `hurt(amount)`
 
+- Renascer ao morrer: player renasce no `PlayerSpawn` da fase após 1,5 s, com HP e stamina cheios e eco zerado (o eco fica na sombra)
+- KillZone: área de morte instantânea para quedas em buracos
+- Sinais `died` e `respawned` no player; `player_respawned` no GameManager
+
 ### Changed
+- Sombra de eco nasce no último chão firme em que o player pisou (antes: exatamente onde morreu, o que podia ser no meio de um buraco)
+- Sombra de eco só reage ao `Player` (antes: qualquer `CharacterBody2D`)
 - EnemyDummy: raiz virou `CharacterBody2D` (sem layer, não recebe dano) com filho `HurtBox` (Layer 8 / Mask 2) que recebe os golpes; flash branco ao levar dano (nó `HitFlashTimer`); sinal `died`; sprite e colisão centralizados na origem do nó
 - test_level: nó do dummy renomeado de `Node2D` para `EnemyDummy`
 - Collision: nova Layer 5 (valor 16) "World" para chão/paredes; Player passa a ter Mask 16; layers nomeadas no Project Settings
@@ -25,6 +31,8 @@
 - `player.gd` ganhou `class_name Player`
 
 ### Fixed
+- Ao morrer o player era apagado (`queue_free`) e o jogo travava sem respawn
+- Morrer com 0 de eco zerava o valor guardado na sombra anterior, que continuava no mapa
 - HUD mostrava valores iniciais fixos escritos na cena; agora lê o estado real do player ao conectar
 - Magia lançada para a esquerda nascia do lado direito do player
 - Ataque com espada para a esquerda quase não acertava: a forma da hitbox não era espelhada

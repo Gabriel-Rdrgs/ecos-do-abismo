@@ -4,10 +4,10 @@ func _ready() -> void:
     body_entered.connect(_on_body_entered)
     _create_placeholder_visual()
 
-func _on_body_entered(body: Node) -> void:
-    if not body is CharacterBody2D:
+func _on_body_entered(body: Node2D) -> void:
+    if not body is Player:
         return
-    GameManager.try_recover_eco(body)
+    GameManager.try_recover_eco(body as Player)
     queue_free()
 
 func _create_placeholder_visual() -> void:

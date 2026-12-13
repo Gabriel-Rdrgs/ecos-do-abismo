@@ -37,6 +37,7 @@ Itens organizados por prioridade e área. Cada item deve ser pequeno o suficient
 - [x] Consolidar dummy/inimigo básico com HurtBox separado
 - [x] Criar GameManager autoload
 - [x] Criar CombatCalculator
+- [x] Renascer ao morrer (PlayerSpawn + GameManager) e KillZone para quedas
 
 ---
 

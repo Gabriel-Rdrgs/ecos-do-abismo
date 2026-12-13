@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://ci5g83fom0rw8" path="res://scenes/ui/hud.tscn" id="2_swvrr"]
 [ext_resource type="PackedScene" uid="uid://bl8pxd7jiyeus" path="res://scenes/enemy/EnemyDummy.tscn" id="4_7gmxp"]
 [ext_resource type="PackedScene" uid="uid://bnjhph5ussm8b" path="res://scenes/projectiles/eco_projectile.tscn" id="5_3soa3"]
+[ext_resource type="PackedScene" path="res://scenes/world/kill_zone.tscn" id="6_kz"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_swvrr"]
 size = Vector2(800, 40)
@@ -29,3 +30,9 @@ position = Vector2(80, 94)
 
 [node name="EnemyDummy" parent="." unique_id=1432950796 instance=ExtResource("4_7gmxp")]
 position = Vector2(524, 202)
+
+[node name="PlayerSpawn" type="Marker2D" parent="."]
+position = Vector2(80, 200)
+
+[node name="KillZone" parent="." instance=ExtResource("6_kz")]
+position = Vector2(342, 600)

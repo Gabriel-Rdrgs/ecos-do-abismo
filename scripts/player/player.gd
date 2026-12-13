@@ -4,6 +4,8 @@ class_name Player
 signal hp_changed(current: int, maximum: int)
 signal stamina_changed(current: float, maximum: float)
 signal eco_changed(current: int, maximum: int)
+signal died
+signal respawned
 
 @export var move_speed: float = 180.0
 @export var jump_velocity: float = -380.0
@@ -60,6 +62,15 @@ var can_cast_spell: bool = true
 
 var facing_direction: int = 1
 
+var is_dead: bool = false
+## Última posição em que o player estava no chão. Usada para posicionar a sombra de eco
+## quando a morte acontece no ar ou num buraco (onde ela ficaria inalcançável).
+var last_grounded_position: Vector2
+
+## Layer/mask originais da cena, restaurados ao renascer.
+var _alive_collision_layer: int
+var _alive_collision_mask: int
+
 func _ready() -> void:
 	if stats == null:
 		stats = PlayerStats.new()
@@ -71,6 +82,9 @@ func _ready() -> void:
 	current_hp = max_hp
 	current_stamina = max_stamina
 	current_eco = max_eco
+	last_grounded_position = global_position
+	_alive_collision_layer = collision_layer
+	_alive_collision_mask = collision_mask
 
 	combat.setup(
 		self ,
@@ -134,14 +148,59 @@ func _physics_process(delta: float) -> void:
 	combat.update_attack_area_direction()
 	move_and_slide()
 
+	if is_on_floor():
+		last_grounded_position = global_position
+
 func take_damage(amount: int) -> void:
+	if is_dead:
+		return
 	current_hp = maxi(current_hp - amount, 0)
 	hp_changed.emit(current_hp, max_hp)
 	if current_hp <= 0:
 		_on_death()
 
+## Morte instantânea (queda em buraco, armadilhas letais).
+func kill() -> void:
+	take_damage(current_hp)
+
+## Leva o player (morto, invisível e sem colisão) até o ponto de renascimento.
+## É chamado logo na morte, e não no renascimento, porque a nova posição só chega
+## ao servidor de física no passo seguinte: se movêssemos e religássemos as layers
+## no mesmo instante, a KillZone ainda "veria" o player onde ele morreu.
+func move_to_spawn(spawn_position: Vector2) -> void:
+	global_position = spawn_position
+	last_grounded_position = spawn_position
+	velocity = Vector2.ZERO
+
+## Religa o player com HP e stamina cheios, na posição atual (ver move_to_spawn).
+## O eco NÃO volta: ele ficou na sombra de eco e precisa ser recuperado.
+func respawn() -> void:
+	is_dead = false
+
+	current_hp = max_hp
+	hp_changed.emit(current_hp, max_hp)
+	_set_stamina(max_stamina)
+
+	visible = true
+	collision_layer = _alive_collision_layer
+	collision_mask = _alive_collision_mask
+	set_physics_process(true)
+	respawned.emit()
+
 func _on_death() -> void:
-	GameManager.on_player_death(self )
+	is_dead = true
+	velocity = Vector2.ZERO
+
+	# "Desliga" o player sem apagá-lo: some da tela, para de processar input/física
+	# e sai de todas as layers (senão pegaria a própria sombra de eco na hora).
+	visible = false
+	set_physics_process(false)
+	set_deferred("collision_layer", 0)
+	set_deferred("collision_mask", 0)
+	attack_area.set_deferred("monitoring", false)
+
+	died.emit()
+	GameManager.on_player_death(self)
 
 func _set_stamina(value: float) -> void:
 	current_stamina = clampf(value, 0.0, max_stamina)
