@@ -1,11 +1,13 @@
 [gd_scene format=3 uid="uid://ci5g83fom0rw8"]
 
 [ext_resource type="Script" uid="uid://badd6ommfrysp" path="res://scripts/ui/hud.gd" id="1_0mwgc"]
+[ext_resource type="Theme" path="res://assets/ui/tema_padrao.tres" id="2_theme"]
 
 [node name="HUD" type="CanvasLayer" unique_id=47098250]
 script = ExtResource("1_0mwgc")
 
 [node name="Panel" type="Panel" parent="." unique_id=1933548979]
+theme = ExtResource("2_theme")
 offset_right = 40.0
 offset_bottom = 40.0
 

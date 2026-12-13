@@ -13,6 +13,8 @@ O que faz:
   - Oco Cinzento (fundo rosa, destaque laranja): assets/sprites/enemy/oco_sheet.png
   (+ .json com as medidas de cada folha)
 - Dummy de treino: sprite único, assets/sprites/enemy/dummy_treino.png
+- Altar de descanso: assets/sprites/world/altar_descanso.png
+- UI: teclas (assets/ui/teclas/tecla_*.png), placa de texto e logotipo (assets/ui/)
 - VFX (fundo preto): alpha = brilho do pixel. Saída: assets/vfx/*.png
 - Chão e fundo: só converte para PNG. Saída: assets/textures/*.png
 
@@ -47,7 +49,11 @@ VFX = [
     ("vfx_dash_tira.jpg", "vfx_dash.png", 4, 0.5),
     ("vfx_eco_dart_tira.jpg", "vfx_eco_dart.png", 6, 0.5),
     ("vfx_hit_tira.jpg", "vfx_hit.png", 3, 0.4),
+    ("vfx_chama_eco_tira.jpg", "vfx_chama_eco.png", 6, 0.5),
+    ("vfx_descanso_tira.jpg", "vfx_descanso.png", 4, 0.5),
 ]
+# Teclas na ordem em que aparecem na imagem (linha de cima, depois a de baixo, da esquerda p/ direita)
+KEY_NAMES = ["e", "j", "k", "a", "d", "space", "shift"]
 TEXTURES = ["ruinas_chao_01", "ruinas_fundo_longe_01"]
 
 # Oco Cinzento (inimigo básico). Cada tira veio numa escala diferente, por isso cada uma
@@ -74,8 +80,11 @@ def border_color(p: np.ndarray) -> np.ndarray:
     return np.median(b, axis=0)
 
 
-def key_color(path: Path, accent: np.ndarray, bg: np.ndarray | None = None) -> np.ndarray:
-    """Modelo por pixel: P = cinza*(1,1,1) + t*DESTAQUE + k*FUNDO/255; alpha = 1 - k/255."""
+def key_color(path: Path, accent: np.ndarray, bg: np.ndarray | None = None, solid_core: bool = False) -> np.ndarray:
+    """Modelo por pixel: P = cinza*(1,1,1) + t*DESTAQUE + k*FUNDO/255; alpha = 1 - k/255.
+    solid_core=True: pixels bem dentro do desenho (longe da borda) ficam opacos e com a cor
+    original. Use em objetos com cores fora do modelo (ex.: cinza-azulado), que senão
+    viram esverdeados e um pouco transparentes."""
     p = np.asarray(Image.open(path).convert("RGB")).astype(np.float64)
     bg = border_color(p) if bg is None else bg
     minv = np.linalg.inv(np.array([[1, accent[i], bg[i] / 255.0] for i in range(3)], dtype=np.float64))
@@ -84,6 +93,10 @@ def key_color(path: Path, accent: np.ndarray, bg: np.ndarray | None = None) -> n
     a = np.where(a < 0.10, 0.0, a)
     a = np.clip((a - 0.10) / 0.90, 0, 1)
     fg = (p - k[..., None] * (bg / 255.0)) / np.maximum(1.0 - k / 255.0, 0.05)[..., None]
+    if solid_core:
+        core = ndimage.binary_erosion(ndimage.binary_fill_holes(a > 0.5), iterations=4)
+        fg = np.where(core[..., None], p, fg)
+        a = np.where(core, 1.0, a)
     return np.dstack([np.clip(fg, 0, 255), a * 255]).astype(np.uint8)
 
 
@@ -232,6 +245,44 @@ def build_dummy() -> None:
     print("dummy:", im.size)
 
 
+def crop_alpha(rgba: np.ndarray, pad: int = 2) -> np.ndarray:
+    ys, xs = np.nonzero(rgba[..., 3] > 0)
+    return rgba[max(ys.min() - pad, 0):ys.max() + 1 + pad, max(xs.min() - pad, 0):xs.max() + 1 + pad]
+
+
+def save_scaled(rgba: np.ndarray, path: Path, scale: float) -> Image.Image:
+    im = Image.fromarray(rgba)
+    im = im.resize((max(1, round(im.size[0] * scale)), max(1, round(im.size[1] * scale))), Image.LANCZOS)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    im.save(path, optimize=True)
+    return im
+
+
+def build_altar() -> None:
+    rgba = crop_alpha(key_color(SRC / "altar_descanso_01.jpg", TEAL, MAGENTA, solid_core=True), 0)
+    im = save_scaled(rgba, ROOT / "assets" / "sprites" / "world" / "altar_descanso.png", 120 / rgba.shape[0])
+    print("altar:", im.size)  # 120 px de altura -> 40 px no jogo com escala 1/3
+
+
+def build_ui() -> None:
+    ui = ROOT / "assets" / "ui"
+    # teclas: cada pedra é um pedaço grande separado; vira um arquivo por tecla
+    rgba = key_color(SRC / "ui_teclas_01.jpg", TEAL, MAGENTA, solid_core=True)
+    lab, num = ndimage.label(rgba[..., 3] > 40, structure=np.ones((3, 3)))
+    boxes = [b for b in ndimage.find_objects(lab) if (b[0].stop - b[0].start) > 150]
+    boxes.sort(key=lambda b: (round(b[0].start / 200), b[1].start))
+    assert len(boxes) == len(KEY_NAMES), f"esperava {len(KEY_NAMES)} teclas, achei {len(boxes)}"
+    for name, b in zip(KEY_NAMES, boxes):
+        im = save_scaled(rgba[b[0], b[1]], ui / "teclas" / f"tecla_{name}.png", 0.25)
+        # versão pequena (24 px) para avisos no mundo: encolher no Godot apaga as linhas da letra
+        small = save_scaled(rgba[b[0], b[1]], ui / "teclas" / "pequenas" / f"tecla_{name}.png", 24 / (b[0].stop - b[0].start))
+        print(f"tecla_{name}:", im.size, small.size)
+    im = save_scaled(crop_alpha(key_color(SRC / "ui_placa_texto_01.jpg", TEAL, MAGENTA, solid_core=True), 0), ui / "placa_texto.png", 0.25)
+    print("placa:", im.size)
+    im = save_scaled(crop_alpha(key_color(SRC / "logo_ecos_do_abismo_01.jpg", TEAL, MAGENTA, solid_core=True)), ui / "logo_ecos_do_abismo.png", 0.6)
+    print("logo:", im.size)
+
+
 def build_vfx() -> None:
     for file, out_name, n, s in VFX:
         im = Image.fromarray(key_black(SRC / file))
@@ -252,5 +303,7 @@ if __name__ == "__main__":
     build_player_sheet()
     build_oco_sheet()
     build_dummy()
+    build_altar()
+    build_ui()
     build_vfx()
     build_textures()

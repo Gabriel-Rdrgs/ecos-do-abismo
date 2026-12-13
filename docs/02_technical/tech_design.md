@@ -132,11 +132,20 @@ res://
 - `scenes/world/kill_zone.tscn` + `scripts/world/kill_zone.gd` (`class_name KillZone`, Layer 0 / Mask 1): chama `player.kill()`. Na `test_level` fica embaixo do chão.
 - `eco_shadow.gd` só reage a `Player`.
 
+### Interface: fonte, tema e ícones
+- Fonte: **Alegreya SC** (`assets/fonts/`, licença SIL OFL em `AlegreyaSC_OFL.txt` — incluir nos créditos do jogo).
+- Tema: `assets/ui/tema_padrao.tres` (fonte padrão, tamanho 16). Aplicado no nó raiz de cada interface (`HUD/Panel`, `Checkpoint/Prompt/Text`). **Não** é tema global do projeto: o tema global é carregado antes da importação da fonte num projeto recém-baixado e gera erros na primeira abertura.
+- Teclas desenhadas: `assets/ui/teclas/tecla_{e,j,k,a,d,space,shift}.png` (96 px, para menus) e `assets/ui/teclas/pequenas/` (24 px, para avisos no mundo). Encolher a de 96 px no Godot apaga as linhas da letra (sem mipmaps).
+- `assets/ui/placa_texto.png`: placa para textos curtos; use em `NinePatchRect` (margens 24 nas laterais, 18 em cima e embaixo).
+- `assets/ui/logo_ecos_do_abismo.png`: logotipo (1121×157), para a futura tela de título.
+
 ### Checkpoint (altar de descanso)
 - `scenes/world/checkpoint.tscn` + `scripts/world/checkpoint.gd` (`class_name Checkpoint`, `Area2D` Layer 0 / Mask 1). Origem no chão.
   - Player dentro da área: mostra `Prompt` ("[E] Descansar"). A ação `interact` (tecla **E**) chama `GameManager.rest_at(player, SpawnPoint)`.
-  - Chama apagada (cinza) até o primeiro descanso; depois acesa (teal). Clarão de 0,25 s (`FlashTimer`) a cada descanso.
-  - Visual provisório em polígonos (`Visual/Base`, `Bowl`, `Flame`); prompts de arte em `docs/05_ai_handoffs/prompts_arte_altar_e_letras.md`.
+  - `Visual/Altar`: `assets/sprites/world/altar_descanso.png` (40 px de altura no jogo, base na origem).
+  - `Visual/Flame`: `SpriteVfx` em loop com `assets/vfx/vfx_chama_eco.png`; escondida até o primeiro descanso.
+  - A cada descanso: clarão de 0,25 s (`FlashTimer`) e o efeito `scenes/vfx/vfx_descanso.tscn` (anel de luz teal).
+  - `Prompt` (Node2D com escala 0,25: montado 4× maior e reduzido, para o texto ficar nítido com o zoom da câmera): `Plate` (`NinePatchRect` com `assets/ui/placa_texto.png`), `Key` (`assets/ui/teclas/pequenas/tecla_e.png`) e `Text` (Label "Descansar").
 - `player.rest()`: HP e stamina cheios, sinal `rested`. **O eco não muda** ao descansar.
 - `scripts/world/enemy_respawner.gd` (`class_name EnemyRespawner`): script do nó `Enemies` da fase. Os inimigos ficam como filhos dele; no `_ready()` guarda cena + posição de cada um. Em `GameManager.player_rested` recria todos (mortos voltam, feridos voltam com vida cheia), com o mesmo nome de nó.
 - Hoje os inimigos voltam **só ao descansar** (não ao morrer). Para voltar também na morte, basta o `EnemyRespawner` escutar `player_respawned`.

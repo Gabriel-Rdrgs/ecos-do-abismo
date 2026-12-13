@@ -36,6 +36,11 @@
 - Cena de teste maior: buraco entre dois chãos, plataforma atravessável por baixo, paredes nas pontas; inimigo básico movido para o segundo chão
 - Checkpoint (altar de descanso): tecla **E** (ação `interact`) recupera HP e stamina, vira o ponto de renascimento e traz todos os inimigos da fase de volta (`EnemyRespawner`); chama acende no primeiro descanso
 - `GameManager.rest_at()` e sinal `player_rested`; `Player.rest()` e sinal `rested`
+- Arte do altar de descanso, chama de eco animada e anel de luz ao descansar
+- Aviso "[E] Descansar" com placa, tecla desenhada e fonte Alegreya SC
+- Fonte Alegreya SC (licença OFL) e tema `assets/ui/tema_padrao.tres`, usados na HUD e no aviso do altar
+- Ícones das teclas (E, J, K, A, D, Espaço, Shift), placa de texto e logotipo "Ecos do Abismo" em `assets/ui/`
+- `process_art.py`: opção `solid_core` (o miolo do desenho mantém a cor original; evita cinza-azulado virar verde)
 - Prompts de arte do altar e das letras do jogo (`docs/05_ai_handoffs/prompts_arte_altar_e_letras.md`)
 - Arte do Oco Cinzento (inimigo básico): folha `assets/sprites/enemy/oco_sheet.png` com andar, aviso, golpe, recuperação, dano e morte; `enemy_basic_visuals.gd` toca as animações pelos sinais da IA (`ai_state_changed`)
 - Arte do boneco de treino (`assets/sprites/enemy/dummy_treino.png`) no lugar do ícone do Godot
