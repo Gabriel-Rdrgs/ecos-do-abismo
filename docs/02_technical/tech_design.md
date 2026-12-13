@@ -65,8 +65,9 @@ res://
 - `scenes/player/player.tscn` — cena principal do player
 - `scripts/player/player.gd` — controller principal (movimento, input, integração)
 - `scripts/player/player_stats.gd` — atributos e fórmulas
-- `scripts/player/player_combat.gd` — (a criar) lógica de ataque e dano
-- `scripts/player/player_magic.gd` — (a criar) lógica de magia
+- `scripts/player/player_combat.gd` — ataque físico. Liga a `AttackArea` durante o golpe, espelha a forma da hitbox conforme `facing_direction` e causa dano só em `HurtBox`
+- `scripts/player/player_magic.gd` — cast do Dardo de Eco
+- `scripts/player/player_dash.gd` — dash horizontal com custo de stamina
 
 ### UI
 - `scenes/ui/hud.tscn`

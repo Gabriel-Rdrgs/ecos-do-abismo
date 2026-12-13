@@ -23,6 +23,9 @@
 
 ### Fixed
 - Magia lançada para a esquerda nascia do lado direito do player
+- Ataque com espada para a esquerda quase não acertava: a forma da hitbox não era espelhada
+- Hitbox da espada ficava na altura dos pés (abaixo do chão); agora fica no tronco, alcance de 8 a 60 px à frente
+- Ataque físico só causa dano em `HurtBox` (removido o caminho por `body_entered`)
 
 ### Security
 - Removida chave de API que estava exposta no GDD (precisa ser revogada no serviço emissor)

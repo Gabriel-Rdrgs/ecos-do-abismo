@@ -5,6 +5,10 @@ var attack_area: Area2D
 var attack_duration_timer: Timer
 var attack_cooldown_timer: Timer
 
+## Forma da hitbox e sua posição na cena (lado direito). Espelhada quando o player olha para a esquerda.
+var _attack_shape: CollisionShape2D
+var _attack_shape_offset: Vector2
+
 func setup(
     p_player: CharacterBody2D,
     p_attack_area: Area2D,
@@ -16,10 +20,10 @@ func setup(
     attack_duration_timer = p_attack_duration_timer
     attack_cooldown_timer = p_attack_cooldown_timer
 
-    attack_area.monitoring = false
+    _attack_shape = attack_area.get_node("CollisionShape2D") as CollisionShape2D
+    _attack_shape_offset = _attack_shape.position
 
-    if not attack_area.body_entered.is_connected(_on_attack_area_body_entered):
-        attack_area.body_entered.connect(_on_attack_area_body_entered)
+    attack_area.monitoring = false
 
     if not attack_area.area_entered.is_connected(_on_attack_area_area_entered):
         attack_area.area_entered.connect(_on_attack_area_area_entered)
@@ -45,8 +49,7 @@ func try_attack() -> void:
     attack_duration_timer.start()
 
 func update_attack_area_direction() -> void:
-    var attack_offset := 20.0
-    attack_area.position.x = attack_offset * player.facing_direction
+    _attack_shape.position = Vector2(_attack_shape_offset.x * player.facing_direction, _attack_shape_offset.y)
 
 func _on_attack_duration_timeout() -> void:
     attack_area.monitoring = false
@@ -56,12 +59,10 @@ func _on_attack_duration_timeout() -> void:
 func _on_attack_cooldown_timeout() -> void:
     player.can_attack = true
 
-func _on_attack_area_body_entered(body: Node) -> void:
-    if body.has_method("take_damage"):
-        var damage := CombatCalculator.calculate_physical_damage(player.stats)
-        body.take_damage(damage)
-
+## Só HurtBoxes recebem dano (Layer 8). Cada golpe atinge cada HurtBox uma vez,
+## porque area_entered só dispara quando a área entra (ou quando o monitoring liga).
 func _on_attack_area_area_entered(area: Area2D) -> void:
-    if area.has_method("take_damage"):
-        var damage := CombatCalculator.calculate_physical_damage(player.stats)
-        area.take_damage(damage)
+    if not area is HurtBox:
+        return
+    var damage := CombatCalculator.calculate_physical_damage(player.stats)
+    (area as HurtBox).take_damage(damage)
