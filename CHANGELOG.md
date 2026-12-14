@@ -84,6 +84,7 @@
 - `BossGate`: bloqueio da saída da arena que some quando o chefe morre (vai no save)
 - Chefe provisório na arena: Oco grande (escala 1,5, 450 de vida) até o Guardião das Sombras ficar pronto
 - `GameManager.current_player()`
+- Moldes para a IA pintar o tileset v2 já com as junções (`tools/art/terrain_templates.py`, `assets/source/moldes/`) e prompts em `docs/05_ai_handoffs/prompts_arte_tileset_v2.md`
 - `tests/ruinas_layout_check.gd`: portas das Ruínas, pulos da rota (topo da Galeria, buraco do Corredor, vão do dash) e porta do chefe
 
 ### Changed

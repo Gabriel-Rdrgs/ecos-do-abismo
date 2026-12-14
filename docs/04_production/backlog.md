@@ -83,7 +83,15 @@ Itens organizados por prioridade e área. Cada item deve ser pequeno o suficient
 - [x] Rascunho jogável das 8 salas + arena (tileset atual, chefe provisório) — `scenes/world/ruinas/`, "Novo jogo" começa na sala 1
 - [x] Junções do tileset (degraus, quinas, cantos de dentro) sem emendas — sombra por shader
 - [x] Oco sem brilho laranja no aviso de golpe (só a pose)
-- [ ] **Layout versão 2** (áreas maiores, verticais, inimigo novo) — proposta em `layout_ruinas_cinzentas.md`, **aguardando aprovação**
+- [x] **Layout versão 2** aprovado (`layout_ruinas_cinzentas.md`): áreas maiores e verticais, Mariposa de Cinza como inimigo novo
+- Tileset v2 (junções pintadas pela IA a partir de moldes, `prompts_arte_tileset_v2.md`)
+  - [x] Moldes (`tools/art/terrain_templates.py` → `assets/source/moldes/`) e prompts M1–M3
+  - [ ] Gerar as imagens M1 (junções), M2 (variações), M3 (beirais, laje com correntes, plataforma)
+  - [ ] Cortar em peças "dual grid" (16 combinações + variações, costura das bordas) e trocar o `RuinTerrainArt`
+- [ ] Mecânicas da v2: parede rachada, portinha de um lado só, dash travado até ganhar (tudo no save)
+- [ ] Mariposa de Cinza (IA com placeholder; arte depois)
+- [ ] Áreas 1–4 da v2
+- [ ] Áreas 5–9 da v2
 - [ ] Dash ganho na sala 6 (trava até ganhar, vai no save) e gate de dash na sala 7
 - [ ] Atalho sala 7 → sala 3 (porta que só abre por um lado, no save)
 - [ ] Primeira visão animada (prompts em `docs/05_ai_handoffs/prompts_arte_visao.md`)

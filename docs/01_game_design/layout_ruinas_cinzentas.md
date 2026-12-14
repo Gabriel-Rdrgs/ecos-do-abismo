@@ -1,9 +1,10 @@
 # Layout das Ruínas Cinzentas
 
 > **Status (14/12/2026):** o rascunho 1 (8 salas pequenas, mais abaixo) foi jogado e ficou **curto, fácil e "de plataforma solta"**.
-> A **versão 2** logo abaixo é uma **proposta aguardando aprovação**; nada dela foi construído ainda.
+> A **versão 2** logo abaixo foi **aprovada** (com a Mariposa de Cinza como inimigo novo e a ordem de construção proposta); nada dela foi construído ainda.
+> O tileset também será refeito (`docs/05_ai_handoffs/prompts_arte_tileset_v2.md`): peças pintadas já com as junções.
 
-## Versão 2 — proposta
+## Versão 2 — aprovada (14/12/2026)
 
 ### O que o teste do rascunho 1 mostrou
 - Curto demais para um tutorial (cada sala tem pouco mais de 1 tela).
@@ -58,7 +59,7 @@ Meta: **25–35 minutos** na primeira vez (antes: ~8).
 | 8 | **Arena do Guardião** ☠ | 2 × 1,5 | Chefe (provisório até a arte do Guardião). | Chefe | — | — |
 | 9 | **Câmara da Visão** | 1 × 1 | Visão animada; saída para o Santuário. | — | **Lança Cristalina** | — |
 
-### Inimigo novo (escolher 1)
+### Inimigo novo — escolhido: A, Mariposa de Cinza
 - **A — Mariposa de Cinza (voadora)** — *recomendado.* Flutua em onda; vê o player, recua (aviso) e **mergulha em linha reta**; erra e sobe de novo. 2–3 golpes. Ensina atacar no ar, usar magia e esquivar para o lado. Funciona sobre buracos e no andar de cima: é ela que dá sentido à verticalidade.
 - **B — Oco Escudeiro.** Escudo na frente bloqueia; só toma dano por trás ou depois de golpear. Ensina paciência (bem Souls), mas é mais um inimigo de chão.
 - **C — Rastejante de Ruína.** Anda pelo chão, paredes e tetos dos blocos; não ataca, machuca no contato. Simples, bom para "povoar" plataformas.
@@ -70,12 +71,12 @@ Meta: **25–35 minutos** na primeira vez (antes: ~8).
 - Arte: **beiral preso na parede** e **laje com correntes** (prompt novo para o tileset).
 - Oco: perseguição 90 → 110 px/s (ajuste fino depois de jogar).
 
-### Ordem de construção (se aprovado)
+### Ordem de construção (aprovada)
 1. Parede rachada + portinha de um lado + dash travado até ganhar (tudo com save).
 2. Inimigo novo com placeholder.
 3. Áreas 1–4 com a geometria nova → você joga e ajusta.
 4. Áreas 5–9 → você joga e ajusta.
-5. Arte (beiral, correntes, inimigo novo, Guardião, visão, parallax).
+5. Arte (inimigo novo, Guardião, visão, parallax). O tileset novo (com beiral e correntes) entra assim que as imagens chegarem, em paralelo.
 
 ---
 
