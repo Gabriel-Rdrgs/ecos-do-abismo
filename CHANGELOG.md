@@ -110,7 +110,12 @@
 
 - **Arte da Mariposa de Cinza** (`mariposa_sheet.png`, gerada por `build_moth_sheet()` no `process_art.py`): flutuar, aviso, mergulho (girado na direção do mergulho), tonta, dano e morte desfazendo em cinzas enquanto cai. Cada tira tem sua escala e o quadro é centrado no corpo a partir do olho
 
+- **Espinhos** (`scenes/world/spikes.tscn`, `Spikes`): tiram 25% da vida máxima (mín. 30; 85 no Vagante inicial) e devolvem o player ao último chão seguro: ele some por 0,35 s, reaparece e fica com i-frames. Com pouca vida, matam. Pogo neles quica (obstáculo: devolve 10 de stamina) e não cura pelo Eco Residual. Largura em tiles no Inspector; visual provisório desenhado. Um trecho na `test_level`
+- `PlayerHazard` (nó `Hazard` do player): grava o chão seguro depois de 0,15 s no chão firme dos dois lados do corpo e longe (40 px) de qualquer perigo
+- `tests/spikes_check.gd`: dano, volta antes dos espinhos, i-frames, pogo sem dano e com stamina, morte com pouca vida
+
 ### Changed
+- Eco Residual só cura ao acertar criaturas (parede rachada e espinhos não contam)
 - `EnemyMothVisuals` troca o desenho provisório por `Sprite2D` + `AnimationPlayer`
 - `tests/ruinas_layout_check.gd` segura o espaço no pulo (soltar cedo agora dá pulo curto)
 - Dummy de treino com **vida infinita** (export `infinite_hp`, ligado por padrão): pisca e solta faísca, soma `total_damage_taken`, nunca morre

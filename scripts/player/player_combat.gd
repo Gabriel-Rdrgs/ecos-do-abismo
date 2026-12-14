@@ -137,8 +137,8 @@ func _on_attack_area_area_entered(area: Area2D) -> void:
     var damage := CombatCalculator.calculate_physical_damage(player.stats)
     (area as HurtBox).take_damage(damage, player.global_position)
     # Eco Residual: acertar logo depois de apanhar devolve parte da vida perdida
-    # (só criatura conta: bater em parede rachada não cura)
-    if not area.get_parent() is BreakableWall:
+    # (só criatura conta: bater em parede rachada ou espinhos não cura)
+    if _is_enemy_target(area):
         (player as Player).residual.on_hit_dealt(damage)
     if attack_direction == Vector2i.DOWN:
         _pogo(area)

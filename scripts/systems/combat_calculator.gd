@@ -37,6 +37,11 @@ static func calculate_pogo_refund(attack_cost: float, precise: bool, refund_rati
 		return 0.0
 	return roundf(attack_cost * clampf(refund_ratio, 0.0, 1.0))
 
+## Dano de perigo que não mata (espinhos): uma fração da vida máxima, com um mínimo.
+## Com 25% e mínimo 30, o Vagante inicial (340 de vida) perde 85.
+static func calculate_hazard_damage(max_hp: int, ratio: float, minimum: int) -> int:
+	return maxi(roundi(max_hp * ratio), minimum)
+
 ## Dano que um ataque inimigo causa no player.
 ## Por enquanto é o próprio dano base; quando houver armaduras/defesa (GDD 5.2),
 ## a redução entra aqui.

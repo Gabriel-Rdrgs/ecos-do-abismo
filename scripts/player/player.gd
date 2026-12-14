@@ -51,6 +51,8 @@ enum State { IDLE, RUN, JUMP, FALL, ATTACK, DASH, CAST, HURT, DEAD, HEAL, REST }
 @onready var transition: PlayerTransition = $Transition
 @onready var abilities: PlayerAbilities = $Abilities
 @onready var jump: PlayerJump = $Jump
+## Espinhos: último chão seguro e a volta para ele.
+@onready var hazard: PlayerHazard = $Hazard
 @onready var hurt_box: HurtBox = $HurtBox
 @onready var attack_duration_timer: Timer = $AttackDurationTimer
 @onready var attack_cooldown_timer: Timer = $AttackCooldownTimer
@@ -139,6 +141,7 @@ func _ready() -> void:
 	memories.setup(self)
 	transition.setup(self)
 	jump.setup(self)
+	hazard.setup(self)
 
 	defense.setup(
 		self,
@@ -184,7 +187,7 @@ func _physics_process(delta: float) -> void:
 			velocity.x *= amber.heal_move_factor # curando: anda bem devagar
 
 	# Curando com o âmbar: nenhuma outra ação até terminar (é o risco de se curar).
-	var busy := amber.is_healing or rester.is_resting or transition.is_active
+	var busy := amber.is_healing or rester.is_resting or transition.is_active or hazard.is_returning
 	jump.update(not busy)
 	if busy:
 		pass
@@ -194,7 +197,10 @@ func _physics_process(delta: float) -> void:
 		_handle_action_input(direction)
 
 	combat.update_attack_area_direction()
+	if hazard.is_returning:
+		velocity = Vector2.ZERO # congelado até reaparecer no chão seguro
 	move_and_slide()
+	hazard.update()
 
 	if is_on_floor():
 		last_grounded_position = global_position
@@ -319,6 +325,7 @@ func kill() -> void:
 func move_to_spawn(spawn_position: Vector2) -> void:
 	global_position = spawn_position
 	last_grounded_position = spawn_position
+	hazard.reset(spawn_position)
 	velocity = Vector2.ZERO
 
 ## Religa o player com HP, stamina e mana cheios, na posição atual (ver move_to_spawn).

@@ -35,6 +35,11 @@ func setup(
 func is_invulnerable() -> bool:
 	return player.is_dead or player.is_dashing or not invulnerability_timer.is_stopped()
 
+## Liga os i-frames normais sem empurrão (usado ao voltar dos espinhos).
+func start_invulnerability() -> void:
+	invulnerability_timer.start(invulnerability_time)
+	invulnerability_changed.emit(true)
+
 ## Limpa i-frames e knockback (usado ao renascer).
 func reset() -> void:
 	if not invulnerability_timer.is_stopped():

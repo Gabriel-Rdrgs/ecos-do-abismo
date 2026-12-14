@@ -14,6 +14,7 @@
 [ext_resource type="Script" path="res://scripts/player/player_transition.gd" id="13_trans"]
 [ext_resource type="Script" path="res://scripts/player/player_abilities.gd" id="14_abil"]
 [ext_resource type="Script" path="res://scripts/player/player_jump.gd" id="15_jump"]
+[ext_resource type="Script" path="res://scripts/player/player_hazard.gd" id="16_hazard"]
 [ext_resource type="Script" path="res://scripts/player/player_defense.gd" id="9_def"]
 [ext_resource type="Script" uid="uid://b1va1nqipjkn0" path="res://scripts/systems/hurt_box.gd" id="10_hurt"]
 
@@ -452,4 +453,13 @@ script = ExtResource("15_jump")
 one_shot = true
 
 [node name="BufferTimer" type="Timer" parent="Jump"]
+one_shot = true
+
+[node name="Hazard" type="Node" parent="."]
+script = ExtResource("16_hazard")
+
+[node name="SafeTimer" type="Timer" parent="Hazard"]
+one_shot = true
+
+[node name="ReturnTimer" type="Timer" parent="Hazard"]
 one_shot = true

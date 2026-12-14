@@ -56,6 +56,9 @@ func _ready() -> void:
 	var combat := player.get_node("Combat")
 	combat.attack_started.connect(_on_attack_started)
 	combat.pogo_bounced.connect(_on_pogo_bounced)
+	var hazard := player.get_node("Hazard") as PlayerHazard
+	hazard.return_started.connect(_on_hazard_return_started)
+	hazard.return_finished.connect(_on_hazard_return_finished)
 	_on_facing_changed(player.facing_direction)
 
 func _on_state_changed(_previous: Player.State, current: Player.State) -> void:
@@ -87,6 +90,14 @@ func _on_attack_started(direction: Vector2i) -> void:
 ## Pogo: o corpo sobe encolhido (animação "pogo"), um anel de ressonância fica no ponto
 ## do acerto (no mundo, porque o player sobe e o anel não) e um flash rápido no corpo.
 ## O estado continua ATTACK até o fim do golpe; depois a troca de estado toca o "jump".
+## Espinhos: o Vagante se desfaz (some) e reaparece no último chão seguro.
+func _on_hazard_return_started() -> void:
+	var tween := create_tween()
+	tween.tween_property(sprite, "self_modulate:a", 0.0, 0.2)
+
+func _on_hazard_return_finished() -> void:
+	sprite.self_modulate.a = 1.0
+
 ## Pogo preciso: anel inteiro. Fora do tempo: anel menor e apagado (sem stamina de volta).
 func _on_pogo_bounced(point: Vector2, precise: bool) -> void:
 	animation_player.play(POGO_ANIMATION)
