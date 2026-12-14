@@ -6,8 +6,7 @@ estendido e a mão apoiada no chão. É assimétrico de propósito: do lado dire
 ombro, cabeça) para quem caiu subir e retomar a rota alta; o lado esquerdo (costas e manto) é liso, para o
 chão de baixo nunca virar atalho para a frente.
 
-Hoje o jogo desenha uma **silhueta provisória** (`scripts/world/colossus.gd`). Quando a arte chegar, ela
-entra no lugar sem mudar a fase: basta seguir o **molde**.
+**Status (14/12):** arte do 1º colosso integrada (`assets/source/colosso_enterrado.jpg` → `assets/sprites/world/ruinas/colosso_enterrado.png`); os dois colossos do Salão usam a mesma arte por enquanto. A colisão segue o contorno da arte, então pequenas diferenças do molde (ex.: capuz arredondado) não fazem o player flutuar; mas os degraus precisam continuar a 3 tiles um do outro.
 
 ## O molde (anexe no pedido!)
 `docs/05_ai_handoffs/colosso_molde.png`: 640 × 832 px.

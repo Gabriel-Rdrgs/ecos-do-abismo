@@ -622,6 +622,41 @@ def build_spikes() -> None:
     _save_rgba(out, ROOT / "assets" / "sprites" / "world" / "ruinas" / "espinhos_tira.png")
 
 
+# Colosso semienterrado (docs/05_ai_handoffs/prompts_arte_colossos.md): pintado sobre o molde de 10 x 12 tiles.
+# A IA não entrega no tamanho exato, então a escala vem dos próprios degraus: topo do capuz (linha 0) e topo
+# do pilar da mão (linha 6) medidos na imagem. Saída a 2x (64 px por tile): 640 x 768, desenhada em 320 x 384.
+COLOSSUS_SOURCE = "colosso_enterrado.jpg"
+COLOSSUS_TILE_OUT = 64
+COLOSSUS_TILES = (10, 12)
+COLOSSUS_HAND_COL = 7.0   # coluna (em tiles) do meio do pilar da mão no molde
+
+
+def build_colossus() -> None:
+    rgba = key_color(SRC / COLOSSUS_SOURCE, TEAL, MAGENTA, solid_core=True)
+    solid = rgba[..., 3] > 128
+    top = int(np.nonzero(solid.any(axis=1))[0].min())                    # topo do capuz = linha 0
+    w = rgba.shape[1]
+    hand_x = int(w * COLOSSUS_HAND_COL / COLOSSUS_TILES[0])
+    hand_top = int(np.nonzero(solid[:, hand_x])[0].min())                # topo do pilar = linha 6
+    tile = (hand_top - top) / 6.0
+    bottom = round(top + COLOSSUS_TILES[1] * tile)                        # chão da sala (linha 12)
+    crop = rgba[top:bottom, :round(COLOSSUS_TILES[0] * tile)]
+    out = _resized(crop, COLOSSUS_TILES[0] * COLOSSUS_TILE_OUT, COLOSSUS_TILES[1] * COLOSSUS_TILE_OUT).copy()
+    # a pilha de entulho chega cortada reta na borda direita: desfaz em declive irregular de pedras soltas
+    # (o Colossus tira a colisão do contorno da imagem, então o declive também vale para o player)
+    t = COLOSSUS_TILE_OUT
+    rng = np.random.default_rng(7)
+    x0 = round(COLOSSUS_TILES[0] * t - 0.5 * t)
+    rubble_top = 9 * t
+    for x in range(x0, out.shape[1]):
+        k = (x - x0) / (out.shape[1] - x0)
+        cut = rubble_top + int(k ** 0.8 * 3 * t + rng.integers(-5, 6))
+        out[:cut, x, 3] = 0
+        out[cut:cut + 3, x, 3] = (out[cut:cut + 3, x, 3] * 0.6).astype(np.uint8)
+    print("colosso: tile na imagem = %.1f px" % tile)
+    _save_rgba(out, ROOT / "assets" / "sprites" / "world" / "ruinas" / "colosso_enterrado.png")
+
+
 if __name__ == "__main__":
     build_player_sheet()
     build_oco_sheet()
@@ -637,3 +672,4 @@ if __name__ == "__main__":
     build_tileset_v2()
     build_decor()
     build_spikes()
+    build_colossus()

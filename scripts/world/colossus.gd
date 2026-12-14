@@ -35,7 +35,7 @@ const STONE := Color(0.46, 0.48, 0.5)
 const STONE_DARK := Color(0.27, 0.28, 0.31)
 const OUTLINE := Color(0.14, 0.14, 0.16)
 
-## Arte final (1 tile = 64 px na imagem, ou seja 640 x 768, desenhada no molde). Vazio = provisório.
+## Arte final (64 px por tile: 640 x 768, feita por tools/art/process_art.py build_colossus). Vazio = provisório.
 @export var art: Texture2D:
 	set(value):
 		art = value
@@ -52,14 +52,14 @@ func _ready() -> void:
 	body.name = "Body"
 	body.collision_layer = 16 # Mundo
 	body.collision_mask = 0
-	var back := CollisionPolygon2D.new() # capuz + costas: contorno curvo
-	var outline := PackedVector2Array()
-	for point in BACK_OUTLINE:
-		outline.append(point * TILE)
-	outline.append(Vector2(STEPS[0].y + 1, HEIGHT) * TILE)
-	outline.append(Vector2(STEPS[0].y + 1, 0) * TILE)
-	outline.reverse()
-	back.polygon = outline
+	if art != null: # com arte: a colisão inteira segue o contorno de cima da imagem
+		var outline := CollisionPolygon2D.new()
+		outline.polygon = _art_polygon()
+		body.add_child(outline)
+		add_child(body)
+		return
+	var back := CollisionPolygon2D.new() # provisório: capuz + costas em curva, degraus retos
+	back.polygon = _back_polygon()
 	body.add_child(back)
 	for step: Vector3i in STEPS.slice(1):
 		var shape := CollisionShape2D.new()
@@ -69,6 +69,40 @@ func _ready() -> void:
 		shape.position = Vector2(step.x * TILE, step.z * TILE) + rect.size / 2.0
 		body.add_child(shape)
 	add_child(body)
+
+## Com arte: o polígono é o contorno de cima da imagem (o primeiro pixel opaco de cada coluna, de 4 em
+## 4 px). O player pisa exatamente no que está desenhado: capuz arredondado, ombro, pilar, entulho, e
+## escorrega nas costas e no declive do entulho (inclinação > 45°).
+func _art_polygon() -> PackedVector2Array:
+	var image := art.get_image()
+	if image.is_compressed():
+		image.decompress()
+	var to_image := image.get_width() / (WIDTH * TILE)
+	var outline := PackedVector2Array([Vector2(0, HEIGHT * TILE)])
+	var x := 0.0
+	while x <= WIDTH * TILE:
+		var ix := mini(int(x * to_image), image.get_width() - 1)
+		var top := HEIGHT * TILE
+		for iy in image.get_height():
+			if image.get_pixel(ix, iy).a > 0.5:
+				top = iy / to_image
+				break
+		outline.append(Vector2(x, top))
+		x += 4.0
+	outline.append(Vector2(WIDTH * TILE, HEIGHT * TILE))
+	outline.reverse()
+	return outline
+
+## Sem arte: capuz + costas em curva (BACK_OUTLINE); os degraus são retângulos.
+func _back_polygon() -> PackedVector2Array:
+	var right := (STEPS[0].y + 1) * TILE
+	var outline := PackedVector2Array()
+	for point in BACK_OUTLINE:
+		outline.append(point * TILE)
+	outline.append(Vector2(right, 0))
+	outline.append(Vector2(right, HEIGHT * TILE))
+	outline.reverse()
+	return outline
 
 ## Topo do degrau de cada coluna (em tiles, a partir do topo do molde).
 static func top_row(col: int) -> int:

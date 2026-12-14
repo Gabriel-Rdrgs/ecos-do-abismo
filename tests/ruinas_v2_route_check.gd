@@ -89,8 +89,10 @@ func _hop(p: Node, start: Vector2, dir: String, row: float, c0: float, c1: float
 	await wait(0.2)
 	return p.global_position
 
+## Pousou na linha `row` (até 20 px abaixo: o capuz do colosso é arredondado, não plano; um pulo que
+## não alcança cai pelo menos 3 tiles, então a folga não esconde erro).
 func _landed(pos: Vector2, row: float, c0: float, c1: float) -> bool:
-	return absf(pos.y - py(row)) < 3.0 and pos.x > c0 * 32.0 and pos.x < (c1 + 1) * 32.0
+	return pos.y > py(row) - 3.0 and pos.y < py(row) + 20.0 and pos.x > c0 * 32.0 and pos.x < (c1 + 1) * 32.0
 
 ## Nada de decoração flutuando: o pé de cada estátua, coluna, estela etc. (o meio de 60% da largura)
 ## tem que estar inteiro em cima de pedra, e o espaço logo acima do pé tem que estar livre.
@@ -174,11 +176,11 @@ func _check_salao() -> void:
 		[Vector2(72, -5), Vector3(-5, 76, 78), "laje 8 -> laje 9 (uma corrente)"],
 		[Vector2(78, -5), Vector3(-4, 80, 95), "laje 9 -> sacada da saída"],
 		# quem cai depois de um colosso sobe pelo lado direito dele e retoma pela cabeça
-		[Vector2(39, 6), Vector3(3, 36, 37), "caiu depois do 1º colosso: entulho", "move_left"],
+		[Vector2(40, 6), Vector3(3, 36, 37), "caiu depois do 1º colosso: entulho", "move_left"],
 		[Vector2(37, 3), Vector3(0, 34, 35), "1º colosso: mão", "move_left"],
 		[Vector2(35, 0), Vector3(-3, 32, 33), "1º colosso: ombro", "move_left"],
 		[Vector2(33, -3), Vector3(-6, 30, 31), "1º colosso: cabeça (retoma a rota)", "move_left"],
-		[Vector2(66, 6), Vector3(3, 63, 64), "caiu depois do 2º colosso: entulho", "move_left"],
+		[Vector2(67, 6), Vector3(3, 63, 64), "caiu depois do 2º colosso: entulho", "move_left"],
 		[Vector2(64, 3), Vector3(0, 61, 62), "2º colosso: mão", "move_left"],
 		[Vector2(62, 0), Vector3(-3, 59, 60), "2º colosso: ombro", "move_left"],
 		[Vector2(60, -3), Vector3(-6, 57, 58), "2º colosso: cabeça (retoma a rota)", "move_left"],

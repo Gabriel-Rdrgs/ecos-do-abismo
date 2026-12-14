@@ -293,6 +293,7 @@ já devem ser construídas com as lajes e a linguagem de buracos novas.
 - [x] (b6) Quem cai na Área 4 volta pela escadaria até a entrada (ou pela torre até a saída); chão de baixo com 6 Ocos + Mariposa. Decoração nunca flutua (teste automático).
 - [x] (b7) Arcos trocados por colossos semienterrados (decisão do dev): escaláveis pelos dois lados. Falta a arte final (prompt + molde prontos).
 - [x] (b8) Rota de baixo só volta (colossos assimétricos, torre lisa); um Veio de Âmbar por sala, como prêmio no topo.
+- [x] (b9) Arte do colosso integrada; colisão segue o contorno da arte. (Falta: variação para o 2º colosso.)
 
 ## Perguntas antes de implementar
 1. **Espaço vazio:** é o candidato **A** (sala 6, Galeria, o screenshot), o **B** (bolsão à direita do pilar na
