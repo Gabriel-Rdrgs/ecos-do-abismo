@@ -2,15 +2,21 @@ extends Area2D
 class_name AbilityPickup
 
 ## Habilidade guardada no mundo (ex.: o Dash, na estátua do Colosso Veloz).
-## Ao tocar, o Eco-Vagante ganha a habilidade na hora (PlayerAbilities), aparece o letreiro
-## e ela vai para o save (pega uma vez só). Visual: o redemoinho da memória, maior e teal.
+## Ao tocar, o Eco-Vagante ganha a habilidade na hora (PlayerAbilities) e ela vai para o save (pega
+## uma vez só). Habilidade é coisa essencial, então a coleta é a maior cerimônia do jogo: o redemoinho
+## sobe e entra no player (ItemGetSequence) e abre a tela de "Nova habilidade" (AbilityGetScreen:
+## jogo pausado, medalhão com arte única, nome, descrição, teclas; J continua).
+## Visual no mundo: o redemoinho da memória, maior e teal.
 ## Nós: Visual (flutua), Visual/Sprite2D, Visual/Glow (partículas).
 
 const PICKUP_VFX: PackedScene = preload("res://scenes/vfx/vfx_eco_impact.tscn")
 
 @export var ability_id: StringName = PlayerAbilities.DASH
-@export var title: String = "Nova habilidade: Dash"
-@export var subtitle: String = "Shift: um avanço rápido que cruza vãos e escapa de golpes"
+@export var title: String = "Dash"
+@export var subtitle: String = "Um avanço rápido que cruza vãos e escapa de golpes."
+## Arte única da habilidade (medalhão) e as teclas mostradas na tela.
+@export var art: Texture2D = preload("res://assets/ui/habilidades/habilidade_dash.png")
+@export var keys: Array[Texture2D] = [preload("res://assets/ui/teclas/pequenas/tecla_shift.png")]
 @export var bob_height: float = 5.0
 @export var bob_time: float = 1.4
 
@@ -26,10 +32,14 @@ func _on_body_entered(body: Node2D) -> void:
 	if not body is Player:
 		return
 	var player := body as Player
+	set_deferred("monitoring", false)
 	player.abilities.unlock(ability_id)
 	GameManager.register_collected(self, player)
-	get_tree().call_group("rest_menu", "show_banner", title, subtitle)
-	var vfx := PICKUP_VFX.instantiate() as Node2D
-	vfx.global_position = global_position
-	get_parent().add_child.call_deferred(vfx)
+	var seq := ItemGetSequence.play(self, visual, player, Color(0.45, 0.95, 0.9), PICKUP_VFX)
+	seq.finished.connect(_on_absorbed)
+	hide()
+
+## Entrou no player: a tela de "Nova habilidade".
+func _on_absorbed() -> void:
+	AbilityGetScreen.open(get_tree(), title, subtitle, art, keys)
 	queue_free()

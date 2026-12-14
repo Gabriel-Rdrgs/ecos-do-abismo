@@ -67,6 +67,8 @@ func _jump(scene: String, start: Vector2, dir: String, dash_after := -1.0, run :
 	p.get("abilities").unlock(&"dash") # aqui só importa o pulo (o dash é ganho na sala 6)
 	for e: Node in current_scene.get_node("Enemies").get_children():
 		e.queue_free() # só o pulo importa aqui
+	for item: Node in current_scene.get_node("Items").get_children():
+		item.queue_free() # pegar um item pausa o jogo (cerimônia): fora daqui
 	p.global_position = start
 	await wait(0.3)
 	Input.action_press(dir)

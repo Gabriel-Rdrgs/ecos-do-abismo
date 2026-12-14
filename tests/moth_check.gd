@@ -170,13 +170,13 @@ func _run() -> void:
 	await wait(0.5)
 	check(is_instance_valid(m) and m.global_position.y > yd + 20.0, "morta, cai")
 
-	# 5) teto baixo (corredor de cima do Limiar: 4 tiles de altura): ela mergulha de verdade
+	# 5) teto baixo (corredor da saída do Limiar, no alto da torre: 4 tiles de altura): ela mergulha de verdade
 	change_scene_to_file("res://scenes/world/ruinas/ruinas_03_limiar.tscn")
 	await wait(0.6)
 	p = current_scene.get_node("Player")
 	for e: Node in current_scene.get_node("Enemies").get_children():
 		e.queue_free()
-	p.global_position = Vector2(16 * 32 + 16, 11 - 6 * 32 - 28)
+	p.global_position = Vector2(40 * 32 + 16, 11 - 6 * 32 - 28) # topo da torre da saída
 	await wait(0.4)
 	m = _spawn(p.global_position + Vector2(120, -60))
 	var hp0: int = p.get("current_hp")

@@ -5,6 +5,7 @@ class_name MemoryPickup
 ## (memory_id) ou, com memory_id vazio, ganha um Fragmento de Memória (+1 espaço).
 ## Não equipa sozinha: isso é feito no menu da Âncora de Eco. Pega uma vez só (vai no save).
 ## Arte: redemoinho de luz em loop (vfx_memoria_perdida), tingido pelo tipo.
+## A coleta tem cerimônia (ItemGetSequence) e depois o letreiro.
 ## Nós: Visual (flutua), Visual/Sprite2D, Visual/Glow (partículas).
 
 const PICKUP_VFX: PackedScene = preload("res://scenes/vfx/vfx_eco_impact.tscn")
@@ -47,8 +48,12 @@ func _on_body_entered(body: Node2D) -> void:
 		title = "Nova memória: %s" % MemoryCatalog.find(memory_id).display_name
 		subtitle = "Equipe numa Âncora de Eco"
 	GameManager.register_collected(self, player)
+	set_deferred("monitoring", false)
+	var seq := ItemGetSequence.play(self, visual, player, Color(0.55, 1.0, 0.95), PICKUP_VFX)
+	seq.finished.connect(_on_absorbed.bind(title, subtitle))
+	hide()
+
+## A memória entrou no player: letreiro.
+func _on_absorbed(title: String, subtitle: String) -> void:
 	get_tree().call_group("rest_menu", "show_banner", title, subtitle)
-	var vfx := PICKUP_VFX.instantiate() as Node2D
-	vfx.global_position = global_position
-	get_parent().add_child.call_deferred(vfx)
 	queue_free()

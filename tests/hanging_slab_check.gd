@@ -59,7 +59,7 @@ func _run() -> void:
 	var tops: Array = third.get("_chain_tops")
 	check(tops.size() == 2 and absf(float(tops[0]) - ceiling) < 2.0 and absf(float(tops[1]) - ceiling) < 2.0,
 		"correntes presas no teto (%s, esperado %.0f)" % [tops, ceiling])
-	# a laje 1 fica sob a viga da memória: as correntes se prendem na viga
+	# a laje 1 fica sob a laje comprida da memória: as correntes se prendem nela
 	var tops1: Array = fixed.get("_chain_tops")
 	check(tops1.size() == 2 and float(tops1[0]) > -300.0, "correntes presas na viga de cima (%s)" % [tops1])
 

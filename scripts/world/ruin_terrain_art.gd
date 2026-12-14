@@ -29,6 +29,12 @@ const SLAB_MIDDLE_TEX: Array[Texture2D] = [
 	preload("res://assets/tilesets/ruinas/ruinas_laje_meio2.png"),
 ]
 const SLAB_RIGHT_TEX: Texture2D = preload("res://assets/tilesets/ruinas/ruinas_laje_dir.png")
+## Beiral: viga presa na parede (ponta livre à direita na textura) e a fiada de tijolos da escora.
+const LEDGE_BEAM_TEX: Texture2D = preload("res://assets/tilesets/ruinas/ruinas_beiral_viga.png")
+const LEDGE_BRACE_TEX: Texture2D = preload("res://assets/tilesets/ruinas/ruinas_beiral_escora.png")
+## Quanto a viga entra na parede (px) e até onde a escora vai embaixo dela.
+const LEDGE_EMBED: float = 6.0
+const LEDGE_BRACE_REACH: float = 60.0
 const SHADE_SHADER: Shader = preload("res://assets/shaders/terrain_shade.gdshader")
 
 ## Combinação -> colunas do atlas; (combinação, combinação de cima) -> colunas.
@@ -73,8 +79,12 @@ func _draw() -> void:
 				corners[cell + offset] = true
 	for corner: Vector2i in corners:
 		_draw_corner(corner)
+	var ledge_cells: Dictionary = {}
 	for cell: Vector2i in _layer.get_used_cells():
-		if _layer.get_cell_atlas_coords(cell) == PLATFORM:
+		if _is_platform(cell) and not _is_platform(cell + Vector2i.LEFT):
+			_draw_run(cell, ledge_cells)
+	for cell: Vector2i in _layer.get_used_cells():
+		if _is_platform(cell) and not ledge_cells.has(cell):
 			_draw_platform(cell)
 	_update_shade()
 
@@ -128,6 +138,51 @@ func _draw_platform(cell: Vector2i) -> void:
 		draw_texture_rect(SLAB_RIGHT_TEX, rect, false)
 	else:
 		draw_texture_rect(SLAB_MIDDLE_TEX[_hash(cell) % SLAB_MIDDLE_TEX.size()], rect, false)
+
+## Uma fileira de plataforma que começa em `start`. Presa numa parede só de um lado vira beiral
+## (viga que sai da pedra + escora inclinada); as outras células ficam com a laje comum.
+func _draw_run(start: Vector2i, ledge_cells: Dictionary) -> void:
+	var length := 1
+	while _is_platform(start + Vector2i(length, 0)):
+		length += 1
+	var wall_left := _is_solid(start + Vector2i.LEFT)
+	var wall_right := _is_solid(start + Vector2i(length, 0))
+	if wall_left == wall_right:
+		return # ponte entre duas paredes ou laje solta: desenho comum
+	for i in length:
+		ledge_cells[start + Vector2i(i, 0)] = true
+	var top := float(start.y * TILE)
+	var wall_x := float(start.x * TILE) if wall_left else float((start.x + length) * TILE)
+	var dir := 1.0 if wall_left else -1.0
+	# eixo local: parede em x = 0, viga crescendo para +x (espelhado quando a parede é à direita)
+	draw_set_transform_matrix(Transform2D(Vector2(dir, 0), Vector2(0, 1), Vector2(wall_x, top)))
+	var span := float(length * TILE)
+	var beam_h := LEDGE_BEAM_TEX.get_height() * 0.5
+	var below := Vector2i(start.x if wall_left else start.x + length - 1, start.y + 1)
+	if not _is_solid(below) and not _is_platform(below):
+		var reach := minf(LEDGE_BRACE_REACH, span * 0.6)
+		var a := Vector2(-LEDGE_EMBED, beam_h + reach * 0.9) # pé da escora, dentro da parede
+		var b := Vector2(reach, beam_h - 3.0)                # cabeça, embaixo da viga
+		var thick := LEDGE_BRACE_TEX.get_height() * 0.5
+		var along := a.distance_to(b)
+		draw_set_transform_matrix(Transform2D(Vector2(dir, 0), Vector2(0, 1), Vector2(wall_x, top))
+			* Transform2D((b - a).angle(), a))
+		draw_texture_rect_region(LEDGE_BRACE_TEX, Rect2(0, -thick / 2.0, along, thick),
+			Rect2(0, 0, minf(along * 2.0, LEDGE_BRACE_TEX.get_width()), LEDGE_BRACE_TEX.get_height()))
+		draw_set_transform_matrix(Transform2D(Vector2(dir, 0), Vector2(0, 1), Vector2(wall_x, top)))
+	# viga: a ponta livre (lado direito da textura) no fim; se for comprida, repete o meio
+	var tex_w := float(LEDGE_BEAM_TEX.get_width())
+	var total := span + LEDGE_EMBED
+	var cap := minf(total, tex_w * 0.5)
+	draw_texture_rect_region(LEDGE_BEAM_TEX, Rect2(total - cap - LEDGE_EMBED, -1, cap, beam_h),
+		Rect2(tex_w - cap * 2.0, 0, cap * 2.0, LEDGE_BEAM_TEX.get_height()))
+	var x := total - cap - LEDGE_EMBED
+	while x > -LEDGE_EMBED + 0.5:
+		var piece := minf(x + LEDGE_EMBED, tex_w * 0.35)
+		draw_texture_rect_region(LEDGE_BEAM_TEX, Rect2(x - piece, -1, piece, beam_h),
+			Rect2(tex_w * 0.1, 0, piece * 2.0, LEDGE_BEAM_TEX.get_height()))
+		x -= piece
+	draw_set_transform_matrix(Transform2D.IDENTITY)
 
 ## Máscara de 1 pixel por tile (vermelho = sólido) para o shader da sombra.
 func _update_shade() -> void:

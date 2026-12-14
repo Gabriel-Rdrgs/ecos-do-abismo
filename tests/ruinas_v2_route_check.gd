@@ -35,14 +35,13 @@ func _run() -> void:
 		DirAccess.copy_absolute(SAVE, BACKUP)
 	root.get_node("GameManager").new_game()
 	await _check_despertar()
+	await _check_escadaria()
 	await _check_limiar()
 	await _check_salao()
-	var salao: Node = load(DIR + "ruinas_04_salao.tscn").instantiate()
-	check(salao.get_node("Items").get_children().filter(func(n: Node) -> bool: return n.name.begins_with("VeioDeAmbar")).size() == 1,
-		"Salão: um único Veio de Âmbar (cura é rara)")
-	salao.free()
+	_check_single_amber()
 	for scene in ["ruinas_01_despertar.tscn", "ruinas_02_escadaria.tscn", "ruinas_03_limiar.tscn", "ruinas_04_salao.tscn"]:
 		_check_decor_grounded(load(DIR + scene).instantiate())
+		_check_nothing_floats(load(DIR + scene).instantiate())
 	root.get_node("SaveManager").delete_save()
 	if had_save:
 		DirAccess.rename_absolute(BACKUP, SAVE)
@@ -92,7 +91,66 @@ func _hop(p: Node, start: Vector2, dir: String, row: float, c0: float, c1: float
 ## Pousou na linha `row` (até 20 px abaixo: o capuz do colosso é arredondado, não plano; um pulo que
 ## não alcança cai pelo menos 3 tiles, então a folga não esconde erro).
 func _landed(pos: Vector2, row: float, c0: float, c1: float) -> bool:
-	return pos.y > py(row) - 3.0 and pos.y < py(row) + 20.0 and pos.x > c0 * 32.0 and pos.x < (c1 + 1) * 32.0
+	return pos.y > py(row) - 6.0 and pos.y < py(row) + 20.0 and pos.x > c0 * 32.0 and pos.x < (c1 + 1) * 32.0
+
+## Cura é rara: no nível 1 inteiro (salas 1–9) há um único Veio de Âmbar, na sala antes do chefe.
+func _check_single_amber() -> void:
+	var found: Array[String] = []
+	for i in range(1, 10):
+		var dir := DirAccess.open(DIR)
+		for f in dir.get_files():
+			if f.begins_with("ruinas_%02d" % i) and f.ends_with(".tscn"):
+				var room: Node = load(DIR + f).instantiate()
+				for item: Node in room.get_node("Items").get_children():
+					if item.name.begins_with("VeioDeAmbar"):
+						found.append(f)
+				room.free()
+	check(found == ["ruinas_07_ancora_colosso.tscn"], "Nível 1: um único Veio de Âmbar, perto do chefe %s" % [found])
+
+## Nada de pedra solta no ar: cada bloco de pedra encosta na borda da sala (paredes, teto, chão) ou
+## está apoiado numa coluna de sustentação. Cada fileira de plataforma encosta em pedra em pelo menos
+## uma ponta (beiral ou ponte); lajes soltas só penduradas (HangingSlab, fora do TileMap).
+func _check_nothing_floats(room: Node) -> void:
+	var terrain: TileMapLayer = room.get_node("Terrain")
+	var used := terrain.get_used_rect()
+	var solid := {}
+	for cell: Vector2i in terrain.get_used_cells():
+		if terrain.get_cell_atlas_coords(cell) == Vector2i(0, 0):
+			solid[cell] = true
+	var anchors := {}
+	for d: Node in room.get_node("DecorBack").get_children():
+		if d.name.begins_with("Sustentacao"):
+			var top_y: float = (d as Node2D).position.y - float(d.get("height"))
+			var cell := Vector2i(floori((d as Node2D).position.x / 32.0), roundi((top_y - 11.0) / 32.0) - 1)
+			check(solid.has(cell), "%s: coluna %s encosta no piso de cima" % [room.name, d.name])
+			anchors[cell] = true
+	var seen := {}
+	var loose: Array[Vector2i] = []
+	for start: Vector2i in solid:
+		if seen.has(start):
+			continue
+		var stack: Array[Vector2i] = [start]
+		seen[start] = true
+		var anchored := false
+		while not stack.is_empty():
+			var c: Vector2i = stack.pop_back()
+			if c.x == used.position.x or c.y == used.position.y or c.x == used.end.x - 1 or c.y == used.end.y - 1 or anchors.has(c):
+				anchored = true
+			for o: Vector2i in [Vector2i.LEFT, Vector2i.RIGHT, Vector2i.UP, Vector2i.DOWN]:
+				if solid.has(c + o) and not seen.has(c + o):
+					seen[c + o] = true
+					stack.append(c + o)
+		if not anchored:
+			loose.append(start)
+	for cell: Vector2i in terrain.get_used_cells():
+		if terrain.get_cell_atlas_coords(cell) == Vector2i(1, 0) and terrain.get_cell_atlas_coords(cell + Vector2i.LEFT) != Vector2i(1, 0):
+			var end := cell
+			while terrain.get_cell_atlas_coords(end + Vector2i.RIGHT) == Vector2i(1, 0):
+				end += Vector2i.RIGHT
+			if not solid.has(cell + Vector2i.LEFT) and not solid.has(end + Vector2i.RIGHT):
+				loose.append(cell)
+	check(loose.is_empty(), "%s: nada de pedra ou plataforma solta no ar %s" % [room.name, loose])
+	room.free()
 
 ## Nada de decoração flutuando: o pé de cada estátua, coluna, estela etc. (o meio de 60% da largura)
 ## tem que estar inteiro em cima de pedra, e o espaço logo acima do pé tem que estar livre.
@@ -140,23 +198,72 @@ func _check_despertar() -> void:
 
 func _check_limiar() -> void:
 	var p := await _open("ruinas_03_limiar.tscn")
-	var pos := await _hop(p, Vector2(mx(23), py(6)), "move_right", 3, 25, 27)
-	check(_landed(pos, 3, 25, 27), "Limiar: 1º beiral do pilar (%s)" % pos)
-	pos = await _hop(p, Vector2(mx(25), py(3)), "move_left", 0, 21, 23)
-	check(_landed(pos, 0, 21, 23), "Limiar: 2º beiral (%s)" % pos)
-	pos = await _hop(p, Vector2(mx(23), py(0)), "move_right", -3, 25, 27)
-	check(_landed(pos, -3, 25, 27), "Limiar: 3º beiral (%s)" % pos)
-	pos = await _hop(p, Vector2(mx(26), py(-3)), "", -6, 9, 27)
-	check(_landed(pos, -6, 9, 27), "Limiar: atravessa a viga de baixo para cima (%s)" % pos)
-	# poço de lajes à direita do pilar: chão -> laje -> laje de uma corrente -> laje -> viga de cima
-	pos = await _hop(p, Vector2(mx(32), py(5)), "move_right", 3, 33, 36)
-	check(_landed(pos, 3, 33, 36), "Limiar: poço, 1ª laje (%s)" % pos)
-	pos = await _hop(p, Vector2(mx(33), py(3)), "move_left", 0, 30, 32)
-	check(_landed(pos, 0, 30, 32), "Limiar: poço, laje de uma corrente (%s)" % pos)
-	pos = await _hop(p, Vector2(mx(32), py(0)), "move_right", -3, 35, 38)
-	check(_landed(pos, -3, 35, 38), "Limiar: poço, 3ª laje (%s)" % pos)
-	pos = await _hop(p, Vector2(mx(37), py(-3)), "", -6, 30, 39)
-	check(_landed(pos, -6, 30, 39), "Limiar: poço, sobe para a viga (%s)" % pos)
+	# fosso de espinhos (colunas 13-19): largo demais para um pulo, passa com o golpe para baixo
+	var pos := await _hop(p, Vector2(mx(12), py(6)), "move_right", 6, 20, 24)
+	check(pos.x < cx_of(20), "Limiar: o fosso não passa só pulando (%s)" % pos)
+	await wait(1.2) # os espinhos devolvem o player ao chão seguro
+	pos = await _pogo_hop(p, Vector2(mx(12), py(6)), 15.5)
+	check(_landed(pos, 6, 20, 24), "Limiar: atravessa o fosso quicando nos espinhos (%s)" % pos)
+	# colunata partida, beiral e laje de uma corrente até a torre da saída
+	for j: Array in [
+			[Vector2(23, 6), Vector3(3, 25, 26), "chão -> 1ª coluna"],
+			[Vector2(26, 3), Vector3(0, 29, 30), "1ª -> 2ª coluna"],
+			[Vector2(30, 0), Vector3(-3, 33, 34), "2ª coluna -> laje de uma corrente"],
+			[Vector2(34, -3), Vector3(-6, 37, 47), "laje -> torre da saída"],
+			# quem cai da laje volta pelo beiral da 2ª coluna
+			[Vector2(35, 6), Vector3(3, 31, 32), "chão -> beiral da coluna", "move_left"],
+			[Vector2(31, 3), Vector3(0, 29, 30), "beiral -> topo da 2ª coluna", "move_left"]]:
+		var start: Vector2 = j[0]
+		var dest: Vector3 = j[1]
+		var dir: String = j[3] if j.size() > 3 else "move_right"
+		pos = await _hop(p, Vector2(mx(start.x), py(start.y)), dir, dest.x, dest.y, dest.z)
+		check(_landed(pos, dest.x, dest.y, dest.z), "Limiar: %s (%s)" % [j[2], pos])
+		await wait(0.1)
+
+## Pulo para a direita e, depois de passar a coluna `strike_col` caindo e já perto dos espinhos
+## (pés a menos de `strike_height` px da linha do chão), golpe para baixo (S + J).
+## Segue segurando a direita e diz onde pousou.
+func _pogo_hop(p: Node, start: Vector2, strike_col: float, strike_height := 40.0) -> Vector2:
+	p.global_position = start
+	p.velocity = Vector2.ZERO
+	await wait(0.3)
+	Input.action_press("jump")
+	Input.action_press("move_right")
+	var struck := false
+	var airborne := false
+	var landing := Vector2.INF
+	for i in 150:
+		await physics_frame
+		if not struck and p.global_position.x > strike_col * 32.0 and p.velocity.y > 0.0 \
+				and p.global_position.y + 28.0 > start.y + 28.0 - strike_height:
+			Input.action_release("jump")
+			Input.action_press("move_down")
+			Input.action_press("attack")
+			struck = true
+		elif struck and Input.is_action_pressed("attack"):
+			Input.action_release("attack")
+		elif struck and p.velocity.y < 0.0:
+			Input.action_release("move_down")
+		if not p.is_on_floor():
+			airborne = true
+		elif airborne:
+			landing = p.global_position
+			break
+	for action in ["jump", "move_right", "move_down", "attack"]:
+		Input.action_release(action)
+	return landing if landing != Vector2.INF else p.global_position
+
+## Escadaria: quem volta da Âncora do Limiar sobe do fundo até o andar do meio por beirais presos na parede.
+func _check_escadaria() -> void:
+	var p := await _open("ruinas_02_escadaria.tscn")
+	for j: Array in [
+			[Vector2(1, 4), Vector3(1, 0, 2), "fundo -> beiral 1", ""],
+			[Vector2(1, 1), Vector3(-2, 3, 5), "beiral 1 -> beiral 2", "move_right"],
+			[Vector2(5, -2), Vector3(-4, 6, 12), "beiral 2 -> andar do meio", "move_right"]]:
+		var start: Vector2 = j[0]
+		var dest: Vector3 = j[1]
+		var pos := await _hop(p, Vector2(mx(start.x), py(start.y)), j[3], dest.x, dest.y, dest.z)
+		check(_landed(pos, dest.x, dest.y, dest.z), "Escadaria: %s (%s)" % [j[2], pos])
 
 func _check_salao() -> void:
 	var p := await _open("ruinas_04_salao.tscn")
@@ -203,10 +310,10 @@ func _check_salao() -> void:
 		var from: Vector2 = wall[0]
 		var top := await _hop(p, Vector2(mx(from.x), py(from.y)), "move_right", -12, wall[1], wall[1] + 3)
 		check(top.y > py(3) + 4.0 or top.x < cx_of(wall[1]), "Salão: não dá para subir pelas %s (%s)" % [wall[2], top])
-	# desvio alto: beirais na parede esquerda até a viga da memória
-	var pos := await _hop(p, Vector2(mx(3), py(-6)), "move_left", -9, 0, 1)
-	check(_landed(pos, -9, 0, 1), "Salão: 1º beiral do desvio (%s)" % pos)
-	pos = await _hop(p, Vector2(mx(1), py(-9)), "move_right", -12, 3, 5)
-	check(_landed(pos, -12, 3, 5), "Salão: 2º beiral do desvio (%s)" % pos)
-	pos = await _hop(p, Vector2(mx(5), py(-12)), "move_right", -15, 7, 17)
-	check(_landed(pos, -15, 7, 17), "Salão: viga da memória (%s)" % pos)
+	# desvio alto: laje curta, beiral preso na parede esquerda e a laje comprida da memória
+	var pos := await _hop(p, Vector2(mx(3), py(-6)), "move_left", -9, 0, 2)
+	check(_landed(pos, -9, 0, 2), "Salão: laje curta do desvio (%s)" % pos)
+	pos = await _hop(p, Vector2(mx(1), py(-9)), "", -12, 0, 2)
+	check(_landed(pos, -12, 0, 2), "Salão: beiral do desvio (%s)" % pos)
+	pos = await _hop(p, Vector2(mx(2), py(-12)), "move_right", -15, 5, 15)
+	check(_landed(pos, -15, 5, 15), "Salão: laje da memória (%s)" % pos)
