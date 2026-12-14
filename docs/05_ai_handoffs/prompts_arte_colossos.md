@@ -20,8 +20,8 @@ entra no lugar sem mudar a fase: basta seguir o **molde**.
 - Pode sair um pouco do molde **para os lados e para cima** com detalhes finos (pano, borda do capuz),
   mas **não** pode deixar buraco dentro de um bloco cinza.
 
-Blocos (da esquerda para a direita): capuz + costas (4 tiles, topo na linha 0, e a face esquerda desce lisa
-até o chão) → ombro (2, linha 3) → mão (2, linha 6) → entulho (2, linha 9). Cada degrau tem 3 tiles de
+Blocos (da esquerda para a direita): capuz + costas (topo plano de 2 tiles na linha 0; o lado esquerdo é uma
+**curva**: capuz arredondado e manto caindo até o chão, abrindo um pouco na base — nunca um corte reto) → ombro (2, linha 3) → mão (2, linha 6) → entulho (2, linha 9). Cada degrau tem 3 tiles de
 altura: é o pulo confortável do player. A face esquerda **não pode** ter saliências onde se apoiar.
 
 ## Prompt (cole com o molde anexado)
@@ -34,8 +34,9 @@ Lighting: neutral, even, from upper left.
 
 Using the attached template as an EXACT shape guide, paint a colossal ancient stone statue SUNK INTO THE
 GROUND, seen in pure side view, facing RIGHT: a hooded faceless guardian (same family as a hooded stone
-knight holding a sword). Its hooded head and its back/cloak fill the left block (the left side is one
-smooth, sheer, unclimbable wall of draped stone cloak down to the ground); a broad flat stone pauldron
+knight holding a sword). Its hooded head and its back/cloak fill the left grey shape: a rounded hood on top, and a heavy stone
+cloak that falls in a natural CURVE down to the ground, flaring slightly at the base (organic drapery with
+deep folds — NOT a straight vertical edge, NOT a box; follow the curved grey outline of the template); a broad flat stone pauldron
 steps down to the right, then the huge right arm reaches down and the flat back of its stone hand rests on
 the ground, then a pile of rubble. The walkable top surfaces must match the cyan lines of the template:
 flat top of the hood, flat top of the pauldron, flat back of the hand, flat top of the rubble. Fill every grey block completely

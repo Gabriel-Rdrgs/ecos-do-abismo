@@ -17,10 +17,19 @@ const WIDTH := 10
 const HEIGHT := 12
 ## Degraus do molde: [coluna inicial, coluna final, linha do topo] (o bloco vai do topo até o chão).
 const STEPS: Array[Vector3i] = [
-	Vector3i(0, 3, 0),    # cabeça (capuz) e costas: parede lisa do lado esquerdo
+	Vector3i(0, 3, 0),    # capuz e costas (a colisão real segue BACK_OUTLINE)
 	Vector3i(4, 5, 3),    # ombro
 	Vector3i(6, 7, 6),    # mão apoiada no chão
 	Vector3i(8, 9, 9),    # entulho
+]
+## Contorno do capuz + costas (em tiles, de baixo à esquerda subindo até o topo do capuz): o manto cai em
+## curva (capuz bojudo, nuca, ombro do manto) e abre na base, como pano pesado de pedra (nada de corte reto "de quadrado"). Todo trecho
+## é mais inclinado que 45°, então o player escorrega e não sobe por aqui. O topo plano vai de x 2,1 a 4.
+const BACK_OUTLINE: Array[Vector2] = [
+	Vector2(0.0, 12.0), Vector2(0.12, 11.0), Vector2(0.32, 10.0), Vector2(0.6, 9.0), Vector2(0.88, 8.0),
+	Vector2(1.08, 7.0), Vector2(1.2, 6.0), Vector2(1.24, 5.0), Vector2(1.18, 4.0), Vector2(1.04, 3.3),
+	Vector2(0.94, 2.6), Vector2(0.93, 1.8), Vector2(1.06, 1.0), Vector2(1.35, 0.4), Vector2(1.72, 0.08),
+	Vector2(2.1, 0.0),
 ]
 const STONE := Color(0.46, 0.48, 0.5)
 const STONE_DARK := Color(0.27, 0.28, 0.31)
@@ -43,7 +52,16 @@ func _ready() -> void:
 	body.name = "Body"
 	body.collision_layer = 16 # Mundo
 	body.collision_mask = 0
-	for step in STEPS:
+	var back := CollisionPolygon2D.new() # capuz + costas: contorno curvo
+	var outline := PackedVector2Array()
+	for point in BACK_OUTLINE:
+		outline.append(point * TILE)
+	outline.append(Vector2(STEPS[0].y + 1, HEIGHT) * TILE)
+	outline.append(Vector2(STEPS[0].y + 1, 0) * TILE)
+	outline.reverse()
+	back.polygon = outline
+	body.add_child(back)
+	for step: Vector3i in STEPS.slice(1):
 		var shape := CollisionShape2D.new()
 		var rect := RectangleShape2D.new()
 		rect.size = Vector2((step.y - step.x + 1) * TILE, (HEIGHT - step.z) * TILE)
@@ -69,30 +87,31 @@ func _draw() -> void:
 		return
 	_draw_placeholder()
 
-## Silhueta provisória: degraus com cantos chanfrados, capuz arredondado, sombra embaixo e rachaduras.
+## Silhueta provisória: manto curvo nas costas, degraus com cantos chanfrados, sombra embaixo e rachaduras.
 func _draw_placeholder() -> void:
 	var points := PackedVector2Array()
 	var cut := 10.0
-	points.append(Vector2(0, HEIGHT * TILE))
-	for step in STEPS:
+	for point in BACK_OUTLINE:
+		points.append(point * TILE)
+	points.append(Vector2(STEPS[0].y + 1, 0) * TILE - Vector2(cut, 0))
+	points.append(Vector2(STEPS[0].y + 1, 0) * TILE + Vector2(0, cut))
+	for step: Vector3i in STEPS.slice(1):
 		var x0 := step.x * TILE
 		var x1 := (step.y + 1) * TILE
 		var y := step.z * TILE
-		if step.z == 0: # capuz: topo arredondado
-			for i in 9:
-				var a := PI + PI * i / 8.0
-				points.append(Vector2((x0 + x1) / 2.0 + cos(a) * (x1 - x0) / 2.0, y + 26.0 + sin(a) * 26.0))
-		else:
-			points.append(Vector2(x0, y + cut))
-			points.append(Vector2(x0 + cut, y))
-			points.append(Vector2(x1 - cut, y))
-			points.append(Vector2(x1, y + cut))
+		points.append(Vector2(x0, y + cut))
+		points.append(Vector2(x0 + cut, y))
+		points.append(Vector2(x1 - cut, y))
+		points.append(Vector2(x1, y + cut))
 	points.append(Vector2(WIDTH * TILE, HEIGHT * TILE))
 	draw_colored_polygon(points, STONE)
 	# sombra na parte de baixo (afundado no entulho)
-	draw_rect(Rect2(0, (HEIGHT - 3) * TILE, WIDTH * TILE, 3 * TILE), Color(STONE_DARK, 0.55))
+	var low := PackedVector2Array()
+	for point in points:
+		low.append(Vector2(point.x, maxf(point.y, (HEIGHT - 3) * TILE)))
+	draw_colored_polygon(low, Color(STONE_DARK, 0.55))
 	# rosto escuro sob o capuz (olhando para a direita)
-	draw_circle(Vector2(2.9 * TILE, 1.8 * TILE), 26.0, STONE_DARK)
+	draw_circle(Vector2(3.0 * TILE, 1.7 * TILE), 24.0, STONE_DARK)
 	# rachaduras
 	for crack: PackedVector2Array in [
 		PackedVector2Array([Vector2(40, 90), Vector2(60, 150), Vector2(45, 230), Vector2(70, 300)]),

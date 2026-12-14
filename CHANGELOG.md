@@ -138,6 +138,7 @@
 - Gerador: `hang()` para decoração pendurada; teste que impede decoração flutuando
 - Colossos semienterrados (`Colossus`) no lugar dos arcos do Salão: plataformas por cima e morro escalável para quem cai entre eles (arte provisória; prompt e molde em `docs/05_ai_handoffs/prompts_arte_colossos.md`)
 - Salão dos Colossos: rota de baixo vira só caminho de volta (colossos com costas lisas, torre lisa); um único Veio de Âmbar, na sacada da saída, como prêmio da rota de cima
+- Colosso: costas com contorno curvo de manto (antes era um corte reto); molde e prompt atualizados
 - `tests/hanging_slab_check.gd`
 - Abismo com cara de abismo: névoa escura e brasas laranja nos buracos que machucam (`AbyssHaze`, criada pela KillZone); KillZone das salas 5 e 7 mais perto da borda da tela
 
