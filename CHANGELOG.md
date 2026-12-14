@@ -104,6 +104,10 @@
 - **Pulo mais responsivo** (`scripts/player/player_jump.gd`, nó `Jump`): soltar o espaço na subida corta o pulo (toque ~40 px, segurando ~110 px, como antes); tempo de coiote (0,1 s depois de sair da beirada) e buffer (aperto até 0,12 s antes de tocar o chão). Pogo, dash e empurrão de dano não são cortados ao soltar o espaço
 - `tests/jump_feel_check.gd`: toque curto, segurar inteiro, meio-termo, buffer, coiote (e coiote vencido) e pogo sem corte
 
+- **Mariposa de Cinza** (`scenes/enemy/enemy_moth.tscn`, `EnemyMoth`): inimigo voador. Flutua em onda perto de casa; ao ver o player (área de 200 px e sem parede no meio) ergue as asas e recua (aviso, 0,55 s), mergulha em linha reta (340 px/s, até ~255 px) e só machuca no mergulho (30); fica tonta 0,5 s e volta para casa. Golpe no aviso/mergulho cancela o ataque; 70 de vida (3 golpes de espada); dá 30 de eco; cai ao morrer. Visual provisório de polígonos; uma na `test_level`
+- `tests/moth_check.gd`: flutuar, não atacar sem ver, aviso com recuo, mergulho que machuca, volta, golpe cancela, pogo nela, 3 golpes e queda
+- Prompts da arte da Mariposa (`docs/05_ai_handoffs/prompts_arte_mariposa.md`)
+
 ### Changed
 - `tests/ruinas_layout_check.gd` segura o espaço no pulo (soltar cedo agora dá pulo curto)
 - Dummy de treino com **vida infinita** (export `infinite_hp`, ligado por padrão): pisca e solta faísca, soma `total_damage_taken`, nunca morre

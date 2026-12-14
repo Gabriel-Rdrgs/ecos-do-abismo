@@ -141,6 +141,10 @@ res://
 - Estilo dos botões no `tema_padrao.tres` (placa de pedra como `StyleBoxTexture`; fonte 26).
 
 ### Inimigos
+- `scenes/enemy/enemy_moth.tscn` + `scripts/enemy/enemy_moth.gd` (`class_name EnemyMoth`, herda `EnemyBase`) — **Mariposa de Cinza**, voadora. Corpo `CharacterBody2D` (Layer 0 / Mask 16, `motion_mode` flutuante, `gravity` 0; ao morrer `death_gravity` e cai). HurtBox 34×24 (L8/M2), `DetectionArea` círculo 200 px (M1), `AttackHitbox` círculo 13 px (L32/M4, ligada só no mergulho), `SightRay` (M16, sem parede entre ela e o player), `StateTimer`, `CooldownTimer`.
+  - Estados (`AiState`, sinal `ai_state_changed`): `HOVER` (onda `hover_amplitude`/`hover_period` em volta de casa, passeio `hover_drift`) → `WINDUP` (recua a `recoil_speed` por `windup_time`) → `DIVE` (linha reta para onde o player estava, `dive_speed` por até `dive_time`; termina ao colidir) → `RECOVER` (`recover_time`) → `RETURN` (volta para casa a `return_speed`; depois `attack_cooldown`).
+  - Golpe no `WINDUP`/`DIVE` cancela (vai para `RECOVER`). Knockback nos dois eixos (`_apply_knockback` sobrescrito).
+  - `scripts/enemy/enemy_moth_visuals.gd` (`EnemyMothVisuals`, nó `Visual`): placeholder desenhado em `_draw` (asas batendo; aviso = asas erguidas; mergulho = asas fechadas e desenho girado para `dive_direction`).
 - `scenes/enemy/EnemyDummy.tscn` — boneco de treino (`assets/sprites/enemy/dummy_treino.png`, 64 px no jogo). Raiz `CharacterBody2D` (corpo, Layer 0 / Mask 0, sem gravidade por enquanto) + filho `HurtBox` (56×62, do tamanho do desenho) + `HitFlashTimer`
 - `scripts/enemy/enemy_dummy.gd` — HP, flash de dano, sinal `died`. Escuta `HurtBox.hurt`. Export `infinite_hp` (padrão `true`): nunca morre, só soma `total_damage_taken`
 - `scripts/systems/hurt_box.gd` — `class_name HurtBox` (Area2D), usada por player e inimigos. Quem ataca chama `take_damage(amount, source_position)`; ela só emite `hurt(amount, source_position)`. O dono decide o que fazer (HP, knockback)
@@ -306,6 +310,7 @@ res://
 - `tests/ruinas_layout_check.gd`: toda porta das Ruínas leva a uma entrada existente; pulos com teclas simuladas (topo e desvio da Galeria, buraco do Corredor, vão da sala 7 sem/com dash); porta do chefe abre e continua aberta. Mesmo comando, trocando o arquivo.
 - `tests/mechanics_check.gd`: Dash travado no começo, ganho na sala 6, levado para outra sala e de volta ao continuar; parede rachada quebra no 3º golpe e fica aberta; porta de um lado só (lado errado não abre, lado certo abre, fica aberta).
 - `tests/directional_attack_check.gd`: W + ataque bate para cima (hitbox acima da cabeça), S + ataque no chão é de lado, S + ataque no ar acerta o dummy e quica uma vez, sem alvo não quica.
+- `tests/moth_check.gd`: Mariposa flutua sem cair, não ataca sem ver o player, recua no aviso, mergulha na direção dele e machuca, volta para casa, golpe no aviso cancela, pogo nela quica, morre no 3º golpe de espada e cai.
 - `tests/jump_feel_check.gd`: toque rápido = pulo curto, segurar = pulo inteiro (~110 px), meio-termo, buffer antes de tocar o chão, coiote logo depois de sair do chão (e vencido depois de 0,2 s), soltar o espaço não corta o pogo.
 - `tests/pogo_stamina_check.gd`: conta de `calculate_pogo_refund` e, no jogo, pogo preciso no dummy (−12 +6), no mesmo dummy de novo (−12), atrasado (−12) e preciso num obstáculo do grupo `pogo_obstacle` (−12 +10).
 - `tests/magic_balance_check.gd`: mana máxima pela fórmula, custo do Dardo, número de disparos com a mana cheia e alcance do Dardo e da Lança.
