@@ -134,6 +134,8 @@
 - Salão dos Colossos (Área 4) refeito: rota de cima só por lajes penduradas até a saída alta, viga com Veio de Âmbar, chão de baixo com fosso de espinhos, nicho secreto atrás de parede rachada e torre para voltar
 - Âncora do Limiar (Área 3): o bolsão vazio à direita do pilar virou um poço de lajes penduradas (a laje de uma corrente aparece aqui pela primeira vez, num lugar seguro) com Veio de Âmbar no fundo
 - Salão dos Colossos com menos correntes: 7 lajes (antes 10) alternadas com dois arcos de pedra e torre em degraus; correntes mais finas e apagadas para não poluir a tela
+- Salão dos Colossos: escadaria de volta à entrada para quem cai, 6 Ocos e 1 Mariposa no chão de baixo, nicho secreto movido para o pé da torre
+- Gerador: `hang()` para decoração pendurada; teste que impede decoração flutuando
 - `tests/hanging_slab_check.gd`
 - Abismo com cara de abismo: névoa escura e brasas laranja nos buracos que machucam (`AbyssHaze`, criada pela KillZone); KillZone das salas 5 e 7 mais perto da borda da tela
 
@@ -184,6 +186,7 @@
 - `PauseMenu`: sem o `blocked`; o Esc é ignorado quando outro menu já pausou o jogo
 - Tema: estilo e cor de botão desativado (placa escurecida)
 ### Fixed
+- Estátua flutuando sobre o fosso de espinhos (Área 4) e estandartes mal posicionados (Áreas 2, 3 e 4)
 - Os atributos do player eram um recurso compartilhado da cena; agora cada player tem uma cópia (subir de nível não "vaza" para um Novo jogo)
 - Logotipo: o miolo das letras (o, d, A) ficava magenta; `solid_core` não preenche mais buracos do desenho
 - Descansar depois que um inimigo morto já tinha sumido dava erro ("previously freed instance") e os inimigos não voltavam (`enemy_respawner.gd`)

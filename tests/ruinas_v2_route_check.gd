@@ -36,6 +36,8 @@ func _run() -> void:
 	await _check_despertar()
 	await _check_limiar()
 	await _check_salao()
+	for scene in ["ruinas_01_despertar.tscn", "ruinas_02_escadaria.tscn", "ruinas_03_limiar.tscn", "ruinas_04_salao.tscn"]:
+		_check_decor_grounded(load(DIR + scene).instantiate())
 	root.get_node("SaveManager").delete_save()
 	if had_save:
 		DirAccess.rename_absolute(BACKUP, SAVE)
@@ -84,6 +86,35 @@ func _hop(p: Node, start: Vector2, dir: String, row: float, c0: float, c1: float
 
 func _landed(pos: Vector2, row: float, c0: float, c1: float) -> bool:
 	return absf(pos.y - py(row)) < 3.0 and pos.x > c0 * 32.0 and pos.x < (c1 + 1) * 32.0
+
+## Nada de decoração flutuando: o pé de cada estátua, coluna, estela etc. (o meio de 60% da largura)
+## tem que estar inteiro em cima de pedra, e o espaço logo acima do pé tem que estar livre.
+## O que é pendurado (nome "Pendurado...", ex.: estandarte) tem que tocar o teto em cima.
+func _check_decor_grounded(room: Node) -> void:
+	var terrain: TileMapLayer = room.get_node("Terrain")
+	var floating: Array[String] = []
+	for group in ["Decor", "DecorBack"]:
+		for d: Node in room.get_node(group).get_children():
+			var sprite := d as Sprite2D
+			if sprite == null or sprite.name.begins_with("Corrente"):
+				continue
+			if sprite.name.begins_with("Pendurado"):
+				var top_row := roundi((sprite.position.y + 2.0 - 11.0) / 32.0) - 1
+				if terrain.get_cell_source_id(Vector2i(floori(sprite.position.x / 32.0), top_row)) == -1:
+					floating.append("%s (%.0f, %.0f)" % [sprite.name, sprite.position.x, sprite.position.y])
+				continue
+			var row := roundi((sprite.position.y - 2.0 - 11.0) / 32.0)
+			var half := sprite.texture.get_width() * sprite.scale.x * 0.3
+			var ok := terrain.get_cell_source_id(Vector2i(floori(sprite.position.x / 32.0), row - 1)) == -1
+			var x := sprite.position.x - half
+			while x <= sprite.position.x + half:
+				if terrain.get_cell_source_id(Vector2i(floori(x / 32.0), row)) == -1:
+					ok = false
+				x += 8.0
+			if not ok:
+				floating.append("%s (%.0f, %.0f)" % [sprite.name, sprite.position.x, sprite.position.y])
+	check(floating.is_empty(), "%s: decoração toda apoiada no chão %s" % [room.name, floating])
+	room.free()
 
 func _check_despertar() -> void:
 	var p := await _open("ruinas_01_despertar.tscn")
@@ -140,9 +171,14 @@ func _check_salao() -> void:
 		[Vector2(83, -3), Vector3(-4, 84, 95), "torre -> sacada da saída"],
 		# rota de baixo: passa sob os arcos, fosso de espinhos e a torre em degraus
 		[Vector2(44, 6), Vector3(6, 49, 55), "chão: pula o fosso de espinhos"],
-		[Vector2(70, 6), Vector3(3, 72, 75), "chão -> 1º degrau da torre"],
+		[Vector2(70, 6), Vector3(3, 73, 75), "chão -> 1º degrau da torre"],
 		[Vector2(74, 3), Vector3(0, 76, 79), "1º -> 2º degrau"],
 		[Vector2(78, 0), Vector3(-3, 80, 83), "2º -> 3º degrau"],
+		# escadaria de volta à entrada (para quem caiu no começo)
+		[Vector2(17, 6), Vector3(3, 13, 15), "chão -> escadaria (1º degrau)", "move_left"],
+		[Vector2(13, 3), Vector3(0, 10, 12), "escadaria: 2º degrau", "move_left"],
+		[Vector2(10, 0), Vector3(-3, 7, 9), "escadaria: 3º degrau", "move_left"],
+		[Vector2(7, -3), Vector3(-6, 0, 6), "escadaria -> entrada da rota de cima", "move_left"],
 	]
 	for j: Array in jumps:
 		var start: Vector2 = j[0]

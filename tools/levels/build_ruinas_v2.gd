@@ -265,6 +265,17 @@ func deco(file: String, x: float, y: float, back := false) -> void:
 		s.scale = Vector2(0.5, 0.5)
 	own(s, parent)
 
+## Decoração pendurada (estandarte): o topo fica em `ceiling_y` (a face de baixo do teto).
+func hang(file: String, x: float, ceiling_y: float) -> void:
+	var s := Sprite2D.new()
+	var parent := room.get_node("Decor")
+	s.name = "Pendurado" + file.get_basename().to_pascal_case() + str(parent.get_child_count())
+	s.texture = load(DECO + file)
+	s.scale = Vector2(0.5, 0.5)
+	s.offset = Vector2(0, s.texture.get_height() / 2.0)
+	s.position = Vector2(x, ceiling_y - 2.0)
+	own(s, parent)
+
 ## Corrente pendurada de y0 até y1 (emenda vários pedaços de deco_corrente).
 func chain(x: float, y0: float, y1: float) -> void:
 	var tex: Texture2D = load(DECO + "deco_corrente.png")
@@ -334,7 +345,7 @@ func _run() -> void:
 	deco("estatua_colosso.png", cx(14), fy(4), true)
 	deco("deco_entulho.png", cx(8), fy(-20))
 	deco("deco_coluna_caida.png", cx(28), fy(-13))
-	deco("deco_estandarte.png", cx(40), fy(-24))
+	hang("deco_estandarte.png", cx(40), fy(-24))
 	deco("deco_cristais.png", cx(44), fy(-4))
 	deco("deco_coluna_quebrada.png", cx(36), fy(4))
 	finish("ruinas_02_escadaria.tscn", 48, fy(-25), fy(12))
@@ -350,28 +361,29 @@ func _run() -> void:
 	door_right(48, -6, "ruinas_04_salao.tscn")
 	deco("estatua_colosso.png", cx(20), fy(6), true)
 	deco("deco_estela_runa.png", cx(14), fy(6))
-	deco("deco_estandarte.png", cx(34), fy(-10))
+	hang("deco_estandarte.png", cx(34), fy(-10))
 	deco("deco_coluna_quebrada.png", cx(44), fy(-6))
 	deco("deco_cristais.png", cx(36), fy(6))
 	finish("ruinas_03_limiar.tscn", 48, fy(-10.5), fy(12))
 
 	# 4. Salão dos Colossos (4 x 2 telas): em cima, lajes penduradas alternadas com dois arcos de pedra
 	#    (só 7 lajes, para não poluir a tela de correntes) levam direto à saída alta; coluna quebrada com
-	#    Veio de Âmbar no 2º arco. Quem cai enfrenta Ocos e o fosso de espinhos, acha o nicho secreto
-	#    (parede rachada à esquerda) e volta pela torre em degraus. Desvio alto: Fragmento de Memória.
+	#    Veio de Âmbar no 2º arco. Quem cai enfrenta 6 Ocos, uma Mariposa e o fosso de espinhos, e volta
+	#    pela escadaria da esquerda (até a entrada) ou pela torre em degraus (até a saída); no pé da torre,
+	#    nicho secreto atrás de parede rachada. Desvio alto: Fragmento de Memória.
 	begin("Ruinas04Salao")
 	load_map("04_salao.txt")
 	place_marks()
 	door_left(-6, "ruinas_03_limiar.tscn")
 	door_right(96, -4, "ruinas_05_corredor.tscn")
 	hint(86, -4, [], "Curar com âmbar", PackedStringArray(["Q"]))
-	deco("estatua_colosso.png", cx(16), fy(6), true)
-	deco("estatua_colosso.png", cx(48), fy(6), true)
-	deco("deco_estela_runa.png", cx(4), fy(6))
-	deco("deco_rosto_colosso.png", cx(24), fy(6))
-	deco("deco_entulho.png", cx(64), fy(6))
-	deco("deco_coluna_caida.png", cx(12), fy(6))
+	deco("estatua_colosso.png", cx(24), fy(6), true)
+	deco("estatua_colosso.png", cx(52), fy(6), true)
+	deco("deco_rosto_colosso.png", cx(29), fy(6))
+	deco("deco_coluna_caida.png", cx(18), fy(6))
+	deco("deco_entulho.png", cx(66), fy(6))
+	deco("deco_estela_runa.png", cx(70), fy(6)) # aponta para o nicho secreto da torre
 	deco("deco_cristais.png", cx(92), fy(-4))
-	deco("deco_estandarte.png", cx(88), fy(-4))
+	hang("deco_estandarte.png", cx(88), fy(-18))
 	finish("ruinas_04_salao.tscn", 96, fy(-18), fy(12))
 	quit()
