@@ -245,6 +245,60 @@ tracks/0/keys = {
 "values": [51, 50, 49, 48]
 }
 
+[sub_resource type="Animation" id="Animation_attack_up"]
+resource_name = "attack_up"
+length = 0.45
+loop_mode = 0
+step = 0.01
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 0
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.04, 0.15, 0.27),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [54, 55, 56, 57]
+}
+
+[sub_resource type="Animation" id="Animation_attack_down"]
+resource_name = "attack_down"
+length = 0.45
+loop_mode = 0
+step = 0.01
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 0
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.04, 0.2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [60, 61, 62]
+}
+
+[sub_resource type="Animation" id="Animation_pogo"]
+resource_name = "pogo"
+length = 0.3
+loop_mode = 0
+step = 0.01
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 0
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.08, 0.18),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [66, 67, 68]
+}
+
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_player"]
 _data = {
 &"idle": SubResource("Animation_idle"),
@@ -252,6 +306,9 @@ _data = {
 &"jump": SubResource("Animation_jump"),
 &"fall": SubResource("Animation_fall"),
 &"attack": SubResource("Animation_attack"),
+&"attack_up": SubResource("Animation_attack_up"),
+&"attack_down": SubResource("Animation_attack_down"),
+&"pogo": SubResource("Animation_pogo"),
 &"dash": SubResource("Animation_dash"),
 &"cast": SubResource("Animation_cast"),
 &"hurt": SubResource("Animation_hurt"),
@@ -271,9 +328,9 @@ stats = SubResource("Resource_lvxji")
 position = Vector2(0, 28)
 scale = Vector2(0.333, 0.333)
 texture = ExtResource("3_sheet")
-offset = Vector2(0, -102)
+offset = Vector2(0, -137.5)
 hframes = 6
-vframes = 9
+vframes = 12
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1822825223]
 shape = SubResource("RectangleShape2D_dovo2")

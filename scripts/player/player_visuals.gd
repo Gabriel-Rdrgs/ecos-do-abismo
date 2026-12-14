@@ -6,6 +6,7 @@ extends Node
 const CORPSE_SCENE: PackedScene = preload("res://scenes/player/player_corpse.tscn")
 const SLASH_VFX: PackedScene = preload("res://scenes/vfx/vfx_slash.tscn")
 const DASH_VFX: PackedScene = preload("res://scenes/vfx/vfx_dash.tscn")
+const POGO_VFX: PackedScene = preload("res://scenes/vfx/vfx_pogo_ressonancia.tscn")
 const HEAL_VFX: PackedScene = preload("res://scenes/vfx/vfx_cura_ambar.tscn")
 ## Onde a luz da cura aparece: na runa do peito (relativo ao centro do corpo).
 const HEAL_VFX_OFFSET := Vector2(4, -12)
@@ -19,6 +20,7 @@ const SLASH_OFFSET_DOWN := Vector2(0, 42)
 ## o corpo usa a animação "attack" normal (só o corte gira).
 const ATTACK_UP_ANIMATION := &"attack_up"
 const ATTACK_DOWN_ANIMATION := &"attack_down"
+const POGO_ANIMATION := &"pogo"
 
 ## Estado do player -> nome da animação no AnimationPlayer.
 const ANIMATION_BY_STATE: Dictionary = {
@@ -82,8 +84,14 @@ func _animation_for(current: Player.State) -> StringName:
 func _on_attack_started(direction: Vector2i) -> void:
 	_spawn_slash(direction)
 
-## Pogo: um flash rápido no corpo para o quique ser sentido.
-func _on_pogo_bounced() -> void:
+## Pogo: o corpo sobe encolhido (animação "pogo"), um anel de ressonância fica no ponto
+## do acerto (no mundo, porque o player sobe e o anel não) e um flash rápido no corpo.
+## O estado continua ATTACK até o fim do golpe; depois a troca de estado toca o "jump".
+func _on_pogo_bounced(point: Vector2) -> void:
+	animation_player.play(POGO_ANIMATION)
+	var ring := POGO_VFX.instantiate() as Node2D
+	ring.global_position = point
+	player.get_tree().current_scene.add_child(ring)
 	sprite.self_modulate = Color(1.5, 1.5, 1.5)
 	var tween := create_tween()
 	tween.tween_property(sprite, "self_modulate", Color(1, 1, 1), 0.15)

@@ -73,7 +73,8 @@ res://
 - `scripts/player/player_combat.gd` — ataque físico. Liga a `AttackArea` durante o golpe e causa dano só em `HurtBox`.
   - Direção do golpe (`attack_direction`, `Vector2i`) lida no início: `move_up` (W/↑) → cima; `move_down` (S/↓) **no ar** → baixo; senão lado (espelhado por `facing_direction`). A forma da hitbox é uma cópia própria (`duplicate()`) e muda de posição/tamanho: lado = a da cena (34, −8; 52×28), cima `UP_OFFSET`/`UP_SIZE`, baixo `DOWN_OFFSET`/`DOWN_SIZE`.
   - **Pogo:** golpe para baixo que acerta uma `HurtBox` põe `velocity.y = pogo_velocity` (−400, export; 0 desliga) e devolve o dash (`can_dash`). No máximo um quique por golpe.
-  - Sinais `attack_started(direction)` (o visual cria o corte girado) e `pogo_bounced` (flash no corpo). O `player_visuals.gd` toca `attack_up`/`attack_down` se essas animações existirem; senão usa `attack`.
+  - Sinais `attack_started(direction)` (o visual cria o corte girado) e `pogo_bounced(point)`: o visual toca a animação `pogo`, cria `scenes/vfx/vfx_pogo_ressonancia.tscn` no ponto (no mundo) e dá um flash no corpo. O `player_visuals.gd` toca `attack_up`/`attack_down` no golpe (se não existirem, usa `attack`).
+  - Folha `ecovagante_sheet.png`: 6 colunas × 12 linhas, célula 284×299, linha de base 287 (`offset` do Sprite2D = −137,5). Linhas 9–11: `attack_up` (quadros 54–57), `attack_down` (60–62), `pogo` (66–68).
 - `scripts/player/player_magic.gd` — cast do Dardo de Eco
 - `scripts/player/player_dash.gd` — dash horizontal com custo de stamina
 - `scripts/player/player_rest.gd` (`class_name PlayerRest`, nó `Rest` com `StandTimer`) — o player na Âncora de Eco: `begin(face_x)` ajoelha virado para o altar, `stand_up()` levanta (0,35 s), `cancel()`. Sinais `rest_started`, `stand_started`, `rest_ended`. Enquanto `is_resting`: estado `REST`, sem input, parado e **sem levar dano**. O tempo da sequência é decidido pela Âncora.

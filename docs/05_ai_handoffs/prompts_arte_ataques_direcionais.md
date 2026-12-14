@@ -1,5 +1,9 @@
 # Prompts de Arte — Golpes para cima, para baixo e pogo (espada inicial)
 
+> **Status: integrado (14/12).** D1–D3 e V1 gerados e na folha do player / `assets/vfx/`.
+> Originais em `assets/source/` (`ecovagante_attack_up_tira.jpg`, `ecovagante_attack_down_tira.jpg`,
+> `ecovagante_pogo_tira.jpg`, `vfx_pogo_ressonancia_tira.jpg`).
+
 O código já existe: **W/↑ + ataque** bate para cima, **S/↓ + ataque no ar** bate para baixo (e quica no
 que acertar, o "pogo"). Enquanto a arte não chega, o corpo usa a animação de ataque de lado e só o
 corte (VFX) gira. Quando as tiras abaixo existirem, o `player_visuals.gd` passa a tocar

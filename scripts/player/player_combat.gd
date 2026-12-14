@@ -9,7 +9,8 @@ extends Node
 ## Disparado quando um golpe começa. direction: (±1, 0) lado, (0, -1) cima, (0, 1) baixo.
 signal attack_started(direction: Vector2i)
 ## Disparado quando o golpe para baixo acerta algo e o player quica.
-signal pogo_bounced
+## point = posição global da ponta da espada (onde o visual cria o anel de ressonância).
+signal pogo_bounced(point: Vector2)
 
 ## Velocidade vertical do quique do pogo (negativa = para cima). 0 desliga o pogo.
 @export var pogo_velocity: float = -400.0
@@ -138,4 +139,4 @@ func _pogo() -> void:
     _pogo_used = true
     player.velocity.y = pogo_velocity
     player.can_dash = true
-    pogo_bounced.emit()
+    pogo_bounced.emit(player.global_position + DOWN_OFFSET)

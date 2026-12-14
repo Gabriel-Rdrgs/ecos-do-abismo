@@ -96,8 +96,10 @@
 - `tests/directional_attack_check.gd`: golpe para cima, S no chão é golpe de lado, golpe para baixo acerta e quica uma vez, sem alvo não quica
 - Proposta de combate v2 e repertório de desafios de plataforma (`docs/01_game_design/combate_v2.md`), com as decisões do desenvolvedor (seção 6) e o Ground Pound em S + K no ar
 - Prompts da arte do pogo (quique e anel de ressonância) em `prompts_arte_ataques_direcionais.md`
+- **Arte dos golpes direcionais:** animações `attack_up`, `attack_down` e `pogo` do Vagante (linhas 9–11 da folha) e o anel de ressonância do pogo (`vfx_pogo_ressonancia`), criado no ponto do acerto
 
 ### Changed
+- Folha do player com células mais altas (299 px, linha de base 287) para caber a espada para cima/baixo; `offset` do `Sprite2D` do player e do corpo passa a −137,5 e `vframes` a 12. O `process_art.py` aceita a opção `"AIR"` (poses no ar alinhadas pelo último quadro)
 - **Magia rebalanceada** (ficava de longe disparando sem parar): mana máxima `20 + (INT + FTH) * 4` (era `30 + (INT + FTH) * 8`; o Vagante cai de 182 para 96); Dardo de Eco custa 24 de mana e 8 de stamina (era 8/5) e vai até 280 px (era 750); Lança Cristalina 48/12 (era 16/8), 360 px; intervalo entre magias 0,5 s (era 0,35). No fim do alcance o projétil se desfaz com a faísca. `lifetime` virou `max_range` (px)
 - **Tileset v2:** cenário das Ruínas com peças "dual grid" pintadas pela IA sobre moldes (16 combinações de vizinhos, com variações), no lugar das tiras coladas. Degraus, quinas e lajes finas vêm desenhados; plataforma vira laje caída; porta do chefe vira pilar do mesmo material
 - Sombra do cenário mais suave (só o fundo dos blocos grandes) e com alcance maior (sem bordas duras)

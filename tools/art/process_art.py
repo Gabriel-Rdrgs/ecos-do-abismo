@@ -34,7 +34,9 @@ SRC = ROOT / "assets" / "source"
 STAND_PX = 192   # altura do personagem em pé na folha final
 COLUMNS = 6
 # (nome da linha na folha, arquivo em assets/source, quadros, altura_em_pe na imagem original
-#  [, cor de destaque para o recorte: padrão TEAL; use EMBER quando a tira tem brilho âmbar])
+#  [, opções: "EMBER" = recorte com destaque âmbar (padrão TEAL);
+#     "AIR" = pose no ar: os quadros mantêm a altura relativa da tira original e o ÚLTIMO
+#     quadro fica com os pés na linha de base (os outros podem passar dela, ex.: espada para baixo)])
 ANIMS = [
     ("idle", "ecovagante_idle_tira.jpg", 4, 442),
     ("run", "ecovagante_run_tira.jpg", 6, 425),
@@ -45,6 +47,9 @@ ANIMS = [
     ("hurt_death", "ecovagante_hurt_death_tira.jpg", 6, 405),
     ("heal", "ecovagante_cura_tira.jpg", 4, 444, "EMBER"),
     ("rest", "ecovagante_descanso_tira.jpg", 6, 678),
+    ("attack_up", "ecovagante_attack_up_tira.jpg", 4, 335),
+    ("attack_down", "ecovagante_attack_down_tira.jpg", 3, 725, "AIR"),
+    ("pogo", "ecovagante_pogo_tira.jpg", 3, 775, "AIR"),
 ]
 # (arquivo, saída, quadros, escala)
 VFX = [
@@ -58,6 +63,7 @@ VFX = [
     ("vfx_ancora_despertar_tira.jpg", "vfx_ancora_despertar.png", 6, 0.5),
     ("vfx_memoria_perdida_tira.jpg", "vfx_memoria_perdida.png", 6, 0.5),
     ("vfx_lanca_cristalina_tira.jpg", "vfx_lanca_cristalina.png", 4, 0.5),
+    ("vfx_pogo_ressonancia_tira.jpg", "vfx_pogo_ressonancia.png", 4, 0.25),
 ]
 # Teclas na ordem em que aparecem na imagem (linha de cima, depois a de baixo, da esquerda p/ direita)
 KEY_NAMES = ["e", "j", "k", "a", "d", "space", "shift"]
@@ -172,28 +178,35 @@ def anchor_x(fr: np.ndarray) -> float:
 
 
 def build_player_sheet() -> None:
+    """Cada quadro guarda "drop": quanto o pé do recorte fica ABAIXO da linha de base
+    (0 = pés na linha; só as animações "AIR" têm valores diferentes de 0)."""
     anims = {}
-    for name, file, n, stand_h, *accent in ANIMS:
+    for name, file, n, stand_h, *opts in ANIMS:
         s = STAND_PX / stand_h
         frames = []
-        rgba = key_color(SRC / file, EMBER if accent == ["EMBER"] else TEAL, MAGENTA)
-        for crop in split_frames(rgba, n):
+        rgba = key_color(SRC / file, EMBER if "EMBER" in opts else TEAL, MAGENTA)
+        parts = split_frames(rgba, n, keep_y=True)
+        ref_bottom = parts[-1][1] + parts[-1][0].shape[0]
+        for crop, top in parts:
             im = Image.fromarray(crop).resize(
                 (max(1, round(crop.shape[1] * s)), max(1, round(crop.shape[0] * s))), Image.LANCZOS)
             fr = np.asarray(im)
-            frames.append((fr, anchor_x(fr)))
+            drop = round((top + crop.shape[0] - ref_bottom) * s) if "AIR" in opts else 0
+            frames.append((fr, anchor_x(fr), drop))
         anims[name] = frames
-    left = max(ax for v in anims.values() for _, ax in v)
-    right = max(fr.shape[1] - ax for v in anims.values() for fr, ax in v)
+    left = max(ax for v in anims.values() for _, ax, _ in v)
+    right = max(fr.shape[1] - ax for v in anims.values() for fr, ax, _ in v)
     half = int(np.ceil(max(left, right))) + 4
     cw = 2 * half
-    ch = max(fr.shape[0] for v in anims.values() for fr, _ in v) + 12
-    base = ch - 4
+    above = max(fr.shape[0] - d for v in anims.values() for fr, _, d in v)
+    below = max(max(d for v in anims.values() for _, _, d in v), 0)
+    base = above + 8
+    ch = base + below + 4
     sheet = Image.new("RGBA", (cw * COLUMNS, ch * len(anims)), (0, 0, 0, 0))
     meta = {"cell_w": cw, "cell_h": ch, "baseline_y": base, "columns": COLUMNS, "rows": {}}
     for r, (name, frames) in enumerate(anims.items()):
-        for c, (fr, ax) in enumerate(frames):
-            sheet.alpha_composite(Image.fromarray(fr), (int(round(c * cw + half - ax)), base - fr.shape[0] + r * ch))
+        for c, (fr, ax, d) in enumerate(frames):
+            sheet.alpha_composite(Image.fromarray(fr), (int(round(c * cw + half - ax)), base + d - fr.shape[0] + r * ch))
         meta["rows"][name] = {"row": r, "frames": len(frames)}
     out = ROOT / "assets" / "sprites" / "player"
     sheet.save(out / "ecovagante_sheet.png", optimize=True)

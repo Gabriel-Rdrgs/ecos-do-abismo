@@ -1,7 +1,7 @@
 {
   "cell_w": 284,
-  "cell_h": 212,
-  "baseline_y": 208,
+  "cell_h": 299,
+  "baseline_y": 287,
   "columns": 6,
   "rows": {
     "idle": {
@@ -39,6 +39,18 @@
     "rest": {
       "row": 8,
       "frames": 6
+    },
+    "attack_up": {
+      "row": 9,
+      "frames": 4
+    },
+    "attack_down": {
+      "row": 10,
+      "frames": 3
+    },
+    "pogo": {
+      "row": 11,
+      "frames": 3
     }
   }
 }
