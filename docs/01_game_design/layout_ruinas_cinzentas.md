@@ -1,7 +1,85 @@
-# Layout das Ruínas Cinzentas — RASCUNHO (decisões de 14/12/2026 aplicadas)
+# Layout das Ruínas Cinzentas
 
-> **Status: rascunho jogável montado (14/12/2026)** em `scenes/world/ruinas/` (salas 1–9). Falta jogar de ponta a ponta e ajustar distâncias;
-> dash ainda vem liberado desde o início (a trava é o próximo passo), o chefe é um Oco grande provisório e a sala 9 só tem a placa de fim.
+> **Status (14/12/2026):** o rascunho 1 (8 salas pequenas, mais abaixo) foi jogado e ficou **curto, fácil e "de plataforma solta"**.
+> A **versão 2** logo abaixo é uma **proposta aguardando aprovação**; nada dela foi construído ainda.
+
+## Versão 2 — proposta
+
+### O que o teste do rascunho 1 mostrou
+- Curto demais para um tutorial (cada sala tem pouco mais de 1 tela).
+- Fácil demais; inimigos mal distribuídos.
+- Plataformas flutuando no vazio não convencem (nem como jogo, nem como ruína).
+- Placas muito próximas umas das outras.
+- Falta verticalidade e falta um segundo tipo de inimigo.
+
+### Princípios (a lição dos níveis iniciais de Hollow Knight, sem copiar mapa)
+1. **Ensinar pelo espaço, não pela placa.** A placa aparece só onde o jogador precisa dela, e há **pelo menos 1 tela inteira** entre duas placas. Máximo de ~6 placas na área toda.
+2. **Plataforma presa na arquitetura:** beirais saindo da parede, escadas quebradas, vigas, lajes penduradas por correntes. Laje solta no ar só de vez em quando.
+3. **Cair quase nunca mata.** Cair leva a um andar de baixo (com inimigo, segredo ou caminho de volta). Abismo com morte (`KillZone`) só em 2–3 lugares bem marcados (névoa, bordas quebradas).
+4. **Áreas grandes nos dois eixos:** cada área tem andar de cima e de baixo, 2–3 rotas e pelo menos um desvio com recompensa.
+5. **Laços e atalhos:** o atalho grande (7 → 3) e mais 2 pequenos (portinha ou parede que se abre por um lado e volta para a Âncora).
+6. **Segredos:** paredes rachadas que quebram com ataque, escondendo veio de âmbar ou memória.
+7. **Ritmo:** calmo → inimigo → desafio de plataforma → descanso. Nada de duas placas, dois combates e dois buracos em sequência.
+8. **Dificuldade por posição:** inimigo na beirada, em plataforma estreita, em dupla; voador sobre buraco. O Oco fica um pouco mais rápido.
+
+### Tamanho
+A tela no jogo mostra **24 × 13,5 tiles** (zoom 1,5). A área passa de ~1 tela por sala para **2 a 8 telas por área**.
+Meta: **25–35 minutos** na primeira vez (antes: ~8).
+
+```
+ [1] Despertar ──(queda sem volta)──┐
+                                    ▼
+                         [2] Escadaria Partida (desce)
+                                    │
+                                    ▼
+             ┌──────── [3] ⚓ Limiar ──────────► [4] Salão dos Colossos (2 andares)
+             │          porta trancada                      │
+             │                                              ▼
+             │                                 [5] Ponte das Correntes (abismo)
+             │                                              │
+             │                                              ▼
+             │                                 [6] Poço da Galeria (sobe) ★ Dash
+             │                                              │
+             └────── atalho ───── [7] ⚓ Colosso ◄──────────┘
+                                         │ gates de dash
+                                         ▼
+                                 [8] ☠ Arena ── [9] Visão ──► Santuário
+```
+
+| # | Área | Telas (L × A) | O que acontece | Inimigos | Coletáveis / segredos | Placas |
+|---|---|---|---|---|---|---|
+| 1 | **Despertar** | 3 × 1 | Acorda; rampa de entulho, degraus altos, estátua gigante ao fundo. Termina numa **queda sem volta** para a área 2. | — | — | A/D no início; Espaço no 1º degrau alto (1 tela depois) |
+| 2 | **Escadaria Partida** | 2 × 3 | Desce em zigue-zague por escadas quebradas. **1º Oco sozinho** num patamar largo. Um buraco leva ao andar de baixo (não mata). | 2 Ocos (separados) | Parede rachada com **Veio de Âmbar** | J antes do 1º Oco |
+| 3 | **Âncora do Limiar** ⚓ | 2 × 2 | Primeira Âncora. Porta trancada (atalho que abre de 7). | — | — | E perto da Âncora |
+| 4 | **Salão dos Colossos** | 4 × 2 | Andar de cima por beirais e vigas (voadores); andar de baixo com Ocos em dupla, para quem cai. Os dois se juntam no fim. Desvio alto. | 3 Ocos + 2 voadores | **Fragmento de Memória** (desvio alto) | Q (âmbar) depois da 1ª luta |
+| 5 | **Ponte das Correntes** | 4 × 1,5 | Abismo com morte (o único grande): lajes penduradas, ponte estreita. Ensina a sombra de eco. | 1 Oco na ponte + 2 voadores sobre o abismo | Parede rachada → atalho de volta | K (magia), para o voador |
+| 6 | **Poço da Galeria** | 2 × 4 | Sobe por beirais nas paredes e estátuas; 2 desvios. No topo, a **Estátua do Colosso Veloz → Dash**. | 2 Ocos + 1 voador | **Olhar Faminto** (desvio) | Shift ao ganhar o dash |
+| 7 | **Âncora do Colosso** ⚓ | 3 × 2 | Segunda Âncora. 3 gates de dash, cada um mais difícil. Abre o **atalho para 3**. | 2 Ocos | **Fôlego do Colosso** (atrás de um vão opcional) | — |
+| 8 | **Arena do Guardião** ☠ | 2 × 1,5 | Chefe (provisório até a arte do Guardião). | Chefe | — | — |
+| 9 | **Câmara da Visão** | 1 × 1 | Visão animada; saída para o Santuário. | — | **Lança Cristalina** | — |
+
+### Inimigo novo (escolher 1)
+- **A — Mariposa de Cinza (voadora)** — *recomendado.* Flutua em onda; vê o player, recua (aviso) e **mergulha em linha reta**; erra e sobe de novo. 2–3 golpes. Ensina atacar no ar, usar magia e esquivar para o lado. Funciona sobre buracos e no andar de cima: é ela que dá sentido à verticalidade.
+- **B — Oco Escudeiro.** Escudo na frente bloqueia; só toma dano por trás ou depois de golpear. Ensina paciência (bem Souls), mas é mais um inimigo de chão.
+- **C — Rastejante de Ruína.** Anda pelo chão, paredes e tetos dos blocos; não ataca, machuca no contato. Simples, bom para "povoar" plataformas.
+
+### Mecânicas novas que a versão 2 pede
+- **Parede rachada** (quebra com 2–3 ataques; vai no save).
+- **Portinha de um lado só** (o mesmo código do atalho 7 → 3).
+- **Inimigo novo** (IA + arte pelo ChatGPT/Gemini; antes disso, com placeholder).
+- Arte: **beiral preso na parede** e **laje com correntes** (prompt novo para o tileset).
+- Oco: perseguição 90 → 110 px/s (ajuste fino depois de jogar).
+
+### Ordem de construção (se aprovado)
+1. Parede rachada + portinha de um lado + dash travado até ganhar (tudo com save).
+2. Inimigo novo com placeholder.
+3. Áreas 1–4 com a geometria nova → você joga e ajusta.
+4. Áreas 5–9 → você joga e ajusta.
+5. Arte (beiral, correntes, inimigo novo, Guardião, visão, parallax).
+
+---
+
+## Rascunho 1 (construído em `scenes/world/ruinas/`, será substituído pela versão 2)
 
 Base no GDD 3.2: bioma tutorial da Era dos Colossos, introdução ao Eco, chefe **Guardião das Sombras**,
 habilidade **Dash**, primeira visão (falha do Eco Perfeito), saída para o **Santuário das Almas**.
@@ -48,7 +126,7 @@ A **Coração de Âmbar** fica para o Santuário/próximo bioma.
 
 ### Encontro guiado (sala 4)
 1. Entrada no alto de uma rampa: o jogador **vê o Oco de longe**, patrulhando de costas, antes de ser visto.
-2. Primeiro Oco **sozinho** em chão plano e largo: espaço para errar, ver o **aviso laranja** e
+2. Primeiro Oco **sozinho** em chão plano e largo: espaço para errar, ver a **pose de aviso** e
    aprender a esquivar (dash para trás) e bater na **recuperação**.
 3. Depois de matar: o eco ganho aparece na HUD (primeiro eco do jogo).
 4. Mais à frente, **dois Ocos** espaçados: o segundo só percebe o player quando o primeiro está quase morto.
