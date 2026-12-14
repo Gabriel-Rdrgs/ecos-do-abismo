@@ -124,24 +124,25 @@ func _check_salao() -> void:
 	var p := await _open("ruinas_04_salao.tscn")
 	var jumps := [
 		# [início (coluna, linha), destino (linha, coluna inicial, coluna final), nome]
-		# rota de cima: lajes penduradas (as de 3 colunas têm uma corrente só e viram) até a saída alta
+		# rota de cima: lajes penduradas (as de 3 colunas têm uma corrente só e viram) e arcos até a saída alta
 		[Vector2(6, -6), Vector3(-6, 10, 14), "entrada -> laje 1"],
 		[Vector2(14, -6), Vector3(-5, 18, 20), "laje 1 -> laje 2 (uma corrente)"],
 		[Vector2(20, -5), Vector3(-7, 24, 28), "laje 2 -> laje 3 (sobe 2)"],
-		[Vector2(28, -7), Vector3(-6, 32, 35), "laje 3 -> laje 4"],
-		[Vector2(35, -6), Vector3(-5, 39, 41), "laje 4 -> laje 5 (uma corrente)"],
-		[Vector2(41, -5), Vector3(-6, 45, 47), "laje 5 -> laje 6 (uma corrente)"],
-		[Vector2(47, -6), Vector3(-7, 51, 55), "laje 6 -> laje 7"],
-		[Vector2(54, -7), Vector3(-10, 56, 59), "laje 7 -> viga do âmbar"],
-		[Vector2(59, -10), Vector3(-5, 60, 63), "viga do âmbar -> laje 8 (desce)"],
-		[Vector2(63, -5), Vector3(-5, 67, 69), "laje 8 -> laje 9 (uma corrente)"],
-		[Vector2(69, -5), Vector3(-3, 73, 76), "laje 9 -> laje 10"],
-		[Vector2(76, -3), Vector3(-4, 80, 95), "laje 10 -> sacada da saída"],
-		# rota de baixo: fosso de espinhos e a torre de volta
-		[Vector2(39, 6), Vector3(6, 44, 52), "chão: pula o fosso de espinhos"],
-		[Vector2(73, 6), Vector3(3, 75, 79), "chão -> beiral da torre"],
-		[Vector2(76, 3), Vector3(0, 69, 72), "beiral -> laje da torre", "move_left"],
-		[Vector2(71, 0), Vector3(-3, 73, 76), "laje da torre -> laje 10 (atravessa por baixo)"],
+		[Vector2(28, -7), Vector3(-6, 31, 38), "laje 3 -> 1º arco"],
+		[Vector2(38, -6), Vector3(-5, 42, 44), "1º arco -> laje 4 (uma corrente)"],
+		[Vector2(44, -5), Vector3(-6, 48, 52), "laje 4 -> laje 5"],
+		[Vector2(52, -6), Vector3(-7, 56, 58), "laje 5 -> 2º arco"],
+		[Vector2(58, -7), Vector3(-10, 59, 60), "2º arco -> coluna do âmbar"],
+		[Vector2(60, -10), Vector3(-7, 61, 63), "coluna -> 2º arco (desce)"],
+		[Vector2(63, -7), Vector3(-6, 67, 69), "2º arco -> laje 6 (uma corrente)"],
+		[Vector2(69, -6), Vector3(-4, 73, 76), "laje 6 -> laje 7"],
+		[Vector2(76, -4), Vector3(-3, 80, 83), "laje 7 -> torre"],
+		[Vector2(83, -3), Vector3(-4, 84, 95), "torre -> sacada da saída"],
+		# rota de baixo: passa sob os arcos, fosso de espinhos e a torre em degraus
+		[Vector2(44, 6), Vector3(6, 49, 55), "chão: pula o fosso de espinhos"],
+		[Vector2(70, 6), Vector3(3, 72, 75), "chão -> 1º degrau da torre"],
+		[Vector2(74, 3), Vector3(0, 76, 79), "1º -> 2º degrau"],
+		[Vector2(78, 0), Vector3(-3, 80, 83), "2º -> 3º degrau"],
 	]
 	for j: Array in jumps:
 		var start: Vector2 = j[0]

@@ -289,6 +289,7 @@ já devem ser construídas com as lajes e a linguagem de buracos novas.
 - [x] (b2) Lajes penduradas (2 correntes fixas, 1 corrente vira) e Área 4 refeita (saída alta, chão de baixo com fosso, nicho secreto e torre de volta).
 - [x] (b3) Espaço vazio B (Área 3): poço de lajes até a viga de cima, Veio de Âmbar e cristais no fundo.
 - [x] (b4) Abismo: névoa escura + brasas laranja automáticas; KillZone perto da borda da câmera. (Falta: luz teal + estela nos buracos de passagem.)
+- [x] (b5) Equilíbrio visual (pedido do dev): Área 4 com 7 lajes + 2 arcos + torre em degraus (11 correntes em vez de ~19); correntes mais finas e apagadas. Regra: no máximo ~4 correntes por tela.
 
 ## Perguntas antes de implementar
 1. **Espaço vazio:** é o candidato **A** (sala 6, Galeria, o screenshot), o **B** (bolsão à direita do pilar na

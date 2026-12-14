@@ -355,9 +355,10 @@ func _run() -> void:
 	deco("deco_cristais.png", cx(36), fy(6))
 	finish("ruinas_03_limiar.tscn", 48, fy(-10.5), fy(12))
 
-	# 4. Salão dos Colossos (4 x 2 telas): em cima, lajes penduradas (as de uma corrente giram e derrubam)
-	#    e Mariposas levam direto à saída alta. Quem cai enfrenta Ocos e o fosso de espinhos, acha o nicho
-	#    secreto (parede rachada à esquerda) e volta pela torre da direita. Desvio alto: Fragmento de Memória.
+	# 4. Salão dos Colossos (4 x 2 telas): em cima, lajes penduradas alternadas com dois arcos de pedra
+	#    (só 7 lajes, para não poluir a tela de correntes) levam direto à saída alta; coluna quebrada com
+	#    Veio de Âmbar no 2º arco. Quem cai enfrenta Ocos e o fosso de espinhos, acha o nicho secreto
+	#    (parede rachada à esquerda) e volta pela torre em degraus. Desvio alto: Fragmento de Memória.
 	begin("Ruinas04Salao")
 	load_map("04_salao.txt")
 	place_marks()
@@ -366,9 +367,8 @@ func _run() -> void:
 	hint(86, -4, [], "Curar com âmbar", PackedStringArray(["Q"]))
 	deco("estatua_colosso.png", cx(16), fy(6), true)
 	deco("estatua_colosso.png", cx(48), fy(6), true)
-	deco("estatua_colosso.png", cx(70), fy(6), true)
 	deco("deco_estela_runa.png", cx(4), fy(6))
-	deco("deco_rosto_colosso.png", cx(34), fy(6))
+	deco("deco_rosto_colosso.png", cx(24), fy(6))
 	deco("deco_entulho.png", cx(64), fy(6))
 	deco("deco_coluna_caida.png", cx(12), fy(6))
 	deco("deco_cristais.png", cx(92), fy(-4))

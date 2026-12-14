@@ -19,7 +19,10 @@ const SLAB_MIDDLE_TEX: Array[Texture2D] = [
 ]
 const SLAB_RIGHT_TEX: Texture2D = preload("res://assets/tilesets/ruinas/ruinas_laje_dir.png")
 const CHAIN_TEX: Texture2D = preload("res://assets/sprites/world/ruinas/deco_corrente.png")
-const CHAIN_SCALE := 0.5
+## Corrente mais fina e apagada que a decoração comum: ela é informação de fundo; quem tem que saltar aos
+## olhos é a laje (onde pisar). Ajuste aqui se a sala ficar "poluída" de linhas verticais.
+const CHAIN_SCALE := 0.4
+const CHAIN_TINT := Color(0.7, 0.68, 0.72)
 const DUST_VFX: PackedScene = preload("res://scenes/vfx/vfx_dust.tscn")
 
 @export_range(1, 2) var chain_count: int = 2:
@@ -153,7 +156,7 @@ func _draw() -> void:
 		while y < bottom - 1.0:
 			var h := minf(piece, bottom - y)
 			draw_texture_rect_region(CHAIN_TEX, Rect2(x - chain_w / 2.0, y, chain_w, h),
-				Rect2(0, 0, CHAIN_TEX.get_width(), h / CHAIN_SCALE))
+				Rect2(0, 0, CHAIN_TEX.get_width(), h / CHAIN_SCALE), CHAIN_TINT)
 			y += piece
 	if _pivot != null:
 		_pivot.queue_redraw()
