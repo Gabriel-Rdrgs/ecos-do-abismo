@@ -106,7 +106,7 @@ func _checks() -> void:
 	# pega o Veio de Âmbar da sala B
 	var vein = current_scene.get_node("AmberVein")
 	p.global_position = vein.global_position
-	await wait(0.2)
+	await wait(1.8) # cerimônia (jogo pausado) até o âmbar entrar no player
 	check(p.amber.upgrades == 1, "veio coletado")
 	check(gm().collected_items.has(B + "::AmberVein"), "chave com a cena: %s" % str(gm().collected_items))
 

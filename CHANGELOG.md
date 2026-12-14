@@ -148,6 +148,10 @@
 - Variação do 2º colosso do Salão (capuz rachado, espada quebrada)
 - Teste: nada de pedra ou plataforma solta no ar nas Áreas 1–4; um único Veio de Âmbar no nível 1
 
+- Cerimônia de item útil (`ItemGetSequence`): Veio de Âmbar e memórias sobem, brilham e entram no Eco-Vagante com o jogo pausado; depois o letreiro. A HUD pulsa o âmbar quando o máximo sobe
+- Tela de nova habilidade (`AbilityGetScreen`, estilo Hollow Knight) para o Dash: jogo pausado, raios, medalhão com arte única (`habilidade_dash.png`), nome, descrição e tecla; "J Continuar"
+- Teste `tests/item_get_check.gd` (as duas cerimônias)
+
 ### Changed
 - Eco Residual só cura ao acertar criaturas (parede rachada e espinhos não contam)
 - `EnemyMothVisuals` troca o desenho provisório por `Sprite2D` + `AnimationPlayer`

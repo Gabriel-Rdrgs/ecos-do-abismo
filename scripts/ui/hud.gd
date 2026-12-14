@@ -19,6 +19,8 @@ const AMBER_ICON_SPENT: Texture2D = preload("res://assets/ui/hud/icone_ambar_gas
 @onready var medallion: TextureRect = $Root/Medallion
 @onready var crystal_glow: TextureRect = $Root/Medallion/CrystalGlow
 @onready var eco_label: Label = $Root/EcoRow/EcoLabel
+## Máximo de lascas da última vez (-1 = ainda não recebeu): para saber quando ele sobe.
+var _amber_max: int = -1
 @onready var amber_icon: TextureRect = $Root/AmberRow/AmberIcon
 @onready var amber_label: Label = $Root/AmberRow/AmberLabel
 ## Magia ativa: ícone + nome ("Dardo de Eco"), com "[R]" se dá para trocar.
@@ -81,9 +83,22 @@ func _on_residual_recovered(_amount: int) -> void:
 	hp_bar.flash()
 
 ## Lascas restantes; sem nenhuma, o ícone vira a lasca gasta (opaca e rachada).
-func _on_shards_changed(current: int, _maximum: int) -> void:
+## O máximo subiu (Veio de Âmbar): o ícone pulsa dourado.
+func _on_shards_changed(current: int, maximum: int) -> void:
 	amber_label.text = str(current)
 	amber_icon.texture = AMBER_ICON if current > 0 else AMBER_ICON_SPENT
+	if _amber_max >= 0 and maximum > _amber_max:
+		_pulse_amber()
+	_amber_max = maximum
+
+func _pulse_amber() -> void:
+	amber_icon.pivot_offset = amber_icon.size / 2.0
+	var tween := create_tween()
+	for i in 3:
+		tween.tween_property(amber_icon, "scale", Vector2.ONE * 1.6, 0.14).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+		tween.parallel().tween_property(amber_icon, "modulate", Color(1.8, 1.4, 0.8), 0.14)
+		tween.tween_property(amber_icon, "scale", Vector2.ONE, 0.22)
+		tween.parallel().tween_property(amber_icon, "modulate", Color.WHITE, 0.22)
 
 ## Ganhou eco: o número conta até o valor novo. Perdeu (morte): muda na hora.
 func _on_eco_changed(amount: int) -> void:

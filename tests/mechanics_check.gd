@@ -72,6 +72,13 @@ func _check_dash() -> void:
 	p.global_position = pickup.global_position
 	await wait(0.4)
 	check(p.get("abilities").has(&"dash"), "tocar a estátua do Colosso Veloz dá o Dash")
+	# cerimônia + tela de nova habilidade (jogo pausado): espera abrir e fecha
+	await wait(2.2)
+	for n: Node in current_scene.get_children():
+		if n.has_signal("closed") and n.has_method("close"):
+			n.call("close")
+	await wait(1.0)
+	check(not paused, "a tela de nova habilidade fecha e o jogo volta")
 	check(not is_instance_valid(pickup) or pickup.is_queued_for_deletion(), "o item some")
 
 	# atravessa para a sala 7 pela porta: o Dash vai junto
@@ -111,6 +118,12 @@ func _check_breakable_wall() -> void:
 
 func _check_one_way_door() -> void:
 	var p: Node = await _load(TEST_LEVEL)
+	await wait(2.0) # o spawn da cena de teste fica em cima de uma memória: espera a cerimônia acabar
+	check(not paused, "cena de teste: a cerimônia da memória acaba e o jogo volta")
+	for item: Node in current_scene.find_children("*", "Area2D", true, false):
+		var path: String = item.get_script().resource_path if item.get_script() else ""
+		if path.ends_with("memory_pickup.gd") or path.ends_with("amber_vein.gd"):
+			item.queue_free() # pegar item pausa o jogo (cerimônia): aqui só importa a porta
 	var door: Node2D = current_scene.get_node("PortaDeUmLado")
 	var floor_y := door.global_position.y + 36.0 # centro do player em pé
 	p.global_position = Vector2(door.global_position.x + 52.0, floor_y) # lado direito: o errado
