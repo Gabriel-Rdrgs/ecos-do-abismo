@@ -143,6 +143,11 @@
 - `tests/hanging_slab_check.gd`
 - Abismo com cara de abismo: névoa escura e brasas laranja nos buracos que machucam (`AbyssHaze`, criada pela KillZone); KillZone das salas 5 e 7 mais perto da borda da tela
 
+- Beiral de parede: plataforma presa numa parede de um lado só é desenhada como viga que sai da pedra com escora inclinada (arte recortada da referência do desenvolvedor, `build_ledge()`)
+- `SupportPillar`: coluna de sustentação no fundo, sob os andares largos (nada parece solto no ar)
+- Variação do 2º colosso do Salão (capuz rachado, espada quebrada)
+- Teste: nada de pedra ou plataforma solta no ar nas Áreas 1–4; um único Veio de Âmbar no nível 1
+
 ### Changed
 - Eco Residual só cura ao acertar criaturas (parede rachada e espinhos não contam)
 - `EnemyMothVisuals` troca o desenho provisório por `Sprite2D` + `AnimationPlayer`
@@ -181,6 +186,11 @@
 
 - Vagante Cinzento: INT inicial 9 → 10 (atende ao requisito INT ≥ 10 do Dardo de Eco). Eco máximo passa de 174 para 182; dano do Dardo de 41 para 42
 - `player.gd` ganhou `class_name Player`
+
+- Área 3 (Limiar) refeita: fosso de espinhos que ensina o golpe para baixo (pogo) perto da Âncora, colunata partida com beiral e laje de uma corrente até a torre da saída, abóbada no lugar do vazio de cima
+- Área 2 (Escadaria): degraus e bloco soltos no ar trocados por beirais de parede; colunas de sustentação; nicho secreto com Fragmento de Memória
+- Área 4 (Salão): desvio alto com laje curta pendurada no beiral, beiral de parede e laje comprida (nada solto)
+- Cura rara: um único Veio de Âmbar no nível 1, na Âncora do Colosso (sala 7), depois do vão do dash e antes do chefe
 
 ### Removed
 - Tileset v1 (`ruinas_chao/teto/parede/quinas/miolo/plataforma_*.png` e `build_tileset()`); as pinturas originais continuam em `assets/source/`

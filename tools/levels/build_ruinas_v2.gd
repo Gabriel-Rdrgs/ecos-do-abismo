@@ -289,6 +289,18 @@ func hang(file: String, x: float, ceiling_y: float) -> void:
 	s.position = Vector2(x, ceiling_y - 2.0)
 	own(s, parent)
 
+## Coluna de sustentação (só visual, atrás do cenário) em pé no chão `floor_y`, até a face de baixo
+## do piso de cima `top_y`: os andares largos ficam apoiados em vez de soltos no ar.
+func pillar(x: float, floor_y: float, top_y: float) -> void:
+	var parent := room.get_node("DecorBack")
+	var col := Node2D.new()
+	col.name = "Sustentacao%d" % parent.get_child_count()
+	col.set_script(load("res://scripts/world/support_pillar.gd"))
+	col.position = Vector2(x, floor_y + 2.0)
+	col.modulate = Color(0.66, 0.7, 0.76)
+	own(col, parent)
+	col.set("height", floor_y + 2.0 - top_y)
+
 ## Corrente pendurada de y0 até y1 (emenda vários pedaços de deco_corrente).
 func chain(x: float, y0: float, y1: float) -> void:
 	var tex: Texture2D = load(DECO + "deco_corrente.png")
@@ -347,15 +359,22 @@ func _run() -> void:
 	finish("ruinas_01_despertar.tscn", 67, fy(-2.5), fy(11))
 
 	# 2. Escadaria Partida (2 x 3 telas): desce em zigue-zague; 1º Oco sozinho no patamar largo,
-	#    buracos levam ao andar de baixo (não matam), parede rachada com Veio de Âmbar.
+	#    buracos levam ao andar de baixo (não matam), parede rachada com um Fragmento de Memória.
+	#    Nada solto no ar: os andares largos ficam em colunas de sustentação (fundo) e a volta do fundo
+	#    para o andar do meio é por beirais presos na parede.
 	begin("Ruinas02Escadaria")
 	load_map("02_escadaria.txt")
 	place_marks()
 	entry("queda", Vector2(mx(4) + 16, fy(-26)), 1, 0.0) # cai do Despertar pelo poço do teto
 	door_right(48, 4, "ruinas_03_limiar.tscn")
 	hint(11, -20, ["j"], "Atacar")
-	deco("estatua_colosso.png", cx(34), fy(-13), true)
-	deco("estatua_colosso.png", cx(14), fy(4), true)
+	pillar(cx(12), fy(-4), fy(-18))   # sob a sacada A
+	pillar(cx(19), fy(-4), fy(-11))   # sob o patamar B
+	pillar(cx(38), fy(-4), fy(-11))
+	pillar(cx(10), fy(4), fy(-2))     # sob o andar C
+	pillar(cx(24), fy(4), fy(-2))
+	deco("estatua_colosso.png", cx(30), fy(-13), true)
+	deco("estatua_colosso.png", cx(16), fy(4), true)
 	deco("deco_entulho.png", cx(8), fy(-20))
 	deco("deco_coluna_caida.png", cx(28), fy(-13))
 	hang("deco_estandarte.png", cx(40), fy(-24))
@@ -363,24 +382,26 @@ func _run() -> void:
 	deco("deco_coluna_quebrada.png", cx(36), fy(4))
 	finish("ruinas_02_escadaria.tscn", 48, fy(-25), fy(12))
 
-	# 3. Âncora do Limiar (2 x 2 telas): a primeira Âncora embaixo; beirais no pilar levam às
-	#    vigas de cima, à porta trancada (atalho que vem da Âncora do Colosso) e à saída.
-	#    À direita do pilar, um poço de lajes penduradas: a de uma corrente aparece pela primeira vez
-	#    aqui, perto da Âncora e sobre chão firme (cair não custa nada). No fundo, Veio de Âmbar e cristais.
+	# 3. Âncora do Limiar (2 x 2 telas): a Âncora no santuário de baixo; logo depois, o fosso de espinhos
+	#    largo demais para pular: ensina o golpe para baixo (pogo), perto da Âncora. Depois uma colunata
+	#    partida (colunas em pé no chão), um beiral de parede e a laje de uma corrente sobem até a torre da
+	#    saída. Teto baixo (abóbada) no meio; no alto à esquerda, a sacada da porta trancada (atalho de 7).
 	begin("Ruinas03Limiar")
 	load_map("03_limiar.txt")
 	place_marks()
 	door_left(6, "ruinas_02_escadaria.tscn")
 	door_right(48, -6, "ruinas_04_salao.tscn")
-	deco("estatua_colosso.png", cx(20), fy(6), true)
-	deco("deco_estela_runa.png", cx(14), fy(6))
-	hang("deco_estandarte.png", cx(34), fy(-10))
-	deco("deco_coluna_quebrada.png", cx(44), fy(-6))
-	deco("deco_cristais.png", cx(36), fy(6))
+	hint(10, 6, [], "No ar: golpe para baixo. Quica nos espinhos!", PackedStringArray(["S", "J"]))
+	deco("estatua_colosso.png", cx(22), fy(6), true)
+	deco("deco_estela_runa.png", cx(5), fy(6))
+	hang("deco_estandarte.png", cx(14), fy(-7))
+	hang("deco_estandarte.png", cx(24), fy(-7))
+	deco("deco_coluna_caida.png", cx(2), fy(-6))
+	deco("deco_cristais.png", cx(35), fy(6))
 	finish("ruinas_03_limiar.tscn", 48, fy(-10.5), fy(12))
 
 	# 4. Salão dos Colossos (4 x 2 telas): a rota de cima (lajes penduradas, cabeças de dois colossos) é o
-	#    desafio e leva à saída alta, onde está o ÚNICO Veio de Âmbar da sala (prêmio). A rota de baixo é só
+	#    desafio e leva à saída alta (o Veio de Âmbar do nível fica perto do chefe, na sala 7). A rota de baixo é só
 	#    caminho de volta: quem cai sobe no colosso que ficou para trás (degraus do lado direito; as costas
 	#    são lisas) e retoma pela cabeça dele; antes do 1º colosso, escadaria até a entrada. A torre da saída
 	#    é parede lisa. Embaixo: 6 Ocos, uma Mariposa, fosso de espinhos. Desvio alto: Fragmento de Memória.

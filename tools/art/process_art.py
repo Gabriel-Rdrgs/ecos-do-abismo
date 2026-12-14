@@ -667,6 +667,97 @@ def _build_colossus_one(source: Path, texture: str) -> None:
     _save_rgba(out, ROOT / "assets" / "sprites" / "world" / "ruinas" / texture)
 
 
+# --- Beiral de parede: plataforma atravessável presa na parede, com escora diagonal embaixo ---
+# Recortado da referência do desenvolvedor (assets/source/ruinas_beiral_ref.jpg, fundo magenta).
+LEDGE_SOURCE = "ruinas_beiral_ref.jpg"
+LEDGE_BEAM_BOX = (340, 499, 836, 561)     # viga do beiral esquerdo (a ponta livre fica à direita)
+LEDGE_BRACE_BOX = (340, 527, 580, 560)    # fiada de tijolos da viga: vira a escora inclinada
+LEDGE_SCALE = 0.625                       # 2 px de textura = 1 px no jogo (viga com ~20 px de altura)
+
+
+def build_ledge() -> None:
+    rgba = key_color(SRC / LEDGE_SOURCE, TEAL, MAGENTA, solid_core=True)
+    for box, name in ((LEDGE_BEAM_BOX, "ruinas_beiral_viga.png"), (LEDGE_BRACE_BOX, "ruinas_beiral_escora.png")):
+        crop = rgba[box[1]:box[3], box[0]:box[2]]
+        w, h = round(crop.shape[1] * LEDGE_SCALE), round(crop.shape[0] * LEDGE_SCALE)
+        _save_rgba(_resized(crop, w, h), ROOT / "assets" / "tilesets" / "ruinas" / name)
+
+
+# --- Arte de habilidade (tela "Nova habilidade"): medalhão com o Eco-Vagante no golpe da habilidade ---
+ABILITY_SIZE = 512
+
+
+def build_ability_art() -> None:
+    """Medalhão do Dash: disco escuro com aro dourado gasto e runas, o Eco-Vagante no quadro do dash
+    no meio, rastro de ecos teal atrás e riscos de velocidade. Montado a partir da folha do player."""
+    from PIL import ImageDraw, ImageFilter
+    import json, math
+    sheet = Image.open(ROOT / "assets/sprites/player/ecovagante_sheet.png").convert("RGBA")
+    meta = json.loads((ROOT / "assets/sprites/player/ecovagante_sheet.json").read_text())
+    cw, ch = meta["cell_w"], meta["cell_h"]
+    row = meta["rows"]["dash"]["row"]
+    frame = sheet.crop((1 * cw, row * ch, 2 * cw, (row + 1) * ch))
+    frame = frame.crop(frame.getbbox())
+    n = ABILITY_SIZE
+    c = n / 2
+    img = Image.new("RGBA", (n, n), (0, 0, 0, 0))
+    d = ImageDraw.Draw(img)
+    # halo teal atrás do disco
+    halo = Image.new("RGBA", (n, n), (0, 0, 0, 0))
+    ImageDraw.Draw(halo).ellipse((26, 26, n - 26, n - 26), fill=(60, 210, 200, 150))
+    img.alpha_composite(halo.filter(ImageFilter.GaussianBlur(22)))
+    # disco escuro com degradê (cinza frio no meio, preto desbotado na borda)
+    disc = Image.new("RGBA", (n, n), (0, 0, 0, 0))
+    dd = ImageDraw.Draw(disc)
+    for i in range(60):
+        r = 200 - i * 2.6
+        k = i / 59
+        col = (int(18 + 34 * k), int(22 + 40 * k), int(28 + 44 * k), 255)
+        dd.ellipse((c - r, c - r, c + r, c + r), fill=col)
+    img.alpha_composite(disc)
+    # aro dourado gasto, com runas (marcas) em volta
+    gold, gold_dark = (176, 146, 84, 255), (92, 72, 40, 255)
+    d.ellipse((c - 214, c - 214, c + 214, c + 214), outline=gold_dark, width=14)
+    d.ellipse((c - 210, c - 210, c + 210, c + 210), outline=gold, width=6)
+    d.ellipse((c - 186, c - 186, c + 186, c + 186), outline=gold_dark, width=3)
+    for k in range(24):
+        a = k / 24 * math.tau
+        r0, r1 = (190, 204) if k % 3 else (184, 206)
+        d.line((c + r0 * math.cos(a), c + r0 * math.sin(a), c + r1 * math.cos(a), c + r1 * math.sin(a)),
+               fill=gold, width=3 if k % 3 else 5)
+    # riscos de velocidade (teal), da esquerda para a direita
+    streaks = Image.new("RGBA", (n, n), (0, 0, 0, 0))
+    sd = ImageDraw.Draw(streaks)
+    rng = np.random.default_rng(3)
+    for _ in range(22):
+        y = c + rng.uniform(-110, 110)
+        x0 = c + rng.uniform(-175, -60)
+        length = rng.uniform(60, 170)
+        sd.line((x0, y, x0 + length, y), fill=(120, 240, 230, int(rng.uniform(70, 170))), width=int(rng.integers(2, 5)))
+    img.alpha_composite(streaks.filter(ImageFilter.GaussianBlur(1.2)))
+    # o Eco-Vagante no dash + ecos (cópias teal translúcidas) atrás
+    target_h = 250
+    fr = frame.resize((round(frame.width * target_h / frame.height), target_h), Image.LANCZOS)
+    fx, fy = int(c - fr.width / 2 + 24), int(c - fr.height / 2 + 6)
+    alpha = np.asarray(fr)[..., 3]
+    for i, (dx, a) in enumerate(((-150, 55), (-104, 85), (-60, 125))):
+        ghost = np.zeros((fr.height, fr.width, 4), np.uint8)
+        ghost[..., 0], ghost[..., 1], ghost[..., 2] = 70, 220, 210
+        ghost[..., 3] = (alpha.astype(np.float32) * a / 255).astype(np.uint8)
+        img.alpha_composite(Image.fromarray(ghost).filter(ImageFilter.GaussianBlur(2)), (fx + dx, fy))
+    glow = np.zeros((fr.height, fr.width, 4), np.uint8)
+    glow[..., 0], glow[..., 1], glow[..., 2], glow[..., 3] = 140, 255, 240, alpha
+    img.alpha_composite(Image.fromarray(glow).filter(ImageFilter.GaussianBlur(7)), (fx, fy))
+    img.alpha_composite(fr, (fx, fy))
+    # só o que fica dentro do aro (o halo pode vazar um pouco)
+    mask = Image.new("L", (n, n), 0)
+    ImageDraw.Draw(mask).ellipse((8, 8, n - 8, n - 8), fill=255)
+    out = Image.new("RGBA", (n, n), (0, 0, 0, 0))
+    out.paste(img, (0, 0), mask)
+    out_path = ROOT / "assets" / "ui" / "habilidades" / "habilidade_dash.png"
+    _save_rgba(np.asarray(out), out_path)
+
+
 if __name__ == "__main__":
     build_player_sheet()
     build_oco_sheet()
@@ -683,3 +774,5 @@ if __name__ == "__main__":
     build_decor()
     build_spikes()
     build_colossus()
+    build_ledge()
+    build_ability_art()
