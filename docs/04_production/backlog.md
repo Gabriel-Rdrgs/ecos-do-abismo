@@ -80,7 +80,7 @@ Itens organizados por prioridade e área. Cada item deve ser pequeno o suficient
 
 ## P2 — Slice inicial (Ruínas Cinzentas)
 - [x] Planejar layout inicial das Ruínas Cinzentas (`docs/01_game_design/layout_ruinas_cinzentas.md`, decisões de 14/12)
-- [ ] Rascunho jogável das 8 salas + arena (tileset atual, chefe provisório)
+- [x] Rascunho jogável das 8 salas + arena (tileset atual, chefe provisório) — `scenes/world/ruinas/`, "Novo jogo" começa na sala 1
 - [ ] Dash ganho na sala 6 (trava até ganhar, vai no save) e gate de dash na sala 7
 - [ ] Atalho sala 7 → sala 3 (porta que só abre por um lado, no save)
 - [ ] Primeira visão animada (prompts em `docs/05_ai_handoffs/prompts_arte_visao.md`)
@@ -91,7 +91,7 @@ Itens organizados por prioridade e área. Cada item deve ser pequeno o suficient
   - [x] Integrar num `TileMapLayer` (colisão na Layer 5, plataforma one-way) e trocar o chão da `test_level`
 - [x] Definir tiles provisórios coerentes com art_bible
 - [x] Transição entre salas (`RoomExit` / `RoomEntry`, tela preta, renascimento na sala da Âncora, save por sala)
-- [ ] Criar primeiro fluxo tutorial
+- [x] Criar primeiro fluxo tutorial (placas de tecla `TutorialHint` nas salas 1, 2, 5, 6 e 7)
 - [x] Posicionar primeiro inimigo funcional com IA simples (patrulha + ataque)
 - [ ] Criar primeiro encontro guiado
 - [ ] Definir primeiro chefe placeholder (Guardião das Sombras)

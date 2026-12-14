@@ -6,7 +6,7 @@ class_name TitleScreen
 ## Nós: Menu/ContinueButton, Menu/NewGameButton, Menu/QuitButton, Fade (ColorRect preto por cima de tudo).
 
 ## Primeira fase ao apertar "Novo jogo".
-@export_file("*.tscn") var first_scene: String = "res://scenes/world/test_level.tscn"
+@export_file("*.tscn") var first_scene: String = "res://scenes/world/ruinas/ruinas_01_despertar.tscn"
 @export var fade_in_time: float = 0.8
 @export var fade_out_time: float = 0.5
 

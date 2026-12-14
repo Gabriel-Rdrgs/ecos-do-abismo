@@ -1,0 +1,116 @@
+extends SceneTree
+
+## Teste automático do rascunho das Ruínas Cinzentas (sem abrir o jogo).
+## Como rodar (na raiz do projeto):
+##     godot --headless --path . -s res://tests/ruinas_layout_check.gd
+## Confere que cada porta leva a uma entrada que existe e simula, com teclas de verdade
+## (Input.action_press), os pulos que decidem a rota: topo da Galeria, buraco do Corredor
+## e o vão da Âncora do Colosso (sem dash não passa; com dash passa). Por fim, vence o\n## chefe provisório e confere que a porta da arena abre e continua aberta ao voltar.
+## O save é guardado antes e devolvido no fim. Sem tipos do jogo (ver room_transition_check.gd).
+
+const DIR := "res://scenes/world/ruinas/"
+const SAVE := "user://saves/save_01.json"
+const BACKUP := "user://saves/save_01.json.teste_bak"
+var fails := 0
+
+func check(cond: bool, msg: String) -> void:
+	print(("OK   " if cond else "FAIL ") + msg)
+	if not cond:
+		fails += 1
+
+func wait(sec: float) -> void:
+	await create_timer(sec).timeout
+
+func fy(r: int) -> float:
+	return 11.0 + 32.0 * r
+
+func _initialize() -> void:
+	_run.call_deferred()
+
+func _run() -> void:
+	var had_save := FileAccess.file_exists(SAVE)
+	if had_save:
+		DirAccess.copy_absolute(SAVE, BACKUP)
+	root.get_node("GameManager").new_game()
+	_check_doors()
+	await _check_jumps()
+	await _check_boss_gate()
+	root.get_node("SaveManager").delete_save()
+	if had_save:
+		DirAccess.rename_absolute(BACKUP, SAVE)
+	print("FALHAS: %d" % fails)
+	quit(fails)
+
+## Toda RoomExit aponta para uma cena que existe e que tem a RoomEntry pedida.
+func _check_doors() -> void:
+	var files := Array(DirAccess.get_files_at(DIR)).filter(func(f: String) -> bool: return f.ends_with(".tscn"))
+	check(files.size() == 9, "9 salas (%d)" % files.size())
+	for f: String in files:
+		var room: Node = load(DIR + f).instantiate()
+		for exit: Node in room.get_node("Exits").get_children():
+			var target: String = exit.get("target_scene")
+			var entry: StringName = exit.get("target_entry")
+			var ok := ResourceLoader.exists(target)
+			if ok:
+				var other: Node = load(target).instantiate()
+				ok = other.get_node("Entries").get_children().any(func(e: Node) -> bool: return e.get("entry_id") == entry)
+				other.free()
+			check(ok, "%s/%s -> %s (%s)" % [f.get_basename(), exit.name, target.get_file(), entry])
+		room.free()
+
+## Coloca o player, segura a direção, pula (e dá dash no meio, se pedido) e diz onde ele parou.
+func _jump(scene: String, start: Vector2, dir: String, dash_after := -1.0, run := 0.0) -> Vector2:
+	change_scene_to_file(DIR + scene)
+	await wait(0.5)
+	var p: Node = current_scene.get_node("Player")
+	for e: Node in current_scene.get_node("Enemies").get_children():
+		e.queue_free() # só o pulo importa aqui
+	p.global_position = start
+	await wait(0.3)
+	Input.action_press(dir)
+	if run > 0.0:
+		await wait(run)
+	Input.action_press("jump")
+	await physics_frame
+	await physics_frame
+	Input.action_release("jump")
+	if dash_after >= 0.0:
+		await wait(dash_after)
+		Input.action_press("dash")
+		await physics_frame
+		await physics_frame
+		Input.action_release("dash")
+	await wait(1.2)
+	Input.action_release(dir)
+	await wait(0.3)
+	return p.global_position
+
+func _check_jumps() -> void:
+	# Galeria: da última plataforma (linha -11, até a coluna 13) para o topo (linha -14, coluna 16+)
+	var pos := await _jump("ruinas_06_galeria.tscn", Vector2(13 * 32 + 16, fy(-11) - 28), "move_right")
+	check(pos.y < fy(-14) - 20 and pos.x > 16 * 32, "Galeria: chega ao topo (%s)" % pos)
+	# Galeria: desvio à esquerda (linha -14, colunas 0..4)
+	pos = await _jump("ruinas_06_galeria.tscn", Vector2(7 * 32 + 16, fy(-11) - 28), "move_left")
+	check(pos.y < fy(-14) - 20 and pos.x < 5 * 32, "Galeria: chega ao desvio da memória (%s)" % pos)
+	# Corredor: buraco de 4 tiles (colunas 14..17) só com pulo
+	pos = await _jump("ruinas_05_corredor.tscn", Vector2(12 * 32, fy(7) - 28), "move_right", -1.0, 0.15)
+	check(pos.x > 18 * 32 and pos.y < fy(7), "Corredor: o buraco passa com pulo (%s)" % pos)
+	# Âncora do Colosso: vão de 6 tiles (colunas 16..21): pulo sozinho, mesmo saindo da beirada, cai...
+	pos = await _jump("ruinas_07_ancora_colosso.tscn", Vector2(15 * 32 + 20, fy(7) - 28), "move_right")
+	check(pos.x < 22 * 32 or pos.y > fy(7), "Âncora do Colosso: sem dash não passa (%s)" % pos)
+	# ...e com dash no alto do pulo (saindo da beirada) passa
+	pos = await _jump("ruinas_07_ancora_colosso.tscn", Vector2(15 * 32 + 8, fy(7) - 28), "move_right", 0.4)
+	check(pos.x > 22 * 32 and pos.y < fy(7), "Âncora do Colosso: com dash passa (%s)" % pos)
+
+## Arena: o chefe morre -> BossGate some; ao recarregar a sala, nem chefe nem porta voltam.
+func _check_boss_gate() -> void:
+	change_scene_to_file(DIR + "ruinas_08_arena.tscn")
+	await wait(0.5)
+	check(current_scene.has_node("BossGate"), "Arena: porta fechada antes do chefe")
+	current_scene.get_node("GuardiaoProvisorio")._die()
+	await wait(0.2)
+	check(not current_scene.has_node("BossGate"), "Arena: porta abre quando o chefe morre")
+	change_scene_to_file(DIR + "ruinas_08_arena.tscn")
+	await wait(0.5)
+	check(not current_scene.has_node("BossGate") and not current_scene.has_node("GuardiaoProvisorio"),
+		"Arena: chefe e porta continuam fora ao voltar")

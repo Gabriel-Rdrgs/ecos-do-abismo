@@ -134,6 +134,10 @@ func begin_level(level: Node, player: Player, default_spawn: Vector2) -> void:
     _is_traveling = false
     _screen_fade.fade_in(ROOM_FADE_IN_TIME)
 
+## O player da sala atual (null se não houver sala ativa).
+func current_player() -> Player:
+    return _player if is_instance_valid(_player) else null
+
 ## O ponto de renascimento passa a ser `position` na sala atual.
 func set_respawn_point(position: Vector2) -> void:
     respawn_position = position

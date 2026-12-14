@@ -1,0 +1,157 @@
+[gd_scene format=4]
+
+[ext_resource type="Script" path="res://scripts/world/room.gd" id="1_0l3s4"]
+[ext_resource type="Texture2D" path="res://assets/textures/ruinas_fundo_longe_01.png" id="2_3yq7o"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/ruinas/estatua_colosso.png" id="3_6owhw"]
+[ext_resource type="TileSet" path="res://assets/tilesets/ruinas_tileset.tres" id="4_su0tm"]
+[ext_resource type="Script" path="res://scripts/world/ruin_terrain_art.gd" id="5_gkhuo"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/ruinas/deco_entulho.png" id="6_krtq6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/ruinas/deco_coluna_quebrada.png" id="7_vy780"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/ruinas/deco_cristais.png" id="8_23dy7"]
+[ext_resource type="PackedScene" path="res://scenes/world/tutorial_hint.tscn" id="9_l2t0x"]
+[ext_resource type="Script" path="res://scripts/world/tutorial_hint.gd" id="10_5l1ro"]
+[ext_resource type="Texture2D" path="res://assets/ui/teclas/pequenas/tecla_a.png" id="11_yxs77"]
+[ext_resource type="Texture2D" path="res://assets/ui/teclas/pequenas/tecla_d.png" id="12_tl33v"]
+[ext_resource type="Texture2D" path="res://assets/ui/teclas/pequenas/tecla_space.png" id="13_qexed"]
+[ext_resource type="Script" path="res://scripts/world/room_entry.gd" id="14_xprau"]
+[ext_resource type="PackedScene" path="res://scenes/world/room_exit.tscn" id="15_mnbvd"]
+[ext_resource type="Script" path="res://scripts/world/room_exit.gd" id="16_12wvb"]
+[ext_resource type="Script" path="res://scripts/world/enemy_respawner.gd" id="17_xfkxj"]
+[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="18_nytxy"]
+[ext_resource type="Script" path="res://scripts/player/player.gd" id="19_vmerq"]
+[ext_resource type="Script" path="res://scripts/player/player_stats.gd" id="20_5nkba"]
+[ext_resource type="PackedScene" path="res://scenes/ui/hud.tscn" id="21_pm0jl"]
+[ext_resource type="Script" path="res://scripts/ui/hud.gd" id="22_264v3"]
+[ext_resource type="PackedScene" path="res://scenes/world/game_camera.tscn" id="23_hvb1x"]
+[ext_resource type="Script" path="res://scripts/world/game_camera.gd" id="24_vkk55"]
+[ext_resource type="PackedScene" path="res://scenes/ui/pause_menu.tscn" id="25_tarka"]
+[ext_resource type="Script" path="res://scripts/ui/pause_menu.gd" id="26_5jri8"]
+[ext_resource type="PackedScene" path="res://scenes/ui/rest_menu.tscn" id="27_bb7mi"]
+[ext_resource type="Script" path="res://scripts/ui/rest_menu.gd" id="28_db3x4"]
+
+[sub_resource type="Resource" id="Resource_lvxji"]
+script = ExtResource("20_5nkba")
+metadata/_custom_type_script = "uid://bu62kxb7qjpk6"
+
+[node name="Ruinas01Despertar" type="Node2D" unique_id=1965143997]
+script = ExtResource("1_0l3s4")
+
+[node name="Background" type="CanvasLayer" parent="." unique_id=1107805500]
+layer = -10
+
+[node name="FarRuins" type="Sprite2D" parent="Background" unique_id=545194944]
+position = Vector2(576, 324)
+scale = Vector2(1.151, 1.151)
+texture = ExtResource("2_3yq7o")
+
+[node name="DecorBack" type="Node2D" parent="." unique_id=1033757873]
+
+[node name="EstatuaColosso0" type="Sprite2D" parent="DecorBack" unique_id=1889160867]
+modulate = Color(0.78, 0.84, 0.88, 0.8)
+position = Vector2(520, 237)
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("3_6owhw")
+offset = Vector2(0, -303.5)
+
+[node name="Terrain" type="TileMapLayer" parent="." unique_id=1697251364]
+position = Vector2(0, 11)
+tile_map_data = PackedByteArray("AAD9//r/AAAAAAAAAAD9//v/AAAAAAAAAAD9//z/AAAAAAAAAAD9//3/AAAAAAAAAAD9//7/AAAAAAAAAAD9////AAAAAAAAAAD9/wAAAAAAAAAAAAD9/wEAAAAAAAAAAAD9/wIAAAAAAAAAAAD9/wMAAAAAAAAAAAD9/wQAAAAAAAAAAAD9/wUAAAAAAAAAAAD9/wYAAAAAAAAAAAD9/wcAAAAAAAAAAAD9/wgAAAAAAAAAAAD9/wkAAAAAAAAAAAD9/woAAAAAAAAAAAD9/wsAAAAAAAAAAAD9/wwAAAAAAAAAAAD+//r/AAAAAAAAAAD+//v/AAAAAAAAAAD+//z/AAAAAAAAAAD+//3/AAAAAAAAAAD+//7/AAAAAAAAAAD+////AAAAAAAAAAD+/wAAAAAAAAAAAAD+/wEAAAAAAAAAAAD+/wIAAAAAAAAAAAD+/wMAAAAAAAAAAAD+/wQAAAAAAAAAAAD+/wUAAAAAAAAAAAD+/wYAAAAAAAAAAAD+/wcAAAAAAAAAAAD+/wgAAAAAAAAAAAD+/wkAAAAAAAAAAAD+/woAAAAAAAAAAAD+/wsAAAAAAAAAAAD+/wwAAAAAAAAAAAD///r/AAAAAAAAAAD///v/AAAAAAAAAAD///z/AAAAAAAAAAD///3/AAAAAAAAAAD///7/AAAAAAAAAAD/////AAAAAAAAAAD//wAAAAAAAAAAAAD//wEAAAAAAAAAAAD//wIAAAAAAAAAAAD//wMAAAAAAAAAAAD//wQAAAAAAAAAAAD//wUAAAAAAAAAAAD//wYAAAAAAAAAAAD//wcAAAAAAAAAAAD//wgAAAAAAAAAAAD//wkAAAAAAAAAAAD//woAAAAAAAAAAAD//wsAAAAAAAAAAAD//wwAAAAAAAAAAAAAAAcAAAAAAAAAAAAAAAgAAAAAAAAAAAAAAAkAAAAAAAAAAAAAAAoAAAAAAAAAAAAAAAsAAAAAAAAAAAAAAAwAAAAAAAAAAAABAAcAAAAAAAAAAAABAAgAAAAAAAAAAAABAAkAAAAAAAAAAAABAAoAAAAAAAAAAAABAAsAAAAAAAAAAAABAAwAAAAAAAAAAAACAAcAAAAAAAAAAAACAAgAAAAAAAAAAAACAAkAAAAAAAAAAAACAAoAAAAAAAAAAAACAAsAAAAAAAAAAAACAAwAAAAAAAAAAAADAAcAAAAAAAAAAAADAAgAAAAAAAAAAAADAAkAAAAAAAAAAAADAAoAAAAAAAAAAAADAAsAAAAAAAAAAAADAAwAAAAAAAAAAAAEAAcAAAAAAAAAAAAEAAgAAAAAAAAAAAAEAAkAAAAAAAAAAAAEAAoAAAAAAAAAAAAEAAsAAAAAAAAAAAAEAAwAAAAAAAAAAAAFAAcAAAAAAAAAAAAFAAgAAAAAAAAAAAAFAAkAAAAAAAAAAAAFAAoAAAAAAAAAAAAFAAsAAAAAAAAAAAAFAAwAAAAAAAAAAAAGAAcAAAAAAAAAAAAGAAgAAAAAAAAAAAAGAAkAAAAAAAAAAAAGAAoAAAAAAAAAAAAGAAsAAAAAAAAAAAAGAAwAAAAAAAAAAAAHAAcAAAAAAAAAAAAHAAgAAAAAAAAAAAAHAAkAAAAAAAAAAAAHAAoAAAAAAAAAAAAHAAsAAAAAAAAAAAAHAAwAAAAAAAAAAAAIAAcAAAAAAAAAAAAIAAgAAAAAAAAAAAAIAAkAAAAAAAAAAAAIAAoAAAAAAAAAAAAIAAsAAAAAAAAAAAAIAAwAAAAAAAAAAAAJAAcAAAAAAAAAAAAJAAgAAAAAAAAAAAAJAAkAAAAAAAAAAAAJAAoAAAAAAAAAAAAJAAsAAAAAAAAAAAAJAAwAAAAAAAAAAAAKAAcAAAAAAAAAAAAKAAgAAAAAAAAAAAAKAAkAAAAAAAAAAAAKAAoAAAAAAAAAAAAKAAsAAAAAAAAAAAAKAAwAAAAAAAAAAAALAAcAAAAAAAAAAAALAAgAAAAAAAAAAAALAAkAAAAAAAAAAAALAAoAAAAAAAAAAAALAAsAAAAAAAAAAAALAAwAAAAAAAAAAAAMAAUAAAAAAAAAAAAMAAYAAAAAAAAAAAAMAAcAAAAAAAAAAAAMAAgAAAAAAAAAAAAMAAkAAAAAAAAAAAAMAAoAAAAAAAAAAAAMAAsAAAAAAAAAAAAMAAwAAAAAAAAAAAANAAUAAAAAAAAAAAANAAYAAAAAAAAAAAANAAcAAAAAAAAAAAANAAgAAAAAAAAAAAANAAkAAAAAAAAAAAANAAoAAAAAAAAAAAANAAsAAAAAAAAAAAANAAwAAAAAAAAAAAAOAAUAAAAAAAAAAAAOAAYAAAAAAAAAAAAOAAcAAAAAAAAAAAAOAAgAAAAAAAAAAAAOAAkAAAAAAAAAAAAOAAoAAAAAAAAAAAAOAAsAAAAAAAAAAAAOAAwAAAAAAAAAAAAPAAUAAAAAAAAAAAAPAAYAAAAAAAAAAAAPAAcAAAAAAAAAAAAPAAgAAAAAAAAAAAAPAAkAAAAAAAAAAAAPAAoAAAAAAAAAAAAPAAsAAAAAAAAAAAAPAAwAAAAAAAAAAAAQAAUAAAAAAAAAAAAQAAYAAAAAAAAAAAAQAAcAAAAAAAAAAAAQAAgAAAAAAAAAAAAQAAkAAAAAAAAAAAAQAAoAAAAAAAAAAAAQAAsAAAAAAAAAAAAQAAwAAAAAAAAAAAARAAUAAAAAAAAAAAARAAYAAAAAAAAAAAARAAcAAAAAAAAAAAARAAgAAAAAAAAAAAARAAkAAAAAAAAAAAARAAoAAAAAAAAAAAARAAsAAAAAAAAAAAARAAwAAAAAAAAAAAASAAUAAAAAAAAAAAASAAYAAAAAAAAAAAASAAcAAAAAAAAAAAASAAgAAAAAAAAAAAASAAkAAAAAAAAAAAASAAoAAAAAAAAAAAASAAsAAAAAAAAAAAASAAwAAAAAAAAAAAATAAUAAAAAAAAAAAATAAYAAAAAAAAAAAATAAcAAAAAAAAAAAATAAgAAAAAAAAAAAATAAkAAAAAAAAAAAATAAoAAAAAAAAAAAATAAsAAAAAAAAAAAATAAwAAAAAAAAAAAAUAAIAAAAAAAAAAAAUAAMAAAAAAAAAAAAUAAQAAAAAAAAAAAAUAAUAAAAAAAAAAAAUAAYAAAAAAAAAAAAUAAcAAAAAAAAAAAAUAAgAAAAAAAAAAAAUAAkAAAAAAAAAAAAUAAoAAAAAAAAAAAAUAAsAAAAAAAAAAAAUAAwAAAAAAAAAAAAVAAIAAAAAAAAAAAAVAAMAAAAAAAAAAAAVAAQAAAAAAAAAAAAVAAUAAAAAAAAAAAAVAAYAAAAAAAAAAAAVAAcAAAAAAAAAAAAVAAgAAAAAAAAAAAAVAAkAAAAAAAAAAAAVAAoAAAAAAAAAAAAVAAsAAAAAAAAAAAAVAAwAAAAAAAAAAAAWAAIAAAAAAAAAAAAWAAMAAAAAAAAAAAAWAAQAAAAAAAAAAAAWAAUAAAAAAAAAAAAWAAYAAAAAAAAAAAAWAAcAAAAAAAAAAAAWAAgAAAAAAAAAAAAWAAkAAAAAAAAAAAAWAAoAAAAAAAAAAAAWAAsAAAAAAAAAAAAWAAwAAAAAAAAAAAAXAAIAAAAAAAAAAAAXAAMAAAAAAAAAAAAXAAQAAAAAAAAAAAAXAAUAAAAAAAAAAAAXAAYAAAAAAAAAAAAXAAcAAAAAAAAAAAAXAAgAAAAAAAAAAAAXAAkAAAAAAAAAAAAXAAoAAAAAAAAAAAAXAAsAAAAAAAAAAAAXAAwAAAAAAAAAAAAYAAIAAAAAAAAAAAAYAAMAAAAAAAAAAAAYAAQAAAAAAAAAAAAYAAUAAAAAAAAAAAAYAAYAAAAAAAAAAAAYAAcAAAAAAAAAAAAYAAgAAAAAAAAAAAAYAAkAAAAAAAAAAAAYAAoAAAAAAAAAAAAYAAsAAAAAAAAAAAAYAAwAAAAAAAAAAAAZAAIAAAAAAAAAAAAZAAMAAAAAAAAAAAAZAAQAAAAAAAAAAAAZAAUAAAAAAAAAAAAZAAYAAAAAAAAAAAAZAAcAAAAAAAAAAAAZAAgAAAAAAAAAAAAZAAkAAAAAAAAAAAAZAAoAAAAAAAAAAAAZAAsAAAAAAAAAAAAZAAwAAAAAAAAAAAAaAAIAAAAAAAAAAAAaAAMAAAAAAAAAAAAaAAQAAAAAAAAAAAAaAAUAAAAAAAAAAAAaAAYAAAAAAAAAAAAaAAcAAAAAAAAAAAAaAAgAAAAAAAAAAAAaAAkAAAAAAAAAAAAaAAoAAAAAAAAAAAAaAAsAAAAAAAAAAAAaAAwAAAAAAAAAAAAbAAIAAAAAAAAAAAAbAAMAAAAAAAAAAAAbAAQAAAAAAAAAAAAbAAUAAAAAAAAAAAAbAAYAAAAAAAAAAAAbAAcAAAAAAAAAAAAbAAgAAAAAAAAAAAAbAAkAAAAAAAAAAAAbAAoAAAAAAAAAAAAbAAsAAAAAAAAAAAAbAAwAAAAAAAAAAAAcAAIAAAAAAAAAAAAcAAMAAAAAAAAAAAAcAAQAAAAAAAAAAAAcAAUAAAAAAAAAAAAcAAYAAAAAAAAAAAAcAAcAAAAAAAAAAAAcAAgAAAAAAAAAAAAcAAkAAAAAAAAAAAAcAAoAAAAAAAAAAAAcAAsAAAAAAAAAAAAcAAwAAAAAAAAAAAAdAAIAAAAAAAAAAAAdAAMAAAAAAAAAAAAdAAQAAAAAAAAAAAAdAAUAAAAAAAAAAAAdAAYAAAAAAAAAAAAdAAcAAAAAAAAAAAAdAAgAAAAAAAAAAAAdAAkAAAAAAAAAAAAdAAoAAAAAAAAAAAAdAAsAAAAAAAAAAAAdAAwAAAAAAAAAAAAeAPr/AAAAAAAAAAAeAPv/AAAAAAAAAAAeAPz/AAAAAAAAAAAeAP3/AAAAAAAAAAAfAPr/AAAAAAAAAAAfAPv/AAAAAAAAAAAfAPz/AAAAAAAAAAAfAP3/AAAAAAAAAAAgAPr/AAAAAAAAAAAgAPv/AAAAAAAAAAAgAPz/AAAAAAAAAAAgAP3/AAAAAAAAAAAhAPr/AAAAAAAAAAAhAPv/AAAAAAAAAAAhAPz/AAAAAAAAAAAhAP3/AAAAAAAAAAAiAPr/AAAAAAAAAAAiAPv/AAAAAAAAAAAiAPz/AAAAAAAAAAAiAP3/AAAAAAAAAAAjAPr/AAAAAAAAAAAjAPv/AAAAAAAAAAAjAPz/AAAAAAAAAAAjAP3/AAAAAAAAAAAjAP7/AAAAAAAAAAAjAP//AAAAAAAAAAAjAAAAAAAAAAAAAAAjAAEAAAAAAAAAAAAeAAIAAAAAAAAAAAAeAAMAAAAAAAAAAAAeAAQAAAAAAAAAAAAeAAUAAAAAAAAAAAAeAAYAAAAAAAAAAAAeAAcAAAAAAAAAAAAeAAgAAAAAAAAAAAAeAAkAAAAAAAAAAAAeAAoAAAAAAAAAAAAeAAsAAAAAAAAAAAAeAAwAAAAAAAAAAAAfAAIAAAAAAAAAAAAfAAMAAAAAAAAAAAAfAAQAAAAAAAAAAAAfAAUAAAAAAAAAAAAfAAYAAAAAAAAAAAAfAAcAAAAAAAAAAAAfAAgAAAAAAAAAAAAfAAkAAAAAAAAAAAAfAAoAAAAAAAAAAAAfAAsAAAAAAAAAAAAfAAwAAAAAAAAAAAAgAAIAAAAAAAAAAAAgAAMAAAAAAAAAAAAgAAQAAAAAAAAAAAAgAAUAAAAAAAAAAAAgAAYAAAAAAAAAAAAgAAcAAAAAAAAAAAAgAAgAAAAAAAAAAAAgAAkAAAAAAAAAAAAgAAoAAAAAAAAAAAAgAAsAAAAAAAAAAAAgAAwAAAAAAAAAAAAhAAIAAAAAAAAAAAAhAAMAAAAAAAAAAAAhAAQAAAAAAAAAAAAhAAUAAAAAAAAAAAAhAAYAAAAAAAAAAAAhAAcAAAAAAAAAAAAhAAgAAAAAAAAAAAAhAAkAAAAAAAAAAAAhAAoAAAAAAAAAAAAhAAsAAAAAAAAAAAAhAAwAAAAAAAAAAAAiAAIAAAAAAAAAAAAiAAMAAAAAAAAAAAAiAAQAAAAAAAAAAAAiAAUAAAAAAAAAAAAiAAYAAAAAAAAAAAAiAAcAAAAAAAAAAAAiAAgAAAAAAAAAAAAiAAkAAAAAAAAAAAAiAAoAAAAAAAAAAAAiAAsAAAAAAAAAAAAiAAwAAAAAAAAAAAAjAAIAAAAAAAAAAAAjAAMAAAAAAAAAAAAjAAQAAAAAAAAAAAAjAAUAAAAAAAAAAAAjAAYAAAAAAAAAAAAjAAcAAAAAAAAAAAAjAAgAAAAAAAAAAAAjAAkAAAAAAAAAAAAjAAoAAAAAAAAAAAAjAAsAAAAAAAAAAAAjAAwAAAAAAAAAAAA=")
+tile_set = ExtResource("4_su0tm")
+
+[node name="Art" type="Node2D" parent="Terrain" unique_id=544276151]
+script = ExtResource("5_gkhuo")
+
+[node name="Decor" type="Node2D" parent="." unique_id=776732245]
+
+[node name="DecoEntulho0" type="Sprite2D" parent="Decor" unique_id=2089168364]
+position = Vector2(250, 237)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("6_krtq6")
+offset = Vector2(0, -49)
+
+[node name="DecoColunaQuebrada1" type="Sprite2D" parent="Decor" unique_id=1914096762]
+position = Vector2(560, 173)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("7_vy780")
+offset = Vector2(0, -98)
+
+[node name="DecoCristais2" type="Sprite2D" parent="Decor" unique_id=431685981]
+position = Vector2(880, 77)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("8_23dy7")
+offset = Vector2(0, -56)
+
+[node name="Hints" type="Node2D" parent="." unique_id=1543580379]
+
+[node name="Dica0" type="Node2D" parent="Hints" unique_id=1773692221 instance=ExtResource("9_l2t0x")]
+position = Vector2(150, 151)
+script = ExtResource("10_5l1ro")
+keys = Array[Texture2D]([ExtResource("11_yxs77"), ExtResource("12_tl33v")])
+key_labels = PackedStringArray()
+text = "Andar"
+
+[node name="Dica1" type="Node2D" parent="Hints" unique_id=1223132741 instance=ExtResource("9_l2t0x")]
+position = Vector2(320, 151)
+script = ExtResource("10_5l1ro")
+keys = Array[Texture2D]([ExtResource("13_qexed")])
+key_labels = PackedStringArray()
+text = "Pular"
+
+[node name="Items" type="Node2D" parent="." unique_id=326263827]
+
+[node name="Entries" type="Node2D" parent="." unique_id=2023015734]
+
+[node name="PortaDir" type="Marker2D" parent="Entries" unique_id=1783720857]
+position = Vector2(1038, 47)
+script = ExtResource("14_xprau")
+entry_id = &"porta_dir"
+facing = -1
+walk_in_time = 0.7
+
+[node name="Exits" type="Node2D" parent="." unique_id=1458332119]
+
+[node name="ParaDireita" type="Area2D" parent="Exits" unique_id=1927284072 instance=ExtResource("15_mnbvd")]
+position = Vector2(1004, 11)
+collision_layer = 0
+monitorable = false
+script = ExtResource("16_12wvb")
+target_scene = "res://scenes/world/ruinas/ruinas_02_escadaria.tscn"
+target_entry = &"porta_esq"
+
+[node name="Enemies" type="Node2D" parent="." unique_id=1182277918]
+script = ExtResource("17_xfkxj")
+
+[node name="PlayerSpawn" type="Marker2D" parent="." unique_id=46408367]
+position = Vector2(96, 207)
+
+[node name="Player" type="CharacterBody2D" parent="." unique_id=1697551249 instance=ExtResource("18_nytxy")]
+position = Vector2(96, 207)
+collision_mask = 16
+script = ExtResource("19_vmerq")
+jump_velocity = -460.0
+stats = SubResource("Resource_lvxji")
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=47098250 instance=ExtResource("21_pm0jl")]
+process_mode = 3
+script = ExtResource("22_264v3")
+
+[node name="GameCamera" type="Camera2D" parent="." unique_id=1695135670 instance=ExtResource("23_hvb1x")]
+position = Vector2(96, 207)
+zoom = Vector2(1.5, 1.5)
+limit_left = -32
+limit_top = -69
+limit_right = 992
+limit_bottom = 363
+position_smoothing_enabled = true
+position_smoothing_speed = 6.0
+script = ExtResource("24_vkk55")
+
+[node name="PauseMenu" type="CanvasLayer" parent="." unique_id=1599171106 instance=ExtResource("25_tarka")]
+process_mode = 3
+layer = 10
+script = ExtResource("26_5jri8")
+
+[node name="RestMenu" type="CanvasLayer" parent="." unique_id=1691374431 groups=["rest_menu"] instance=ExtResource("27_bb7mi")]
+process_mode = 3
+layer = 11
+script = ExtResource("28_db3x4")

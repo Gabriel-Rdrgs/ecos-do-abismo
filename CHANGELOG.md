@@ -79,6 +79,12 @@
 - Teste automático `tests/room_transition_check.gd` (roda headless; guarda e devolve o save)
 - Prompts de arte da primeira visão (`docs/05_ai_handoffs/prompts_arte_visao.md`) e decisões do layout das Ruínas
 - Transição entre salas mais suave: o player sai andando sozinho da tela antes do escuro (0,15 s de espera) e entra andando na sala nova enquanto ela clareia (`PlayerTransition`, `RoomEntry.walk_in_time`)
+- Rascunho jogável das Ruínas Cinzentas: 8 salas + arena + sala da visão em `scenes/world/ruinas/` (geometria, portas, 2 Âncoras, Ocos, veio, memórias); "Novo jogo" começa em `ruinas_01_despertar.tscn`
+- `TutorialHint`: placa de teclas que aparece quando o player chega perto
+- `BossGate`: bloqueio da saída da arena que some quando o chefe morre (vai no save)
+- Chefe provisório na arena: Oco grande (escala 1,5, 450 de vida) até o Guardião das Sombras ficar pronto
+- `GameManager.current_player()`
+- `tests/ruinas_layout_check.gd`: portas das Ruínas, pulos da rota (topo da Galeria, buraco do Corredor, vão do dash) e porta do chefe
 
 ### Changed
 - Portas das salas de teste: corredor fora da tela, `RoomExit` encostada no limite da câmera, `RoomEntry` no corredor; `Player.enter_transition()` saiu (agora `player.transition`)

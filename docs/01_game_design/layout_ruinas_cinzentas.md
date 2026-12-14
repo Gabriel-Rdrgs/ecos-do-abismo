@@ -1,7 +1,7 @@
 # Layout das Ruínas Cinzentas — RASCUNHO (decisões de 14/12/2026 aplicadas)
 
-> **Status: aprovado em linhas gerais; falta montar o rascunho jogável das salas.** Nada aqui foi construído. Depois da aprovação (e dos ajustes), cada sala vira
-> uma cena em `scenes/world/ruinas/` usando `Room`, `RoomExit`/`RoomEntry` e o tileset.
+> **Status: rascunho jogável montado (14/12/2026)** em `scenes/world/ruinas/` (salas 1–9). Falta jogar de ponta a ponta e ajustar distâncias;
+> dash ainda vem liberado desde o início (a trava é o próximo passo), o chefe é um Oco grande provisório e a sala 9 só tem a placa de fim.
 
 Base no GDD 3.2: bioma tutorial da Era dos Colossos, introdução ao Eco, chefe **Guardião das Sombras**,
 habilidade **Dash**, primeira visão (falha do Eco Perfeito), saída para o **Santuário das Almas**.
@@ -72,7 +72,7 @@ Cavaleiro de sombra, maior que o Oco (~1,5×), como se fosse o eco de um guardi�
 - **Guardião das Sombras**: a proposta acima (cavaleiro de sombra, golpe largo, investida, fase 2) está valendo até você dizer o contrário.
 
 ## Ordem de construção sugerida
-1. **Rascunho jogável das 8 salas** com o tileset que já existe (geometria, portas, Âncoras, Ocos, coletáveis; o chefe pode ser um Oco grande provisório). Jogar de ponta a ponta e ajustar distâncias.
+1. ~~**Rascunho jogável das 8 salas**~~ (feito) com o tileset que já existe (geometria, portas, Âncoras, Ocos, coletáveis; o chefe pode ser um Oco grande provisório). Jogar de ponta a ponta e ajustar distâncias.
 2. Dash como habilidade ganha (trava + save) e o gate da sala 7.
 3. Atalho (porta de um lado só, guardada no save).
 4. Guardião das Sombras (arte + IA).

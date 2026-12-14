@@ -233,7 +233,17 @@ res://
 - `GameManager.change_room()`: `player.transition.exit(direção)`, guarda os dados do player (`_player_data(player, true)`: eco, atributos, memórias, veios **e** vida, stamina, mana, lascas, direção), espera `ROOM_EXIT_FADE_DELAY` (0,15 s, o player sai da vista), escurece (`ROOM_FADE_OUT_TIME` 0,3 s) e troca a cena. Na sala nova, `begin_level()` aplica esses dados no player novo, põe na `RoomEntry`, chama `transition.enter()` e clareia (0,4 s) enquanto ele entra andando.
 - **Renascimento entre salas**: entrar numa sala não muda o ponto de renascimento. Morrendo numa sala sem a última Âncora, a sombra fica nesta sala (`eco_lost_scene`) e, ao fim do `RESPAWN_DELAY`, a sala da Âncora é carregada (`Arrival.RESPAWN`); o player de lá já nasce cheio e recebe só o que é permanente (`_player_data(player, false)`).
 - `scenes/ui/screen_fade.tscn` + `scripts/ui/screen_fade.gd` (`class_name ScreenFade`, CanvasLayer layer 100, `process_mode = Always`): tela preta das transições, **filha do GameManager** (sobrevive à troca de cena). `fade_out(t)` → sinal `faded_out`; `fade_in(t)`; `clear()` (Novo jogo / Continuar).
+- `GameManager.current_player()`: o player da sala atual (ou `null`), para quem não recebe o player por sinal (ex.: `BossGate`).
 - Salas de teste: `scenes/world/test_rooms/test_room_a.tscn` (Âncora, saída à direita) e `test_room_b.tscn` (saída à esquerda, buraco com KillZone, Oco, Veio de Âmbar).
+
+### Ruínas Cinzentas (rascunho jogável)
+- `scenes/world/ruinas/ruinas_01_despertar.tscn` … `ruinas_09_visao.tscn` (layout em `docs/01_game_design/layout_ruinas_cinzentas.md`). "Novo jogo" (`title_screen.gd`, `first_scene`) começa na sala 1.
+- Todas seguem a mesma árvore: `Background`, `DecorBack`, `Terrain` (+`Art`), `Decor`, `Hints`, `Items`, `Entries`, `Exits`, `Enemies` (`EnemyRespawner`), `PlayerSpawn`, `Player`, `HUD`, `GameCamera`, `PauseMenu`, `RestMenu`.
+- Portas: a da esquerda tem entrada `porta_esq`, a da direita `porta_dir` (receita da porta lateral acima). Corredores de 6 tiles fora da câmera.
+- Âncoras nas salas 3 (Limiar) e 7 (Âncora do Colosso). Buracos com `KillZone` nas salas 2, 5 e 7 (o da 7 tem 6 tiles: só passa com pulo + dash no alto).
+- Chefe provisório na sala 8: `EnemyBasic` em escala 1,5, `max_hp` 450, `eco_reward` 400, `attack_damage` 60, filho direto da sala (fora do `EnemyRespawner`, não renasce).
+- `scenes/world/tutorial_hint.tscn` + `scripts/world/tutorial_hint.gd` (`class_name TutorialHint`): placa de teclas. Exports `keys` (ícones), `key_labels`, `text`, `fade_time`. A área `Zone` (Mask 1) acende e apaga a placa (Tween de opacidade).
+- `scenes/world/boss_gate.tscn` + `scripts/world/boss_gate.gd` (`class_name BossGate`, `StaticBody2D` Layer 5 / Mask 0): fecha a saída da arena. Export `boss: EnemyBase`; no `died` do chefe registra chefe e porta como "coletados" (save) e some.
 
 ### Save em disco
 - `scripts/autoload/save_manager.gd` (autoload `SaveManager`, registrado **antes** do `GameManager`): só lê e grava o arquivo.
@@ -272,6 +282,7 @@ res://
 ### Testes automáticos
 - `tests/room_transition_check.gd`: chão de tiles, plataforma one-way, troca de sala (valores do player), morte em outra sala, sombra, veio coletado, Âncora, continuar e save antigo. Rodar na raiz do projeto:
   `godot --headless --path . -s res://tests/room_transition_check.gd` (sai com o número de falhas). Faz backup do save e devolve no fim.
+- `tests/ruinas_layout_check.gd`: toda porta das Ruínas leva a uma entrada existente; pulos com teclas simuladas (topo e desvio da Galeria, buraco do Corredor, vão da sala 7 sem/com dash); porta do chefe abre e continua aberta. Mesmo comando, trocando o arquivo.
 - Sem plugin (GUT/GdUnit4): é um script `SceneTree` simples. Não usa os tipos do jogo, porque com `-s` ele compila antes dos autoloads.
 
 ---
