@@ -78,8 +78,10 @@
 - Decoração das Ruínas (colunas, entulho, rosto de colosso, corrente, estandarte, estela, cristais) e estátua grande de fundo (`assets/sprites/world/ruinas/`); `build_tileset()` e `build_decor()` no `process_art.py`
 - Teste automático `tests/room_transition_check.gd` (roda headless; guarda e devolve o save)
 - Prompts de arte da primeira visão (`docs/05_ai_handoffs/prompts_arte_visao.md`) e decisões do layout das Ruínas
+- Transição entre salas mais suave: o player sai andando sozinho da tela antes do escuro (0,15 s de espera) e entra andando na sala nova enquanto ela clareia (`PlayerTransition`, `RoomEntry.walk_in_time`)
 
 ### Changed
+- Portas das salas de teste: corredor fora da tela, `RoomExit` encostada no limite da câmera, `RoomEntry` no corredor; `Player.enter_transition()` saiu (agora `player.transition`)
 - `test_level` e salas de teste usam o tileset: buraco da `test_level` passa de 120 para 96 px, plataforma em x 1062–1254 (topo y 139)
 - Renascimento lembra a **sala** da Âncora: morrer em outra sala carrega a sala da Âncora. A sombra de eco fica na sala onde o player morreu
 - Save: `scene` passa a ser a sala da Âncora; `lost_eco.scene`; altares acesos e itens coletados guardados como `cena::caminho` (saves antigos são convertidos)

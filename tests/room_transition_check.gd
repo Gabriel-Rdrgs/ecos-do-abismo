@@ -67,15 +67,33 @@ func _checks() -> void:
 	p.amber.set_current_shards(1)
 	var hp = p.current_hp
 	await wait(0.7) # passa os i-frames/hurt
-	# andar até a saída: posiciona dentro da área da porta
-	p.global_position = Vector2(820, 207)
-	await wait(0.15)
-	check(gm()._is_traveling, "tocar a RoomExit começa a transição")
-	check(p.is_in_transition, "player travado na transição")
-	await wait(0.8)
+	# anda de verdade até a porta da direita (a saída fica fora da tela, x 928+)
+	p.global_position = Vector2(740, 207)
+	await wait(0.1)
+	Input.action_press("move_right")
+	var waited := 0.0
+	while not gm()._is_traveling and waited < 3.0:
+		await wait(0.02)
+		waited += 0.02
+	Input.action_release("move_right")
+	check(gm()._is_traveling, "andar até a RoomExit começa a transição")
+	var cam_right: float = current_scene.get_node("GameCamera").limit_right
+	check(p.transition.is_active, "encostou na borda: anda sozinho para fora")
+	await wait(0.16)
+	check(p.velocity.x > 0.0, "continua andando para fora")
+	check(p.global_position.x - 10.0 > cam_right, "já saiu da tela quando o escuro começa: x %.0f" % p.global_position.x)
+	check(gm()._screen_fade.rect.color.a < 0.2, "o escuro só começa depois")
+	waited = 0.0
+	while (current_scene == null or current_scene.scene_file_path != B) and waited < 2.0:
+		await process_frame
+		waited += 0.005
+	await process_frame
 	check(current_scene.scene_file_path == B, "chegou na sala B")
 	p = cur_player()
-	check(p.global_position.distance_to(Vector2(60, 207)) < 4, "player na entrada da_sala_a: %s" % p.global_position)
+	check(p.transition.is_active and p.global_position.x < -64.0, "entra andando, ainda fora da tela: x %.0f" % p.global_position.x)
+	await wait(1.0)
+	check(not p.transition.is_active, "controle devolvido depois de entrar")
+	check(p.global_position.x > -20.0 and p.global_position.x < 40.0, "parou logo depois da porta: x %.0f" % p.global_position.x)
 	check(p.current_hp == hp, "vida mantida (%d == %d)" % [p.current_hp, hp])
 	check(p.current_mana == 5, "mana mantida: %d" % p.current_mana)
 	check(p.eco == 120, "eco mantido: %d" % p.eco)
@@ -109,17 +127,17 @@ func _checks() -> void:
 
 	# volta para B: veio não volta, sombra está lá
 	gm().change_room(B, &"da_sala_a")
-	await wait(0.8)
+	await wait(1.6)
 	check(current_scene.scene_file_path == B, "voltou para B")
 	await wait(0.1)
 	check(current_scene.get_node_or_null("AmberVein") == null, "veio coletado não volta")
 	check(_find_shadow() != null, "sombra está na sala B")
 
 	# volta para A e descansa
-	gm().change_room(A, &"da_sala_b")
-	await wait(0.8)
+	gm().change_room(A, &"da_sala_b", -1)
+	await wait(1.6)
 	p = cur_player()
-	check(p.global_position.distance_to(Vector2(740, 207)) < 4 and p.facing_direction == -1, "entrada da_sala_b olhando à esquerda")
+	check(absf(p.global_position.x - 784.0) < 12.0 and p.facing_direction == -1, "entrou pela direita andando para a esquerda: x %.0f" % p.global_position.x)
 	var cp = current_scene.get_node("Checkpoint")
 	gm().rest_at(p, cp.spawn_point.global_position, cp)
 	check(gm().lit_checkpoints.has(A + "::Checkpoint"), "altar aceso com chave da cena")

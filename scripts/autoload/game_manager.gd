@@ -12,8 +12,11 @@ const SCREEN_FADE_SCENE = preload("res://scenes/ui/screen_fade.tscn")
 ## Tempo entre a morte e o renascimento (segundos).
 const RESPAWN_DELAY: float = 1.5
 ## Escurecer / clarear a tela ao trocar de sala (segundos).
-const ROOM_FADE_OUT_TIME: float = 0.25
-const ROOM_FADE_IN_TIME: float = 0.3
+const ROOM_FADE_OUT_TIME: float = 0.3
+const ROOM_FADE_IN_TIME: float = 0.4
+## Ao sair por uma porta, o player anda sozinho este tempo antes de a tela começar a
+## escurecer (ele sai da vista primeiro).
+const ROOM_EXIT_FADE_DELAY: float = 0.15
 ## Separa a cena do caminho do nó nas chaves de lit_checkpoints e collected_items.
 const KEY_SEPARATOR: String = "::"
 
@@ -49,6 +52,7 @@ var _respawn_timer: Timer
 
 # --- Troca de sala ---
 var _screen_fade: ScreenFade
+var _exit_delay_timer: Timer
 ## true do começo do escurecimento até a próxima sala chamar begin_level().
 var _is_traveling: bool = false
 var _travel_scene: String = ""
@@ -68,6 +72,12 @@ func _ready() -> void:
     _screen_fade = SCREEN_FADE_SCENE.instantiate()
     add_child(_screen_fade)
     _screen_fade.faded_out.connect(_on_travel_faded_out)
+
+    _exit_delay_timer = Timer.new()
+    _exit_delay_timer.one_shot = true
+    _exit_delay_timer.wait_time = ROOM_EXIT_FADE_DELAY
+    add_child(_exit_delay_timer)
+    _exit_delay_timer.timeout.connect(_start_travel_fade)
 
 ## Salva também ao fechar a janela, para não perder o eco ganho desde o último descanso.
 ## (A posição continua sendo a do último altar: ao continuar você volta para lá.)
@@ -130,17 +140,18 @@ func set_respawn_point(position: Vector2) -> void:
     respawn_scene = _level.scene_file_path if is_instance_valid(_level) else ""
     has_respawn_point = true
 
-## Chamado pela RoomExit: escurece a tela, troca para target_scene e põe o player
-## na RoomEntry target_entry, com a vida, stamina, mana, lascas e eco que ele tinha.
-func change_room(target_scene: String, target_entry: StringName) -> void:
+## Chamado pela RoomExit: o player sai andando para `direction` enquanto a tela escurece;
+## depois troca para target_scene e põe o player na RoomEntry target_entry (de onde ele
+## entra andando), com a vida, stamina, mana, lascas e eco que ele tinha.
+func change_room(target_scene: String, target_entry: StringName, direction: int = 1) -> void:
     if _is_traveling or not is_instance_valid(_player) or _player.is_dead:
         return
     if not ResourceLoader.exists(target_scene):
         push_warning("[GameManager] Sala não encontrada: %s" % target_scene)
         return
-    _player.enter_transition()
+    _player.transition.exit(direction)
     _pending_entry = target_entry
-    _travel(target_scene, Arrival.ENTRY, _player_data(_player, true))
+    _travel(target_scene, Arrival.ENTRY, _player_data(_player, true), true)
 
 ## Descanso no checkpoint: cura o player, vira o novo ponto de renascimento
 ## e avisa a fase (sinal player_rested) para trazer os inimigos de volta.
@@ -226,11 +237,18 @@ func _is_respawn_in_this_room() -> bool:
         or respawn_scene == _level.scene_file_path
 
 ## Escurece a tela e, quando estiver preta, troca para `scene` (_on_travel_faded_out).
-func _travel(scene: String, arrival: Arrival, carried_player: Dictionary) -> void:
+## delay_fade: espera ROOM_EXIT_FADE_DELAY antes (o player sai andando da vista).
+func _travel(scene: String, arrival: Arrival, carried_player: Dictionary, delay_fade: bool = false) -> void:
     _is_traveling = true
     _travel_scene = scene
     _arrival = arrival
     _carried_player = carried_player
+    if delay_fade:
+        _exit_delay_timer.start()
+    else:
+        _start_travel_fade()
+
+func _start_travel_fade() -> void:
     _screen_fade.fade_out(ROOM_FADE_OUT_TIME)
 
 func _on_travel_faded_out() -> void:
@@ -244,6 +262,7 @@ func _place_at_entry(level: Node, player: Player, entry_id: StringName, fallback
         if entry != null and level.is_ancestor_of(entry) and entry.entry_id == entry_id:
             player.move_to_spawn(entry.global_position)
             player.face(entry.facing)
+            player.transition.enter(entry.facing, entry.walk_in_time)
             return
     push_warning("[GameManager] Entrada '%s' não existe em %s." % [entry_id, level.scene_file_path])
     player.move_to_spawn(fallback)
@@ -298,6 +317,7 @@ func _reset_state() -> void:
     _respawn_timer.stop()
     _pending_save = {}
     _is_traveling = false
+    _exit_delay_timer.stop()
     _arrival = Arrival.NONE
     _pending_entry = &""
     _carried_player = {}

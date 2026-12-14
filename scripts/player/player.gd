@@ -47,6 +47,8 @@ enum State { IDLE, RUN, JUMP, FALL, ATTACK, DASH, CAST, HURT, DEAD, HEAL, REST }
 @onready var rester: PlayerRest = $Rest
 ## Magias e relíquias (a magia conjurada é memories.active_spell()).
 @onready var memories: PlayerMemories = $Memories
+## Andar sozinho ao sair/entrar por uma porta entre salas.
+@onready var transition: PlayerTransition = $Transition
 @onready var hurt_box: HurtBox = $HurtBox
 @onready var attack_duration_timer: Timer = $AttackDurationTimer
 @onready var attack_cooldown_timer: Timer = $AttackCooldownTimer
@@ -81,8 +83,6 @@ var facing_direction: int = 1
 var state: State = State.IDLE
 
 var is_dead: bool = false
-## Saindo da sala (ver enter_transition): parado e sem levar dano até a próxima sala carregar.
-var is_in_transition: bool = false
 ## Enquanto true, o input não controla a velocidade horizontal (ver player_defense.gd).
 var is_knocked_back: bool = false
 ## Última posição em que o player estava no chão. Usada para posicionar a sombra de eco
@@ -135,6 +135,7 @@ func _ready() -> void:
 	residual.setup(self)
 	rester.setup(self)
 	memories.setup(self)
+	transition.setup(self)
 
 	defense.setup(
 		self,
@@ -165,6 +166,8 @@ func _physics_process(delta: float) -> void:
 	var direction := Input.get_axis("move_left", "move_right")
 	if rester.is_resting:
 		direction = 0.0 # ajoelhado na Âncora: nenhum input
+	elif transition.is_active:
+		direction = float(transition.walk_direction) # passando por uma porta: anda sozinho
 
 	if direction != 0 and not is_dashing:
 		var new_facing := int(sign(direction))
@@ -178,7 +181,7 @@ func _physics_process(delta: float) -> void:
 			velocity.x *= amber.heal_move_factor # curando: anda bem devagar
 
 	# Curando com o âmbar: nenhuma outra ação até terminar (é o risco de se curar).
-	if amber.is_healing or rester.is_resting:
+	if amber.is_healing or rester.is_resting or transition.is_active:
 		pass
 	elif Input.is_action_just_pressed("heal"):
 		amber.try_use()
@@ -251,7 +254,7 @@ func _compute_state() -> State:
 	return State.IDLE
 
 func take_damage(amount: int) -> void:
-	if is_dead or rester.is_resting or is_in_transition:
+	if is_dead or rester.is_resting or transition.is_active:
 		return
 	current_hp = maxi(current_hp - amount, 0)
 	hp_changed.emit(current_hp, max_hp)
@@ -273,7 +276,7 @@ func face(direction: int) -> void:
 ## Pode começar a descansar: no chão e sem estar no meio de outra ação.
 func can_rest() -> bool:
 	return not is_dead and is_on_floor() and not is_dashing and not amber.is_healing \
-		and hurt_timer.is_stopped() and not rester.is_resting
+		and hurt_timer.is_stopped() and not rester.is_resting and not transition.is_active
 
 ## Recalcula os máximos a partir dos atributos (subiu de nível ou carregou o save)
 ## e enche vida, stamina e mana.
@@ -294,13 +297,6 @@ func restore_vitals(hp: int, stamina: float, mana: int) -> void:
 	hp_changed.emit(current_hp, max_hp)
 	_set_stamina(stamina)
 	_set_mana(mana)
-
-## Saindo da sala por uma RoomExit: para onde está e não leva mais dano.
-## A cena é trocada logo depois (GameManager.change_room), então não há volta.
-func enter_transition() -> void:
-	is_in_transition = true
-	velocity = Vector2.ZERO
-	set_physics_process(false)
 
 ## Recupera HP (sem passar do máximo). Devolve quanto curou de fato.
 func heal(amount: int) -> int:

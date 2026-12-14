@@ -3,8 +3,10 @@ class_name RoomEntry
 
 ## Ponto de chegada numa sala. Quem vem de outra sala por uma RoomExit aparece aqui:
 ## a RoomExit diz a cena e o entry_id; o GameManager.begin_level() procura esta entrada.
-## Posicione na altura do centro do player (topo do chão - 28) e um pouco para DENTRO
-## da sala, longe da RoomExit vizinha (senão o player sai de novo na hora).
+## O player aparece aqui e ENTRA ANDANDO para `facing` durante `walk_in_time` enquanto a
+## tela clareia. Numa porta, ponha a entrada no corredor fora da tela, DEPOIS da RoomExit
+## (mais longe da sala que ela), na altura do centro do player (topo do chão - 28).
+## Entrando andando, ele atravessa a RoomExit sem disparar (está em transição).
 
 const GROUP: StringName = &"room_entry"
 
@@ -12,6 +14,9 @@ const GROUP: StringName = &"room_entry"
 @export var entry_id: StringName = &""
 ## Para onde o player olha ao chegar: 1 direita, -1 esquerda.
 @export_enum("Esquerda:-1", "Direita:1") var facing: int = 1
+## Quanto tempo anda sozinho ao chegar (0 = já aparece parado, com controle).
+## A 180 px/s, 0,6 s são ~108 px.
+@export var walk_in_time: float = 0.6
 
 func _ready() -> void:
 	add_to_group(GROUP)
