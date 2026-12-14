@@ -130,6 +130,10 @@
 
 - Pouso: o player emite `landed(velocidade_da_queda)` e `jumped`; o visual solta poeira (`scenes/vfx/vfx_dust.tscn`, `DustPuff`), achata o corpo (squash) e, em queda alta, treme a tela
 
+- Lajes penduradas (`HangingSlab`): 2 correntes afundam ao pousar; 1 corrente treme, vira e derruba, e volta depois. Letras `=` e `~` no gerador de fases
+- Salão dos Colossos (Área 4) refeito: rota de cima só por lajes penduradas até a saída alta, viga com Veio de Âmbar, chão de baixo com fosso de espinhos, nicho secreto atrás de parede rachada e torre para voltar
+- `tests/hanging_slab_check.gd`
+
 ### Changed
 - Eco Residual só cura ao acertar criaturas (parede rachada e espinhos não contam)
 - `EnemyMothVisuals` troca o desenho provisório por `Sprite2D` + `AnimationPlayer`

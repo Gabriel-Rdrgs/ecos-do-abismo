@@ -10,6 +10,7 @@ extends SceneTree
 ##   #  pedra (sólido)            -  plataforma atravessável (viga, laje)
 ##   B  parede rachada (sólido que quebra; vizinhos na mesma coluna viram uma parede só)
 ##   ^  espinhos (em cima do chão; vizinhos na mesma linha viram um trecho só)
+##   =  laje pendurada por 2 correntes (fixa)   ~  laje de 1 corrente (vira e derruba); vizinhos na linha = uma laje
 ##   p  PlayerSpawn (em pé no chão de baixo)   o  Oco (em pé)       m  Mariposa (voando aqui)
 ##   a  Veio de Âmbar   r  Fragmento de Memória   k  Âncora de Eco   D  porta de um lado só (4 de altura)
 ## Portas, entradas, placas, decoração e câmera ficam no código abaixo, sala por sala.
@@ -25,6 +26,7 @@ var room: Node2D
 var layer: TileMapLayer
 ## Objetos achados no mapa: letra -> lista de células (Vector2i).
 var marks: Dictionary = {}
+var slab_count: int = 0
 
 func _initialize() -> void:
 	_run.call_deferred()
@@ -78,7 +80,8 @@ func begin(node_name: String) -> void:
 	art.name = "Art"
 	art.set_script(load("res://scripts/world/ruin_terrain_art.gd"))
 	own(art, layer)
-	for n in ["Decor", "Hints", "Items", "Entries", "Exits"]:
+	slab_count = 0
+	for n in ["Slabs", "Decor", "Hints", "Items", "Entries", "Exits"]:
 		node2d(n)
 	var enemies := node2d("Enemies")
 	enemies.set_script(load("res://scripts/world/enemy_respawner.gd"))
@@ -132,6 +135,8 @@ func place_marks() -> void:
 		door.set("open_side", -1) # abre só por trás (pela esquerda): o atalho vem de lá
 	_place_walls()
 	_place_spikes()
+	_place_slabs("=", 2)
+	_place_slabs("~", 1)
 
 ## Cada coluna de "B" seguidos vira uma parede rachada.
 func _place_walls() -> void:
@@ -164,6 +169,23 @@ func _place_spikes() -> void:
 		n += 1
 		var spikes: Node = inst("res://scenes/world/spikes.tscn", room, "Espinhos%d" % n, Vector2(cx(start.x), fy(start.y + 1)))
 		spikes.set("width_tiles", width)
+		i += width
+
+## Cada linha de "=" (duas correntes, fixa) ou "~" (uma corrente, gira) seguidos vira uma laje pendurada.
+func _place_slabs(ch: String, chains: int) -> void:
+	var cells := cells_of(ch)
+	cells.sort_custom(func(a: Vector2i, b: Vector2i) -> bool: return a.y < b.y or (a.y == b.y and a.x < b.x))
+	var i := 0
+	while i < cells.size():
+		var start: Vector2i = cells[i]
+		var width := 1
+		while i + width < cells.size() and cells[i + width] == start + Vector2i(width, 0):
+			width += 1
+		slab_count += 1
+		var slab: Node = inst("res://scenes/world/hanging_slab.tscn", room.get_node("Slabs"), "Laje%d" % slab_count,
+			Vector2(cx(start.x) + 16.0 * width, fy(start.y)))
+		slab.set("chain_count", chains)
+		slab.set("width_tiles", width)
 		i += width
 
 func spawn_point() -> Vector2:
@@ -331,25 +353,23 @@ func _run() -> void:
 	deco("deco_entulho.png", cx(36), fy(6))
 	finish("ruinas_03_limiar.tscn", 48, fy(-10.5), fy(12))
 
-	# 4. Salão dos Colossos (4 x 2 telas): em cima, lajes presas por correntes e duas Mariposas;
-	#    quem cai vai para o chão de baixo, com Ocos em dupla. As rotas se juntam à direita.
-	#    Desvio alto pelos beirais da parede esquerda: Fragmento de Memória.
+	# 4. Salão dos Colossos (4 x 2 telas): em cima, lajes penduradas (as de uma corrente giram e derrubam)
+	#    e Mariposas levam direto à saída alta. Quem cai enfrenta Ocos e o fosso de espinhos, acha o nicho
+	#    secreto (parede rachada à esquerda) e volta pela torre da direita. Desvio alto: Fragmento de Memória.
 	begin("Ruinas04Salao")
 	load_map("04_salao.txt")
 	place_marks()
 	door_left(-6, "ruinas_03_limiar.tscn")
-	door_right(96, 0, "ruinas_05_corredor.tscn")
-	hint(80, 0, [], "Curar com âmbar", PackedStringArray(["Q"]))
-	for ledge: Vector2i in [Vector2i(12, -6), Vector2i(19, -4), Vector2i(27, -7), Vector2i(36, -6),
-			Vector2i(44, -5), Vector2i(52, -7), Vector2i(60, -5), Vector2i(67, -3)]:
-		chain(cx(ledge.x) + 4.0, fy(-18), fy(ledge.y) + 4.0)
-	chain(cx(12), fy(-18), fy(-15) + 4.0)
+	door_right(96, -4, "ruinas_05_corredor.tscn")
+	hint(86, -4, [], "Curar com âmbar", PackedStringArray(["Q"]))
 	deco("estatua_colosso.png", cx(16), fy(6), true)
-	deco("estatua_colosso.png", cx(44), fy(6), true)
-	deco("estatua_colosso.png", cx(72), fy(6), true)
-	deco("deco_rosto_colosso.png", cx(38), fy(6))
-	deco("deco_entulho.png", cx(62), fy(6))
-	deco("deco_coluna_caida.png", cx(10), fy(6))
-	deco("deco_cristais.png", cx(90), fy(0))
+	deco("estatua_colosso.png", cx(48), fy(6), true)
+	deco("estatua_colosso.png", cx(70), fy(6), true)
+	deco("deco_estela_runa.png", cx(4), fy(6))
+	deco("deco_rosto_colosso.png", cx(34), fy(6))
+	deco("deco_entulho.png", cx(64), fy(6))
+	deco("deco_coluna_caida.png", cx(12), fy(6))
+	deco("deco_cristais.png", cx(92), fy(-4))
+	deco("deco_estandarte.png", cx(88), fy(-4))
 	finish("ruinas_04_salao.tscn", 96, fy(-18), fy(12))
 	quit()

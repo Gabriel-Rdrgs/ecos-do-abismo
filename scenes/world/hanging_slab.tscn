@@ -1,0 +1,6 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/world/hanging_slab.gd" id="1_slab"]
+
+[node name="HangingSlab" type="Node2D"]
+script = ExtResource("1_slab")
