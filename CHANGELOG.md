@@ -70,6 +70,7 @@
 - Arte do boneco de treino (`assets/sprites/enemy/dummy_treino.png`) no lugar do ícone do Godot
 - `tools/art/process_art.py` remove qualquer cor de fundo lisa (antes só magenta) e gera a folha do Oco e o dummy
 - Prompts de arte do primeiro inimigo, com proposta de conceito "Oco Cinzento" (`docs/05_ai_handoffs/prompts_arte_inimigo_basico.md`)
+- Prompts de arte do tileset das Ruínas Cinzentas: miolo, chão, parede, teto, quinas, plataforma atravessável e decoração (`docs/05_ai_handoffs/prompts_arte_tileset.md`)
 
 ### Changed
 - O antigo "eco" da magia virou **mana** (`current_mana`, `mana_changed`, `spell_mana_cost`, `get_max_mana`); enche ao descansar e ao renascer. O **eco** agora é só o recurso perdido na morte
