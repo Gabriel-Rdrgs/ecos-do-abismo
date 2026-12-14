@@ -87,10 +87,14 @@ func _on_attack_started(direction: Vector2i) -> void:
 ## Pogo: o corpo sobe encolhido (animação "pogo"), um anel de ressonância fica no ponto
 ## do acerto (no mundo, porque o player sobe e o anel não) e um flash rápido no corpo.
 ## O estado continua ATTACK até o fim do golpe; depois a troca de estado toca o "jump".
-func _on_pogo_bounced(point: Vector2) -> void:
+## Pogo preciso: anel inteiro. Fora do tempo: anel menor e apagado (sem stamina de volta).
+func _on_pogo_bounced(point: Vector2, precise: bool) -> void:
 	animation_player.play(POGO_ANIMATION)
 	var ring := POGO_VFX.instantiate() as Node2D
 	ring.global_position = point
+	if not precise:
+		ring.scale *= 0.7
+		ring.modulate.a = 0.45
 	player.get_tree().current_scene.add_child(ring)
 	sprite.self_modulate = Color(1.5, 1.5, 1.5)
 	var tween := create_tween()

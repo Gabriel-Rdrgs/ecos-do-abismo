@@ -27,6 +27,16 @@ static func calculate_spell_damage(
 
 	return maxi(int(scaled_damage), 1)
 
+## Stamina devolvida por um pogo (golpe para baixo que quicou). Regras:
+## - só pogo **preciso** devolve (acertou logo depois de apertar, ver pogo_precise_window);
+## - devolve refund_ratio do custo do golpe (obstáculo 0,85; inimigo 0,5);
+## - quicar de novo no MESMO inimigo sem tocar o chão não devolve nada (evita "spam").
+## Contas com o Vagante inicial (stamina 160, golpe 12) em docs/01_game_design/combate_v2.md.
+static func calculate_pogo_refund(attack_cost: float, precise: bool, refund_ratio: float, repeated_target: bool) -> float:
+	if not precise or repeated_target:
+		return 0.0
+	return roundf(attack_cost * clampf(refund_ratio, 0.0, 1.0))
+
 ## Dano que um ataque inimigo causa no player.
 ## Por enquanto é o próprio dano base; quando houver armaduras/defesa (GDD 5.2),
 ## a redução entra aqui.

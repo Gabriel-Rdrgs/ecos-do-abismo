@@ -98,7 +98,11 @@
 - Prompts da arte do pogo (quique e anel de ressonância) em `prompts_arte_ataques_direcionais.md`
 - **Arte dos golpes direcionais:** animações `attack_up`, `attack_down` e `pogo` do Vagante (linhas 9–11 da folha) e o anel de ressonância do pogo (`vfx_pogo_ressonancia`), criado no ponto do acerto
 
+- **Pogo preciso devolve stamina:** acertar o golpe para baixo até 0,08 s depois de apertar devolve 10 de stamina em obstáculo e 6 em inimigo (só o 1º quique em cada inimigo por salto); fora do tempo não devolve. Anel inteiro no preciso, pequeno e apagado no atrasado. Conta em `CombatCalculator.calculate_pogo_refund`; contas de design em `combate_v2.md` (seção 7)
+- `tests/pogo_stamina_check.gd`: conta da devolução e os quatro casos no jogo
+
 ### Changed
+- Dummy de treino com **vida infinita** (export `infinite_hp`, ligado por padrão): pisca e solta faísca, soma `total_damage_taken`, nunca morre
 - Folha do player com células mais altas (299 px, linha de base 287) para caber a espada para cima/baixo; `offset` do `Sprite2D` do player e do corpo passa a −137,5 e `vframes` a 12. O `process_art.py` aceita a opção `"AIR"` (poses no ar alinhadas pelo último quadro)
 - **Magia rebalanceada** (ficava de longe disparando sem parar): mana máxima `20 + (INT + FTH) * 4` (era `30 + (INT + FTH) * 8`; o Vagante cai de 182 para 96); Dardo de Eco custa 24 de mana e 8 de stamina (era 8/5) e vai até 280 px (era 750); Lança Cristalina 48/12 (era 16/8), 360 px; intervalo entre magias 0,5 s (era 0,35). No fim do alcance o projétil se desfaz com a faísca. `lifetime` virou `max_range` (px)
 - **Tileset v2:** cenário das Ruínas com peças "dual grid" pintadas pela IA sobre moldes (16 combinações de vizinhos, com variações), no lugar das tiras coladas. Degraus, quinas e lajes finas vêm desenhados; plataforma vira laje caída; porta do chefe vira pilar do mesmo material

@@ -8,6 +8,9 @@ signal died
 const HIT_VFX: PackedScene = preload("res://scenes/vfx/vfx_hit.tscn")
 
 @export var max_hp: int = 40
+## Vida infinita: leva o golpe (flash, faísca, conta o dano) mas nunca morre.
+## Bom para treinar combos e pogo. Desligue no Inspector para um dummy que quebra.
+@export var infinite_hp: bool = true
 @export var hit_flash_color: Color = Color(1.0, 1.0, 1.0, 1.0)
 
 @onready var sprite: Sprite2D = $Sprite2D
@@ -15,6 +18,8 @@ const HIT_VFX: PackedScene = preload("res://scenes/vfx/vfx_hit.tscn")
 @onready var hit_flash_timer: Timer = $HitFlashTimer
 
 var current_hp: int
+## Soma de todo o dano recebido (útil para medir combos e para os testes).
+var total_damage_taken: int = 0
 var _base_modulate: Color
 
 func _ready() -> void:
@@ -27,10 +32,15 @@ func _on_hurt(amount: int, _source_position: Vector2) -> void:
 	if current_hp <= 0:
 		return
 
-	current_hp = maxi(current_hp - amount, 0)
-	print("[EnemyDummy] Levou %d de dano. HP: %d / %d" % [amount, current_hp, max_hp])
 	_play_hit_flash()
 	_spawn_hit_vfx()
+	if infinite_hp:
+		total_damage_taken += amount
+		print("[EnemyDummy] Levou %d de dano (total %d)." % [amount, total_damage_taken])
+		return
+
+	current_hp = maxi(current_hp - amount, 0)
+	print("[EnemyDummy] Levou %d de dano. HP: %d / %d" % [amount, current_hp, max_hp])
 
 	if current_hp <= 0:
 		_die()

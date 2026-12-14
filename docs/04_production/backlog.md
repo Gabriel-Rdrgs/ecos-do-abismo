@@ -60,6 +60,8 @@ Itens organizados por prioridade e área. Cada item deve ser pequeno o suficient
 - [x] Golpe para cima (W/↑) e para baixo no ar (S/↓) com pogo (quica e recupera o dash)
 - [x] Decisões do desenvolvedor sobre a proposta (seção 6 do `combate_v2.md`)
 - [x] Arte do Vagante com a espada: golpe para cima, para baixo e pogo + anel de ressonância (D1–D3 e V1 em `prompts_arte_ataques_direcionais.md`), integrada
+- [x] Pogo preciso devolve stamina (obstáculo 10, inimigo 6, mesmo inimigo/atrasado 0) — contas na seção 7 do `combate_v2.md`
+- [x] Dummy de treino com vida infinita
 - [ ] Espinhos: 25% da vida máxima e volta ao último chão seguro (depois da Mariposa)
 - [ ] Golpe pesado (L, desde o início) com a espada
 - [ ] Postura e atordoamento dos inimigos (golpe de misericórdia)

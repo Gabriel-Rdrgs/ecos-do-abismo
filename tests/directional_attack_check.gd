@@ -53,7 +53,7 @@ func _run() -> void:
 	current_scene.add_child(dummy)
 	dummy.set_physics_process(false)
 	dummy.global_position = p.global_position + Vector2(0, -200)
-	var hp_before: int = dummy.get("current_hp")
+	var dmg_before: int = dummy.get("total_damage_taken")
 	p.global_position = dummy.global_position + Vector2(0, -70)
 	p.set("velocity", Vector2(0, 150))
 	await physics_frame
@@ -61,7 +61,8 @@ func _run() -> void:
 	await _attack()
 	await physics_frame
 	check(combat.get("attack_direction") == Vector2i.DOWN, "S + ataque no ar = golpe para baixo")
-	check(int(dummy.get("current_hp")) < hp_before, "o golpe para baixo acerta o dummy")
+	check(int(dummy.get("total_damage_taken")) > dmg_before, "o golpe para baixo acerta o dummy")
+	check(int(dummy.get("current_hp")) == int(dummy.get("max_hp")), "dummy com vida infinita não perde vida")
 	check(p.get("velocity").y < -250.0, "pogo: o player quica para cima (vy = %.0f)" % p.get("velocity").y)
 	Input.action_release("move_down")
 

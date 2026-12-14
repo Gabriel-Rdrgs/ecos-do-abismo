@@ -10,10 +10,18 @@ extends Node
 signal attack_started(direction: Vector2i)
 ## Disparado quando o golpe para baixo acerta algo e o player quica.
 ## point = posição global da ponta da espada (onde o visual cria o anel de ressonância).
-signal pogo_bounced(point: Vector2)
+## precise = o golpe acertou logo depois de começar (pogo bem executado: devolve stamina).
+signal pogo_bounced(point: Vector2, precise: bool)
 
 ## Velocidade vertical do quique do pogo (negativa = para cima). 0 desliga o pogo.
 @export var pogo_velocity: float = -400.0
+## Pogo bem executado: o golpe para baixo acertou até este tempo (s) depois de começar,
+## ou seja, o jogador apertou perto de encostar no alvo. Ver CombatCalculator.calculate_pogo_refund.
+@export var pogo_precise_window: float = 0.08
+## Fração do custo do golpe devolvida num pogo preciso em obstáculo (espinhos, parede rachada).
+@export var pogo_obstacle_refund: float = 0.85
+## Fração devolvida num pogo preciso em inimigo (só o 1º quique em cada inimigo por salto).
+@export var pogo_enemy_refund: float = 0.5
 
 ## Hitboxes de cima e de baixo (a do lado vem da cena: AttackArea/CollisionShape2D).
 ## Posição relativa ao centro do corpo (o corpo tem 20x56, de -28 a +28 no y).
@@ -37,6 +45,8 @@ var _side_offset: Vector2
 var _side_size: Vector2
 ## Cada golpe para baixo quica no máximo uma vez (mesmo acertando dois inimigos).
 var _pogo_used: bool = false
+## Último inimigo em que quicou neste salto (0 = nenhum). Zera ao tocar o chão.
+var _last_pogo_enemy: int = 0
 
 func setup(
     p_player: CharacterBody2D,
@@ -96,6 +106,8 @@ func _read_attack_direction() -> Vector2i:
 
 ## Chamado todo frame pelo player: o golpe de lado acompanha a direção em que ele olha.
 func update_attack_area_direction() -> void:
+    if _last_pogo_enemy != 0 and player.is_on_floor():
+        _last_pogo_enemy = 0
     if attack_direction == Vector2i.UP:
         _attack_shape.position = UP_OFFSET
         _rect.size = UP_SIZE
@@ -129,14 +141,32 @@ func _on_attack_area_area_entered(area: Area2D) -> void:
     if not area.get_parent() is BreakableWall:
         (player as Player).residual.on_hit_dealt(damage)
     if attack_direction == Vector2i.DOWN:
-        _pogo()
+        _pogo(area)
 
 ## Quique do golpe para baixo: sobe de novo e recupera o dash (como se tivesse tocado o chão).
+## Se foi bem executado, devolve parte da stamina do golpe (o cálculo fica no CombatCalculator).
 ## Para desligar o pogo no jogo todo, ponha pogo_velocity = 0 no Inspector do nó Combat.
-func _pogo() -> void:
+func _pogo(target: Area2D) -> void:
     if _pogo_used or pogo_velocity >= 0.0:
         return
     _pogo_used = true
     player.velocity.y = pogo_velocity
     player.can_dash = true
-    pogo_bounced.emit(player.global_position + DOWN_OFFSET)
+
+    var hit_delay := attack_duration_timer.wait_time - attack_duration_timer.time_left
+    var precise := hit_delay <= pogo_precise_window
+    var is_enemy := _is_enemy_target(target)
+    var repeated := is_enemy and target.get_instance_id() == _last_pogo_enemy
+    if is_enemy:
+        _last_pogo_enemy = target.get_instance_id()
+    var ratio := pogo_enemy_refund if is_enemy else pogo_obstacle_refund
+    var refund := CombatCalculator.calculate_pogo_refund(
+        player.attack_stamina_cost, precise, ratio, repeated)
+    if refund > 0.0:
+        player._set_stamina(player.current_stamina + refund)
+    pogo_bounced.emit(player.global_position + DOWN_OFFSET, precise)
+
+## Obstáculo = parede rachada ou qualquer área no grupo "pogo_obstacle" (espinhos, no futuro).
+## O resto (HurtBox de criatura, inclusive o dummy) conta como inimigo.
+func _is_enemy_target(target: Area2D) -> bool:
+    return not (target.get_parent() is BreakableWall or target.is_in_group(&"pogo_obstacle"))

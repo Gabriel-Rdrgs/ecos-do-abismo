@@ -73,7 +73,8 @@ res://
 - `scripts/player/player_combat.gd` — ataque físico. Liga a `AttackArea` durante o golpe e causa dano só em `HurtBox`.
   - Direção do golpe (`attack_direction`, `Vector2i`) lida no início: `move_up` (W/↑) → cima; `move_down` (S/↓) **no ar** → baixo; senão lado (espelhado por `facing_direction`). A forma da hitbox é uma cópia própria (`duplicate()`) e muda de posição/tamanho: lado = a da cena (34, −8; 52×28), cima `UP_OFFSET`/`UP_SIZE`, baixo `DOWN_OFFSET`/`DOWN_SIZE`.
   - **Pogo:** golpe para baixo que acerta uma `HurtBox` põe `velocity.y = pogo_velocity` (−400, export; 0 desliga) e devolve o dash (`can_dash`). No máximo um quique por golpe.
-  - Sinais `attack_started(direction)` (o visual cria o corte girado) e `pogo_bounced(point)`: o visual toca a animação `pogo`, cria `scenes/vfx/vfx_pogo_ressonancia.tscn` no ponto (no mundo) e dá um flash no corpo. O `player_visuals.gd` toca `attack_up`/`attack_down` no golpe (se não existirem, usa `attack`).
+  - **Stamina do pogo:** `hit_delay` = tempo do golpe até o acerto (pelo `AttackDurationTimer`); preciso se ≤ `pogo_precise_window` (0,08 s). `CombatCalculator.calculate_pogo_refund(custo, preciso, fração, repetido)` devolve `round(custo × fração)` (obstáculo `pogo_obstacle_refund` 0,85; inimigo `pogo_enemy_refund` 0,5), ou 0 se atrasado ou se for o mesmo inimigo do quique anterior (`_last_pogo_enemy`, zera ao tocar o chão). Obstáculo = pai `BreakableWall` ou área no grupo `pogo_obstacle` (para os espinhos).
+  - Sinais `attack_started(direction)` (o visual cria o corte girado) e `pogo_bounced(point, precise)` (anel menor e apagado se não for preciso): o visual toca a animação `pogo`, cria `scenes/vfx/vfx_pogo_ressonancia.tscn` no ponto (no mundo) e dá um flash no corpo. O `player_visuals.gd` toca `attack_up`/`attack_down` no golpe (se não existirem, usa `attack`).
   - Folha `ecovagante_sheet.png`: 6 colunas × 12 linhas, célula 284×299, linha de base 287 (`offset` do Sprite2D = −137,5). Linhas 9–11: `attack_up` (quadros 54–57), `attack_down` (60–62), `pogo` (66–68).
 - `scripts/player/player_magic.gd` — cast do Dardo de Eco
 - `scripts/player/player_dash.gd` — dash horizontal com custo de stamina
@@ -137,7 +138,7 @@ res://
 
 ### Inimigos
 - `scenes/enemy/EnemyDummy.tscn` — boneco de treino (`assets/sprites/enemy/dummy_treino.png`, 64 px no jogo). Raiz `CharacterBody2D` (corpo, Layer 0 / Mask 0, sem gravidade por enquanto) + filho `HurtBox` (56×62, do tamanho do desenho) + `HitFlashTimer`
-- `scripts/enemy/enemy_dummy.gd` — HP, flash de dano, sinal `died`. Escuta `HurtBox.hurt`
+- `scripts/enemy/enemy_dummy.gd` — HP, flash de dano, sinal `died`. Escuta `HurtBox.hurt`. Export `infinite_hp` (padrão `true`): nunca morre, só soma `total_damage_taken`
 - `scripts/systems/hurt_box.gd` — `class_name HurtBox` (Area2D), usada por player e inimigos. Quem ataca chama `take_damage(amount, source_position)`; ela só emite `hurt(amount, source_position)`. O dono decide o que fazer (HP, knockback)
 - `scripts/enemy/enemy_base.gd` — `class_name EnemyBase` (`CharacterBody2D`, corpo Layer 0 / Mask 16). Base para inimigos: HP, gravidade, flash de dano, faísca de acerto, knockback, morte (sinal `died`, some após `DeathTimer`). Espera os filhos `Visual` (Node2D espelhado com `set_facing`), `HurtBox`, `HitFlashTimer`, `KnockbackTimer`, `DeathTimer`. `fade_on_death` (padrão true) deixa o corpo semitransparente ao morrer; inimigos com animação de morte desligam. Filhos sobrescrevem `_ai_process(delta)`, `_on_damaged()`, `_on_facing_changed(dir)` e `_on_died()`
 - `scenes/enemy/enemy_basic.tscn` + `scripts/enemy/enemy_basic.gd` — `class_name EnemyBasic`, o **Oco Cinzento** (90 HP). IA em `enum AiState { PATROL, CHASE, WINDUP, ATTACK, RECOVER }`, avançada pelo nó `StateTimer`; cada troca emite `ai_state_changed(state)`:
@@ -301,6 +302,7 @@ res://
 - `tests/ruinas_layout_check.gd`: toda porta das Ruínas leva a uma entrada existente; pulos com teclas simuladas (topo e desvio da Galeria, buraco do Corredor, vão da sala 7 sem/com dash); porta do chefe abre e continua aberta. Mesmo comando, trocando o arquivo.
 - `tests/mechanics_check.gd`: Dash travado no começo, ganho na sala 6, levado para outra sala e de volta ao continuar; parede rachada quebra no 3º golpe e fica aberta; porta de um lado só (lado errado não abre, lado certo abre, fica aberta).
 - `tests/directional_attack_check.gd`: W + ataque bate para cima (hitbox acima da cabeça), S + ataque no chão é de lado, S + ataque no ar acerta o dummy e quica uma vez, sem alvo não quica.
+- `tests/pogo_stamina_check.gd`: conta de `calculate_pogo_refund` e, no jogo, pogo preciso no dummy (−12 +6), no mesmo dummy de novo (−12), atrasado (−12) e preciso num obstáculo do grupo `pogo_obstacle` (−12 +10).
 - `tests/magic_balance_check.gd`: mana máxima pela fórmula, custo do Dardo, número de disparos com a mana cheia e alcance do Dardo e da Lança.
 - Sem plugin (GUT/GdUnit4): é um script `SceneTree` simples. Não usa os tipos do jogo, porque com `-s` ele compila antes dos autoloads.
 

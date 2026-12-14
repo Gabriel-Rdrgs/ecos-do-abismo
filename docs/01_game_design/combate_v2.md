@@ -147,3 +147,53 @@ Lajes balançando, correntes de ar e elevadores ficam para os biomas seguintes.
    prompts em `docs/05_ai_handoffs/prompts_arte_ataques_direcionais.md`) → Mariposa de Cinza →
    espinhos → Áreas 1–4 → pesado + postura → Áreas 5–9 → Técnicas (carregados, Ground Pound) →
    machado e lâminas com a arte deles.
+
+---
+
+## 7. Pogo e stamina (implementado em 14/12)
+
+### Regra
+No ar a stamina **não recupera** (só no chão, 20/s). Cada golpe custa 12. Para os desafios de pogo
+não acabarem cedo, um **pogo bem executado devolve parte do golpe**:
+
+| Pogo | Devolve | Custo líquido |
+|---|---|---|
+| **Preciso** em obstáculo (espinhos, parede rachada) | 85% → **10** | **2** |
+| **Preciso** em inimigo (1º quique nele neste salto) | 50% → **6** | **6** |
+| Preciso no **mesmo inimigo** de novo, sem tocar o chão | 0 | 12 |
+| **Fora do tempo** (qualquer alvo) | 0 | 12 |
+
+- **Preciso** = o golpe acertou até **0,08 s** depois de apertar, ou seja, apertou perto de
+  encostar (caindo a ~400 px/s, isso é apertar a menos de ~1 tile do alvo). Apertar cedo e
+  "esperar cair" no alvo também quica, mas não devolve nada. O anel de ressonância sai **inteiro**
+  no preciso e **pequeno e apagado** no atrasado, para o jogador aprender o tempo.
+- **Garantia contra spam:** a devolução é sempre **menor** que o custo do golpe, então o pogo
+  **nunca gera** stamina: ficar no ar quicando sempre gasta, e um dia acaba.
+- Tudo ajustável no Inspector do nó `Combat` do player (`pogo_precise_window`,
+  `pogo_obstacle_refund`, `pogo_enemy_refund`). A conta fica em
+  `CombatCalculator.calculate_pogo_refund` (teste: `tests/pogo_stamina_check.gd`).
+
+### Contas com o Vagante inicial (STA 11 → stamina 160)
+Quique: −400 px/s, gravidade 980 → sobe ~82 px (2,5 tiles), volta à mesma altura em 0,82 s.
+O golpe (0,15 s + 0,30 s de recuperação = 0,45 s) cabe uma vez por quique.
+Começando de um pulo (160 − 10 = **150** disponíveis):
+
+| Situação | Custo por quique | Quiques até zerar |
+|---|---|---|
+| Fileira de espinhos, todos precisos | 2 | **75** (praticamente sem limite) |
+| Fileira de espinhos, todos atrasados | 12 | **12** |
+| Pogo + dash a cada quique, precisos | 2 + 18 = 20 | **7** |
+| Pogo + dash a cada quique, atrasados | 12 + 18 = 30 | **5** |
+| Um inimigo só, sem tocar o chão | 6 no 1º, depois 12 | **13** golpes |
+| Dois inimigos alternando, precisos | 6 | **25** |
+
+### Como usar isso ao montar um desafio
+Orçamento = 10 (pulo) + soma dos quiques + 18 por dash, contra os 150 do Vagante inicial.
+- **Desafio de habilidade** (exige precisão): o caminho preciso cabe com folga; o atrasado não.
+  Ex.: 20 espinhos + 3 dashes → preciso 10 + 40 + 54 = **104** (cabe); atrasado 10 + 240 + 54 =
+  **304** (não cabe). Sem precisão, o jogador precisa parar numa plataforma para recuperar.
+- **Desafio de leitura** (para todo mundo): até ~10 quiques, cabe até sem precisão.
+- Sempre que um trecho passar de ~12 quiques, dar uma **plataforma de descanso** no meio
+  (tocar o chão recupera stamina e libera de novo o "1º quique" nos inimigos).
+- Inimigos que não devem virar escada de pogo ganham **ataque para cima** (ex.: espinhos nas
+  costas, golpe vertical), como você sugeriu: a stamina limita o spam, o design do inimigo impede.
