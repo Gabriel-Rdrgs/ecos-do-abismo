@@ -58,12 +58,14 @@ Itens organizados por prioridade e área. Cada item deve ser pequeno o suficient
 
 ## P1 — Combate v2 (proposta em `docs/01_game_design/combate_v2.md`)
 - [x] Golpe para cima (W/↑) e para baixo no ar (S/↓) com pogo (quica e recupera o dash)
-- [ ] Arte dos golpes `attack_up` / `attack_down` (prompts em `docs/05_ai_handoffs/prompts_arte_ataques_direcionais.md`)
-- [ ] **Decisões do desenvolvedor** sobre a proposta (pogo, postura, 3 armas, pesado, carregados, espinhos)
-- [ ] Espinhos que devolvem ao último chão seguro (se aprovado)
-- [ ] Postura e atordoamento dos inimigos (se aprovado)
-- [ ] Golpe pesado (L) e as armas machado / lâminas gêmeas (se aprovado)
-- [ ] Ataques carregados como Técnicas (se aprovado)
+- [x] Decisões do desenvolvedor sobre a proposta (seção 6 do `combate_v2.md`)
+- [ ] **Agora:** gerar a arte do Vagante com a espada — golpe para cima, para baixo e pogo (prompts D1–D3 e V1 em `docs/05_ai_handoffs/prompts_arte_ataques_direcionais.md`) e integrar
+- [ ] Espinhos: 25% da vida máxima e volta ao último chão seguro (depois da Mariposa)
+- [ ] Golpe pesado (L, desde o início) com a espada
+- [ ] Postura e atordoamento dos inimigos (golpe de misericórdia)
+- [ ] Técnicas (não ocupam espaço de Memória): leve carregado (estocada), pesado carregado (impacto)
+- [ ] Ground Pound (no ar: S + K): habilidade de movimento, quebra piso selado e afunda placas
+- [ ] Machado do Carrasco e Lâminas Gêmeas (mais adiante, com a arte delas)
 
 ---
 

@@ -1,4 +1,4 @@
-# Prompts de Arte — Golpes para cima e para baixo
+# Prompts de Arte — Golpes para cima, para baixo e pogo (espada inicial)
 
 O código já existe: **W/↑ + ataque** bate para cima, **S/↓ + ataque no ar** bate para baixo (e quica no
 que acertar, o "pogo"). Enquanto a arte não chega, o corpo usa a animação de ataque de lado e só o
@@ -39,11 +39,43 @@ Do NOT draw the slash trail effect. Frames 512x512 each, left to right, no gaps 
 ```
 Salvar: `assets/source/ecovagante_attack_down_tira.jpg` (ou .png)
 
+### D3. Pogo — o quique depois do golpe para baixo (3 quadros)
+Toca logo depois que o golpe para baixo acerta algo; depois o jogo volta para o "pulo" normal.
+A ideia do tema: o eco da lâmina **ressoa** e empurra o Vagante para cima (nada de cambalhota
+elástica). Corpo sobe encolhido, a espada ainda apontando para baixo, e vai se abrindo.
+```
+[paste STYLE GUIDE]
+
+Using the attached reference sheet, create a horizontal sprite strip of 3 frames for a REBOUND after a downward sword strike, pure side view facing RIGHT, same character, scale and colors. The character is in mid-air being pushed UPWARD by a recoil from the sword.
+Frame 1 (impact recoil): body compressed into a tight crouch, knees to the chest, sword still pointing straight down below the feet, arms bent from the shock, hood and cape pressed DOWN by the upward push, the chest rune glowing slightly brighter.
+Frame 2 (rising): body starting to uncurl while rising, sword swinging back up to the side, cape trailing downward below the body, eyes looking up.
+Frame 3 (transition to jump): almost the normal jump pose — legs bent, sword held at the side, cape settling.
+Do NOT draw any effect, ring or trail (separate VFX). Frames 512x512 each, left to right, no gaps (total 1536x512). Keep the body centered horizontally and at the same height in every frame. Flat solid magenta (#FF00FF) background. No ground shadow, no text, no frame borders.
+```
+Salvar: `assets/source/ecovagante_pogo_tira.jpg` (ou .png)
+
+### V1. Ressonância do pogo (VFX, 4 quadros)
+Aparece no ponto onde a espada bateu. Sem personagem.
+```
+[paste STYLE GUIDE]
+
+Create a horizontal sprite strip of 4 frames of a small VFX: a spectral RESONANCE RING seen from the side — a flattened horizontal ellipse of spectral teal (#3FE0D0) light, like a cracked bell's shockwave, expanding outward from a bright point.
+Frame 1: a bright off-white/teal point with a tiny flat ring and a few short vertical sparks.
+Frame 2: the ring expands (wide and flat, about 4 times wider than tall), thin cracks of light in it.
+Frame 3: larger and thinner ring, fading, a few ash-grey particles drifting.
+Frame 4: almost gone, faint broken arc fragments.
+Clean edges, no glow haze filling the frame. Frames 256x256 each, left to right, no gaps (total 1024x256), ring centered in each frame. Pure black (#000000) background. No text, no frame borders.
+```
+Salvar: `assets/source/vfx_pogo_ressonancia_tira.jpg` (ou .png). Fundo **preto** (como os outros VFX
+de luz), porque o magenta suja as bordas do brilho.
+
 ---
 
 ## Integração (agente de código)
-- Acrescentar as duas linhas em `ANIMS` do `tools/art/process_art.py` e criar as animações
+- Acrescentar as três linhas em `ANIMS` do `tools/art/process_art.py` e criar as animações
   `attack_up` (4 quadros) e `attack_down` (3 quadros) no `AnimationPlayer` do player, com a mesma
-  duração do `attack` (golpe 0,15 s + recuperação 0,30 s).
+  duração do `attack` (golpe 0,15 s + recuperação 0,30 s), e `pogo` (3 quadros, ~0,25 s), tocada
+  pelo `player_visuals.gd` no sinal `pogo_bounced` (hoje só há um flash no corpo).
+- V1 em `VFX` do `process_art.py` → `assets/vfx/vfx_pogo_ressonancia.png`, criado no ponto do acerto.
 - No golpe para baixo, conferir se a ponta da espada do quadro 2 cai dentro da hitbox
   (`DOWN_OFFSET` / `DOWN_SIZE` em `player_combat.gd`); no de cima, `UP_OFFSET` / `UP_SIZE`.

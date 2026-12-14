@@ -1,8 +1,7 @@
 # Combate v2 e desafios de plataforma — PROPOSTA
 
-> Status: **proposta para o desenvolvedor decidir** (14/12). Nada daqui além do golpe para cima/baixo
-> e do pogo está implementado. As perguntas abertas estão no fim (seção 6).
-> Ao decidir, as respostas viram texto definitivo no `gdd.md` (seções 5 e 8) e itens no `backlog.md`.
+> Status: **decidido pelo desenvolvedor em 14/12** (respostas na seção 6). Implementado até agora:
+> golpe para cima/baixo e pogo. Resumo das decisões também no `gdd.md` (seções 5 e 8).
 
 ---
 
@@ -123,13 +122,28 @@ Lajes balançando, correntes de ar e elevadores ficam para os biomas seguintes.
 
 ---
 
-## 6. Perguntas para você decidir
+## 6. Decisões (14/12)
 
-1. **Pogo:** fica desde o início (recomendado) ou vira habilidade ganha?
-2. **Postura:** aprova o sistema da seção 2 (postura + atordoamento + golpe de misericórdia)?
-3. **Armas:** espada / machado / lâminas gêmeas, trocando o martelo e a adaga do GDD? Troca só na Âncora?
-4. **Pesado:** tecla L, disponível desde o início ou ganho na Área 2?
-5. **Carregados:** estocada (leve) e impacto (pesado), ganhos como Técnicas? O impacto substitui o Ground Pound do GDD 8.1?
-6. **Espinhos não matam** (voltam ao último chão seguro) — aprova?
-7. **Ordem sugerida** depois desta etapa: Mariposa de Cinza → espinhos/ponto de retorno → Áreas 1–4 →
-   pesado + postura + machado → Áreas 5–9 → lâminas e carregados.
+1. **Pogo desde o início.** Fica com a justificativa da ressonância (seção 1).
+2. **Postura aprovada** como na seção 2.
+3. **Armas aprovadas:** espada / machado / lâminas gêmeas (no lugar do martelo e da adaga do GDD),
+   troca só na Âncora. **Por enquanto só a espada**: machado e lâminas entram mais adiante no jogo,
+   e as animações e assets delas ficam para essa hora.
+4. **Golpe pesado desde o início, tecla L.**
+5. **Carregados são Técnicas** ganhas no mundo e **não ocupam espaço de Memória**.
+   Ficam **os dois**: o impacto (pesado carregado) **e** o Ground Pound, que é outra coisa:
+   - **Impacto** (segurar L, no chão): técnica de **combate** — onda curta à frente que atordoa.
+   - **Ground Pound** (no ar: **S + K**, o botão de magia/habilidade para baixo): habilidade de
+     **movimento** do GDD 8.1. Proposta de como funciona:
+     - para no ar por um instante (~0,12 s) e despenca reto, rápido, sem controle horizontal;
+     - ao tocar o chão: dano e atordoamento em volta, e quebra **piso selado** (pedra reforçada,
+       com outra cara: o piso rachado comum já quebra com o golpe para baixo);
+     - também afunda **placas de pressão** pesadas (portas, elevadores);
+     - custa **stamina** (não mana, porque é habilidade e não magia);
+     - antes de ganhar, S + K no ar conjura a magia normalmente.
+6. **Espinhos não matam, mas o dano é relevante.** Proposta inicial: **25% da vida máxima** (mínimo 30)
+   e volta ao último chão seguro; ajustável no Inspector.
+7. **Ordem:** primeiro a **arte do Vagante** (golpe para cima, para baixo e pogo, com a espada inicial;
+   prompts em `docs/05_ai_handoffs/prompts_arte_ataques_direcionais.md`) → Mariposa de Cinza →
+   espinhos → Áreas 1–4 → pesado + postura → Áreas 5–9 → Técnicas (carregados, Ground Pound) →
+   machado e lâminas com a arte deles.

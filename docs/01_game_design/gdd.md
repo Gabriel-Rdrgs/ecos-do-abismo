@@ -341,6 +341,11 @@ Todas começam no nível 1, com 10 em cada atributo de base + redistribuição d
 
 (Armas futuras seguirão mesma lógica de dano base + scaling por atributo.)
 
+> **Revisão 14/12** (`combate_v2.md`): as armas corpo a corpo do jogo passam a ser **Espada Longa
+> Cinzenta** (equilibrada, desde o início), **Machado do Carrasco** (no lugar do Martelo: lento,
+> muito dano de postura) e **Lâminas Gêmeas** (no lugar da Adaga: rápidas, combo longo, pouca
+> postura). Troca só na Âncora. Machado e lâminas entram mais adiante no jogo.
+
 ### 5.2. Armaduras (conceito)
 
 - Categorias:
@@ -494,8 +499,11 @@ Duas opções (decidir na implementação):
 5. Air Dash (late game)
 
 Golpes direcionais: além do golpe de lado, há golpe para cima e golpe para baixo no ar; o golpe
-para baixo que acerta algo faz o Vagante quicar (pogo). Proposta de ataques pesados/carregados,
-três armas com postura e repertório de desafios de plataforma: `combate_v2.md` (em decisão).
+para baixo que acerta algo faz o Vagante quicar (pogo, desde o início).
+Ground Pound: no ar, **S + K** (botão de magia/habilidade para baixo); despenca, atordoa em volta,
+quebra piso selado e afunda placas; custa stamina. Antes de ganhar, S + K conjura a magia.
+Decisões de combate (golpe pesado em L desde o início, postura, três armas, Técnicas carregadas,
+espinhos que não matam): `combate_v2.md`, seção 6.
 
 ### 8.2. Gating
 
