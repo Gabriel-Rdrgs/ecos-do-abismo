@@ -22,6 +22,9 @@ signal pogo_bounced(point: Vector2, precise: bool)
 @export var pogo_obstacle_refund: float = 0.85
 ## Fração devolvida num pogo preciso em inimigo (só o 1º quique em cada inimigo por salto).
 @export var pogo_enemy_refund: float = 0.5
+## Impacto ao acertar uma criatura: pausa curtinha (s) e tremor da câmera (px).
+@export var hit_stop_time: float = 0.045
+@export var hit_shake: float = 2.5
 
 ## Hitboxes de cima e de baixo (a do lado vem da cena: AttackArea/CollisionShape2D).
 ## Posição relativa ao centro do corpo (o corpo tem 20x56, de -28 a +28 no y).
@@ -140,6 +143,10 @@ func _on_attack_area_area_entered(area: Area2D) -> void:
     # (só criatura conta: bater em parede rachada ou espinhos não cura)
     if _is_enemy_target(area):
         (player as Player).residual.on_hit_dealt(damage)
+        GameFeel.hitstop(hit_stop_time)
+        GameFeel.shake(hit_shake, 0.12)
+    else:
+        GameFeel.shake(hit_shake * 0.5, 0.08) # pedra (parede rachada, espinhos): só treme
     if attack_direction == Vector2i.DOWN:
         _pogo(area)
 

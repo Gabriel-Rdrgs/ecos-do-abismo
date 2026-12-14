@@ -3,7 +3,8 @@ shader_type canvas_item;
 // Sombra do cenário das Ruínas (usada pelo RuinTerrainArt).
 // Para cada pixel de pedra, mede a distância (em px) até o tile de ar mais perto
 // (até 3 tiles de lado e embaixo, 4 em cima: o chão conta menos) e escurece conforme essa distância: a face fica clara e o miolo some.
-// A máscara tem 1 texel por tile (vermelho = sólido).
+// A máscara tem 1 texel por tile (vermelho = sólido). Fora dela: em cima é céu; dos lados e embaixo,
+// rocha (senão o fundo do mapa ganhava uma face clara e o miolo virava uma listra escura).
 
 uniform sampler2D mask : filter_nearest;
 uniform vec2 mask_origin;     // célula (tile) do texel (0, 0)
@@ -24,8 +25,11 @@ void vertex() {
 
 bool solid(vec2 cell) {
 	vec2 uv = (cell - mask_origin + 0.5) / mask_size;
-	if (uv.x < 0.0 || uv.y < 0.0 || uv.x > 1.0 || uv.y > 1.0) {
-		return false;
+	if (uv.y < 0.0) {
+		return false; // acima da sala: céu
+	}
+	if (uv.x < 0.0 || uv.x > 1.0 || uv.y > 1.0) {
+		return true; // além das bordas e abaixo da sala: rocha (sem "face" clara no fundo do mapa)
 	}
 	return texture(mask, uv).r > 0.5;
 }

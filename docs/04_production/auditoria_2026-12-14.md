@@ -280,7 +280,11 @@ já devem ser construídas com as lajes e a linguagem de buracos novas.
 - **Abismo:** tira vida e devolve ao último chão seguro (como os espinhos; usa o `PlayerHazard`). A `KillZone` deixa de matar nos abismos.
 - **Laje de 1 corrente:** gira e derruba o player, depois volta (não cai de vez).
 - **Tela:** stretch `canvas_items`, aspect **keep**.
-- **Espaço vazio:** aguardando o desenvolvedor ver os prints dos candidatos A, B e C.
+- **Espaço vazio:** é o **B** (bolsão à direita do pilar, Área 3).
+- **Aprovado:** seguir com o plano inteiro, mais melhorias de layout em todas as áreas.
+
+## Andamento
+- [x] (a) Correções rápidas: tela, Mariposa no teto, hitstop + tremor, olhar para baixo, listra do shader; abismo devolve sem matar.
 
 ## Perguntas antes de implementar
 1. **Espaço vazio:** é o candidato **A** (sala 6, Galeria, o screenshot), o **B** (bolsão à direita do pilar na

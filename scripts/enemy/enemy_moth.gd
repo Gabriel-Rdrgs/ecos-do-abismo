@@ -42,6 +42,8 @@ enum AiState { HOVER, WINDUP, DIVE, RECOVER, RETURN, CHASE }
 @export var chase_acceleration: float = 520.0
 ## Perto do ponto de ataque (px) já pode avisar.
 @export var attack_point_radius: float = 36.0
+## Distância mínima entre o ponto de ataque e o teto/parede que estiver no caminho (px).
+@export var ceiling_margin: float = 22.0
 ## Se não chegar no ponto em tanto tempo (parede no caminho etc.), ataca de onde estiver.
 @export var max_chase_time: float = 1.4
 ## Longe assim do player, desiste e volta para casa.
@@ -84,6 +86,8 @@ var _home: Vector2
 var _hover_time: float = 0.0
 var _drift_direction: int = 1
 var _chase_time: float = 0.0
+## Frames desde o início do mergulho (o 1º frame ainda vê as colisões do aviso).
+var _dive_frames: int = 0
 
 func _ready() -> void:
 	gravity = 0.0
@@ -118,8 +122,9 @@ func _ai_process(delta: float) -> void:
 			_windup_drift()
 
 		AiState.DIVE:
-			# bateu em algo no passo anterior: o mergulho acaba
-			if get_slide_collision_count() > 0:
+			# bateu DE FRENTE em algo no passo anterior: o mergulho acaba
+			_dive_frames += 1
+			if _dive_frames > 1 and _hit_head_on():
 				_start_recover()
 				return
 			velocity = dive_direction * dive_speed
@@ -156,7 +161,7 @@ func _chase(delta: float) -> void:
 	_hover_time += delta
 	var side := 1.0 if global_position.x >= target.global_position.x else -1.0
 	var wave := sin(_hover_time * TAU / hover_period) * hover_amplitude
-	var point := target.global_position + Vector2(attack_offset.x * side, attack_offset.y + wave)
+	var point := _attack_point(side, wave)
 	var to_point := point - global_position
 	var desired := to_point.limit_length(chase_speed) if to_point.length() > 4.0 else Vector2.ZERO
 	velocity = velocity.move_toward(desired, chase_acceleration * delta)
@@ -183,6 +188,33 @@ func _windup_drift() -> void:
 	if target != null and not target.is_dead:
 		follow_x = clampf(target.velocity.x, -chase_speed, chase_speed)
 	velocity = Vector2(follow_x, 0.0) - dive_direction * recoil_speed
+	_slide_off_surfaces()
+
+## Encostada no teto ou numa parede, não continua empurrando contra ela (só desliza).
+func _slide_off_surfaces() -> void:
+	for i in get_slide_collision_count():
+		var normal := get_slide_collision(i).get_normal()
+		var into := velocity.dot(normal)
+		if into < 0.0:
+			velocity -= normal * into
+
+## O mergulho bateu de frente (chão, parede ou teto à frente)? Raspar no teto ao sair do aviso
+## não conta: só colisões contra a direção do mergulho.
+func _hit_head_on() -> bool:
+	for i in get_slide_collision_count():
+		if get_slide_collision(i).get_normal().dot(dive_direction) < -0.5:
+			return true
+	return false
+
+## Ponto de ataque ao lado e acima do player, mas sempre ABAIXO do teto: debaixo de um teto baixo
+## ela ataca de onde couber (senão ficaria espremida contra a pedra, só ameaçando).
+func _attack_point(side: float, wave: float) -> Vector2:
+	var point := target.global_position + Vector2(attack_offset.x * side, attack_offset.y + wave)
+	var query := PhysicsRayQueryParameters2D.create(target.global_position + Vector2(0, -20), point, collision_mask)
+	var hit := get_world_2d().direct_space_state.intersect_ray(query)
+	if not hit.is_empty():
+		point = (hit.position as Vector2) - (point - target.global_position).normalized() * ceiling_margin
+	return point
 
 ## Onde ela mira: o centro do player, adiantado pela corrida dele.
 ## O tempo de voo é recalculado duas vezes: quem foge aumenta a distância durante o mergulho.
@@ -228,6 +260,7 @@ func _start_windup() -> void:
 
 func _start_dive() -> void:
 	set_facing(1 if dive_direction.x > 0.0 else -1)
+	_dive_frames = 0
 	_set_ai_state(AiState.DIVE)
 	attack_hitbox.monitoring = true
 	state_timer.start(dive_time)

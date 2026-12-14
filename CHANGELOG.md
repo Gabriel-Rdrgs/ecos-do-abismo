@@ -119,6 +119,14 @@
 - `RoomExit.walk_out`: saída de queda (o player continua caindo em vez de andar para o lado)
 - `tests/ruinas_v2_route_check.gd`: os pulos das áreas 1–4 e a queda do Despertar
 - Oco persegue a 110 px/s (antes 90)
+- **Correções rápidas da auditoria** (`docs/04_production/auditoria_2026-12-14.md`):
+  - tela escala com a janela (stretch `canvas_items`, aspect `keep`) e cor de fundo escura: acabou a faixa cinza embaixo
+  - Mariposa ataca debaixo de teto baixo (o mergulho só acaba numa batida de frente; o aviso não empurra contra o teto; o ponto de ataque fica abaixo do teto)
+  - `GameFeel` (autoload): hitstop e tremor de câmera no acerto, na morte de inimigo e no dano
+  - olhar para baixo/cima segurando S/W parado
+  - abismo tira vida e devolve ao último chão seguro (não mata mais)
+  - sombra do terreno sem a listra escura no fundo dos chãos grossos
+- `tests/game_feel_check.gd`
 
 ### Changed
 - Eco Residual só cura ao acertar criaturas (parede rachada e espinhos não contam)

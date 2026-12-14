@@ -116,6 +116,8 @@ func _die() -> void:
 		visual.modulate = Color(1, 1, 1, 0.4)
 	_on_died()
 	died.emit()
+	GameFeel.hitstop(0.08) # o golpe final pesa um pouco mais
+	GameFeel.shake(4.0, 0.18)
 	GameManager.on_enemy_killed(self)
 	death_timer.start()
 

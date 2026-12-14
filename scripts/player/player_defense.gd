@@ -53,6 +53,8 @@ func _on_hurt(amount: int, source_position: Vector2) -> void:
 		return
 
 	player.take_damage(amount)
+	GameFeel.hitstop(0.09)
+	GameFeel.shake(6.0, 0.25)
 	if player.is_dead:
 		return
 

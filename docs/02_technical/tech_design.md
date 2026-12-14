@@ -200,6 +200,9 @@ res://
 - Antecipação: adianta `look_ahead_distance` (56 px) na direção do olhar, trocando de lado aos poucos (`facing_changed`). Somada à posição, **não** ao `offset`: no Godot 4 o `offset` ignora os limites.
 - Limites (`limit_*`) definidos na cena de cada fase, nas bordas da geometria.
 - Morte: para de seguir (o jogador vê onde morreu). `respawned`: salta para o player sem suavizar (`reset_smoothing()`).
+- **Olhar para baixo/cima:** parado no chão (estado IDLE) segurando S/↓ (ou W/↑) por `look_delay` 0,4 s, a câmera desce `look_down_distance` 130 px (sobe `look_up_distance` 90). Volta ao soltar.
+- **Tremor:** escuta `GameFeel.shake_requested`; o tremor vai no `offset` (poucos px, fora da suavização) e diminui até zero.
+- Tela (`project.godot`): viewport 1152 × 648, stretch `canvas_items`, aspect `keep` (barras pretas fora de 16:9; o enquadramento é sempre o mesmo). Cor de limpeza escura (`#121317`). Sem isso a janela maximizada mostrava uma faixa cinza abaixo do fundo e mais mundo do que as salas foram desenhadas para mostrar.
 
 ### Morte e renascimento
 - `scenes/world/amber_vein.tscn` + `scripts/world/amber_vein.gd` (`class_name AmberVein`, Layer 0 / Mask 1): Veio de Âmbar. Ao tocar: `player.amber.add_upgrade()` e `GameManager.register_collected(self, player)`; não volta depois de coletado. Na `test_level` fica sobre a plataforma (x 1180).
@@ -212,7 +215,7 @@ res://
   - Ao fim do timer chama `player.respawn()` e emite `player_respawned(player)`. Se a Âncora fica **em outra sala** (`respawn_scene`), em vez disso carrega aquela sala (ver "Salas e transição").
   - A sombra de eco é filha da fase (não da raiz), então some junto quando a fase troca.
 - Player (`class_name Player`): sinais `died` e `respawned`; `kill()` para morte instantânea; ao morrer fica invisível, sem física e fora de todas as layers (não é apagado, então a HUD continua conectada). O player é movido ao spawn **na morte** e não no renascimento, porque a nova posição só chega ao servidor de física no passo seguinte.
-- `scenes/world/kill_zone.tscn` + `scripts/world/kill_zone.gd` (`class_name KillZone`, Layer 0 / Mask 1): chama `player.kill()`. Na `test_level` fica embaixo do chão.
+- `scenes/world/kill_zone.tscn` + `scripts/world/kill_zone.gd` (`class_name KillZone`, Layer 0 / Mask 1): fundo de abismo. **Não mata** (decisão de 14/12): `player.hazard.hit(calculate_hazard_damage(max_hp, 0,25, 30))`, como os espinhos — tira vida e devolve ao último chão seguro. Com `lethal` ligado chama `player.kill()`. Na `test_level` fica embaixo do chão.
 - `eco_shadow.gd` só reage a `Player`.
 
 ### Interface: fonte, tema e ícones
@@ -299,6 +302,7 @@ res://
 
 ### Sistemas (autoloads futuros)
 - `GameManager.gd` e `SaveManager.gd` (já existem, ver acima)
+- `GameFeel` (`scripts/autoload/game_feel.gd`): `hitstop(seg)` (põe `Engine.time_scale` em 0,05 por um instante, com Timer em tempo real) e `shake(força, seg)` (sinal `shake_requested`, ouvido pela `GameCamera`). Usos: acerto do player numa criatura (`PlayerCombat.hit_stop_time` 0,045 s + tremor 2,5), golpe em pedra (só tremor 1,25), morte de inimigo (0,08 s + 4), player apanha (0,09 s + 6).
 - `SceneFlow.gd` (por enquanto a troca de sala e a tela preta ficam no `GameManager` + `ScreenFade`)
 
 ### Combate
@@ -316,6 +320,7 @@ res://
 ### Testes automáticos
 - `tests/room_transition_check.gd`: chão de tiles, plataforma one-way, troca de sala (valores do player), morte em outra sala, sombra, veio coletado, Âncora, continuar e save antigo. Rodar na raiz do projeto:
   `godot --headless --path . -s res://tests/room_transition_check.gd` (sai com o número de falhas). Faz backup do save e devolve no fim.
+- `tests/game_feel_check.gd`: stretch da tela, abismo que devolve sem matar, hitstop que volta ao normal, câmera olhando para baixo.
 - `tests/ruinas_v2_route_check.gd`: Áreas 1–4 do layout v2 — pulos com teclas simuladas, guiando no ar como um jogador (degrau e fosso do Despertar, beirais do Limiar e a viga de baixo para cima, as 8 lajes do Salão, o chão de baixo até o encontro das rotas, o desvio alto até a memória) e a queda do Despertar para a Escadaria.
 - `tests/ruinas_layout_check.gd`: toda porta das Ruínas leva a uma entrada existente; pulos com teclas simuladas (topo e desvio da Galeria, buraco do Corredor, vão da sala 7 sem/com dash); porta do chefe abre e continua aberta. Mesmo comando, trocando o arquivo.
 - `tests/mechanics_check.gd`: Dash travado no começo, ganho na sala 6, levado para outra sala e de volta ao continuar; parede rachada quebra no 3º golpe e fica aberta; porta de um lado só (lado errado não abre, lado certo abre, fica aberta).

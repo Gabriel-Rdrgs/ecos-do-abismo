@@ -7,11 +7,30 @@ class_name GameCamera
 @export var look_ahead_distance: float = 56.0 ## quanto a câmera adianta na direção do olhar (px)
 @export var look_ahead_speed: float = 120.0 ## velocidade com que o adiantamento muda de lado (px/s)
 @export var vertical_offset: float = -24.0 ## mira um pouco acima do centro do player
+@export_group("Olhar para baixo")
+## Segurando ↓/S parado no chão por `look_delay` s, a câmera desce `look_down_distance` px
+## (para ver o que há embaixo antes de pular num buraco).
+@export var look_down_distance: float = 130.0
+@export var look_up_distance: float = 90.0
+@export var look_delay: float = 0.4
+@export var look_speed: float = 260.0
+@export_group("")
 
 var _target: Player
 var _look_ahead_goal: float = 0.0
-## Não usamos a propriedade `offset` da Camera2D: ela ignora os limites e mostraria fora da fase.
+## O adiantamento NÃO usa a propriedade `offset` da Camera2D: ela ignora os limites e mostraria fora
+## da fase. Só o tremor (poucos px) usa o `offset`.
 var _look_ahead: float = 0.0
+## Olhar para cima/baixo: quanto tempo está segurando e o deslocamento atual.
+var _look_hold: float = 0.0
+var _look_vertical: float = 0.0
+## Tremor (GameFeel.shake): força em px e tempo que falta.
+var _shake_strength: float = 0.0
+var _shake_time: float = 0.0
+var _shake_total: float = 0.0
+
+func _ready() -> void:
+	GameFeel.shake_requested.connect(_on_shake_requested)
 
 
 func follow(player: Player) -> void:
@@ -23,10 +42,40 @@ func follow(player: Player) -> void:
 
 
 func _process(delta: float) -> void:
+	offset = _shake_offset(delta) # o tremor continua mesmo com o player morto (e zera no fim)
 	if _target == null or _target.is_dead:
 		return # morto: a câmera fica parada onde ele morreu
 	_look_ahead = move_toward(_look_ahead, _look_ahead_goal, look_ahead_speed * delta)
-	global_position = _target.global_position + Vector2(_look_ahead, vertical_offset)
+	_look_vertical = move_toward(_look_vertical, _vertical_look_goal(delta), look_speed * delta)
+	global_position = _target.global_position + Vector2(_look_ahead, vertical_offset + _look_vertical)
+	# o tremor vai no `offset` (acima): não passa pela suavização, senão viraria uma ondulação
+	# lenta; são poucos pixels, então ignorar os limites ali não mostra nada fora da sala
+
+## Parado no chão segurando ↓ (ou ↑): depois de um instante a câmera olha para lá.
+func _vertical_look_goal(delta: float) -> float:
+	var still := _target.is_on_floor() and absf(_target.velocity.x) < 1.0 and _target.state == Player.State.IDLE
+	var axis := Input.get_axis("move_up", "move_down") if still else 0.0
+	if axis == 0.0:
+		_look_hold = 0.0
+		return 0.0
+	_look_hold += delta
+	if _look_hold < look_delay:
+		return 0.0
+	return look_down_distance if axis > 0.0 else -look_up_distance
+
+func _shake_offset(delta: float) -> Vector2:
+	if _shake_time <= 0.0:
+		return Vector2.ZERO
+	_shake_time -= delta
+	var k := clampf(_shake_time / _shake_total, 0.0, 1.0) # vai sumindo
+	return Vector2(randf_range(-1.0, 1.0), randf_range(-1.0, 1.0)) * _shake_strength * k
+
+func _on_shake_requested(strength: float, duration: float) -> void:
+	if _shake_time > 0.0 and strength < _shake_strength * (_shake_time / _shake_total):
+		return # um tremor mais forte já está rolando
+	_shake_strength = strength
+	_shake_time = duration
+	_shake_total = maxf(duration, 0.01)
 
 
 func _snap_to_target() -> void:

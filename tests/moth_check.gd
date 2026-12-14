@@ -3,7 +3,7 @@ extends SceneTree
 ## Teste automático da Mariposa de Cinza (sem abrir o jogo).
 ## Como rodar (na raiz do projeto):
 ##     godot --headless --path . -s res://tests/moth_check.gd
-## Confere: flutua sem cair; sem ver o player, não ataca; vendo, recua (aviso), mergulha em
+## Confere (também debaixo de teto baixo, onde ela não pode ficar só ameaçando): flutua sem cair; sem ver o player, não ataca; vendo, recua (aviso), mergulha em
 ## linha reta e machuca; depois NÃO volta para casa: persegue e ataca de novo perto do player;
 ## a mira acompanha o player no aviso; depois do aviso o mergulho sempre sai; longe demais,
 ## desiste e volta; golpe no aviso cancela; pogo nela quica; morre com 3 golpes e cai.
@@ -169,6 +169,28 @@ func _run() -> void:
 	var yd := m.global_position.y
 	await wait(0.5)
 	check(is_instance_valid(m) and m.global_position.y > yd + 20.0, "morta, cai")
+
+	# 5) teto baixo (corredor de cima do Limiar: 4 tiles de altura): ela mergulha de verdade
+	change_scene_to_file("res://scenes/world/ruinas/ruinas_03_limiar.tscn")
+	await wait(0.6)
+	p = current_scene.get_node("Player")
+	for e: Node in current_scene.get_node("Enemies").get_children():
+		e.queue_free()
+	p.global_position = Vector2(16 * 32 + 16, 11 - 6 * 32 - 28)
+	await wait(0.4)
+	m = _spawn(p.global_position + Vector2(120, -60))
+	var hp0: int = p.get("current_hp")
+	var longest_dive := 0
+	var dive_len := 0
+	for i in 300:
+		await physics_frame
+		if m.get("ai_state") == S.DIVE:
+			dive_len += 1
+			longest_dive = maxi(longest_dive, dive_len)
+		else:
+			dive_len = 0
+	check(longest_dive > 5, "teto baixo: o mergulho sai (dura %d frames)" % longest_dive)
+	check(int(p.get("current_hp")) < hp0, "teto baixo: machuca o player parado (%d → %d)" % [hp0, int(p.get("current_hp"))])
 
 	print("FALHAS: %d" % fails)
 	quit(fails)
