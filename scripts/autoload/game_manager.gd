@@ -47,6 +47,11 @@ func _notification(what: int) -> void:
     if what == NOTIFICATION_WM_CLOSE_REQUEST and is_instance_valid(_level) and is_instance_valid(_player):
         _save(_player)
 
+## Salva agora (menu de pausa: antes de voltar ao título ou sair do jogo).
+func save_progress() -> void:
+    if is_instance_valid(_level) and is_instance_valid(_player):
+        _save(_player)
+
 ## "Novo jogo": zera o estado. O save antigo só é sobrescrito no primeiro descanso/morte.
 func new_game() -> void:
     _reset_state()

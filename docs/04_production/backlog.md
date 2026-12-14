@@ -61,7 +61,7 @@ Itens organizados por prioridade e área. Cada item deve ser pequeno o suficient
 - [x] Gerar as artes A1–A4 (desenvolvedor)
 - [x] Integrar as artes e renomear frasco → âmbar no código (`PlayerAmber`, `AmberVein`)
 - [x] Eco Residual: recuperar parte do rastro da barra de vida acertando inimigos logo após levar dano (2 s, 25%)
-- [ ] Menu de pausa (Esc): Continuar, Voltar ao título, Sair
+- [x] Menu de pausa (Esc): Continuar, Voltar ao título, Sair
 
 ---
 

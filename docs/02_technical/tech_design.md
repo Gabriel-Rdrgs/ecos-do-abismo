@@ -108,6 +108,8 @@ res://
   - "Novo jogo": escurece (`Fade`, 0,5 s), chama `GameManager.new_game()` e troca para `first_scene` (export, hoje `test_level.tscn`).
   - "Continuar": escurece e chama `GameManager.continue_game()` (se o save sumiu nesse meio-tempo, vira "Novo jogo").
   - F6 no editor continua abrindo direto a cena aberta; F5 abre o título.
+- `scenes/ui/pause_menu.tscn` + `scripts/ui/pause_menu.gd` (`class_name PauseMenu`, CanvasLayer layer 10, `process_mode = Always`): ação `pause` (**Esc**) abre/fecha e pausa a árvore (`get_tree().paused`). "Continuar", "Voltar ao título" e "Sair do jogo" (os dois últimos chamam `GameManager.save_progress()` antes). `blocked = true` trava a pausa enquanto outro menu está aberto. Cada fase instancia o seu (na `test_level`, nó `PauseMenu`).
+- `scripts/ui/menu_buttons.gd` (`MenuButtons.setup(buttons)`): mouse dá foco e o botão com foco ganha a placa clara. Usado pelo título e pela pausa.
 - Estilo dos botões no `tema_padrao.tres` (placa de pedra como `StyleBoxTexture`; fonte 26).
 
 ### Inimigos

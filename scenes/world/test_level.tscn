@@ -13,6 +13,7 @@
 [ext_resource type="Script" path="res://scripts/world/enemy_respawner.gd" id="11_resp"]
 [ext_resource type="PackedScene" path="res://scenes/world/checkpoint.tscn" id="12_cp"]
 [ext_resource type="PackedScene" path="res://scenes/world/amber_vein.tscn" id="13_vein"]
+[ext_resource type="PackedScene" path="res://scenes/ui/pause_menu.tscn" id="14_pause"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_swvrr"]
 size = Vector2(800, 40)
@@ -155,3 +156,5 @@ limit_left = -98
 limit_top = -205
 limit_right = 1902
 limit_bottom = 361
+
+[node name="PauseMenu" parent="." instance=ExtResource("14_pause")]

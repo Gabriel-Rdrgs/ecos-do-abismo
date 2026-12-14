@@ -44,6 +44,7 @@
 - Cura com Lascas de Âmbar (`PlayerAmber`, tecla Q): 3 no começo, 150 HP após 0,45 s (+0,3 s de recuperação), dano antes da cura interrompe; recarregam ao descansar e ao renascer; contador na HUD com ícone cheio/gasto
 - Artes da cura: animação `heal` do Eco-Vagante (linha 7 da folha), efeito de veias de luz âmbar, ícones da lasca e Veio de Âmbar
 - Conceito da cura: **Âmbar dos Colossos** (GDD 7.4) e prompts de arte (`docs/05_ai_handoffs/prompts_arte_ambar.md`)
+- Menu de pausa (Esc): Continuar, Voltar ao título e Sair do jogo; salva antes de sair
 - Eco Residual (`PlayerResidual`): a vida perdida fica 2 s como rastro na barra; cada golpe de espada nesse tempo devolve 25% do dano causado
 - Veio de Âmbar (`AmberVein`): +1 lasca máxima, coletado uma vez só (fica no save junto com `collected_items`)
 - HUD com arte: medalhão com cristal (apaga com eco perdido), barras de vida/stamina/mana com moldura de pedra, rastro de dano e comprimento proporcional ao máximo, ícone e contador de eco (`scenes/ui/hud_bar.tscn`)
