@@ -1,8 +1,7 @@
 # Prompts de Arte — Âncora de Eco (descanso)
 
-Artes da sequência de descanso na Âncora de Eco (GDD 7.5). A sequência já funciona no jogo
-com **arte provisória**: o personagem usa um quadro da tira de morte como "ajoelhado" e o
-despertar da Âncora usa partículas simples + o anel de luz do descanso. Estas artes substituem isso.
+Artes da sequência de descanso na Âncora de Eco (GDD 7.5). **Status: R1 e R2 geradas e integradas**
+(linha 8 da folha do player e `assets/vfx/vfx_ancora_despertar.png`).
 
 Os prompts estão em **inglês** porque os geradores de imagem seguem melhor instruções em inglês.
 As explicações estão em português. Cada bloco já vem **completo**: copie a caixa cinza inteira e cole.

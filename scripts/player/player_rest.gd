@@ -43,8 +43,11 @@ func stand_up() -> void:
 ## Cancela na hora (morte, troca de fase).
 func cancel() -> void:
 	stand_timer.stop()
+	var was_resting := is_resting
 	is_resting = false
 	is_standing_up = false
+	if was_resting:
+		rest_ended.emit()
 
 func _on_stand_timer_timeout() -> void:
 	is_resting = false

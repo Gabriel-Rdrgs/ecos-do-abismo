@@ -70,7 +70,7 @@ Itens organizados por prioridade e área. Cada item deve ser pequeno o suficient
 - [x] Menu da Âncora ao descansar com E (pausa o jogo): Subir de nível, Memórias (em breve), Levantar
 - [x] Subir de nível com Eco (curva Souls), prévia dos efeitos, nível e atributos no save
 - [x] Sequência animada: ajoelhar, despertar da Âncora (1ª vez) ou pulso da chama, menu surgindo, levantar
-- [ ] Gerar as artes R1 (ajoelhar) e R2 (despertar) e integrar (desenvolvedor gera; `prompts_arte_ancora.md`)
+- [x] Gerar as artes R1 (ajoelhar) e R2 (despertar) e integrar (desenvolvedor gera; `prompts_arte_ancora.md`)
 - [ ] Memórias: espaços de memória (magias/relíquias de 1–3 espaços; capacidade por INT + FTH e itens raros)
 - [ ] Mais de uma magia e as primeiras relíquias, para a tela de Memórias ter o que organizar
 

@@ -88,9 +88,9 @@ res://
 
 ### Estados e animação do player
 - `player.gd` tem `enum State { IDLE, RUN, JUMP, FALL, ATTACK, DASH, CAST, HURT, DEAD, HEAL, REST }`, calculado a cada frame em `_compute_state()` por prioridade: DEAD > REST (ajoelhado na Âncora) > HURT (`HurtTimer`, 0,25 s) > HEAL > DASH > ATTACK (enquanto `can_attack` é falso: golpe + recuperação) > CAST (enquanto `can_cast_spell` é falso) > JUMP/FALL > RUN > IDLE. Mudanças emitem `state_changed(previous, current)`.
-- Visual: `Sprite2D` com `assets/sprites/player/ecovagante_sheet.png` (6 colunas × 8 linhas: idle, run, jump, attack, dash, cast, hurt/death). Célula 284×212, pés na linha 208. `offset = (0, -102)` coloca os pés na origem do Sprite, que fica em `(0, 28)` (base da colisão). Escala 1/3: 192 px na folha → **64 px no jogo**.
+- Visual: `Sprite2D` com `assets/sprites/player/ecovagante_sheet.png` (6 colunas × 9 linhas: idle, run, jump, attack, dash, cast, hurt/death, heal, rest). Célula 284×212, pés na linha 208. `offset = (0, -102)` coloca os pés na origem do Sprite, que fica em `(0, 28)` (base da colisão). Escala 1/3: 192 px na folha → **64 px no jogo**.
 - Colisão do player: 20×56. Pulo: `jump_velocity = -460` (~110 px de altura).
-- Animações no `AnimationPlayer` do `player.tscn` (track discreto em `Sprite2D:frame`). `rest`/`rest_stand` usam por enquanto os quadros 37–38 (da tira de dano/morte); arte própria em `docs/05_ai_handoffs/prompts_arte_ancora.md`. Ataque: espada estendida de 0,04 a 0,27 s, cobrindo a hitbox ativa (0 a 0,15 s).
+- Animações no `AnimationPlayer` do `player.tscn` (track discreto em `Sprite2D:frame`). Descanso (linha 8 da folha, quadros 48–53): `rest` (ajoelhar, 48–51), `rest_loop` (respirando, 52–53, em loop; o `AnimationPlayer` fica `Always` enquanto descansa para respirar com o menu aberto) e `rest_stand` (51 → 48). Ataque: espada estendida de 0,04 a 0,27 s, cobrindo a hitbox ativa (0 a 0,15 s).
 
 ### UI
 - `scenes/ui/hud.tscn`
@@ -190,7 +190,7 @@ res://
   - `Visual/Flame`: `SpriteVfx` em loop com `assets/vfx/vfx_chama_eco.png`; escondida até o primeiro descanso.
   - Sequência ao apertar E (`SequenceTimer`, um passo por vez; exports `kneel_time` 0,4, `awaken_time` 1,1, `banner_time` 1,9, `flare_time` 0,55):
     1. `KNEEL`: `player.rester.begin()` (ajoelha; animação `rest`).
-    2. Primeira vez, `AWAKEN`: `Visual/Gather` (CPUParticles2D, pontos teal puxados para o centro) e o altar clareia. Depois `rest()` com `_play_ignite()` (chama nasce crescendo, clarão forte, anel grande) e `RestMenu.show_banner("Âncora de Eco desperta")` (`BANNER`).
+    2. Primeira vez, `AWAKEN`: `scenes/vfx/vfx_ancora_despertar.tscn` quadros 0–2 (luz girando e se juntando, escala 0,45, durante todo o `awaken_time`) e o altar clareia. Depois `rest()` com `_play_ignite()` (quadros 3–5 do despertar na escala da chama; o quadro 5 é igual à `Flame`, que assume no fim; clarão forte, anel grande) e `RestMenu.show_banner("Âncora de Eco desperta")` (`BANNER`).
        Outras vezes, `FLARE`: `rest()` com `_play_flare()` (chama incha e volta, clarão leve, anel).
     3. Abre o `RestMenu`; no sinal `closed` o player levanta (animação `rest_stand`).
   - Efeitos visuais com Tween; o anel é `scenes/vfx/vfx_descanso.tscn`.

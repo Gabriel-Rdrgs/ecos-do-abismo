@@ -44,6 +44,7 @@ ANIMS = [
     ("cast", "ecovagante_cast_tira.jpg", 4, 443),
     ("hurt_death", "ecovagante_hurt_death_tira.jpg", 6, 405),
     ("heal", "ecovagante_cura_tira.jpg", 4, 444, "EMBER"),
+    ("rest", "ecovagante_descanso_tira.jpg", 6, 678),
 ]
 # (arquivo, saída, quadros, escala)
 VFX = [
@@ -54,6 +55,7 @@ VFX = [
     ("vfx_chama_eco_tira.jpg", "vfx_chama_eco.png", 6, 0.5),
     ("vfx_descanso_tira.jpg", "vfx_descanso.png", 4, 0.5),
     ("vfx_cura_ambar_tira.jpg", "vfx_cura_ambar.png", 6, 0.5),
+    ("vfx_ancora_despertar_tira.jpg", "vfx_ancora_despertar.png", 6, 0.5),
 ]
 # Teclas na ordem em que aparecem na imagem (linha de cima, depois a de baixo, da esquerda p/ direita)
 KEY_NAMES = ["e", "j", "k", "a", "d", "space", "shift"]

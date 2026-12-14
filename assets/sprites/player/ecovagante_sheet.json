@@ -35,6 +35,10 @@
     "heal": {
       "row": 7,
       "frames": 4
+    },
+    "rest": {
+      "row": 8,
+      "frames": 6
     }
   }
 }

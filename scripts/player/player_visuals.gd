@@ -41,7 +41,9 @@ func _ready() -> void:
 	var amber := player.get_node("Amber") as PlayerAmber
 	amber.heal_applied.connect(_on_heal_applied)
 	(player.get_node("Residual") as PlayerResidual).recovered.connect(_on_residual_recovered)
-	(player.get_node("Rest") as PlayerRest).stand_started.connect(_on_rest_stand_started)
+	var rester := player.get_node("Rest") as PlayerRest
+	rester.stand_started.connect(_on_rest_stand_started)
+	rester.rest_ended.connect(_on_rest_ended)
 	_on_facing_changed(player.facing_direction)
 
 func _on_state_changed(_previous: Player.State, current: Player.State) -> void:
@@ -49,6 +51,10 @@ func _on_state_changed(_previous: Player.State, current: Player.State) -> void:
 		_spawn_corpse()
 		return
 	animation_player.play(ANIMATION_BY_STATE[current])
+	if current == Player.State.REST:
+		# ajoelha uma vez e fica respirando; respira até com o menu da Âncora aberto (jogo pausado)
+		animation_player.queue(&"rest_loop")
+		animation_player.process_mode = Node.PROCESS_MODE_ALWAYS
 
 	match current:
 		Player.State.ATTACK:
@@ -59,6 +65,9 @@ func _on_state_changed(_previous: Player.State, current: Player.State) -> void:
 ## Levantando da Âncora (o estado continua REST até o fim, então a troca é aqui).
 func _on_rest_stand_started() -> void:
 	animation_player.play(&"rest_stand")
+
+func _on_rest_ended() -> void:
+	animation_player.process_mode = Node.PROCESS_MODE_INHERIT
 
 ## Eco Residual: recuperou vida com um golpe; brilho teal rápido no corpo.
 func _on_residual_recovered(_amount: int) -> void:

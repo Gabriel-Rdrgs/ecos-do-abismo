@@ -10,11 +10,17 @@ class_name Checkpoint
 ##   4. o menu da Âncora surge (RestMenu, grupo "rest_menu"); ao sair, o player levanta.
 ## rest() sozinho só descansa (com o efeito), sem ajoelhar nem abrir o menu.
 ## Nós: SpawnPoint (Marker2D, onde o player renasce), Prompt (placa + tecla + texto),
-## Visual (Altar, Flame e Gather: partículas que se juntam no despertar), SequenceTimer.
+## Visual (Altar, Flame), SequenceTimer. O despertar usa scenes/vfx/vfx_ancora_despertar.tscn
+## (6 quadros: 0–2 a luz se juntando, 3–5 a chama nascendo; o quadro 5 é igual à Flame).
 
 signal rested_here
 
 const REST_VFX: PackedScene = preload("res://scenes/vfx/vfx_descanso.tscn")
+const AWAKEN_VFX: PackedScene = preload("res://scenes/vfx/vfx_ancora_despertar.tscn")
+## Base da chama (no topo da bacia do altar), relativa à Âncora.
+const FLAME_BASE_Y: float = -36.0
+## Distância, na folha do despertar, do centro do quadro até a base da chama (px).
+const AWAKEN_BASE_OFFSET: float = 59.0
 const FLAME_SCALE: float = 0.22
 
 ## Tempo de ajoelhar antes de a Âncora reagir.
@@ -32,7 +38,6 @@ enum Step { NONE, KNEEL, AWAKEN, BANNER, FLARE }
 @onready var prompt: Node2D = $Prompt
 @onready var visual: Node2D = $Visual
 @onready var flame: SpriteVfx = $Visual/Flame
-@onready var gather: CPUParticles2D = $Visual/Gather
 @onready var sequence_timer: Timer = $SequenceTimer
 
 var is_lit: bool = false
@@ -44,7 +49,6 @@ var _step: Step = Step.NONE
 func _ready() -> void:
 	prompt.visible = false
 	flame.visible = false # só aparece depois do primeiro descanso
-	gather.emitting = false
 	body_entered.connect(_on_body_entered)
 	body_exited.connect(_on_body_exited)
 	sequence_timer.one_shot = true
@@ -123,21 +127,21 @@ func _on_menu_closed() -> void:
 
 # --- Efeitos (Tweens: só visual) ---
 
-## Despertar, parte 1: pontos de luz teal se juntam onde a chama vai nascer
-## e o altar vai clareando.
+## Despertar, parte 1: pontos de luz teal giram e se juntam onde a chama vai nascer
+## (quadros 0–2, maiores, ocupando todo o awaken_time) e o altar vai clareando.
 func _play_gather() -> void:
-	gather.restart()
-	gather.emitting = true
+	var swirl := _spawn_awaken_vfx(0, 2, 3.0 / awaken_time, 0.45)
+	swirl.modulate = Color(1.2, 1.3, 1.3, 2.2) # os pontos da arte são fracos no céu claro
 	var tween := create_tween()
 	tween.tween_property(visual, "modulate", Color(1.5, 1.6, 1.6), awaken_time)
 
-## Despertar, parte 2: a chama nasce crescendo, clarão forte e anel de luz grande.
+## Despertar, parte 2: a chama explode para cima e se acalma (quadros 3–5); no fim a
+## Flame (em loop) assume no mesmo lugar. Clarão forte e anel de luz grande.
 func _play_ignite() -> void:
-	gather.emitting = false
+	_spawn_awaken_vfx(3, 5, 9.0, FLAME_SCALE)
 	flame.scale = Vector2.ZERO
 	var tween := create_tween().set_parallel()
-	tween.tween_property(flame, "scale", Vector2.ONE * FLAME_SCALE, 0.5) \
-		.set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	tween.tween_property(flame, "scale", Vector2.ONE * FLAME_SCALE, 0.08).set_delay(0.3)
 	visual.modulate = Color(2.4, 2.4, 2.4)
 	tween.tween_property(visual, "modulate", Color(1, 1, 1), 0.9)
 	_spawn_rest_vfx(1.6)
@@ -151,6 +155,17 @@ func _play_flare() -> void:
 	visual.modulate = Color(1.6, 1.6, 1.6)
 	create_tween().tween_property(visual, "modulate", Color(1, 1, 1), 0.45)
 	_spawn_rest_vfx(1.0)
+
+## Pedaço da folha do despertar, com a base da chama sempre no mesmo ponto do altar.
+func _spawn_awaken_vfx(first: int, last: int, fps: float, size: float) -> SpriteVfx:
+	var vfx := AWAKEN_VFX.instantiate() as SpriteVfx
+	vfx.first_frame = first
+	vfx.last_frame = last
+	vfx.fps = fps
+	vfx.scale = Vector2.ONE * size
+	vfx.position = Vector2(0, FLAME_BASE_Y - AWAKEN_BASE_OFFSET * size)
+	add_child(vfx)
+	return vfx
 
 func _spawn_rest_vfx(size: float) -> void:
 	var vfx := REST_VFX.instantiate() as Node2D
