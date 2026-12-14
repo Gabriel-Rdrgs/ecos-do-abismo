@@ -130,7 +130,7 @@ eco_reward = 40
 fade_on_death = false
 
 [node name="KillZone" type="Area2D" parent="." unique_id=356507894 instance=ExtResource("16_2h0hl")]
-position = Vector2(512, 600)
+position = Vector2(512, 445)
 collision_layer = 0
 monitorable = false
 script = ExtResource("17_pjuls")

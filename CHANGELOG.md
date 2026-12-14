@@ -134,6 +134,7 @@
 - Salão dos Colossos (Área 4) refeito: rota de cima só por lajes penduradas até a saída alta, viga com Veio de Âmbar, chão de baixo com fosso de espinhos, nicho secreto atrás de parede rachada e torre para voltar
 - Âncora do Limiar (Área 3): o bolsão vazio à direita do pilar virou um poço de lajes penduradas (a laje de uma corrente aparece aqui pela primeira vez, num lugar seguro) com Veio de Âmbar no fundo
 - `tests/hanging_slab_check.gd`
+- Abismo com cara de abismo: névoa escura e brasas laranja nos buracos que machucam (`AbyssHaze`, criada pela KillZone); KillZone das salas 5 e 7 mais perto da borda da tela
 
 ### Changed
 - Eco Residual só cura ao acertar criaturas (parede rachada e espinhos não contam)

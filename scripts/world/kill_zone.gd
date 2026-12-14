@@ -11,8 +11,25 @@ class_name KillZone
 @export var damage_ratio: float = 0.25
 @export var min_damage: int = 30
 
+## Desenha a névoa e as brasas nos buracos que dão aqui (AbyssHaze). Desligue para um abismo sem aviso.
+@export var show_haze: bool = true
+
 func _ready() -> void:
 	body_entered.connect(_on_body_entered)
+	if show_haze:
+		_add_haze.call_deferred()
+
+func _add_haze() -> void:
+	var terrain := get_parent().get_node_or_null("Terrain") as TileMapLayer
+	var shape := get_node_or_null("CollisionShape2D") as CollisionShape2D
+	if terrain == null or shape == null or not shape.shape is RectangleShape2D:
+		return
+	var size := (shape.shape as RectangleShape2D).size * shape.global_scale
+	var center := shape.global_position
+	var haze := AbyssHaze.new()
+	haze.name = "AbyssHaze"
+	get_parent().add_child(haze)
+	haze.setup(terrain, center.y - size.y / 2.0, center.y + size.y / 2.0, center.x - size.x / 2.0, center.x + size.x / 2.0)
 
 func _on_body_entered(body: Node2D) -> void:
 	var player := body as Player

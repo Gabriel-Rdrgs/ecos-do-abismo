@@ -139,7 +139,7 @@ monitorable = false
 script = ExtResource("19_ocmnd")
 
 [node name="KillZone" type="Area2D" parent="." unique_id=1434660385 instance=ExtResource("20_xuayp")]
-position = Vector2(608, 600)
+position = Vector2(608, 445)
 collision_layer = 0
 monitorable = false
 script = ExtResource("21_sufgf")

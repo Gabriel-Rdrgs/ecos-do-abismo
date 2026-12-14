@@ -51,6 +51,9 @@ func _run() -> void:
 	check(p.global_position.x < 14 * 32 and absf(p.global_position.y - (fy(7) - 28)) < 4.0,
 		"abismo: volta ao chão seguro antes do buraco (%s)" % p.global_position)
 
+	var haze: Node = current_scene.get_node_or_null("AbyssHaze")
+	check(haze != null and (haze.get("_openings") as Array).size() == 1, "abismo: névoa e brasas no buraco")
+
 	# 2) hitstop: desacelera e volta ao normal
 	var feel: Node = root.get_node("GameFeel")
 	feel.call("hitstop", 0.1)
