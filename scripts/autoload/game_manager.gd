@@ -184,7 +184,7 @@ func _build_save_data(player: Player) -> Dictionary:
         "scene": _level.scene_file_path,
         "respawn_position": [respawn_position.x, respawn_position.y],
         "has_respawn_point": has_respawn_point,
-        "player": {"eco": player.eco, "amber_upgrades": player.amber.upgrades},
+        "player": {"eco": player.eco, "amber_upgrades": player.amber.upgrades, "stats": player.stats.to_dict()},
         "lost_eco": null,
         "lit_checkpoints": lit_checkpoints.duplicate(),
         "collected_items": collected_items.duplicate(),
@@ -207,6 +207,9 @@ func _apply_save(data: Dictionary, level: Node, player: Player) -> void:
     if player_data is Dictionary:
         player._set_eco(int((player_data as Dictionary).get("eco", 0)))
         var pd := player_data as Dictionary
+        if pd.get("stats") is Dictionary:
+            player.stats.from_dict(pd["stats"])
+            player.apply_stats()
         # "flask_upgrades": nome antigo (antes do Âmbar dos Colossos)
         player.amber.set_upgrades(int(pd.get("amber_upgrades", pd.get("flask_upgrades", 0))))
 

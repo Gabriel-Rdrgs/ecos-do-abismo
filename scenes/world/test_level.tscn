@@ -14,6 +14,7 @@
 [ext_resource type="PackedScene" path="res://scenes/world/checkpoint.tscn" id="12_cp"]
 [ext_resource type="PackedScene" path="res://scenes/world/amber_vein.tscn" id="13_vein"]
 [ext_resource type="PackedScene" path="res://scenes/ui/pause_menu.tscn" id="14_pause"]
+[ext_resource type="PackedScene" path="res://scenes/ui/rest_menu.tscn" id="15_rest"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_swvrr"]
 size = Vector2(800, 40)
@@ -158,3 +159,5 @@ limit_right = 1902
 limit_bottom = 361
 
 [node name="PauseMenu" parent="." instance=ExtResource("14_pause")]
+
+[node name="RestMenu" parent="." instance=ExtResource("15_rest")]

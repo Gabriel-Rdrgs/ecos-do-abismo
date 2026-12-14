@@ -1,0 +1,60 @@
+extends RefCounted
+class_name Leveling
+
+## Subir de nível na Âncora de Eco (gasta Eco). Classe estática, como o CombatCalculator.
+## Custo em curva "Souls": cada nível custa ~10% a mais que o anterior.
+##   nível 2: 80 · nível 3: 88 · nível 5: 106 · nível 10: 171 · nível 20: 444
+
+const BASE_COST: float = 80.0
+const GROWTH: float = 1.1
+
+## Ordem em que aparecem na tela.
+const STAT_KEYS: Array[String] = ["vigor", "stamina", "strength", "dexterity", "intelligence", "faith"]
+const STAT_NAMES: Dictionary = {
+	"vigor": "Vigor",
+	"stamina": "Resistência",
+	"strength": "Força",
+	"dexterity": "Destreza",
+	"intelligence": "Inteligência",
+	"faith": "Fé",
+}
+const STAT_HINTS: Dictionary = {
+	"vigor": "Aumenta a vida máxima.",
+	"stamina": "Aumenta a stamina máxima.",
+	"strength": "Aumenta o dano da espada.",
+	"dexterity": "Aumenta o dano da espada (menos que a Força).",
+	"intelligence": "Aumenta a mana máxima e o dano do Dardo de Eco.",
+	"faith": "Aumenta a mana máxima. Os Ritos (magias de fé) virão depois.",
+}
+
+## Eco para chegar ao nível target_level (a partir do anterior).
+static func cost(target_level: int) -> int:
+	return roundi(BASE_COST * pow(GROWTH, target_level - 2))
+
+## Eco para subir `levels` níveis a partir de current_level.
+static func total_cost(current_level: int, levels: int) -> int:
+	var total := 0
+	for i in range(1, levels + 1):
+		total += cost(current_level + i)
+	return total
+
+static func points_in(pending: Dictionary) -> int:
+	var n := 0
+	for key: String in pending:
+		n += int(pending[key])
+	return n
+
+## Gasta o Eco e aplica os pontos. Devolve false (e não muda nada) se o Eco não der.
+static func apply(player: Player, pending: Dictionary) -> bool:
+	var levels := points_in(pending)
+	if levels <= 0:
+		return false
+	var price := total_cost(player.stats.level, levels)
+	if player.eco < price:
+		return false
+	player._set_eco(player.eco - price)
+	for key: String in pending:
+		player.stats.set(key, int(player.stats.get(key)) + int(pending[key]))
+	player.stats.level += levels
+	player.apply_stats()
+	return true

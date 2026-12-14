@@ -1,0 +1,181 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/rest_menu.gd" id="1_rest"]
+[ext_resource type="Theme" path="res://assets/ui/tema_padrao.tres" id="2_theme"]
+
+[node name="RestMenu" type="CanvasLayer" groups=["rest_menu"]]
+process_mode = 3
+layer = 11
+script = ExtResource("1_rest")
+
+[node name="Root" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_theme")
+
+[node name="Shade" type="ColorRect" parent="Root"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.02, 0.04, 0.05, 0.8)
+
+[node name="Title" type="Label" parent="Root"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -300.0
+offset_top = 40.0
+offset_right = 300.0
+offset_bottom = 96.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(0.62, 0.92, 0.86, 1)
+theme_override_colors/font_outline_color = Color(0.03, 0.05, 0.06, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 40
+text = "Âncora de Eco"
+horizontal_alignment = 1
+
+[node name="Main" type="VBoxContainer" parent="Root"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -170.0
+offset_top = 220.0
+offset_right = 170.0
+offset_bottom = 450.0
+grow_horizontal = 2
+theme_override_constants/separation = 18
+
+[node name="LevelButton" type="Button" parent="Root/Main"]
+custom_minimum_size = Vector2(340, 58)
+layout_mode = 2
+text = "Subir de nível"
+
+[node name="MemoryButton" type="Button" parent="Root/Main"]
+custom_minimum_size = Vector2(340, 58)
+layout_mode = 2
+disabled = true
+text = "Memórias (em breve)"
+
+[node name="LeaveButton" type="Button" parent="Root/Main"]
+custom_minimum_size = Vector2(340, 58)
+layout_mode = 2
+text = "Levantar"
+
+[node name="LevelPanel" type="Control" parent="Root"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Header" type="HBoxContainer" parent="Root/LevelPanel"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -420.0
+offset_top = 112.0
+offset_right = 420.0
+offset_bottom = 146.0
+grow_horizontal = 2
+theme_override_constants/separation = 48
+alignment = 1
+
+[node name="LevelLabel" type="Label" parent="Root/LevelPanel/Header"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "Nível 1"
+
+[node name="EcoLabel" type="Label" parent="Root/LevelPanel/Header"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "Eco 0"
+
+[node name="CostLabel" type="Label" parent="Root/LevelPanel/Header"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "Próximo nível: 80"
+
+[node name="Columns" type="HBoxContainer" parent="Root/LevelPanel"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -420.0
+offset_top = 170.0
+offset_right = 420.0
+offset_bottom = 470.0
+grow_horizontal = 2
+theme_override_constants/separation = 60
+
+[node name="Stats" type="VBoxContainer" parent="Root/LevelPanel/Columns"]
+custom_minimum_size = Vector2(440, 0)
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Effects" type="VBoxContainer" parent="Root/LevelPanel/Columns"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 10
+
+[node name="EffectsTitle" type="Label" parent="Root/LevelPanel/Columns/Effects"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.62, 0.92, 0.86, 1)
+theme_override_font_sizes/font_size = 22
+text = "Efeitos"
+
+[node name="EffectsGrid" type="GridContainer" parent="Root/LevelPanel/Columns/Effects"]
+layout_mode = 2
+theme_override_constants/h_separation = 24
+theme_override_constants/v_separation = 10
+columns = 2
+
+[node name="Hint" type="Label" parent="Root/LevelPanel"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -420.0
+offset_top = 484.0
+offset_right = 420.0
+offset_bottom = 512.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(0.7, 0.68, 0.6, 1)
+theme_override_font_sizes/font_size = 18
+horizontal_alignment = 1
+
+[node name="Buttons" type="HBoxContainer" parent="Root/LevelPanel"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -340.0
+offset_top = 530.0
+offset_right = 340.0
+offset_bottom = 588.0
+grow_horizontal = 2
+theme_override_constants/separation = 40
+alignment = 1
+
+[node name="ConfirmButton" type="Button" parent="Root/LevelPanel/Buttons"]
+custom_minimum_size = Vector2(280, 58)
+layout_mode = 2
+text = "Confirmar"
+
+[node name="BackButton" type="Button" parent="Root/LevelPanel/Buttons"]
+custom_minimum_size = Vector2(280, 58)
+layout_mode = 2
+text = "Voltar"

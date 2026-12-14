@@ -4,6 +4,8 @@ class_name Hud
 ## HUD do canto superior esquerdo: medalhão com o cristal, barras de vida, stamina e mana
 ## (cena hud_bar.tscn), o eco carregado (ícone + número que conta) e as Lascas de Âmbar (cura).
 ## Escuta os sinais do player e do GameManager (eco perdido apaga o cristal).
+## Roda mesmo com o jogo pausado (process_mode = Always): no menu da Âncora o número
+## de eco conta enquanto você gasta.
 
 const AMBER_ICON: Texture2D = preload("res://assets/ui/hud/icone_ambar.png")
 const AMBER_ICON_SPENT: Texture2D = preload("res://assets/ui/hud/icone_ambar_gasto.png")

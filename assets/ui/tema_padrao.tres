@@ -26,12 +26,21 @@ texture_margin_right = 24.0
 texture_margin_bottom = 18.0
 modulate_color = Color(0.6, 0.6, 0.6, 1)
 
+[sub_resource type="StyleBoxTexture" id="StyleBox_button_disabled"]
+texture = ExtResource("2_plate")
+texture_margin_left = 24.0
+texture_margin_top = 18.0
+texture_margin_right = 24.0
+texture_margin_bottom = 18.0
+modulate_color = Color(0.45, 0.45, 0.45, 0.8)
+
 [sub_resource type="StyleBoxEmpty" id="StyleBox_empty"]
 
 [resource]
 default_font = ExtResource("1_font")
 default_font_size = 16
 Button/colors/font_color = Color(0.78, 0.75, 0.66, 1)
+Button/colors/font_disabled_color = Color(0.48, 0.46, 0.42, 1)
 Button/colors/font_focus_color = Color(0.55, 0.95, 0.9, 1)
 Button/colors/font_hover_color = Color(0.55, 0.95, 0.9, 1)
 Button/colors/font_hover_pressed_color = Color(0.55, 0.95, 0.9, 1)

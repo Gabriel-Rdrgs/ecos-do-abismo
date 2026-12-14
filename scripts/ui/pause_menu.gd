@@ -12,9 +12,6 @@ const TITLE_SCENE: String = "res://scenes/ui/title_screen.tscn"
 @onready var title_button: Button = $Root/Menu/TitleButton
 @onready var quit_button: Button = $Root/Menu/QuitButton
 
-## Outro menu (ex.: o do descanso) pode travar a pausa enquanto está aberto.
-var blocked: bool = false
-
 func _ready() -> void:
 	root.visible = false
 	MenuButtons.setup([continue_button, title_button, quit_button])
@@ -23,7 +20,9 @@ func _ready() -> void:
 	quit_button.pressed.connect(_on_quit_pressed)
 
 func _unhandled_input(event: InputEvent) -> void:
-	if event.is_action_pressed("pause") and not blocked:
+	# Jogo já pausado por outro menu (ex.: o da Âncora de Eco): o Esc é dele.
+	var other_menu_open := get_tree().paused and not root.visible
+	if event.is_action_pressed("pause") and not other_menu_open:
 		get_viewport().set_input_as_handled()
 		if root.visible:
 			close()

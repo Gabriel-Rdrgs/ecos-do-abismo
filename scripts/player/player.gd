@@ -94,6 +94,9 @@ var _alive_collision_mask: int
 func _ready() -> void:
 	if stats == null:
 		stats = PlayerStats.new()
+	# Cópia própria: o recurso da cena é compartilhado entre instâncias (e entre "Novo jogo"s);
+	# sem isso, subir de nível mudaria os atributos de todo player criado depois.
+	stats = stats.duplicate()
 
 	max_hp = stats.get_max_hp()
 	max_stamina = float(stats.get_max_stamina())
@@ -248,6 +251,18 @@ func take_damage(amount: int) -> void:
 	else:
 		residual.on_damaged(amount)
 		hurt_timer.start()
+
+## Recalcula os máximos a partir dos atributos (subiu de nível ou carregou o save)
+## e enche vida, stamina e mana.
+func apply_stats() -> void:
+	max_hp = stats.get_max_hp()
+	max_stamina = float(stats.get_max_stamina())
+	max_mana = stats.get_max_mana()
+	current_hp = max_hp
+	hp_changed.emit(current_hp, max_hp)
+	residual.clear()
+	_set_stamina(max_stamina)
+	_set_mana(max_mana)
 
 ## Recupera HP (sem passar do máximo). Devolve quanto curou de fato.
 func heal(amount: int) -> int:

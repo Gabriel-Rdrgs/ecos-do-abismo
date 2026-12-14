@@ -65,6 +65,15 @@ Itens organizados por prioridade e área. Cada item deve ser pequeno o suficient
 
 ---
 
+## P1 — Âncora de Eco: descanso e build (GDD 7.5)
+- [x] Nome do checkpoint: Âncora de Eco
+- [x] Menu da Âncora ao descansar com E (pausa o jogo): Subir de nível, Memórias (em breve), Levantar
+- [x] Subir de nível com Eco (curva Souls), prévia dos efeitos, nível e atributos no save
+- [ ] Memórias: espaços de memória (magias/relíquias de 1–3 espaços; capacidade por INT + FTH e itens raros)
+- [ ] Mais de uma magia e as primeiras relíquias, para a tela de Memórias ter o que organizar
+
+---
+
 ## P2 — Slice inicial (Ruínas Cinzentas)
 - [ ] Planejar layout inicial das Ruínas Cinzentas
 - [ ] Definir tiles provisórios coerentes com art_bible

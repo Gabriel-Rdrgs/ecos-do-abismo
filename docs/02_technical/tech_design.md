@@ -64,7 +64,7 @@ res://
 ### Player
 - `scenes/player/player.tscn` — cena principal do player
 - `scripts/player/player.gd` — controller principal (movimento, input, integração)
-- `scripts/player/player_stats.gd` — atributos e fórmulas
+- `scripts/player/player_stats.gd` — atributos, nível (`level`) e fórmulas; `to_dict()`/`from_dict()` para o save. O player usa uma **cópia** (`stats.duplicate()` no `_ready`) e `apply_stats()` recalcula vida, stamina e mana máximas.
 - **Mana x Eco** (são recursos diferentes):
   - **Mana** (`current_mana`/`max_mana`, sinal `mana_changed`): só para magia. Enche ao descansar e ao renascer.
   - **Eco** (`eco`, sinal `eco_changed(amount)`, `add_eco()`): ganho ao matar inimigos (`EnemyBase.eco_reward`: Oco 40; o dummy de treino não dá). Sem limite. Ao morrer, todo o eco carregado vai para a sombra; recuperar a sombra devolve. Será usado para subir de nível.
@@ -108,8 +108,15 @@ res://
   - "Novo jogo": escurece (`Fade`, 0,5 s), chama `GameManager.new_game()` e troca para `first_scene` (export, hoje `test_level.tscn`).
   - "Continuar": escurece e chama `GameManager.continue_game()` (se o save sumiu nesse meio-tempo, vira "Novo jogo").
   - F6 no editor continua abrindo direto a cena aberta; F5 abre o título.
-- `scenes/ui/pause_menu.tscn` + `scripts/ui/pause_menu.gd` (`class_name PauseMenu`, CanvasLayer layer 10, `process_mode = Always`): ação `pause` (**Esc**) abre/fecha e pausa a árvore (`get_tree().paused`). "Continuar", "Voltar ao título" e "Sair do jogo" (os dois últimos chamam `GameManager.save_progress()` antes). `blocked = true` trava a pausa enquanto outro menu está aberto. Cada fase instancia o seu (na `test_level`, nó `PauseMenu`).
-- `scripts/ui/menu_buttons.gd` (`MenuButtons.setup(buttons)`): mouse dá foco e o botão com foco ganha a placa clara. Usado pelo título e pela pausa.
+- `scenes/ui/pause_menu.tscn` + `scripts/ui/pause_menu.gd` (`class_name PauseMenu`, CanvasLayer layer 10, `process_mode = Always`): ação `pause` (**Esc**) abre/fecha e pausa a árvore (`get_tree().paused`). "Continuar", "Voltar ao título" e "Sair do jogo" (os dois últimos chamam `GameManager.save_progress()` antes). Ignora o Esc se o jogo já foi pausado por outro menu (`get_tree().paused` e o próprio menu escondido). Cada fase instancia o seu (na `test_level`, nó `PauseMenu`).
+- `scenes/ui/rest_menu.tscn` + `scripts/ui/rest_menu.gd` (`class_name RestMenu`, CanvasLayer layer 11, `process_mode = Always`, grupo `rest_menu`): menu da Âncora de Eco. `open(player)` pausa o jogo; `close()` despausa.
+  - `Root/Main`: "Subir de nível", "Memórias (em breve)" (desativado), "Levantar".
+  - `Root/LevelPanel`: cabeçalho (nível, eco, custo do próximo), linhas dos 6 atributos montadas em código (`_build_stat_rows`: botão da linha com foco + botões −/+ só de mouse), efeitos (`_build_effect_rows`: vida, stamina, mana, dano da espada, dano do Dardo), dica do atributo com foco, "Confirmar"/"Voltar".
+  - Teclado: ↑↓ escolhe o atributo, ←→ tira/põe ponto (Enter também põe). Esc volta do painel; na tela principal, levanta.
+  - Pontos ficam em `_pending` até "Confirmar": aí `Leveling.apply()` e `GameManager.save_progress()`.
+- `scripts/systems/leveling.gd` (`class_name Leveling`, estática como o `CombatCalculator`): `cost(nível)` = 80 × 1,1^(nível−2), `total_cost(nível_atual, níveis)`, `apply(player, pendentes) -> bool` (gasta o eco, soma os atributos e o nível, chama `player.apply_stats()`). Nomes e dicas dos atributos (`STAT_NAMES`, `STAT_HINTS`).
+- A HUD tem `process_mode = Always` para animar durante os menus.
+- `scripts/ui/menu_buttons.gd` (`MenuButtons.setup(buttons)`): mouse dá foco e o botão com foco ganha a placa clara. Usado pelo título, pela pausa e pela Âncora.
 - Estilo dos botões no `tema_padrao.tres` (placa de pedra como `StyleBoxTexture`; fonte 26).
 
 ### Inimigos
@@ -174,9 +181,9 @@ res://
 - `assets/ui/placa_texto.png`: placa para textos curtos; use em `NinePatchRect` (margens 24 nas laterais, 18 em cima e embaixo).
 - `assets/ui/logo_ecos_do_abismo.png`: logotipo (1121×157), para a futura tela de título.
 
-### Checkpoint (altar de descanso)
+### Checkpoint (Âncora de Eco)
 - `scenes/world/checkpoint.tscn` + `scripts/world/checkpoint.gd` (`class_name Checkpoint`, `Area2D` Layer 0 / Mask 1). Origem no chão.
-  - Player dentro da área: mostra `Prompt` ("[E] Descansar"). A ação `interact` (tecla **E**) chama `GameManager.rest_at(player, SpawnPoint, self)`.
+  - Player dentro da área: mostra `Prompt` ("[E] Descansar"). A ação `interact` (tecla **E**) chama `rest()` (`GameManager.rest_at(player, SpawnPoint, self)`) e depois abre o menu da Âncora (`call_group("rest_menu", "open", player)`). Chamar `rest()` direto só descansa.
   - `light()`: acende a chama sem efeito (usado ao carregar o save).
   - `Visual/Altar`: `assets/sprites/world/altar_descanso.png` (40 px de altura no jogo, base na origem).
   - `Visual/Flame`: `SpriteVfx` em loop com `assets/vfx/vfx_chama_eco.png`; escondida até o primeiro descanso.
@@ -200,11 +207,11 @@ res://
    "lost_eco": {"amount": 15, "position": [1400, 207]},
    "lit_checkpoints": ["Checkpoint"]}
   ```
-  `lost_eco` é `null` quando não há sombra. `lit_checkpoints` e `collected_items` são caminhos de nó relativos à raiz da fase. `player` também guarda `flask_upgrades`.
+  `lost_eco` é `null` quando não há sombra. `lit_checkpoints` e `collected_items` são caminhos de nó relativos à raiz da fase. `player` também guarda `amber_upgrades` e `stats` (`PlayerStats.to_dict()`: nível e os 6 atributos; ao carregar, `from_dict()` + `player.apply_stats()`).
 - Quando salva: ao **descansar**, ao **morrer** (já com o eco perdido marcado: fechar o jogo não devolve o eco), ao **recuperar o eco** e ao **fechar a janela** (guarda o eco ganho desde o último descanso).
 - Ao continuar: o player acorda no último altar (ou no `PlayerSpawn`, se nunca descansou), com HP, stamina e mana cheios, o eco salvo, os altares acesos (`Checkpoint.light()`, sem clarão) e a sombra de eco no lugar. Os inimigos começam todos vivos.
 - "Novo jogo" zera o estado do `GameManager`, mas **não apaga** o save: ele só é sobrescrito no primeiro descanso/morte da nova partida.
-- Ainda **não** vai no save: atributos/nível (não existem ainda), HP atual, inimigos mortos, posição exata fora do altar.
+- Ainda **não** vai no save: HP atual, inimigos mortos, posição exata fora do altar.
 
 ### Sistemas (autoloads futuros)
 - `GameManager.gd` e `SaveManager.gd` (já existem, ver acima)

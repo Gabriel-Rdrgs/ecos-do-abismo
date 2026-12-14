@@ -1,0 +1,289 @@
+extends CanvasLayer
+class_name RestMenu
+
+## Menu da Âncora de Eco. Abre quando o player descansa com E (o Checkpoint chama
+## o grupo "rest_menu"). Pausa o jogo enquanto está aberto.
+## Tela principal: Subir de nível · Memórias (em breve) · Levantar.
+## Painel de nível: escolha os pontos (↑↓ escolhe o atributo, ←→ ou −/+ muda),
+## veja o custo e os efeitos, e Confirme. Só ao confirmar o Eco é gasto.
+## Esc volta do painel para a tela principal; na tela principal, levanta.
+
+const MAX_STAT: int = 99
+const SPELL_BASE_DAMAGE: int = 35 # mesmo base_damage do eco_projectile
+const SPELL_INT_SCALING: float = 0.7
+const COLOR_TEXT: Color = Color(0.86, 0.82, 0.7)
+const COLOR_FOCUS: Color = Color(0.55, 0.95, 0.9)
+const COLOR_UP: Color = Color(0.55, 0.95, 0.9)
+const COLOR_WARN: Color = Color(0.9, 0.5, 0.4)
+
+@onready var root: Control = $Root
+@onready var main_menu: VBoxContainer = $Root/Main
+@onready var level_button: Button = $Root/Main/LevelButton
+@onready var memory_button: Button = $Root/Main/MemoryButton
+@onready var leave_button: Button = $Root/Main/LeaveButton
+@onready var level_panel: Control = $Root/LevelPanel
+@onready var level_label: Label = $Root/LevelPanel/Header/LevelLabel
+@onready var eco_label: Label = $Root/LevelPanel/Header/EcoLabel
+@onready var cost_label: Label = $Root/LevelPanel/Header/CostLabel
+@onready var stats_box: VBoxContainer = $Root/LevelPanel/Columns/Stats
+@onready var effects_grid: GridContainer = $Root/LevelPanel/Columns/Effects/EffectsGrid
+@onready var hint_label: Label = $Root/LevelPanel/Hint
+@onready var confirm_button: Button = $Root/LevelPanel/Buttons/ConfirmButton
+@onready var back_button: Button = $Root/LevelPanel/Buttons/BackButton
+
+var _player: Player = null
+## Pontos escolhidos mas ainda não confirmados: { "vigor": 2, ... }.
+var _pending: Dictionary = {}
+## Por atributo: { "button", "value", "minus", "plus" }.
+var _rows: Dictionary = {}
+## Por efeito: o Label do valor.
+var _effect_values: Dictionary = {}
+
+func _ready() -> void:
+	root.visible = false
+	_use_lining_numbers()
+	_build_stat_rows()
+	_build_effect_rows()
+	MenuButtons.setup([level_button, memory_button, leave_button, confirm_button, back_button])
+	level_button.pressed.connect(_show_level_panel)
+	leave_button.pressed.connect(close)
+	confirm_button.pressed.connect(_on_confirm_pressed)
+	back_button.pressed.connect(_show_main)
+
+func _unhandled_input(event: InputEvent) -> void:
+	if not root.visible:
+		return
+	if event.is_action_pressed("pause") or event.is_action_pressed("ui_cancel"):
+		get_viewport().set_input_as_handled()
+		if level_panel.visible:
+			_show_main()
+		else:
+			close()
+
+func open(player: Player) -> void:
+	_player = player
+	root.visible = true
+	get_tree().paused = true
+	_show_main()
+
+func close() -> void:
+	root.visible = false
+	level_panel.visible = false
+	get_tree().paused = false
+
+func is_open() -> bool:
+	return root.visible
+
+# --- Telas ---
+
+func _show_main() -> void:
+	_pending.clear()
+	level_panel.visible = false
+	main_menu.visible = true
+	level_button.grab_focus()
+
+func _show_level_panel() -> void:
+	_pending.clear()
+	main_menu.visible = false
+	level_panel.visible = true
+	_refresh()
+	(_rows[Leveling.STAT_KEYS[0]]["button"] as Button).grab_focus()
+
+## Gasta o Eco, aplica os pontos e salva (subir de nível é progresso permanente).
+func _on_confirm_pressed() -> void:
+	if Leveling.apply(_player, _pending):
+		GameManager.save_progress()
+	_pending.clear()
+	_refresh()
+
+# --- Pontos ---
+
+func _points() -> int:
+	return Leveling.points_in(_pending)
+
+func _change(key: String, delta: int) -> void:
+	if delta > 0 and not _can_add(key):
+		return
+	if delta < 0 and int(_pending.get(key, 0)) <= 0:
+		return
+	_pending[key] = int(_pending.get(key, 0)) + delta
+	_refresh()
+
+func _can_add(key: String) -> bool:
+	if int(_player.stats.get(key)) + int(_pending.get(key, 0)) >= MAX_STAT:
+		return false
+	return _player.eco >= Leveling.total_cost(_player.stats.level, _points() + 1)
+
+## Atributos como ficarão se confirmar (cópia: o player só muda no Confirmar).
+func _preview_stats() -> PlayerStats:
+	var preview := _player.stats.duplicate() as PlayerStats
+	for key: String in _pending:
+		preview.set(key, int(preview.get(key)) + int(_pending[key]))
+	return preview
+
+func _refresh() -> void:
+	if _player == null:
+		return
+	var stats := _player.stats
+	var points := _points()
+	var price := Leveling.total_cost(stats.level, points)
+	var next_cost := Leveling.cost(stats.level + points + 1)
+
+	level_label.text = _arrow("Nível", stats.level, stats.level + points)
+	eco_label.text = _arrow("Eco", _player.eco, _player.eco - price)
+	cost_label.text = "Próximo nível: %d" % next_cost
+	cost_label.add_theme_color_override("font_color",
+		COLOR_TEXT if _player.eco - price >= next_cost else COLOR_WARN)
+
+	for key: String in Leveling.STAT_KEYS:
+		var row: Dictionary = _rows[key]
+		var added := int(_pending.get(key, 0))
+		var value_label := row["value"] as Label
+		value_label.text = str(int(stats.get(key)) + added)
+		value_label.add_theme_color_override("font_color", COLOR_UP if added > 0 else COLOR_TEXT)
+		(row["minus"] as Button).disabled = added <= 0
+		(row["plus"] as Button).disabled = not _can_add(key)
+
+	var after := _preview_stats()
+	_set_effect("hp", stats.get_max_hp(), after.get_max_hp())
+	_set_effect("stamina", stats.get_max_stamina(), after.get_max_stamina())
+	_set_effect("mana", stats.get_max_mana(), after.get_max_mana())
+	_set_effect("sword", CombatCalculator.calculate_physical_damage(stats),
+		CombatCalculator.calculate_physical_damage(after))
+	_set_effect("spell",
+		CombatCalculator.calculate_spell_damage(stats, SPELL_BASE_DAMAGE, SPELL_INT_SCALING),
+		CombatCalculator.calculate_spell_damage(after, SPELL_BASE_DAMAGE, SPELL_INT_SCALING))
+	confirm_button.disabled = points == 0
+
+func _arrow(label: String, before: int, after: int) -> String:
+	if before == after:
+		return "%s %d" % [label, before]
+	return "%s %d → %d" % [label, before, after]
+
+func _set_effect(key: String, before: int, after: int) -> void:
+	var value_label := _effect_values[key] as Label
+	value_label.text = str(before) if before == after else "%d → %d" % [before, after]
+	value_label.add_theme_color_override("font_color", COLOR_UP if after > before else COLOR_TEXT)
+
+# --- Montagem das linhas (feita em código para não repetir 6 vezes na cena) ---
+
+func _build_stat_rows() -> void:
+	var row_style := _compact_style("normal")
+	var row_focus_style := _compact_style("hover")
+	for key: String in Leveling.STAT_KEYS:
+		var line := HBoxContainer.new()
+		line.add_theme_constant_override("separation", 8)
+		stats_box.add_child(line)
+
+		# O botão da linha: recebe o foco (↑↓) e ←→ mudam o valor. Clicar soma 1.
+		var button := Button.new()
+		button.name = "%sRow" % key.capitalize()
+		button.custom_minimum_size = Vector2(300, 40)
+		button.add_theme_stylebox_override("normal", row_style)
+		button.add_theme_stylebox_override("hover", row_focus_style)
+		button.add_theme_stylebox_override("pressed", row_focus_style)
+		line.add_child(button)
+
+		var inner := HBoxContainer.new()
+		inner.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+		inner.offset_left = 18
+		inner.offset_right = -18
+		inner.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		button.add_child(inner)
+		var name_label := _label(Leveling.STAT_NAMES[key], 20)
+		name_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		inner.add_child(name_label)
+		var value_label := _label("0", 20)
+		value_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+		inner.add_child(value_label)
+
+		var minus := _small_button("−")
+		var plus := _small_button("+")
+		line.add_child(minus)
+		line.add_child(plus)
+
+		button.pressed.connect(_change.bind(key, 1))
+		minus.pressed.connect(_change.bind(key, -1))
+		plus.pressed.connect(_change.bind(key, 1))
+		button.gui_input.connect(_on_row_input.bind(key, button))
+		button.mouse_entered.connect(button.grab_focus)
+		button.focus_entered.connect(_on_row_focus.bind(key, name_label, true))
+		button.focus_exited.connect(_on_row_focus.bind(key, name_label, false))
+		_rows[key] = {"button": button, "value": value_label, "minus": minus, "plus": plus}
+
+func _build_effect_rows() -> void:
+	var names := {
+		"hp": "Vida", "stamina": "Stamina", "mana": "Mana",
+		"sword": "Dano da espada", "spell": "Dano do Dardo de Eco",
+	}
+	for key: String in names:
+		effects_grid.add_child(_label(names[key], 20))
+		var value_label := _label("0", 20)
+		effects_grid.add_child(value_label)
+		_effect_values[key] = value_label
+
+func _on_row_input(event: InputEvent, key: String, button: Button) -> void:
+	if event.is_action_pressed("ui_right"):
+		_change(key, 1)
+		button.accept_event()
+	elif event.is_action_pressed("ui_left"):
+		_change(key, -1)
+		button.accept_event()
+
+func _on_row_focus(key: String, name_label: Label, focused: bool) -> void:
+	name_label.add_theme_color_override("font_color", COLOR_FOCUS if focused else COLOR_TEXT)
+	if focused:
+		hint_label.text = Leveling.STAT_HINTS[key]
+
+func _label(text: String, size: int) -> Label:
+	var label := Label.new()
+	label.text = text
+	label.add_theme_font_size_override("font_size", size)
+	label.add_theme_color_override("font_color", COLOR_TEXT)
+	label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	return label
+
+## Botão −/+ só para mouse (o teclado usa ←→ na linha).
+func _small_button(text: String) -> Button:
+	var button := Button.new()
+	button.text = text
+	button.custom_minimum_size = Vector2(48, 40)
+	button.focus_mode = Control.FOCUS_NONE
+	button.add_theme_font_size_override("font_size", 22)
+	# A placa ornamentada não cabe em 48 px: aqui vai uma caixa simples com borda.
+	button.add_theme_stylebox_override("normal", _box(Color(0.55, 0.48, 0.33), 0.85))
+	button.add_theme_stylebox_override("hover", _box(COLOR_FOCUS, 0.85))
+	button.add_theme_stylebox_override("pressed", _box(COLOR_FOCUS, 1.0))
+	button.add_theme_stylebox_override("disabled", _box(Color(0.35, 0.35, 0.35), 0.3))
+	return button
+
+func _box(border: Color, alpha: float) -> StyleBoxFlat:
+	var style := StyleBoxFlat.new()
+	style.bg_color = Color(0.08, 0.09, 0.11, alpha)
+	style.border_color = Color(border, alpha)
+	style.set_border_width_all(2)
+	style.set_corner_radius_all(3)
+	return style
+
+## A placa do tema tem margem interna grande (feita para botões de 58 px);
+## aqui as linhas são mais baixas, então a margem do conteúdo diminui.
+func _compact_style(state: String) -> StyleBox:
+	var style := root.get_theme_stylebox(state, "Button").duplicate() as StyleBox
+	style.content_margin_top = 4
+	style.content_margin_bottom = 4
+	style.content_margin_left = 10
+	style.content_margin_right = 10
+	return style
+
+## Mesma correção da HUD: números alinhados na Alegreya SC (o 0 não vira "o").
+func _use_lining_numbers() -> void:
+	var text_server := TextServerManager.get_primary_interface()
+	var font := FontVariation.new()
+	font.base_font = root.theme.default_font
+	font.opentype_features = {
+		text_server.name_to_tag("lnum"): 1,
+		text_server.name_to_tag("tnum"): 1,
+	}
+	var theme := root.theme.duplicate() as Theme
+	theme.default_font = font
+	root.theme = theme

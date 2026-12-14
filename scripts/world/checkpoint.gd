@@ -1,8 +1,10 @@
 extends Area2D
 class_name Checkpoint
 
-## Altar de descanso. Com o player perto, aperte "interact" (tecla E) para descansar:
-## HP e stamina cheios, vira o ponto de renascimento e os inimigos da fase voltam à vida.
+## Âncora de Eco (o "checkpoint"). Com o player perto, aperte "interact" (tecla E) para descansar:
+## vida, stamina, mana e âmbar cheios, vira o ponto de renascimento e os inimigos da fase
+## voltam à vida. Depois abre o menu da Âncora (RestMenu, grupo "rest_menu"): subir de nível
+## e, no futuro, trocar a build. rest() sozinho só descansa, sem abrir o menu.
 ## Nós: SpawnPoint (Marker2D, onde o player renasce), Prompt (placa + tecla + texto),
 ## Visual (Altar e Flame, a chama de eco animada), FlashTimer.
 
@@ -32,6 +34,7 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("interact"):
 		get_viewport().set_input_as_handled()
 		rest()
+		get_tree().call_group("rest_menu", "open", _player)
 
 func rest() -> void:
 	if _player == null:

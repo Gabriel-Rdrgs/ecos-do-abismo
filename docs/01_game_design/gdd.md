@@ -210,7 +210,7 @@ Este documento consolida a visão macro de design do jogo e evolui a partir do p
 ### 3.3. Santuário das Almas (Hub)
 
 - Centro:
-  - Ponto de descanso, subir de nível, gerenciar magias.
+  - A **Âncora de Eco** principal do jogo (ver 7.5). Subir de nível e trocar a build funcionam em qualquer Âncora; o Santuário concentra NPCs, comércio e serviços.
   - NPCs principais: Liriel, Elowen; outros aparecem conforme progresso.
 - Saídas:
   - Para Pântano (2): rota segura, sem gate duro.
@@ -448,11 +448,24 @@ Duas opções (decidir na implementação):
 ### 7.4. Cura: Âmbar dos Colossos
 
 - **Conceito:** os Colossos choravam uma seiva que endurecia em âmbar e guardava memórias da era de harmonia com os Ecos. O Eco-Vagante esmaga uma **Lasca de Âmbar** contra a runa do peito e absorve essa memória: as rachaduras do corpo se fecham.
-- **Lascas de Âmbar** (cargas de cura): começam em 3; cada uma cura 150 HP depois de 0,7 s exposto (dano interrompe e a lasca se perde). Recarregam ao descansar no altar.
+- **Lascas de Âmbar** (cargas de cura): começam em 3; cada uma cura 150 HP depois de 0,7 s exposto (dano interrompe e a lasca se perde). Recarregam ao descansar numa Âncora de Eco.
 - **Veio de Âmbar** (upgrade): encontrado em restos de colossos; +1 lasca para sempre, coletado uma vez só.
 - Cor da cura: **âmbar quente**, distinta do teal (Eco), do azul (mana) e do vermelho (vida).
 - Arte: `docs/05_ai_handoffs/prompts_arte_ambar.md`.
 - **Eco Residual:** ao levar dano, a parte perdida fica como rastro claro na barra de vida por **2 s** (cada novo dano reinicia); cada golpe de espada nesse tempo recupera **25% do dano causado**, até o rastro acabar. Incentiva contra-atacar em vez de fugir. A magia não recupera.
+
+---
+
+### 7.5. Âncoras de Eco (descanso)
+
+- **Conceito:** pontos onde o Eco-Vagante consegue "se ancorar" no Abismo sem se dissolver. Linha mista Souls + Hollow Knight: descansar restaura e reinicia o mundo; o menu da Âncora é o único lugar para crescer e mudar a build.
+- **Descansar (E):** vida, stamina, mana e Lascas de Âmbar cheias; vira o ponto de renascimento; os inimigos da fase voltam; o jogo salva. O Eco carregado não muda.
+- **Menu da Âncora** (o jogo pausa):
+  1. **Subir de nível** — gasta Eco. Cada nível dá +1 em um atributo (VIG, STA, STR, DEX, INT, FTH). Escolhe-se vários pontos de uma vez e só ao confirmar o Eco é gasto; a tela mostra o efeito na vida, stamina, mana e dano.
+     - Custo ("curva Souls"): `custo(nível) = 80 × 1,1^(nível − 2)` (arredondado). Nível 2: 80 · 3: 88 · 5: 106 · 10: 171 · 20: 444. Atributo máximo: 99. Valores para protótipo, ajustáveis por playtest.
+  2. **Memórias** (próxima etapa) — organizar a build. Tudo que define a build só troca numa Âncora: magias preparadas, relíquias em uso e, no futuro, armas.
+     - **Espaços de memória:** cada magia/relíquia ocupa de 1 a 3 espaços (como os amuletos de Hollow Knight). A capacidade cresce com INT + FTH e com itens raros (como a sintonia de Souls). Fórmula exata a definir na implementação.
+  3. **Levantar** — fecha o menu.
 
 ---
 
