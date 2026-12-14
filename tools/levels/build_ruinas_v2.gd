@@ -71,6 +71,7 @@ func begin(node_name: String) -> void:
 	far.scale = Vector2(1.151, 1.151)
 	own(far, bg)
 	node2d("DecorBack")
+	node2d("Colossi")
 	layer = TileMapLayer.new()
 	layer.name = "Terrain"
 	layer.tile_set = load("res://assets/tilesets/ruinas_tileset.tres")
@@ -265,6 +266,17 @@ func deco(file: String, x: float, y: float, back := false) -> void:
 		s.scale = Vector2(0.5, 0.5)
 	own(s, parent)
 
+## Colosso semienterrado (cena Colossus, 15 x 12 tiles) com o canto de cima à esquerda em (c0, top_row).
+## Não entra no mapa ASCII: a colisão é da própria cena (deixe essas células vazias no mapa).
+func colossus(c0: int, top_row: int, flip := false) -> void:
+	var parent := room.get_node("Colossi")
+	var col: Node = inst("res://scenes/world/colossus.tscn", parent, "Colosso%d" % (parent.get_child_count() + 1),
+		Vector2(cx(c0), fy(top_row)))
+	col.set("flip_h", flip)
+	var art := "res://assets/sprites/world/ruinas/colosso_enterrado.png"
+	if ResourceLoader.exists(art):
+		col.set("art", load(art))
+
 ## Decoração pendurada (estandarte): o topo fica em `ceiling_y` (a face de baixo do teto).
 func hang(file: String, x: float, ceiling_y: float) -> void:
 	var s := Sprite2D.new()
@@ -366,22 +378,22 @@ func _run() -> void:
 	deco("deco_cristais.png", cx(36), fy(6))
 	finish("ruinas_03_limiar.tscn", 48, fy(-10.5), fy(12))
 
-	# 4. Salão dos Colossos (4 x 2 telas): em cima, lajes penduradas alternadas com dois arcos de pedra
-	#    (só 7 lajes, para não poluir a tela de correntes) levam direto à saída alta; coluna quebrada com
-	#    Veio de Âmbar no 2º arco. Quem cai enfrenta 6 Ocos, uma Mariposa e o fosso de espinhos, e volta
-	#    pela escadaria da esquerda (até a entrada) ou pela torre em degraus (até a saída); no pé da torre,
-	#    nicho secreto atrás de parede rachada. Desvio alto: Fragmento de Memória.
+	# 4. Salão dos Colossos (4 x 2 telas): dois colossos semienterrados no meio do salão. A rota alta
+	#    passa por lajes penduradas, ombros e cabeças dos colossos até a saída alta. Quem cai escala os
+	#    colossos (degraus de 3) para qualquer lado; volta à entrada pela escadaria da esquerda ou vai à
+	#    saída pela torre em degraus. Embaixo: 5 Ocos, uma Mariposa, fosso de espinhos, Veio de Âmbar na mão
+	#    do 1º colosso e nicho secreto no pé da torre. Desvio alto: Fragmento de Memória.
 	begin("Ruinas04Salao")
 	load_map("04_salao.txt")
 	place_marks()
+	colossus(28, -6)
+	colossus(55, -6, true)
 	door_left(-6, "ruinas_03_limiar.tscn")
 	door_right(96, -4, "ruinas_05_corredor.tscn")
 	hint(86, -4, [], "Curar com âmbar", PackedStringArray(["Q"]))
-	deco("estatua_colosso.png", cx(24), fy(6), true)
+	deco("estatua_colosso.png", cx(22), fy(6), true)
 	deco("estatua_colosso.png", cx(52), fy(6), true)
-	deco("deco_rosto_colosso.png", cx(29), fy(6))
 	deco("deco_coluna_caida.png", cx(18), fy(6))
-	deco("deco_entulho.png", cx(66), fy(6))
 	deco("deco_estela_runa.png", cx(70), fy(6)) # aponta para o nicho secreto da torre
 	deco("deco_cristais.png", cx(92), fy(-4))
 	hang("deco_estandarte.png", cx(88), fy(-18))

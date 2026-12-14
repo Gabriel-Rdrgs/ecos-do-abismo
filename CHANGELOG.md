@@ -136,6 +136,7 @@
 - Salão dos Colossos com menos correntes: 7 lajes (antes 10) alternadas com dois arcos de pedra e torre em degraus; correntes mais finas e apagadas para não poluir a tela
 - Salão dos Colossos: escadaria de volta à entrada para quem cai, 6 Ocos e 1 Mariposa no chão de baixo, nicho secreto movido para o pé da torre
 - Gerador: `hang()` para decoração pendurada; teste que impede decoração flutuando
+- Colossos semienterrados (`Colossus`) no lugar dos arcos do Salão: plataformas por cima e morro escalável para quem cai entre eles (arte provisória; prompt e molde em `docs/05_ai_handoffs/prompts_arte_colossos.md`)
 - `tests/hanging_slab_check.gd`
 - Abismo com cara de abismo: névoa escura e brasas laranja nos buracos que machucam (`AbyssHaze`, criada pela KillZone); KillZone das salas 5 e 7 mais perto da borda da tela
 

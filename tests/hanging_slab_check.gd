@@ -53,8 +53,8 @@ func _run() -> void:
 	if fixed == null or tippy == null:
 		_finish(had_save)
 		return
-	# a laje 3 (colunas 24-28) não tem nada em cima: as correntes vão até o teto (linhas -20..-19, acaba em fy(-18))
-	var third := _slab_at(-7, 24, 28)
+	# a laje 3 (colunas 23-27) não tem nada em cima: as correntes vão até o teto (linhas -20..-19, acaba em fy(-18))
+	var third := _slab_at(-7, 23, 27)
 	var ceiling := fy(-18) - third.global_position.y
 	var tops: Array = third.get("_chain_tops")
 	check(tops.size() == 2 and absf(float(tops[0]) - ceiling) < 2.0 and absf(float(tops[1]) - ceiling) < 2.0,

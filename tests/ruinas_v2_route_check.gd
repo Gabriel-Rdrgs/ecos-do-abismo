@@ -155,26 +155,34 @@ func _check_salao() -> void:
 	var p := await _open("ruinas_04_salao.tscn")
 	var jumps := [
 		# [início (coluna, linha), destino (linha, coluna inicial, coluna final), nome]
-		# rota de cima: lajes penduradas (as de 3 colunas têm uma corrente só e viram) e arcos até a saída alta
+		# rota de cima: lajes penduradas, ombros e cabeças dos colossos até a saída alta
 		[Vector2(6, -6), Vector3(-6, 10, 14), "entrada -> laje 1"],
 		[Vector2(14, -6), Vector3(-5, 18, 20), "laje 1 -> laje 2 (uma corrente)"],
-		[Vector2(20, -5), Vector3(-7, 24, 28), "laje 2 -> laje 3 (sobe 2)"],
-		[Vector2(28, -7), Vector3(-6, 31, 38), "laje 3 -> 1º arco"],
-		[Vector2(38, -6), Vector3(-5, 42, 44), "1º arco -> laje 4 (uma corrente)"],
-		[Vector2(44, -5), Vector3(-6, 48, 52), "laje 4 -> laje 5"],
-		[Vector2(52, -6), Vector3(-7, 56, 58), "laje 5 -> 2º arco"],
-		[Vector2(58, -7), Vector3(-10, 59, 60), "2º arco -> coluna do âmbar"],
-		[Vector2(60, -10), Vector3(-7, 61, 63), "coluna -> 2º arco (desce)"],
-		[Vector2(63, -7), Vector3(-6, 67, 69), "2º arco -> laje 6 (uma corrente)"],
-		[Vector2(69, -6), Vector3(-4, 73, 76), "laje 6 -> laje 7"],
-		[Vector2(76, -4), Vector3(-3, 80, 83), "laje 7 -> torre"],
+		[Vector2(20, -5), Vector3(-7, 23, 27), "laje 2 -> laje 3 (sobe 2)"],
+		[Vector2(27, -7), Vector3(-3, 32, 33), "laje 3 -> ombro do 1º colosso"],
+		[Vector2(33, -3), Vector3(-6, 34, 36), "ombro -> cabeça do 1º colosso"],
+		[Vector2(36, -6), Vector3(-5, 41, 43), "cabeça -> laje 4 (uma corrente)"],
+		[Vector2(43, -5), Vector3(-6, 47, 51), "laje 4 -> laje 5"],
+		[Vector2(51, -6), Vector3(-5, 53, 55), "laje 5 -> laje 6 (uma corrente)"],
+		[Vector2(55, -5), Vector3(-3, 59, 60), "laje 6 -> ombro do 2º colosso"],
+		[Vector2(60, -3), Vector3(-6, 61, 63), "ombro -> cabeça do 2º colosso"],
+		[Vector2(63, -6), Vector3(-4, 68, 71), "cabeça -> laje 7"],
+		[Vector2(71, -4), Vector3(-4, 75, 78), "laje 7 -> laje 8"],
+		[Vector2(78, -4), Vector3(-3, 80, 83), "laje 8 -> torre"],
 		[Vector2(83, -3), Vector3(-4, 84, 95), "torre -> sacada da saída"],
-		# rota de baixo: passa sob os arcos, fosso de espinhos e a torre em degraus
-		[Vector2(44, 6), Vector3(6, 49, 55), "chão: pula o fosso de espinhos"],
+		# quem cai entre os colossos sobe por qualquer um deles (degraus de 3)
+		[Vector2(44, 6), Vector3(3, 41, 42), "entre os colossos: sobe no entulho do 1º", "move_left"],
+		[Vector2(41, 3), Vector3(0, 39, 40), "1º colosso: mão", "move_left"],
+		[Vector2(39, 0), Vector3(-3, 37, 38), "1º colosso: ombro", "move_left"],
+		[Vector2(37, -3), Vector3(-6, 34, 36), "1º colosso: cabeça", "move_left"],
+		[Vector2(53, 6), Vector3(3, 55, 56), "entre os colossos: sobe no entulho do 2º"],
+		[Vector2(56, 3), Vector3(0, 57, 58), "2º colosso: mão"],
+		[Vector2(58, 0), Vector3(-3, 59, 60), "2º colosso: ombro"],
+		[Vector2(45, 6), Vector3(6, 50, 54), "chão: pula o fosso de espinhos"],
+		# torre e escadaria
 		[Vector2(70, 6), Vector3(3, 73, 75), "chão -> 1º degrau da torre"],
 		[Vector2(74, 3), Vector3(0, 76, 79), "1º -> 2º degrau"],
 		[Vector2(78, 0), Vector3(-3, 80, 83), "2º -> 3º degrau"],
-		# escadaria de volta à entrada (para quem caiu no começo)
 		[Vector2(17, 6), Vector3(3, 13, 15), "chão -> escadaria (1º degrau)", "move_left"],
 		[Vector2(13, 3), Vector3(0, 10, 12), "escadaria: 2º degrau", "move_left"],
 		[Vector2(10, 0), Vector3(-3, 7, 9), "escadaria: 3º degrau", "move_left"],
