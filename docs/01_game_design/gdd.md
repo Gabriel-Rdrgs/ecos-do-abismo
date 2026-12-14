@@ -493,6 +493,10 @@ Duas opções (decidir na implementação):
 4. Ground Pound
 5. Air Dash (late game)
 
+Golpes direcionais: além do golpe de lado, há golpe para cima e golpe para baixo no ar; o golpe
+para baixo que acerta algo faz o Vagante quicar (pogo). Proposta de ataques pesados/carregados,
+três armas com postura e repertório de desafios de plataforma: `combate_v2.md` (em decisão).
+
 ### 8.2. Gating
 
 - Soft gates:

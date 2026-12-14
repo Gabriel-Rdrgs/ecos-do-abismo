@@ -12,6 +12,13 @@ const HEAL_VFX_OFFSET := Vector2(4, -12)
 
 ## Onde o corte aparece, relativo ao player olhando para a direita (mesma altura da hitbox).
 const SLASH_OFFSET := Vector2(30, -8)
+## Cortes para cima e para baixo (centro das hitboxes em player_combat.gd).
+const SLASH_OFFSET_UP := Vector2(0, -46)
+const SLASH_OFFSET_DOWN := Vector2(0, 42)
+## Animações próprias dos golpes para cima/baixo. Enquanto a arte não existir,
+## o corpo usa a animação "attack" normal (só o corte gira).
+const ATTACK_UP_ANIMATION := &"attack_up"
+const ATTACK_DOWN_ANIMATION := &"attack_down"
 
 ## Estado do player -> nome da animação no AnimationPlayer.
 const ANIMATION_BY_STATE: Dictionary = {
@@ -44,23 +51,42 @@ func _ready() -> void:
 	var rester := player.get_node("Rest") as PlayerRest
 	rester.stand_started.connect(_on_rest_stand_started)
 	rester.rest_ended.connect(_on_rest_ended)
+	var combat := player.get_node("Combat")
+	combat.attack_started.connect(_on_attack_started)
+	combat.pogo_bounced.connect(_on_pogo_bounced)
 	_on_facing_changed(player.facing_direction)
 
 func _on_state_changed(_previous: Player.State, current: Player.State) -> void:
 	if current == Player.State.DEAD:
 		_spawn_corpse()
 		return
-	animation_player.play(ANIMATION_BY_STATE[current])
+	animation_player.play(_animation_for(current))
 	if current == Player.State.REST:
 		# ajoelha uma vez e fica respirando; respira até com o menu da Âncora aberto (jogo pausado)
 		animation_player.queue(&"rest_loop")
 		animation_player.process_mode = Node.PROCESS_MODE_ALWAYS
 
-	match current:
-		Player.State.ATTACK:
-			_spawn_slash()
-		Player.State.DASH:
-			_spawn_dash_trail()
+	if current == Player.State.DASH:
+		_spawn_dash_trail()
+
+## No golpe para cima/baixo usa a animação própria, se ela já existir.
+func _animation_for(current: Player.State) -> StringName:
+	if current == Player.State.ATTACK:
+		var direction: Vector2i = player.get_node("Combat").attack_direction
+		if direction == Vector2i.UP and animation_player.has_animation(ATTACK_UP_ANIMATION):
+			return ATTACK_UP_ANIMATION
+		if direction == Vector2i.DOWN and animation_player.has_animation(ATTACK_DOWN_ANIMATION):
+			return ATTACK_DOWN_ANIMATION
+	return ANIMATION_BY_STATE[current]
+
+func _on_attack_started(direction: Vector2i) -> void:
+	_spawn_slash(direction)
+
+## Pogo: um flash rápido no corpo para o quique ser sentido.
+func _on_pogo_bounced() -> void:
+	sprite.self_modulate = Color(1.5, 1.5, 1.5)
+	var tween := create_tween()
+	tween.tween_property(sprite, "self_modulate", Color(1, 1, 1), 0.15)
 
 ## Levantando da Âncora (o estado continua REST até o fim, então a troca é aqui).
 func _on_rest_stand_started() -> void:
@@ -97,10 +123,20 @@ func _on_blink_timer_timeout() -> void:
 
 ## O corte acompanha o player (é filho dele) e dura só ~0,17 s.
 ## A arte foi desenhada com a curva para a esquerda, por isso espelha ao olhar para a direita.
-func _spawn_slash() -> void:
+## Para cima/baixo, o mesmo corte é girado 90°.
+func _spawn_slash(direction: Vector2i) -> void:
 	var slash := SLASH_VFX.instantiate() as Sprite2D
-	slash.position = Vector2(SLASH_OFFSET.x * player.facing_direction, SLASH_OFFSET.y)
-	slash.flip_h = player.facing_direction > 0
+	if direction == Vector2i.UP:
+		slash.position = SLASH_OFFSET_UP
+		slash.rotation = PI / 2.0 # a "esquerda" da arte passa a apontar para cima
+		slash.flip_v = player.facing_direction > 0
+	elif direction == Vector2i.DOWN:
+		slash.position = SLASH_OFFSET_DOWN
+		slash.rotation = -PI / 2.0
+		slash.flip_v = player.facing_direction < 0
+	else:
+		slash.position = Vector2(SLASH_OFFSET.x * player.facing_direction, SLASH_OFFSET.y)
+		slash.flip_h = player.facing_direction > 0
 	player.add_child(slash)
 
 ## O rastro fica no mundo, onde o dash começou (atrás do player).

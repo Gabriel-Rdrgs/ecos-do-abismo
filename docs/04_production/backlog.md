@@ -56,6 +56,17 @@ Itens organizados por prioridade e área. Cada item deve ser pequeno o suficient
 
 ---
 
+## P1 — Combate v2 (proposta em `docs/01_game_design/combate_v2.md`)
+- [x] Golpe para cima (W/↑) e para baixo no ar (S/↓) com pogo (quica e recupera o dash)
+- [ ] Arte dos golpes `attack_up` / `attack_down` (prompts em `docs/05_ai_handoffs/prompts_arte_ataques_direcionais.md`)
+- [ ] **Decisões do desenvolvedor** sobre a proposta (pogo, postura, 3 armas, pesado, carregados, espinhos)
+- [ ] Espinhos que devolvem ao último chão seguro (se aprovado)
+- [ ] Postura e atordoamento dos inimigos (se aprovado)
+- [ ] Golpe pesado (L) e as armas machado / lâminas gêmeas (se aprovado)
+- [ ] Ataques carregados como Técnicas (se aprovado)
+
+---
+
 ## P1 — Cura: Âmbar dos Colossos (GDD 7.4)
 - [x] Cargas de cura, interrupção por dano, recarga no altar, upgrade coletável e save 
 - [x] Prompts de arte do âmbar (`docs/05_ai_handoffs/prompts_arte_ambar.md`)

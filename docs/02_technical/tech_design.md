@@ -70,7 +70,10 @@ res://
 - **Mana x Eco** (são recursos diferentes):
   - **Mana** (`current_mana`/`max_mana`, sinal `mana_changed`): só para magia. Enche ao descansar e ao renascer.
   - **Eco** (`eco`, sinal `eco_changed(amount)`, `add_eco()`): ganho ao matar inimigos (`EnemyBase.eco_reward`: Oco 40; o dummy de treino não dá). Sem limite. Ao morrer, todo o eco carregado vai para a sombra; recuperar a sombra devolve. Será usado para subir de nível.
-- `scripts/player/player_combat.gd` — ataque físico. Liga a `AttackArea` durante o golpe, espelha a forma da hitbox conforme `facing_direction` e causa dano só em `HurtBox`
+- `scripts/player/player_combat.gd` — ataque físico. Liga a `AttackArea` durante o golpe e causa dano só em `HurtBox`.
+  - Direção do golpe (`attack_direction`, `Vector2i`) lida no início: `move_up` (W/↑) → cima; `move_down` (S/↓) **no ar** → baixo; senão lado (espelhado por `facing_direction`). A forma da hitbox é uma cópia própria (`duplicate()`) e muda de posição/tamanho: lado = a da cena (34, −8; 52×28), cima `UP_OFFSET`/`UP_SIZE`, baixo `DOWN_OFFSET`/`DOWN_SIZE`.
+  - **Pogo:** golpe para baixo que acerta uma `HurtBox` põe `velocity.y = pogo_velocity` (−400, export; 0 desliga) e devolve o dash (`can_dash`). No máximo um quique por golpe.
+  - Sinais `attack_started(direction)` (o visual cria o corte girado) e `pogo_bounced` (flash no corpo). O `player_visuals.gd` toca `attack_up`/`attack_down` se essas animações existirem; senão usa `attack`.
 - `scripts/player/player_magic.gd` — cast do Dardo de Eco
 - `scripts/player/player_dash.gd` — dash horizontal com custo de stamina
 - `scripts/player/player_rest.gd` (`class_name PlayerRest`, nó `Rest` com `StandTimer`) — o player na Âncora de Eco: `begin(face_x)` ajoelha virado para o altar, `stand_up()` levanta (0,35 s), `cancel()`. Sinais `rest_started`, `stand_started`, `rest_ended`. Enquanto `is_resting`: estado `REST`, sem input, parado e **sem levar dano**. O tempo da sequência é decidido pela Âncora.
@@ -296,6 +299,7 @@ res://
   `godot --headless --path . -s res://tests/room_transition_check.gd` (sai com o número de falhas). Faz backup do save e devolve no fim.
 - `tests/ruinas_layout_check.gd`: toda porta das Ruínas leva a uma entrada existente; pulos com teclas simuladas (topo e desvio da Galeria, buraco do Corredor, vão da sala 7 sem/com dash); porta do chefe abre e continua aberta. Mesmo comando, trocando o arquivo.
 - `tests/mechanics_check.gd`: Dash travado no começo, ganho na sala 6, levado para outra sala e de volta ao continuar; parede rachada quebra no 3º golpe e fica aberta; porta de um lado só (lado errado não abre, lado certo abre, fica aberta).
+- `tests/directional_attack_check.gd`: W + ataque bate para cima (hitbox acima da cabeça), S + ataque no chão é de lado, S + ataque no ar acerta o dummy e quica uma vez, sem alvo não quica.
 - `tests/magic_balance_check.gd`: mana máxima pela fórmula, custo do Dardo, número de disparos com a mana cheia e alcance do Dardo e da Lança.
 - Sem plugin (GUT/GdUnit4): é um script `SceneTree` simples. Não usa os tipos do jogo, porque com `-s` ele compila antes dos autoloads.
 

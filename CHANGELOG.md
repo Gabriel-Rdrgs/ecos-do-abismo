@@ -92,6 +92,10 @@
 - `tests/magic_balance_check.gd`: mana máxima, custo do Dardo, quantos disparos cabem e alcance dos projéteis
 - `tests/ruinas_layout_check.gd`: portas das Ruínas, pulos da rota (topo da Galeria, buraco do Corredor, vão do dash) e porta do chefe
 
+- **Golpes para cima e para baixo:** W/↑ + ataque bate para cima; S/↓ + ataque no ar bate para baixo e, acertando algo, o player quica (pogo) e recupera o dash. Ações novas `move_up`/`move_down` (W/S e setas). O corte gira para a direção do golpe; a arte própria do corpo vem depois (`prompts_arte_ataques_direcionais.md`)
+- `tests/directional_attack_check.gd`: golpe para cima, S no chão é golpe de lado, golpe para baixo acerta e quica uma vez, sem alvo não quica
+- Proposta de combate v2 e repertório de desafios de plataforma (`docs/01_game_design/combate_v2.md`), aguardando decisões
+
 ### Changed
 - **Magia rebalanceada** (ficava de longe disparando sem parar): mana máxima `20 + (INT + FTH) * 4` (era `30 + (INT + FTH) * 8`; o Vagante cai de 182 para 96); Dardo de Eco custa 24 de mana e 8 de stamina (era 8/5) e vai até 280 px (era 750); Lança Cristalina 48/12 (era 16/8), 360 px; intervalo entre magias 0,5 s (era 0,35). No fim do alcance o projétil se desfaz com a faísca. `lifetime` virou `max_range` (px)
 - **Tileset v2:** cenário das Ruínas com peças "dual grid" pintadas pela IA sobre moldes (16 combinações de vizinhos, com variações), no lugar das tiras coladas. Degraus, quinas e lajes finas vêm desenhados; plataforma vira laje caída; porta do chefe vira pilar do mesmo material
