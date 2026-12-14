@@ -87,6 +87,8 @@
 - `tests/ruinas_layout_check.gd`: portas das Ruínas, pulos da rota (topo da Galeria, buraco do Corredor, vão do dash) e porta do chefe
 
 ### Changed
+- Cenário das Ruínas redesenhado em camadas (faixas de 1 tile inteiro, chão por cima) com sombra por shader (`terrain_shade.gdshader`): degraus, quinas, cantos de dentro e encontro de parede com chão sem emendas nem retângulos escuros
+- Oco Cinzento não brilha mais em laranja antes de atacar: o aviso é só a pose de preparo (`windup_tint` removido)
 - Portas das salas de teste: corredor fora da tela, `RoomExit` encostada no limite da câmera, `RoomEntry` no corredor; `Player.enter_transition()` saiu (agora `player.transition`)
 - `test_level` e salas de teste usam o tileset: buraco da `test_level` passa de 120 para 96 px, plataforma em x 1062–1254 (topo y 139)
 - Renascimento lembra a **sala** da Âncora: morrer em outra sala carrega a sala da Âncora. A sombra de eco fica na sala onde o player morreu

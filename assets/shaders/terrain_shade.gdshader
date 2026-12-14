@@ -1,0 +1,55 @@
+shader_type canvas_item;
+
+// Sombra do cenário das Ruínas (usada pelo RuinTerrainArt).
+// Para cada pixel de pedra, mede a distância (em px) até o tile de ar mais perto,
+// olhando 2 tiles em volta, e escurece conforme essa distância: a face fica clara e o miolo some.
+// A máscara tem 1 texel por tile (vermelho = sólido).
+
+uniform sampler2D mask : filter_nearest;
+uniform vec2 mask_origin;     // célula (tile) do texel (0, 0)
+uniform vec2 mask_size;       // tamanho da máscara em tiles
+uniform float tile = 32.0;
+uniform float shade_start = 7.0;   // px a partir da face sem sombra nenhuma
+uniform float shade_ramp = 22.0;   // px até chegar no escuro máximo
+uniform float shade_max = 0.88;
+uniform vec3 shade_color : source_color = vec3(0.03, 0.035, 0.045);
+// O chão (ar em cima) fica claro por mais tempo: a distância para cima conta menos.
+uniform float floor_factor = 0.55;
+
+varying vec2 world;
+
+void vertex() {
+	world = VERTEX;
+}
+
+bool solid(vec2 cell) {
+	vec2 uv = (cell - mask_origin + 0.5) / mask_size;
+	if (uv.x < 0.0 || uv.y < 0.0 || uv.x > 1.0 || uv.y > 1.0) {
+		return false;
+	}
+	return texture(mask, uv).r > 0.5;
+}
+
+void fragment() {
+	vec2 cell = floor(world / tile);
+	if (!solid(cell)) {
+		discard;
+	}
+	float best = 3.0 * tile;
+	for (int dy = -2; dy <= 2; dy++) {
+		for (int dx = -2; dx <= 2; dx++) {
+			vec2 n = cell + vec2(float(dx), float(dy));
+			if (solid(n)) {
+				continue;
+			}
+			vec2 lo = n * tile;
+			vec2 d = max(max(lo - world, world - (lo + tile)), vec2(0.0));
+			if (dy < 0) {
+				d.y *= floor_factor;
+			}
+			best = min(best, length(d));
+		}
+	}
+	float t = smoothstep(shade_start, shade_start + shade_ramp, best);
+	COLOR = vec4(shade_color, t * shade_max);
+}

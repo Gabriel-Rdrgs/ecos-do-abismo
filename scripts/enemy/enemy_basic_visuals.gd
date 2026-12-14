@@ -5,8 +5,6 @@ class_name EnemyBasicVisuals
 ## Só escuta sinais do EnemyBasic; não decide nada de jogo.
 ## Nós filhos: Sprite2D (folha oco_sheet.png) e AnimationPlayer.
 
-## Cor do aviso de golpe (valores acima de 1 "acendem" o sprite).
-@export var windup_tint: Color = Color(1.4, 1.0, 0.72, 1.0)
 ## Andar a 40 px/s toca a animação em velocidade 1; mais rápido acelera os passos.
 @export var walk_reference_speed: float = 40.0
 
@@ -33,13 +31,11 @@ func _process(_delta: float) -> void:
 		animation_player.speed_scale = 1.0
 
 func _on_ai_state_changed(state: EnemyBasic.AiState) -> void:
-	modulate = Color(1, 1, 1, modulate.a)
 	match state:
 		EnemyBasic.AiState.PATROL, EnemyBasic.AiState.CHASE:
 			animation_player.play("walk")
 		EnemyBasic.AiState.WINDUP:
-			modulate = windup_tint # aviso: acende antes de bater
-			animation_player.play("windup")
+			animation_player.play("windup") # o aviso é só a pose de preparo, sem brilho
 		EnemyBasic.AiState.ATTACK:
 			animation_player.play("attack")
 		EnemyBasic.AiState.RECOVER:

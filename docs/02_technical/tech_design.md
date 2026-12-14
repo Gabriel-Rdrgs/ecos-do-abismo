@@ -138,14 +138,14 @@ res://
 - `scenes/enemy/enemy_basic.tscn` + `scripts/enemy/enemy_basic.gd` — `class_name EnemyBasic`, o **Oco Cinzento** (90 HP). IA em `enum AiState { PATROL, CHASE, WINDUP, ATTACK, RECOVER }`, avançada pelo nó `StateTimer`; cada troca emite `ai_state_changed(state)`:
   - PATROL: anda devagar e vira ao achar parede (`WallRay`) ou borda (`LedgeRay`)
   - CHASE: `DetectionArea` (Mask 1) viu o player; persegue sem cair de bordas
-  - WINDUP (0,45 s): para e fica laranja — é o aviso para o jogador esquivar
+  - WINDUP (0,45 s): para e faz a pose de preparo — é o aviso para o jogador esquivar (sem brilho de cor)
   - ATTACK (0,15 s): liga `AttackHitbox` (Layer 32 / Mask 4) e acerta `HurtBox` do player com `CombatCalculator.calculate_enemy_damage` (40)
   - RECOVER (0,6 s): parado, janela para o jogador revidar
   - Sem dano por contato (só o golpe machuca). Perde o alvo quando o player sai da detecção ou morre
 - Medidas do Oco (tiradas da arte): corpo 26×56, `HurtBox` 30×58, 60 px de altura. A lâmina no quadro de impacto vai até 36 px à frente e 34–46 px acima dos pés, por isso `AttackHitbox` é 32×22 em (23, -14) e `attack_range` = 40.
 - `scripts/enemy/enemy_basic_visuals.gd` — `class_name EnemyBasicVisuals`, script do nó `Visual` (filhos `Sprite2D` com `assets/sprites/enemy/oco_sheet.png` e `AnimationPlayer`). Só escuta sinais (`ai_state_changed`, `health_changed`, `died`):
   - PATROL/CHASE → `walk` (velocidade da animação acompanha a velocidade do corpo; parado na borda, congela)
-  - WINDUP → `windup` + tinta `windup_tint` (o aviso); ATTACK → `attack`; RECOVER → `recover`
+  - WINDUP → `windup` (o aviso é só a pose); ATTACK → `attack`; RECOVER → `recover`
   - Dano → `hurt`, **exceto** durante WINDUP/ATTACK (o aviso nunca some da tela; ele só pisca)
   - Morte → `death` (5 quadros até virar pedra; some aos poucos de 1,6 a 2,2 s; `DeathTimer` 2,2 s)
 - Folha `oco_sheet.png`: 6 colunas × 6 linhas (walk, windup, attack, recover, hurt, death), célula 228×214, pés na linha 191 → `Sprite2D` com `offset (0, -84)`, `position (0, 26)` (pés do corpo), escala 1/3. Gerada por `tools/art/process_art.py` a partir de `assets/source/oco_*.jpg`; na morte o script apaga as espadas caídas (ficavam abaixo da linha do chão).
@@ -162,10 +162,12 @@ res://
   - Camada de física 0 = **Layer 5 (16)**, Mask 0. A textura do atlas (`ruinas_tiles_editor.png`) é só para ver no editor.
 - Cada sala tem um `TileMapLayer` **`Terrain`** com esse TileSet e, como filho, um `Node2D` **`Art`** com `scripts/world/ruin_terrain_art.gd` (`class_name RuinTerrainArt`, `@tool`):
   - Desenha a pedra por cima das células (redesenha no sinal `changed`, também no editor).
-  - Cada tile vira 4 quartos de 16 px; cada quarto olha os vizinhos: sem vizinho em cima = **chão**, embaixo = **teto**, de lado = **parede**, dois lados = **quina externa**, nenhum = **miolo** escuro.
-  - A arte vem de tiras contínuas lidas **pela posição no mundo** (`_draw_world`), então pedras não se cortam entre tiles vizinhos. Perto da face (`FACE_MARGIN` 8 px) o miolo não é desenhado: os recortes da borda mostram o ar.
+  - Desenha em camadas: **miolo** em todo tile sólido → faixas de 1 tile em cada face exposta (**paredes**, depois **teto**, depois **chão**, que fica por cima) → **quinas externas** → **sombra**.
+  - Canto de dentro (parede encontra chão/teto): a faixa da parede continua meio tile para dentro do bloco vizinho, sumindo aos poucos (`_draw_wall_band`, opacidade por vértice).
+  - Laje de 1 tile (ar em cima e embaixo): o chão ocupa só os 20 px de cima (`SLAB_FLOOR`); laje/pilar fino: cada quina ocupa só a sua metade. Fica aceitável, mas prefira blocos de 2+ tiles ou plataformas.
+  - A arte vem de tiras contínuas lidas **pela posição no mundo** (`_draw_world`), então pedras não se cortam entre tiles vizinhos.
+  - **Sombra:** filho `Shade` (criado em código, não vai para o `.tscn`) com `assets/shaders/terrain_shade.gdshader`. O script manda uma máscara de 1 pixel por tile (`_update_shade`); o shader mede, em cada pixel, a distância até o tile de ar mais perto (2 tiles em volta) e escurece: a face fica clara e o miolo some no escuro, como silhueta, sem emendas. Ajustes: `shade_start` (7 px sem sombra), `shade_ramp` (22 px até o escuro), `shade_max`, `floor_factor` (o chão fica claro por mais tempo).
   - Plataforma: ponta esquerda, meio (repete a cada 5 tiles) e ponta direita, conforme os vizinhos.
-  - Quina interna não tem peça própria (vira miolo); está bom para o protótipo.
 - Texturas em `assets/tilesets/ruinas/` (2 px de textura = 1 px no jogo), geradas por `build_tileset()` no `process_art.py` a partir de `assets/source/ruinas_tile_*.jpg` (prompts em `docs/05_ai_handoffs/prompts_arte_tileset.md`).
 - **Para desenhar uma sala:** selecione `Terrain`, aba TileMap, escolha o tile sólido ou a plataforma e pinte. Para alinhar com o resto (chão em y 235), o `Terrain` fica em `position = (0, 11)` (na `test_level`, `(6, 11)`).
 - Decoração: `assets/sprites/world/ruinas/` (`deco_*.png` e `estatua_colosso.png`, `build_decor()`), `Sprite2D` com escala 0,5 e `offset` para a base ficar na origem. Nós `DecorBack` (atrás, estátua com `modulate` de névoa, escala 0,4) e `Decor` (na frente do terreno, atrás do player).
