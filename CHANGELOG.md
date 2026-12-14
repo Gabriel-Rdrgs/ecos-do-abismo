@@ -41,6 +41,7 @@
 - Tela de título: "Continuar" (só com save válido), "Novo jogo" no lugar de "Começar"
 - Eco como recurso próprio: inimigos dão eco ao morrer (`EnemyBase.eco_reward`, Oco 40); HUD mostra "Eco: N"
 - Prompts de arte da HUD (`docs/05_ai_handoffs/prompts_arte_hud.md`)
+- HUD com arte: medalhão com cristal (apaga com eco perdido), barras de vida/stamina/mana com moldura de pedra, rastro de dano e comprimento proporcional ao máximo, ícone e contador de eco (`scenes/ui/hud_bar.tscn`)
 - Estilo de botão no `tema_padrao.tres`
 - Arte do altar de descanso, chama de eco animada e anel de luz ao descansar
 - Aviso "[E] Descansar" com placa, tecla desenhada e fonte Alegreya SC

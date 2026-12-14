@@ -284,6 +284,33 @@ def build_ui() -> None:
     print("logo:", im.size)
 
 
+HUD_BAR_H = 24  # altura da moldura da barra na tela (a HUD desenha 1:1, janela 1152x648)
+HUD_FILLS = ["vida", "stamina", "mana"]  # ordem das tiras na imagem, de cima para baixo
+
+
+def build_hud() -> None:
+    hud = ROOT / "assets" / "ui" / "hud"
+    frame = crop_alpha(key_color(SRC / "hud_moldura_barra_01.jpg", TEAL, MAGENTA, solid_core=True), 0)
+    im = save_scaled(frame, hud / "moldura_barra.png", HUD_BAR_H / frame.shape[0])
+    print("moldura:", im.size)
+    # tiras de preenchimento: três retângulos separados por fundo
+    fills = key_color(SRC / "hud_preenchimentos_01.jpg", TEAL, MAGENTA, solid_core=True)
+    lab, num = ndimage.label(fills[..., 3] > 128)
+    boxes = sorted([b for b in ndimage.find_objects(lab) if (b[1].stop - b[1].start) > 1000], key=lambda b: b[0].start)
+    assert len(boxes) == 3, f"esperava 3 tiras, achei {len(boxes)}"
+    for name, b in zip(HUD_FILLS, boxes):
+        strip = fills[b[0].start + 2:b[0].stop - 2, b[1].start + 2:b[1].stop - 2].copy()
+        strip[..., 3] = 255  # o preenchimento é sempre opaco
+        im = save_scaled(strip, hud / f"preenchimento_{name}.png", 14 / strip.shape[0])
+        print(f"preenchimento_{name}:", im.size)
+    im = save_scaled(crop_alpha(key_color(SRC / "hud_medalhao_01.jpg", TEAL, MAGENTA, solid_core=True), 0), hud / "medalhao.png", 1)
+    im = im.resize((80, 80), Image.LANCZOS); im.save(hud / "medalhao.png", optimize=True)
+    print("medalhao:", im.size)
+    icon = crop_alpha(key_color(SRC / "hud_icone_eco_01.jpg", TEAL, MAGENTA))
+    im = save_scaled(icon, hud / "icone_eco.png", 36 / icon.shape[0])
+    print("icone_eco:", im.size)
+
+
 def build_vfx() -> None:
     for file, out_name, n, s in VFX:
         im = Image.fromarray(key_black(SRC / file))
@@ -306,5 +333,6 @@ if __name__ == "__main__":
     build_dummy()
     build_altar()
     build_ui()
+    build_hud()
     build_vfx()
     build_textures()

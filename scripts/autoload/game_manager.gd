@@ -202,6 +202,7 @@ func _apply_save(data: Dictionary, level: Node, player: Player) -> void:
         eco_lost_position = _to_vector((lost as Dictionary).get("position"))
         has_lost_eco = true
         _spawn_eco_shadow()
+        eco_lost.emit(lost_eco, eco_lost_position) # a HUD apaga o cristal
 
 func _to_vector(value: Variant) -> Vector2:
     if value is Array and (value as Array).size() == 2:

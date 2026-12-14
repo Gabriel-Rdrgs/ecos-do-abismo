@@ -1,32 +1,91 @@
 extends CanvasLayer
 class_name Hud
 
-@onready var hp_label: Label = $Panel/StatsList/HPLabel
-@onready var stamina_label: Label = $Panel/StatsList/StaminaLabel
-@onready var mana_label: Label = $Panel/StatsList/ManaLabel
-@onready var eco_label: Label = $Panel/StatsList/EcoLabel
+## HUD do canto superior esquerdo: medalhão com o cristal, barras de vida, stamina e mana
+## (cena hud_bar.tscn) e o eco carregado (ícone + número que conta).
+## Escuta os sinais do player e do GameManager (eco perdido apaga o cristal).
+
+## Tempo da contagem do número de eco ao ganhar eco.
+@export var eco_count_time: float = 0.6
+
+@onready var hp_bar: HudBar = $Root/Bars/HPBar
+@onready var stamina_bar: HudBar = $Root/Bars/StaminaBar
+@onready var mana_bar: HudBar = $Root/Bars/ManaBar
+@onready var medallion: TextureRect = $Root/Medallion
+@onready var crystal_glow: TextureRect = $Root/Medallion/CrystalGlow
+@onready var eco_label: Label = $Root/EcoRow/EcoLabel
+
+var _shown_eco: int = 0
+var _eco_tween: Tween
+var _glow_tween: Tween
+
+func _ready() -> void:
+	_use_lining_numbers(eco_label)
+	_start_glow_pulse()
+
+## A Alegreya SC desenha números "antigos" (o 0 parece um o minúsculo). Os recursos
+## OpenType "lnum" e "tnum" trocam por números alinhados e de largura igual (não tremem ao contar).
+func _use_lining_numbers(label: Label) -> void:
+	var text_server := TextServerManager.get_primary_interface()
+	var font := FontVariation.new()
+	font.base_font = label.get_theme_font("font")
+	font.opentype_features = {
+		text_server.name_to_tag("lnum"): 1,
+		text_server.name_to_tag("tnum"): 1,
+	}
+	label.add_theme_font_override("font", font)
 
 func connect_to_player(player: Player) -> void:
 	player.hp_changed.connect(_on_hp_changed)
 	player.stamina_changed.connect(_on_stamina_changed)
 	player.mana_changed.connect(_on_mana_changed)
 	player.eco_changed.connect(_on_eco_changed)
+	GameManager.eco_lost.connect(_on_eco_lost)
+	GameManager.eco_recovered.connect(_on_eco_recovered)
 
 	# O player emite os valores iniciais no _ready() dele, antes desta conexão existir.
 	# Por isso a HUD lê o estado atual uma vez aqui.
 	_on_hp_changed(player.current_hp, player.max_hp)
 	_on_stamina_changed(player.current_stamina, player.max_stamina)
 	_on_mana_changed(player.current_mana, player.max_mana)
-	_on_eco_changed(player.eco)
+	_set_shown_eco(player.eco)
+	_set_crystal_lit(not GameManager.has_lost_eco)
 
 func _on_hp_changed(current: int, maximum: int) -> void:
-	hp_label.text = "HP: %d / %d" % [current, maximum]
+	hp_bar.set_values(current, maximum)
 
 func _on_stamina_changed(current: float, maximum: float) -> void:
-	stamina_label.text = "Stamina: %d / %d" % [int(current), int(maximum)]
+	stamina_bar.set_values(current, maximum)
 
 func _on_mana_changed(current: int, maximum: int) -> void:
-	mana_label.text = "Mana: %d / %d" % [current, maximum]
+	mana_bar.set_values(current, maximum)
 
+## Ganhou eco: o número conta até o valor novo. Perdeu (morte): muda na hora.
 func _on_eco_changed(amount: int) -> void:
-	eco_label.text = "Eco: %d" % amount
+	if _eco_tween:
+		_eco_tween.kill()
+	if amount < _shown_eco:
+		_set_shown_eco(amount)
+		return
+	_eco_tween = create_tween()
+	_eco_tween.tween_method(_set_shown_eco, _shown_eco, amount, eco_count_time)
+
+func _set_shown_eco(value: int) -> void:
+	_shown_eco = value
+	eco_label.text = str(value)
+
+func _on_eco_lost(_amount: int, _position: Vector2) -> void:
+	_set_crystal_lit(false)
+
+func _on_eco_recovered(_amount: int) -> void:
+	_set_crystal_lit(true)
+
+## Cristal apagado = há eco seu esperando na sombra.
+func _set_crystal_lit(lit: bool) -> void:
+	crystal_glow.visible = lit
+	medallion.self_modulate = Color(1, 1, 1) if lit else Color(0.55, 0.58, 0.62)
+
+func _start_glow_pulse() -> void:
+	_glow_tween = create_tween().set_loops()
+	_glow_tween.tween_property(crystal_glow, "modulate:a", 0.45, 1.4).set_trans(Tween.TRANS_SINE)
+	_glow_tween.tween_property(crystal_glow, "modulate:a", 1.0, 1.4).set_trans(Tween.TRANS_SINE)

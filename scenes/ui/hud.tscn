@@ -2,32 +2,106 @@
 
 [ext_resource type="Script" uid="uid://badd6ommfrysp" path="res://scripts/ui/hud.gd" id="1_0mwgc"]
 [ext_resource type="Theme" path="res://assets/ui/tema_padrao.tres" id="2_theme"]
+[ext_resource type="PackedScene" path="res://scenes/ui/hud_bar.tscn" id="3_bar"]
+[ext_resource type="Texture2D" path="res://assets/ui/hud/preenchimento_stamina.png" id="4_sta"]
+[ext_resource type="Texture2D" path="res://assets/ui/hud/preenchimento_mana.png" id="5_mana"]
+[ext_resource type="Texture2D" path="res://assets/ui/hud/medalhao.png" id="6_medal"]
+[ext_resource type="Texture2D" path="res://assets/ui/hud/icone_eco.png" id="7_eco"]
+
+[sub_resource type="Gradient" id="Gradient_glow"]
+offsets = PackedFloat32Array(0, 0.35, 1)
+colors = PackedColorArray(0.6, 1, 0.95, 0.9, 0.25, 0.9, 0.82, 0.45, 0.25, 0.9, 0.82, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_glow"]
+gradient = SubResource("Gradient_glow")
+width = 48
+height = 48
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_add"]
+blend_mode = 1
 
 [node name="HUD" type="CanvasLayer" unique_id=47098250]
 script = ExtResource("1_0mwgc")
 
-[node name="Panel" type="Panel" parent="." unique_id=1933548979]
+[node name="Root" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
 theme = ExtResource("2_theme")
-offset_right = 40.0
-offset_bottom = 40.0
 
-[node name="StatsList" type="VBoxContainer" parent="Panel" unique_id=1199676119]
+[node name="Bars" type="VBoxContainer" parent="Root"]
 layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
+offset_left = 76.0
+offset_top = 16.0
+offset_right = 496.0
+offset_bottom = 92.0
+mouse_filter = 2
+theme_override_constants/separation = 2
 
-[node name="HPLabel" type="Label" parent="Panel/StatsList" unique_id=741212002]
+[node name="HPBar" parent="Root/Bars" instance=ExtResource("3_bar")]
 layout_mode = 2
-text = "HP: 340 / 340"
+size_flags_horizontal = 0
+px_per_point = 0.75
 
-[node name="StaminaLabel" type="Label" parent="Panel/StatsList" unique_id=1784808941]
+[node name="StaminaBar" parent="Root/Bars" instance=ExtResource("3_bar")]
 layout_mode = 2
-text = "Stamina: 160 / 160"
+size_flags_horizontal = 0
+fill_texture = ExtResource("4_sta")
+px_per_point = 1.1
 
-[node name="ManaLabel" type="Label" parent="Panel/StatsList" unique_id=2130593684]
+[node name="ManaBar" parent="Root/Bars" instance=ExtResource("3_bar")]
 layout_mode = 2
-text = "Mana: 174 / 174"
+size_flags_horizontal = 0
+fill_texture = ExtResource("5_mana")
+px_per_point = 0.9
 
-[node name="EcoLabel" type="Label" parent="Panel/StatsList"]
+[node name="Medallion" type="TextureRect" parent="Root"]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 14.0
+offset_right = 92.0
+offset_bottom = 94.0
+mouse_filter = 2
+texture = ExtResource("6_medal")
+
+[node name="CrystalGlow" type="TextureRect" parent="Root/Medallion"]
+material = SubResource("CanvasItemMaterial_add")
+layout_mode = 0
+offset_left = 16.0
+offset_top = 16.0
+offset_right = 64.0
+offset_bottom = 64.0
+mouse_filter = 2
+texture = SubResource("GradientTexture2D_glow")
+
+[node name="EcoRow" type="HBoxContainer" parent="Root"]
+layout_mode = 0
+offset_left = 30.0
+offset_top = 96.0
+offset_right = 230.0
+offset_bottom = 126.0
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="EcoIcon" type="TextureRect" parent="Root/EcoRow"]
+custom_minimum_size = Vector2(12, 30)
 layout_mode = 2
-text = "Eco: 0"
+mouse_filter = 2
+texture = ExtResource("7_eco")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="EcoLabel" type="Label" parent="Root/EcoRow"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.88, 0.85, 0.76, 1)
+theme_override_colors/font_outline_color = Color(0.04, 0.04, 0.06, 1)
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 22
+text = "0"

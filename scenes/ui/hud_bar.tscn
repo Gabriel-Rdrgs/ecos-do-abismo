@@ -1,0 +1,84 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/hud_bar.gd" id="1_bar"]
+[ext_resource type="Texture2D" path="res://assets/ui/hud/moldura_barra.png" id="2_frame"]
+[ext_resource type="Texture2D" path="res://assets/ui/hud/preenchimento_vida.png" id="3_fill"]
+
+[node name="HudBar" type="Control"]
+custom_minimum_size = Vector2(200, 24)
+layout_mode = 3
+anchors_preset = 0
+offset_right = 200.0
+offset_bottom = 24.0
+mouse_filter = 2
+script = ExtResource("1_bar")
+fill_texture = ExtResource("3_fill")
+
+[node name="Back" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 10.0
+offset_top = 5.0
+offset_right = -10.0
+offset_bottom = -5.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.05, 0.05, 0.07, 0.85)
+
+[node name="Trail" type="TextureProgressBar" parent="."]
+modulate = Color(1.7, 1.55, 1.4, 0.85)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 11.0
+offset_top = 5.0
+offset_right = -11.0
+offset_bottom = -5.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+max_value = 100.0
+step = 0.0
+value = 100.0
+nine_patch_stretch = true
+texture_progress = ExtResource("3_fill")
+
+[node name="Fill" type="TextureProgressBar" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 11.0
+offset_top = 5.0
+offset_right = -11.0
+offset_bottom = -5.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+max_value = 100.0
+step = 0.0
+value = 100.0
+nine_patch_stretch = true
+texture_progress = ExtResource("3_fill")
+
+[node name="Frame" type="NinePatchRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("2_frame")
+patch_margin_left = 17
+patch_margin_top = 6
+patch_margin_right = 17
+patch_margin_bottom = 5
+
+[node name="TrailTimer" type="Timer" parent="."]
+wait_time = 0.4
+one_shot = true

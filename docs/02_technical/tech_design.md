@@ -82,7 +82,15 @@ res://
 
 ### UI
 - `scenes/ui/hud.tscn`
-- `scripts/ui/hud.gd` — recebe sinais do player, atualiza display
+- `scripts/ui/hud.gd` — recebe sinais do player e do `GameManager`. Canto superior esquerdo (a HUD desenha 1:1 na janela 1152×648):
+  - `Root/Medallion` (80 px, `assets/ui/hud/medalhao.png`) com `CrystalGlow` (brilho teal aditivo pulsando). Com eco perdido na sombra (`GameManager.eco_lost`) o brilho some e o medalhão escurece; volta em `eco_recovered`.
+  - `Root/Bars`: `HPBar`, `StaminaBar`, `ManaBar` (instâncias de `hud_bar.tscn`).
+  - `Root/EcoRow`: ícone do eco + número que conta ao ganhar (Tween de 0,6 s) e muda na hora ao perder. Números com os recursos OpenType `lnum`/`tnum` da fonte (o 0 da Alegreya SC parecia um "o").
+- `scenes/ui/hud_bar.tscn` + `scripts/ui/hud_bar.gd` (`class_name HudBar`): `set_values(current, maximum)`.
+  - Camadas: `Back` (fundo escuro) → `Trail` (rastro claro) → `Fill` (`TextureProgressBar` com `nine_patch_stretch`) → `Frame` (`NinePatchRect`, margens 17/6/17/5).
+  - Comprimento = máximo × `px_per_point` (vida 0,75, stamina 1,1, mana 0,9), entre `min_width` e `max_width`: subir atributo alonga a barra.
+  - Rastro: ao perder, espera `TrailTimer` (0,4 s) e encolhe em `trail_shrink_time`; ao ganhar acompanha na hora.
+- Arte em `assets/ui/hud/` (gerada por `build_hud()` em `tools/art/process_art.py` a partir de `assets/source/hud_*.jpg`).
 - `scenes/ui/title_screen.tscn` + `scripts/ui/title_screen.gd` (`class_name TitleScreen`) — **cena principal do jogo** (`run/main_scene`). Fundo das ruínas escurecido, logotipo, partículas teal subindo (`EchoMotes`, `CPUParticles2D`), botões "Continuar" (só aparece se `SaveManager.has_save()`; vem selecionado), "Novo jogo" e "Sair".
   - Mouse e teclado: ações padrão `ui_up`/`ui_down`/`ui_accept` (setas, Enter, Espaço). Mouse por cima dá foco ao botão, então há um só "selecionado".
   - Botão selecionado: texto teal e placa clara (estilo `hover` aplicado como `normal` enquanto tem foco).
