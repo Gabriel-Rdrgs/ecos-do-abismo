@@ -115,6 +115,10 @@
 - `PlayerHazard` (nó `Hazard` do player): grava o chão seguro depois de 0,15 s no chão firme dos dois lados do corpo e longe (40 px) de qualquer perigo
 - `tests/spikes_check.gd`: dano, volta antes dos espinhos, i-frames, pogo sem dano e com stamina, morte com pouca vida
 - **Arte dos espinhos**: estacas enferrujadas, lascas de pedra e trapos (`espinhos_tira.png`), repetidas sem emenda visível e alinhadas ao mundo; a área de dano subiu para 26 px para acompanhar o desenho
+- **Áreas 1–4 das Ruínas no layout v2**: Despertar (rampa, degrau alto, fosso de espinhos e queda sem volta), Escadaria Partida (descida em zigue-zague, 2 Ocos, parede rachada com Veio de Âmbar), Âncora do Limiar (beirais até as vigas, porta trancada do atalho) e Salão dos Colossos (lajes presas por correntes com Mariposas em cima, Ocos embaixo, desvio alto com Fragmento de Memória). Geradas de mapas em texto (`tools/levels/ruinas_v2/`, `tools/levels/build_ruinas_v2.gd`)
+- `RoomExit.walk_out`: saída de queda (o player continua caindo em vez de andar para o lado)
+- `tests/ruinas_v2_route_check.gd`: os pulos das áreas 1–4 e a queda do Despertar
+- Oco persegue a 110 px/s (antes 90)
 
 ### Changed
 - Eco Residual só cura ao acertar criaturas (parede rachada e espinhos não contam)

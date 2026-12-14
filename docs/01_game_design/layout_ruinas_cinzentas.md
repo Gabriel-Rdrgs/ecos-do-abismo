@@ -1,7 +1,7 @@
 # Layout das Ruínas Cinzentas
 
 > **Status (14/12/2026):** o rascunho 1 (8 salas pequenas, mais abaixo) foi jogado e ficou **curto, fácil e "de plataforma solta"**.
-> A **versão 2** logo abaixo foi **aprovada** (com a Mariposa de Cinza como inimigo novo e a ordem de construção proposta); nada dela foi construído ainda.
+> A **versão 2** logo abaixo foi **aprovada** (com a Mariposa de Cinza como inimigo novo e a ordem de construção proposta). **Áreas 1–4 construídas** (mapas em `tools/levels/ruinas_v2/`, gerador `tools/levels/build_ruinas_v2.gd`); as áreas 5–9 ainda são o rascunho 1.
 > O tileset também será refeito (`docs/05_ai_handoffs/prompts_arte_tileset_v2.md`): peças pintadas já com as junções.
 
 ## Versão 2 — aprovada (14/12/2026)
@@ -64,17 +64,24 @@ Meta: **25–35 minutos** na primeira vez (antes: ~8).
 - **B — Oco Escudeiro.** Escudo na frente bloqueia; só toma dano por trás ou depois de golpear. Ensina paciência (bem Souls), mas é mais um inimigo de chão.
 - **C — Rastejante de Ruína.** Anda pelo chão, paredes e tetos dos blocos; não ataca, machuca no contato. Simples, bom para "povoar" plataformas.
 
+### Como as áreas 1–4 ficaram (rascunho v2, para jogar e ajustar)
+- **1 Despertar** (~3 telas): começa no chão baixo (placa A/D); rampa de entulho; placa Espaço antes do degrau alto (3 tiles); fosso raso com **espinhos** (ensina que não matam: devolvem à beirada); no fim o chão quebra num buraco — a **queda sem volta** para a Escadaria.
+- **2 Escadaria Partida** (2 × 3 telas): cai do teto no 1º patamar (placa J); escada quebrada até o patamar largo do **1º Oco**; o buraco no fim do patamar cai no andar do meio, ao lado da **parede rachada** (Veio de Âmbar atrás); o andar do meio tem o 2º Oco e outro buraco; desce até o chão e a porta da direita.
+- **3 Âncora do Limiar** (2 × 2 telas): Âncora no chão; beirais no pilar central (3 pulos) até as vigas de cima; à esquerda, a **porta trancada** (atalho da sala 7, "Não abre deste lado"); saída para o Salão no alto, à direita.
+- **4 Salão dos Colossos** (4 × 2 telas): em cima, 8 lajes presas por correntes com 2 Mariposas nos vãos; quem cai vai ao chão de baixo, com Ocos (dupla + 1); as duas rotas se juntam à direita (placa Q) antes da porta para o Corredor. **Desvio alto:** beirais na parede da entrada levam à viga com o **Fragmento de Memória**, guardada por uma Mariposa.
+- Diferenças do plano: a área 3 não tem placa E (a própria Âncora já mostra "[E] Descansar"); o Fragmento da sala 6 do rascunho 1 continua lá até as áreas 5–9 serem refeitas.
+
 ### Mecânicas novas que a versão 2 pede
 - **Parede rachada** (quebra com 2–3 ataques; vai no save).
 - **Portinha de um lado só** (o mesmo código do atalho 7 → 3).
 - **Inimigo novo** (IA + arte pelo ChatGPT/Gemini; antes disso, com placeholder).
 - Arte: **beiral preso na parede** e **laje com correntes** (prompt novo para o tileset).
-- Oco: perseguição 90 → 110 px/s (ajuste fino depois de jogar).
+- Oco: perseguição 90 → 110 px/s (feito; ajuste fino depois de jogar).
 
 ### Ordem de construção (aprovada)
 1. Parede rachada + portinha de um lado + dash travado até ganhar (tudo com save).
 2. Inimigo novo com placeholder.
-3. Áreas 1–4 com a geometria nova → você joga e ajusta.
+3. Áreas 1–4 com a geometria nova → você joga e ajusta. *(construídas; aguardando o teste)*
 4. Áreas 5–9 → você joga e ajusta.
 5. Arte (inimigo novo, Guardião, visão, parallax). O tileset novo (com beiral e correntes) entra assim que as imagens chegarem, em paralelo.
 

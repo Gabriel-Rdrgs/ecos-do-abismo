@@ -12,7 +12,7 @@ signal ai_state_changed(state: AiState)
 enum AiState { PATROL, CHASE, WINDUP, ATTACK, RECOVER }
 
 @export var patrol_speed: float = 40.0
-@export var chase_speed: float = 90.0
+@export var chase_speed: float = 110.0
 ## Distância horizontal até o player para começar o ataque.
 @export var attack_range: float = 40.0
 @export var windup_time: float = 0.45

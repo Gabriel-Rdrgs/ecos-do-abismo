@@ -12,6 +12,9 @@ class_name RoomExit
 
 @export_file("*.tscn") var target_scene: String = ""
 @export var target_entry: StringName = &""
+## Porta: o player sai andando para o lado da saída. Desligue numa QUEDA (saída no fundo de um
+## buraco): ele só continua caindo enquanto a tela escurece.
+@export var walk_out: bool = true
 
 func _ready() -> void:
 	body_entered.connect(_on_body_entered)
@@ -25,4 +28,6 @@ func _on_body_entered(body: Node2D) -> void:
 		return
 	# anda para o lado em que a saída está (porta à direita: continua para a direita)
 	var direction := 1 if global_position.x >= player.global_position.x else -1
+	if not walk_out:
+		direction = 0
 	GameManager.change_room(target_scene, target_entry, direction)

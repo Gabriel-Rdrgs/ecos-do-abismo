@@ -1,0 +1,355 @@
+extends SceneTree
+
+## Gera as Áreas 1–4 das Ruínas Cinzentas (layout v2) a partir dos mapas em ASCII desta pasta.
+## Como rodar (na raiz do projeto):
+##     godot --headless --path . -s res://tools/levels/build_ruinas_v2.gd
+## ATENÇÃO: reescreve as cenas ruinas_01..04 do zero. Ajustes feitos à mão no editor se perdem;
+## use isto só para o rascunho (ou mude o mapa .txt e gere de novo antes de ajustar no editor).
+##
+## Legenda dos mapas (1 caractere = 1 tile de 32 px; a 1ª linha diz a coluna e a linha do canto):
+##   #  pedra (sólido)            -  plataforma atravessável (viga, laje)
+##   B  parede rachada (sólido que quebra; vizinhos na mesma coluna viram uma parede só)
+##   ^  espinhos (em cima do chão; vizinhos na mesma linha viram um trecho só)
+##   p  PlayerSpawn (em pé no chão de baixo)   o  Oco (em pé)       m  Mariposa (voando aqui)
+##   a  Veio de Âmbar   r  Fragmento de Memória   k  Âncora de Eco   D  porta de um lado só (4 de altura)
+## Portas, entradas, placas, decoração e câmera ficam no código abaixo, sala por sala.
+
+const OUT := "res://scenes/world/ruinas/"
+const MAPS := "res://tools/levels/ruinas_v2/"
+const SOLID := Vector2i(0, 0)
+const PLAT := Vector2i(1, 0)
+const KEYS := "res://assets/ui/teclas/pequenas/tecla_%s.png"
+const DECO := "res://assets/sprites/world/ruinas/"
+
+var room: Node2D
+var layer: TileMapLayer
+## Objetos achados no mapa: letra -> lista de células (Vector2i).
+var marks: Dictionary = {}
+
+func _initialize() -> void:
+	_run.call_deferred()
+
+## Topo da linha r (o TileMapLayer fica 11 px abaixo da origem, como nas outras salas).
+func fy(r: float) -> float: return 11.0 + 32.0 * r
+## Centro do player em pé com o chão no topo da linha r.
+func py(r: float) -> float: return fy(r) - 28.0
+func cx(c: float) -> float: return 32.0 * c
+## Meio da coluna c.
+func mx(c: int) -> float: return 32.0 * c + 16.0
+
+func own(n: Node, parent: Node) -> Node:
+	parent.add_child(n)
+	n.owner = room
+	return n
+
+func node2d(node_name: String) -> Node2D:
+	var n := Node2D.new()
+	n.name = node_name
+	return own(n, room)
+
+func inst(path: String, parent: Node, node_name: String, pos: Vector2) -> Node:
+	var n: Node = load(path).instantiate()
+	n.name = node_name
+	if n is Node2D:
+		n.position = pos
+	return own(n, parent)
+
+func begin(node_name: String) -> void:
+	room = Node2D.new()
+	room.name = node_name
+	room.set_script(load("res://scripts/world/room.gd"))
+	var bg := CanvasLayer.new()
+	bg.name = "Background"
+	bg.layer = -10
+	own(bg, room)
+	var far := Sprite2D.new()
+	far.name = "FarRuins"
+	far.texture = load("res://assets/textures/ruinas_fundo_longe_01.png")
+	far.position = Vector2(576, 324)
+	far.scale = Vector2(1.151, 1.151)
+	own(far, bg)
+	node2d("DecorBack")
+	layer = TileMapLayer.new()
+	layer.name = "Terrain"
+	layer.tile_set = load("res://assets/tilesets/ruinas_tileset.tres")
+	layer.position = Vector2(0, 11)
+	own(layer, room)
+	var art := Node2D.new()
+	art.name = "Art"
+	art.set_script(load("res://scripts/world/ruin_terrain_art.gd"))
+	own(art, layer)
+	for n in ["Decor", "Hints", "Items", "Entries", "Exits"]:
+		node2d(n)
+	var enemies := node2d("Enemies")
+	enemies.set_script(load("res://scripts/world/enemy_respawner.gd"))
+
+## Lê o mapa ASCII: pinta o Terrain e guarda as letras de objeto em `marks`.
+func load_map(file: String) -> void:
+	marks.clear()
+	var lines := FileAccess.get_file_as_string(MAPS + file).split("\n", false)
+	var header := lines[0].split(" ", false) # "# coluna C linha R"
+	var c0 := int(header[2])
+	var r0 := int(header[4])
+	for i in range(1, lines.size()):
+		var line := lines[i]
+		for j in line.length():
+			var cell := Vector2i(c0 + j, r0 + i - 1)
+			var ch := line[j]
+			match ch:
+				"#", "B":
+					layer.set_cell(cell, 0, SOLID)
+				"-":
+					layer.set_cell(cell, 0, PLAT)
+			if ch != "#" and ch != "-" and ch != ".":
+				if not marks.has(ch):
+					marks[ch] = []
+				marks[ch].append(cell)
+
+func cells_of(ch: String) -> Array:
+	return marks.get(ch, [])
+
+## Coloca os objetos marcados no mapa.
+func place_marks() -> void:
+	var enemies := room.get_node("Enemies")
+	var items := room.get_node("Items")
+	for i in cells_of("o").size():
+		var c: Vector2i = cells_of("o")[i]
+		inst("res://scenes/enemy/enemy_basic.tscn", enemies, "Oco%d" % (i + 1), Vector2(mx(c.x), fy(c.y + 1) - 26))
+	for i in cells_of("m").size():
+		var c: Vector2i = cells_of("m")[i]
+		inst("res://scenes/enemy/enemy_moth.tscn", enemies, "Mariposa%d" % (i + 1), Vector2(mx(c.x), fy(c.y) + 16))
+	for i in cells_of("a").size():
+		var c: Vector2i = cells_of("a")[i]
+		inst("res://scenes/world/amber_vein.tscn", items, "VeioDeAmbar%d" % (i + 1), Vector2(mx(c.x), fy(c.y + 1) - 20))
+	for i in cells_of("r").size():
+		var c: Vector2i = cells_of("r")[i]
+		inst("res://scenes/world/memory_pickup.tscn", items, "FragmentoDeMemoria%d" % (i + 1), Vector2(mx(c.x), fy(c.y + 1) - 23))
+	for c: Vector2i in cells_of("k"):
+		inst("res://scenes/world/checkpoint.tscn", room, "Checkpoint", Vector2(mx(c.x), fy(c.y + 1)))
+	for i in cells_of("D").size():
+		var c: Vector2i = cells_of("D")[i]
+		var door: Node = inst("res://scenes/world/one_way_door.tscn", room, "PortaTrancada%d" % (i + 1), Vector2(mx(c.x), fy(c.y + 1) - 64))
+		door.set("open_side", -1) # abre só por trás (pela esquerda): o atalho vem de lá
+	_place_walls()
+	_place_spikes()
+
+## Cada coluna de "B" seguidos vira uma parede rachada.
+func _place_walls() -> void:
+	var cells := cells_of("B")
+	cells.sort_custom(func(a: Vector2i, b: Vector2i) -> bool: return a.x < b.x or (a.x == b.x and a.y < b.y))
+	var n := 0
+	var i := 0
+	while i < cells.size():
+		var start: Vector2i = cells[i]
+		var height := 1
+		while i + height < cells.size() and cells[i + height] == start + Vector2i(0, height):
+			height += 1
+		n += 1
+		var wall: Node = inst("res://scenes/world/breakable_wall.tscn", room, "ParedeRachada%d" % n, Vector2.ZERO)
+		wall.set("terrain", layer)
+		wall.set("cells", Rect2i(start.x, start.y, 1, height))
+		i += height
+
+## Cada linha de "^" seguidos vira um trecho de espinhos (em cima do chão de baixo).
+func _place_spikes() -> void:
+	var cells := cells_of("^")
+	cells.sort_custom(func(a: Vector2i, b: Vector2i) -> bool: return a.y < b.y or (a.y == b.y and a.x < b.x))
+	var n := 0
+	var i := 0
+	while i < cells.size():
+		var start: Vector2i = cells[i]
+		var width := 1
+		while i + width < cells.size() and cells[i + width] == start + Vector2i(width, 0):
+			width += 1
+		n += 1
+		var spikes: Node = inst("res://scenes/world/spikes.tscn", room, "Espinhos%d" % n, Vector2(cx(start.x), fy(start.y + 1)))
+		spikes.set("width_tiles", width)
+		i += width
+
+func spawn_point() -> Vector2:
+	var c: Vector2i = cells_of("p")[0]
+	return Vector2(mx(c.x), py(c.y + 1))
+
+func entry(id: String, pos: Vector2, facing: int, walk_in_time := 0.7) -> void:
+	var e := Marker2D.new()
+	e.name = id.to_pascal_case()
+	e.set_script(load("res://scripts/world/room_entry.gd"))
+	e.position = pos
+	own(e, room.get_node("Entries"))
+	e.set("entry_id", StringName(id))
+	e.set("facing", facing)
+	e.set("walk_in_time", walk_in_time)
+
+func exit_to(node_name: String, pos: Vector2, scene: String, target_entry: String) -> Node:
+	var x := inst("res://scenes/world/room_exit.tscn", room.get_node("Exits"), node_name, pos)
+	x.set("target_scene", OUT + scene)
+	x.set("target_entry", StringName(target_entry))
+	return x
+
+## Porta à esquerda com o chão na linha f (o mapa já tem a abertura e o corredor).
+func door_left(f: int, scene: String, target_entry := "porta_dir") -> void:
+	exit_to("ParaEsquerda", Vector2(-44, fy(f) - 64), scene, target_entry)
+	entry("porta_esq", Vector2(-78, py(f)), 1)
+
+## Porta à direita da sala de largura w (colunas 0..w-1), chão na linha f.
+func door_right(w: int, f: int, scene: String, target_entry := "porta_esq") -> void:
+	exit_to("ParaDireita", Vector2(cx(w) + 44, fy(f) - 64), scene, target_entry)
+	entry("porta_dir", Vector2(cx(w) + 78, py(f)), -1)
+
+## Saída no fundo de um buraco (colunas c0..c1, na altura da linha r): o player cai por ela.
+## Montada aqui (não instanciada) para a forma larga e baixa ficar salva na cena.
+func drop_exit(c0: int, c1: int, r: int, scene: String, target_entry: String) -> void:
+	var x := Area2D.new()
+	x.name = "Queda"
+	x.set_script(load("res://scripts/world/room_exit.gd"))
+	x.position = Vector2((cx(c0) + cx(c1 + 1)) / 2.0, fy(r))
+	x.collision_layer = 0
+	x.collision_mask = 1
+	x.monitorable = false
+	own(x, room.get_node("Exits"))
+	x.set("target_scene", OUT + scene)
+	x.set("target_entry", StringName(target_entry))
+	x.set("walk_out", false)
+	var shape := CollisionShape2D.new()
+	shape.name = "CollisionShape2D"
+	var rect := RectangleShape2D.new()
+	rect.size = Vector2(cx(c1 + 1) - cx(c0), 24)
+	shape.shape = rect
+	shape.debug_color = Color(0.25, 0.85, 0.8, 0.35)
+	own(shape, x)
+
+func hint(c: int, floor_row: int, keys: Array, text: String, letters := PackedStringArray()) -> void:
+	var hints := room.get_node("Hints")
+	var h := inst("res://scenes/world/tutorial_hint.tscn", hints, "Dica%d" % hints.get_child_count(), Vector2(mx(c), fy(floor_row) - 84))
+	var tex: Array[Texture2D] = []
+	for k: String in keys:
+		tex.append(load(KEYS % k))
+	h.set("keys", tex)
+	h.set("key_labels", letters)
+	h.set("text", text)
+
+## Decoração em pé no chão (y = topo do chão). back = atrás do cenário, menor e apagada na névoa.
+func deco(file: String, x: float, y: float, back := false) -> void:
+	var s := Sprite2D.new()
+	var parent := room.get_node("DecorBack" if back else "Decor")
+	s.name = file.get_basename().to_pascal_case() + str(parent.get_child_count())
+	s.texture = load(DECO + file)
+	s.offset = Vector2(0, -s.texture.get_height() / 2.0)
+	s.position = Vector2(x, y + 2)
+	if back:
+		s.scale = Vector2(0.4, 0.4)
+		s.modulate = Color(0.78, 0.84, 0.88, 0.8)
+	else:
+		s.scale = Vector2(0.5, 0.5)
+	own(s, parent)
+
+## Corrente pendurada de y0 até y1 (emenda vários pedaços de deco_corrente).
+func chain(x: float, y0: float, y1: float) -> void:
+	var tex: Texture2D = load(DECO + "deco_corrente.png")
+	var piece := tex.get_height() * 0.5
+	var y := y0
+	var parent := room.get_node("Decor")
+	while y < y1 - 4.0:
+		var s := Sprite2D.new()
+		s.name = "Corrente%d" % parent.get_child_count()
+		s.texture = tex
+		s.centered = false
+		s.offset = Vector2(-tex.get_width() / 2.0, 0)
+		s.scale = Vector2(0.5, 0.5)
+		s.position = Vector2(x, y)
+		s.region_enabled = true
+		s.region_rect = Rect2(0, 0, tex.get_width(), minf(tex.get_height(), (y1 - y) / 0.5))
+		own(s, parent)
+		y += piece
+
+func finish(file: String, w: int, limit_top: float, limit_bottom: float) -> void:
+	var spawn := spawn_point()
+	var sp := Marker2D.new()
+	sp.name = "PlayerSpawn"
+	sp.position = spawn
+	own(sp, room)
+	inst("res://scenes/player/player.tscn", room, "Player", spawn)
+	inst("res://scenes/ui/hud.tscn", room, "HUD", Vector2.ZERO)
+	var cam: Camera2D = inst("res://scenes/world/game_camera.tscn", room, "GameCamera", spawn)
+	cam.limit_left = -32
+	cam.limit_right = int(cx(w) + 32)
+	cam.limit_top = int(limit_top)
+	cam.limit_bottom = int(limit_bottom)
+	inst("res://scenes/ui/pause_menu.tscn", room, "PauseMenu", Vector2.ZERO)
+	inst("res://scenes/ui/rest_menu.tscn", room, "RestMenu", Vector2.ZERO)
+	var packed := PackedScene.new()
+	packed.pack(room)
+	print(file, " ", error_string(ResourceSaver.save(packed, OUT + file)))
+	room.free()
+
+func _run() -> void:
+	# 1. Despertar (3 telas): acorda, rampa de entulho, degrau alto, fosso com espinhos
+	#    e, no fim, a queda sem volta para a Escadaria.
+	begin("Ruinas01Despertar")
+	load_map("01_despertar.txt")
+	place_marks()
+	drop_exit(61, 66, 11, "ruinas_02_escadaria.tscn", "queda")
+	hint(2, 7, ["a", "d"], "Andar")
+	hint(25, 5, ["space"], "Pular")
+	deco("estatua_colosso.png", cx(22), fy(5), true)
+	deco("estatua_colosso.png", cx(56), fy(4), true)
+	deco("deco_entulho.png", cx(10), fy(7))
+	deco("deco_coluna_quebrada.png", cx(20), fy(5))
+	deco("deco_coluna_caida.png", cx(36), fy(2))
+	deco("deco_rosto_colosso.png", cx(45), fy(4))
+	deco("deco_cristais.png", cx(58), fy(4))
+	finish("ruinas_01_despertar.tscn", 67, fy(-2.5), fy(11))
+
+	# 2. Escadaria Partida (2 x 3 telas): desce em zigue-zague; 1º Oco sozinho no patamar largo,
+	#    buracos levam ao andar de baixo (não matam), parede rachada com Veio de Âmbar.
+	begin("Ruinas02Escadaria")
+	load_map("02_escadaria.txt")
+	place_marks()
+	entry("queda", Vector2(mx(4) + 16, fy(-26)), 1, 0.0) # cai do Despertar pelo poço do teto
+	door_right(48, 4, "ruinas_03_limiar.tscn")
+	hint(11, -20, ["j"], "Atacar")
+	deco("estatua_colosso.png", cx(34), fy(-13), true)
+	deco("estatua_colosso.png", cx(14), fy(4), true)
+	deco("deco_entulho.png", cx(8), fy(-20))
+	deco("deco_coluna_caida.png", cx(28), fy(-13))
+	deco("deco_estandarte.png", cx(40), fy(-24))
+	deco("deco_cristais.png", cx(44), fy(-4))
+	deco("deco_coluna_quebrada.png", cx(36), fy(4))
+	finish("ruinas_02_escadaria.tscn", 48, fy(-25), fy(12))
+
+	# 3. Âncora do Limiar (2 x 2 telas): a primeira Âncora embaixo; beirais no pilar levam às
+	#    vigas de cima, à porta trancada (atalho que vem da Âncora do Colosso) e à saída.
+	begin("Ruinas03Limiar")
+	load_map("03_limiar.txt")
+	place_marks()
+	door_left(6, "ruinas_02_escadaria.tscn")
+	door_right(48, -6, "ruinas_04_salao.tscn")
+	deco("estatua_colosso.png", cx(20), fy(6), true)
+	deco("deco_estela_runa.png", cx(14), fy(6))
+	deco("deco_estandarte.png", cx(34), fy(-10))
+	deco("deco_coluna_quebrada.png", cx(44), fy(-6))
+	deco("deco_entulho.png", cx(36), fy(6))
+	finish("ruinas_03_limiar.tscn", 48, fy(-10.5), fy(12))
+
+	# 4. Salão dos Colossos (4 x 2 telas): em cima, lajes presas por correntes e duas Mariposas;
+	#    quem cai vai para o chão de baixo, com Ocos em dupla. As rotas se juntam à direita.
+	#    Desvio alto pelos beirais da parede esquerda: Fragmento de Memória.
+	begin("Ruinas04Salao")
+	load_map("04_salao.txt")
+	place_marks()
+	door_left(-6, "ruinas_03_limiar.tscn")
+	door_right(96, 0, "ruinas_05_corredor.tscn")
+	hint(80, 0, [], "Curar com âmbar", PackedStringArray(["Q"]))
+	for ledge: Vector2i in [Vector2i(12, -6), Vector2i(19, -4), Vector2i(27, -7), Vector2i(36, -6),
+			Vector2i(44, -5), Vector2i(52, -7), Vector2i(60, -5), Vector2i(67, -3)]:
+		chain(cx(ledge.x) + 4.0, fy(-18), fy(ledge.y) + 4.0)
+	chain(cx(12), fy(-18), fy(-15) + 4.0)
+	deco("estatua_colosso.png", cx(16), fy(6), true)
+	deco("estatua_colosso.png", cx(44), fy(6), true)
+	deco("estatua_colosso.png", cx(72), fy(6), true)
+	deco("deco_rosto_colosso.png", cx(38), fy(6))
+	deco("deco_entulho.png", cx(62), fy(6))
+	deco("deco_coluna_caida.png", cx(10), fy(6))
+	deco("deco_cristais.png", cx(90), fy(0))
+	finish("ruinas_04_salao.tscn", 96, fy(-18), fy(12))
+	quit()

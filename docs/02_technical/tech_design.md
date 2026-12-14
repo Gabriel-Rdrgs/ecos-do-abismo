@@ -155,7 +155,7 @@ res://
 - `scripts/enemy/enemy_base.gd` — `class_name EnemyBase` (`CharacterBody2D`, corpo Layer 0 / Mask 16). Base para inimigos: HP, gravidade, flash de dano, faísca de acerto, knockback, morte (sinal `died`, some após `DeathTimer`). Espera os filhos `Visual` (Node2D espelhado com `set_facing`), `HurtBox`, `HitFlashTimer`, `KnockbackTimer`, `DeathTimer`. `fade_on_death` (padrão true) deixa o corpo semitransparente ao morrer; inimigos com animação de morte desligam. Filhos sobrescrevem `_ai_process(delta)`, `_on_damaged()`, `_on_facing_changed(dir)` e `_on_died()`
 - `scenes/enemy/enemy_basic.tscn` + `scripts/enemy/enemy_basic.gd` — `class_name EnemyBasic`, o **Oco Cinzento** (90 HP). IA em `enum AiState { PATROL, CHASE, WINDUP, ATTACK, RECOVER }`, avançada pelo nó `StateTimer`; cada troca emite `ai_state_changed(state)`:
   - PATROL: anda devagar e vira ao achar parede (`WallRay`) ou borda (`LedgeRay`)
-  - CHASE: `DetectionArea` (Mask 1) viu o player; persegue sem cair de bordas
+  - CHASE: `DetectionArea` (Mask 1) viu o player; persegue sem cair de bordas (`chase_speed` 110 px/s desde o layout v2; antes 90)
   - WINDUP (0,45 s): para e faz a pose de preparo — é o aviso para o jogador esquivar (sem brilho de cor)
   - ATTACK (0,15 s): liga `AttackHitbox` (Layer 32 / Mask 4) e acerta `HurtBox` do player com `CombatCalculator.calculate_enemy_damage` (40)
   - RECOVER (0,6 s): parado, janela para o jogador revidar
@@ -243,7 +243,7 @@ res://
 
 ### Salas e transição
 - A fase é dividida em **salas** (cenas separadas). Cada sala usa `scripts/world/room.gd` (`class_name Room`, igual ao `test_level.gd`): nós obrigatórios `Player`, `HUD`, `PlayerSpawn`, `GameCamera`; também `PauseMenu` e `RestMenu`.
-- `scenes/world/room_exit.tscn` + `scripts/world/room_exit.gd` (`class_name RoomExit`, `Area2D` Layer 0 / Mask 1): porta ou borda. Exports `target_scene` (arquivo `.tscn`) e `target_entry`. Player vivo encostou → `GameManager.change_room(target_scene, target_entry, direção)` (a direção é o lado em que a saída está). Ignora quem está em transição (entrando andando). Forma padrão 24×128 (`resource_local_to_scene`, cada instância pode mudar a sua com "Filhos editáveis").
+- `scenes/world/room_exit.tscn` + `scripts/world/room_exit.gd` (`class_name RoomExit`, `Area2D` Layer 0 / Mask 1): porta ou borda. Exports `target_scene` (arquivo `.tscn`), `target_entry` e `walk_out` (padrão ligado). Player vivo encostou → `GameManager.change_room(target_scene, target_entry, direção)` (a direção é o lado em que a saída está; com `walk_out` desligado a direção é 0: numa **queda** o player só continua caindo). A entrada do outro lado de uma queda usa `walk_in_time` 0 (aparece no ar, com controle, e cai). Ignora quem está em transição (entrando andando). Forma padrão 24×128 (`resource_local_to_scene`, cada instância pode mudar a sua com "Filhos editáveis").
 - `scripts/world/room_entry.gd` (`class_name RoomEntry`, `Marker2D`, grupo `room_entry`): ponto de chegada. Exports `entry_id` (único na sala), `facing` (−1/1) e `walk_in_time` (padrão 0,6 s; nas salas de teste 0,7).
 - **Como montar uma porta lateral** (para a transição não ficar brusca):
   1. A parede tem uma abertura de 4 tiles (128 px) e o chão continua num **corredor de ~4 tiles além do limite da câmera**, com um tile de fundo no fim.
@@ -266,6 +266,11 @@ res://
 
 ### Ruínas Cinzentas (rascunho jogável)
 - `scenes/world/ruinas/ruinas_01_despertar.tscn` … `ruinas_09_visao.tscn` (layout em `docs/01_game_design/layout_ruinas_cinzentas.md`). "Novo jogo" (`title_screen.gd`, `first_scene`) começa na sala 1.
+- **Áreas 1–4 já no layout v2**, geradas por `tools/levels/build_ruinas_v2.gd` a partir dos mapas ASCII `tools/levels/ruinas_v2/0X_*.txt` (1 caractere = 1 tile; legenda no topo do gerador: `#` pedra, `-` viga atravessável, `B` parede rachada, `^` espinhos, `p` spawn, `o` Oco, `m` Mariposa, `a` Veio de Âmbar, `r` Fragmento de Memória, `k` Âncora, `D` porta de um lado só). Portas, entradas, placas, correntes e decoração ficam no código do gerador. Rodar de novo **reescreve** as quatro cenas (ajuste no mapa e gere de novo, ou ajuste à mão depois e não gere mais). As salas 5–9 ainda são o rascunho 1.
+  - 1 Despertar (67 × 19 tiles): rampa, degrau alto, fosso com espinhos; termina na saída `Queda` (`walk_out` desligado, forma 192 × 24 no fundo do buraco) → entrada `queda` da sala 2.
+  - 2 Escadaria Partida (48 × 40): patamares em zigue-zague (os buracos levam ao andar de baixo), 2 Ocos, `ParedeRachada1` (coluna 48, linhas −7..−5) com Veio de Âmbar atrás; porta direita no chão da linha 4.
+  - 3 Âncora do Limiar (48 × 27): Âncora embaixo, beirais no pilar central até as vigas de cima, `PortaTrancada1` (`OneWayDoor`, abre pela esquerda: atalho futuro da sala 7), saída direita no alto (linha −6).
+  - 4 Salão dos Colossos (96 × 33): rota de cima por lajes presas por correntes (2 Mariposas); quem cai vai ao chão de baixo (3 Ocos); as rotas se juntam à direita (porta na linha 0). Desvio alto pelos beirais da parede esquerda até a viga com o Fragmento de Memória (com uma Mariposa).
 - Todas seguem a mesma árvore: `Background`, `DecorBack`, `Terrain` (+`Art`), `Decor`, `Hints`, `Items`, `Entries`, `Exits`, `Enemies` (`EnemyRespawner`), `PlayerSpawn`, `Player`, `HUD`, `GameCamera`, `PauseMenu`, `RestMenu`.
 - Portas: a da esquerda tem entrada `porta_esq`, a da direita `porta_dir` (receita da porta lateral acima). Corredores de 6 tiles fora da câmera.
 - Âncoras nas salas 3 (Limiar) e 7 (Âncora do Colosso). Buracos com `KillZone` nas salas 2, 5 e 7 (o da 7 tem 6 tiles: só passa com pulo + dash no alto).
@@ -311,6 +316,7 @@ res://
 ### Testes automáticos
 - `tests/room_transition_check.gd`: chão de tiles, plataforma one-way, troca de sala (valores do player), morte em outra sala, sombra, veio coletado, Âncora, continuar e save antigo. Rodar na raiz do projeto:
   `godot --headless --path . -s res://tests/room_transition_check.gd` (sai com o número de falhas). Faz backup do save e devolve no fim.
+- `tests/ruinas_v2_route_check.gd`: Áreas 1–4 do layout v2 — pulos com teclas simuladas, guiando no ar como um jogador (degrau e fosso do Despertar, beirais do Limiar e a viga de baixo para cima, as 8 lajes do Salão, o chão de baixo até o encontro das rotas, o desvio alto até a memória) e a queda do Despertar para a Escadaria.
 - `tests/ruinas_layout_check.gd`: toda porta das Ruínas leva a uma entrada existente; pulos com teclas simuladas (topo e desvio da Galeria, buraco do Corredor, vão da sala 7 sem/com dash); porta do chefe abre e continua aberta. Mesmo comando, trocando o arquivo.
 - `tests/mechanics_check.gd`: Dash travado no começo, ganho na sala 6, levado para outra sala e de volta ao continuar; parede rachada quebra no 3º golpe e fica aberta; porta de um lado só (lado errado não abre, lado certo abre, fica aberta).
 - `tests/directional_attack_check.gd`: W + ataque bate para cima (hitbox acima da cabeça), S + ataque no chão é de lado, S + ataque no ar acerta o dummy e quica uma vez, sem alvo não quica.
