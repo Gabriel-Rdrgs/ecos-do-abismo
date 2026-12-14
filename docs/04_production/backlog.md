@@ -79,11 +79,17 @@ Itens organizados por prioridade e área. Cada item deve ser pequeno o suficient
 ---
 
 ## P2 — Slice inicial (Ruínas Cinzentas)
-- [ ] Planejar layout inicial das Ruínas Cinzentas (rascunho em `docs/01_game_design/layout_ruinas_cinzentas.md`, aguardando aprovação)
-- [ ] Definir tiles provisórios coerentes com art_bible
+- [x] Planejar layout inicial das Ruínas Cinzentas (`docs/01_game_design/layout_ruinas_cinzentas.md`, decisões de 14/12)
+- [ ] Rascunho jogável das 8 salas + arena (tileset atual, chefe provisório)
+- [ ] Dash ganho na sala 6 (trava até ganhar, vai no save) e gate de dash na sala 7
+- [ ] Atalho sala 7 → sala 3 (porta que só abre por um lado, no save)
+- [ ] Primeira visão animada (prompts em `docs/05_ai_handoffs/prompts_arte_visao.md`)
+- [ ] Fundo em camadas com parallax, névoa, partículas e sujeira na tela
+- Tileset
   - [x] Prompts de arte do tileset (`docs/05_ai_handoffs/prompts_arte_tileset.md`)
-  - [ ] Gerar as imagens (T1–T6, D1)
-  - [ ] Integrar num `TileMapLayer` (colisão na Layer 5, plataforma one-way) e trocar o chão da `test_level`
+  - [x] Gerar as imagens (T1–T6, D1, D2)
+  - [x] Integrar num `TileMapLayer` (colisão na Layer 5, plataforma one-way) e trocar o chão da `test_level`
+- [x] Definir tiles provisórios coerentes com art_bible
 - [x] Transição entre salas (`RoomExit` / `RoomEntry`, tela preta, renascimento na sala da Âncora, save por sala)
 - [ ] Criar primeiro fluxo tutorial
 - [x] Posicionar primeiro inimigo funcional com IA simples (patrulha + ataque)

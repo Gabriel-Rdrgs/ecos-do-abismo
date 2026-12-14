@@ -1,6 +1,6 @@
-# Layout das Ruínas Cinzentas — RASCUNHO (aguardando aprovação)
+# Layout das Ruínas Cinzentas — RASCUNHO (decisões de 14/12/2026 aplicadas)
 
-> **Status: proposta.** Nada aqui foi construído. Depois da aprovação (e dos ajustes), cada sala vira
+> **Status: aprovado em linhas gerais; falta montar o rascunho jogável das salas.** Nada aqui foi construído. Depois da aprovação (e dos ajustes), cada sala vira
 > uma cena em `scenes/world/ruinas/` usando `Room`, `RoomExit`/`RoomEntry` e o tileset.
 
 Base no GDD 3.2: bioma tutorial da Era dos Colossos, introdução ao Eco, chefe **Guardião das Sombras**,
@@ -15,7 +15,7 @@ Meta: **10–15 minutos** na primeira vez, **8 salas + arena**, 2 Âncoras, tudo
 | Altura do player | 64 px | 2 |
 | Altura do pulo | ~110 px | 3,5 (degrau seguro: 3) |
 | Buraco que dá para pular | 120 px | ~4 |
-| Dash (420 px/s × 0,18 s) | ~75 px a mais | buraco com dash: ~6 |
+| Dash (420 px/s × 0,18 s) | ~75 px a mais | buraco com dash: ~6 (só com dash: 5–6) |
 | Tela visível (zoom 1,5) | 768 × 432 | 24 × 13,5 |
 
 ## Mapa
@@ -39,10 +39,10 @@ Meta: **10–15 minutos** na primeira vez, **8 salas + arena**, 2 Âncoras, tudo
 | 3 | **Âncora do Limiar** ⚓ | Primeira Âncora: placa E, despertar, letreiro, menu. Porta trancada à direita = atalho futuro (vem de 7). | — | — |
 | 4 | **Salão dos Ocos** | **Encontro guiado** (ver abaixo). Plataforma alta opcional com Veio de Âmbar. | 1 Oco + 2 Ocos | Veio de Âmbar |
 | 5 | **Corredor Partido** | Placa Q (Âmbar) logo depois da luta. Buraco largo com KillZone: quem cai perde o eco e aprende a sombra. | 1 Oco perto da borda | — |
-| 6 | **Galeria das Estátuas** | Sala vertical: subir por plataformas entre estátuas caídas. Desvio no alto com memória. Saída lateral para 7. | 2 Ocos em plataformas | **Fragmento de Memória**, **Olhar Faminto** (desvio) |
-| 7 | **Âncora do Colosso** ⚓ | Segunda Âncora antes do chefe. Abre o **atalho** para a sala 3 (alavanca/porta só deste lado). | — | **Fôlego do Colosso** |
-| 8 | **Arena do Guardião** ☠ | Chefe. A porta fecha ao entrar e abre ao vencer. Morreu: volta para 7, corrida curta e sem inimigos até a arena. | Guardião das Sombras | — |
-| 9 | **Câmara da Visão** | Depois do chefe: a primeira visão (texto/imagem simples por enquanto). Saída para o Santuário (fim da fatia). | — | **Lança Cristalina** (recompensa) |
+| 6 | **Galeria das Estátuas** | Sala vertical: subir por plataformas entre estátuas caídas. Desvio no alto com memória. No topo, a **Estátua do Colosso Veloz**: o player ganha o **Dash** (letreiro + placa Shift). | 2 Ocos em plataformas | **Fragmento de Memória**, **Olhar Faminto** (desvio), **Dash** |
+| 7 | **Âncora do Colosso** ⚓ | Segunda Âncora. Abre o **atalho** para a sala 3 (porta que só abre deste lado). Para chegar à arena: um **vão largo que só passa com Dash** (pulo + dash) — o primeiro gate de habilidade. | — | **Fôlego do Colosso** |
+| 8 | **Arena do Guardião** ☠ | Chefe. A porta fecha ao entrar e abre ao vencer. A **investida** dele se esquiva com o Dash recém-ganho. Morreu: volta para 7, corrida curta e sem inimigos até a arena. | Guardião das Sombras | — |
+| 9 | **Câmara da Visão** | Depois do chefe: a **primeira visão animada** (camadas geradas no Gemini, ver `docs/05_ai_handoffs/prompts_arte_visao.md`). Saída para o Santuário (fim da fatia). | — | **Lança Cristalina** (recompensa) |
 
 A **Coração de Âmbar** fica para o Santuário/próximo bioma.
 
@@ -60,11 +60,21 @@ Cavaleiro de sombra, maior que o Oco (~1,5×), como se fosse o eco de um guardi�
 - Fase 2 (50% de vida): o golpe vira combo de 2 e ele some e reaparece atrás do player uma vez por ciclo.
 - Vida pensada para ~2 min numa primeira tentativa com o Vagante Cinzento nível 1–3.
 
-## Perguntas para você decidir
-1. **Dash**: o GDD diz que o Dash é a habilidade das Ruínas, mas hoje o player começa com ele.
-   - (a) Tirar o dash do início e dar na sala 6 (ou após o chefe), com um gate de dash na sala 7/8; ou
-   - (b) manter desde o início e deixar outra habilidade/recompensa para as Ruínas.
-2. **Guardião das Sombras**: a proposta acima serve? Ou você imagina outro conceito (ex.: uma sombra do próprio Eco-Vagante)?
-3. **Tamanho**: 8 salas + arena está bom para a fatia, ou prefere menor (ex.: 5 salas) para chegar logo ao chefe?
-4. **Atalho 7 → 3**: porta que só abre por dentro (estilo Souls) está bom?
-5. **Visão (sala 9)**: por enquanto só uma imagem com texto, ou deixamos para depois?
+## Decisões (14/12/2026)
+1. **Dash**: o player começa **sem** dash e o ganha na sala 6, perto do chefe; a sala 7 tem o gate de dash.
+   (Precisa de código: travar o dash até ganhar, e guardar no save.)
+2. **Inimigos**: área tutorial — sem inimigo novo. Só o Oco Cinzento, o boneco de treino e o chefe.
+3. **Tamanho**: 8 salas + arena, como acima.
+4. **Atalho 7 → 3**: aprovado (porta que só abre por dentro).
+5. **Visão**: entra agora, animada (prompts em `prompts_arte_visao.md`).
+
+## Ainda em aberto
+- **Guardião das Sombras**: a proposta acima (cavaleiro de sombra, golpe largo, investida, fase 2) está valendo até você dizer o contrário.
+
+## Ordem de construção sugerida
+1. **Rascunho jogável das 8 salas** com o tileset que já existe (geometria, portas, Âncoras, Ocos, coletáveis; o chefe pode ser um Oco grande provisório). Jogar de ponta a ponta e ajustar distâncias.
+2. Dash como habilidade ganha (trava + save) e o gate da sala 7.
+3. Atalho (porta de um lado só, guardada no save).
+4. Guardião das Sombras (arte + IA).
+5. Visão animada.
+6. Passe de arte: fundo em camadas com parallax, névoa, partículas, sujeira na tela.

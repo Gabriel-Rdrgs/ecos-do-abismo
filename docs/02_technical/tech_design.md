@@ -26,7 +26,8 @@ res://
 │   ├── enemy/
 │   ├── ui/
 │   └── world/
-├── assets/
+├── assets/          (tilesets/: TileSet e texturas do cenário)
+├── tests/           (testes headless)
 └── docs/
 ```
 
@@ -154,13 +155,23 @@ res://
 - Cenas em `scenes/vfx/`: `vfx_slash` (criado por `player_visuals.gd` ao entrar em ATTACK, filho do player; a arte é espelhada ao olhar para a direita), `vfx_dash` (ao entrar em DASH, fica no mundo), `vfx_hit` (criado pelo `enemy_dummy.gd` ao levar dano), `vfx_eco_impact` (criado pelo `EcoProjectile` ao acertar alvo ou cenário).
 - O `Sprite2D` do `EcoProjectile` usa `SpriteVfx` em loop (quadros 0–3 de `vfx_eco_dart.png`).
 
+### Cenário: tileset das Ruínas
+- **Tile de 32 px.** `assets/tilesets/ruinas_tileset.tres`: um atlas com 2 tiles:
+  - `(0,0)` **sólido**: colisão do tile inteiro;
+  - `(1,0)` **plataforma**: colisão só nos 8 px de cima, **one-way** (pisa por cima, atravessa por baixo).
+  - Camada de física 0 = **Layer 5 (16)**, Mask 0. A textura do atlas (`ruinas_tiles_editor.png`) é só para ver no editor.
+- Cada sala tem um `TileMapLayer` **`Terrain`** com esse TileSet e, como filho, um `Node2D` **`Art`** com `scripts/world/ruin_terrain_art.gd` (`class_name RuinTerrainArt`, `@tool`):
+  - Desenha a pedra por cima das células (redesenha no sinal `changed`, também no editor).
+  - Cada tile vira 4 quartos de 16 px; cada quarto olha os vizinhos: sem vizinho em cima = **chão**, embaixo = **teto**, de lado = **parede**, dois lados = **quina externa**, nenhum = **miolo** escuro.
+  - A arte vem de tiras contínuas lidas **pela posição no mundo** (`_draw_world`), então pedras não se cortam entre tiles vizinhos. Perto da face (`FACE_MARGIN` 8 px) o miolo não é desenhado: os recortes da borda mostram o ar.
+  - Plataforma: ponta esquerda, meio (repete a cada 5 tiles) e ponta direita, conforme os vizinhos.
+  - Quina interna não tem peça própria (vira miolo); está bom para o protótipo.
+- Texturas em `assets/tilesets/ruinas/` (2 px de textura = 1 px no jogo), geradas por `build_tileset()` no `process_art.py` a partir de `assets/source/ruinas_tile_*.jpg` (prompts em `docs/05_ai_handoffs/prompts_arte_tileset.md`).
+- **Para desenhar uma sala:** selecione `Terrain`, aba TileMap, escolha o tile sólido ou a plataforma e pinte. Para alinhar com o resto (chão em y 235), o `Terrain` fica em `position = (0, 11)` (na `test_level`, `(6, 11)`).
+- Decoração: `assets/sprites/world/ruinas/` (`deco_*.png` e `estatua_colosso.png`, `build_decor()`), `Sprite2D` com escala 0,5 e `offset` para a base ficar na origem. Nós `DecorBack` (atrás, estátua com `modulate` de névoa, escala 0,4) e `Decor` (na frente do terreno, atrás do player).
+
 ### Cenário da cena de teste
-- Geometria (todos `StaticBody2D` Layer 16 / Mask 0, arte = `assets/textures/ruinas_chao_01.png` repetida com `texture_repeat` + `region_rect`, escala 0,25, topo da arte alinhado ao topo da colisão):
-  - `Floor`: chão A, x -58 a 742, topo y 235. Spawn (x 80) e dummy (x 330).
-  - Buraco de x 742 a 862 (120 px, dá para pular), com `KillZone` embaixo.
-  - `FloorB`: chão B, x 862 a 1862. `EnemyBasic` em x 1500.
-  - `Platform`: x 1080 a 1280, topo y 150, 16 px de espessura, `one_way_collision` (atravessa por baixo, pisa por cima). Fica acima da cabeça do player (topo dele em y 179).
-  - `WallLeft` (x -98 a -58) e `WallRight` (x 1862 a 1902), de y -205 a 275.
+- `Terrain` em `(6, 11)`: chão A de x -58 a 742 (topo y 235), buraco de 96 px com `KillZone`, chão B de x 838 a 1862, plataforma de x 1062 a 1254 (topo y 139), paredes de 1 tile nas pontas.
 - `Background` (`CanvasLayer`, layer -10) com `FarRuins`: fundo distante fixo na tela, não se move com a câmera (efeito de "muito longe"); camadas intermediárias com parallax ficam para a Fase 4.
 
 ### Câmera
@@ -252,6 +263,11 @@ res://
 ### Cena de teste
 - `scenes/world/test_level.tscn`
 - `scripts/world/test_level.gd` — conecta HUD ao player via `hud.connect_to_player(player)`
+
+### Testes automáticos
+- `tests/room_transition_check.gd`: chão de tiles, plataforma one-way, troca de sala (valores do player), morte em outra sala, sombra, veio coletado, Âncora, continuar e save antigo. Rodar na raiz do projeto:
+  `godot --headless --path . -s res://tests/room_transition_check.gd` (sai com o número de falhas). Faz backup do save e devolve no fim.
+- Sem plugin (GUT/GdUnit4): é um script `SceneTree` simples. Não usa os tipos do jogo, porque com `-s` ele compila antes dos autoloads.
 
 ---
 

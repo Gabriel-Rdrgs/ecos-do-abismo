@@ -1,8 +1,9 @@
 # Prompts de Arte — Tileset das Ruínas Cinzentas
 
 Peças de cenário da 1ª fase (GDD 3.2: "pedra colossal rachada, estátuas quebradas, ecos flutuando").
-**Status: aguardando geração.** Depois de gerar, me mande as imagens: eu recorto (`tools/art/process_art.py`),
-monto o atlas e integro num `TileMapLayer`.
+**Status: T1–T6, D1 e D2 geradas e integradas** (`assets/tilesets/ruinas/`, `assets/sprites/world/ruinas/`;
+`build_tileset()` e `build_decor()` no `process_art.py`). As imagens vieram em 2000 px (o dobro do pedido):
+o script usa as medidas reais (constantes `TILE_SRC`, `FLOOR_TOP`, `CORNERS`...). Ao gerar de novo, confira essas linhas.
 
 Os prompts estão em **inglês** porque os geradores de imagem seguem melhor instruções em inglês.
 As explicações estão em português. Cada bloco já vem **completo**: copie a caixa cinza inteira e cole.

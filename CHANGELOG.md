@@ -74,8 +74,13 @@
 - Transição entre salas: `RoomExit` (porta/borda) leva a outra cena e põe o player na `RoomEntry` certa, com tela preta (`ScreenFade`, no GameManager). Vida, stamina, mana, lascas, eco, atributos e memórias vão junto
 - Script padrão de sala (`scripts/world/room.gd`) e duas salas de teste (`scenes/world/test_rooms/`)
 - `Player.enter_transition()`, `Player.restore_vitals()`, `PlayerAmber.set_current_shards()`
+- Tileset das Ruínas Cinzentas: `TileMapLayer` com tile sólido e plataforma one-way (Layer 5) e `RuinTerrainArt`, que monta chão, parede, teto, quinas e miolo pelos vizinhos, com a arte alinhada ao mundo (`assets/tilesets/`)
+- Decoração das Ruínas (colunas, entulho, rosto de colosso, corrente, estandarte, estela, cristais) e estátua grande de fundo (`assets/sprites/world/ruinas/`); `build_tileset()` e `build_decor()` no `process_art.py`
+- Teste automático `tests/room_transition_check.gd` (roda headless; guarda e devolve o save)
+- Prompts de arte da primeira visão (`docs/05_ai_handoffs/prompts_arte_visao.md`) e decisões do layout das Ruínas
 
 ### Changed
+- `test_level` e salas de teste usam o tileset: buraco da `test_level` passa de 120 para 96 px, plataforma em x 1062–1254 (topo y 139)
 - Renascimento lembra a **sala** da Âncora: morrer em outra sala carrega a sala da Âncora. A sombra de eco fica na sala onde o player morreu
 - Save: `scene` passa a ser a sala da Âncora; `lost_eco.scene`; altares acesos e itens coletados guardados como `cena::caminho` (saves antigos são convertidos)
 - `begin_level()` não troca mais o ponto de renascimento ao entrar numa sala (só define o inicial de um jogo novo)

@@ -1,13 +1,18 @@
-[gd_scene format=3]
+[gd_scene format=4]
 
 [ext_resource type="Script" path="res://scripts/world/room.gd" id="1_room"]
 [ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="2_player"]
+[ext_resource type="TileSet" path="res://assets/tilesets/ruinas_tileset.tres" id="3_4ha2j"]
 [ext_resource type="PackedScene" path="res://scenes/ui/hud.tscn" id="3_hud"]
+[ext_resource type="Script" path="res://scripts/world/ruin_terrain_art.gd" id="4_5sfkr"]
 [ext_resource type="PackedScene" path="res://scenes/world/game_camera.tscn" id="4_cam"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/ruinas/deco_rosto_colosso.png" id="5_opiqw"]
 [ext_resource type="PackedScene" path="res://scenes/ui/pause_menu.tscn" id="5_pause"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/ruinas/deco_coluna_caida.png" id="6_im3q4"]
 [ext_resource type="PackedScene" path="res://scenes/ui/rest_menu.tscn" id="6_rest"]
-[ext_resource type="Texture2D" path="res://assets/textures/ruinas_chao_01.png" id="7_chao"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/ruinas/deco_cristais.png" id="7_umd7w"]
 [ext_resource type="Texture2D" path="res://assets/textures/ruinas_fundo_longe_01.png" id="8_fundo"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/ruinas/deco_estandarte.png" id="8_rb1dq"]
 [ext_resource type="PackedScene" path="res://scenes/world/room_exit.tscn" id="9_exit"]
 [ext_resource type="Script" path="res://scripts/world/room_entry.gd" id="10_entry"]
 [ext_resource type="PackedScene" path="res://scenes/world/kill_zone.tscn" id="11_kz"]
@@ -15,151 +20,93 @@
 [ext_resource type="Script" path="res://scripts/world/enemy_respawner.gd" id="13_resp"]
 [ext_resource type="PackedScene" path="res://scenes/world/amber_vein.tscn" id="14_vein"]
 
-[sub_resource type="RectangleShape2D" id="Shape_FloorA"]
-size = Vector2(480, 40)
-
-[sub_resource type="RectangleShape2D" id="Shape_FloorB"]
-size = Vector2(360, 40)
-
-[sub_resource type="RectangleShape2D" id="Shape_WallLeftTop"]
-size = Vector2(40, 312)
-
-[sub_resource type="RectangleShape2D" id="Shape_DoorBackstop"]
-size = Vector2(40, 440)
-
-[sub_resource type="RectangleShape2D" id="Shape_WallRight"]
-size = Vector2(40, 440)
-
-[node name="TestRoomB" type="Node2D"]
+[node name="TestRoomB" type="Node2D" unique_id=1675153590]
 script = ExtResource("1_room")
 
-[node name="Background" type="CanvasLayer" parent="."]
+[node name="Background" type="CanvasLayer" parent="." unique_id=347467170]
 layer = -10
 
-[node name="FarRuins" type="Sprite2D" parent="Background"]
+[node name="FarRuins" type="Sprite2D" parent="Background" unique_id=2071389129]
 position = Vector2(576, 324)
 scale = Vector2(1.151, 1.151)
 texture = ExtResource("8_fundo")
 
-[node name="Geometry" type="Node2D" parent="."]
+[node name="DecorBack" type="Node2D" parent="." unique_id=1796588331]
 
-[node name="FloorA" type="StaticBody2D" parent="Geometry"]
-collision_layer = 16
-collision_mask = 0
+[node name="Terrain" type="TileMapLayer" parent="." unique_id=1494488592]
+position = Vector2(0, 11)
+tile_map_data = PackedByteArray("AAD9/wcAAAAAAAAAAAD9/wgAAAAAAAAAAAD9/wkAAAAAAAAAAAD9/woAAAAAAAAAAAD+/wcAAAAAAAAAAAD+/wgAAAAAAAAAAAD+/wkAAAAAAAAAAAD+/woAAAAAAAAAAAD//wcAAAAAAAAAAAD//wgAAAAAAAAAAAD//wkAAAAAAAAAAAD//woAAAAAAAAAAAAAAAcAAAAAAAAAAAAAAAgAAAAAAAAAAAAAAAkAAAAAAAAAAAAAAAoAAAAAAAAAAAABAAcAAAAAAAAAAAABAAgAAAAAAAAAAAABAAkAAAAAAAAAAAABAAoAAAAAAAAAAAACAAcAAAAAAAAAAAACAAgAAAAAAAAAAAACAAkAAAAAAAAAAAACAAoAAAAAAAAAAAADAAcAAAAAAAAAAAADAAgAAAAAAAAAAAADAAkAAAAAAAAAAAADAAoAAAAAAAAAAAAEAAcAAAAAAAAAAAAEAAgAAAAAAAAAAAAEAAkAAAAAAAAAAAAEAAoAAAAAAAAAAAAFAAcAAAAAAAAAAAAFAAgAAAAAAAAAAAAFAAkAAAAAAAAAAAAFAAoAAAAAAAAAAAAGAAcAAAAAAAAAAAAGAAgAAAAAAAAAAAAGAAkAAAAAAAAAAAAGAAoAAAAAAAAAAAAHAAcAAAAAAAAAAAAHAAgAAAAAAAAAAAAHAAkAAAAAAAAAAAAHAAoAAAAAAAAAAAAIAAcAAAAAAAAAAAAIAAgAAAAAAAAAAAAIAAkAAAAAAAAAAAAIAAoAAAAAAAAAAAAJAAcAAAAAAAAAAAAJAAgAAAAAAAAAAAAJAAkAAAAAAAAAAAAJAAoAAAAAAAAAAAAKAAcAAAAAAAAAAAAKAAgAAAAAAAAAAAAKAAkAAAAAAAAAAAAKAAoAAAAAAAAAAAALAAcAAAAAAAAAAAALAAgAAAAAAAAAAAALAAkAAAAAAAAAAAALAAoAAAAAAAAAAAAMAAcAAAAAAAAAAAAMAAgAAAAAAAAAAAAMAAkAAAAAAAAAAAAMAAoAAAAAAAAAAAAQAAcAAAAAAAAAAAAQAAgAAAAAAAAAAAAQAAkAAAAAAAAAAAAQAAoAAAAAAAAAAAARAAcAAAAAAAAAAAARAAgAAAAAAAAAAAARAAkAAAAAAAAAAAARAAoAAAAAAAAAAAASAAcAAAAAAAAAAAASAAgAAAAAAAAAAAASAAkAAAAAAAAAAAASAAoAAAAAAAAAAAATAAcAAAAAAAAAAAATAAgAAAAAAAAAAAATAAkAAAAAAAAAAAATAAoAAAAAAAAAAAAUAAcAAAAAAAAAAAAUAAgAAAAAAAAAAAAUAAkAAAAAAAAAAAAUAAoAAAAAAAAAAAAVAAcAAAAAAAAAAAAVAAgAAAAAAAAAAAAVAAkAAAAAAAAAAAAVAAoAAAAAAAAAAAAWAAcAAAAAAAAAAAAWAAgAAAAAAAAAAAAWAAkAAAAAAAAAAAAWAAoAAAAAAAAAAAAXAAcAAAAAAAAAAAAXAAgAAAAAAAAAAAAXAAkAAAAAAAAAAAAXAAoAAAAAAAAAAAAYAAcAAAAAAAAAAAAYAAgAAAAAAAAAAAAYAAkAAAAAAAAAAAAYAAoAAAAAAAAAAAAZAAcAAAAAAAAAAAAZAAgAAAAAAAAAAAAZAAkAAAAAAAAAAAAZAAoAAAAAAAAAAAAaAAcAAAAAAAAAAAAaAAgAAAAAAAAAAAAaAAkAAAAAAAAAAAAaAAoAAAAAAAAAAAAbAAcAAAAAAAAAAAAbAAgAAAAAAAAAAAAbAAkAAAAAAAAAAAAbAAoAAAAAAAAAAAD9//n/AAAAAAAAAAD9//r/AAAAAAAAAAD9//v/AAAAAAAAAAD9//z/AAAAAAAAAAD9//3/AAAAAAAAAAD9//7/AAAAAAAAAAD9////AAAAAAAAAAD9/wAAAAAAAAAAAAD9/wEAAAAAAAAAAAD9/wIAAAAAAAAAAAD+//n/AAAAAAAAAAD+//r/AAAAAAAAAAD+//v/AAAAAAAAAAD+//z/AAAAAAAAAAD+//3/AAAAAAAAAAD+//7/AAAAAAAAAAD+////AAAAAAAAAAD+/wAAAAAAAAAAAAD+/wEAAAAAAAAAAAD+/wIAAAAAAAAAAAD///n/AAAAAAAAAAD///r/AAAAAAAAAAD///v/AAAAAAAAAAD///z/AAAAAAAAAAD///3/AAAAAAAAAAD///7/AAAAAAAAAAD/////AAAAAAAAAAD//wAAAAAAAAAAAAD//wEAAAAAAAAAAAD//wIAAAAAAAAAAAD9/wMAAAAAAAAAAAD9/wQAAAAAAAAAAAD9/wUAAAAAAAAAAAD9/wYAAAAAAAAAAAAZAPn/AAAAAAAAAAAZAPr/AAAAAAAAAAAZAPv/AAAAAAAAAAAZAPz/AAAAAAAAAAAZAP3/AAAAAAAAAAAZAP7/AAAAAAAAAAAZAP//AAAAAAAAAAAZAAAAAAAAAAAAAAAZAAEAAAAAAAAAAAAZAAIAAAAAAAAAAAAZAAMAAAAAAAAAAAAZAAQAAAAAAAAAAAAZAAUAAAAAAAAAAAAZAAYAAAAAAAAAAAAaAPn/AAAAAAAAAAAaAPr/AAAAAAAAAAAaAPv/AAAAAAAAAAAaAPz/AAAAAAAAAAAaAP3/AAAAAAAAAAAaAP7/AAAAAAAAAAAaAP//AAAAAAAAAAAaAAAAAAAAAAAAAAAaAAEAAAAAAAAAAAAaAAIAAAAAAAAAAAAaAAMAAAAAAAAAAAAaAAQAAAAAAAAAAAAaAAUAAAAAAAAAAAAaAAYAAAAAAAAAAAAbAPn/AAAAAAAAAAAbAPr/AAAAAAAAAAAbAPv/AAAAAAAAAAAbAPz/AAAAAAAAAAAbAP3/AAAAAAAAAAAbAP7/AAAAAAAAAAAbAP//AAAAAAAAAAAbAAAAAAAAAAAAAAAbAAEAAAAAAAAAAAAbAAIAAAAAAAAAAAAbAAMAAAAAAAAAAAAbAAQAAAAAAAAAAAAbAAUAAAAAAAAAAAAbAAYAAAAAAAAAAAALAAQAAAABAAAAAAAMAAQAAAABAAAAAAANAAQAAAABAAAAAAAOAAQAAAABAAAAAAAPAAQAAAABAAAAAAAQAAQAAAABAAAAAAD9/wsAAAAAAAAAAAD9/wwAAAAAAAAAAAD+/wsAAAAAAAAAAAD+/wwAAAAAAAAAAAD//wsAAAAAAAAAAAD//wwAAAAAAAAAAAAAAAsAAAAAAAAAAAAAAAwAAAAAAAAAAAABAAsAAAAAAAAAAAABAAwAAAAAAAAAAAACAAsAAAAAAAAAAAACAAwAAAAAAAAAAAADAAsAAAAAAAAAAAADAAwAAAAAAAAAAAAEAAsAAAAAAAAAAAAEAAwAAAAAAAAAAAAFAAsAAAAAAAAAAAAFAAwAAAAAAAAAAAAGAAsAAAAAAAAAAAAGAAwAAAAAAAAAAAAHAAsAAAAAAAAAAAAHAAwAAAAAAAAAAAAIAAsAAAAAAAAAAAAIAAwAAAAAAAAAAAAJAAsAAAAAAAAAAAAJAAwAAAAAAAAAAAAKAAsAAAAAAAAAAAAKAAwAAAAAAAAAAAALAAsAAAAAAAAAAAALAAwAAAAAAAAAAAAMAAsAAAAAAAAAAAAMAAwAAAAAAAAAAAAQAAsAAAAAAAAAAAAQAAwAAAAAAAAAAAARAAsAAAAAAAAAAAARAAwAAAAAAAAAAAASAAsAAAAAAAAAAAASAAwAAAAAAAAAAAATAAsAAAAAAAAAAAATAAwAAAAAAAAAAAAUAAsAAAAAAAAAAAAUAAwAAAAAAAAAAAAVAAsAAAAAAAAAAAAVAAwAAAAAAAAAAAAWAAsAAAAAAAAAAAAWAAwAAAAAAAAAAAAXAAsAAAAAAAAAAAAXAAwAAAAAAAAAAAAYAAsAAAAAAAAAAAAYAAwAAAAAAAAAAAAZAAsAAAAAAAAAAAAZAAwAAAAAAAAAAAAaAAsAAAAAAAAAAAAaAAwAAAAAAAAAAAAbAAsAAAAAAAAAAAAbAAwAAAAAAAAAAAA=")
+tile_set = ExtResource("3_4ha2j")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Geometry/FloorA"]
-position = Vector2(160, 255)
-shape = SubResource("Shape_FloorA")
+[node name="Art" type="Node2D" parent="Terrain" unique_id=625522754]
+script = ExtResource("4_5sfkr")
 
-[node name="Sprite2D" type="Sprite2D" parent="Geometry/FloorA"]
-texture_repeat = 2
-position = Vector2(-80, 233)
-scale = Vector2(0.25, 0.25)
-texture = ExtResource("7_chao")
-centered = false
-region_enabled = true
-region_rect = Rect2(0, 0, 1920, 512)
+[node name="Decor" type="Node2D" parent="." unique_id=1689655504]
 
-[node name="FloorB" type="StaticBody2D" parent="Geometry"]
-collision_layer = 16
-collision_mask = 0
+[node name="DecoRostoColosso" type="Sprite2D" parent="Decor" unique_id=2041164485]
+position = Vector2(250, 239)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("5_opiqw")
+offset = Vector2(0, -71)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Geometry/FloorB"]
-position = Vector2(700, 255)
-shape = SubResource("Shape_FloorB")
+[node name="DecoColunaCaida" type="Sprite2D" parent="Decor" unique_id=1386974788]
+position = Vector2(600, 238)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("6_im3q4")
+offset = Vector2(0, -44)
 
-[node name="Sprite2D" type="Sprite2D" parent="Geometry/FloorB"]
-texture_repeat = 2
-position = Vector2(520, 233)
-scale = Vector2(0.25, 0.25)
-texture = ExtResource("7_chao")
-centered = false
-region_enabled = true
-region_rect = Rect2(0, 0, 1440, 512)
+[node name="DecoCristais" type="Sprite2D" parent="Decor" unique_id=219157698]
+position = Vector2(770, 237)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("7_umd7w")
+offset = Vector2(0, -56)
 
-[node name="WallLeftTop" type="StaticBody2D" parent="Geometry"]
-collision_layer = 16
-collision_mask = 0
+[node name="DecoEstandarte" type="Sprite2D" parent="Decor" unique_id=154113620]
+position = Vector2(-48, 107)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("8_rb1dq")
+offset = Vector2(0, 96)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Geometry/WallLeftTop"]
-position = Vector2(-20, -49)
-shape = SubResource("Shape_WallLeftTop")
-
-[node name="Sprite2D" type="Sprite2D" parent="Geometry/WallLeftTop"]
-texture_repeat = 2
-position = Vector2(-40, -205)
-scale = Vector2(0.25, 0.25)
-texture = ExtResource("7_chao")
-centered = false
-region_enabled = true
-region_rect = Rect2(0, 0, 160, 1248)
-
-[node name="DoorBackstop" type="StaticBody2D" parent="Geometry"]
-collision_layer = 16
-collision_mask = 0
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Geometry/DoorBackstop"]
-position = Vector2(-60, 15)
-shape = SubResource("Shape_DoorBackstop")
-
-[node name="WallRight" type="StaticBody2D" parent="Geometry"]
-collision_layer = 16
-collision_mask = 0
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Geometry/WallRight"]
-position = Vector2(820, 15)
-shape = SubResource("Shape_WallRight")
-
-[node name="Sprite2D" type="Sprite2D" parent="Geometry/WallRight"]
-texture_repeat = 2
-position = Vector2(800, -205)
-scale = Vector2(0.25, 0.25)
-texture = ExtResource("7_chao")
-centered = false
-region_enabled = true
-region_rect = Rect2(0, 0, 160, 1760)
-
-[node name="KillZone" parent="." instance=ExtResource("11_kz")]
+[node name="KillZone" parent="." unique_id=1660650423 instance=ExtResource("11_kz")]
 position = Vector2(400, 600)
 
-[node name="Enemies" type="Node2D" parent="."]
+[node name="Enemies" type="Node2D" parent="." unique_id=769995404]
 script = ExtResource("13_resp")
 
-[node name="EnemyBasic" parent="Enemies" instance=ExtResource("12_enemy")]
+[node name="EnemyBasic" parent="Enemies" unique_id=1159554977 instance=ExtResource("12_enemy")]
 position = Vector2(680, 209)
 
-[node name="AmberVein" parent="." instance=ExtResource("14_vein")]
+[node name="AmberVein" parent="." unique_id=1157505550 instance=ExtResource("14_vein")]
 position = Vector2(760, 215)
 
-[node name="PlayerSpawn" type="Marker2D" parent="."]
+[node name="PlayerSpawn" type="Marker2D" parent="." unique_id=590187633]
 position = Vector2(60, 207)
 
-[node name="Entries" type="Node2D" parent="."]
+[node name="Entries" type="Node2D" parent="." unique_id=978900727]
 
-[node name="DaSalaA" type="Marker2D" parent="Entries"]
+[node name="DaSalaA" type="Marker2D" parent="Entries" unique_id=1224222235]
 position = Vector2(60, 207)
 script = ExtResource("10_entry")
 entry_id = &"da_sala_a"
-facing = 1
 
-[node name="Exits" type="Node2D" parent="."]
+[node name="Exits" type="Node2D" parent="." unique_id=1727909381]
 
-[node name="ParaSalaA" parent="Exits" instance=ExtResource("9_exit")]
+[node name="ParaSalaA" parent="Exits" unique_id=814796721 instance=ExtResource("9_exit")]
 position = Vector2(-12, 171)
 target_scene = "res://scenes/world/test_rooms/test_room_a.tscn"
 target_entry = &"da_sala_b"
 
-[node name="Player" parent="." instance=ExtResource("2_player")]
+[node name="Player" parent="." unique_id=1986465882 instance=ExtResource("2_player")]
 position = Vector2(60, 207)
 
-[node name="HUD" parent="." instance=ExtResource("3_hud")]
+[node name="HUD" parent="." unique_id=114921417 instance=ExtResource("3_hud")]
 
-[node name="GameCamera" parent="." instance=ExtResource("4_cam")]
-limit_left = -40
+[node name="GameCamera" parent="." unique_id=2031110129 instance=ExtResource("4_cam")]
+limit_left = -64
 limit_top = -205
-limit_right = 840
+limit_right = 832
 limit_bottom = 361
 
-[node name="PauseMenu" parent="." instance=ExtResource("5_pause")]
+[node name="PauseMenu" parent="." unique_id=867210322 instance=ExtResource("5_pause")]
 
-[node name="RestMenu" parent="." instance=ExtResource("6_rest")]
+[node name="RestMenu" parent="." unique_id=42155984 instance=ExtResource("6_rest")]
