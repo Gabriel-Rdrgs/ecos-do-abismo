@@ -79,7 +79,7 @@ Itens organizados por prioridade e área. Cada item deve ser pequeno o suficient
 ---
 
 ## P2 — Slice inicial (Ruínas Cinzentas)
-- [ ] Planejar layout inicial das Ruínas Cinzentas
+- [ ] Planejar layout inicial das Ruínas Cinzentas (rascunho em `docs/01_game_design/layout_ruinas_cinzentas.md`, aguardando aprovação)
 - [ ] Definir tiles provisórios coerentes com art_bible
   - [x] Prompts de arte do tileset (`docs/05_ai_handoffs/prompts_arte_tileset.md`)
   - [ ] Gerar as imagens (T1–T6, D1)
