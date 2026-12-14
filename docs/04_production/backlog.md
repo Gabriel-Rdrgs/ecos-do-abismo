@@ -110,6 +110,7 @@ Itens organizados por prioridade e área. Cada item deve ser pequeno o suficient
 - [x] Mecânicas da v2: parede rachada, portinha de um lado só, dash travado até ganhar (tudo no save)
 - [x] Mariposa de Cinza (IA com placeholder; `scenes/enemy/enemy_moth.tscn`, uma na `test_level`)
 - [x] Arte da Mariposa (MA1–MA5, `assets/sprites/enemy/mariposa_sheet.png`)
+- [x] IA da Mariposa no estilo dos voadores do Hollow Knight (persegue, mira que acompanha, não volta para casa entre ataques)
 - [ ] Áreas 1–4 da v2
 - [ ] Áreas 5–9 da v2
 - [x] Dash ganho na sala 6 (trava até ganhar, vai no save) e gate de dash na sala 7

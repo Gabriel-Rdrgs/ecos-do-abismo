@@ -109,6 +109,7 @@
 - Prompts da arte da Mariposa (`docs/05_ai_handoffs/prompts_arte_mariposa.md`)
 
 - **Arte da Mariposa de Cinza** (`mariposa_sheet.png`, gerada por `build_moth_sheet()` no `process_art.py`): flutuar, aviso, mergulho (girado na direção do mergulho), tonta, dano e morte desfazendo em cinzas enquanto cai. Cada tira tem sua escala e o quadro é centrado no corpo a partir do olho
+- **IA da Mariposa refeita** (inspirada nos voadores do Hollow Knight): depois de ver o player ela o persegue e fica rondando acima e ao lado dele, sem voltar para casa entre os ataques; no aviso a mira acompanha o player (e prevê a corrida) e só trava no fim; o mergulho sempre sai depois do aviso. Só volta para casa se o player fugir para longe (420 px). Ficar parado ou correr reto leva o golpe; virar, pular ou dar dash na hora certa desvia
 
 - **Espinhos** (`scenes/world/spikes.tscn`, `Spikes`): tiram 25% da vida máxima (mín. 30; 85 no Vagante inicial) e devolvem o player ao último chão seguro: ele some por 0,35 s, reaparece e fica com i-frames. Com pouca vida, matam. Pogo neles quica (obstáculo: devolve 10 de stamina) e não cura pelo Eco Residual. Largura em tiles no Inspector; visual provisório desenhado. Um trecho na `test_level`
 - `PlayerHazard` (nó `Hazard` do player): grava o chão seguro depois de 0,15 s no chão firme dos dois lados do corpo e longe (40 px) de qualquer perigo

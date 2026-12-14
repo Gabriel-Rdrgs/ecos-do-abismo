@@ -12,6 +12,7 @@ const ANIMATION_BY_STATE: Dictionary = {
 	EnemyMoth.AiState.DIVE: &"dive",
 	EnemyMoth.AiState.RECOVER: &"recover",
 	EnemyMoth.AiState.RETURN: &"hover",
+	EnemyMoth.AiState.CHASE: &"hover",
 }
 
 @onready var sprite: Sprite2D = $Sprite2D

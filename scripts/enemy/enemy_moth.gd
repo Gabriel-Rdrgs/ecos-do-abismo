@@ -2,14 +2,20 @@ extends EnemyBase
 class_name EnemyMoth
 
 ## Mariposa de Cinza: inimigo voador das Ruínas Cinzentas (layout v2).
+## Inspirada nos voadores que fazem "aviso + investida" (Hollow Knight): pressão constante,
+## mira que acompanha o player e ataques que vêm de ângulos diferentes.
 ## IA:
-## - HOVER: flutua em onda perto de casa (onde nasceu).
-## - Vê o player (dentro da DetectionArea e sem parede no meio) → WINDUP: **recua** um pouco,
-##   de costas para ele (é o aviso; não muda de cor).
-## - DIVE: mergulha em **linha reta** na direção em que o player estava no fim do aviso.
-##   Só machuca durante o mergulho. Para ao bater em parede/chão ou ao levar um golpe.
-## - RECOVER: fica parada um instante (janela para bater nela).
-## - RETURN: sobe de volta para casa e espera `attack_cooldown` antes de atacar de novo.
+## - HOVER: sem alvo, flutua em onda perto de casa (onde nasceu).
+## - CHASE: viu o player → voa (com inércia) até um ponto de ataque AO LADO e ACIMA dele,
+##   do lado em que já está. Fica rondando ali, sem voltar para casa.
+## - WINDUP (aviso, `windup_time`): ergue as asas e recua devagar (acompanhando a corrida
+##   do player), **mirando nele**;
+##   a mira só trava nos últimos `aim_lock_time` segundos. Depois de começar, o mergulho
+##   SEMPRE sai (não desiste no meio).
+## - DIVE: investida em linha reta (`dive_speed`, até `dive_time`), passando do ponto mirado.
+##   Só machuca no mergulho. Para ao bater em parede/chão ou ao levar um golpe.
+## - RECOVER: tonta um instante (janela para bater nela) e volta a perseguir, de onde estiver.
+## - RETURN: só se o player fugir para longe (`lose_distance`) ou morrer: volta para casa.
 ## Não tem gravidade; ao morrer, cai.
 ## As animações ficam em EnemyMothVisuals (nó Visual), que escuta ai_state_changed.
 ##
@@ -17,23 +23,47 @@ class_name EnemyMoth
 
 signal ai_state_changed(state: AiState)
 
-enum AiState { HOVER, WINDUP, DIVE, RECOVER, RETURN }
+enum AiState { HOVER, WINDUP, DIVE, RECOVER, RETURN, CHASE }
 
+@export_group("Flutuar")
 ## Onda do voo parado: altura (px) e duração de uma volta (s).
 @export var hover_amplitude: float = 10.0
 @export var hover_period: float = 1.6
-## Passeio para os lados enquanto flutua (px a partir de casa) e velocidade.
+## Passeio para os lados enquanto flutua sem alvo (px a partir de casa) e velocidade.
 @export var hover_drift: float = 40.0
 @export var hover_speed: float = 30.0
-@export var windup_time: float = 0.55
+
+@export_group("Perseguir")
+## Ponto de ataque em relação ao player: distância para o lado e altura acima dele.
+@export var attack_offset: Vector2 = Vector2(80.0, -120.0)
+## Um pouco mais rápida que o player andando (180): não dá para só fugir.
+@export var chase_speed: float = 200.0
+## Quanto a velocidade muda por segundo (inércia de inseto voando).
+@export var chase_acceleration: float = 520.0
+## Perto do ponto de ataque (px) já pode avisar.
+@export var attack_point_radius: float = 36.0
+## Se não chegar no ponto em tanto tempo (parede no caminho etc.), ataca de onde estiver.
+@export var max_chase_time: float = 1.4
+## Longe assim do player, desiste e volta para casa.
+@export var lose_distance: float = 420.0
+## Intervalo mínimo entre o fim de um ataque e o próximo aviso.
+@export var attack_cooldown: float = 0.45
+
+@export_group("Atacar")
+@export var windup_time: float = 0.5
+## A mira acompanha o player até faltar este tempo para o mergulho.
+@export var aim_lock_time: float = 0.12
+## Mira à frente de quem corre: prevê onde o player estará quando ela chegar (tempo da trava
+## + tempo de voo) e usa esta fração da previsão (1 = previsão inteira; 0 = mira no player).
+## Correr reto não basta para desviar; é preciso mudar de direção, pular ou dar dash na hora.
+@export_range(0.0, 1.5) var aim_lead: float = 1.0
 ## Velocidade do recuo durante o aviso.
-@export var recoil_speed: float = 55.0
-@export var dive_speed: float = 340.0
-## Duração máxima do mergulho (com 340 px/s, 0,75 s ≈ 255 px ≈ 8 tiles).
-@export var dive_time: float = 0.75
-@export var recover_time: float = 0.5
+@export var recoil_speed: float = 25.0
+@export var dive_speed: float = 520.0
+## Duração máxima do mergulho (520 px/s × 0,5 s ≈ 260 px ≈ 8 tiles): passa do ponto mirado.
+@export var dive_time: float = 0.5
+@export var recover_time: float = 0.35
 @export var return_speed: float = 110.0
-@export var attack_cooldown: float = 0.9
 @export var attack_damage: int = 30
 ## Gravidade da queda ao morrer.
 @export var death_gravity: float = 700.0
@@ -45,13 +75,15 @@ enum AiState { HOVER, WINDUP, DIVE, RECOVER, RETURN }
 @onready var cooldown_timer: Timer = $CooldownTimer
 
 var ai_state: AiState = AiState.HOVER
+## Player perseguido. Uma vez visto, só é esquecido longe (lose_distance) ou morto.
 var target: Player = null
-## Direção do mergulho (fixada no fim do aviso).
+## Direção do mergulho (acompanha o player no aviso e trava no fim).
 var dive_direction: Vector2 = Vector2.DOWN
 
 var _home: Vector2
 var _hover_time: float = 0.0
 var _drift_direction: int = 1
+var _chase_time: float = 0.0
 
 func _ready() -> void:
 	gravity = 0.0
@@ -62,25 +94,28 @@ func _ready() -> void:
 	(visual as EnemyMothVisuals).setup(self)
 
 	detection_area.body_entered.connect(_on_detection_body_entered)
-	detection_area.body_exited.connect(_on_detection_body_exited)
 	attack_hitbox.area_entered.connect(_on_attack_hitbox_area_entered)
 	state_timer.timeout.connect(_on_state_timer_timeout)
 	cooldown_timer.wait_time = attack_cooldown
 
 func _ai_process(delta: float) -> void:
+	if _should_give_up():
+		target = null
+		if ai_state == AiState.CHASE:
+			_set_ai_state(AiState.RETURN)
+
 	match ai_state:
 		AiState.HOVER:
 			_hover(delta)
-			if _can_see_target() and cooldown_timer.is_stopped():
-				_start_windup()
+			if target != null:
+				_start_chase()
+
+		AiState.CHASE:
+			_chase(delta)
 
 		AiState.WINDUP:
-			if target != null:
-				var away := (global_position - target.global_position).normalized()
-				velocity = away * recoil_speed
-				set_facing(1 if target.global_position.x > global_position.x else -1)
-			else:
-				velocity = Vector2.ZERO
+			_aim()
+			_windup_drift()
 
 		AiState.DIVE:
 			# bateu em algo no passo anterior: o mergulho acaba
@@ -90,13 +125,15 @@ func _ai_process(delta: float) -> void:
 			velocity = dive_direction * dive_speed
 
 		AiState.RECOVER:
-			velocity = velocity.move_toward(Vector2.ZERO, 900.0 * delta)
+			velocity = velocity.move_toward(Vector2.ZERO, 1200.0 * delta)
 
 		AiState.RETURN:
+			if target != null:
+				_start_chase()
+				return
 			var to_home := _home - global_position
 			if to_home.length() < 6.0:
 				_set_ai_state(AiState.HOVER)
-				cooldown_timer.start()
 				return
 			velocity = to_home.normalized() * return_speed
 			set_facing(1 if to_home.x > 0.0 else -1)
@@ -111,12 +148,61 @@ func _hover(delta: float) -> void:
 		_drift_direction = 1
 	var target_y := _home.y + wave
 	velocity = Vector2(_drift_direction * hover_speed, (target_y - global_position.y) * 6.0)
-	if target != null:
-		set_facing(1 if target.global_position.x > global_position.x else -1)
-	else:
-		set_facing(_drift_direction)
+	set_facing(_drift_direction)
 
-## Vê o player: ele está na área de detecção e não há parede no meio.
+## Voa (com inércia) até o ponto de ataque do lado em que está; lá, se vê o player, avisa.
+func _chase(delta: float) -> void:
+	_chase_time += delta
+	_hover_time += delta
+	var side := 1.0 if global_position.x >= target.global_position.x else -1.0
+	var wave := sin(_hover_time * TAU / hover_period) * hover_amplitude
+	var point := target.global_position + Vector2(attack_offset.x * side, attack_offset.y + wave)
+	var to_point := point - global_position
+	var desired := to_point.limit_length(chase_speed) if to_point.length() > 4.0 else Vector2.ZERO
+	velocity = velocity.move_toward(desired, chase_acceleration * delta)
+	set_facing(1 if target.global_position.x > global_position.x else -1)
+
+	var rested := cooldown_timer.is_stopped()
+	var in_place := to_point.length() <= attack_point_radius
+	if rested and (in_place or _chase_time >= max_chase_time) and _can_see_target():
+		_start_windup()
+
+## Mira no centro do player, até faltar aim_lock_time para o mergulho.
+func _aim() -> void:
+	if target == null or target.is_dead:
+		return
+	if state_timer.time_left <= aim_lock_time:
+		return
+	dive_direction = (_aim_point() - global_position).normalized()
+	set_facing(1 if dive_direction.x > 0.0 else -1)
+
+## No aviso ela recua devagar, mas acompanha a corrida do player (até chase_speed):
+## fugir em linha reta não aumenta a distância; é preciso desviar na hora certa.
+func _windup_drift() -> void:
+	var follow_x := 0.0
+	if target != null and not target.is_dead:
+		follow_x = clampf(target.velocity.x, -chase_speed, chase_speed)
+	velocity = Vector2(follow_x, 0.0) - dive_direction * recoil_speed
+
+## Onde ela mira: o centro do player, adiantado pela corrida dele.
+## O tempo de voo é recalculado duas vezes: quem foge aumenta a distância durante o mergulho.
+func _aim_point() -> Vector2:
+	var lead := Vector2(target.velocity.x * aim_lead, 0.0)
+	var point := target.global_position
+	for i in 2:
+		var flight := aim_lock_time + global_position.distance_to(point) / dive_speed
+		point = target.global_position + lead * flight
+	return point
+
+## Esquece o player: longe demais, morto ou passando por uma porta.
+func _should_give_up() -> bool:
+	if target == null:
+		return false
+	if not is_instance_valid(target) or target.is_dead:
+		return true
+	return global_position.distance_to(target.global_position) > lose_distance
+
+## Não há parede entre ela e o player.
 func _can_see_target() -> bool:
 	if target == null or target.is_dead:
 		return false
@@ -130,16 +216,17 @@ func _set_ai_state(state: AiState) -> void:
 	ai_state = state
 	ai_state_changed.emit(state)
 
+func _start_chase() -> void:
+	_chase_time = 0.0
+	_set_ai_state(AiState.CHASE)
+
 func _start_windup() -> void:
+	velocity = Vector2.ZERO
+	dive_direction = (_aim_point() - global_position).normalized()
 	_set_ai_state(AiState.WINDUP)
 	state_timer.start(windup_time)
 
 func _start_dive() -> void:
-	if target == null or target.is_dead:
-		_start_return()
-		return
-	# mira no meio do corpo do player, onde ele está AGORA (não persegue depois)
-	dive_direction = (target.global_position - global_position).normalized()
 	set_facing(1 if dive_direction.x > 0.0 else -1)
 	_set_ai_state(AiState.DIVE)
 	attack_hitbox.monitoring = true
@@ -150,30 +237,43 @@ func _start_recover() -> void:
 	_set_ai_state(AiState.RECOVER)
 	state_timer.start(recover_time)
 
-func _start_return() -> void:
-	_set_ai_state(AiState.RETURN)
+## Depois de tonta: persegue de novo de onde estiver (ou volta para casa, se perdeu o player).
+func _after_recover() -> void:
+	cooldown_timer.start()
+	if target != null:
+		_start_chase()
+	else:
+		_set_ai_state(AiState.RETURN)
 
 func _on_state_timer_timeout() -> void:
 	match ai_state:
 		AiState.WINDUP:
-			_start_dive()
+			_start_dive() # depois do aviso o mergulho sempre sai
 		AiState.DIVE:
 			_start_recover()
 		AiState.RECOVER:
-			_start_return()
+			_after_recover()
 
 func _on_attack_hitbox_area_entered(area: Area2D) -> void:
 	if area is HurtBox:
 		var damage := CombatCalculator.calculate_enemy_damage(attack_damage)
 		(area as HurtBox).take_damage(damage, global_position)
 
+## Entrou na área de visão (e não há parede no meio): passa a perseguir.
 func _on_detection_body_entered(body: Node2D) -> void:
-	if body is Player:
+	if body is Player and target == null:
 		target = body as Player
+		if not _can_see_target():
+			target = null # viu através da parede: ainda não
 
-func _on_detection_body_exited(body: Node2D) -> void:
-	if body == target:
-		target = null
+## A área de visão só serve para COMEÇAR a perseguição. Se o player entrou atrás de uma parede,
+## enquanto flutua (ou volta para casa) ela confere de novo quem está dentro.
+func _physics_process(delta: float) -> void:
+	if target == null and not is_dead and (ai_state == AiState.HOVER or ai_state == AiState.RETURN):
+		for body in detection_area.get_overlapping_bodies():
+			if body is Player:
+				_on_detection_body_entered(body)
+	super._physics_process(delta)
 
 ## Voadora: o empurrão do golpe vale nos dois eixos (de baixo para cima no pogo, por exemplo).
 func _apply_knockback(source_position: Vector2) -> void:
@@ -185,10 +285,15 @@ func _apply_knockback(source_position: Vector2) -> void:
 	knockback_timer.start()
 
 ## Levou um golpe no aviso ou no mergulho: o ataque é cancelado (recompensa quem acerta antes).
-func _on_damaged(_source_position: Vector2) -> void:
+## Apanhar sem estar perseguindo faz ela perseguir quem bateu.
+func _on_damaged(source_position: Vector2) -> void:
 	if ai_state == AiState.WINDUP or ai_state == AiState.DIVE:
 		state_timer.stop()
 		_start_recover()
+	if target == null and source_position != Vector2.INF:
+		for body in detection_area.get_overlapping_bodies():
+			if body is Player:
+				target = body as Player
 
 ## O empurrão termina: freia no ar (a base só freia o eixo x).
 func _on_knockback_timeout() -> void:
