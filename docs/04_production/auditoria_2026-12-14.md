@@ -276,6 +276,12 @@ já devem ser construídas com as lajes e a linguagem de buracos novas.
 
 ---
 
+## Decisões (14/12/2026)
+- **Abismo:** tira vida e devolve ao último chão seguro (como os espinhos; usa o `PlayerHazard`). A `KillZone` deixa de matar nos abismos.
+- **Laje de 1 corrente:** gira e derruba o player, depois volta (não cai de vez).
+- **Tela:** stretch `canvas_items`, aspect **keep**.
+- **Espaço vazio:** aguardando o desenvolvedor ver os prints dos candidatos A, B e C.
+
 ## Perguntas antes de implementar
 1. **Espaço vazio:** é o candidato **A** (sala 6, Galeria, o screenshot), o **B** (bolsão à direita do pilar na
    Área 3) ou o **C** (alto da Área 4)?
