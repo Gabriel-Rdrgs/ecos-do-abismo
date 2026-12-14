@@ -236,7 +236,7 @@ Fórmulas iniciais:
 
 - HP máximo: `HP = 100 + VIG * 20`
 - Stamina máxima: `STA_MAX = 50 + STA * 10`
-- Mana máxima: `MANA_MAX = 30 + (INT + FTH) * 8` (a mana é só para magia; o Eco é outro recurso, ver seção 7)
+- Mana máxima: `MANA_MAX = 20 + (INT + FTH) * 4` (a mana é só para magia e só enche ao descansar ou renascer; o Eco é outro recurso, ver seção 7). O Vagante Cinzento começa com 96: quatro Dardos de Eco. Cada ponto de INT ou FTH dá +4.
 
 (Dados para protótipo, ajustáveis por playtest.)
 
@@ -381,21 +381,21 @@ Todas começam no nível 1, com 10 em cada atributo de base + redistribuição d
 
 1. **Dardo de Eco** (Arcana)
    - Req: INT ≥ 10.
-   - Custo Eco: 8.
-   - Custo Stamina: 5.
+   - Custo de mana: 24.
+   - Custo Stamina: 8.
    - Dano base: 35 + INT * 0.7.
-   - Projétil rápido, alcance médio.
+   - Projétil rápido, alcance curto (280 px, ~9 tiles): no fim se desfaz.
 
 2. **Lança Cristalina** (Arcana)
    - Req: INT ≥ 14.
-   - Custo Eco: 16.
-   - Custo Stamina: 8.
+   - Custo de mana: 48.
+   - Custo Stamina: 12.
    - Dano base: 70 + INT * 0.9.
-   - Projétil mais lento, perfura inimigos.
+   - Projétil mais lento, perfura inimigos, alcance 360 px.
 
 3. **Luz Reconfortante** (Ritos)
    - Req: FTH ≥ 12.
-   - Custo Eco: 15.
+   - Custo de mana: 15 (a rever no mesmo equilíbrio das outras).
    - Custo Stamina: 5.
    - Cura: 60 HP em 6 segundos (10/s).
 
@@ -474,8 +474,8 @@ Duas opções (decidir na implementação):
 
        | Memória | Tipo | Espaços | Efeito |
        |---|---|---|---|
-       | Dardo de Eco | Magia (Arcana) | 1 | 35 + INT×0,7, um alvo (começa equipada) |
-       | Lança Cristalina | Magia (Arcana) | 2 | 70 + INT×0,9, lenta, atravessa inimigos; mana 16, INT 14 |
+       | Dardo de Eco | Magia (Arcana) | 1 | 35 + INT×0,7, um alvo, alcance curto; mana 24 (começa equipada) |
+       | Lança Cristalina | Magia (Arcana) | 2 | 70 + INT×0,9, lenta, atravessa inimigos; mana 48, INT 14 |
        | Olhar Faminto | Relíquia | 1 | +25% Eco dos inimigos |
        | Fôlego do Colosso | Relíquia | 2 | stamina recupera 40% mais rápido |
        | Coração de Âmbar | Relíquia | 2 | Lascas de Âmbar curam 40% mais |

@@ -53,7 +53,7 @@ Regras: Player → Layer 1/Mask 16. Chão/paredes → Layer 16/Mask 0. AttackAre
 ## Fórmulas de atributos
 - HP = 100 + VIG * 20
 - STA_MAX = 50 + STA * 10
-- MANA_MAX = 30 + (INT + FTH) * 8 (mana = magia; o **Eco** é o recurso ganho dos inimigos e perdido na morte)
+- MANA_MAX = 20 + (INT + FTH) * 4 (mana = magia; só enche ao descansar/renascer; o **Eco** é o recurso ganho dos inimigos e perdido na morte)
 
 ## Testes
 - Ainda não há testes automáticos. Ao implementar lógica de cálculo (dano, stats), proponha testes com GdUnit4 ou GUT e peça aprovação antes de adicionar o plugin.

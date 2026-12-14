@@ -17,7 +17,7 @@ func get_max_stamina() -> int:
 	return 50 + stamina * 10
 
 func get_max_mana() -> int:
-	return 30 + (intelligence + faith) * 8
+	return 20 + (intelligence + faith) * 4
 
 ## Para o save.
 func to_dict() -> Dictionary:

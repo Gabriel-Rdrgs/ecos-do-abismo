@@ -85,9 +85,11 @@
 - Chefe provisório na arena: Oco grande (escala 1,5, 450 de vida) até o Guardião das Sombras ficar pronto
 - `GameManager.current_player()`
 - Moldes para a IA pintar o tileset v2 já com as junções (`tools/art/terrain_templates.py`, `assets/source/moldes/`) e prompts em `docs/05_ai_handoffs/prompts_arte_tileset_v2.md`
+- `tests/magic_balance_check.gd`: mana máxima, custo do Dardo, quantos disparos cabem e alcance dos projéteis
 - `tests/ruinas_layout_check.gd`: portas das Ruínas, pulos da rota (topo da Galeria, buraco do Corredor, vão do dash) e porta do chefe
 
 ### Changed
+- **Magia rebalanceada** (ficava de longe disparando sem parar): mana máxima `20 + (INT + FTH) * 4` (era `30 + (INT + FTH) * 8`; o Vagante cai de 182 para 96); Dardo de Eco custa 24 de mana e 8 de stamina (era 8/5) e vai até 280 px (era 750); Lança Cristalina 48/12 (era 16/8), 360 px; intervalo entre magias 0,5 s (era 0,35). No fim do alcance o projétil se desfaz com a faísca. `lifetime` virou `max_range` (px)
 - **Tileset v2:** cenário das Ruínas com peças "dual grid" pintadas pela IA sobre moldes (16 combinações de vizinhos, com variações), no lugar das tiras coladas. Degraus, quinas e lajes finas vêm desenhados; plataforma vira laje caída; porta do chefe vira pilar do mesmo material
 - Sombra do cenário mais suave (só o fundo dos blocos grandes) e com alcance maior (sem bordas duras)
 - `tests/ruinas_layout_check.gd`: o dash do teste sai no alto do pulo (pela velocidade), não por tempo (o teste falhava às vezes)

@@ -32,7 +32,7 @@ enum State { IDLE, RUN, JUMP, FALL, ATTACK, DASH, CAST, HURT, DEAD, HEAL, REST }
 @export var dash_cooldown: float = 0.50
 @export var dash_stamina_cost: float = 18.0
 
-@export var spell_cooldown: float = 0.35
+@export var spell_cooldown: float = 0.5
 
 @export var stats: PlayerStats
 

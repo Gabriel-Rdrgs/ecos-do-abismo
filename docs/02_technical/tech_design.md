@@ -274,8 +274,9 @@ res://
 - `scripts/systems/combat_calculator.gd` — classe estática (`RefCounted` + `class_name CombatCalculator`), **não é autoload**. Centraliza `calculate_physical_damage(stats)` e `calculate_spell_damage(stats, base_damage, int_scaling, fth_scaling)`. Usada por `player_combat.gd` (dano físico) e `eco_projectile.gd` (dano do Dardo de Eco, `base_damage = 35` conforme `gdd.md` 6.3).
 
 ### Projéteis
-- `scenes/projectiles/eco_projectile.tscn` + `scripts/projectiles/eco_projectile.gd` — `class_name EcoProjectile` (Area2D, Layer 2, Mask 8 + 16). Dardo de Eco (GDD 6.3): só causa dano em `HurtBox`, some ao tocar o cenário (Layer 16) ou quando o `LifetimeTimer` acaba, acerta no máximo um alvo.
-- Custo do cast fica no player (`spell_mana_cost = 8`, `spell_stamina_cost = 5`). `player_magic.gd` espelha o `SpellSpawnPoint` conforme `facing_direction`.
+- `scenes/projectiles/eco_projectile.tscn` + `scripts/projectiles/eco_projectile.gd` — `class_name EcoProjectile` (Area2D, Layer 2, Mask 8 + 16). Dardo de Eco (GDD 6.3): só causa dano em `HurtBox`, some ao tocar o cenário (Layer 16) ou no fim do alcance, acerta no máximo um alvo.
+- Alcance: export `max_range` (px); o `LifetimeTimer` dura `max_range / speed` e, no fim, o projétil se desfaz com a faísca de impacto. Dardo 280 px; Lança Cristalina (`lanca_cristalina.tscn`) 360 px.
+- Custo do cast vem da `MemoryData` da magia (`data/memories/*.tres`: Dardo mana 24 / stamina 8, Lança 48 / 12). Intervalo entre magias: `spell_cooldown` do player (0,5 s). `player_magic.gd` espelha o `SpellSpawnPoint` conforme `facing_direction`.
 
 ### Cena de teste
 - `scenes/world/test_level.tscn`
@@ -285,6 +286,7 @@ res://
 - `tests/room_transition_check.gd`: chão de tiles, plataforma one-way, troca de sala (valores do player), morte em outra sala, sombra, veio coletado, Âncora, continuar e save antigo. Rodar na raiz do projeto:
   `godot --headless --path . -s res://tests/room_transition_check.gd` (sai com o número de falhas). Faz backup do save e devolve no fim.
 - `tests/ruinas_layout_check.gd`: toda porta das Ruínas leva a uma entrada existente; pulos com teclas simuladas (topo e desvio da Galeria, buraco do Corredor, vão da sala 7 sem/com dash); porta do chefe abre e continua aberta. Mesmo comando, trocando o arquivo.
+- `tests/magic_balance_check.gd`: mana máxima pela fórmula, custo do Dardo, número de disparos com a mana cheia e alcance do Dardo e da Lança.
 - Sem plugin (GUT/GdUnit4): é um script `SceneTree` simples. Não usa os tipos do jogo, porque com `-s` ele compila antes dos autoloads.
 
 ---
@@ -328,7 +330,7 @@ Conexão feita em `test_level.gd` via `hud.connect_to_player(player)`.
 ## Fórmulas de atributos
 - HP = 100 + VIG * 20
 - STA_MAX = 50 + STA * 10
-- MANA_MAX = 30 + (INT + FTH) * 8
+- MANA_MAX = 20 + (INT + FTH) * 4 (14/12/2026: era 30 + (INT + FTH) * 8; a magia ficava forte demais)
 
 ---
 
