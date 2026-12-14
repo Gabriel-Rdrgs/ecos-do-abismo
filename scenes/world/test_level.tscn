@@ -12,6 +12,7 @@
 [ext_resource type="PackedScene" path="res://scenes/world/game_camera.tscn" id="10_cam"]
 [ext_resource type="Script" path="res://scripts/world/enemy_respawner.gd" id="11_resp"]
 [ext_resource type="PackedScene" path="res://scenes/world/checkpoint.tscn" id="12_cp"]
+[ext_resource type="PackedScene" path="res://scenes/world/flask_shard.tscn" id="13_shard"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_swvrr"]
 size = Vector2(800, 40)
@@ -138,6 +139,9 @@ position = Vector2(1500, 209)
 
 [node name="Checkpoint" parent="." instance=ExtResource("12_cp")]
 position = Vector2(960, 235)
+
+[node name="FlaskShard" parent="." instance=ExtResource("13_shard")]
+position = Vector2(1180, 128)
 
 [node name="PlayerSpawn" type="Marker2D" parent="."]
 position = Vector2(80, 200)

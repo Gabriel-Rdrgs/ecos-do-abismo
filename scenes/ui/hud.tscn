@@ -7,6 +7,7 @@
 [ext_resource type="Texture2D" path="res://assets/ui/hud/preenchimento_mana.png" id="5_mana"]
 [ext_resource type="Texture2D" path="res://assets/ui/hud/medalhao.png" id="6_medal"]
 [ext_resource type="Texture2D" path="res://assets/ui/hud/icone_eco.png" id="7_eco"]
+[ext_resource type="Texture2D" path="res://assets/ui/hud/icone_frasco.png" id="8_flask"]
 
 [sub_resource type="Gradient" id="Gradient_glow"]
 offsets = PackedFloat32Array(0, 0.35, 1)
@@ -105,3 +106,27 @@ theme_override_colors/font_outline_color = Color(0.04, 0.04, 0.06, 1)
 theme_override_constants/outline_size = 5
 theme_override_font_sizes/font_size = 22
 text = "0"
+
+[node name="FlaskRow" type="HBoxContainer" parent="Root"]
+layout_mode = 0
+offset_left = 140.0
+offset_top = 96.0
+offset_right = 240.0
+offset_bottom = 126.0
+mouse_filter = 2
+theme_override_constants/separation = 6
+
+[node name="FlaskIcon" type="TextureRect" parent="Root/FlaskRow"]
+custom_minimum_size = Vector2(22, 30)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("8_flask")
+stretch_mode = 5
+
+[node name="FlaskLabel" type="Label" parent="Root/FlaskRow"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.88, 0.85, 0.76, 1)
+theme_override_colors/font_outline_color = Color(0.04, 0.04, 0.06, 1)
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 22
+text = "3"

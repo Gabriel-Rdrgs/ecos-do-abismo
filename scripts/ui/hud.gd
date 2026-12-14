@@ -2,7 +2,7 @@ extends CanvasLayer
 class_name Hud
 
 ## HUD do canto superior esquerdo: medalhão com o cristal, barras de vida, stamina e mana
-## (cena hud_bar.tscn) e o eco carregado (ícone + número que conta).
+## (cena hud_bar.tscn), o eco carregado (ícone + número que conta) e os frascos de cura.
 ## Escuta os sinais do player e do GameManager (eco perdido apaga o cristal).
 
 ## Tempo da contagem do número de eco ao ganhar eco.
@@ -14,6 +14,8 @@ class_name Hud
 @onready var medallion: TextureRect = $Root/Medallion
 @onready var crystal_glow: TextureRect = $Root/Medallion/CrystalGlow
 @onready var eco_label: Label = $Root/EcoRow/EcoLabel
+@onready var flask_icon: TextureRect = $Root/FlaskRow/FlaskIcon
+@onready var flask_label: Label = $Root/FlaskRow/FlaskLabel
 
 var _shown_eco: int = 0
 var _eco_tween: Tween
@@ -21,6 +23,7 @@ var _glow_tween: Tween
 
 func _ready() -> void:
 	_use_lining_numbers(eco_label)
+	_use_lining_numbers(flask_label)
 	_start_glow_pulse()
 
 ## A Alegreya SC desenha números "antigos" (o 0 parece um o minúsculo). Os recursos
@@ -40,6 +43,7 @@ func connect_to_player(player: Player) -> void:
 	player.stamina_changed.connect(_on_stamina_changed)
 	player.mana_changed.connect(_on_mana_changed)
 	player.eco_changed.connect(_on_eco_changed)
+	player.flask.flasks_changed.connect(_on_flasks_changed)
 	GameManager.eco_lost.connect(_on_eco_lost)
 	GameManager.eco_recovered.connect(_on_eco_recovered)
 
@@ -49,6 +53,7 @@ func connect_to_player(player: Player) -> void:
 	_on_stamina_changed(player.current_stamina, player.max_stamina)
 	_on_mana_changed(player.current_mana, player.max_mana)
 	_set_shown_eco(player.eco)
+	_on_flasks_changed(player.flask.current_flasks, player.flask.max_flasks)
 	_set_crystal_lit(not GameManager.has_lost_eco)
 
 func _on_hp_changed(current: int, maximum: int) -> void:
@@ -59,6 +64,11 @@ func _on_stamina_changed(current: float, maximum: float) -> void:
 
 func _on_mana_changed(current: int, maximum: int) -> void:
 	mana_bar.set_values(current, maximum)
+
+## Frascos restantes; sem nenhum, o ícone fica apagado.
+func _on_flasks_changed(current: int, _maximum: int) -> void:
+	flask_label.text = str(current)
+	flask_icon.modulate = Color(1, 1, 1) if current > 0 else Color(0.35, 0.35, 0.4)
 
 ## Ganhou eco: o número conta até o valor novo. Perdeu (morte): muda na hora.
 func _on_eco_changed(amount: int) -> void:

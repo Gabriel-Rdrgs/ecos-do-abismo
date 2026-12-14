@@ -71,6 +71,12 @@ res://
 - `scripts/player/player_combat.gd` — ataque físico. Liga a `AttackArea` durante o golpe, espelha a forma da hitbox conforme `facing_direction` e causa dano só em `HurtBox`
 - `scripts/player/player_magic.gd` — cast do Dardo de Eco
 - `scripts/player/player_dash.gd` — dash horizontal com custo de stamina
+- `scripts/player/player_flask.gd` (`class_name PlayerFlask`, nó `Flask` com `DrinkTimer`) — frascos de cura, ação `heal` (tecla **Q**):
+  - Só bebe no chão, fora de ataque/dash/magia/dano e com vida abaixo do máximo. Gasta o frasco na hora; o player fica no estado `HEAL`, sem outras ações, andando a `drink_move_factor` (25%) da velocidade.
+  - No fim de `drink_time` (0,7 s) chama `player.heal(heal_amount)` (150 HP). Levar dano antes **interrompe** (sem cura, frasco perdido).
+  - `base_flasks` = 3; cada Fragmento de Frasco soma 1 (`upgrades`, vai no save). Recarrega em `player.rest()` e `player.respawn()`.
+  - Sinais: `flasks_changed(current, maximum)` (HUD), `drink_started`, `drink_finished(healed)`, `drink_interrupted` (visual: tinta âmbar no sprite e `scenes/vfx/vfx_cura.tscn`, partículas `ParticleBurst`).
+  - Arte provisória: ícone desenhado por código (`assets/ui/hud/icone_frasco.png`) e animação `idle` no estado `HEAL`. Prompts da arte final em `prompts_arte_hud.md` (H5–H7).
 - `scripts/player/player_defense.gd` (nó `Defense`) — escuta a `HurtBox` do player. Ignora golpes durante o dash e por `invulnerability_time` (0,6 s) após levar dano; aplica knockback (`knockback_velocity`, `knockback_time`, flag `player.is_knocked_back`) e chama `player.take_damage()`. Emite `invulnerability_changed(active)` (o visual pisca). `kill()` ignora i-frames.
 - `scripts/player/player_visuals.gd` (nó `Visuals`) — escuta `state_changed` e `facing_changed` e toca as animações do `AnimationPlayer`; na morte cria `scenes/player/player_corpse.tscn` (animação de morte que some sozinha)
 
@@ -141,6 +147,7 @@ res://
 - Morte: para de seguir (o jogador vê onde morreu). `respawned`: salta para o player sem suavizar (`reset_smoothing()`).
 
 ### Morte e renascimento
+- `scenes/world/flask_shard.tscn` + `scripts/world/flask_shard.gd` (`class_name FlaskShard`, Layer 0 / Mask 1): Fragmento de Frasco. Ao tocar: `player.flask.add_upgrade()` e `GameManager.register_collected(self, player)`; não volta depois de coletado. Na `test_level` fica sobre a plataforma (x 1180).
 - `scripts/autoload/game_manager.gd` (autoload `GameManager`):
   - `begin_level(level, player, default_spawn)` — **toda fase chama no `_ready()`**, antes de `camera.follow` (a `test_level` passa o `Marker2D` `PlayerSpawn`). Registra fase e player, define o renascimento padrão e aplica o save pendente (ver "Save em disco").
   - `set_respawn_point(position)` — troca o ponto de renascimento.
@@ -186,7 +193,7 @@ res://
    "lost_eco": {"amount": 15, "position": [1400, 207]},
    "lit_checkpoints": ["Checkpoint"]}
   ```
-  `lost_eco` é `null` quando não há sombra. `lit_checkpoints` são caminhos de nó relativos à raiz da fase.
+  `lost_eco` é `null` quando não há sombra. `lit_checkpoints` e `collected_items` são caminhos de nó relativos à raiz da fase. `player` também guarda `flask_upgrades`.
 - Quando salva: ao **descansar**, ao **morrer** (já com o eco perdido marcado: fechar o jogo não devolve o eco), ao **recuperar o eco** e ao **fechar a janela** (guarda o eco ganho desde o último descanso).
 - Ao continuar: o player acorda no último altar (ou no `PlayerSpawn`, se nunca descansou), com HP, stamina e mana cheios, o eco salvo, os altares acesos (`Checkpoint.light()`, sem clarão) e a sombra de eco no lugar. Os inimigos começam todos vivos.
 - "Novo jogo" zera o estado do `GameManager`, mas **não apaga** o save: ele só é sobrescrito no primeiro descanso/morte da nova partida.

@@ -41,6 +41,8 @@
 - Tela de título: "Continuar" (só com save válido), "Novo jogo" no lugar de "Começar"
 - Eco como recurso próprio: inimigos dão eco ao morrer (`EnemyBase.eco_reward`, Oco 40); HUD mostra "Eco: N"
 - Prompts de arte da HUD (`docs/05_ai_handoffs/prompts_arte_hud.md`)
+- Frascos de cura (`PlayerFlask`, tecla Q): 3 no começo, 150 HP após 0,7 s bebendo, dano interrompe; recarregam ao descansar e ao renascer; contador na HUD
+- Fragmento de Frasco (`FlaskShard`): +1 frasco máximo, coletado uma vez só (fica no save junto com `collected_items`)
 - HUD com arte: medalhão com cristal (apaga com eco perdido), barras de vida/stamina/mana com moldura de pedra, rastro de dano e comprimento proporcional ao máximo, ícone e contador de eco (`scenes/ui/hud_bar.tscn`)
 - Estilo de botão no `tema_padrao.tres`
 - Arte do altar de descanso, chama de eco animada e anel de luz ao descansar

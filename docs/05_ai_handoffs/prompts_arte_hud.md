@@ -123,3 +123,54 @@ Cole na mesma conversa, depois da imagem:
 - "Less ornate, simpler and more worn."
 - "Make it flatter, no perspective, perfectly straight horizontal edges."
 - "Use a perfectly flat magenta #FF00FF background, no gradient, no shadow."
+
+---
+
+## 5. Frascos de cura (arte provisória hoje)
+
+Os frascos já funcionam no jogo, mas com arte provisória: um frasco âmbar desenhado por código
+(`assets/ui/hud/icone_frasco.png`). O mesmo desenho aparece no Fragmento de Frasco da fase.
+A cor da cura é **âmbar quente**, para não confundir com o teal do Eco nem com o azul da mana.
+
+### H5. Ícone do frasco (HUD)
+```
+STYLE GUIDE — "Ecos do Abismo", a 2D side-scrolling dark fantasy metroidvania.
+Mood: ruin, melancholy, mystery, corrupted spirituality. NOT clean medieval fantasy, NOT cartoonish, NOT anime.
+Rendering: stylized hand-painted 2D game UI icon, crisp readable silhouette, soft shading, clean edges.
+Palette (base): cold greys, faded black, aged off-white, worn gold, dark mineral brown.
+
+Create a single small game ICON: an old healing FLASK seen from the side. A round-bellied flask of thick, slightly cloudy glass with a short neck, a worn-gold metal collar and a dark cork. Inside, a warm glowing AMBER liquid (around #E8963A) fills about two thirds of the flask, with a soft pale-gold highlight.
+Simple, bold silhouette that reads clearly at 28 px tall. Upright, centered.
+Canvas 512x512, flask about 400 px tall, centered. Flat solid magenta (#FF00FF) background. No text, no frame, no shadow.
+```
+Salvar: `hud_icone_frasco_01.png`
+
+### H6. Fragmento de Frasco (item na fase)
+O item que aumenta o número de frascos. Ele fica flutuando no cenário.
+```
+STYLE GUIDE — "Ecos do Abismo", a 2D side-scrolling dark fantasy metroidvania.
+Mood: ruin, melancholy, mystery, corrupted spirituality. NOT clean medieval fantasy, NOT cartoonish, NOT anime.
+Rendering: stylized hand-painted 2D game art, crisp readable silhouette, soft glow, clean edges.
+Palette (base): cold greys, faded black, aged off-white, worn gold, dark mineral brown.
+
+Create a single small collectible ITEM for a 2D side-view game: a curved SHARD of a broken glass flask, with a piece of the worn-gold collar still attached. A few drops of warm glowing AMBER liquid (around #E8963A) cling to the inside of the glass, giving off a soft amber glow.
+Must read clearly at 32 px tall. Upright, centered, slightly tilted.
+Canvas 512x512, item about 360 px tall, centered. Flat solid magenta (#FF00FF) background. No text, no frame, no shadow.
+```
+Salvar: `item_fragmento_frasco_01.png`
+
+### H7. Eco-Vagante bebendo o frasco (4 quadros)
+Use as regras do `prompts_arte_player_feel_1.md`: anexe `assets/source/ecovagante_referencia_01.jpg`
+e cole o bloco de estilo de lá. Hoje o jogo usa a animação parada (idle) com um brilho âmbar.
+```
+[cole o STYLE GUIDE do prompts_arte_player_feel_1.md]
+
+Using the attached reference sheet, create a horizontal sprite strip of 4 frames of the character DRINKING a healing flask, pure side view facing RIGHT, same character, scale and colors.
+The sword stays lowered in the right hand; the small round flask with glowing AMBER liquid is held in the LEFT hand.
+Frame 1: left hand brings the flask up toward the face.
+Frame 2: the hood tilts back slightly, the flask is lifted under the cloth mask (drinking).
+Frame 3: the flask lowers, a soft warm amber glow spreads over the chest.
+Frame 4: recovery — arm lowering, glow fading.
+Frames 512x512 each, left to right, no gaps (total 2048x512). Feet baseline consistent. Flat solid magenta (#FF00FF) background. No ground shadow, no text, no frame borders.
+```
+Salvar: `ecovagante_beber_tira.png`

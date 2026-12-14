@@ -88,6 +88,8 @@ Cada fase só começa quando a anterior estiver estável o suficiente para não 
 | Programação | Sistema de câmera com limites | ✅ |
 | Programação | Checkpoint (descanso, renascimento, inimigos voltam) | ✅ |
 | Programação | Save básico (salvar em disco) | ✅ |
+| Programação | Frascos de cura + fragmento que aumenta os usos | ✅ |
+| Programação | HUD com arte (barras, medalhão, eco, frascos) | ✅ |
 | Programação | Chefe: Guardião das Sombras (moveset básico) | ⬜ |
 | Assets | Tileset de pedra das Ruínas Cinzentas | ⬜ |
 | Assets | Background em parallax | ⬜ |

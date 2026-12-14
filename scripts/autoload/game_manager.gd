@@ -22,6 +22,8 @@ var has_respawn_point: bool = false
 
 ## Caminhos (relativos à raiz da fase) dos altares já acesos, para o save.
 var lit_checkpoints: Array[String] = []
+## Caminhos dos itens já coletados (fragmentos de frasco etc.): não voltam ao continuar.
+var collected_items: Array[String] = []
 
 var _eco_shadow_instance: Node = null
 ## Fase e player atuais (registrados por begin_level).
@@ -121,6 +123,14 @@ func try_recover_eco(player: Player) -> void:
     eco_recovered.emit(recovered)
     _save(player)
 
+## Item pego uma vez só (ex.: FlaskShard): guarda o caminho e salva na hora.
+func register_collected(item: Node, player: Player) -> void:
+    if is_instance_valid(_level):
+        var path := str(_level.get_path_to(item))
+        if not collected_items.has(path):
+            collected_items.append(path)
+    _save(player)
+
 ## Chamado pelo EnemyBase ao morrer: o player ganha o eco do inimigo.
 func on_enemy_killed(enemy: EnemyBase) -> void:
     if enemy.eco_reward > 0 and is_instance_valid(_player) and not _player.is_dead:
@@ -150,6 +160,7 @@ func _reset_state() -> void:
     respawn_position = Vector2.ZERO
     has_respawn_point = false
     lit_checkpoints.clear()
+    collected_items.clear()
     _eco_shadow_instance = null
     _player_to_respawn = null
     _respawn_timer.stop()
@@ -168,9 +179,10 @@ func _build_save_data(player: Player) -> Dictionary:
         "scene": _level.scene_file_path,
         "respawn_position": [respawn_position.x, respawn_position.y],
         "has_respawn_point": has_respawn_point,
-        "player": {"eco": player.eco},
+        "player": {"eco": player.eco, "flask_upgrades": player.flask.upgrades},
         "lost_eco": null,
         "lit_checkpoints": lit_checkpoints.duplicate(),
+        "collected_items": collected_items.duplicate(),
     }
     if has_lost_eco:
         data["lost_eco"] = {
@@ -189,6 +201,13 @@ func _apply_save(data: Dictionary, level: Node, player: Player) -> void:
     var player_data: Variant = data.get("player")
     if player_data is Dictionary:
         player._set_eco(int((player_data as Dictionary).get("eco", 0)))
+        player.flask.set_upgrades(int((player_data as Dictionary).get("flask_upgrades", 0)))
+
+    for path: Variant in data.get("collected_items", []):
+        var item := level.get_node_or_null(NodePath(str(path)))
+        if item != null:
+            item.queue_free()
+        collected_items.append(str(path))
 
     for path: Variant in data.get("lit_checkpoints", []):
         var checkpoint := level.get_node_or_null(NodePath(str(path))) as Checkpoint

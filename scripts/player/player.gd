@@ -14,7 +14,7 @@ signal state_changed(previous: State, current: State)
 signal facing_changed(direction: int)
 
 ## Estados do player. Calculados a cada frame em _compute_state(), em ordem de prioridade.
-enum State { IDLE, RUN, JUMP, FALL, ATTACK, DASH, CAST, HURT, DEAD }
+enum State { IDLE, RUN, JUMP, FALL, ATTACK, DASH, CAST, HURT, DEAD, HEAL }
 
 @export var move_speed: float = 180.0
 @export var jump_velocity: float = -380.0
@@ -45,6 +45,7 @@ enum State { IDLE, RUN, JUMP, FALL, ATTACK, DASH, CAST, HURT, DEAD }
 @onready var magic: Node = $Magic
 @onready var dash: Node = $Dash
 @onready var defense: Node = $Defense
+@onready var flask: PlayerFlask = $Flask
 @onready var hurt_box: HurtBox = $HurtBox
 @onready var attack_duration_timer: Timer = $AttackDurationTimer
 @onready var attack_cooldown_timer: Timer = $AttackCooldownTimer
@@ -124,6 +125,8 @@ func _ready() -> void:
 		dash_cooldown_timer
 	)
 
+	flask.setup(self)
+
 	defense.setup(
 		self,
 		hurt_box,
@@ -160,7 +163,26 @@ func _physics_process(delta: float) -> void:
 
 	if not is_dashing and not is_knocked_back:
 		velocity.x = direction * move_speed
+		if flask.is_drinking:
+			velocity.x *= flask.drink_move_factor # bebendo: anda bem devagar
 
+	# Bebendo o frasco: nenhuma outra ação até terminar (é o risco de se curar).
+	if flask.is_drinking:
+		pass
+	elif Input.is_action_just_pressed("heal"):
+		flask.try_drink()
+	else:
+		_handle_action_input(direction)
+
+	combat.update_attack_area_direction()
+	move_and_slide()
+
+	if is_on_floor():
+		last_grounded_position = global_position
+
+	_update_state()
+
+func _handle_action_input(direction: float) -> void:
 	if Input.is_action_just_pressed("jump") and is_on_floor():
 		if current_stamina >= jump_stamina_cost and not is_dashing:
 			velocity.y = jump_velocity
@@ -174,14 +196,6 @@ func _physics_process(delta: float) -> void:
 
 	if Input.is_action_just_pressed("cast_spell"):
 		magic.try_cast_spell()
-
-	combat.update_attack_area_direction()
-	move_and_slide()
-
-	if is_on_floor():
-		last_grounded_position = global_position
-
-	_update_state()
 
 ## Os tempos editáveis no Inspector (exports) são a fonte única: copiados para os Timers.
 func _apply_timer_settings() -> void:
@@ -199,13 +213,15 @@ func _update_state() -> void:
 	state = new_state
 	state_changed.emit(previous, state)
 
-## Prioridade: morte > dano > dash > ataque > magia > ar > corrida > parado.
+## Prioridade: morte > dano > cura > dash > ataque > magia > ar > corrida > parado.
 ## ATTACK e CAST duram o golpe/conjuração + recuperação (enquanto o cooldown corre).
 func _compute_state() -> State:
 	if is_dead:
 		return State.DEAD
 	if not hurt_timer.is_stopped():
 		return State.HURT
+	if flask.is_drinking:
+		return State.HEAL
 	if is_dashing:
 		return State.DASH
 	if not can_attack:
@@ -223,10 +239,20 @@ func take_damage(amount: int) -> void:
 		return
 	current_hp = maxi(current_hp - amount, 0)
 	hp_changed.emit(current_hp, max_hp)
+	flask.interrupt() # apanhou bebendo: perde a cura
 	if current_hp <= 0:
 		_on_death()
 	else:
 		hurt_timer.start()
+
+## Recupera HP (sem passar do máximo). Devolve quanto curou de fato.
+func heal(amount: int) -> int:
+	if is_dead:
+		return 0
+	var before := current_hp
+	current_hp = mini(current_hp + amount, max_hp)
+	hp_changed.emit(current_hp, max_hp)
+	return current_hp - before
 
 ## Morte instantânea (queda em buraco, armadilhas letais).
 func kill() -> void:
@@ -251,6 +277,7 @@ func respawn() -> void:
 	hp_changed.emit(current_hp, max_hp)
 	_set_stamina(max_stamina)
 	_set_mana(max_mana)
+	flask.refill()
 
 	visible = true
 	collision_layer = _alive_collision_layer
@@ -259,7 +286,7 @@ func respawn() -> void:
 	_update_state()
 	respawned.emit()
 
-## Descanso no checkpoint: HP, stamina e mana cheios. O eco carregado não muda.
+## Descanso no checkpoint: HP, stamina, mana e frascos cheios. O eco carregado não muda.
 func rest() -> void:
 	if is_dead:
 		return
@@ -267,6 +294,7 @@ func rest() -> void:
 	hp_changed.emit(current_hp, max_hp)
 	_set_stamina(max_stamina)
 	_set_mana(max_mana)
+	flask.refill()
 	rested.emit()
 
 func _on_death() -> void:
