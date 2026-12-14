@@ -128,6 +128,8 @@
   - sombra do terreno sem a listra escura no fundo dos chãos grossos
 - `tests/game_feel_check.gd`
 
+- Pouso: o player emite `landed(velocidade_da_queda)` e `jumped`; o visual solta poeira (`scenes/vfx/vfx_dust.tscn`, `DustPuff`), achata o corpo (squash) e, em queda alta, treme a tela
+
 ### Changed
 - Eco Residual só cura ao acertar criaturas (parede rachada e espinhos não contam)
 - `EnemyMothVisuals` troca o desenho provisório por `Sprite2D` + `AnimationPlayer`

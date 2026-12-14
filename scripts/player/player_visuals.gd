@@ -8,6 +8,10 @@ const SLASH_VFX: PackedScene = preload("res://scenes/vfx/vfx_slash.tscn")
 const DASH_VFX: PackedScene = preload("res://scenes/vfx/vfx_dash.tscn")
 const POGO_VFX: PackedScene = preload("res://scenes/vfx/vfx_pogo_ressonancia.tscn")
 const HEAL_VFX: PackedScene = preload("res://scenes/vfx/vfx_cura_ambar.tscn")
+const DUST_VFX: PackedScene = preload("res://scenes/vfx/vfx_dust.tscn")
+## Pouso: abaixo disto não faz nada (descer um degrau); acima de HARD é "pouso pesado" (treme).
+const LAND_MIN_SPEED := 200.0
+const LAND_HARD_SPEED := 640.0
 ## Onde a luz da cura aparece: na runa do peito (relativo ao centro do corpo).
 const HEAL_VFX_OFFSET := Vector2(4, -12)
 
@@ -41,6 +45,10 @@ const ANIMATION_BY_STATE: Dictionary = {
 @onready var animation_player: AnimationPlayer = player.get_node("AnimationPlayer")
 @onready var blink_timer: Timer = $BlinkTimer
 
+## Escala original do sprite (o "amassar/esticar" volta para ela).
+var _base_scale: Vector2
+var _squash_tween: Tween
+
 func _ready() -> void:
 	player.state_changed.connect(_on_state_changed)
 	player.facing_changed.connect(_on_facing_changed)
@@ -59,7 +67,10 @@ func _ready() -> void:
 	var hazard := player.get_node("Hazard") as PlayerHazard
 	hazard.return_started.connect(_on_hazard_return_started)
 	hazard.return_finished.connect(_on_hazard_return_finished)
+	player.landed.connect(_on_landed)
+	player.jumped.connect(_on_jumped)
 	_on_facing_changed(player.facing_direction)
+	_base_scale = sprite.scale
 
 func _on_state_changed(_previous: Player.State, current: Player.State) -> void:
 	if current == Player.State.DEAD:
@@ -129,6 +140,36 @@ func _on_heal_applied(_healed: int) -> void:
 	var vfx := HEAL_VFX.instantiate() as Node2D
 	vfx.position = Vector2(HEAL_VFX_OFFSET.x * player.facing_direction, HEAL_VFX_OFFSET.y)
 	player.add_child(vfx) # acompanha o player
+
+## Pouso: poeira e o corpo "amassa" um instante (mais forte quanto maior a queda).
+## Pouso pesado: poeira grande e tremor leve da câmera.
+func _on_landed(fall_speed: float) -> void:
+	if fall_speed < LAND_MIN_SPEED:
+		return
+	var k := clampf((fall_speed - LAND_MIN_SPEED) / (LAND_HARD_SPEED - LAND_MIN_SPEED), 0.0, 1.0)
+	_spawn_dust(0.6 + k * 0.9)
+	_squash(Vector2(1.0 + 0.18 * (0.4 + k), 1.0 - 0.16 * (0.4 + k)), 0.16)
+	if fall_speed >= LAND_HARD_SPEED:
+		GameFeel.shake(3.0, 0.15)
+
+## Pulo: o corpo estica um pouco e levanta poeira fina.
+func _on_jumped() -> void:
+	_spawn_dust(0.45)
+	_squash(Vector2(0.88, 1.12), 0.14)
+
+func _squash(amount: Vector2, time: float) -> void:
+	if _squash_tween != null:
+		_squash_tween.kill()
+	sprite.scale = _base_scale * amount
+	_squash_tween = create_tween().set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	_squash_tween.tween_property(sprite, "scale", _base_scale, time)
+
+## Poeira nos pés, no mundo (fica no lugar).
+func _spawn_dust(strength: float) -> void:
+	var dust := DUST_VFX.instantiate() as DustPuff
+	dust.strength = strength
+	dust.global_position = player.global_position + Vector2(0, 26)
+	player.get_tree().current_scene.add_child(dust)
 
 func _on_facing_changed(direction: int) -> void:
 	sprite.flip_h = direction < 0

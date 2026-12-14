@@ -171,6 +171,7 @@ res://
 ### VFX
 - `scripts/vfx/sprite_vfx.gd` (`class_name SpriteVfx`, estende `Sprite2D`): avança os quadros de uma folha horizontal com o nó `FrameTimer` (`fps`, `first_frame`, `last_frame`, `loop`). Sem loop, se apaga no fim.
 - Cenas em `scenes/vfx/`: `vfx_slash` (criado por `player_visuals.gd` ao entrar em ATTACK, filho do player; a arte é espelhada ao olhar para a direita), `vfx_dash` (ao entrar em DASH, fica no mundo), `vfx_hit` (criado pelo `enemy_dummy.gd` ao levar dano), `vfx_eco_impact` (criado pelo `EcoProjectile` ao acertar alvo ou cenário).
+- `scripts/vfx/dust_puff.gd` (`class_name DustPuff`, `CPUParticles2D`, cena `vfx_dust`): poeira de uma vez só, com `strength` (escala quantidade e velocidade) e Timer que apaga o nó. Criada no mundo pelo `player_visuals.gd` nos sinais `landed` (pouso: poeira + squash; a partir de 640 px/s, tremor) e `jumped` (pulo do chão: poeira menor + stretch), e pelas lajes penduradas.
 - O `Sprite2D` do `EcoProjectile` usa `SpriteVfx` em loop (quadros 0–3 de `vfx_eco_dart.png`).
 
 ### Cenário: tileset das Ruínas
@@ -320,7 +321,7 @@ res://
 ### Testes automáticos
 - `tests/room_transition_check.gd`: chão de tiles, plataforma one-way, troca de sala (valores do player), morte em outra sala, sombra, veio coletado, Âncora, continuar e save antigo. Rodar na raiz do projeto:
   `godot --headless --path . -s res://tests/room_transition_check.gd` (sai com o número de falhas). Faz backup do save e devolve no fim.
-- `tests/game_feel_check.gd`: stretch da tela, abismo que devolve sem matar, hitstop que volta ao normal, câmera olhando para baixo.
+- `tests/game_feel_check.gd`: stretch da tela, abismo que devolve sem matar, hitstop que volta ao normal, câmera olhando para baixo, pouso (sinal `landed` + poeira).
 - `tests/ruinas_v2_route_check.gd`: Áreas 1–4 do layout v2 — pulos com teclas simuladas, guiando no ar como um jogador (degrau e fosso do Despertar, beirais do Limiar e a viga de baixo para cima, as 8 lajes do Salão, o chão de baixo até o encontro das rotas, o desvio alto até a memória) e a queda do Despertar para a Escadaria.
 - `tests/ruinas_layout_check.gd`: toda porta das Ruínas leva a uma entrada existente; pulos com teclas simuladas (topo e desvio da Galeria, buraco do Corredor, vão da sala 7 sem/com dash); porta do chefe abre e continua aberta. Mesmo comando, trocando o arquivo.
 - `tests/mechanics_check.gd`: Dash travado no começo, ganho na sala 6, levado para outra sala e de volta ao continuar; parede rachada quebra no 3º golpe e fica aberta; porta de um lado só (lado errado não abre, lado certo abre, fica aberta).

@@ -12,6 +12,11 @@ signal rested
 ## Emitido quando o estado muda. Quem cuida do visual (player_visuals.gd) escuta este sinal.
 signal state_changed(previous: State, current: State)
 signal facing_changed(direction: int)
+## Tocou o chão depois de estar no ar. fall_speed = velocidade de queda no impacto (px/s).
+## Quem escuta: player_visuals.gd (poeira, "amassar"), lajes suspensas (balançam).
+signal landed(fall_speed: float)
+## Saiu do chão pulando (para a poeira e o "esticar" do pulo).
+signal jumped
 
 ## Estados do player. Calculados a cada frame em _compute_state(), em ordem de prioridade.
 enum State { IDLE, RUN, JUMP, FALL, ATTACK, DASH, CAST, HURT, DEAD, HEAL, REST }
@@ -199,8 +204,14 @@ func _physics_process(delta: float) -> void:
 	combat.update_attack_area_direction()
 	if hazard.is_returning:
 		velocity = Vector2.ZERO # congelado até reaparecer no chão seguro
+	var was_on_floor := is_on_floor()
+	var fall_speed := velocity.y
 	move_and_slide()
 	hazard.update()
+	if is_on_floor() and not was_on_floor and not hazard.is_returning:
+		landed.emit(fall_speed)
+	elif was_on_floor and not is_on_floor() and velocity.y < 0.0:
+		jumped.emit()
 
 	if is_on_floor():
 		last_grounded_position = global_position

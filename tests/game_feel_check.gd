@@ -70,6 +70,19 @@ func _run() -> void:
 	check(y1 > y0 + 60.0, "câmera: olha para baixo segurando S (%.0f → %.0f)" % [y0, y1])
 	check(absf(cam.global_position.y - y0) < 4.0, "câmera: volta ao soltar")
 
+	# 4) pouso: cair de uma altura emite `landed` com a velocidade da queda e solta poeira
+	var landings: Array[float] = []
+	p.connect("landed", func(speed: float) -> void: landings.append(speed))
+	p.global_position += Vector2(0, -160)
+	await wait(1.0)
+	check(landings.size() == 1, "pouso: sinal landed uma vez (%d)" % landings.size())
+	check(not landings.is_empty() and landings[0] > 300.0, "pouso: traz a velocidade da queda (%s)" % [landings])
+	var dust := 0
+	for c: Node in current_scene.get_children():
+		if c.get_script() != null and str(c.get_script().resource_path).ends_with("dust_puff.gd"):
+			dust += 1
+	check(dust >= 1, "pouso: solta poeira (%d)" % dust)
+
 	root.get_node("SaveManager").delete_save()
 	if had_save:
 		DirAccess.rename_absolute(BACKUP, SAVE)
