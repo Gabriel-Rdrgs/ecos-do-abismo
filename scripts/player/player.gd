@@ -45,7 +45,7 @@ enum State { IDLE, RUN, JUMP, FALL, ATTACK, DASH, CAST, HURT, DEAD, HEAL }
 @onready var magic: Node = $Magic
 @onready var dash: Node = $Dash
 @onready var defense: Node = $Defense
-@onready var flask: PlayerFlask = $Flask
+@onready var amber: PlayerAmber = $Amber
 @onready var hurt_box: HurtBox = $HurtBox
 @onready var attack_duration_timer: Timer = $AttackDurationTimer
 @onready var attack_cooldown_timer: Timer = $AttackCooldownTimer
@@ -125,7 +125,7 @@ func _ready() -> void:
 		dash_cooldown_timer
 	)
 
-	flask.setup(self)
+	amber.setup(self)
 
 	defense.setup(
 		self,
@@ -163,14 +163,14 @@ func _physics_process(delta: float) -> void:
 
 	if not is_dashing and not is_knocked_back:
 		velocity.x = direction * move_speed
-		if flask.is_drinking:
-			velocity.x *= flask.drink_move_factor # bebendo: anda bem devagar
+		if amber.is_healing:
+			velocity.x *= amber.heal_move_factor # curando: anda bem devagar
 
-	# Bebendo o frasco: nenhuma outra ação até terminar (é o risco de se curar).
-	if flask.is_drinking:
+	# Curando com o âmbar: nenhuma outra ação até terminar (é o risco de se curar).
+	if amber.is_healing:
 		pass
 	elif Input.is_action_just_pressed("heal"):
-		flask.try_drink()
+		amber.try_use()
 	else:
 		_handle_action_input(direction)
 
@@ -220,7 +220,7 @@ func _compute_state() -> State:
 		return State.DEAD
 	if not hurt_timer.is_stopped():
 		return State.HURT
-	if flask.is_drinking:
+	if amber.is_healing:
 		return State.HEAL
 	if is_dashing:
 		return State.DASH
@@ -239,7 +239,7 @@ func take_damage(amount: int) -> void:
 		return
 	current_hp = maxi(current_hp - amount, 0)
 	hp_changed.emit(current_hp, max_hp)
-	flask.interrupt() # apanhou bebendo: perde a cura
+	amber.interrupt() # apanhou antes da cura: perde a lasca
 	if current_hp <= 0:
 		_on_death()
 	else:
@@ -277,7 +277,7 @@ func respawn() -> void:
 	hp_changed.emit(current_hp, max_hp)
 	_set_stamina(max_stamina)
 	_set_mana(max_mana)
-	flask.refill()
+	amber.refill()
 
 	visible = true
 	collision_layer = _alive_collision_layer
@@ -286,7 +286,7 @@ func respawn() -> void:
 	_update_state()
 	respawned.emit()
 
-## Descanso no checkpoint: HP, stamina, mana e frascos cheios. O eco carregado não muda.
+## Descanso no checkpoint: HP, stamina, mana e lascas de âmbar cheios. O eco carregado não muda.
 func rest() -> void:
 	if is_dead:
 		return
@@ -294,7 +294,7 @@ func rest() -> void:
 	hp_changed.emit(current_hp, max_hp)
 	_set_stamina(max_stamina)
 	_set_mana(max_mana)
-	flask.refill()
+	amber.refill()
 	rested.emit()
 
 func _on_death() -> void:

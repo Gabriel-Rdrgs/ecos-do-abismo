@@ -71,18 +71,18 @@ res://
 - `scripts/player/player_combat.gd` — ataque físico. Liga a `AttackArea` durante o golpe, espelha a forma da hitbox conforme `facing_direction` e causa dano só em `HurtBox`
 - `scripts/player/player_magic.gd` — cast do Dardo de Eco
 - `scripts/player/player_dash.gd` — dash horizontal com custo de stamina
-- `scripts/player/player_flask.gd` (`class_name PlayerFlask`, nó `Flask` com `DrinkTimer`) — frascos de cura, ação `heal` (tecla **Q**):
-  - Só bebe no chão, fora de ataque/dash/magia/dano e com vida abaixo do máximo. Gasta o frasco na hora; o player fica no estado `HEAL`, sem outras ações, andando a `drink_move_factor` (25%) da velocidade.
-  - No fim de `drink_time` (0,7 s) chama `player.heal(heal_amount)` (150 HP). Levar dano antes **interrompe** (sem cura, frasco perdido).
-  - `base_flasks` = 3; cada Fragmento de Frasco soma 1 (`upgrades`, vai no save). Recarrega em `player.rest()` e `player.respawn()`.
-  - Sinais: `flasks_changed(current, maximum)` (HUD), `drink_started`, `drink_finished(healed)`, `drink_interrupted` (visual: tinta âmbar no sprite e `scenes/vfx/vfx_cura.tscn`, partículas `ParticleBurst`).
-  - Arte provisória: ícone desenhado por código (`assets/ui/hud/icone_frasco.png`) e animação `idle` no estado `HEAL`. Prompts da arte final em `prompts_arte_hud.md` (H5–H7).
+- `scripts/player/player_amber.gd` (`class_name PlayerAmber`, nó `Amber` com `UseTimer` e `RecoverTimer`) — cura com **Lascas de Âmbar** (GDD 7.4), ação `heal` (tecla **Q**):
+  - Só usa no chão, fora de ataque/dash/magia/dano e com vida abaixo do máximo. Gasta a lasca na hora; o player fica no estado `HEAL` (animação `heal`, linha 7 da folha), sem outras ações, andando a `heal_move_factor` (25%) da velocidade.
+  - Depois de `use_time` (0,45 s, quando a lasca se esfarela na arte) chama `player.heal(heal_amount)` (150 HP) e emite `heal_applied`; depois vem `recover_time` (0,3 s) ainda travado. Dano **antes** da cura interrompe (sem cura, lasca perdida); dano na recuperação só corta a animação.
+  - `base_shards` = 3; cada Veio de Âmbar soma 1 (`upgrades`, vai no save como `amber_upgrades`). Recarrega em `player.rest()` e `player.respawn()`.
+  - Sinais: `shards_changed(current, maximum)` (HUD troca o ícone cheio/gasto), `heal_started`, `heal_applied(healed)` (visual: `scenes/vfx/vfx_cura_ambar.tscn` na runa do peito), `heal_finished`, `heal_interrupted`.
+  - Arte: `assets/ui/hud/icone_ambar.png` / `icone_ambar_gasto.png`, `assets/sprites/world/ambar_veio.png`, `assets/vfx/vfx_cura_ambar.png` e a linha `heal` da folha do player, geradas por `build_amber()`, `build_vfx()` e `build_player_sheet()` (tira com recorte de acento âmbar, `EMBER`).
 - `scripts/player/player_defense.gd` (nó `Defense`) — escuta a `HurtBox` do player. Ignora golpes durante o dash e por `invulnerability_time` (0,6 s) após levar dano; aplica knockback (`knockback_velocity`, `knockback_time`, flag `player.is_knocked_back`) e chama `player.take_damage()`. Emite `invulnerability_changed(active)` (o visual pisca). `kill()` ignora i-frames.
 - `scripts/player/player_visuals.gd` (nó `Visuals`) — escuta `state_changed` e `facing_changed` e toca as animações do `AnimationPlayer`; na morte cria `scenes/player/player_corpse.tscn` (animação de morte que some sozinha)
 
 ### Estados e animação do player
 - `player.gd` tem `enum State { IDLE, RUN, JUMP, FALL, ATTACK, DASH, CAST, HURT, DEAD }`, calculado a cada frame em `_compute_state()` por prioridade: DEAD > HURT (`HurtTimer`, 0,25 s) > DASH > ATTACK (enquanto `can_attack` é falso: golpe + recuperação) > CAST (enquanto `can_cast_spell` é falso) > JUMP/FALL > RUN > IDLE. Mudanças emitem `state_changed(previous, current)`.
-- Visual: `Sprite2D` com `assets/sprites/player/ecovagante_sheet.png` (6 colunas × 7 linhas: idle, run, jump, attack, dash, cast, hurt/death). Célula 284×212, pés na linha 208. `offset = (0, -102)` coloca os pés na origem do Sprite, que fica em `(0, 28)` (base da colisão). Escala 1/3: 192 px na folha → **64 px no jogo**.
+- Visual: `Sprite2D` com `assets/sprites/player/ecovagante_sheet.png` (6 colunas × 8 linhas: idle, run, jump, attack, dash, cast, hurt/death). Célula 284×212, pés na linha 208. `offset = (0, -102)` coloca os pés na origem do Sprite, que fica em `(0, 28)` (base da colisão). Escala 1/3: 192 px na folha → **64 px no jogo**.
 - Colisão do player: 20×56. Pulo: `jump_velocity = -460` (~110 px de altura).
 - Animações no `AnimationPlayer` do `player.tscn` (track discreto em `Sprite2D:frame`). Ataque: espada estendida de 0,04 a 0,27 s, cobrindo a hitbox ativa (0 a 0,15 s).
 
@@ -147,7 +147,7 @@ res://
 - Morte: para de seguir (o jogador vê onde morreu). `respawned`: salta para o player sem suavizar (`reset_smoothing()`).
 
 ### Morte e renascimento
-- `scenes/world/flask_shard.tscn` + `scripts/world/flask_shard.gd` (`class_name FlaskShard`, Layer 0 / Mask 1): Fragmento de Frasco. Ao tocar: `player.flask.add_upgrade()` e `GameManager.register_collected(self, player)`; não volta depois de coletado. Na `test_level` fica sobre a plataforma (x 1180).
+- `scenes/world/amber_vein.tscn` + `scripts/world/amber_vein.gd` (`class_name AmberVein`, Layer 0 / Mask 1): Veio de Âmbar. Ao tocar: `player.amber.add_upgrade()` e `GameManager.register_collected(self, player)`; não volta depois de coletado. Na `test_level` fica sobre a plataforma (x 1180).
 - `scripts/autoload/game_manager.gd` (autoload `GameManager`):
   - `begin_level(level, player, default_spawn)` — **toda fase chama no `_ready()`**, antes de `camera.follow` (a `test_level` passa o `Marker2D` `PlayerSpawn`). Registra fase e player, define o renascimento padrão e aplica o save pendente (ver "Save em disco").
   - `set_respawn_point(position)` — troca o ponto de renascimento.

@@ -8,7 +8,7 @@
 [ext_resource type="Script" uid="uid://bqibcpdcyq6td" path="res://scripts/player/player_magic.gd" id="6_75vfm"]
 [ext_resource type="Script" uid="uid://cdecsm7dpfvn1" path="res://scripts/player/player_dash.gd" id="7_0owmy"]
 [ext_resource type="Script" path="res://scripts/player/player_visuals.gd" id="8_vis"]
-[ext_resource type="Script" path="res://scripts/player/player_flask.gd" id="9_flask"]
+[ext_resource type="Script" path="res://scripts/player/player_amber.gd" id="9_amber"]
 [ext_resource type="Script" path="res://scripts/player/player_defense.gd" id="9_def"]
 [ext_resource type="Script" uid="uid://b1va1nqipjkn0" path="res://scripts/systems/hurt_box.gd" id="10_hurt"]
 
@@ -169,6 +169,24 @@ tracks/0/keys = {
 "values": [36, 37]
 }
 
+[sub_resource type="Animation" id="Animation_heal"]
+resource_name = "heal"
+length = 0.75
+loop_mode = 0
+step = 0.01
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 0
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.45, 0.62),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [42, 43, 44, 45]
+}
+
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_player"]
 _data = {
 &"idle": SubResource("Animation_idle"),
@@ -178,7 +196,8 @@ _data = {
 &"attack": SubResource("Animation_attack"),
 &"dash": SubResource("Animation_dash"),
 &"cast": SubResource("Animation_cast"),
-&"hurt": SubResource("Animation_hurt")
+&"hurt": SubResource("Animation_hurt"),
+&"heal": SubResource("Animation_heal")
 }
 
 [node name="Player" type="CharacterBody2D" unique_id=1697551249]
@@ -194,7 +213,7 @@ scale = Vector2(0.333, 0.333)
 texture = ExtResource("3_sheet")
 offset = Vector2(0, -102)
 hframes = 6
-vframes = 7
+vframes = 8
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1822825223]
 shape = SubResource("RectangleShape2D_dovo2")
@@ -240,10 +259,13 @@ script = ExtResource("6_75vfm")
 [node name="Dash" type="Node" parent="." unique_id=830612610]
 script = ExtResource("7_0owmy")
 
-[node name="Flask" type="Node" parent="."]
-script = ExtResource("9_flask")
+[node name="Amber" type="Node" parent="."]
+script = ExtResource("9_amber")
 
-[node name="DrinkTimer" type="Timer" parent="Flask"]
+[node name="UseTimer" type="Timer" parent="Amber"]
+one_shot = true
+
+[node name="RecoverTimer" type="Timer" parent="Amber"]
 one_shot = true
 
 [node name="HurtTimer" type="Timer" parent="."]

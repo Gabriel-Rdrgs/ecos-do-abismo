@@ -33,7 +33,8 @@ SRC = ROOT / "assets" / "source"
 
 STAND_PX = 192   # altura do personagem em pé na folha final
 COLUMNS = 6
-# (nome da linha na folha, arquivo em assets/source, quadros, altura_em_pe na imagem original)
+# (nome da linha na folha, arquivo em assets/source, quadros, altura_em_pe na imagem original
+#  [, cor de destaque para o recorte: padrão TEAL; use EMBER quando a tira tem brilho âmbar])
 ANIMS = [
     ("idle", "ecovagante_idle_tira.jpg", 4, 442),
     ("run", "ecovagante_run_tira.jpg", 6, 425),
@@ -42,6 +43,7 @@ ANIMS = [
     ("dash", "ecovagante_dash_tira.jpg", 3, 690),
     ("cast", "ecovagante_cast_tira.jpg", 4, 443),
     ("hurt_death", "ecovagante_hurt_death_tira.jpg", 6, 405),
+    ("heal", "ecovagante_cura_tira.jpg", 4, 444, "EMBER"),
 ]
 # (arquivo, saída, quadros, escala)
 VFX = [
@@ -51,6 +53,7 @@ VFX = [
     ("vfx_hit_tira.jpg", "vfx_hit.png", 3, 0.4),
     ("vfx_chama_eco_tira.jpg", "vfx_chama_eco.png", 6, 0.5),
     ("vfx_descanso_tira.jpg", "vfx_descanso.png", 4, 0.5),
+    ("vfx_cura_ambar_tira.jpg", "vfx_cura_ambar.png", 6, 0.5),
 ]
 # Teclas na ordem em que aparecem na imagem (linha de cima, depois a de baixo, da esquerda p/ direita)
 KEY_NAMES = ["e", "j", "k", "a", "d", "space", "shift"]
@@ -166,10 +169,11 @@ def anchor_x(fr: np.ndarray) -> float:
 
 def build_player_sheet() -> None:
     anims = {}
-    for name, file, n, stand_h in ANIMS:
+    for name, file, n, stand_h, *accent in ANIMS:
         s = STAND_PX / stand_h
         frames = []
-        for crop in split_frames(key_magenta(SRC / file), n):
+        rgba = key_color(SRC / file, EMBER if accent == ["EMBER"] else TEAL, MAGENTA)
+        for crop in split_frames(rgba, n):
             im = Image.fromarray(crop).resize(
                 (max(1, round(crop.shape[1] * s)), max(1, round(crop.shape[0] * s))), Image.LANCZOS)
             fr = np.asarray(im)
@@ -311,6 +315,23 @@ def build_hud() -> None:
     print("icone_eco:", im.size)
 
 
+def build_amber() -> None:
+    """Cura (Âmbar dos Colossos): ícones cheio/gasto da Lasca e o item Veio de Âmbar."""
+    rgba = key_color(SRC / "ambar_lasca_icone_01.jpg", EMBER, MAGENTA, solid_core=True)
+    lab, num = ndimage.label(rgba[..., 3] > 40, structure=np.ones((3, 3)))
+    boxes = sorted([b for b in ndimage.find_objects(lab) if (b[0].stop - b[0].start) > 300], key=lambda b: b[1].start)
+    assert len(boxes) == 2, f"esperava 2 lascas, achei {len(boxes)}"
+    hud = ROOT / "assets" / "ui" / "hud"
+    for name, b in zip(["icone_ambar", "icone_ambar_gasto"], boxes):
+        crop = rgba[b[0], b[1]]
+        im = save_scaled(crop, hud / f"{name}.png", 30 / crop.shape[0])
+        print(name, im.size)
+    item = crop_alpha(key_color(SRC / "ambar_veio_item_01.jpg", EMBER, MAGENTA, solid_core=True))
+    # 3x o tamanho no mundo (escala 1/3 no Godot, como os outros sprites): ~40 px no jogo
+    im = save_scaled(item, ROOT / "assets" / "sprites" / "world" / "ambar_veio.png", 120 / item.shape[0])
+    print("ambar_veio:", im.size)
+
+
 def build_vfx() -> None:
     for file, out_name, n, s in VFX:
         im = Image.fromarray(key_black(SRC / file))
@@ -334,5 +355,6 @@ if __name__ == "__main__":
     build_altar()
     build_ui()
     build_hud()
+    build_amber()
     build_vfx()
     build_textures()

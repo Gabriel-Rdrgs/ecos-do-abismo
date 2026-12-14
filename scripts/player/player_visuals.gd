@@ -6,9 +6,9 @@ extends Node
 const CORPSE_SCENE: PackedScene = preload("res://scenes/player/player_corpse.tscn")
 const SLASH_VFX: PackedScene = preload("res://scenes/vfx/vfx_slash.tscn")
 const DASH_VFX: PackedScene = preload("res://scenes/vfx/vfx_dash.tscn")
-const HEAL_VFX: PackedScene = preload("res://scenes/vfx/vfx_cura.tscn")
-## Brilho âmbar enquanto bebe o frasco.
-const DRINK_TINT := Color(1.25, 1.1, 0.85)
+const HEAL_VFX: PackedScene = preload("res://scenes/vfx/vfx_cura_ambar.tscn")
+## Onde a luz da cura aparece: na runa do peito (relativo ao centro do corpo).
+const HEAL_VFX_OFFSET := Vector2(4, -12)
 
 ## Onde o corte aparece, relativo ao player olhando para a direita (mesma altura da hitbox).
 const SLASH_OFFSET := Vector2(30, -8)
@@ -23,7 +23,7 @@ const ANIMATION_BY_STATE: Dictionary = {
 	Player.State.DASH: &"dash",
 	Player.State.CAST: &"cast",
 	Player.State.HURT: &"hurt",
-	Player.State.HEAL: &"idle", # provisório até existir a arte de beber o frasco
+	Player.State.HEAL: &"heal",
 }
 
 @onready var player: Player = get_parent() as Player
@@ -36,11 +36,9 @@ func _ready() -> void:
 	player.facing_changed.connect(_on_facing_changed)
 	player.get_node("Defense").invulnerability_changed.connect(_on_invulnerability_changed)
 	blink_timer.timeout.connect(_on_blink_timer_timeout)
-	# get_node e não player.flask: este _ready roda antes do _ready (e dos @onready) do player
-	var flask := player.get_node("Flask") as PlayerFlask
-	flask.drink_started.connect(_on_drink_started)
-	flask.drink_finished.connect(_on_drink_finished)
-	flask.drink_interrupted.connect(_on_drink_interrupted)
+	# get_node e não player.amber: este _ready roda antes do _ready (e dos @onready) do player
+	var amber := player.get_node("Amber") as PlayerAmber
+	amber.heal_applied.connect(_on_heal_applied)
 	_on_facing_changed(player.facing_direction)
 
 func _on_state_changed(_previous: Player.State, current: Player.State) -> void:
@@ -55,17 +53,11 @@ func _on_state_changed(_previous: Player.State, current: Player.State) -> void:
 		Player.State.DASH:
 			_spawn_dash_trail()
 
-func _on_drink_started() -> void:
-	sprite.self_modulate = DRINK_TINT
-
-func _on_drink_finished(_healed: int) -> void:
-	sprite.self_modulate = Color(1, 1, 1)
+## A lasca se esfarelou: veias de luz âmbar se abrem na runa do peito.
+func _on_heal_applied(_healed: int) -> void:
 	var vfx := HEAL_VFX.instantiate() as Node2D
-	vfx.position = Vector2(0, 4) # centro do corpo
+	vfx.position = Vector2(HEAL_VFX_OFFSET.x * player.facing_direction, HEAL_VFX_OFFSET.y)
 	player.add_child(vfx) # acompanha o player
-
-func _on_drink_interrupted() -> void:
-	sprite.self_modulate = Color(1, 1, 1)
 
 func _on_facing_changed(direction: int) -> void:
 	sprite.flip_h = direction < 0

@@ -31,6 +31,10 @@
     "hurt_death": {
       "row": 6,
       "frames": 6
+    },
+    "heal": {
+      "row": 7,
+      "frames": 4
     }
   }
 }

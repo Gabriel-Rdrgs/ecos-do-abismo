@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bnd3f0p6av3qa"
-path="res://.godot/imported/icone_frasco.png-ebe4ac80aa78142af77530763c8bed9e.ctex"
+uid="uid://blumhmt8pouwt"
+path="res://.godot/imported/ambar_veio.png-9b27a49cd3fd020b2152733a6164d120.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/ui/hud/icone_frasco.png"
-dest_files=["res://.godot/imported/icone_frasco.png-ebe4ac80aa78142af77530763c8bed9e.ctex"]
+source_file="res://assets/sprites/world/ambar_veio.png"
+dest_files=["res://.godot/imported/ambar_veio.png-9b27a49cd3fd020b2152733a6164d120.ctex"]
 
 [params]
 

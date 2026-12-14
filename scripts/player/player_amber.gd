@@ -1,0 +1,102 @@
+extends Node
+class_name PlayerAmber
+
+## Cura do player: Lascas de Âmbar (nó "Amber"). Conceito no GDD 7.4.
+## Apertar "heal" (tecla Q) usa uma lasca: o player aperta o âmbar contra a runa do peito.
+##   - use_time: tempo exposto até a cura acontecer (a lasca se esfarela). Dano antes disso
+##     interrompe: sem cura, e a lasca já foi gasta.
+##   - recover_time: braço descendo depois da cura; ainda sem outras ações.
+## Recarregam ao descansar e ao renascer. Cada Veio de Âmbar coletado dá +1 lasca máxima.
+## Nós filhos: UseTimer, RecoverTimer.
+
+signal shards_changed(current: int, maximum: int)
+signal heal_started
+## A cura aconteceu (é aqui que o efeito de luz toca).
+signal heal_applied(healed: int)
+## Acabou a animação inteira (fim da recuperação).
+signal heal_finished
+signal heal_interrupted
+
+## Lascas no começo do jogo (sem Veios de Âmbar).
+@export var base_shards: int = 3
+@export var heal_amount: int = 150
+@export var use_time: float = 0.45
+@export var recover_time: float = 0.3
+## Velocidade de andar durante a cura (fração da normal).
+@export var heal_move_factor: float = 0.25
+
+@onready var use_timer: Timer = $UseTimer
+@onready var recover_timer: Timer = $RecoverTimer
+
+var player: Player
+## Veios de Âmbar já coletados (vai no save).
+var upgrades: int = 0
+var max_shards: int
+var current_shards: int
+## true do aperto da tecla até o fim da recuperação.
+var is_healing: bool = false
+var _healed: bool = false
+
+func setup(p_player: Player) -> void:
+	player = p_player
+	use_timer.wait_time = use_time
+	recover_timer.wait_time = recover_time
+	use_timer.timeout.connect(_on_use_timer_timeout)
+	recover_timer.timeout.connect(_on_recover_timer_timeout)
+	set_upgrades(upgrades)
+
+func try_use() -> void:
+	if is_healing or current_shards <= 0:
+		return
+	if player.current_hp >= player.max_hp:
+		return # vida cheia: não gasta lasca à toa
+	if player.is_dead or player.is_dashing or not player.can_attack or not player.can_cast_spell:
+		return
+	if not player.is_on_floor() or not player.hurt_timer.is_stopped():
+		return
+	_set_current(current_shards - 1)
+	is_healing = true
+	_healed = false
+	use_timer.start()
+	heal_started.emit()
+
+## Levou dano ou morreu: antes da cura, ela não acontece (a lasca já foi gasta);
+## na recuperação, a cura já veio e só a animação é cortada.
+func interrupt() -> void:
+	if not is_healing:
+		return
+	is_healing = false
+	use_timer.stop()
+	recover_timer.stop()
+	if _healed:
+		heal_finished.emit()
+	else:
+		heal_interrupted.emit()
+
+func refill() -> void:
+	_set_current(max_shards)
+
+## Veio de Âmbar coletado: +1 no máximo e uma lasca a mais agora.
+func add_upgrade() -> void:
+	upgrades += 1
+	max_shards = base_shards + upgrades
+	_set_current(current_shards + 1)
+
+## Usado ao carregar o save.
+func set_upgrades(amount: int) -> void:
+	upgrades = maxi(amount, 0)
+	max_shards = base_shards + upgrades
+	_set_current(max_shards)
+
+func _set_current(value: int) -> void:
+	current_shards = clampi(value, 0, max_shards)
+	shards_changed.emit(current_shards, max_shards)
+
+func _on_use_timer_timeout() -> void:
+	_healed = true
+	heal_applied.emit(player.heal(heal_amount))
+	recover_timer.start()
+
+func _on_recover_timer_timeout() -> void:
+	is_healing = false
+	heal_finished.emit()
