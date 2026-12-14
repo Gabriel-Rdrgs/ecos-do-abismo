@@ -22,6 +22,8 @@ func setup(
 func try_dash(input_direction: float) -> void:
     if not player.can_dash or player.is_attacking:
         return
+    if not player.abilities.has(PlayerAbilities.DASH):
+        return # ainda não ganhou o Dash
     if player.current_stamina < player.dash_stamina_cost:
         return
 

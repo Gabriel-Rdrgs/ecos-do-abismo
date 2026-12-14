@@ -10,7 +10,7 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/world/ruinas/deco_estandarte.png" id="8_ryj6u"]
 [ext_resource type="Texture2D" path="res://assets/sprites/world/ruinas/deco_cristais.png" id="9_84ats"]
 [ext_resource type="Texture2D" path="res://assets/sprites/world/ruinas/deco_coluna_quebrada.png" id="10_ojlet"]
-[ext_resource type="PackedScene" path="res://scenes/world/tutorial_hint.tscn" id="11_8nfeo"]
+[ext_resource type="PackedScene" path="res://scenes/world/ability_pickup.tscn" id="12_nhjma"]
 [ext_resource type="PackedScene" path="res://scenes/world/memory_pickup.tscn" id="13_umdxe"]
 [ext_resource type="Script" path="res://scripts/world/room_entry.gd" id="15_rwn6j"]
 [ext_resource type="PackedScene" path="res://scenes/world/room_exit.tscn" id="16_ey5o2"]
@@ -96,11 +96,6 @@ offset = Vector2(0, -98)
 
 [node name="Hints" type="Node2D" parent="." unique_id=1268454296]
 
-[node name="Dica0" parent="Hints" unique_id=1596933992 instance=ExtResource("11_8nfeo")]
-position = Vector2(608, -521)
-key_labels = PackedStringArray()
-text = "Colosso Veloz: o Dash (em breve)"
-
 [node name="Items" type="Node2D" parent="." unique_id=1428317883]
 
 [node name="FragmentoDeMemoria" parent="Items" unique_id=982587868 instance=ExtResource("13_umdxe")]
@@ -109,6 +104,9 @@ position = Vector2(704, -172)
 [node name="OlharFaminto" parent="Items" unique_id=1793297740 instance=ExtResource("13_umdxe")]
 position = Vector2(64, -460)
 memory_id = "olhar_faminto"
+
+[node name="DashColossoVeloz" parent="Items" unique_id=1600836472 instance=ExtResource("12_nhjma")]
+position = Vector2(672, -467)
 
 [node name="Entries" type="Node2D" parent="." unique_id=83850842]
 

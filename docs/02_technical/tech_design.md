@@ -65,6 +65,7 @@ res://
 ### Player
 - `scenes/player/player.tscn` — cena principal do player
 - `scripts/player/player.gd` — controller principal (movimento, input, integração)
+- `scripts/player/player_abilities.gd` — `class_name PlayerAbilities`, nó `Abilities`: habilidades ganhas no mundo (`DASH`). `has(id)`, `unlock(id)` (sinal `ability_unlocked`), `to_list()`/`from_list()` para o save (`"abilities"` em `_player_data`). Export `starting_abilities` vazio: o jogo começa **sem Dash** (`player_dash.gd` ignora a tecla até ganhar). A `test_level` libera o Dash no `_ready` (depois do `begin_level`).
 - `scripts/player/player_stats.gd` — atributos, nível (`level`) e fórmulas; `to_dict()`/`from_dict()` para o save. O player usa uma **cópia** (`stats.duplicate()` no `_ready`) e `apply_stats()` recalcula vida, stamina e mana máximas.
 - **Mana x Eco** (são recursos diferentes):
   - **Mana** (`current_mana`/`max_mana`, sinal `mana_changed`): só para magia. Enche ao descansar e ao renascer.
@@ -238,6 +239,14 @@ res://
 - `GameManager.current_player()`: o player da sala atual (ou `null`), para quem não recebe o player por sinal (ex.: `BossGate`).
 - Salas de teste: `scenes/world/test_rooms/test_room_a.tscn` (Âncora, saída à direita) e `test_room_b.tscn` (saída à esquerda, buraco com KillZone, Oco, Veio de Âmbar).
 
+### Mecânicas de mundo (save como "coletado")
+- O GameManager, ao montar a sala, tira os nós já "coletados"; se o nó tiver `apply_collected()`, chama antes (a parede rachada apaga os tiles dela).
+- `scenes/world/ability_pickup.tscn` + `scripts/world/ability_pickup.gd` (`class_name AbilityPickup`, Area2D Mask 1): ao tocar, `player.abilities.unlock(ability_id)`, letreiro (`title`, `subtitle`) e save. O Dash fica em `ruinas_06_galeria.tscn` (`Items/DashColossoVeloz`, no topo).
+- `scenes/world/breakable_wall.tscn` + `scripts/world/breakable_wall.gd` (`class_name BreakableWall`): parede rachada feita de tiles **sólidos do próprio Terrain** (exports `terrain`, `cells: Rect2i` em tiles, `hits_to_break` = 3). `HurtBox` na Layer 8 / Mask 2 (como inimigo: ataque e magia contam) com a forma criada em código; rachaduras desenhadas por cima (uma de pista, +2 a cada golpe), poeira a cada golpe. No último golpe apaga os tiles (a arte se redesenha, sem emenda) e salva. Bater nela **não** ativa o Eco Residual (`player_combat.gd`).
+  - **Como usar:** pinte a parede como sólido no `Terrain`, instancie `breakable_wall.tscn` na sala (posição não importa), aponte `terrain` e escreva o retângulo das células em `cells`.
+- `scenes/world/one_way_door.tscn` + `scripts/world/one_way_door.gd` (`class_name OneWayDoor`, StaticBody2D Layer 5 / Mask 0, 32 × 128): atalho que só abre com E do lado `open_side` (-1 esquerda, 1 direita). `OpenZone`/`LockedZone` (72 px de cada lado) mostram "[E] Abrir" ou "Não abre deste lado". Ao abrir: salva, desliga a colisão e o pilar se desfaz (Tween). Visual: pilar de 4 tiles com `RuinTerrainArt`, como o `BossGate`.
+- Exemplos para testar na `test_level`: `ParedeRachada` (coluna 45, linhas 4–6 do Terrain) e `PortaDeUmLado` (abre pela esquerda).
+
 ### Ruínas Cinzentas (rascunho jogável)
 - `scenes/world/ruinas/ruinas_01_despertar.tscn` … `ruinas_09_visao.tscn` (layout em `docs/01_game_design/layout_ruinas_cinzentas.md`). "Novo jogo" (`title_screen.gd`, `first_scene`) começa na sala 1.
 - Todas seguem a mesma árvore: `Background`, `DecorBack`, `Terrain` (+`Art`), `Decor`, `Hints`, `Items`, `Entries`, `Exits`, `Enemies` (`EnemyRespawner`), `PlayerSpawn`, `Player`, `HUD`, `GameCamera`, `PauseMenu`, `RestMenu`.
@@ -286,6 +295,7 @@ res://
 - `tests/room_transition_check.gd`: chão de tiles, plataforma one-way, troca de sala (valores do player), morte em outra sala, sombra, veio coletado, Âncora, continuar e save antigo. Rodar na raiz do projeto:
   `godot --headless --path . -s res://tests/room_transition_check.gd` (sai com o número de falhas). Faz backup do save e devolve no fim.
 - `tests/ruinas_layout_check.gd`: toda porta das Ruínas leva a uma entrada existente; pulos com teclas simuladas (topo e desvio da Galeria, buraco do Corredor, vão da sala 7 sem/com dash); porta do chefe abre e continua aberta. Mesmo comando, trocando o arquivo.
+- `tests/mechanics_check.gd`: Dash travado no começo, ganho na sala 6, levado para outra sala e de volta ao continuar; parede rachada quebra no 3º golpe e fica aberta; porta de um lado só (lado errado não abre, lado certo abre, fica aberta).
 - `tests/magic_balance_check.gd`: mana máxima pela fórmula, custo do Dardo, número de disparos com a mana cheia e alcance do Dardo e da Lança.
 - Sem plugin (GUT/GdUnit4): é um script `SceneTree` simples. Não usa os tipos do jogo, porque com `-s` ele compila antes dos autoloads.
 

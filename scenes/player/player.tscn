@@ -12,6 +12,7 @@
 [ext_resource type="Script" path="res://scripts/player/player_rest.gd" id="11_rest"]
 [ext_resource type="Script" path="res://scripts/player/player_memories.gd" id="12_mem"]
 [ext_resource type="Script" path="res://scripts/player/player_transition.gd" id="13_trans"]
+[ext_resource type="Script" path="res://scripts/player/player_abilities.gd" id="14_abil"]
 [ext_resource type="Script" path="res://scripts/player/player_defense.gd" id="9_def"]
 [ext_resource type="Script" uid="uid://b1va1nqipjkn0" path="res://scripts/systems/hurt_box.gd" id="10_hurt"]
 
@@ -382,3 +383,6 @@ script = ExtResource("13_trans")
 
 [node name="WalkTimer" type="Timer" parent="Transition"]
 one_shot = true
+
+[node name="Abilities" type="Node" parent="."]
+script = ExtResource("14_abil")

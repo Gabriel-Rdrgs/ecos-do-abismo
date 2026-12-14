@@ -85,6 +85,10 @@
 - Chefe provisório na arena: Oco grande (escala 1,5, 450 de vida) até o Guardião das Sombras ficar pronto
 - `GameManager.current_player()`
 - Moldes para a IA pintar o tileset v2 já com as junções (`tools/art/terrain_templates.py`, `assets/source/moldes/`) e prompts em `docs/05_ai_handoffs/prompts_arte_tileset_v2.md`
+- **Dash como habilidade ganha:** o jogo começa sem Dash; ele fica na estátua do Colosso Veloz, no topo da Galeria (sala 6), e vai no save (`PlayerAbilities`, `AbilityPickup`)
+- **Parede rachada** (`BreakableWall`): tiles do Terrain que quebram com 3 golpes (ataque ou magia) e continuam abertos ao voltar
+- **Porta de um lado só** (`OneWayDoor`): atalho que abre com E só pelo lado certo; do outro, "Não abre deste lado"
+- `tests/mechanics_check.gd`: Dash travado/ganho/salvo, parede rachada e porta de um lado só
 - `tests/magic_balance_check.gd`: mana máxima, custo do Dardo, quantos disparos cabem e alcance dos projéteis
 - `tests/ruinas_layout_check.gd`: portas das Ruínas, pulos da rota (topo da Galeria, buraco do Corredor, vão do dash) e porta do chefe
 

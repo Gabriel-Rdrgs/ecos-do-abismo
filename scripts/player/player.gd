@@ -49,6 +49,7 @@ enum State { IDLE, RUN, JUMP, FALL, ATTACK, DASH, CAST, HURT, DEAD, HEAL, REST }
 @onready var memories: PlayerMemories = $Memories
 ## Andar sozinho ao sair/entrar por uma porta entre salas.
 @onready var transition: PlayerTransition = $Transition
+@onready var abilities: PlayerAbilities = $Abilities
 @onready var hurt_box: HurtBox = $HurtBox
 @onready var attack_duration_timer: Timer = $AttackDurationTimer
 @onready var attack_cooldown_timer: Timer = $AttackCooldownTimer

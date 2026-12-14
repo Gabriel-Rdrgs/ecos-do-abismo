@@ -275,6 +275,8 @@ func _place_at_entry(level: Node, player: Player, entry_id: StringName, fallback
 ## já acesos e recoloca a sombra de eco, se ela ficou nesta sala.
 func _apply_room_state(level: Node) -> void:
     for node: Node in _nodes_in_room(level, collected_items):
+        if node.has_method("apply_collected"):
+            node.call("apply_collected") # ex.: parede rachada apaga os tiles dela
         node.queue_free()
     for node: Node in _nodes_in_room(level, lit_checkpoints):
         if node is Checkpoint:
@@ -363,6 +365,7 @@ func _player_data(player: Player, with_vitals: bool) -> Dictionary:
         "amber_upgrades": player.amber.upgrades,
         "stats": player.stats.to_dict(),
         "memories": player.memories.to_dict(),
+        "abilities": player.abilities.to_list(),
     }
     if with_vitals:
         data["vitals"] = {
@@ -382,6 +385,8 @@ func _apply_player_data(player: Player, pd: Dictionary) -> void:
         player.apply_stats()
     if pd.get("memories") is Dictionary:
         player.memories.from_dict(pd["memories"])
+    if pd.get("abilities") is Array:
+        player.abilities.from_list(pd["abilities"])
     # "flask_upgrades": nome antigo (antes do Âmbar dos Colossos)
     player.amber.set_upgrades(int(pd.get("amber_upgrades", pd.get("flask_upgrades", 0))))
 

@@ -64,6 +64,7 @@ func _jump(scene: String, start: Vector2, dir: String, dash_after := -1.0, run :
 	change_scene_to_file(DIR + scene)
 	await wait(0.5)
 	var p: Node = current_scene.get_node("Player")
+	p.get("abilities").unlock(&"dash") # aqui só importa o pulo (o dash é ganho na sala 6)
 	for e: Node in current_scene.get_node("Enemies").get_children():
 		e.queue_free() # só o pulo importa aqui
 	p.global_position = start

@@ -1,0 +1,90 @@
+extends Node2D
+class_name BreakableWall
+
+## Parede rachada: um retângulo de tiles SÓLIDOS do Terrain (export `cells`) que quebra com golpes
+## (ataque ou magia, pela HurtBox na Layer 8, como um inimigo). Ao quebrar, os tiles são apagados
+## do Terrain (a arte do RuinTerrainArt se redesenha sozinha) e a parede vai para o save como
+## "coletada": ao voltar, o GameManager chama apply_collected() e ela já está aberta.
+## A rachadura desenhada por cima é a pista para o jogador; cresce a cada golpe.
+## Nós: HurtBox (forma criada em código), Dust (partículas), FreeTimer.
+
+@export var terrain: TileMapLayer
+## Células do Terrain (em tiles) que formam a parede.
+@export var cells: Rect2i = Rect2i(0, 0, 1, 3)
+@export var hits_to_break: int = 3
+@export var crack_color: Color = Color(0.08, 0.08, 0.1, 0.85)
+
+@onready var hurt_box: HurtBox = $HurtBox
+@onready var dust: CPUParticles2D = $Dust
+@onready var free_timer: Timer = $FreeTimer
+
+var _hits: int = 0
+var _broken: bool = false
+## Retângulo da parede nas coordenadas deste nó.
+var _rect: Rect2
+
+func _ready() -> void:
+	if terrain == null:
+		push_warning("[BreakableWall] %s sem Terrain." % name)
+		return
+	var tile := float(RuinTerrainArt.TILE)
+	var top_left := to_local(terrain.to_global(Vector2(cells.position) * tile))
+	_rect = Rect2(top_left, Vector2(cells.size) * tile)
+	var shape := RectangleShape2D.new()
+	shape.size = _rect.size
+	(hurt_box.get_node("CollisionShape2D") as CollisionShape2D).shape = shape
+	hurt_box.position = _rect.get_center()
+	dust.position = _rect.get_center()
+	dust.emission_rect_extents = _rect.size / 2.0
+	hurt_box.hurt.connect(_on_hurt)
+	free_timer.timeout.connect(queue_free)
+	queue_redraw()
+
+func _on_hurt(_amount: int, _source_position: Vector2) -> void:
+	if _broken:
+		return
+	_hits += 1
+	dust.amount = 8
+	dust.restart() # poeira a cada golpe
+	if _hits >= hits_to_break:
+		_break()
+	else:
+		queue_redraw()
+
+func _break() -> void:
+	var player := GameManager.current_player()
+	if player != null:
+		GameManager.register_collected(self, player)
+	apply_collected()
+	dust.amount = 40
+	dust.restart()
+	free_timer.start(dust.lifetime + 0.2)
+
+## Abre a parede: apaga os tiles e para de receber golpes (também ao carregar o save).
+func apply_collected() -> void:
+	_broken = true
+	hurt_box.set_deferred("monitorable", false)
+	if terrain != null:
+		for y: int in range(cells.position.y, cells.end.y):
+			for x: int in range(cells.position.x, cells.end.x):
+				terrain.erase_cell(Vector2i(x, y))
+	queue_redraw()
+
+## Rachaduras: linhas em zigue-zague, sempre as mesmas para a mesma parede (semente fixa).
+## Uma desde o começo (a pista); mais duas a cada golpe.
+func _draw() -> void:
+	if _broken or not _rect.has_area():
+		return
+	var rng := RandomNumberGenerator.new()
+	rng.seed = hash(cells)
+	var count := 1 + _hits * 2
+	for i: int in count:
+		var point := _rect.position + Vector2(rng.randf_range(0.2, 0.8), rng.randf_range(0.15, 0.85)) * _rect.size
+		var line := PackedVector2Array([point])
+		var heading := rng.randf_range(0.0, TAU)
+		for step: int in 5:
+			heading += rng.randf_range(-0.9, 0.9)
+			point += Vector2.from_angle(heading) * rng.randf_range(5.0, 10.0)
+			point = point.clamp(_rect.position + Vector2(3, 3), _rect.end - Vector2(3, 3))
+			line.append(point)
+		draw_polyline(line, crack_color, 1.5)

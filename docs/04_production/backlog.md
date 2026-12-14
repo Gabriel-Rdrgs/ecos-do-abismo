@@ -34,6 +34,7 @@ Itens organizados por prioridade e área. Cada item deve ser pequeno o suficient
 - [x] Separar lógica de combate em PlayerCombat.gd
 - [x] Separar lógica de magia em PlayerMagic.gd
 - [x] Revisar magia simples (eco_projectile)
+- [x] Rebalancear a magia: alcance curto (280 px), custo maior (Dardo 24), mana 20 + (INT + FTH) × 4
 - [x] Consolidar dummy/inimigo básico com HurtBox separado
 - [x] Criar GameManager autoload
 - [x] Criar CombatCalculator
@@ -89,11 +90,11 @@ Itens organizados por prioridade e área. Cada item deve ser pequeno o suficient
   - [x] Gerar as imagens M1 (junções), M2 (variações), M3 (beirais, laje com correntes, plataforma)
   - [x] Cortar em peças "dual grid" (16 combinações + variações) e trocar o `RuinTerrainArt`
   - [ ] Beiral com suporte: a IA pintou o suporte sobre os tijolos da parede (não encaixa no grid); pedir de novo como peça separada quando as áreas da v2 precisarem
-- [ ] Mecânicas da v2: parede rachada, portinha de um lado só, dash travado até ganhar (tudo no save)
+- [x] Mecânicas da v2: parede rachada, portinha de um lado só, dash travado até ganhar (tudo no save)
 - [ ] Mariposa de Cinza (IA com placeholder; arte depois)
 - [ ] Áreas 1–4 da v2
 - [ ] Áreas 5–9 da v2
-- [ ] Dash ganho na sala 6 (trava até ganhar, vai no save) e gate de dash na sala 7
+- [x] Dash ganho na sala 6 (trava até ganhar, vai no save) e gate de dash na sala 7
 - [ ] Atalho sala 7 → sala 3 (porta que só abre por um lado, no save)
 - [ ] Primeira visão animada (prompts em `docs/05_ai_handoffs/prompts_arte_visao.md`)
 - [ ] Fundo em camadas com parallax, névoa, partículas e sujeira na tela
