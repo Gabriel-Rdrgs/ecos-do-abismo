@@ -19,7 +19,7 @@ res://
 │   ├── player/
 │   ├── enemy/
 │   ├── ui/
-│   ├── world/
+│   ├── world/          (test_rooms/: salas de teste da transição)
 │   └── projectiles/
 ├── scripts/
 │   ├── player/
@@ -173,12 +173,12 @@ res://
 ### Morte e renascimento
 - `scenes/world/amber_vein.tscn` + `scripts/world/amber_vein.gd` (`class_name AmberVein`, Layer 0 / Mask 1): Veio de Âmbar. Ao tocar: `player.amber.add_upgrade()` e `GameManager.register_collected(self, player)`; não volta depois de coletado. Na `test_level` fica sobre a plataforma (x 1180).
 - `scripts/autoload/game_manager.gd` (autoload `GameManager`):
-  - `begin_level(level, player, default_spawn)` — **toda fase chama no `_ready()`**, antes de `camera.follow` (a `test_level` passa o `Marker2D` `PlayerSpawn`). Registra fase e player, define o renascimento padrão e aplica o save pendente (ver "Save em disco").
-  - `set_respawn_point(position)` — troca o ponto de renascimento.
+  - `begin_level(level, player, default_spawn)` — **toda fase/sala chama no `_ready()`**, antes de `camera.follow` (passa o `Marker2D` `PlayerSpawn`). Registra fase e player, aplica o save pendente ou os dados trazidos da sala anterior, põe o player no lugar (RoomEntry, Âncora ou fica no spawn), arruma a sala (`_apply_room_state`: itens já pegos somem, altares acesos, sombra de eco se ela ficou nesta sala) e clareia a tela. O `default_spawn` só vira ponto de renascimento se ainda não houver um (primeira fase de um jogo novo).
+  - `set_respawn_point(position)` — troca o ponto de renascimento para `position` **na sala atual** (`respawn_scene`).
   - `rest_at(player, spawn_position, checkpoint)` — chamado pelo checkpoint: troca o ponto de renascimento, marca o altar como aceso, chama `player.rest()`, emite `player_rested(player)` e salva.
   - `on_enemy_killed(enemy)` — chamado pelo `EnemyBase` ao morrer: dá `eco_reward` ao player.
   - `on_player_death(player)` — se o player tinha eco, guarda o valor, cria a sombra de eco no `last_grounded_position` e zera o eco. Se morrer com 0 de eco, a sombra anterior continua com o valor dela. Depois leva o player ao spawn (`move_to_spawn`) e inicia um `Timer` de 1,5 s.
-  - Ao fim do timer chama `player.respawn()` e emite `player_respawned(player)`.
+  - Ao fim do timer chama `player.respawn()` e emite `player_respawned(player)`. Se a Âncora fica **em outra sala** (`respawn_scene`), em vez disso carrega aquela sala (ver "Salas e transição").
   - A sombra de eco é filha da fase (não da raiz), então some junto quando a fase troca.
 - Player (`class_name Player`): sinais `died` e `respawned`; `kill()` para morte instantânea; ao morrer fica invisível, sem física e fora de todas as layers (não é apagado, então a HUD continua conectada). O player é movido ao spawn **na morte** e não no renascimento, porque a nova posição só chega ao servidor de física no passo seguinte.
 - `scenes/world/kill_zone.tscn` + `scripts/world/kill_zone.gd` (`class_name KillZone`, Layer 0 / Mask 1): chama `player.kill()`. Na `test_level` fica embaixo do chão.
@@ -210,12 +210,21 @@ res://
 - Os inimigos voltam ao descansar (`player_rested`) **e** quando o player renasce depois de morrer (`player_respawned`).
 - `test_level`: altar em x 960 (logo depois do buraco); renasce em x 982.
 
+### Salas e transição
+- A fase é dividida em **salas** (cenas separadas). Cada sala usa `scripts/world/room.gd` (`class_name Room`, igual ao `test_level.gd`): nós obrigatórios `Player`, `HUD`, `PlayerSpawn`, `GameCamera`; também `PauseMenu` e `RestMenu`.
+- `scenes/world/room_exit.tscn` + `scripts/world/room_exit.gd` (`class_name RoomExit`, `Area2D` Layer 0 / Mask 1): porta ou borda. Exports `target_scene` (arquivo `.tscn`) e `target_entry`. Player vivo encostou → `GameManager.change_room(target_scene, target_entry)`. Forma padrão 24×128 (`resource_local_to_scene`, cada instância pode mudar a sua com "Filhos editáveis").
+- `scripts/world/room_entry.gd` (`class_name RoomEntry`, `Marker2D`, grupo `room_entry`): ponto de chegada. Exports `entry_id` (único na sala) e `facing` (−1/1). Fica na altura do centro do player (topo do chão − 28) e **longe da RoomExit** da mesma porta (senão o player sai de novo).
+- `GameManager.change_room()`: `player.enter_transition()` (para, sem física, sem levar dano), guarda os dados do player (`_player_data(player, true)`: eco, atributos, memórias, veios **e** vida, stamina, mana, lascas, direção), escurece a tela (`ROOM_FADE_OUT_TIME` 0,25 s) e troca a cena. Na sala nova, `begin_level()` aplica esses dados no player novo, põe na `RoomEntry` e clareia (0,3 s).
+- **Renascimento entre salas**: entrar numa sala não muda o ponto de renascimento. Morrendo numa sala sem a última Âncora, a sombra fica nesta sala (`eco_lost_scene`) e, ao fim do `RESPAWN_DELAY`, a sala da Âncora é carregada (`Arrival.RESPAWN`); o player de lá já nasce cheio e recebe só o que é permanente (`_player_data(player, false)`).
+- `scenes/ui/screen_fade.tscn` + `scripts/ui/screen_fade.gd` (`class_name ScreenFade`, CanvasLayer layer 100, `process_mode = Always`): tela preta das transições, **filha do GameManager** (sobrevive à troca de cena). `fade_out(t)` → sinal `faded_out`; `fade_in(t)`; `clear()` (Novo jogo / Continuar).
+- Salas de teste: `scenes/world/test_rooms/test_room_a.tscn` (Âncora, saída à direita) e `test_room_b.tscn` (saída à esquerda, buraco com KillZone, Oco, Veio de Âmbar).
+
 ### Save em disco
 - `scripts/autoload/save_manager.gd` (autoload `SaveManager`, registrado **antes** do `GameManager`): só lê e grava o arquivo.
   - `save_game(data)`, `load_game() -> Dictionary` (`{}` se não houver save, se estiver corrompido, de outra versão ou se a fase não existir mais), `has_save()`, `delete_save()`.
   - Arquivo: `user://saves/save_01.json` (no editor: **Projeto > Abrir pasta de dados do usuário**). Grava num `.tmp` e depois renomeia, para um fechamento no meio da escrita não estragar o save antigo.
   - `SAVE_VERSION` (hoje 2; a 1 guardava a mana no campo "eco" e é ignorada): aumente se o formato mudar de um jeito incompatível.
-- O que vai no save é decidido pelo `GameManager` (`_build_save_data` / `_apply_save`):
+- O que vai no save é decidido pelo `GameManager` (`_build_save_data` / `_load_save_state`; os dados do player usam `_player_data` / `_apply_player_data`, os mesmos da troca de sala):
   ```json
   {"version": 1, "saved_at": 1765700000, "scene": "res://scenes/world/test_level.tscn",
    "respawn_position": [982, 207], "has_respawn_point": true,
@@ -223,15 +232,15 @@ res://
    "lost_eco": {"amount": 15, "position": [1400, 207]},
    "lit_checkpoints": ["Checkpoint"]}
   ```
-  `lost_eco` é `null` quando não há sombra. `lit_checkpoints` e `collected_items` são caminhos de nó relativos à raiz da fase. `player` também guarda `amber_upgrades`, `memories` (`known`, `equipped`, `extra_slots`) e `stats` (`PlayerStats.to_dict()`: nível e os 6 atributos; ao carregar, `from_dict()` + `player.apply_stats()`).
+  `scene` é a **sala da Âncora** (onde o player acorda ao continuar), não a sala onde ele estava. `lost_eco` é `null` quando não há sombra e tem `"scene"` (a sala da sombra). `lit_checkpoints` e `collected_items` são chaves `"res://…/sala.tscn::Caminho/Do/No"` (o mesmo nome de nó pode existir em várias salas); saves antigos, só com o caminho, são convertidos para a sala do save (`_saved_key`). `player` também guarda `amber_upgrades`, `memories` (`known`, `equipped`, `extra_slots`) e `stats` (`PlayerStats.to_dict()`: nível e os 6 atributos; ao carregar, `from_dict()` + `player.apply_stats()`).
 - Quando salva: ao **descansar**, ao **morrer** (já com o eco perdido marcado: fechar o jogo não devolve o eco), ao **recuperar o eco** e ao **fechar a janela** (guarda o eco ganho desde o último descanso).
 - Ao continuar: o player acorda no último altar (ou no `PlayerSpawn`, se nunca descansou), com HP, stamina e mana cheios, o eco salvo, os altares acesos (`Checkpoint.light()`, sem clarão) e a sombra de eco no lugar. Os inimigos começam todos vivos.
 - "Novo jogo" zera o estado do `GameManager`, mas **não apaga** o save: ele só é sobrescrito no primeiro descanso/morte da nova partida.
-- Ainda **não** vai no save: HP atual, inimigos mortos, posição exata fora do altar.
+- Ainda **não** vai no save: HP atual, inimigos mortos, posição exata fora do altar, sala atual (fechar o jogo noutra sala acorda na Âncora).
 
 ### Sistemas (autoloads futuros)
 - `GameManager.gd` e `SaveManager.gd` (já existem, ver acima)
-- `SceneFlow.gd`
+- `SceneFlow.gd` (por enquanto a troca de sala e a tela preta ficam no `GameManager` + `ScreenFade`)
 
 ### Combate
 - `scripts/systems/combat_calculator.gd` — classe estática (`RefCounted` + `class_name CombatCalculator`), **não é autoload**. Centraliza `calculate_physical_damage(stats)` e `calculate_spell_damage(stats, base_damage, int_scaling, fth_scaling)`. Usada por `player_combat.gd` (dano físico) e `eco_projectile.gd` (dano do Dardo de Eco, `base_damage = 35` conforme `gdd.md` 6.3).

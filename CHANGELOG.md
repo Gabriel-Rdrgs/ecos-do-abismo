@@ -71,8 +71,14 @@
 - `tools/art/process_art.py` remove qualquer cor de fundo lisa (antes só magenta) e gera a folha do Oco e o dummy
 - Prompts de arte do primeiro inimigo, com proposta de conceito "Oco Cinzento" (`docs/05_ai_handoffs/prompts_arte_inimigo_basico.md`)
 - Prompts de arte do tileset das Ruínas Cinzentas: miolo, chão, parede, teto, quinas, plataforma atravessável e decoração (`docs/05_ai_handoffs/prompts_arte_tileset.md`)
+- Transição entre salas: `RoomExit` (porta/borda) leva a outra cena e põe o player na `RoomEntry` certa, com tela preta (`ScreenFade`, no GameManager). Vida, stamina, mana, lascas, eco, atributos e memórias vão junto
+- Script padrão de sala (`scripts/world/room.gd`) e duas salas de teste (`scenes/world/test_rooms/`)
+- `Player.enter_transition()`, `Player.restore_vitals()`, `PlayerAmber.set_current_shards()`
 
 ### Changed
+- Renascimento lembra a **sala** da Âncora: morrer em outra sala carrega a sala da Âncora. A sombra de eco fica na sala onde o player morreu
+- Save: `scene` passa a ser a sala da Âncora; `lost_eco.scene`; altares acesos e itens coletados guardados como `cena::caminho` (saves antigos são convertidos)
+- `begin_level()` não troca mais o ponto de renascimento ao entrar numa sala (só define o inicial de um jogo novo)
 - O antigo "eco" da magia virou **mana** (`current_mana`, `mana_changed`, `spell_mana_cost`, `get_max_mana`); enche ao descansar e ao renascer. O **eco** agora é só o recurso perdido na morte
 - Inimigos voltam também quando o player renasce depois de morrer (antes: só ao descansar)
 - Save versão 2 (saves da versão 1 são ignorados)

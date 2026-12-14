@@ -88,6 +88,10 @@ func set_upgrades(amount: int) -> void:
 	max_shards = base_shards + upgrades
 	_set_current(max_shards)
 
+## Usado ao trocar de sala: o player novo fica com as lascas que tinha na sala anterior.
+func set_current_shards(value: int) -> void:
+	_set_current(value)
+
 func _set_current(value: int) -> void:
 	current_shards = clampi(value, 0, max_shards)
 	shards_changed.emit(current_shards, max_shards)

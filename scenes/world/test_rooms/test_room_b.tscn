@@ -1,0 +1,165 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/world/room.gd" id="1_room"]
+[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="2_player"]
+[ext_resource type="PackedScene" path="res://scenes/ui/hud.tscn" id="3_hud"]
+[ext_resource type="PackedScene" path="res://scenes/world/game_camera.tscn" id="4_cam"]
+[ext_resource type="PackedScene" path="res://scenes/ui/pause_menu.tscn" id="5_pause"]
+[ext_resource type="PackedScene" path="res://scenes/ui/rest_menu.tscn" id="6_rest"]
+[ext_resource type="Texture2D" path="res://assets/textures/ruinas_chao_01.png" id="7_chao"]
+[ext_resource type="Texture2D" path="res://assets/textures/ruinas_fundo_longe_01.png" id="8_fundo"]
+[ext_resource type="PackedScene" path="res://scenes/world/room_exit.tscn" id="9_exit"]
+[ext_resource type="Script" path="res://scripts/world/room_entry.gd" id="10_entry"]
+[ext_resource type="PackedScene" path="res://scenes/world/kill_zone.tscn" id="11_kz"]
+[ext_resource type="PackedScene" path="res://scenes/enemy/enemy_basic.tscn" id="12_enemy"]
+[ext_resource type="Script" path="res://scripts/world/enemy_respawner.gd" id="13_resp"]
+[ext_resource type="PackedScene" path="res://scenes/world/amber_vein.tscn" id="14_vein"]
+
+[sub_resource type="RectangleShape2D" id="Shape_FloorA"]
+size = Vector2(480, 40)
+
+[sub_resource type="RectangleShape2D" id="Shape_FloorB"]
+size = Vector2(360, 40)
+
+[sub_resource type="RectangleShape2D" id="Shape_WallLeftTop"]
+size = Vector2(40, 312)
+
+[sub_resource type="RectangleShape2D" id="Shape_DoorBackstop"]
+size = Vector2(40, 440)
+
+[sub_resource type="RectangleShape2D" id="Shape_WallRight"]
+size = Vector2(40, 440)
+
+[node name="TestRoomB" type="Node2D"]
+script = ExtResource("1_room")
+
+[node name="Background" type="CanvasLayer" parent="."]
+layer = -10
+
+[node name="FarRuins" type="Sprite2D" parent="Background"]
+position = Vector2(576, 324)
+scale = Vector2(1.151, 1.151)
+texture = ExtResource("8_fundo")
+
+[node name="Geometry" type="Node2D" parent="."]
+
+[node name="FloorA" type="StaticBody2D" parent="Geometry"]
+collision_layer = 16
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Geometry/FloorA"]
+position = Vector2(160, 255)
+shape = SubResource("Shape_FloorA")
+
+[node name="Sprite2D" type="Sprite2D" parent="Geometry/FloorA"]
+texture_repeat = 2
+position = Vector2(-80, 233)
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("7_chao")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 1920, 512)
+
+[node name="FloorB" type="StaticBody2D" parent="Geometry"]
+collision_layer = 16
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Geometry/FloorB"]
+position = Vector2(700, 255)
+shape = SubResource("Shape_FloorB")
+
+[node name="Sprite2D" type="Sprite2D" parent="Geometry/FloorB"]
+texture_repeat = 2
+position = Vector2(520, 233)
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("7_chao")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 1440, 512)
+
+[node name="WallLeftTop" type="StaticBody2D" parent="Geometry"]
+collision_layer = 16
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Geometry/WallLeftTop"]
+position = Vector2(-20, -49)
+shape = SubResource("Shape_WallLeftTop")
+
+[node name="Sprite2D" type="Sprite2D" parent="Geometry/WallLeftTop"]
+texture_repeat = 2
+position = Vector2(-40, -205)
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("7_chao")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 160, 1248)
+
+[node name="DoorBackstop" type="StaticBody2D" parent="Geometry"]
+collision_layer = 16
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Geometry/DoorBackstop"]
+position = Vector2(-60, 15)
+shape = SubResource("Shape_DoorBackstop")
+
+[node name="WallRight" type="StaticBody2D" parent="Geometry"]
+collision_layer = 16
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Geometry/WallRight"]
+position = Vector2(820, 15)
+shape = SubResource("Shape_WallRight")
+
+[node name="Sprite2D" type="Sprite2D" parent="Geometry/WallRight"]
+texture_repeat = 2
+position = Vector2(800, -205)
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("7_chao")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 160, 1760)
+
+[node name="KillZone" parent="." instance=ExtResource("11_kz")]
+position = Vector2(400, 600)
+
+[node name="Enemies" type="Node2D" parent="."]
+script = ExtResource("13_resp")
+
+[node name="EnemyBasic" parent="Enemies" instance=ExtResource("12_enemy")]
+position = Vector2(680, 209)
+
+[node name="AmberVein" parent="." instance=ExtResource("14_vein")]
+position = Vector2(760, 215)
+
+[node name="PlayerSpawn" type="Marker2D" parent="."]
+position = Vector2(60, 207)
+
+[node name="Entries" type="Node2D" parent="."]
+
+[node name="DaSalaA" type="Marker2D" parent="Entries"]
+position = Vector2(60, 207)
+script = ExtResource("10_entry")
+entry_id = &"da_sala_a"
+facing = 1
+
+[node name="Exits" type="Node2D" parent="."]
+
+[node name="ParaSalaA" parent="Exits" instance=ExtResource("9_exit")]
+position = Vector2(-12, 171)
+target_scene = "res://scenes/world/test_rooms/test_room_a.tscn"
+target_entry = &"da_sala_b"
+
+[node name="Player" parent="." instance=ExtResource("2_player")]
+position = Vector2(60, 207)
+
+[node name="HUD" parent="." instance=ExtResource("3_hud")]
+
+[node name="GameCamera" parent="." instance=ExtResource("4_cam")]
+limit_left = -40
+limit_top = -205
+limit_right = 840
+limit_bottom = 361
+
+[node name="PauseMenu" parent="." instance=ExtResource("5_pause")]
+
+[node name="RestMenu" parent="." instance=ExtResource("6_rest")]

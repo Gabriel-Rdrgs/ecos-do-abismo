@@ -81,6 +81,8 @@ var facing_direction: int = 1
 var state: State = State.IDLE
 
 var is_dead: bool = false
+## Saindo da sala (ver enter_transition): parado e sem levar dano até a próxima sala carregar.
+var is_in_transition: bool = false
 ## Enquanto true, o input não controla a velocidade horizontal (ver player_defense.gd).
 var is_knocked_back: bool = false
 ## Última posição em que o player estava no chão. Usada para posicionar a sombra de eco
@@ -249,7 +251,7 @@ func _compute_state() -> State:
 	return State.IDLE
 
 func take_damage(amount: int) -> void:
-	if is_dead or rester.is_resting:
+	if is_dead or rester.is_resting or is_in_transition:
 		return
 	current_hp = maxi(current_hp - amount, 0)
 	hp_changed.emit(current_hp, max_hp)
@@ -284,6 +286,21 @@ func apply_stats() -> void:
 	residual.clear()
 	_set_stamina(max_stamina)
 	_set_mana(max_mana)
+
+## Põe vida, stamina e mana nos valores dados (ao chegar de outra sala, o player é
+## uma instância nova: o GameManager devolve os valores que ele tinha na sala anterior).
+func restore_vitals(hp: int, stamina: float, mana: int) -> void:
+	current_hp = clampi(hp, 1, max_hp)
+	hp_changed.emit(current_hp, max_hp)
+	_set_stamina(stamina)
+	_set_mana(mana)
+
+## Saindo da sala por uma RoomExit: para onde está e não leva mais dano.
+## A cena é trocada logo depois (GameManager.change_room), então não há volta.
+func enter_transition() -> void:
+	is_in_transition = true
+	velocity = Vector2.ZERO
+	set_physics_process(false)
 
 ## Recupera HP (sem passar do máximo). Devolve quanto curou de fato.
 func heal(amount: int) -> int:

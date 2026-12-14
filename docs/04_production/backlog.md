@@ -81,6 +81,10 @@ Itens organizados por prioridade e área. Cada item deve ser pequeno o suficient
 ## P2 — Slice inicial (Ruínas Cinzentas)
 - [ ] Planejar layout inicial das Ruínas Cinzentas
 - [ ] Definir tiles provisórios coerentes com art_bible
+  - [x] Prompts de arte do tileset (`docs/05_ai_handoffs/prompts_arte_tileset.md`)
+  - [ ] Gerar as imagens (T1–T6, D1)
+  - [ ] Integrar num `TileMapLayer` (colisão na Layer 5, plataforma one-way) e trocar o chão da `test_level`
+- [x] Transição entre salas (`RoomExit` / `RoomEntry`, tela preta, renascimento na sala da Âncora, save por sala)
 - [ ] Criar primeiro fluxo tutorial
 - [x] Posicionar primeiro inimigo funcional com IA simples (patrulha + ataque)
 - [ ] Criar primeiro encontro guiado

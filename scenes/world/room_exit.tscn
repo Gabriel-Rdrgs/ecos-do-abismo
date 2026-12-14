@@ -1,0 +1,17 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/world/room_exit.gd" id="1_exit"]
+
+[sub_resource type="RectangleShape2D" id="Shape_exit"]
+resource_local_to_scene = true
+size = Vector2(24, 128)
+
+[node name="RoomExit" type="Area2D"]
+collision_layer = 0
+collision_mask = 1
+monitorable = false
+script = ExtResource("1_exit")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("Shape_exit")
+debug_color = Color(0.25, 0.85, 0.8, 0.35)

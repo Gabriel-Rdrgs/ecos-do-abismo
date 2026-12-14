@@ -7,22 +7,35 @@ signal player_respawned(player: Player)
 signal player_rested(player: Player)
 
 const ECO_SHADOW_SCENE = preload("res://scenes/world/eco_shadow.tscn")
+const SCREEN_FADE_SCENE = preload("res://scenes/ui/screen_fade.tscn")
 
 ## Tempo entre a morte e o renascimento (segundos).
 const RESPAWN_DELAY: float = 1.5
+## Escurecer / clarear a tela ao trocar de sala (segundos).
+const ROOM_FADE_OUT_TIME: float = 0.25
+const ROOM_FADE_IN_TIME: float = 0.3
+## Separa a cena do caminho do nó nas chaves de lit_checkpoints e collected_items.
+const KEY_SEPARATOR: String = "::"
+
+## Como o player chega na próxima fase carregada (begin_level).
+enum Arrival { NONE, ENTRY, RESPAWN }
 
 var lost_eco: int = 0
 var eco_lost_position: Vector2 = Vector2.ZERO
+## Sala (arquivo de cena) onde a sombra de eco ficou.
+var eco_lost_scene: String = ""
 var has_lost_eco: bool = false
 
-## Onde o player renasce. Cada fase define o seu com set_respawn_point();
-## descansar num checkpoint troca o ponto (rest_at).
+## Onde o player renasce: a sala (respawn_scene) e a posição nela.
+## A primeira fase de um jogo novo usa o PlayerSpawn dela; descansar numa Âncora troca o ponto (rest_at).
+## Entrar em outra sala NÃO muda: morrer lá leva de volta à última Âncora.
 var respawn_position: Vector2 = Vector2.ZERO
+var respawn_scene: String = ""
 var has_respawn_point: bool = false
 
-## Caminhos (relativos à raiz da fase) dos altares já acesos, para o save.
+## Altares já acesos, como "cena::caminho do nó" (o mesmo nome pode existir em salas diferentes).
 var lit_checkpoints: Array[String] = []
-## Caminhos dos itens já coletados (Veios de Âmbar etc.): não voltam ao continuar.
+## Itens já coletados (Veios de Âmbar, memórias), mesmo formato: não voltam.
 var collected_items: Array[String] = []
 
 var _eco_shadow_instance: Node = null
@@ -34,12 +47,27 @@ var _pending_save: Dictionary = {}
 var _player_to_respawn: Player = null
 var _respawn_timer: Timer
 
+# --- Troca de sala ---
+var _screen_fade: ScreenFade
+## true do começo do escurecimento até a próxima sala chamar begin_level().
+var _is_traveling: bool = false
+var _travel_scene: String = ""
+var _arrival: Arrival = Arrival.NONE
+## RoomEntry onde o player aparece (quando _arrival == ENTRY).
+var _pending_entry: StringName = &""
+## Dados do player levados para a próxima sala (o player de lá é uma instância nova).
+var _carried_player: Dictionary = {}
+
 func _ready() -> void:
     _respawn_timer = Timer.new()
     _respawn_timer.one_shot = true
     _respawn_timer.wait_time = RESPAWN_DELAY
     add_child(_respawn_timer)
     _respawn_timer.timeout.connect(_on_respawn_timer_timeout)
+
+    _screen_fade = SCREEN_FADE_SCENE.instantiate()
+    add_child(_screen_fade)
+    _screen_fade.faded_out.connect(_on_travel_faded_out)
 
 ## Salva também ao fechar a janela, para não perder o eco ganho desde o último descanso.
 ## (A posição continua sendo a do último altar: ao continuar você volta para lá.)
@@ -66,19 +94,53 @@ func continue_game() -> bool:
     get_tree().change_scene_to_file(str(data["scene"]))
     return true
 
-## Toda fase chama isto no _ready (antes da câmera seguir o player):
-## registra fase e player, define o renascimento padrão e aplica o save pendente.
+## Toda fase/sala chama isto no _ready (antes da câmera seguir o player):
+## registra fase e player, aplica o save pendente ou os dados trazidos da sala anterior,
+## põe o player no lugar certo (entrada, Âncora ou PlayerSpawn) e arruma a sala
+## (altares acesos, itens já pegos, sombra de eco).
 func begin_level(level: Node, player: Player, default_spawn: Vector2) -> void:
     _level = level
     _player = player
-    set_respawn_point(default_spawn)
     if not _pending_save.is_empty() and str(_pending_save.get("scene")) == level.scene_file_path:
-        _apply_save(_pending_save, level, player)
+        _load_save_state(_pending_save)
+        _arrival = Arrival.RESPAWN
     _pending_save = {}
+    if not has_respawn_point:
+        set_respawn_point(default_spawn) # primeira fase de um jogo novo
 
+    if not _carried_player.is_empty():
+        _apply_player_data(player, _carried_player)
+        _carried_player = {}
+
+    match _arrival:
+        Arrival.ENTRY:
+            _place_at_entry(level, player, _pending_entry, default_spawn)
+        Arrival.RESPAWN:
+            player.move_to_spawn(respawn_position)
+    _arrival = Arrival.NONE
+    _pending_entry = &""
+
+    _apply_room_state(level)
+    _is_traveling = false
+    _screen_fade.fade_in(ROOM_FADE_IN_TIME)
+
+## O ponto de renascimento passa a ser `position` na sala atual.
 func set_respawn_point(position: Vector2) -> void:
     respawn_position = position
+    respawn_scene = _level.scene_file_path if is_instance_valid(_level) else ""
     has_respawn_point = true
+
+## Chamado pela RoomExit: escurece a tela, troca para target_scene e põe o player
+## na RoomEntry target_entry, com a vida, stamina, mana, lascas e eco que ele tinha.
+func change_room(target_scene: String, target_entry: StringName) -> void:
+    if _is_traveling or not is_instance_valid(_player) or _player.is_dead:
+        return
+    if not ResourceLoader.exists(target_scene):
+        push_warning("[GameManager] Sala não encontrada: %s" % target_scene)
+        return
+    _player.enter_transition()
+    _pending_entry = target_entry
+    _travel(target_scene, Arrival.ENTRY, _player_data(_player, true))
 
 ## Descanso no checkpoint: cura o player, vira o novo ponto de renascimento
 ## e avisa a fase (sinal player_rested) para trazer os inimigos de volta.
@@ -86,9 +148,9 @@ func set_respawn_point(position: Vector2) -> void:
 func rest_at(player: Player, spawn_position: Vector2, checkpoint: Node = null) -> void:
     set_respawn_point(spawn_position)
     if checkpoint != null and is_instance_valid(_level):
-        var path := str(_level.get_path_to(checkpoint))
-        if not lit_checkpoints.has(path):
-            lit_checkpoints.append(path)
+        var key := _node_key(checkpoint)
+        if not lit_checkpoints.has(key):
+            lit_checkpoints.append(key)
     player.rest()
     player_rested.emit(player)
     _save(player)
@@ -99,16 +161,18 @@ func on_player_death(player: Player) -> void:
     if player.eco > 0:
         lost_eco = player.eco
         eco_lost_position = player.last_grounded_position
+        eco_lost_scene = _level.scene_file_path if is_instance_valid(_level) else ""
         has_lost_eco = true
         eco_lost.emit(lost_eco, eco_lost_position)
         _spawn_eco_shadow()
         player._set_eco(0)
 
-    var spawn_position := respawn_position
     if not has_respawn_point:
         push_warning("[GameManager] Nenhum respawn point definido — renascendo no último chão firme.")
-        spawn_position = player.last_grounded_position
-    player.move_to_spawn(spawn_position)
+        set_respawn_point(player.last_grounded_position)
+    if _is_respawn_in_this_room():
+        player.move_to_spawn(respawn_position)
+    # Senão a Âncora fica em outra sala: ao fim do timer a sala é trocada.
 
     _player_to_respawn = player
     _respawn_timer.start()
@@ -122,6 +186,7 @@ func try_recover_eco(player: Player) -> void:
     var recovered := lost_eco
     lost_eco = 0
     eco_lost_position = Vector2.ZERO
+    eco_lost_scene = ""
     _eco_shadow_instance = null
 
     player.add_eco(recovered)
@@ -131,9 +196,9 @@ func try_recover_eco(player: Player) -> void:
 ## Item pego uma vez só (ex.: AmberVein): guarda o caminho e salva na hora.
 func register_collected(item: Node, player: Player) -> void:
     if is_instance_valid(_level):
-        var path := str(_level.get_path_to(item))
-        if not collected_items.has(path):
-            collected_items.append(path)
+        var key := _node_key(item)
+        if not collected_items.has(key):
+            collected_items.append(key)
     _save(player)
 
 ## Chamado pelo EnemyBase ao morrer: o player ganha o eco do inimigo.
@@ -144,10 +209,70 @@ func on_enemy_killed(enemy: EnemyBase) -> void:
 func _on_respawn_timer_timeout() -> void:
     if not is_instance_valid(_player_to_respawn):
         return
-
-    _player_to_respawn.respawn()
-    player_respawned.emit(_player_to_respawn)
+    var player := _player_to_respawn
     _player_to_respawn = null
+
+    if not _is_respawn_in_this_room():
+        # A Âncora fica em outra sala: carrega a sala dela. O player de lá já nasce
+        # com tudo cheio; levamos só o que é permanente (atributos, memórias, eco = 0).
+        _travel(respawn_scene, Arrival.RESPAWN, _player_data(player, false))
+        return
+
+    player.respawn()
+    player_respawned.emit(player)
+
+func _is_respawn_in_this_room() -> bool:
+    return respawn_scene.is_empty() or not is_instance_valid(_level) \
+        or respawn_scene == _level.scene_file_path
+
+## Escurece a tela e, quando estiver preta, troca para `scene` (_on_travel_faded_out).
+func _travel(scene: String, arrival: Arrival, carried_player: Dictionary) -> void:
+    _is_traveling = true
+    _travel_scene = scene
+    _arrival = arrival
+    _carried_player = carried_player
+    _screen_fade.fade_out(ROOM_FADE_OUT_TIME)
+
+func _on_travel_faded_out() -> void:
+    if _is_traveling:
+        get_tree().change_scene_to_file(_travel_scene)
+
+## Põe o player na RoomEntry `entry_id` da sala (ou no PlayerSpawn, se ela não existir).
+func _place_at_entry(level: Node, player: Player, entry_id: StringName, fallback: Vector2) -> void:
+    for node: Node in get_tree().get_nodes_in_group(RoomEntry.GROUP):
+        var entry := node as RoomEntry
+        if entry != null and level.is_ancestor_of(entry) and entry.entry_id == entry_id:
+            player.move_to_spawn(entry.global_position)
+            player.face(entry.facing)
+            return
+    push_warning("[GameManager] Entrada '%s' não existe em %s." % [entry_id, level.scene_file_path])
+    player.move_to_spawn(fallback)
+
+## Arruma a sala que acabou de carregar: tira os itens já pegos, acende os altares
+## já acesos e recoloca a sombra de eco, se ela ficou nesta sala.
+func _apply_room_state(level: Node) -> void:
+    for node: Node in _nodes_in_room(level, collected_items):
+        node.queue_free()
+    for node: Node in _nodes_in_room(level, lit_checkpoints):
+        if node is Checkpoint:
+            (node as Checkpoint).light()
+    if has_lost_eco and eco_lost_scene == level.scene_file_path:
+        _spawn_eco_shadow()
+
+## Os nós desta sala cujas chaves ("cena::caminho") estão na lista.
+func _nodes_in_room(level: Node, keys: Array[String]) -> Array[Node]:
+    var prefix := level.scene_file_path + KEY_SEPARATOR
+    var nodes: Array[Node] = []
+    for key: String in keys:
+        if key.begins_with(prefix):
+            var node := level.get_node_or_null(NodePath(key.substr(prefix.length())))
+            if node != null:
+                nodes.append(node)
+    return nodes
+
+## "res://.../sala.tscn::Caminho/Do/No": identifica um nó entre todas as salas.
+func _node_key(node: Node) -> String:
+    return _level.scene_file_path + KEY_SEPARATOR + str(_level.get_path_to(node))
 
 func _spawn_eco_shadow() -> void:
     if is_instance_valid(_eco_shadow_instance):
@@ -161,8 +286,10 @@ func _spawn_eco_shadow() -> void:
 func _reset_state() -> void:
     lost_eco = 0
     eco_lost_position = Vector2.ZERO
+    eco_lost_scene = ""
     has_lost_eco = false
     respawn_position = Vector2.ZERO
+    respawn_scene = ""
     has_respawn_point = false
     lit_checkpoints.clear()
     collected_items.clear()
@@ -170,6 +297,11 @@ func _reset_state() -> void:
     _player_to_respawn = null
     _respawn_timer.stop()
     _pending_save = {}
+    _is_traveling = false
+    _arrival = Arrival.NONE
+    _pending_entry = &""
+    _carried_player = {}
+    _screen_fade.clear()
 
 # --- Save em disco -----------------------------------------------------------
 # O SaveManager só grava/lê o arquivo; aqui decidimos o que entra no save.
@@ -179,12 +311,13 @@ func _save(player: Player) -> void:
         return # fase sem arquivo de cena (ex.: cena montada por código): nada a salvar
     SaveManager.save_game(_build_save_data(player))
 
+## "scene" é a sala da Âncora (onde o player acorda ao continuar), não a sala atual.
 func _build_save_data(player: Player) -> Dictionary:
     var data := {
-        "scene": _level.scene_file_path,
+        "scene": respawn_scene if not respawn_scene.is_empty() else _level.scene_file_path,
         "respawn_position": [respawn_position.x, respawn_position.y],
         "has_respawn_point": has_respawn_point,
-        "player": {"eco": player.eco, "amber_upgrades": player.amber.upgrades, "stats": player.stats.to_dict(), "memories": player.memories.to_dict()},
+        "player": _player_data(player, false),
         "lost_eco": null,
         "lit_checkpoints": lit_checkpoints.duplicate(),
         "collected_items": collected_items.duplicate(),
@@ -193,47 +326,76 @@ func _build_save_data(player: Player) -> Dictionary:
         data["lost_eco"] = {
             "amount": lost_eco,
             "position": [eco_lost_position.x, eco_lost_position.y],
+            "scene": eco_lost_scene,
         }
     return data
 
-## Continuar: o player acorda no último altar, com HP, stamina e mana cheios,
-## o eco que carregava, os altares acesos e a sombra de eco (se havia uma).
-func _apply_save(data: Dictionary, level: Node, player: Player) -> void:
+## O que o player leva para o save ou para a próxima sala.
+## with_vitals: vida, stamina, mana, lascas e direção atuais (só na troca de sala;
+## no save e no renascimento o player começa com tudo cheio).
+func _player_data(player: Player, with_vitals: bool) -> Dictionary:
+    var data := {
+        "eco": player.eco,
+        "amber_upgrades": player.amber.upgrades,
+        "stats": player.stats.to_dict(),
+        "memories": player.memories.to_dict(),
+    }
+    if with_vitals:
+        data["vitals"] = {
+            "hp": player.current_hp,
+            "stamina": player.current_stamina,
+            "mana": player.current_mana,
+            "amber": player.amber.current_shards,
+            "facing": player.facing_direction,
+        }
+    return data
+
+## Aplica _player_data() num player recém-criado (continuar o jogo ou chegar de outra sala).
+func _apply_player_data(player: Player, pd: Dictionary) -> void:
+    player._set_eco(int(pd.get("eco", 0)))
+    if pd.get("stats") is Dictionary:
+        player.stats.from_dict(pd["stats"])
+        player.apply_stats()
+    if pd.get("memories") is Dictionary:
+        player.memories.from_dict(pd["memories"])
+    # "flask_upgrades": nome antigo (antes do Âmbar dos Colossos)
+    player.amber.set_upgrades(int(pd.get("amber_upgrades", pd.get("flask_upgrades", 0))))
+
+    var vitals: Variant = pd.get("vitals")
+    if vitals is Dictionary:
+        var v := vitals as Dictionary
+        player.restore_vitals(int(v.get("hp", player.max_hp)), float(v.get("stamina", player.max_stamina)), int(v.get("mana", player.max_mana)))
+        player.amber.set_current_shards(int(v.get("amber", player.amber.max_shards)))
+        player.face(int(v.get("facing", 1)))
+
+## Continuar: lê o save para o estado do GameManager. O begin_level() depois põe o player
+## na Âncora (com HP, stamina e mana cheios), aplica os dados dele e arruma a sala.
+func _load_save_state(data: Dictionary) -> void:
+    var scene := str(data.get("scene"))
     if bool(data.get("has_respawn_point", false)):
-        set_respawn_point(_to_vector(data.get("respawn_position")))
-    player.move_to_spawn(respawn_position)
+        respawn_position = _to_vector(data.get("respawn_position"))
+        respawn_scene = scene
+        has_respawn_point = true
 
-    var player_data: Variant = data.get("player")
-    if player_data is Dictionary:
-        player._set_eco(int((player_data as Dictionary).get("eco", 0)))
-        var pd := player_data as Dictionary
-        if pd.get("stats") is Dictionary:
-            player.stats.from_dict(pd["stats"])
-            player.apply_stats()
-        if pd.get("memories") is Dictionary:
-            player.memories.from_dict(pd["memories"])
-        # "flask_upgrades": nome antigo (antes do Âmbar dos Colossos)
-        player.amber.set_upgrades(int(pd.get("amber_upgrades", pd.get("flask_upgrades", 0))))
+    if data.get("player") is Dictionary:
+        _carried_player = data["player"]
 
-    for path: Variant in data.get("collected_items", []):
-        var item := level.get_node_or_null(NodePath(str(path)))
-        if item != null:
-            item.queue_free()
-        collected_items.append(str(path))
-
-    for path: Variant in data.get("lit_checkpoints", []):
-        var checkpoint := level.get_node_or_null(NodePath(str(path))) as Checkpoint
-        if checkpoint != null:
-            checkpoint.light()
-            lit_checkpoints.append(str(path))
+    for key: Variant in data.get("collected_items", []):
+        collected_items.append(_saved_key(str(key), scene))
+    for key: Variant in data.get("lit_checkpoints", []):
+        lit_checkpoints.append(_saved_key(str(key), scene))
 
     var lost: Variant = data.get("lost_eco")
     if lost is Dictionary and int((lost as Dictionary).get("amount", 0)) > 0:
         lost_eco = int((lost as Dictionary)["amount"])
         eco_lost_position = _to_vector((lost as Dictionary).get("position"))
+        eco_lost_scene = str((lost as Dictionary).get("scene", scene)) # saves antigos: sala do save
         has_lost_eco = true
-        _spawn_eco_shadow()
         eco_lost.emit(lost_eco, eco_lost_position) # a HUD apaga o cristal
+
+## Saves de antes das salas guardavam só o caminho do nó: era sempre a sala do save.
+func _saved_key(key: String, scene: String) -> String:
+    return key if key.contains(KEY_SEPARATOR) else scene + KEY_SEPARATOR + key
 
 func _to_vector(value: Variant) -> Vector2:
     if value is Array and (value as Array).size() == 2:

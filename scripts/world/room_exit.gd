@@ -1,0 +1,22 @@
+extends Area2D
+class_name RoomExit
+
+## Saída de uma sala (porta, borda da tela). Quando o player entra na área,
+## o GameManager escurece a tela, carrega target_scene e põe o player na
+## RoomEntry de nome target_entry. Layer 0 / Mask 1 (só enxerga o player).
+## Mude o tamanho pela forma (CollisionShape2D); ela é local a cada instância.
+
+@export_file("*.tscn") var target_scene: String = ""
+@export var target_entry: StringName = &""
+
+func _ready() -> void:
+	body_entered.connect(_on_body_entered)
+
+func _on_body_entered(body: Node2D) -> void:
+	var player := body as Player
+	if player == null or player.is_dead:
+		return
+	if target_scene.is_empty():
+		push_warning("[RoomExit] %s sem target_scene." % name)
+		return
+	GameManager.change_room(target_scene, target_entry)
