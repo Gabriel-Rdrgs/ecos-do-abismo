@@ -2,8 +2,8 @@ extends Node2D
 class_name EnemyRespawner
 
 ## Coloque os inimigos da fase como filhos deste nó. Ele guarda a cena e a posição
-## inicial de cada um e, quando o player descansa num checkpoint (GameManager.player_rested),
-## recria todos do zero: os mortos voltam e os feridos voltam com vida cheia.
+## inicial de cada um e, quando o player descansa num checkpoint (GameManager.player_rested)
+## ou renasce depois de morrer (GameManager.player_respawned), recria todos do zero: os mortos voltam e os feridos voltam com vida cheia.
 
 var _records: Array[Dictionary] = []
 
@@ -18,7 +18,8 @@ func _ready() -> void:
 			"position": (child as Node2D).position,
 			"node": child,
 		})
-	GameManager.player_rested.connect(_on_player_rested)
+	GameManager.player_rested.connect(_on_player_event)
+	GameManager.player_respawned.connect(_on_player_event)
 
 func respawn_all() -> void:
 	for record in _records:
@@ -34,5 +35,5 @@ func respawn_all() -> void:
 		add_child(enemy)
 		record["node"] = enemy
 
-func _on_player_rested(_player: Player) -> void:
+func _on_player_event(_player: Player) -> void:
 	respawn_all()

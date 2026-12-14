@@ -14,5 +14,5 @@ func get_max_hp() -> int:
 func get_max_stamina() -> int:
 	return 50 + stamina * 10
 
-func get_max_eco() -> int:
+func get_max_mana() -> int:
 	return 30 + (intelligence + faith) * 8

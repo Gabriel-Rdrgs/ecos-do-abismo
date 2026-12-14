@@ -65,6 +65,9 @@ res://
 - `scenes/player/player.tscn` — cena principal do player
 - `scripts/player/player.gd` — controller principal (movimento, input, integração)
 - `scripts/player/player_stats.gd` — atributos e fórmulas
+- **Mana x Eco** (são recursos diferentes):
+  - **Mana** (`current_mana`/`max_mana`, sinal `mana_changed`): só para magia. Enche ao descansar e ao renascer.
+  - **Eco** (`eco`, sinal `eco_changed(amount)`, `add_eco()`): ganho ao matar inimigos (`EnemyBase.eco_reward`: Oco 40; o dummy de treino não dá). Sem limite. Ao morrer, todo o eco carregado vai para a sombra; recuperar a sombra devolve. Será usado para subir de nível.
 - `scripts/player/player_combat.gd` — ataque físico. Liga a `AttackArea` durante o golpe, espelha a forma da hitbox conforme `facing_direction` e causa dano só em `HurtBox`
 - `scripts/player/player_magic.gd` — cast do Dardo de Eco
 - `scripts/player/player_dash.gd` — dash horizontal com custo de stamina
@@ -134,6 +137,7 @@ res://
   - `begin_level(level, player, default_spawn)` — **toda fase chama no `_ready()`**, antes de `camera.follow` (a `test_level` passa o `Marker2D` `PlayerSpawn`). Registra fase e player, define o renascimento padrão e aplica o save pendente (ver "Save em disco").
   - `set_respawn_point(position)` — troca o ponto de renascimento.
   - `rest_at(player, spawn_position, checkpoint)` — chamado pelo checkpoint: troca o ponto de renascimento, marca o altar como aceso, chama `player.rest()`, emite `player_rested(player)` e salva.
+  - `on_enemy_killed(enemy)` — chamado pelo `EnemyBase` ao morrer: dá `eco_reward` ao player.
   - `on_player_death(player)` — se o player tinha eco, guarda o valor, cria a sombra de eco no `last_grounded_position` e zera o eco. Se morrer com 0 de eco, a sombra anterior continua com o valor dela. Depois leva o player ao spawn (`move_to_spawn`) e inicia um `Timer` de 1,5 s.
   - Ao fim do timer chama `player.respawn()` e emite `player_respawned(player)`.
   - A sombra de eco é filha da fase (não da raiz), então some junto quando a fase troca.
@@ -156,16 +160,16 @@ res://
   - `Visual/Flame`: `SpriteVfx` em loop com `assets/vfx/vfx_chama_eco.png`; escondida até o primeiro descanso.
   - A cada descanso: clarão de 0,25 s (`FlashTimer`) e o efeito `scenes/vfx/vfx_descanso.tscn` (anel de luz teal).
   - `Prompt` (Node2D com escala 0,25: montado 4× maior e reduzido, para o texto ficar nítido com o zoom da câmera): `Plate` (`NinePatchRect` com `assets/ui/placa_texto.png`), `Key` (`assets/ui/teclas/pequenas/tecla_e.png`) e `Text` (Label "Descansar").
-- `player.rest()`: HP e stamina cheios, sinal `rested`. **O eco não muda** ao descansar.
+- `player.rest()`: HP, stamina e mana cheios, sinal `rested`. **O eco carregado não muda** ao descansar.
 - `scripts/world/enemy_respawner.gd` (`class_name EnemyRespawner`): script do nó `Enemies` da fase. Os inimigos ficam como filhos dele; no `_ready()` guarda cena + posição de cada um. Em `GameManager.player_rested` recria todos (mortos voltam, feridos voltam com vida cheia), com o mesmo nome de nó.
-- Hoje os inimigos voltam **só ao descansar** (não ao morrer). Para voltar também na morte, basta o `EnemyRespawner` escutar `player_respawned`.
+- Os inimigos voltam ao descansar (`player_rested`) **e** quando o player renasce depois de morrer (`player_respawned`).
 - `test_level`: altar em x 960 (logo depois do buraco); renasce em x 982.
 
 ### Save em disco
 - `scripts/autoload/save_manager.gd` (autoload `SaveManager`, registrado **antes** do `GameManager`): só lê e grava o arquivo.
   - `save_game(data)`, `load_game() -> Dictionary` (`{}` se não houver save, se estiver corrompido, de outra versão ou se a fase não existir mais), `has_save()`, `delete_save()`.
   - Arquivo: `user://saves/save_01.json` (no editor: **Projeto > Abrir pasta de dados do usuário**). Grava num `.tmp` e depois renomeia, para um fechamento no meio da escrita não estragar o save antigo.
-  - `SAVE_VERSION` (hoje 1): aumente se o formato mudar de um jeito incompatível.
+  - `SAVE_VERSION` (hoje 2; a 1 guardava a mana no campo "eco" e é ignorada): aumente se o formato mudar de um jeito incompatível.
 - O que vai no save é decidido pelo `GameManager` (`_build_save_data` / `_apply_save`):
   ```json
   {"version": 1, "saved_at": 1765700000, "scene": "res://scenes/world/test_level.tscn",
@@ -176,7 +180,7 @@ res://
   ```
   `lost_eco` é `null` quando não há sombra. `lit_checkpoints` são caminhos de nó relativos à raiz da fase.
 - Quando salva: ao **descansar**, ao **morrer** (já com o eco perdido marcado: fechar o jogo não devolve o eco), ao **recuperar o eco** e ao **fechar a janela** (guarda o eco ganho desde o último descanso).
-- Ao continuar: o player acorda no último altar (ou no `PlayerSpawn`, se nunca descansou), com HP e stamina cheios, o eco salvo, os altares acesos (`Checkpoint.light()`, sem clarão) e a sombra de eco no lugar. Os inimigos começam todos vivos.
+- Ao continuar: o player acorda no último altar (ou no `PlayerSpawn`, se nunca descansou), com HP, stamina e mana cheios, o eco salvo, os altares acesos (`Checkpoint.light()`, sem clarão) e a sombra de eco no lugar. Os inimigos começam todos vivos.
 - "Novo jogo" zera o estado do `GameManager`, mas **não apaga** o save: ele só é sobrescrito no primeiro descanso/morte da nova partida.
 - Ainda **não** vai no save: atributos/nível (não existem ainda), HP atual, inimigos mortos, posição exata fora do altar.
 
@@ -189,7 +193,7 @@ res://
 
 ### Projéteis
 - `scenes/projectiles/eco_projectile.tscn` + `scripts/projectiles/eco_projectile.gd` — `class_name EcoProjectile` (Area2D, Layer 2, Mask 8 + 16). Dardo de Eco (GDD 6.3): só causa dano em `HurtBox`, some ao tocar o cenário (Layer 16) ou quando o `LifetimeTimer` acaba, acerta no máximo um alvo.
-- Custo do cast fica no player (`spell_eco_cost = 8`, `spell_stamina_cost = 5`). `player_magic.gd` espelha o `SpellSpawnPoint` conforme `facing_direction`.
+- Custo do cast fica no player (`spell_mana_cost = 8`, `spell_stamina_cost = 5`). `player_magic.gd` espelha o `SpellSpawnPoint` conforme `facing_direction`.
 
 ### Cena de teste
 - `scenes/world/test_level.tscn`
@@ -223,10 +227,11 @@ Os nomes das layers estão definidos em Project Settings → Layer Names → 2D 
 
 ## Sistema de sinais (HUD)
 
-O player emite 3 sinais que a HUD escuta:
+O player emite 4 sinais que a HUD escuta:
 - `hp_changed(current: int, maximum: int)`
 - `stamina_changed(current: float, maximum: float)`
-- `eco_changed(current: int, maximum: int)`
+- `mana_changed(current: int, maximum: int)`
+- `eco_changed(amount: int)` (eco carregado, sem máximo)
 
 Conexão feita em `test_level.gd` via `hud.connect_to_player(player)`.
 
@@ -235,7 +240,7 @@ Conexão feita em `test_level.gd` via `hud.connect_to_player(player)`.
 ## Fórmulas de atributos
 - HP = 100 + VIG * 20
 - STA_MAX = 50 + STA * 10
-- ECO_MAX = 30 + (INT + FTH) * 8
+- MANA_MAX = 30 + (INT + FTH) * 8
 
 ---
 

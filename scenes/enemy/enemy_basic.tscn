@@ -180,6 +180,7 @@ collision_layer = 0
 collision_mask = 16
 script = ExtResource("1_basic")
 fade_on_death = false
+eco_reward = 40
 
 [node name="Visual" type="Node2D" parent="."]
 script = ExtResource("3_visuals")

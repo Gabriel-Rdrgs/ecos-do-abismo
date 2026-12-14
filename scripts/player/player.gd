@@ -3,7 +3,9 @@ class_name Player
 
 signal hp_changed(current: int, maximum: int)
 signal stamina_changed(current: float, maximum: float)
-signal eco_changed(current: int, maximum: int)
+signal mana_changed(current: int, maximum: int)
+## Eco carregado (o "dinheiro/experiência" do jogo). Cai na sombra ao morrer.
+signal eco_changed(amount: int)
 signal died
 signal respawned
 signal rested
@@ -30,7 +32,7 @@ enum State { IDLE, RUN, JUMP, FALL, ATTACK, DASH, CAST, HURT, DEAD }
 @export var dash_cooldown: float = 0.50
 @export var dash_stamina_cost: float = 18.0
 
-@export var spell_eco_cost: int = 8 # GDD 6.3 — Dardo de Eco
+@export var spell_mana_cost: int = 8 # GDD 6.3 — Dardo de Eco
 @export var spell_stamina_cost: float = 5.0 # GDD 6.3 — Dardo de Eco
 @export var spell_cooldown: float = 0.35
 @export var spell_scene: PackedScene
@@ -55,11 +57,13 @@ enum State { IDLE, RUN, JUMP, FALL, ATTACK, DASH, CAST, HURT, DEAD }
 
 var max_hp: int
 var max_stamina: float
-var max_eco: int
+var max_mana: int
 
 var current_hp: int
 var current_stamina: float
-var current_eco: int
+var current_mana: int
+## Eco carregado: ganho ao matar inimigos, perdido na morte (vira sombra), sem limite.
+var eco: int = 0
 
 var _prev_stamina: float = -1.0
 
@@ -91,11 +95,11 @@ func _ready() -> void:
 
 	max_hp = stats.get_max_hp()
 	max_stamina = float(stats.get_max_stamina())
-	max_eco = stats.get_max_eco()
+	max_mana = stats.get_max_mana()
 
 	current_hp = max_hp
 	current_stamina = max_stamina
-	current_eco = max_eco
+	current_mana = max_mana
 	last_grounded_position = global_position
 	_alive_collision_layer = collision_layer
 	_alive_collision_mask = collision_mask
@@ -129,7 +133,8 @@ func _ready() -> void:
 
 	hp_changed.emit(current_hp, max_hp)
 	stamina_changed.emit(current_stamina, max_stamina)
-	eco_changed.emit(current_eco, max_eco)
+	mana_changed.emit(current_mana, max_mana)
+	eco_changed.emit(eco)
 
 func _physics_process(delta: float) -> void:
 	if not is_on_floor():
@@ -236,7 +241,7 @@ func move_to_spawn(spawn_position: Vector2) -> void:
 	last_grounded_position = spawn_position
 	velocity = Vector2.ZERO
 
-## Religa o player com HP e stamina cheios, na posição atual (ver move_to_spawn).
+## Religa o player com HP, stamina e mana cheios, na posição atual (ver move_to_spawn).
 ## O eco NÃO volta: ele ficou na sombra de eco e precisa ser recuperado.
 func respawn() -> void:
 	is_dead = false
@@ -245,6 +250,7 @@ func respawn() -> void:
 	current_hp = max_hp
 	hp_changed.emit(current_hp, max_hp)
 	_set_stamina(max_stamina)
+	_set_mana(max_mana)
 
 	visible = true
 	collision_layer = _alive_collision_layer
@@ -253,13 +259,14 @@ func respawn() -> void:
 	_update_state()
 	respawned.emit()
 
-## Descanso no checkpoint: HP e stamina cheios. O eco não muda (é recurso e "alma" ao mesmo tempo).
+## Descanso no checkpoint: HP, stamina e mana cheios. O eco carregado não muda.
 func rest() -> void:
 	if is_dead:
 		return
 	current_hp = max_hp
 	hp_changed.emit(current_hp, max_hp)
 	_set_stamina(max_stamina)
+	_set_mana(max_mana)
 	rested.emit()
 
 func _on_death() -> void:
@@ -284,6 +291,13 @@ func _set_stamina(value: float) -> void:
 	current_stamina = clampf(value, 0.0, max_stamina)
 	stamina_changed.emit(current_stamina, max_stamina)
 
+func _set_mana(value: int) -> void:
+	current_mana = clampi(value, 0, max_mana)
+	mana_changed.emit(current_mana, max_mana)
+
+func add_eco(amount: int) -> void:
+	_set_eco(eco + amount)
+
 func _set_eco(value: int) -> void:
-	current_eco = clampi(value, 0, max_eco)
-	eco_changed.emit(current_eco, max_eco)
+	eco = maxi(value, 0)
+	eco_changed.emit(eco)

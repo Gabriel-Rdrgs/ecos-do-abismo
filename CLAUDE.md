@@ -28,7 +28,7 @@ O desenvolvedor é **júnior**: explique o que mudou e por quê, em português, 
 - Uma cena principal por entidade; script principal com o mesmo nome da cena.
 - Scripts pequenos e com responsabilidade única (evitar scripts monolíticos). Exemplo: `player.gd` integra, `player_combat.gd` ataca, `player_magic.gd` conjura.
 - Cálculo separado de lógica visual. Dano passa por `CombatCalculator` (`scripts/systems/combat_calculator.gd`, classe estática, **não** é autoload).
-- Comunicação por **sinais**, sem polling. A HUD escuta `hp_changed`, `stamina_changed` e `eco_changed` do player.
+- Comunicação por **sinais**, sem polling. A HUD escuta `hp_changed`, `stamina_changed`, `mana_changed` e `eco_changed` do player.
 - Use nós `Timer` em vez de `await create_timer`.
 - Refatore só quando houver ganho real de clareza.
 
@@ -53,7 +53,7 @@ Regras: Player → Layer 1/Mask 16. Chão/paredes → Layer 16/Mask 0. AttackAre
 ## Fórmulas de atributos
 - HP = 100 + VIG * 20
 - STA_MAX = 50 + STA * 10
-- ECO_MAX = 30 + (INT + FTH) * 8
+- MANA_MAX = 30 + (INT + FTH) * 8 (mana = magia; o **Eco** é o recurso ganho dos inimigos e perdido na morte)
 
 ## Testes
 - Ainda não há testes automáticos. Ao implementar lógica de cálculo (dano, stats), proponha testes com GdUnit4 ou GUT e peça aprovação antes de adicionar o plugin.

@@ -23,7 +23,7 @@ func setup(
 func try_cast_spell() -> void:
     if not player.can_cast_spell or player.is_dashing:
         return
-    if player.current_eco < player.spell_eco_cost:
+    if player.current_mana < player.spell_mana_cost:
         return
     if player.current_stamina < player.spell_stamina_cost:
         return
@@ -37,7 +37,7 @@ func try_cast_spell() -> void:
         return
 
     player.can_cast_spell = false
-    player._set_eco(player.current_eco - player.spell_eco_cost)
+    player._set_mana(player.current_mana - player.spell_mana_cost)
     player._set_stamina(player.current_stamina - player.spell_stamina_cost)
 
     update_spawn_point_direction()

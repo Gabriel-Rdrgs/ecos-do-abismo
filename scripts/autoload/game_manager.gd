@@ -89,8 +89,8 @@ func rest_at(player: Player, spawn_position: Vector2, checkpoint: Node = null) -
 func on_player_death(player: Player) -> void:
     # Se morrer com 0 de eco, a sombra anterior (se existir) continua onde está,
     # com o valor dela intacto.
-    if player.current_eco > 0:
-        lost_eco = player.current_eco
+    if player.eco > 0:
+        lost_eco = player.eco
         eco_lost_position = player.last_grounded_position
         has_lost_eco = true
         eco_lost.emit(lost_eco, eco_lost_position)
@@ -117,9 +117,14 @@ func try_recover_eco(player: Player) -> void:
     eco_lost_position = Vector2.ZERO
     _eco_shadow_instance = null
 
-    player._set_eco(player.current_eco + recovered)
+    player.add_eco(recovered)
     eco_recovered.emit(recovered)
     _save(player)
+
+## Chamado pelo EnemyBase ao morrer: o player ganha o eco do inimigo.
+func on_enemy_killed(enemy: EnemyBase) -> void:
+    if enemy.eco_reward > 0 and is_instance_valid(_player) and not _player.is_dead:
+        _player.add_eco(enemy.eco_reward)
 
 func _on_respawn_timer_timeout() -> void:
     if not is_instance_valid(_player_to_respawn):
@@ -163,7 +168,7 @@ func _build_save_data(player: Player) -> Dictionary:
         "scene": _level.scene_file_path,
         "respawn_position": [respawn_position.x, respawn_position.y],
         "has_respawn_point": has_respawn_point,
-        "player": {"eco": player.current_eco},
+        "player": {"eco": player.eco},
         "lost_eco": null,
         "lit_checkpoints": lit_checkpoints.duplicate(),
     }
@@ -174,7 +179,7 @@ func _build_save_data(player: Player) -> Dictionary:
         }
     return data
 
-## Continuar: o player acorda no último altar, com HP/stamina cheios,
+## Continuar: o player acorda no último altar, com HP, stamina e mana cheios,
 ## o eco que carregava, os altares acesos e a sombra de eco (se havia uma).
 func _apply_save(data: Dictionary, level: Node, player: Player) -> void:
     if bool(data.get("has_respawn_point", false)):

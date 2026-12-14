@@ -25,7 +25,7 @@ Este documento consolida a visão macro de design do jogo e evolui a partir do p
   - Mapa interconectado, com gating por habilidades de movimento e alguns gates de história.
   - Backtracking significativo: novas habilidades recontextualizam áreas antigas.
 - Combate Souls-like:
-  - Gestão de **vida**, **stamina** e **eco/mana**.
+  - Gestão de **vida**, **stamina** e **mana**; o **Eco** (ganho dos inimigos) é perdido na morte e precisa ser recuperado.
   - Rolagens/dash com i-frames, leitura de padrões de inimigos, punição justa.
 - Builds significativas:
   - Atributos STR / DEX / INT / FTH com escalas claras em armas e magias.
@@ -236,7 +236,7 @@ Fórmulas iniciais:
 
 - HP máximo: `HP = 100 + VIG * 20`
 - Stamina máxima: `STA_MAX = 50 + STA * 10`
-- Eco/Mana máximo: `ECO_MAX = 30 + (INT + FTH) * 8`
+- Mana máxima: `MANA_MAX = 30 + (INT + FTH) * 8` (a mana é só para magia; o Eco é outro recurso, ver seção 7)
 
 (Dados para protótipo, ajustáveis por playtest.)
 

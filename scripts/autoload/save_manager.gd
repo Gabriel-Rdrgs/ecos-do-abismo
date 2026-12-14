@@ -10,7 +10,8 @@ const SAVE_DIR: String = "user://saves"
 const SAVE_PATH: String = "user://saves/save_01.json"
 const TEMP_PATH: String = "user://saves/save_01.tmp"
 ## Mude quando o formato do save mudar de um jeito incompatível.
-const SAVE_VERSION: int = 1
+## 2: "eco" passou a ser o eco carregado (antes era a mana).
+const SAVE_VERSION: int = 2
 
 ## Grava primeiro num arquivo temporário e só depois troca pelo definitivo:
 ## se o jogo fechar no meio da escrita, o save antigo continua inteiro.

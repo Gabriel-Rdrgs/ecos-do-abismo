@@ -24,6 +24,10 @@ text = "HP: 340 / 340"
 layout_mode = 2
 text = "Stamina: 160 / 160"
 
-[node name="EcoLabel" type="Label" parent="Panel/StatsList" unique_id=2130593684]
+[node name="ManaLabel" type="Label" parent="Panel/StatsList" unique_id=2130593684]
 layout_mode = 2
-text = "Eco: 174 / 174"
+text = "Mana: 174 / 174"
+
+[node name="EcoLabel" type="Label" parent="Panel/StatsList"]
+layout_mode = 2
+text = "Eco: 0"

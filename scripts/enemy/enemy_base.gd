@@ -14,6 +14,8 @@ const HIT_VFX: PackedScene = preload("res://scenes/vfx/vfx_hit.tscn")
 @export var max_hp: int = 90
 @export var gravity: float = 980.0
 @export var knockback_speed: float = 140.0
+## Eco que o player ganha ao matar este inimigo.
+@export var eco_reward: int = 0
 ## Sem animação de morte: fica semitransparente até sumir. Com animação, desligue.
 @export var fade_on_death: bool = true
 
@@ -114,6 +116,7 @@ func _die() -> void:
 		visual.modulate = Color(1, 1, 1, 0.4)
 	_on_died()
 	died.emit()
+	GameManager.on_enemy_killed(self)
 	death_timer.start()
 
 ## Sobrescreva para desligar ataques etc.
