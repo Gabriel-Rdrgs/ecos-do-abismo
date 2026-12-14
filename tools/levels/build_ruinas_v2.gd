@@ -268,12 +268,13 @@ func deco(file: String, x: float, y: float, back := false) -> void:
 
 ## Colosso semienterrado (cena Colossus, 10 x 12 tiles; degraus à direita, costas lisas à esquerda) com o canto de cima à esquerda em (c0, top_row).
 ## Não entra no mapa ASCII: a colisão é da própria cena (deixe essas células vazias no mapa).
-func colossus(c0: int, top_row: int, flip := false) -> void:
+func colossus(c0: int, top_row: int, variant := "") -> void:
 	var parent := room.get_node("Colossi")
 	var col: Node = inst("res://scenes/world/colossus.tscn", parent, "Colosso%d" % (parent.get_child_count() + 1),
 		Vector2(cx(c0), fy(top_row)))
-	col.set("flip_h", flip)
-	var art := "res://assets/sprites/world/ruinas/colosso_enterrado.png"
+	var art := "res://assets/sprites/world/ruinas/colosso_enterrado%s.png" % variant
+	if not ResourceLoader.exists(art): # variação ainda não gerada: usa a arte principal
+		art = "res://assets/sprites/world/ruinas/colosso_enterrado.png"
 	if ResourceLoader.exists(art):
 		col.set("art", load(art))
 
@@ -387,7 +388,7 @@ func _run() -> void:
 	load_map("04_salao.txt")
 	place_marks()
 	colossus(28, -6)
-	colossus(55, -6)
+	colossus(55, -6, "_b")
 	door_left(-6, "ruinas_03_limiar.tscn")
 	door_right(96, -4, "ruinas_05_corredor.tscn")
 	hint(86, -4, [], "Curar com âmbar", PackedStringArray(["Q"]))

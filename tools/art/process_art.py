@@ -625,14 +625,24 @@ def build_spikes() -> None:
 # Colosso semienterrado (docs/05_ai_handoffs/prompts_arte_colossos.md): pintado sobre o molde de 10 x 12 tiles.
 # A IA não entrega no tamanho exato, então a escala vem dos próprios degraus: topo do capuz (linha 0) e topo
 # do pilar da mão (linha 6) medidos na imagem. Saída a 2x (64 px por tile): 640 x 768, desenhada em 320 x 384.
-COLOSSUS_SOURCE = "colosso_enterrado.jpg"
+# fonte -> textura; a variação "_b" é opcional (o 2º colosso usa a 1ª arte enquanto ela não existir)
+COLOSSUS_SOURCES = [("colosso_enterrado.jpg", "colosso_enterrado.png"), ("colosso_enterrado_b.jpg", "colosso_enterrado_b.png")]
 COLOSSUS_TILE_OUT = 64
 COLOSSUS_TILES = (10, 12)
 COLOSSUS_HAND_COL = 7.0   # coluna (em tiles) do meio do pilar da mão no molde
 
 
 def build_colossus() -> None:
-    rgba = key_color(SRC / COLOSSUS_SOURCE, TEAL, MAGENTA, solid_core=True)
+    for source, texture in COLOSSUS_SOURCES:
+        for ext in (".jpg", ".png", ".jpeg"): # a IA às vezes entrega PNG
+            path = SRC / (Path(source).stem + ext)
+            if path.exists():
+                _build_colossus_one(path, texture)
+                break
+
+
+def _build_colossus_one(source: Path, texture: str) -> None:
+    rgba = key_color(source, TEAL, MAGENTA, solid_core=True)
     solid = rgba[..., 3] > 128
     top = int(np.nonzero(solid.any(axis=1))[0].min())                    # topo do capuz = linha 0
     w = rgba.shape[1]
@@ -653,8 +663,8 @@ def build_colossus() -> None:
         cut = rubble_top + int(k ** 0.8 * 3 * t + rng.integers(-5, 6))
         out[:cut, x, 3] = 0
         out[cut:cut + 3, x, 3] = (out[cut:cut + 3, x, 3] * 0.6).astype(np.uint8)
-    print("colosso: tile na imagem = %.1f px" % tile)
-    _save_rgba(out, ROOT / "assets" / "sprites" / "world" / "ruinas" / "colosso_enterrado.png")
+    print("%s: tile na imagem = %.1f px" % (source.name, tile))
+    _save_rgba(out, ROOT / "assets" / "sprites" / "world" / "ruinas" / texture)
 
 
 if __name__ == "__main__":
