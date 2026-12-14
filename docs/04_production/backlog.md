@@ -64,7 +64,7 @@ Itens organizados por prioridade e área. Cada item deve ser pequeno o suficient
 - [x] Dummy de treino com vida infinita
 - [x] Pulo com altura variável (toque curto, segurar longo), tempo de coiote e buffer de pulo
 - [x] Espinhos: 25% da vida máxima (mín. 30) e volta ao último chão seguro; dá para fazer pogo neles
-- [ ] Arte dos espinhos (prompt em `docs/05_ai_handoffs/prompts_arte_espinhos.md`; hoje desenhados em código)
+- [x] Arte dos espinhos (`espinhos_tira.png`, gerada por `build_spikes()`)
 - [ ] Golpe pesado (L, desde o início) com a espada
 - [ ] Postura e atordoamento dos inimigos (golpe de misericórdia)
 - [ ] Técnicas (não ocupam espaço de Memória): leve carregado (estocada), pesado carregado (impacto)

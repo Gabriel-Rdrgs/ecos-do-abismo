@@ -594,6 +594,34 @@ def build_decor() -> None:
     print("estatua_colosso", im.size)
 
 
+# --- Espinhos das Ruínas -------------------------------------------------------
+# A IA entregou uma tira contínua (não 4 peças). Aqui ela vira uma textura que emenda
+# consigo mesma: as pontas se misturam numa faixa de SPIKES_OVERLAP px. Textura em 2x do
+# jogo (SPIKES_TEX_HEIGHT 76 = 38 px no jogo); o Spikes._draw repete a tira alinhada ao mundo.
+SPIKES_SOURCE = "ruinas_espinhos_tira.jpg"
+SPIKES_OVERLAP = 140
+SPIKES_TEX_HEIGHT = 76
+
+
+def build_spikes() -> None:
+    rgba = key_color(SRC / SPIKES_SOURCE, TEAL, MAGENTA, solid_core=True).astype(np.float64)
+    rows = np.where((rgba[..., 3] > 40).any(axis=1))[0]
+    rgba = rgba[rows.min():]
+    w, o = rgba.shape[1], SPIKES_OVERLAP
+    t = np.linspace(0.0, 1.0, o)[None, :, None]
+    tail, head = rgba[:, w - o:], rgba[:, :o]
+    # mistura com alpha pré-multiplicado (não escurece nem clareia a emenda)
+    pm_tail = np.dstack([tail[..., :3] * tail[..., 3:] / 255, tail[..., 3:]])
+    pm_head = np.dstack([head[..., :3] * head[..., 3:] / 255, head[..., 3:]])
+    mix = pm_tail * (1 - t) + pm_head * t
+    a = mix[..., 3:]
+    mix = np.dstack([mix[..., :3] * 255 / np.maximum(a, 1e-3), a])
+    loop = np.concatenate([mix, rgba[:, o:w - o]], axis=1)
+    scale = SPIKES_TEX_HEIGHT / loop.shape[0]
+    out = _resized(np.clip(loop, 0, 255).astype(np.uint8), round(loop.shape[1] * scale), SPIKES_TEX_HEIGHT)
+    _save_rgba(out, ROOT / "assets" / "sprites" / "world" / "ruinas" / "espinhos_tira.png")
+
+
 if __name__ == "__main__":
     build_player_sheet()
     build_oco_sheet()
@@ -608,3 +636,4 @@ if __name__ == "__main__":
     build_textures()
     build_tileset_v2()
     build_decor()
+    build_spikes()

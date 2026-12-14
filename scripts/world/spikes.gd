@@ -6,13 +6,15 @@ class_name Spikes
 ## e devolvem o player ao último chão seguro (PlayerHazard). Dá para fazer pogo neles.
 ## A origem do nó é o canto de BAIXO à ESQUERDA, em cima do chão (alinhe com a grade de 32 px).
 ## Filhos (criados aqui): DamageArea (Mask 1, pega o corpo do player) e PogoBox (HurtBox na
-## Layer 8, grupo "pogo_obstacle": o golpe para baixo quica nela). Visual provisório em _draw.
+## Layer 8, grupo "pogo_obstacle": o golpe para baixo quica nela). Visual: a tira pintada repetida em _draw.
 
 const TILE := 32.0
-const IRON := Color(0.33, 0.31, 0.30)
-const IRON_LIGHT := Color(0.55, 0.52, 0.48)
-const RUST := Color(0.42, 0.25, 0.16)
-const OUTLINE := Color(0.10, 0.09, 0.09)
+## Tira pintada (gerada por build_spikes() no tools/art/process_art.py): emenda consigo mesma.
+## Textura em 2x do jogo: 76 px de altura = 38 px no mundo.
+const STRIP: Texture2D = preload("res://assets/sprites/world/ruinas/espinhos_tira.png")
+const STRIP_SCALE := 0.5
+## A base de terra da tira afunda um pouco no chão (esconde a emenda com o piso).
+const SINK := 5.0
 
 ## Largura em tiles.
 @export_range(1, 40) var width_tiles: int = 3:
@@ -23,7 +25,7 @@ const OUTLINE := Color(0.10, 0.09, 0.09)
 @export var damage_ratio: float = 0.25
 @export var min_damage: int = 30
 ## Altura das estacas (px).
-@export var spike_height: float = 18.0
+@export var spike_height: float = 26.0
 
 var _damage_area: Area2D
 var _pogo_box: Area2D
@@ -77,20 +79,16 @@ func _on_body_entered(body: Node2D) -> void:
 		var player := body as Player
 		player.hazard.hit(CombatCalculator.calculate_hazard_damage(player.max_hp, damage_ratio, min_damage))
 
-## Estacas tortas de ferro, algumas enferrujadas (variação fixa por posição).
+## Repete a tira alinhada ao MUNDO (dois espinhos vizinhos continuam o mesmo desenho).
 func _draw() -> void:
 	var w := width_tiles * TILE
-	var count := width_tiles * 4
-	var step := w / count
-	draw_rect(Rect2(0, -3, w, 3), OUTLINE)
-	for i in count:
-		var h := hash(Vector2i(int(global_position.x) + i, int(global_position.y)))
-		var tall := spike_height * (0.75 + float(h % 100) / 400.0)
-		var lean := float((h >> 8) % 7 - 3)
-		var x0 := i * step
-		var base_l := Vector2(x0 + 0.5, -1.0)
-		var base_r := Vector2(x0 + step - 0.5, -1.0)
-		var tip := Vector2(x0 + step * 0.5 + lean, -tall)
-		draw_colored_polygon(PackedVector2Array([base_l, tip, base_r]), RUST if h % 3 == 0 else IRON)
-		draw_line(tip, base_l.lerp(tip, 0.1), IRON_LIGHT, 1.0)
-		draw_polyline(PackedVector2Array([base_l, tip, base_r]), OUTLINE, 1.0)
+	var tile_w := STRIP.get_width() * STRIP_SCALE
+	var h := STRIP.get_height() * STRIP_SCALE
+	var x := 0.0
+	var u := fposmod(global_position.x, tile_w) # onde começa dentro da tira (em px do jogo)
+	while x < w:
+		var piece := minf(tile_w - u, w - x)
+		var src := Rect2(u / STRIP_SCALE, 0.0, piece / STRIP_SCALE, STRIP.get_height())
+		draw_texture_rect_region(STRIP, Rect2(x, SINK - h, piece, h), src)
+		x += piece
+		u = 0.0

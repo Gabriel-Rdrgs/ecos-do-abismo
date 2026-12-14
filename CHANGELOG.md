@@ -114,6 +114,7 @@
 - **Espinhos** (`scenes/world/spikes.tscn`, `Spikes`): tiram 25% da vida máxima (mín. 30; 85 no Vagante inicial) e devolvem o player ao último chão seguro: ele some por 0,35 s, reaparece e fica com i-frames. Com pouca vida, matam. Pogo neles quica (obstáculo: devolve 10 de stamina) e não cura pelo Eco Residual. Largura em tiles no Inspector; visual provisório desenhado. Um trecho na `test_level`
 - `PlayerHazard` (nó `Hazard` do player): grava o chão seguro depois de 0,15 s no chão firme dos dois lados do corpo e longe (40 px) de qualquer perigo
 - `tests/spikes_check.gd`: dano, volta antes dos espinhos, i-frames, pogo sem dano e com stamina, morte com pouca vida
+- **Arte dos espinhos**: estacas enferrujadas, lascas de pedra e trapos (`espinhos_tira.png`), repetidas sem emenda visível e alinhadas ao mundo; a área de dano subiu para 26 px para acompanhar o desenho
 
 ### Changed
 - Eco Residual só cura ao acertar criaturas (parede rachada e espinhos não contam)
