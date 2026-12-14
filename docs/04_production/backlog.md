@@ -55,6 +55,16 @@ Itens organizados por prioridade e área. Cada item deve ser pequeno o suficient
 
 ---
 
+## P1 — Cura: Âmbar dos Colossos (GDD 7.4)
+- [x] Cargas de cura, interrupção por dano, recarga no altar, upgrade coletável e save (hoje com nomes/arte de "frasco")
+- [x] Prompts de arte do âmbar (`docs/05_ai_handoffs/prompts_arte_ambar.md`)
+- [ ] Gerar as artes A1–A4 (desenvolvedor)
+- [ ] Integrar as artes e renomear frasco → âmbar no código (`PlayerFlask` → lascas, `FlaskShard` → Veio de Âmbar)
+- [ ] Eco Residual: recuperar parte do rastro da barra de vida acertando inimigos logo após levar dano
+- [ ] Menu de pausa (Esc): Continuar, Voltar ao título, Sair
+
+---
+
 ## P2 — Slice inicial (Ruínas Cinzentas)
 - [ ] Planejar layout inicial das Ruínas Cinzentas
 - [ ] Definir tiles provisórios coerentes com art_bible

@@ -445,6 +445,17 @@ Duas opções (decidir na implementação):
 
 ---
 
+### 7.4. Cura: Âmbar dos Colossos
+
+- **Conceito:** os Colossos choravam uma seiva que endurecia em âmbar e guardava memórias da era de harmonia com os Ecos. O Eco-Vagante esmaga uma **Lasca de Âmbar** contra a runa do peito e absorve essa memória: as rachaduras do corpo se fecham.
+- **Lascas de Âmbar** (cargas de cura): começam em 3; cada uma cura 150 HP depois de 0,7 s exposto (dano interrompe e a lasca se perde). Recarregam ao descansar no altar.
+- **Veio de Âmbar** (upgrade): encontrado em restos de colossos; +1 lasca para sempre, coletado uma vez só.
+- Cor da cura: **âmbar quente**, distinta do teal (Eco), do azul (mana) e do vermelho (vida).
+- Arte: `docs/05_ai_handoffs/prompts_arte_ambar.md`.
+- **Planejado — Eco Residual:** ao levar dano, a parte perdida fica como rastro claro na barra de vida por alguns instantes; acertar inimigos nesse tempo recupera parte dele. Incentiva contra-atacar em vez de fugir.
+
+---
+
 ## 8. Habilidades de Movimento e Gating
 
 ### 8.1. Habilidades
