@@ -53,6 +53,7 @@
 - Tela de **Memórias** na Âncora de Eco: equipar magias e relíquias com espaços de memória (capacidade 3 + INT/FTH + Fragmentos), requisito de atributo, detalhes e aviso; salva na hora
 - `MemoryData` (`data/memories/*.tres`), `MemoryCatalog`, `PlayerMemories`; magias conjuradas a partir da memória ativa; tecla **R** (`switch_spell`) troca a magia; HUD mostra a magia ativa
 - Lança Cristalina (perfura), relíquias Olhar Faminto (+25% Eco), Fôlego do Colosso (+40% regen de stamina), Coração de Âmbar (+40% cura do âmbar)
+- Artes das memórias integradas: ícones (lista, detalhes e HUD), projétil da Lança Cristalina e coletável "memória perdida"
 - Memórias perdidas e Fragmento de Memória coletáveis na `test_level` (vão no save), com letreiro "Nova memória"
 - Artes R1 e R2 integradas: linha 8 da folha do player (ajoelhar, respirar, levantar) e `vfx_ancora_despertar` (luz se juntando e chama nascendo); saem as partículas provisórias
 - Eco Residual (`PlayerResidual`): a vida perdida fica 2 s como rastro na barra; cada golpe de espada nesse tempo devolve 25% do dano causado

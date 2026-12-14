@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://b4fplyrqwhrib" path="res://scripts/projectiles/eco_projectile.gd" id="1_3lufw"]
 [ext_resource type="Script" path="res://scripts/vfx/sprite_vfx.gd" id="2_vfx"]
-[ext_resource type="Texture2D" path="res://assets/vfx/vfx_eco_dart.png" id="3_dart"]
+[ext_resource type="Texture2D" path="res://assets/vfx/vfx_lanca_cristalina.png" id="3_dart"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_3lufw"]
 radius = 10.0
@@ -18,13 +18,11 @@ intelligence_scaling = 0.9
 pierce = true
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
-modulate = Color(0.85, 1.15, 1.35, 1)
-scale = Vector2(0.34, 0.2)
+scale = Vector2(0.26, 0.26)
 texture = ExtResource("3_dart")
-hframes = 6
+hframes = 4
 script = ExtResource("2_vfx")
-fps = 14.0
-last_frame = 3
+fps = 12.0
 loop = true
 
 [node name="FrameTimer" type="Timer" parent="Sprite2D"]

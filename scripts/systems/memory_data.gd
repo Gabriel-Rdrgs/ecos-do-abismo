@@ -12,6 +12,8 @@ enum Kind { SPELL, RELIC }
 @export var kind: Kind = Kind.RELIC
 @export_range(1, 3) var slot_cost: int = 1
 @export_multiline var description: String = ""
+## Ícone 64x64 (assets/ui/memorias/icone_<id>.png).
+@export var icon: Texture2D
 
 @export_group("Magia")
 ## Cena do projétil (um EcoProjectile; dano e velocidade ficam nos exports dele).

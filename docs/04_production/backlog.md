@@ -73,7 +73,7 @@ Itens organizados por prioridade e área. Cada item deve ser pequeno o suficient
 - [x] Gerar as artes R1 (ajoelhar) e R2 (despertar) e integrar (desenvolvedor gera; `prompts_arte_ancora.md`)
 - [x] Memórias: espaços de memória (magias/relíquias de 1–3 espaços; capacidade por INT + FTH e itens raros)
 - [x] Lança Cristalina e as 3 primeiras relíquias; coletáveis na fase; R troca a magia
-- [ ] Arte das memórias: ícones, coletável e Lança Cristalina (`prompts_arte_memorias.md`)
+- [x] Arte das memórias: ícones, coletável e Lança Cristalina (`prompts_arte_memorias.md`)
 - [ ] Ritos (FTH): Luz Reconfortante e Lâmina Sagrada (GDD 6.3)
 
 ---

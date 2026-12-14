@@ -21,8 +21,9 @@ const AMBER_ICON_SPENT: Texture2D = preload("res://assets/ui/hud/icone_ambar_gas
 @onready var eco_label: Label = $Root/EcoRow/EcoLabel
 @onready var amber_icon: TextureRect = $Root/AmberRow/AmberIcon
 @onready var amber_label: Label = $Root/AmberRow/AmberLabel
-## Magia ativa (texto provisório até os ícones): "Dardo de Eco", com "[R]" se dá para trocar.
+## Magia ativa: ícone + nome ("Dardo de Eco"), com "[R]" se dá para trocar.
 @onready var spell_label: Label = $Root/SpellLabel
+@onready var spell_icon: TextureRect = $Root/SpellIcon
 
 var _shown_eco: int = 0
 var _eco_tween: Tween
@@ -115,6 +116,7 @@ func _start_glow_pulse() -> void:
 	_glow_tween.tween_property(crystal_glow, "modulate:a", 1.0, 1.4).set_trans(Tween.TRANS_SINE)
 
 func _on_active_spell_changed(spell: MemoryData, player: Player) -> void:
+	spell_icon.texture = spell.icon if spell != null else null
 	if spell == null:
 		spell_label.text = ""
 		return

@@ -1,8 +1,7 @@
 # Prompts de Arte — Memórias (magias e relíquias)
 
-A tela de Memórias (GDD 7.5) já funciona com **texto e arte provisória**: a lista não tem ícones,
-o coletável no mundo é o redemoinho do despertar da Âncora tingido e a Lança Cristalina é o
-Dardo de Eco esticado. Estas artes substituem isso.
+**Status: M1, M2 e M3 geradas e integradas** (`assets/ui/memorias/`, `vfx_lanca_cristalina.png`,
+`vfx_memoria_perdida.png`). Para novas memórias, gere o ícone no mesmo estilo e rode `build_memories()`.
 
 Os prompts estão em **inglês**; copie a caixa inteira. Use uma **conversa nova** para cada bloco.
 Fundos: **ícones e objetos em magenta liso `#FF00FF`**; **efeitos de luz em preto puro `#000000`**.

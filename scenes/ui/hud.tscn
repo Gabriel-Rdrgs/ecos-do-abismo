@@ -132,9 +132,19 @@ theme_override_constants/outline_size = 5
 theme_override_font_sizes/font_size = 22
 text = "3"
 
+[node name="SpellIcon" type="TextureRect" parent="Root"]
+layout_mode = 0
+offset_left = 198.0
+offset_top = 98.0
+offset_right = 226.0
+offset_bottom = 126.0
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
 [node name="SpellLabel" type="Label" parent="Root"]
 layout_mode = 0
-offset_left = 200.0
+offset_left = 230.0
 offset_top = 99.0
 offset_right = 420.0
 offset_bottom = 125.0

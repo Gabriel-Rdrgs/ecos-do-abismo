@@ -4,13 +4,13 @@ class_name MemoryPickup
 ## Memória perdida no mundo (GDD 7.5): ao tocar, o Eco-Vagante aprende uma magia/relíquia
 ## (memory_id) ou, com memory_id vazio, ganha um Fragmento de Memória (+1 espaço).
 ## Não equipa sozinha: isso é feito no menu da Âncora de Eco. Pega uma vez só (vai no save).
-## Arte provisória: o redemoinho do despertar da Âncora, tingido pelo tipo.
+## Arte: redemoinho de luz em loop (vfx_memoria_perdida), tingido pelo tipo.
 ## Nós: Visual (flutua), Visual/Sprite2D, Visual/Glow (partículas).
 
 const PICKUP_VFX: PackedScene = preload("res://scenes/vfx/vfx_eco_impact.tscn")
-const TINT_SPELL: Color = Color(0.8, 1.2, 1.2)
-const TINT_RELIC: Color = Color(1.3, 1.05, 0.7)
-const TINT_FRAGMENT: Color = Color(1.4, 1.4, 1.4)
+const TINT_SPELL: Color = Color(1.0, 1.0, 1.0)
+const TINT_RELIC: Color = Color(1.35, 1.15, 0.8)
+const TINT_FRAGMENT: Color = Color(1.35, 1.35, 1.35)
 
 ## id em data/memories (ex.: "lanca_cristalina"). Vazio = Fragmento de Memória.
 @export var memory_id: String = ""
@@ -25,8 +25,6 @@ func _ready() -> void:
 	var tween := create_tween().set_loops().set_trans(Tween.TRANS_SINE)
 	tween.tween_property(visual, "position:y", -bob_height, bob_time)
 	tween.tween_property(visual, "position:y", 0.0, bob_time)
-	var spin := create_tween().set_loops()
-	spin.tween_property($Visual/Sprite2D, "rotation", -TAU, 3.0).from(0.0)
 
 func _tint() -> Color:
 	var data := MemoryCatalog.find(memory_id) if memory_id != "" else null

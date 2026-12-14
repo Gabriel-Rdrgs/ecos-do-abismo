@@ -18,8 +18,9 @@ const COLOR_WARN: Color = Color(0.9, 0.5, 0.4)
 @onready var pips: HBoxContainer = $Header/Pips
 @onready var slots_label: Label = $Header/SlotsLabel
 @onready var list: VBoxContainer = $Columns/List
-@onready var name_label: Label = $Columns/Detail/Name
-@onready var kind_label: Label = $Columns/Detail/Kind
+@onready var icon_rect: TextureRect = $Columns/Detail/Head/Icon
+@onready var name_label: Label = $Columns/Detail/Head/Titles/Name
+@onready var kind_label: Label = $Columns/Detail/Head/Titles/Kind
 @onready var numbers_label: Label = $Columns/Detail/Numbers
 @onready var description_label: Label = $Columns/Detail/Description
 @onready var status_label: Label = $Columns/Detail/Status
@@ -67,7 +68,7 @@ func _add_section(title: String, kind: MemoryData.Kind) -> void:
 	if not any:
 		list.add_child(_label("   (nenhuma)", 18, COLOR_EMPTY))
 
-## Linha: marca de equipada · nome · espaços que ocupa (losangos).
+## Linha: ícone · marca de equipada · nome · espaços que ocupa (losangos).
 func _make_row(data: MemoryData) -> Button:
 	var button := Button.new()
 	button.name = data.id
@@ -82,6 +83,15 @@ func _make_row(data: MemoryData) -> Button:
 	inner.add_theme_constant_override("separation", 10)
 	inner.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	button.add_child(inner)
+	var icon := TextureRect.new()
+	icon.name = "Icon"
+	icon.texture = data.icon
+	icon.custom_minimum_size = Vector2(30, 30)
+	icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	icon.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	inner.add_child(icon)
 	var mark := _pip(true)
 	mark.name = "Mark"
 	inner.add_child(mark)
@@ -162,6 +172,8 @@ func _refresh() -> void:
 		var focused := button.has_focus()
 		var mark := button.find_child("Mark", true, false) as Panel
 		mark.modulate.a = 1.0 if equipped else 0.0
+		(button.find_child("Icon", true, false) as TextureRect).modulate = \
+			Color.WHITE if equipped else Color(0.6, 0.6, 0.6)
 		# losangos do custo cheios quando equipada
 		for pip: Panel in button.find_child("Cost", true, false).get_children():
 			_set_pip_filled(pip, equipped)
@@ -183,6 +195,7 @@ func _refresh() -> void:
 		"  (R troca em combate)" if spells.size() > 1 else ""]
 
 func _show_detail(data: MemoryData) -> void:
+	icon_rect.texture = data.icon if data != null else null
 	if data == null:
 		name_label.text = ""
 		kind_label.text = ""

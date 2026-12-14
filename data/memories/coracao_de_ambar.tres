@@ -1,12 +1,14 @@
 [gd_resource type="Resource" script_class="MemoryData" format=3]
 
 [ext_resource type="Script" path="res://scripts/systems/memory_data.gd" id="1_mem"]
+[ext_resource type="Texture2D" path="res://assets/ui/memorias/icone_coracao_de_ambar.png" id="3_icon"]
 
 [resource]
 script = ExtResource("1_mem")
 id = "coracao_de_ambar"
 display_name = "Coração de Âmbar"
 kind = 1
+icon = ExtResource("3_icon")
 slot_cost = 2
 description = "Âmbar que endureceu em volta de um coração de Colosso. Cada Lasca de Âmbar cura 40% mais."
 effect = &"amber_heal"

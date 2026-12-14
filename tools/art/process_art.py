@@ -56,6 +56,8 @@ VFX = [
     ("vfx_descanso_tira.jpg", "vfx_descanso.png", 4, 0.5),
     ("vfx_cura_ambar_tira.jpg", "vfx_cura_ambar.png", 6, 0.5),
     ("vfx_ancora_despertar_tira.jpg", "vfx_ancora_despertar.png", 6, 0.5),
+    ("vfx_memoria_perdida_tira.jpg", "vfx_memoria_perdida.png", 6, 0.5),
+    ("vfx_lanca_cristalina_tira.jpg", "vfx_lanca_cristalina.png", 4, 0.5),
 ]
 # Teclas na ordem em que aparecem na imagem (linha de cima, depois a de baixo, da esquerda p/ direita)
 KEY_NAMES = ["e", "j", "k", "a", "d", "space", "shift"]
@@ -334,6 +336,33 @@ def build_amber() -> None:
     print("ambar_veio:", im.size)
 
 
+# Ícones das memórias, da esquerda para a direita na imagem; o Coração de Âmbar brilha em âmbar.
+MEMORY_ICONS = ["dardo_de_eco", "lanca_cristalina", "olhar_faminto", "folego_do_colosso", "coracao_de_ambar", "fragmento_de_memoria"]
+MEMORY_ICON_EMBER = {"coracao_de_ambar"}
+MEMORY_ICON_PX = 64
+
+
+def build_memories() -> None:
+    """Ícones das memórias (magias, relíquias, fragmento): um PNG de 64x64 por ícone."""
+    teal = key_color(SRC / "memorias_icones.jpg", TEAL, MAGENTA)
+    ember = key_color(SRC / "memorias_icones.jpg", EMBER, MAGENTA)
+    # junta brilhos e partículas soltas ao objeto mais próximo antes de separar
+    mask = ndimage.binary_dilation(teal[..., 3] > 40, iterations=10)
+    lab, num = ndimage.label(mask)
+    boxes = sorted(ndimage.find_objects(lab), key=lambda b: (b[0].stop - b[0].start) * (b[1].stop - b[1].start), reverse=True)
+    boxes = sorted(boxes[:len(MEMORY_ICONS)], key=lambda b: b[1].start)
+    out = ROOT / "assets" / "ui" / "memorias"
+    out.mkdir(parents=True, exist_ok=True)
+    for name, b in zip(MEMORY_ICONS, boxes):
+        crop = crop_alpha((ember if name in MEMORY_ICON_EMBER else teal)[b[0], b[1]])
+        s = MEMORY_ICON_PX / max(crop.shape[:2])
+        im = Image.fromarray(crop).resize((max(1, round(crop.shape[1] * s)), max(1, round(crop.shape[0] * s))), Image.LANCZOS)
+        icon = Image.new("RGBA", (MEMORY_ICON_PX, MEMORY_ICON_PX), (0, 0, 0, 0))
+        icon.alpha_composite(im, ((MEMORY_ICON_PX - im.size[0]) // 2, (MEMORY_ICON_PX - im.size[1]) // 2))
+        icon.save(out / f"icone_{name}.png", optimize=True)
+        print(f"icone_{name}", icon.size)
+
+
 def build_vfx() -> None:
     for file, out_name, n, s in VFX:
         im = Image.fromarray(key_black(SRC / file))
@@ -358,5 +387,6 @@ if __name__ == "__main__":
     build_ui()
     build_hud()
     build_amber()
+    build_memories()
     build_vfx()
     build_textures()
