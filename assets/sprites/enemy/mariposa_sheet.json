@@ -1,0 +1,23 @@
+{
+  "cell_w": 214,
+  "cell_h": 244,
+  "columns": 6,
+  "rows": {
+    "hover": {
+      "row": 0,
+      "frames": 4
+    },
+    "windup": {
+      "row": 1,
+      "frames": 3
+    },
+    "dive": {
+      "row": 2,
+      "frames": 2
+    },
+    "hurt_death": {
+      "row": 3,
+      "frames": 5
+    }
+  }
+}

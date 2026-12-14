@@ -81,6 +81,16 @@ OCO_ANIMS = [
     ("death", "oco_death_tira.jpg", 5, 614, 745),
 ]
 OCO_STAND_PX = 180  # 60 px no jogo com escala 1/3
+# Mariposa de Cinza (voa: sem linha de chão). Cada tira veio num tamanho diferente, então cada
+# uma tem sua escala (o inseto fica do mesmo tamanho em todas) e o "centro do corpo" de cada
+# quadro é achado pelo OLHO (mancha clara) + um deslocamento em px da imagem original.
+# (nome, arquivo, quadros, escala, deslocamento olho → centro do corpo)
+MOTH_ANIMS = [
+    ("hover", "mariposa_hover_tira.jpg", 4, 0.45, (-60, 35)),
+    ("windup", "mariposa_aviso_tira.jpg", 3, 0.26, (-105, 60)),
+    ("dive", "mariposa_mergulho_tira.jpg", 2, 0.21, (-236, 10)),
+    ("hurt_death", "mariposa_dano_morte_tira.jpg", 5, 0.43, (-63, 37)),
+]
 
 TEAL = np.array([0.2, 0.9, 0.85])
 EMBER = np.array([1.0, 0.5, 0.12])
@@ -255,6 +265,62 @@ def build_oco_sheet() -> None:
     sheet.save(out / "oco_sheet.png", optimize=True)
     (out / "oco_sheet.json").write_text(json.dumps(meta, indent=2))
     print("folha do Oco:", sheet.size, {k: v for k, v in meta.items() if k != "frames"})
+
+
+def _eye_position(rgba: np.ndarray, x0: int, x1: int) -> tuple | None:
+    """Centro da maior mancha clara e pouco saturada entre x0 e x1 (o olho da mariposa)."""
+    part = rgba[:, x0:x1]
+    rgb = part[..., :3].astype(int)
+    pale = (rgb.min(axis=2) > 150) & ((rgb.max(axis=2) - rgb.min(axis=2)) < 55) & (part[..., 3] > 200)
+    lab, num = ndimage.label(pale)
+    if num == 0:
+        return None
+    sizes = ndimage.sum(pale, lab, index=np.arange(1, num + 1))
+    best = int(np.argmax(sizes)) + 1
+    if sizes[best - 1] < 50:
+        return None
+    ys, xs = np.nonzero(lab == best)
+    return (x0 + xs.mean(), ys.mean())
+
+
+def build_moth_sheet() -> None:
+    """Folha da Mariposa: cada quadro fica com o centro do corpo no centro da célula
+    (o Sprite2D centralizado gira em volta do corpo no mergulho)."""
+    rows = {}
+    for name, file, n, s, off in MOTH_ANIMS:
+        rgba = key_color(SRC / file, EMBER, MAGENTA)
+        cw = rgba.shape[1] / n
+        frames = []
+        last_rel = None
+        for i in range(n):
+            x0, x1 = int(round(i * cw)), int(round((i + 1) * cw))
+            eye = _eye_position(rgba, x0, x1)
+            if eye is None:  # sem olho (fim da morte): mesmo lugar do quadro anterior
+                ax, ay = x0 + last_rel[0], last_rel[1]
+            else:
+                ax, ay = eye[0] + off[0], eye[1] + off[1]
+                last_rel = (ax - x0, ay)
+            cell = rgba[:, x0:x1]
+            im = Image.fromarray(cell).resize((max(1, round(cell.shape[1] * s)), max(1, round(cell.shape[0] * s))), Image.LANCZOS)
+            frames.append((np.asarray(im), (ax - x0) * s, ay * s))
+        rows[name] = frames
+    # célula: cabe tudo em volta do centro do corpo
+    def extent(fr, cx, cy):
+        ys, xs = np.nonzero(fr[..., 3] > 10)
+        return max(cx - xs.min(), xs.max() - cx), max(cy - ys.min(), ys.max() - cy)
+    hw = int(np.ceil(max(extent(*f)[0] for v in rows.values() for f in v))) + 2
+    hh = int(np.ceil(max(extent(*f)[1] for v in rows.values() for f in v))) + 2
+    cw, ch = 2 * hw, 2 * hh
+    sheet = Image.new("RGBA", (cw * COLUMNS, ch * len(rows)), (0, 0, 0, 0))
+    meta = {"cell_w": cw, "cell_h": ch, "columns": COLUMNS, "rows": {}}
+    for r, (name, frames) in enumerate(rows.items()):
+        for c, (fr, cx, cy) in enumerate(frames):
+            sheet.alpha_composite(Image.fromarray(fr), (int(round(c * cw + hw - cx)), int(round(r * ch + hh - cy))))
+        meta["rows"][name] = {"row": r, "frames": len(frames)}
+    out = ROOT / "assets" / "sprites" / "enemy"
+    sheet.save(out / "mariposa_sheet.png", optimize=True)
+    (out / "mariposa_sheet.json").write_text(json.dumps(meta, indent=2))
+    print("folha da mariposa:", sheet.size, meta)
 
 
 def build_dummy() -> None:
@@ -531,6 +597,7 @@ def build_decor() -> None:
 if __name__ == "__main__":
     build_player_sheet()
     build_oco_sheet()
+    build_moth_sheet()
     build_dummy()
     build_altar()
     build_ui()

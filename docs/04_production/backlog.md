@@ -108,7 +108,7 @@ Itens organizados por prioridade e área. Cada item deve ser pequeno o suficient
   - [ ] Beiral com suporte: a IA pintou o suporte sobre os tijolos da parede (não encaixa no grid); pedir de novo como peça separada quando as áreas da v2 precisarem
 - [x] Mecânicas da v2: parede rachada, portinha de um lado só, dash travado até ganhar (tudo no save)
 - [x] Mariposa de Cinza (IA com placeholder; `scenes/enemy/enemy_moth.tscn`, uma na `test_level`)
-- [ ] Arte da Mariposa (prompts MA1–MA5 em `docs/05_ai_handoffs/prompts_arte_mariposa.md`)
+- [x] Arte da Mariposa (MA1–MA5, `assets/sprites/enemy/mariposa_sheet.png`)
 - [ ] Áreas 1–4 da v2
 - [ ] Áreas 5–9 da v2
 - [x] Dash ganho na sala 6 (trava até ganhar, vai no save) e gate de dash na sala 7

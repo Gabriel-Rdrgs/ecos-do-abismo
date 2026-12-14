@@ -1,5 +1,7 @@
 # Prompts de Arte — Mariposa de Cinza
 
+> **Status: integrado (14/12).** MA1–MA5 gerados; originais em `assets/source/mariposa_*.jpg`.
+
 Prompts para gerar no ChatGPT ou no Gemini a arte do inimigo voador das Ruínas Cinzentas
 (`scenes/enemy/enemy_moth.tscn`). Hoje ela é um placeholder de polígonos (`enemy_moth_visuals.gd`).
 Mesmo esquema do Oco (`prompts_arte_inimigo_basico.md`): cada bloco já vem **completo**, é só copiar e

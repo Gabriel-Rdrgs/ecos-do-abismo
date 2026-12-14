@@ -108,7 +108,10 @@
 - `tests/moth_check.gd`: flutuar, não atacar sem ver, aviso com recuo, mergulho que machuca, volta, golpe cancela, pogo nela, 3 golpes e queda
 - Prompts da arte da Mariposa (`docs/05_ai_handoffs/prompts_arte_mariposa.md`)
 
+- **Arte da Mariposa de Cinza** (`mariposa_sheet.png`, gerada por `build_moth_sheet()` no `process_art.py`): flutuar, aviso, mergulho (girado na direção do mergulho), tonta, dano e morte desfazendo em cinzas enquanto cai. Cada tira tem sua escala e o quadro é centrado no corpo a partir do olho
+
 ### Changed
+- `EnemyMothVisuals` troca o desenho provisório por `Sprite2D` + `AnimationPlayer`
 - `tests/ruinas_layout_check.gd` segura o espaço no pulo (soltar cedo agora dá pulo curto)
 - Dummy de treino com **vida infinita** (export `infinite_hp`, ligado por padrão): pisca e solta faísca, soma `total_damage_taken`, nunca morre
 - Folha do player com células mais altas (299 px, linha de base 287) para caber a espada para cima/baixo; `offset` do `Sprite2D` do player e do corpo passa a −137,5 e `vframes` a 12. O `process_art.py` aceita a opção `"AIR"` (poses no ar alinhadas pelo último quadro)
