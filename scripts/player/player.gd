@@ -46,6 +46,7 @@ enum State { IDLE, RUN, JUMP, FALL, ATTACK, DASH, CAST, HURT, DEAD, HEAL }
 @onready var dash: Node = $Dash
 @onready var defense: Node = $Defense
 @onready var amber: PlayerAmber = $Amber
+@onready var residual: PlayerResidual = $Residual
 @onready var hurt_box: HurtBox = $HurtBox
 @onready var attack_duration_timer: Timer = $AttackDurationTimer
 @onready var attack_cooldown_timer: Timer = $AttackCooldownTimer
@@ -126,6 +127,7 @@ func _ready() -> void:
 	)
 
 	amber.setup(self)
+	residual.setup(self)
 
 	defense.setup(
 		self,
@@ -241,8 +243,10 @@ func take_damage(amount: int) -> void:
 	hp_changed.emit(current_hp, max_hp)
 	amber.interrupt() # apanhou antes da cura: perde a lasca
 	if current_hp <= 0:
+		residual.clear()
 		_on_death()
 	else:
+		residual.on_damaged(amount)
 		hurt_timer.start()
 
 ## Recupera HP (sem passar do máximo). Devolve quanto curou de fato.
@@ -252,6 +256,7 @@ func heal(amount: int) -> int:
 	var before := current_hp
 	current_hp = mini(current_hp + amount, max_hp)
 	hp_changed.emit(current_hp, max_hp)
+	residual.fit_to_missing_hp()
 	return current_hp - before
 
 ## Morte instantânea (queda em buraco, armadilhas letais).
@@ -275,6 +280,7 @@ func respawn() -> void:
 
 	current_hp = max_hp
 	hp_changed.emit(current_hp, max_hp)
+	residual.clear()
 	_set_stamina(max_stamina)
 	_set_mana(max_mana)
 	amber.refill()
@@ -292,6 +298,7 @@ func rest() -> void:
 		return
 	current_hp = max_hp
 	hp_changed.emit(current_hp, max_hp)
+	residual.clear()
 	_set_stamina(max_stamina)
 	_set_mana(max_mana)
 	amber.refill()

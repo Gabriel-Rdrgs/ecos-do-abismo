@@ -452,7 +452,7 @@ Duas opções (decidir na implementação):
 - **Veio de Âmbar** (upgrade): encontrado em restos de colossos; +1 lasca para sempre, coletado uma vez só.
 - Cor da cura: **âmbar quente**, distinta do teal (Eco), do azul (mana) e do vermelho (vida).
 - Arte: `docs/05_ai_handoffs/prompts_arte_ambar.md`.
-- **Planejado — Eco Residual:** ao levar dano, a parte perdida fica como rastro claro na barra de vida por alguns instantes; acertar inimigos nesse tempo recupera parte dele. Incentiva contra-atacar em vez de fugir.
+- **Eco Residual:** ao levar dano, a parte perdida fica como rastro claro na barra de vida por **2 s** (cada novo dano reinicia); cada golpe de espada nesse tempo recupera **25% do dano causado**, até o rastro acabar. Incentiva contra-atacar em vez de fugir. A magia não recupera.
 
 ---
 

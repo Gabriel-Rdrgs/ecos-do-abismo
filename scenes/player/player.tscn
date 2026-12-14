@@ -9,6 +9,7 @@
 [ext_resource type="Script" uid="uid://cdecsm7dpfvn1" path="res://scripts/player/player_dash.gd" id="7_0owmy"]
 [ext_resource type="Script" path="res://scripts/player/player_visuals.gd" id="8_vis"]
 [ext_resource type="Script" path="res://scripts/player/player_amber.gd" id="9_amber"]
+[ext_resource type="Script" path="res://scripts/player/player_residual.gd" id="10_residual"]
 [ext_resource type="Script" path="res://scripts/player/player_defense.gd" id="9_def"]
 [ext_resource type="Script" uid="uid://b1va1nqipjkn0" path="res://scripts/systems/hurt_box.gd" id="10_hurt"]
 
@@ -266,6 +267,12 @@ script = ExtResource("9_amber")
 one_shot = true
 
 [node name="RecoverTimer" type="Timer" parent="Amber"]
+one_shot = true
+
+[node name="Residual" type="Node" parent="."]
+script = ExtResource("10_residual")
+
+[node name="WindowTimer" type="Timer" parent="Residual"]
 one_shot = true
 
 [node name="HurtTimer" type="Timer" parent="."]

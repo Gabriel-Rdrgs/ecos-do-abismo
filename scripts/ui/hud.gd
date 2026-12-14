@@ -47,6 +47,8 @@ func connect_to_player(player: Player) -> void:
 	player.mana_changed.connect(_on_mana_changed)
 	player.eco_changed.connect(_on_eco_changed)
 	player.amber.shards_changed.connect(_on_shards_changed)
+	player.residual.residual_changed.connect(hp_bar.set_residual)
+	player.residual.recovered.connect(_on_residual_recovered)
 	GameManager.eco_lost.connect(_on_eco_lost)
 	GameManager.eco_recovered.connect(_on_eco_recovered)
 
@@ -67,6 +69,9 @@ func _on_stamina_changed(current: float, maximum: float) -> void:
 
 func _on_mana_changed(current: int, maximum: int) -> void:
 	mana_bar.set_values(current, maximum)
+
+func _on_residual_recovered(_amount: int) -> void:
+	hp_bar.flash()
 
 ## Lascas restantes; sem nenhuma, o ícone vira a lasca gasta (opaca e rachada).
 func _on_shards_changed(current: int, _maximum: int) -> void:

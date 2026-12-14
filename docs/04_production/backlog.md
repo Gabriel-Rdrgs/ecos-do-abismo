@@ -60,7 +60,7 @@ Itens organizados por prioridade e área. Cada item deve ser pequeno o suficient
 - [x] Prompts de arte do âmbar (`docs/05_ai_handoffs/prompts_arte_ambar.md`)
 - [x] Gerar as artes A1–A4 (desenvolvedor)
 - [x] Integrar as artes e renomear frasco → âmbar no código (`PlayerAmber`, `AmberVein`)
-- [ ] Eco Residual: recuperar parte do rastro da barra de vida acertando inimigos logo após levar dano
+- [x] Eco Residual: recuperar parte do rastro da barra de vida acertando inimigos logo após levar dano (2 s, 25%)
 - [ ] Menu de pausa (Esc): Continuar, Voltar ao título, Sair
 
 ---

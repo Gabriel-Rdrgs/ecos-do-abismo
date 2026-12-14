@@ -39,6 +39,7 @@ func _ready() -> void:
 	# get_node e não player.amber: este _ready roda antes do _ready (e dos @onready) do player
 	var amber := player.get_node("Amber") as PlayerAmber
 	amber.heal_applied.connect(_on_heal_applied)
+	(player.get_node("Residual") as PlayerResidual).recovered.connect(_on_residual_recovered)
 	_on_facing_changed(player.facing_direction)
 
 func _on_state_changed(_previous: Player.State, current: Player.State) -> void:
@@ -52,6 +53,12 @@ func _on_state_changed(_previous: Player.State, current: Player.State) -> void:
 			_spawn_slash()
 		Player.State.DASH:
 			_spawn_dash_trail()
+
+## Eco Residual: recuperou vida com um golpe; brilho teal rápido no corpo.
+func _on_residual_recovered(_amount: int) -> void:
+	sprite.self_modulate = Color(1.0, 1.7, 1.6)
+	var tween := create_tween()
+	tween.tween_property(sprite, "self_modulate", Color(1, 1, 1), 0.2)
 
 ## A lasca se esfarelou: veias de luz âmbar se abrem na runa do peito.
 func _on_heal_applied(_healed: int) -> void:

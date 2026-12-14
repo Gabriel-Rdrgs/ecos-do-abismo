@@ -71,6 +71,11 @@ res://
 - `scripts/player/player_combat.gd` — ataque físico. Liga a `AttackArea` durante o golpe, espelha a forma da hitbox conforme `facing_direction` e causa dano só em `HurtBox`
 - `scripts/player/player_magic.gd` — cast do Dardo de Eco
 - `scripts/player/player_dash.gd` — dash horizontal com custo de stamina
+- `scripts/player/player_residual.gd` (`class_name PlayerResidual`, nó `Residual` com `WindowTimer`) — **Eco Residual** (GDD 7.4):
+  - `take_damage` (sem morrer) chama `on_damaged(dano)`: soma no residual e reinicia a janela (`window_time` 2 s).
+  - `PlayerCombat` chama `on_hit_dealt(dano)` quando a **espada** acerta uma HurtBox: cura `recover_ratio` (25%) do dano causado (mínimo 1), até o residual acabar. A magia não conta.
+  - `player.heal()` chama `fit_to_missing_hp()` (o residual nunca passa da vida que falta). Morte, descanso e renascimento zeram.
+  - Sinais: `residual_changed(amount)` → `HudBar.set_residual()` da barra de vida (o rastro fica em vida + residual durante a janela); `recovered(amount)` → brilho na barra (`HudBar.flash()`) e brilho teal no sprite.
 - `scripts/player/player_amber.gd` (`class_name PlayerAmber`, nó `Amber` com `UseTimer` e `RecoverTimer`) — cura com **Lascas de Âmbar** (GDD 7.4), ação `heal` (tecla **Q**):
   - Só usa no chão, fora de ataque/dash/magia/dano e com vida abaixo do máximo. Gasta a lasca na hora; o player fica no estado `HEAL` (animação `heal`, linha 7 da folha), sem outras ações, andando a `heal_move_factor` (25%) da velocidade.
   - Depois de `use_time` (0,45 s, quando a lasca se esfarela na arte) chama `player.heal(heal_amount)` (150 HP) e emite `heal_applied`; depois vem `recover_time` (0,3 s) ainda travado. Dano **antes** da cura interrompe (sem cura, lasca perdida); dano na recuperação só corta a animação.
@@ -95,7 +100,7 @@ res://
 - `scenes/ui/hud_bar.tscn` + `scripts/ui/hud_bar.gd` (`class_name HudBar`): `set_values(current, maximum)`.
   - Camadas: `Back` (fundo escuro) → `Trail` (rastro claro) → `Fill` (`TextureProgressBar` com `nine_patch_stretch`) → `Frame` (`NinePatchRect`, margens 17/6/17/5).
   - Comprimento = máximo × `px_per_point` (vida 0,75, stamina 1,1, mana 0,9), entre `min_width` e `max_width`: subir atributo alonga a barra.
-  - Rastro: ao perder, espera `TrailTimer` (0,4 s) e encolhe em `trail_shrink_time`; ao ganhar acompanha na hora.
+  - Rastro: ao perder, espera `TrailTimer` (0,4 s) e encolhe em `trail_shrink_time` até valor + residual; ao ganhar acompanha na hora. `set_residual(amount)` (só a barra de vida) segura o rastro enquanto há Eco Residual.
 - Arte em `assets/ui/hud/` (gerada por `build_hud()` em `tools/art/process_art.py` a partir de `assets/source/hud_*.jpg`).
 - `scenes/ui/title_screen.tscn` + `scripts/ui/title_screen.gd` (`class_name TitleScreen`) — **cena principal do jogo** (`run/main_scene`). Fundo das ruínas escurecido, logotipo, partículas teal subindo (`EchoMotes`, `CPUParticles2D`), botões "Continuar" (só aparece se `SaveManager.has_save()`; vem selecionado), "Novo jogo" e "Sair".
   - Mouse e teclado: ações padrão `ui_up`/`ui_down`/`ui_accept` (setas, Enter, Espaço). Mouse por cima dá foco ao botão, então há um só "selecionado".

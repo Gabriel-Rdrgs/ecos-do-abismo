@@ -66,3 +66,5 @@ func _on_attack_area_area_entered(area: Area2D) -> void:
         return
     var damage := CombatCalculator.calculate_physical_damage(player.stats)
     (area as HurtBox).take_damage(damage, player.global_position)
+    # Eco Residual: acertar logo depois de apanhar devolve parte da vida perdida
+    (player as Player).residual.on_hit_dealt(damage)
