@@ -132,6 +132,7 @@
 
 - Lajes penduradas (`HangingSlab`): 2 correntes afundam ao pousar; 1 corrente treme, vira e derruba, e volta depois. Letras `=` e `~` no gerador de fases
 - Salão dos Colossos (Área 4) refeito: rota de cima só por lajes penduradas até a saída alta, viga com Veio de Âmbar, chão de baixo com fosso de espinhos, nicho secreto atrás de parede rachada e torre para voltar
+- Âncora do Limiar (Área 3): o bolsão vazio à direita do pilar virou um poço de lajes penduradas (a laje de uma corrente aparece aqui pela primeira vez, num lugar seguro) com Veio de Âmbar no fundo
 - `tests/hanging_slab_check.gd`
 
 ### Changed

@@ -110,6 +110,15 @@ func _check_limiar() -> void:
 	check(_landed(pos, -3, 25, 27), "Limiar: 3º beiral (%s)" % pos)
 	pos = await _hop(p, Vector2(mx(26), py(-3)), "", -6, 9, 27)
 	check(_landed(pos, -6, 9, 27), "Limiar: atravessa a viga de baixo para cima (%s)" % pos)
+	# poço de lajes à direita do pilar: chão -> laje -> laje de uma corrente -> laje -> viga de cima
+	pos = await _hop(p, Vector2(mx(32), py(5)), "move_right", 3, 33, 36)
+	check(_landed(pos, 3, 33, 36), "Limiar: poço, 1ª laje (%s)" % pos)
+	pos = await _hop(p, Vector2(mx(33), py(3)), "move_left", 0, 30, 32)
+	check(_landed(pos, 0, 30, 32), "Limiar: poço, laje de uma corrente (%s)" % pos)
+	pos = await _hop(p, Vector2(mx(32), py(0)), "move_right", -3, 35, 38)
+	check(_landed(pos, -3, 35, 38), "Limiar: poço, 3ª laje (%s)" % pos)
+	pos = await _hop(p, Vector2(mx(37), py(-3)), "", -6, 30, 39)
+	check(_landed(pos, -6, 30, 39), "Limiar: poço, sobe para a viga (%s)" % pos)
 
 func _check_salao() -> void:
 	var p := await _open("ruinas_04_salao.tscn")

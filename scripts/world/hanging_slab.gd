@@ -45,7 +45,7 @@ const DUST_VFX: PackedScene = preload("res://scenes/vfx/vfx_dust.tscn")
 var _pivot: Node2D
 var _body: AnimatableBody2D
 var _sensor: Area2D
-var _chain_top: float = -160.0 ## y local onde as correntes se prendem (no editor: 160 px)
+var _chain_tops: Array[float] = [] ## y local onde cada corrente se prende (vazio no editor: 160 px)
 var _rider: Player = null
 var _tipping: bool = false
 var _tween: Tween
@@ -100,18 +100,19 @@ func _rebuild() -> void:
 ## Prende as correntes no teto de verdade (primeiro bloco do Mundo acima da laje).
 func _find_ceiling() -> void:
 	var space := get_world_2d().direct_space_state
-	var top := -max_chain_length
-	var others: Array[RID] = [] # corrente não se prende em outra laje (ela pode girar)
+	# a corrente pode se prender embaixo de uma laje fixa, mas nunca numa de uma corrente (ela gira)
+	var others: Array[RID] = [_body.get_rid()]
 	for b: Node in get_tree().get_nodes_in_group("hanging_slab_body"):
-		others.append((b as CollisionObject2D).get_rid())
+		var slab := b.get_parent().get_parent() as HangingSlab
+		if slab != null and slab.chain_count == 1:
+			others.append((b as CollisionObject2D).get_rid())
+	_chain_tops.clear()
 	for x: float in _chain_xs():
 		var from := global_position + Vector2(x, -4.0)
 		var query := PhysicsRayQueryParameters2D.create(from, from + Vector2(0, -max_chain_length), 16)
 		query.exclude = others
 		var hit := space.intersect_ray(query)
-		if not hit.is_empty():
-			top = maxf(top, (hit.position as Vector2).y - global_position.y)
-	_chain_top = top
+		_chain_tops.append(-max_chain_length if hit.is_empty() else (hit.position as Vector2).y - global_position.y)
 	queue_redraw()
 
 ## Os blocos do Terrain só respondem a raios depois do primeiro passo de física: espera dois.
@@ -144,8 +145,10 @@ func _draw() -> void:
 	var attach_y := _pivot.position.y if _pivot != null else 0.0
 	var chain_w := CHAIN_TEX.get_width() * CHAIN_SCALE
 	var piece := CHAIN_TEX.get_height() * CHAIN_SCALE
-	for x: float in _chain_xs():
-		var y := _chain_top
+	var xs := _chain_xs()
+	for i in xs.size():
+		var x := xs[i]
+		var y := _chain_tops[i] if i < _chain_tops.size() else -160.0
 		var bottom := attach_y + 2.0
 		while y < bottom - 1.0:
 			var h := minf(piece, bottom - y)

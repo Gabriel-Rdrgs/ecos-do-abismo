@@ -287,6 +287,7 @@ já devem ser construídas com as lajes e a linguagem de buracos novas.
 - [x] (a) Correções rápidas: tela, Mariposa no teto, hitstop + tremor, olhar para baixo, listra do shader; abismo devolve sem matar.
 - [x] (b1) Pouso: sinal `landed`, poeira, squash leve/pesado.
 - [x] (b2) Lajes penduradas (2 correntes fixas, 1 corrente vira) e Área 4 refeita (saída alta, chão de baixo com fosso, nicho secreto e torre de volta).
+- [x] (b3) Espaço vazio B (Área 3): poço de lajes até a viga de cima, Veio de Âmbar e cristais no fundo.
 
 ## Perguntas antes de implementar
 1. **Espaço vazio:** é o candidato **A** (sala 6, Galeria, o screenshot), o **B** (bolsão à direita do pilar na

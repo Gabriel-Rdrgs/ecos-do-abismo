@@ -56,10 +56,12 @@ func _run() -> void:
 	# a laje 3 (colunas 24-28) não tem nada em cima: as correntes vão até o teto (linhas -20..-19, acaba em fy(-18))
 	var third := _slab_at(-7, 24, 28)
 	var ceiling := fy(-18) - third.global_position.y
-	check(absf(float(third.get("_chain_top")) - ceiling) < 2.0,
-		"correntes presas no teto (%.0f, esperado %.0f)" % [float(third.get("_chain_top")), ceiling])
+	var tops: Array = third.get("_chain_tops")
+	check(tops.size() == 2 and absf(float(tops[0]) - ceiling) < 2.0 and absf(float(tops[1]) - ceiling) < 2.0,
+		"correntes presas no teto (%s, esperado %.0f)" % [tops, ceiling])
 	# a laje 1 fica sob a viga da memória: as correntes se prendem na viga
-	check(float(fixed.get("_chain_top")) > -300.0, "correntes presas na viga de cima (%.0f)" % float(fixed.get("_chain_top")))
+	var tops1: Array = fixed.get("_chain_tops")
+	check(tops1.size() == 2 and float(tops1[0]) > -300.0, "correntes presas na viga de cima (%s)" % [tops1])
 
 	# 1) duas correntes: afunda ao receber o player e o segura
 	var pivot: Node2D = fixed.get_node("Pivot")

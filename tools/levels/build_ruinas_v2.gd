@@ -341,6 +341,8 @@ func _run() -> void:
 
 	# 3. Âncora do Limiar (2 x 2 telas): a primeira Âncora embaixo; beirais no pilar levam às
 	#    vigas de cima, à porta trancada (atalho que vem da Âncora do Colosso) e à saída.
+	#    À direita do pilar, um poço de lajes penduradas: a de uma corrente aparece pela primeira vez
+	#    aqui, perto da Âncora e sobre chão firme (cair não custa nada). No fundo, Veio de Âmbar e cristais.
 	begin("Ruinas03Limiar")
 	load_map("03_limiar.txt")
 	place_marks()
@@ -350,7 +352,7 @@ func _run() -> void:
 	deco("deco_estela_runa.png", cx(14), fy(6))
 	deco("deco_estandarte.png", cx(34), fy(-10))
 	deco("deco_coluna_quebrada.png", cx(44), fy(-6))
-	deco("deco_entulho.png", cx(36), fy(6))
+	deco("deco_cristais.png", cx(36), fy(6))
 	finish("ruinas_03_limiar.tscn", 48, fy(-10.5), fy(12))
 
 	# 4. Salão dos Colossos (4 x 2 telas): em cima, lajes penduradas (as de uma corrente giram e derrubam)
