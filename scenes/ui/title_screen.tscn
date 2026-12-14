@@ -78,14 +78,20 @@ anchor_right = 0.5
 offset_left = -150.0
 offset_top = 340.0
 offset_right = 150.0
-offset_bottom = 476.0
+offset_bottom = 552.0
 grow_horizontal = 2
 theme_override_constants/separation = 18
 
-[node name="StartButton" type="Button" parent="Menu"]
+[node name="ContinueButton" type="Button" parent="Menu"]
+visible = false
 custom_minimum_size = Vector2(300, 58)
 layout_mode = 2
-text = "Começar"
+text = "Continuar"
+
+[node name="NewGameButton" type="Button" parent="Menu"]
+custom_minimum_size = Vector2(300, 58)
+layout_mode = 2
+text = "Novo jogo"
 
 [node name="QuitButton" type="Button" parent="Menu"]
 custom_minimum_size = Vector2(300, 58)

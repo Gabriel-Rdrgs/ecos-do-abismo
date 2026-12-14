@@ -7,5 +7,6 @@ extends Node2D
 
 func _ready() -> void:
 	hud.connect_to_player(player)
+	# antes da câmera: ao continuar um save, o player já vai para o altar
+	GameManager.begin_level(self, player, player_spawn.global_position)
 	camera.follow(player)
-	GameManager.set_respawn_point(player_spawn.global_position)

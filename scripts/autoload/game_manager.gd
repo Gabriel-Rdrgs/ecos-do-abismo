@@ -20,7 +20,15 @@ var has_lost_eco: bool = false
 var respawn_position: Vector2 = Vector2.ZERO
 var has_respawn_point: bool = false
 
+## Caminhos (relativos à raiz da fase) dos altares já acesos, para o save.
+var lit_checkpoints: Array[String] = []
+
 var _eco_shadow_instance: Node = null
+## Fase e player atuais (registrados por begin_level).
+var _level: Node = null
+var _player: Player = null
+## Save lido por continue_game(), aplicado quando a fase chamar begin_level().
+var _pending_save: Dictionary = {}
 var _player_to_respawn: Player = null
 var _respawn_timer: Timer
 
@@ -31,16 +39,52 @@ func _ready() -> void:
     add_child(_respawn_timer)
     _respawn_timer.timeout.connect(_on_respawn_timer_timeout)
 
+## Salva também ao fechar a janela, para não perder o eco ganho desde o último descanso.
+## (A posição continua sendo a do último altar: ao continuar você volta para lá.)
+func _notification(what: int) -> void:
+    if what == NOTIFICATION_WM_CLOSE_REQUEST and is_instance_valid(_level) and is_instance_valid(_player):
+        _save(_player)
+
+## "Novo jogo": zera o estado. O save antigo só é sobrescrito no primeiro descanso/morte.
+func new_game() -> void:
+    _reset_state()
+
+## "Continuar": lê o save e troca para a fase salva. Devolve false se não houver save válido.
+func continue_game() -> bool:
+    var data := SaveManager.load_game()
+    if data.is_empty():
+        return false
+    _reset_state()
+    _pending_save = data
+    get_tree().change_scene_to_file(str(data["scene"]))
+    return true
+
+## Toda fase chama isto no _ready (antes da câmera seguir o player):
+## registra fase e player, define o renascimento padrão e aplica o save pendente.
+func begin_level(level: Node, player: Player, default_spawn: Vector2) -> void:
+    _level = level
+    _player = player
+    set_respawn_point(default_spawn)
+    if not _pending_save.is_empty() and str(_pending_save.get("scene")) == level.scene_file_path:
+        _apply_save(_pending_save, level, player)
+    _pending_save = {}
+
 func set_respawn_point(position: Vector2) -> void:
     respawn_position = position
     has_respawn_point = true
 
 ## Descanso no checkpoint: cura o player, vira o novo ponto de renascimento
 ## e avisa a fase (sinal player_rested) para trazer os inimigos de volta.
-func rest_at(player: Player, spawn_position: Vector2) -> void:
+## checkpoint é o altar onde descansou (fica aceso ao continuar o jogo).
+func rest_at(player: Player, spawn_position: Vector2, checkpoint: Node = null) -> void:
     set_respawn_point(spawn_position)
+    if checkpoint != null and is_instance_valid(_level):
+        var path := str(_level.get_path_to(checkpoint))
+        if not lit_checkpoints.has(path):
+            lit_checkpoints.append(path)
     player.rest()
     player_rested.emit(player)
+    _save(player)
 
 func on_player_death(player: Player) -> void:
     # Se morrer com 0 de eco, a sombra anterior (se existir) continua onde está,
@@ -61,6 +105,7 @@ func on_player_death(player: Player) -> void:
 
     _player_to_respawn = player
     _respawn_timer.start()
+    _save(player) # já com o eco perdido marcado: fechar o jogo não devolve o eco
 
 func try_recover_eco(player: Player) -> void:
     if not has_lost_eco:
@@ -74,6 +119,7 @@ func try_recover_eco(player: Player) -> void:
 
     player._set_eco(player.current_eco + recovered)
     eco_recovered.emit(recovered)
+    _save(player)
 
 func _on_respawn_timer_timeout() -> void:
     if not is_instance_valid(_player_to_respawn):
@@ -89,4 +135,70 @@ func _spawn_eco_shadow() -> void:
 
     _eco_shadow_instance = ECO_SHADOW_SCENE.instantiate()
     _eco_shadow_instance.global_position = eco_lost_position
-    get_tree().current_scene.add_child.call_deferred(_eco_shadow_instance)
+    var parent: Node = _level if is_instance_valid(_level) else get_tree().current_scene
+    parent.add_child.call_deferred(_eco_shadow_instance)
+
+func _reset_state() -> void:
+    lost_eco = 0
+    eco_lost_position = Vector2.ZERO
+    has_lost_eco = false
+    respawn_position = Vector2.ZERO
+    has_respawn_point = false
+    lit_checkpoints.clear()
+    _eco_shadow_instance = null
+    _player_to_respawn = null
+    _respawn_timer.stop()
+    _pending_save = {}
+
+# --- Save em disco -----------------------------------------------------------
+# O SaveManager só grava/lê o arquivo; aqui decidimos o que entra no save.
+
+func _save(player: Player) -> void:
+    if not is_instance_valid(_level) or _level.scene_file_path.is_empty():
+        return # fase sem arquivo de cena (ex.: cena montada por código): nada a salvar
+    SaveManager.save_game(_build_save_data(player))
+
+func _build_save_data(player: Player) -> Dictionary:
+    var data := {
+        "scene": _level.scene_file_path,
+        "respawn_position": [respawn_position.x, respawn_position.y],
+        "has_respawn_point": has_respawn_point,
+        "player": {"eco": player.current_eco},
+        "lost_eco": null,
+        "lit_checkpoints": lit_checkpoints.duplicate(),
+    }
+    if has_lost_eco:
+        data["lost_eco"] = {
+            "amount": lost_eco,
+            "position": [eco_lost_position.x, eco_lost_position.y],
+        }
+    return data
+
+## Continuar: o player acorda no último altar, com HP/stamina cheios,
+## o eco que carregava, os altares acesos e a sombra de eco (se havia uma).
+func _apply_save(data: Dictionary, level: Node, player: Player) -> void:
+    if bool(data.get("has_respawn_point", false)):
+        set_respawn_point(_to_vector(data.get("respawn_position")))
+    player.move_to_spawn(respawn_position)
+
+    var player_data: Variant = data.get("player")
+    if player_data is Dictionary:
+        player._set_eco(int((player_data as Dictionary).get("eco", 0)))
+
+    for path: Variant in data.get("lit_checkpoints", []):
+        var checkpoint := level.get_node_or_null(NodePath(str(path))) as Checkpoint
+        if checkpoint != null:
+            checkpoint.light()
+            lit_checkpoints.append(str(path))
+
+    var lost: Variant = data.get("lost_eco")
+    if lost is Dictionary and int((lost as Dictionary).get("amount", 0)) > 0:
+        lost_eco = int((lost as Dictionary)["amount"])
+        eco_lost_position = _to_vector((lost as Dictionary).get("position"))
+        has_lost_eco = true
+        _spawn_eco_shadow()
+
+func _to_vector(value: Variant) -> Vector2:
+    if value is Array and (value as Array).size() == 2:
+        return Vector2(float(value[0]), float(value[1]))
+    return Vector2.ZERO

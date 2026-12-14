@@ -36,13 +36,17 @@ func _unhandled_input(event: InputEvent) -> void:
 func rest() -> void:
 	if _player == null:
 		return
-	GameManager.rest_at(_player, spawn_point.global_position)
-	is_lit = true
-	flame.visible = true
+	GameManager.rest_at(_player, spawn_point.global_position, self)
+	light()
 	visual.modulate = Color(1.6, 1.6, 1.6, 1.0) # clarão do descanso
 	flash_timer.start()
 	_spawn_rest_vfx()
 	rested_here.emit()
+
+## Acende a chama sem clarão nem efeito (usado também ao carregar o save).
+func light() -> void:
+	is_lit = true
+	flame.visible = true
 
 func _spawn_rest_vfx() -> void:
 	var vfx := REST_VFX.instantiate() as Node2D

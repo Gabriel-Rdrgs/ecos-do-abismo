@@ -80,10 +80,11 @@ res://
 ### UI
 - `scenes/ui/hud.tscn`
 - `scripts/ui/hud.gd` — recebe sinais do player, atualiza display
-- `scenes/ui/title_screen.tscn` + `scripts/ui/title_screen.gd` (`class_name TitleScreen`) — **cena principal do jogo** (`run/main_scene`). Fundo das ruínas escurecido, logotipo, partículas teal subindo (`EchoMotes`, `CPUParticles2D`), botões "Começar" e "Sair".
+- `scenes/ui/title_screen.tscn` + `scripts/ui/title_screen.gd` (`class_name TitleScreen`) — **cena principal do jogo** (`run/main_scene`). Fundo das ruínas escurecido, logotipo, partículas teal subindo (`EchoMotes`, `CPUParticles2D`), botões "Continuar" (só aparece se `SaveManager.has_save()`; vem selecionado), "Novo jogo" e "Sair".
   - Mouse e teclado: ações padrão `ui_up`/`ui_down`/`ui_accept` (setas, Enter, Espaço). Mouse por cima dá foco ao botão, então há um só "selecionado".
   - Botão selecionado: texto teal e placa clara (estilo `hover` aplicado como `normal` enquanto tem foco).
-  - "Começar": escurece (`Fade`, 0,5 s) e troca para `first_scene` (export, hoje `test_level.tscn`).
+  - "Novo jogo": escurece (`Fade`, 0,5 s), chama `GameManager.new_game()` e troca para `first_scene` (export, hoje `test_level.tscn`).
+  - "Continuar": escurece e chama `GameManager.continue_game()` (se o save sumiu nesse meio-tempo, vira "Novo jogo").
   - F6 no editor continua abrindo direto a cena aberta; F5 abre o título.
 - Estilo dos botões no `tema_padrao.tres` (placa de pedra como `StyleBoxTexture`; fonte 26).
 
@@ -130,10 +131,12 @@ res://
 
 ### Morte e renascimento
 - `scripts/autoload/game_manager.gd` (autoload `GameManager`):
-  - `set_respawn_point(position)` — cada fase chama no `_ready()` (a `test_level` usa o `Marker2D` `PlayerSpawn`).
-  - `rest_at(player, spawn_position)` — chamado pelo checkpoint: troca o ponto de renascimento, chama `player.rest()` e emite `player_rested(player)`.
+  - `begin_level(level, player, default_spawn)` — **toda fase chama no `_ready()`**, antes de `camera.follow` (a `test_level` passa o `Marker2D` `PlayerSpawn`). Registra fase e player, define o renascimento padrão e aplica o save pendente (ver "Save em disco").
+  - `set_respawn_point(position)` — troca o ponto de renascimento.
+  - `rest_at(player, spawn_position, checkpoint)` — chamado pelo checkpoint: troca o ponto de renascimento, marca o altar como aceso, chama `player.rest()`, emite `player_rested(player)` e salva.
   - `on_player_death(player)` — se o player tinha eco, guarda o valor, cria a sombra de eco no `last_grounded_position` e zera o eco. Se morrer com 0 de eco, a sombra anterior continua com o valor dela. Depois leva o player ao spawn (`move_to_spawn`) e inicia um `Timer` de 1,5 s.
   - Ao fim do timer chama `player.respawn()` e emite `player_respawned(player)`.
+  - A sombra de eco é filha da fase (não da raiz), então some junto quando a fase troca.
 - Player (`class_name Player`): sinais `died` e `respawned`; `kill()` para morte instantânea; ao morrer fica invisível, sem física e fora de todas as layers (não é apagado, então a HUD continua conectada). O player é movido ao spawn **na morte** e não no renascimento, porque a nova posição só chega ao servidor de física no passo seguinte.
 - `scenes/world/kill_zone.tscn` + `scripts/world/kill_zone.gd` (`class_name KillZone`, Layer 0 / Mask 1): chama `player.kill()`. Na `test_level` fica embaixo do chão.
 - `eco_shadow.gd` só reage a `Player`.
@@ -147,7 +150,8 @@ res://
 
 ### Checkpoint (altar de descanso)
 - `scenes/world/checkpoint.tscn` + `scripts/world/checkpoint.gd` (`class_name Checkpoint`, `Area2D` Layer 0 / Mask 1). Origem no chão.
-  - Player dentro da área: mostra `Prompt` ("[E] Descansar"). A ação `interact` (tecla **E**) chama `GameManager.rest_at(player, SpawnPoint)`.
+  - Player dentro da área: mostra `Prompt` ("[E] Descansar"). A ação `interact` (tecla **E**) chama `GameManager.rest_at(player, SpawnPoint, self)`.
+  - `light()`: acende a chama sem efeito (usado ao carregar o save).
   - `Visual/Altar`: `assets/sprites/world/altar_descanso.png` (40 px de altura no jogo, base na origem).
   - `Visual/Flame`: `SpriteVfx` em loop com `assets/vfx/vfx_chama_eco.png`; escondida até o primeiro descanso.
   - A cada descanso: clarão de 0,25 s (`FlashTimer`) e o efeito `scenes/vfx/vfx_descanso.tscn` (anel de luz teal).
@@ -157,9 +161,27 @@ res://
 - Hoje os inimigos voltam **só ao descansar** (não ao morrer). Para voltar também na morte, basta o `EnemyRespawner` escutar `player_respawned`.
 - `test_level`: altar em x 960 (logo depois do buraco); renasce em x 982.
 
+### Save em disco
+- `scripts/autoload/save_manager.gd` (autoload `SaveManager`, registrado **antes** do `GameManager`): só lê e grava o arquivo.
+  - `save_game(data)`, `load_game() -> Dictionary` (`{}` se não houver save, se estiver corrompido, de outra versão ou se a fase não existir mais), `has_save()`, `delete_save()`.
+  - Arquivo: `user://saves/save_01.json` (no editor: **Projeto > Abrir pasta de dados do usuário**). Grava num `.tmp` e depois renomeia, para um fechamento no meio da escrita não estragar o save antigo.
+  - `SAVE_VERSION` (hoje 1): aumente se o formato mudar de um jeito incompatível.
+- O que vai no save é decidido pelo `GameManager` (`_build_save_data` / `_apply_save`):
+  ```json
+  {"version": 1, "saved_at": 1765700000, "scene": "res://scenes/world/test_level.tscn",
+   "respawn_position": [982, 207], "has_respawn_point": true,
+   "player": {"eco": 20},
+   "lost_eco": {"amount": 15, "position": [1400, 207]},
+   "lit_checkpoints": ["Checkpoint"]}
+  ```
+  `lost_eco` é `null` quando não há sombra. `lit_checkpoints` são caminhos de nó relativos à raiz da fase.
+- Quando salva: ao **descansar**, ao **morrer** (já com o eco perdido marcado: fechar o jogo não devolve o eco), ao **recuperar o eco** e ao **fechar a janela** (guarda o eco ganho desde o último descanso).
+- Ao continuar: o player acorda no último altar (ou no `PlayerSpawn`, se nunca descansou), com HP e stamina cheios, o eco salvo, os altares acesos (`Checkpoint.light()`, sem clarão) e a sombra de eco no lugar. Os inimigos começam todos vivos.
+- "Novo jogo" zera o estado do `GameManager`, mas **não apaga** o save: ele só é sobrescrito no primeiro descanso/morte da nova partida.
+- Ainda **não** vai no save: atributos/nível (não existem ainda), HP atual, inimigos mortos, posição exata fora do altar.
+
 ### Sistemas (autoloads futuros)
-- `GameManager.gd` (já existe, ver acima)
-- `SaveManager.gd`
+- `GameManager.gd` e `SaveManager.gd` (já existem, ver acima)
 - `SceneFlow.gd`
 
 ### Combate

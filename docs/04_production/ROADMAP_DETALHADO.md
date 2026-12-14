@@ -87,7 +87,7 @@ Cada fase só começa quando a anterior estiver estável o suficiente para não 
 | Programação | TileMap com tiles de colisão | ⬜ |
 | Programação | Sistema de câmera com limites | ✅ |
 | Programação | Checkpoint (descanso, renascimento, inimigos voltam) | ✅ |
-| Programação | Save básico (salvar em disco) | ⬜ |
+| Programação | Save básico (salvar em disco) | ✅ |
 | Programação | Chefe: Guardião das Sombras (moveset básico) | ⬜ |
 | Assets | Tileset de pedra das Ruínas Cinzentas | ⬜ |
 | Assets | Background em parallax | ⬜ |

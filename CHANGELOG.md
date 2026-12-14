@@ -37,6 +37,8 @@
 - Checkpoint (altar de descanso): tecla **E** (ação `interact`) recupera HP e stamina, vira o ponto de renascimento e traz todos os inimigos da fase de volta (`EnemyRespawner`); chama acende no primeiro descanso
 - `GameManager.rest_at()` e sinal `player_rested`; `Player.rest()` e sinal `rested`
 - Tela de título (cena principal do jogo): logotipo, ecos teal subindo, botões "Começar" e "Sair" na placa de pedra, com mouse e teclado
+- Save em disco (`SaveManager`, `user://saves/save_01.json`): salva ao descansar, morrer, recuperar o eco e fechar a janela; guarda fase, último altar, eco, eco perdido (sombra) e altares acesos
+- Tela de título: "Continuar" (só com save válido), "Novo jogo" no lugar de "Começar"
 - Estilo de botão no `tema_padrao.tres`
 - Arte do altar de descanso, chama de eco animada e anel de luz ao descansar
 - Aviso "[E] Descansar" com placa, tecla desenhada e fonte Alegreya SC
@@ -50,6 +52,7 @@
 - Prompts de arte do primeiro inimigo, com proposta de conceito "Oco Cinzento" (`docs/05_ai_handoffs/prompts_arte_inimigo_basico.md`)
 
 ### Changed
+- Fases chamam `GameManager.begin_level(level, player, spawn)` no lugar de `set_respawn_point` (aplica o save ao continuar); a sombra de eco passa a ser filha da fase
 - test_level: inimigos agrupados no nó `Enemies` (com `EnemyRespawner`); caminhos viraram `Enemies/EnemyBasic` e `Enemies/EnemyDummy`
 - Oco Cinzento: área do golpe ajustada à lâmina desenhada (alcance 48 → 36 px; `attack_range` 44 → 40); corpo e HurtBox do tamanho da arte; morte animada (2,2 s) no lugar de ficar semitransparente
 - Dummy: HurtBox 71×62 → 56×62, do tamanho do desenho
