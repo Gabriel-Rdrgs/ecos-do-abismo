@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="MemoryData" format=3]
+
+[ext_resource type="Script" path="res://scripts/systems/memory_data.gd" id="1_mem"]
+
+[resource]
+script = ExtResource("1_mem")
+id = "folego_do_colosso"
+display_name = "Fôlego do Colosso"
+kind = 1
+slot_cost = 2
+description = "Um gigante respirava devagar e nunca se cansava. A stamina se recupera 40% mais rápido."
+effect = &"stamina_regen"
+effect_value = 1.4

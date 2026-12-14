@@ -50,6 +50,10 @@
 - `PlayerStats.level`, `to_dict()`/`from_dict()`; `Player.apply_stats()`
 - Sequência do descanso na Âncora: o Eco-Vagante se ajoelha (`PlayerRest`, estado `REST`, sem dano), na primeira vez a Âncora desperta (luz se junta, a chama nasce, letreiro "Âncora de Eco desperta"), nas outras a chama pulsa; o menu surge animado e ao sair o personagem levanta
 - Prompts de arte da Âncora (`docs/05_ai_handoffs/prompts_arte_ancora.md`): ajoelhar/descansar (R1) e despertar da chama (R2)
+- Tela de **Memórias** na Âncora de Eco: equipar magias e relíquias com espaços de memória (capacidade 3 + INT/FTH + Fragmentos), requisito de atributo, detalhes e aviso; salva na hora
+- `MemoryData` (`data/memories/*.tres`), `MemoryCatalog`, `PlayerMemories`; magias conjuradas a partir da memória ativa; tecla **R** (`switch_spell`) troca a magia; HUD mostra a magia ativa
+- Lança Cristalina (perfura), relíquias Olhar Faminto (+25% Eco), Fôlego do Colosso (+40% regen de stamina), Coração de Âmbar (+40% cura do âmbar)
+- Memórias perdidas e Fragmento de Memória coletáveis na `test_level` (vão no save), com letreiro "Nova memória"
 - Artes R1 e R2 integradas: linha 8 da folha do player (ajoelhar, respirar, levantar) e `vfx_ancora_despertar` (luz se juntando e chama nascendo); saem as partículas provisórias
 - Eco Residual (`PlayerResidual`): a vida perdida fica 2 s como rastro na barra; cada golpe de espada nesse tempo devolve 25% do dano causado
 - Veio de Âmbar (`AmberVein`): +1 lasca máxima, coletado uma vez só (fica no save junto com `collected_items`)

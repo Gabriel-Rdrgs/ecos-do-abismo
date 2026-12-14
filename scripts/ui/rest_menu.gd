@@ -3,12 +3,14 @@ class_name RestMenu
 
 ## Menu da Âncora de Eco. Abre quando o player descansa com E (o Checkpoint chama
 ## o grupo "rest_menu"). Pausa o jogo enquanto está aberto.
-## Tela principal: Subir de nível · Memórias (em breve) · Levantar.
+## Tela principal: Subir de nível · Memórias · Levantar.
+## Memórias: equipar magias e relíquias (MemoryPanel, cena própria).
 ## Painel de nível: escolha os pontos (↑↓ escolhe o atributo, ←→ ou −/+ muda),
 ## veja o custo e os efeitos, e Confirme. Só ao confirmar o Eco é gasto.
 ## Esc volta do painel para a tela principal; na tela principal, levanta.
 ## Entradas e saídas são animadas (Tweens; rodam com o jogo pausado porque este nó é Always).
-## show_banner(texto): letreiro grande no meio da tela (ex.: "Âncora de Eco desperta").
+## show_banner(texto, subtítulo): letreiro grande no meio da tela (ex.: "Âncora de Eco desperta",
+## "Nova memória: …"). Fica neste nó porque já está em toda fase (grupo "rest_menu").
 
 ## Fechou (depois da animação de saída): a Âncora manda o player levantar.
 signal closed
@@ -29,6 +31,8 @@ const BANNER_HOLD: float = 0.8
 @onready var title: Label = $Root/Title
 @onready var banner: Control = $Banner
 @onready var banner_text: Label = $Banner/Text
+@onready var banner_sub: Label = $Banner/Sub
+@onready var memory_panel: MemoryPanel = $Root/MemoryPanel
 @onready var main_menu: VBoxContainer = $Root/Main
 @onready var level_button: Button = $Root/Main/LevelButton
 @onready var memory_button: Button = $Root/Main/MemoryButton
@@ -65,6 +69,8 @@ func _ready() -> void:
 	_build_effect_rows()
 	MenuButtons.setup([level_button, memory_button, leave_button, confirm_button, back_button])
 	level_button.pressed.connect(_show_level_panel)
+	memory_button.pressed.connect(_show_memory_panel)
+	memory_panel.back.connect(_show_main)
 	leave_button.pressed.connect(close)
 	confirm_button.pressed.connect(_on_confirm_pressed)
 	back_button.pressed.connect(_show_main)
@@ -74,7 +80,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 	if event.is_action_pressed("pause") or event.is_action_pressed("ui_cancel"):
 		get_viewport().set_input_as_handled()
-		if level_panel.visible:
+		if level_panel.visible or memory_panel.visible:
 			_show_main()
 		else:
 			close()
@@ -100,6 +106,7 @@ func _finish_close() -> void:
 	_closing = false
 	root.visible = false
 	level_panel.visible = false
+	memory_panel.visible = false
 	get_tree().paused = false
 	closed.emit()
 
@@ -108,8 +115,9 @@ func is_open() -> bool:
 	return root.visible
 
 ## Letreiro no meio da tela: surge, fica um pouco e some. Não pausa o jogo.
-func show_banner(text: String) -> void:
+func show_banner(text: String, subtitle: String = "") -> void:
 	banner_text.text = text
+	banner_sub.text = subtitle
 	banner.visible = true
 	banner.modulate.a = 0.0
 	banner_text.pivot_offset = banner_text.size / 2.0
@@ -149,11 +157,19 @@ func _fade_in(control: Control) -> void:
 # --- Telas ---
 
 func _show_main() -> void:
+	var from_memories := memory_panel.visible
 	_pending.clear()
 	level_panel.visible = false
+	memory_panel.visible = false
 	main_menu.visible = true
 	_fade_in(main_menu)
-	level_button.grab_focus()
+	(memory_button if from_memories else level_button).grab_focus()
+
+func _show_memory_panel() -> void:
+	main_menu.visible = false
+	memory_panel.visible = true
+	_fade_in(memory_panel)
+	memory_panel.open(_player)
 
 func _show_level_panel() -> void:
 	_pending.clear()
@@ -242,8 +258,8 @@ func _set_effect(key: String, before: int, after: int) -> void:
 # --- Montagem das linhas (feita em código para não repetir 6 vezes na cena) ---
 
 func _build_stat_rows() -> void:
-	var row_style := _compact_style("normal")
-	var row_focus_style := _compact_style("hover")
+	var row_style := MenuButtons.compact_style(root, "normal")
+	var row_focus_style := MenuButtons.compact_style(root, "hover")
 	for key: String in Leveling.STAT_KEYS:
 		var line := HBoxContainer.new()
 		line.add_theme_constant_override("separation", 8)
@@ -337,16 +353,6 @@ func _box(border: Color, alpha: float) -> StyleBoxFlat:
 	style.border_color = Color(border, alpha)
 	style.set_border_width_all(2)
 	style.set_corner_radius_all(3)
-	return style
-
-## A placa do tema tem margem interna grande (feita para botões de 58 px);
-## aqui as linhas são mais baixas, então a margem do conteúdo diminui.
-func _compact_style(state: String) -> StyleBox:
-	var style := root.get_theme_stylebox(state, "Button").duplicate() as StyleBox
-	style.content_margin_top = 4
-	style.content_margin_bottom = 4
-	style.content_margin_left = 10
-	style.content_margin_right = 10
 	return style
 
 ## Mesma correção da HUD: números alinhados na Alegreya SC (o 0 não vira "o").

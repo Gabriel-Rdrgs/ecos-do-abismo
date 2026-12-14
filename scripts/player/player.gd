@@ -32,10 +32,7 @@ enum State { IDLE, RUN, JUMP, FALL, ATTACK, DASH, CAST, HURT, DEAD, HEAL, REST }
 @export var dash_cooldown: float = 0.50
 @export var dash_stamina_cost: float = 18.0
 
-@export var spell_mana_cost: int = 8 # GDD 6.3 — Dardo de Eco
-@export var spell_stamina_cost: float = 5.0 # GDD 6.3 — Dardo de Eco
 @export var spell_cooldown: float = 0.35
-@export var spell_scene: PackedScene
 
 @export var stats: PlayerStats
 
@@ -48,6 +45,8 @@ enum State { IDLE, RUN, JUMP, FALL, ATTACK, DASH, CAST, HURT, DEAD, HEAL, REST }
 @onready var amber: PlayerAmber = $Amber
 @onready var residual: PlayerResidual = $Residual
 @onready var rester: PlayerRest = $Rest
+## Magias e relíquias (a magia conjurada é memories.active_spell()).
+@onready var memories: PlayerMemories = $Memories
 @onready var hurt_box: HurtBox = $HurtBox
 @onready var attack_duration_timer: Timer = $AttackDurationTimer
 @onready var attack_cooldown_timer: Timer = $AttackCooldownTimer
@@ -133,6 +132,7 @@ func _ready() -> void:
 	amber.setup(self)
 	residual.setup(self)
 	rester.setup(self)
+	memories.setup(self)
 
 	defense.setup(
 		self,
@@ -153,7 +153,7 @@ func _physics_process(delta: float) -> void:
 		if velocity.y > 0:
 			velocity.y = 0
 		if not is_dashing:
-			current_stamina = minf(current_stamina + stamina_recover_rate * delta, max_stamina)
+			current_stamina = minf(current_stamina + stamina_recover_rate * memories.modifier(&"stamina_regen") * delta, max_stamina)
 
 	var stamina_rounded := snappedf(current_stamina, 0.5)
 	if stamina_rounded != _prev_stamina:
@@ -205,6 +205,9 @@ func _handle_action_input(direction: float) -> void:
 
 	if Input.is_action_just_pressed("cast_spell"):
 		magic.try_cast_spell()
+
+	if Input.is_action_just_pressed("switch_spell"):
+		memories.cycle_spell()
 
 ## Os tempos editáveis no Inspector (exports) são a fonte única: copiados para os Timers.
 func _apply_timer_settings() -> void:

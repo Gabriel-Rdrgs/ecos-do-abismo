@@ -94,7 +94,7 @@ func _set_current(value: int) -> void:
 
 func _on_use_timer_timeout() -> void:
 	_healed = true
-	heal_applied.emit(player.heal(heal_amount))
+	heal_applied.emit(player.heal(roundi(heal_amount * player.memories.modifier(&"amber_heal"))))
 	recover_timer.start()
 
 func _on_recover_timer_timeout() -> void:

@@ -16,3 +16,13 @@ static func _highlight(button: Button) -> void:
 
 static func _unhighlight(button: Button) -> void:
 	button.remove_theme_stylebox_override("normal")
+
+## A placa do tema tem margem interna grande (feita para botões de 58 px). Linhas de lista
+## (atributos, memórias) são mais baixas: cópia do estilo `state` de Button com margem menor.
+static func compact_style(from: Control, state: String) -> StyleBox:
+	var style := from.get_theme_stylebox(state, "Button").duplicate() as StyleBox
+	style.content_margin_top = 4
+	style.content_margin_bottom = 4
+	style.content_margin_left = 10
+	style.content_margin_right = 10
+	return style

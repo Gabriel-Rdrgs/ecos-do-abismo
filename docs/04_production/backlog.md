@@ -71,8 +71,10 @@ Itens organizados por prioridade e área. Cada item deve ser pequeno o suficient
 - [x] Subir de nível com Eco (curva Souls), prévia dos efeitos, nível e atributos no save
 - [x] Sequência animada: ajoelhar, despertar da Âncora (1ª vez) ou pulso da chama, menu surgindo, levantar
 - [x] Gerar as artes R1 (ajoelhar) e R2 (despertar) e integrar (desenvolvedor gera; `prompts_arte_ancora.md`)
-- [ ] Memórias: espaços de memória (magias/relíquias de 1–3 espaços; capacidade por INT + FTH e itens raros)
-- [ ] Mais de uma magia e as primeiras relíquias, para a tela de Memórias ter o que organizar
+- [x] Memórias: espaços de memória (magias/relíquias de 1–3 espaços; capacidade por INT + FTH e itens raros)
+- [x] Lança Cristalina e as 3 primeiras relíquias; coletáveis na fase; R troca a magia
+- [ ] Arte das memórias: ícones, coletável e Lança Cristalina (`prompts_arte_memorias.md`)
+- [ ] Ritos (FTH): Luz Reconfortante e Lâmina Sagrada (GDD 6.3)
 
 ---
 

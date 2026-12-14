@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="MemoryData" format=3]
+
+[ext_resource type="Script" path="res://scripts/systems/memory_data.gd" id="1_mem"]
+[ext_resource type="PackedScene" path="res://scenes/projectiles/lanca_cristalina.tscn" id="2_spell"]
+
+[resource]
+script = ExtResource("1_mem")
+id = "lanca_cristalina"
+display_name = "Lança Cristalina"
+kind = 0
+slot_cost = 2
+description = "Arcana. Eco cristalizado em ponta de lança: mais lenta e pesada, atravessa todos os inimigos no caminho."
+spell_scene = ExtResource("2_spell")
+mana_cost = 16
+stamina_cost = 8.0
+required_intelligence = 14

@@ -1,0 +1,117 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/memory_panel.gd" id="1_panel"]
+
+[node name="MemoryPanel" type="Control"]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_panel")
+
+[node name="Header" type="HBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -420.0
+offset_top = 112.0
+offset_right = 420.0
+offset_bottom = 146.0
+grow_horizontal = 2
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="SlotsTitle" type="Label" parent="Header"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "Espaços de memória"
+
+[node name="Pips" type="HBoxContainer" parent="Header"]
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_constants/separation = 6
+
+[node name="SlotsLabel" type="Label" parent="Header"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "0/3"
+
+[node name="Columns" type="HBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -420.0
+offset_top = 164.0
+offset_right = 420.0
+offset_bottom = 500.0
+grow_horizontal = 2
+theme_override_constants/separation = 40
+
+[node name="List" type="VBoxContainer" parent="Columns"]
+custom_minimum_size = Vector2(380, 0)
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Detail" type="VBoxContainer" parent="Columns"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 8
+
+[node name="Name" type="Label" parent="Columns/Detail"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.62, 0.92, 0.86, 1)
+theme_override_font_sizes/font_size = 26
+
+[node name="Kind" type="Label" parent="Columns/Detail"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.7, 0.68, 0.6, 1)
+theme_override_font_sizes/font_size = 18
+
+[node name="Numbers" type="Label" parent="Columns/Detail"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.86, 0.82, 0.7, 1)
+theme_override_font_sizes/font_size = 18
+
+[node name="Description" type="Label" parent="Columns/Detail"]
+custom_minimum_size = Vector2(400, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.86, 0.82, 0.7, 1)
+theme_override_font_sizes/font_size = 18
+autowrap_mode = 3
+
+[node name="Status" type="Label" parent="Columns/Detail"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+
+[node name="Hint" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -420.0
+offset_top = 496.0
+offset_right = 420.0
+offset_bottom = 524.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(0.7, 0.68, 0.6, 1)
+theme_override_font_sizes/font_size = 18
+horizontal_alignment = 1
+
+[node name="BackButton" type="Button" parent="."]
+custom_minimum_size = Vector2(280, 58)
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -140.0
+offset_top = 534.0
+offset_right = 140.0
+offset_bottom = 592.0
+grow_horizontal = 2
+text = "Voltar"

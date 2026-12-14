@@ -2,7 +2,6 @@
 
 [ext_resource type="Script" uid="uid://e4k31tsinh1c" path="res://scripts/player/player.gd" id="1_dovo2"]
 [ext_resource type="Script" uid="uid://bu62kxb7qjpk6" path="res://scripts/player/player_stats.gd" id="2_gmlin"]
-[ext_resource type="PackedScene" uid="uid://bnjhph5ussm8b" path="res://scenes/projectiles/eco_projectile.tscn" id="2_lvxji"]
 [ext_resource type="Texture2D" path="res://assets/sprites/player/ecovagante_sheet.png" id="3_sheet"]
 [ext_resource type="Script" uid="uid://bq5ccor5bo206" path="res://scripts/player/player_combat.gd" id="5_p47bc"]
 [ext_resource type="Script" uid="uid://bqibcpdcyq6td" path="res://scripts/player/player_magic.gd" id="6_75vfm"]
@@ -11,6 +10,7 @@
 [ext_resource type="Script" path="res://scripts/player/player_amber.gd" id="9_amber"]
 [ext_resource type="Script" path="res://scripts/player/player_residual.gd" id="10_residual"]
 [ext_resource type="Script" path="res://scripts/player/player_rest.gd" id="11_rest"]
+[ext_resource type="Script" path="res://scripts/player/player_memories.gd" id="12_mem"]
 [ext_resource type="Script" path="res://scripts/player/player_defense.gd" id="9_def"]
 [ext_resource type="Script" uid="uid://b1va1nqipjkn0" path="res://scripts/systems/hurt_box.gd" id="10_hurt"]
 
@@ -262,7 +262,6 @@ _data = {
 [node name="Player" type="CharacterBody2D" unique_id=1697551249]
 collision_mask = 16
 script = ExtResource("1_dovo2")
-spell_scene = ExtResource("2_lvxji")
 jump_velocity = -460.0
 stats = SubResource("Resource_lvxji")
 
@@ -332,6 +331,9 @@ script = ExtResource("11_rest")
 
 [node name="StandTimer" type="Timer" parent="Rest"]
 one_shot = true
+
+[node name="Memories" type="Node" parent="."]
+script = ExtResource("12_mem")
 
 [node name="Residual" type="Node" parent="."]
 script = ExtResource("10_residual")

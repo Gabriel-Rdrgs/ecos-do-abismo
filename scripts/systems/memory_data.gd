@@ -1,0 +1,40 @@
+extends Resource
+class_name MemoryData
+
+## Uma "memória" que o Eco-Vagante carrega (GDD 7.5): magia ou relíquia.
+## Cada uma ocupa de 1 a 3 espaços de memória. Só troca numa Âncora de Eco.
+## Os arquivos ficam em data/memories/<id>.tres (o id é o nome do arquivo e vai no save).
+
+enum Kind { SPELL, RELIC }
+
+@export var id: String = ""
+@export var display_name: String = ""
+@export var kind: Kind = Kind.RELIC
+@export_range(1, 3) var slot_cost: int = 1
+@export_multiline var description: String = ""
+
+@export_group("Magia")
+## Cena do projétil (um EcoProjectile; dano e velocidade ficam nos exports dele).
+@export var spell_scene: PackedScene
+@export var mana_cost: int = 0
+@export var stamina_cost: float = 0.0
+@export var required_intelligence: int = 0
+@export var required_faith: int = 0
+
+@export_group("Relíquia")
+## Efeito multiplicador: eco_gain (Eco dos inimigos), stamina_regen, amber_heal.
+@export var effect: StringName = &""
+@export var effect_value: float = 1.0
+
+## Atende os requisitos de atributo para equipar?
+func meets_requirements(stats: PlayerStats) -> bool:
+	return stats.intelligence >= required_intelligence and stats.faith >= required_faith
+
+## Texto curto do requisito ("INT 14"), vazio se não houver.
+func requirement_text() -> String:
+	var parts: Array[String] = []
+	if required_intelligence > 0:
+		parts.append("INT %d" % required_intelligence)
+	if required_faith > 0:
+		parts.append("FÉ %d" % required_faith)
+	return " · ".join(parts)

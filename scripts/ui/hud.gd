@@ -21,6 +21,8 @@ const AMBER_ICON_SPENT: Texture2D = preload("res://assets/ui/hud/icone_ambar_gas
 @onready var eco_label: Label = $Root/EcoRow/EcoLabel
 @onready var amber_icon: TextureRect = $Root/AmberRow/AmberIcon
 @onready var amber_label: Label = $Root/AmberRow/AmberLabel
+## Magia ativa (texto provisório até os ícones): "Dardo de Eco", com "[R]" se dá para trocar.
+@onready var spell_label: Label = $Root/SpellLabel
 
 var _shown_eco: int = 0
 var _eco_tween: Tween
@@ -44,6 +46,8 @@ func _use_lining_numbers(label: Label) -> void:
 	label.add_theme_font_override("font", font)
 
 func connect_to_player(player: Player) -> void:
+	player.memories.active_spell_changed.connect(_on_active_spell_changed.bind(player))
+	_on_active_spell_changed(player.memories.active_spell(), player)
 	player.hp_changed.connect(_on_hp_changed)
 	player.stamina_changed.connect(_on_stamina_changed)
 	player.mana_changed.connect(_on_mana_changed)
@@ -109,3 +113,10 @@ func _start_glow_pulse() -> void:
 	_glow_tween = create_tween().set_loops()
 	_glow_tween.tween_property(crystal_glow, "modulate:a", 0.45, 1.4).set_trans(Tween.TRANS_SINE)
 	_glow_tween.tween_property(crystal_glow, "modulate:a", 1.0, 1.4).set_trans(Tween.TRANS_SINE)
+
+func _on_active_spell_changed(spell: MemoryData, player: Player) -> void:
+	if spell == null:
+		spell_label.text = ""
+		return
+	var can_switch := player.memories.equipped_spells().size() > 1
+	spell_label.text = spell.display_name + ("  [R]" if can_switch else "")

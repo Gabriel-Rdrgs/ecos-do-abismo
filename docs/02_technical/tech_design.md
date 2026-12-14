@@ -72,6 +72,8 @@ res://
 - `scripts/player/player_magic.gd` — cast do Dardo de Eco
 - `scripts/player/player_dash.gd` — dash horizontal com custo de stamina
 - `scripts/player/player_rest.gd` (`class_name PlayerRest`, nó `Rest` com `StandTimer`) — o player na Âncora de Eco: `begin(face_x)` ajoelha virado para o altar, `stand_up()` levanta (0,35 s), `cancel()`. Sinais `rest_started`, `stand_started`, `rest_ended`. Enquanto `is_resting`: estado `REST`, sem input, parado e **sem levar dano**. O tempo da sequência é decidido pela Âncora.
+- `scripts/player/player_memories.gd` (`class_name PlayerMemories`, nó `Memories`) — magias e relíquias (GDD 7.5): `known`, `equipped`, `extra_slots`; `capacity()`, `used_slots()`, `equip_block_reason(id)`, `equip/unequip`, `learn`, `add_slot`, `active_spell()`, `cycle_spell()` (ação `switch_spell`, **R**), `modifier(efeito)` (multiplicador das relíquias equipadas: `eco_gain` no `GameManager.on_enemy_killed`, `stamina_regen` no player, `amber_heal` no `PlayerAmber`). Sinais `memories_changed`, `active_spell_changed`. `to_dict()/from_dict()` para o save.
+- `player_magic.gd` conjura `memories.active_spell()`: custos de mana/stamina da `MemoryData`, cena do projétil da `MemoryData`. (Saíram `spell_scene`, `spell_mana_cost` e `spell_stamina_cost` do player.)
 - `scripts/player/player_residual.gd` (`class_name PlayerResidual`, nó `Residual` com `WindowTimer`) — **Eco Residual** (GDD 7.4):
   - `take_damage` (sem morrer) chama `on_damaged(dano)`: soma no residual e reinicia a janela (`window_time` 2 s).
   - `PlayerCombat` chama `on_hit_dealt(dano)` quando a **espada** acerta uma HurtBox: cura `recover_ratio` (25%) do dano causado (mínimo 1), até o residual acabar. A magia não conta.
@@ -115,6 +117,12 @@ res://
   - `Root/LevelPanel`: cabeçalho (nível, eco, custo do próximo), linhas dos 6 atributos montadas em código (`_build_stat_rows`: botão da linha com foco + botões −/+ só de mouse), efeitos (`_build_effect_rows`: vida, stamina, mana, dano da espada, dano do Dardo), dica do atributo com foco, "Confirmar"/"Voltar".
   - Teclado: ↑↓ escolhe o atributo, ←→ tira/põe ponto (Enter também põe). Esc volta do painel; na tela principal, levanta.
   - Pontos ficam em `_pending` até "Confirmar": aí `Leveling.apply()` e `GameManager.save_progress()`.
+- `scenes/ui/memory_panel.tscn` + `scripts/ui/memory_panel.gd` (`class_name MemoryPanel`), filho do `RestMenu/Root`: tela de Memórias. Losangos de espaço no topo, lista (Magias / Relíquias, linhas montadas em código), detalhes da selecionada (tipo, espaços, mana/stamina/dano, requisito, descrição, estado) e "Voltar" (sinal `back`). Enter/clique equipa ou tira na hora e salva; sem espaço ou sem requisito, aviso vermelho. Esc volta (tratado pelo `RestMenu`).
+- `scripts/systems/memory_data.gd` (`class_name MemoryData`, Resource): `id`, `display_name`, `kind` (SPELL/RELIC), `slot_cost`, `description`; magia: `spell_scene`, `mana_cost`, `stamina_cost`, requisitos; relíquia: `effect` + `effect_value`. Arquivos em `data/memories/<id>.tres`; `MemoryCatalog.find(id)` carrega pelo id (é o id que vai no save).
+- `scenes/world/memory_pickup.tscn` + `scripts/world/memory_pickup.gd` (`class_name MemoryPickup`, Area2D Layer 0 / Mask 1): memória perdida no mundo. `memory_id` vazio = Fragmento de Memória (+1 espaço). Ao tocar: aprende, `GameManager.register_collected`, letreiro (`RestMenu.show_banner(título, subtítulo)`). Arte provisória: quadro 2 do despertar da Âncora girando, tingido (magia teal, relíquia dourada, fragmento branco). Na `test_level`: nó `Memories`.
+- `scenes/projectiles/lanca_cristalina.tscn`: `EcoProjectile` com `pierce = true` (acerta cada alvo uma vez, só some no cenário), 340 px/s, 70 + INT×0,9. Arte provisória: o dardo esticado e clareado.
+- HUD: `Root/SpellLabel` mostra a magia ativa ("[R]" se há mais de uma).
+- `MenuButtons.compact_style(control, estado)`: placa do botão com margem menor, para linhas de lista.
 - `scripts/systems/leveling.gd` (`class_name Leveling`, estática como o `CombatCalculator`): `cost(nível)` = 80 × 1,1^(nível−2), `total_cost(nível_atual, níveis)`, `apply(player, pendentes) -> bool` (gasta o eco, soma os atributos e o nível, chama `player.apply_stats()`). Nomes e dicas dos atributos (`STAT_NAMES`, `STAT_HINTS`).
 - A HUD tem `process_mode = Always` para animar durante os menus.
 - `scripts/ui/menu_buttons.gd` (`MenuButtons.setup(buttons)`): mouse dá foco e o botão com foco ganha a placa clara. Usado pelo título, pela pausa e pela Âncora.
@@ -214,7 +222,7 @@ res://
    "lost_eco": {"amount": 15, "position": [1400, 207]},
    "lit_checkpoints": ["Checkpoint"]}
   ```
-  `lost_eco` é `null` quando não há sombra. `lit_checkpoints` e `collected_items` são caminhos de nó relativos à raiz da fase. `player` também guarda `amber_upgrades` e `stats` (`PlayerStats.to_dict()`: nível e os 6 atributos; ao carregar, `from_dict()` + `player.apply_stats()`).
+  `lost_eco` é `null` quando não há sombra. `lit_checkpoints` e `collected_items` são caminhos de nó relativos à raiz da fase. `player` também guarda `amber_upgrades`, `memories` (`known`, `equipped`, `extra_slots`) e `stats` (`PlayerStats.to_dict()`: nível e os 6 atributos; ao carregar, `from_dict()` + `player.apply_stats()`).
 - Quando salva: ao **descansar**, ao **morrer** (já com o eco perdido marcado: fechar o jogo não devolve o eco), ao **recuperar o eco** e ao **fechar a janela** (guarda o eco ganho desde o último descanso).
 - Ao continuar: o player acorda no último altar (ou no `PlayerSpawn`, se nunca descansou), com HP, stamina e mana cheios, o eco salvo, os altares acesos (`Checkpoint.light()`, sem clarão) e a sombra de eco no lugar. Os inimigos começam todos vivos.
 - "Novo jogo" zera o estado do `GameManager`, mas **não apaga** o save: ele só é sobrescrito no primeiro descanso/morte da nova partida.

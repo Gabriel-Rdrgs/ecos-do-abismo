@@ -28,7 +28,7 @@ O desenvolvedor é **júnior**: explique o que mudou e por quê, em português, 
 - Uma cena principal por entidade; script principal com o mesmo nome da cena.
 - Scripts pequenos e com responsabilidade única (evitar scripts monolíticos). Exemplo: `player.gd` integra, `player_combat.gd` ataca, `player_magic.gd` conjura.
 - Cálculo separado de lógica visual. Dano passa por `CombatCalculator` (`scripts/systems/combat_calculator.gd`, classe estática, **não** é autoload).
-- Comunicação por **sinais**, sem polling. A HUD escuta `hp_changed`, `stamina_changed`, `mana_changed` e `eco_changed` do player.
+- Comunicação por **sinais**, sem polling. Teclas: E interagir/descansar, Q âmbar, R troca magia, Esc pausa. A HUD escuta `hp_changed`, `stamina_changed`, `mana_changed` e `eco_changed` do player.
 - Use nós `Timer` em vez de `await create_timer`.
 - Refatore só quando houver ganho real de clareza.
 

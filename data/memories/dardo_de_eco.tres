@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="MemoryData" format=3]
+
+[ext_resource type="Script" path="res://scripts/systems/memory_data.gd" id="1_mem"]
+[ext_resource type="PackedScene" path="res://scenes/projectiles/eco_projectile.tscn" id="2_spell"]
+
+[resource]
+script = ExtResource("1_mem")
+id = "dardo_de_eco"
+display_name = "Dardo de Eco"
+kind = 0
+slot_cost = 1
+description = "Arcana. Um fragmento de eco disparado à frente: rápido, alcance médio, acerta um alvo."
+spell_scene = ExtResource("2_spell")
+mana_cost = 8
+stamina_cost = 5.0
+required_intelligence = 10

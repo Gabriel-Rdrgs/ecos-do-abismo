@@ -464,8 +464,21 @@ Duas opções (decidir na implementação):
 - **Menu da Âncora** (o jogo pausa):
   1. **Subir de nível** — gasta Eco. Cada nível dá +1 em um atributo (VIG, STA, STR, DEX, INT, FTH). Escolhe-se vários pontos de uma vez e só ao confirmar o Eco é gasto; a tela mostra o efeito na vida, stamina, mana e dano.
      - Custo ("curva Souls"): `custo(nível) = 80 × 1,1^(nível − 2)` (arredondado). Nível 2: 80 · 3: 88 · 5: 106 · 10: 171 · 20: 444. Atributo máximo: 99. Valores para protótipo, ajustáveis por playtest.
-  2. **Memórias** (próxima etapa) — organizar a build. Tudo que define a build só troca numa Âncora: magias preparadas, relíquias em uso e, no futuro, armas.
-     - **Espaços de memória:** cada magia/relíquia ocupa de 1 a 3 espaços (como os amuletos de Hollow Knight). A capacidade cresce com INT + FTH e com itens raros (como a sintonia de Souls). Fórmula exata a definir na implementação.
+  2. **Memórias** — organizar a build. Tudo que define a build só troca numa Âncora: magias preparadas, relíquias em uso e, no futuro, armas.
+     - **Espaços de memória:** cada magia/relíquia ocupa de 1 a 3 espaços (como os amuletos de Hollow Knight).
+     - **Capacidade:** `3 + 1 a cada 4 pontos de INT+FTH acima de 19 (o inicial) + Fragmentos de Memória`. Ex.: INT+FTH 23 → 4, 27 → 5.
+     - Magias têm requisito de atributo para equipar (Dardo INT 10, Lança INT 14).
+     - Em combate, todas as magias equipadas ficam numa roda: **R** troca a magia ativa (a HUD mostra o nome).
+     - **Memórias perdidas** ficam no mundo como redemoinhos de luz; ao tocar, o Eco-Vagante aprende (não equipa). **Fragmento de Memória:** +1 espaço, para sempre.
+     - Conteúdo atual:
+
+       | Memória | Tipo | Espaços | Efeito |
+       |---|---|---|---|
+       | Dardo de Eco | Magia (Arcana) | 1 | 35 + INT×0,7, um alvo (começa equipada) |
+       | Lança Cristalina | Magia (Arcana) | 2 | 70 + INT×0,9, lenta, atravessa inimigos; mana 16, INT 14 |
+       | Olhar Faminto | Relíquia | 1 | +25% Eco dos inimigos |
+       | Fôlego do Colosso | Relíquia | 2 | stamina recupera 40% mais rápido |
+       | Coração de Âmbar | Relíquia | 2 | Lascas de Âmbar curam 40% mais |
   3. **Levantar** — fecha o menu.
 
 ---

@@ -139,7 +139,7 @@ func register_collected(item: Node, player: Player) -> void:
 ## Chamado pelo EnemyBase ao morrer: o player ganha o eco do inimigo.
 func on_enemy_killed(enemy: EnemyBase) -> void:
     if enemy.eco_reward > 0 and is_instance_valid(_player) and not _player.is_dead:
-        _player.add_eco(enemy.eco_reward)
+        _player.add_eco(roundi(enemy.eco_reward * _player.memories.modifier(&"eco_gain")))
 
 func _on_respawn_timer_timeout() -> void:
     if not is_instance_valid(_player_to_respawn):
@@ -184,7 +184,7 @@ func _build_save_data(player: Player) -> Dictionary:
         "scene": _level.scene_file_path,
         "respawn_position": [respawn_position.x, respawn_position.y],
         "has_respawn_point": has_respawn_point,
-        "player": {"eco": player.eco, "amber_upgrades": player.amber.upgrades, "stats": player.stats.to_dict()},
+        "player": {"eco": player.eco, "amber_upgrades": player.amber.upgrades, "stats": player.stats.to_dict(), "memories": player.memories.to_dict()},
         "lost_eco": null,
         "lit_checkpoints": lit_checkpoints.duplicate(),
         "collected_items": collected_items.duplicate(),
@@ -210,6 +210,8 @@ func _apply_save(data: Dictionary, level: Node, player: Player) -> void:
         if pd.get("stats") is Dictionary:
             player.stats.from_dict(pd["stats"])
             player.apply_stats()
+        if pd.get("memories") is Dictionary:
+            player.memories.from_dict(pd["memories"])
         # "flask_upgrades": nome antigo (antes do Âmbar dos Colossos)
         player.amber.set_upgrades(int(pd.get("amber_upgrades", pd.get("flask_upgrades", 0))))
 

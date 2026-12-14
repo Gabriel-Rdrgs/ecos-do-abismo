@@ -1,0 +1,146 @@
+extends Node
+class_name PlayerMemories
+
+## Memórias do Eco-Vagante (GDD 7.5): magias e relíquias conhecidas e equipadas.
+## Equipar/desequipar só no menu da Âncora de Eco. A soma dos espaços das equipadas
+## não passa da capacidade:
+##   capacidade = 3 + 1 a cada 4 pontos de INT+FTH acima de 19 (o inicial) + Fragmentos de Memória
+## Em combate, a tecla R (ação "switch_spell") troca a magia ativa entre as equipadas.
+
+signal memories_changed
+signal active_spell_changed(spell: MemoryData)
+
+const BASE_CAPACITY: int = 3
+const BASE_INT_FTH: int = 19
+const POINTS_PER_SLOT: int = 4
+
+## Começa sabendo o Dardo de Eco, já equipado.
+@export var starting_memories: Array[String] = ["dardo_de_eco"]
+
+var player: Player
+## ids, na ordem em que foram aprendidas.
+var known: Array[String] = []
+## ids equipados, na ordem em que foram equipados (é a ordem da troca de magia).
+var equipped: Array[String] = []
+## Espaços ganhos com Fragmentos de Memória.
+var extra_slots: int = 0
+
+var _active_index: int = 0
+## Multiplicadores das relíquias equipadas: { &"eco_gain": 1.25, ... }.
+var _modifiers: Dictionary = {}
+
+func setup(owner_player: Player) -> void:
+	player = owner_player
+	known = starting_memories.duplicate()
+	equipped = starting_memories.duplicate()
+	_on_changed()
+
+# --- Consultas ---
+
+func capacity() -> int:
+	var int_fth := player.stats.intelligence + player.stats.faith
+	@warning_ignore("integer_division")
+	return BASE_CAPACITY + maxi(0, int_fth - BASE_INT_FTH) / POINTS_PER_SLOT + extra_slots
+
+func used_slots() -> int:
+	var total := 0
+	for id in equipped:
+		var data := MemoryCatalog.find(id)
+		if data != null:
+			total += data.slot_cost
+	return total
+
+func is_equipped(id: String) -> bool:
+	return equipped.has(id)
+
+## Motivo de não poder equipar ("" = pode).
+func equip_block_reason(id: String) -> String:
+	var data := MemoryCatalog.find(id)
+	if data == null:
+		return "Memória desconhecida."
+	if not data.meets_requirements(player.stats):
+		return "Requer %s." % data.requirement_text()
+	if used_slots() + data.slot_cost > capacity():
+		return "Sem espaço de memória."
+	return ""
+
+## Multiplicador de um efeito de relíquia (1.0 se nenhuma equipada o tem).
+func modifier(effect: StringName) -> float:
+	return float(_modifiers.get(effect, 1.0))
+
+## Magias equipadas, na ordem da troca.
+func equipped_spells() -> Array[MemoryData]:
+	var spells: Array[MemoryData] = []
+	for id in equipped:
+		var data := MemoryCatalog.find(id)
+		if data != null and data.kind == MemoryData.Kind.SPELL:
+			spells.append(data)
+	return spells
+
+## Magia que a tecla de magia conjura (null se nenhuma equipada).
+func active_spell() -> MemoryData:
+	var spells := equipped_spells()
+	if spells.is_empty():
+		return null
+	return spells[_active_index % spells.size()]
+
+# --- Mudanças ---
+
+func learn(id: String) -> void:
+	if known.has(id) or MemoryCatalog.find(id) == null:
+		return
+	known.append(id)
+	memories_changed.emit()
+
+func add_slot() -> void:
+	extra_slots += 1
+	memories_changed.emit()
+
+func equip(id: String) -> bool:
+	if not known.has(id) or is_equipped(id) or equip_block_reason(id) != "":
+		return false
+	equipped.append(id)
+	_on_changed()
+	return true
+
+func unequip(id: String) -> void:
+	if not is_equipped(id):
+		return
+	equipped.erase(id)
+	_on_changed()
+
+## Próxima magia equipada (tecla R).
+func cycle_spell() -> void:
+	var spells := equipped_spells()
+	if spells.size() < 2:
+		return
+	_active_index = (_active_index + 1) % spells.size()
+	active_spell_changed.emit(active_spell())
+
+# --- Save ---
+
+func to_dict() -> Dictionary:
+	return {"known": known.duplicate(), "equipped": equipped.duplicate(), "extra_slots": extra_slots}
+
+func from_dict(data: Dictionary) -> void:
+	extra_slots = int(data.get("extra_slots", 0))
+	known.clear()
+	for id in data.get("known", starting_memories):
+		if MemoryCatalog.find(str(id)) != null:
+			known.append(str(id))
+	equipped.clear()
+	for id in data.get("equipped", []):
+		if known.has(str(id)):
+			equipped.append(str(id))
+	_on_changed()
+
+func _on_changed() -> void:
+	_modifiers.clear()
+	for id in equipped:
+		var data := MemoryCatalog.find(id)
+		if data != null and data.kind == MemoryData.Kind.RELIC and data.effect != &"":
+			_modifiers[data.effect] = modifier(data.effect) * data.effect_value
+	var spells := equipped_spells()
+	_active_index = 0 if spells.is_empty() else _active_index % spells.size()
+	memories_changed.emit()
+	active_spell_changed.emit(active_spell())

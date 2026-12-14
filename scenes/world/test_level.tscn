@@ -15,6 +15,7 @@
 [ext_resource type="PackedScene" path="res://scenes/world/amber_vein.tscn" id="13_vein"]
 [ext_resource type="PackedScene" path="res://scenes/ui/pause_menu.tscn" id="14_pause"]
 [ext_resource type="PackedScene" path="res://scenes/ui/rest_menu.tscn" id="15_rest"]
+[ext_resource type="PackedScene" path="res://scenes/world/memory_pickup.tscn" id="16_mem"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_swvrr"]
 size = Vector2(800, 40)
@@ -144,6 +145,27 @@ position = Vector2(960, 235)
 
 [node name="AmberVein" parent="." instance=ExtResource("13_vein")]
 position = Vector2(1180, 128)
+
+[node name="Memories" type="Node2D" parent="."]
+
+[node name="FragmentoDeMemoria" parent="Memories" instance=ExtResource("16_mem")]
+position = Vector2(230, 212)
+
+[node name="OlharFaminto" parent="Memories" instance=ExtResource("16_mem")]
+position = Vector2(560, 212)
+memory_id = "olhar_faminto"
+
+[node name="FolegoDoColosso" parent="Memories" instance=ExtResource("16_mem")]
+position = Vector2(1110, 212)
+memory_id = "folego_do_colosso"
+
+[node name="LancaCristalina" parent="Memories" instance=ExtResource("16_mem")]
+position = Vector2(1660, 212)
+memory_id = "lanca_cristalina"
+
+[node name="CoracaoDeAmbar" parent="Memories" instance=ExtResource("16_mem")]
+position = Vector2(1790, 212)
+memory_id = "coracao_de_ambar"
 
 [node name="PlayerSpawn" type="Marker2D" parent="."]
 position = Vector2(80, 200)
