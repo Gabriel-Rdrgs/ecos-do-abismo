@@ -2,31 +2,31 @@
 extends Node2D
 class_name Colossus
 
-## Colosso semienterrado: estátua gigante afundada no chão até o peito, braços abertos agarrando o chão.
-## O corpo é um "morro" escalável pelos dois lados (degraus de 3 tiles: entulho -> mão -> ombro -> cabeça),
-## então quem cai entre dois colossos sempre consegue subir. Por cima, ombros e cabeça são caminho.
-## Origem: canto de cima à esquerda do molde (15 x 12 tiles). O chão da sala fica logo abaixo da linha 11.
+## Colosso semienterrado: estátua gigante afundada no chão, de costas para a esquerda, braço direito
+## estendido até o chão. É assimétrico DE PROPÓSITO (decisão de 14/12):
+##   - lado DIREITO em degraus de 3 tiles (entulho -> mão -> ombro -> cabeça): quem caiu depois dele sobe
+##     e retoma a rota de cima pela cabeça (o colosso funciona como "ponto de retomada");
+##   - lado ESQUERDO liso (costas e manto): o chão de baixo nunca vira atalho para a frente.
+## Origem: canto de cima à esquerda do molde (10 x 12 tiles). O chão da sala fica logo abaixo da linha 11.
+## Não espelhe (`flip_h` é só para outras salas que precisem do lado liso à direita).
 ## A arte vem de `art` (desenhada sobre o molde: docs/05_ai_handoffs/prompts_arte_colossos.md); sem arte,
 ## desenha uma silhueta provisória de pedra.
 
 const TILE := 32.0
-const WIDTH := 15
+const WIDTH := 10
 const HEIGHT := 12
 ## Degraus do molde: [coluna inicial, coluna final, linha do topo] (o bloco vai do topo até o chão).
 const STEPS: Array[Vector3i] = [
-	Vector3i(0, 1, 9),    # entulho (esq.)
-	Vector3i(2, 3, 6),    # mão esquerda
-	Vector3i(4, 5, 3),    # ombro esquerdo
-	Vector3i(6, 8, 0),    # cabeça (capuz)
-	Vector3i(9, 10, 3),   # ombro direito
-	Vector3i(11, 12, 6),  # mão direita
-	Vector3i(13, 14, 9),  # entulho (dir.)
+	Vector3i(0, 3, 0),    # cabeça (capuz) e costas: parede lisa do lado esquerdo
+	Vector3i(4, 5, 3),    # ombro
+	Vector3i(6, 7, 6),    # mão apoiada no chão
+	Vector3i(8, 9, 9),    # entulho
 ]
 const STONE := Color(0.46, 0.48, 0.5)
 const STONE_DARK := Color(0.27, 0.28, 0.31)
 const OUTLINE := Color(0.14, 0.14, 0.16)
 
-## Arte final (1 tile = 64 px na imagem, ou seja 960 x 768, desenhada no molde). Vazio = provisório.
+## Arte final (1 tile = 64 px na imagem, ou seja 640 x 768, desenhada no molde). Vazio = provisório.
 @export var art: Texture2D:
 	set(value):
 		art = value
@@ -91,13 +91,13 @@ func _draw_placeholder() -> void:
 	draw_colored_polygon(points, STONE)
 	# sombra na parte de baixo (afundado no entulho)
 	draw_rect(Rect2(0, (HEIGHT - 3) * TILE, WIDTH * TILE, 3 * TILE), Color(STONE_DARK, 0.55))
-	# rosto escuro sob o capuz
-	draw_circle(Vector2(7.5 * TILE, 1.7 * TILE), 30.0, STONE_DARK)
+	# rosto escuro sob o capuz (olhando para a direita)
+	draw_circle(Vector2(2.9 * TILE, 1.8 * TILE), 26.0, STONE_DARK)
 	# rachaduras
 	for crack: PackedVector2Array in [
-		PackedVector2Array([Vector2(150, 110), Vector2(170, 150), Vector2(160, 200)]),
-		PackedVector2Array([Vector2(330, 130), Vector2(315, 175), Vector2(335, 230), Vector2(320, 270)]),
-		PackedVector2Array([Vector2(80, 230), Vector2(100, 260)]),
+		PackedVector2Array([Vector2(40, 90), Vector2(60, 150), Vector2(45, 230), Vector2(70, 300)]),
+		PackedVector2Array([Vector2(170, 130), Vector2(155, 175), Vector2(175, 230)]),
+		PackedVector2Array([Vector2(215, 220), Vector2(235, 255)]),
 	]:
 		draw_polyline(crack, OUTLINE, 2.0)
 	points.append(points[0])

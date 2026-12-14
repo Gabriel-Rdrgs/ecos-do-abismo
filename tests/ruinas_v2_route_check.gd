@@ -24,6 +24,7 @@ func wait(sec: float) -> void:
 func fy(r: float) -> float: return 11.0 + 32.0 * r
 func py(r: float) -> float: return fy(r) - 28.0
 func mx(c: float) -> float: return 32.0 * c + 16.0
+func cx_of(c: float) -> float: return 32.0 * c
 
 func _initialize() -> void:
 	_run.call_deferred()
@@ -36,6 +37,10 @@ func _run() -> void:
 	await _check_despertar()
 	await _check_limiar()
 	await _check_salao()
+	var salao: Node = load(DIR + "ruinas_04_salao.tscn").instantiate()
+	check(salao.get_node("Items").get_children().filter(func(n: Node) -> bool: return n.name.begins_with("VeioDeAmbar")).size() == 1,
+		"Salão: um único Veio de Âmbar (cura é rara)")
+	salao.free()
 	for scene in ["ruinas_01_despertar.tscn", "ruinas_02_escadaria.tscn", "ruinas_03_limiar.tscn", "ruinas_04_salao.tscn"]:
 		_check_decor_grounded(load(DIR + scene).instantiate())
 	root.get_node("SaveManager").delete_save()
@@ -155,34 +160,30 @@ func _check_salao() -> void:
 	var p := await _open("ruinas_04_salao.tscn")
 	var jumps := [
 		# [início (coluna, linha), destino (linha, coluna inicial, coluna final), nome]
-		# rota de cima: lajes penduradas, ombros e cabeças dos colossos até a saída alta
+		# rota de cima: lajes penduradas e cabeças dos colossos até a sacada (Veio de Âmbar)
 		[Vector2(6, -6), Vector3(-6, 10, 14), "entrada -> laje 1"],
 		[Vector2(14, -6), Vector3(-5, 18, 20), "laje 1 -> laje 2 (uma corrente)"],
-		[Vector2(20, -5), Vector3(-7, 23, 27), "laje 2 -> laje 3 (sobe 2)"],
-		[Vector2(27, -7), Vector3(-3, 32, 33), "laje 3 -> ombro do 1º colosso"],
-		[Vector2(33, -3), Vector3(-6, 34, 36), "ombro -> cabeça do 1º colosso"],
-		[Vector2(36, -6), Vector3(-5, 41, 43), "cabeça -> laje 4 (uma corrente)"],
-		[Vector2(43, -5), Vector3(-6, 47, 51), "laje 4 -> laje 5"],
-		[Vector2(51, -6), Vector3(-5, 53, 55), "laje 5 -> laje 6 (uma corrente)"],
-		[Vector2(55, -5), Vector3(-3, 59, 60), "laje 6 -> ombro do 2º colosso"],
-		[Vector2(60, -3), Vector3(-6, 61, 63), "ombro -> cabeça do 2º colosso"],
-		[Vector2(63, -6), Vector3(-4, 68, 71), "cabeça -> laje 7"],
-		[Vector2(71, -4), Vector3(-4, 75, 78), "laje 7 -> laje 8"],
-		[Vector2(78, -4), Vector3(-3, 80, 83), "laje 8 -> torre"],
-		[Vector2(83, -3), Vector3(-4, 84, 95), "torre -> sacada da saída"],
-		# quem cai entre os colossos sobe por qualquer um deles (degraus de 3)
-		[Vector2(44, 6), Vector3(3, 41, 42), "entre os colossos: sobe no entulho do 1º", "move_left"],
-		[Vector2(41, 3), Vector3(0, 39, 40), "1º colosso: mão", "move_left"],
-		[Vector2(39, 0), Vector3(-3, 37, 38), "1º colosso: ombro", "move_left"],
-		[Vector2(37, -3), Vector3(-6, 34, 36), "1º colosso: cabeça", "move_left"],
-		[Vector2(53, 6), Vector3(3, 55, 56), "entre os colossos: sobe no entulho do 2º"],
-		[Vector2(56, 3), Vector3(0, 57, 58), "2º colosso: mão"],
-		[Vector2(58, 0), Vector3(-3, 59, 60), "2º colosso: ombro"],
+		[Vector2(20, -5), Vector3(-7, 23, 26), "laje 2 -> laje 3 (sobe 2)"],
+		[Vector2(26, -7), Vector3(-6, 28, 31), "laje 3 -> cabeça do 1º colosso"],
+		[Vector2(31, -6), Vector3(-5, 35, 37), "cabeça -> laje 4 (uma corrente)"],
+		[Vector2(37, -5), Vector3(-6, 41, 45), "laje 4 -> laje 5"],
+		[Vector2(45, -6), Vector3(-5, 49, 51), "laje 5 -> laje 6 (uma corrente)"],
+		[Vector2(51, -5), Vector3(-6, 55, 58), "laje 6 -> cabeça do 2º colosso"],
+		[Vector2(58, -6), Vector3(-5, 61, 64), "cabeça -> laje 7"],
+		[Vector2(64, -5), Vector3(-5, 68, 72), "laje 7 -> laje 8"],
+		[Vector2(72, -5), Vector3(-5, 76, 78), "laje 8 -> laje 9 (uma corrente)"],
+		[Vector2(78, -5), Vector3(-4, 80, 95), "laje 9 -> sacada da saída"],
+		# quem cai depois de um colosso sobe pelo lado direito dele e retoma pela cabeça
+		[Vector2(39, 6), Vector3(3, 36, 37), "caiu depois do 1º colosso: entulho", "move_left"],
+		[Vector2(37, 3), Vector3(0, 34, 35), "1º colosso: mão", "move_left"],
+		[Vector2(35, 0), Vector3(-3, 32, 33), "1º colosso: ombro", "move_left"],
+		[Vector2(33, -3), Vector3(-6, 28, 31), "1º colosso: cabeça (retoma a rota)", "move_left"],
+		[Vector2(66, 6), Vector3(3, 63, 64), "caiu depois do 2º colosso: entulho", "move_left"],
+		[Vector2(64, 3), Vector3(0, 61, 62), "2º colosso: mão", "move_left"],
+		[Vector2(62, 0), Vector3(-3, 59, 60), "2º colosso: ombro", "move_left"],
+		[Vector2(60, -3), Vector3(-6, 55, 58), "2º colosso: cabeça (retoma a rota)", "move_left"],
 		[Vector2(45, 6), Vector3(6, 50, 54), "chão: pula o fosso de espinhos"],
-		# torre e escadaria
-		[Vector2(70, 6), Vector3(3, 73, 75), "chão -> 1º degrau da torre"],
-		[Vector2(74, 3), Vector3(0, 76, 79), "1º -> 2º degrau"],
-		[Vector2(78, 0), Vector3(-3, 80, 83), "2º -> 3º degrau"],
+		# caiu antes do 1º colosso: escadaria até a entrada
 		[Vector2(17, 6), Vector3(3, 13, 15), "chão -> escadaria (1º degrau)", "move_left"],
 		[Vector2(13, 3), Vector3(0, 10, 12), "escadaria: 2º degrau", "move_left"],
 		[Vector2(10, 0), Vector3(-3, 7, 9), "escadaria: 3º degrau", "move_left"],
@@ -194,6 +195,12 @@ func _check_salao() -> void:
 		var dir: String = j[3] if j.size() > 3 else "move_right"
 		var pos := await _hop(p, Vector2(mx(start.x), py(start.y)), dir, dest.x, dest.y, dest.z)
 		check(_landed(pos, dest.x, dest.y, dest.z), "Salão: %s (%s)" % [j[2], pos])
+	# o chão de baixo nunca é atalho para a frente: as costas dos colossos e a torre da saída não se escalam
+	for wall: Array in [[Vector2(26, 6), 28, "costas do 1º colosso"], [Vector2(53, 6), 55, "costas do 2º colosso"],
+			[Vector2(78, 6), 80, "torre da saída"]]:
+		var from: Vector2 = wall[0]
+		var top := await _hop(p, Vector2(mx(from.x), py(from.y)), "move_right", -12, wall[1], wall[1] + 3)
+		check(top.y > py(3) + 4.0 or top.x < cx_of(wall[1]), "Salão: não dá para subir pelas %s (%s)" % [wall[2], top])
 	# desvio alto: beirais na parede esquerda até a viga da memória
 	var pos := await _hop(p, Vector2(mx(3), py(-6)), "move_left", -9, 0, 1)
 	check(_landed(pos, -9, 0, 1), "Salão: 1º beiral do desvio (%s)" % pos)

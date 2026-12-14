@@ -266,7 +266,7 @@ func deco(file: String, x: float, y: float, back := false) -> void:
 		s.scale = Vector2(0.5, 0.5)
 	own(s, parent)
 
-## Colosso semienterrado (cena Colossus, 15 x 12 tiles) com o canto de cima à esquerda em (c0, top_row).
+## Colosso semienterrado (cena Colossus, 10 x 12 tiles; degraus à direita, costas lisas à esquerda) com o canto de cima à esquerda em (c0, top_row).
 ## Não entra no mapa ASCII: a colisão é da própria cena (deixe essas células vazias no mapa).
 func colossus(c0: int, top_row: int, flip := false) -> void:
 	var parent := room.get_node("Colossi")
@@ -378,23 +378,23 @@ func _run() -> void:
 	deco("deco_cristais.png", cx(36), fy(6))
 	finish("ruinas_03_limiar.tscn", 48, fy(-10.5), fy(12))
 
-	# 4. Salão dos Colossos (4 x 2 telas): dois colossos semienterrados no meio do salão. A rota alta
-	#    passa por lajes penduradas, ombros e cabeças dos colossos até a saída alta. Quem cai escala os
-	#    colossos (degraus de 3) para qualquer lado; volta à entrada pela escadaria da esquerda ou vai à
-	#    saída pela torre em degraus. Embaixo: 5 Ocos, uma Mariposa, fosso de espinhos, Veio de Âmbar na mão
-	#    do 1º colosso e nicho secreto no pé da torre. Desvio alto: Fragmento de Memória.
+	# 4. Salão dos Colossos (4 x 2 telas): a rota de cima (lajes penduradas, cabeças de dois colossos) é o
+	#    desafio e leva à saída alta, onde está o ÚNICO Veio de Âmbar da sala (prêmio). A rota de baixo é só
+	#    caminho de volta: quem cai sobe no colosso que ficou para trás (degraus do lado direito; as costas
+	#    são lisas) e retoma pela cabeça dele; antes do 1º colosso, escadaria até a entrada. A torre da saída
+	#    é parede lisa. Embaixo: 6 Ocos, uma Mariposa, fosso de espinhos. Desvio alto: Fragmento de Memória.
 	begin("Ruinas04Salao")
 	load_map("04_salao.txt")
 	place_marks()
 	colossus(28, -6)
-	colossus(55, -6, true)
+	colossus(55, -6)
 	door_left(-6, "ruinas_03_limiar.tscn")
 	door_right(96, -4, "ruinas_05_corredor.tscn")
 	hint(86, -4, [], "Curar com âmbar", PackedStringArray(["Q"]))
 	deco("estatua_colosso.png", cx(22), fy(6), true)
 	deco("estatua_colosso.png", cx(52), fy(6), true)
 	deco("deco_coluna_caida.png", cx(18), fy(6))
-	deco("deco_estela_runa.png", cx(70), fy(6)) # aponta para o nicho secreto da torre
+	deco("deco_estela_runa.png", cx(78), fy(6))
 	deco("deco_cristais.png", cx(92), fy(-4))
 	hang("deco_estandarte.png", cx(88), fy(-18))
 	finish("ruinas_04_salao.tscn", 96, fy(-18), fy(12))
