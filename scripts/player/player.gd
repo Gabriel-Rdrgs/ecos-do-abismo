@@ -14,7 +14,7 @@ signal state_changed(previous: State, current: State)
 signal facing_changed(direction: int)
 
 ## Estados do player. Calculados a cada frame em _compute_state(), em ordem de prioridade.
-enum State { IDLE, RUN, JUMP, FALL, ATTACK, DASH, CAST, HURT, DEAD, HEAL }
+enum State { IDLE, RUN, JUMP, FALL, ATTACK, DASH, CAST, HURT, DEAD, HEAL, REST }
 
 @export var move_speed: float = 180.0
 @export var jump_velocity: float = -380.0
@@ -47,6 +47,7 @@ enum State { IDLE, RUN, JUMP, FALL, ATTACK, DASH, CAST, HURT, DEAD, HEAL }
 @onready var defense: Node = $Defense
 @onready var amber: PlayerAmber = $Amber
 @onready var residual: PlayerResidual = $Residual
+@onready var rester: PlayerRest = $Rest
 @onready var hurt_box: HurtBox = $HurtBox
 @onready var attack_duration_timer: Timer = $AttackDurationTimer
 @onready var attack_cooldown_timer: Timer = $AttackCooldownTimer
@@ -131,6 +132,7 @@ func _ready() -> void:
 
 	amber.setup(self)
 	residual.setup(self)
+	rester.setup(self)
 
 	defense.setup(
 		self,
@@ -159,6 +161,8 @@ func _physics_process(delta: float) -> void:
 		stamina_changed.emit(current_stamina, max_stamina)
 
 	var direction := Input.get_axis("move_left", "move_right")
+	if rester.is_resting:
+		direction = 0.0 # ajoelhado na Âncora: nenhum input
 
 	if direction != 0 and not is_dashing:
 		var new_facing := int(sign(direction))
@@ -172,7 +176,7 @@ func _physics_process(delta: float) -> void:
 			velocity.x *= amber.heal_move_factor # curando: anda bem devagar
 
 	# Curando com o âmbar: nenhuma outra ação até terminar (é o risco de se curar).
-	if amber.is_healing:
+	if amber.is_healing or rester.is_resting:
 		pass
 	elif Input.is_action_just_pressed("heal"):
 		amber.try_use()
@@ -218,11 +222,13 @@ func _update_state() -> void:
 	state = new_state
 	state_changed.emit(previous, state)
 
-## Prioridade: morte > dano > cura > dash > ataque > magia > ar > corrida > parado.
+## Prioridade: morte > descanso > dano > cura > dash > ataque > magia > ar > corrida > parado.
 ## ATTACK e CAST duram o golpe/conjuração + recuperação (enquanto o cooldown corre).
 func _compute_state() -> State:
 	if is_dead:
 		return State.DEAD
+	if rester.is_resting:
+		return State.REST
 	if not hurt_timer.is_stopped():
 		return State.HURT
 	if amber.is_healing:
@@ -240,7 +246,7 @@ func _compute_state() -> State:
 	return State.IDLE
 
 func take_damage(amount: int) -> void:
-	if is_dead:
+	if is_dead or rester.is_resting:
 		return
 	current_hp = maxi(current_hp - amount, 0)
 	hp_changed.emit(current_hp, max_hp)
@@ -251,6 +257,18 @@ func take_damage(amount: int) -> void:
 	else:
 		residual.on_damaged(amount)
 		hurt_timer.start()
+
+## Vira para a direção dada (1 direita, -1 esquerda; 0 não muda).
+func face(direction: int) -> void:
+	if direction == 0 or direction == facing_direction:
+		return
+	facing_direction = direction
+	facing_changed.emit(facing_direction)
+
+## Pode começar a descansar: no chão e sem estar no meio de outra ação.
+func can_rest() -> bool:
+	return not is_dead and is_on_floor() and not is_dashing and not amber.is_healing \
+		and hurt_timer.is_stopped() and not rester.is_resting
 
 ## Recalcula os máximos a partir dos atributos (subiu de nível ou carregou o save)
 ## e enche vida, stamina e mana.
@@ -321,6 +339,7 @@ func rest() -> void:
 
 func _on_death() -> void:
 	is_dead = true
+	rester.cancel()
 	velocity = Vector2.ZERO
 
 	# "Desliga" o player sem apagá-lo: some da tela, para de processar input/física

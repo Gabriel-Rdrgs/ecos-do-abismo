@@ -24,6 +24,7 @@ const ANIMATION_BY_STATE: Dictionary = {
 	Player.State.CAST: &"cast",
 	Player.State.HURT: &"hurt",
 	Player.State.HEAL: &"heal",
+	Player.State.REST: &"rest",
 }
 
 @onready var player: Player = get_parent() as Player
@@ -40,6 +41,7 @@ func _ready() -> void:
 	var amber := player.get_node("Amber") as PlayerAmber
 	amber.heal_applied.connect(_on_heal_applied)
 	(player.get_node("Residual") as PlayerResidual).recovered.connect(_on_residual_recovered)
+	(player.get_node("Rest") as PlayerRest).stand_started.connect(_on_rest_stand_started)
 	_on_facing_changed(player.facing_direction)
 
 func _on_state_changed(_previous: Player.State, current: Player.State) -> void:
@@ -53,6 +55,10 @@ func _on_state_changed(_previous: Player.State, current: Player.State) -> void:
 			_spawn_slash()
 		Player.State.DASH:
 			_spawn_dash_trail()
+
+## Levantando da Âncora (o estado continua REST até o fim, então a troca é aqui).
+func _on_rest_stand_started() -> void:
+	animation_player.play(&"rest_stand")
 
 ## Eco Residual: recuperou vida com um golpe; brilho teal rápido no corpo.
 func _on_residual_recovered(_amount: int) -> void:

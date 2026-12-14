@@ -459,6 +459,7 @@ Duas opções (decidir na implementação):
 ### 7.5. Âncoras de Eco (descanso)
 
 - **Conceito:** pontos onde o Eco-Vagante consegue "se ancorar" no Abismo sem se dissolver. Linha mista Souls + Hollow Knight: descansar restaura e reinicia o mundo; o menu da Âncora é o único lugar para crescer e mudar a build.
+- **Ritual:** o Eco-Vagante se ajoelha diante da Âncora (fica protegido enquanto ajoelhado). Na primeira vez a Âncora **desperta** (a luz se junta, a chama nasce, letreiro "Âncora de Eco desperta"); nas outras a chama pulsa. Depois o menu surge; ao sair, ele se levanta.
 - **Descansar (E):** vida, stamina, mana e Lascas de Âmbar cheias; vira o ponto de renascimento; os inimigos da fase voltam; o jogo salva. O Eco carregado não muda.
 - **Menu da Âncora** (o jogo pausa):
   1. **Subir de nível** — gasta Eco. Cada nível dá +1 em um atributo (VIG, STA, STR, DEX, INT, FTH). Escolhe-se vários pontos de uma vez e só ao confirmar o Eco é gasto; a tela mostra o efeito na vida, stamina, mana e dano.

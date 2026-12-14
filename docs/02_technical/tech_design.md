@@ -71,6 +71,7 @@ res://
 - `scripts/player/player_combat.gd` — ataque físico. Liga a `AttackArea` durante o golpe, espelha a forma da hitbox conforme `facing_direction` e causa dano só em `HurtBox`
 - `scripts/player/player_magic.gd` — cast do Dardo de Eco
 - `scripts/player/player_dash.gd` — dash horizontal com custo de stamina
+- `scripts/player/player_rest.gd` (`class_name PlayerRest`, nó `Rest` com `StandTimer`) — o player na Âncora de Eco: `begin(face_x)` ajoelha virado para o altar, `stand_up()` levanta (0,35 s), `cancel()`. Sinais `rest_started`, `stand_started`, `rest_ended`. Enquanto `is_resting`: estado `REST`, sem input, parado e **sem levar dano**. O tempo da sequência é decidido pela Âncora.
 - `scripts/player/player_residual.gd` (`class_name PlayerResidual`, nó `Residual` com `WindowTimer`) — **Eco Residual** (GDD 7.4):
   - `take_damage` (sem morrer) chama `on_damaged(dano)`: soma no residual e reinicia a janela (`window_time` 2 s).
   - `PlayerCombat` chama `on_hit_dealt(dano)` quando a **espada** acerta uma HurtBox: cura `recover_ratio` (25%) do dano causado (mínimo 1), até o residual acabar. A magia não conta.
@@ -86,10 +87,10 @@ res://
 - `scripts/player/player_visuals.gd` (nó `Visuals`) — escuta `state_changed` e `facing_changed` e toca as animações do `AnimationPlayer`; na morte cria `scenes/player/player_corpse.tscn` (animação de morte que some sozinha)
 
 ### Estados e animação do player
-- `player.gd` tem `enum State { IDLE, RUN, JUMP, FALL, ATTACK, DASH, CAST, HURT, DEAD }`, calculado a cada frame em `_compute_state()` por prioridade: DEAD > HURT (`HurtTimer`, 0,25 s) > DASH > ATTACK (enquanto `can_attack` é falso: golpe + recuperação) > CAST (enquanto `can_cast_spell` é falso) > JUMP/FALL > RUN > IDLE. Mudanças emitem `state_changed(previous, current)`.
+- `player.gd` tem `enum State { IDLE, RUN, JUMP, FALL, ATTACK, DASH, CAST, HURT, DEAD, HEAL, REST }`, calculado a cada frame em `_compute_state()` por prioridade: DEAD > REST (ajoelhado na Âncora) > HURT (`HurtTimer`, 0,25 s) > HEAL > DASH > ATTACK (enquanto `can_attack` é falso: golpe + recuperação) > CAST (enquanto `can_cast_spell` é falso) > JUMP/FALL > RUN > IDLE. Mudanças emitem `state_changed(previous, current)`.
 - Visual: `Sprite2D` com `assets/sprites/player/ecovagante_sheet.png` (6 colunas × 8 linhas: idle, run, jump, attack, dash, cast, hurt/death). Célula 284×212, pés na linha 208. `offset = (0, -102)` coloca os pés na origem do Sprite, que fica em `(0, 28)` (base da colisão). Escala 1/3: 192 px na folha → **64 px no jogo**.
 - Colisão do player: 20×56. Pulo: `jump_velocity = -460` (~110 px de altura).
-- Animações no `AnimationPlayer` do `player.tscn` (track discreto em `Sprite2D:frame`). Ataque: espada estendida de 0,04 a 0,27 s, cobrindo a hitbox ativa (0 a 0,15 s).
+- Animações no `AnimationPlayer` do `player.tscn` (track discreto em `Sprite2D:frame`). `rest`/`rest_stand` usam por enquanto os quadros 37–38 (da tira de dano/morte); arte própria em `docs/05_ai_handoffs/prompts_arte_ancora.md`. Ataque: espada estendida de 0,04 a 0,27 s, cobrindo a hitbox ativa (0 a 0,15 s).
 
 ### UI
 - `scenes/ui/hud.tscn`
@@ -109,7 +110,7 @@ res://
   - "Continuar": escurece e chama `GameManager.continue_game()` (se o save sumiu nesse meio-tempo, vira "Novo jogo").
   - F6 no editor continua abrindo direto a cena aberta; F5 abre o título.
 - `scenes/ui/pause_menu.tscn` + `scripts/ui/pause_menu.gd` (`class_name PauseMenu`, CanvasLayer layer 10, `process_mode = Always`): ação `pause` (**Esc**) abre/fecha e pausa a árvore (`get_tree().paused`). "Continuar", "Voltar ao título" e "Sair do jogo" (os dois últimos chamam `GameManager.save_progress()` antes). Ignora o Esc se o jogo já foi pausado por outro menu (`get_tree().paused` e o próprio menu escondido). Cada fase instancia o seu (na `test_level`, nó `PauseMenu`).
-- `scenes/ui/rest_menu.tscn` + `scripts/ui/rest_menu.gd` (`class_name RestMenu`, CanvasLayer layer 11, `process_mode = Always`, grupo `rest_menu`): menu da Âncora de Eco. `open(player)` pausa o jogo; `close()` despausa.
+- `scenes/ui/rest_menu.tscn` + `scripts/ui/rest_menu.gd` (`class_name RestMenu`, CanvasLayer layer 11, `process_mode = Always`, grupo `rest_menu`): menu da Âncora de Eco. `open(player)` pausa o jogo e anima a entrada (tela escurece, título desce, botões sobem um a um, 0,45 s); `close()` some em 0,25 s e só então despausa e emite `closed`. Troca de tela com fade de 0,2 s. `show_banner(texto)`: letreiro no nó `Banner` (fora do `Root`), 1,6 s, sem pausar.
   - `Root/Main`: "Subir de nível", "Memórias (em breve)" (desativado), "Levantar".
   - `Root/LevelPanel`: cabeçalho (nível, eco, custo do próximo), linhas dos 6 atributos montadas em código (`_build_stat_rows`: botão da linha com foco + botões −/+ só de mouse), efeitos (`_build_effect_rows`: vida, stamina, mana, dano da espada, dano do Dardo), dica do atributo com foco, "Confirmar"/"Voltar".
   - Teclado: ↑↓ escolhe o atributo, ←→ tira/põe ponto (Enter também põe). Esc volta do painel; na tela principal, levanta.
@@ -187,7 +188,13 @@ res://
   - `light()`: acende a chama sem efeito (usado ao carregar o save).
   - `Visual/Altar`: `assets/sprites/world/altar_descanso.png` (40 px de altura no jogo, base na origem).
   - `Visual/Flame`: `SpriteVfx` em loop com `assets/vfx/vfx_chama_eco.png`; escondida até o primeiro descanso.
-  - A cada descanso: clarão de 0,25 s (`FlashTimer`) e o efeito `scenes/vfx/vfx_descanso.tscn` (anel de luz teal).
+  - Sequência ao apertar E (`SequenceTimer`, um passo por vez; exports `kneel_time` 0,4, `awaken_time` 1,1, `banner_time` 1,9, `flare_time` 0,55):
+    1. `KNEEL`: `player.rester.begin()` (ajoelha; animação `rest`).
+    2. Primeira vez, `AWAKEN`: `Visual/Gather` (CPUParticles2D, pontos teal puxados para o centro) e o altar clareia. Depois `rest()` com `_play_ignite()` (chama nasce crescendo, clarão forte, anel grande) e `RestMenu.show_banner("Âncora de Eco desperta")` (`BANNER`).
+       Outras vezes, `FLARE`: `rest()` com `_play_flare()` (chama incha e volta, clarão leve, anel).
+    3. Abre o `RestMenu`; no sinal `closed` o player levanta (animação `rest_stand`).
+  - Efeitos visuais com Tween; o anel é `scenes/vfx/vfx_descanso.tscn`.
+  - Inimigos que voltam ao descansar já andam durante o pulso/letreiro (o jogo só pausa quando o menu abre).
   - `Prompt` (Node2D com escala 0,25: montado 4× maior e reduzido, para o texto ficar nítido com o zoom da câmera): `Plate` (`NinePatchRect` com `assets/ui/placa_texto.png`), `Key` (`assets/ui/teclas/pequenas/tecla_e.png`) e `Text` (Label "Descansar").
 - `player.rest()`: HP, stamina e mana cheios, sinal `rested`. **O eco carregado não muda** ao descansar.
 - `scripts/world/enemy_respawner.gd` (`class_name EnemyRespawner`): script do nó `Enemies` da fase. Os inimigos ficam como filhos dele; no `_ready()` guarda cena + posição de cada um. Em `GameManager.player_rested` recria todos (mortos voltam, feridos voltam com vida cheia), com o mesmo nome de nó.

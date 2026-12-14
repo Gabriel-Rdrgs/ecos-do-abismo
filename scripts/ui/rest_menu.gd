@@ -7,6 +7,11 @@ class_name RestMenu
 ## Painel de nível: escolha os pontos (↑↓ escolhe o atributo, ←→ ou −/+ muda),
 ## veja o custo e os efeitos, e Confirme. Só ao confirmar o Eco é gasto.
 ## Esc volta do painel para a tela principal; na tela principal, levanta.
+## Entradas e saídas são animadas (Tweens; rodam com o jogo pausado porque este nó é Always).
+## show_banner(texto): letreiro grande no meio da tela (ex.: "Âncora de Eco desperta").
+
+## Fechou (depois da animação de saída): a Âncora manda o player levantar.
+signal closed
 
 const MAX_STAT: int = 99
 const SPELL_BASE_DAMAGE: int = 35 # mesmo base_damage do eco_projectile
@@ -15,8 +20,15 @@ const COLOR_TEXT: Color = Color(0.86, 0.82, 0.7)
 const COLOR_FOCUS: Color = Color(0.55, 0.95, 0.9)
 const COLOR_UP: Color = Color(0.55, 0.95, 0.9)
 const COLOR_WARN: Color = Color(0.9, 0.5, 0.4)
+const OPEN_TIME: float = 0.45
+const CLOSE_TIME: float = 0.25
+const BANNER_FADE: float = 0.4
+const BANNER_HOLD: float = 0.8
 
 @onready var root: Control = $Root
+@onready var title: Label = $Root/Title
+@onready var banner: Control = $Banner
+@onready var banner_text: Label = $Banner/Text
 @onready var main_menu: VBoxContainer = $Root/Main
 @onready var level_button: Button = $Root/Main/LevelButton
 @onready var memory_button: Button = $Root/Main/MemoryButton
@@ -38,9 +50,16 @@ var _pending: Dictionary = {}
 var _rows: Dictionary = {}
 ## Por efeito: o Label do valor.
 var _effect_values: Dictionary = {}
+var _closing: bool = false
+## Posições originais (as animações partem de um deslocamento e voltam para elas).
+var _title_y: float
+var _main_y: float
 
 func _ready() -> void:
 	root.visible = false
+	banner.visible = false
+	_title_y = title.position.y
+	_main_y = main_menu.position.y
 	_use_lining_numbers()
 	_build_stat_rows()
 	_build_effect_rows()
@@ -51,7 +70,7 @@ func _ready() -> void:
 	back_button.pressed.connect(_show_main)
 
 func _unhandled_input(event: InputEvent) -> void:
-	if not root.visible:
+	if not root.visible or _closing:
 		return
 	if event.is_action_pressed("pause") or event.is_action_pressed("ui_cancel"):
 		get_viewport().set_input_as_handled()
@@ -62,17 +81,70 @@ func _unhandled_input(event: InputEvent) -> void:
 
 func open(player: Player) -> void:
 	_player = player
+	_closing = false
 	root.visible = true
 	get_tree().paused = true
 	_show_main()
+	_animate_open()
 
+## Sai com a tela sumindo; só no fim despausa e emite closed.
 func close() -> void:
+	if not root.visible or _closing:
+		return
+	_closing = true
+	var tween := create_tween()
+	tween.tween_property(root, "modulate:a", 0.0, CLOSE_TIME)
+	tween.tween_callback(_finish_close)
+
+func _finish_close() -> void:
+	_closing = false
 	root.visible = false
 	level_panel.visible = false
 	get_tree().paused = false
+	closed.emit()
 
+## Aberto ou fechando (ainda na tela).
 func is_open() -> bool:
 	return root.visible
+
+## Letreiro no meio da tela: surge, fica um pouco e some. Não pausa o jogo.
+func show_banner(text: String) -> void:
+	banner_text.text = text
+	banner.visible = true
+	banner.modulate.a = 0.0
+	banner_text.pivot_offset = banner_text.size / 2.0
+	banner_text.scale = Vector2.ONE * 1.12
+	var tween := create_tween()
+	tween.set_parallel()
+	tween.tween_property(banner, "modulate:a", 1.0, BANNER_FADE)
+	tween.tween_property(banner_text, "scale", Vector2.ONE, BANNER_FADE + BANNER_HOLD) \
+		.set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	# O passo paralelo dura o mais longo (o encolher: surgir + segurar); depois some.
+	tween.set_parallel(false)
+	tween.tween_property(banner, "modulate:a", 0.0, BANNER_FADE)
+	tween.tween_callback(banner.hide)
+
+## Entrada: a tela escurece, o título desce e os botões sobem um a um.
+func _animate_open() -> void:
+	root.modulate.a = 0.0
+	title.position.y = _title_y - 18.0
+	main_menu.position.y = _main_y + 24.0
+	var buttons := [level_button, memory_button, leave_button]
+	for button: Button in buttons:
+		button.modulate.a = 0.0
+	var tween := create_tween().set_parallel()
+	tween.tween_property(root, "modulate:a", 1.0, OPEN_TIME * 0.7)
+	tween.tween_property(title, "position:y", _title_y, OPEN_TIME) \
+		.set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+	tween.tween_property(main_menu, "position:y", _main_y, OPEN_TIME) \
+		.set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT).set_delay(0.1)
+	for i in buttons.size():
+		tween.tween_property(buttons[i], "modulate:a", 1.0, 0.25).set_delay(0.15 + i * 0.08)
+
+## Troca de tela (principal <-> nível) com um fade curto.
+func _fade_in(control: Control) -> void:
+	control.modulate.a = 0.0
+	create_tween().tween_property(control, "modulate:a", 1.0, 0.2)
 
 # --- Telas ---
 
@@ -80,12 +152,14 @@ func _show_main() -> void:
 	_pending.clear()
 	level_panel.visible = false
 	main_menu.visible = true
+	_fade_in(main_menu)
 	level_button.grab_focus()
 
 func _show_level_panel() -> void:
 	_pending.clear()
 	main_menu.visible = false
 	level_panel.visible = true
+	_fade_in(level_panel)
 	_refresh()
 	(_rows[Leveling.STAT_KEYS[0]]["button"] as Button).grab_focus()
 

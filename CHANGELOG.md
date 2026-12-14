@@ -48,6 +48,8 @@
 - Âncora de Eco (novo nome do checkpoint): descansar com E abre o menu da Âncora (`RestMenu`) com "Subir de nível", "Memórias" (em breve) e "Levantar"
 - Subir de nível gastando Eco (`Leveling`, curva Souls: 80 × 1,1^(nível−2)); escolha os pontos com ↑↓ e ←→ (ou −/+), veja vida, stamina, mana e dano antes de confirmar; nível e atributos vão no save
 - `PlayerStats.level`, `to_dict()`/`from_dict()`; `Player.apply_stats()`
+- Sequência do descanso na Âncora: o Eco-Vagante se ajoelha (`PlayerRest`, estado `REST`, sem dano), na primeira vez a Âncora desperta (luz se junta, a chama nasce, letreiro "Âncora de Eco desperta"), nas outras a chama pulsa; o menu surge animado e ao sair o personagem levanta
+- Prompts de arte da Âncora (`docs/05_ai_handoffs/prompts_arte_ancora.md`): ajoelhar/descansar (R1) e despertar da chama (R2)
 - Eco Residual (`PlayerResidual`): a vida perdida fica 2 s como rastro na barra; cada golpe de espada nesse tempo devolve 25% do dano causado
 - Veio de Âmbar (`AmberVein`): +1 lasca máxima, coletado uma vez só (fica no save junto com `collected_items`)
 - HUD com arte: medalhão com cristal (apaga com eco perdido), barras de vida/stamina/mana com moldura de pedra, rastro de dano e comprimento proporcional ao máximo, ícone e contador de eco (`scenes/ui/hud_bar.tscn`)

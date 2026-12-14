@@ -10,6 +10,7 @@
 [ext_resource type="Script" path="res://scripts/player/player_visuals.gd" id="8_vis"]
 [ext_resource type="Script" path="res://scripts/player/player_amber.gd" id="9_amber"]
 [ext_resource type="Script" path="res://scripts/player/player_residual.gd" id="10_residual"]
+[ext_resource type="Script" path="res://scripts/player/player_rest.gd" id="11_rest"]
 [ext_resource type="Script" path="res://scripts/player/player_defense.gd" id="9_def"]
 [ext_resource type="Script" uid="uid://b1va1nqipjkn0" path="res://scripts/systems/hurt_box.gd" id="10_hurt"]
 
@@ -188,6 +189,42 @@ tracks/0/keys = {
 "values": [42, 43, 44, 45]
 }
 
+[sub_resource type="Animation" id="Animation_rest"]
+resource_name = "rest"
+length = 0.4
+loop_mode = 0
+step = 0.01
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 0
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.12),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [37, 38]
+}
+
+[sub_resource type="Animation" id="Animation_rest_stand"]
+resource_name = "rest_stand"
+length = 0.35
+loop_mode = 0
+step = 0.01
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 0
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [37, 0]
+}
+
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_player"]
 _data = {
 &"idle": SubResource("Animation_idle"),
@@ -198,7 +235,9 @@ _data = {
 &"dash": SubResource("Animation_dash"),
 &"cast": SubResource("Animation_cast"),
 &"hurt": SubResource("Animation_hurt"),
-&"heal": SubResource("Animation_heal")
+&"heal": SubResource("Animation_heal"),
+&"rest": SubResource("Animation_rest"),
+&"rest_stand": SubResource("Animation_rest_stand")
 }
 
 [node name="Player" type="CharacterBody2D" unique_id=1697551249]
@@ -267,6 +306,12 @@ script = ExtResource("9_amber")
 one_shot = true
 
 [node name="RecoverTimer" type="Timer" parent="Amber"]
+one_shot = true
+
+[node name="Rest" type="Node" parent="."]
+script = ExtResource("11_rest")
+
+[node name="StandTimer" type="Timer" parent="Rest"]
 one_shot = true
 
 [node name="Residual" type="Node" parent="."]
