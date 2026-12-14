@@ -86,8 +86,9 @@ Itens organizados por prioridade e área. Cada item deve ser pequeno o suficient
 - [x] **Layout versão 2** aprovado (`layout_ruinas_cinzentas.md`): áreas maiores e verticais, Mariposa de Cinza como inimigo novo
 - Tileset v2 (junções pintadas pela IA a partir de moldes, `prompts_arte_tileset_v2.md`)
   - [x] Moldes (`tools/art/terrain_templates.py` → `assets/source/moldes/`) e prompts M1–M3
-  - [ ] Gerar as imagens M1 (junções), M2 (variações), M3 (beirais, laje com correntes, plataforma)
-  - [ ] Cortar em peças "dual grid" (16 combinações + variações, costura das bordas) e trocar o `RuinTerrainArt`
+  - [x] Gerar as imagens M1 (junções), M2 (variações), M3 (beirais, laje com correntes, plataforma)
+  - [x] Cortar em peças "dual grid" (16 combinações + variações) e trocar o `RuinTerrainArt`
+  - [ ] Beiral com suporte: a IA pintou o suporte sobre os tijolos da parede (não encaixa no grid); pedir de novo como peça separada quando as áreas da v2 precisarem
 - [ ] Mecânicas da v2: parede rachada, portinha de um lado só, dash travado até ganhar (tudo no save)
 - [ ] Mariposa de Cinza (IA com placeholder; arte depois)
 - [ ] Áreas 1–4 da v2

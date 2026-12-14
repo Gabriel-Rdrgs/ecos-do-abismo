@@ -1,6 +1,10 @@
 # Prompts de Arte — Tileset das Ruínas, versão 2 (junções pintadas)
 
-**Status: aguardando as imagens.** Substitui as peças T1–T6 de `prompts_arte_tileset.md` (a decoração D1/D2 continua).
+**Status: M1, M2 e M3 gerados e integrados (14/12/2026)** (`build_tileset_v2()` no `process_art.py`).
+Substitui as peças T1–T6 de `prompts_arte_tileset.md` (a decoração D1/D2 continua).
+Observações do resultado: M1 bateu 99% com o molde; no M2 a IA escureceu o miolo (o script descarta essas variações);
+no M3 ela alargou as paredes e pintou o suporte do beiral **por cima dos tijolos** da parede, então do M3 só entraram
+a laje caída (plataforma) e a laje com correntes (decoração).
 
 ## Por que mudar
 Na versão 1, a IA pintou **tiras separadas** (chão, parede, teto, quina) e o script colava uma na outra.

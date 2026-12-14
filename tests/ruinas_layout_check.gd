@@ -58,7 +58,8 @@ func _check_doors() -> void:
 			check(ok, "%s/%s -> %s (%s)" % [f.get_basename(), exit.name, target.get_file(), entry])
 		room.free()
 
-## Coloca o player, segura a direção, pula (e dá dash no meio, se pedido) e diz onde ele parou.
+## Coloca o player, segura a direção, pula (e dá dash perto do alto do pulo, quando a velocidade
+## de subida cai abaixo de `dash_after` px/s; -1 = sem dash) e diz onde ele parou.
 func _jump(scene: String, start: Vector2, dir: String, dash_after := -1.0, run := 0.0) -> Vector2:
 	change_scene_to_file(DIR + scene)
 	await wait(0.5)
@@ -75,7 +76,10 @@ func _jump(scene: String, start: Vector2, dir: String, dash_after := -1.0, run :
 	await physics_frame
 	Input.action_release("jump")
 	if dash_after >= 0.0:
-		await wait(dash_after)
+		# dash no alto do pulo: espera a subida acabar (não depende do relógio do teste)
+		await physics_frame
+		while p.velocity.y < -dash_after:
+			await physics_frame
 		Input.action_press("dash")
 		await physics_frame
 		await physics_frame
@@ -99,7 +103,7 @@ func _check_jumps() -> void:
 	pos = await _jump("ruinas_07_ancora_colosso.tscn", Vector2(15 * 32 + 20, fy(7) - 28), "move_right")
 	check(pos.x < 22 * 32 or pos.y > fy(7), "Âncora do Colosso: sem dash não passa (%s)" % pos)
 	# ...e com dash no alto do pulo (saindo da beirada) passa
-	pos = await _jump("ruinas_07_ancora_colosso.tscn", Vector2(15 * 32 + 8, fy(7) - 28), "move_right", 0.4)
+	pos = await _jump("ruinas_07_ancora_colosso.tscn", Vector2(15 * 32 + 8, fy(7) - 28), "move_right", 40.0)
 	check(pos.x > 22 * 32 and pos.y < fy(7), "Âncora do Colosso: com dash passa (%s)" % pos)
 
 ## Arena: o chefe morre -> BossGate some; ao recarregar a sala, nem chefe nem porta voltam.

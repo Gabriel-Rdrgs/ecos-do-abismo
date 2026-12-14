@@ -3,42 +3,37 @@ extends Node2D
 class_name RuinTerrainArt
 
 ## Arte do cenário das Ruínas. Fica como FILHO de um TileMapLayer que usa
-## assets/tilesets/ruinas_tileset.tres e desenha, por cima das células pintadas, a pedra:
-##   - tile (0,0) "sólido": miolo, paredes, teto, chão e quinas, escolhidos pelos vizinhos;
-##   - tile (1,0) "plataforma": plataforma atravessável (pontas e meio).
-## Você só pinta "sólido" ou "plataforma" no TileMapLayer; as bordas e quinas saem sozinhas.
+## assets/tilesets/ruinas_tileset.tres e desenha a pedra por cima das células pintadas:
+##   - tile (0,0) "sólido": peças "dual grid" (abaixo);
+##   - tile (1,0) "plataforma": laje atravessável (pontas e meio).
+## Você só pinta "sólido" ou "plataforma" no TileMapLayer; as junções saem sozinhas.
 ##
-## Como funciona (em camadas, uma por cima da outra):
-##   1. miolo em todas as células sólidas (textura contínua no mundo, sem emendas);
-##   2. faixas de borda de 1 tile em cada face exposta: paredes, depois teto, depois chão
-##      (o chão fica por cima). No canto de dentro a parede continua meio tile, sumindo;
-##   3. quinas externas;
-##   4. sombra (nó filho "Shade" com assets/shaders/terrain_shade.gdshader): cada pixel escurece
-##      pela distância até o ar, então a face fica clara e o miolo some no escuro (silhueta),
-##      sem emendas entre tiles.
-## Roda no editor também (@tool). Texturas geradas por build_tileset() em tools/art/process_art.py
-## (2 px de textura = 1 px no jogo).
+## Dual grid: cada peça de arte fica CENTRADA no canto entre 4 tiles e é escolhida pelos 4
+## (quais são pedra): 16 combinações. Cada peça foi pintada inteira pela IA sobre um molde, então
+## degraus, quinas de dentro e de fora e lajes finas já vêm desenhados (tools/art/terrain_templates.py,
+## build_tileset_v2() em tools/art/process_art.py, lista das peças em RuinDualPieces).
+## Para variar, cada canto escolhe uma variação pela posição (sempre a mesma no mesmo lugar),
+## preferindo uma que tinha o mesmo vizinho de cima na pintura (as fiadas de pedra se alinham).
+## Por cima vai a sombra (nó "Shade", assets/shaders/terrain_shade.gdshader): o fundo dos blocos
+## grandes escurece, como silhueta. Roda no editor também (@tool).
 
 const SOLID := Vector2i(0, 0)
 const PLATFORM := Vector2i(1, 0)
 const TILE: int = 32
 const HALF: int = 16
-## Pixels de textura por pixel do jogo.
-const TEX: int = 2
-## Em laje fina (ar em cima e embaixo) o chão só ocupa os SLAB_FLOOR px de cima.
-const SLAB_FLOOR: int = 20
+
+const DUAL_TEX: Texture2D = preload("res://assets/tilesets/ruinas/ruinas_dual.png")
+const SLAB_LEFT_TEX: Texture2D = preload("res://assets/tilesets/ruinas/ruinas_laje_esq.png")
+const SLAB_MIDDLE_TEX: Array[Texture2D] = [
+	preload("res://assets/tilesets/ruinas/ruinas_laje_meio1.png"),
+	preload("res://assets/tilesets/ruinas/ruinas_laje_meio2.png"),
+]
+const SLAB_RIGHT_TEX: Texture2D = preload("res://assets/tilesets/ruinas/ruinas_laje_dir.png")
 const SHADE_SHADER: Shader = preload("res://assets/shaders/terrain_shade.gdshader")
 
-const FILL_TEX: Texture2D = preload("res://assets/tilesets/ruinas/ruinas_miolo.png")
-const FLOOR_TEX: Texture2D = preload("res://assets/tilesets/ruinas/ruinas_chao.png")
-const CEILING_TEX: Texture2D = preload("res://assets/tilesets/ruinas/ruinas_teto.png")
-const WALL_LEFT_TEX: Texture2D = preload("res://assets/tilesets/ruinas/ruinas_parede_esq.png")
-const WALL_RIGHT_TEX: Texture2D = preload("res://assets/tilesets/ruinas/ruinas_parede_dir.png")
-## Quinas lado a lado: 0 sup. esq., 1 sup. dir., 2 inf. esq., 3 inf. dir.
-const CORNERS_TEX: Texture2D = preload("res://assets/tilesets/ruinas/ruinas_quinas.png")
-const PLATFORM_LEFT_TEX: Texture2D = preload("res://assets/tilesets/ruinas/ruinas_plataforma_esq.png")
-const PLATFORM_MID_TEX: Texture2D = preload("res://assets/tilesets/ruinas/ruinas_plataforma_meio.png")
-const PLATFORM_RIGHT_TEX: Texture2D = preload("res://assets/tilesets/ruinas/ruinas_plataforma_dir.png")
+## Combinação -> colunas do atlas; (combinação, combinação de cima) -> colunas.
+static var _by_mask: Dictionary = {}
+static var _by_pair: Dictionary = {}
 
 var _layer: TileMapLayer
 var _shade: Node2D
@@ -49,6 +44,9 @@ func _ready() -> void:
 	if _layer == null:
 		push_warning("[RuinTerrainArt] Precisa ser filho de um TileMapLayer.")
 		return
+	_index_pieces()
+	if not Engine.is_editor_hint():
+		_layer.self_modulate.a = 0.0 # no jogo só a arte aparece (a textura do TileSet é só para o editor)
 	_shade = Node2D.new()
 	_shade.name = "Shade"
 	_shade.material = ShaderMaterial.new()
@@ -58,33 +56,27 @@ func _ready() -> void:
 	_layer.changed.connect(queue_redraw)
 	queue_redraw()
 
+static func _index_pieces() -> void:
+	if not _by_mask.is_empty():
+		return
+	for piece: Vector3i in RuinDualPieces.PIECES:
+		(_by_mask.get_or_add(piece.x, []) as Array).append(piece.z)
+		(_by_pair.get_or_add(Vector2i(piece.x, piece.y), []) as Array).append(piece.z)
+
 func _draw() -> void:
 	if _layer == null:
 		return
-	var solids: Array[Vector2i] = []
+	var corners: Dictionary = {}
 	for cell: Vector2i in _layer.get_used_cells():
-		if _layer.get_cell_atlas_coords(cell) == SOLID:
-			solids.append(cell)
-	for cell in solids:
-		_draw_world(FILL_TEX, _cell_rect(cell), true, true)
-	# bordas: paredes, teto e chão (nessa ordem: quem vem depois fica por cima)
-	for cell in solids:
-		_draw_walls(cell)
-	for cell in solids:
-		if not _is_solid(cell + Vector2i.DOWN):
-			_draw_world(CEILING_TEX, _cell_rect(cell), true, false)
-	for cell in solids:
-		if not _is_solid(cell + Vector2i.UP):
-			var rect := _cell_rect(cell)
-			if not _is_solid(cell + Vector2i.DOWN):
-				rect.size.y = SLAB_FLOOR # laje fina: o teto aparece embaixo
-			_draw_world(FLOOR_TEX, rect, true, false)
-	for cell in solids:
-		_draw_corners(cell)
-	_update_shade()
+		if _is_solid(cell):
+			for offset: Vector2i in [Vector2i(0, 0), Vector2i(1, 0), Vector2i(0, 1), Vector2i(1, 1)]:
+				corners[cell + offset] = true
+	for corner: Vector2i in corners:
+		_draw_corner(corner)
 	for cell: Vector2i in _layer.get_used_cells():
 		if _layer.get_cell_atlas_coords(cell) == PLATFORM:
 			_draw_platform(cell)
+	_update_shade()
 
 func _is_solid(cell: Vector2i) -> bool:
 	return _layer.get_cell_atlas_coords(cell) == SOLID
@@ -92,8 +84,50 @@ func _is_solid(cell: Vector2i) -> bool:
 func _is_platform(cell: Vector2i) -> bool:
 	return _layer.get_cell_atlas_coords(cell) == PLATFORM
 
-func _cell_rect(cell: Vector2i) -> Rect2:
-	return Rect2(Vector2(cell * TILE), Vector2(TILE, TILE))
+## Combinação do canto `corner` (o canto de cima à esquerda da célula de mesmo número).
+func _mask(corner: Vector2i) -> int:
+	var mask := 0
+	if _is_solid(corner + Vector2i(-1, -1)): mask |= 8
+	if _is_solid(corner + Vector2i(0, -1)): mask |= 4
+	if _is_solid(corner + Vector2i(-1, 0)): mask |= 2
+	if _is_solid(corner): mask |= 1
+	return mask
+
+func _draw_corner(corner: Vector2i) -> void:
+	var mask := _mask(corner)
+	if mask == 0:
+		return
+	var options: Array = _by_pair.get(Vector2i(mask, _mask(corner + Vector2i.UP)), [])
+	if options.is_empty():
+		options = _by_mask[mask]
+	var column: int = options[_hash(corner) % options.size()]
+	var size := float(RuinDualPieces.TEX_SIZE)
+	draw_texture_rect_region(DUAL_TEX,
+		Rect2(Vector2(corner * TILE) - Vector2(HALF, HALF), Vector2(TILE, TILE)),
+		Rect2(column * size, mask * size, size, size))
+
+## Número "aleatório" fixo para cada posição (a mesma sala sempre fica igual).
+func _hash(at: Vector2i) -> int:
+	return absi((at.x * 73856093) ^ (at.y * 19349663))
+
+## Laje atravessável: pontas quebradas nas bordas livres; encostada numa parede, o meio
+## (parece que entra na pedra).
+func _draw_platform(cell: Vector2i) -> void:
+	var rect := Rect2(Vector2(cell * TILE), Vector2(TILE, TILE))
+	var left_free := not _is_platform(cell + Vector2i.LEFT) and not _is_solid(cell + Vector2i.LEFT)
+	var right_free := not _is_platform(cell + Vector2i.RIGHT) and not _is_solid(cell + Vector2i.RIGHT)
+	if left_free and right_free:
+		# laje de 1 tile: metade de cada ponta
+		var half := Vector2(HALF, TILE)
+		var src := half * 2.0
+		draw_texture_rect_region(SLAB_LEFT_TEX, Rect2(rect.position, half), Rect2(Vector2.ZERO, src))
+		draw_texture_rect_region(SLAB_RIGHT_TEX, Rect2(rect.position + Vector2(HALF, 0), half), Rect2(Vector2(src.x, 0), src))
+	elif left_free:
+		draw_texture_rect(SLAB_LEFT_TEX, rect, false)
+	elif right_free:
+		draw_texture_rect(SLAB_RIGHT_TEX, rect, false)
+	else:
+		draw_texture_rect(SLAB_MIDDLE_TEX[_hash(cell) % SLAB_MIDDLE_TEX.size()], rect, false)
 
 ## Máscara de 1 pixel por tile (vermelho = sólido) para o shader da sombra.
 func _update_shade() -> void:
@@ -114,85 +148,3 @@ func _update_shade() -> void:
 
 func _on_shade_draw() -> void:
 	_shade.draw_rect(_shade_rect, Color.WHITE)
-
-## Paredes da célula: faixa de 1 tile a partir da face. No canto de dentro (a parede
-## encontra um chão ou teto do lado), a faixa continua meio tile para dentro do bloco vizinho,
-## sumindo aos poucos: o chão "encosta" em tijolos, não num retângulo escuro.
-func _draw_walls(cell: Vector2i) -> void:
-	for side: int in [-1, 1]:
-		var out := cell + Vector2i(side, 0)
-		if _is_solid(out):
-			continue
-		var tex := WALL_LEFT_TEX if side < 0 else WALL_RIGHT_TEX
-		var x := float(cell.x * TILE)
-		var top := float(cell.y * TILE)
-		_draw_wall_band(tex, Rect2(x, top, TILE, TILE), 0.0, 1.0, 1.0)
-		for vertical: int in [-1, 1]:
-			# canto de dentro: o vizinho (em cima/embaixo) é sólido e do lado de fora dele há chão/teto
-			if _is_solid(cell + Vector2i(0, vertical)) and _is_solid(out + Vector2i(0, vertical)):
-				var y := top + TILE if vertical > 0 else top - HALF
-				# some aos poucos para dentro do bloco
-				var fade_in := 1.0 if vertical > 0 else 0.0
-				_draw_wall_band(tex, Rect2(x, y, TILE, HALF), 0.0, fade_in, 1.0 - fade_in)
-
-## Um pedaço da faixa de parede com opacidade indo de `alpha_top` a `alpha_bottom`.
-func _draw_wall_band(tex: Texture2D, dest: Rect2, src_x: float, alpha_top: float, alpha_bottom: float) -> void:
-	var size := tex.get_size()
-	var v0 := fposmod(dest.position.y * TEX, size.y) / size.y
-	var v1 := v0 + dest.size.y * TEX / size.y
-	var u0 := src_x / size.x
-	var u1 := (src_x + dest.size.x * TEX) / size.x
-	var top := Color(1, 1, 1, alpha_top)
-	var bottom := Color(1, 1, 1, alpha_bottom)
-	draw_polygon(
-		PackedVector2Array([dest.position, dest.position + Vector2(dest.size.x, 0), dest.end, dest.position + Vector2(0, dest.size.y)]),
-		PackedColorArray([top, top, bottom, bottom]),
-		PackedVector2Array([Vector2(u0, v0), Vector2(u1, v0), Vector2(u1, v1), Vector2(u0, v1)]),
-		tex)
-
-## Quinas externas (ar dos dois lados): peça própria por cima do chão/teto e da parede.
-func _draw_corners(cell: Vector2i) -> void:
-	var up := not _is_solid(cell + Vector2i.UP)
-	var down := not _is_solid(cell + Vector2i.DOWN)
-	var left := not _is_solid(cell + Vector2i.LEFT)
-	var right := not _is_solid(cell + Vector2i.RIGHT)
-	var corners: Array[int] = []
-	if up and left: corners.append(0)
-	if up and right: corners.append(1)
-	if down and left: corners.append(2)
-	if down and right: corners.append(3)
-	for index in corners:
-		# laje ou pilar fino: cada quina só ocupa a sua metade
-		var part := Rect2(0, 0, TILE, TILE)
-		if up and down:
-			part = Rect2(0, 0 if index < 2 else HALF, TILE, HALF)
-		if left and right:
-			part = part.intersection(Rect2(0 if index % 2 == 0 else HALF, 0, HALF, TILE))
-		var dest := Rect2(Vector2(cell * TILE) + part.position, part.size)
-		var src := Rect2(Vector2(index * TILE, 0) + part.position, part.size)
-		draw_texture_rect_region(CORNERS_TEX, dest, Rect2(src.position * TEX, src.size * TEX))
-
-## Desenha `rect` tirando o pedaço da textura pela posição no mundo (repete a textura).
-## Nos eixos sem repetição usa a textura a partir de `fixed`.
-func _draw_world(texture: Texture2D, rect: Rect2, repeat_x: bool, repeat_y: bool, fixed: float = 0.0) -> void:
-	var size := texture.get_size()
-	var src := Rect2(Vector2.ZERO, rect.size * TEX)
-	src.position.x = fposmod(rect.position.x * TEX, size.x) if repeat_x else fixed
-	src.position.y = fposmod(rect.position.y * TEX, size.y) if repeat_y else fixed
-	draw_texture_rect_region(texture, rect, src)
-
-func _draw_platform(cell: Vector2i) -> void:
-	var rect := Rect2(Vector2(cell * TILE), Vector2(TILE, TILE))
-	var has_left := _is_platform(cell + Vector2i.LEFT)
-	var has_right := _is_platform(cell + Vector2i.RIGHT)
-	if not has_left and not has_right:
-		# plataforma de 1 tile: metade de cada ponta
-		var half := Vector2(HALF, TILE)
-		draw_texture_rect_region(PLATFORM_LEFT_TEX, Rect2(rect.position, half), Rect2(Vector2.ZERO, half * TEX))
-		draw_texture_rect_region(PLATFORM_RIGHT_TEX, Rect2(rect.position + Vector2(HALF, 0), half), Rect2(Vector2(HALF * TEX, 0), half * TEX))
-	elif not has_left:
-		draw_texture_rect(PLATFORM_LEFT_TEX, rect, false)
-	elif not has_right:
-		draw_texture_rect(PLATFORM_RIGHT_TEX, rect, false)
-	else:
-		_draw_world(PLATFORM_MID_TEX, rect, true, false)

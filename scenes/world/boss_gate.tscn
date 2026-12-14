@@ -1,7 +1,8 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://scripts/world/boss_gate.gd" id="1_gate"]
-[ext_resource type="Texture2D" path="res://assets/tilesets/ruinas/ruinas_parede_esq.png" id="2_tex"]
+[ext_resource type="TileSet" path="res://assets/tilesets/ruinas_tileset.tres" id="2_tiles"]
+[ext_resource type="Script" path="res://scripts/world/ruin_terrain_art.gd" id="3_art"]
 
 [sub_resource type="RectangleShape2D" id="Shape_gate"]
 size = Vector2(32, 128)
@@ -14,9 +15,10 @@ script = ExtResource("1_gate")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 shape = SubResource("Shape_gate")
 
-[node name="Sprite2D" type="Sprite2D" parent="."]
-modulate = Color(0.85, 0.85, 0.9, 1)
-scale = Vector2(0.5, 0.5)
-texture = ExtResource("2_tex")
-region_enabled = true
-region_rect = Rect2(0, 0, 64, 256)
+[node name="Pillar" type="TileMapLayer" parent="."]
+position = Vector2(-16, -64)
+tile_set = ExtResource("2_tiles")
+collision_enabled = false
+
+[node name="Art" type="Node2D" parent="Pillar"]
+script = ExtResource("3_art")

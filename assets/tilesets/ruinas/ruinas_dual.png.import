@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c1sern7hglgkk"
-path="res://.godot/imported/ruinas_teto.png-0aabe2aa7babddeb63a547b771a6a2c2.ctex"
+uid="uid://cie8l7kft80ae"
+path="res://.godot/imported/ruinas_dual.png-4197a898d490ceea023f6c04d6dc6938.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/tilesets/ruinas/ruinas_teto.png"
-dest_files=["res://.godot/imported/ruinas_teto.png-0aabe2aa7babddeb63a547b771a6a2c2.ctex"]
+source_file="res://assets/tilesets/ruinas/ruinas_dual.png"
+dest_files=["res://.godot/imported/ruinas_dual.png-4197a898d490ceea023f6c04d6dc6938.ctex"]
 
 [params]
 

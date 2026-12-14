@@ -1,7 +1,7 @@
 # Prompts de Arte — Tileset das Ruínas Cinzentas
 
 Peças de cenário da 1ª fase (GDD 3.2: "pedra colossal rachada, estátuas quebradas, ecos flutuando").
-**Status: T1–T6, D1 e D2 geradas e integradas** (`assets/tilesets/ruinas/`, `assets/sprites/world/ruinas/`;
+**Status: T1–T6 substituídas pelo tileset v2 (`prompts_arte_tileset_v2.md`); D1 e D2 continuam em uso.** Antes: T1–T6, D1 e D2 geradas e integradas (`assets/tilesets/ruinas/`, `assets/sprites/world/ruinas/`;
 `build_tileset()` e `build_decor()` no `process_art.py`). As imagens vieram em 2000 px (o dobro do pedido):
 o script usa as medidas reais (constantes `TILE_SRC`, `FLOOR_TOP`, `CORNERS`...). Ao gerar de novo, confira essas linhas.
 

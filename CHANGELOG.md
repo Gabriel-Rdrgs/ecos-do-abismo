@@ -88,6 +88,9 @@
 - `tests/ruinas_layout_check.gd`: portas das Ruínas, pulos da rota (topo da Galeria, buraco do Corredor, vão do dash) e porta do chefe
 
 ### Changed
+- **Tileset v2:** cenário das Ruínas com peças "dual grid" pintadas pela IA sobre moldes (16 combinações de vizinhos, com variações), no lugar das tiras coladas. Degraus, quinas e lajes finas vêm desenhados; plataforma vira laje caída; porta do chefe vira pilar do mesmo material
+- Sombra do cenário mais suave (só o fundo dos blocos grandes) e com alcance maior (sem bordas duras)
+- `tests/ruinas_layout_check.gd`: o dash do teste sai no alto do pulo (pela velocidade), não por tempo (o teste falhava às vezes)
 - Cenário das Ruínas redesenhado em camadas (faixas de 1 tile inteiro, chão por cima) com sombra por shader (`terrain_shade.gdshader`): degraus, quinas, cantos de dentro e encontro de parede com chão sem emendas nem retângulos escuros
 - Oco Cinzento não brilha mais em laranja antes de atacar: o aviso é só a pose de preparo (`windup_tint` removido)
 - Portas das salas de teste: corredor fora da tela, `RoomExit` encostada no limite da câmera, `RoomEntry` no corredor; `Player.enter_transition()` saiu (agora `player.transition`)
@@ -118,6 +121,7 @@
 - `player.gd` ganhou `class_name Player`
 
 ### Removed
+- Tileset v1 (`ruinas_chao/teto/parede/quinas/miolo/plataforma_*.png` e `build_tileset()`); as pinturas originais continuam em `assets/source/`
 - `attack_damage` (não era usado; o dano vem do `CombatCalculator`), nó `Muzzle` sem uso, conceito antigo `Meshy_AI_...png` e `chao.png` (JPEG com extensão .png)
 
 - A HUD continua animando com o jogo pausado (o número de eco conta no menu da Âncora)

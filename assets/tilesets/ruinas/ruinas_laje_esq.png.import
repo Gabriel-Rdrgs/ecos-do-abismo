@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bw8tsykslhqf2"
-path="res://.godot/imported/ruinas_chao.png-660a3f3252fc627bd37045116ddfaf34.ctex"
+uid="uid://c2fc7lkahwsbo"
+path="res://.godot/imported/ruinas_laje_esq.png-cf6ecbc67e29cf133fb24e23b6908bfd.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/tilesets/ruinas/ruinas_chao.png"
-dest_files=["res://.godot/imported/ruinas_chao.png-660a3f3252fc627bd37045116ddfaf34.ctex"]
+source_file="res://assets/tilesets/ruinas/ruinas_laje_esq.png"
+dest_files=["res://.godot/imported/ruinas_laje_esq.png-cf6ecbc67e29cf133fb24e23b6908bfd.ctex"]
 
 [params]
 

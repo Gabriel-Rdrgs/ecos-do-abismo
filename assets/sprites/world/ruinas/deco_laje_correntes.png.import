@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cu4lg3ue4r5qv"
-path="res://.godot/imported/ruinas_plataforma_dir.png-7f7119a0e3dfb881554a6ba6a671a174.ctex"
+uid="uid://bfk2pr55ykvwy"
+path="res://.godot/imported/deco_laje_correntes.png-1fc472b5ab1d9ae50b8b9bc705a6a2aa.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/tilesets/ruinas/ruinas_plataforma_dir.png"
-dest_files=["res://.godot/imported/ruinas_plataforma_dir.png-7f7119a0e3dfb881554a6ba6a671a174.ctex"]
+source_file="res://assets/sprites/world/ruinas/deco_laje_correntes.png"
+dest_files=["res://.godot/imported/deco_laje_correntes.png-1fc472b5ab1d9ae50b8b9bc705a6a2aa.ctex"]
 
 [params]
 

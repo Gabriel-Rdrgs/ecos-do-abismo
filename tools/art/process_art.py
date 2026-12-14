@@ -385,21 +385,7 @@ def build_textures() -> None:
 # Quem monta as bordas no jogo é o RuinTerrainArt (scripts/world/ruin_terrain_art.gd),
 # que lê as células do TileMapLayer e desenha cada quarto de tile a partir destas tiras,
 # alinhado com o mundo (por isso as tiras não "cortam" pedras entre tiles vizinhos).
-TILE_SRC = 125          # px na imagem original que viram 1 tile (32 px no jogo)
-TILE_TEX = 64           # px na textura por tile (2x o tamanho no jogo)
-EDGE_SOLID = 36         # px (na textura) da face para dentro que ficam opacos
-FLOOR_TOP, CEIL_BOTTOM, WALL_FACE = 94, 405, 375     # linhas medidas nas imagens
-CORNERS = [(83, 94), (792, 94), (1082, 280), (1792, 280)]  # canto sup. esq. de cada quina (TL, TR, BL, BR)
-PLATFORM_TOP = 117
-PLATFORM_PIECES = {"esq": (120, 245), "meio": (664, 1333), "dir": (1755, 1880)}
-FILL_DARKEN = 0.42      # o miolo é bem escuro: quem chama atenção é a borda onde se pisa
-FILL_DESATURATE = 0.45
 TILESET_OUT = ROOT / "assets" / "tilesets" / "ruinas"
-
-
-def _fade(depth: np.ndarray) -> np.ndarray:
-    """Alpha pela distância (na textura) até a face: opaco perto da borda, some até o fim do tile."""
-    return np.clip((TILE_TEX - depth) / (TILE_TEX - EDGE_SOLID), 0, 1)
 
 
 def _resized(rgba: np.ndarray, w: int, h: int) -> np.ndarray:
@@ -412,58 +398,95 @@ def _save_rgba(rgba: np.ndarray, path: Path) -> None:
     print(path.name, rgba.shape[1], "x", rgba.shape[0])
 
 
-def build_tileset() -> None:
-    k = TILE_TEX / TILE_SRC
-    # Miolo: textura contínua, escurecida e menos saturada (2000 px -> 8 tiles)
-    fill = np.asarray(Image.open(SRC / "ruinas_tile_preenchimento_01.jpg").convert("RGB")).astype(np.float64)
-    gray = fill.mean(axis=2, keepdims=True)
-    fill = (fill * (1 - FILL_DESATURATE) + gray * FILL_DESATURATE) * FILL_DARKEN
-    fill = np.dstack([np.clip(fill, 0, 255), np.full(fill.shape[:2], 255.0)]).astype(np.uint8)
-    _save_rgba(_resized(fill, 8 * TILE_TEX, 8 * TILE_TEX), TILESET_OUT / "ruinas_miolo.png")
+# --- Tileset v2: peças "dual grid" pintadas pela IA sobre os moldes (tools/art/terrain_templates.py) ---
+DUAL_SOURCES = ["ruinas_terreno_01.jpg", "ruinas_terreno_02.jpg"]
+DUAL_MOLD_SIZE = (1536, 1024)   # tamanho do molde: 12 x 8 peças de 128 px
+DUAL_CELL = 128                 # px de uma peça no molde
+DUAL_TEX = 64                   # px da peça na textura (2 px de textura = 1 px no jogo)
+DUAL_MAX_VARIANTS = 24          # colunas do atlas (variações por combinação)
+DUAL_MAX_PER_ABOVE = 6          # no máximo 6 variações com o mesmo vizinho de cima
+DUAL_MIN_BRIGHTNESS = 0.85      # peça mais escura que 85% da mais clara da mesma combinação sai (a sombra é do shader)
+DUAL_PIECES_GD = ROOT / "scripts" / "world" / "ruin_dual_pieces.gd"
+# Plataformas (molde_plataformas_01): laje caída, 4 tiles, topo na linha 7 do molde
+PLAT2_SOURCE = "ruinas_plataformas_01.jpg"
+PLAT2_FALLEN = (512, 896)       # canto sup. esq. da laje caída no molde (x, y)
+PLAT2_CHAINED = (512, 0, 1024, 260)  # laje com correntes inteira (vira decoração)
 
-    # Chão: 1 tile a partir da linha onde se pisa; some para dentro
-    floor = key_magenta(SRC / "ruinas_tile_chao_01.jpg")[FLOOR_TOP:FLOOR_TOP + TILE_SRC]
-    floor = _resized(floor, round(floor.shape[1] * k), TILE_TEX).copy()
-    floor[..., 3] = floor[..., 3] * _fade(np.arange(TILE_TEX))[:, None]
-    _save_rgba(floor, TILESET_OUT / "ruinas_chao.png")
 
-    # Teto: 1 tile acima da face de baixo
-    ceil = key_magenta(SRC / "ruinas_tile_teto_01.jpg")[CEIL_BOTTOM - TILE_SRC:CEIL_BOTTOM]
-    ceil = _resized(ceil, round(ceil.shape[1] * k), TILE_TEX).copy()
-    ceil[..., 3] = ceil[..., 3] * _fade(np.arange(TILE_TEX)[::-1])[:, None]
-    _save_rgba(ceil, TILESET_OUT / "ruinas_teto.png")
+def _dual_mask(piece: np.ndarray) -> int:
+    """Bits cima-esq=8, cima-dir=4, baixo-esq=2, baixo-dir=1 (1 = pedra), olhando os 4 quartos da peça."""
+    h = piece.shape[0] // 2
+    alpha = piece[..., 3].astype(np.float64) / 255
+    quarters = [alpha[:h, :h], alpha[:h, h:], alpha[h:, :h], alpha[h:, h:]]
+    return sum(8 >> i for i, q in enumerate(quarters) if q.mean() > 0.5)
 
-    # Parede: face virada para a direita; a da esquerda é o espelho
-    wall = key_magenta(SRC / "ruinas_tile_parede_01.jpg")[:, WALL_FACE - TILE_SRC:WALL_FACE]
-    wall = _resized(wall, TILE_TEX, round(wall.shape[0] * k)).copy()
-    wall[..., 3] = wall[..., 3] * _fade(np.arange(TILE_TEX)[::-1])[None, :]
-    _save_rgba(wall, TILESET_OUT / "ruinas_parede_dir.png")
-    _save_rgba(wall[:, ::-1], TILESET_OUT / "ruinas_parede_esq.png")
 
-    # Quinas externas: TL, TR, BL, BR lado a lado; opacas perto das duas faces
-    corners_src = key_magenta(SRC / "ruinas_tile_quinas_01.jpg")
-    ys, xs = np.mgrid[0:TILE_TEX, 0:TILE_TEX]
-    depths = [np.minimum(ys, xs), np.minimum(ys, TILE_TEX - 1 - xs),
-              np.minimum(TILE_TEX - 1 - ys, xs), np.minimum(TILE_TEX - 1 - ys, TILE_TEX - 1 - xs)]
-    sheet = []
-    for (x0, y0), depth in zip(CORNERS, depths):
-        c = _resized(corners_src[y0:y0 + TILE_SRC, x0:x0 + TILE_SRC], TILE_TEX, TILE_TEX).copy()
-        c[..., 3] = c[..., 3] * _fade(depth)
-        sheet.append(c)
-    _save_rgba(np.concatenate(sheet, axis=1), TILESET_OUT / "ruinas_quinas.png")
+def build_tileset_v2() -> None:
+    """Corta as pinturas M1/M2 em peças de 16 combinações e monta ruinas_dual.png + ruinas_dual.json.
+    Cada peça guarda também a combinação da peça de CIMA na pintura ("above"): no jogo, quando dá,
+    escolhemos uma peça que tinha o mesmo vizinho de cima, para as fiadas de pedra se alinharem."""
+    pieces: list[tuple[int, int, np.ndarray]] = []
+    for name in DUAL_SOURCES:
+        rgba = _resized(key_magenta(SRC / name), *DUAL_MOLD_SIZE)
+        cols, rows = DUAL_MOLD_SIZE[0] // DUAL_CELL, DUAL_MOLD_SIZE[1] // DUAL_CELL
+        masks = [[_dual_mask(rgba[r * DUAL_CELL:(r + 1) * DUAL_CELL, c * DUAL_CELL:(c + 1) * DUAL_CELL])
+                  for c in range(cols)] for r in range(rows)]
+        for r in range(rows):
+            for c in range(cols):
+                if masks[r][c] == 0:
+                    continue
+                above = masks[r - 1][c] if r > 0 else -1
+                crop = rgba[r * DUAL_CELL:(r + 1) * DUAL_CELL, c * DUAL_CELL:(c + 1) * DUAL_CELL]
+                pieces.append((masks[r][c], above, _resized(crop, DUAL_TEX, DUAL_TEX)))
+    # A IA às vezes escurece o meio dos blocos por conta própria: no jogo isso vira um xadrez.
+    def brightness(img: np.ndarray) -> float:
+        opaque = img[..., 3] > 128
+        return float(img[..., :3][opaque].mean()) if opaque.any() else 0.0
+    brightest: dict[int, float] = {}
+    for mask, _, img in pieces:
+        brightest[mask] = max(brightest.get(mask, 0.0), brightness(img))
+    pieces = [pc for pc in pieces if brightness(pc[2]) >= DUAL_MIN_BRIGHTNESS * brightest[pc[0]]]
+    by_mask: dict[int, list] = {}
+    for mask, above, img in pieces:
+        group = by_mask.setdefault(mask, [])
+        same_above = sum(1 for a, _ in group if a == above)
+        if len(group) < DUAL_MAX_VARIANTS and same_above < DUAL_MAX_PER_ABOVE:
+            group.append((above, img))
+    missing = [m for m in range(1, 16) if m not in by_mask]
+    assert not missing, f"faltam combinações {missing}"
+    atlas = np.zeros((16 * DUAL_TEX, DUAL_MAX_VARIANTS * DUAL_TEX, 4), np.uint8)
+    meta: list[str] = []
+    for mask, group in sorted(by_mask.items()):
+        for i, (above, img) in enumerate(group):
+            atlas[mask * DUAL_TEX:(mask + 1) * DUAL_TEX, i * DUAL_TEX:(i + 1) * DUAL_TEX] = img
+            meta.append(f"\tVector3i({mask}, {above}, {i}),")
+    _save_rgba(atlas, TILESET_OUT / "ruinas_dual.png")
+    DUAL_PIECES_GD.write_text(
+        "# GERADO por build_tileset_v2() em tools/art/process_art.py: não edite à mão.\n"
+        "class_name RuinDualPieces\n\n"
+        "## Peças do atlas assets/tilesets/ruinas/ruinas_dual.png: (combinação, combinação de cima na pintura, coluna).\n"
+        "## A combinação também é a linha do atlas. Bits: cima-esq 8, cima-dir 4, baixo-esq 2, baixo-dir 1 (1 = pedra).\n"
+        "## \"De cima\" = -1 quando a peça estava na primeira linha da pintura.\n"
+        f"const TEX_SIZE: int = {DUAL_TEX}\n"
+        "const PIECES: Array[Vector3i] = [\n" + "\n".join(meta) + "\n]\n")
+    print("ruinas_dual", {m: len(g) for m, g in sorted(by_mask.items())})
 
-    # Plataforma atravessável: ponta esquerda (1 tile), meio entre duas juntas (5 tiles), ponta direita
-    plat = key_magenta(SRC / "ruinas_tile_plataforma_01.jpg")[PLATFORM_TOP:PLATFORM_TOP + TILE_SRC]
-    for name, (x0, x1) in PLATFORM_PIECES.items():
-        tiles = 5 if name == "meio" else 1
-        _save_rgba(_resized(plat[:, x0:x1], tiles * TILE_TEX, TILE_TEX), TILESET_OUT / f"ruinas_plataforma_{name}.png")
-
+    # Plataforma atravessável: laje caída cortada em ponta esq., 2 meios e ponta dir. (1 tile cada)
+    plat = _resized(key_magenta(SRC / PLAT2_SOURCE), *DUAL_MOLD_SIZE)
+    x0, y0 = PLAT2_FALLEN
+    for i, name in enumerate(["esq", "meio1", "meio2", "dir"]):
+        crop = plat[y0:y0 + DUAL_CELL, x0 + i * DUAL_CELL:x0 + (i + 1) * DUAL_CELL]
+        _save_rgba(_resized(crop, DUAL_TEX, DUAL_TEX), TILESET_OUT / f"ruinas_laje_{name}.png")
+    # Laje com correntes inteira: decoração (fica por cima de 4 tiles de plataforma, topo na linha 2 do molde)
     # Textura do TileSet (só no editor; no jogo a arte do RuinTerrainArt cobre): sólido e plataforma
     editor = np.zeros((32, 64, 4), np.uint8)
     editor[:, :32] = (70, 74, 82, 255)
     editor[1:-1, 1:31] = (52, 55, 62, 255)
     editor[:8, 32:] = (176, 150, 90, 255)
     _save_rgba(editor, TILESET_OUT / "ruinas_tiles_editor.png")
+    x0, y0, x1, y1 = PLAT2_CHAINED
+    chained = crop_alpha(plat[y0:y1, x0:x1], 0)
+    save_scaled(chained, ROOT / "assets" / "sprites" / "world" / "ruinas" / "deco_laje_correntes.png", 0.5)
 
 
 # Decoração: (nome do arquivo) na ordem da folha, linha de cima e depois a de baixo
@@ -503,5 +526,5 @@ if __name__ == "__main__":
     build_memories()
     build_vfx()
     build_textures()
-    build_tileset()
+    build_tileset_v2()
     build_decor()

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://2qj0mby6vwf"
-path="res://.godot/imported/ruinas_plataforma_meio.png-cdebba2db716ca18b7a7eef4dc4fa0e1.ctex"
+uid="uid://dxidcemq24ctc"
+path="res://.godot/imported/ruinas_laje_meio2.png-3ab577b9c9532c8f162425c8116a99a3.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/tilesets/ruinas/ruinas_plataforma_meio.png"
-dest_files=["res://.godot/imported/ruinas_plataforma_meio.png-cdebba2db716ca18b7a7eef4dc4fa0e1.ctex"]
+source_file="res://assets/tilesets/ruinas/ruinas_laje_meio2.png"
+dest_files=["res://.godot/imported/ruinas_laje_meio2.png-3ab577b9c9532c8f162425c8116a99a3.ctex"]
 
 [params]
 
