@@ -70,6 +70,10 @@ res://
 - **Mana x Eco** (são recursos diferentes):
   - **Mana** (`current_mana`/`max_mana`, sinal `mana_changed`): só para magia. Enche ao descansar e ao renascer.
   - **Eco** (`eco`, sinal `eco_changed(amount)`, `add_eco()`): ganho ao matar inimigos (`EnemyBase.eco_reward`: Oco 40; o dummy de treino não dá). Sem limite. Ao morrer, todo o eco carregado vai para a sombra; recuperar a sombra devolve. Será usado para subir de nível.
+- `scripts/player/player_jump.gd` (`class_name PlayerJump`, nó `Jump` com `CoyoteTimer` e `BufferTimer`) — pulo. O player chama `jump.update(pode_agir)` a cada quadro de física, antes do `move_and_slide`.
+  - Aperto de `jump` liga o `BufferTimer` (`buffer_time` 0,12 s); pula se estiver no chão ou com o `CoyoteTimer` correndo (`coyote_time` 0,1 s, ligado ao sair do chão sem pular). Custa `jump_stamina_cost`, não pula durante o dash.
+  - **Altura variável:** soltar `jump` enquanto sobe de um pulo multiplica `velocity.y` por `jump_cut_factor` (0,5): toque ~40 px, segurando ~110 px (altura de sempre, então os vãos das salas não mudam).
+  - `end_jump()` impede o corte quando outra coisa manda no movimento vertical: pogo (`player_combat`), dash (`player_dash`) e empurrão de dano (`player_defense`).
 - `scripts/player/player_combat.gd` — ataque físico. Liga a `AttackArea` durante o golpe e causa dano só em `HurtBox`.
   - Direção do golpe (`attack_direction`, `Vector2i`) lida no início: `move_up` (W/↑) → cima; `move_down` (S/↓) **no ar** → baixo; senão lado (espelhado por `facing_direction`). A forma da hitbox é uma cópia própria (`duplicate()`) e muda de posição/tamanho: lado = a da cena (34, −8; 52×28), cima `UP_OFFSET`/`UP_SIZE`, baixo `DOWN_OFFSET`/`DOWN_SIZE`.
   - **Pogo:** golpe para baixo que acerta uma `HurtBox` põe `velocity.y = pogo_velocity` (−400, export; 0 desliga) e devolve o dash (`can_dash`). No máximo um quique por golpe.
@@ -302,6 +306,7 @@ res://
 - `tests/ruinas_layout_check.gd`: toda porta das Ruínas leva a uma entrada existente; pulos com teclas simuladas (topo e desvio da Galeria, buraco do Corredor, vão da sala 7 sem/com dash); porta do chefe abre e continua aberta. Mesmo comando, trocando o arquivo.
 - `tests/mechanics_check.gd`: Dash travado no começo, ganho na sala 6, levado para outra sala e de volta ao continuar; parede rachada quebra no 3º golpe e fica aberta; porta de um lado só (lado errado não abre, lado certo abre, fica aberta).
 - `tests/directional_attack_check.gd`: W + ataque bate para cima (hitbox acima da cabeça), S + ataque no chão é de lado, S + ataque no ar acerta o dummy e quica uma vez, sem alvo não quica.
+- `tests/jump_feel_check.gd`: toque rápido = pulo curto, segurar = pulo inteiro (~110 px), meio-termo, buffer antes de tocar o chão, coiote logo depois de sair do chão (e vencido depois de 0,2 s), soltar o espaço não corta o pogo.
 - `tests/pogo_stamina_check.gd`: conta de `calculate_pogo_refund` e, no jogo, pogo preciso no dummy (−12 +6), no mesmo dummy de novo (−12), atrasado (−12) e preciso num obstáculo do grupo `pogo_obstacle` (−12 +10).
 - `tests/magic_balance_check.gd`: mana máxima pela fórmula, custo do Dardo, número de disparos com a mana cheia e alcance do Dardo e da Lança.
 - Sem plugin (GUT/GdUnit4): é um script `SceneTree` simples. Não usa os tipos do jogo, porque com `-s` ele compila antes dos autoloads.

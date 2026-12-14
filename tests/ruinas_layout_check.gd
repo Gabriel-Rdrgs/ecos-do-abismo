@@ -72,10 +72,9 @@ func _jump(scene: String, start: Vector2, dir: String, dash_after := -1.0, run :
 	Input.action_press(dir)
 	if run > 0.0:
 		await wait(run)
-	Input.action_press("jump")
+	Input.action_press("jump") # segura o pulo inteiro (soltar cedo dá pulo curto)
 	await physics_frame
 	await physics_frame
-	Input.action_release("jump")
 	if dash_after >= 0.0:
 		# dash no alto do pulo: espera a subida acabar (não depende do relógio do teste)
 		await physics_frame
@@ -86,6 +85,7 @@ func _jump(scene: String, start: Vector2, dir: String, dash_after := -1.0, run :
 		await physics_frame
 		Input.action_release("dash")
 	await wait(1.2)
+	Input.action_release("jump")
 	Input.action_release(dir)
 	await wait(0.3)
 	return p.global_position

@@ -50,6 +50,7 @@ enum State { IDLE, RUN, JUMP, FALL, ATTACK, DASH, CAST, HURT, DEAD, HEAL, REST }
 ## Andar sozinho ao sair/entrar por uma porta entre salas.
 @onready var transition: PlayerTransition = $Transition
 @onready var abilities: PlayerAbilities = $Abilities
+@onready var jump: PlayerJump = $Jump
 @onready var hurt_box: HurtBox = $HurtBox
 @onready var attack_duration_timer: Timer = $AttackDurationTimer
 @onready var attack_cooldown_timer: Timer = $AttackCooldownTimer
@@ -137,6 +138,7 @@ func _ready() -> void:
 	rester.setup(self)
 	memories.setup(self)
 	transition.setup(self)
+	jump.setup(self)
 
 	defense.setup(
 		self,
@@ -182,7 +184,9 @@ func _physics_process(delta: float) -> void:
 			velocity.x *= amber.heal_move_factor # curando: anda bem devagar
 
 	# Curando com o âmbar: nenhuma outra ação até terminar (é o risco de se curar).
-	if amber.is_healing or rester.is_resting or transition.is_active:
+	var busy := amber.is_healing or rester.is_resting or transition.is_active
+	jump.update(not busy)
+	if busy:
 		pass
 	elif Input.is_action_just_pressed("heal"):
 		amber.try_use()
@@ -198,11 +202,6 @@ func _physics_process(delta: float) -> void:
 	_update_state()
 
 func _handle_action_input(direction: float) -> void:
-	if Input.is_action_just_pressed("jump") and is_on_floor():
-		if current_stamina >= jump_stamina_cost and not is_dashing:
-			velocity.y = jump_velocity
-			_set_stamina(current_stamina - jump_stamina_cost)
-
 	if Input.is_action_just_pressed("attack"):
 		combat.try_attack()
 

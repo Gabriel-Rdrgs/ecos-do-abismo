@@ -39,6 +39,7 @@ func try_dash(input_direction: float) -> void:
 
     player.velocity.x = dash_direction * player.dash_speed
     player.velocity.y = 0
+    player.jump.end_jump()
 
     dash_duration_timer.start()
 

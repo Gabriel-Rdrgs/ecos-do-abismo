@@ -13,6 +13,7 @@
 [ext_resource type="Script" path="res://scripts/player/player_memories.gd" id="12_mem"]
 [ext_resource type="Script" path="res://scripts/player/player_transition.gd" id="13_trans"]
 [ext_resource type="Script" path="res://scripts/player/player_abilities.gd" id="14_abil"]
+[ext_resource type="Script" path="res://scripts/player/player_jump.gd" id="15_jump"]
 [ext_resource type="Script" path="res://scripts/player/player_defense.gd" id="9_def"]
 [ext_resource type="Script" uid="uid://b1va1nqipjkn0" path="res://scripts/systems/hurt_box.gd" id="10_hurt"]
 
@@ -443,3 +444,12 @@ one_shot = true
 
 [node name="Abilities" type="Node" parent="."]
 script = ExtResource("14_abil")
+
+[node name="Jump" type="Node" parent="."]
+script = ExtResource("15_jump")
+
+[node name="CoyoteTimer" type="Timer" parent="Jump"]
+one_shot = true
+
+[node name="BufferTimer" type="Timer" parent="Jump"]
+one_shot = true

@@ -152,6 +152,7 @@ func _pogo(target: Area2D) -> void:
     _pogo_used = true
     player.velocity.y = pogo_velocity
     player.can_dash = true
+    (player as Player).jump.end_jump() # soltar o espaço não corta o quique
 
     var hit_delay := attack_duration_timer.wait_time - attack_duration_timer.time_left
     var precise := hit_delay <= pogo_precise_window

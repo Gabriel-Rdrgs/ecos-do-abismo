@@ -62,6 +62,7 @@ func _apply_knockback(source_position: Vector2) -> void:
 
 	player.velocity = Vector2(knockback_velocity.x * direction, knockback_velocity.y)
 	player.is_knocked_back = true
+	player.jump.end_jump() # o empurrão manda no movimento: soltar o pulo não corta
 	knockback_timer.start(knockback_time)
 
 func _on_knockback_timeout() -> void:
