@@ -1,7 +1,7 @@
 # Prompts de Arte — Primeira Visão (Ruínas Cinzentas)
 
 Visão que o Eco-Vagante tem depois de vencer o **Guardião das Sombras** (sala 9, "Câmara da Visão").
-GDD 2.2 / 3.2: **a falha do Eco Perfeito e o colapso dos Colossos.** **Status: aguardando geração** (o motor e o texto já estão no jogo).
+GDD 2.2 / 3.2: **a falha do Eco Perfeito e o colapso dos Colossos.** **Status: gerado e integrado.** Originais com magenta (V2, V3, V5) em `assets/source/visao/`; `build_vision_layers()` no `tools/art/process_art.py` recorta o fundo (V3 também é recentralizado) e grava em `assets/cutscenes/visao/`.
 
 ## Como vai ficar no jogo (~40 s)
 A visão roda no motor de cutscene (`CutscenePlayer`, dados em `data/cutscenes/visao_ruinas.tres`;

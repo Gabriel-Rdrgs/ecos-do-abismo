@@ -127,7 +127,7 @@ Itens organizados por prioridade e área. Cada item deve ser pequeno o suficient
 - [ ] Você revisar o texto da intro e da visão (`roteiro_cutscenes.md`; editar em `data/cutscenes/*.tres`)
 - [x] Gerar as 9 imagens da intro e a tira do despertar (`prompts_arte_cutscenes.md`) — integradas
 - [x] Animação `wake` com os quadros da tira `ecovagante_despertar`
-- [ ] Gerar as 5 camadas da visão (`prompts_arte_visao.md`); eu recorto/integro
+- [x] Gerar as 5 camadas da visão (`prompts_arte_visao.md`); recortadas por `build_vision_layers()` e integradas
 - [x] Fundo em camadas com parallax (sistema pronto, `ruin_backdrop.tscn`), névoa (shader) e partículas de cinza e eco
 - [x] Gerar a arte das camadas do fundo (C0–C4) e integrar
 - [ ] Sujeira/vinheta na tela (opcional, depois da arte das camadas)

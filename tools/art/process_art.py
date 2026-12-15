@@ -1112,6 +1112,37 @@ def build_wall_break() -> None:
     _save_rgba(sheet, ROOT / "assets" / "sprites" / "world" / "ruinas" / "parede_falsa_quebra.png")
 
 
+VISION_SRC = SRC / "visao"
+VISION_OUT = ROOT / "assets" / "cutscenes" / "visao"
+# camada: (cor de destaque do brilho, centralizar o desenho no quadro?)
+VISION_LAYERS = {
+    "visao_v2_colossos": (TEAL, False),
+    "visao_v3_eco_perfeito": (TEAL, True),
+    "visao_v5_colossos_caidos": (EMBER, False),
+}
+
+
+def build_vision_layers() -> None:
+    """Camadas da visão (sala 9) geradas sobre magenta: recorta o fundo e salva no mesmo
+    tamanho (16:9) em assets/cutscenes/visao. O Eco Perfeito é recentralizado, porque a
+    cutscene o escala a partir do centro da tela."""
+    for name, (accent, center) in VISION_LAYERS.items():
+        src = VISION_SRC / (name + ".png")
+        if not src.exists():
+            continue
+        rgba = key_color(src, accent, MAGENTA)
+        if center:
+            ys, xs = np.nonzero(rgba[..., 3] > 8)
+            part = rgba[ys.min():ys.max() + 1, xs.min():xs.max() + 1]
+            out = np.zeros_like(rgba)
+            y0 = (rgba.shape[0] - part.shape[0]) // 2
+            x0 = (rgba.shape[1] - part.shape[1]) // 2
+            out[y0:y0 + part.shape[0], x0:x0 + part.shape[1]] = part
+            rgba = out
+        Image.fromarray(rgba, "RGBA").save(VISION_OUT / (name + ".png"), optimize=True)
+        print("visao", name)
+
+
 if __name__ == "__main__":
     build_player_sheet()
     build_oco_sheet()
@@ -1135,3 +1166,4 @@ if __name__ == "__main__":
     build_ledge()
     build_ability_art()
     build_parallax()
+    build_vision_layers()

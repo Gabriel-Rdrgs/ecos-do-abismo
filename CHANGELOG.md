@@ -3,6 +3,7 @@
 ## [Unreleased]
 
 ### Added
+- Artes finais da visão da sala 9 (5 camadas do dev): vale, Colossos, Eco Perfeito, ruptura e Colossos caídos. O Eco Perfeito agora é camada normal (não somada como luz), para não estourar em branco sobre o céu claro.
 - Artes finais da intro (9 imagens do dev em `assets/cutscenes/intro/`) e animação própria do despertar na sala 0 (tira de 8 quadros: cinza, redemoinho, caído, apoiado, ajoelhado, olhando a mão, levantando, em pé).
 
 ### Added
