@@ -2,7 +2,14 @@
 
 ## [Unreleased]
 
+### Fixed
+- Sala 5 (Ponte das Correntes) era beco sem saída: uma coluna do chão ao teto fechava o patamar da saída. A coluna saiu; do patamar se anda até a porta. O patamar ganhou 1 coluna à esquerda (o pulo da laje que vira até ele estava no limite do alcance).
+
+### Changed
+- Sala 5 com dois caminhos: o principal (a ponte, até a porta) e um opcional mais difícil — subida pelas lajes do 2º pilar até um alçapão, galeria de cima com fosso de espinhos (pogo), Mariposa e parede rachada guardando o **Coração de Âmbar**; a galeria desce no patamar da saída. O túnel que voltava até a entrada saiu.
+
 ### Added
+- Teste `tests/ruinas_critical_path_check.gd`: anda a rota crítica de porta a porta (salas 1→9, sem teletransporte, Dash só depois de ganhá-lo na sala 6) e cada caminho opcional até a recompensa (Fragmentos das salas 2 e 4, Coração de Âmbar, Olhar Faminto, Fôlego do Colosso, atalho 7→3).
 - Áreas 5–9 no layout v2 (geradas por `build_ruinas_v2.gd`): Ponte das Correntes (abismo, ponte em pilares, lajes, atalho pelo túnel do teto), Poço da Galeria (4 andares, Dash no topo, nicho do Olhar Faminto), Âncora do Colosso (3 vãos com dash, Fôlego só com dash, Veio de Âmbar), Arena (lajes para fugir da investida) e Câmara da Visão.
 - Atalho sala 7 → sala 3: poço no último patamar da Âncora do Colosso → corredor da sacada do Limiar, atrás da porta que só abre por esse lado.
 - Som (antes o jogo era mudo): autoload `AudioManager` com canais em rodízio, som posicional (some longe da câmera), variação de tom e intervalo mínimo por som; buses `SFX` (reverberação de ruína) e `Ambience`.

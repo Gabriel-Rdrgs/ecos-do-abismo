@@ -345,8 +345,9 @@ func _strike(dir: String, times: int) -> void:
 		Input.action_release("attack")
 		await wait(0.6)
 
-## Ponte das Correntes: a ponte inteira só com pulo (sem dash, que só vem na sala 6) e o atalho da saída:
-## beirais na coluna, poço no teto, parede rachada e o túnel que desce no patamar da entrada.
+## Ponte das Correntes: a ponte inteira só com pulo (sem dash, que só vem na sala 6) e o caminho opcional:
+## a subida pelas lajes do 2º pilar até o alçapão da galeria de cima e o fosso de espinhos dela (pogo).
+## A rota de porta a porta (sem teletransporte) fica no ruinas_critical_path_check.
 func _check_ponte() -> void:
 	var p := await _open("ruinas_05_corredor.tscn")
 	await _hops(p, "Ponte", [
@@ -357,25 +358,18 @@ func _check_ponte() -> void:
 		[Vector2(52, -3), Vector3(-1, 56, 59), "laje que vira -> laje fixa"],
 		[Vector2(58, -2), Vector3(0, 63, 70), "laje -> 3º vão"],
 		[Vector2(69, -1), Vector3(-2, 74, 76), "ponte -> laje que vira"],
-		[Vector2(75, -3), Vector3(-1, 80, 95), "laje que vira -> patamar da saída"],
-		[Vector2(89, -2), Vector3(-4, 88, 90), "atalho: patamar -> beiral 1", ""],
-		[Vector2(89, -5), Vector3(-7, 88, 90), "atalho: beiral 1 -> beiral 2", ""],
-		[Vector2(90, -8), Vector3(-10, 89, 91), "atalho: beiral 2 -> poço no teto", ""]])
-	# quebra a parede rachada do túnel e desce no patamar da entrada
-	p.global_position = Vector2(mx(89), py(-11))
-	await wait(0.4)
-	await _strike("move_left", 5)
-	check(not is_instance_valid(current_scene.get_node_or_null("ParedeRachada1")) or bool(current_scene.get_node("ParedeRachada1").get("_broken")),
-		"Ponte: a parede rachada do atalho quebra")
-	Input.action_press("move_left")
-	var arrived := false
-	for i in 1500: # o túnel tem ~85 tiles: ~15 s andando
-		await physics_frame
-		if p.global_position.x < cx_of(6) and p.is_on_floor() and _landed(p.global_position, 0, -1, 9):
-			arrived = true
-			break
-	Input.action_release("move_left")
-	check(arrived, "Ponte: o túnel do atalho desce no patamar da entrada (%s)" % p.global_position)
+		[Vector2(75, -3), Vector3(-1, 79, 95), "laje que vira -> patamar da saída"],
+		[Vector2(47, -1), Vector3(-3, 44, 46), "opcional: pilar -> laje que vira", "move_left"],
+		[Vector2(45, -4), Vector3(-6, 37, 43), "opcional: laje que vira -> laje fixa", "move_left"],
+		[Vector2(40, -7), Vector3(-9, 38, 42), "opcional: laje fixa -> alçapão da galeria", ""]])
+	# não há mais coluna entre o patamar e a porta: andando, chega-se à saída
+	check(current_scene.get_node("Terrain").get_cell_source_id(Vector2i(86, -2)) == -1 and
+		current_scene.get_node("Terrain").get_cell_source_id(Vector2i(87, -2)) == -1,
+		"Ponte: nada fecha a passagem do patamar até a porta")
+	check(current_scene.has_node("Items/CoracaoDeAmbar"), "Ponte: o Coração de Âmbar fica na galeria de cima")
+	# o fosso de espinhos da galeria não passa só pulando (tem 7 tiles): pede o golpe para baixo
+	var pos := await _hop(p, Vector2(mx(49), py(-9)), "move_right", -9, 57, 67)
+	check(pos.x < cx_of(57), "Ponte: o fosso da galeria não passa só pulando (%s)" % pos)
 
 ## Poço da Galeria: sobe os quatro andares (beirais, lajes, fosso de espinhos) até a estátua do Dash
 ## e o nicho secreto (parede rachada no andar 2) se abre.

@@ -456,10 +456,13 @@ func _run() -> void:
 	hang("deco_estandarte.png", cx(88), fy(-18))
 	finish("ruinas_04_salao.tscn", 96, fy(-18), fy(12))
 
-	# 5. Ponte das Correntes (4 telas): o grande abismo. Uma ponte partida em pilares que somem na névoa,
-	#    com lajes penduradas nos vãos (fixas e que viram) e duas Mariposas sobre o vazio; um Oco na ponte.
-	#    Cair tira vida e devolve à ponte. Atalho: na saída, beirais numa coluna sobem até um poço no teto;
-	#    a parede rachada lá em cima abre o túnel dentro da rocha que volta (só desce) ao patamar da entrada.
+	# 5. Ponte das Correntes (4 telas): o grande abismo. Dois caminhos:
+	#    - principal: a ponte partida em pilares que somem na névoa, com lajes penduradas nos vãos (fixas e que
+	#      viram), duas Mariposas sobre o vazio e um Oco; do patamar da saída anda-se direto até a porta.
+	#      Cair tira vida e devolve à ponte.
+	#    - opcional (mais difícil): no 2º pilar, a laje que vira e a laje fixa sobem até um alçapão no teto; a
+	#      galeria de cima tem um fosso de espinhos (pogo), uma Mariposa e a parede rachada que guarda o
+	#      Coração de Âmbar. A galeria termina num buraco que só desce, no patamar da saída.
 	begin("Ruinas05Ponte")
 	load_map("05_ponte.txt")
 	place_marks()
@@ -473,11 +476,13 @@ func _run() -> void:
 	deco("deco_entulho.png", cx(18), fy(0))
 	deco("deco_estela_runa.png", cx(82), fy(-1))
 	deco("deco_cristais.png", cx(94), fy(-1))
-	deco("deco_cristais.png", cx(30), fy(-10))
-	deco("deco_entulho.png", cx(62), fy(-10))
+	memory("CoracaoDeAmbar", "coracao_de_ambar", 76, -9)
+	deco("deco_estela_runa.png", cx(78), fy(-9))
+	deco("deco_cristais.png", cx(72), fy(-9))
+	deco("deco_entulho.png", cx(45), fy(-9))
 	hang("deco_estandarte.png", cx(10), fy(-8))
 	hang("deco_estandarte.png", cx(66), fy(-8))
-	finish("ruinas_05_corredor.tscn", 96, fy(-14.5), fy(9))
+	finish("ruinas_05_corredor.tscn", 96, fy(-16), fy(9))
 
 	# 6. Poço da Galeria (1,8 x 3,6 telas): sobe em quatro andares; cada um se atravessa (laje fixa sobre
 	#    um buraco, fosso de espinhos, laje que vira com a Mariposa em cima) e se sobe por beirais na parede

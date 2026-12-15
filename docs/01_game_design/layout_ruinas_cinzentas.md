@@ -72,10 +72,15 @@ Meta: **25–35 minutos** na primeira vez (antes: ~8).
 - Diferenças do plano: a área 3 não tem placa E (a própria Âncora já mostra "[E] Descansar"); o Fragmento da sala 6 do rascunho 1 continua lá até as áreas 5–9 serem refeitas.
 
 ### Como as áreas 5–9 ficaram (rascunho v2, 15/12/2026)
-- **5 Ponte das Correntes** (4 × 1,9 telas): o grande abismo (tira vida e devolve à ponte). Ponte partida em três vãos
-  sobre pilares que somem na névoa; entre eles, lajes penduradas (fixa, que vira, fixa, que vira). 1 Oco na ponte, 2 Mariposas
-  sobre o vazio, placa K. **Atalho:** no patamar da saída, dois beirais numa coluna sobem a um poço no teto; a parede rachada
-  lá em cima abre um túnel dentro da rocha que volta por cima da ponte e **só desce** num buraco sobre o patamar da entrada.
+- **5 Ponte das Correntes** (4 × 2 telas, refeita em 15/12): o grande abismo (tira vida e devolve à ponte). **Dois caminhos:**
+  - **Principal (até o chefe):** ponte partida em três vãos sobre pilares que somem na névoa; entre eles, lajes penduradas
+    (fixa, que vira, fixa, que vira). 1 Oco na ponte, 2 Mariposas sobre o vazio, placa K. Do patamar da saída se anda até a porta
+    (a coluna que fechava a passagem saiu: era um beco sem saída).
+  - **Opcional (mais difícil, recompensa):** no 2º pilar, a laje que vira (linha −3) e a laje fixa (linha −6) sobem até um
+    alçapão no teto. A **galeria de cima** (6 tiles de altura, sobre a ponte) tem um fosso de espinhos de 7 tiles (só com
+    pogo), uma Mariposa e a parede rachada que guarda o **Coração de Âmbar** (cada Lasca cura 40% mais; antes planejado para o
+    Santuário). A galeria termina num buraco que só desce, no patamar da saída. O túnel antigo, que voltava à entrada, saiu.
+  - Ideia para o nível todo: cada sala com um caminho principal e um opcional mais difícil com recompensa.
 - **6 Poço da Galeria** (1,8 × 3,6 telas): quatro andares, cada um com um desafio (laje fixa sobre um buraco, fosso de espinhos,
   laje que vira com a Mariposa em cima) e beirais na parede do outro lado para subir. Cair leva só ao andar de baixo.
   No topo, a Estátua do Colosso Veloz dá o **Dash**. **Desvio:** parede rachada no andar 2 → nicho com o **Olhar Faminto**.
