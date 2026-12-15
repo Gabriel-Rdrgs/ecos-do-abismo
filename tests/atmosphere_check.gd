@@ -10,7 +10,9 @@ extends SceneTree
 ##   base da tela (nenhuma faixa vazia embaixo) e a névoa de trás também;
 ## - a camada de longe anda bem menos que o mundo (é o efeito parallax);
 ## - as partículas (cinza e fagulhas de eco) acompanham a câmera;
-## - a arena do chefe tem menos névoa que as outras salas (fog_amount), sem mudar a das outras.
+## - a arena do chefe tem menos névoa que as outras salas (fog_amount), sem mudar a das outras;
+## - o abismo da sala 5 tem fogo: faixa de chamas (shader), chamas animadas tocando e brasas, e o fogo
+##   sobe acima da borda de baixo da câmera (aparece na tela).
 ## O save é guardado antes e devolvido no fim. Sem tipos do jogo (ver room_transition_check.gd).
 
 const DIR := "res://scenes/world/ruinas/"
@@ -40,6 +42,7 @@ func _run() -> void:
 	for file: String in ROOMS:
 		await _check_room(file)
 	await _check_fog_amount()
+	await _check_abyss_fire()
 	root.get_node("SaveManager").delete_save()
 	if had_save:
 		DirAccess.copy_absolute(BACKUP, SAVE)
@@ -124,3 +127,22 @@ func _check_fog_amount() -> void:
 	var again := await _mid_density("ruinas_04_salao.tscn")
 	check(arena < normal * 0.5, "arena do chefe com menos névoa (%.2f contra %.2f)" % [arena, normal])
 	check(is_equal_approx(again, normal), "a névoa das outras salas não muda depois da arena (%.2f)" % again)
+
+func _check_abyss_fire() -> void:
+	change_scene_to_file(DIR + "ruinas_05_corredor.tscn")
+	await process_frame
+	await process_frame
+	await process_frame
+	var haze := current_scene.get_node_or_null("AbyssHaze")
+	check(haze != null, "sala 5: o abismo tem a boca de fogo (AbyssHaze)")
+	if haze == null:
+		return
+	var bands: Array = haze.find_children("Fogo*", "ColorRect", false, false)
+	var flames: Array = haze.find_children("Chama*", "AnimatedSprite2D", false, false)
+	var openings: int = (haze.get("_openings") as Array).size()
+	check(openings > 0 and bands.size() == openings, "uma faixa de fogo por buraco (%d buracos, %d faixas)" % [openings, bands.size()])
+	check(flames.size() >= openings * 3 and (flames[0] as AnimatedSprite2D).is_playing(),
+		"chamas animadas tocando (%d)" % flames.size())
+	var cam: Camera2D = current_scene.get_node("GameCamera")
+	var band: ColorRect = bands[0]
+	check(band.global_position.y < cam.limit_bottom - 100, "o fogo sobe para dentro da tela (topo %.0f, câmera até %d)" % [band.global_position.y, cam.limit_bottom])

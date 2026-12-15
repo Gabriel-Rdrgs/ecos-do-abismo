@@ -2,6 +2,9 @@
 
 ## [Unreleased]
 
+### Added
+- Fogo do Abismo: os buracos que machucam agora têm chamas de verdade subindo do fundo (faixa de fogo por shader + chamas animadas "Fire FX" de Mikodrak, CC0), brilho laranja tremulando nas paredes, fundo escuro e mais brasas.
+
 ### Changed
 - Espinhos e queda no abismo tiram **85 de vida fixos** (antes 25% da vida máxima): quem sobe Vigor aguenta mais.
 - Guardião das Sombras mais perigoso: 1000 de vida (era 800) e golpes de 55–70 (eram 40–45).

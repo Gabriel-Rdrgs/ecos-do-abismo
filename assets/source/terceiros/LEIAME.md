@@ -8,6 +8,7 @@ nada daqui. O que vai para o jogo é copiado (e adaptado) para `assets/` (ex.: `
 |---|---|---|
 | `oga_thick_fog/` | https://opengameart.org/content/thick-fog | LFA |
 | `oga_smoke_vapor/` | https://opengameart.org/content/smoke-vapor-particles | Fupi |
+| `oga_fire_mikodrak/` (os 40 quadros "fire_1f") | https://opengameart.org/content/fire-fx-burning-fire-animation | Mikodrak |
 | `kenney_particle_pack/` (seleção) | https://opengameart.org/content/particle-pack-80-sprites | Kenney |
 | `sons/oga_footsteps_stone/` | https://opengameart.org/content/fantozzis-footsteps-grasssand-stone | qubodup (de Fantozzi, freesound) |
 | `sons/oga_dungeon_ambience/` | https://opengameart.org/content/loopable-dungeon-ambience | JaggedStone |
