@@ -1,14 +1,14 @@
 extends SceneTree
 
-## Teste de rota de PONTA A PONTA das Ruínas Cinzentas (salas 1–9), sem abrir o jogo.
+## Teste de rota de PONTA A PONTA das Ruínas Cinzentas (salas 0–9), sem abrir o jogo.
 ## Como rodar (na raiz do projeto):
 ##     godot --headless --path . -s res://tests/ruinas_critical_path_check.gd
 ##
 ## Diferente do ruinas_v2_route_check (que põe o player na beirada de cada pulo), aqui o player
 ## NUNCA é teletransportado: ele anda, pula, quica e quebra paredes com teclas simuladas, como um
 ## jogador, e passa pelas portas de verdade (RoomExit -> GameManager.change_room).
-##   1. Rota crítica: do "Novo jogo" (sala 1) até a Lança Cristalina (sala 9), sala atrás de sala.
-##      O Dash só existe depois de pegá-lo no topo da sala 6 (como no jogo).
+##   1. Rota crítica: do "Novo jogo" (sala 0, depois da intro: o despertar) até o Dash (sala 9),
+##      sala atrás de sala, passando pela visão da sala 9. Sem Dash até a sala 9 (como no jogo).
 ##   2. Caminhos opcionais: cada um começa na porta de entrada da sala e anda até a recompensa.
 ## Se alguma sala virar beco sem saída, o passo que não chega aparece como FAIL.
 ## Os inimigos são tirados (o teste confere o caminho, não a luta); o chefe é derrotado direto.
@@ -49,7 +49,14 @@ func _initialize() -> void:
 #   ["got", nó, nome]              o item (Items/<nó>) foi pego
 #   ["boss"]                       derrota o chefe (o teste é do caminho, não da luta)
 #   ["exit", dir, cena]            segue para dir até a sala trocar para `cena`
+#   ["wake"]                       sala 0: o despertar prende o player; J apressa e o controle volta
+#   ["vision"]                     sala 9: anda até a visão; ela toca (J passa os quadros) e o jogo volta
 
+const R0 := [
+	["wake"],
+	["walk", 30],
+	["exit", "move_right", "ruinas_01_despertar.tscn"],
+]
 const R1 := [
 	["walk", 12],
 	["hop", "move_right", 5, 16, 27, "chão -> rampa"],
@@ -223,6 +230,7 @@ const R8 := [
 	["exit", "move_right", "ruinas_09_visao.tscn"],
 ]
 const R9 := [
+	["vision"],
 	["walk", 12],
 	["hop", "move_right", 2, 14, 16, "pedestal"],
 	["got", "DashColossoVeloz", "Dash na estátua do pedestal (recompensa do chefe)"],
@@ -240,13 +248,13 @@ func _run() -> void:
 	print("FALHAS: %d" % fails)
 	quit(fails)
 
-## Rota crítica: "Novo jogo" e as nove salas, sem nunca pôr o player em outro lugar.
+## Rota crítica: "Novo jogo" e as dez salas, sem nunca pôr o player em outro lugar.
 func _critical_path() -> void:
 	var gm := root.get_node("GameManager")
 	gm.new_game()
-	change_scene_to_file(DIR + "ruinas_01_despertar.tscn")
+	change_scene_to_file(DIR + "ruinas_00_leito.tscn")
 	await _settle_room()
-	var rooms := [["1 Despertar", R1], ["2 Escadaria", R2_A + R2_B], ["3 Limiar", R3], ["4 Salão", R4],
+	var rooms := [["0 Leito de Cinzas", R0], ["1 Despertar", R1], ["2 Escadaria", R2_A + R2_B], ["3 Limiar", R3], ["4 Salão", R4],
 		["5 Ponte", R5_A + R5_B], ["6 Poço", R6_A + R6_B], ["7 Âncora do Colosso", R7_A + R7_B + R7_C],
 		["8 Arena", R8], ["9 Visão", R9]]
 	for room: Array in rooms:
@@ -333,6 +341,16 @@ func _play(label: String, steps: Array) -> void:
 				current_scene.get_node("Guardiao").call("_die")
 				await _wait(0.5)
 				check(not current_scene.has_node("BossGate"), "%s: a porta abre com o chefe derrotado" % label)
+			"wake":
+				check(bool(p.get("transition").get("is_active")), "%s: o despertar prende o player" % label)
+				await _wait(1.2)
+				await _tap("attack") # apressa
+				await _wait(0.3)
+				check(not bool(p.get("transition").get("is_active")), "%s: J apressa o despertar e o controle volta" % label)
+				check(not current_scene.has_node("Despertar") or not bool(current_scene.get_node("Despertar").call("is_running")),
+					"%s: o despertar terminou" % label)
+			"vision":
+				await _vision(label)
 			"exit":
 				var ok := await _exit(s[1], s[2])
 				check(ok, "%s: chega à porta e passa para %s (parou em %s)" % [label, s[2], p.global_position])
@@ -340,6 +358,29 @@ func _play(label: String, steps: Array) -> void:
 			_release_all()
 			return
 	_release_all()
+
+## Sala 9: anda para a direita até a visão começar; ela pausa o jogo e o _tick aperta J (passa os
+## quadros); no fim o jogo volta e o player se levanta.
+func _vision(label: String) -> void:
+	await _until_floor()
+	Input.action_press("move_right")
+	for i in 400:
+		await _tick()
+		if bool(p.get("transition").get("is_active")):
+			break
+	Input.action_release("move_right")
+	var area: Node = current_scene.get_node_or_null("Visao")
+	check(area != null and bool(area.call("has_started")), "%s: a visão começa ao entrar na sala" % label)
+	var saw := false
+	for i in 4800:
+		await _tick()
+		for child: Node in current_scene.get_children():
+			if child.has_method("shot_index"):
+				saw = true
+		if saw and not paused and not bool(p.get("transition").get("is_active")):
+			break
+	check(saw, "%s: a cutscene da visão aparece" % label)
+	check(not paused and not bool(p.get("transition").get("is_active")), "%s: depois da visão o jogo volta e o controle também" % label)
 
 # ---------------------------------------------------------------- movimentos (só teclas)
 

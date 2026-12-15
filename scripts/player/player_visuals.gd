@@ -1,4 +1,5 @@
 extends Node
+class_name PlayerVisuals
 
 ## Visual do player: escuta os sinais do Player e toca as animações.
 ## Não decide nada de jogabilidade — só mostra o estado que o player.gd calculou.
@@ -45,6 +46,8 @@ const ANIMATION_BY_STATE: Dictionary = {
 @onready var animation_player: AnimationPlayer = player.get_node("AnimationPlayer")
 @onready var blink_timer: Timer = $BlinkTimer
 
+## Tocando uma animação de cena (despertar, visão): as trocas de estado não a interrompem.
+var _scripted: bool = false
 ## Escala original do sprite (o "amassar/esticar" volta para ela).
 var _base_scale: Vector2
 var _squash_tween: Tween
@@ -74,7 +77,10 @@ func _ready() -> void:
 
 func _on_state_changed(_previous: Player.State, current: Player.State) -> void:
 	if current == Player.State.DEAD:
+		_scripted = false
 		_spawn_corpse()
+		return
+	if _scripted:
 		return
 	animation_player.play(_animation_for(current))
 	if current == Player.State.REST:
@@ -84,6 +90,31 @@ func _on_state_changed(_previous: Player.State, current: Player.State) -> void:
 
 	if current == Player.State.DASH:
 		_spawn_dash_trail()
+
+## Toca uma animação de cena (ex.: "wake", "rest") até end_scripted(); o estado do player não a troca.
+## `then` (opcional) entra na fila depois dela (ex.: "rest_loop" respirando).
+func play_scripted(animation: StringName, then: StringName = &"") -> void:
+	_scripted = true
+	animation_player.play(animation)
+	if then != &"":
+		animation_player.queue(then)
+
+## Volta às animações do estado atual. `animation` (opcional) toca antes (ex.: "rest_stand").
+func end_scripted(animation: StringName = &"") -> void:
+	_scripted = false
+	if animation != &"":
+		animation_player.play(animation)
+		animation_player.queue(_animation_for(player.state))
+	else:
+		animation_player.play(_animation_for(player.state))
+
+func is_scripted() -> bool:
+	return _scripted
+
+## Pula para o fim de uma animação de cena (o jogador apressou).
+func finish_scripted_animation() -> void:
+	if animation_player.current_animation != "":
+		animation_player.seek(animation_player.current_animation_length, true)
 
 ## No golpe para cima/baixo usa a animação própria, se ela já existir.
 func _animation_for(current: Player.State) -> StringName:

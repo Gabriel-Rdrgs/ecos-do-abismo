@@ -46,7 +46,7 @@ func _run() -> void:
 ## Toda RoomExit aponta para uma cena que existe e que tem a RoomEntry pedida.
 func _check_doors() -> void:
 	var files := Array(DirAccess.get_files_at(DIR)).filter(func(f: String) -> bool: return f.ends_with(".tscn"))
-	check(files.size() == 9, "9 salas (%d)" % files.size())
+	check(files.size() == 10, "10 salas, da 0 (Leito de Cinzas) à 9 (%d)" % files.size())
 	for f: String in files:
 		var room: Node = load(DIR + f).instantiate()
 		for exit: Node in room.get_node("Exits").get_children():

@@ -17,7 +17,7 @@ extends SceneTree
 
 const DIR := "res://scenes/world/ruinas/"
 const ROOMS := [
-	"ruinas_01_despertar.tscn", "ruinas_02_escadaria.tscn", "ruinas_03_limiar.tscn",
+	"ruinas_00_leito.tscn", "ruinas_01_despertar.tscn", "ruinas_02_escadaria.tscn", "ruinas_03_limiar.tscn",
 	"ruinas_04_salao.tscn", "ruinas_05_corredor.tscn", "ruinas_06_galeria.tscn",
 	"ruinas_07_ancora_colosso.tscn", "ruinas_08_arena.tscn", "ruinas_09_visao.tscn",
 ]

@@ -1,9 +1,9 @@
 extends SceneTree
 
-## Gera as Áreas 1–9 das Ruínas Cinzentas (layout v2) a partir dos mapas em ASCII desta pasta.
+## Gera as Áreas 0–9 das Ruínas Cinzentas (layout v2) a partir dos mapas em ASCII desta pasta.
 ## Como rodar (na raiz do projeto):
 ##     godot --headless --path . -s res://tools/levels/build_ruinas_v2.gd
-## ATENÇÃO: reescreve as cenas ruinas_01..09 do zero. Ajustes feitos à mão no editor se perdem;
+## ATENÇÃO: reescreve as cenas ruinas_00..09 do zero. Ajustes feitos à mão no editor se perdem;
 ## use isto só para o rascunho (ou mude o mapa .txt e gere de novo antes de ajustar no editor).
 ##
 ## Legenda dos mapas (1 caractere = 1 tile de 32 px; a 1ª linha diz a coluna e a linha do canto):
@@ -350,6 +350,33 @@ func abyss(x0: float, x1: float, top: float) -> void:
 	shape.shape = rect
 	own(shape, k)
 
+## Facho de luz (LightShaft, só visual) descendo de uma rachadura do teto: topo em (x, top_y), até floor_y.
+func light_shaft(x: float, top_y: float, floor_y: float) -> void:
+	var l := Node2D.new()
+	l.name = "FachoDeLuz%d" % room.get_node("DecorBack").get_child_count()
+	l.set_script(load("res://scripts/world/light_shaft.gd"))
+	l.position = Vector2(x, top_y)
+	own(l, room.get_node("DecorBack"))
+	l.set("length", floor_y - top_y + 40.0)
+
+## Área da visão (VisionTrigger) nas colunas c0..c1, do chão da linha floor_row até 4 tiles acima.
+func vision_trigger(c0: int, c1: int, floor_row: int, cutscene: String) -> void:
+	var v := Area2D.new()
+	v.name = "Visao"
+	v.set_script(load("res://scripts/world/vision_trigger.gd"))
+	v.position = Vector2((cx(c0) + cx(c1 + 1)) / 2.0, fy(floor_row) - 64.0)
+	v.collision_layer = 0
+	v.collision_mask = 1
+	v.monitorable = false
+	own(v, room)
+	v.set("cutscene", load(cutscene))
+	var shape := CollisionShape2D.new()
+	shape.name = "CollisionShape2D"
+	var rect := RectangleShape2D.new()
+	rect.size = Vector2(cx(c1 + 1) - cx(c0), 128.0)
+	shape.shape = rect
+	own(shape, v)
+
 ## Memória com nome próprio (Olhar Faminto, Fôlego do Colosso...) em pé no chão da linha `floor_row`.
 func memory(node_name: String, id: String, c: int, floor_row: int) -> void:
 	var m := inst("res://scenes/world/memory_pickup.tscn", room.get_node("Items"), node_name, Vector2(mx(c), fy(floor_row) - 23))
@@ -392,13 +419,37 @@ func finish(file: String, w: int, limit_top: float, limit_bottom: float, limit_r
 	room.free()
 
 func _run() -> void:
-	# 1. Despertar (3 telas): acorda, rampa de entulho, degrau alto, fosso com espinhos
+	# 0. Leito de Cinzas (1,5 tela): logo depois da intro, o Eco-Vagante se forma das cinzas aqui
+	#    (Awakening: animação "wake" do player). À esquerda a fenda do Abismo, de onde as almas sobem
+	#    (só para ver: a borda de 3 tiles não deixa cair); um facho de luz desce da rachadura do teto e
+	#    chama para a direita. Chão plano até a porta: nada de pulo aqui (o pulo é ensinado na sala 1).
+	begin("Ruinas00Leito")
+	load_map("00_leito.txt")
+	place_marks()
+	door_right(40, 7, "ruinas_01_despertar.tscn")
+	abyss(cx(0), cx(7), fy(10) + 24.0)
+	var wake := Node2D.new()
+	wake.name = "Despertar"
+	wake.set_script(load("res://scripts/world/awakening.gd"))
+	wake.position = spawn_point()
+	own(wake, room)
+	hint(17, 7, ["a", "d"], "Andar")
+	light_shaft(cx(27.5), fy(-8), fy(7))
+	deco("estatua_colosso.png", cx(31), fy(7), true)
+	deco("deco_cristais.png", cx(10), fy(7))
+	deco("deco_rosto_colosso.png", cx(23), fy(7))
+	deco("deco_entulho.png", cx(35), fy(7))
+	deco("deco_coluna_quebrada.png", cx(38), fy(7))
+	chain(cx(15) + 16, fy(-2), fy(2))
+	finish("ruinas_00_leito.tscn", 40, fy(-4.5), fy(10))
+
+	# 1. Despertar (3 telas): primeiros passos depois do Leito, rampa de entulho, degrau alto, fosso com espinhos
 	#    e, no fim, a queda sem volta para a Escadaria.
 	begin("Ruinas01Despertar")
 	load_map("01_despertar.txt")
 	place_marks()
 	drop_exit(61, 66, 11, "ruinas_02_escadaria.tscn", "queda")
-	hint(2, 7, ["a", "d"], "Andar")
+	door_left(7, "ruinas_00_leito.tscn") # volta para o Leito de Cinzas (a dica "Andar" ficou lá)
 	hint(25, 5, ["space"], "Pular")
 	deco("estatua_colosso.png", cx(22), fy(5), true)
 	deco("estatua_colosso.png", cx(56), fy(4), true)
@@ -569,13 +620,14 @@ func _run() -> void:
 	finish("ruinas_08_arena.tscn", 40, fy(-10.5), fy(9))
 
 	# 9. Câmara da Visão: a Estátua do Colosso Veloz dá o Dash no pedestal (recompensa do chefe);
-	#    aqui entra a visão animada (fim da fatia). A Lança Cristalina foi para o nicho secreto da sala 6.
+	#    logo na entrada, a visão (VisionTrigger: a memória do Colosso, fim da fatia).
+	#    A Lança Cristalina foi para o nicho secreto da sala 6.
 	begin("Ruinas09Visao")
 	load_map("09_visao.txt")
 	place_marks()
 	door_left(4, "ruinas_08_arena.tscn")
 	inst("res://scenes/world/ability_pickup.tscn", room.get_node("Items"), "DashColossoVeloz", Vector2(mx(15), fy(2) - 40))
-	hint(8, 4, [], "Aqui virá a visão (fim do rascunho)")
+	vision_trigger(6, 9, 4, "res://data/cutscenes/visao_ruinas.tres")
 	deco("estatua_colosso.png", cx(19), fy(4), true)
 	lore_stone("estela_escolha", cx(5), fy(4))
 	hang("deco_estandarte.png", cx(10), fy(-6))

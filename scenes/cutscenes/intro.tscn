@@ -1,0 +1,9 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/cutscene/cutscene_scene.gd" id="1_scene"]
+[ext_resource type="Resource" path="res://data/cutscenes/intro.tres" id="2_intro"]
+
+[node name="Intro" type="Node"]
+script = ExtResource("1_scene")
+cutscene = ExtResource("2_intro")
+next_scene = "res://scenes/world/ruinas/ruinas_00_leito.tscn"

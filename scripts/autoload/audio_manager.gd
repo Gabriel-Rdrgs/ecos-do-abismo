@@ -98,6 +98,13 @@ const SOUNDS: Dictionary = {
 	&"guardiao_wave": { "files": ["guardiao_wave"], "volume": -3.0, "pitch": 0.04 },
 	&"eco_recover": { "files": ["eco_recover"], "volume": -3.0 },
 	&"hazard_return": { "files": ["hazard_return"], "volume": -5.0 },
+	# cutscenes (intro, visão) e despertar: bus UI, para não abafar quando o jogo está pausado
+	&"cine_whoosh": { "files": ["cine_whoosh"], "volume": -8.0, "bus": &"UI" },
+	&"cine_heartbeat": { "files": ["cine_heartbeat"], "volume": -3.0, "bus": &"UI" },
+	&"cine_flash": { "files": ["cine_flash"], "volume": -3.0, "bus": &"UI" },
+	&"cine_rumble": { "files": ["cine_rumble"], "volume": -4.0, "bus": &"UI" },
+	&"wake_gather": { "files": ["wake_gather"], "volume": -6.0 },
+	&"wake_form": { "files": ["wake_form"], "volume": -3.0 },
 	&"ui_move": { "files": ["ui_move"], "volume": -12.0, "pitch": 0.03, "gap": 0.03, "bus": &"UI" },
 	&"ui_confirm": { "files": ["ui_confirm"], "volume": -8.0, "bus": &"UI" },
 	&"ui_back": { "files": ["ui_back"], "volume": -9.0, "bus": &"UI" },

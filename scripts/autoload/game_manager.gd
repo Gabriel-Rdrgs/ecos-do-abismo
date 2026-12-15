@@ -210,11 +210,20 @@ func try_recover_eco(player: Player) -> void:
 
 ## Item pego uma vez só (ex.: AmberVein): guarda o caminho e salva na hora.
 func register_collected(item: Node, player: Player) -> void:
+    mark_collected(item)
+    _save(player)
+
+## Como register_collected, mas sem salvar (ex.: o despertar da sala 0 no começo de um jogo novo,
+## que não pode sobrescrever o save antigo antes do primeiro descanso/morte).
+## Ao voltar para a sala, o nó é apagado (_apply_room_state): a cena não se repete.
+func mark_collected(item: Node) -> void:
     if is_instance_valid(_level):
         var key := _node_key(item)
         if not collected_items.has(key):
             collected_items.append(key)
-    _save(player)
+
+func is_collected(item: Node) -> bool:
+    return is_instance_valid(_level) and collected_items.has(_node_key(item))
 
 ## Chamado pelo EnemyBase ao morrer: o player ganha o eco do inimigo.
 func on_enemy_killed(enemy: EnemyBase) -> void:

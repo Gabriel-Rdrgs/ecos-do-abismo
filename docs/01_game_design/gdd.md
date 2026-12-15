@@ -146,7 +146,8 @@ Este documento consolida a visão macro de design do jogo e evolui a partir do p
    - Visual: pedra colossal rachada, estátuas quebradas, ecos flutuando.  
    - Chefe: **Guardião das Sombras** (tutorial).  
    - Habilidade: **Dash horizontal** (recompensa do chefe: a fase e a luta são feitas sem ele — decisão de 15/12).  
-   - Primeira visão: falha do Eco Perfeito e colapso dos Colossos.  
+   - Primeira visão: falha do Eco Perfeito e colapso dos Colossos (sala 9, ao entrar depois do chefe).  
+   - Começo do jogo: intro de imagens ("O que o Abismo lembra") e despertar na sala 0, Leito de Cinzas (roteiro em `roteiro_cutscenes.md`).  
    - Conecta ao Santuário das Almas.
 
 2. **Pântano da Podridão**  

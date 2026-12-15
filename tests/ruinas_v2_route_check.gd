@@ -42,7 +42,7 @@ func _run() -> void:
 	await _check_poco()
 	await _check_colosso()
 	_check_single_amber()
-	for scene in ["ruinas_01_despertar.tscn", "ruinas_02_escadaria.tscn", "ruinas_03_limiar.tscn", "ruinas_04_salao.tscn",
+	for scene in ["ruinas_00_leito.tscn", "ruinas_01_despertar.tscn", "ruinas_02_escadaria.tscn", "ruinas_03_limiar.tscn", "ruinas_04_salao.tscn",
 			"ruinas_05_corredor.tscn", "ruinas_06_galeria.tscn", "ruinas_07_ancora_colosso.tscn", "ruinas_08_arena.tscn",
 			"ruinas_09_visao.tscn"]:
 		_check_decor_grounded(load(DIR + scene).instantiate())

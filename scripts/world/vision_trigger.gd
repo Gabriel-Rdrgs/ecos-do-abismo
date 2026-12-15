@@ -1,0 +1,95 @@
+extends Area2D
+class_name VisionTrigger
+
+## Visão (sala 9, depois do chefe): na primeira vez que o player entra na área, ele para e se ajoelha,
+## a tela clareia em branco e a cutscene `cutscene` toca com o jogo pausado. No fim a tela volta,
+## ele se levanta e o controle volta. Guarda-se como "coletada" (salva): não repete.
+## Roteiro: docs/01_game_design/roteiro_cutscenes.md.
+
+signal vision_started
+signal vision_finished
+
+@export var cutscene: CutsceneData
+## Tempo ajoelhado antes do clarão (s).
+@export var kneel_time: float = 1.1
+@export var white_time: float = 0.9
+
+const STAND_TIME := 0.4
+
+var _player: Player
+var _visuals: PlayerVisuals
+var _started: bool = false
+var _white: ColorRect
+var _overlay: CanvasLayer
+var _kneel_timer: Timer
+var _stand_timer: Timer
+
+func _ready() -> void:
+	body_entered.connect(_on_body_entered)
+	_kneel_timer = _make_timer(kneel_time, _flash_white)
+	_stand_timer = _make_timer(STAND_TIME, _release)
+
+func _make_timer(time: float, callback: Callable) -> Timer:
+	var t := Timer.new()
+	t.one_shot = true
+	t.wait_time = time
+	t.process_mode = Node.PROCESS_MODE_ALWAYS
+	t.timeout.connect(callback)
+	add_child(t)
+	return t
+
+func _on_body_entered(body: Node2D) -> void:
+	var player := body as Player
+	if _started or player == null or player.is_dead or cutscene == null:
+		return
+	_started = true
+	_player = player
+	_visuals = player.get_node("Visuals") as PlayerVisuals
+	GameManager.register_collected(self, player)
+	player.transition.hold()
+	_visuals.play_scripted(&"rest", &"rest_loop") # ajoelha e respira
+	vision_started.emit()
+	_kneel_timer.start()
+
+## A tela clareia em branco; com ela toda branca, a visão começa por baixo.
+func _flash_white() -> void:
+	_overlay = CanvasLayer.new()
+	_overlay.layer = 96 # acima da cutscene (95)
+	_overlay.process_mode = Node.PROCESS_MODE_ALWAYS
+	add_child(_overlay)
+	_white = ColorRect.new()
+	_white.color = Color(1.0, 0.98, 0.93, 0.0)
+	_white.size = Vector2(1152, 648)
+	_white.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_overlay.add_child(_white)
+	AudioManager.play(&"cine_whoosh")
+	var tween := create_tween()
+	tween.tween_property(_white, "color:a", 1.0, white_time).set_ease(Tween.EASE_IN)
+	tween.tween_callback(_open_vision)
+
+func _open_vision() -> void:
+	get_tree().paused = true
+	var player := CutscenePlayer.open(get_tree().current_scene, cutscene, true)
+	player.finished.connect(_on_vision_black)
+	player.closed.connect(_on_vision_closed)
+	var tween := create_tween()
+	tween.set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
+	tween.tween_property(_white, "color:a", 0.0, 1.2)
+	tween.tween_callback(_overlay.queue_free)
+
+## A visão acabou e a tela está preta: o jogo volta a rodar por baixo.
+func _on_vision_black() -> void:
+	get_tree().paused = false
+
+## A tela clareou: ele se levanta.
+func _on_vision_closed() -> void:
+	_visuals.end_scripted(&"rest_stand")
+	_stand_timer.start()
+
+func _release() -> void:
+	_player.transition.release()
+	vision_finished.emit()
+
+## Já vista (save): o GameManager apaga a área ao carregar a sala.
+func has_started() -> bool:
+	return _started

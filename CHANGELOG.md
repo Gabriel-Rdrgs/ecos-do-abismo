@@ -2,6 +2,14 @@
 
 ## [Unreleased]
 
+### Added
+- **Intro do jogo** ("O que o Abismo lembra"): 11 quadros de imagens com movimento de câmera, partículas, clarões e texto letra a letra contando as eras do mundo até o Eco-Vagante. "Novo jogo" abre a intro; J passa, segurar Esc/Start pula.
+- **Sala 0 — Leito de Cinzas**: o Eco-Vagante se forma de um monte de cinza (ecos convergindo, clarão, de joelhos, levanta) e aparece o letreiro "Ruínas Cinzentas". A dica "Andar" veio para cá; a sala 1 ganhou porta de volta à esquerda.
+- **Visão da sala 9** ("A Memória do Colosso"): ao entrar depois do chefe, o Eco-Vagante se ajoelha e vê a falha do Eco Perfeito e a queda dos Colossos. Toca uma vez só (fica no save).
+- Motor de cutscene reutilizável (`CutscenePlayer`, dados em `data/cutscenes/`): as artes finais entram só soltando o arquivo em `assets/cutscenes/`; até lá, artes do jogo como substitutas.
+- Sons das cutscenes e do despertar (`tools/audio/gen_sfx_cinema.py`).
+- Roteiro (`docs/01_game_design/roteiro_cutscenes.md`) e prompts das imagens (`docs/05_ai_handoffs/prompts_arte_cutscenes.md`).
+
 ### Changed
 - Atalho da sala 7 para a sala 3 fechado: a passagem embaixo da porta do chefe chegava a uma sacada vazia. A sacada e a porta trancada da sala 3 ficam guardadas para o backtracking futuro.
 - Um pouco mais de inimigos onde estava vazio: um Oco no fundo da Escadaria (sala 2), um no andar 1 do Poço (sala 6) e um no bloco alto da sala 7.

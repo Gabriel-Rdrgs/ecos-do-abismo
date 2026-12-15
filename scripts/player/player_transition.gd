@@ -6,6 +6,7 @@ class_name PlayerTransition
 ##     da tela enquanto ela escurece. Não tem volta: a sala troca logo depois.
 ##   - enter(direção, tempo): na sala nova, ele entra andando sozinho por `tempo` segundos
 ##     enquanto a tela clareia, e então o controle volta para o jogador.
+##   - hold() / release(): parado sem controle (cenas como o despertar da sala 0 e a visão).
 ## Enquanto is_active: input ignorado (o player.gd usa walk_direction) e sem levar dano.
 
 signal finished
@@ -31,6 +32,17 @@ func enter(direction: int, walk_time: float) -> void:
 		return
 	_start(direction)
 	walk_timer.start(walk_time)
+
+## Prende o player parado (sem input e sem dano) até release().
+func hold() -> void:
+	walk_timer.stop()
+	is_active = true
+	walk_direction = 0
+
+func release() -> void:
+	walk_timer.stop()
+	is_active = false
+	walk_direction = 0
 
 func _start(direction: int) -> void:
 	is_active = true

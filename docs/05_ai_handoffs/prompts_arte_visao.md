@@ -1,21 +1,25 @@
 # Prompts de Arte — Primeira Visão (Ruínas Cinzentas)
 
 Visão que o Eco-Vagante tem depois de vencer o **Guardião das Sombras** (sala 9, "Câmara da Visão").
-GDD 2.2 / 3.2: **a falha do Eco Perfeito e o colapso dos Colossos.** **Status: aguardando geração.**
+GDD 2.2 / 3.2: **a falha do Eco Perfeito e o colapso dos Colossos.** **Status: aguardando geração** (o motor e o texto já estão no jogo).
 
-## Como vai ficar no jogo (~20 s, sem texto longo)
-A animação é montada no Godot com **camadas separadas** (parallax lento, zoom, brilho, rachaduras
-se espalhando, partículas e tremor). Por isso cada imagem é **uma camada**, não uma cena pronta.
+## Como vai ficar no jogo (~40 s)
+A visão roda no motor de cutscene (`CutscenePlayer`, dados em `data/cutscenes/visao_ruinas.tres`;
+roteiro e texto em `docs/01_game_design/roteiro_cutscenes.md`). Cada imagem é **uma camada**,
+não uma cena pronta: o Godot empilha, aproxima, faz brilhar, tremer e troca as cores.
 
-| Tempo | O que acontece | Camadas |
+| Quadro | O que acontece | Camadas |
 |---|---|---|
-| 0–4 s | Tela branca-teal some devagar: o vale dos Colossos em harmonia, ecos flutuando | V1 + V2 |
-| 4–9 s | Os Colossos erguem as mãos; no centro, o **Eco Perfeito** nasce e cresce, puxando os ecos | V3 (cresce, brilha) |
-| 9–13 s | O núcleo racha: linhas de luz se espalham pela tela, tremor, o teal vira laranja-abismo | V4 (revelada aos poucos) |
-| 13–18 s | Explosão de luz; os Colossos tombam e viram pedra | V5 sobre V2 (troca com fade) |
-| 18–20 s | Escuro; só sobra um eco teal pequeno caindo, que vira o Eco-Vagante acordando | partículas |
+| V-a | Entra do branco: o vale dos Colossos em harmonia, ecos flutuando | V1 + V2 |
+| V-b | No centro, o **Eco Perfeito** nasce pequeno e cresce, puxando os ecos | V1 + V2 + V3 |
+| V-c | Ele pulsa cada vez mais forte; a cor esquenta | V1 + V2 + V3 |
+| V-d | Rachaduras de luz se abrem do centro, clarão, tremor, teal → laranja | V4 (somada como luz) |
+| V-e | Os Colossos tombam e viram pedra; poeira caindo | V1 escurecida + V5 |
+| V-f | Escuro; só um eco teal pequeno caindo | partículas |
 
-Uma frase curta pode aparecer no fim (ex.: *"Eles quiseram uma só memória. Ela não coube no mundo."*) — você decide o texto.
+**Onde salvar:** mande as imagens aqui (V2, V3 e V5 precisam ter o magenta recortado, eu faço) ou
+ponha V1 e V4 direto em `assets/cutscenes/visao/` (`visao_v1_vale.png`, `visao_v4_ruptura.png`).
+Enquanto não existem, o jogo usa artes substitutas.
 
 ## Passo a passo
 1. Gere na ordem V1 → V5, **na mesma conversa** do Gemini (para manter estilo e enquadramento), mas

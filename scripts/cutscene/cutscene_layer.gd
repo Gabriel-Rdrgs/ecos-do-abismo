@@ -1,0 +1,54 @@
+extends Resource
+class_name CutsceneLayer
+
+## Uma camada de imagem de um quadro de cutscene (CutsceneShot). Um quadro simples tem uma camada
+## (a pintura inteira); a visão usa várias (fundo, colossos, o Eco Perfeito, a luz das rachaduras).
+##
+## A arte final é procurada em `image` + ".png", ".jpg" ou ".webp": o dev só solta o arquivo na
+## pasta, sem mexer aqui. Enquanto ela não existe, aparece `placeholder` (uma arte do jogo).
+
+const EXTENSIONS: PackedStringArray = [".png", ".jpg", ".jpeg", ".webp"]
+
+## Caminho da arte final SEM extensão. Ex.: "res://assets/cutscenes/intro/intro_02_colossos".
+@export var image: String = ""
+## Arte substituta enquanto a final não existe (pode ficar vazia: a camada não aparece).
+@export var placeholder: Texture2D
+## Cor/brilho multiplicado só na substituta (para ela combinar com o clima do quadro).
+@export var placeholder_tint: Color = Color.WHITE
+## Altura da substituta, em fração da altura da tela. 0 = cobre a tela toda (como a arte final).
+@export var placeholder_height: float = 0.0
+## Deslocamento da substituta, em fração da tela (ex.: (-0.3, 0) = um pouco à esquerda).
+@export var placeholder_offset: Vector2 = Vector2.ZERO
+
+## Soma como luz (o preto vira transparente). Bom para clarões e rachaduras de luz em fundo preto.
+@export var additive: bool = false
+## Quanto a câmera do quadro (zoom e deslize) mexe nesta camada: 1 = igual; >1 camada da frente
+## (mexe mais, dá profundidade); <1 camada de fundo.
+@export var depth: float = 1.0
+## Tamanho próprio da camada no começo e no fim do quadro (ex.: o Eco Perfeito crescendo: 0.3 → 1.0).
+@export var scale_from: float = 1.0
+@export var scale_to: float = 1.0
+## A camada aparece em `appear_at` segundos do quadro, surgindo em `fade_in` segundos.
+@export var appear_at: float = 0.0
+@export var fade_in: float = 0.0
+## Cor da camada (a arte final e a substituta). Alfa < 1 deixa a camada transparente.
+@export var color: Color = Color.WHITE
+## Pulsar de brilho: amplitude (0 = parado) e velocidade inicial/final (vezes por segundo).
+@export var pulse: float = 0.0
+@export var pulse_speed_from: float = 0.5
+@export var pulse_speed_to: float = 0.5
+
+## A textura final, se o arquivo já existe no projeto.
+func final_texture() -> Texture2D:
+	if image.is_empty():
+		return null
+	for ext: String in EXTENSIONS:
+		if ResourceLoader.exists(image + ext):
+			return load(image + ext) as Texture2D
+	return null
+
+## Nome do arquivo que falta (para o aviso de "arte substituta"), ou "" se já existe.
+func missing_file() -> String:
+	if image.is_empty() or final_texture() != null:
+		return ""
+	return image.get_file() + ".png"
