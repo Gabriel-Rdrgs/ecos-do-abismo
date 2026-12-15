@@ -2,6 +2,15 @@
 
 ## [Unreleased]
 
+### Added
+- Parede falsa desmorona: ao quebrar, vira blocos de pedra que voam para longe do golpe, caem, quicam no chão e somem, com poeira e tremor de câmera (`WallDebris`). Cada golpe antes disso também treme um pouco.
+
+### Added
+- Suporte a controle (layout Xbox): analógico/direcional move, A pula, X ataca, Y magia, B interage, RB/RT dash, LB âmbar, LT troca magia. **Start** abre o menu de pausa; **Select** abre o inventário (no teclado: Tab ou I).
+
+### Changed
+- O inventário virou uma tela própria (Select / Tab), separada do menu de pausa. O menu de pausa (Start / Esc) voltou a ter só Continuar, Som, Voltar ao título e Sair.
+
 ### Changed
 - Inimigos que encostam no fogo do Abismo ou nos espinhos morrem na hora (o player ganha o eco). O Guardião das Sombras é imune (`immune_to_hazards`).
 - Sala 5: a lápide da entrada agora é a **Estela da Borda** (aviso das chamas), antes do 1º buraco. A Estela Rachada (fim da galeria de cima) foi para a reserva de lore.

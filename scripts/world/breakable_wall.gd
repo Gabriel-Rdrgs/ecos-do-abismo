@@ -6,6 +6,8 @@ class_name BreakableWall
 ## do Terrain (e a arte do RuinTerrainArt é mandada redesenhar) e a parede vai para o save como
 ## "coletada": ao voltar, o GameManager chama apply_collected() e ela já está aberta.
 ## A rachadura desenhada por cima é a pista para o jogador; cresce a cada golpe.
+## Ao quebrar, a parede desmorona: vira blocos de pedra que voam para longe de quem bateu (WallDebris),
+## com poeira e um tremor de câmera. Cada golpe antes disso solta poeira e treme um pouco.
 ## Nós: HurtBox (forma criada em código), Dust (partículas), FreeTimer.
 
 @export var terrain: TileMapLayer
@@ -19,6 +21,8 @@ class_name BreakableWall
 @onready var free_timer: Timer = $FreeTimer
 
 var _hits: int = 0
+## De onde veio o último golpe (global): os blocos voam para o outro lado.
+var _last_hit_from: Vector2 = Vector2.INF
 var _broken: bool = false
 ## Retângulo da parede nas coordenadas deste nó.
 var _rect: Rect2
@@ -40,26 +44,40 @@ func _ready() -> void:
 	free_timer.timeout.connect(queue_free)
 	queue_redraw()
 
-func _on_hurt(_amount: int, _source_position: Vector2) -> void:
+func _on_hurt(_amount: int, source_position: Vector2) -> void:
 	if _broken:
 		return
+	_last_hit_from = source_position
 	_hits += 1
 	dust.amount = 8
 	dust.restart() # poeira a cada golpe
 	if _hits >= hits_to_break:
 		_break()
 	else:
+		GameFeel.shake(1.5, 0.08)
 		queue_redraw()
 
 func _break() -> void:
 	var player := GameManager.current_player()
 	if player != null:
 		GameManager.register_collected(self, player)
+	# os blocos aparecem no mesmo quadro em que os tiles somem: a parede "vira" os pedaços
+	WallDebris.spawn(get_parent(), Rect2(to_global(_rect.position), _rect.size), _push_direction(player))
 	apply_collected()
 	AudioManager.play(&"wall_break", global_position)
+	GameFeel.shake(5.0, 0.25)
 	dust.amount = 40
 	dust.restart()
 	free_timer.start(dust.lifetime + 0.2)
+
+## 1 = os blocos voam para a direita. Longe de quem bateu (golpe ou, sem posição, o player).
+func _push_direction(player: Node2D) -> int:
+	var from := _last_hit_from
+	if from == Vector2.INF and player != null:
+		from = player.global_position
+	if from == Vector2.INF:
+		return 1
+	return 1 if to_global(_rect.get_center()).x >= from.x else -1
 
 ## Abre a parede: apaga os tiles e para de receber golpes (também ao carregar o save).
 func apply_collected() -> void:

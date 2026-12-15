@@ -112,6 +112,12 @@ func _check_breakable_wall() -> void:
 	hurt_box.take_damage(10)
 	await physics_frame
 	check(terrain.get_cell_source_id(cell) == -1, "terceiro golpe: a parede abre")
+	var debris: Node = current_scene.find_child("WallDebris", true, false)
+	check(debris != null and int(debris.call("visible_chunks")) >= 6, "a parede desmorona em blocos de pedra")
+	await wait(0.4)
+	check(debris != null and float(debris.call("max_travel")) > 20.0, "os blocos voam e caem")
+	await wait(1.6)
+	check(not is_instance_valid(debris), "os blocos somem sozinhos")
 	await _load(TEST_LEVEL)
 	terrain = current_scene.get_node("Terrain")
 	check(terrain.get_cell_source_id(cell) == -1, "voltando à sala: continua aberta")

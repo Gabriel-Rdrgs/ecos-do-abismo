@@ -151,13 +151,14 @@ func _check_inventory() -> void:
 				without.append(file)
 	check(without.is_empty(), "todo item tem ícone, descrição e lore %s" % [without])
 	var pause: Node = current_scene.get_node("PauseMenu")
-	pause.call("open")
+	check(not pause.has_node("Root/Menu/InventoryButton"), "menu de pausa (Start) sem botão de inventário")
+	check(_has_joypad("pause", JOY_BUTTON_START) and _has_joypad("inventory", JOY_BUTTON_BACK),
+		"controle: Start = pausa, Select = inventário")
+	await _press("inventory") # Select / Tab
 	await process_frame
-	pause.get_node("Root/Menu/InventoryButton").emit_signal("pressed")
-	await process_frame
-	await process_frame
-	var inv: Control = pause.get_node("Root/Inventory")
-	check(inv.visible and not (pause.get_node("Root/Menu") as Control).visible, "Inventário abre no lugar do menu")
+	var inv: Control = pause.get_node("InventoryScreen/Inventory")
+	check(inv.visible and paused and not (pause.get_node("Root") as Control).visible,
+		"Select abre o inventário sozinho (jogo pausado, sem o menu de pausa)")
 	var rows: Array = inv.get("_rows")
 	var p: Node = current_scene.get_node("Player")
 	var expected := 2 + (p.get("memories").get("known") as Array).size()
@@ -167,9 +168,25 @@ func _check_inventory() -> void:
 	var lore_label: Label = inv.get("_lore")
 	var name_label: Label = inv.get("_name")
 	check(name_label.text == "Lasca de Âmbar" and lore_label.text.length() > 20, "a linha selecionada mostra nome e lore (%s)" % name_label.text)
+	await _press("inventory")
+	await process_frame
+	check(not inv.visible and not paused, "Select de novo fecha e o jogo volta")
+	await _press("inventory")
+	await process_frame
 	await _press("pause")
 	await process_frame
-	check(not inv.visible and (pause.get_node("Root/Menu") as Control).visible and paused,
-		"Esc volta do Inventário ao menu (jogo segue pausado)")
+	check(not inv.visible and not paused and not (pause.get_node("Root") as Control).visible,
+		"Esc/Start fecha o inventário (sem abrir o menu de pausa junto)")
+	pause.call("open")
+	await process_frame
+	await _press("inventory")
+	await process_frame
+	check(not inv.visible, "com o menu de pausa aberto, Select não abre o inventário por cima")
 	pause.call("close")
 	await process_frame
+
+func _has_joypad(action: String, button: int) -> bool:
+	for event: InputEvent in InputMap.action_get_events(action):
+		if event is InputEventJoypadButton and (event as InputEventJoypadButton).button_index == button:
+			return true
+	return false

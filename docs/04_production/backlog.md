@@ -139,6 +139,9 @@ Itens organizados por prioridade e área. Cada item deve ser pequeno o suficient
 - [x] Lápides: só 3 nas Ruínas (salas 5, 7 e 9); textos tirados em `docs/01_game_design/lore_reserva.md`
 - [x] Inimigos morrem no abismo e nos espinhos (chefe imune) — `tests/hazard_kill_check.gd`
 - [x] Sala 5: aviso das chamas (Estela da Borda) na entrada
+- [x] Controle: Start = pausa, Select = inventário (tela própria; o mapa vai entrar aqui), botões para todas as ações
+- [ ] Placas de tutorial mostrando o botão do controle quando o jogador estiver usando controle
+- [x] Animação da parede falsa desmoronando (`WallDebris`)
 - [ ] Tela de créditos no jogo (obrigatória para as músicas CC-BY; lista em `docs/creditos.md`)
 - Tileset
   - [x] Prompts de arte do tileset (`docs/05_ai_handoffs/arquivo/prompts_arte_tileset.md`)

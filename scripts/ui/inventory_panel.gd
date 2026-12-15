@@ -1,7 +1,7 @@
 extends Control
 class_name InventoryPanel
 
-## Inventário (menu de pausa > Inventário): só para ler, não equipa nada (isso é na Âncora).
+## Inventário (Select no controle, Tab/I no teclado; tela InventoryScreen): só para ler, não equipa nada (isso é na Âncora).
 ## À esquerda, a lista em seções: Itens (Eco, Lascas de Âmbar, Âmbar de Colosso, Fragmentos de
 ## Memória), Habilidades (as ganhas) e Memórias (magias e relíquias conhecidas). À direita, a
 ## selecionada: ícone, nome, tipo/quantidade, o que faz (descrição) e o que é (lore, entre aspas).
