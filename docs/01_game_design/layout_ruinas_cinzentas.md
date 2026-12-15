@@ -56,7 +56,7 @@ Meta: **25–35 minutos** na primeira vez (antes: ~8).
 | 5 | **Ponte das Correntes** | 4 × 1,5 | Abismo com morte (o único grande): lajes penduradas, ponte estreita. Ensina a sombra de eco. | 1 Oco na ponte + 2 voadores sobre o abismo | Parede rachada → atalho de volta | K (magia), para o voador |
 | 6 | **Poço da Galeria** | 2 × 4 | Sobe por beirais nas paredes e estátuas; 2 desvios. No topo, a **Estátua do Colosso Veloz → Dash**. | 2 Ocos + 1 voador | **Olhar Faminto** (desvio) | Shift ao ganhar o dash |
 | 7 | **Âncora do Colosso** ⚓ | 3 × 2 | Segunda Âncora. 3 gates de dash, cada um mais difícil. Abre o **atalho para 3**. | 2 Ocos | **Fôlego do Colosso** (atrás de um vão opcional) | — |
-| 8 | **Arena do Guardião** ☠ | 2 × 1,5 | Chefe (provisório até a arte do Guardião). | Chefe | — | — |
+| 8 | **Arena do Guardião** ☠ | 2 × 1,5 | Chefe: Guardião das Sombras (`boss_guardiao.tscn`). | Chefe | — | — |
 | 9 | **Câmara da Visão** | 1 × 1 | Visão animada; saída para o Santuário. | — | **Lança Cristalina** | — |
 
 ### Inimigo novo — escolhido: A, Mariposa de Cinza

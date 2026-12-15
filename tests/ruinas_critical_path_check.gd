@@ -358,7 +358,7 @@ func _play(label: String, steps: Array) -> void:
 				var door: Node = current_scene.get_node_or_null(s[1])
 				check(door == null or bool(door.get("_opening")), "%s: %s" % [label, s[2]])
 			"boss":
-				current_scene.get_node("GuardiaoProvisorio").call("_die")
+				current_scene.get_node("Guardiao").call("_die")
 				await _wait(0.5)
 				check(not current_scene.has_node("BossGate"), "%s: a porta abre com o chefe derrotado" % label)
 			"exit":

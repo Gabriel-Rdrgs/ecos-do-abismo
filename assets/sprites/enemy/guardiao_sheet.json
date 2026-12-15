@@ -1,0 +1,88 @@
+{
+  "cell_w": 210,
+  "cell_h": 216,
+  "baseline_y": 212,
+  "columns": 5,
+  "rows": {
+    "idle": {
+      "row": 0,
+      "frames": 5
+    },
+    "walk": {
+      "row": 1,
+      "frames": 4
+    },
+    "turn": {
+      "row": 2,
+      "frames": 3
+    },
+    "sweep_windup": {
+      "row": 3,
+      "frames": 5
+    },
+    "sweep": {
+      "row": 4,
+      "frames": 4
+    },
+    "sweep_recover": {
+      "row": 5,
+      "frames": 4
+    },
+    "recover": {
+      "row": 6,
+      "frames": 3
+    },
+    "charge_windup": {
+      "row": 7,
+      "frames": 4
+    },
+    "charge": {
+      "row": 8,
+      "frames": 4
+    },
+    "charge_stop": {
+      "row": 9,
+      "frames": 4
+    },
+    "rise_windup": {
+      "row": 10,
+      "frames": 4
+    },
+    "rise": {
+      "row": 11,
+      "frames": 4
+    },
+    "backhand": {
+      "row": 12,
+      "frames": 4
+    },
+    "phase_down": {
+      "row": 13,
+      "frames": 5
+    },
+    "phase_up": {
+      "row": 14,
+      "frames": 5
+    },
+    "sink": {
+      "row": 15,
+      "frames": 5
+    },
+    "emerge": {
+      "row": 16,
+      "frames": 5
+    },
+    "hurt": {
+      "row": 17,
+      "frames": 3
+    },
+    "death_a": {
+      "row": 18,
+      "frames": 5
+    },
+    "death_b": {
+      "row": 19,
+      "frames": 5
+    }
+  }
+}

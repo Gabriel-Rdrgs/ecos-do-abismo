@@ -11,6 +11,7 @@ O que faz:
   escala entre animações (altura_em_pe) e monta uma folha única com os pés alinhados.
   - Player (fundo magenta, destaque teal): assets/sprites/player/ecovagante_sheet.png
   - Oco Cinzento (fundo rosa, destaque laranja): assets/sprites/enemy/oco_sheet.png
+  - Guardião das Sombras (fundo magenta, destaque teal): assets/sprites/enemy/guardiao_sheet.png
   (+ .json com as medidas de cada folha)
 - Dummy de treino: sprite único, assets/sprites/enemy/dummy_treino.png
 - Altar de descanso: assets/sprites/world/altar_descanso.png
@@ -25,7 +26,7 @@ import json
 from pathlib import Path
 
 import numpy as np
-from PIL import Image
+from PIL import Image, ImageDraw
 from scipy import ndimage
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -265,6 +266,150 @@ def build_oco_sheet() -> None:
     sheet.save(out / "oco_sheet.png", optimize=True)
     (out / "oco_sheet.json").write_text(json.dumps(meta, indent=2))
     print("folha do Oco:", sheet.size, {k: v for k, v in meta.items() if k != "frames"})
+
+
+# Guardião das Sombras (chefe). Todas as tiras vieram no mesmo tamanho (2000 x 857) e na mesma escala:
+# o cavaleiro em pé mede GUARD_STAND_SRC px. Cada quadro é alinhado pelo pé (o ponto mais baixo do desenho).
+# (nome na folha, arquivo, quadros, âncora horizontal: "feet" = pernas, "head" = elmo/ombros)
+# Falta só G3b (2ª metade do andar): o jogo toca a 1ª metade do andar em laço.
+GUARD_ANIMS = [
+    ("idle", "guardiao_idle_tira.jpg", 5, "feet"),
+    ("walk", "guardiao_andar_a_tira.jpg", 4, "feet"),
+    ("turn", "guardiao_virar_tira.jpg", 3, "feet"),
+    ("sweep_windup", "guardiao_golpe_largo_aviso_tira.jpg", 5, "feet"),
+    ("sweep", "guardiao_golpe_largo_golpe_tira.jpg", 4, "feet",
+     [(2, [(1380, 560), (1480, 610), (1580, 680), (1580, 730), (1380, 730)])]),  # ponta da glaive do 3º quadro
+    ("sweep_recover", "guardiao_golpe_largo_recupera_tira.jpg", 4, "feet"),
+    ("recover", "guardiao_ascendente_recupera_tira.jpg", 3, "feet"),
+    ("charge_windup", "guardiao_investida_aviso_tira.jpg", 4, "feet"),
+    ("charge", "guardiao_investida_corrida_tira.jpg", 4, "feet"),
+    ("charge_stop", "guardiao_investida_freada_tira.jpg", 4, "feet"),
+    ("rise_windup", "guardiao_ascendente_aviso_tira.jpg", 4, "feet"),
+    ("rise", "guardiao_ascendente_golpe_tira.jpg", 4, "feet"),
+    ("backhand", "guardiao_reves_tira.jpg", 4, "feet"),
+    ("phase_down", "guardiao_fase_queda_tira.jpg", 5, "head"),
+    ("phase_up", "guardiao_fase_levanta_tira.jpg", 5, "feet"),
+    ("sink", "guardiao_sombra_afunda_tira.jpg", 5, "feet"),
+    ("emerge", "guardiao_sombra_emerge_tira.jpg", 5, "feet"),
+    ("hurt", "guardiao_dano_tira.jpg", 3, "feet"),
+    ("death_a", "guardiao_morte_a_tira.jpg", 5, "head"),
+    ("death_b", "guardiao_morte_b_tira.jpg", 5, "feet"),
+]
+GUARD_STAND_SRC = 755   # altura do cavaleiro em pé nas tiras (idle)
+GUARD_STAND_PX = 192    # na folha (o jogo desenha a 0,5: 96 px = 3 tiles)
+GUARD_COLUMNS = 5
+
+
+def split_frames_cut(rgba: np.ndarray, n: int, thr: int = 40, claims: list = ()) -> list:
+    """Separa n quadros de uma tira em que os desenhos quase se encostam (a glaive de um quadro
+    entra na faixa do vizinho). O corpo de cada quadro é o maior pedaço que cai na sua faixa; cada
+    pedaço solto (glaive, rastro, fumaça) vai para a faixa onde fica o seu centro.
+    claims: [(quadro, [(x, y), ...])] — polígonos (em px da tira) cujos pixels são daquele quadro à força,
+    para quando dois desenhos se tocam de verdade (ex.: a ponta da glaive no manto do vizinho). Se dois corpos estão grudados
+    (um pedaço só), ele é cortado na coluna mais vazia entre eles. Devolve (recorte, x0, y0)."""
+    mask = rgba[..., 3] > thr
+    lab, num = ndimage.label(mask, structure=np.ones((3, 3)))
+    h, w = mask.shape
+    cell = w / n
+    sizes = np.bincount(lab.ravel(), minlength=num + 1)
+    sizes[0] = 0
+    slices = ndimage.find_objects(lab)
+    centers = [((sl[1].start + sl[1].stop) / 2.0 if sl else -1) for sl in slices]
+    # corpo de cada faixa = maior pedaço cujo centro cai nela (ou, se nenhum, o que mais a ocupa)
+    bodies = []
+    for f in range(n):
+        lo, hi = f * cell, (f + 1) * cell
+        cand = [c for c in range(1, num + 1) if lo <= centers[c - 1] < hi and sizes[c] >= 0.2 * sizes.max()]
+        if not cand:
+            band = lab[:, int(lo):int(hi)]
+            cnt = np.bincount(band.ravel(), minlength=num + 1)
+            cnt[0] = 0
+            cand = [int(cnt.argmax())]
+        bodies.append(max(cand, key=lambda c: sizes[c]))
+    owner = np.full(mask.shape, -1, dtype=int)
+    cols = mask.sum(axis=0)
+    for f, c in enumerate(bodies):
+        shared = [g for g, d in enumerate(bodies) if d == c]
+        if len(shared) == 1:
+            owner[lab == c] = f
+            continue
+        if f != shared[0]:
+            continue
+        # corpos grudados: corta na coluna mais vazia entre os centros de faixa vizinhos
+        cuts = [0]
+        for g in shared[1:]:
+            lo, hi = int((g - 0.35) * cell), int((g + 0.35) * cell)
+            cuts.append(lo + int(np.argmin(cols[lo:hi])))
+        cuts.append(w)
+        sub = lab == c
+        xs = np.arange(w)
+        for k, g in enumerate(shared):
+            owner[sub & ((xs >= cuts[k]) & (xs < cuts[k + 1]))[None, :]] = g
+    # pedaços soltos (glaive caída, rastro, fumaça): para a faixa onde fica o centro deles
+    for c in range(1, num + 1):
+        if c in bodies or slices[c - 1] is None:
+            continue
+        sl = slices[c - 1]
+        sub = lab[sl] == c
+        owner[sl][sub] = min(n - 1, int(centers[c - 1] // cell))
+    for f, poly in claims:
+        pm = Image.new("L", (w, h), 0)
+        ImageDraw.Draw(pm).polygon(poly, fill=255)
+        owner[(np.asarray(pm) > 0) & mask] = f
+    frames = []
+    for f in range(n):
+        keep = owner == f
+        near = (ndimage.binary_dilation(keep, iterations=3) & (owner < 0)) | keep  # borda suave
+        fr = rgba.copy()
+        fr[..., 3] = np.where(near, fr[..., 3], 0)
+        ys2, xs2 = np.nonzero(fr[..., 3] > 0)
+        frames.append((fr[ys2.min():ys2.max() + 1, xs2.min():xs2.max() + 1], int(xs2.min()), int(ys2.min())))
+    return frames
+
+
+def _guard_anchor(fr: np.ndarray, mode: str) -> float:
+    """x do eixo do corpo no quadro já reduzido. "feet": mediana dos pixels opacos na faixa das canelas
+    (a glaive erguida e o manto não puxam o centro); "head": faixa do elmo e dos ombros."""
+    ys, xs = np.nonzero(fr[..., 3] > 40)
+    bottom = ys.max()
+    if mode == "head":
+        top, h = ys.min(), bottom - ys.min()
+        band = (ys > top + 0.05 * h) & (ys < top + 0.30 * h)
+    else:
+        band = (ys > bottom - 0.22 * GUARD_STAND_PX) & (ys < bottom - 0.04 * GUARD_STAND_PX)
+    return float(np.median(xs[band])) if band.any() else fr.shape[1] / 2.0
+
+
+def build_guardiao_sheet() -> None:
+    """Folha do Guardião das Sombras: uma linha por animação, pés na linha de base de cada célula."""
+    s = GUARD_STAND_PX / GUARD_STAND_SRC
+    anims = {}
+    for name, file, n, mode, *claims in GUARD_ANIMS:
+        rgba = key_color(SRC / file, TEAL, MAGENTA)
+        frames = []
+        for crop, _x0, _y0 in split_frames_cut(rgba, n, claims=claims[0] if claims else ()):
+            im = Image.fromarray(crop).resize(
+                (max(1, round(crop.shape[1] * s)), max(1, round(crop.shape[0] * s))), Image.LANCZOS)
+            fr = np.asarray(im)
+            frames.append((fr, _guard_anchor(fr, mode)))
+        anims[name] = frames
+    left = max(ax for v in anims.values() for _, ax in v)
+    right = max(fr.shape[1] - ax for v in anims.values() for fr, ax in v)
+    half = int(np.ceil(max(left, right))) + 4
+    cw = 2 * half
+    above = max(fr.shape[0] for v in anims.values() for fr, _ in v)
+    base = above + 4
+    ch = base + 4
+    sheet = Image.new("RGBA", (cw * GUARD_COLUMNS, ch * len(anims)), (0, 0, 0, 0))
+    meta = {"cell_w": cw, "cell_h": ch, "baseline_y": base, "columns": GUARD_COLUMNS, "rows": {}}
+    for r, (name, frames) in enumerate(anims.items()):
+        for c, (fr, ax) in enumerate(frames):
+            sheet.alpha_composite(Image.fromarray(fr), (int(round(c * cw + half - ax)), r * ch + base - fr.shape[0]))
+        meta["rows"][name] = {"row": r, "frames": len(frames)}
+    out = ROOT / "assets" / "sprites" / "enemy"
+    sheet.save(out / "guardiao_sheet.png", optimize=True)
+    (out / "guardiao_sheet.json").write_text(json.dumps(meta, indent=2))
+    print("folha do Guardião:", sheet.size, {k: v for k, v in meta.items() if k != "rows"})
 
 
 def _eye_position(rgba: np.ndarray, x0: int, x1: int) -> tuple | None:
@@ -771,6 +916,7 @@ if __name__ == "__main__":
     build_player_sheet()
     build_oco_sheet()
     build_moth_sheet()
+    build_guardiao_sheet()
     build_dummy()
     build_altar()
     build_ui()

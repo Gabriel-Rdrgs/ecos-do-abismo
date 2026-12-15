@@ -534,19 +534,14 @@ func _run() -> void:
 	finish("ruinas_07_ancora_colosso.tscn", 64, fy(-12.5), fy(9))
 
 	# 8. Arena do Guardião: chão largo, duas lajes fixas para fugir da investida. A porta da direita
-	#    é um pilar que só some quando o chefe (Oco grande provisório) morre.
+	#    é um pilar que só some quando o chefe (Guardião das Sombras, scenes/enemy/boss_guardiao.tscn) morre.
 	begin("Ruinas08Arena")
 	load_map("08_arena.txt")
 	place_marks()
 	door_left(4, "ruinas_07_ancora_colosso.tscn")
 	door_right(40, 4, "ruinas_09_visao.tscn")
-	var boss: Node2D = inst("res://scenes/enemy/enemy_basic.tscn", room, "GuardiaoProvisorio", Vector2(mx(26), fy(4) - 39))
-	boss.modulate = Color(0.55, 0.55, 0.72)
-	boss.scale = Vector2(1.5, 1.5)
-	boss.set("attack_damage", 60)
-	boss.set("max_hp", 450)
-	boss.set("eco_reward", 400)
-	boss.set("fade_on_death", false)
+	var boss: Node2D = inst("res://scenes/enemy/boss_guardiao.tscn", room, "Guardiao", Vector2(mx(26), fy(4) - 1))
+	boss.set("start_facing", -1) # olhando para a entrada
 	var gate: Node = inst("res://scenes/world/boss_gate.tscn", room, "BossGate", Vector2(cx(40) + 16, fy(4) - 64))
 	gate.set("boss", boss)
 	deco("estatua_colosso.png", cx(6), fy(4), true)
