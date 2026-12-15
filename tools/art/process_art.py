@@ -622,7 +622,7 @@ def build_spikes() -> None:
     _save_rgba(out, ROOT / "assets" / "sprites" / "world" / "ruinas" / "espinhos_tira.png")
 
 
-# Colosso semienterrado (docs/05_ai_handoffs/prompts_arte_colossos.md): pintado sobre o molde de 10 x 12 tiles.
+# Colosso semienterrado (docs/05_ai_handoffs/arquivo/prompts_arte_colossos.md): pintado sobre o molde de 10 x 12 tiles.
 # A IA não entrega no tamanho exato, então a escala vem dos próprios degraus: topo do capuz (linha 0) e topo
 # do pilar da mão (linha 6) medidos na imagem. Saída a 2x (64 px por tile): 640 x 768, desenhada em 320 x 384.
 # fonte -> textura; a variação "_b" é opcional (o 2º colosso usa a 1ª arte enquanto ela não existir)

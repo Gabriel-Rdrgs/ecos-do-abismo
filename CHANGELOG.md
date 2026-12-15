@@ -6,9 +6,11 @@
 - Sala 5 (Ponte das Correntes) era beco sem saída: uma coluna do chão ao teto fechava o patamar da saída. A coluna saiu; do patamar se anda até a porta. O patamar ganhou 1 coluna à esquerda (o pulo da laje que vira até ele estava no limite do alcance).
 
 ### Changed
+- `docs/05_ai_handoffs/` limpo: os prompts de arte já integrados e os handoffs antigos foram para `docs/05_ai_handoffs/arquivo/` (com índice).
 - Sala 5 com dois caminhos: o principal (a ponte, até a porta) e um opcional mais difícil — subida pelas lajes do 2º pilar até um alçapão, galeria de cima com fosso de espinhos (pogo), Mariposa e parede rachada guardando o **Coração de Âmbar**; a galeria desce no patamar da saída. O túnel que voltava até a entrada saiu.
 
 ### Added
+- Prompts de arte do chefe Guardião das Sombras (`docs/05_ai_handoffs/prompts_arte_guardiao.md`): conceito, tabela de golpes com aviso/fuga/castigo, duas fases, corte ascendente que impede o pogo infinito, 22 tiras com 3–5 quadros cada.
 - Teste `tests/ruinas_critical_path_check.gd`: anda a rota crítica de porta a porta (salas 1→9, sem teletransporte, Dash só depois de ganhá-lo na sala 6) e cada caminho opcional até a recompensa (Fragmentos das salas 2 e 4, Coração de Âmbar, Olhar Faminto, Fôlego do Colosso, atalho 7→3).
 - Áreas 5–9 no layout v2 (geradas por `build_ruinas_v2.gd`): Ponte das Correntes (abismo, ponte em pilares, lajes, atalho pelo túnel do teto), Poço da Galeria (4 andares, Dash no topo, nicho do Olhar Faminto), Âncora do Colosso (3 vãos com dash, Fôlego só com dash, Veio de Âmbar), Arena (lajes para fugir da investida) e Câmara da Visão.
 - Atalho sala 7 → sala 3: poço no último patamar da Âncora do Colosso → corredor da sacada do Limiar, atrás da porta que só abre por esse lado.
@@ -30,7 +32,7 @@
 - KillZone: área de morte instantânea para quedas em buracos
 - Sinais `died` e `respawned` no player; `player_respawned` no GameManager
 
-- Prompts de geração de arte do Player Feel Pass 1 (`docs/05_ai_handoffs/prompts_arte_player_feel_1.md`)
+- Prompts de geração de arte do Player Feel Pass 1 (`docs/05_ai_handoffs/arquivo/prompts_arte_player_feel_1.md`)
 
 - Artes do Player Feel Pass 1: folha do Eco-Vagante (idle, run, jump, attack, dash, cast, hurt, death), VFX (slash, dash, dardo de eco, hit), chão e fundo das Ruínas Cinzentas
 - `tools/art/process_art.py`: remove o fundo das artes geradas, separa quadros, normaliza escala e monta a folha do player; originais em `assets/source/` (ignorado pelo Godot)
@@ -54,16 +56,16 @@
 - Save em disco (`SaveManager`, `user://saves/save_01.json`): salva ao descansar, morrer, recuperar o eco e fechar a janela; guarda fase, último altar, eco, eco perdido (sombra) e altares acesos
 - Tela de título: "Continuar" (só com save válido), "Novo jogo" no lugar de "Começar"
 - Eco como recurso próprio: inimigos dão eco ao morrer (`EnemyBase.eco_reward`, Oco 40); HUD mostra "Eco: N"
-- Prompts de arte da HUD (`docs/05_ai_handoffs/prompts_arte_hud.md`)
+- Prompts de arte da HUD (`docs/05_ai_handoffs/arquivo/prompts_arte_hud.md`)
 - Cura com Lascas de Âmbar (`PlayerAmber`, tecla Q): 3 no começo, 150 HP após 0,45 s (+0,3 s de recuperação), dano antes da cura interrompe; recarregam ao descansar e ao renascer; contador na HUD com ícone cheio/gasto
 - Artes da cura: animação `heal` do Eco-Vagante (linha 7 da folha), efeito de veias de luz âmbar, ícones da lasca e Veio de Âmbar
-- Conceito da cura: **Âmbar dos Colossos** (GDD 7.4) e prompts de arte (`docs/05_ai_handoffs/prompts_arte_ambar.md`)
+- Conceito da cura: **Âmbar dos Colossos** (GDD 7.4) e prompts de arte (`docs/05_ai_handoffs/arquivo/prompts_arte_ambar.md`)
 - Menu de pausa (Esc): Continuar, Voltar ao título e Sair do jogo; salva antes de sair
 - Âncora de Eco (novo nome do checkpoint): descansar com E abre o menu da Âncora (`RestMenu`) com "Subir de nível", "Memórias" (em breve) e "Levantar"
 - Subir de nível gastando Eco (`Leveling`, curva Souls: 80 × 1,1^(nível−2)); escolha os pontos com ↑↓ e ←→ (ou −/+), veja vida, stamina, mana e dano antes de confirmar; nível e atributos vão no save
 - `PlayerStats.level`, `to_dict()`/`from_dict()`; `Player.apply_stats()`
 - Sequência do descanso na Âncora: o Eco-Vagante se ajoelha (`PlayerRest`, estado `REST`, sem dano), na primeira vez a Âncora desperta (luz se junta, a chama nasce, letreiro "Âncora de Eco desperta"), nas outras a chama pulsa; o menu surge animado e ao sair o personagem levanta
-- Prompts de arte da Âncora (`docs/05_ai_handoffs/prompts_arte_ancora.md`): ajoelhar/descansar (R1) e despertar da chama (R2)
+- Prompts de arte da Âncora (`docs/05_ai_handoffs/arquivo/prompts_arte_ancora.md`): ajoelhar/descansar (R1) e despertar da chama (R2)
 - Tela de **Memórias** na Âncora de Eco: equipar magias e relíquias com espaços de memória (capacidade 3 + INT/FTH + Fragmentos), requisito de atributo, detalhes e aviso; salva na hora
 - `MemoryData` (`data/memories/*.tres`), `MemoryCatalog`, `PlayerMemories`; magias conjuradas a partir da memória ativa; tecla **R** (`switch_spell`) troca a magia; HUD mostra a magia ativa
 - Lança Cristalina (perfura), relíquias Olhar Faminto (+25% Eco), Fôlego do Colosso (+40% regen de stamina), Coração de Âmbar (+40% cura do âmbar)
@@ -79,12 +81,12 @@
 - Fonte Alegreya SC (licença OFL) e tema `assets/ui/tema_padrao.tres`, usados na HUD e no aviso do altar
 - Ícones das teclas (E, J, K, A, D, Espaço, Shift), placa de texto e logotipo "Ecos do Abismo" em `assets/ui/`
 - `process_art.py`: opção `solid_core` (o miolo do desenho mantém a cor original; evita cinza-azulado virar verde)
-- Prompts de arte do altar e das letras do jogo (`docs/05_ai_handoffs/prompts_arte_altar_e_letras.md`)
+- Prompts de arte do altar e das letras do jogo (`docs/05_ai_handoffs/arquivo/prompts_arte_altar_e_letras.md`)
 - Arte do Oco Cinzento (inimigo básico): folha `assets/sprites/enemy/oco_sheet.png` com andar, aviso, golpe, recuperação, dano e morte; `enemy_basic_visuals.gd` toca as animações pelos sinais da IA (`ai_state_changed`)
 - Arte do boneco de treino (`assets/sprites/enemy/dummy_treino.png`) no lugar do ícone do Godot
 - `tools/art/process_art.py` remove qualquer cor de fundo lisa (antes só magenta) e gera a folha do Oco e o dummy
-- Prompts de arte do primeiro inimigo, com proposta de conceito "Oco Cinzento" (`docs/05_ai_handoffs/prompts_arte_inimigo_basico.md`)
-- Prompts de arte do tileset das Ruínas Cinzentas: miolo, chão, parede, teto, quinas, plataforma atravessável e decoração (`docs/05_ai_handoffs/prompts_arte_tileset.md`)
+- Prompts de arte do primeiro inimigo, com proposta de conceito "Oco Cinzento" (`docs/05_ai_handoffs/arquivo/prompts_arte_inimigo_basico.md`)
+- Prompts de arte do tileset das Ruínas Cinzentas: miolo, chão, parede, teto, quinas, plataforma atravessável e decoração (`docs/05_ai_handoffs/arquivo/prompts_arte_tileset.md`)
 - Transição entre salas: `RoomExit` (porta/borda) leva a outra cena e põe o player na `RoomEntry` certa, com tela preta (`ScreenFade`, no GameManager). Vida, stamina, mana, lascas, eco, atributos e memórias vão junto
 - Script padrão de sala (`scripts/world/room.gd`) e duas salas de teste (`scenes/world/test_rooms/`)
 - `Player.enter_transition()`, `Player.restore_vitals()`, `PlayerAmber.set_current_shards()`
@@ -120,7 +122,7 @@
 
 - **Mariposa de Cinza** (`scenes/enemy/enemy_moth.tscn`, `EnemyMoth`): inimigo voador. Flutua em onda perto de casa; ao ver o player (área de 200 px e sem parede no meio) ergue as asas e recua (aviso, 0,55 s), mergulha em linha reta (340 px/s, até ~255 px) e só machuca no mergulho (30); fica tonta 0,5 s e volta para casa. Golpe no aviso/mergulho cancela o ataque; 70 de vida (3 golpes de espada); dá 30 de eco; cai ao morrer. Visual provisório de polígonos; uma na `test_level`
 - `tests/moth_check.gd`: flutuar, não atacar sem ver, aviso com recuo, mergulho que machuca, volta, golpe cancela, pogo nela, 3 golpes e queda
-- Prompts da arte da Mariposa (`docs/05_ai_handoffs/prompts_arte_mariposa.md`)
+- Prompts da arte da Mariposa (`docs/05_ai_handoffs/arquivo/prompts_arte_mariposa.md`)
 
 - **Arte da Mariposa de Cinza** (`mariposa_sheet.png`, gerada por `build_moth_sheet()` no `process_art.py`): flutuar, aviso, mergulho (girado na direção do mergulho), tonta, dano e morte desfazendo em cinzas enquanto cai. Cada tira tem sua escala e o quadro é centrado no corpo a partir do olho
 - **IA da Mariposa refeita** (inspirada nos voadores do Hollow Knight): depois de ver o player ela o persegue e fica rondando acima e ao lado dele, sem voltar para casa entre os ataques; no aviso a mira acompanha o player (e prevê a corrida) e só trava no fim; o mergulho sempre sai depois do aviso. Só volta para casa se o player fugir para longe (420 px). Ficar parado ou correr reto leva o golpe; virar, pular ou dar dash na hora certa desvia
@@ -150,7 +152,7 @@
 - Salão dos Colossos com menos correntes: 7 lajes (antes 10) alternadas com dois arcos de pedra e torre em degraus; correntes mais finas e apagadas para não poluir a tela
 - Salão dos Colossos: escadaria de volta à entrada para quem cai, 6 Ocos e 1 Mariposa no chão de baixo, nicho secreto movido para o pé da torre
 - Gerador: `hang()` para decoração pendurada; teste que impede decoração flutuando
-- Colossos semienterrados (`Colossus`) no lugar dos arcos do Salão: plataformas por cima e morro escalável para quem cai entre eles (arte provisória; prompt e molde em `docs/05_ai_handoffs/prompts_arte_colossos.md`)
+- Colossos semienterrados (`Colossus`) no lugar dos arcos do Salão: plataformas por cima e morro escalável para quem cai entre eles (arte provisória; prompt e molde em `docs/05_ai_handoffs/arquivo/prompts_arte_colossos.md`)
 - Salão dos Colossos: rota de baixo vira só caminho de volta (colossos com costas lisas, torre lisa); um único Veio de Âmbar, na sacada da saída, como prêmio da rota de cima
 - Colosso: costas com contorno curvo de manto (antes era um corte reto); molde e prompt atualizados
 - Arte do colosso semienterrado integrada (`build_colossus` em `process_art.py`); a colisão do colosso agora segue o contorno da arte

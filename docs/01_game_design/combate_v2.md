@@ -144,7 +144,7 @@ Lajes balançando, correntes de ar e elevadores ficam para os biomas seguintes.
 6. **Espinhos não matam, mas o dano é relevante.** Proposta inicial: **25% da vida máxima** (mínimo 30)
    e volta ao último chão seguro; ajustável no Inspector.
 7. **Ordem:** primeiro a **arte do Vagante** (golpe para cima, para baixo e pogo, com a espada inicial;
-   prompts em `docs/05_ai_handoffs/prompts_arte_ataques_direcionais.md`) → Mariposa de Cinza →
+   prompts em `docs/05_ai_handoffs/arquivo/prompts_arte_ataques_direcionais.md`) → Mariposa de Cinza →
    espinhos → Áreas 1–4 → pesado + postura → Áreas 5–9 → Técnicas (carregados, Ground Pound) →
    machado e lâminas com a arte deles.
 

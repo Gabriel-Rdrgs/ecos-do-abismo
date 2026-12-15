@@ -21,6 +21,7 @@ Itens organizados por prioridade e área. Cada item deve ser pequeno o suficient
 - [x] Criar prompts.md
 - [x] Criar ROADMAP_DETALHADO.md
 - [x] Criar prompts de handoff para cada chat especializado
+- [x] Limpar `docs/05_ai_handoffs/`: prompts já usados foram para `arquivo/` (índice em `arquivo/README.md`)
 
 ---
 
@@ -43,7 +44,7 @@ Itens organizados por prioridade e área. Cada item deve ser pequeno o suficient
 ---
 
 ## P1 — Player Feel Pass 1
-- [x] Definir assets mínimos para animação (ver animation_bible.md) — prompts em `docs/05_ai_handoffs/prompts_arte_player_feel_1.md`
+- [x] Definir assets mínimos para animação (ver animation_bible.md) — prompts em `docs/05_ai_handoffs/arquivo/prompts_arte_player_feel_1.md`
 - [x] Gerar assets mínimos no ChatGPT/Gemini usando os prompts (desenvolvedor)
 - [x] Processar artes para o Godot (fundo removido, folha do player) — `tools/art/process_art.py`
 - [x] Criar visual provisório do personagem com AnimationPlayer
@@ -75,7 +76,7 @@ Itens organizados por prioridade e área. Cada item deve ser pequeno o suficient
 
 ## P1 — Cura: Âmbar dos Colossos (GDD 7.4)
 - [x] Cargas de cura, interrupção por dano, recarga no altar, upgrade coletável e save 
-- [x] Prompts de arte do âmbar (`docs/05_ai_handoffs/prompts_arte_ambar.md`)
+- [x] Prompts de arte do âmbar (`docs/05_ai_handoffs/arquivo/prompts_arte_ambar.md`)
 - [x] Gerar as artes A1–A4 (desenvolvedor)
 - [x] Integrar as artes e renomear frasco → âmbar no código (`PlayerAmber`, `AmberVein`)
 - [x] Eco Residual: recuperar parte do rastro da barra de vida acertando inimigos logo após levar dano (2 s, 25%)
@@ -122,7 +123,7 @@ Itens organizados por prioridade e área. Cada item deve ser pequeno o suficient
 - [ ] Primeira visão animada (prompts em `docs/05_ai_handoffs/prompts_arte_visao.md`)
 - [ ] Fundo em camadas com parallax, névoa, partículas e sujeira na tela
 - Tileset
-  - [x] Prompts de arte do tileset (`docs/05_ai_handoffs/prompts_arte_tileset.md`)
+  - [x] Prompts de arte do tileset (`docs/05_ai_handoffs/arquivo/prompts_arte_tileset.md`)
   - [x] Gerar as imagens (T1–T6, D1, D2)
   - [x] Integrar num `TileMapLayer` (colisão na Layer 5, plataforma one-way) e trocar o chão da `test_level`
 - [x] Definir tiles provisórios coerentes com art_bible
@@ -130,7 +131,10 @@ Itens organizados por prioridade e área. Cada item deve ser pequeno o suficient
 - [x] Criar primeiro fluxo tutorial (placas de tecla `TutorialHint` nas salas 1, 2, 5, 6 e 7)
 - [x] Posicionar primeiro inimigo funcional com IA simples (patrulha + ataque)
 - [ ] Criar primeiro encontro guiado
-- [ ] Definir primeiro chefe placeholder (Guardião das Sombras)
+- Guardião das Sombras (chefe; golpes, fases e avisos em `docs/05_ai_handoffs/prompts_arte_guardiao.md`)
+  - [x] Prompts de arte G1–G12 (cavaleiro com glaive; golpe largo, investida, corte ascendente anti-pogo, 2 fases, passo de sombra; 4–10 quadros por golpe)
+  - [ ] Gerar as artes G1–G12 (desenvolvedor)
+  - [ ] Recortar a folha e montar a cena do chefe com a IA (avisos longos, castigo largo, regra anti-pogo)
 
 ---
 

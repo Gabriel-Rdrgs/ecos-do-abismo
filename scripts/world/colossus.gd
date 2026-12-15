@@ -9,7 +9,7 @@ class_name Colossus
 ##   - lado ESQUERDO liso (costas e manto): o chão de baixo nunca vira atalho para a frente.
 ## Origem: canto de cima à esquerda do molde (10 x 12 tiles). O chão da sala fica logo abaixo da linha 11.
 ## Não espelhe (`flip_h` é só para outras salas que precisem do lado liso à direita).
-## A arte vem de `art` (desenhada sobre o molde: docs/05_ai_handoffs/prompts_arte_colossos.md); sem arte,
+## A arte vem de `art` (desenhada sobre o molde: docs/05_ai_handoffs/arquivo/prompts_arte_colossos.md); sem arte,
 ## desenha uma silhueta provisória de pedra.
 
 const TILE := 32.0

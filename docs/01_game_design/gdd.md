@@ -456,7 +456,7 @@ Duas opções (decidir na implementação):
 - **Lascas de Âmbar** (cargas de cura): começam em 3; cada uma cura 150 HP depois de 0,7 s exposto (dano interrompe e a lasca se perde). Recarregam ao descansar numa Âncora de Eco.
 - **Veio de Âmbar** (upgrade, raro: um por nível): encontrado em restos de colossos; dá um **Âmbar de Colosso** (fica na bolsa, coletado uma vez só). Só ao **queimá-lo numa Âncora de Eco** (opção do menu da Âncora) ele vira +1 lasca para sempre: a memória do colosso é oferecida à chama.
 - Cor da cura: **âmbar quente**, distinta do teal (Eco), do azul (mana) e do vermelho (vida).
-- Arte: `docs/05_ai_handoffs/prompts_arte_ambar.md`.
+- Arte: `docs/05_ai_handoffs/arquivo/prompts_arte_ambar.md`.
 - **Eco Residual:** ao levar dano, a parte perdida fica como rastro claro na barra de vida por **2 s** (cada novo dano reinicia); cada golpe de espada nesse tempo recupera **25% do dano causado**, até o rastro acabar. Incentiva contra-atacar em vez de fugir. A magia não recupera.
 
 ---

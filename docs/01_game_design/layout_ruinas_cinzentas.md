@@ -162,6 +162,8 @@ A **Coração de Âmbar** fica para o Santuário/próximo bioma.
 4. Mais à frente, **dois Ocos** espaçados: o segundo só percebe o player quando o primeiro está quase morto.
 
 ### Guardião das Sombras (proposta)
+> **Atualizado em 15/12/2026:** o moveset valendo (golpe largo, investida, corte ascendente anti-pogo; fase 2 com combo e passo de sombra) e os prompts de arte estão em `docs/05_ai_handoffs/prompts_arte_guardiao.md`. A lista abaixo é a ideia original.
+
 Cavaleiro de sombra, maior que o Oco (~1,5×), como se fosse o eco de um guardião dos Colossos.
 - **Golpe largo** (aviso longo, igual ao Oco, mas alcance maior).
 - **Investida** pela arena (aviso: se agacha e brilha teal; desviar com dash ou pulo).
