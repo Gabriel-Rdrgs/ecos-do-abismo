@@ -19,6 +19,9 @@ uniform vec4 color_mid : source_color = vec4(0.95, 0.32, 0.06, 1.0);
 uniform vec4 color_core : source_color = vec4(1.0, 0.72, 0.3, 1.0);
 // Some nas bordas esquerda/direita (para não cortar reto nas paredes do buraco).
 uniform float edge_fade = 0.06;
+// Some perto do topo do retângulo: as pontas das chamas apagam antes de chegar na borda
+// (sem isso, a chama mais alta parecia "recortada por um quadrado").
+uniform float top_fade = 0.4;
 
 void fragment() {
 	vec2 uv = UV;
@@ -36,5 +39,6 @@ void fragment() {
 	vec3 col = mix(color_tip.rgb, color_mid.rgb, smoothstep(0.0, 0.5, heat));
 	col = mix(col, color_core.rgb, smoothstep(0.55, 1.0, heat));
 	float side = smoothstep(0.0, edge_fade, uv.x) * smoothstep(0.0, edge_fade, 1.0 - uv.x);
-	COLOR = vec4(col * flame * intensity * side, 1.0);
+	float top = smoothstep(0.0, top_fade, uv.y);
+	COLOR = vec4(col * flame * intensity * side * top, 1.0);
 }

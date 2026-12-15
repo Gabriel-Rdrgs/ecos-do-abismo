@@ -253,7 +253,7 @@ func hint(c: int, floor_row: int, keys: Array, text: String, letters := PackedSt
 
 ## Decoração em pé no chão (y = topo do chão). back = atrás do cenário, menor e apagada na névoa.
 ## Lápide de runa azul com lore (LoreStone): "E  Ler" abre o texto de data/lore/<lore_id>.tres.
-## Poucas por nível (decisão do dev, 15/12): nas Ruínas, 2 no caminho (salas 5 e 7) e 1 depois do chefe
+## Poucas por nível (decisão do dev, 15/12): nas Ruínas, 2 no caminho (sala 5 na entrada, sala 7) e 1 depois do chefe
 ## (sala 9). A runa azul quer dizer "dá para ler": não use a estela como decoração solta.
 func lore_stone(lore_id: String, x: float, y: float) -> void:
 	var lore: Node = inst("res://scenes/world/lore_stone.tscn", room.get_node("Decor"), "Lapide_" + lore_id, Vector2(x, y))
@@ -335,7 +335,7 @@ func abyss(x0: float, x1: float, top: float) -> void:
 	k.set_script(load("res://scripts/world/kill_zone.gd"))
 	k.position = Vector2((x0 + x1) / 2.0, top + 48.0)
 	k.collision_layer = 0
-	k.collision_mask = 1
+	k.collision_mask = 1 | 8 # corpo do player + HurtBox dos inimigos
 	k.monitorable = false
 	own(k, room)
 	var shape := CollisionShape2D.new()
@@ -481,13 +481,14 @@ func _run() -> void:
 	door_right(96, -1, "ruinas_06_galeria.tscn")
 	abyss(cx(10), cx(80), fy(8))
 	hint(46, 0, [], "Magia: acerta de longe", PackedStringArray(["K"]))
+	# aviso das chamas logo na entrada, antes do 1º buraco (decisão do dev, 15/12)
+	lore_stone("estela_abismo", cx(7), fy(0))
 	deco("estatua_colosso.png", cx(5), fy(0), true)
 	deco("estatua_colosso.png", cx(91), fy(-1), true)
 	deco("deco_coluna_quebrada.png", cx(39), fy(0))
 	deco("deco_entulho.png", cx(18), fy(0))
 	deco("deco_cristais.png", cx(94), fy(-1))
 	memory("FolegoDoColosso", "folego_do_colosso", 76, -9)
-	lore_stone("estela_eco_perfeito", cx(78), fy(-9))
 	deco("deco_cristais.png", cx(72), fy(-9))
 	deco("deco_entulho.png", cx(45), fy(-9))
 	hang("deco_estandarte.png", cx(10), fy(-8))

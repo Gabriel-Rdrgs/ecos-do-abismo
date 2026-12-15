@@ -25,17 +25,6 @@ Para usar num nível futuro: crie `data/lore/<id>.tres` (ver `scripts/systems/lo
 
 *— escrita dos Colossos*
 
-## Estela da Borda (`estela_abismo`)
-
-> Não se debruce.
-> O fogo lá embaixo não queima a carne:
-> queima o que você foi.
->
-> Cavamos o Abismo para guardar os ecos que transbordavam.
-> Não cavamos fundo o bastante.
-
-*— aviso talhado às pressas*
-
 ## Estela Raspada (`estela_raspada`)
 
 > Esta pedra foi raspada a cinzel.
@@ -46,3 +35,15 @@ Para usar num nível futuro: crie `data/lore/<id>.tres` (ver `scripts/systems/lo
 > como uma ferida que se recusa a fechar.
 
 *— selo do Conclave da Lótus Branca*
+
+## Estela Rachada (`estela_eco_perfeito`)
+
+Estava no fim da sala 5 (galeria de cima); trocada pela Estela da Borda, que avisa das chamas logo na entrada.
+
+> Quisemos um ser que lembrasse de tudo.
+> Demos a ele cada canção, cada luto, cada nome.
+>
+> Ele abriu os olhos e gritou,
+> pois lembrar de tudo é não ter onde se esconder.
+
+*— a rachadura atravessa a última linha*

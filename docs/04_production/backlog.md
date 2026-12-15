@@ -137,6 +137,8 @@ Itens organizados por prioridade e área. Cada item deve ser pequeno o suficient
 - [ ] Revisar os textos de lore (rascunhos) — dev
 - [x] Inventário no menu de pausa, com a lore dos itens, habilidades e memórias
 - [x] Lápides: só 3 nas Ruínas (salas 5, 7 e 9); textos tirados em `docs/01_game_design/lore_reserva.md`
+- [x] Inimigos morrem no abismo e nos espinhos (chefe imune) — `tests/hazard_kill_check.gd`
+- [x] Sala 5: aviso das chamas (Estela da Borda) na entrada
 - [ ] Tela de créditos no jogo (obrigatória para as músicas CC-BY; lista em `docs/creditos.md`)
 - Tileset
   - [x] Prompts de arte do tileset (`docs/05_ai_handoffs/arquivo/prompts_arte_tileset.md`)
@@ -152,6 +154,7 @@ Itens organizados por prioridade e área. Cada item deve ser pequeno o suficient
   - [x] Gerar as artes G1–G12 (desenvolvedor) — falta só a G3b (2ª metade do andar; o jogo usa a 1ª metade em laço)
   - [x] Recortar a folha e montar a cena do chefe com a IA (avisos longos, castigo largo, regra anti-pogo) — `scenes/enemy/boss_guardiao.tscn`, teste `tests/boss_guardiao_check.gd`
   - [x] 1ª rodada de ajuste (dev: "fácil demais"): mais vida, alcance maior, sorteio de golpes, golpe carregado com onda, investida dupla, passo de sombra que sai golpeando
+  - [x] 2ª rodada: ~20% mais rápido (andar, avisos, recuperações, investida)
   - [ ] Jogar de novo e ajustar números (vida, dano, tempos dos avisos) com o desenvolvedor
 
 ---

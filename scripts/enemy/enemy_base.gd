@@ -20,6 +20,8 @@ const HIT_VFX: PackedScene = preload("res://scenes/vfx/vfx_hit.tscn")
 @export var fade_on_death: bool = true
 ## Som da morte (id do AudioManager): cada inimigo pode ter o seu.
 @export var death_sound: StringName = &"enemy_death"
+## Abismo e espinhos matam na hora (decisão de 15/12). O chefe liga isto: a arena é dele.
+@export var immune_to_hazards: bool = false
 
 @onready var visual: Node2D = $Visual
 @onready var hurt_box: HurtBox = $HurtBox
@@ -123,6 +125,16 @@ func _die() -> void:
 	GameFeel.shake(4.0, 0.18)
 	GameManager.on_enemy_killed(self)
 	death_timer.start()
+
+## Chamado pelo abismo (KillZone) e pelos espinhos quando a HurtBox encosta neles: morte na hora.
+## O player ainda ganha o eco (empurrar o inimigo para o buraco também é uma vitória).
+func die_by_hazard() -> void:
+	if is_dead or immune_to_hazards:
+		return
+	current_hp = 0
+	health_changed.emit(current_hp, max_hp)
+	_flash()
+	_die()
 
 ## Sobrescreva para desligar ataques etc.
 func _on_died() -> void:

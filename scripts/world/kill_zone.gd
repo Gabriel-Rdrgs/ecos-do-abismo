@@ -4,7 +4,7 @@ class_name KillZone
 ## Fundo de abismo. Decisão de 14/12: o abismo NÃO mata — tira vida (como os espinhos) e devolve
 ## o player ao último chão seguro (PlayerHazard). Com pouca vida, a queda ainda mata.
 ## Para uma armadilha letal de verdade (ex.: fim de um chefe), ligue `lethal`.
-## Layer 0 / Mask 1: só detecta o player.
+## Layer 0 / Mask 1 + 8: detecta o corpo do player e a HurtBox dos inimigos (que morrem na hora).
 
 @export var lethal: bool = false
 ## Dano fixo da queda (o mesmo dos espinhos; não é fração da vida).
@@ -15,6 +15,9 @@ class_name KillZone
 
 func _ready() -> void:
 	body_entered.connect(_on_body_entered)
+	# garante a Layer 8 mesmo em salas salvas antes desta regra (mask antiga = 1)
+	set_collision_mask_value(4, true)
+	area_entered.connect(_on_area_entered)
 	if show_haze:
 		_add_haze.call_deferred()
 
@@ -38,3 +41,7 @@ func _on_body_entered(body: Node2D) -> void:
 		player.kill()
 	else:
 		player.hazard.hit(CombatCalculator.calculate_hazard_damage(damage))
+
+## HurtBox de inimigo encostou no abismo: morre (a não ser que seja imune, como o chefe).
+func _on_area_entered(area: Area2D) -> void:
+	HazardKill.try_kill(area)

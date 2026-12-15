@@ -2,6 +2,14 @@
 
 ## [Unreleased]
 
+### Changed
+- Inimigos que encostam no fogo do Abismo ou nos espinhos morrem na hora (o player ganha o eco). O Guardião das Sombras é imune (`immune_to_hazards`).
+- Sala 5: a lápide da entrada agora é a **Estela da Borda** (aviso das chamas), antes do 1º buraco. A Estela Rachada (fim da galeria de cima) foi para a reserva de lore.
+- Guardião das Sombras mais rápido (~20%): anda mais rápido (95/120), pensa menos entre golpes, avisos mais curtos (golpe largo 0,65 s, investida 0,6 s, corte ascendente 0,5 s), investida a 480 e recuperações menores. Continua dando para punir depois de cada golpe.
+
+### Fixed
+- Fogo do Abismo: a chama mais alta não aparece mais "recortada por um quadrado" — as pontas apagam antes do topo da faixa (`top_fade` no shader).
+
 ### Added
 - Inventário no menu de pausa: Itens (Eco, Lascas de Âmbar, Âmbar de Colosso, Fragmentos de Memória), Habilidades e Memórias, cada um com o que faz e a sua lore (`data/items/`, `InventoryPanel`).
 

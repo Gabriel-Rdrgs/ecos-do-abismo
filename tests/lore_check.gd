@@ -81,6 +81,11 @@ func _check_texts() -> void:
 	check(ids.size() == 3, "3 lápides com lore nas Ruínas (%d)" % ids.size())
 	check(missing.is_empty(), "toda lápide tem título e texto %s" % [missing])
 	check(unique.size() == ids.size(), "nenhum texto repetido")
+	# sala 5: o aviso das chamas fica na entrada, antes do 1º buraco (coluna 10 = x 320)
+	var ponte: Node = (load(DIR + "ruinas_05_corredor.tscn") as PackedScene).instantiate()
+	var warn := ponte.get_node_or_null("Decor/Lapide_estela_abismo") as Node2D
+	check(warn != null and warn.position.x < 320.0, "sala 5: aviso das chamas na entrada")
+	ponte.free()
 
 func _check_reading() -> void:
 	change_scene_to_file(DIR + "ruinas_07_ancora_colosso.tscn")

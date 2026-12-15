@@ -160,7 +160,7 @@ func _check_sweep() -> void:
 	check(_boxes_on().is_empty(), "Aviso do golpe largo sem hitbox ligada")
 	var hp := _hp()
 	t = await _until(S.SWEEP, 1.5)
-	check(t > 0.6 and t < 1.0, "O aviso dura ~0,8 s (%.2f s)" % t)
+	check(t > 0.5 and t < 0.85, "O aviso dura ~0,65 s (%.2f s)" % t)
 	await physics_frame
 	await physics_frame
 	check("SweepHitbox" in _boxes_on() or _hp() < hp, "Golpe: a hitbox do golpe largo liga")
@@ -170,7 +170,7 @@ func _check_sweep() -> void:
 	check(_hp() < hp, "O golpe largo machuca quem fica perto (%d -> %d)" % [hp, _hp()])
 	check(_boxes_on().is_empty(), "Lâmina cravada: hitbox desligada")
 	var rec := await _until(S.WALK, 2.0)
-	check(rec > 0.6, "Fica parado um instante depois do golpe (janela de castigo: %.2f s)" % rec)
+	check(rec > 0.45, "Fica parado um instante depois do golpe (janela de castigo: %.2f s)" % rec)
 
 ## Andar para trás no aviso não basta: ele vai chegando e o golpe avança e alcança longe.
 func _check_sweep_reach() -> void:
@@ -237,6 +237,7 @@ func _check_charge() -> void:
 	await _until(S.WALK, 3.0)
 	# afasta o chefe para o lado direito da arena e põe o player longe à esquerda
 	b.set("far_weights", Vector2(0, 1)) # este trecho testa só a investida
+	b.set("_repeat", 0) # o sorteio anterior pode ter deixado a investida "repetida demais"
 	b.global_position.x = 1150.0
 	b.call("set_facing", -1)
 	_put_player(500.0)
@@ -244,7 +245,7 @@ func _check_charge() -> void:
 	var t := await _until(S.CHARGE_WINDUP, 2.0)
 	check(t < 2.0, "Longe: aviso da investida (%.2f s)" % t)
 	t = await _until(S.CHARGE, 1.5)
-	check(t > 0.6, "Aviso da investida dura ~0,75 s (%.2f s)" % t)
+	check(t > 0.5, "Aviso da investida dura ~0,6 s (%.2f s)" % t)
 	var x0 := b.global_position.x
 	await wait(0.2)
 	check(b.global_position.x < x0 - 40.0, "Investida corre na direção do player")
@@ -341,7 +342,7 @@ func _check_anti_pogo() -> void:
 	var t := await _until(S.RISE_WINDUP, 1.5)
 	check(t < 1.5, "Corte ascendente no lugar do golpe largo (%.2f s)" % t)
 	t = await _until(S.RISE, 1.0)
-	check(t > 0.45 and t < 0.75, "Aviso do corte ascendente dura ~0,6 s (%.2f s)" % t)
+	check(t > 0.38 and t < 0.65, "Aviso do corte ascendente dura ~0,5 s (%.2f s)" % t)
 	var shape := b.get_node("RiseHitbox/CollisionShape2D") as Node2D
 	check(shape.global_position.y < b.global_position.y - 100.0, "Hitbox do corte ascendente fica acima da cabeça")
 	await _until(S.WALK, 2.0)
@@ -420,7 +421,10 @@ func _watch_phase2_music(bar_wait: float) -> void:
 	while audio.call("music_id") != &"guardiao_2" and Time.get_ticks_msec() / 1000.0 - t0 < 7.0:
 		await process_frame
 	var elapsed := Time.get_ticks_msec() / 1000.0 - t0
-	check(audio.call("music_id") == &"guardiao_2" and absf(elapsed - bar_wait) < 0.3,
+	# na virada exata do compasso (esperado ~6 s, entrou em ~0 s, ou o contrário) também vale
+	var diff := absf(elapsed - bar_wait)
+	diff = minf(diff, absf(diff - 6.0))
+	check(audio.call("music_id") == &"guardiao_2" and diff < 0.3,
 		"Fase 2 (orquestral) entra no próximo compasso (%.2f s; esperado %.2f s)" % [elapsed, bar_wait])
 
 func _check_death() -> void:

@@ -5,7 +5,8 @@ class_name Spikes
 ## Espinhos (estacas de ferro velho das Ruínas). Não matam: tiram um valor fixo de vida (85)
 ## e devolvem o player ao último chão seguro (PlayerHazard). Dá para fazer pogo neles.
 ## A origem do nó é o canto de BAIXO à ESQUERDA, em cima do chão (alinhe com a grade de 32 px).
-## Filhos (criados aqui): DamageArea (Mask 1, pega o corpo do player) e PogoBox (HurtBox na
+## Inimigos cuja HurtBox encosta nas pontas morrem na hora (EnemyBase.die_by_hazard).
+## Filhos (criados aqui): DamageArea (Mask 1 + 8: corpo do player e HurtBox dos inimigos) e PogoBox (HurtBox na
 ## Layer 8, grupo "pogo_obstacle": o golpe para baixo quica nela). Visual: a tira pintada repetida em _draw.
 
 const TILE := 32.0
@@ -35,13 +36,14 @@ func _ready() -> void:
 		return
 	add_to_group(&"hazard") # o PlayerHazard não grava chão seguro perto daqui
 	_damage_area.body_entered.connect(_on_body_entered)
+	_damage_area.area_entered.connect(HazardKill.try_kill) # a PogoBox daqui é ignorada lá
 
 func _rebuild() -> void:
 	if not is_inside_tree():
 		return
 	var w := width_tiles * TILE
 	if _damage_area == null:
-		_damage_area = _make_area("DamageArea", 0, 1)
+		_damage_area = _make_area("DamageArea", 0, 1 | 8)
 		_pogo_box = _make_area("PogoBox", 8, 0)
 		_pogo_box.set_script(load("res://scripts/systems/hurt_box.gd"))
 		_pogo_box.monitoring = false

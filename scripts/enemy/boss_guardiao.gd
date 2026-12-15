@@ -48,12 +48,12 @@ const WAVE_SCENE: PackedScene = preload("res://scenes/projectiles/guardiao_wave.
 @export var start_facing: int = -1
 
 @export_group("Andar")
-@export var walk_speed: float = 70.0
-@export var walk_speed_phase2: float = 90.0
-@export var turn_time: float = 0.35
+@export var walk_speed: float = 95.0
+@export var walk_speed_phase2: float = 120.0
+@export var turn_time: float = 0.28
 ## Tempo mínimo andando entre um golpe e o próximo (fase 1 / fase 2).
-@export var think_time: float = 0.45
-@export var think_time_phase2: float = 0.25
+@export var think_time: float = 0.3
+@export var think_time_phase2: float = 0.15
 ## Nunca repete o mesmo golpe mais que isto seguido.
 @export var max_repeat: int = 2
 
@@ -64,41 +64,41 @@ const WAVE_SCENE: PackedScene = preload("res://scenes/projectiles/guardiao_wave.
 @export var close_weights: Vector3 = Vector3(0.45, 0.2, 0.35)
 ## Pesos do sorteio longe (golpe carregado, investida).
 @export var far_weights: Vector2 = Vector2(0.4, 0.6)
-@export var sweep_windup: float = 0.8
-@export var sweep_windup_phase2: float = 0.6
+@export var sweep_windup: float = 0.65
+@export var sweep_windup_phase2: float = 0.5
 ## Durante o aviso ele vai chegando perto (px/s), para andar para trás não bastar.
-@export var windup_creep_speed: float = 40.0
+@export var windup_creep_speed: float = 60.0
 ## No golpe, dá um passo à frente de até tantos px (o que faltar para alcançar o player).
-@export var sweep_lunge_max: float = 140.0
+@export var sweep_lunge_max: float = 180.0
 @export var sweep_active: float = 0.26
 ## Lâmina cravada: a janela de castigo.
-@export var sweep_recover: float = 0.8
+@export var sweep_recover: float = 0.6
 @export var sweep_damage: int = 70
 ## Fase 2: chance de emendar o revés depois do golpe largo.
 @export_range(0.0, 1.0) var combo_chance: float = 0.75
 @export var backhand_active: float = 0.22
-@export var backhand_recover: float = 0.9
+@export var backhand_recover: float = 0.7
 @export var backhand_damage: int = 60
 
 @export_group("Golpe largo carregado (onda)")
-@export var energy_windup: float = 1.0
-@export var energy_windup_phase2: float = 0.8
+@export var energy_windup: float = 0.8
+@export var energy_windup_phase2: float = 0.65
 @export var energy_active: float = 0.26
-@export var energy_recover: float = 0.9
+@export var energy_recover: float = 0.7
 @export var wave_damage: int = 55
 @export var wave_speed: float = 320.0
 
 @export_group("Investida")
 ## Longe assim (px), escolhe a investida.
 @export var charge_min_distance: float = 200.0
-@export var charge_windup: float = 0.75
+@export var charge_windup: float = 0.6
 ## Aviso da 2ª investida da investida dupla (fase 2).
-@export var charge_windup_again: float = 0.45
-@export var charge_speed: float = 400.0
+@export var charge_windup_again: float = 0.35
+@export var charge_speed: float = 480.0
 @export var charge_max_time: float = 3.0
 ## Passa do player por esta distância antes de frear.
 @export var charge_overshoot: float = 90.0
-@export var charge_stop_time: float = 0.8
+@export var charge_stop_time: float = 0.6
 @export var charge_damage: int = 65
 ## Fase 2: chance de virar e investir de novo logo depois de frear.
 @export_range(0.0, 1.0) var double_charge_chance: float = 0.5
@@ -106,9 +106,9 @@ const WAVE_SCENE: PackedScene = preload("res://scenes/projectiles/guardiao_wave.
 @export_group("Corte ascendente")
 ## Perto assim (px) ele usa o corte ascendente pendente (o player está quase em cima dele).
 @export var rise_range: float = 110.0
-@export var rise_windup: float = 0.6
+@export var rise_windup: float = 0.5
 @export var rise_active: float = 0.22
-@export var rise_recover: float = 0.9
+@export var rise_recover: float = 0.7
 @export var rise_damage: int = 60
 ## Quiques na cabeça dele que disparam o corte, e em quanto tempo.
 @export var pogo_limit: int = 2
@@ -122,7 +122,7 @@ const WAVE_SCENE: PackedScene = preload("res://scenes/projectiles/guardiao_wave.
 @export var sink_time: float = 0.6
 ## Tempo dentro da poça. Nos primeiros pool_track_time s a poça persegue o player (no mínimo a
 ## pool_speed, mais rápido se precisar para chegar); depois trava: é o aviso de onde ele vai sair.
-@export var hidden_time: float = 0.85
+@export var hidden_time: float = 0.7
 @export var pool_track_time: float = 0.45
 @export var pool_speed: float = 320.0
 ## Sai da poça e o golpe largo vem logo em seguida.
