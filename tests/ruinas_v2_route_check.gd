@@ -369,7 +369,7 @@ func _check_ponte() -> void:
 		"Ponte: a parede rachada do atalho quebra")
 	Input.action_press("move_left")
 	var arrived := false
-	for i in 1500 # o túnel tem ~85 tiles: ~15 s andando:
+	for i in 1500: # o túnel tem ~85 tiles: ~15 s andando
 		await physics_frame
 		if p.global_position.x < cx_of(6) and p.is_on_floor() and _landed(p.global_position, 0, -1, 9):
 			arrived = true
