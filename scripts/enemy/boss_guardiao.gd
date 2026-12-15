@@ -73,19 +73,19 @@ const WAVE_SCENE: PackedScene = preload("res://scenes/projectiles/guardiao_wave.
 @export var sweep_active: float = 0.26
 ## Lâmina cravada: a janela de castigo.
 @export var sweep_recover: float = 0.8
-@export var sweep_damage: int = 45
+@export var sweep_damage: int = 70
 ## Fase 2: chance de emendar o revés depois do golpe largo.
 @export_range(0.0, 1.0) var combo_chance: float = 0.75
 @export var backhand_active: float = 0.22
 @export var backhand_recover: float = 0.9
-@export var backhand_damage: int = 40
+@export var backhand_damage: int = 60
 
 @export_group("Golpe largo carregado (onda)")
 @export var energy_windup: float = 1.0
 @export var energy_windup_phase2: float = 0.8
 @export var energy_active: float = 0.26
 @export var energy_recover: float = 0.9
-@export var wave_damage: int = 40
+@export var wave_damage: int = 55
 @export var wave_speed: float = 320.0
 
 @export_group("Investida")
@@ -99,7 +99,7 @@ const WAVE_SCENE: PackedScene = preload("res://scenes/projectiles/guardiao_wave.
 ## Passa do player por esta distância antes de frear.
 @export var charge_overshoot: float = 90.0
 @export var charge_stop_time: float = 0.8
-@export var charge_damage: int = 40
+@export var charge_damage: int = 65
 ## Fase 2: chance de virar e investir de novo logo depois de frear.
 @export_range(0.0, 1.0) var double_charge_chance: float = 0.5
 
@@ -109,7 +109,7 @@ const WAVE_SCENE: PackedScene = preload("res://scenes/projectiles/guardiao_wave.
 @export var rise_windup: float = 0.6
 @export var rise_active: float = 0.22
 @export var rise_recover: float = 0.9
-@export var rise_damage: int = 40
+@export var rise_damage: int = 60
 ## Quiques na cabeça dele que disparam o corte, e em quanto tempo.
 @export var pogo_limit: int = 2
 @export var pogo_window: float = 2.0

@@ -59,7 +59,7 @@ const SOUNDS: Dictionary = {
 	&"hit_stone": { "files": ["hit_stone"], "volume": -5.0, "pitch": 0.08, "gap": 0.05, "with": &"rock_tick" },
 	&"rock_tick": { "files": ["rec_rock_hit_1", "rec_rock_hit_2"], "volume": -8.0, "pitch": 0.08 },
 	&"enemy_death": { "files": ["rec_oco_death_1", "rec_oco_death_2"], "volume": -3.0, "pitch": 0.05 },
-	&"moth_death": { "files": ["rec_moth_death_1", "rec_moth_death_2"], "volume": 2.0, "pitch": 0.06 },
+	&"moth_death": { "files": ["rec_moth_death_1", "rec_moth_death_2"], "volume": -4.0, "pitch": 0.06 },
 	&"player_hurt": { "files": ["rec_player_hurt_1", "rec_player_hurt_2"], "volume": 0.0, "pitch": 0.03 },
 	&"player_death": { "files": ["player_death"], "volume": -1.0 },
 	&"step": { "files": ["rec_step_1", "rec_step_2", "rec_step_3", "rec_step_4", "rec_step_5", "rec_step_6"], "volume": -16.0, "pitch": 0.08 },

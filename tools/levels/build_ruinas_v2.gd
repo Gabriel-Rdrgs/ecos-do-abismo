@@ -56,7 +56,14 @@ func inst(path: String, parent: Node, node_name: String, pos: Vector2) -> Node:
 		n.position = pos
 	return own(n, parent)
 
+## Névoa da sala (RuinParallax.fog_amount): frente (na altura do player e rasteira) e fundo.
+## Voltam a 1 a cada begin(); a sala muda antes do finish().
+var fog_front := 1.0
+var fog_back := 1.0
+
 func begin(node_name: String) -> void:
+	fog_front = 1.0
+	fog_back = 1.0
 	room = Node2D.new()
 	room.name = node_name
 	room.set_script(load("res://scripts/world/room.gd"))
@@ -354,7 +361,11 @@ func finish(file: String, w: int, limit_top: float, limit_bottom: float, limit_r
 	own(sp, room)
 	inst("res://scenes/player/player.tscn", room, "Player", spawn)
 	# Na frente do player: cinza e fagulhas de eco no ar, névoa rasteira.
-	inst("res://scenes/world/ruin_foreground.tscn", room, "Foreground", Vector2.ZERO)
+	var fg: Node = inst("res://scenes/world/ruin_foreground.tscn", room, "Foreground", Vector2.ZERO)
+	if not is_equal_approx(fog_front, 1.0):
+		fg.set("fog_amount", fog_front)
+	if not is_equal_approx(fog_back, 1.0):
+		room.get_node("Backdrop").set("fog_amount", fog_back)
 	inst("res://scenes/ui/hud.tscn", room, "HUD", Vector2.ZERO)
 	var cam: Camera2D = inst("res://scenes/world/game_camera.tscn", room, "GameCamera", spawn)
 	cam.limit_left = -32
@@ -421,7 +432,7 @@ func _run() -> void:
 	door_right(48, -6, "ruinas_04_salao.tscn")
 	# atalho da sala 7: chega pelo corredor da sacada, atrás da porta trancada (que abre deste lado)
 	side_door("ParaAtalho", "atalho", false, 48, -6, "ruinas_07_ancora_colosso.tscn", "atalho")
-	hint(10, 6, [], "No ar: golpe para baixo. Quica nos espinhos!", PackedStringArray(["S", "J"]))
+	hint(13, 6, [], "No ar: golpe para baixo. Quica nos espinhos!", PackedStringArray(["S", "J"]))
 	deco("estatua_colosso.png", cx(22), fy(6), true)
 	deco("deco_estela_runa.png", cx(5), fy(6))
 	hang("deco_estandarte.png", cx(14), fy(-7))
@@ -529,6 +540,8 @@ func _run() -> void:
 	# 8. Arena do Guardião: chão largo, duas lajes fixas para fugir da investida. A porta da direita
 	#    é um pilar que só some quando o chefe (Guardião das Sombras, scenes/enemy/boss_guardiao.tscn) morre.
 	begin("Ruinas08Arena")
+	fog_front = 0.4 # menos névoa: a luta precisa ser legível (pedido do dev)
+	fog_back = 0.7
 	load_map("08_arena.txt")
 	place_marks()
 	door_left(4, "ruinas_07_ancora_colosso.tscn")

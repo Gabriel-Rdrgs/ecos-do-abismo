@@ -13,9 +13,14 @@ class_name RuinParallax
 
 ## Câmera da sala. Vazio: usa o irmão "GameCamera".
 @export var camera_path: NodePath
+## Quanto de névoa nesta sala (multiplica a densidade de cada camada de névoa; 1 = o padrão).
+## Ex.: a arena do chefe usa menos, para a luta ficar legível.
+@export_range(0.0, 1.5, 0.05) var fog_amount: float = 1.0
 
 
 func _ready() -> void:
+	if not is_equal_approx(fog_amount, 1.0):
+		_scale_fog(fog_amount)
 	_align.call_deferred() # a câmera é adicionada depois desta cena na sala
 
 
@@ -42,6 +47,19 @@ func align_to(reference: Vector2, zoom: Vector2) -> void:
 		var layer := node as Parallax2D
 		var s := layer.scroll_scale
 		layer.scroll_offset = s * reference + half_screen * (Vector2.ONE - s) - half_view
+
+
+## Multiplica a densidade das névoas (shader fog.gdshader). O material é copiado antes: ele é
+## compartilhado pelas outras salas que usam a mesma cena.
+func _scale_fog(amount: float) -> void:
+	for node: Node in find_children("*", "Sprite2D", true, false):
+		var sprite := node as Sprite2D
+		var mat := sprite.material as ShaderMaterial
+		if mat == null or mat.get_shader_parameter("density") == null:
+			continue
+		mat = mat.duplicate() as ShaderMaterial
+		mat.set_shader_parameter("density", float(mat.get_shader_parameter("density")) * amount)
+		sprite.material = mat
 
 
 func _find_camera() -> Camera2D:

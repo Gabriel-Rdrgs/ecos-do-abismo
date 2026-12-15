@@ -2,6 +2,15 @@
 
 ## [Unreleased]
 
+### Changed
+- Espinhos e queda no abismo tiram **85 de vida fixos** (antes 25% da vida máxima): quem sobe Vigor aguenta mais.
+- Guardião das Sombras mais perigoso: 1000 de vida (era 800) e golpes de 55–70 (eram 40–45).
+- Arena do chefe com menos névoa (`RuinParallax.fog_amount`), para a luta ficar legível.
+- Som de morte da Mariposa refeito: sem guincho; asas batendo cada vez mais fracas e o corpo se desfazendo em cinza.
+
+### Fixed
+- Sala 3: a placa do golpe para baixo ficava em cima do aviso "Descansar" da Âncora; agora fica sobre o fosso de espinhos.
+
 ### Added
 - Controle de volume: menu de pausa > **Som**, com Geral, Música, Efeitos e Ambiente (←/→ ajusta, Esc volta). Fica salvo em `user://configuracoes.cfg` e vale para todos os jogos salvos (`AudioSettings`, `VolumePanel`).
 - Com o jogo pausado, o som do jogo baixa e fica abafado (bus `Jogo` com passa-baixa); os sons do menu continuam limpos (bus `UI`).

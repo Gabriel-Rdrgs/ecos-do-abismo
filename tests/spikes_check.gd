@@ -3,7 +3,7 @@ extends SceneTree
 ## Teste automático dos espinhos (sem abrir o jogo).
 ## Como rodar (na raiz do projeto):
 ##     godot --headless --path . -s res://tests/spikes_check.gd
-## Confere: dano = 25% da vida máxima (mín. 30); o player some e volta ao último chão seguro
+## Confere: dano fixo (85, não depende da vida máxima); o player some e volta ao último chão seguro
 ## (antes dos espinhos, nunca em cima deles); depois fica com i-frames; pogo nos espinhos quica
 ## sem dano e devolve 10 de stamina; com pouca vida, os espinhos matam como qualquer dano.
 ## Sem tipos do jogo (ver room_transition_check.gd).
@@ -26,8 +26,8 @@ func _initialize() -> void:
 
 func _run() -> void:
 	var calc: Script = load("res://scripts/systems/combat_calculator.gd")
-	check(calc.calculate_hazard_damage(340, 0.25, 30) == 85, "conta: 25% de 340 = 85")
-	check(calc.calculate_hazard_damage(100, 0.25, 30) == 30, "conta: mínimo 30")
+	check(calc.calculate_hazard_damage(85) == 85, "conta: dano fixo (não depende da vida máxima)")
+	check(calc.calculate_hazard_damage(0) == 1, "conta: no mínimo 1")
 
 	root.get_node("GameManager").new_game()
 	change_scene_to_file(TEST_LEVEL)

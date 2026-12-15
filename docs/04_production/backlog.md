@@ -131,6 +131,7 @@ Itens organizados por prioridade e área. Cada item deve ser pequeno o suficient
 - [x] Trilha do chefe (Laments of the War, em 2 fases) e música do 1º nível (Ruinous Laments)
 - [x] Controle de volume (menu de pausa > Som: geral, música, efeitos, ambiente; salvo) e som abafado na pausa
 - [x] Sons de combate gravados: corte, acerto, dano, pogo, Oco e Mariposa
+- [x] Ajustes do dev (15/12): placa da sala 3 fora do aviso da Âncora, morte da Mariposa, menos névoa na arena, espinhos com dano fixo (85), Guardião com mais dano e vida
 - [ ] Tela de créditos no jogo (obrigatória para as músicas CC-BY; lista em `docs/creditos.md`)
 - Tileset
   - [x] Prompts de arte do tileset (`docs/05_ai_handoffs/arquivo/prompts_arte_tileset.md`)

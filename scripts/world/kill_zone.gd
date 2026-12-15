@@ -7,9 +7,8 @@ class_name KillZone
 ## Layer 0 / Mask 1: só detecta o player.
 
 @export var lethal: bool = false
-## Fração da vida máxima que a queda tira e o mínimo (os mesmos números dos espinhos).
-@export var damage_ratio: float = 0.25
-@export var min_damage: int = 30
+## Dano fixo da queda (o mesmo dos espinhos; não é fração da vida).
+@export var damage: int = 85
 
 ## Desenha a névoa e as brasas nos buracos que dão aqui (AbyssHaze). Desligue para um abismo sem aviso.
 @export var show_haze: bool = true
@@ -38,4 +37,4 @@ func _on_body_entered(body: Node2D) -> void:
 	if lethal:
 		player.kill()
 	else:
-		player.hazard.hit(CombatCalculator.calculate_hazard_damage(player.max_hp, damage_ratio, min_damage))
+		player.hazard.hit(CombatCalculator.calculate_hazard_damage(damage))

@@ -144,7 +144,16 @@ for i, b in enumerate(["bug_04", "bug_10"], 1):
 for i, (b, s) in enumerate([("bug_02", "swish-9"), ("bug_05", "swish-7")], 1):
     save(f"rec_moth_dive_{i}", mix(layer(SW + s + ".wav", 0, pitch=0.7, lp=4000),
                                    layer(CR + b + ".ogg", -6, pitch=0.7, lp=4000)))
-# Morte da Mariposa: guincho que se apaga + esmagado úmido.
-for i, (b, s) in enumerate([("die_04", "slime_07"), ("bug_12", "slime_03")], 1):
-    save(f"rec_moth_death_{i}", mix(layer(CR + b + ".ogg", 0, pitch=0.7, lp=4000),
-                                    layer(CR + s + ".ogg", -4, delay=0.08, pitch=0.8, lp=3000)))
+# Morte da Mariposa (2ª versão, o dev não gostou do guincho): sem voz. As asas batem cada vez mais
+# fracas e espaçadas, e ela se desfaz em cinza (pedrisco fino, abafado) até um baque leve no chão.
+BF = "oga_breaking_falling/"
+for i, (wings, ash) in enumerate([(["swish-3", "swish-8", "swish-5", "swish-3"], "bfh1_rock_falling_03"),
+                                  (["swish-5", "swish-3", "swish-8"], "bfh1_rock_falling_06")], 1):
+    parts = []
+    t = 0.0
+    for k, w in enumerate(wings):
+        parts.append(layer(SW + w + ".wav", -3 - 4 * k, delay=t, pitch=0.7 - 0.05 * k, lp=3000 - 400 * k))
+        t += 0.07 + 0.03 * k
+    parts.append(layer(BF + ash + ".ogg", -9, delay=0.05, pitch=1.15, lp=2500, hp=400, cut=0.7))
+    parts.append(layer(PU + "hit26.flac", -14, delay=t + 0.05, pitch=0.6, lp=700, cut=0.3))
+    save(f"rec_moth_death_{i}", mix(*parts))

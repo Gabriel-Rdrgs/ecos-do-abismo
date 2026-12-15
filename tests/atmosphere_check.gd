@@ -9,7 +9,8 @@ extends SceneTree
 ## - com a câmera no canto mais alto e no mais baixo da sala, as camadas de ruínas chegam até a
 ##   base da tela (nenhuma faixa vazia embaixo) e a névoa de trás também;
 ## - a camada de longe anda bem menos que o mundo (é o efeito parallax);
-## - as partículas (cinza e fagulhas de eco) acompanham a câmera.
+## - as partículas (cinza e fagulhas de eco) acompanham a câmera;
+## - a arena do chefe tem menos névoa que as outras salas (fog_amount), sem mudar a das outras.
 ## O save é guardado antes e devolvido no fim. Sem tipos do jogo (ver room_transition_check.gd).
 
 const DIR := "res://scenes/world/ruinas/"
@@ -38,6 +39,7 @@ func _run() -> void:
 	root.get_node("GameManager").new_game()
 	for file: String in ROOMS:
 		await _check_room(file)
+	await _check_fog_amount()
 	root.get_node("SaveManager").delete_save()
 	if had_save:
 		DirAccess.copy_absolute(BACKUP, SAVE)
@@ -107,3 +109,18 @@ func _check_room(file: String) -> void:
 		"%s: partículas acompanham a câmera" % tag)
 	room.queue_free()
 	await process_frame
+
+## Densidade da névoa "na altura do player" (FogMid) numa sala.
+func _mid_density(file: String) -> float:
+	change_scene_to_file(DIR + file)
+	await process_frame
+	await process_frame
+	var fog := current_scene.get_node("Foreground/FogMid/Fog") as Sprite2D
+	return float((fog.material as ShaderMaterial).get_shader_parameter("density"))
+
+func _check_fog_amount() -> void:
+	var normal := await _mid_density("ruinas_04_salao.tscn")
+	var arena := await _mid_density("ruinas_08_arena.tscn")
+	var again := await _mid_density("ruinas_04_salao.tscn")
+	check(arena < normal * 0.5, "arena do chefe com menos névoa (%.2f contra %.2f)" % [arena, normal])
+	check(is_equal_approx(again, normal), "a névoa das outras salas não muda depois da arena (%.2f)" % again)

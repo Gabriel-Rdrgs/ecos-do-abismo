@@ -2,7 +2,7 @@
 extends Node2D
 class_name Spikes
 
-## Espinhos (estacas de ferro velho das Ruínas). Não matam: tiram uma parte relevante da vida
+## Espinhos (estacas de ferro velho das Ruínas). Não matam: tiram um valor fixo de vida (85)
 ## e devolvem o player ao último chão seguro (PlayerHazard). Dá para fazer pogo neles.
 ## A origem do nó é o canto de BAIXO à ESQUERDA, em cima do chão (alinhe com a grade de 32 px).
 ## Filhos (criados aqui): DamageArea (Mask 1, pega o corpo do player) e PogoBox (HurtBox na
@@ -21,9 +21,8 @@ const SINK := 5.0
 	set(value):
 		width_tiles = value
 		_rebuild()
-## Fração da vida máxima que tiram (decisão de 14/12: 25%) e o mínimo.
-@export var damage_ratio: float = 0.25
-@export var min_damage: int = 30
+## Dano fixo (decisão de 15/12: não é fração da vida; mais Vigor = mais margem).
+@export var damage: int = 85
 ## Altura das estacas (px).
 @export var spike_height: float = 26.0
 
@@ -77,7 +76,7 @@ func danger_rect() -> Rect2:
 func _on_body_entered(body: Node2D) -> void:
 	if body is Player:
 		var player := body as Player
-		player.hazard.hit(CombatCalculator.calculate_hazard_damage(player.max_hp, damage_ratio, min_damage))
+		player.hazard.hit(CombatCalculator.calculate_hazard_damage(damage))
 
 ## Repete a tira alinhada ao MUNDO (dois espinhos vizinhos continuam o mesmo desenho).
 func _draw() -> void:
