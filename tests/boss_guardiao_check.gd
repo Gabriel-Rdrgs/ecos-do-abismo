@@ -64,6 +64,7 @@ func _run() -> void:
 	b.set("far_weights", FAR_DEFAULT)
 	await _check_energy()
 	await _check_anti_pogo()
+	await _check_perch()
 	await _check_phase_change()
 	await _check_shadow_step()
 	await _check_double_charge()
@@ -345,6 +346,25 @@ func _check_anti_pogo() -> void:
 	check(t > 0.38 and t < 0.65, "Aviso do corte ascendente dura ~0,5 s (%.2f s)" % t)
 	var shape := b.get_node("RiseHitbox/CollisionShape2D") as Node2D
 	check(shape.global_position.y < b.global_position.y - 100.0, "Hitbox do corte ascendente fica acima da cabeça")
+	await _until(S.WALK, 2.0)
+
+## Player parado numa plataforma (fora do alcance): depois de ~1 s o chefe vai até embaixo e corta para cima.
+func _check_perch() -> void:
+	_heal()
+	await _until(S.WALK, 3.0)
+	var plat_x := 288.0 # laje da esquerda (colunas 7–10), topo em y 43
+	b.global_position.x = 700.0
+	_put_player(plat_x, 43.0 - 28.0)
+	for i in 10:
+		await physics_frame
+	check(bool(p.call("is_on_floor")) and bool(b.call("is_player_perched")), "Player em cima da laje: o chefe percebe")
+	var hp := _hp()
+	var t := await _until(S.RISE_WINDUP, 5.0)
+	check(t < 5.0, "Vai até embaixo da laje e prepara o corte ascendente (%.2f s)" % t)
+	check(absf(b.global_position.x - plat_x) < 40.0, "Corta de baixo do player (dx=%.0f)" % (b.global_position.x - plat_x))
+	await _until(S.RISE_RECOVER, 1.5)
+	await physics_frame
+	check(_hp() < hp, "O corte ascendente alcança quem está na laje (%d -> %d)" % [hp, _hp()])
 	await _until(S.WALK, 2.0)
 
 func _check_phase_change() -> void:

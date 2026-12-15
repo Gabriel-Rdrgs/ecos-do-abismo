@@ -2,6 +2,9 @@
 
 ## [Unreleased]
 
+### Changed
+- Guardião das Sombras: se o player fica parado numa laje da arena (fora do alcance) por ~1 s, ele vai até embaixo e faz o corte ascendente. A laje deixou de ser um lugar seguro.
+
 ### Added
 - Parede falsa com a arte do desenvolvedor (`parede_falsa_quebra.png`): o 1º golpe mostra o impacto rachando, o 2º a parede partindo; ao quebrar, ela explode, desaba e vira um monte de entulho que some devagar.
 - Tremor de câmera leve a cada golpe na parede falsa e forte ao quebrar.

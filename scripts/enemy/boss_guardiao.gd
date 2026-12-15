@@ -115,6 +115,13 @@ const WAVE_SCENE: PackedScene = preload("res://scenes/projectiles/guardiao_wave.
 @export var pogo_window: float = 2.0
 ## Tempo com o player em cima dele (na vertical) que também dispara.
 @export var above_limit: float = 0.6
+## Player parado numa plataforma (mais alto que isto, em px, acima dos pés dele): fora do alcance
+## dos outros golpes. Depois de perch_limit segundos lá em cima, ele vai para baixo do player e
+## corta para cima (decisão do dev, 15/12: a plataforma não pode ser um lugar seguro para sempre).
+@export var perch_height: float = 60.0
+@export var perch_limit: float = 1.0
+## Quão perto (px, na horizontal) ele chega embaixo do player antes do corte.
+@export var perch_rise_range: float = 36.0
 
 @export_group("Passo de sombra (fase 2)")
 ## A cada quantas decisões "longe" ele usa o passo de sombra em vez da investida.
@@ -154,6 +161,7 @@ var rise_pending: bool = false
 
 var _think_left: float = 0.0
 var _above_time: float = 0.0
+var _perch_time: float = 0.0
 var _pogo_times: Array[float] = []
 var _far_decisions: int = 0
 var _charge_dir: int = 1
@@ -216,14 +224,19 @@ func _walk(delta: float) -> void:
 	if _think_left <= 0.0 and _choose_attack(absf(dx)):
 		return
 	var speed := walk_speed_phase2 if phase == 2 else walk_speed
-	velocity.x = 0.0 if absf(dx) < sweep_range * 0.6 else speed * facing_direction
+	# indo cortar o player da plataforma: chega até embaixo dele (senão para na distância do golpe largo)
+	var stop := perch_rise_range * 0.5 if rise_pending and is_player_perched() else sweep_range * 0.6
+	velocity.x = 0.0 if absf(dx) < stop else speed * facing_direction
 
 ## Escolhe o golpe pela distância. Devolve true se começou um.
 func _choose_attack(distance: float) -> bool:
 	if rise_pending:
-		if distance <= rise_range:
+		var perched := is_player_perched()
+		if distance <= (perch_rise_range if perched else rise_range):
 			_start(State.RISE_WINDUP, rise_windup)
 			return true
+		if perched:
+			return false # ainda indo para baixo dele: nenhum outro golpe
 		rise_pending = false # o player saiu de cima: o aviso não tem mais motivo
 	if distance <= sweep_range:
 		_begin_attack(_pick([State.SWEEP_WINDUP, State.ENERGY_WINDUP, State.CHARGE_WINDUP],
@@ -280,10 +293,22 @@ func _charge(delta: float) -> void:
 			GameFeel.shake(5.0, 0.2)
 			AudioManager.play(&"guardiao_impact", global_position)
 
-## Conta o tempo com o player em cima dele (anti-pogo).
+## O player está parado numa plataforma acima do chão do chefe (fora do alcance dos golpes)?
+func is_player_perched() -> bool:
+	if target == null or not is_instance_valid(target) or target.is_dead:
+		return false
+	return target.is_on_floor() and global_position.y - target.global_position.y > perch_height
+
+## Conta o tempo com o player em cima dele (anti-pogo) ou numa plataforma (anti-esconderijo).
 func _track_above(delta: float) -> void:
 	if target == null or not is_instance_valid(target) or state == State.DORMANT:
 		return
+	if is_player_perched():
+		_perch_time += delta
+		if _perch_time >= perch_limit:
+			rise_pending = true
+	else:
+		_perch_time = 0.0
 	var rel := target.global_position - global_position
 	if absf(rel.x) < 40.0 and rel.y < -BODY_HEIGHT + 10.0 and rel.y > -BODY_HEIGHT - 140.0:
 		_above_time += delta
@@ -370,6 +395,7 @@ func _on_state_timer_timeout() -> void:
 		State.RISE_WINDUP:
 			rise_pending = false
 			_above_time = 0.0
+			_perch_time = 0.0
 			_strike(State.RISE, rise_hitbox, rise_active)
 		State.RISE:
 			_end_strike(rise_hitbox)
