@@ -4,8 +4,9 @@ extends SceneTree
 ## Como rodar (na raiz do projeto):
 ##     godot --headless --path . -s res://tests/ruinas_layout_check.gd
 ## Confere que cada porta leva a uma entrada que existe e simula, com teclas de verdade
-## (Input.action_press), os pulos que decidem a rota: o 1º vão da Ponte e os três vãos da Âncora do
-## Colosso (sem dash não passa; com dash passa). Por fim, vence o
+## (Input.action_press), os pulos que decidem a rota: o 1º vão da Ponte e os três fossos de espinhos da
+## Âncora do Colosso (só pulando não passa: é preciso o pogo; a rota com pogo está no
+## ruinas_critical_path_check). Por fim, vence o
 ## chefe e confere que a porta da arena abre e continua aberta ao voltar.
 ## O save é guardado antes e devolvido no fim. Sem tipos do jogo (ver room_transition_check.gd).
 
@@ -65,7 +66,7 @@ func _jump(scene: String, start: Vector2, dir: String, dash_after := -1.0, run :
 	change_scene_to_file(DIR + scene)
 	await wait(0.5)
 	var p: Node = current_scene.get_node("Player")
-	p.get("abilities").unlock(&"dash") # aqui só importa o pulo (o dash é ganho na sala 6)
+	p.get("abilities").unlock(&"dash") # aqui só importa o pulo (o dash é ganho na sala 9)
 	for e: Node in current_scene.get_node("Enemies").get_children():
 		e.queue_free() # só o pulo importa aqui
 	for item: Node in current_scene.get_node("Items").get_children():
@@ -97,24 +98,19 @@ func _check_jumps() -> void:
 	# Ponte: do patamar da entrada (até a coluna 9) ao 1º vão da ponte (colunas 13..22), só com pulo
 	var pos := await _jump("ruinas_05_corredor.tscn", Vector2(9 * 32 + 16, fy(0) - 28), "move_right", -1.0, 0.1)
 	check(pos.x > 13 * 32 and absf(pos.y - (fy(0) - 28)) < 4.0, "Ponte: pula do patamar para a ponte (%s)" % pos)
-	# Âncora do Colosso: cada vão sai da beirada (12 px antes, andando 0,1 s: o pulo sai no tempo de coiote,
-	# como um jogador que pula no último instante). Sem dash nem assim passa; com dash passa.
+	# Âncora do Colosso: cada fosso sai da beirada (12 px antes, andando 0,1 s: o pulo sai no tempo de
+	# coiote, como um jogador que pula no último instante). Só pulando, nem assim passa: precisa do pogo.
+	# (O Dash fica depois do chefe, na sala 9.)
 	var edge := func(col: int) -> float: return (col + 1) * 32.0 - 12.0
-	# vão 1 (colunas 14..20, 7 tiles, mesma altura)
+	# fosso 1 (colunas 14..20, 7 tiles, mesma altura)
 	pos = await _jump("ruinas_07_ancora_colosso.tscn", Vector2(edge.call(13), fy(0) - 28), "move_right", -1.0, 0.1)
-	check(pos.x < 21 * 32 or pos.y > fy(0), "Âncora do Colosso, vão 1: sem dash não passa (%s)" % pos)
-	pos = await _jump("ruinas_07_ancora_colosso.tscn", Vector2(edge.call(13), fy(0) - 28), "move_right", 40.0, 0.1)
-	check(pos.x > 21 * 32 and absf(pos.y - (fy(0) - 28)) < 4.0, "Âncora do Colosso, vão 1: com dash passa (%s)" % pos)
-	# vão 2 (colunas 30..35, 6 tiles e sobe 2)
+	check(pos.x < 21 * 32 or pos.y > fy(0), "Âncora do Colosso, fosso 1: só pulando não passa (%s)" % pos)
+	# fosso 2 (colunas 30..35, 6 tiles e sobe 2)
 	pos = await _jump("ruinas_07_ancora_colosso.tscn", Vector2(edge.call(29), fy(0) - 28), "move_right", -1.0, 0.1)
-	check(pos.x < 36 * 32 or pos.y > fy(-2), "Âncora do Colosso, vão 2: sem dash não passa (%s)" % pos)
-	pos = await _jump("ruinas_07_ancora_colosso.tscn", Vector2(edge.call(29), fy(0) - 28), "move_right", 40.0, 0.1)
-	check(pos.x > 36 * 32 and absf(pos.y - (fy(-2) - 28)) < 4.0, "Âncora do Colosso, vão 2: com dash passa (%s)" % pos)
-	# vão 3: da laje que vira (colunas 46..47) até o último patamar (coluna 55+, 7 tiles)
+	check(pos.x < 36 * 32 or pos.y > fy(-2), "Âncora do Colosso, fosso 2: só pulando não passa (%s)" % pos)
+	# fosso 3: da laje que vira (colunas 46..47) até o último patamar (coluna 55+, 7 tiles)
 	pos = await _jump("ruinas_07_ancora_colosso.tscn", Vector2(edge.call(47), fy(-1) - 28), "move_right", -1.0, 0.1)
-	check(pos.x < 55 * 32 or pos.y > fy(-1), "Âncora do Colosso, vão 3: sem dash não passa (%s)" % pos)
-	pos = await _jump("ruinas_07_ancora_colosso.tscn", Vector2(edge.call(47), fy(-1) - 28), "move_right", 40.0, 0.1)
-	check(pos.x > 55 * 32 and absf(pos.y - (fy(-1) - 28)) < 4.0, "Âncora do Colosso, vão 3: com dash passa (%s)" % pos)
+	check(pos.x < 55 * 32 or pos.y > fy(-1), "Âncora do Colosso, fosso 3: só pulando não passa (%s)" % pos)
 
 ## Arena: o chefe morre -> BossGate some; ao recarregar a sala, nem chefe nem porta voltam.
 func _check_boss_gate() -> void:

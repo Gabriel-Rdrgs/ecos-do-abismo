@@ -371,8 +371,8 @@ func _check_ponte() -> void:
 	var pos := await _hop(p, Vector2(mx(49), py(-9)), "move_right", -9, 57, 67)
 	check(pos.x < cx_of(57), "Ponte: o fosso da galeria não passa só pulando (%s)" % pos)
 
-## Poço da Galeria: sobe os quatro andares (beirais, lajes, fosso de espinhos) até a estátua do Dash
-## e o antigo nicho do andar 2 está fechado.
+## Poço da Galeria: sobe os quatro andares (beirais, lajes, fosso de espinhos) até o topo (sem Dash:
+## ele foi para a sala 9) e o nicho secreto do andar 2 guarda a Lança Cristalina atrás da parede rachada.
 func _check_poco() -> void:
 	var p := await _open("ruinas_06_galeria.tscn")
 	await _hops(p, "Poço", [
@@ -392,9 +392,12 @@ func _check_poco() -> void:
 		[Vector2(17, -23), Vector3(-21, 0, 13), "laje que vira -> andar 3 (esquerda)", "move_left"],
 		[Vector2(2, -22), Vector3(-24, 0, 3), "andar 3 -> beiral", ""],
 		[Vector2(2, -25), Vector3(-27, 0, 3), "beiral -> beiral", ""],
-		[Vector2(3, -28), Vector3(-30, 6, 20), "beiral -> topo (estátua do Dash)"]])
-	check(current_scene.has_node("Items/DashColossoVeloz"), "Poço: a estátua do Dash fica no topo")
-	check(not current_scene.has_node("ParedeRachada1"), "Poço: o nicho do andar 2 está fechado (sem parede rachada)")
+		[Vector2(3, -28), Vector3(-30, 6, 20), "beiral -> topo"]])
+	check(not current_scene.has_node("Items/DashColossoVeloz"), "Poço: o Dash não fica mais aqui (foi para a sala 9)")
+	check(current_scene.has_node("ParedeRachada1") and current_scene.has_node("Items/LancaCristalina"),
+		"Poço: parede rachada no andar 2 guarda a Lança Cristalina")
+	var cam: Camera2D = current_scene.get_node("GameCamera")
+	check(cam.limit_right >= cx_of(49), "Poço: a câmera mostra o nicho dentro da parede")
 
 ## Âncora do Colosso: quem volta pelo atalho (da sala 3) sobe do poço até o último patamar.
 func _check_colosso() -> void:

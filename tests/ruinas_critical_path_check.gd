@@ -187,9 +187,13 @@ const R6_B := [
 	["hop", "", -27, 0, 3, "beiral -> beiral"],
 	["walk", 3],
 	["hop", "move_right", -30, 6, 20, "beiral -> topo"],
-	["walk", 34],
-	["got", "DashColossoVeloz", "Dash na estátua do topo"],
 	["exit", "move_right", "ruinas_07_ancora_colosso.tscn"],
+]
+const R6_SECRET := [ # parede rachada no fim do andar 2 -> nicho da Lança Cristalina
+	["walk", 43],
+	["strike", "move_right", 3],
+	["walk", 47],
+	["got", "LancaCristalina", "Lança Cristalina no nicho secreto do andar 2"],
 ]
 const R7_A := [ # da porta até o chão da Âncora
 	["walk", 1],
@@ -198,16 +202,16 @@ const R7_A := [ # da porta até o chão da Âncora
 	["land", 0, 5, 13, "chão da Âncora"],
 ]
 const R7_B := [
-	["edge", 13],
-	["dash", 0, 21, 29, "vão 1 com dash"],
+	["walk", 12],
+	["pogo", 15.5, 0, 21, 29, "fosso 1: pogo nos espinhos"],
 	["walk", 25],
-	["got", "VeioDeAmbar", "Veio de Âmbar depois do 1º vão"],
-	["edge", 29],
-	["dash", -2, 36, 44, "vão 2 com dash (sobe 2)"],
+	["got", "VeioDeAmbar", "Veio de Âmbar depois do 1º fosso"],
+	["walk", 28],
+	["pogo", 31.5, -2, 36, 44, "fosso 2: o pogo sobe ao bloco alto"],
 	["walk", 44],
 	["hop", "move_right", -1, 46, 47, "laje que vira"],
 	["edge", 47],
-	["dash", -1, 55, 59, "vão 3 com dash (saindo da laje)"],
+	["pogo", 50.5, -1, 55, 59, "fosso 3: da laje que vira, pogo até o bloco"],
 ]
 const R7_C := [
 	["walk", 58],
@@ -234,7 +238,7 @@ const R8 := [
 const R9 := [
 	["walk", 12],
 	["hop", "move_right", 2, 14, 16, "pedestal"],
-	["got", "LancaCristalina", "Lança Cristalina no pedestal (fim da fatia)"],
+	["got", "DashColossoVeloz", "Dash na estátua do pedestal (recompensa do chefe)"],
 ]
 
 func _run() -> void:
@@ -260,8 +264,7 @@ func _critical_path() -> void:
 		["8 Arena", R8], ["9 Visão", R9]]
 	for room: Array in rooms:
 		var name: String = room[0]
-		check(not bool(p.get("abilities").call("has", &"dash")) or name.begins_with("7") or name.begins_with("8")
-			or name.begins_with("9"), "Rota crítica %s: sem dash antes de ganhá-lo" % name)
+		check(not bool(p.get("abilities").call("has", &"dash")), "Rota crítica %s: sem dash (ele só vem na sala 9)" % name)
 		await _play("Rota crítica " + name, room[1])
 		if not room_ok:
 			print("     (a rota crítica parou aqui)")
@@ -273,7 +276,8 @@ func _optional_paths() -> void:
 		["Opcional 2 (Fragmento)", "ruinas_02_escadaria.tscn", "queda", false, R2_A + R2_OPT],
 		["Opcional 4 (Fragmento)", "ruinas_04_salao.tscn", "porta_esq", false, R4_OPT],
 		["Opcional 5 (Fôlego do Colosso)", "ruinas_05_corredor.tscn", "porta_esq", false, R5_A + R5_OPT],
-		["Opcional 7 (atalho para a sala 3)", "ruinas_07_ancora_colosso.tscn", "porta_esq", true,
+		["Opcional 6 (Lança Cristalina)", "ruinas_06_galeria.tscn", "porta_esq", false, R6_A + R6_SECRET],
+		["Opcional 7 (atalho para a sala 3)", "ruinas_07_ancora_colosso.tscn", "porta_esq", false,
 			R7_A + R7_B + R7_SHORTCUT],
 	]
 	for run: Array in runs:

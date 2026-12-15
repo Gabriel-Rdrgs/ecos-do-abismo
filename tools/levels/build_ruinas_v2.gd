@@ -502,14 +502,16 @@ func _run() -> void:
 
 	# 6. Poço da Galeria (1,8 x 3,6 telas): sobe em quatro andares; cada um se atravessa (laje fixa sobre
 	#    um buraco, fosso de espinhos, laje que vira com a Mariposa em cima) e se sobe por beirais na parede
-	#    do outro lado. Cair leva só ao andar de baixo. No topo, a Estátua do Colosso Veloz dá o Dash.
-	#    (O nicho da parede rachada do andar 2 foi fechado: o Olhar Faminto vai para uma área futura.)
+	#    do outro lado. Cair leva só ao andar de baixo. No topo, a Estátua do Colosso Veloz (só decoração:
+	#    o Dash passou para depois do chefe, na sala 9 — decisão do dev, 15/12: a luta sem dash é melhor).
+	#    Segredo: na parede direita do andar 2, a parede rachada esconde o nicho da Lança Cristalina
+	#    (a câmera vai até a coluna 49 para mostrar o nicho dentro da parede).
 	begin("Ruinas06Poco")
 	load_map("06_poco.txt")
 	place_marks()
 	door_left(6, "ruinas_05_corredor.tscn")
 	door_right(44, -30, "ruinas_07_ancora_colosso.tscn")
-	inst("res://scenes/world/ability_pickup.tscn", room.get_node("Items"), "DashColossoVeloz", Vector2(mx(34), fy(-30) - 40))
+	memory("LancaCristalina", "lanca_cristalina", 47, -12)
 	for x: float in [cx(8), cx(30)]:
 		pillar(x, fy(6), fy(-1))     # sob o andar 1
 		pillar(x + 64.0, fy(-12), fy(-19))  # sob o andar 3
@@ -522,10 +524,11 @@ func _run() -> void:
 	deco("deco_cristais.png", cx(9), fy(-12))
 	hang("deco_estandarte.png", cx(20), fy(-36))
 	hang("deco_estandarte.png", cx(40), fy(-36))
-	finish("ruinas_06_galeria.tscn", 44, fy(-37), fy(9))
+	finish("ruinas_06_galeria.tscn", 44, fy(-37), fy(9), cx(49)) # a câmera mostra o nicho dentro da parede
 
-	# 7. Âncora do Colosso (2,7 x 2 telas): a segunda Âncora e três vãos que só passam com o Dash, cada um
-	#    mais difícil (reto, subindo, e saindo de uma laje que vira). Espinhos no fundo: devolvem ao chão seguro.
+	# 7. Âncora do Colosso (2,7 x 2 telas): a segunda Âncora e três fossos de espinhos no nível do chão, largos
+	#    demais para pular: passam com o golpe para baixo (pogo), cada um mais difícil — reto (revisão da sala 3),
+	#    subindo 2 tiles até o bloco alto, e saindo de uma laje que vira. Sem Dash (ele vem depois do chefe).
 	#    O único Veio de Âmbar do nível fica logo depois do 1º vão (volta fácil à Âncora para queimá-lo).
 	#    (O nicho no teto, que guardava o Fôlego do Colosso, foi fechado: o Fôlego está na sala 5.)
 	#    Atalho: um poço no último patamar desce à passagem que sai na sala 3 (porta que abre só deste lado).
@@ -536,7 +539,6 @@ func _run() -> void:
 	door_right(64, -1, "ruinas_08_arena.tscn")
 	side_door("ParaAtalho", "atalho", true, 64, 6, "ruinas_03_limiar.tscn", "atalho")
 	(room.get_node("Items/VeioDeAmbar1") as Node).name = "VeioDeAmbar"
-	hint(11, 0, ["space", "shift"], "Pule e dê o dash")
 	deco("estatua_colosso.png", cx(24), fy(0), true)
 	deco("estatua_colosso.png", cx(40), fy(-2), true)
 	lore_stone("estela_vagantes", cx(23), fy(0))
@@ -566,12 +568,13 @@ func _run() -> void:
 	hang("deco_estandarte.png", cx(36), fy(-10))
 	finish("ruinas_08_arena.tscn", 40, fy(-10.5), fy(9))
 
-	# 9. Câmara da Visão: a Lança Cristalina num pedestal; aqui entra a visão animada (fim da fatia).
+	# 9. Câmara da Visão: a Estátua do Colosso Veloz dá o Dash no pedestal (recompensa do chefe);
+	#    aqui entra a visão animada (fim da fatia). A Lança Cristalina foi para o nicho secreto da sala 6.
 	begin("Ruinas09Visao")
 	load_map("09_visao.txt")
 	place_marks()
 	door_left(4, "ruinas_08_arena.tscn")
-	memory("LancaCristalina", "lanca_cristalina", 15, 2)
+	inst("res://scenes/world/ability_pickup.tscn", room.get_node("Items"), "DashColossoVeloz", Vector2(mx(15), fy(2) - 40))
 	hint(8, 4, [], "Aqui virá a visão (fim do rascunho)")
 	deco("estatua_colosso.png", cx(19), fy(4), true)
 	lore_stone("estela_escolha", cx(5), fy(4))

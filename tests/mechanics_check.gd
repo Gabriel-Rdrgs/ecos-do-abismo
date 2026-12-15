@@ -67,7 +67,7 @@ func _check_dash() -> void:
 	await _press("dash")
 	check(not bool(p.get("is_dashing")), "sem Dash, Shift não faz nada")
 
-	p = await _load(RUINAS + "ruinas_06_galeria.tscn")
+	p = await _load(RUINAS + "ruinas_09_visao.tscn") # o Dash fica depois do chefe
 	var pickup: Node2D = current_scene.get_node("Items/DashColossoVeloz")
 	p.global_position = pickup.global_position
 	await wait(0.4)
@@ -95,7 +95,7 @@ func _check_dash() -> void:
 	await wait(1.2)
 	p = current_scene.get_node("Player")
 	check(p.get("abilities").has(&"dash"), "continuar o save: o Dash está lá")
-	p = await _load(RUINAS + "ruinas_06_galeria.tscn")
+	p = await _load(RUINAS + "ruinas_09_visao.tscn")
 	check(not current_scene.has_node("Items/DashColossoVeloz"), "a estátua não dá o Dash de novo")
 
 func _check_breakable_wall() -> void:

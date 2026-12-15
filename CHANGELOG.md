@@ -3,6 +3,11 @@
 ## [Unreleased]
 
 ### Changed
+- **Dash depois do chefe** (decisão do dev: a luta sem dash é mais desafiadora): a Estátua do Colosso Veloz dá o Dash no pedestal da sala 9. A estátua do topo da sala 6 virou só decoração.
+- **Lança Cristalina escondida**: agora fica num nicho secreto na parede direita do andar 2 da sala 6, atrás de uma parede rachada (dá para ver o brilho dela).
+- **Sala 7 sem Dash**: os três vãos viraram fossos de espinhos largos demais para pular, atravessados com o golpe para baixo (pogo): reto, subindo até o bloco alto e saindo da laje que vira. Saiu a placa "Pule e dê o dash".
+
+### Changed
 - Guardião das Sombras: se o player fica parado numa laje da arena (fora do alcance) por ~1 s, ele vai até embaixo e faz o corte ascendente. A laje deixou de ser um lugar seguro.
 
 ### Added

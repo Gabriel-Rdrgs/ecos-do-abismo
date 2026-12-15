@@ -77,8 +77,8 @@ func _run() -> void:
 	await wait(0.6)
 	check(not paused, "Âncora: levanta e o jogo volta")
 
-	# Dash
-	change_scene_to_file(DIR + "ruinas_06_galeria.tscn")
+	# Dash (na sala 9, depois do chefe)
+	change_scene_to_file(DIR + "ruinas_09_visao.tscn")
 	await wait(0.8)
 	p = current_scene.get_node("Player")
 	for e: Node in current_scene.get_node("Enemies").get_children():

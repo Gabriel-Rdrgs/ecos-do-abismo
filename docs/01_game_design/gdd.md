@@ -145,7 +145,7 @@ Este documento consolida a visão macro de design do jogo e evolui a partir do p
    - Função: tutorial + introdução ao Eco.  
    - Visual: pedra colossal rachada, estátuas quebradas, ecos flutuando.  
    - Chefe: **Guardião das Sombras** (tutorial).  
-   - Habilidade: **Dash horizontal**.  
+   - Habilidade: **Dash horizontal** (recompensa do chefe: a fase e a luta são feitas sem ele — decisão de 15/12).  
    - Primeira visão: falha do Eco Perfeito e colapso dos Colossos.  
    - Conecta ao Santuário das Almas.
 
