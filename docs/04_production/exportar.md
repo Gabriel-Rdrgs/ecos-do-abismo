@@ -7,6 +7,14 @@ O projeto já tem as configurações de exportação em `export_presets.cfg` (ve
 Ficam de fora do jogo exportado: `tests/`, `tools/`, `docs/` e `assets/source/` (tem `.gdignore`).
 A pasta `build/` está no `.gitignore`: o executável **não** vai para o repositório.
 
+## Automático (GitHub Actions) — o jeito mais fácil
+A cada push na `master`, o GitHub exporta o jogo sozinho (`.github/workflows/exportar.yml`, ~5 min):
+1. No GitHub, abra a aba **Actions** do repositório → **Exportar jogo**.
+2. Clique na execução mais recente (bolinha verde = deu certo).
+3. Em **Artifacts**, baixe **EcosDoAbismo-windows-N**: é um `.zip` com o `EcosDoAbismo.exe`.
+O arquivo fica disponível por 14 dias. Para exportar sem fazer push: **Actions → Exportar jogo → Run workflow**.
+Se a versão do Godot mudar, atualize `GODOT_VERSION` no workflow.
+
 ## Primeira vez: baixar os modelos de exportação
 O Godot precisa dos "export templates" (o executável base) da **mesma versão** do editor (4.8).
 1. No editor: **Editor → Gerenciar Modelos de Exportação** (*Manage Export Templates*).
