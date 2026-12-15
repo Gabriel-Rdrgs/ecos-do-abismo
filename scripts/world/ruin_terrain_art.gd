@@ -62,6 +62,15 @@ func _ready() -> void:
 	_layer.changed.connect(queue_redraw)
 	queue_redraw()
 
+## Redesenha a arte depois de mudar células por código (o sinal `changed` do TileMapLayer não
+## avisa quando uma célula é apagada no jogo, ex.: a parede rachada quebrando).
+static func refresh_for(layer: TileMapLayer) -> void:
+	if layer == null:
+		return
+	for child: Node in layer.get_children():
+		if child is RuinTerrainArt:
+			(child as RuinTerrainArt).queue_redraw()
+
 static func _index_pieces() -> void:
 	if not _by_mask.is_empty():
 		return

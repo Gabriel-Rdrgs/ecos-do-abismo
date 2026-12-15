@@ -115,6 +115,9 @@ Itens organizados por prioridade e área. Cada item deve ser pequeno o suficient
 - [x] Áreas 1–4 da v2 (mapas ASCII em `tools/levels/ruinas_v2/` + gerador; falta você jogar e ajustar)
 - [x] Áreas 5–9 da v2 (Ponte das Correntes, Poço da Galeria, Âncora do Colosso, Arena, Câmara da Visão; falta você jogar e ajustar)
 - [x] **Sala 5 era beco sem saída** (coluna do patamar ao teto): refeita com dois caminhos (principal → porta; opcional → galeria de cima com o Coração de Âmbar) e teste de rota de porta a porta (`ruinas_critical_path_check`)
+- [x] Parede rachada não sumia da tela depois de quebrar (só a colisão) — corrigido
+- [x] Menos itens no 1º nível: só o Fôlego do Colosso (sala 5); Coração de Âmbar e Olhar Faminto para áreas futuras
+- [ ] Decidir o que vai nos nichos das salas 6 (parede rachada) e 7 (nicho do teto com dash), hoje vazios (desenvolvedor)
 - [x] Conferir as salas 6–9 com o teste de porta a porta (passam; caminhos opcionais também)
 - [x] Dash ganho na sala 6 (trava até ganhar, vai no save) e gate de dash na sala 7
 - [x] Atalho sala 7 → sala 3 (poço no último patamar da sala 7 → corredor da sacada da sala 3, porta que só abre por um lado, no save)

@@ -462,7 +462,7 @@ func _run() -> void:
 	#      Cair tira vida e devolve à ponte.
 	#    - opcional (mais difícil): no 2º pilar, a laje que vira e a laje fixa sobem até um alçapão no teto; a
 	#      galeria de cima tem um fosso de espinhos (pogo), uma Mariposa e a parede rachada que guarda o
-	#      Coração de Âmbar. A galeria termina num buraco que só desce, no patamar da saída.
+	#      Fôlego do Colosso (a única relíquia do nível). A galeria termina num buraco que só desce, no patamar da saída.
 	begin("Ruinas05Ponte")
 	load_map("05_ponte.txt")
 	place_marks()
@@ -476,7 +476,7 @@ func _run() -> void:
 	deco("deco_entulho.png", cx(18), fy(0))
 	deco("deco_estela_runa.png", cx(82), fy(-1))
 	deco("deco_cristais.png", cx(94), fy(-1))
-	memory("CoracaoDeAmbar", "coracao_de_ambar", 76, -9)
+	memory("FolegoDoColosso", "folego_do_colosso", 76, -9)
 	deco("deco_estela_runa.png", cx(78), fy(-9))
 	deco("deco_cristais.png", cx(72), fy(-9))
 	deco("deco_entulho.png", cx(45), fy(-9))
@@ -487,13 +487,13 @@ func _run() -> void:
 	# 6. Poço da Galeria (1,8 x 3,6 telas): sobe em quatro andares; cada um se atravessa (laje fixa sobre
 	#    um buraco, fosso de espinhos, laje que vira com a Mariposa em cima) e se sobe por beirais na parede
 	#    do outro lado. Cair leva só ao andar de baixo. No topo, a Estátua do Colosso Veloz dá o Dash.
-	#    Desvio: parede rachada no andar 2 esconde o Olhar Faminto num nicho dentro da parede.
+	#    Desvio: parede rachada no andar 2 esconde um nicho dentro da parede (vazio por enquanto: o Olhar
+	#    Faminto, que ficava aqui, vai para uma área futura).
 	begin("Ruinas06Poco")
 	load_map("06_poco.txt")
 	place_marks()
 	door_left(6, "ruinas_05_corredor.tscn")
 	door_right(44, -30, "ruinas_07_ancora_colosso.tscn")
-	memory("OlharFaminto", "olhar_faminto", 47, -12)
 	inst("res://scenes/world/ability_pickup.tscn", room.get_node("Items"), "DashColossoVeloz", Vector2(mx(34), fy(-30) - 40))
 	for x: float in [cx(8), cx(30)]:
 		pillar(x, fy(6), fy(-1))     # sob o andar 1
@@ -513,7 +513,8 @@ func _run() -> void:
 	# 7. Âncora do Colosso (2,7 x 2 telas): a segunda Âncora e três vãos que só passam com o Dash, cada um
 	#    mais difícil (reto, subindo, e saindo de uma laje que vira). Espinhos no fundo: devolvem ao chão seguro.
 	#    O único Veio de Âmbar do nível fica logo depois do 1º vão (volta fácil à Âncora para queimá-lo).
-	#    Desvio: da sacada sobre a Âncora, um pulo com dash até o nicho no teto (Fôlego do Colosso).
+	#    Desvio: da sacada sobre a Âncora, um pulo com dash até o nicho no teto (vazio por enquanto: o Fôlego
+	#    do Colosso foi para a galeria da sala 5).
 	#    Atalho: um poço no último patamar desce à passagem que sai na sala 3 (porta que abre só deste lado).
 	begin("Ruinas07AncoraColosso")
 	load_map("07_colosso.txt")
@@ -521,7 +522,6 @@ func _run() -> void:
 	door_left(0, "ruinas_06_galeria.tscn")
 	door_right(64, -1, "ruinas_08_arena.tscn")
 	side_door("ParaAtalho", "atalho", true, 64, 6, "ruinas_03_limiar.tscn", "atalho")
-	memory("FolegoDoColosso", "folego_do_colosso", 12, -6)
 	(room.get_node("Items/VeioDeAmbar1") as Node).name = "VeioDeAmbar"
 	hint(11, 0, ["space", "shift"], "Pule e dê o dash")
 	deco("estatua_colosso.png", cx(24), fy(0), true)

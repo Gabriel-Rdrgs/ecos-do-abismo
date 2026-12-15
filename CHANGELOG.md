@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+### Fixed
+- Parede rachada: depois de quebrar, a colisão sumia mas o desenho da parede ficava. O `RuinTerrainArt` não se redesenha sozinho quando um tile é apagado no jogo; a parede agora pede o redesenho (`RuinTerrainArt.refresh_for`).
+
+### Changed
+- Menos itens nas Ruínas (pedido do dev): a única relíquia do nível é o **Fôlego do Colosso**, agora na galeria de cima da sala 5 (onde estava o Coração de Âmbar). O Coração de Âmbar e o Olhar Faminto saem do nível (ficam para áreas futuras); os nichos das salas 6 e 7 ficam vazios por enquanto.
+
 ### Changed
 - Guardião das Sombras mais difícil (pedido do dev: "fácil demais"):
   - vida 450 → 800; anda mais rápido (70/90 px/s) e pensa menos entre golpes;

@@ -54,8 +54,8 @@ Meta: **25–35 minutos** na primeira vez (antes: ~8).
 | 3 | **Âncora do Limiar** ⚓ | 2 × 2 | Primeira Âncora. Porta trancada (atalho que abre de 7). | — | — | E perto da Âncora |
 | 4 | **Salão dos Colossos** | 4 × 2 | Andar de cima por beirais e vigas (voadores); andar de baixo com Ocos em dupla, para quem cai. Os dois se juntam no fim. Desvio alto. | 3 Ocos + 2 voadores | **Fragmento de Memória** (desvio alto) | Q (âmbar) depois da 1ª luta |
 | 5 | **Ponte das Correntes** | 4 × 1,5 | Abismo com morte (o único grande): lajes penduradas, ponte estreita. Ensina a sombra de eco. | 1 Oco na ponte + 2 voadores sobre o abismo | Parede rachada → atalho de volta | K (magia), para o voador |
-| 6 | **Poço da Galeria** | 2 × 4 | Sobe por beirais nas paredes e estátuas; 2 desvios. No topo, a **Estátua do Colosso Veloz → Dash**. | 2 Ocos + 1 voador | **Olhar Faminto** (desvio) | Shift ao ganhar o dash |
-| 7 | **Âncora do Colosso** ⚓ | 3 × 2 | Segunda Âncora. 3 gates de dash, cada um mais difícil. Abre o **atalho para 3**. | 2 Ocos | **Fôlego do Colosso** (atrás de um vão opcional) | — |
+| 6 | **Poço da Galeria** | 2 × 4 | Sobe por beirais nas paredes e estátuas; 2 desvios. No topo, a **Estátua do Colosso Veloz → Dash**. | 2 Ocos + 1 voador | nicho do desvio (vazio por enquanto) | Shift ao ganhar o dash |
+| 7 | **Âncora do Colosso** ⚓ | 3 × 2 | Segunda Âncora. 3 gates de dash, cada um mais difícil. Abre o **atalho para 3**. | 2 Ocos | nicho atrás de um vão opcional (vazio por enquanto) | — |
 | 8 | **Arena do Guardião** ☠ | 2 × 1,5 | Chefe: Guardião das Sombras (`boss_guardiao.tscn`). | Chefe | — | — |
 | 9 | **Câmara da Visão** | 1 × 1 | Visão animada; saída para o Santuário. | — | **Lança Cristalina** | — |
 
@@ -78,17 +78,17 @@ Meta: **25–35 minutos** na primeira vez (antes: ~8).
     (a coluna que fechava a passagem saiu: era um beco sem saída).
   - **Opcional (mais difícil, recompensa):** no 2º pilar, a laje que vira (linha −3) e a laje fixa (linha −6) sobem até um
     alçapão no teto. A **galeria de cima** (6 tiles de altura, sobre a ponte) tem um fosso de espinhos de 7 tiles (só com
-    pogo), uma Mariposa e a parede rachada que guarda o **Coração de Âmbar** (cada Lasca cura 40% mais; antes planejado para o
-    Santuário). A galeria termina num buraco que só desce, no patamar da saída. O túnel antigo, que voltava à entrada, saiu.
+    pogo), uma Mariposa e a parede rachada que guarda o **Fôlego do Colosso** (stamina recupera 40% mais rápido) — a única
+    relíquia do nível (decisão do dev, 15/12: o Coração de Âmbar e o Olhar Faminto ficam para áreas futuras). A galeria termina num buraco que só desce, no patamar da saída. O túnel antigo, que voltava à entrada, saiu.
   - Ideia para o nível todo: cada sala com um caminho principal e um opcional mais difícil com recompensa.
 - **6 Poço da Galeria** (1,8 × 3,6 telas): quatro andares, cada um com um desafio (laje fixa sobre um buraco, fosso de espinhos,
   laje que vira com a Mariposa em cima) e beirais na parede do outro lado para subir. Cair leva só ao andar de baixo.
-  No topo, a Estátua do Colosso Veloz dá o **Dash**. **Desvio:** parede rachada no andar 2 → nicho com o **Olhar Faminto**.
+  No topo, a Estátua do Colosso Veloz dá o **Dash**. **Desvio:** parede rachada no andar 2 → nicho (vazio por enquanto; o Olhar Faminto foi para áreas futuras).
   2 Ocos + 1 Mariposa. O Fragmento de Memória do rascunho 1 saiu (o nível fica com os das áreas 2 e 4).
 - **7 Âncora do Colosso** (2,7 × 2 telas): a Âncora logo na entrada; **três vãos que só passam com dash**, sobre espinhos (7 tiles
   reto; 6 subindo 2; 7 saindo de uma laje que vira). Medido: o pulo sem dash cobre no máximo ~6,5 tiles (mesmo usando o tempo de
   coiote); com o dash no alto do pulo, ~8. O único **Veio de Âmbar** do nível fica logo depois do 1º vão. **Desvio:** da sacada
-  sobre a Âncora, um pulo com dash até o nicho no teto (**Fôlego do Colosso**). **Atalho:** um poço no último patamar desce à
+  sobre a Âncora, um pulo com dash até o nicho no teto (vazio por enquanto; o Fôlego foi para a sala 5). **Atalho:** um poço no último patamar desce à
   passagem que sai na sala 3, atrás da porta trancada da sacada (que se abre por este lado). 2 Ocos.
 - **8 Arena**: chão largo com duas lajes fixas (para fugir da investida); a porta da direita só abre com o chefe morto.
 - **9 Câmara da Visão**: a Lança Cristalina num pedestal; placa provisória da visão.
@@ -152,7 +152,7 @@ Meta: **10–15 minutos** na primeira vez, **8 salas + arena**, 2 Âncoras, tudo
 | 8 | **Arena do Guardião** ☠ | Chefe. A porta fecha ao entrar e abre ao vencer. A **investida** dele se esquiva com o Dash recém-ganho. Morreu: volta para 7, corrida curta e sem inimigos até a arena. | Guardião das Sombras | — |
 | 9 | **Câmara da Visão** | Depois do chefe: a **primeira visão animada** (camadas geradas no Gemini, ver `docs/05_ai_handoffs/prompts_arte_visao.md`). Saída para o Santuário (fim da fatia). | — | **Lança Cristalina** (recompensa) |
 
-A **Coração de Âmbar** fica para o Santuário/próximo bioma.
+A **Coração de Âmbar** e o **Olhar Faminto** ficam para áreas futuras; a única relíquia das Ruínas é o **Fôlego do Colosso** (sala 5).
 
 ### Encontro guiado (sala 4)
 1. Entrada no alto de uma rampa: o jogador **vê o Oco de longe**, patrulhando de costas, antes de ser visto.

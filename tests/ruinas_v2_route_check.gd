@@ -366,7 +366,7 @@ func _check_ponte() -> void:
 	check(current_scene.get_node("Terrain").get_cell_source_id(Vector2i(86, -2)) == -1 and
 		current_scene.get_node("Terrain").get_cell_source_id(Vector2i(87, -2)) == -1,
 		"Ponte: nada fecha a passagem do patamar até a porta")
-	check(current_scene.has_node("Items/CoracaoDeAmbar"), "Ponte: o Coração de Âmbar fica na galeria de cima")
+	check(current_scene.has_node("Items/FolegoDoColosso"), "Ponte: o Fôlego do Colosso fica na galeria de cima")
 	# o fosso de espinhos da galeria não passa só pulando (tem 7 tiles): pede o golpe para baixo
 	var pos := await _hop(p, Vector2(mx(49), py(-9)), "move_right", -9, 57, 67)
 	check(pos.x < cx_of(57), "Ponte: o fosso da galeria não passa só pulando (%s)" % pos)
@@ -398,7 +398,7 @@ func _check_poco() -> void:
 	await wait(0.4)
 	await _strike("move_right", 5)
 	var wall: Node = current_scene.get_node_or_null("ParedeRachada1")
-	check(wall == null or bool(wall.get("_broken")), "Poço: a parede rachada do andar 2 quebra (nicho do Olhar Faminto)")
+	check(wall == null or bool(wall.get("_broken")), "Poço: a parede rachada do andar 2 quebra (nicho)")
 
 ## Âncora do Colosso: quem volta pelo atalho (da sala 3) sobe do poço até o último patamar.
 func _check_colosso() -> void:

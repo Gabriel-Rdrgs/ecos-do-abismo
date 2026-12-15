@@ -141,7 +141,7 @@ const R5_B := [
 	["hop", "move_right", -1, 79, 95, "patamar da saída"],
 	["exit", "move_right", "ruinas_06_galeria.tscn"], # sem coluna no caminho: anda até a porta
 ]
-const R5_OPT := [ # subida pelas correntes, galeria de cima, Coração de Âmbar e descida no patamar
+const R5_OPT := [ # subida pelas correntes, galeria de cima, Fôlego do Colosso e descida no patamar
 	["walk", 47],
 	["hop", "move_left", -3, 44, 46, "subida: laje que vira"],
 	["hop", "move_left", -6, 37, 43, "subida: laje fixa"],
@@ -152,12 +152,12 @@ const R5_OPT := [ # subida pelas correntes, galeria de cima, Coração de Âmbar
 	["walk", 67],
 	["strike", "move_right", 4],
 	["walk", 76],
-	["got", "CoracaoDeAmbar", "Coração de Âmbar atrás da parede rachada"],
+	["got", "FolegoDoColosso", "Fôlego do Colosso atrás da parede rachada"],
 	["walk", 90],
 	["land", -1, 86, 95, "galeria: o buraco do fim desce no patamar da saída"],
 	["exit", "move_right", "ruinas_06_galeria.tscn"],
 ]
-const R6_A := [ # do chão até o andar 2 (onde fica a parede rachada do Olhar Faminto)
+const R6_A := [ # do chão até o andar 2 (onde fica a parede rachada do nicho)
 	["walk", 41],
 	["hop", "", 3, 40, 43, "chão -> beiral"],
 	["hop", "", 0, 40, 43, "beiral -> beiral"],
@@ -195,7 +195,6 @@ const R6_OPT := [
 	["walk", 43],
 	["strike", "move_right", 4],
 	["walk", 47],
-	["got", "OlharFaminto", "Olhar Faminto no nicho da parede rachada"],
 ]
 const R7_A := [ # da porta até o chão da Âncora
 	["walk", 1],
@@ -220,14 +219,13 @@ const R7_C := [
 	["hop", "move_right", -1, 63, 69, "pula o poço do atalho"],
 	["exit", "move_right", "ruinas_08_arena.tscn"],
 ]
-const R7_OPT := [ # Fôlego do Colosso: da sacada sobre a Âncora, pulo com dash até o nicho do teto
+const R7_OPT := [ # da sacada sobre a Âncora, pulo com dash até o nicho do teto (vazio por enquanto)
 	["walk", 2],
 	["hop", "move_right", -3, 3, 4, "degrau de pedra"],
 	["hop", "move_left", -6, 0, 3, "sacada sobre a Âncora"],
 	["edge", 3],
-	["dash", -6, 11, 12, "nicho do Fôlego com dash"],
+	["dash", -6, 11, 12, "nicho do teto com dash"],
 	["walk", 12],
-	["got", "FolegoDoColosso", "Fôlego do Colosso no nicho"],
 ]
 const R7_SHORTCUT := [ # o atalho: poço no último patamar -> passagem -> porta trancada da sala 3
 	["walk", 61],
@@ -287,9 +285,9 @@ func _optional_paths() -> void:
 	var runs := [
 		["Opcional 2 (Fragmento)", "ruinas_02_escadaria.tscn", "queda", false, R2_A + R2_OPT],
 		["Opcional 4 (Fragmento)", "ruinas_04_salao.tscn", "porta_esq", false, R4_OPT],
-		["Opcional 5 (Coração de Âmbar)", "ruinas_05_corredor.tscn", "porta_esq", false, R5_A + R5_OPT],
-		["Opcional 6 (Olhar Faminto)", "ruinas_06_galeria.tscn", "porta_esq", false, R6_A + R6_OPT],
-		["Opcional 7 (Fôlego do Colosso)", "ruinas_07_ancora_colosso.tscn", "porta_esq", true, R7_OPT],
+		["Opcional 5 (Fôlego do Colosso)", "ruinas_05_corredor.tscn", "porta_esq", false, R5_A + R5_OPT],
+		["Opcional 6 (nicho da parede rachada)", "ruinas_06_galeria.tscn", "porta_esq", false, R6_A + R6_OPT],
+		["Opcional 7 (nicho do teto, com dash)", "ruinas_07_ancora_colosso.tscn", "porta_esq", true, R7_OPT],
 		["Opcional 7 (atalho para a sala 3)", "ruinas_07_ancora_colosso.tscn", "porta_esq", true,
 			R7_A + R7_B + R7_SHORTCUT],
 	]

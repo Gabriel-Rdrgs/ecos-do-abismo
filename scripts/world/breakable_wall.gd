@@ -3,7 +3,7 @@ class_name BreakableWall
 
 ## Parede rachada: um retângulo de tiles SÓLIDOS do Terrain (export `cells`) que quebra com golpes
 ## (ataque ou magia, pela HurtBox na Layer 8, como um inimigo). Ao quebrar, os tiles são apagados
-## do Terrain (a arte do RuinTerrainArt se redesenha sozinha) e a parede vai para o save como
+## do Terrain (e a arte do RuinTerrainArt é mandada redesenhar) e a parede vai para o save como
 ## "coletada": ao voltar, o GameManager chama apply_collected() e ela já está aberta.
 ## A rachadura desenhada por cima é a pista para o jogador; cresce a cada golpe.
 ## Nós: HurtBox (forma criada em código), Dust (partículas), FreeTimer.
@@ -69,6 +69,7 @@ func apply_collected() -> void:
 		for y: int in range(cells.position.y, cells.end.y):
 			for x: int in range(cells.position.x, cells.end.x):
 				terrain.erase_cell(Vector2i(x, y))
+		RuinTerrainArt.refresh_for(terrain) # sem isto a colisão some, mas o desenho da parede fica
 	queue_redraw()
 
 ## Rachaduras: linhas em zigue-zague, sempre as mesmas para a mesma parede (semente fixa).
