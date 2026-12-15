@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://b1va1nqipjkn0" path="res://scripts/systems/hurt_box.gd" id="2_hurt"]
 [ext_resource type="Script" path="res://scripts/enemy/boss_guardiao_visuals.gd" id="3_visuals"]
 [ext_resource type="Script" path="res://scripts/ui/boss_health_bar.gd" id="4_bar"]
+[ext_resource type="Texture2D" path="res://assets/vfx/guardiao_corte.png" id="5_slash"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_body"]
 size = Vector2(36, 88)
@@ -15,7 +16,7 @@ size = Vector2(40, 90)
 size = Vector2(900, 220)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_sweep"]
-size = Vector2(120, 52)
+size = Vector2(190, 56)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_backhand"]
 size = Vector2(110, 70)
@@ -41,11 +42,15 @@ fill = 1
 fill_from = Vector2(0.5, 0.5)
 fill_to = Vector2(1, 0.5)
 
+[sub_resource type="Gradient" id="Gradient_energy"]
+offsets = PackedFloat32Array(0, 0.3, 1)
+colors = PackedColorArray(0.31, 0.72, 0.69, 0, 0.45, 0.88, 0.84, 0.9, 0.85, 1, 0.97, 0)
+
 [node name="BossGuardiao" type="CharacterBody2D"]
 collision_layer = 0
 collision_mask = 16
 script = ExtResource("1_boss")
-max_hp = 450
+max_hp = 800
 knockback_speed = 0.0
 eco_reward = 400
 fade_on_death = false
@@ -72,6 +77,25 @@ color_ramp = SubResource("Gradient_smoke")
 
 [node name="Sprite" type="AnimatedSprite2D" parent="Visual"]
 scale = Vector2(0.5, 0.5)
+
+[node name="EnergyGather" type="CPUParticles2D" parent="Visual"]
+position = Vector2(-14, -84)
+emitting = false
+amount = 30
+lifetime = 0.45
+texture = SubResource("GradientTexture2D_puff")
+emission_shape = 1
+emission_sphere_radius = 46.0
+gravity = Vector2(0, 0)
+radial_accel_min = -260.0
+radial_accel_max = -200.0
+scale_amount_min = 0.35
+scale_amount_max = 0.7
+color_ramp = SubResource("Gradient_energy")
+
+[node name="SlashArc" type="Sprite2D" parent="Visual"]
+visible = false
+texture = ExtResource("5_slash")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 position = Vector2(0, -44)
@@ -102,7 +126,7 @@ collision_mask = 4
 monitorable = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="SweepHitbox"]
-position = Vector2(60, -28)
+position = Vector2(95, -30)
 shape = SubResource("RectangleShape2D_sweep")
 
 [node name="BackhandHitbox" type="Area2D" parent="."]

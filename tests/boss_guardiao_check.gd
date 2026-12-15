@@ -6,12 +6,16 @@ extends SceneTree
 ## Confere:
 ## - a folha guardiao_sheet (json) bate com as medidas do BossGuardiaoVisuals;
 ## - na arena, dorme olhando para a entrada, sem barra de vida; acorda quando o player chega;
-## - perto: aviso do golpe largo (sem hitbox) -> golpe (hitbox ligada, machuca) -> lâmina cravada;
+## - perto: aviso do golpe largo (sem hitbox) -> golpe (hitbox ligada, machuca, arco do corte) -> lâmina cravada;
+## - alcance: andar para trás durante o aviso NÃO escapa do golpe largo (ele chega e avança no golpe);
+## - perto, sorteia golpe largo, golpe carregado e investida (todos saem; nunca o mesmo 3 vezes seguidas);
+## - golpe carregado: aviso próprio (brilho e eco convergindo), solta a onda que corre pelo chão e machuca;
+##   pular por cima da onda escapa;
 ## - longe: aviso da investida -> corre até passar do player -> freia;
 ## - player atrás dele: vira (animação de virar) antes de atacar;
 ## - anti-pogo: 2 quiques na cabeça em 2 s -> o próximo golpe é o corte ascendente (hitbox acima dele);
 ## - com 50% da vida: ajoelha (invulnerável, a vida para na metade), levanta na fase 2 (fumaça);
-## - fase 2: passo de sombra (some, sai atrás do player);
+## - fase 2: passo de sombra (a poça persegue o player, trava perto dele e ele sai golpeando) e investida dupla;
 ## - morte: porta abre, barra some, o corpo sai da cena depois da animação.
 ## Sem tipos do jogo (ver room_transition_check.gd).
 
@@ -26,7 +30,10 @@ enum S {
 	RISE_WINDUP, RISE, RISE_RECOVER,
 	SINK, HIDDEN, EMERGE,
 	PHASE_DOWN, PHASE_UP, DEAD,
+	ENERGY_WINDUP, ENERGY,
 }
+const CLOSE_DEFAULT := Vector3(0.45, 0.2, 0.35)
+const FAR_DEFAULT := Vector2(0.4, 0.6)
 const FLOOR_Y := 139.0 # fy(4): chão da arena
 var fails := 0
 var p: CharacterBody2D
@@ -48,11 +55,16 @@ func _run() -> void:
 	await _enter_arena()
 	await _check_dormant_and_wake()
 	await _check_sweep()
+	await _check_sweep_reach()
+	_check_close_choice()
 	await _check_charge()
 	await _check_turn()
+	b.set("far_weights", FAR_DEFAULT)
+	await _check_energy()
 	await _check_anti_pogo()
 	await _check_phase_change()
 	await _check_shadow_step()
+	await _check_double_charge()
 	await _check_death()
 	print("FALHAS: %d" % fails)
 	quit(1 if fails > 0 else 0)
@@ -135,6 +147,7 @@ func _check_dormant_and_wake() -> void:
 
 func _check_sweep() -> void:
 	_heal()
+	b.set("close_weights", Vector3(1, 0, 0)) # este trecho testa só o golpe largo
 	await _until(S.WALK, 3.0)
 	_put_player(b.global_position.x - 70.0)
 	var t := await _until(S.SWEEP_WINDUP, 2.0)
@@ -146,30 +159,157 @@ func _check_sweep() -> void:
 	await physics_frame
 	await physics_frame
 	check("SweepHitbox" in _boxes_on() or _hp() < hp, "Golpe: a hitbox do golpe largo liga")
+	check(bool(b.get_node("Visual/SlashArc").visible), "Golpe: o arco do corte aparece")
 	await _until(S.SWEEP_RECOVER, 1.0)
 	await wait(0.1)
 	check(_hp() < hp, "O golpe largo machuca quem fica perto (%d -> %d)" % [hp, _hp()])
 	check(_boxes_on().is_empty(), "Lâmina cravada: hitbox desligada")
 	var rec := await _until(S.WALK, 2.0)
-	check(rec > 0.8, "Fica parado ~1 s depois do golpe (janela de castigo: %.2f s)" % rec)
+	check(rec > 0.6, "Fica parado um instante depois do golpe (janela de castigo: %.2f s)" % rec)
+
+## Andar para trás no aviso não basta: ele vai chegando e o golpe avança e alcança longe.
+func _check_sweep_reach() -> void:
+	_heal()
+	await _until(S.WALK, 3.0)
+	b.global_position.x = 900.0
+	b.call("set_facing", -1)
+	_put_player(b.global_position.x - 150.0)
+	b.set("_think_left", 0.0)
+	await _until(S.SWEEP_WINDUP, 1.0)
+	var hp := _hp()
+	var x0 := b.global_position.x
+	Input.action_press("move_left") # foge andando para trás o aviso inteiro
+	await _until(S.SWEEP_RECOVER, 2.0)
+	Input.action_release("move_left")
+	await wait(0.05)
+	var gap := b.global_position.x - p.global_position.x
+	check(x0 - b.global_position.x > 60.0, "Golpe largo avança (andou %.0f px entre aviso e golpe)" % (x0 - b.global_position.x))
+	check(_hp() < hp, "Andar para trás no aviso não escapa do golpe largo (distância no fim: %.0f px)" % gap)
+	await _until(S.WALK, 2.0)
+	# ...mas pular na hora certa passa por cima da lâmina (o golpe é rente ao chão)
+	_heal()
+	b.set("_think_left", 99.0) # não ataca enquanto o teste espera
+	await wait(0.7) # acaba a invulnerabilidade do golpe anterior
+	await _until(S.WALK, 3.0)
+	_put_player(b.global_position.x + 120.0 * float(int(b.get("facing_direction")))) # na frente dele
+	b.set("_think_left", 0.0)
+	await _until(S.SWEEP_WINDUP, 1.0)
+	var ahead := int(b.get("facing_direction")) * (p.global_position.x - b.global_position.x)
+	check(ahead > 0.0 and ahead < 140.0, "(no aviso, o player está na frente dele, a %.0f px)" % ahead)
+	var timer := b.get_node("StateTimer") as Timer
+	while timer.time_left > 0.18:
+		await physics_frame
+	hp = _hp()
+	Input.action_press("jump")
+	await _until(S.SWEEP_RECOVER, 1.0)
+	Input.action_release("jump")
+	check(_hp() == hp, "Pular na hora do golpe largo passa por cima da lâmina (%d -> %d)" % [hp, _hp()])
+	b.set("close_weights", CLOSE_DEFAULT)
+	await _until(S.WALK, 2.0)
+
+## Perto, sorteia entre golpe largo, golpe carregado e investida, sem repetir o mesmo 3 vezes.
+func _check_close_choice() -> void:
+	var picks: Array[int] = []
+	for i in 60:
+		b.call("_choose_attack", 100.0)
+		picks.append(int(b.get("state")))
+	var sweeps := picks.count(S.SWEEP_WINDUP)
+	var charges := picks.count(S.CHARGE_WINDUP)
+	var energies := picks.count(S.ENERGY_WINDUP)
+	var run := 1
+	var longest := 1
+	for i in range(1, picks.size()):
+		run = run + 1 if picks[i] == picks[i - 1] else 1
+		longest = maxi(longest, run)
+	check(sweeps > 8 and charges > 8 and energies > 4 and sweeps + charges + energies == 60,
+		"Perto: sorteia golpe largo (%d), carregado (%d) e investida (%d)" % [sweeps, energies, charges])
+	check(longest <= 2, "Nunca o mesmo golpe 3 vezes seguidas (maior sequência: %d)" % longest)
+	b.get_node("StateTimer").stop()
+	b.call("_back_to_walk", 0.5)
 
 func _check_charge() -> void:
 	_heal()
 	await _until(S.WALK, 3.0)
 	# afasta o chefe para o lado direito da arena e põe o player longe à esquerda
+	b.set("far_weights", Vector2(0, 1)) # este trecho testa só a investida
 	b.global_position.x = 1150.0
 	b.call("set_facing", -1)
 	_put_player(500.0)
+	b.set("_think_left", 0.0)
 	var t := await _until(S.CHARGE_WINDUP, 2.0)
 	check(t < 2.0, "Longe: aviso da investida (%.2f s)" % t)
 	t = await _until(S.CHARGE, 1.5)
-	check(t > 0.7, "Aviso da investida dura ~0,9 s (%.2f s)" % t)
+	check(t > 0.6, "Aviso da investida dura ~0,75 s (%.2f s)" % t)
 	var x0 := b.global_position.x
 	await wait(0.2)
 	check(b.global_position.x < x0 - 40.0, "Investida corre na direção do player")
 	t = await _until(S.CHARGE_STOP, 2.5)
 	check(t < 2.5 and b.global_position.x < p.global_position.x, "Passa do player e freia (x=%.0f, player %.0f)" % [b.global_position.x, p.global_position.x])
 	check(not ("ChargeHitbox" in _boxes_on()), "Freando, a investida não machuca mais")
+
+## Golpe carregado: aviso próprio e a onda de energia que corre pelo chão.
+func _check_energy() -> void:
+	b.set("far_weights", Vector2(1, 0))
+	b.set("_think_left", 99.0)
+	await _until(S.WALK, 3.0)
+	await wait(0.7)
+	_heal()
+	b.global_position.x = 1150.0
+	b.call("set_facing", -1)
+	_put_player(600.0)
+	b.set("_think_left", 0.0)
+	var t := await _until(S.ENERGY_WINDUP, 1.5)
+	check(t < 1.5, "Longe: golpe carregado (%.2f s)" % t)
+	await wait(0.2)
+	check(bool(b.get_node("Visual/EnergyGather").get("emitting")), "Aviso do carregado: eco convergindo na glaive")
+	check(_boxes_on().is_empty(), "Aviso do carregado sem hitbox")
+	var x0 := b.global_position.x
+	t = await _until(S.ENERGY, 1.5)
+	check(t > 0.6, "Aviso do carregado mais longo que o do golpe comum (%.2f s)" % (t + 0.2))
+	check(absf(b.global_position.x - x0) < 1.0, "No aviso do carregado ele fica parado")
+	await physics_frame
+	var waves := _waves()
+	check(waves.size() == 1, "Solta uma onda de energia")
+	var hp := _hp()
+	if waves.size() == 1:
+		var wx := (waves[0] as Node2D).global_position.x
+		await wait(0.3)
+		check((waves[0] as Node2D).global_position.x < wx - 60.0, "A onda corre na direção do player")
+	await wait(3.0)
+	check(_hp() < hp, "A onda machuca quem fica parado (%d -> %d)" % [hp, _hp()])
+	check(waves.size() == 1 and not is_instance_valid(waves[0]), "A onda some (parede ou fim do alcance)")
+	# pular por cima da onda
+	await _until(S.WALK, 2.0)
+	b.set("_think_left", 99.0)
+	await wait(0.7)
+	_heal()
+	b.global_position.x = 1150.0
+	b.call("set_facing", -1)
+	_put_player(700.0)
+	b.set("_think_left", 0.0)
+	await _until(S.ENERGY, 2.5)
+	await physics_frame
+	hp = _hp()
+	waves = _waves()
+	var jumped := false
+	for i in 180:
+		await physics_frame
+		if waves.is_empty() or not is_instance_valid(waves[0]):
+			break
+		if not jumped and (waves[0] as Node2D).global_position.x - p.global_position.x < 90.0:
+			Input.action_press("jump")
+			jumped = true
+	Input.action_release("jump")
+	check(jumped and _hp() == hp, "Pular por cima da onda escapa (%d -> %d)" % [hp, _hp()])
+	b.set("far_weights", FAR_DEFAULT)
+	await _until(S.WALK, 2.0)
+
+func _waves() -> Array:
+	var out := []
+	for n: Node in current_scene.get_children():
+		if n.name.begins_with("GuardiaoWave") or (n.get_script() != null and (n.get_script() as Script).resource_path.ends_with("guardiao_wave.gd")):
+			out.append(n)
+	return out
 
 func _check_turn() -> void:
 	# o chefe acabou de frear de costas para o player: precisa virar antes de atacar
@@ -226,14 +366,43 @@ func _check_shadow_step() -> void:
 	var t := await _until(S.SINK, 3.0)
 	check(t < 3.0, "Fase 2, longe: afunda na sombra (%.2f s)" % t)
 	await _until(S.HIDDEN, 1.0)
-	await physics_frame
-	var dx := b.global_position.x - p.global_position.x
-	check(absf(dx) < 110.0, "A poça aparece perto do player (dx=%.0f)" % dx)
+	await wait(0.1)
 	check(not bool(b.get_node("HurtBox").get("monitorable")), "Dentro da poça não dá para acertá-lo")
-	t = await _until(S.EMERGE, 1.2)
-	check(t > 0.5, "A poça avisa antes de ele sair (%.2f s)" % t)
+	_put_player(p.global_position.x + 60.0) # o player se mexe: a poça vai atrás
+	while int(b.get("state")) == S.HIDDEN:
+		await physics_frame
+	var dx := b.global_position.x - p.global_position.x
+	check(absf(dx) < 110.0, "A poça persegue e trava perto do player (dx=%.0f)" % dx)
+	check(int(b.get("facing_direction")) == (1 if dx < 0.0 else -1), "Sai da poça olhando para o player")
+	var hp := _hp()
+	t = await _until(S.SWEEP, 1.0)
+	check(t < 0.6, "Sai da poça já golpeando (%.2f s)" % t)
+	await _until(S.SWEEP_RECOVER, 1.0)
+	await physics_frame
+	check(_hp() < hp, "O golpe da saída acerta quem ficou parado (%d -> %d)" % [hp, _hp()])
 	await _until(S.WALK, 1.5)
 	check(bool(b.get_node("HurtBox").get("monitorable")), "Depois de sair, volta a levar dano")
+
+## Fase 2: depois de frear, vira e investe de novo (aviso mais curto).
+func _check_double_charge() -> void:
+	_heal()
+	b.set("double_charge_chance", 1.0)
+	b.set("far_weights", Vector2(0, 1))
+	b.global_position.x = 1150.0
+	b.call("set_facing", -1)
+	_put_player(500.0)
+	b.set("_think_left", 0.0)
+	b.set("_far_decisions", 0)
+	await _until(S.CHARGE, 3.0)
+	await _until(S.CHARGE_STOP, 3.0)
+	var t := await _until(S.CHARGE_WINDUP, 1.5)
+	check(t < 1.5, "Fase 2: investida dupla (vira e avisa de novo depois de frear)")
+	check(int(b.get("facing_direction")) == (1 if p.global_position.x > b.global_position.x else -1), "A 2ª investida mira o player")
+	await _until(S.CHARGE_STOP, 3.0)
+	t = await _until(S.WALK, 2.0)
+	check(t < 2.0, "Depois da 2ª investida volta a andar (não encadeia uma 3ª)")
+	b.set("double_charge_chance", 0.5)
+	b.set("far_weights", FAR_DEFAULT)
 
 func _check_death() -> void:
 	var gate_before := current_scene.has_node("BossGate")

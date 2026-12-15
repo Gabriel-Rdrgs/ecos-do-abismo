@@ -4,7 +4,12 @@ class_name BossGuardiaoVisuals
 ## Visual do Guardião das Sombras: monta as animações a partir da folha guardiao_sheet.png
 ## (gerada por tools/art/process_art.py) e toca a de cada estado da IA.
 ## Só escuta sinais do BossGuardiao; não decide nada de jogo.
-## Nós filhos: Sprite (AnimatedSprite2D, pés na origem), Smoke (CPUParticles2D da fase 2).
+## Nós filhos: Sprite (AnimatedSprite2D, pés na origem), Smoke (CPUParticles2D da fase 2),
+## SlashArc (Sprite2D com o arco do corte, assets/vfx/guardiao_corte.png: mostra o alcance de cada golpe),
+## EnergyGather (CPUParticles2D: o eco convergindo na glaive no aviso do golpe carregado).
+##
+## Golpe largo comum × carregado: a pose de aviso é a mesma, mas no carregado ele fica parado, o corpo
+## pulsa em teal, partículas teal são puxadas para a glaive e toca um coro que sobe. O arco sai teal.
 ##
 ## Cada animação "com tempo" (aviso, golpe, recuperação) é tocada para durar exatamente o tempo
 ## do estado na IA: os avisos passam pelos quadros em 70% do tempo e SEGURAM o último quadro
@@ -62,6 +67,23 @@ const DEATH_FADE_TIME: float = 1.0
 
 @onready var sprite: AnimatedSprite2D = $Sprite
 @onready var smoke: CPUParticles2D = $Smoke
+@onready var slash_arc: Sprite2D = $SlashArc
+@onready var energy_gather: CPUParticles2D = $EnergyGather
+
+## Brilho do corpo no aviso do golpe carregado (pulsa entre o normal e isto).
+const ENERGY_GLOW := Color(0.7, 1.45, 1.4)
+const ARC_TEAL := Color(0.6, 1.3, 1.25)
+var _glow_tween: Tween
+
+## Arco do corte de cada golpe: [posição, rotação (graus), espelhado, escala]. A arte varre da
+## esquerda (atrás) para a direita (frente) rente ao chão; o Visual já espelha pelo facing.
+const ARCS: Dictionary = {
+	&"sweep": [Vector2(80, -46), 0.0, false, Vector2(0.48, 0.42)],
+	&"backhand": [Vector2(-66, -50), 0.0, true, Vector2(0.38, 0.42)],
+	&"rise": [Vector2(30, -118), -75.0, false, Vector2(0.42, 0.45)],
+}
+const ARC_TIME: float = 0.3
+var _arc_tween: Tween
 
 var _boss: BossGuardiao
 var _hurt_playing: bool = false
@@ -71,6 +93,7 @@ func _ready() -> void:
 	sprite.centered = true
 	sprite.offset = Vector2(0.0, CELL.y / 2.0 - BASELINE_Y)
 	smoke.emitting = false
+	energy_gather.emitting = false
 
 ## SpriteFrames com todas as animações de ANIMS (AtlasTexture de cada quadro da folha).
 static func build_frames() -> SpriteFrames:
@@ -130,6 +153,8 @@ func _loop_scale() -> float:
 func _on_state_changed(state: BossGuardiao.State) -> void:
 	var b := _boss
 	var p2 := b.phase == 2
+	if state != BossGuardiao.State.ENERGY_WINDUP:
+		_stop_glow()
 	match state:
 		BossGuardiao.State.DORMANT:
 			_play_loop(&"idle")
@@ -143,11 +168,22 @@ func _on_state_changed(state: BossGuardiao.State) -> void:
 			AudioManager.play(&"guardiao_windup", b.global_position)
 		BossGuardiao.State.SWEEP:
 			play_timed(&"sweep", b.sweep_active)
+			show_arc(&"sweep")
+		BossGuardiao.State.ENERGY_WINDUP:
+			var t := b.energy_windup_phase2 if p2 else b.energy_windup
+			play_timed(&"sweep_windup", t * WINDUP_PLAY)
+			_start_glow(t)
+			AudioManager.play(&"guardiao_energy", b.global_position)
+		BossGuardiao.State.ENERGY:
+			play_timed(&"sweep", b.energy_active)
+			show_arc(&"sweep", ARC_TEAL)
 		BossGuardiao.State.SWEEP_RECOVER:
 			play_timed(&"sweep_recover", b.sweep_recover)
 		BossGuardiao.State.BACKHAND:
 			if not b.backhand_hitbox.monitoring: # começo do revés (antes do golpe ligar)
 				play_timed(&"backhand", b.backhand_active + 0.18)
+			else:
+				show_arc(&"backhand")
 		BossGuardiao.State.BACKHAND_RECOVER:
 			play_timed(&"sweep_recover", b.backhand_recover)
 		BossGuardiao.State.CHARGE_WINDUP:
@@ -162,6 +198,7 @@ func _on_state_changed(state: BossGuardiao.State) -> void:
 			AudioManager.play(&"guardiao_windup", b.global_position, 2.0)
 		BossGuardiao.State.RISE:
 			play_timed(&"rise", b.rise_active)
+			show_arc(&"rise")
 		BossGuardiao.State.RISE_RECOVER:
 			play_timed(&"rise_recover", b.rise_recover)
 		BossGuardiao.State.SINK:
@@ -176,6 +213,39 @@ func _on_state_changed(state: BossGuardiao.State) -> void:
 			play_timed(&"phase_up", b.phase_up_time)
 		BossGuardiao.State.DEAD:
 			pass # _on_died cuida
+
+## Mostra o arco do corte: abre rápido (estica de 60% ao tamanho cheio) e some em ARC_TIME.
+func show_arc(kind: StringName, tint: Color = Color(1, 1, 1)) -> void:
+	var spec: Array = ARCS[kind]
+	var full: Vector2 = spec[3]
+	slash_arc.position = spec[0]
+	slash_arc.rotation_degrees = spec[1]
+	slash_arc.flip_h = spec[2]
+	slash_arc.scale = Vector2(full.x * 0.6, full.y)
+	slash_arc.modulate = Color(tint, 1.0)
+	slash_arc.visible = true
+	if _arc_tween != null:
+		_arc_tween.kill()
+	_arc_tween = create_tween()
+	_arc_tween.tween_property(slash_arc, "scale", full, 0.07)
+	_arc_tween.tween_property(slash_arc, "modulate:a", 0.0, ARC_TIME)
+	_arc_tween.tween_callback(slash_arc.hide)
+
+## Aviso do golpe carregado: o corpo pulsa em teal cada vez mais rápido e o eco converge na glaive.
+func _start_glow(seconds: float) -> void:
+	_stop_glow()
+	energy_gather.emitting = true
+	_glow_tween = create_tween().set_loops(3)
+	var pulse := seconds / 3.0
+	_glow_tween.tween_property(sprite, "modulate", ENERGY_GLOW, pulse * 0.6)
+	_glow_tween.tween_property(sprite, "modulate", Color(1.15, 1.25, 1.25), pulse * 0.4)
+
+func _stop_glow() -> void:
+	if _glow_tween != null:
+		_glow_tween.kill()
+		_glow_tween = null
+		sprite.modulate = Color(1, 1, 1, sprite.modulate.a)
+	energy_gather.emitting = false
 
 ## Apanhar só interrompe quando ele está andando ou parado: aviso e golpe nunca somem da tela.
 func _on_health_changed(current: int, _maximum: int) -> void:

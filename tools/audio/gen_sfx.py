@@ -636,6 +636,26 @@ def guardiao_death() -> np.ndarray:
     return tail(grit(mix(pad(clang, d), pad(boom, d), pad(moan, d), ash), 2.0), 1.5, 0.35)
 
 
+def guardiao_energy() -> np.ndarray:
+    """Golpe carregado: a glaive puxa o eco — coro grave que sobe e um zumbido teal crescendo."""
+    d = 1.1
+    t = t_axis(d)
+    rise = choir(d, (73, 110, 147), "o", 0.9, 0.15, breath=0.4) * 0.7
+    f = 110 + 90 * (t / d) ** 2
+    hum = np.sin(2 * np.pi * np.cumsum(f) / SR) * swell(d, 0.8, 0.1) * 0.35
+    suck = sweep_bandpass(noise(d), 300, 1200, q=1.5) * swell(d, 0.9, 0.08) * 0.4
+    return grit(mix(rise, hum, suck), 1.8)
+
+
+def guardiao_wave() -> np.ndarray:
+    """A onda de energia sai: rasgo de ar grave com cauda de eco."""
+    d = 0.9
+    air = sweep_bandpass(noise(d), 900, 180, q=1.1) * env(d, 0.01, 0.45, 2.5) * 1.0
+    body = thump(0.5, 120, 45, 0.2) * 0.7
+    ring = choir(d, (98, 147), "a", 0.02, 0.8, breath=0.6) * env(d, 0.01, 0.6, 2.5) * 0.35
+    return tail(grit(mix(air, pad(body, d), ring), 2.0), 0.6, 0.3)
+
+
 def main() -> None:
     global OUT
     os.makedirs(OUT, exist_ok=True)
@@ -691,6 +711,8 @@ def main() -> None:
     save("guardiao_phase", guardiao_phase(), -1, soften=3000)
     save("guardiao_sink", guardiao_sink(), -3, soften=3000)
     save("guardiao_death", guardiao_death(), -1, soften=3000)
+    save("guardiao_energy", guardiao_energy(), -3, soften=3200)
+    save("guardiao_wave", guardiao_wave(), -2, soften=3200)
 
 
 if __name__ == "__main__":

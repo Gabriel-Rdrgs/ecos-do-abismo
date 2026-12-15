@@ -65,6 +65,8 @@ const SOUNDS: Dictionary = {
 	&"guardiao_phase": { "files": ["guardiao_phase"], "volume": -1.0 },
 	&"guardiao_sink": { "files": ["guardiao_sink"], "volume": -4.0, "pitch": 0.04 },
 	&"guardiao_death": { "files": ["guardiao_death"], "volume": -1.0 },
+	&"guardiao_energy": { "files": ["guardiao_energy"], "volume": -3.0 },
+	&"guardiao_wave": { "files": ["guardiao_wave"], "volume": -3.0, "pitch": 0.04 },
 	&"eco_recover": { "files": ["eco_recover"], "volume": -3.0 },
 	&"hazard_return": { "files": ["hazard_return"], "volume": -5.0 },
 	&"ui_move": { "files": ["ui_move"], "volume": -12.0, "pitch": 0.03, "gap": 0.03 },

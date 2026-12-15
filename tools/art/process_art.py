@@ -12,6 +12,7 @@ O que faz:
   - Player (fundo magenta, destaque teal): assets/sprites/player/ecovagante_sheet.png
   - Oco Cinzento (fundo rosa, destaque laranja): assets/sprites/enemy/oco_sheet.png
   - Guardião das Sombras (fundo magenta, destaque teal): assets/sprites/enemy/guardiao_sheet.png
+    (+ por código: assets/vfx/guardiao_corte.png e guardiao_onda.png)
   (+ .json com as medidas de cada folha)
 - Dummy de treino: sprite único, assets/sprites/enemy/dummy_treino.png
 - Altar de descanso: assets/sprites/world/altar_descanso.png
@@ -468,6 +469,64 @@ def build_moth_sheet() -> None:
     print("folha da mariposa:", sheet.size, meta)
 
 
+def build_guardiao_slash() -> None:
+    """Arco do corte da glaive do Guardião (assets/vfx/guardiao_corte.png), desenhado por código.
+    Quarto de elipse: a lâmina desce de trás/em cima (esquerda, o ombro) e termina varrendo rente ao
+    chão na frente (direita), sem subir de novo: o arco mostra que o golpe é baixo (dá para pular). Miolo off-white envelhecido, borda de dentro teal (o eco), com riscos de rastro.
+    O jogo estica/gira o mesmo arco para o golpe largo, o revés e o corte ascendente."""
+    w, h = 512, 224
+    cx, cy, a, b = w * 0.66, h * 0.10, w * 0.62, h * 0.66   # elipse: o arco é a metade de baixo
+    ys, xs = np.mgrid[0:h, 0:w].astype(np.float32)
+    nx, ny = (xs - cx) / a, (ys - cy) / b
+    r = np.sqrt(nx * nx + ny * ny)
+    ang = np.arctan2(ny, nx)                       # 0 = direita, pi/2 = baixo
+    a0, a1 = np.radians(176.0), np.radians(62.0)   # de trás/em cima (esquerda) até rente ao chão na frente
+    u = np.clip((a0 - ang) / (a0 - a1), 0.0, 1.0)  # 0 no começo do arco, 1 na ponta da frente
+    inside = (ang <= a0) & (ang >= a1)
+    thick = 0.26 * np.power(u, 0.55) * np.power(1.0 - u, 0.3) + 0.004  # fino atrás, grosso na frente
+    d = (r - 1.0) / thick                           # -1 (dentro) .. 1 (fora) na faixa
+    band = np.clip(1.0 - np.abs(d), 0.0, 1.0) * inside
+    streak = 0.75 + 0.25 * np.sin(r * 140.0 + np.sin(ang * 9.0) * 2.0)   # riscos ao longo do arco
+    alpha = np.clip(np.power(band, 0.6) * streak * np.power(u, 0.3) * 1.25, 0.0, 1.0)
+    edge = np.clip((d + 1.0) / 2.0, 0.0, 1.0)       # 0 = borda de dentro, 1 = de fora
+    bone = np.array([232, 226, 210], np.float32)
+    teal = np.array([79, 184, 176], np.float32)
+    mix_t = np.clip(1.0 - edge * 1.6, 0.0, 1.0)[..., None] * 0.85
+    rgb = bone * (1.0 - mix_t) + teal * mix_t
+    out = np.dstack([rgb, np.clip(alpha * 255.0, 0, 255)]).astype(np.uint8)
+    path = ROOT / "assets" / "vfx" / "guardiao_corte.png"
+    Image.fromarray(out).save(path, optimize=True)
+    print(path.name, out.shape[1], "x", out.shape[0])
+
+
+def build_guardiao_wave() -> None:
+    """Onda de energia do golpe largo carregado do Guardião (assets/vfx/guardiao_onda.png), por código.
+    Meia-lua em pé ")" que corre para a direita rente ao chão: borda da frente branco-teal forte,
+    miolo teal, rastro de fiapos para trás. O jogo espelha para a esquerda."""
+    w, h = 192, 256
+    ys, xs = np.mgrid[0:h, 0:w].astype(np.float32)
+    cy = h * 0.5
+    r_out, r_in = h * 0.46, h * 0.50
+    c_out, c_in = w * 0.30, w * -0.04            # o círculo de dentro mais para trás: meia-lua
+    d_out = np.sqrt((xs - c_out) ** 2 + (ys - cy) ** 2)
+    d_in = np.sqrt((xs - c_in) ** 2 + (ys - cy) ** 2)
+    shape = np.clip((r_out - d_out) / 6.0, 0, 1) * np.clip((d_in - r_in) / 10.0 + 0.2, 0, 1)
+    shape *= (xs > c_out - 4)                    # só a metade da frente
+    tip = np.clip(1.0 - np.abs(ys - cy) / (h * 0.46), 0, 1) ** 0.5   # afina nas pontas
+    front = np.clip(1.0 - (r_out - d_out) / 14.0, 0, 1)               # 1 na borda da frente
+    trail = np.clip((c_out - xs) / (w * 0.30), 0, 1) * (xs < c_out) * np.clip(1 - np.abs(ys - cy) / (h * 0.30), 0, 1)
+    wisps = trail * (0.5 + 0.5 * np.sin(ys * 0.35 + xs * 0.05)) ** 3 * np.clip(1 - (c_out - xs) / (w * 0.30), 0, 1)
+    alpha = np.clip(shape * tip * (0.75 + 0.6 * front) + wisps * 0.5, 0, 1)
+    white = np.array([236, 248, 240], np.float32)
+    teal = np.array([79, 184, 176], np.float32)
+    k = np.clip(front * shape * 1.2, 0, 1)[..., None]
+    rgb = teal * (1 - k) + white * k
+    out = np.dstack([rgb, alpha * 255.0]).astype(np.uint8)
+    path = ROOT / "assets" / "vfx" / "guardiao_onda.png"
+    Image.fromarray(out).save(path, optimize=True)
+    print(path.name, w, "x", h)
+
+
 def build_dummy() -> None:
     rgba = key_color(SRC / "dummy_treino_01.jpg", np.array([0.8, 0.62, 0.38]))
     ys, xs = np.nonzero(rgba[..., 3] > 0)
@@ -917,6 +976,8 @@ if __name__ == "__main__":
     build_oco_sheet()
     build_moth_sheet()
     build_guardiao_sheet()
+    build_guardiao_slash()
+    build_guardiao_wave()
     build_dummy()
     build_altar()
     build_ui()

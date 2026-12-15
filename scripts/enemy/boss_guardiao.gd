@@ -2,16 +2,25 @@ extends EnemyBase
 class_name BossGuardiao
 
 ## Guardião das Sombras: chefe das Ruínas Cinzentas (sala 8, arena).
-## Primeiro chefe: ENSINA, não pune. Todo golpe tem uma pose de aviso própria e longa,
-## e uma janela de castigo larga depois. Design completo: docs/05_ai_handoffs/prompts_arte_guardiao.md.
+## Todo golpe tem uma pose de aviso própria (dá para ler), mas não dá para fugir só andando para trás:
+## o golpe largo avança e alcança longe, e perto ele sorteia entre o golpe largo e a investida. Design completo: docs/05_ai_handoffs/prompts_arte_guardiao.md.
 ##
 ## Golpes:
-## - Golpe largo (perto): varre o chão à frente; a lâmina crava no chão e ele fica ~1 s parado.
-## - Investida (longe): atravessa a arena com o ombro; freia derrapando e fica de costas.
+## - Golpe largo: no aviso ele vai chegando; no golpe dá um passo longo à frente e a lâmina varre
+##   ~6 tiles de chão (o arco do corte mostra o alcance). Fuga: pular por cima ou dash através.
+##   A lâmina crava no chão e ele fica parado um instante (castigo).
+## - Investida: atravessa a arena com o ombro; freia derrapando e fica de costas. Longe é sempre
+##   ela; perto, é sorteada com o golpe largo (nunca o mesmo golpe 3 vezes seguidas).
+##   Fase 2: às vezes vira e investe de novo logo depois de frear (investida dupla).
+## - Golpe largo carregado (perto ou longe): aviso próprio e mais longo — fica parado, a armadura
+##   brilha teal e o eco converge na glaive (som de coro subindo). No golpe, além do corte, solta
+##   uma onda de energia (GuardiaoWave) que corre rente ao chão pela arena. Fuga: pular ou dash.
+## - Sorteio: perto = golpe largo / carregado / investida; longe = carregado / investida.
 ## - Corte ascendente (anti-pogo): se o player quica na cabeça dele 2 vezes em 2 s ou fica em cima
 ##   dele por 0,6 s, o próximo golpe é este (ele OLHA para cima no aviso).
 ## - Fase 2 (50% da vida): ajoelha (invulnerável), levanta mais rápido. Ganha o combo
-##   (golpe largo + revés) e o passo de sombra (some numa poça e sai atrás do player).
+##   (golpe largo + revés) e o passo de sombra: some numa poça que persegue o player por um
+##   instante, trava perto dele (atrás, se der) e ele sai dela JÁ golpeando.
 ##
 ## A IA só decide estados e liga/desliga as hitboxes; as animações ficam em BossGuardiaoVisuals
 ## (nó Visual), que escuta state_changed. Hitbox de cada golpe só fica ligada no quadro do golpe.
@@ -30,50 +39,77 @@ enum State {
 	RISE_WINDUP, RISE, RISE_RECOVER,
 	SINK, HIDDEN, EMERGE,
 	PHASE_DOWN, PHASE_UP, DEAD,
+	ENERGY_WINDUP, ENERGY,
 }
+
+const WAVE_SCENE: PackedScene = preload("res://scenes/projectiles/guardiao_wave.tscn")
 
 ## Para onde ele olha parado, antes de acordar (a arte olha para a direita).
 @export var start_facing: int = -1
 
 @export_group("Andar")
-@export var walk_speed: float = 45.0
-@export var walk_speed_phase2: float = 58.0
+@export var walk_speed: float = 70.0
+@export var walk_speed_phase2: float = 90.0
 @export var turn_time: float = 0.35
 ## Tempo mínimo andando entre um golpe e o próximo (fase 1 / fase 2).
-@export var think_time: float = 0.7
-@export var think_time_phase2: float = 0.45
+@export var think_time: float = 0.45
+@export var think_time_phase2: float = 0.25
+## Nunca repete o mesmo golpe mais que isto seguido.
+@export var max_repeat: int = 2
 
 @export_group("Golpe largo")
-## Perto assim (px, na horizontal), escolhe o golpe largo.
-@export var sweep_range: float = 105.0
+## Perto assim (px, na horizontal): sorteio "perto"; mais longe que charge_min_distance: sorteio "longe".
+@export var sweep_range: float = 170.0
+## Pesos do sorteio perto (golpe largo, golpe carregado, investida).
+@export var close_weights: Vector3 = Vector3(0.45, 0.2, 0.35)
+## Pesos do sorteio longe (golpe carregado, investida).
+@export var far_weights: Vector2 = Vector2(0.4, 0.6)
 @export var sweep_windup: float = 0.8
 @export var sweep_windup_phase2: float = 0.6
-@export var sweep_active: float = 0.22
+## Durante o aviso ele vai chegando perto (px/s), para andar para trás não bastar.
+@export var windup_creep_speed: float = 40.0
+## No golpe, dá um passo à frente de até tantos px (o que faltar para alcançar o player).
+@export var sweep_lunge_max: float = 140.0
+@export var sweep_active: float = 0.26
 ## Lâmina cravada: a janela de castigo.
-@export var sweep_recover: float = 1.0
-@export var sweep_damage: int = 40
+@export var sweep_recover: float = 0.8
+@export var sweep_damage: int = 45
 ## Fase 2: chance de emendar o revés depois do golpe largo.
-@export_range(0.0, 1.0) var combo_chance: float = 0.6
+@export_range(0.0, 1.0) var combo_chance: float = 0.75
 @export var backhand_active: float = 0.22
-@export var backhand_recover: float = 1.2
-@export var backhand_damage: int = 35
+@export var backhand_recover: float = 0.9
+@export var backhand_damage: int = 40
+
+@export_group("Golpe largo carregado (onda)")
+@export var energy_windup: float = 1.0
+@export var energy_windup_phase2: float = 0.8
+@export var energy_active: float = 0.26
+@export var energy_recover: float = 0.9
+@export var wave_damage: int = 40
+@export var wave_speed: float = 320.0
 
 @export_group("Investida")
 ## Longe assim (px), escolhe a investida.
 @export var charge_min_distance: float = 200.0
-@export var charge_windup: float = 0.9
-@export var charge_speed: float = 330.0
+@export var charge_windup: float = 0.75
+## Aviso da 2ª investida da investida dupla (fase 2).
+@export var charge_windup_again: float = 0.45
+@export var charge_speed: float = 400.0
 @export var charge_max_time: float = 3.0
 ## Passa do player por esta distância antes de frear.
 @export var charge_overshoot: float = 90.0
-@export var charge_stop_time: float = 1.0
-@export var charge_damage: int = 35
+@export var charge_stop_time: float = 0.8
+@export var charge_damage: int = 40
+## Fase 2: chance de virar e investir de novo logo depois de frear.
+@export_range(0.0, 1.0) var double_charge_chance: float = 0.5
 
 @export_group("Corte ascendente")
+## Perto assim (px) ele usa o corte ascendente pendente (o player está quase em cima dele).
+@export var rise_range: float = 110.0
 @export var rise_windup: float = 0.6
 @export var rise_active: float = 0.22
 @export var rise_recover: float = 0.9
-@export var rise_damage: int = 35
+@export var rise_damage: int = 40
 ## Quiques na cabeça dele que disparam o corte, e em quanto tempo.
 @export var pogo_limit: int = 2
 @export var pogo_window: float = 2.0
@@ -84,11 +120,15 @@ enum State {
 ## A cada quantas decisões "longe" ele usa o passo de sombra em vez da investida.
 @export var shadow_every: int = 3
 @export var sink_time: float = 0.6
-## A poça aparece no destino antes de ele sair.
-@export var hidden_time: float = 0.7
-@export var emerge_time: float = 0.5
-## Sai a esta distância (px) atrás do player.
-@export var shadow_offset: float = 80.0
+## Tempo dentro da poça. Nos primeiros pool_track_time s a poça persegue o player (no mínimo a
+## pool_speed, mais rápido se precisar para chegar); depois trava: é o aviso de onde ele vai sair.
+@export var hidden_time: float = 0.85
+@export var pool_track_time: float = 0.45
+@export var pool_speed: float = 320.0
+## Sai da poça e o golpe largo vem logo em seguida.
+@export var emerge_time: float = 0.4
+## A poça trava a esta distância (px) do player, nas costas dele (ou na frente, se houver parede).
+@export var shadow_offset: float = 70.0
 
 @export_group("Fase 2")
 @export var phase_down_time: float = 1.3
@@ -118,6 +158,10 @@ var _pogo_times: Array[float] = []
 var _far_decisions: int = 0
 var _charge_dir: int = 1
 var _charge_time: float = 0.0
+var _charge_again: bool = false # esta investida já é a 2ª da investida dupla
+var _lunge_speed: float = 0.0
+var _last_attack: State = State.DORMANT
+var _repeat: int = 0
 var _hitbox_offsets: Dictionary = {} # Area2D -> Vector2 (posição da forma olhando para a direita)
 var _wall_ray_target: Vector2
 
@@ -146,6 +190,14 @@ func _ai_process(delta: float) -> void:
 			_walk(delta)
 		State.CHARGE:
 			_charge(delta)
+		State.SWEEP_WINDUP:
+			# vai chegando no aviso (sem passar por cima do player nem entrar na parede)
+			var close := target != null and absf(target.global_position.x - global_position.x) < 80.0
+			velocity.x = 0.0 if close or wall_ray.is_colliding() else windup_creep_speed * facing_direction
+		State.SWEEP:
+			velocity.x = 0.0 if wall_ray.is_colliding() else _lunge_speed * facing_direction
+		State.HIDDEN:
+			_move_pool(delta)
 		_:
 			velocity.x = 0.0
 
@@ -169,21 +221,52 @@ func _walk(delta: float) -> void:
 ## Escolhe o golpe pela distância. Devolve true se começou um.
 func _choose_attack(distance: float) -> bool:
 	if rise_pending:
-		if distance <= sweep_range:
+		if distance <= rise_range:
 			_start(State.RISE_WINDUP, rise_windup)
 			return true
 		rise_pending = false # o player saiu de cima: o aviso não tem mais motivo
 	if distance <= sweep_range:
-		_start(State.SWEEP_WINDUP, sweep_windup_phase2 if phase == 2 else sweep_windup)
+		_begin_attack(_pick([State.SWEEP_WINDUP, State.ENERGY_WINDUP, State.CHARGE_WINDUP],
+			[close_weights.x, close_weights.y, close_weights.z]))
 		return true
 	if distance >= charge_min_distance:
 		_far_decisions += 1
 		if phase == 2 and _far_decisions % shadow_every == 0:
 			_start(State.SINK, sink_time)
 		else:
-			_start(State.CHARGE_WINDUP, charge_windup)
+			_begin_attack(_pick([State.ENERGY_WINDUP, State.CHARGE_WINDUP], [far_weights.x, far_weights.y]))
 		return true
 	return false
+
+## Sorteio com pesos; o golpe que já saiu max_repeat vezes seguidas fica de fora desta vez.
+func _pick(options: Array[State], weights: Array[float]) -> State:
+	var total := 0.0
+	for i in options.size():
+		if options[i] == _last_attack and _repeat >= max_repeat:
+			weights[i] = 0.0
+		total += weights[i]
+	var roll := randf() * total
+	for i in options.size():
+		roll -= weights[i]
+		if roll < 0.0 and weights[i] > 0.0:
+			return options[i]
+	for i in options.size(): # (pesos zerados no inspetor) o primeiro que pode
+		if weights[i] > 0.0:
+			return options[i]
+	return options[0]
+
+## Começa o aviso de um golpe e conta as repetições (para não repetir demais).
+func _begin_attack(windup: State) -> void:
+	_repeat = _repeat + 1 if windup == _last_attack else 1
+	_last_attack = windup
+	match windup:
+		State.SWEEP_WINDUP:
+			_start(State.SWEEP_WINDUP, sweep_windup_phase2 if phase == 2 else sweep_windup)
+		State.CHARGE_WINDUP:
+			_charge_again = false
+			_start(State.CHARGE_WINDUP, charge_windup)
+		State.ENERGY_WINDUP:
+			_start(State.ENERGY_WINDUP, energy_windup_phase2 if phase == 2 else energy_windup)
 
 func _charge(delta: float) -> void:
 	velocity.x = charge_speed * _charge_dir
@@ -240,6 +323,7 @@ func _on_state_timer_timeout() -> void:
 			set_facing(-facing_direction)
 			_back_to_walk(0.15)
 		State.SWEEP_WINDUP:
+			_lunge_speed = _lunge_distance() / sweep_active
 			_strike(State.SWEEP, sweep_hitbox, sweep_active)
 		State.SWEEP:
 			_end_strike(sweep_hitbox)
@@ -256,8 +340,19 @@ func _on_state_timer_timeout() -> void:
 			else:
 				# fim da pausa entre o golpe largo e o revés: agora o revés acerta
 				_strike(State.BACKHAND, backhand_hitbox, backhand_active)
-		State.SWEEP_RECOVER, State.BACKHAND_RECOVER, State.RISE_RECOVER, State.EMERGE:
+		State.SWEEP_RECOVER, State.BACKHAND_RECOVER, State.RISE_RECOVER:
 			_back_to_walk()
+		State.EMERGE:
+			# saiu da poça: já golpeia (com o passo à frente, se o player se afastou)
+			_lunge_speed = _lunge_distance() / sweep_active
+			_strike(State.SWEEP, sweep_hitbox, sweep_active)
+		State.ENERGY_WINDUP:
+			_strike(State.ENERGY, sweep_hitbox, energy_active)
+			_spawn_wave()
+		State.ENERGY:
+			_end_strike(sweep_hitbox)
+			GameFeel.shake(3.0, 0.15)
+			_start(State.SWEEP_RECOVER, energy_recover)
 		State.CHARGE_WINDUP:
 			_charge_dir = facing_direction
 			_charge_time = 0.0
@@ -265,7 +360,13 @@ func _on_state_timer_timeout() -> void:
 			charge_hitbox.monitoring = true
 			AudioManager.play(&"guardiao_strike", global_position)
 		State.CHARGE_STOP:
-			_back_to_walk() # de costas: o _walk vira para o player (com a animação de virar)
+			if phase == 2 and not _charge_again and target != null and randf() < double_charge_chance:
+				# investida dupla: vira na hora e já avisa a 2ª (aviso mais curto)
+				set_facing(1 if target.global_position.x > global_position.x else -1)
+				_charge_again = true
+				_start(State.CHARGE_WINDUP, charge_windup_again)
+			else:
+				_back_to_walk() # de costas: o _walk vira para o player (com a animação de virar)
 		State.RISE_WINDUP:
 			rise_pending = false
 			_above_time = 0.0
@@ -274,7 +375,7 @@ func _on_state_timer_timeout() -> void:
 			_end_strike(rise_hitbox)
 			_start(State.RISE_RECOVER, rise_recover)
 		State.SINK:
-			_hide_and_move()
+			_hide()
 		State.HIDDEN:
 			hurt_box.set_deferred("monitorable", true)
 			_start(State.EMERGE, emerge_time)
@@ -300,6 +401,13 @@ func _strike(next: State, box: Area2D, active: float, delay: float = 0.0) -> voi
 	AudioManager.play(&"guardiao_strike", global_position)
 	state_timer.start(active)
 
+## Passo do golpe largo: o que falta para a lâmina chegar no player, até sweep_lunge_max.
+func _lunge_distance() -> float:
+	if target == null or not is_instance_valid(target):
+		return 0.0
+	var dist := (target.global_position.x - global_position.x) * facing_direction
+	return clampf(dist - 110.0, 0.0, sweep_lunge_max)
+
 func _end_strike(box: Area2D) -> void:
 	box.set_deferred("monitoring", false)
 
@@ -307,19 +415,43 @@ func _back_to_walk(extra_think: float = 0.0) -> void:
 	_think_left = (think_time_phase2 if phase == 2 else think_time) + extra_think
 	_set_state(State.WALK)
 
-## Passo de sombra: some, e a poça aparece atrás do player (do lado das costas dele).
-func _hide_and_move() -> void:
+## Solta a onda de energia à frente, rente ao chão.
+func _spawn_wave() -> void:
+	var wave := WAVE_SCENE.instantiate() as GuardiaoWave
+	wave.direction = facing_direction
+	wave.damage = wave_damage
+	wave.speed = wave_speed
+	wave.global_position = global_position + Vector2(60.0 * facing_direction, -30.0)
+	get_parent().add_child(wave)
+	AudioManager.play(&"guardiao_wave", wave.global_position)
+
+## Passo de sombra: afundou; agora é só a poça (invulnerável), que vai perseguir o player.
+func _hide() -> void:
 	hurt_box.set_deferred("monitorable", false)
-	var dest_x := global_position.x
-	if target != null and is_instance_valid(target):
-		var back := -target.facing_direction
-		dest_x = _free_x(target.global_position, back * shadow_offset)
-		if is_equal_approx(dest_x, target.global_position.x):
-			dest_x = _free_x(target.global_position, -back * shadow_offset) # parede nas costas: sai na frente
-		set_facing(1 if target.global_position.x > dest_x else -1)
-	global_position.x = dest_x
 	_start(State.HIDDEN, hidden_time)
 	AudioManager.play(&"guardiao_sink", global_position)
+
+## A poça corre até perto do player (nas costas dele) e, passado pool_track_time, trava.
+func _move_pool(delta: float) -> void:
+	velocity.x = 0.0
+	if target == null or not is_instance_valid(target):
+		return
+	var track_left := pool_track_time - (hidden_time - state_timer.time_left)
+	if track_left <= 0.0:
+		set_facing(1 if target.global_position.x > global_position.x else -1) # travou: mira o player
+		return
+	# rápido o bastante para chegar antes de travar, de onde quer que tenha afundado
+	var dest := _pool_destination()
+	var speed := maxf(pool_speed, absf(dest - global_position.x) / maxf(track_left, 0.05))
+	global_position.x = move_toward(global_position.x, dest, speed * delta)
+
+## Onde a poça quer ficar: shadow_offset nas costas do player; parede ali = na frente dele.
+func _pool_destination() -> float:
+	var back := -target.facing_direction
+	var dest_x := _free_x(target.global_position, back * shadow_offset)
+	if absf(dest_x - target.global_position.x) < shadow_offset * 0.5:
+		dest_x = _free_x(target.global_position, -back * shadow_offset)
+	return dest_x
 
 ## x a `offset` px de `from` na horizontal, parando antes de uma parede (Layer 5).
 func _free_x(from: Vector2, offset: float) -> float:

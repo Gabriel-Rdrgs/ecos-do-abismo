@@ -2,6 +2,17 @@
 
 ## [Unreleased]
 
+### Changed
+- Guardião das Sombras mais difícil (pedido do dev: "fácil demais"):
+  - vida 450 → 800; anda mais rápido (70/90 px/s) e pensa menos entre golpes;
+  - golpe largo com mais alcance: no aviso ele vai chegando, no golpe dá um passo longo à frente e a lâmina cobre ~6 tiles. Andar para trás não escapa mais; pular por cima ou dash através, sim. Um arco de corte (`assets/vfx/guardiao_corte.png`, desenhado por código) mostra o alcance;
+  - sorteio de golpes: perto = golpe largo / golpe largo carregado / investida; longe = carregado / investida; nunca o mesmo golpe 3 vezes seguidas. O corte para cima fica só para quem abusa do pogo;
+  - investida mais rápida, com aviso mais curto; na fase 2, às vezes vira e investe de novo (investida dupla);
+  - passo de sombra: a poça persegue o player por um instante, trava perto dele (o aviso) e o Guardião sai dela já golpeando.
+
+### Added
+- Golpe largo carregado do Guardião: aviso próprio (fica parado, a armadura pulsa em teal, o eco converge na glaive, coro subindo) e uma onda de energia (`scenes/projectiles/guardiao_wave.tscn`, arte `assets/vfx/guardiao_onda.png`) que corre rente ao chão pela arena. Sons novos `guardiao_energy` e `guardiao_wave`.
+
 ### Fixed
 - Sala 5 (Ponte das Correntes) era beco sem saída: uma coluna do chão ao teto fechava o patamar da saída. A coluna saiu; do patamar se anda até a porta. O patamar ganhou 1 coluna à esquerda (o pulo da laje que vira até ele estava no limite do alcance).
 
