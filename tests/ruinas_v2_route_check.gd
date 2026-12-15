@@ -372,7 +372,7 @@ func _check_ponte() -> void:
 	check(pos.x < cx_of(57), "Ponte: o fosso da galeria não passa só pulando (%s)" % pos)
 
 ## Poço da Galeria: sobe os quatro andares (beirais, lajes, fosso de espinhos) até a estátua do Dash
-## e o nicho secreto (parede rachada no andar 2) se abre.
+## e o antigo nicho do andar 2 está fechado.
 func _check_poco() -> void:
 	var p := await _open("ruinas_06_galeria.tscn")
 	await _hops(p, "Poço", [
@@ -394,11 +394,7 @@ func _check_poco() -> void:
 		[Vector2(2, -25), Vector3(-27, 0, 3), "beiral -> beiral", ""],
 		[Vector2(3, -28), Vector3(-30, 6, 20), "beiral -> topo (estátua do Dash)"]])
 	check(current_scene.has_node("Items/DashColossoVeloz"), "Poço: a estátua do Dash fica no topo")
-	p.global_position = Vector2(mx(42), py(-12))
-	await wait(0.4)
-	await _strike("move_right", 5)
-	var wall: Node = current_scene.get_node_or_null("ParedeRachada1")
-	check(wall == null or bool(wall.get("_broken")), "Poço: a parede rachada do andar 2 quebra (nicho)")
+	check(not current_scene.has_node("ParedeRachada1"), "Poço: o nicho do andar 2 está fechado (sem parede rachada)")
 
 ## Âncora do Colosso: quem volta pelo atalho (da sala 3) sobe do poço até o último patamar.
 func _check_colosso() -> void:

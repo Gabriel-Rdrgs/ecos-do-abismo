@@ -5,8 +5,8 @@ extends SceneTree
 ##     godot --headless --path . -s res://tests/ruinas_layout_check.gd
 ## Confere que cada porta leva a uma entrada que existe e simula, com teclas de verdade
 ## (Input.action_press), os pulos que decidem a rota: o 1º vão da Ponte e os três vãos da Âncora do
-## Colosso (sem dash não passa; com dash passa), mais o desvio do Fôlego (só com dash). Por fim, vence o
-## chefe provisório e confere que a porta da arena abre e continua aberta ao voltar.
+## Colosso (sem dash não passa; com dash passa). Por fim, vence o
+## chefe e confere que a porta da arena abre e continua aberta ao voltar.
 ## O save é guardado antes e devolvido no fim. Sem tipos do jogo (ver room_transition_check.gd).
 
 const DIR := "res://scenes/world/ruinas/"
@@ -115,14 +115,6 @@ func _check_jumps() -> void:
 	check(pos.x < 55 * 32 or pos.y > fy(-1), "Âncora do Colosso, vão 3: sem dash não passa (%s)" % pos)
 	pos = await _jump("ruinas_07_ancora_colosso.tscn", Vector2(edge.call(47), fy(-1) - 28), "move_right", 40.0, 0.1)
 	check(pos.x > 55 * 32 and absf(pos.y - (fy(-1) - 28)) < 4.0, "Âncora do Colosso, vão 3: com dash passa (%s)" % pos)
-	# desvio do Fôlego: da sacada (até a coluna 3, linha -6) ao nicho no teto (colunas 11..12, linha -6): só com dash
-	pos = await _jump("ruinas_07_ancora_colosso.tscn", Vector2(edge.call(3), fy(-6) - 28), "move_right", -1.0, 0.1)
-	check(pos.x < 11 * 32 or pos.y > fy(-6), "Fôlego: sem dash não alcança o nicho (%s)" % pos)
-	pos = await _jump("ruinas_07_ancora_colosso.tscn", Vector2(edge.call(3), fy(-6) - 28), "move_right", 40.0, 0.1)
-	check(pos.x > 11 * 32 and absf(pos.y - (fy(-6) - 28)) < 4.0, "Fôlego: com dash chega ao nicho (%s)" % pos)
-	# nem do degrau de pedra (colunas 3..4, linha -3) dá para chegar ao nicho sem dash
-	pos = await _jump("ruinas_07_ancora_colosso.tscn", Vector2(edge.call(4), fy(-3) - 28), "move_right", -1.0, 0.1)
-	check(pos.x < 11 * 32 or pos.y > fy(-6), "Fôlego: do degrau, sem dash não alcança (%s)" % pos)
 
 ## Arena: o chefe morre -> BossGate some; ao recarregar a sala, nem chefe nem porta voltam.
 func _check_boss_gate() -> void:
