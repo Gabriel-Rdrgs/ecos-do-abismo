@@ -299,6 +299,7 @@ já devem ser construídas com as lajes e a linguagem de buracos novas.
 - [x] (b14) Pedido do dev: âmbar com coleta comum; a lasca vem ao queimá-lo na Âncora. Colosso sem corte reto nem fresta no pé.
 - [x] (b13) Coleta com cerimônia: memória pausa e entra no player; habilidade essencial (Dash) abre a tela de nova habilidade com arte única.
 - [x] (b15) Som básico (6.1): autoload `AudioManager`, 45 sons gerados por síntese (`tools/audio/gen_sfx.py`), vento das Ruínas em laço, reverberação de ruína no bus SFX. Inimigos avisam também pelo som. Refeito denso/grave a pedido do dev; pouso na laje seco; sistema de sussurros (falas em latim gravadas pelo dev). Pendente: trilha do chefe.
+- [x] (b16) Áreas 5–9 no layout v2: Ponte das Correntes (abismo, ponte partida em pilares, lajes, 2 Mariposas, atalho pelo túnel do teto), Poço da Galeria (4 andares, Dash no topo, nicho secreto do Olhar Faminto), Âncora do Colosso (3 vãos com dash sobre espinhos, Fôlego só com dash, Veio de Âmbar, atalho para a sala 3), Arena (lajes para fugir da investida) e Câmara da Visão. Laje pendurada nunca vira "chão seguro" do abismo.
 - [x] (b12) Cura rara: um único Veio de Âmbar no nível 1, na sala 7 (antes do chefe). Os Veios das salas 2–4 saíram (o nicho secreto da Escadaria agora guarda um Fragmento de Memória).
 
 ## Perguntas antes de implementar

@@ -38,8 +38,13 @@ func _run() -> void:
 	await _check_escadaria()
 	await _check_limiar()
 	await _check_salao()
+	await _check_ponte()
+	await _check_poco()
+	await _check_colosso()
 	_check_single_amber()
-	for scene in ["ruinas_01_despertar.tscn", "ruinas_02_escadaria.tscn", "ruinas_03_limiar.tscn", "ruinas_04_salao.tscn"]:
+	for scene in ["ruinas_01_despertar.tscn", "ruinas_02_escadaria.tscn", "ruinas_03_limiar.tscn", "ruinas_04_salao.tscn",
+			"ruinas_05_corredor.tscn", "ruinas_06_galeria.tscn", "ruinas_07_ancora_colosso.tscn", "ruinas_08_arena.tscn",
+			"ruinas_09_visao.tscn"]:
 		_check_decor_grounded(load(DIR + scene).instantiate())
 		_check_nothing_floats(load(DIR + scene).instantiate())
 	root.get_node("SaveManager").delete_save()
@@ -317,3 +322,95 @@ func _check_salao() -> void:
 	check(_landed(pos, -12, 0, 2), "Salão: beiral do desvio (%s)" % pos)
 	pos = await _hop(p, Vector2(mx(2), py(-12)), "move_right", -15, 5, 15)
 	check(_landed(pos, -15, 5, 15), "Salão: laje da memória (%s)" % pos)
+
+## Uma lista de pulos guiados [início (coluna, linha), destino (linha, coluna inicial, final), nome, direção].
+func _hops(p: Node, area: String, jumps: Array) -> void:
+	for j: Array in jumps:
+		var start: Vector2 = j[0]
+		var dest: Vector3 = j[1]
+		var dir: String = j[3] if j.size() > 3 else "move_right"
+		var pos := await _hop(p, Vector2(mx(start.x), py(start.y)), dir, dest.x, dest.y, dest.z)
+		check(_landed(pos, dest.x, dest.y, dest.z), "%s: %s (%s)" % [area, j[2], pos])
+		await wait(0.1)
+
+## Golpes seguidos virado para `dir` (quebra parede rachada).
+func _strike(dir: String, times: int) -> void:
+	Input.action_press(dir)
+	await physics_frame
+	Input.action_release(dir)
+	for i in times:
+		Input.action_press("attack")
+		await physics_frame
+		await physics_frame
+		Input.action_release("attack")
+		await wait(0.4)
+
+## Ponte das Correntes: a ponte inteira só com pulo (sem dash, que só vem na sala 6) e o atalho da saída:
+## beirais na coluna, poço no teto, parede rachada e o túnel que desce no patamar da entrada.
+func _check_ponte() -> void:
+	var p := await _open("ruinas_05_corredor.tscn")
+	await _hops(p, "Ponte", [
+		[Vector2(8, -1), Vector3(0, 13, 22), "patamar -> 1º vão da ponte"],
+		[Vector2(21, -1), Vector3(-1, 25, 28), "ponte -> laje fixa"],
+		[Vector2(27, -2), Vector3(0, 32, 48), "laje -> 2º vão (o do Oco)"],
+		[Vector2(47, -1), Vector3(-2, 51, 53), "ponte -> laje que vira"],
+		[Vector2(52, -3), Vector3(-1, 56, 59), "laje que vira -> laje fixa"],
+		[Vector2(58, -2), Vector3(0, 63, 70), "laje -> 3º vão"],
+		[Vector2(69, -1), Vector3(-2, 74, 76), "ponte -> laje que vira"],
+		[Vector2(75, -3), Vector3(-1, 80, 95), "laje que vira -> patamar da saída"],
+		[Vector2(89, -2), Vector3(-4, 88, 90), "atalho: patamar -> beiral 1", ""],
+		[Vector2(89, -5), Vector3(-7, 88, 90), "atalho: beiral 1 -> beiral 2", ""],
+		[Vector2(90, -8), Vector3(-10, 89, 91), "atalho: beiral 2 -> poço no teto", ""]])
+	# quebra a parede rachada do túnel e desce no patamar da entrada
+	p.global_position = Vector2(mx(89), py(-11))
+	await wait(0.4)
+	await _strike("move_left", 4)
+	check(not is_instance_valid(current_scene.get_node_or_null("ParedeRachada1")) or bool(current_scene.get_node("ParedeRachada1").get("_broken")),
+		"Ponte: a parede rachada do atalho quebra")
+	Input.action_press("move_left")
+	var arrived := false
+	for i in 900:
+		await physics_frame
+		if p.global_position.x < cx_of(6) and p.is_on_floor() and _landed(p.global_position, 0, -1, 9):
+			arrived = true
+			break
+	Input.action_release("move_left")
+	check(arrived, "Ponte: o túnel do atalho desce no patamar da entrada (%s)" % p.global_position)
+
+## Poço da Galeria: sobe os quatro andares (beirais, lajes, fosso de espinhos) até a estátua do Dash
+## e o nicho secreto (parede rachada no andar 2) se abre.
+func _check_poco() -> void:
+	var p := await _open("ruinas_06_galeria.tscn")
+	await _hops(p, "Poço", [
+		[Vector2(41, 5), Vector3(3, 40, 43), "chão -> beiral", ""],
+		[Vector2(41, 2), Vector3(0, 40, 43), "beiral -> beiral", ""],
+		[Vector2(40, -1), Vector3(-3, 24, 37), "beiral -> andar 1", "move_left"],
+		[Vector2(25, -4), Vector3(-4, 18, 21), "andar 1 -> laje sobre o buraco", "move_left"],
+		[Vector2(19, -5), Vector3(-3, 0, 15), "laje -> andar 1 (esquerda)", "move_left"],
+		[Vector2(2, -4), Vector3(-6, 0, 3), "andar 1 -> beiral", ""],
+		[Vector2(2, -7), Vector3(-9, 0, 3), "beiral -> beiral", ""],
+		[Vector2(3, -10), Vector3(-12, 6, 17), "beiral -> andar 2"],
+		[Vector2(16, -13), Vector3(-12, 22, 43), "andar 2: pula o fosso de espinhos"],
+		[Vector2(41, -13), Vector3(-15, 40, 43), "andar 2 -> beiral", ""],
+		[Vector2(41, -16), Vector3(-18, 40, 43), "beiral -> beiral", ""],
+		[Vector2(40, -19), Vector3(-21, 22, 37), "beiral -> andar 3", "move_left"],
+		[Vector2(23, -22), Vector3(-22, 16, 18), "andar 3 -> laje que vira", "move_left"],
+		[Vector2(17, -23), Vector3(-21, 0, 13), "laje que vira -> andar 3 (esquerda)", "move_left"],
+		[Vector2(2, -22), Vector3(-24, 0, 3), "andar 3 -> beiral", ""],
+		[Vector2(2, -25), Vector3(-27, 0, 3), "beiral -> beiral", ""],
+		[Vector2(3, -28), Vector3(-30, 6, 20), "beiral -> topo (estátua do Dash)"]])
+	check(current_scene.has_node("Items/DashColossoVeloz"), "Poço: a estátua do Dash fica no topo")
+	p.global_position = Vector2(mx(42), py(-12))
+	await wait(0.4)
+	await _strike("move_right", 4)
+	var wall: Node = current_scene.get_node_or_null("ParedeRachada1")
+	check(wall == null or bool(wall.get("_broken")), "Poço: a parede rachada do andar 2 quebra (nicho do Olhar Faminto)")
+
+## Âncora do Colosso: quem volta pelo atalho (da sala 3) sobe do poço até o último patamar.
+func _check_colosso() -> void:
+	var p := await _open("ruinas_07_ancora_colosso.tscn")
+	await _hops(p, "Âncora do Colosso", [
+		[Vector2(60, 5), Vector3(3, 60, 61), "atalho: passagem -> beiral", ""],
+		[Vector2(61, 2), Vector3(0, 61, 62), "atalho: beiral -> beiral", ""],
+		[Vector2(61, -1), Vector3(-1, 55, 59), "atalho: beiral -> último patamar", "move_left"]])
+

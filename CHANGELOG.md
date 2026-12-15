@@ -3,6 +3,8 @@
 ## [Unreleased]
 
 ### Added
+- Áreas 5–9 no layout v2 (geradas por `build_ruinas_v2.gd`): Ponte das Correntes (abismo, ponte em pilares, lajes, atalho pelo túnel do teto), Poço da Galeria (4 andares, Dash no topo, nicho do Olhar Faminto), Âncora do Colosso (3 vãos com dash, Fôlego só com dash, Veio de Âmbar), Arena (lajes para fugir da investida) e Câmara da Visão.
+- Atalho sala 7 → sala 3: poço no último patamar da Âncora do Colosso → corredor da sacada do Limiar, atrás da porta que só abre por esse lado.
 - Som (antes o jogo era mudo): autoload `AudioManager` com canais em rodízio, som posicional (some longe da câmera), variação de tom e intervalo mínimo por som; buses `SFX` (reverberação de ruína) e `Ambience`.
   - 45 efeitos placeholder gerados por síntese em `tools/audio/gen_sfx.py` (`assets/audio/sfx/`): corte, acerto em criatura e em pedra, morte de inimigo, dano e morte do player, passos, pulo, pouso leve/pesado, dash, magia e impacto, pogo (sino teal; mais fraco se fora do tempo), cura, Âncora (acender/descansar), coleta, memória, habilidade, âmbar queimado, parede caindo, correntes, rangido da laje, porta de pedra, Mariposa e Oco (aviso e ataque), eco recuperado, volta dos espinhos, menus e o vento das Ruínas em laço.
   - `PlayerAudio` (nó `Audio` do player) só escuta sinais; passos por Timer enquanto corre.
@@ -215,6 +217,7 @@
 - `PauseMenu`: sem o `blocked`; o Esc é ignorado quando outro menu já pausou o jogo
 - Tema: estilo e cor de botão desativado (placa escurecida)
 ### Fixed
+- Abismo: laje pendurada não vira mais "chão seguro" (voltar para uma laje que virou fazia cair de novo).
 - Estátua flutuando sobre o fosso de espinhos (Área 4) e estandartes mal posicionados (Áreas 2, 3 e 4)
 - Os atributos do player eram um recurso compartilhado da cena; agora cada player tem uma cópia (subir de nível não "vaza" para um Novo jogo)
 - Logotipo: o miolo das letras (o, d, A) ficava magenta; `solid_core` não preenche mais buracos do desenho

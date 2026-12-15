@@ -33,13 +33,13 @@ func _run() -> void:
 	check(ProjectSettings.get_setting("display/window/stretch/mode") == "canvas_items", "tela: stretch canvas_items")
 	check(ProjectSettings.get_setting("display/window/stretch/aspect") == "keep", "tela: aspect keep")
 
-	# 1) abismo do Corredor (sala 5): cai, perde vida, não morre e volta para antes do buraco
+	# 1) abismo da Ponte (sala 5): cai, perde vida, não morre e volta para antes do buraco
 	change_scene_to_file("res://scenes/world/ruinas/ruinas_05_corredor.tscn")
 	await wait(0.6)
 	var p: Node = current_scene.get_node("Player")
 	for e: Node in current_scene.get_node("Enemies").get_children():
 		e.queue_free()
-	p.global_position = Vector2(11 * 32, fy(7) - 28)
+	p.global_position = Vector2(7 * 32, fy(0) - 28)
 	await wait(0.5) # grava o chão seguro
 	var hp0: int = p.get("current_hp")
 	Input.action_press("move_right")
@@ -48,11 +48,11 @@ func _run() -> void:
 	await wait(2.0)
 	check(not bool(p.get("is_dead")), "abismo: não mata")
 	check(int(p.get("current_hp")) < hp0, "abismo: tira vida (%d → %d)" % [hp0, int(p.get("current_hp"))])
-	check(p.global_position.x < 14 * 32 and absf(p.global_position.y - (fy(7) - 28)) < 4.0,
+	check(p.global_position.x < 10 * 32 and absf(p.global_position.y - (fy(0) - 28)) < 4.0,
 		"abismo: volta ao chão seguro antes do buraco (%s)" % p.global_position)
 
 	var haze: Node = current_scene.get_node_or_null("AbyssHaze")
-	check(haze != null and (haze.get("_openings") as Array).size() == 1, "abismo: névoa e brasas no buraco")
+	check(haze != null and (haze.get("_openings") as Array).size() >= 1, "abismo: névoa e brasas nos buracos")
 
 	# 2) hitstop: desacelera e volta ao normal
 	var feel: Node = root.get_node("GameFeel")

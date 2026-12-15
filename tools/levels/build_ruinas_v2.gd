@@ -1,9 +1,9 @@
 extends SceneTree
 
-## Gera as Áreas 1–4 das Ruínas Cinzentas (layout v2) a partir dos mapas em ASCII desta pasta.
+## Gera as Áreas 1–9 das Ruínas Cinzentas (layout v2) a partir dos mapas em ASCII desta pasta.
 ## Como rodar (na raiz do projeto):
 ##     godot --headless --path . -s res://tools/levels/build_ruinas_v2.gd
-## ATENÇÃO: reescreve as cenas ruinas_01..04 do zero. Ajustes feitos à mão no editor se perdem;
+## ATENÇÃO: reescreve as cenas ruinas_01..09 do zero. Ajustes feitos à mão no editor se perdem;
 ## use isto só para o rascunho (ou mude o mapa .txt e gere de novo antes de ajustar no editor).
 ##
 ## Legenda dos mapas (1 caractere = 1 tile de 32 px; a 1ª linha diz a coluna e a linha do canto):
@@ -320,7 +320,40 @@ func chain(x: float, y0: float, y1: float) -> void:
 		own(s, parent)
 		y += piece
 
-func finish(file: String, w: int, limit_top: float, limit_bottom: float) -> void:
+## Abismo (KillZone): tira vida e devolve ao último chão seguro; desenha névoa e brasas nos buracos.
+## Retângulo de x0 a x1, do y `top` até 96 px abaixo.
+func abyss(x0: float, x1: float, top: float) -> void:
+	var k := Area2D.new()
+	k.name = "KillZone"
+	k.set_script(load("res://scripts/world/kill_zone.gd"))
+	k.position = Vector2((x0 + x1) / 2.0, top + 48.0)
+	k.collision_layer = 0
+	k.collision_mask = 1
+	k.monitorable = false
+	own(k, room)
+	var shape := CollisionShape2D.new()
+	shape.name = "CollisionShape2D"
+	var rect := RectangleShape2D.new()
+	rect.size = Vector2(x1 - x0, 96.0)
+	shape.shape = rect
+	own(shape, k)
+
+## Memória com nome próprio (Olhar Faminto, Fôlego do Colosso...) em pé no chão da linha `floor_row`.
+func memory(node_name: String, id: String, c: int, floor_row: int) -> void:
+	var m := inst("res://scenes/world/memory_pickup.tscn", room.get_node("Items"), node_name, Vector2(mx(c), fy(floor_row) - 23))
+	m.set("memory_id", id)
+
+## Saída e entrada extras (além das portas esquerda/direita padrão), com nomes próprios.
+func side_door(exit_name: String, entry_id: String, right: bool, w: int, f: int, scene: String, target_entry: String) -> void:
+	if right:
+		exit_to(exit_name, Vector2(cx(w) + 44, fy(f) - 64), scene, target_entry)
+		entry(entry_id, Vector2(cx(w) + 78, py(f)), -1)
+	else:
+		exit_to(exit_name, Vector2(-44, fy(f) - 64), scene, target_entry)
+		entry(entry_id, Vector2(-78, py(f)), 1)
+
+## limit_right: borda direita da câmera (padrão: 1 tile depois da sala).
+func finish(file: String, w: int, limit_top: float, limit_bottom: float, limit_right := -1.0) -> void:
 	var spawn := spawn_point()
 	var sp := Marker2D.new()
 	sp.name = "PlayerSpawn"
@@ -330,7 +363,7 @@ func finish(file: String, w: int, limit_top: float, limit_bottom: float) -> void
 	inst("res://scenes/ui/hud.tscn", room, "HUD", Vector2.ZERO)
 	var cam: Camera2D = inst("res://scenes/world/game_camera.tscn", room, "GameCamera", spawn)
 	cam.limit_left = -32
-	cam.limit_right = int(cx(w) + 32)
+	cam.limit_right = int(cx(w) + 32) if limit_right < 0.0 else int(limit_right)
 	cam.limit_top = int(limit_top)
 	cam.limit_bottom = int(limit_bottom)
 	inst("res://scenes/ui/pause_menu.tscn", room, "PauseMenu", Vector2.ZERO)
@@ -391,6 +424,8 @@ func _run() -> void:
 	place_marks()
 	door_left(6, "ruinas_02_escadaria.tscn")
 	door_right(48, -6, "ruinas_04_salao.tscn")
+	# atalho da sala 7: chega pelo corredor da sacada, atrás da porta trancada (que abre deste lado)
+	side_door("ParaAtalho", "atalho", false, 48, -6, "ruinas_07_ancora_colosso.tscn", "atalho")
 	hint(10, 6, [], "No ar: golpe para baixo. Quica nos espinhos!", PackedStringArray(["S", "J"]))
 	deco("estatua_colosso.png", cx(22), fy(6), true)
 	deco("deco_estela_runa.png", cx(5), fy(6))
@@ -420,4 +455,112 @@ func _run() -> void:
 	deco("deco_cristais.png", cx(92), fy(-4))
 	hang("deco_estandarte.png", cx(88), fy(-18))
 	finish("ruinas_04_salao.tscn", 96, fy(-18), fy(12))
+
+	# 5. Ponte das Correntes (4 telas): o grande abismo. Uma ponte partida em pilares que somem na névoa,
+	#    com lajes penduradas nos vãos (fixas e que viram) e duas Mariposas sobre o vazio; um Oco na ponte.
+	#    Cair tira vida e devolve à ponte. Atalho: na saída, beirais numa coluna sobem até um poço no teto;
+	#    a parede rachada lá em cima abre o túnel dentro da rocha que volta (só desce) ao patamar da entrada.
+	begin("Ruinas05Ponte")
+	load_map("05_ponte.txt")
+	place_marks()
+	door_left(0, "ruinas_04_salao.tscn")
+	door_right(96, -1, "ruinas_06_galeria.tscn")
+	abyss(cx(10), cx(80), fy(8))
+	hint(46, 0, [], "Magia: acerta de longe", PackedStringArray(["K"]))
+	deco("estatua_colosso.png", cx(5), fy(0), true)
+	deco("estatua_colosso.png", cx(91), fy(-1), true)
+	deco("deco_coluna_quebrada.png", cx(39), fy(0))
+	deco("deco_entulho.png", cx(18), fy(0))
+	deco("deco_estela_runa.png", cx(82), fy(-1))
+	deco("deco_cristais.png", cx(94), fy(-1))
+	deco("deco_cristais.png", cx(30), fy(-10))
+	deco("deco_entulho.png", cx(62), fy(-10))
+	hang("deco_estandarte.png", cx(10), fy(-8))
+	hang("deco_estandarte.png", cx(66), fy(-8))
+	finish("ruinas_05_corredor.tscn", 96, fy(-14.5), fy(9))
+
+	# 6. Poço da Galeria (1,8 x 3,6 telas): sobe em quatro andares; cada um se atravessa (laje fixa sobre
+	#    um buraco, fosso de espinhos, laje que vira com a Mariposa em cima) e se sobe por beirais na parede
+	#    do outro lado. Cair leva só ao andar de baixo. No topo, a Estátua do Colosso Veloz dá o Dash.
+	#    Desvio: parede rachada no andar 2 esconde o Olhar Faminto num nicho dentro da parede.
+	begin("Ruinas06Poco")
+	load_map("06_poco.txt")
+	place_marks()
+	door_left(6, "ruinas_05_corredor.tscn")
+	door_right(44, -30, "ruinas_07_ancora_colosso.tscn")
+	memory("OlharFaminto", "olhar_faminto", 47, -12)
+	inst("res://scenes/world/ability_pickup.tscn", room.get_node("Items"), "DashColossoVeloz", Vector2(mx(34), fy(-30) - 40))
+	for x: float in [cx(8), cx(30)]:
+		pillar(x, fy(6), fy(-1))     # sob o andar 1
+		pillar(x + 64.0, fy(-12), fy(-19))  # sob o andar 3
+	pillar(cx(12), fy(-3), fy(-10))  # sob o andar 2
+	pillar(cx(32), fy(-21), fy(-28)) # sob o andar 4
+	deco("estatua_colosso.png", cx(14), fy(6), true)
+	deco("estatua_colosso.png", cx(34), fy(-30))
+	deco("deco_estela_runa.png", cx(27), fy(-30))
+	deco("deco_coluna_caida.png", cx(12), fy(-21))
+	deco("deco_entulho.png", cx(26), fy(-3))
+	deco("deco_cristais.png", cx(9), fy(-12))
+	hang("deco_estandarte.png", cx(20), fy(-36))
+	hang("deco_estandarte.png", cx(40), fy(-36))
+	finish("ruinas_06_galeria.tscn", 44, fy(-37), fy(9), cx(49)) # a câmera mostra o nicho dentro da parede
+
+	# 7. Âncora do Colosso (2,7 x 2 telas): a segunda Âncora e três vãos que só passam com o Dash, cada um
+	#    mais difícil (reto, subindo, e saindo de uma laje que vira). Espinhos no fundo: devolvem ao chão seguro.
+	#    O único Veio de Âmbar do nível fica logo depois do 1º vão (volta fácil à Âncora para queimá-lo).
+	#    Desvio: da sacada sobre a Âncora, um pulo com dash até o nicho no teto (Fôlego do Colosso).
+	#    Atalho: um poço no último patamar desce à passagem que sai na sala 3 (porta que abre só deste lado).
+	begin("Ruinas07AncoraColosso")
+	load_map("07_colosso.txt")
+	place_marks()
+	door_left(0, "ruinas_06_galeria.tscn")
+	door_right(64, -1, "ruinas_08_arena.tscn")
+	side_door("ParaAtalho", "atalho", true, 64, 6, "ruinas_03_limiar.tscn", "atalho")
+	memory("FolegoDoColosso", "folego_do_colosso", 12, -6)
+	(room.get_node("Items/VeioDeAmbar1") as Node).name = "VeioDeAmbar"
+	hint(11, 0, ["space", "shift"], "Pule e dê o dash")
+	deco("estatua_colosso.png", cx(24), fy(0), true)
+	deco("estatua_colosso.png", cx(40), fy(-2), true)
+	deco("deco_estela_runa.png", cx(21), fy(0))
+	deco("deco_cristais.png", cx(57), fy(-1))
+	deco("deco_coluna_quebrada.png", cx(42), fy(-2))
+	hang("deco_estandarte.png", cx(30), fy(-12))
+	hang("deco_estandarte.png", cx(58), fy(-12))
+	finish("ruinas_07_ancora_colosso.tscn", 64, fy(-12.5), fy(9))
+
+	# 8. Arena do Guardião: chão largo, duas lajes fixas para fugir da investida. A porta da direita
+	#    é um pilar que só some quando o chefe (Oco grande provisório) morre.
+	begin("Ruinas08Arena")
+	load_map("08_arena.txt")
+	place_marks()
+	door_left(4, "ruinas_07_ancora_colosso.tscn")
+	door_right(40, 4, "ruinas_09_visao.tscn")
+	var boss: Node2D = inst("res://scenes/enemy/enemy_basic.tscn", room, "GuardiaoProvisorio", Vector2(mx(26), fy(4) - 39))
+	boss.modulate = Color(0.55, 0.55, 0.72)
+	boss.scale = Vector2(1.5, 1.5)
+	boss.set("attack_damage", 60)
+	boss.set("max_hp", 450)
+	boss.set("eco_reward", 400)
+	boss.set("fade_on_death", false)
+	var gate: Node = inst("res://scenes/world/boss_gate.tscn", room, "BossGate", Vector2(cx(40) + 16, fy(4) - 64))
+	gate.set("boss", boss)
+	deco("estatua_colosso.png", cx(6), fy(4), true)
+	deco("estatua_colosso.png", cx(34), fy(4), true)
+	hang("deco_estandarte.png", cx(4), fy(-10))
+	hang("deco_estandarte.png", cx(20), fy(-10))
+	hang("deco_estandarte.png", cx(36), fy(-10))
+	finish("ruinas_08_arena.tscn", 40, fy(-10.5), fy(9))
+
+	# 9. Câmara da Visão: a Lança Cristalina num pedestal; aqui entra a visão animada (fim da fatia).
+	begin("Ruinas09Visao")
+	load_map("09_visao.txt")
+	place_marks()
+	door_left(4, "ruinas_08_arena.tscn")
+	memory("LancaCristalina", "lanca_cristalina", 15, 2)
+	hint(8, 4, [], "Aqui virá a visão (fim do rascunho)")
+	deco("estatua_colosso.png", cx(19), fy(4), true)
+	deco("deco_estela_runa.png", cx(5), fy(4))
+	hang("deco_estandarte.png", cx(10), fy(-6))
+	hang("deco_estandarte.png", cx(20), fy(-6))
+	finish("ruinas_09_visao.tscn", 24, fy(-6.5), fy(9))
 	quit()

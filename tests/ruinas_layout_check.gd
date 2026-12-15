@@ -4,8 +4,9 @@ extends SceneTree
 ## Como rodar (na raiz do projeto):
 ##     godot --headless --path . -s res://tests/ruinas_layout_check.gd
 ## Confere que cada porta leva a uma entrada que existe e simula, com teclas de verdade
-## (Input.action_press), os pulos que decidem a rota: topo da Galeria, buraco do Corredor
-## e o vão da Âncora do Colosso (sem dash não passa; com dash passa). Por fim, vence o\n## chefe provisório e confere que a porta da arena abre e continua aberta ao voltar.
+## (Input.action_press), os pulos que decidem a rota: o 1º vão da Ponte e os três vãos da Âncora do
+## Colosso (sem dash não passa; com dash passa), mais o desvio do Fôlego (só com dash). Por fim, vence o
+## chefe provisório e confere que a porta da arena abre e continua aberta ao voltar.
 ## O save é guardado antes e devolvido no fim. Sem tipos do jogo (ver room_transition_check.gd).
 
 const DIR := "res://scenes/world/ruinas/"
@@ -93,21 +94,32 @@ func _jump(scene: String, start: Vector2, dir: String, dash_after := -1.0, run :
 	return p.global_position
 
 func _check_jumps() -> void:
-	# Galeria: da última plataforma (linha -11, até a coluna 13) para o topo (linha -14, coluna 16+)
-	var pos := await _jump("ruinas_06_galeria.tscn", Vector2(13 * 32 + 16, fy(-11) - 28), "move_right")
-	check(pos.y < fy(-14) - 20 and pos.x > 16 * 32, "Galeria: chega ao topo (%s)" % pos)
-	# Galeria: desvio à esquerda (linha -14, colunas 0..4)
-	pos = await _jump("ruinas_06_galeria.tscn", Vector2(7 * 32 + 16, fy(-11) - 28), "move_left")
-	check(pos.y < fy(-14) - 20 and pos.x < 5 * 32, "Galeria: chega ao desvio da memória (%s)" % pos)
-	# Corredor: buraco de 4 tiles (colunas 14..17) só com pulo
-	pos = await _jump("ruinas_05_corredor.tscn", Vector2(12 * 32, fy(7) - 28), "move_right", -1.0, 0.15)
-	check(pos.x > 18 * 32 and pos.y < fy(7), "Corredor: o buraco passa com pulo (%s)" % pos)
-	# Âncora do Colosso: vão de 6 tiles (colunas 16..21): pulo sozinho, mesmo saindo da beirada, cai...
-	pos = await _jump("ruinas_07_ancora_colosso.tscn", Vector2(15 * 32 + 20, fy(7) - 28), "move_right")
-	check(pos.x < 22 * 32 or pos.y > fy(7), "Âncora do Colosso: sem dash não passa (%s)" % pos)
-	# ...e com dash no alto do pulo (saindo da beirada) passa
-	pos = await _jump("ruinas_07_ancora_colosso.tscn", Vector2(15 * 32 + 8, fy(7) - 28), "move_right", 40.0)
-	check(pos.x > 22 * 32 and pos.y < fy(7), "Âncora do Colosso: com dash passa (%s)" % pos)
+	# Ponte: do patamar da entrada (até a coluna 9) ao 1º vão da ponte (colunas 13..22), só com pulo
+	var pos := await _jump("ruinas_05_corredor.tscn", Vector2(9 * 32 + 16, fy(0) - 28), "move_right", -1.0, 0.1)
+	check(pos.x > 13 * 32 and absf(pos.y - (fy(0) - 28)) < 4.0, "Ponte: pula do patamar para a ponte (%s)" % pos)
+	# Âncora do Colosso, vão 1 (colunas 14..19, espinhos): sem dash não passa; com dash passa
+	pos = await _jump("ruinas_07_ancora_colosso.tscn", Vector2(13 * 32 + 20, fy(0) - 28), "move_right")
+	check(pos.x < 20 * 32 or pos.y > fy(0), "Âncora do Colosso, vão 1: sem dash não passa (%s)" % pos)
+	pos = await _jump("ruinas_07_ancora_colosso.tscn", Vector2(13 * 32 + 8, fy(0) - 28), "move_right", 40.0)
+	check(pos.x > 20 * 32 and absf(pos.y - (fy(0) - 28)) < 4.0, "Âncora do Colosso, vão 1: com dash passa (%s)" % pos)
+	# vão 2 (6 tiles e sobe 2): sem dash não; com dash sim
+	pos = await _jump("ruinas_07_ancora_colosso.tscn", Vector2(29 * 32 + 20, fy(0) - 28), "move_right")
+	check(pos.x < 36 * 32 or pos.y > fy(-2), "Âncora do Colosso, vão 2: sem dash não passa (%s)" % pos)
+	pos = await _jump("ruinas_07_ancora_colosso.tscn", Vector2(29 * 32 + 8, fy(0) - 28), "move_right", 40.0)
+	check(pos.x > 36 * 32 and absf(pos.y - (fy(-2) - 28)) < 4.0, "Âncora do Colosso, vão 2: com dash passa (%s)" % pos)
+	# vão 3: da laje que vira (colunas 48..49) até o último patamar (coluna 55+): só com dash
+	pos = await _jump("ruinas_07_ancora_colosso.tscn", Vector2(49 * 32 + 20, fy(-1) - 28), "move_right")
+	check(pos.x < 55 * 32 or pos.y > fy(-1), "Âncora do Colosso, vão 3: sem dash não passa (%s)" % pos)
+	pos = await _jump("ruinas_07_ancora_colosso.tscn", Vector2(49 * 32 + 8, fy(-1) - 28), "move_right", 40.0)
+	check(pos.x > 55 * 32 and absf(pos.y - (fy(-1) - 28)) < 4.0, "Âncora do Colosso, vão 3: com dash passa (%s)" % pos)
+	# desvio do Fôlego: da sacada (até a coluna 5) ao nicho no teto (coluna 11+, linha -6): só com dash
+	pos = await _jump("ruinas_07_ancora_colosso.tscn", Vector2(5 * 32 + 20, fy(-6) - 28), "move_right")
+	check(pos.x < 11 * 32 or pos.y > fy(-6), "Fôlego: sem dash não alcança o nicho (%s)" % pos)
+	pos = await _jump("ruinas_07_ancora_colosso.tscn", Vector2(5 * 32 + 8, fy(-6) - 28), "move_right", 40.0)
+	check(pos.x > 11 * 32 and absf(pos.y - (fy(-6) - 28)) < 4.0, "Fôlego: com dash chega ao nicho (%s)" % pos)
+	# nem do degrau de pedra (coluna 4, linha -3) dá para chegar ao nicho sem dash
+	pos = await _jump("ruinas_07_ancora_colosso.tscn", Vector2(4 * 32 + 20, fy(-3) - 28), "move_right")
+	check(pos.x < 11 * 32 or pos.y > fy(-6), "Fôlego: do degrau, sem dash não alcança (%s)" % pos)
 
 ## Arena: o chefe morre -> BossGate some; ao recarregar a sala, nem chefe nem porta voltam.
 func _check_boss_gate() -> void:

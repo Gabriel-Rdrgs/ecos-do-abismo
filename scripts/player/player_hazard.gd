@@ -66,9 +66,15 @@ func hit(damage: int) -> bool:
 	return_started.emit()
 	return true
 
+## Laje pendurada nunca vira chão seguro: a de uma corrente vira e some de baixo do player, e
+## voltar para ela depois de cair no abismo seria cair de novo.
 func _on_safe_timer_timeout() -> void:
-	if player.is_on_floor() and not is_returning and not _near_hazard():
+	if player.is_on_floor() and not is_returning and not _near_hazard() and not _on_hanging_slab():
 		safe_position = player.global_position
+
+func _on_hanging_slab() -> bool:
+	var hit := player.get_last_slide_collision()
+	return hit != null and hit.get_collider() is Node and (hit.get_collider() as Node).is_in_group(&"hanging_slab_body")
 
 ## Algum perigo (grupo "hazard", com danger_rect()) a menos de hazard_margin do corpo?
 func _near_hazard() -> bool:

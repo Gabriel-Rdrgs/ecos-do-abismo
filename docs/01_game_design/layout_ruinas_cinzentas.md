@@ -1,7 +1,7 @@
 # Layout das Ruínas Cinzentas
 
-> **Status (14/12/2026):** o rascunho 1 (8 salas pequenas, mais abaixo) foi jogado e ficou **curto, fácil e "de plataforma solta"**.
-> A **versão 2** logo abaixo foi **aprovada** (com a Mariposa de Cinza como inimigo novo e a ordem de construção proposta). **Áreas 1–4 construídas** (mapas em `tools/levels/ruinas_v2/`, gerador `tools/levels/build_ruinas_v2.gd`); as áreas 5–9 ainda são o rascunho 1.
+> **Status (15/12/2026):** o rascunho 1 (8 salas pequenas, mais abaixo) foi jogado e ficou **curto, fácil e "de plataforma solta"**.
+> A **versão 2** logo abaixo foi **aprovada** (com a Mariposa de Cinza como inimigo novo e a ordem de construção proposta). **Áreas 1–9 construídas** (mapas em `tools/levels/ruinas_v2/`, gerador `tools/levels/build_ruinas_v2.gd`); falta jogar e ajustar.
 > O tileset também será refeito (`docs/05_ai_handoffs/prompts_arte_tileset_v2.md`): peças pintadas já com as junções.
 
 ## Versão 2 — aprovada (14/12/2026)
@@ -70,6 +70,22 @@ Meta: **25–35 minutos** na primeira vez (antes: ~8).
 - **3 Âncora do Limiar** (2 × 2 telas): Âncora no chão; beirais no pilar central (3 pulos) até as vigas de cima; à esquerda, a **porta trancada** (atalho da sala 7, "Não abre deste lado"); saída para o Salão no alto, à direita.
 - **4 Salão dos Colossos** (4 × 2 telas): em cima, 8 lajes presas por correntes com 2 Mariposas nos vãos; quem cai vai ao chão de baixo, com Ocos (dupla + 1); as duas rotas se juntam à direita (placa Q) antes da porta para o Corredor. **Desvio alto:** beirais na parede da entrada levam à viga com o **Fragmento de Memória**, guardada por uma Mariposa.
 - Diferenças do plano: a área 3 não tem placa E (a própria Âncora já mostra "[E] Descansar"); o Fragmento da sala 6 do rascunho 1 continua lá até as áreas 5–9 serem refeitas.
+
+### Como as áreas 5–9 ficaram (rascunho v2, 15/12/2026)
+- **5 Ponte das Correntes** (4 × 1,9 telas): o grande abismo (tira vida e devolve à ponte). Ponte partida em três vãos
+  sobre pilares que somem na névoa; entre eles, lajes penduradas (fixa, que vira, fixa, que vira). 1 Oco na ponte, 2 Mariposas
+  sobre o vazio, placa K. **Atalho:** no patamar da saída, dois beirais numa coluna sobem a um poço no teto; a parede rachada
+  lá em cima abre um túnel dentro da rocha que volta por cima da ponte e **só desce** num buraco sobre o patamar da entrada.
+- **6 Poço da Galeria** (1,8 × 3,6 telas): quatro andares, cada um com um desafio (laje fixa sobre um buraco, fosso de espinhos,
+  laje que vira com a Mariposa em cima) e beirais na parede do outro lado para subir. Cair leva só ao andar de baixo.
+  No topo, a Estátua do Colosso Veloz dá o **Dash**. **Desvio:** parede rachada no andar 2 → nicho com o **Olhar Faminto**.
+  2 Ocos + 1 Mariposa. O Fragmento de Memória do rascunho 1 saiu (o nível fica com os das áreas 2 e 4).
+- **7 Âncora do Colosso** (2,7 × 2 telas): a Âncora logo na entrada; **três vãos que só passam com dash**, sobre espinhos (reto;
+  subindo 2; saindo de uma laje que vira). O único **Veio de Âmbar** do nível fica logo depois do 1º vão. **Desvio:** da sacada
+  sobre a Âncora, um pulo com dash até o nicho no teto (**Fôlego do Colosso**). **Atalho:** um poço no último patamar desce à
+  passagem que sai na sala 3, atrás da porta trancada da sacada (que se abre por este lado). 2 Ocos.
+- **8 Arena**: chão largo com duas lajes fixas (para fugir da investida); a porta da direita só abre com o chefe morto.
+- **9 Câmara da Visão**: a Lança Cristalina num pedestal; placa provisória da visão.
 
 ### Mecânicas novas que a versão 2 pede
 - **Parede rachada** (quebra com 2–3 ataques; vai no save).

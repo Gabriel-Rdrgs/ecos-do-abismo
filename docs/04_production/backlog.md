@@ -112,9 +112,11 @@ Itens organizados por prioridade e área. Cada item deve ser pequeno o suficient
 - [x] Arte da Mariposa (MA1–MA5, `assets/sprites/enemy/mariposa_sheet.png`)
 - [x] IA da Mariposa no estilo dos voadores do Hollow Knight (persegue, mira que acompanha, não volta para casa entre ataques)
 - [x] Áreas 1–4 da v2 (mapas ASCII em `tools/levels/ruinas_v2/` + gerador; falta você jogar e ajustar)
-- [ ] Áreas 5–9 da v2
+- [x] Áreas 5–9 da v2 (Ponte das Correntes, Poço da Galeria, Âncora do Colosso, Arena, Câmara da Visão; falta você jogar e ajustar)
 - [x] Dash ganho na sala 6 (trava até ganhar, vai no save) e gate de dash na sala 7
-- [ ] Atalho sala 7 → sala 3 (porta que só abre por um lado, no save)
+- [x] Atalho sala 7 → sala 3 (poço no último patamar da sala 7 → corredor da sacada da sala 3, porta que só abre por um lado, no save)
+- [ ] Trilha sonora própria do chefe (Guardião das Sombras) — pedido do dev, para depois
+- [ ] Sussurros em latim gravados pelo dev (o sistema já toca; guia em `docs/05_ai_handoffs/sussurros_latim.md`)
 - [ ] Primeira visão animada (prompts em `docs/05_ai_handoffs/prompts_arte_visao.md`)
 - [ ] Fundo em camadas com parallax, névoa, partículas e sujeira na tela
 - Tileset
