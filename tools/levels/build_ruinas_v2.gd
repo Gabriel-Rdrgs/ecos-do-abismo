@@ -521,7 +521,7 @@ func _run() -> void:
 	hint(11, 0, ["space", "shift"], "Pule e dê o dash")
 	deco("estatua_colosso.png", cx(24), fy(0), true)
 	deco("estatua_colosso.png", cx(40), fy(-2), true)
-	deco("deco_estela_runa.png", cx(21), fy(0))
+	deco("deco_estela_runa.png", cx(23), fy(0))
 	deco("deco_cristais.png", cx(57), fy(-1))
 	deco("deco_coluna_quebrada.png", cx(42), fy(-2))
 	hang("deco_estandarte.png", cx(30), fy(-12))

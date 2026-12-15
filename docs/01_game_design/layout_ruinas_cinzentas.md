@@ -80,8 +80,9 @@ Meta: **25–35 minutos** na primeira vez (antes: ~8).
   laje que vira com a Mariposa em cima) e beirais na parede do outro lado para subir. Cair leva só ao andar de baixo.
   No topo, a Estátua do Colosso Veloz dá o **Dash**. **Desvio:** parede rachada no andar 2 → nicho com o **Olhar Faminto**.
   2 Ocos + 1 Mariposa. O Fragmento de Memória do rascunho 1 saiu (o nível fica com os das áreas 2 e 4).
-- **7 Âncora do Colosso** (2,7 × 2 telas): a Âncora logo na entrada; **três vãos que só passam com dash**, sobre espinhos (reto;
-  subindo 2; saindo de uma laje que vira). O único **Veio de Âmbar** do nível fica logo depois do 1º vão. **Desvio:** da sacada
+- **7 Âncora do Colosso** (2,7 × 2 telas): a Âncora logo na entrada; **três vãos que só passam com dash**, sobre espinhos (7 tiles
+  reto; 6 subindo 2; 7 saindo de uma laje que vira). Medido: o pulo sem dash cobre no máximo ~6,5 tiles (mesmo usando o tempo de
+  coiote); com o dash no alto do pulo, ~8. O único **Veio de Âmbar** do nível fica logo depois do 1º vão. **Desvio:** da sacada
   sobre a Âncora, um pulo com dash até o nicho no teto (**Fôlego do Colosso**). **Atalho:** um poço no último patamar desce à
   passagem que sai na sala 3, atrás da porta trancada da sacada (que se abre por este lado). 2 Ocos.
 - **8 Arena**: chão largo com duas lajes fixas (para fugir da investida); a porta da direita só abre com o chefe morto.

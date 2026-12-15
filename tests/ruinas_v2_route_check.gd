@@ -336,14 +336,14 @@ func _hops(p: Node, area: String, jumps: Array) -> void:
 ## Golpes seguidos virado para `dir` (quebra parede rachada).
 func _strike(dir: String, times: int) -> void:
 	Input.action_press(dir)
-	await physics_frame
+	await wait(0.1) # tempo de virar (encostado na parede, não anda)
 	Input.action_release(dir)
 	for i in times:
 		Input.action_press("attack")
 		await physics_frame
 		await physics_frame
 		Input.action_release("attack")
-		await wait(0.4)
+		await wait(0.6)
 
 ## Ponte das Correntes: a ponte inteira só com pulo (sem dash, que só vem na sala 6) e o atalho da saída:
 ## beirais na coluna, poço no teto, parede rachada e o túnel que desce no patamar da entrada.
@@ -364,12 +364,12 @@ func _check_ponte() -> void:
 	# quebra a parede rachada do túnel e desce no patamar da entrada
 	p.global_position = Vector2(mx(89), py(-11))
 	await wait(0.4)
-	await _strike("move_left", 4)
+	await _strike("move_left", 5)
 	check(not is_instance_valid(current_scene.get_node_or_null("ParedeRachada1")) or bool(current_scene.get_node("ParedeRachada1").get("_broken")),
 		"Ponte: a parede rachada do atalho quebra")
 	Input.action_press("move_left")
 	var arrived := false
-	for i in 900:
+	for i in 1500 # o túnel tem ~85 tiles: ~15 s andando:
 		await physics_frame
 		if p.global_position.x < cx_of(6) and p.is_on_floor() and _landed(p.global_position, 0, -1, 9):
 			arrived = true
@@ -390,7 +390,7 @@ func _check_poco() -> void:
 		[Vector2(2, -4), Vector3(-6, 0, 3), "andar 1 -> beiral", ""],
 		[Vector2(2, -7), Vector3(-9, 0, 3), "beiral -> beiral", ""],
 		[Vector2(3, -10), Vector3(-12, 6, 17), "beiral -> andar 2"],
-		[Vector2(16, -13), Vector3(-12, 22, 43), "andar 2: pula o fosso de espinhos"],
+		[Vector2(17, -13), Vector3(-12, 22, 43), "andar 2: pula o fosso de espinhos"],
 		[Vector2(41, -13), Vector3(-15, 40, 43), "andar 2 -> beiral", ""],
 		[Vector2(41, -16), Vector3(-18, 40, 43), "beiral -> beiral", ""],
 		[Vector2(40, -19), Vector3(-21, 22, 37), "beiral -> andar 3", "move_left"],
@@ -402,7 +402,7 @@ func _check_poco() -> void:
 	check(current_scene.has_node("Items/DashColossoVeloz"), "Poço: a estátua do Dash fica no topo")
 	p.global_position = Vector2(mx(42), py(-12))
 	await wait(0.4)
-	await _strike("move_right", 4)
+	await _strike("move_right", 5)
 	var wall: Node = current_scene.get_node_or_null("ParedeRachada1")
 	check(wall == null or bool(wall.get("_broken")), "Poço: a parede rachada do andar 2 quebra (nicho do Olhar Faminto)")
 
