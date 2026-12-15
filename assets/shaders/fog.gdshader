@@ -16,6 +16,12 @@ uniform float fade_full : hint_range(0.0, 1.0) = 0.7;
 // de névoa pronta (branca com transparência), use 0.05 / 0.9.
 uniform float cut_low : hint_range(0.0, 1.0) = 0.35;
 uniform float cut_high : hint_range(0.0, 1.0) = 0.75;
+// Some de novo embaixo: a partir de `fade_bottom` a névoa vai sumindo até a base (1 = desligado).
+uniform float fade_bottom : hint_range(0.0, 1.0) = 1.0;
+// Manchas: com `patches` > 0, a névoa só aparece em N manchas na largura da textura, que andam
+// com `patch_speed` (larguras por segundo). Use número inteiro, para emendar na repetição.
+uniform float patches = 0.0;
+uniform float patch_speed = 0.01;
 
 // Serve para ruído (cinza, opaco) e para névoa pintada (branca, com alpha): usa cor × alpha.
 float sample_fog(sampler2D tex, vec2 uv) {
@@ -29,5 +35,12 @@ void fragment() {
 	float b = sample_fog(TEXTURE, UV * vec2(2.0, 1.0) - TIME * drift * 1.6 + vec2(0.37, 0.0));
 	float n = smoothstep(cut_low, cut_high, a * 0.6 + b * 0.4);
 	float band = smoothstep(fade_top, fade_full, UV.y);
+	if (fade_bottom < 1.0) {
+		band *= 1.0 - smoothstep(fade_bottom, 1.0, UV.y);
+	}
+	if (patches > 0.0) {
+		float wave = 0.5 + 0.5 * sin(6.2831853 * (UV.x * patches + TIME * patch_speed));
+		band *= smoothstep(0.35, 0.9, wave);
+	}
 	COLOR = vec4(tint.rgb, tint.a * density * n * band);
 }

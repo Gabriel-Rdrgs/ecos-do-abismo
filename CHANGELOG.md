@@ -3,6 +3,7 @@
 ## [Unreleased]
 
 ### Changed
+- Névoa que passa na altura do jogador, em manchas que vêm e vão (`FogMid`).
 - Névoa das salas com a textura "Thick Fog" (CC0, OpenGameArt) no lugar do ruído; rolos de névoa ("Smoke Vapor", CC0) flutuando devagar.
 
 ### Removed
