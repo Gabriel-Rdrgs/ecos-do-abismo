@@ -2,6 +2,15 @@
 
 ## [Unreleased]
 
+### Changed
+- Névoa das salas com a textura "Thick Fog" (CC0, OpenGameArt) no lugar do ruído; rolos de névoa ("Smoke Vapor", CC0) flutuando devagar.
+
+### Removed
+- Silhuetas da frente (coluna e cabeça de estátua): presas à base da tela, pareciam flutuar e seguir o jogador.
+
+### Added
+- Assets CC0 do OpenGameArt em `assets/source/terceiros/` (névoa, partículas do Kenney e sons candidatos: ambiente de masmorra, gotas, espadas, pedras, criaturas). Créditos em `docs/creditos.md`.
+
 ### Added
 - Ambientação das salas das Ruínas: fundo em camadas com **parallax** (`scenes/world/ruin_backdrop.tscn`: céu, ruínas ao longe que andam devagar, névoa de trás, vagas para as camadas do meio e de perto), **névoa** feita por shader (`assets/shaders/fog.gdshader`, sem imagem) atrás e rente ao chão na frente, e **partículas** de cinza caindo e fagulhas de eco subindo (`scenes/world/ruin_foreground.tscn`). Uma cena para as 9 salas. Teste `tests/atmosphere_check.gd`.
 - Prompts das camadas do fundo para gerar a arte: `docs/05_ai_handoffs/prompts_arte_parallax.md`.

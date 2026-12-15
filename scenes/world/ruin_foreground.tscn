@@ -3,8 +3,8 @@
 [ext_resource type="Script" path="res://scripts/world/ruin_parallax.gd" id="1_par"]
 [ext_resource type="Script" path="res://scripts/world/ambient_motes.gd" id="2_motes"]
 [ext_resource type="Shader" path="res://assets/shaders/fog.gdshader" id="3_fog"]
-[ext_resource type="Texture2D" path="res://assets/textures/parallax/frente_coluna.png" id="4_col"]
-[ext_resource type="Texture2D" path="res://assets/textures/parallax/frente_cabeca.png" id="5_head"]
+[ext_resource type="Texture2D" path="res://assets/vfx/ambiente/nevoa_densa.png" id="4_fogtex"]
+[ext_resource type="Texture2D" path="res://assets/vfx/ambiente/nevoa_rolo.png" id="5_puff"]
 
 [sub_resource type="Gradient" id="Gradient_dot"]
 offsets = PackedFloat32Array(0, 0.45, 1)
@@ -26,27 +26,22 @@ colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0)
 offsets = PackedFloat32Array(0, 0.3, 0.5, 0.7, 1)
 colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 0.45, 1, 1, 1, 1, 1, 1, 1, 0)
 
+[sub_resource type="Gradient" id="Gradient_puff"]
+offsets = PackedFloat32Array(0, 0.3, 0.7, 1)
+colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0)
+
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_add"]
 blend_mode = 1
-
-[sub_resource type="FastNoiseLite" id="FastNoiseLite_fog"]
-seed = 7
-frequency = 0.01
-fractal_octaves = 3
-
-[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_fog"]
-width = 512
-height = 256
-seamless = true
-noise = SubResource("FastNoiseLite_fog")
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_fog"]
 shader = ExtResource("3_fog")
 shader_parameter/tint = Color(0.7, 0.75, 0.77, 1)
-shader_parameter/density = 0.3
-shader_parameter/drift = Vector2(0.01, 0)
-shader_parameter/fade_top = 0.0
-shader_parameter/fade_full = 0.8
+shader_parameter/density = 0.6
+shader_parameter/drift = Vector2(0.008, 0)
+shader_parameter/fade_top = 0.15
+shader_parameter/fade_full = 0.85
+shader_parameter/cut_low = 0.05
+shader_parameter/cut_high = 0.9
 
 [node name="RuinForeground" type="Node2D"]
 script = ExtResource("1_par")
@@ -91,22 +86,28 @@ scale_amount_max = 0.4
 color = Color(0.45, 0.95, 0.86, 0.75)
 color_ramp = SubResource("Gradient_eco")
 
-[node name="FrontPieces" type="Parallax2D" parent="."]
-scroll_scale = Vector2(1.25, 0.1)
-repeat_size = Vector2(2600, 0)
-repeat_times = 2
-
-[node name="Column" type="Sprite2D" parent="FrontPieces"]
-position = Vector2(300, 286)
-scale = Vector2(0.25, 0.25)
-texture = ExtResource("4_col")
-centered = false
-
-[node name="Head" type="Sprite2D" parent="FrontPieces"]
-position = Vector2(1500, 358)
-scale = Vector2(0.25, 0.25)
-texture = ExtResource("5_head")
-centered = false
+[node name="Wisps" type="CPUParticles2D" parent="Motes"]
+position = Vector2(0, 90)
+amount = 7
+lifetime = 20.0
+preprocess = 20.0
+local_coords = false
+texture = ExtResource("5_puff")
+emission_shape = 3
+emission_rect_extents = Vector2(520, 120)
+direction = Vector2(1, 0)
+spread = 10.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 4.0
+initial_velocity_max = 9.0
+angular_velocity_min = -3.0
+angular_velocity_max = 3.0
+angle_min = -180.0
+angle_max = 180.0
+scale_amount_min = 0.35
+scale_amount_max = 0.6
+color = Color(0.78, 0.82, 0.84, 0.3)
+color_ramp = SubResource("Gradient_puff")
 
 [node name="FogFront" type="Parallax2D" parent="."]
 scroll_scale = Vector2(1.25, 0.1)
@@ -116,7 +117,7 @@ repeat_times = 3
 [node name="Fog" type="Sprite2D" parent="FogFront"]
 texture_repeat = 2
 material = SubResource("ShaderMaterial_fog")
-position = Vector2(0, 310)
-scale = Vector2(2.5, 0.8)
-texture = SubResource("NoiseTexture2D_fog")
+position = Vector2(0, 250)
+scale = Vector2(1.25, 0.55)
+texture = ExtResource("4_fogtex")
 centered = false
