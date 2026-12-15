@@ -14,6 +14,8 @@ const PICKUP_VFX: PackedScene = preload("res://scenes/vfx/vfx_eco_impact.tscn")
 @export var ability_id: StringName = PlayerAbilities.DASH
 @export var title: String = "Dash"
 @export var subtitle: String = "Um avanço rápido que cruza vãos e escapa de golpes."
+## Lore (linha poética embaixo das teclas, na tela de "Nova habilidade").
+@export var lore: String = "Dizem que o Colosso Veloz não corria: ele esquecia a distância."
 ## Arte única da habilidade (medalhão) e as teclas mostradas na tela.
 @export var art: Texture2D = preload("res://assets/ui/habilidades/habilidade_dash.png")
 @export var keys: Array[Texture2D] = [preload("res://assets/ui/teclas/pequenas/tecla_shift.png")]
@@ -41,5 +43,5 @@ func _on_body_entered(body: Node2D) -> void:
 
 ## Entrou no player: a tela de "Nova habilidade".
 func _on_absorbed() -> void:
-	AbilityGetScreen.open(get_tree(), title, subtitle, art, keys)
+	AbilityGetScreen.open(get_tree(), title, subtitle, art, keys, PackedStringArray(), lore)
 	queue_free()

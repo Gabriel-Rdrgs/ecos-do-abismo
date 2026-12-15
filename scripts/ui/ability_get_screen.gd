@@ -14,6 +14,7 @@ const THEME: Theme = preload("res://assets/ui/tema_padrao.tres")
 const TEAL := Color(0.45, 0.95, 0.9)
 const GOLD := Color(0.78, 0.66, 0.4)
 const TEXT := Color(0.9, 0.87, 0.78)
+const LORE_COLOR := Color(0.62, 0.78, 0.76)
 const EMBLEM_SIZE: float = 300.0
 const SCREEN := Vector2(1152, 648)
 const CENTER := Vector2(576, 250)
@@ -33,6 +34,8 @@ var _kicker: Label
 var _title: Label
 var _lines: Array[ColorRect] = []
 var _desc: Label
+## Lore da habilidade (linha poética, embaixo das teclas). Vazia: não aparece.
+var _lore: Label
 var _keys: HBoxContainer
 var _prompt: Label
 var _sparks: CPUParticles2D
@@ -40,10 +43,11 @@ var _motes: CPUParticles2D
 var _prompt_timer: Timer
 
 static func open(tree: SceneTree, title: String, description: String, art: Texture2D,
-		keys: Array[Texture2D] = [], key_labels := PackedStringArray()) -> AbilityGetScreen:
+		keys: Array[Texture2D] = [], key_labels := PackedStringArray(), lore := "") -> AbilityGetScreen:
 	var screen := AbilityGetScreen.new()
 	tree.current_scene.add_child(screen)
 	screen._build(title, description, art, keys, key_labels)
+	screen._set_lore(lore)
 	screen._play()
 	return screen
 
@@ -114,14 +118,21 @@ func _build(title: String, description: String, art: Texture2D, keys: Array[Text
 	_keys.position = Vector2(0, _desc.position.y + 34.0)
 	_keys.modulate.a = 0.0
 	root.add_child(_keys)
+	_lore = _label("", 17, LORE_COLOR)
+	_lore.position.y = _keys.position.y + 52.0
+	_lore.modulate.a = 0.0
+	root.add_child(_lore)
 	_prompt = _label("J  Continuar", 16, GOLD)
-	_prompt.position.y = SCREEN.y - 44.0
+	_prompt.position.y = SCREEN.y - 30.0
 	root.add_child(_prompt)
 	_prompt_timer = Timer.new()
 	_prompt_timer.one_shot = true
 	_prompt_timer.wait_time = min_show_time
 	_prompt_timer.timeout.connect(_on_prompt_timer_timeout)
 	add_child(_prompt_timer)
+
+func _set_lore(text: String) -> void:
+	_lore.text = "“%s”" % text if not text.is_empty() else ""
 
 func _label(text: String, font_size: int, color: Color, centered := true) -> Label:
 	var label := Label.new()
@@ -188,6 +199,7 @@ func _play() -> void:
 	t.set_parallel(false)
 	t.tween_property(_desc, "modulate:a", 1.0, 0.35)
 	t.tween_property(_keys, "modulate:a", 1.0, 0.3)
+	t.tween_property(_lore, "modulate:a", 1.0, 0.6)
 	_prompt_timer.start()
 
 func _process(delta: float) -> void:
@@ -237,7 +249,7 @@ func close() -> void:
 	AudioManager.play(&"ui_confirm")
 	var t := create_tween()
 	t.set_parallel()
-	for node: CanvasItem in [_emblem, _kicker, _title, _desc, _keys, _prompt, _motes]:
+	for node: CanvasItem in [_emblem, _kicker, _title, _desc, _keys, _lore, _prompt, _motes]:
 		t.tween_property(node, "modulate:a", 0.0, 0.35)
 	for line: ColorRect in _lines:
 		t.tween_property(line, "modulate:a", 0.0, 0.35)

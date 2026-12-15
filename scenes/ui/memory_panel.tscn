@@ -99,6 +99,13 @@ theme_override_colors/font_color = Color(0.86, 0.82, 0.7, 1)
 theme_override_font_sizes/font_size = 18
 autowrap_mode = 3
 
+[node name="Lore" type="Label" parent="Columns/Detail"]
+custom_minimum_size = Vector2(400, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.62, 0.78, 0.76, 1)
+theme_override_font_sizes/font_size = 16
+autowrap_mode = 3
+
 [node name="Status" type="Label" parent="Columns/Detail"]
 layout_mode = 2
 theme_override_font_sizes/font_size = 18

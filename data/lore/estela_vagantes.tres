@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="LoreData" format=3]
+
+[ext_resource type="Script" path="res://scripts/systems/lore_data.gd" id="1_lore"]
+
+[resource]
+script = ExtResource("1_lore")
+id = "estela_vagantes"
+title = "Estela dos Que Voltam"
+text = "Você não é o primeiro a subir do fundo.
+Outros vieram, vazios como você,
+e se ajoelharam diante das âncoras.
+
+Alguns encontraram quem eram.
+Outros só encontraram o caminho de volta para baixo."
+signature = "— várias mãos, várias eras"

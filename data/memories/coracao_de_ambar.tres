@@ -11,5 +11,6 @@ kind = 1
 icon = ExtResource("3_icon")
 slot_cost = 2
 description = "Âmbar que endureceu em volta de um coração de Colosso. Cada Lasca de Âmbar cura 40% mais."
+lore = "O âmbar guarda o que o tempo quer levar. Este guardou um coração que ainda bate, devagar, como quem se recusa a terminar a última frase."
 effect = &"amber_heal"
 effect_value = 1.4

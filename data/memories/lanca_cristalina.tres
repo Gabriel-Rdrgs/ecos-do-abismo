@@ -12,6 +12,7 @@ kind = 0
 icon = ExtResource("3_icon")
 slot_cost = 2
 description = "Arcana. Eco cristalizado em ponta de lança: mais lenta e pesada, atravessa todos os inimigos no caminho."
+lore = "Os Oráculos aprenderam a endurecer lembranças. Uma lembrança dura não se curva: atravessa."
 spell_scene = ExtResource("2_spell")
 mana_cost = 48
 stamina_cost = 12.0

@@ -11,5 +11,6 @@ kind = 1
 icon = ExtResource("3_icon")
 slot_cost = 1
 description = "A lembrança de uma fome que não era sua. Os inimigos derrotados deixam 25% mais Eco."
+lore = "Esta fome nunca foi sua. Ainda assim, ela sabe o seu nome."
 effect = &"eco_gain"
 effect_value = 1.25

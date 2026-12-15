@@ -23,6 +23,7 @@ const COLOR_WARN: Color = Color(0.9, 0.5, 0.4)
 @onready var kind_label: Label = $Columns/Detail/Head/Titles/Kind
 @onready var numbers_label: Label = $Columns/Detail/Numbers
 @onready var description_label: Label = $Columns/Detail/Description
+@onready var lore_label: Label = $Columns/Detail/Lore
 @onready var status_label: Label = $Columns/Detail/Status
 @onready var hint_label: Label = $Hint
 @onready var back_button: Button = $BackButton
@@ -201,6 +202,8 @@ func _show_detail(data: MemoryData) -> void:
 		kind_label.text = ""
 		numbers_label.text = ""
 		description_label.text = ""
+		lore_label.text = ""
+		lore_label.visible = false
 		return
 	name_label.text = data.display_name
 	var slots := "1 espaço" if data.slot_cost == 1 else "%d espaços" % data.slot_cost
@@ -219,6 +222,8 @@ func _show_detail(data: MemoryData) -> void:
 	numbers_label.add_theme_color_override("font_color",
 		COLOR_TEXT if data.meets_requirements(_player.stats) else COLOR_WARN)
 	description_label.text = data.description
+	lore_label.text = "“%s”" % data.lore if not data.lore.is_empty() else ""
+	lore_label.visible = not data.lore.is_empty()
 	if not _warning:
 		status_label.add_theme_color_override("font_color", COLOR_EQUIPPED)
 		status_label.text = "Equipada  ·  Enter: tirar" if _player.memories.is_equipped(data.id) \

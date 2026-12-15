@@ -252,6 +252,11 @@ func hint(c: int, floor_row: int, keys: Array, text: String, letters := PackedSt
 	h.set("text", text)
 
 ## Decoração em pé no chão (y = topo do chão). back = atrás do cenário, menor e apagada na névoa.
+## Lápide de runa azul com lore (LoreStone): "E  Ler" abre o texto de data/lore/<lore_id>.tres.
+func lore_stone(lore_id: String, x: float, y: float) -> void:
+	var lore: Node = inst("res://scenes/world/lore_stone.tscn", room.get_node("Decor"), "Lapide_" + lore_id, Vector2(x, y))
+	lore.set("lore_id", lore_id)
+
 func deco(file: String, x: float, y: float, back := false) -> void:
 	var s := Sprite2D.new()
 	var parent := room.get_node("DecorBack" if back else "Decor")
@@ -434,7 +439,7 @@ func _run() -> void:
 	side_door("ParaAtalho", "atalho", false, 48, -6, "ruinas_07_ancora_colosso.tscn", "atalho")
 	hint(13, 6, [], "No ar: golpe para baixo. Quica nos espinhos!", PackedStringArray(["S", "J"]))
 	deco("estatua_colosso.png", cx(22), fy(6), true)
-	deco("deco_estela_runa.png", cx(5), fy(6))
+	lore_stone("estela_limiar", cx(5), fy(6))
 	hang("deco_estandarte.png", cx(14), fy(-7))
 	hang("deco_estandarte.png", cx(24), fy(-7))
 	deco("deco_coluna_caida.png", cx(2), fy(-6))
@@ -457,7 +462,7 @@ func _run() -> void:
 	deco("estatua_colosso.png", cx(22), fy(6), true)
 	deco("estatua_colosso.png", cx(52), fy(6), true)
 	deco("deco_coluna_caida.png", cx(18), fy(6))
-	deco("deco_estela_runa.png", cx(78), fy(6))
+	lore_stone("estela_construtores", cx(78), fy(6))
 	deco("deco_cristais.png", cx(92), fy(-4))
 	hang("deco_estandarte.png", cx(88), fy(-18))
 	finish("ruinas_04_salao.tscn", 96, fy(-18), fy(12))
@@ -480,10 +485,10 @@ func _run() -> void:
 	deco("estatua_colosso.png", cx(91), fy(-1), true)
 	deco("deco_coluna_quebrada.png", cx(39), fy(0))
 	deco("deco_entulho.png", cx(18), fy(0))
-	deco("deco_estela_runa.png", cx(82), fy(-1))
+	lore_stone("estela_abismo", cx(82), fy(-1))
 	deco("deco_cristais.png", cx(94), fy(-1))
 	memory("FolegoDoColosso", "folego_do_colosso", 76, -9)
-	deco("deco_estela_runa.png", cx(78), fy(-9))
+	lore_stone("estela_eco_perfeito", cx(78), fy(-9))
 	deco("deco_cristais.png", cx(72), fy(-9))
 	deco("deco_entulho.png", cx(45), fy(-9))
 	hang("deco_estandarte.png", cx(10), fy(-8))
@@ -507,7 +512,7 @@ func _run() -> void:
 	pillar(cx(32), fy(-21), fy(-28)) # sob o andar 4
 	deco("estatua_colosso.png", cx(14), fy(6), true)
 	deco("estatua_colosso.png", cx(34), fy(-30))
-	deco("deco_estela_runa.png", cx(27), fy(-30))
+	lore_stone("estela_raspada", cx(27), fy(-30))
 	deco("deco_coluna_caida.png", cx(12), fy(-21))
 	deco("deco_entulho.png", cx(26), fy(-3))
 	deco("deco_cristais.png", cx(9), fy(-12))
@@ -530,7 +535,7 @@ func _run() -> void:
 	hint(11, 0, ["space", "shift"], "Pule e dê o dash")
 	deco("estatua_colosso.png", cx(24), fy(0), true)
 	deco("estatua_colosso.png", cx(40), fy(-2), true)
-	deco("deco_estela_runa.png", cx(23), fy(0))
+	lore_stone("estela_vagantes", cx(23), fy(0))
 	deco("deco_cristais.png", cx(57), fy(-1))
 	deco("deco_coluna_quebrada.png", cx(42), fy(-2))
 	hang("deco_estandarte.png", cx(30), fy(-12))
@@ -565,7 +570,7 @@ func _run() -> void:
 	memory("LancaCristalina", "lanca_cristalina", 15, 2)
 	hint(8, 4, [], "Aqui virá a visão (fim do rascunho)")
 	deco("estatua_colosso.png", cx(19), fy(4), true)
-	deco("deco_estela_runa.png", cx(5), fy(4))
+	lore_stone("estela_escolha", cx(5), fy(4))
 	hang("deco_estandarte.png", cx(10), fy(-6))
 	hang("deco_estandarte.png", cx(20), fy(-6))
 	finish("ruinas_09_visao.tscn", 24, fy(-6.5), fy(9))

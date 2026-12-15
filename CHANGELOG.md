@@ -3,6 +3,10 @@
 ## [Unreleased]
 
 ### Added
+- Lore nas lápides de runa azul: perto delas aparece "E  Ler"; a inscrição abre numa tela própria (o jogo pausa e o som abafa). 7 textos, um por lápide, em `data/lore/` (rascunho a partir do GDD, para o dev revisar). A runa pulsa devagar.
+- Lore em magias e relíquias (tela de Memórias, abaixo da descrição) e no Dash (tela de Nova habilidade).
+
+### Added
 - Fogo do Abismo: os buracos que machucam agora têm chamas de verdade subindo do fundo (faixa de fogo por shader + chamas animadas "Fire FX" de Mikodrak, CC0), brilho laranja tremulando nas paredes, fundo escuro e mais brasas.
 
 ### Changed

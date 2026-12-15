@@ -1,0 +1,132 @@
+extends SceneTree
+
+## Teste automático da lore (lápides de runa e textos de magias, relíquias e habilidades).
+## Como rodar (na raiz do projeto):
+##     godot --headless --path . -s res://tests/lore_check.gd
+## Confere:
+## - as 7 lápides das Ruínas têm texto (data/lore/<id>.tres com título e texto), sem repetir;
+## - perto da lápide aparece "Ler"; E abre a tela de leitura: o jogo pausa e o som abafa;
+##   Esc com a tela aberta não abre o menu de pausa nem fecha antes do tempo; E fecha e tudo volta;
+## - toda memória (magia/relíquia) tem lore; a tela de Memórias tem o campo dela;
+## - a tela de "Nova habilidade" mostra a lore do Dash.
+## O save é guardado antes e devolvido no fim. Sem tipos do jogo (ver room_transition_check.gd).
+
+const DIR := "res://scenes/world/ruinas/"
+const SAVE := "user://saves/save_01.json"
+const BACKUP := "user://saves/save_01.json.teste_bak"
+var fails := 0
+
+func check(cond: bool, msg: String) -> void:
+	print(("OK   " if cond else "FAIL ") + msg)
+	if not cond:
+		fails += 1
+
+func wait(sec: float) -> void:
+	await create_timer(sec).timeout
+
+func _initialize() -> void:
+	_run.call_deferred()
+
+func _press(action: String) -> void:
+	var ev := InputEventAction.new()
+	ev.action = action
+	ev.pressed = true
+	Input.parse_input_event(ev)
+	await process_frame
+	var up := InputEventAction.new()
+	up.action = action
+	Input.parse_input_event(up)
+	await process_frame
+
+func _run() -> void:
+	var had_save := FileAccess.file_exists(SAVE)
+	if had_save:
+		DirAccess.copy_absolute(SAVE, BACKUP)
+	root.get_node("GameManager").new_game()
+	_check_texts()
+	await _check_reading()
+	_check_memories()
+	await _check_ability_screen()
+	root.get_node("SaveManager").delete_save()
+	if had_save:
+		DirAccess.copy_absolute(BACKUP, SAVE)
+		DirAccess.remove_absolute(BACKUP)
+	print("FALHAS: %d" % fails)
+	quit(1 if fails > 0 else 0)
+
+## Todas as lápides de todas as salas: texto existe e não repete.
+func _check_texts() -> void:
+	var ids: Array[String] = []
+	var missing: Array[String] = []
+	for file in DirAccess.get_files_at(DIR):
+		if not file.ends_with(".tscn"):
+			continue
+		var scene: Node = (load(DIR + file) as PackedScene).instantiate()
+		for node in scene.find_children("*", "Area2D", true, false):
+			if node.get_script() == null or not str(node.get_script().resource_path).ends_with("lore_stone.gd"):
+				continue
+			var lore_id := str(node.get("lore_id"))
+			ids.append(lore_id)
+			var path := "res://data/lore/%s.tres" % lore_id
+			var data: Resource = load(path) if ResourceLoader.exists(path) else null
+			if data == null or str(data.get("title")).is_empty() or str(data.get("text")).length() < 40:
+				missing.append("%s (%s)" % [lore_id, file])
+		scene.free()
+	var unique := {}
+	for i in ids:
+		unique[i] = true
+	check(ids.size() == 7, "7 lápides com lore nas Ruínas (%d)" % ids.size())
+	check(missing.is_empty(), "toda lápide tem título e texto %s" % [missing])
+	check(unique.size() == ids.size(), "nenhum texto repetido")
+
+func _check_reading() -> void:
+	change_scene_to_file(DIR + "ruinas_03_limiar.tscn")
+	await wait(1.0)
+	for e: Node in current_scene.get_node("Enemies").get_children():
+		e.queue_free()
+	var p: CharacterBody2D = current_scene.get_node("Player")
+	var stone: Node2D = current_scene.get_node("Decor/Lapide_estela_limiar")
+	p.global_position = stone.global_position + Vector2(20, -30)
+	await wait(0.8)
+	check(stone.get_node("Prompt").visible, "perto da lápide aparece \"Ler\"")
+	await _press("interact")
+	await wait(0.2)
+	var panel: Node = current_scene.get_node_or_null("LorePanel")
+	var jogo := AudioServer.get_bus_index(&"Jogo")
+	check(panel != null and paused, "E abre a tela de leitura e o jogo pausa")
+	await _press("pause")
+	var pause_root: Control = current_scene.get_node("PauseMenu/Root")
+	check(not pause_root.visible, "Esc com a tela de leitura aberta não abre o menu de pausa")
+	check(current_scene.get_node_or_null("LorePanel") != null, "a tela não fecha antes do tempo mínimo")
+	await wait(0.4)
+	check(AudioServer.get_bus_volume_db(jogo) < -8.0, "lendo: o som do jogo abafa (%.1f dB)" % AudioServer.get_bus_volume_db(jogo))
+	await wait(0.3)
+	await _press("interact")
+	await wait(0.6)
+	check(current_scene.get_node_or_null("LorePanel") == null and not paused, "E fecha a tela e o jogo volta")
+	check(absf(AudioServer.get_bus_volume_db(jogo)) < 0.01, "o som volta ao normal")
+	check(stone.get_node("Prompt").visible, "o \"Ler\" volta a aparecer")
+
+func _check_memories() -> void:
+	var without: Array[String] = []
+	for file in DirAccess.get_files_at("res://data/memories/"):
+		if file.ends_with(".tres"):
+			var data: Resource = load("res://data/memories/" + file)
+			if str(data.get("lore")).length() < 20:
+				without.append(file)
+	check(without.is_empty(), "toda magia/relíquia tem lore %s" % [without])
+	var panel: Node = (load("res://scenes/ui/memory_panel.tscn") as PackedScene).instantiate()
+	check(panel.get_node_or_null("Columns/Detail/Lore") is Label, "tela de Memórias tem o campo de lore")
+	panel.free()
+
+func _check_ability_screen() -> void:
+	var pickup: Node = (load("res://scenes/world/ability_pickup.tscn") as PackedScene).instantiate()
+	var lore := str(pickup.get("lore"))
+	pickup.free()
+	check(lore.length() > 20, "o Dash tem lore")
+	var script: GDScript = load("res://scripts/ui/ability_get_screen.gd")
+	var screen: Node = script.call("open", self, "Dash", "desc", null, [] as Array[Texture2D], PackedStringArray(), lore)
+	await process_frame
+	var label: Label = screen.get("_lore")
+	check(label != null and label.text.contains(lore), "a tela de Nova habilidade mostra a lore")
+	screen.queue_free()

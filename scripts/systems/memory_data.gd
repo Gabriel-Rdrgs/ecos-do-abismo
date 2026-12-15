@@ -12,6 +12,9 @@ enum Kind { SPELL, RELIC }
 @export var kind: Kind = Kind.RELIC
 @export_range(1, 3) var slot_cost: int = 1
 @export_multiline var description: String = ""
+## Lore: um trecho curto, poético, sobre a origem da memória (a tela de Memórias mostra em outra cor,
+## abaixo da descrição). A descrição diz o que faz; a lore diz o que ela é.
+@export_multiline var lore: String = ""
 ## Ícone 64x64 (assets/ui/memorias/icone_<id>.png).
 @export var icon: Texture2D
 

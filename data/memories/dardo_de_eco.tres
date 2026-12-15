@@ -12,6 +12,7 @@ kind = 0
 icon = ExtResource("3_icon")
 slot_cost = 1
 description = "Arcana. Um fragmento de eco disparado à frente: rápido, alcance curto, acerta um alvo."
+lore = "Toda memória quer ser ouvida. Lançada com força, até a menor delas fere."
 spell_scene = ExtResource("2_spell")
 mana_cost = 24
 stamina_cost = 8.0
