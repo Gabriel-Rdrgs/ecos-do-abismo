@@ -144,7 +144,8 @@ Itens organizados por prioridade e área. Cada item deve ser pequeno o suficient
 - [x] Animação da parede falsa desmoronando (`WallDebris`)
 - [x] Dash depois do chefe (sala 9); Lança Cristalina no nicho secreto da sala 6; sala 7 com fossos de pogo no lugar dos vãos de dash
 - [x] Chefe: corte ascendente em quem fica parado na laje da arena
-- [ ] Sinalizar o atalho 7→3 (hoje a passagem embaixo da porta do chefe parece não levar a lugar nenhum)
+- [x] Fechar o atalho 7→3 (chegava a uma sacada vazia); +3 inimigos em áreas vazias (salas 2, 6 e 7)
+- [ ] Backtracking: usar a sacada da sala 3 (atrás da porta trancada) e o antigo poço da sala 7 para algo que se alcança com o Dash
 - [ ] Tela de créditos no jogo (obrigatória para as músicas CC-BY; lista em `docs/creditos.md`)
 - Tileset
   - [x] Prompts de arte do tileset (`docs/05_ai_handoffs/arquivo/prompts_arte_tileset.md`)

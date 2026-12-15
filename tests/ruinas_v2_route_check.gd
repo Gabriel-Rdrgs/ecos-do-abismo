@@ -399,11 +399,14 @@ func _check_poco() -> void:
 	var cam: Camera2D = current_scene.get_node("GameCamera")
 	check(cam.limit_right >= cx_of(49), "Poço: a câmera mostra o nicho dentro da parede")
 
-## Âncora do Colosso: quem volta pelo atalho (da sala 3) sobe do poço até o último patamar.
+## Âncora do Colosso: o poço e a passagem do antigo atalho para a sala 3 estão fechados (backtracking futuro).
 func _check_colosso() -> void:
-	var p := await _open("ruinas_07_ancora_colosso.tscn")
-	await _hops(p, "Âncora do Colosso", [
-		[Vector2(60, 5), Vector3(3, 60, 61), "atalho: passagem -> beiral", ""],
-		[Vector2(61, 2), Vector3(0, 61, 62), "atalho: beiral -> beiral", ""],
-		[Vector2(61, -1), Vector3(-1, 55, 59), "atalho: beiral -> último patamar", "move_left"]])
+	await _open("ruinas_07_ancora_colosso.tscn")
+	var terrain: TileMapLayer = current_scene.get_node("Terrain")
+	var closed := true
+	for c in range(60, 69):
+		for r in range(-1, 6):
+			if terrain.get_cell_source_id(Vector2i(c, r)) == -1:
+				closed = false
+	check(closed and not current_scene.has_node("Exits/ParaAtalho"), "Âncora do Colosso: o atalho para a sala 3 está fechado")
 

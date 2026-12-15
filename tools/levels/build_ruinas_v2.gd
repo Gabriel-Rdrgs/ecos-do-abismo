@@ -442,8 +442,9 @@ func _run() -> void:
 	place_marks()
 	door_left(6, "ruinas_02_escadaria.tscn")
 	door_right(48, -6, "ruinas_04_salao.tscn")
-	# atalho da sala 7: chega pelo corredor da sacada, atrás da porta trancada (que abre deste lado)
-	side_door("ParaAtalho", "atalho", false, 48, -6, "ruinas_07_ancora_colosso.tscn", "atalho")
+	# A sacada do alto à esquerda, atrás da porta trancada (só abre do lado da sacada), fica guardada para o
+	# backtracking futuro (decisão do dev, 15/12): o atalho que vinha da sala 7 foi fechado, porque chegava
+	# a um lugar vazio. Quando houver o que encontrar ali (ex.: com o Dash), ligue de novo com side_door().
 	hint(13, 6, [], "No ar: golpe para baixo. Quica nos espinhos!", PackedStringArray(["S", "J"]))
 	deco("estatua_colosso.png", cx(22), fy(6), true)
 	hang("deco_estandarte.png", cx(14), fy(-7))
@@ -531,13 +532,12 @@ func _run() -> void:
 	#    subindo 2 tiles até o bloco alto, e saindo de uma laje que vira. Sem Dash (ele vem depois do chefe).
 	#    O único Veio de Âmbar do nível fica logo depois do 1º vão (volta fácil à Âncora para queimá-lo).
 	#    (O nicho no teto, que guardava o Fôlego do Colosso, foi fechado: o Fôlego está na sala 5.)
-	#    Atalho: um poço no último patamar desce à passagem que sai na sala 3 (porta que abre só deste lado).
+	#    (O poço do último patamar e a passagem para a sala 3 foram fechados: reservados ao backtracking futuro.)
 	begin("Ruinas07AncoraColosso")
 	load_map("07_colosso.txt")
 	place_marks()
 	door_left(0, "ruinas_06_galeria.tscn")
 	door_right(64, -1, "ruinas_08_arena.tscn")
-	side_door("ParaAtalho", "atalho", true, 64, 6, "ruinas_03_limiar.tscn", "atalho")
 	(room.get_node("Items/VeioDeAmbar1") as Node).name = "VeioDeAmbar"
 	deco("estatua_colosso.png", cx(24), fy(0), true)
 	deco("estatua_colosso.png", cx(40), fy(-2), true)

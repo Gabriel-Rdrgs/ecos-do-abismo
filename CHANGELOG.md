@@ -3,6 +3,10 @@
 ## [Unreleased]
 
 ### Changed
+- Atalho da sala 7 para a sala 3 fechado: a passagem embaixo da porta do chefe chegava a uma sacada vazia. A sacada e a porta trancada da sala 3 ficam guardadas para o backtracking futuro.
+- Um pouco mais de inimigos onde estava vazio: um Oco no fundo da Escadaria (sala 2), um no andar 1 do Poço (sala 6) e um no bloco alto da sala 7.
+
+### Changed
 - **Dash depois do chefe** (decisão do dev: a luta sem dash é mais desafiadora): a Estátua do Colosso Veloz dá o Dash no pedestal da sala 9. A estátua do topo da sala 6 virou só decoração.
 - **Lança Cristalina escondida**: agora fica num nicho secreto na parede direita do andar 2 da sala 6, atrás de uma parede rachada (dá para ver o brilho dela).
 - **Sala 7 sem Dash**: os três vãos viraram fossos de espinhos largos demais para pular, atravessados com o golpe para baixo (pogo): reto, subindo até o bloco alto e saindo da laje que vira. Saiu a placa "Pule e dê o dash".

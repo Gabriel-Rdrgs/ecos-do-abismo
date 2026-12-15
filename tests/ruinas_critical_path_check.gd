@@ -215,21 +215,8 @@ const R7_B := [
 ]
 const R7_C := [
 	["walk", 58],
-	["hop", "move_right", -1, 63, 69, "pula o poço do atalho"],
+	["walk", 66],
 	["exit", "move_right", "ruinas_08_arena.tscn"],
-]
-const R7_SHORTCUT := [ # o atalho: poço no último patamar -> passagem -> porta trancada da sala 3
-	["walk", 61],
-	["land", 0, 61, 62, "poço: viga do meio"],
-	["walk", 60],
-	["land", 3, 60, 61, "poço: viga de baixo"],
-	["walk", 63],
-	["land", 6, 60, 68, "passagem do atalho"],
-	["exit", "move_right", "ruinas_03_limiar.tscn"],
-	["walk", 3],
-	["interact"],
-	["walk", 6],
-	["got_door", "PortaTrancada1", "atalho 7 -> 3: a porta trancada abre por trás"],
 ]
 const R8 := [
 	["boss"],
@@ -277,8 +264,6 @@ func _optional_paths() -> void:
 		["Opcional 4 (Fragmento)", "ruinas_04_salao.tscn", "porta_esq", false, R4_OPT],
 		["Opcional 5 (Fôlego do Colosso)", "ruinas_05_corredor.tscn", "porta_esq", false, R5_A + R5_OPT],
 		["Opcional 6 (Lança Cristalina)", "ruinas_06_galeria.tscn", "porta_esq", false, R6_A + R6_SECRET],
-		["Opcional 7 (atalho para a sala 3)", "ruinas_07_ancora_colosso.tscn", "porta_esq", false,
-			R7_A + R7_B + R7_SHORTCUT],
 	]
 	for run: Array in runs:
 		await _enter(run[1], run[2], run[3])
