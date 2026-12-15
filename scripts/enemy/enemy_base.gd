@@ -18,6 +18,8 @@ const HIT_VFX: PackedScene = preload("res://scenes/vfx/vfx_hit.tscn")
 @export var eco_reward: int = 0
 ## Sem animação de morte: fica semitransparente até sumir. Com animação, desligue.
 @export var fade_on_death: bool = true
+## Som da morte (id do AudioManager): cada inimigo pode ter o seu.
+@export var death_sound: StringName = &"enemy_death"
 
 @onready var visual: Node2D = $Visual
 @onready var hurt_box: HurtBox = $HurtBox
@@ -116,7 +118,7 @@ func _die() -> void:
 		visual.modulate = Color(1, 1, 1, 0.4)
 	_on_died()
 	died.emit()
-	AudioManager.play(&"enemy_death", global_position)
+	AudioManager.play(death_sound, global_position)
 	GameFeel.hitstop(0.08) # o golpe final pesa um pouco mais
 	GameFeel.shake(4.0, 0.18)
 	GameManager.on_enemy_killed(self)

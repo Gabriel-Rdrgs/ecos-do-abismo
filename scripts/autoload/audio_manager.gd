@@ -16,9 +16,14 @@ extends Node
 ## menos os `rec_*.wav`: gravações CC0 do OpenGameArt (origem em assets/source/terceiros/LEIAME.md).
 ## "with": outro id que toca junto, por cima (ex.: o estrondo sintetizado + o entulho gravado).
 ##
-## Buses (default_bus_layout.tres): "SFX" (reverberação de ruína), "SFXSeco" (quase sem),
-## "Ambience" (o laço de fundo), "Ecos" (os sussurros: abafados, com eco longo, mandam no Ambience)
-## e "Music" (a trilha).
+## Buses (default_bus_layout.tres):
+##   Master
+##   ├─ Jogo  (tudo do mundo; abafa e baixa com o jogo pausado: set_paused_mix)
+##   │  ├─ Efeitos ─ "SFX" (reverberação de ruína), "SFXSeco" (quase sem)
+##   │  ├─ Ambience (o laço de fundo) ─ "Ecos" (os sussurros: abafados, com eco longo)
+##   │  └─ Music (a trilha)
+##   └─ UI (sons de menu: não abafam na pausa)
+## O volume de Master, Music, Efeitos e Ambience vem do jogador (AudioSettings).
 ## Roda mesmo com o jogo pausado: menus e a tela de habilidade também fazem som.
 
 const SFX_DIR := "res://assets/audio/sfx/"
@@ -37,7 +42,7 @@ const AMBIENCE: Dictionary = {
 ## As do Guardião são cortes de "Laments of the War" (fase 1: sem a orquestra; fase 2: orquestral),
 ## feitos em compassos inteiros de 6 s (ver docs/02_technical/tech_design.md, Áudio).
 const MUSIC: Dictionary = {
-	&"ruinas": { "file": "res://assets/audio/music/ruinas_lamentos.ogg", "volume": -13.0 },
+	&"ruinas": { "file": "res://assets/audio/music/ruinas_lamentos.ogg", "volume": -19.0 },
 	&"guardiao_1": { "file": "res://assets/audio/music/guardiao_fase1.ogg", "volume": -4.0, "loop_offset": 11.98 },
 	&"guardiao_2": { "file": "res://assets/audio/music/guardiao_fase2.ogg", "volume": -4.0 },
 }
@@ -49,12 +54,13 @@ const MAX_DISTANCE := 1100.0
 
 ## id -> { files, volume (dB), pitch (variação ±), gap (s entre repetições) }
 const SOUNDS: Dictionary = {
-	&"swing": { "files": ["swing_1", "swing_2", "swing_3"], "volume": -6.0, "pitch": 0.06 },
-	&"hit": { "files": ["hit_1", "hit_2", "hit_3"], "volume": -2.0, "pitch": 0.07, "gap": 0.04 },
+	&"swing": { "files": ["rec_swing_1", "rec_swing_2", "rec_swing_3"], "volume": -5.0, "pitch": 0.06 },
+	&"hit": { "files": ["rec_hit_1", "rec_hit_2", "rec_hit_3"], "volume": -2.0, "pitch": 0.07, "gap": 0.04 },
 	&"hit_stone": { "files": ["hit_stone"], "volume": -5.0, "pitch": 0.08, "gap": 0.05, "with": &"rock_tick" },
 	&"rock_tick": { "files": ["rec_rock_hit_1", "rec_rock_hit_2"], "volume": -8.0, "pitch": 0.08 },
-	&"enemy_death": { "files": ["enemy_death"], "volume": -3.0, "pitch": 0.05 },
-	&"player_hurt": { "files": ["player_hurt"], "volume": -1.0, "pitch": 0.03 },
+	&"enemy_death": { "files": ["rec_oco_death_1", "rec_oco_death_2"], "volume": -3.0, "pitch": 0.05 },
+	&"moth_death": { "files": ["rec_moth_death_1", "rec_moth_death_2"], "volume": 2.0, "pitch": 0.06 },
+	&"player_hurt": { "files": ["rec_player_hurt_1", "rec_player_hurt_2"], "volume": 0.0, "pitch": 0.03 },
 	&"player_death": { "files": ["player_death"], "volume": -1.0 },
 	&"step": { "files": ["rec_step_1", "rec_step_2", "rec_step_3", "rec_step_4", "rec_step_5", "rec_step_6"], "volume": -16.0, "pitch": 0.08 },
 	&"jump": { "files": ["jump"], "volume": -10.0, "pitch": 0.06 },
@@ -63,8 +69,8 @@ const SOUNDS: Dictionary = {
 	&"dash": { "files": ["dash"], "volume": -6.0, "pitch": 0.05 },
 	&"cast": { "files": ["cast"], "volume": -5.0, "pitch": 0.04 },
 	&"spell_impact": { "files": ["spell_impact"], "volume": -6.0, "pitch": 0.06, "gap": 0.05 },
-	&"pogo": { "files": ["pogo"], "volume": -4.0, "pitch": 0.02 },
-	&"pogo_soft": { "files": ["pogo_soft"], "volume": -7.0, "pitch": 0.03 },
+	&"pogo": { "files": ["rec_pogo_1", "rec_pogo_2"], "volume": -1.0, "pitch": 0.03 },
+	&"pogo_soft": { "files": ["rec_pogo_soft_1", "rec_pogo_soft_2"], "volume": -3.5, "pitch": 0.03 },
 	&"heal": { "files": ["heal"], "volume": -4.0 },
 	&"anchor_light": { "files": ["anchor_light"], "volume": -2.0 },
 	&"anchor_rest": { "files": ["anchor_rest"], "volume": -5.0 },
@@ -78,10 +84,10 @@ const SOUNDS: Dictionary = {
 	&"slab_creak": { "files": ["slab_creak"], "volume": -6.0, "pitch": 0.06 },
 	&"slab_tip": { "files": ["rec_slab_tip_1", "rec_slab_tip_2"], "volume": -4.0, "pitch": 0.06 },
 	&"door_open": { "files": ["door_open"], "volume": -4.0 },
-	&"moth_windup": { "files": ["moth_windup"], "volume": -9.0, "pitch": 0.08 },
-	&"moth_dive": { "files": ["moth_dive"], "volume": -8.0, "pitch": 0.08 },
-	&"oco_windup": { "files": ["oco_windup"], "volume": -8.0, "pitch": 0.1 },
-	&"oco_attack": { "files": ["oco_attack"], "volume": -7.0, "pitch": 0.08 },
+	&"moth_windup": { "files": ["rec_moth_windup_1", "rec_moth_windup_2"], "volume": -1.0, "pitch": 0.08 },
+	&"moth_dive": { "files": ["rec_moth_dive_1", "rec_moth_dive_2"], "volume": -9.0, "pitch": 0.08 },
+	&"oco_windup": { "files": ["rec_oco_windup_1", "rec_oco_windup_2"], "volume": -9.5, "pitch": 0.08 },
+	&"oco_attack": { "files": ["rec_oco_attack_1", "rec_oco_attack_2"], "volume": -8.0, "pitch": 0.08 },
 	&"guardiao_windup": { "files": ["guardiao_windup"], "volume": -4.0, "pitch": 0.04 },
 	&"guardiao_strike": { "files": ["guardiao_strike"], "volume": -3.0, "pitch": 0.05 },
 	&"guardiao_impact": { "files": ["guardiao_impact"], "volume": -2.0, "pitch": 0.04 },
@@ -92,10 +98,10 @@ const SOUNDS: Dictionary = {
 	&"guardiao_wave": { "files": ["guardiao_wave"], "volume": -3.0, "pitch": 0.04 },
 	&"eco_recover": { "files": ["eco_recover"], "volume": -3.0 },
 	&"hazard_return": { "files": ["hazard_return"], "volume": -5.0 },
-	&"ui_move": { "files": ["ui_move"], "volume": -12.0, "pitch": 0.03, "gap": 0.03 },
-	&"ui_confirm": { "files": ["ui_confirm"], "volume": -8.0 },
-	&"ui_back": { "files": ["ui_back"], "volume": -9.0 },
-	&"ui_open": { "files": ["ui_open"], "volume": -8.0 },
+	&"ui_move": { "files": ["ui_move"], "volume": -12.0, "pitch": 0.03, "gap": 0.03, "bus": &"UI" },
+	&"ui_confirm": { "files": ["ui_confirm"], "volume": -8.0, "bus": &"UI" },
+	&"ui_back": { "files": ["ui_back"], "volume": -9.0, "bus": &"UI" },
+	&"ui_open": { "files": ["ui_open"], "volume": -8.0, "bus": &"UI" },
 }
 
 var _streams: Dictionary = {} # id -> Array[AudioStream]
@@ -116,9 +122,13 @@ var _music_id: StringName = &""
 var _music_tweens: Dictionary = {} # tocador -> Tween
 var _area_music: StringName = &""
 var _resume_timer: Timer
+var _pause_tween: Tween
+## Quanto o jogo (bus "Jogo") baixa com a pausa. O filtro que abafa é o efeito 0 do bus.
+const PAUSE_DUCK_DB := -10.0
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
+	AudioSettings.load_and_apply()
 	for id: StringName in SOUNDS:
 		var list: Array[AudioStream] = []
 		for file: String in SOUNDS[id]["files"]:
@@ -175,6 +185,7 @@ func play(id: StringName, at: Vector2 = Vector2.INF, volume_offset: float = 0.0,
 		return
 	_last_played[id] = now
 
+	bus = info.get("bus", bus) # sons de menu vão sempre para o bus "UI"
 	var stream: AudioStream = list[randi() % list.size()]
 	var jitter: float = info.get("pitch", 0.0)
 	var pitch := 1.0 + randf_range(-jitter, jitter)
@@ -312,3 +323,21 @@ func _fade_music(player: AudioStreamPlayer, to_db: float, time: float, stop_afte
 	if stop_after:
 		tween.tween_callback(player.stop)
 	_music_tweens[player] = tween
+
+## Pausa: o som do jogo (efeitos, ambiente, música) baixa e fica abafado; os menus não.
+func set_paused_mix(paused: bool, time: float = 0.25) -> void:
+	var bus := AudioServer.get_bus_index(&"Jogo")
+	if bus < 0:
+		return
+	if paused:
+		AudioServer.set_bus_effect_enabled(bus, 0, true)
+	if _pause_tween != null:
+		_pause_tween.kill()
+	_pause_tween = create_tween()
+	_pause_tween.tween_method(_set_jogo_db,
+		AudioServer.get_bus_volume_db(bus), PAUSE_DUCK_DB if paused else 0.0, time)
+	if not paused:
+		_pause_tween.tween_callback(AudioServer.set_bus_effect_enabled.bind(bus, 0, false))
+
+func _set_jogo_db(db: float) -> void:
+	AudioServer.set_bus_volume_db(AudioServer.get_bus_index(&"Jogo"), db)

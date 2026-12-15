@@ -3,6 +3,15 @@
 ## [Unreleased]
 
 ### Added
+- Controle de volume: menu de pausa > **Som**, com Geral, Música, Efeitos e Ambiente (←/→ ajusta, Esc volta). Fica salvo em `user://configuracoes.cfg` e vale para todos os jogos salvos (`AudioSettings`, `VolumePanel`).
+- Com o jogo pausado, o som do jogo baixa e fica abafado (bus `Jogo` com passa-baixa); os sons do menu continuam limpos (bus `UI`).
+
+- Sons de combate gravados (CC0, OpenGameArt) no lugar dos sintetizados: corte da espada, acerto em inimigo, dano no jogador, pogo (preciso e fraco), Oco (gemido, golpe, morte) e Mariposa (chiado, mergulho e morte própria). Montados por `tools/audio/build_rec_combat.py`. Inimigos podem ter som de morte próprio (`EnemyBase.death_sound`).
+
+### Changed
+- Música das Ruínas mais baixa (−13 → −19 dB, e o canal Música começa em 60%).
+
+### Added
 - Música: "Ruinous Laments" (el-corleo, CC-BY 3.0) baixinha em todo o 1º nível, atrás do vento; "Laments of the War" (Cethiel, CC0) na luta do Guardião, cortada em duas partes: a fase 1 só com percussão e o zumbido, a fase 2 com a orquestra, entrando no compasso seguinte à troca de fase. Na morte do chefe a música some e, depois de um silêncio, volta a das Ruínas. Novo bus `Music`, `AudioManager.play_music` e `BossMusic`.
 - Outras trilhas guardadas para o futuro em `assets/source/terceiros/musica/`.
 

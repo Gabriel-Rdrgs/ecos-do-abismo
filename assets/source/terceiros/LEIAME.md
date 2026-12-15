@@ -16,6 +16,12 @@ nada daqui. O que vai para o jogo é copiado (e adaptado) para `assets/` (ex.: `
 | `sons/oga_swords/` | https://opengameart.org/content/20-sword-sound-effects-attacks-and-clashes | StarNinjas |
 | `sons/oga_breaking_falling/` (seleção: pedra, impacto, metal) | https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx | rubberduck |
 | `sons/oga_80_rpg_sfx/` | https://opengameart.org/content/80-cc0-rpg-sfx | rubberduck |
+| `sons/oga_swishes/` (seleção) | https://opengameart.org/content/swishes-sound-pack | artisticdude |
+| `sons/oga_hits_punches/` (seleção) | https://opengameart.org/content/37-hitspunches | qubodup (Independent.nu) |
+| `sons/oga_creature_sfx/` (seleção dos 2 pacotes) | https://opengameart.org/content/80-cc0-creature-sfx e https://opengameart.org/content/80-cc0-creture-sfx-2 | rubberduck |
+| `sons/oga_impacts_cardboard/` (seleção) | https://opengameart.org/content/10-impactshield-blocks | StarNinjas |
+
+Os sons de combate (`assets/audio/sfx/rec_swing_*`, `rec_hit_*`, `rec_pogo_*`, `rec_player_hurt_*`, `rec_oco_*`, `rec_moth_*`) são montados destes originais por `tools/audio/build_rec_combat.py`.
 
 ## Músicas guardadas (`musica/`)
 | Arquivo | Origem | Autor | Licença |

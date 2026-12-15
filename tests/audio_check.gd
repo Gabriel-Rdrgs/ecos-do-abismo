@@ -13,6 +13,9 @@ extends SceneTree
 ## - a área das Ruínas carrega os sussurros (pasta) e eles tocam no bus "Ecos";
 ## - correr toca passos, golpear toca o corte;
 ## - pousar numa laje pendurada toca o pouso no bus "SFXSeco" (menos reverberação); no chão, no "SFX".
+## - árvore de buses: Jogo (Efeitos, Ambience, Music) e UI fora dele; sons de menu no bus UI;
+## - volumes do jogador (AudioSettings): mudam o bus, salvam e voltam do arquivo;
+## - pausar abafa e baixa o bus Jogo; despausar volta; o menu de pausa abre o painel de Som.
 ## Sem tipos do jogo (ver room_transition_check.gd).
 
 const DIR := "res://scenes/world/ruinas/"
@@ -94,7 +97,7 @@ func _run() -> void:
 	audio.call("play", &"hit", Vector2(100, 100))
 	audio.call("play", &"hit", Vector2(100, 100))
 	await process_frame
-	check(_count("hit_") == 1, "gap: dois acertos no mesmo frame tocam uma vez só (%s)" % [_playing()])
+	check(_count("rec_hit_") == 1, "gap: dois acertos no mesmo frame tocam uma vez só (%s)" % [_playing()])
 	_stop_all()
 
 	# vento da sala, em laço, contínuo entre salas
@@ -138,7 +141,7 @@ func _run() -> void:
 	await wait(0.6)
 	_press("attack")
 	await wait(0.05)
-	check(_count("swing_") >= 1, "golpe toca o corte (%s)" % [_playing()])
+	check(_count("rec_swing_") >= 1, "golpe toca o corte (%s)" % [_playing()])
 
 	# camada: parede rachada = estrondo sintetizado + entulho gravado, juntos
 	_stop_all()
@@ -186,5 +189,76 @@ func _run() -> void:
 				break
 		check(bus == &"SFXSeco", "pouso na laje: mesmo som, bus seco (%s)" % bus)
 
+	await _check_mix()
+
 	print("FALHAS: %d" % fails)
 	quit(1 if fails > 0 else 0)
+
+func _parent_bus(bus: StringName) -> StringName:
+	return AudioServer.get_bus_send(AudioServer.get_bus_index(bus))
+
+func _check_mix() -> void:
+	# cada inimigo com seu som de morte (Oco: o padrão; Mariposa: o dela)
+	var moth: Node = (load("res://scenes/enemy/enemy_moth.tscn") as PackedScene).instantiate()
+	var oco: Node = (load("res://scenes/enemy/enemy_basic.tscn") as PackedScene).instantiate()
+	check(moth.get("death_sound") == &"moth_death" and oco.get("death_sound") == &"enemy_death",
+		"morte: Mariposa e Oco com sons diferentes")
+	moth.free()
+	oco.free()
+	for id: StringName in [&"swing", &"hit", &"player_hurt", &"pogo", &"pogo_soft", &"enemy_death", &"moth_death",
+			&"oco_windup", &"oco_attack", &"moth_windup", &"moth_dive"]:
+		var files: Array = audio.get("SOUNDS")[id]["files"]
+		check(str(files[0]).begins_with("rec_"), "%s usa som gravado (%s)" % [id, files[0]])
+	# árvore de buses
+	check(_parent_bus(&"Efeitos") == &"Jogo" and _parent_bus(&"SFX") == &"Efeitos"
+		and _parent_bus(&"SFXSeco") == &"Efeitos" and _parent_bus(&"Ambience") == &"Jogo"
+		and _parent_bus(&"Music") == &"Jogo" and _parent_bus(&"UI") == &"Master",
+		"buses: Jogo > Efeitos/Ambience/Music; UI direto no Master")
+	_stop_all()
+	audio.call("play", &"ui_move")
+	await process_frame
+	var ui_bus := &""
+	for child in audio.get_children():
+		if child is AudioStreamPlayer and child.get("playing") and child.get("bus") != &"Ambience" \
+				and not str(child.name).begins_with("Music"):
+			ui_bus = child.get("bus")
+	check(ui_bus == &"UI", "som de menu toca no bus UI (fora do abafamento da pausa) (%s)" % ui_bus)
+
+	# volumes do jogador
+	var settings: GDScript = load("res://scripts/systems/audio_settings.gd")
+	var old_music: float = settings.call("get_volume", &"musica")
+	var music_bus := AudioServer.get_bus_index(&"Music")
+	settings.call("set_volume", &"musica", 0.5)
+	check(absf(AudioServer.get_bus_volume_db(music_bus) - linear_to_db(0.5)) < 0.01,
+		"volume da música a 50%% baixa o bus Music (%.1f dB)" % AudioServer.get_bus_volume_db(music_bus))
+	settings.call("set_volume", &"musica", 0.0)
+	check(AudioServer.is_bus_mute(music_bus), "música a 0% fica muda")
+	settings.call("set_volume", &"musica", 0.35)
+	settings.call("save")
+	settings.call("set_volume", &"musica", 1.0)
+	settings.call("load_and_apply")
+	check(absf(float(settings.call("get_volume", &"musica")) - 0.35) < 0.001, "volume salvo volta do arquivo")
+	settings.call("set_volume", &"musica", old_music)
+	settings.call("save")
+
+	# pausa: abafa e baixa
+	var jogo := AudioServer.get_bus_index(&"Jogo")
+	var pause: Node = current_scene.get_node("PauseMenu")
+	pause.call("open")
+	await wait(0.5)
+	check(paused and AudioServer.get_bus_volume_db(jogo) < -8.0 and AudioServer.is_bus_effect_enabled(jogo, 0),
+		"pausado: bus Jogo mais baixo (%.1f dB) e abafado" % AudioServer.get_bus_volume_db(jogo))
+	pause.get_node("Root/Menu/SoundButton").emit_signal("pressed")
+	await process_frame
+	var panel: Control = pause.get_node("Root/Volume")
+	check(panel.visible and not (pause.get_node("Root/Menu") as Control).visible,
+		"botão Som abre o painel de volume no lugar do menu")
+	var sliders := panel.find_children("*", "HSlider", true, false)
+	check(sliders.size() == 4, "painel tem 4 controles (%d)" % sliders.size())
+	panel.call("close")
+	await process_frame
+	check(not panel.visible and (pause.get_node("Root/Menu") as Control).visible, "Voltar devolve o menu")
+	pause.call("close")
+	await wait(0.5)
+	check(not paused and absf(AudioServer.get_bus_volume_db(jogo)) < 0.01 and not AudioServer.is_bus_effect_enabled(jogo, 0),
+		"despausado: bus Jogo volta ao normal, sem filtro")

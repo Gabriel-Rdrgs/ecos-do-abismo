@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" path="res://scripts/ui/pause_menu.gd" id="1_pause"]
 [ext_resource type="Theme" path="res://assets/ui/tema_padrao.tres" id="2_theme"]
+[ext_resource type="Script" path="res://scripts/ui/volume_panel.gd" id="3_volume"]
 
 [node name="PauseMenu" type="CanvasLayer"]
 process_mode = 3
@@ -51,7 +52,7 @@ anchor_right = 0.5
 offset_left = -150.0
 offset_top = 250.0
 offset_right = 150.0
-offset_bottom = 462.0
+offset_bottom = 538.0
 grow_horizontal = 2
 theme_override_constants/separation = 18
 
@@ -59,6 +60,11 @@ theme_override_constants/separation = 18
 custom_minimum_size = Vector2(300, 58)
 layout_mode = 2
 text = "Continuar"
+
+[node name="SoundButton" type="Button" parent="Root/Menu"]
+custom_minimum_size = Vector2(300, 58)
+layout_mode = 2
+text = "Som"
 
 [node name="TitleButton" type="Button" parent="Root/Menu"]
 custom_minimum_size = Vector2(300, 58)
@@ -69,3 +75,15 @@ text = "Voltar ao título"
 custom_minimum_size = Vector2(300, 58)
 layout_mode = 2
 text = "Sair do jogo"
+
+[node name="Volume" type="VBoxContainer" parent="Root"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -210.0
+offset_top = 250.0
+offset_right = 210.0
+offset_bottom = 560.0
+grow_horizontal = 2
+script = ExtResource("3_volume")

@@ -247,6 +247,7 @@ max_hp = 70
 knockback_speed = 160.0
 eco_reward = 30
 fade_on_death = false
+death_sound = &"moth_death"
 
 [node name="Visual" type="Node2D" parent="."]
 script = ExtResource("3_visuals")
