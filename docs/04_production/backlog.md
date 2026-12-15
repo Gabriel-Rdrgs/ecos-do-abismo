@@ -113,6 +113,7 @@ Itens organizados por prioridade e área. Cada item deve ser pequeno o suficient
 - [x] IA da Mariposa no estilo dos voadores do Hollow Knight (persegue, mira que acompanha, não volta para casa entre ataques)
 - [x] Áreas 1–4 da v2 (mapas ASCII em `tools/levels/ruinas_v2/` + gerador; falta você jogar e ajustar)
 - [x] Áreas 5–9 da v2 (Ponte das Correntes, Poço da Galeria, Âncora do Colosso, Arena, Câmara da Visão; falta você jogar e ajustar)
+- [ ] **Sala 5 é beco sem saída**: a coluna das colunas 86–87 vai do patamar ao teto e fecha a porta e o atalho. Refazer com dois caminhos (principal → chefe; opcional mais difícil → recompensa) e criar teste que anda a rota de porta a porta (ver `docs/05_ai_handoffs/prompt_proximo_chat.md`)
 - [x] Dash ganho na sala 6 (trava até ganhar, vai no save) e gate de dash na sala 7
 - [x] Atalho sala 7 → sala 3 (poço no último patamar da sala 7 → corredor da sacada da sala 3, porta que só abre por um lado, no save)
 - [ ] Trilha sonora própria do chefe (Guardião das Sombras) — pedido do dev, para depois
