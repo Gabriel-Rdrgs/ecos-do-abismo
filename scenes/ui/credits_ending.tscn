@@ -1,0 +1,6 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/ui/credits_screen.tscn" id="1_credits"]
+
+[node name="CreditsEnding" instance=ExtResource("1_credits")]
+ending = true

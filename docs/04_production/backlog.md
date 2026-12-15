@@ -150,7 +150,7 @@ Itens organizados por prioridade e área. Cada item deve ser pequeno o suficient
 - [x] Chefe: corte ascendente em quem fica parado na laje da arena
 - [x] Fechar o atalho 7→3 (chegava a uma sacada vazia); +3 inimigos em áreas vazias (salas 2, 6 e 7)
 - [ ] Backtracking: usar a sacada da sala 3 (atrás da porta trancada) e o antigo poço da sala 7 para algo que se alcança com o Dash
-- [ ] Tela de créditos no jogo (obrigatória para as músicas CC-BY; lista em `docs/creditos.md`)
+- [x] Tela de créditos no jogo (obrigatória para as músicas CC-BY; lista em `docs/creditos.md`): botão no título + fim do level 1 (passagem à direita da sala 9)
 - Tileset
   - [x] Prompts de arte do tileset (`docs/05_ai_handoffs/arquivo/prompts_arte_tileset.md`)
   - [x] Gerar as imagens (T1–T6, D1, D2)

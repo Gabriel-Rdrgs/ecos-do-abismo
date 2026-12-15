@@ -62,9 +62,9 @@ anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
 offset_left = -390.0
-offset_top = 120.0
+offset_top = 84.0
 offset_right = 390.0
-offset_bottom = 230.0
+offset_bottom = 194.0
 grow_horizontal = 2
 texture = ExtResource("4_logo")
 expand_mode = 1
@@ -76,9 +76,9 @@ anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
 offset_left = -150.0
-offset_top = 340.0
+offset_top = 262.0
 offset_right = 150.0
-offset_bottom = 552.0
+offset_bottom = 548.0
 grow_horizontal = 2
 theme_override_constants/separation = 18
 
@@ -92,6 +92,11 @@ text = "Continuar"
 custom_minimum_size = Vector2(300, 58)
 layout_mode = 2
 text = "Novo jogo"
+
+[node name="CreditsButton" type="Button" parent="Menu"]
+custom_minimum_size = Vector2(300, 58)
+layout_mode = 2
+text = "Créditos"
 
 [node name="QuitButton" type="Button" parent="Menu"]
 custom_minimum_size = Vector2(300, 58)

@@ -120,7 +120,12 @@ res://
   - Comprimento = máximo × `px_per_point` (vida 0,75, stamina 1,1, mana 0,9), entre `min_width` e `max_width`: subir atributo alonga a barra.
   - Rastro: ao perder, espera `TrailTimer` (0,4 s) e encolhe em `trail_shrink_time` até valor + residual; ao ganhar acompanha na hora. `set_residual(amount)` (só a barra de vida) segura o rastro enquanto há Eco Residual.
 - Arte em `assets/ui/hud/` (gerada por `build_hud()` em `tools/art/process_art.py` a partir de `assets/source/hud_*.jpg`).
-- `scenes/ui/title_screen.tscn` + `scripts/ui/title_screen.gd` (`class_name TitleScreen`) — **cena principal do jogo** (`run/main_scene`). Fundo das ruínas escurecido, logotipo, partículas teal subindo (`EchoMotes`, `CPUParticles2D`), botões "Continuar" (só aparece se `SaveManager.has_save()`; vem selecionado), "Novo jogo" e "Sair".
+- `scenes/ui/title_screen.tscn` + `scripts/ui/title_screen.gd` (`class_name TitleScreen`) — **cena principal do jogo** (`run/main_scene`). Fundo das ruínas escurecido, logotipo, partículas teal subindo (`EchoMotes`, `CPUParticles2D`), botões "Continuar" (só aparece se `SaveManager.has_save()`; vem selecionado), "Novo jogo", "Créditos" e "Sair".
+  - "Créditos": escurece e troca para `credits_scene` (`scenes/ui/credits_screen.tscn`).
+- `scenes/ui/credits_screen.tscn` + `scripts/ui/credits_screen.gd` (`class_name CreditsScreen`, montada em código): Ruínas escurecidas, partículas teal e os nomes subindo (`scroll_speed` 42 px/s; segurar J/Espaço/Enter acelera ×5; Esc/Start/E volta ao título). No fim, "Obrigado por jogar." e volta sozinha ao título. Toca o ambiente `ruinas` (com "Ruinous Laments"). Inclui no fim a licença MIT da Godot (`Engine.get_license_text()`).
+  - Texto em `scripts/ui/credits_data.gd` (`CreditsData.LINES`, linhas `[tipo, texto]`: secao/nome/linha/nota/espaco). Manter igual a `docs/creditos.md`.
+  - `scenes/ui/credits_ending.tscn`: a mesma cena com `ending = true` — antes da rolagem, o letreiro "Fim da demonstração / Ruínas Cinzentas".
+- `scripts/world/demo_end.gd` (`class_name DemoEnd`, Area2D `Exits/FimDaDemo` na passagem à direita da sala 9, criada por `demo_end()` no gerador): ao entrar, salva (`GameManager.save_progress()`), o player sai andando, a tela escurece (1,6 s) e abre `credits_ending.tscn`. "Continuar" depois volta do último descanso.
   - Mouse e teclado: ações padrão `ui_up`/`ui_down`/`ui_accept` (setas, Enter, Espaço). Mouse por cima dá foco ao botão, então há um só "selecionado".
   - Botão selecionado: texto teal e placa clara (estilo `hover` aplicado como `normal` enquanto tem foco).
   - "Novo jogo": escurece (`Fade`, 0,5 s), chama `GameManager.new_game()` e troca para `first_scene` (export, hoje `test_level.tscn`).
@@ -312,7 +317,7 @@ res://
 
 ### Cutscenes (intro e visão) e despertar
 Roteiro e texto: `docs/01_game_design/roteiro_cutscenes.md`; prompts das artes: `docs/05_ai_handoffs/prompts_arte_cutscenes.md` (intro e despertar) e `prompts_arte_visao.md` (visão).
-- **Fluxo do nível 1:** título → "Novo jogo" (`first_scene` = `scenes/cutscenes/intro.tscn`) → intro → sala 0 (`ruinas_00_leito.tscn`, despertar) → salas 1–8 → sala 9: visão ao entrar → Dash.
+- **Fluxo do nível 1:** título → "Novo jogo" (`first_scene` = `scenes/cutscenes/intro.tscn`) → intro → sala 0 (`ruinas_00_leito.tscn`, despertar) → salas 1–8 → sala 9: visão ao entrar → Dash → passagem da direita (`DemoEnd`) → "Fim da demonstração" e créditos → título.
 - **Dados** (`scripts/cutscene/`, recursos editáveis no Inspector, arquivos em `data/cutscenes/<id>.tres`):
   - `CutsceneData`: `shots`, `fade_out`, `music` (vazio = não mexe).
   - `CutsceneShot`: `layers`, `duration` (mínimo: o quadro espera o texto ser escrito e lido), `text` / `text_centered` / `text_at`, câmera (`zoom_from/to`, `pan_from/to` em px da tela 1152 × 648, com início e fim suaves), `particles` (`motes_fall`, `motes_rise`, `converge`, `embers`, `ash`, `sparks`, `dust`), `transition` (`BLACK`, `CROSS`, `WHITE`) + `transition_time`, `tint_from/to`, clarão (`flash_at`, `flash_color`, `shake`), sons (`sound`, `flash_sound`).

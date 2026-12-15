@@ -4,7 +4,18 @@
 - **"Ruinous Laments"** — el-corleo (OpenGameArt), licença **CC-BY 3.0** (crédito obrigatório). https://opengameart.org/content/ruinous-laments — versão sem percussão, cortada em laço: música de fundo das Ruínas (`assets/audio/music/ruinas_lamentos.ogg`).
 - **"Laments of the War"** — Cethiel (OpenGameArt), CC0. https://opengameart.org/content/laments-of-the-war — cortada em duas partes para a luta do Guardião (`assets/audio/music/guardiao_fase1.ogg` e `guardiao_fase2.ogg`).
 
-> Antes de publicar o jogo, os créditos CC-BY precisam aparecer dentro do jogo (tela de créditos).
+> No jogo: tela de créditos (`scripts/ui/credits_data.gd`, botão "Créditos" do título e fim do level 1). Ao mudar esta lista, mude lá também.
+
+## Criado por
+- Gabriel Rodrigues
+
+## Fonte
+- Alegreya SC — The Alegreya Project Authors, SIL Open Font License 1.1 (`assets/fonts/AlegreyaSC_OFL.txt`).
+
+## Ferramentas
+- Godot Engine (licença MIT; o texto da licença aparece no fim dos créditos).
+- Código com auxílio de Claude (Anthropic).
+- Ferramentas de geração de imagens: ficam só para os créditos finais (decisão do dev: a lista ainda vai mudar).
 
 ## Assets de terceiros (CC0)
 Licença CC0: crédito não obrigatório; registrado por gratidão e para rastrear a origem.

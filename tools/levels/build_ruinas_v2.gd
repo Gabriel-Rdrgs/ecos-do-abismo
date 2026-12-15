@@ -377,6 +377,25 @@ func vision_trigger(c0: int, c1: int, floor_row: int, cutscene: String) -> void:
 	shape.shape = rect
 	own(shape, v)
 
+## Fim do level (DemoEnd): passagem à direita da sala de largura w, chão na linha f. O player sai
+## andando por ela, a tela escurece e rolam os créditos.
+func demo_end(w: int, f: int) -> void:
+	var d := Area2D.new()
+	d.name = "FimDaDemo"
+	d.set_script(load("res://scripts/world/demo_end.gd"))
+	d.position = Vector2(cx(w) + 44, fy(f) - 64)
+	d.collision_layer = 0
+	d.collision_mask = 1
+	d.monitorable = false
+	own(d, room.get_node("Exits"))
+	var shape := CollisionShape2D.new()
+	shape.name = "CollisionShape2D"
+	var rect := RectangleShape2D.new()
+	rect.size = Vector2(24, 128)
+	shape.shape = rect
+	shape.debug_color = Color(0.25, 0.85, 0.8, 0.35)
+	own(shape, d)
+
 ## Memória com nome próprio (Olhar Faminto, Fôlego do Colosso...) em pé no chão da linha `floor_row`.
 func memory(node_name: String, id: String, c: int, floor_row: int) -> void:
 	var m := inst("res://scenes/world/memory_pickup.tscn", room.get_node("Items"), node_name, Vector2(mx(c), fy(floor_row) - 23))
@@ -622,12 +641,14 @@ func _run() -> void:
 	# 9. Câmara da Visão: a Estátua do Colosso Veloz dá o Dash no pedestal (recompensa do chefe);
 	#    logo na entrada, a visão (VisionTrigger: a memória do Colosso, fim da fatia).
 	#    A Lança Cristalina foi para o nicho secreto da sala 6.
+	#    Saída à direita (DemoEnd): fim do level 1 → "Fim da demonstração" e créditos → título.
 	begin("Ruinas09Visao")
 	load_map("09_visao.txt")
 	place_marks()
 	door_left(4, "ruinas_08_arena.tscn")
 	inst("res://scenes/world/ability_pickup.tscn", room.get_node("Items"), "DashColossoVeloz", Vector2(mx(15), fy(2) - 40))
 	vision_trigger(6, 9, 4, "res://data/cutscenes/visao_ruinas.tres")
+	demo_end(24, 4) # passagem à direita: fim do level 1 e créditos
 	deco("estatua_colosso.png", cx(19), fy(4), true)
 	lore_stone("estela_escolha", cx(5), fy(4))
 	hang("deco_estandarte.png", cx(10), fy(-6))
