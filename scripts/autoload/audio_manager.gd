@@ -5,18 +5,21 @@ extends Node
 ## Como usar (de qualquer script):
 ##   AudioManager.play(&"hit", global_position)   # som no mundo: fica mais baixo longe da câmera
 ##   AudioManager.play(&"ui_confirm")             # som "na cabeça" (menus, telas)
-##   AudioManager.play_ambience(&"ruinas")        # fundo em laço; trocar de sala não reinicia
+##   AudioManager.play_ambience(&"ruinas")        # fundo em laço + sussurros; trocar de sala não reinicia
+##   AudioManager.play(&"land", pos, 0.0, &"SFXSeco")  # mesmo som, com menos reverberação
 ##
 ## Cada id aponta para 1 ou mais arquivos (sorteia um a cada vez) e traz o volume, a variação de
 ## tom e um intervalo mínimo entre repetições (evita 5 acertos no mesmo frame virarem um estouro).
 ## Os arquivos são gerados por tools/audio/gen_sfx.py (placeholder, até termos sons definitivos).
 ##
-## Buses (default_bus_layout.tres): "SFX" (com um pouco de reverberação de ruína) e "Ambience".
+## Buses (default_bus_layout.tres): "SFX" (reverberação de ruína), "SFXSeco" (quase sem),
+## "Ambience" (o laço de fundo) e "Ecos" (os sussurros: abafados, com eco longo, mandam no Ambience).
 ## Roda mesmo com o jogo pausado: menus e a tela de habilidade também fazem som.
 
 const SFX_DIR := "res://assets/audio/sfx/"
+## Ambiente por área: o laço de fundo e a pasta dos sussurros (falas gravadas, ver AmbientWhispers).
 const AMBIENCE: Dictionary = {
-	&"ruinas": "amb_ruinas",
+	&"ruinas": { "loop": "amb_ruinas", "whispers": "res://assets/audio/ambience/sussurros" },
 }
 ## Canais simultâneos. Se todos estiverem ocupados, o som mais antigo é cortado.
 const WORLD_VOICES := 24
@@ -73,6 +76,7 @@ var _next_ui := 0
 var _ambience: AudioStreamPlayer
 var _ambience_id: StringName = &""
 var _ambience_tween: Tween
+var _whispers: AmbientWhispers
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
@@ -100,10 +104,13 @@ func _ready() -> void:
 	_ambience = AudioStreamPlayer.new()
 	_ambience.bus = &"Ambience"
 	add_child(_ambience)
+	_whispers = AmbientWhispers.new()
+	add_child(_whispers)
 
 ## Toca o som `id`. Com `at` (posição no mundo) ele soa de lá; sem, soa "na cabeça".
 ## volume_offset soma ao volume da tabela (ex.: -6 para um pouso leve).
-func play(id: StringName, at: Vector2 = Vector2.INF, volume_offset: float = 0.0) -> void:
+## bus: troca o bus só desta vez (ex.: &"SFXSeco" para o pouso numa laje).
+func play(id: StringName, at: Vector2 = Vector2.INF, volume_offset: float = 0.0, bus: StringName = &"SFX") -> void:
 	var list: Array = _streams.get(id, [])
 	if list.is_empty():
 		return
@@ -121,11 +128,13 @@ func play(id: StringName, at: Vector2 = Vector2.INF, volume_offset: float = 0.0)
 	if at == Vector2.INF:
 		var p := _ui_players[_next_ui]
 		_next_ui = (_next_ui + 1) % _ui_players.size()
+		p.bus = bus
 		_start(p, stream, volume, pitch)
 	else:
 		var p2 := _world_players[_next_world]
 		_next_world = (_next_world + 1) % _world_players.size()
 		p2.global_position = at
+		p2.bus = bus
 		_start(p2, stream, volume, pitch)
 
 func _start(p: Node, stream: AudioStream, volume: float, pitch: float) -> void:
@@ -147,8 +156,11 @@ func play_ambience(id: StringName, fade: float = 1.5) -> void:
 		_ambience_tween.tween_property(_ambience, "volume_db", -60.0, fade * 0.5)
 		_ambience_tween.tween_callback(_ambience.stop)
 	if id == &"" or not AMBIENCE.has(id):
+		_whispers.set_folder("")
 		return
-	var stream := load(SFX_DIR + str(AMBIENCE[id]) + ".wav") as AudioStreamWAV
+	var info: Dictionary = AMBIENCE[id]
+	_whispers.set_folder(str(info.get("whispers", "")))
+	var stream := load(SFX_DIR + str(info["loop"]) + ".wav") as AudioStreamWAV
 	if stream == null:
 		return
 	stream = stream.duplicate() as AudioStreamWAV
@@ -165,3 +177,6 @@ func _start_ambience(stream: AudioStream) -> void:
 
 func ambience_id() -> StringName:
 	return _ambience_id
+
+func whispers() -> AmbientWhispers:
+	return _whispers

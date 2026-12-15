@@ -196,7 +196,6 @@ func _on_rider_landed(fall_speed: float) -> void:
 	if _rider.get_last_slide_collision().get_collider() != _body:
 		return
 	_spawn_dust(clampf(fall_speed / 500.0, 0.4, 1.4))
-	AudioManager.play(&"chain", global_position, clampf(fall_speed / 150.0 - 4.0, -4.0, 3.0))
 	if chain_count == 2:
 		_dip(clampf(fall_speed / 450.0, 0.5, 1.5))
 	elif not _tipping:

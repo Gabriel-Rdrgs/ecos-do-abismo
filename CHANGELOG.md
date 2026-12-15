@@ -7,6 +7,7 @@
   - 45 efeitos placeholder gerados por síntese em `tools/audio/gen_sfx.py` (`assets/audio/sfx/`): corte, acerto em criatura e em pedra, morte de inimigo, dano e morte do player, passos, pulo, pouso leve/pesado, dash, magia e impacto, pogo (sino teal; mais fraco se fora do tempo), cura, Âncora (acender/descansar), coleta, memória, habilidade, âmbar queimado, parede caindo, correntes, rangido da laje, porta de pedra, Mariposa e Oco (aviso e ataque), eco recuperado, volta dos espinhos, menus e o vento das Ruínas em laço.
   - `PlayerAudio` (nó `Audio` do player) só escuta sinais; passos por Timer enquanto corre.
   - Teste `tests/audio_check.gd`.
+- Sussurros dos ecos: `AmbientWhispers` toca falas gravadas (pasta `assets/audio/ambience/sussurros/`) de um lado da câmera, num bus abafado com eco longo. Por enquanto, 3 sussurros provisórios; guia de gravação e frases em latim em `docs/05_ai_handoffs/sussurros_latim.md`.
 - Estrutura inicial do projeto
 - Protótipo inicial do player
 - HUD inicial
@@ -159,6 +160,8 @@
 - Âmbar de Colosso: o Veio de Âmbar agora é coletado com animação comum (sem pausar) e vai para a bolsa (HUD "+1"); a lasca só vem ao queimá-lo na Âncora de Eco (botão "Queimar âmbar", efeito `AmberOffering`)
 
 ### Changed
+- Sons refeitos mais densos e carregados (pedido do dev): sem agudos limpos, impactos graves e sujos, sinos graves desafinados, coro por formantes nas cerimônias; vento das Ruínas com 24 s, ronco da terra, drone que "bate", gemidos de pedra e desabamentos ao longe.
+- Pouso numa laje pendurada: mesmo som do chão, no bus `SFXSeco` (menos reverberação); o tilintar de corrente saiu.
 - Eco Residual só cura ao acertar criaturas (parede rachada e espinhos não contam)
 - `EnemyMothVisuals` troca o desenho provisório por `Sprite2D` + `AnimationPlayer`
 - `tests/ruinas_layout_check.gd` segura o espaço no pulo (soltar cedo agora dá pulo curto)

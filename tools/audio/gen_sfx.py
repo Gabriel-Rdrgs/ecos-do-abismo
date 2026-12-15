@@ -6,13 +6,12 @@ Uso (na raiz do repositório):
 Saída: assets/audio/sfx/*.wav (44,1 kHz, mono, 16 bits). Depois, abra o Godot (ou rode
 `--headless --import`) para importar. Mesma semente = mesmos arquivos.
 
-Cada som é uma receita curta feita de peças simples:
-  - ruído (branco/marrom) filtrado: vento, poeira, cortes, pedra;
-  - senos com queda de tom: baques e impactos;
-  - parciais inarmônicas (sino/metal): correntes, ressonância do pogo, Âncora;
-  - acordes lentos: cura, memória, habilidade.
-A reverberação do ambiente fica no bus "SFX" do Godot (default_bus_layout.tres); aqui só
-os sons "mágicos" levam uma cauda própria.
+Direção (pedido do dev, 15/12): atmosfera DENSA e CARREGADA — nada "limpinho" nem agudo.
+  - tudo passa por um passa-baixa (o padrão corta acima de ~4 kHz) e por saturação leve (grit);
+  - impactos com corpo grave (40–120 Hz) e ruído "sujo" (marrom), não estalos brilhantes;
+  - metal e sinos graves, desafinados (batimento) e abafados;
+  - magia/cerimônias com "coro" (ruído e serras filtrados por formantes de vogal), não senos puros.
+A reverberação fica nos buses do Godot (default_bus_layout.tres).
 """
 from __future__ import annotations
 
@@ -161,8 +160,8 @@ def at(x: np.ndarray, delay: float) -> np.ndarray:
     return np.concatenate([np.zeros(int(delay * SR)), x])
 
 
-def save(name: str, x: np.ndarray, peak_db: float = -1.0, soften: float = 0.0) -> None:
-    """soften > 0: corta o chiado acima dessa frequência (sons de ruído ficam menos ásperos)."""
+def save(name: str, x: np.ndarray, peak_db: float = -1.0, soften: float = 4200.0) -> None:
+    """soften: corta o que estiver acima dessa frequência (padrão 4,2 kHz: nada agudo/limpo)."""
     x = np.asarray(x, dtype=np.float64)
     if soften > 0:
         x = lowpass(x, soften, 2)
@@ -184,332 +183,375 @@ def save(name: str, x: np.ndarray, peak_db: float = -1.0, soften: float = 0.0) -
     print(f"{name:22s} {len(x) / SR:5.2f}s")
 
 
+# ---------------------------------------------------------------- peças "sujas"
+def grit(x: np.ndarray, drive: float = 2.0) -> np.ndarray:
+    """Saturação macia: engrossa e suja o som (como um amplificador forçado)."""
+    peak = np.max(np.abs(x)) + 1e-9
+    return np.tanh(x / peak * drive) / np.tanh(drive) * peak
+
+
+def rumble(dur: float, hz: float = 110) -> np.ndarray:
+    return lowpass(brown(dur), hz, 2)
+
+
+VOWELS = {
+    "a": ((730, 1.0), (1090, 0.5), (2440, 0.18)),
+    "o": ((570, 1.0), (840, 0.45), (2410, 0.12)),
+    "u": ((300, 1.0), (870, 0.3), (2240, 0.08)),
+    "e": ((530, 1.0), (1840, 0.35), (2480, 0.12)),
+    "i": ((300, 1.0), (2200, 0.3), (2900, 0.1)),
+}
+
+
+def formant(x: np.ndarray, vowel: str, shift: float = 1.0) -> np.ndarray:
+    """Filtra pela "boca": o som ganha cor de vogal (coro, gemido, sussurro)."""
+    out = np.zeros_like(x)
+    for f, a in VOWELS[vowel]:
+        out += bandpass(x, f * shift * 0.86, f * shift * 1.14) * a
+    return out
+
+
+def choir(dur: float, freqs, vowel: str, rise: float, fall: float, breath: float = 0.3) -> np.ndarray:
+    """Coro grave e desafinado: 3 vozes por nota, serra + sopro, filtrado por vogal."""
+    t = t_axis(dur)
+    x = np.zeros_like(t)
+    for f in freqs:
+        for det in (-0.007, 0.0, 0.008):
+            vib = 1 + 0.004 * np.sin(2 * np.pi * rng.uniform(4.2, 5.6) * t + rng.uniform(0, 6.28))
+            x += signal.sawtooth(2 * np.pi * np.cumsum(f * (1 + det) * vib) / SR + rng.uniform(0, 6.28))
+    x = x / (3 * len(freqs)) + noise(dur) * breath
+    return formant(x, vowel) * swell(dur, rise, fall)
+
+
+def groan(dur: float, f0: float, f1: float, vowel: str = "u") -> np.ndarray:
+    """Gemido rouco (criatura, pedra rangendo ao longe): serra que escorrega de tom."""
+    t = t_axis(dur)
+    f = f0 * (f1 / f0) ** (t / dur) * (1 + 0.03 * np.sin(2 * np.pi * 5.5 * t)) \
+        * (1 + 0.02 * lowpass(rng.normal(0, 1, len(t)), 8) * 30)
+    saw = signal.sawtooth(2 * np.pi * np.cumsum(f) / SR)
+    return grit(formant(saw + noise(dur) * 0.2, vowel), 1.8) * swell(dur, dur * 0.2, dur * 0.5)
+
+
 # ---------------------------------------------------------------- receitas
 def swing(i: int) -> np.ndarray:
-    """Corte da lâmina: sopro rápido de ar + um fio metálico teal."""
-    d = 0.26
-    f0, f1 = [(700, 3200), (600, 2800), (800, 3600)][i]
-    air = sweep_bandpass(noise(d), f0, f1, q=1.6) * env(d, 0.035, 0.12, 3.5)
-    ring = bell(d, [1850, 1720, 1990][i], ratios=(1.0, 2.31), decays=(0.5, 0.3), amps=(1, 0.4))
-    ring *= env(d, 0.03, 0.08, 4.0) * 0.06
-    return air + ring
+    """Corte da lâmina: ar pesado sendo rasgado (grave, sem "fiu" agudo)."""
+    d = 0.3
+    f0, f1 = [(220, 1300), (190, 1150), (250, 1450)][i]
+    air = sweep_bandpass(noise(d), f0, f1, q=1.2) * env(d, 0.04, 0.14, 3.2)
+    weight = lowpass(noise(d), 450) * env(d, 0.03, 0.1, 3.5) * 0.7
+    return grit(air + weight, 1.5)
 
 
 def hit_flesh(i: int) -> np.ndarray:
-    """Golpe que acerta criatura: estalo + baque + "rasgo" curto."""
-    d = 0.32
-    click = highpass(noise(0.012), 2500) * env(0.012, 0.0005, 0.01, 4) * 0.7
-    body = thump(d, [150, 135, 165][i], 45, 0.12) * 1.1
-    tear = bandpass(noise(0.12), 500, 3000) * env(0.12, 0.002, 0.07, 4) * 0.55
-    crunch = crackle(0.08, 300, 1500, 5000) * 0.5
-    return mix(click, body, tear, crunch)
+    """Acerto em criatura: carne e cinza — baque fundo, rasgo sujo, esfarelar."""
+    d = 0.4
+    click = lowpass(noise(0.015), 2500) * env(0.015, 0.0005, 0.012, 4) * 0.5
+    body = thump(d, [110, 100, 120][i], 38, 0.14) * 1.3
+    flesh = lowpass(brown(0.22), 1200) * env(0.22, 0.003, 0.09, 4) * 0.9
+    crunch = crackle(0.12, 220, 600, 2500) * 0.6
+    return grit(mix(click, body, flesh, crunch), 2.5)
 
 
 def hit_stone() -> np.ndarray:
-    """Lâmina em pedra (parede rachada, espinhos): tinido curto e lascas."""
-    d = 0.4
-    click = highpass(noise(0.01), 3000) * env(0.01, 0.0005, 0.008, 4)
-    ring = bell(d, 1450, ratios=(1.0, 1.47, 2.09, 3.17), decays=(0.4, 0.3, 0.2, 0.12), amps=(1, 0.7, 0.5, 0.3))
-    ring *= 0.35
-    chips = crackle(0.18, 180, 2500, 8000) * 0.6
-    knock = thump(0.15, 260, 120, 0.05) * 0.6
-    return mix(click, ring, chips, knock)
+    """Lâmina em pedra: pancada surda e lascas (o tinido é grave e abafado)."""
+    knock = thump(0.25, 180, 80, 0.06) * 1.0
+    ring = bell(0.6, 420, ratios=(1.0, 1.47, 2.09), decays=(0.4, 0.25, 0.15), amps=(1, 0.6, 0.3), detune=0.01) * 0.25
+    chips = crackle(0.18, 150, 800, 3000) * 0.5
+    return grit(mix(knock, ring, chips), 1.8)
 
 
 def enemy_death() -> np.ndarray:
-    """O Oco se desfaz: baque, poeira de cinza caindo e um eco teal subindo."""
-    d = 1.2
-    boom = thump(0.6, 120, 38, 0.3)
-    dust = lowpass(noise(d), 1800) * env(d, 0.02, 0.7, 3.0) * 0.45
-    grains = crackle(0.9, 60, 800, 4000) * env(0.9, 0.05, 0.6, 2.5) * 0.4
-    spirit = sine_sweep(0.9, 520, 1040, 0.6) * swell(0.9, 0.08, 0.7) * 0.12
-    spirit += sine_sweep(0.9, 780, 1560, 0.6) * swell(0.9, 0.08, 0.7) * 0.06
-    return tail(mix(boom, dust, grains, at(spirit, 0.08)), 0.9, 0.3)
+    """O Oco se desfaz: baque, último sopro e o corpo virando cinza."""
+    boom = thump(0.9, 90, 28, 0.45) * 1.2
+    collapse = lowpass(brown(1.4), 900) * env(1.4, 0.02, 0.9, 2.5) * 0.7
+    grains = crackle(1.2, 70, 400, 2500) * env(1.2, 0.05, 0.8, 2.5) * 0.5
+    exhale = formant(noise(1.0), "a", 0.8) * swell(1.0, 0.05, 0.8) * 0.5
+    moan = groan(0.9, 110, 60) * 0.25
+    return tail(mix(boom, collapse, grains, at(exhale, 0.05), at(moan, 0.05)), 1.2, 0.3, 1800)
 
 
 def player_hurt() -> np.ndarray:
-    """O Vagante apanha: pancada seca + rachadura de eco (tom dissonante que cai)."""
-    d = 0.6
-    hit = thump(0.4, 110, 40, 0.16) * 1.2
-    crack = highpass(noise(0.05), 1200) * env(0.05, 0.001, 0.04, 4) * 0.7
-    t = t_axis(d)
-    tone = (np.sin(2 * np.pi * np.cumsum(np.linspace(620, 360, len(t))) / SR)
-            + np.sin(2 * np.pi * np.cumsum(np.linspace(655, 370, len(t))) / SR)) * env(d, 0.005, 0.25, 4) * 0.16
-    return mix(hit, crack, tone)
+    """O Vagante apanha: pancada grossa e um ar arrancado do peito."""
+    hit = thump(0.45, 95, 35, 0.18) * 1.3
+    crack = lowpass(noise(0.04), 2500) * env(0.04, 0.001, 0.03, 4) * 0.6
+    gasp = formant(noise(0.3), "a", 0.9) * env(0.3, 0.01, 0.15, 3) * 0.6
+    return grit(mix(hit, crack, gasp), 2.5)
 
 
 def player_death() -> np.ndarray:
-    """Morte: o eco se parte e afunda (grave longo + estilhaços de luz)."""
-    d = 2.6
-    boom = thump(1.4, 90, 28, 0.8) * 1.0
-    fall = sine_sweep(2.2, 440, 110, 0.7) * swell(2.2, 0.05, 1.8) * 0.18
-    fall += sine_sweep(2.2, 466, 116, 0.7) * swell(2.2, 0.05, 1.8) * 0.12
-    shards = mix(*[at(bell(0.8, f, decays=(0.5, 0.3, 0.2, 0.1)) * 0.08, dl)
-                   for f, dl in ((1760, 0.02), (2093, 0.09), (1568, 0.17), (2637, 0.26))])
-    wind = lowpass(brown(d), 600) * swell(d, 0.3, 1.8) * 0.3
-    return tail(mix(boom, fall, shards, wind), 1.5, 0.4)
+    """Morte: o eco se parte e afunda — estrondo, gemido que desce e o vento engolindo."""
+    d = 3.0
+    boom = thump(1.8, 70, 22, 1.0) * 1.2
+    fall = groan(2.4, 140, 55, "o") * 0.45
+    choir_ = choir(2.6, [73.4, 77.8], "u", 0.2, 2.0) * 0.5  # meio-tom: aperto
+    wind = lowpass(brown(d), 500) * swell(d, 0.4, 2.0) * 0.5
+    return tail(mix(boom, fall, choir_, wind), 2.0, 0.4, 1500)
 
 
 def step(i: int) -> np.ndarray:
-    """Passo na pedra: raspão curto e abafado (4 variações)."""
-    d = 0.11
-    scuff = bandpass(noise(d), [700, 850, 600, 950][i], [2600, 3000, 2300, 3400][i]) * env(d, 0.004, 0.05, 4) * 0.5
-    tap = thump(d, [210, 190, 230, 200][i], 90, 0.025) * 0.8
-    grit = crackle(d, 120, 2000, 6000) * 0.25
-    return mix(scuff, tap, grit)
+    """Passo na pedra: pisada grave e arenosa (4 variações)."""
+    d = 0.13
+    tap = thump(d, [120, 110, 130, 115][i], 55, 0.03) * 1.0
+    scuff = bandpass(noise(d), 200, [1300, 1500, 1200, 1400][i]) * env(d, 0.004, 0.05, 4) * 0.5
+    grain = crackle(0.09, 80, 500, 2000) * 0.3
+    return grit(mix(tap, scuff, grain), 1.6)
 
 
 def jump() -> np.ndarray:
-    """Pulo: capa e ar subindo."""
-    d = 0.2
-    air = sweep_bandpass(noise(d), 400, 1400, q=1.3) * env(d, 0.02, 0.1, 3.5) * 0.7
-    push = thump(0.08, 160, 90, 0.03) * 0.5
-    return mix(air, push)
+    """Pulo: a capa estala no ar e os pés empurram a pedra."""
+    d = 0.22
+    cloth = sweep_bandpass(noise(d), 200, 800, q=1.2) * env(d, 0.02, 0.1, 3.5) * 0.7
+    push = thump(0.1, 110, 60, 0.04) * 0.6
+    return mix(cloth, push)
 
 
 def land(heavy: bool) -> np.ndarray:
-    d = 0.55 if heavy else 0.25
-    body = thump(d, 140 if heavy else 180, 40 if heavy else 70, 0.18 if heavy else 0.05) * (1.3 if heavy else 0.8)
-    dust = lowpass(noise(d), 2200 if heavy else 2800) * env(d, 0.003, 0.25 if heavy else 0.08, 4) * (0.6 if heavy else 0.4)
-    grit = crackle(d * 0.8, 160 if heavy else 90, 1500, 6000) * env(d * 0.8, 0.01, d * 0.5, 3) * 0.4
-    return mix(body, dust, grit)
+    """Pouso (também nas lajes, num bus com menos reverberação)."""
+    d = 0.6 if heavy else 0.3
+    body = thump(d, 140 if heavy else 110, 32 if heavy else 50, 0.2 if heavy else 0.06) * 1.3
+    dust = lowpass(brown(d), 1400 if heavy else 1800) * env(d, 0.003, 0.25 if heavy else 0.09, 4) * 0.7
+    grain = crackle(d * 0.8, 160 if heavy else 90, 300, 2200) * env(d * 0.8, 0.01, d * 0.5, 3) * 0.4
+    return grit(mix(body, dust, grain), 2.0)
 
 
 def dash() -> np.ndarray:
-    """Dash: rajada de ar + fio de luz que sobe (o eco rasgando o espaço)."""
-    d = 0.42
-    air = sweep_bandpass(noise(d), 300, 2400, q=1.2) * env(d, 0.01, 0.18, 3.0) * 0.9
-    shine = sine_sweep(0.3, 900, 2200, 0.5) * env(0.3, 0.005, 0.12, 4) * 0.08
-    snap = highpass(noise(0.02), 2000) * env(0.02, 0.0005, 0.015, 4) * 0.4
-    return mix(snap, air, shine)
+    """Dash: rajada grave, o ar empurrado de uma vez."""
+    d = 0.45
+    air = sweep_bandpass(noise(d), 150, 900, q=1.0) * env(d, 0.01, 0.2, 2.8) * 1.0
+    push = rumble(d, 180) * env(d, 0.005, 0.15, 3) * 0.6
+    snap = lowpass(noise(0.02), 2000) * env(0.02, 0.0005, 0.015, 4) * 0.3
+    return grit(mix(snap, air, push), 1.6)
 
 
 def cast() -> np.ndarray:
-    """Magia (Eco): sino FM subindo + redemoinho de ar."""
-    d = 0.6
+    """Magia (Eco): um coro baixo se acende e o dardo sai num sopro escuro."""
+    d = 0.8
     t = t_axis(d)
-    fc = 660 * (1 + 0.6 * (t / d))
-    mod = np.sin(2 * np.pi * fc * 1.5 * t) * 3.0 * np.exp(-t * 6)
-    fm = np.sin(2 * np.pi * np.cumsum(fc) / SR + mod) * env(d, 0.01, 0.3, 4) * 0.35
-    swirl = sweep_bandpass(noise(d), 600, 3000, q=3) * swell(d, 0.08, 0.4) * 0.4
-    return tail(mix(fm, swirl), 0.5, 0.3)
+    fc = 110 * (1 + 0.25 * (t / d))
+    mod = np.sin(2 * np.pi * fc * 1.5 * t) * 2.5 * np.exp(-t * 4)
+    fm = np.sin(2 * np.pi * np.cumsum(fc) / SR + mod) * env(d, 0.01, 0.35, 3) * 0.5
+    voices = choir(0.7, [146.8, 155.6], "u", 0.06, 0.5) * 0.6
+    whoosh = sweep_bandpass(noise(d), 200, 1200, q=2) * swell(d, 0.08, 0.5) * 0.4
+    return tail(mix(fm, voices, whoosh), 0.6, 0.3, 2000)
 
 
 def spell_impact() -> np.ndarray:
-    d = 0.45
-    burst = bandpass(noise(d), 800, 5000) * env(d, 0.002, 0.12, 4) * 0.6
-    ring = bell(d, 1320, ratios=(1.0, 2.0, 3.01), decays=(0.4, 0.25, 0.15), amps=(1, 0.5, 0.3)) * 0.25
-    low = thump(0.2, 200, 80, 0.06) * 0.6
-    return tail(mix(burst, ring, low), 0.4, 0.25)
+    burst = lowpass(brown(0.5), 1500) * env(0.5, 0.002, 0.14, 4) * 0.8
+    low = thump(0.3, 150, 50, 0.1) * 1.0
+    ring = bell(0.6, 330, ratios=(1.0, 2.0, 3.01), decays=(0.4, 0.25, 0.15), amps=(1, 0.4, 0.2), detune=0.006) * 0.2
+    return tail(grit(mix(burst, low, ring), 1.8), 0.5, 0.25, 2000)
 
 
 def pogo(precise: bool) -> np.ndarray:
-    """Ressonância do golpe para baixo: o sino teal que dá nome ao jogo."""
-    d = 0.9 if precise else 0.5
-    f = 988 if precise else 880
-    ring = bell(d, f, ratios=(1.0, 2.0, 2.76, 4.07), decays=(1.0, 0.6, 0.4, 0.2), amps=(1, 0.45, 0.35, 0.15))
-    ring *= env(d, 0.002, d * 0.6, 3.0) * (0.55 if precise else 0.35)
-    knock = thump(0.12, 300, 120, 0.04) * 0.6
-    up = sine_sweep(0.2, 600, 1300, 0.5) * env(0.2, 0.005, 0.08, 4) * (0.1 if precise else 0.04)
-    return tail(mix(knock, ring, up), 0.6 if precise else 0.3, 0.25)
+    """Ressonância do golpe para baixo: um sino grave e rachado que zumbe (batimento)."""
+    d = 1.3 if precise else 0.6
+    f = 293.7 if precise else 261.6
+    ring = bell(d, f, ratios=(1.0, 2.0, 2.76, 4.07), decays=(1.0, 0.6, 0.4, 0.2), amps=(1, 0.4, 0.3, 0.1), detune=0.003)
+    beat = bell(d, f * 1.012, ratios=(1.0, 2.0), decays=(1.0, 0.5), amps=(0.6, 0.2))
+    ring = (ring + beat) * env(d, 0.002, d * 0.6, 3.0) * (0.5 if precise else 0.3)
+    knock = thump(0.15, 180, 70, 0.05) * 0.9
+    return tail(grit(mix(knock, ring), 1.4), 0.8 if precise else 0.4, 0.25, 2200)
 
 
 def heal() -> np.ndarray:
-    """Lasca de Âmbar: estala, e um acorde quente sobe pelo peito."""
-    d = 1.3
-    snap = crackle(0.15, 220, 1500, 6000) * 0.7
-    warm = chord(d, [220.0, 277.18, 329.63, 440.0], 0.25, 0.8) * 0.55
-    glow = sine_sweep(0.9, 660, 880, 0.5) * swell(0.9, 0.2, 0.6) * 0.08
-    return tail(mix(snap, at(warm, 0.05), at(glow, 0.15)), 0.8, 0.3)
+    """Lasca de Âmbar: esfarela na mão e um coro quente sobe pelo peito."""
+    crumble = crackle(0.3, 250, 500, 2500) * 0.8
+    warm = choir(1.5, [110.0, 164.8, 220.0, 277.2], "o", 0.3, 0.9) * 0.7
+    hum = np.sin(2 * np.pi * 55 * t_axis(1.5)) * swell(1.5, 0.3, 0.9) * 0.3
+    return tail(mix(crumble, at(warm, 0.05), at(hum, 0.05)), 1.0, 0.3, 1800)
 
 
 def anchor_light() -> np.ndarray:
-    """Acender uma Âncora: sopro de chama + sino grave + acorde de repouso."""
-    d = 2.6
-    whoosh = sweep_bandpass(noise(0.9), 200, 1800, q=1.2) * swell(0.9, 0.35, 0.5) * 0.6
-    gong = bell(d, 196, ratios=(1.0, 2.0, 2.98, 4.2, 5.9), decays=(1.0, 0.7, 0.5, 0.35, 0.2),
-                amps=(1.0, 0.6, 0.35, 0.2, 0.1)) * 0.45
-    fire = crackle(d, 25, 1500, 6000) * swell(d, 0.5, 1.5) * 0.3
-    calm = chord(d, [196.0, 293.66, 392.0, 493.88], 0.6, 1.4) * 0.35
-    return tail(mix(whoosh, at(gong, 0.55), at(fire, 0.5), at(calm, 0.7)), 1.6, 0.4)
+    """Acender uma Âncora: sopro de chama, gongo grave e um coro antigo que acorda."""
+    d = 3.2
+    whoosh = sweep_bandpass(noise(0.9), 120, 900, q=1.2) * swell(0.9, 0.35, 0.5) * 0.7
+    gong = bell(d, 73.4, ratios=(1.0, 2.0, 2.98, 4.2, 5.9), decays=(1.0, 0.7, 0.5, 0.35, 0.2),
+                amps=(1.0, 0.6, 0.35, 0.2, 0.1), detune=0.005) * 0.7
+    fire = crackle(d, 25, 700, 3000) * swell(d, 0.5, 1.5) * 0.4
+    voices = choir(2.6, [73.4, 110.0, 146.8, 174.6], "a", 0.6, 1.6) * 0.55
+    return tail(mix(whoosh, at(gong, 0.55), at(fire, 0.5), at(voices, 0.65)), 2.0, 0.4, 1800)
 
 
 def anchor_rest() -> np.ndarray:
-    """Descansar: um suspiro baixo e o fogo estalando (mais curto que acender)."""
-    d = 1.8
-    calm = chord(d, [146.83, 220.0, 293.66], 0.5, 1.1) * 0.4
-    fire = crackle(d, 18, 1500, 6000) * swell(d, 0.3, 1.2) * 0.25
-    breath = lowpass(noise(d), 900) * swell(d, 0.4, 1.2) * 0.15
-    return tail(mix(calm, fire, breath), 1.2, 0.35)
+    """Descansar: o coro respira baixo e o fogo estala."""
+    d = 2.2
+    voices = choir(d, [73.4, 110.0, 146.8], "o", 0.5, 1.3) * 0.6
+    fire = crackle(d, 18, 700, 3000) * swell(d, 0.3, 1.2) * 0.35
+    breath = lowpass(noise(d), 700) * swell(d, 0.4, 1.2) * 0.2
+    return tail(mix(voices, fire, breath), 1.4, 0.35, 1800)
 
 
 def pickup() -> np.ndarray:
-    """Item comum (âmbar): três notas de cristal subindo."""
-    notes = [(1046.5, 0.0), (1318.5, 0.07), (1568.0, 0.14)]
-    parts = [at(bell(0.6, f, ratios=(1.0, 2.0, 3.0), decays=(0.8, 0.4, 0.2), amps=(1, 0.3, 0.1)) * 0.3, dl)
-             for f, dl in notes]
-    shimmer = highpass(noise(0.4), 5000) * swell(0.4, 0.05, 0.3) * 0.05
-    return tail(mix(*parts, shimmer), 0.6, 0.3)
+    """Item comum (âmbar): duas batidas de cristal grosso, abafadas, e um zumbido."""
+    a = bell(0.8, 392.0, ratios=(1.0, 2.0, 3.0), decays=(0.8, 0.4, 0.2), amps=(1, 0.3, 0.1), detune=0.004) * 0.35
+    b = at(bell(0.9, 587.3, ratios=(1.0, 2.0, 3.0), decays=(0.8, 0.4, 0.2), amps=(1, 0.3, 0.1), detune=0.004) * 0.3, 0.09)
+    hum = np.sin(2 * np.pi * 98 * t_axis(0.9)) * swell(0.9, 0.05, 0.7) * 0.25
+    return tail(lowpass(mix(a, b, hum), 2200), 0.7, 0.3, 1800)
 
 
 def item_get() -> np.ndarray:
-    """Fragmento de Memória: brilho que sobe e um acorde etéreo (acompanha a cerimônia)."""
-    d = 2.2
-    rise = sweep_bandpass(noise(1.0), 800, 6000, q=4) * swell(1.0, 0.8, 0.15) * 0.25
-    notes = [(783.99, 0.9), (987.77, 0.98), (1174.66, 1.06), (1567.98, 1.14)]
-    arp = mix(*[at(bell(1.2, f, ratios=(1.0, 2.0, 4.0), decays=(0.9, 0.5, 0.2), amps=(1, 0.3, 0.1)) * 0.22, dl)
-                for f, dl in notes])
-    pad_ = at(chord(1.4, [392.0, 493.88, 587.33], 0.1, 1.0) * 0.3, 0.9)
-    return tail(mix(rise, arp, pad_), 1.4, 0.4)
+    """Fragmento de Memória: ar sendo puxado e um coro em menor que acolhe."""
+    rise = sweep_bandpass(noise(1.0), 150, 1500, q=3) * swell(1.0, 0.8, 0.15) * 0.35
+    voices = at(choir(2.0, [98.0, 146.8, 196.0, 233.1], "a", 0.15, 1.3) * 0.7, 0.8)
+    toll = at(bell(1.6, 196.0, ratios=(1.0, 2.0, 2.76), decays=(1.0, 0.5, 0.3), amps=(1, 0.3, 0.15), detune=0.004) * 0.35, 0.85)
+    return tail(mix(rise, voices, toll), 1.6, 0.4, 1800)
 
 
 def ability_get() -> np.ndarray:
-    """Nova habilidade: estrondo grave, acorde largo e sinos (a tela grande do Dash)."""
-    d = 4.5
-    boom = thump(2.0, 70, 30, 1.2) * 1.0
-    impact = lowpass(noise(1.2), 1200) * env(1.2, 0.005, 0.6, 3) * 0.5
-    big = chord(d, [98.0, 146.83, 196.0, 246.94, 293.66, 392.0], 0.3, 2.6, shimmer=1.0) * 0.6
-    bells = mix(*[at(bell(2.2, f, decays=(1.0, 0.6, 0.35, 0.2)) * 0.13, dl)
-                  for f, dl in ((784.0, 0.35), (987.77, 0.55), (1174.66, 0.75), (1567.98, 1.0))])
-    air = highpass(noise(d), 4000) * swell(d, 1.0, 2.5) * 0.04
-    return tail(mix(boom, impact, big, bells, air), 2.5, 0.45)
+    """Nova habilidade: estrondo, coro grande em lá menor, gongo e sinos graves."""
+    d = 5.0
+    boom = thump(2.5, 55, 22, 1.4) * 1.3
+    impact = lowpass(brown(1.5), 900) * env(1.5, 0.005, 0.7, 3) * 0.7
+    voices = choir(d, [55.0, 82.4, 110.0, 130.8, 164.8], "a", 0.4, 2.6) * 0.9
+    gong = at(bell(3.5, 110.0, ratios=(1.0, 2.0, 2.98, 4.2), decays=(1.0, 0.6, 0.4, 0.2), detune=0.004) * 0.4, 0.3)
+    bells = mix(*[at(bell(2.4, f, ratios=(1.0, 2.0, 2.76), decays=(1.0, 0.5, 0.3), amps=(1, 0.3, 0.15), detune=0.004) * 0.18, dl)
+                  for f, dl in ((220.0, 0.6), (261.6, 0.9), (329.6, 1.2))])
+    deep = rumble(d, 90) * swell(d, 0.2, 2.5) * 0.5
+    return tail(mix(boom, impact, voices, gong, bells, deep), 3.0, 0.45, 1600)
 
 
 def amber_burn() -> np.ndarray:
-    """Queimar o âmbar na Âncora: sopro, labareda estalando e um acorde quente que fica."""
-    d = 2.4
-    whoosh = sweep_bandpass(noise(0.7), 250, 2500, q=1.0) * swell(0.7, 0.45, 0.25) * 0.7
-    flare = lowpass(noise(1.4), 2500) * env(1.4, 0.01, 0.8, 3) * 0.5
-    fire = crackle(d, 70, 1200, 7000) * env(d, 0.05, 1.6, 2.2) * 0.6
-    warm = chord(2.0, [220.0, 277.18, 329.63, 554.37], 0.15, 1.3) * 0.4
-    thud = thump(0.6, 110, 45, 0.3) * 0.8
-    return tail(mix(whoosh, at(thud, 0.55), at(flare, 0.55), at(fire, 0.55), at(warm, 0.6)), 1.2, 0.3)
+    """Queimar o âmbar: sopro, baque, labareda estalando e um coro quente que fica."""
+    whoosh = sweep_bandpass(noise(0.7), 150, 1400, q=1.0) * swell(0.7, 0.45, 0.25) * 0.8
+    thud = thump(0.7, 90, 35, 0.35) * 1.1
+    flare = lowpass(brown(1.5), 1500) * env(1.5, 0.01, 0.9, 3) * 0.7
+    fire = crackle(2.4, 70, 500, 3000) * env(2.4, 0.05, 1.6, 2.2) * 0.7
+    voices = choir(2.2, [110.0, 138.6, 164.8], "o", 0.15, 1.4) * 0.55
+    return tail(mix(whoosh, at(thud, 0.55), at(flare, 0.55), at(fire, 0.55), at(voices, 0.6)), 1.4, 0.3, 1800)
 
 
 def wall_break() -> np.ndarray:
-    """Parede rachada cai: estalo, desabamento e pedrinhas rolando."""
-    d = 1.6
-    crack = highpass(noise(0.06), 800) * env(0.06, 0.001, 0.05, 3) * 0.9
-    boom = thump(0.8, 95, 35, 0.4) * 1.0
-    rubble = lowpass(noise(d), 2500) * env(d, 0.02, 0.8, 2.5) * 0.5
-    pebbles = crackle(d, 50, 1500, 6000) * env(d, 0.1, 1.2, 2) * 0.6
-    return mix(crack, boom, rubble, pebbles)
+    """Parede rachada cai: estalo seco, desabamento grave e cascalho."""
+    d = 1.8
+    crack = lowpass(noise(0.06), 2500) * env(0.06, 0.001, 0.05, 3) * 0.8
+    boom = thump(1.0, 80, 28, 0.5) * 1.3
+    rubble = lowpass(brown(d), 1500) * env(d, 0.02, 1.0, 2.2) * 0.8
+    pebbles = crackle(d, 40, 400, 2500) * env(d, 0.1, 1.3, 2) * 0.6
+    return grit(mix(crack, boom, rubble, pebbles), 2.0)
 
 
 def chain_clink(i: int) -> np.ndarray:
-    """Laje pousada: as correntes tilintam (2 variações)."""
-    d = 0.7
-    base = [1240, 1380][i]
-    links = mix(*[at(bell(0.4, base * r, ratios=(1.0, 2.43, 4.1), decays=(0.5, 0.3, 0.15),
-                          amps=(1, 0.5, 0.25)) * a, dl)
+    """Correntes pesadas sacudindo (reservado: pogo em corrente, lajes virando)."""
+    base = [520, 580][i]
+    links = mix(*[at(bell(0.5, base * r, ratios=(1.0, 2.43, 4.1), decays=(0.5, 0.3, 0.15),
+                          amps=(1, 0.4, 0.15), detune=0.01) * a, dl)
                   for r, a, dl in ((1.0, 0.4, 0.0), (1.12, 0.3, 0.05), (0.94, 0.25, 0.12), (1.07, 0.15, 0.2))])
-    knock = thump(0.12, 220, 100, 0.04) * 0.5
-    return mix(knock, links)
+    knock = thump(0.15, 160, 70, 0.05) * 0.7
+    return lowpass(grit(mix(knock, links), 1.5), 2500)
 
 
 def slab_creak() -> np.ndarray:
-    """Laje de uma corrente vira: rangido lento de ferro e pedra, depois o tranco."""
-    d = 1.0
+    """Laje de uma corrente vira: rangido grave de ferro e pedra, corrente sacudindo."""
+    d = 1.1
     t = t_axis(d)
-    f = 95 + 25 * np.sin(2 * np.pi * 1.3 * t) + 8 * rng.normal(0, 1, len(t)).cumsum() / np.sqrt(len(t))
+    f = 62 + 18 * np.sin(2 * np.pi * 1.3 * t) + 6 * rng.normal(0, 1, len(t)).cumsum() / np.sqrt(len(t))
     saw = signal.sawtooth(2 * np.pi * np.cumsum(f) / SR)
-    creak = bandpass(saw, 600, 2200) * swell(d, 0.15, 0.4) * 0.35
-    grind = lowpass(brown(d), 500) * swell(d, 0.2, 0.4) * 0.4
-    rattle = mix(*[at(bell(0.3, 1300 * rng.uniform(0.9, 1.15), ratios=(1, 2.4), decays=(0.4, 0.2), amps=(1, 0.4)) * 0.12, dl)
-                   for dl in np.sort(rng.uniform(0.1, 0.85, 7))])
-    return mix(creak, grind, rattle)
+    creak = bandpass(saw, 300, 1200) * swell(d, 0.15, 0.4) * 0.5
+    grind = lowpass(brown(d), 350) * swell(d, 0.2, 0.4) * 0.6
+    rattle = mix(*[at(bell(0.35, 560 * rng.uniform(0.9, 1.15), ratios=(1, 2.4), decays=(0.4, 0.2), amps=(1, 0.3)) * 0.12, dl)
+                   for dl in np.sort(rng.uniform(0.1, 0.9, 7))])
+    return grit(mix(creak, grind, rattle), 1.6)
 
 
 def door_open() -> np.ndarray:
     """Porta de pedra: arrasta pesada e trava com um baque."""
-    d = 1.5
+    d = 1.6
     t = t_axis(d)
-    grind = lowpass(brown(d), 700) * (0.6 + 0.4 * np.sin(2 * np.pi * 7 * t) ** 2) * swell(d, 0.15, 0.35) * 0.8
-    scrape = bandpass(noise(d), 1200, 3500) * swell(d, 0.2, 0.4) * (0.5 + 0.5 * np.sin(2 * np.pi * 11 * t)) * 0.15
-    thud = at(thump(0.5, 100, 40, 0.2) * 1.0, 1.15)
-    return mix(grind, scrape, thud)
+    grind = lowpass(brown(d), 400) * (0.6 + 0.4 * np.sin(2 * np.pi * 7 * t) ** 2) * swell(d, 0.15, 0.35) * 0.9
+    scrape = bandpass(noise(d), 500, 1800) * swell(d, 0.2, 0.4) * (0.5 + 0.5 * np.sin(2 * np.pi * 11 * t)) * 0.15
+    thud = at(thump(0.6, 90, 35, 0.25) * 1.2, 1.2)
+    return grit(mix(grind, scrape, thud), 1.6)
 
 
 def moth_windup() -> np.ndarray:
-    """Mariposa avisa: asas tremulando + guincho que sobe."""
-    d = 0.5
+    """Mariposa avisa: asas batendo fundo e um chiado rouco que sobe."""
+    d = 0.55
     t = t_axis(d)
-    flutter = bandpass(noise(d), 300, 1500) * (0.5 + 0.5 * np.sign(np.sin(2 * np.pi * 32 * t))) * swell(d, 0.1, 0.1) * 0.6
-    f = 1700 + 1400 * (t / d) ** 1.5
-    screech = np.sin(2 * np.pi * np.cumsum(f) / SR + 2.5 * np.sin(2 * np.pi * 260 * t)) * swell(d, 0.25, 0.08) * 0.22
-    return mix(flutter, screech)
+    flutter = bandpass(noise(d), 150, 900) * (0.4 + 0.6 * (np.sin(2 * np.pi * 28 * t) > 0)) * swell(d, 0.1, 0.1) * 0.8
+    f = 700 + 600 * (t / d) ** 1.5
+    hiss = np.sin(2 * np.pi * np.cumsum(f) / SR + 3.0 * np.sin(2 * np.pi * 190 * t)) * swell(d, 0.25, 0.08) * 0.25
+    return lowpass(grit(mix(flutter, hiss, formant(noise(d), "i", 0.8) * swell(d, 0.3, 0.1) * 0.3), 1.8), 2800)
 
 
 def moth_dive() -> np.ndarray:
-    d = 0.4
-    air = sweep_bandpass(noise(d), 2600, 600, q=1.5) * env(d, 0.01, 0.25, 3) * 0.8
-    shriek = sine_sweep(d, 3000, 1500, 0.7) * env(d, 0.005, 0.2, 4) * 0.12
-    return mix(air, shriek)
+    d = 0.45
+    air = sweep_bandpass(noise(d), 1400, 300, q=1.4) * env(d, 0.01, 0.25, 3) * 0.9
+    shriek = sine_sweep(d, 1200, 600, 0.7) * env(d, 0.005, 0.2, 4) * 0.1
+    return grit(mix(air, shriek), 1.5)
 
 
 def oco_windup() -> np.ndarray:
-    """Oco Cinzento ergue a arma: gemido rouco e grave."""
-    d = 0.55
+    """Oco Cinzento ergue a arma: rosnado rouco, fundo."""
+    d = 0.6
     t = t_axis(d)
-    f = 72 + 10 * np.sin(2 * np.pi * 5 * t) + 18 * (t / d)
+    f = 58 + 8 * np.sin(2 * np.pi * 5 * t) + 14 * (t / d)
     saw = signal.sawtooth(2 * np.pi * np.cumsum(f) / SR)
-    growl = lowpass(saw, 700) * swell(d, 0.12, 0.2) * 0.5
-    breath = bandpass(noise(d), 300, 1400) * swell(d, 0.1, 0.2) * 0.3
-    return mix(growl, breath)
+    growl = formant(saw, "o", 0.8) * swell(d, 0.12, 0.2) * 0.8
+    breath = formant(noise(d), "u", 0.9) * swell(d, 0.1, 0.2) * 0.5
+    return grit(mix(growl, breath), 3.0)
 
 
 def oco_attack() -> np.ndarray:
-    d = 0.35
-    air = sweep_bandpass(noise(d), 300, 1200, q=1.4) * env(d, 0.03, 0.15, 3) * 0.9
-    grunt = lowpass(signal.sawtooth(2 * np.pi * np.cumsum(np.linspace(90, 60, int(d * SR))) / SR), 500) * env(d, 0.01, 0.12, 4) * 0.4
-    return mix(air, grunt)
+    d = 0.4
+    air = sweep_bandpass(noise(d), 200, 900, q=1.3) * env(d, 0.03, 0.15, 3) * 0.9
+    saw = signal.sawtooth(2 * np.pi * np.cumsum(np.linspace(85, 50, int(d * SR))) / SR)
+    grunt = formant(saw, "a", 0.8) * env(d, 0.01, 0.12, 4) * 0.7
+    return grit(mix(air, grunt), 2.2)
 
 
 def eco_recover() -> np.ndarray:
-    """Recuperar o eco perdido: um sopro ao contrário e o sino teal."""
-    d = 1.6
-    rev = (lowpass(noise(0.6), 3000) * np.linspace(0, 1, int(0.6 * SR)) ** 3) * 0.4
-    ring = at(bell(1.4, 659.25, ratios=(1.0, 2.0, 3.0, 4.2)) * 0.4, 0.58)
-    harm = at(chord(1.0, [329.63, 493.88, 659.25], 0.05, 0.8) * 0.3, 0.58)
-    return tail(mix(rev, ring, harm), 1.0, 0.35)
+    """Recuperar o eco perdido: um sopro ao contrário e um sino grave com coro."""
+    rev = (lowpass(brown(0.6), 1500) * np.linspace(0, 1, int(0.6 * SR)) ** 3) * 0.6
+    ring = at(bell(1.6, 220.0, ratios=(1.0, 2.0, 3.0), decays=(1.0, 0.5, 0.3), amps=(1, 0.3, 0.15), detune=0.003) * 0.45, 0.58)
+    voices = at(choir(1.4, [110.0, 164.8, 220.0], "o", 0.05, 1.0) * 0.5, 0.58)
+    return tail(mix(rev, ring, voices), 1.2, 0.35, 1800)
 
 
 def hazard_return() -> np.ndarray:
-    """Espinhos/abismo: o Vagante se desfaz em eco (some e volta ao chão seguro)."""
-    d = 0.9
-    dissolve = sweep_bandpass(noise(d), 3000, 500, q=3) * swell(d, 0.02, 0.6) * 0.4
-    tone = sine_sweep(d, 880, 440, 0.8) * swell(d, 0.03, 0.6) * 0.1
-    return tail(mix(dissolve, tone), 0.6, 0.3)
+    """Espinhos/abismo: o Vagante se desfaz em eco e volta ao chão seguro."""
+    d = 1.0
+    dissolve = sweep_bandpass(noise(d), 1500, 200, q=3) * swell(d, 0.02, 0.6) * 0.5
+    moan = groan(d, 120, 70, "u") * 0.3
+    return tail(mix(dissolve, moan), 0.7, 0.3, 1800)
 
 
 def ui(kind: str) -> np.ndarray:
+    def soft_bell(f: float, dur: float) -> np.ndarray:
+        return bell(dur, f, ratios=(1.0, 2.0), decays=(0.6, 0.3), amps=(1, 0.2), detune=0.002)
     if kind == "move":
-        return bell(0.12, 1760, ratios=(1.0, 2.0), decays=(0.5, 0.3), amps=(1, 0.2)) * env(0.12, 0.001, 0.05, 4) * 0.3
+        return mix(thump(0.08, 420, 260, 0.015), lowpass(noise(0.01), 1500) * 0.2) * 0.5
     if kind == "confirm":
-        a = bell(0.3, 1318.5, ratios=(1.0, 2.0), decays=(0.6, 0.3), amps=(1, 0.2))
-        b = at(bell(0.35, 1975.5, ratios=(1.0, 2.0), decays=(0.6, 0.3), amps=(1, 0.2)), 0.06)
-        return mix(a, b) * 0.3
+        return lowpass(mix(soft_bell(293.7, 0.4), at(soft_bell(440.0, 0.45), 0.06)), 2200) * 0.35
     if kind == "back":
-        return mix(bell(0.25, 1174.7, ratios=(1.0, 2.0), decays=(0.5, 0.3), amps=(1, 0.2)),
-                   at(bell(0.25, 880.0, ratios=(1.0, 2.0), decays=(0.5, 0.3), amps=(1, 0.2)), 0.05)) * 0.3
+        return lowpass(mix(soft_bell(293.7, 0.3), at(soft_bell(220.0, 0.35), 0.05)), 2000) * 0.35
     # abrir menu (pausa / Âncora)
-    return tail(bell(0.6, 587.3, ratios=(1.0, 2.0, 3.0), decays=(0.7, 0.4, 0.2), amps=(1, 0.3, 0.1)) * 0.3, 0.4, 0.3)
+    return tail(mix(soft_bell(146.8, 0.9) * 0.4, choir(0.9, [73.4, 110.0], "o", 0.1, 0.6) * 0.3), 0.6, 0.3, 1600)
 
 
 def ambience_ruinas() -> np.ndarray:
-    """Fundo das Ruínas (12 s, emenda sem costura): vento em rajadas + zumbido grave distante."""
-    d = 12.0
+    """Fundo das Ruínas (24 s em laço): ronco da terra, vento grosso, drone que "bate",
+    gemidos de pedra ao longe, desabamentos distantes e um coro quase inaudível."""
+    d = 24.0
     t = t_axis(d)
-    # componentes periódicos em 12 s (frequências múltiplas de 1/12 Hz) para o laço fechar
-    gust = 0.55 + 0.25 * np.sin(2 * np.pi * t / 12 * 2) + 0.2 * np.sin(2 * np.pi * t / 12 * 5 + 1.0)
-    wind = sweep_like_wind(d, t)
-    wind *= gust
-    drone = (np.sin(2 * np.pi * 55 * t) * 0.5 + np.sin(2 * np.pi * 82.5 * t) * 0.25
-             + np.sin(2 * np.pi * 110.25 * t) * 0.12) * (0.7 + 0.3 * np.sin(2 * np.pi * t / 12 * 3))
-    drone = lowpass(drone, 300) * 0.25
-    x = wind + drone
-    # emenda: cruza o fim com o começo (1,5 s)
-    fade = int(1.5 * SR)
+    gust = 0.55 + 0.25 * np.sin(2 * np.pi * t / d * 3) + 0.2 * np.sin(2 * np.pi * t / d * 7 + 1.0)
+    ground = rumble(d, 90) * (0.8 + 0.2 * np.sin(2 * np.pi * t / d * 2)) * 0.9
+    wind = (lowpass(brown(d), 500) * 0.8 + bandpass(noise(d), 250, 700) * 0.12) * gust
+    drone = (np.sin(2 * np.pi * 41.2 * t) + 0.8 * np.sin(2 * np.pi * 55.0 * t)
+             + 0.7 * np.sin(2 * np.pi * 58.27 * t) + 0.3 * np.sin(2 * np.pi * 82.4 * t))
+    drone = grit(drone * (0.7 + 0.3 * np.sin(2 * np.pi * t / d * 2 + 2)), 1.3) * 0.12
+    voices = choir(d, [55.0, 82.4], "u", 6.0, 8.0, breath=0.1) * 0.25
+    x = ground + wind + drone + voices
+    # eventos ao longe (com cauda grande e abafada)
+    for start, f0, f1 in ((3.0, 80, 55), (11.5, 65, 48), (18.0, 90, 62)):
+        g = tail(lowpass(groan(3.0, f0, f1, "o"), 400) * 0.25, 2.5, 0.6, 700)
+        x = mix(x, at(g, start))
+    for start in (7.5, 15.0):
+        fall = mix(thump(0.8, 70, 30, 0.4) * 0.5, lowpass(crackle(1.5, 30, 300, 1500), 1200) * env(1.5, 0.05, 1.0, 2.5) * 0.4)
+        x = mix(x, at(tail(fall, 2.0, 0.6, 700) * 0.35, start))
+    x = x[: int(d * SR) + int(2.0 * SR)]
+    x = pad(x, d + 2.0)
+    # emenda: cruza os 2 s finais com o começo
+    fade = int(2.0 * SR)
     head = x[:fade].copy()
     x = x[fade:]
     ramp = np.linspace(0, 1, fade)
@@ -517,31 +559,40 @@ def ambience_ruinas() -> np.ndarray:
     return x
 
 
-def sweep_like_wind(d: float, t: np.ndarray) -> np.ndarray:
-    base = lowpass(brown(d), 900) * 0.8
-    whistle = bandpass(noise(d), 500, 1100) * (0.5 + 0.5 * np.sin(2 * np.pi * t / 12 * 4)) * 0.12
-    return base + whistle
+def whisper_placeholder(i: int) -> np.ndarray:
+    """Sussurro provisório (até o dev gravar as falas em latim): sílabas de sopro com cor de vogal."""
+    syl = [("e", "u", "o", "a"), ("a", "e", "i", "u", "o"), ("o", "i", "a")][i]
+    parts = []
+    tcur = 0.0
+    for v in syl:
+        sd = rng.uniform(0.18, 0.32)
+        cons = highpass(noise(0.05), 2000) * env(0.05, 0.005, 0.03, 3) * 0.25
+        vow = formant(noise(sd), v, rng.uniform(0.9, 1.05)) * swell(sd, 0.05, 0.12)
+        parts.append(at(mix(cons, at(vow, 0.03)), tcur))
+        tcur += sd + rng.uniform(0.02, 0.12)
+    return highpass(mix(*parts), 250)
 
 
 def main() -> None:
+    global OUT
     os.makedirs(OUT, exist_ok=True)
     for i in range(3):
-        save(f"swing_{i + 1}", swing(i), -3, soften=7000)
-        save(f"hit_{i + 1}", hit_flesh(i), -1, soften=6500)
-    save("hit_stone", hit_stone(), -2, soften=8000)
-    save("enemy_death", enemy_death())
-    save("player_hurt", player_hurt(), -1, soften=5500)
-    save("player_death", player_death())
+        save(f"swing_{i + 1}", swing(i), -3, soften=3500)
+        save(f"hit_{i + 1}", hit_flesh(i), -1, soften=3800)
+    save("hit_stone", hit_stone(), -2, soften=3500)
+    save("enemy_death", enemy_death(), soften=3500)
+    save("player_hurt", player_hurt(), -1, soften=3500)
+    save("player_death", player_death(), soften=3000)
     for i in range(4):
-        save(f"step_{i + 1}", step(i), -6)
-    save("jump", jump(), -6)
-    save("land", land(False), -4)
-    save("land_heavy", land(True))
-    save("dash", dash(), -2, soften=5000)
-    save("cast", cast(), -2)
-    save("spell_impact", spell_impact(), -2)
-    save("pogo", pogo(True))
-    save("pogo_soft", pogo(False), -3)
+        save(f"step_{i + 1}", step(i), -6, soften=2500)
+    save("jump", jump(), -6, soften=2500)
+    save("land", land(False), -4, soften=3000)
+    save("land_heavy", land(True), soften=3000)
+    save("dash", dash(), -2, soften=3000)
+    save("cast", cast(), -2, soften=3500)
+    save("spell_impact", spell_impact(), -2, soften=3500)
+    save("pogo", pogo(True), soften=3000)
+    save("pogo_soft", pogo(False), -3, soften=3000)
     save("heal", heal(), -2)
     save("anchor_light", anchor_light())
     save("anchor_rest", anchor_rest(), -3)
@@ -549,7 +600,7 @@ def main() -> None:
     save("item_get", item_get(), -2)
     save("ability_get", ability_get())
     save("amber_burn", amber_burn())
-    save("wall_break", wall_break(), -1, soften=6000)
+    save("wall_break", wall_break(), -1, soften=3500)
     for i in range(2):
         save(f"chain_{i + 1}", chain_clink(i), -4)
     save("slab_creak", slab_creak(), -3)
@@ -561,8 +612,15 @@ def main() -> None:
     save("eco_recover", eco_recover(), -2)
     save("hazard_return", hazard_return(), -3)
     for k in ("move", "confirm", "back", "open"):
-        save(f"ui_{k}", ui(k), -6)
-    save("amb_ruinas", ambience_ruinas(), -6)
+        save(f"ui_{k}", ui(k), -6, soften=2500)
+    save("amb_ruinas", ambience_ruinas(), -6, soften=2500)
+    # sussurros provisórios: o dev troca pelas falas gravadas (ver docs/05_ai_handoffs/sussurros_latim.md)
+    sfx_out = OUT
+    OUT = os.path.join(os.path.dirname(__file__), "..", "..", "assets", "audio", "ambience", "sussurros")
+    os.makedirs(OUT, exist_ok=True)
+    for i in range(3):
+        save(f"provisorio_{i + 1}", whisper_placeholder(i), -3, soften=5000)
+    OUT = sfx_out
 
 
 if __name__ == "__main__":

@@ -7,7 +7,9 @@ extends SceneTree
 ## - os buses SFX (com reverberação) e Ambience existem;
 ## - o intervalo mínimo ("gap") impede o mesmo som duas vezes no mesmo instante;
 ## - a sala liga o vento em laço, e a sala seguinte continua o mesmo laço (não recomeça);
-## - correr toca passos, golpear toca o corte, acertar o dummy toca o impacto.
+## - a área das Ruínas carrega os sussurros (pasta) e eles tocam no bus "Ecos";
+## - correr toca passos, golpear toca o corte;
+## - pousar numa laje pendurada toca o pouso no bus "SFXSeco" (menos reverberação); no chão, no "SFX".
 ## Sem tipos do jogo (ver room_transition_check.gd).
 
 const DIR := "res://scenes/world/ruinas/"
@@ -41,6 +43,15 @@ func _count(prefix: String) -> int:
 		if f.begins_with(prefix):
 			n += 1
 	return n
+
+## Bus de quem está tocando um arquivo que começa com `prefix` ("" se ninguém).
+func _bus_of(prefix: String) -> StringName:
+	for child in audio.get_children():
+		if child is AudioStreamPlayer2D and child.get("playing"):
+			var stream: AudioStream = child.get("stream")
+			if stream != null and stream.resource_path.get_file().begins_with(prefix):
+				return child.get("bus")
+	return &""
 
 func _stop_all() -> void:
 	for child in audio.get_children():
@@ -108,6 +119,7 @@ func _run() -> void:
 	Input.action_press("move_right")
 	await wait(0.5)
 	check(not step_timer.is_stopped(), "correndo: o timer de passos roda")
+	check(_count("step_") >= 1, "correndo: toca passo (%s)" % [_playing()])
 	Input.action_release("move_right")
 	await wait(0.2)
 	check(step_timer.is_stopped(), "parado: sem passos")
@@ -117,6 +129,45 @@ func _run() -> void:
 	_press("attack")
 	await wait(0.05)
 	check(_count("swing_") >= 1, "golpe toca o corte (%s)" % [_playing()])
+
+	# sussurros dos ecos
+	var whispers: Node = audio.call("whispers")
+	check(int(whispers.call("count")) >= 1, "Ruínas: sussurros carregados (%d)" % int(whispers.call("count")))
+	whispers.call("whisper")
+	await process_frame
+	check(bool(whispers.call("is_whispering")), "sussurro toca")
+	var wp: AudioStreamPlayer2D = null
+	for c in whispers.get_children():
+		if c is AudioStreamPlayer2D:
+			wp = c
+	check(wp != null and wp.bus == &"Ecos", "sussurro no bus Ecos")
+	var cam := root.get_viewport().get_camera_2d()
+	check(wp != null and cam != null and absf(wp.global_position.x - cam.get_screen_center_position().x) >= 200.0,
+		"sussurro vem de um lado da câmera")
+
+	# pouso: chão (SFX) e laje (SFXSeco)
+	change_scene_to_file(DIR + "ruinas_04_salao.tscn")
+	await wait(0.6)
+	for e: Node in current_scene.get_node("Enemies").get_children():
+		e.queue_free()
+	p = current_scene.get_node("Player")
+	var slab: Node2D = null
+	for s: Node in current_scene.get_node("Slabs").get_children():
+		if int(s.get("chain_count")) == 2:
+			slab = s
+			break
+	check(slab != null, "Salão tem laje de 2 correntes")
+	if slab != null:
+		_stop_all()
+		p.global_position = Vector2(slab.global_position.x, slab.global_position.y - 28.0 - 70.0) # 70 px: velocidade de pouso ~370 px/s
+		p.velocity = Vector2.ZERO
+		var bus := &""
+		for i in 90:
+			await physics_frame
+			bus = _bus_of("land")
+			if bus != &"":
+				break
+		check(bus == &"SFXSeco", "pouso na laje: mesmo som, bus seco (%s)" % bus)
 
 	print("FALHAS: %d" % fails)
 	quit(1 if fails > 0 else 0)

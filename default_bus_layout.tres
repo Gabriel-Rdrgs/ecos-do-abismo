@@ -1,13 +1,37 @@
-[gd_resource type="AudioBusLayout" load_steps=2 format=3]
+[gd_resource type="AudioBusLayout" load_steps=5 format=3]
 
 [sub_resource type="AudioEffectReverb" id="AudioEffectReverb_ruina"]
 resource_name = "Reverb"
-room_size = 0.55
-damping = 0.6
+room_size = 0.6
+damping = 0.85
 spread = 0.8
-hipass = 0.15
+hipass = 0.05
 dry = 1.0
-wet = 0.14
+wet = 0.16
+
+[sub_resource type="AudioEffectReverb" id="AudioEffectReverb_seco"]
+resource_name = "Reverb"
+room_size = 0.3
+damping = 0.9
+spread = 0.5
+hipass = 0.05
+dry = 1.0
+wet = 0.04
+
+[sub_resource type="AudioEffectReverb" id="AudioEffectReverb_ecos"]
+resource_name = "Reverb"
+predelay_msec = 80.0
+predelay_feedback = 0.3
+room_size = 0.95
+damping = 0.7
+spread = 1.0
+hipass = 0.1
+dry = 0.45
+wet = 0.6
+
+[sub_resource type="AudioEffectLowPassFilter" id="AudioEffectLowPassFilter_ecos"]
+resource_name = "LowPassFilter"
+cutoff_hz = 3200.0
 
 [resource]
 bus/1/name = &"SFX"
@@ -18,9 +42,27 @@ bus/1/volume_db = 0.0
 bus/1/send = &"Master"
 bus/1/effect/0/effect = SubResource("AudioEffectReverb_ruina")
 bus/1/effect/0/enabled = true
-bus/2/name = &"Ambience"
+bus/2/name = &"SFXSeco"
 bus/2/solo = false
 bus/2/mute = false
 bus/2/bypass_fx = false
-bus/2/volume_db = -4.0
+bus/2/volume_db = 0.0
 bus/2/send = &"Master"
+bus/2/effect/0/effect = SubResource("AudioEffectReverb_seco")
+bus/2/effect/0/enabled = true
+bus/3/name = &"Ambience"
+bus/3/solo = false
+bus/3/mute = false
+bus/3/bypass_fx = false
+bus/3/volume_db = -4.0
+bus/3/send = &"Master"
+bus/4/name = &"Ecos"
+bus/4/solo = false
+bus/4/mute = false
+bus/4/bypass_fx = false
+bus/4/volume_db = -6.0
+bus/4/send = &"Ambience"
+bus/4/effect/0/effect = SubResource("AudioEffectLowPassFilter_ecos")
+bus/4/effect/0/enabled = true
+bus/4/effect/1/effect = SubResource("AudioEffectReverb_ecos")
+bus/4/effect/1/enabled = true

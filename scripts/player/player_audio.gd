@@ -46,13 +46,20 @@ func _on_step_timer_timeout() -> void:
 	_play(&"step")
 	step_timer.start(0.3)
 
+## Numa laje pendurada é o mesmo som do chão, só que "seco" (menos reverberação): a laje é
+## uma pedra solta no ar, sem o salão inteiro ecoando embaixo dela.
 func _on_landed(fall_speed: float) -> void:
+	var bus := &"SFXSeco" if _on_hanging_slab() else &"SFX"
 	if fall_speed >= LAND_HEAVY_SPEED:
-		_play(&"land_heavy")
+		_play(&"land_heavy", 0.0, bus)
 	elif fall_speed >= LAND_MIN_SPEED:
 		# pousos médios um pouco mais fortes que os leves
 		var k := (fall_speed - LAND_MIN_SPEED) / (LAND_HEAVY_SPEED - LAND_MIN_SPEED)
-		_play(&"land", -4.0 + 4.0 * k)
+		_play(&"land", -4.0 + 4.0 * k, bus)
+
+func _on_hanging_slab() -> bool:
+	var hit := player.get_last_slide_collision()
+	return hit != null and hit.get_collider() is Node and (hit.get_collider() as Node).is_in_group(&"hanging_slab_body")
 
 func _on_jumped() -> void:
 	_play(&"jump")
@@ -75,5 +82,5 @@ func _on_heal_applied(_healed: int) -> void:
 func _on_hazard_return_started() -> void:
 	_play(&"hazard_return")
 
-func _play(id: StringName, volume_offset: float = 0.0) -> void:
-	AudioManager.play(id, player.global_position, volume_offset)
+func _play(id: StringName, volume_offset: float = 0.0, bus: StringName = &"SFX") -> void:
+	AudioManager.play(id, player.global_position, volume_offset, bus)
