@@ -454,7 +454,7 @@ Duas opções (decidir na implementação):
 
 - **Conceito:** os Colossos choravam uma seiva que endurecia em âmbar e guardava memórias da era de harmonia com os Ecos. O Eco-Vagante esmaga uma **Lasca de Âmbar** contra a runa do peito e absorve essa memória: as rachaduras do corpo se fecham.
 - **Lascas de Âmbar** (cargas de cura): começam em 3; cada uma cura 150 HP depois de 0,7 s exposto (dano interrompe e a lasca se perde). Recarregam ao descansar numa Âncora de Eco.
-- **Veio de Âmbar** (upgrade): encontrado em restos de colossos; +1 lasca para sempre, coletado uma vez só.
+- **Veio de Âmbar** (upgrade, raro: um por nível): encontrado em restos de colossos; dá um **Âmbar de Colosso** (fica na bolsa, coletado uma vez só). Só ao **queimá-lo numa Âncora de Eco** (opção do menu da Âncora) ele vira +1 lasca para sempre: a memória do colosso é oferecida à chama.
 - Cor da cura: **âmbar quente**, distinta do teal (Eco), do azul (mana) e do vermelho (vida).
 - Arte: `docs/05_ai_handoffs/prompts_arte_ambar.md`.
 - **Eco Residual:** ao levar dano, a parte perdida fica como rastro claro na barra de vida por **2 s** (cada novo dano reinicia); cada golpe de espada nesse tempo recupera **25% do dano causado**, até o rastro acabar. Incentiva contra-atacar em vez de fugir. A magia não recupera.
@@ -469,7 +469,8 @@ Duas opções (decidir na implementação):
 - **Menu da Âncora** (o jogo pausa):
   1. **Subir de nível** — gasta Eco. Cada nível dá +1 em um atributo (VIG, STA, STR, DEX, INT, FTH). Escolhe-se vários pontos de uma vez e só ao confirmar o Eco é gasto; a tela mostra o efeito na vida, stamina, mana e dano.
      - Custo ("curva Souls"): `custo(nível) = 80 × 1,1^(nível − 2)` (arredondado). Nível 2: 80 · 3: 88 · 5: 106 · 10: 171 · 20: 444. Atributo máximo: 99. Valores para protótipo, ajustáveis por playtest.
-  2. **Memórias** — organizar a build. Tudo que define a build só troca numa Âncora: magias preparadas, relíquias em uso e, no futuro, armas.
+  2. **Queimar âmbar** (só com Âmbar de Colosso na bolsa) — oferece o âmbar à chama: +1 Lasca de Âmbar máxima.
+  3. **Memórias** — organizar a build. Tudo que define a build só troca numa Âncora: magias preparadas, relíquias em uso e, no futuro, armas.
      - **Espaços de memória:** cada magia/relíquia ocupa de 1 a 3 espaços (como os amuletos de Hollow Knight).
      - **Capacidade:** `3 + 1 a cada 4 pontos de INT+FTH acima de 19 (o inicial) + Fragmentos de Memória`. Ex.: INT+FTH 23 → 4, 27 → 5.
      - Magias têm requisito de atributo para equipar (Dardo INT 10, Lança INT 14).

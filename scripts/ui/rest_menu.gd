@@ -3,7 +3,9 @@ class_name RestMenu
 
 ## Menu da Âncora de Eco. Abre quando o player descansa com E (o Checkpoint chama
 ## o grupo "rest_menu"). Pausa o jogo enquanto está aberto.
-## Tela principal: Subir de nível · Memórias · Levantar.
+## Tela principal: Subir de nível · Memórias · Queimar âmbar (só com Âmbar de Colosso na bolsa) · Levantar.
+## Queimar âmbar: o menu some, o âmbar voa do player para a chama da Âncora e queima (AmberOffering);
+## vira +1 Lasca de Âmbar máxima, o letreiro aparece e o menu volta.
 ## Memórias: equipar magias e relíquias (MemoryPanel, cena própria).
 ## Painel de nível: escolha os pontos (↑↓ escolhe o atributo, ←→ ou −/+ muda),
 ## veja o custo e os efeitos, e Confirme. Só ao confirmar o Eco é gasto.
@@ -26,6 +28,7 @@ const OPEN_TIME: float = 0.45
 const CLOSE_TIME: float = 0.25
 const BANNER_FADE: float = 0.4
 const BANNER_HOLD: float = 0.8
+const OFFERING: Script = preload("res://scripts/vfx/amber_offering.gd")
 
 @onready var root: Control = $Root
 @onready var title: Label = $Root/Title
@@ -36,6 +39,7 @@ const BANNER_HOLD: float = 0.8
 @onready var main_menu: VBoxContainer = $Root/Main
 @onready var level_button: Button = $Root/Main/LevelButton
 @onready var memory_button: Button = $Root/Main/MemoryButton
+@onready var offer_button: Button = $Root/Main/OfferButton
 @onready var leave_button: Button = $Root/Main/LeaveButton
 @onready var level_panel: Control = $Root/LevelPanel
 @onready var level_label: Label = $Root/LevelPanel/Header/LevelLabel
@@ -55,6 +59,8 @@ var _rows: Dictionary = {}
 ## Por efeito: o Label do valor.
 var _effect_values: Dictionary = {}
 var _closing: bool = false
+## Onde fica a chama da Âncora aberta (o âmbar queima ali).
+var _flame_point: Vector2 = Vector2.INF
 ## Posições originais (as animações partem de um deslocamento e voltam para elas).
 var _title_y: float
 var _main_y: float
@@ -67,7 +73,8 @@ func _ready() -> void:
 	_use_lining_numbers()
 	_build_stat_rows()
 	_build_effect_rows()
-	MenuButtons.setup([level_button, memory_button, leave_button, confirm_button, back_button])
+	MenuButtons.setup([level_button, memory_button, offer_button, leave_button, confirm_button, back_button])
+	offer_button.pressed.connect(_on_offer_pressed)
 	level_button.pressed.connect(_show_level_panel)
 	memory_button.pressed.connect(_show_memory_panel)
 	memory_panel.back.connect(_show_main)
@@ -85,8 +92,10 @@ func _unhandled_input(event: InputEvent) -> void:
 		else:
 			close()
 
-func open(player: Player) -> void:
+## flame_point: posição (no mundo) da chama da Âncora, para o âmbar queimar ali.
+func open(player: Player, flame_point := Vector2.INF) -> void:
 	_player = player
+	_flame_point = flame_point
 	_closing = false
 	root.visible = true
 	get_tree().paused = true
@@ -162,8 +171,42 @@ func _show_main() -> void:
 	level_panel.visible = false
 	memory_panel.visible = false
 	main_menu.visible = true
+	_update_offer_button()
 	_fade_in(main_menu)
 	(memory_button if from_memories else level_button).grab_focus()
+
+## "Queimar âmbar (2)": só aparece com Âmbar de Colosso na bolsa.
+func _update_offer_button() -> void:
+	var raw := _player.amber.raw if _player != null else 0
+	offer_button.visible = raw > 0
+	offer_button.text = "Queimar âmbar" if raw <= 1 else "Queimar âmbar (%d)" % raw
+
+func _on_offer_pressed() -> void:
+	if _player == null or _player.amber.raw <= 0 or _closing:
+		return
+	_closing = true # sem outros botões enquanto queima
+	var hide_menu := create_tween()
+	hide_menu.tween_property(root, "modulate:a", 0.0, 0.25)
+	var flame := _flame_point if _flame_point != Vector2.INF else _player.global_position + Vector2(40, -40)
+	var offering: Node2D = OFFERING.new()
+	_player.get_parent().add_child(offering)
+	offering.call("play", _player.global_position + Vector2(0, -20), flame)
+	offering.connect("burned", _on_amber_burned)
+	offering.connect("finished", _on_offering_finished)
+
+## O âmbar pegou fogo na chama: aqui ele vira a lasca (a HUD pulsa).
+func _on_amber_burned() -> void:
+	_player.amber.offer()
+	_player.amber.refill()
+	show_banner("O âmbar queima na Âncora", "+1 Lasca de Âmbar")
+
+func _on_offering_finished() -> void:
+	_closing = false
+	GameManager.save_progress()
+	_update_offer_button()
+	var show_menu := create_tween()
+	show_menu.tween_property(root, "modulate:a", 1.0, 0.3)
+	(offer_button if offer_button.visible else level_button).grab_focus()
 
 func _show_memory_panel() -> void:
 	main_menu.visible = false

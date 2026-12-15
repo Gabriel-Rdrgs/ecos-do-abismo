@@ -296,7 +296,8 @@ já devem ser construídas com as lajes e a linguagem de buracos novas.
 - [x] (b9) Arte do colosso integrada; colisão segue o contorno da arte. Variação `_b` (capuz rachado, espada quebrada) no 2º colosso.
 - [x] (b10) Pedido do dev: nada solto no ar — beirais de parede com escora (arte da referência do dev), colunas de sustentação sob os andares largos da Escadaria, desvio do Salão refeito; teste automático para pedra/plataforma solta.
 - [x] (b11) Área 3 (Limiar) refeita: fosso de espinhos que ensina o golpe para baixo perto da Âncora, colunata partida, beiral, laje de uma corrente, abóbada no lugar do vazio de cima.
-- [x] (b13) Coleta com cerimônia: item útil (âmbar, memória) pausa e entra no player; habilidade essencial (Dash) abre a tela de nova habilidade com arte única.
+- [x] (b14) Pedido do dev: âmbar com coleta comum; a lasca vem ao queimá-lo na Âncora. Colosso sem corte reto nem fresta no pé.
+- [x] (b13) Coleta com cerimônia: memória pausa e entra no player; habilidade essencial (Dash) abre a tela de nova habilidade com arte única.
 - [x] (b12) Cura rara: um único Veio de Âmbar no nível 1, na sala 7 (antes do chefe). Os Veios das salas 2–4 saíram (o nicho secreto da Escadaria agora guarda um Fragmento de Memória).
 
 ## Perguntas antes de implementar

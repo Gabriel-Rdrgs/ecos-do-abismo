@@ -652,15 +652,24 @@ def _build_colossus_one(source: Path, texture: str) -> None:
     bottom = round(top + COLOSSUS_TILES[1] * tile)                        # chão da sala (linha 12)
     crop = rgba[top:bottom, :round(COLOSSUS_TILES[0] * tile)]
     out = _resized(crop, COLOSSUS_TILES[0] * COLOSSUS_TILE_OUT, COLOSSUS_TILES[1] * COLOSSUS_TILE_OUT).copy()
-    # a pilha de entulho chega cortada reta na borda direita: desfaz em declive irregular de pedras soltas
-    # (o Colossus tira a colisão do contorno da imagem, então o declive também vale para o player)
+    # o pé da arte tem que encostar no chão: a pintura às vezes termina alguns px acima da linha 12;
+    # estica a última linha opaca de cada coluna até embaixo (senão o colosso parece flutuar)
+    h = out.shape[0]
+    for x in range(out.shape[1]):
+        rows = np.nonzero(out[:, x, 3] > 128)[0]
+        if rows.size and rows.max() > h * 0.85 and rows.max() < h - 1:
+            out[rows.max() + 1:, x] = out[rows.max(), x]
+    # a pilha de entulho chega cortada reta na borda direita: desfaz em declive de pedras soltas no
+    # último tile (suave no começo, para o topo do entulho continuar pisável; íngreme no fim).
+    # O Colossus tira a colisão do contorno da imagem, então o declive também vale para o player.
     t = COLOSSUS_TILE_OUT
     rng = np.random.default_rng(7)
-    x0 = round(COLOSSUS_TILES[0] * t - 0.5 * t)
-    rubble_top = 9 * t
+    x0 = round(COLOSSUS_TILES[0] * t - 1.0 * t)
+    rubble_top = int(np.median([np.nonzero(out[:, x, 3] > 128)[0].min() for x in range(x0 - t, x0)]))
     for x in range(x0, out.shape[1]):
-        k = (x - x0) / (out.shape[1] - x0)
-        cut = rubble_top + int(k ** 0.8 * 3 * t + rng.integers(-5, 6))
+        k = (x - x0) / (out.shape[1] - 1 - x0)
+        cut = rubble_top + int(k ** 2.2 * (h - rubble_top) + rng.integers(-4, 5) * k)
+        cut = min(cut, h - 1)
         out[:cut, x, 3] = 0
         out[cut:cut + 3, x, 3] = (out[cut:cut + 3, x, 3] * 0.6).astype(np.uint8)
     print("%s: tile na imagem = %.1f px" % (source.name, tile))

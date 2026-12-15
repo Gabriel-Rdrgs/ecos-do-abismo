@@ -106,8 +106,8 @@ func _checks() -> void:
 	# pega o Veio de Âmbar da sala B
 	var vein = current_scene.get_node("AmberVein")
 	p.global_position = vein.global_position
-	await wait(1.8) # cerimônia (jogo pausado) até o âmbar entrar no player
-	check(p.amber.upgrades == 1, "veio coletado")
+	await wait(0.6) # o âmbar voa até o player (sem pausar)
+	check(p.amber.raw == 1, "veio coletado: Âmbar de Colosso na bolsa")
 	check(gm().collected_items.has(B + "::AmberVein"), "chave com a cena: %s" % str(gm().collected_items))
 
 	# morre na sala B
@@ -122,7 +122,7 @@ func _checks() -> void:
 	p = cur_player()
 	check(p.global_position.distance_to(Vector2(100, 207)) < 4, "no ponto de renascimento: %s" % p.global_position)
 	check(p.eco == 0 and p.current_hp == p.max_hp and not p.is_dead, "vivo, cheio e sem eco")
-	check(p.amber.upgrades == 1 and p.amber.current_shards == 4, "veio mantido e lascas cheias: %d/%d" % [p.amber.current_shards, p.amber.max_shards])
+	check(p.amber.raw == 1 and p.amber.current_shards == p.amber.max_shards, "âmbar mantido na bolsa e lascas cheias: %d/%d" % [p.amber.current_shards, p.amber.max_shards])
 	check(_find_shadow() == null, "sem sombra na sala A")
 
 	# volta para B: veio não volta, sombra está lá
@@ -148,7 +148,7 @@ func _checks() -> void:
 	check(current_scene.scene_file_path == A, "continuar abre A")
 	cp = current_scene.get_node("Checkpoint")
 	check(cp.is_lit, "altar aceso ao continuar")
-	check(cur_player().amber.upgrades == 1, "veio no save")
+	check(cur_player().amber.raw == 1, "âmbar da bolsa no save")
 	check(gm().has_lost_eco and gm().eco_lost_scene == B, "sombra continua em B no save")
 
 	# saves antigos (sem cena nas chaves)

@@ -116,7 +116,7 @@ func _open_menu() -> void:
 		_on_menu_closed() # fase sem menu: só levanta
 		return
 	menu.closed.connect(_on_menu_closed, CONNECT_ONE_SHOT)
-	menu.open(_rester)
+	menu.open(_rester, flame.global_position)
 
 func _on_menu_closed() -> void:
 	if is_instance_valid(_rester):

@@ -363,6 +363,7 @@ func _player_data(player: Player, with_vitals: bool) -> Dictionary:
     var data := {
         "eco": player.eco,
         "amber_upgrades": player.amber.upgrades,
+        "amber_raw": player.amber.raw,
         "stats": player.stats.to_dict(),
         "memories": player.memories.to_dict(),
         "abilities": player.abilities.to_list(),
@@ -389,6 +390,7 @@ func _apply_player_data(player: Player, pd: Dictionary) -> void:
         player.abilities.from_list(pd["abilities"])
     # "flask_upgrades": nome antigo (antes do Âmbar dos Colossos)
     player.amber.set_upgrades(int(pd.get("amber_upgrades", pd.get("flask_upgrades", 0))))
+    player.amber.set_raw(int(pd.get("amber_raw", 0)))
 
     var vitals: Variant = pd.get("vitals")
     if vitals is Dictionary:

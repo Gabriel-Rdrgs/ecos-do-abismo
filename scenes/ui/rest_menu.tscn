@@ -66,6 +66,11 @@ custom_minimum_size = Vector2(340, 58)
 layout_mode = 2
 text = "Memórias"
 
+[node name="OfferButton" type="Button" parent="Root/Main"]
+custom_minimum_size = Vector2(340, 58)
+layout_mode = 2
+text = "Queimar âmbar"
+
 [node name="LeaveButton" type="Button" parent="Root/Main"]
 custom_minimum_size = Vector2(340, 58)
 layout_mode = 2

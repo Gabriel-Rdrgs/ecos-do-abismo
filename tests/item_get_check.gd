@@ -3,7 +3,8 @@ extends SceneTree
 ## Teste automático das cerimônias de coleta, sem abrir o jogo.
 ## Como rodar (na raiz do projeto):
 ##     godot --headless --path . -s res://tests/item_get_check.gd
-## Veio de Âmbar (sala 7): o jogo pausa, o âmbar entra no player, a lasca máxima sobe e o jogo volta.
+## Veio de Âmbar (sala 7): coleta comum, sem pausar; vira Âmbar de Colosso na bolsa (e no save).
+## Queimar na Âncora (botão do menu): o âmbar sai da bolsa e vira +1 lasca máxima.
 ## Dash (sala 6): depois do âmbar subir, abre a tela "Nova habilidade" (jogo pausado); antes do tempo
 ## mínimo, J não fecha; depois fecha e o jogo volta, com a habilidade ganha.
 ## O save é guardado antes e devolvido no fim. Sem tipos do jogo (ver room_transition_check.gd).
@@ -40,20 +41,41 @@ func _run() -> void:
 		DirAccess.copy_absolute(SAVE, BACKUP)
 	root.get_node("GameManager").new_game()
 
-	# Veio de Âmbar
+	# Veio de Âmbar: coleta comum (sem pausa) — vira Âmbar de Colosso na bolsa
 	change_scene_to_file(DIR + "ruinas_07_ancora_colosso.tscn")
 	await wait(0.8)
 	var p: Node2D = current_scene.get_node("Player")
+	var amber: Node = p.get("amber")
 	var vein: Node2D = current_scene.get_node("Items/VeioDeAmbar")
-	var max0: int = p.get("amber").get("max_shards")
+	var max0: int = amber.get("max_shards")
 	p.global_position = vein.global_position
 	await wait(0.2)
-	check(paused, "âmbar: o jogo pausa na cerimônia")
-	check(int(p.get("amber").get("max_shards")) == max0, "âmbar: a lasca só conta quando ele entra no player")
-	await wait(2.2)
-	check(not paused, "âmbar: o jogo volta sozinho")
-	check(int(p.get("amber").get("max_shards")) == max0 + 1, "âmbar: +1 lasca máxima (%d → %d)" % [max0, int(p.get("amber").get("max_shards"))])
+	check(not paused, "âmbar: pegar não pausa o jogo")
+	check(int(amber.get("raw")) == 1, "âmbar: vai para a bolsa como Âmbar de Colosso")
+	check(int(amber.get("max_shards")) == max0, "âmbar: a lasca ainda não conta (só queimando na Âncora)")
+	await wait(0.8)
 	check(not is_instance_valid(vein), "âmbar: o veio some")
+	var save: Dictionary = root.get_node("SaveManager").load_game()
+	check(int((save.get("player", {}) as Dictionary).get("amber_raw", -1)) == 1 or str(save).contains("\"amber_raw\": 1"),
+		"âmbar: o save guarda o âmbar na bolsa")
+
+	# Queimar na Âncora: menu da Âncora, botão "Queimar âmbar"
+	var menu: Node = current_scene.get_node("RestMenu")
+	var anchor: Node2D = current_scene.get_node("Checkpoint")
+	menu.call("open", p, anchor.global_position + Vector2(0, -49))
+	await wait(0.6)
+	var offer: Button = menu.get_node("Root/Main/OfferButton")
+	check(offer.visible, "Âncora: aparece \"Queimar âmbar\" com âmbar na bolsa")
+	offer.pressed.emit()
+	await wait(0.3)
+	check(paused, "Âncora: jogo continua pausado enquanto queima")
+	await wait(2.0)
+	check(int(amber.get("raw")) == 0, "Âncora: o âmbar saiu da bolsa")
+	check(int(amber.get("max_shards")) == max0 + 1, "Âncora: +1 lasca máxima (%d → %d)" % [max0, int(amber.get("max_shards"))])
+	check(not offer.visible, "Âncora: sem âmbar, o botão some")
+	menu.call("close")
+	await wait(0.6)
+	check(not paused, "Âncora: levanta e o jogo volta")
 
 	# Dash
 	change_scene_to_file(DIR + "ruinas_06_galeria.tscn")
