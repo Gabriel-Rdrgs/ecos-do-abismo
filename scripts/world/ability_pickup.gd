@@ -14,8 +14,9 @@ const PICKUP_VFX: PackedScene = preload("res://scenes/vfx/vfx_eco_impact.tscn")
 @export var ability_id: StringName = PlayerAbilities.DASH
 @export var title: String = "Dash"
 @export var subtitle: String = "Um avanço rápido que cruza vãos e escapa de golpes."
-## Lore (linha poética embaixo das teclas, na tela de "Nova habilidade").
-@export var lore: String = "Dizem que o Colosso Veloz não corria: ele esquecia a distância."
+## Lore (linha poética embaixo das teclas, na tela de "Nova habilidade"). Vazio: usa a do
+## Inventário (data/items/<ability_id>.tres), para o texto ficar num lugar só.
+@export var lore: String = ""
 ## Arte única da habilidade (medalhão) e as teclas mostradas na tela.
 @export var art: Texture2D = preload("res://assets/ui/habilidades/habilidade_dash.png")
 @export var keys: Array[Texture2D] = [preload("res://assets/ui/teclas/pequenas/tecla_shift.png")]
@@ -41,7 +42,14 @@ func _on_body_entered(body: Node2D) -> void:
 	seq.finished.connect(_on_absorbed)
 	hide()
 
+## A lore mostrada: a do export ou, vazia, a do item da habilidade no Inventário.
+func lore_text() -> String:
+	if not lore.is_empty():
+		return lore
+	var info := ItemData.find(str(ability_id))
+	return info.lore if info != null else ""
+
 ## Entrou no player: a tela de "Nova habilidade".
 func _on_absorbed() -> void:
-	AbilityGetScreen.open(get_tree(), title, subtitle, art, keys, PackedStringArray(), lore)
+	AbilityGetScreen.open(get_tree(), title, subtitle, art, keys, PackedStringArray(), lore_text())
 	queue_free()

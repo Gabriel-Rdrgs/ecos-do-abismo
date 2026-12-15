@@ -4,11 +4,13 @@ extends SceneTree
 ## Como rodar (na raiz do projeto):
 ##     godot --headless --path . -s res://tests/lore_check.gd
 ## Confere:
-## - as 7 lápides das Ruínas têm texto (data/lore/<id>.tres com título e texto), sem repetir;
+## - as 3 lápides das Ruínas (salas 5, 7 e 9) têm texto (data/lore/<id>.tres com título e texto), sem repetir;
 ## - perto da lápide aparece "Ler"; E abre a tela de leitura: o jogo pausa e o som abafa;
 ##   Esc com a tela aberta não abre o menu de pausa nem fecha antes do tempo; E fecha e tudo volta;
 ## - toda memória (magia/relíquia) tem lore; a tela de Memórias tem o campo dela;
-## - a tela de "Nova habilidade" mostra a lore do Dash.
+## - a tela de "Nova habilidade" mostra a lore do Dash;
+## - Inventário (menu de pausa): todo item tem descrição e lore; a lista mostra Eco, Lascas de Âmbar e
+##   as memórias conhecidas; a linha selecionada mostra a lore; Esc volta ao menu (o jogo segue pausado).
 ## O save é guardado antes e devolvido no fim. Sem tipos do jogo (ver room_transition_check.gd).
 
 const DIR := "res://scenes/world/ruinas/"
@@ -47,6 +49,7 @@ func _run() -> void:
 	await _check_reading()
 	_check_memories()
 	await _check_ability_screen()
+	await _check_inventory()
 	root.get_node("SaveManager").delete_save()
 	if had_save:
 		DirAccess.copy_absolute(BACKUP, SAVE)
@@ -75,17 +78,19 @@ func _check_texts() -> void:
 	var unique := {}
 	for i in ids:
 		unique[i] = true
-	check(ids.size() == 7, "7 lápides com lore nas Ruínas (%d)" % ids.size())
+	check(ids.size() == 3, "3 lápides com lore nas Ruínas (%d)" % ids.size())
 	check(missing.is_empty(), "toda lápide tem título e texto %s" % [missing])
 	check(unique.size() == ids.size(), "nenhum texto repetido")
 
 func _check_reading() -> void:
-	change_scene_to_file(DIR + "ruinas_03_limiar.tscn")
+	change_scene_to_file(DIR + "ruinas_07_ancora_colosso.tscn")
 	await wait(1.0)
-	for e: Node in current_scene.get_node("Enemies").get_children():
-		e.queue_free()
+	var enemies := current_scene.get_node_or_null("Enemies")
+	if enemies != null:
+		for e: Node in enemies.get_children():
+			e.queue_free()
 	var p: CharacterBody2D = current_scene.get_node("Player")
-	var stone: Node2D = current_scene.get_node("Decor/Lapide_estela_limiar")
+	var stone: Node2D = current_scene.get_node("Decor/Lapide_estela_vagantes")
 	p.global_position = stone.global_position + Vector2(20, -30)
 	await wait(0.8)
 	check(stone.get_node("Prompt").visible, "perto da lápide aparece \"Ler\"")
@@ -121,7 +126,7 @@ func _check_memories() -> void:
 
 func _check_ability_screen() -> void:
 	var pickup: Node = (load("res://scenes/world/ability_pickup.tscn") as PackedScene).instantiate()
-	var lore := str(pickup.get("lore"))
+	var lore := str(pickup.call("lore_text"))
 	pickup.free()
 	check(lore.length() > 20, "o Dash tem lore")
 	var script: GDScript = load("res://scripts/ui/ability_get_screen.gd")
@@ -130,3 +135,36 @@ func _check_ability_screen() -> void:
 	var label: Label = screen.get("_lore")
 	check(label != null and label.text.contains(lore), "a tela de Nova habilidade mostra a lore")
 	screen.queue_free()
+	await process_frame # sai da árvore (e despausa) antes do próximo teste
+
+func _check_inventory() -> void:
+	var without: Array[String] = []
+	for file in DirAccess.get_files_at("res://data/items/"):
+		if file.ends_with(".tres"):
+			var data: Resource = load("res://data/items/" + file)
+			if str(data.get("lore")).length() < 20 or str(data.get("description")).length() < 20 or data.get("icon") == null:
+				without.append(file)
+	check(without.is_empty(), "todo item tem ícone, descrição e lore %s" % [without])
+	var pause: Node = current_scene.get_node("PauseMenu")
+	pause.call("open")
+	await process_frame
+	pause.get_node("Root/Menu/InventoryButton").emit_signal("pressed")
+	await process_frame
+	await process_frame
+	var inv: Control = pause.get_node("Root/Inventory")
+	check(inv.visible and not (pause.get_node("Root/Menu") as Control).visible, "Inventário abre no lugar do menu")
+	var rows: Array = inv.get("_rows")
+	var p: Node = current_scene.get_node("Player")
+	var expected := 2 + (p.get("memories").get("known") as Array).size()
+	check(rows.size() >= expected, "lista com Eco, Lascas e as memórias (%d linhas, esperado ≥ %d)" % [rows.size(), expected])
+	(rows[1] as Button).grab_focus()
+	await process_frame
+	var lore_label: Label = inv.get("_lore")
+	var name_label: Label = inv.get("_name")
+	check(name_label.text == "Lasca de Âmbar" and lore_label.text.length() > 20, "a linha selecionada mostra nome e lore (%s)" % name_label.text)
+	await _press("pause")
+	await process_frame
+	check(not inv.visible and (pause.get_node("Root/Menu") as Control).visible and paused,
+		"Esc volta do Inventário ao menu (jogo segue pausado)")
+	pause.call("close")
+	await process_frame

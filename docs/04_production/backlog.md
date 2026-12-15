@@ -135,7 +135,8 @@ Itens organizados por prioridade e área. Cada item deve ser pequeno o suficient
 - [x] Fogo do Abismo nos buracos que machucam (shader + chamas animadas CC0)
 - [x] Lore: lápides de runa com "E Ler" (7 textos em `data/lore/`), lore nas memórias e no Dash
 - [ ] Revisar os textos de lore (rascunhos) — dev
-- [ ] Lore dos itens sem tela própria (Lasca de Âmbar, Fragmento de Memória): falta uma tela de inventário
+- [x] Inventário no menu de pausa, com a lore dos itens, habilidades e memórias
+- [x] Lápides: só 3 nas Ruínas (salas 5, 7 e 9); textos tirados em `docs/01_game_design/lore_reserva.md`
 - [ ] Tela de créditos no jogo (obrigatória para as músicas CC-BY; lista em `docs/creditos.md`)
 - Tileset
   - [x] Prompts de arte do tileset (`docs/05_ai_handoffs/arquivo/prompts_arte_tileset.md`)

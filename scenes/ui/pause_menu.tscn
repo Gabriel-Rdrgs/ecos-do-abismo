@@ -3,6 +3,7 @@
 [ext_resource type="Script" path="res://scripts/ui/pause_menu.gd" id="1_pause"]
 [ext_resource type="Theme" path="res://assets/ui/tema_padrao.tres" id="2_theme"]
 [ext_resource type="Script" path="res://scripts/ui/volume_panel.gd" id="3_volume"]
+[ext_resource type="Script" path="res://scripts/ui/inventory_panel.gd" id="4_inventory"]
 
 [node name="PauseMenu" type="CanvasLayer"]
 process_mode = 3
@@ -33,9 +34,9 @@ anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
 offset_left = -200.0
-offset_top = 150.0
+offset_top = 104.0
 offset_right = 200.0
-offset_bottom = 210.0
+offset_bottom = 164.0
 grow_horizontal = 2
 theme_override_colors/font_color = Color(0.86, 0.82, 0.7, 1)
 theme_override_colors/font_outline_color = Color(0.04, 0.04, 0.06, 1)
@@ -50,16 +51,21 @@ anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
 offset_left = -150.0
-offset_top = 250.0
+offset_top = 190.0
 offset_right = 150.0
-offset_bottom = 538.0
+offset_bottom = 590.0
 grow_horizontal = 2
-theme_override_constants/separation = 18
+theme_override_constants/separation = 12
 
 [node name="ContinueButton" type="Button" parent="Root/Menu"]
 custom_minimum_size = Vector2(300, 58)
 layout_mode = 2
 text = "Continuar"
+
+[node name="InventoryButton" type="Button" parent="Root/Menu"]
+custom_minimum_size = Vector2(300, 58)
+layout_mode = 2
+text = "Inventário"
 
 [node name="SoundButton" type="Button" parent="Root/Menu"]
 custom_minimum_size = Vector2(300, 58)
@@ -87,3 +93,13 @@ offset_right = 210.0
 offset_bottom = 560.0
 grow_horizontal = 2
 script = ExtResource("3_volume")
+
+[node name="Inventory" type="Control" parent="Root"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("4_inventory")

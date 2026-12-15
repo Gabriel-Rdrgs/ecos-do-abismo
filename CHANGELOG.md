@@ -3,6 +3,13 @@
 ## [Unreleased]
 
 ### Added
+- Inventário no menu de pausa: Itens (Eco, Lascas de Âmbar, Âmbar de Colosso, Fragmentos de Memória), Habilidades e Memórias, cada um com o que faz e a sua lore (`data/items/`, `InventoryPanel`).
+
+### Changed
+- Menos lápides com lore nas Ruínas: 2 no caminho (salas 5 e 7) e 1 depois do chefe (sala 9). As outras saíram (a runa azul agora sempre quer dizer "dá para ler"); os textos ficaram guardados em `docs/01_game_design/lore_reserva.md`.
+- Menu de pausa: título e botões um pouco mais acima para caber o botão "Inventário".
+
+### Added
 - Lore nas lápides de runa azul: perto delas aparece "E  Ler"; a inscrição abre numa tela própria (o jogo pausa e o som abafa). 7 textos, um por lápide, em `data/lore/` (rascunho a partir do GDD, para o dev revisar). A runa pulsa devagar.
 - Lore em magias e relíquias (tela de Memórias, abaixo da descrição) e no Dash (tela de Nova habilidade).
 

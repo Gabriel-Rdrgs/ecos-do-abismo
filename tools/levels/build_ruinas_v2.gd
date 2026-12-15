@@ -253,6 +253,8 @@ func hint(c: int, floor_row: int, keys: Array, text: String, letters := PackedSt
 
 ## Decoração em pé no chão (y = topo do chão). back = atrás do cenário, menor e apagada na névoa.
 ## Lápide de runa azul com lore (LoreStone): "E  Ler" abre o texto de data/lore/<lore_id>.tres.
+## Poucas por nível (decisão do dev, 15/12): nas Ruínas, 2 no caminho (salas 5 e 7) e 1 depois do chefe
+## (sala 9). A runa azul quer dizer "dá para ler": não use a estela como decoração solta.
 func lore_stone(lore_id: String, x: float, y: float) -> void:
 	var lore: Node = inst("res://scenes/world/lore_stone.tscn", room.get_node("Decor"), "Lapide_" + lore_id, Vector2(x, y))
 	lore.set("lore_id", lore_id)
@@ -439,7 +441,6 @@ func _run() -> void:
 	side_door("ParaAtalho", "atalho", false, 48, -6, "ruinas_07_ancora_colosso.tscn", "atalho")
 	hint(13, 6, [], "No ar: golpe para baixo. Quica nos espinhos!", PackedStringArray(["S", "J"]))
 	deco("estatua_colosso.png", cx(22), fy(6), true)
-	lore_stone("estela_limiar", cx(5), fy(6))
 	hang("deco_estandarte.png", cx(14), fy(-7))
 	hang("deco_estandarte.png", cx(24), fy(-7))
 	deco("deco_coluna_caida.png", cx(2), fy(-6))
@@ -462,7 +463,6 @@ func _run() -> void:
 	deco("estatua_colosso.png", cx(22), fy(6), true)
 	deco("estatua_colosso.png", cx(52), fy(6), true)
 	deco("deco_coluna_caida.png", cx(18), fy(6))
-	lore_stone("estela_construtores", cx(78), fy(6))
 	deco("deco_cristais.png", cx(92), fy(-4))
 	hang("deco_estandarte.png", cx(88), fy(-18))
 	finish("ruinas_04_salao.tscn", 96, fy(-18), fy(12))
@@ -485,7 +485,6 @@ func _run() -> void:
 	deco("estatua_colosso.png", cx(91), fy(-1), true)
 	deco("deco_coluna_quebrada.png", cx(39), fy(0))
 	deco("deco_entulho.png", cx(18), fy(0))
-	lore_stone("estela_abismo", cx(82), fy(-1))
 	deco("deco_cristais.png", cx(94), fy(-1))
 	memory("FolegoDoColosso", "folego_do_colosso", 76, -9)
 	lore_stone("estela_eco_perfeito", cx(78), fy(-9))
@@ -512,7 +511,6 @@ func _run() -> void:
 	pillar(cx(32), fy(-21), fy(-28)) # sob o andar 4
 	deco("estatua_colosso.png", cx(14), fy(6), true)
 	deco("estatua_colosso.png", cx(34), fy(-30))
-	lore_stone("estela_raspada", cx(27), fy(-30))
 	deco("deco_coluna_caida.png", cx(12), fy(-21))
 	deco("deco_entulho.png", cx(26), fy(-3))
 	deco("deco_cristais.png", cx(9), fy(-12))

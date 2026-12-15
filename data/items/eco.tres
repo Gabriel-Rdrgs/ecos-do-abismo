@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Script" path="res://scripts/systems/item_data.gd" id="1_item"]
+[ext_resource type="Texture2D" path="res://assets/ui/hud/icone_eco.png" id="2_icon"]
+
+[resource]
+script = ExtResource("1_item")
+id = "eco"
+display_name = "Eco"
+icon = ExtResource("2_icon")
+description = "Fragmentos de memória arrancados dos que você derrota. Usados para subir de nível nas Âncoras de Eco. Ao morrer, ficam na sua sombra: volte até ela para recuperá-los."
+lore = "Tudo o que vive deixa um rastro. Você não junta riquezas: junta o que os outros deixaram de lembrar."

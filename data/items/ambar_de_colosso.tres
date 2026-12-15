@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Script" path="res://scripts/systems/item_data.gd" id="1_item"]
+[ext_resource type="Texture2D" path="res://assets/ui/hud/icone_ambar.png" id="2_icon"]
+
+[resource]
+script = ExtResource("1_item")
+id = "ambar_de_colosso"
+display_name = "Âmbar de Colosso"
+icon = ExtResource("2_icon")
+description = "Âmbar bruto, tirado de um Veio de Âmbar. Queime-o numa Âncora de Eco para ganhar uma Lasca de Âmbar a mais."
+lore = "Pesa mais do que deveria. Dizem que o âmbar dos gigantes guarda um último pensamento, e que é isso que pesa."

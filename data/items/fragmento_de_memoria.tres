@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Script" path="res://scripts/systems/item_data.gd" id="1_item"]
+[ext_resource type="Texture2D" path="res://assets/ui/memorias/icone_fragmento_de_memoria.png" id="2_icon"]
+
+[resource]
+script = ExtResource("1_item")
+id = "fragmento_de_memoria"
+display_name = "Fragmento de Memória"
+icon = ExtResource("2_icon")
+description = "Cada fragmento dá um espaço de memória a mais, para equipar magias e relíquias nas Âncoras de Eco."
+lore = "Um pedaço de alguém que você nunca conheceu. Cabe exatamente no vazio que você é."

@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Script" path="res://scripts/systems/item_data.gd" id="1_item"]
+[ext_resource type="Texture2D" path="res://assets/ui/habilidades/habilidade_dash.png" id="2_icon"]
+
+[resource]
+script = ExtResource("1_item")
+id = "dash"
+display_name = "Dash"
+icon = ExtResource("2_icon")
+description = "Shift: um avanço rápido que cruza vãos e escapa de golpes. Gasta stamina."
+lore = "Dizem que o Colosso Veloz não corria: ele esquecia a distância."

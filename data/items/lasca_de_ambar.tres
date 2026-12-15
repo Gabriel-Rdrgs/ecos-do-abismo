@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Script" path="res://scripts/systems/item_data.gd" id="1_item"]
+[ext_resource type="Texture2D" path="res://assets/ui/hud/icone_ambar.png" id="2_icon"]
+
+[resource]
+script = ExtResource("1_item")
+id = "lasca_de_ambar"
+display_name = "Lasca de Âmbar"
+icon = ExtResource("2_icon")
+description = "Q: aperta a lasca contra a runa do peito e cura 150 de vida (mais com o Coração de Âmbar). Levar dano no meio interrompe e a lasca se perde. Recarregam ao descansar."
+lore = "Seiva dos Colossos, endurecida em séculos de silêncio. Guarda o calor de um corpo que já não existe, e o empresta a quem ainda tem um."
