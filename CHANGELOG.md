@@ -3,6 +3,9 @@
 ## [Unreleased]
 
 ### Added
+- Artes finais da intro (9 imagens do dev em `assets/cutscenes/intro/`) e animação própria do despertar na sala 0 (tira de 8 quadros: cinza, redemoinho, caído, apoiado, ajoelhado, olhando a mão, levantando, em pé).
+
+### Added
 - **Intro do jogo** ("O que o Abismo lembra"): 11 quadros de imagens com movimento de câmera, partículas, clarões e texto letra a letra contando as eras do mundo até o Eco-Vagante. "Novo jogo" abre a intro; J passa, segurar Esc/Start pula.
 - **Sala 0 — Leito de Cinzas**: o Eco-Vagante se forma de um monte de cinza (ecos convergindo, clarão, de joelhos, levanta) e aparece o letreiro "Ruínas Cinzentas". A dica "Andar" veio para cá; a sala 1 ganhou porta de volta à esquerda.
 - **Visão da sala 9** ("A Memória do Colosso"): ao entrar depois do chefe, o Eco-Vagante se ajoelha e vê a falha do Eco Perfeito e a queda dos Colossos. Toca uma vez só (fica no save).

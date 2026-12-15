@@ -1,8 +1,8 @@
 # Prompts de Arte — Intro do jogo e Despertar (sala 0)
 
 Imagens da cutscene de abertura (roteiro em `docs/01_game_design/roteiro_cutscenes.md`) e a tira de
-animação do Eco-Vagante acordando na sala 0. **Status: aguardando geração** (o jogo já roda com
-artes substitutas).
+animação do Eco-Vagante acordando na sala 0. **Status: geradas e integradas (15/12/2026)**: as 9 da intro em
+`assets/cutscenes/intro/` e a tira do despertar (linhas `wake`/`wake_end` da folha do player).
 
 Os prompts estão em **inglês** porque os geradores seguem melhor instruções em inglês. Cada bloco vem
 **completo**: copie a caixa cinza inteira e cole.

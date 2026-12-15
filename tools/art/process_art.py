@@ -224,6 +224,47 @@ def build_player_sheet() -> None:
     sheet.save(out / "ecovagante_sheet.png", optimize=True)
     (out / "ecovagante_sheet.json").write_text(json.dumps(meta, indent=2))
     print("folha do player:", sheet.size, meta)
+    build_wake_rows()
+
+
+# Despertar da sala 0 (8 quadros: cinza → redemoinho → caído → apoiado → ajoelhado → olhando a mão →
+# levantando → em pé). A folha tem 6 colunas: os quadros 1–6 vão na linha "wake" e 7–8 na "wake_end",
+# no FIM da folha (os números dos quadros das outras animações não mudam).
+WAKE_FILE = "ecovagante_despertar_tira.png"
+WAKE_FRAMES = 8
+
+
+def build_wake_rows() -> None:
+    """Corta a tira em 8 células iguais e mantém o enquadramento da tira (o personagem não "pula" de
+    um quadro para outro): escala e posição vêm do quadro 8 (em pé) — pés na linha de base e tronco
+    no meio da célula, como nas outras animações."""
+    out = ROOT / "assets" / "sprites" / "player"
+    meta = json.loads((out / "ecovagante_sheet.json").read_text())
+    for name in ("wake", "wake_end"):
+        meta["rows"].pop(name, None)
+    base_rows = len(meta["rows"])
+    cw, ch, base = meta["cell_w"], meta["cell_h"], meta["baseline_y"]
+    old = Image.open(out / "ecovagante_sheet.png").convert("RGBA").crop((0, 0, cw * COLUMNS, ch * base_rows))
+    rgba = key_color(SRC / WAKE_FILE, TEAL, MAGENTA)
+    cell = rgba.shape[1] / WAKE_FRAMES
+    frames = [rgba[:, round(i * cell):round((i + 1) * cell)] for i in range(WAKE_FRAMES)]
+    ys, _ = np.nonzero(frames[-1][..., 3] > 40)
+    s = STAND_PX / (ys.max() - ys.min())
+    feet = ys.max()
+    ax = anchor_x(frames[-1])
+    sheet = Image.new("RGBA", (cw * COLUMNS, ch * (base_rows + 2)), (0, 0, 0, 0))
+    sheet.alpha_composite(old, (0, 0))
+    for i, fr in enumerate(frames):
+        im = Image.fromarray(fr).resize((round(fr.shape[1] * s), round(fr.shape[0] * s)), Image.LANCZOS)
+        r, c = base_rows + i // COLUMNS, i % COLUMNS
+        cell_im = Image.new("RGBA", (cw, ch), (0, 0, 0, 0))
+        cell_im.alpha_composite(im, (round(cw / 2 - ax * s), round(base - feet * s)))
+        sheet.alpha_composite(cell_im, (c * cw, r * ch))
+    meta["rows"]["wake"] = {"row": base_rows, "frames": COLUMNS}
+    meta["rows"]["wake_end"] = {"row": base_rows + 1, "frames": WAKE_FRAMES - COLUMNS}
+    sheet.save(out / "ecovagante_sheet.png", optimize=True)
+    (out / "ecovagante_sheet.json").write_text(json.dumps(meta, indent=2))
+    print("despertar na folha do player: linhas", base_rows, base_rows + 1, "escala %.3f" % s, sheet.size)
 
 
 def build_oco_sheet() -> None:

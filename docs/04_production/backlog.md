@@ -125,8 +125,9 @@ Itens organizados por prioridade e área. Cada item deve ser pequeno o suficient
 - [ ] Sussurros em latim gravados pelo dev (o sistema já toca; guia em `docs/05_ai_handoffs/sussurros_latim.md`)
 - [x] **Cutscenes do nível 1** (roteiro em `docs/01_game_design/roteiro_cutscenes.md`): motor de cutscene de imagens (`CutscenePlayer`), intro "O que o Abismo lembra" (11 quadros), sala 0 "Leito de Cinzas" com o despertar, visão "A Memória do Colosso" na sala 9 — tudo jogável com artes substitutas
 - [ ] Você revisar o texto da intro e da visão (`roteiro_cutscenes.md`; editar em `data/cutscenes/*.tres`)
-- [ ] Gerar as 9 imagens da intro e a tira do despertar (`docs/05_ai_handoffs/prompts_arte_cutscenes.md`) e as 5 camadas da visão (`prompts_arte_visao.md`); eu recorto/integro
-- [ ] Trocar a animação `wake` pelos quadros da tira `ecovagante_despertar` quando ela vier
+- [x] Gerar as 9 imagens da intro e a tira do despertar (`prompts_arte_cutscenes.md`) — integradas
+- [x] Animação `wake` com os quadros da tira `ecovagante_despertar`
+- [ ] Gerar as 5 camadas da visão (`prompts_arte_visao.md`); eu recorto/integro
 - [x] Fundo em camadas com parallax (sistema pronto, `ruin_backdrop.tscn`), névoa (shader) e partículas de cinza e eco
 - [x] Gerar a arte das camadas do fundo (C0–C4) e integrar
 - [ ] Sujeira/vinheta na tela (opcional, depois da arte das camadas)

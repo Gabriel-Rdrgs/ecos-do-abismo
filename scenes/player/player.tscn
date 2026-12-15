@@ -314,10 +314,10 @@ tracks/0/path = NodePath("Sprite2D:frame")
 tracks/0/interp = 0
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 3.2, 3.5, 4.6, 5.4, 5.9, 6.5, 7.1, 7.45, 7.55, 7.65, 7.75),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"times": PackedFloat32Array(0, 3.2, 3.55, 4.6, 5.4, 6.1, 7.2, 7.6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
 "update": 1,
-"values": [41, 40, 39, 38, 51, 52, 53, 52, 51, 50, 49, 48]
+"values": [72, 73, 74, 75, 76, 77, 78, 79]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_player"]
@@ -352,7 +352,7 @@ scale = Vector2(0.333, 0.333)
 texture = ExtResource("3_sheet")
 offset = Vector2(0, -137.5)
 hframes = 6
-vframes = 12
+vframes = 14
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1822825223]
 shape = SubResource("RectangleShape2D_dovo2")
