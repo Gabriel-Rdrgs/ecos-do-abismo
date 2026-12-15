@@ -57,6 +57,7 @@ func open() -> void:
 	if player != null:
 		GameManager.register_collected(self, player)
 	dust.restart()
+	AudioManager.play(&"door_open", global_position)
 	var tween := create_tween().set_parallel()
 	tween.tween_property(pillar, "modulate:a", 0.0, open_time)
 	tween.tween_property(pillar, "position:y", pillar.position.y - 24.0, open_time)

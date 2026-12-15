@@ -30,10 +30,19 @@ var _amber_max: int = -1
 var _shown_eco: int = 0
 var _eco_tween: Tween
 var _glow_tween: Tween
+## "+1" ao lado das lascas: Âmbar de Colosso na bolsa, ainda não queimado na Âncora.
+var _raw_label: Label
 
 func _ready() -> void:
 	_use_lining_numbers(eco_label)
 	_use_lining_numbers(amber_label)
+	_raw_label = Label.new()
+	_raw_label.name = "RawAmberLabel"
+	_raw_label.add_theme_color_override("font_color", Color(1.0, 0.62, 0.25))
+	_raw_label.add_theme_font_size_override("font_size", maxi(amber_label.get_theme_font_size("font_size") - 4, 10))
+	_raw_label.visible = false
+	amber_label.get_parent().add_child(_raw_label)
+	_use_lining_numbers(_raw_label)
 	_start_glow_pulse()
 
 ## A Alegreya SC desenha números "antigos" (o 0 parece um o minúsculo). Os recursos
@@ -56,6 +65,7 @@ func connect_to_player(player: Player) -> void:
 	player.mana_changed.connect(_on_mana_changed)
 	player.eco_changed.connect(_on_eco_changed)
 	player.amber.shards_changed.connect(_on_shards_changed)
+	player.amber.raw_changed.connect(_on_raw_changed)
 	player.residual.residual_changed.connect(hp_bar.set_residual)
 	player.residual.recovered.connect(_on_residual_recovered)
 	GameManager.eco_lost.connect(_on_eco_lost)
@@ -68,6 +78,8 @@ func connect_to_player(player: Player) -> void:
 	_on_mana_changed(player.current_mana, player.max_mana)
 	_set_shown_eco(player.eco)
 	_on_shards_changed(player.amber.current_shards, player.amber.max_shards)
+	_raw_label.visible = player.amber.raw > 0
+	_raw_label.text = "+%d" % player.amber.raw
 	_set_crystal_lit(not GameManager.has_lost_eco)
 
 func _on_hp_changed(current: int, maximum: int) -> void:
@@ -90,6 +102,17 @@ func _on_shards_changed(current: int, maximum: int) -> void:
 	if _amber_max >= 0 and maximum > _amber_max:
 		_pulse_amber()
 	_amber_max = maximum
+
+## Pegou (ou queimou) Âmbar de Colosso: "+N" ao lado das lascas; ao pegar, dá um pulinho.
+func _on_raw_changed(count: int) -> void:
+	var grew := count > int(_raw_label.text.trim_prefix("+")) or not _raw_label.visible
+	_raw_label.visible = count > 0
+	_raw_label.text = "+%d" % count
+	if count > 0 and grew:
+		_raw_label.pivot_offset = _raw_label.size / 2.0
+		var tween := create_tween()
+		tween.tween_property(_raw_label, "scale", Vector2.ONE * 1.7, 0.12)
+		tween.tween_property(_raw_label, "scale", Vector2.ONE, 0.25)
 
 func _pulse_amber() -> void:
 	amber_icon.pivot_offset = amber_icon.size / 2.0

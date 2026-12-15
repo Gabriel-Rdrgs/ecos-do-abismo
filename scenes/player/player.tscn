@@ -16,6 +16,7 @@
 [ext_resource type="Script" path="res://scripts/player/player_jump.gd" id="15_jump"]
 [ext_resource type="Script" path="res://scripts/player/player_hazard.gd" id="16_hazard"]
 [ext_resource type="Script" path="res://scripts/player/player_defense.gd" id="9_def"]
+[ext_resource type="Script" path="res://scripts/player/player_audio.gd" id="17_audio"]
 [ext_resource type="Script" uid="uid://b1va1nqipjkn0" path="res://scripts/systems/hurt_box.gd" id="10_hurt"]
 
 [sub_resource type="Resource" id="Resource_lvxji"]
@@ -462,4 +463,10 @@ script = ExtResource("16_hazard")
 one_shot = true
 
 [node name="ReturnTimer" type="Timer" parent="Hazard"]
+one_shot = true
+
+[node name="Audio" type="Node" parent="."]
+script = ExtResource("17_audio")
+
+[node name="StepTimer" type="Timer" parent="Audio"]
 one_shot = true

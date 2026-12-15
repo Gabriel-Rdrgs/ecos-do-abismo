@@ -71,6 +71,7 @@ func _impact() -> void:
 	queue_free()
 
 func _spawn_impact_vfx() -> void:
+	AudioManager.play(&"spell_impact", global_position)
 	var vfx := IMPACT_VFX.instantiate() as Node2D
 	vfx.global_position = global_position
 	get_parent().add_child.call_deferred(vfx)

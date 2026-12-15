@@ -6,7 +6,8 @@ class_name PlayerAmber
 ##   - use_time: tempo exposto até a cura acontecer (a lasca se esfarela). Dano antes disso
 ##     interrompe: sem cura, e a lasca já foi gasta.
 ##   - recover_time: braço descendo depois da cura; ainda sem outras ações.
-## Recarregam ao descansar e ao renascer. Cada Veio de Âmbar coletado dá +1 lasca máxima.
+## Recarregam ao descansar e ao renascer. O Veio de Âmbar dá um "Âmbar de Colosso" (carregado,
+## `raw`); só ao queimá-lo numa Âncora de Eco (menu da Âncora) ele vira +1 lasca máxima.
 ## Nós filhos: UseTimer, RecoverTimer.
 
 signal shards_changed(current: int, maximum: int)
@@ -16,6 +17,8 @@ signal heal_applied(healed: int)
 ## Acabou a animação inteira (fim da recuperação).
 signal heal_finished
 signal heal_interrupted
+## Âmbar de Colosso carregado (ainda não queimado na Âncora).
+signal raw_changed(count: int)
 
 ## Lascas no começo do jogo (sem Veios de Âmbar).
 @export var base_shards: int = 3
@@ -31,6 +34,8 @@ signal heal_interrupted
 var player: Player
 ## Veios de Âmbar já coletados (vai no save).
 var upgrades: int = 0
+## Âmbar de Colosso carregado, à espera de ser queimado numa Âncora (vai no save).
+var raw: int = 0
 var max_shards: int
 var current_shards: int
 ## true do aperto da tecla até o fim da recuperação.
@@ -81,6 +86,22 @@ func add_upgrade() -> void:
 	upgrades += 1
 	max_shards = base_shards + upgrades
 	_set_current(current_shards + 1)
+
+## Pegou um Veio de Âmbar: mais um Âmbar de Colosso para queimar na Âncora.
+func add_raw() -> void:
+	set_raw(raw + 1)
+
+func set_raw(value: int) -> void:
+	raw = maxi(value, 0)
+	raw_changed.emit(raw)
+
+## Queimou um Âmbar de Colosso na Âncora: vira +1 lasca máxima. false se não tinha nenhum.
+func offer() -> bool:
+	if raw <= 0:
+		return false
+	set_raw(raw - 1)
+	add_upgrade()
+	return true
 
 ## Usado ao carregar o save.
 func set_upgrades(amount: int) -> void:

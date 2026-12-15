@@ -1,0 +1,79 @@
+extends Node
+class_name PlayerAudio
+
+## Sons do player: só escuta os sinais dele e pede ao AudioManager (não decide nada de jogo).
+## Passos: um Timer que só roda enquanto o estado é RUN (2 passos por volta da animação "run").
+
+## Abaixo desta velocidade de queda o pouso não faz som (descer um degrau).
+const LAND_MIN_SPEED := 200.0
+## Acima desta, pouso pesado (mesmo limite do tremor em player_visuals.gd).
+const LAND_HEAVY_SPEED := 640.0
+
+@onready var player: Player = get_parent() as Player
+@onready var step_timer: Timer = $StepTimer
+
+var _last_hp := -1
+
+func _ready() -> void:
+	# get_node: este _ready roda antes dos @onready do player
+	player.state_changed.connect(_on_state_changed)
+	player.landed.connect(_on_landed)
+	player.jumped.connect(_on_jumped)
+	player.hp_changed.connect(_on_hp_changed)
+	var combat := player.get_node("Combat")
+	combat.attack_started.connect(_on_attack_started)
+	combat.pogo_bounced.connect(_on_pogo_bounced)
+	var amber := player.get_node("Amber") as PlayerAmber
+	amber.heal_applied.connect(_on_heal_applied)
+	var hazard := player.get_node("Hazard") as PlayerHazard
+	hazard.return_started.connect(_on_hazard_return_started)
+	step_timer.timeout.connect(_on_step_timer_timeout)
+
+func _on_state_changed(previous: Player.State, current: Player.State) -> void:
+	if current == Player.State.RUN:
+		step_timer.start(0.15) # primeiro pé toca o chão logo depois de começar a correr
+	elif previous == Player.State.RUN:
+		step_timer.stop()
+	match current:
+		Player.State.DASH:
+			_play(&"dash")
+		Player.State.CAST:
+			_play(&"cast")
+		Player.State.DEAD:
+			_play(&"player_death")
+
+func _on_step_timer_timeout() -> void:
+	_play(&"step")
+	step_timer.start(0.3)
+
+func _on_landed(fall_speed: float) -> void:
+	if fall_speed >= LAND_HEAVY_SPEED:
+		_play(&"land_heavy")
+	elif fall_speed >= LAND_MIN_SPEED:
+		# pousos médios um pouco mais fortes que os leves
+		var k := (fall_speed - LAND_MIN_SPEED) / (LAND_HEAVY_SPEED - LAND_MIN_SPEED)
+		_play(&"land", -4.0 + 4.0 * k)
+
+func _on_jumped() -> void:
+	_play(&"jump")
+
+func _on_attack_started(_direction: Vector2i) -> void:
+	_play(&"swing")
+
+func _on_pogo_bounced(_point: Vector2, precise: bool) -> void:
+	_play(&"pogo" if precise else &"pogo_soft")
+
+## Qualquer perda de vida (inimigo, espinhos, abismo) faz o som de dano; a morte tem o seu.
+func _on_hp_changed(current: int, _maximum: int) -> void:
+	if _last_hp >= 0 and current < _last_hp and current > 0:
+		_play(&"player_hurt")
+	_last_hp = current
+
+func _on_heal_applied(_healed: int) -> void:
+	_play(&"heal")
+
+func _on_hazard_return_started() -> void:
+	_play(&"hazard_return")
+
+func _play(id: StringName, volume_offset: float = 0.0) -> void:
+	AudioManager.play(id, player.global_position, volume_offset)

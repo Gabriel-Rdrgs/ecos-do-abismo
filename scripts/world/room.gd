@@ -6,6 +6,10 @@ class_name Room
 ## na Âncora ou no PlayerSpawn) e só então manda a câmera seguir.
 ## Nós obrigatórios: Player, HUD, PlayerSpawn (Marker2D), GameCamera.
 
+## Som de fundo da sala (ids em AudioManager.AMBIENCE). Salas vizinhas com o mesmo id
+## continuam o mesmo laço, sem recomeçar.
+@export var ambience: StringName = &"ruinas"
+
 @onready var player: Player = $Player
 @onready var hud: Hud = $HUD
 @onready var player_spawn: Marker2D = $PlayerSpawn
@@ -16,3 +20,4 @@ func _ready() -> void:
 	# antes da câmera: o GameManager pode mover o player (entrada, Âncora do save)
 	GameManager.begin_level(self, player, player_spawn.global_position)
 	camera.follow(player)
+	AudioManager.play_ambience(ambience)

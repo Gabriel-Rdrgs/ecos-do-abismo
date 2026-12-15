@@ -3,6 +3,10 @@
 ## [Unreleased]
 
 ### Added
+- Som (antes o jogo era mudo): autoload `AudioManager` com canais em rodízio, som posicional (some longe da câmera), variação de tom e intervalo mínimo por som; buses `SFX` (reverberação de ruína) e `Ambience`.
+  - 45 efeitos placeholder gerados por síntese em `tools/audio/gen_sfx.py` (`assets/audio/sfx/`): corte, acerto em criatura e em pedra, morte de inimigo, dano e morte do player, passos, pulo, pouso leve/pesado, dash, magia e impacto, pogo (sino teal; mais fraco se fora do tempo), cura, Âncora (acender/descansar), coleta, memória, habilidade, âmbar queimado, parede caindo, correntes, rangido da laje, porta de pedra, Mariposa e Oco (aviso e ataque), eco recuperado, volta dos espinhos, menus e o vento das Ruínas em laço.
+  - `PlayerAudio` (nó `Audio` do player) só escuta sinais; passos por Timer enquanto corre.
+  - Teste `tests/audio_check.gd`.
 - Estrutura inicial do projeto
 - Protótipo inicial do player
 - HUD inicial
@@ -152,6 +156,8 @@
 - Tela de nova habilidade (`AbilityGetScreen`, estilo Hollow Knight) para o Dash: jogo pausado, raios, medalhão com arte única (`habilidade_dash.png`), nome, descrição e tecla; "J Continuar"
 - Teste `tests/item_get_check.gd` (as duas cerimônias)
 
+- Âmbar de Colosso: o Veio de Âmbar agora é coletado com animação comum (sem pausar) e vai para a bolsa (HUD "+1"); a lasca só vem ao queimá-lo na Âncora de Eco (botão "Queimar âmbar", efeito `AmberOffering`)
+
 ### Changed
 - Eco Residual só cura ao acertar criaturas (parede rachada e espinhos não contam)
 - `EnemyMothVisuals` troca o desenho provisório por `Sprite2D` + `AnimationPlayer`
@@ -195,6 +201,8 @@
 - Área 2 (Escadaria): degraus e bloco soltos no ar trocados por beirais de parede; colunas de sustentação; nicho secreto com Fragmento de Memória
 - Área 4 (Salão): desvio alto com laje curta pendurada no beiral, beiral de parede e laje comprida (nada solto)
 - Cura rara: um único Veio de Âmbar no nível 1, na Âncora do Colosso (sala 7), depois do vão do dash e antes do chefe
+
+- Colossos: o entulho desce em declive até o chão e o pé da arte encosta no chão (antes: corte reto e uma fresta, parecia flutuar)
 
 ### Removed
 - Tileset v1 (`ruinas_chao/teto/parede/quinas/miolo/plataforma_*.png` e `build_tileset()`); as pinturas originais continuam em `assets/source/`
