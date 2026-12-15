@@ -1,0 +1,60 @@
+# Exportação automática: a cada push na master (ou à mão, em Actions → "Exportar jogo" → Run workflow),
+# o GitHub gera o EcosDoAbismo.exe para Windows e deixa para baixar na página da execução
+# (seção "Artifacts"). Passo a passo e detalhes: docs/04_production/exportar.md.
+name: Exportar jogo
+
+on:
+  push:
+    branches: [master]
+  workflow_dispatch:
+
+# Um push novo cancela a exportação anterior que ainda estiver rodando.
+concurrency:
+  group: exportar-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  GODOT_VERSION: "4.8"
+
+jobs:
+  windows:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      # Godot e os modelos de exportação ficam guardados entre execuções (são ~1,4 GB para baixar).
+      - name: Cache do Godot
+        uses: actions/cache@v4
+        with:
+          path: ~/godot
+          key: godot-${{ env.GODOT_VERSION }}-stable-windows
+
+      - name: Baixar Godot e o modelo do Windows
+        run: |
+          if [ ! -x ~/godot/godot ]; then
+            mkdir -p ~/godot && cd ~/godot
+            base="https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}-stable"
+            curl -sSL -o godot.zip "$base/Godot_v${GODOT_VERSION}-stable_linux.x86_64.zip"
+            unzip -q godot.zip && mv "Godot_v${GODOT_VERSION}-stable_linux.x86_64" godot && rm godot.zip
+            curl -sSL -o templates.tpz "$base/Godot_v${GODOT_VERSION}-stable_export_templates.tpz"
+            unzip -q templates.tpz templates/windows_release_x86_64.exe templates/version.txt && rm templates.tpz
+          fi
+          dest=~/.local/share/godot/export_templates/${GODOT_VERSION}.stable
+          mkdir -p "$dest" && cp ~/godot/templates/* "$dest/"
+
+      - name: Importar os recursos
+        run: ~/godot/godot --headless --path . --import
+
+      - name: Exportar para Windows
+        run: |
+          mkdir -p build/windows
+          ~/godot/godot --headless --path . --export-release "Windows Desktop" build/windows/EcosDoAbismo.exe
+          test -s build/windows/EcosDoAbismo.exe
+
+      - name: Publicar o .exe
+        uses: actions/upload-artifact@v4
+        with:
+          name: EcosDoAbismo-windows-${{ github.run_number }}
+          path: build/windows/
+          retention-days: 14

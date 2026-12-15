@@ -33,7 +33,7 @@ depth = 1.3
 script = ExtResource("2_2xirf")
 layers = Array[ExtResource("3_ssi3g")]([SubResource("Resource_ld07c"), SubResource("Resource_betjb"), SubResource("Resource_idwic")])
 duration = 6.0
-text = "Éramos muitos, e lembrávamos juntos."
+text = "Fomos muitos. E lembrávamos juntos, como uma só respiração."
 text_at = 1.4
 zoom_to = 1.04
 particles = &"motes_fall"
@@ -76,8 +76,8 @@ pulse_speed_to = 0.9
 [sub_resource type="Resource" id="Resource_8powv"]
 script = ExtResource("2_2xirf")
 layers = Array[ExtResource("3_ssi3g")]([SubResource("Resource_l1i5j"), SubResource("Resource_qmuxy"), SubResource("Resource_2vtt1"), SubResource("Resource_g8sey")])
-text = "Cada eco que descia ao fundo era uma voz a menos no mundo.
-Quisemos guardá-las todas num só coração."
+text = "Cada eco que caía era uma voz que o mundo perdia.
+Não suportamos o silêncio. Juntamos todas num só coração."
 zoom_from = 1.04
 particles = &"converge"
 transition_time = 0.6
@@ -115,8 +115,8 @@ pulse_speed_to = 4.5
 [sub_resource type="Resource" id="Resource_g3qc0"]
 script = ExtResource("2_2xirf")
 layers = Array[ExtResource("3_ssi3g")]([SubResource("Resource_g2yej"), SubResource("Resource_ukscn"), SubResource("Resource_cd58i"), SubResource("Resource_1s1rx")])
-text = "Demos a ele cada canção, cada luto, cada nome.
-Ele abriu os olhos..."
+text = "Demos a ele cada canção, cada luto, cada nome que amamos.
+E ele abriu os olhos..."
 zoom_from = 1.08
 zoom_to = 1.14
 particles = &"converge"
@@ -184,8 +184,8 @@ depth = 1.3
 [sub_resource type="Resource" id="Resource_8q7fi"]
 script = ExtResource("2_2xirf")
 layers = Array[ExtResource("3_ssi3g")]([SubResource("Resource_s8utx"), SubResource("Resource_j8vnp"), SubResource("Resource_0x31p")])
-text = "Nenhum corpo foi feito para lembrar tudo.
-Caímos de olhos abertos, e viramos o chão onde você pisa."
+text = "Nenhum corpo foi feito para carregar tudo.
+Caímos de olhos abertos. Somos a pedra onde você pisa, o pó que você respira."
 zoom_from = 1.12
 zoom_to = 1.0
 particles = &"dust"
@@ -208,7 +208,7 @@ script = ExtResource("2_2xirf")
 layers = Array[ExtResource("3_ssi3g")]([SubResource("Resource_ftjrc")])
 duration = 6.0
 text = "Lembre-se de nós, Eco.
-Mas não lembre de tudo."
+Mas nunca lembre de tudo."
 text_centered = true
 text_at = 1.2
 pan_from = Vector2(0, -160)

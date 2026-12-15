@@ -3,6 +3,7 @@
 ## [Unreleased]
 
 ### Added
+- Exportação automática no GitHub (`.github/workflows/exportar.yml`): a cada push na master, o `.exe` do Windows fica para baixar em Actions → Artifacts.
 - Exportação pronta: `export_presets.cfg` (Windows e Linux, um arquivo só, sem tests/tools/docs) e o passo a passo em `docs/04_production/exportar.md`. `build/` no `.gitignore`.
 - **Tela de créditos**: botão "Créditos" no título e, no **fim do level 1**, uma passagem à direita da sala 9 que salva, mostra "Fim da demonstração" e rola os créditos (autor, músicas com a licença CC-BY, efeitos e sons CC0, fonte, ferramentas e licença da Godot; as ferramentas de imagem entram só nos créditos finais), voltando ao título. Segurar J acelera, Esc volta.
 - Artes finais da visão da sala 9 (5 camadas do dev): vale, Colossos, Eco Perfeito, ruptura e Colossos caídos. O Eco Perfeito agora é camada normal (não somada como luz), para não estourar em branco sobre o céu claro.
@@ -17,6 +18,8 @@
 - Roteiro (`docs/01_game_design/roteiro_cutscenes.md`) e prompts das imagens (`docs/05_ai_handoffs/prompts_arte_cutscenes.md`).
 
 ### Changed
+- Textos da intro e da visão reescritos: mais poéticos, tensos e melancólicos (roteiro em `docs/01_game_design/roteiro_cutscenes.md`).
+- Dica "Pular" adiantada: agora fica no chão da sala 1, antes do primeiro degrau (o primeiro pulo obrigatório), e não em cima dele.
 - Atalho da sala 7 para a sala 3 fechado: a passagem embaixo da porta do chefe chegava a uma sacada vazia. A sacada e a porta trancada da sala 3 ficam guardadas para o backtracking futuro.
 - Um pouco mais de inimigos onde estava vazio: um Oco no fundo da Escadaria (sala 2), um no andar 1 do Poço (sala 6) e um no bloco alto da sala 7.
 

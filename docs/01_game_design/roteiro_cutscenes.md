@@ -1,6 +1,6 @@
 # Roteiro — Cutscenes das Ruínas Cinzentas
 
-Status: **rascunho para revisão do dev** (15/12/2026). O texto já está no jogo
+Status: **2ª versão do texto** (15/12/2026): mais poética, tensa e melancólica, a pedido do dev. O texto já está no jogo
 (`data/cutscenes/*.tres`); mude ali ou peça a mudança e eu atualizo os dois.
 
 Fluxo do nível 1:
@@ -32,15 +32,15 @@ O mundo em cinco eras, contado depressa, como uma memória que volta em pedaços
 
 | # | Imagem | Efeito | Texto |
 |---|---|---|---|
-| 1 | `intro_01_ecos` — um abismo escuro sem fundo; milhares de luzinhas teal caindo devagar | sobe do preto; a câmera desce; ecos caindo | *No princípio, nada era esquecido.*<br>*Toda vida deixava um eco, e os ecos desciam ao fundo do mundo como folhas num rio escuro.* |
-| 2 | `intro_02_colossos` — Colossos vivos, de manto, cavando degraus colossais na rocha; ecos em volta das mãos | aproxima devagar; ecos subindo | *Os Colossos ouviam esses ecos como quem ouve irmãos.*<br>*Com mãos de pedra cavaram as profundezas para guardá-los, e chamaram o fundo de Abismo.* |
-| 3 | `intro_03_eco_perfeito` — quatro mãos gigantes em volta de um coração de luz rachado | aproxima; a luz pulsa; tremor leve no fim | *Mas guardar não lhes bastou. Sonharam um ser que lembrasse de tudo.*<br>*Ele lembrou. E os Colossos caíram para nunca mais se erguer.* |
-| 4 | `intro_04_oraculos` — cripta de cristal; oráculos encapuzados puxam um fio de luz da testa de alguém adormecido | desliza para a direita; cor fria | *Sobre as ruínas vieram os Oráculos, que aprenderam a arrancar uma lembrança como quem arranca um espinho.*<br>*Apagaram guerras. Apagaram nomes. Chamaram isso de paz.* |
-| 5 | `intro_05_chama_branca` — catedral branco-dourada; a Grande Chama Branca no altar; cinzas de livros subindo; o selo de lótus sobre uma fenda | sobe devagar; centelhas brancas | *Depois, o Conclave da Lótus Branca acendeu a Grande Chama Branca.*<br>*Ela queimou o que julgou impuro, selou o Abismo e ensinou o mundo a lembrar só do que era permitido.* |
-| 6 | `intro_06_estilhacamento` — a Chama explode em seis estilhaços que riscam o céu | **clarão branco + tremor** na palavra "partiu"; a cor vai para laranja | *Até que quiseram reescrever o mundo inteiro.*<br>*No meio do rito, a Chama se partiu: seis fragmentos, seis feridas abertas sobre a terra.* |
-| 7 | `intro_07_presente` — as Ruínas hoje: estátuas encapuzadas, estandartes de lótus rasgados, um fragmento queimando no horizonte | desliza devagar; cinza caindo | *Desde então, nada morre por inteiro.*<br>*Das fendas do Abismo sobem almas partidas, feitas do que sobrou de outras vidas.* |
-| 8 | `intro_08_vagantes` — vultos encapuzados saindo de uma fenda com brilho teal; ao longe, a luz de uma vila fechada | aproxima; brasas | *Os vivos as chamam de Eco-Vagantes.*<br>*E as temem.* |
-| 9 | `intro_09_voce` — uma única brasa teal subindo sozinha pelo escuro, rumo a uma fresta de luz | a câmera sobe com ela; ecos se juntando | *Você é um deles.*<br>*Sem nome. Sem passado. Só uma brasa de lembrança que se recusa a apagar.* |
+| 1 | `intro_01_ecos` — um abismo escuro sem fundo; milhares de luzinhas teal caindo devagar | sobe do preto; a câmera desce; ecos caindo | *Houve um tempo em que nada se perdia.*<br>*Toda vida, ao se apagar, deixava um eco, e os ecos caíam no escuro como neve que nunca toca o chão.* |
+| 2 | `intro_02_colossos` — Colossos vivos, de manto, cavando degraus colossais na rocha; ecos em volta das mãos | aproxima devagar; ecos subindo | *Os Colossos ouviam cada eco cair, e choravam por eles como por irmãos.*<br>*Com mãos de pedra cavaram-lhes um leito no fundo do mundo: o Abismo.* |
+| 3 | `intro_03_eco_perfeito` — quatro mãos gigantes em volta de um coração de luz rachado | aproxima; a luz pulsa; tremor leve no fim | *Guardar não lhes bastou. Sonharam um coração capaz de lembrar por todos.*<br>*Ele lembrou. E os Colossos nunca mais se ergueram.* |
+| 4 | `intro_04_oraculos` — cripta de cristal; oráculos encapuzados puxam um fio de luz da testa de alguém adormecido | desliza para a direita; cor fria | *Sobre os ossos dos gigantes vieram os Oráculos, de mãos frias e vozes mansas.*<br>*Arrancavam lembranças como quem arranca espinhos. Apagaram guerras, apagaram nomes, e chamaram o silêncio de paz.* |
+| 5 | `intro_05_chama_branca` — catedral branco-dourada; a Grande Chama Branca no altar; cinzas de livros subindo; o selo de lótus sobre uma fenda | sobe devagar; centelhas brancas | *Então o Conclave da Lótus Branca ergueu a Grande Chama Branca.*<br>*O que ela julgava impuro virava cinza. Selaram o Abismo, e o mundo aprendeu a lembrar só o que lhe era permitido.* |
+| 6 | `intro_06_estilhacamento` — a Chama explode em seis estilhaços que riscam o céu | **clarão branco + tremor** na palavra "partiu"; a cor vai para laranja | *Mas quiseram mais. Quiseram reescrever o próprio mundo.*<br>*No meio do rito, a Chama se partiu: seis fragmentos, seis feridas acesas na carne da terra.* |
+| 7 | `intro_07_presente` — as Ruínas hoje: estátuas encapuzadas, estandartes de lótus rasgados, um fragmento queimando no horizonte | desliza devagar; cinza caindo | *Desde então, nada morre por inteiro.*<br>*Das fendas do Abismo sobem almas remendadas, costuradas com o que restou de outras vidas.* |
+| 8 | `intro_08_vagantes` — vultos encapuzados saindo de uma fenda com brilho teal; ao longe, a luz de uma vila fechada | aproxima; brasas | *Os vivos as chamam de Eco-Vagantes.*<br>*Fecham as portas quando elas passam, e rezam para não serem lembrados.* |
+| 9 | `intro_09_voce` — uma única brasa teal subindo sozinha pelo escuro, rumo a uma fresta de luz | a câmera sobe com ela; ecos se juntando | *Você é um deles.*<br>*Sem nome. Sem rosto. Uma brasa de memória alheia que, por alguma razão, se recusa a apagar.* |
 | 10 | (sem imagem: preto) | ecos girando para o centro | **O mundo esqueceu quase tudo.**<br>**O Abismo, não.** (centralizado) |
 | 11 | (preto) | um pulso de luz teal; som de coração | **Desperte.** (centralizado) → sala 0 |
 
@@ -82,19 +82,19 @@ intro só insinuou: **a falha do Eco Perfeito e o colapso dos Colossos** (GDD 3.
 
 | # | Camadas (ver `prompts_arte_visao.md`) | Efeito | Texto |
 |---|---|---|---|
-| V-a | V1 vale + V2 colossos | entra do **branco**; tudo claro e calmo; ecos flutuando | *Éramos muitos, e lembrávamos juntos.* |
-| V-b | V1 + V2 + V3 (aparece pequeno) | o Eco Perfeito nasce no centro e cresce; ecos convergem | *Cada eco que descia ao fundo era uma voz a menos no mundo.*<br>*Quisemos guardá-las todas num só coração.* |
-| V-c | V1 + V2 + V3 (grande) | a luz pulsa cada vez mais rápido; a cor esquenta | *Demos a ele cada canção, cada luto, cada nome.*<br>*Ele abriu os olhos...* |
+| V-a | V1 vale + V2 colossos | entra do **branco**; tudo claro e calmo; ecos flutuando | *Fomos muitos. E lembrávamos juntos, como uma só respiração.* |
+| V-b | V1 + V2 + V3 (aparece pequeno) | o Eco Perfeito nasce no centro e cresce; ecos convergem | *Cada eco que caía era uma voz que o mundo perdia.*<br>*Não suportamos o silêncio. Juntamos todas num só coração.* |
+| V-c | V1 + V2 + V3 (grande) | a luz pulsa cada vez mais rápido; a cor esquenta | *Demos a ele cada canção, cada luto, cada nome que amamos.*<br>*E ele abriu os olhos...* |
 | V-d | V4 rachaduras (luz) por cima | **rachaduras se abrem do centro**, clarão, tremor forte, teal → laranja | *...e gritou com todas as bocas que lembrava.* |
-| V-e | V1 escuro + V5 colossos caídos | poeira e cinza caindo; câmera recua devagar | *Nenhum corpo foi feito para lembrar tudo.*<br>*Caímos de olhos abertos, e viramos o chão onde você pisa.* |
-| V-f | (preto) | um único eco teal cai devagar | *Lembre-se de nós, Eco.*<br>*Mas não lembre de tudo.* |
+| V-e | V1 escuro + V5 colossos caídos | poeira e cinza caindo; câmera recua devagar | *Nenhum corpo foi feito para carregar tudo.*<br>*Caímos de olhos abertos. Somos a pedra onde você pisa, o pó que você respira.* |
+| V-f | (preto) | um único eco teal cai devagar | *Lembre-se de nós, Eco.*<br>*Mas nunca lembre de tudo.* |
 
 Depois a tela volta à sala 9; o Eco-Vagante se levanta. A estátua com o Dash está logo à frente.
 
 ### Por que esse texto
-- "Viramos o chão onde você pisa" amarra a visão ao level: as estátuas e os colossos enterrados que o
+- "Somos a pedra onde você pisa" amarra a visão ao level: as estátuas e os colossos enterrados que o
   jogador atravessou **são** eles.
-- "Mas não lembre de tudo" ecoa a Última Estela da mesma sala ("Se tudo for lembrado, o mundo pesa
+- "Mas nunca lembre de tudo" ecoa a Última Estela da mesma sala ("Se tudo for lembrado, o mundo pesa
   demais...") e prepara a escolha dos finais (Chama Restaurada × Abismo Desencadeado × Eco Silencioso):
   o próprio jogador está virando "um ser que lembra de tudo".
 - A visão não explica quem criou o Abismo nem o que é a Chama Branca: isso já ficou na intro.
