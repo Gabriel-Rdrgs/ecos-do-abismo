@@ -2,6 +2,9 @@
 
 ## [Unreleased]
 
+### Added
+- Sons gravados (CC0, OpenGameArt): passos na pedra, correntes, entulho quando a parede rachada quebra (junto com o estrondo), estalo de pedra ao golpear parede, pedra arrastando quando a laje vira. Ambiente das Ruínas ganha uma 2ª camada em laço (vento grave de masmorra e gotas) por baixo do vento. `AudioManager`: chave `"with"` (tocar um som junto com outro) e camada de ambiente `.ogg`.
+
 ### Changed
 - Névoa que passa na altura do jogador, em manchas que vêm e vão (`FogMid`).
 - Névoa das salas com a textura "Thick Fog" (CC0, OpenGameArt) no lugar do ruído; rolos de névoa ("Smoke Vapor", CC0) flutuando devagar.

@@ -6,7 +6,9 @@ extends SceneTree
 ## - todo id da tabela do AudioManager tem arquivo carregado;
 ## - os buses SFX (com reverberação) e Ambience existem;
 ## - o intervalo mínimo ("gap") impede o mesmo som duas vezes no mesmo instante;
-## - a sala liga o vento em laço, e a sala seguinte continua o mesmo laço (não recomeça);
+## - a sala liga o vento em laço (e a camada da masmorra por baixo), e a sala seguinte continua
+##   o mesmo laço (não recomeça);
+## - um som com "with" toca o outro junto (parede quebrando = estrondo + entulho gravado);
 ## - a área das Ruínas carrega os sussurros (pasta) e eles tocam no bus "Ecos";
 ## - correr toca passos, golpear toca o corte;
 ## - pousar numa laje pendurada toca o pouso no bus "SFXSeco" (menos reverberação); no chão, no "SFX".
@@ -99,11 +101,11 @@ func _run() -> void:
 	change_scene_to_file(DIR + "ruinas_02_escadaria.tscn")
 	await wait(2.0)
 	check(audio.call("ambience_id") == &"ruinas", "sala liga o vento das Ruínas")
-	var amb: AudioStreamPlayer = null
-	for child in audio.get_children():
-		if child is AudioStreamPlayer and child.get("bus") == &"Ambience":
-			amb = child
+	var amb: AudioStreamPlayer = audio.get_node_or_null("AmbienceLoop")
+	var bed: AudioStreamPlayer = audio.get_node_or_null("AmbienceBed")
 	check(amb != null and amb.playing, "vento tocando")
+	check(bed != null and bed.playing and bed.bus == &"Ambience" and (bed.stream as AudioStreamOggVorbis).loop,
+		"camada da masmorra (gotas, vento grave) tocando em laço por baixo")
 	check(amb != null and (amb.stream as AudioStreamWAV).loop_mode == AudioStreamWAV.LOOP_FORWARD, "vento em laço")
 	var stream_before: AudioStream = amb.stream if amb != null else null
 	change_scene_to_file(DIR + "ruinas_03_limiar.tscn")
@@ -119,7 +121,7 @@ func _run() -> void:
 	Input.action_press("move_right")
 	await wait(0.5)
 	check(not step_timer.is_stopped(), "correndo: o timer de passos roda")
-	check(_count("step_") >= 1, "correndo: toca passo (%s)" % [_playing()])
+	check(_count("rec_step_") >= 1, "correndo: toca passo na pedra (%s)" % [_playing()])
 	Input.action_release("move_right")
 	await wait(0.2)
 	check(step_timer.is_stopped(), "parado: sem passos")
@@ -129,6 +131,13 @@ func _run() -> void:
 	_press("attack")
 	await wait(0.05)
 	check(_count("swing_") >= 1, "golpe toca o corte (%s)" % [_playing()])
+
+	# camada: parede rachada = estrondo sintetizado + entulho gravado, juntos
+	_stop_all()
+	audio.call("play", &"wall_break", p.global_position)
+	await process_frame
+	check(_count("wall_break") == 1 and _count("rec_rubble_") == 1,
+		"parede quebrando toca o estrondo e o entulho juntos (%s)" % [_playing()])
 
 	# sussurros dos ecos
 	var whispers: Node = audio.call("whispers")

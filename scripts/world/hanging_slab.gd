@@ -222,6 +222,7 @@ func _start_tip() -> void:
 	_tween = create_tween()
 	_tween.tween_interval(tip_delay)
 	_tween.tween_callback(_set_solid.bind(false)) # quem está em cima escorrega e cai junto com a virada
+	_tween.tween_callback(AudioManager.play.bind(&"slab_tip", global_position)) # pedra arrastando ao virar
 	_tween.tween_property(_pivot, "rotation", deg_to_rad(tip_angle_degrees) * side, tip_time) \
 		.set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
 	_tween.tween_interval(reset_time)

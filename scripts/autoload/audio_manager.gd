@@ -10,7 +10,9 @@ extends Node
 ##
 ## Cada id aponta para 1 ou mais arquivos (sorteia um a cada vez) e traz o volume, a variação de
 ## tom e um intervalo mínimo entre repetições (evita 5 acertos no mesmo frame virarem um estouro).
-## Os arquivos são gerados por tools/audio/gen_sfx.py (placeholder, até termos sons definitivos).
+## Os arquivos são gerados por tools/audio/gen_sfx.py (placeholder, até termos sons definitivos),
+## menos os `rec_*.wav`: gravações CC0 do OpenGameArt (origem em assets/source/terceiros/LEIAME.md).
+## "with": outro id que toca junto, por cima (ex.: o estrondo sintetizado + o entulho gravado).
 ##
 ## Buses (default_bus_layout.tres): "SFX" (reverberação de ruína), "SFXSeco" (quase sem),
 ## "Ambience" (o laço de fundo) e "Ecos" (os sussurros: abafados, com eco longo, mandam no Ambience).
@@ -19,7 +21,12 @@ extends Node
 const SFX_DIR := "res://assets/audio/sfx/"
 ## Ambiente por área: o laço de fundo e a pasta dos sussurros (falas gravadas, ver AmbientWhispers).
 const AMBIENCE: Dictionary = {
-	&"ruinas": { "loop": "amb_ruinas", "whispers": "res://assets/audio/ambience/sussurros" },
+	## loop: o vento (sintetizado). bed: uma segunda camada em laço por baixo (masmorra: vento grave
+	## e gotas, gravação CC0), com volume próprio em dB.
+	&"ruinas": {
+		"loop": "amb_ruinas", "whispers": "res://assets/audio/ambience/sussurros",
+		"bed": "res://assets/audio/ambience/masmorra_loop.ogg", "bed_volume": 2.0,
+	},
 }
 ## Canais simultâneos. Se todos estiverem ocupados, o som mais antigo é cortado.
 const WORLD_VOICES := 24
@@ -31,11 +38,12 @@ const MAX_DISTANCE := 1100.0
 const SOUNDS: Dictionary = {
 	&"swing": { "files": ["swing_1", "swing_2", "swing_3"], "volume": -6.0, "pitch": 0.06 },
 	&"hit": { "files": ["hit_1", "hit_2", "hit_3"], "volume": -2.0, "pitch": 0.07, "gap": 0.04 },
-	&"hit_stone": { "files": ["hit_stone"], "volume": -5.0, "pitch": 0.08, "gap": 0.05 },
+	&"hit_stone": { "files": ["hit_stone"], "volume": -5.0, "pitch": 0.08, "gap": 0.05, "with": &"rock_tick" },
+	&"rock_tick": { "files": ["rec_rock_hit_1", "rec_rock_hit_2"], "volume": -8.0, "pitch": 0.08 },
 	&"enemy_death": { "files": ["enemy_death"], "volume": -3.0, "pitch": 0.05 },
 	&"player_hurt": { "files": ["player_hurt"], "volume": -1.0, "pitch": 0.03 },
 	&"player_death": { "files": ["player_death"], "volume": -1.0 },
-	&"step": { "files": ["step_1", "step_2", "step_3", "step_4"], "volume": -15.0, "pitch": 0.08 },
+	&"step": { "files": ["rec_step_1", "rec_step_2", "rec_step_3", "rec_step_4", "rec_step_5", "rec_step_6"], "volume": -16.0, "pitch": 0.08 },
 	&"jump": { "files": ["jump"], "volume": -10.0, "pitch": 0.06 },
 	&"land": { "files": ["land"], "volume": -9.0, "pitch": 0.06, "gap": 0.08 },
 	&"land_heavy": { "files": ["land_heavy"], "volume": -3.0, "pitch": 0.04 },
@@ -51,9 +59,11 @@ const SOUNDS: Dictionary = {
 	&"item_get": { "files": ["item_get"], "volume": -3.0 },
 	&"ability_get": { "files": ["ability_get"], "volume": -1.0 },
 	&"amber_burn": { "files": ["amber_burn"], "volume": -3.0 },
-	&"wall_break": { "files": ["wall_break"], "volume": -2.0, "pitch": 0.04 },
-	&"chain": { "files": ["chain_1", "chain_2"], "volume": -11.0, "pitch": 0.08, "gap": 0.1 },
+	&"wall_break": { "files": ["wall_break"], "volume": -2.0, "pitch": 0.04, "with": &"rubble" },
+	&"rubble": { "files": ["rec_rubble_1", "rec_rubble_2", "rec_rubble_3", "rec_rubble_4", "rec_rubble_5"], "volume": 0.0, "pitch": 0.05 },
+	&"chain": { "files": ["rec_chain_1", "rec_chain_2", "rec_chain_3"], "volume": -12.0, "pitch": 0.08, "gap": 0.1 },
 	&"slab_creak": { "files": ["slab_creak"], "volume": -6.0, "pitch": 0.06 },
+	&"slab_tip": { "files": ["rec_slab_tip_1", "rec_slab_tip_2"], "volume": -4.0, "pitch": 0.06 },
 	&"door_open": { "files": ["door_open"], "volume": -4.0 },
 	&"moth_windup": { "files": ["moth_windup"], "volume": -9.0, "pitch": 0.08 },
 	&"moth_dive": { "files": ["moth_dive"], "volume": -8.0, "pitch": 0.08 },
@@ -82,6 +92,7 @@ var _ui_players: Array[AudioStreamPlayer] = []
 var _next_world := 0
 var _next_ui := 0
 var _ambience: AudioStreamPlayer
+var _bed: AudioStreamPlayer
 var _ambience_id: StringName = &""
 var _ambience_tween: Tween
 var _whispers: AmbientWhispers
@@ -110,8 +121,13 @@ func _ready() -> void:
 		add_child(p)
 		_ui_players.append(p)
 	_ambience = AudioStreamPlayer.new()
+	_ambience.name = "AmbienceLoop"
 	_ambience.bus = &"Ambience"
 	add_child(_ambience)
+	_bed = AudioStreamPlayer.new()
+	_bed.name = "AmbienceBed"
+	_bed.bus = &"Ambience"
+	add_child(_bed)
 	_whispers = AmbientWhispers.new()
 	add_child(_whispers)
 
@@ -144,6 +160,9 @@ func play(id: StringName, at: Vector2 = Vector2.INF, volume_offset: float = 0.0,
 		p2.global_position = at
 		p2.bus = bus
 		_start(p2, stream, volume, pitch)
+	var extra: StringName = info.get("with", &"")
+	if extra != &"":
+		play(extra, at, volume_offset, bus)
 
 func _start(p: Node, stream: AudioStream, volume: float, pitch: float) -> void:
 	p.set(&"stream", stream)
@@ -160,9 +179,11 @@ func play_ambience(id: StringName, fade: float = 1.5) -> void:
 	if _ambience_tween != null:
 		_ambience_tween.kill()
 	_ambience_tween = create_tween()
-	if _ambience.playing:
+	if _ambience.playing or _bed.playing:
 		_ambience_tween.tween_property(_ambience, "volume_db", -60.0, fade * 0.5)
+		_ambience_tween.parallel().tween_property(_bed, "volume_db", -60.0, fade * 0.5)
 		_ambience_tween.tween_callback(_ambience.stop)
+		_ambience_tween.tween_callback(_bed.stop)
 	if id == &"" or not AMBIENCE.has(id):
 		_whispers.set_folder("")
 		return
@@ -175,13 +196,29 @@ func play_ambience(id: StringName, fade: float = 1.5) -> void:
 	stream.loop_mode = AudioStreamWAV.LOOP_FORWARD
 	stream.loop_begin = 0
 	stream.loop_end = int(stream.get_length() * stream.mix_rate)
-	_ambience_tween.tween_callback(_start_ambience.bind(stream))
+	_ambience_tween.tween_callback(_start_ambience.bind(_ambience, stream))
 	_ambience_tween.tween_property(_ambience, "volume_db", 0.0, fade)
+	var bed := _load_bed(str(info.get("bed", "")))
+	if bed != null:
+		_ambience_tween.parallel().tween_callback(_start_ambience.bind(_bed, bed))
+		_ambience_tween.parallel().tween_property(_bed, "volume_db", float(info.get("bed_volume", 0.0)), fade)
 
-func _start_ambience(stream: AudioStream) -> void:
-	_ambience.stream = stream
-	_ambience.volume_db = -60.0
-	_ambience.play()
+## Camada de baixo em laço (.ogg). Cópia, para o laço não mudar o arquivo importado.
+func _load_bed(path: String) -> AudioStream:
+	if path.is_empty():
+		return null
+	var ogg := load(path) as AudioStreamOggVorbis
+	if ogg == null:
+		push_warning("[AudioManager] camada de ambiente não encontrada: %s" % path)
+		return null
+	ogg = ogg.duplicate() as AudioStreamOggVorbis
+	ogg.loop = true
+	return ogg
+
+func _start_ambience(player: AudioStreamPlayer, stream: AudioStream) -> void:
+	player.stream = stream
+	player.volume_db = -60.0
+	player.play()
 
 func ambience_id() -> StringName:
 	return _ambience_id
