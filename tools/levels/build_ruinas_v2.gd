@@ -60,16 +60,9 @@ func begin(node_name: String) -> void:
 	room = Node2D.new()
 	room.name = node_name
 	room.set_script(load("res://scripts/world/room.gd"))
-	var bg := CanvasLayer.new()
-	bg.name = "Background"
-	bg.layer = -10
-	own(bg, room)
-	var far := Sprite2D.new()
-	far.name = "FarRuins"
-	far.texture = load("res://assets/textures/ruinas_fundo_longe_01.png")
-	far.position = Vector2(576, 324)
-	far.scale = Vector2(1.151, 1.151)
-	own(far, bg)
+	# Fundo com parallax (céu, ruínas ao longe, névoa). Uma cena só para as 9 salas:
+	# trocar a arte em `ruin_backdrop.tscn` muda o fundo de todas.
+	inst("res://scenes/world/ruin_backdrop.tscn", room, "Backdrop", Vector2.ZERO)
 	node2d("DecorBack")
 	node2d("Colossi")
 	layer = TileMapLayer.new()
@@ -360,6 +353,8 @@ func finish(file: String, w: int, limit_top: float, limit_bottom: float, limit_r
 	sp.position = spawn
 	own(sp, room)
 	inst("res://scenes/player/player.tscn", room, "Player", spawn)
+	# Na frente do player: cinza e fagulhas de eco no ar, névoa rasteira.
+	inst("res://scenes/world/ruin_foreground.tscn", room, "Foreground", Vector2.ZERO)
 	inst("res://scenes/ui/hud.tscn", room, "HUD", Vector2.ZERO)
 	var cam: Camera2D = inst("res://scenes/world/game_camera.tscn", room, "GameCamera", spawn)
 	cam.limit_left = -32

@@ -1,0 +1,102 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/world/ruin_parallax.gd" id="1_par"]
+[ext_resource type="Script" path="res://scripts/world/ambient_motes.gd" id="2_motes"]
+[ext_resource type="Shader" path="res://assets/shaders/fog.gdshader" id="3_fog"]
+
+[sub_resource type="Gradient" id="Gradient_dot"]
+offsets = PackedFloat32Array(0, 0.45, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0.45, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_dot"]
+gradient = SubResource("Gradient_dot")
+width = 16
+height = 16
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="Gradient" id="Gradient_life"]
+offsets = PackedFloat32Array(0, 0.2, 0.8, 1)
+colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="Gradient" id="Gradient_eco"]
+offsets = PackedFloat32Array(0, 0.3, 0.5, 0.7, 1)
+colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 0.45, 1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_add"]
+blend_mode = 1
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_fog"]
+seed = 7
+frequency = 0.01
+fractal_octaves = 3
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_fog"]
+width = 512
+height = 256
+seamless = true
+noise = SubResource("FastNoiseLite_fog")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_fog"]
+shader = ExtResource("3_fog")
+shader_parameter/tint = Color(0.7, 0.75, 0.77, 1)
+shader_parameter/density = 0.3
+shader_parameter/drift = Vector2(0.01, 0)
+shader_parameter/fade_top = 0.0
+shader_parameter/fade_full = 0.8
+
+[node name="RuinForeground" type="Node2D"]
+script = ExtResource("1_par")
+
+[node name="Motes" type="Node2D" parent="."]
+script = ExtResource("2_motes")
+
+[node name="Ash" type="CPUParticles2D" parent="Motes"]
+amount = 50
+lifetime = 16.0
+preprocess = 16.0
+local_coords = false
+texture = SubResource("GradientTexture2D_dot")
+emission_shape = 3
+emission_rect_extents = Vector2(460, 270)
+direction = Vector2(1, 0.5)
+spread = 35.0
+gravity = Vector2(0, 3)
+initial_velocity_min = 3.0
+initial_velocity_max = 11.0
+scale_amount_min = 0.12
+scale_amount_max = 0.32
+color = Color(0.8, 0.78, 0.74, 0.5)
+color_ramp = SubResource("Gradient_life")
+
+[node name="Eco" type="CPUParticles2D" parent="Motes"]
+material = SubResource("CanvasItemMaterial_add")
+amount = 12
+lifetime = 10.0
+preprocess = 10.0
+local_coords = false
+texture = SubResource("GradientTexture2D_dot")
+emission_shape = 3
+emission_rect_extents = Vector2(440, 250)
+direction = Vector2(0, -1)
+spread = 60.0
+gravity = Vector2(0, -4)
+initial_velocity_min = 2.0
+initial_velocity_max = 7.0
+scale_amount_min = 0.18
+scale_amount_max = 0.4
+color = Color(0.45, 0.95, 0.86, 0.75)
+color_ramp = SubResource("Gradient_eco")
+
+[node name="FogFront" type="Parallax2D" parent="."]
+scroll_scale = Vector2(1.25, 0.1)
+repeat_size = Vector2(1280, 0)
+
+[node name="Fog" type="Sprite2D" parent="FogFront"]
+texture_repeat = 2
+material = SubResource("ShaderMaterial_fog")
+position = Vector2(0, 310)
+scale = Vector2(2.5, 0.8)
+texture = SubResource("NoiseTexture2D_fog")
+centered = false
