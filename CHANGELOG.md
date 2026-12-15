@@ -10,6 +10,13 @@
 - Sala 5 com dois caminhos: o principal (a ponte, até a porta) e um opcional mais difícil — subida pelas lajes do 2º pilar até um alçapão, galeria de cima com fosso de espinhos (pogo), Mariposa e parede rachada guardando o **Coração de Âmbar**; a galeria desce no patamar da saída. O túnel que voltava até a entrada saiu.
 
 ### Added
+- **Guardião das Sombras**, o chefe de verdade da arena (sala 8), no lugar do Oco grande provisório:
+  - folha `assets/sprites/enemy/guardiao_sheet.png` (+ `.json`) recortada das 21 tiras do desenvolvedor por `tools/art/process_art.py` (`build_guardiao_sheet`): 20 animações, pés alinhados numa linha de base comum; o recorte separa quadros que se encostam (glaive de um no manto do vizinho);
+  - IA `scripts/enemy/boss_guardiao.gd`: golpe largo (perto, lâmina crava ~1 s), investida (longe, freia de costas), corte ascendente (anti-pogo: 2 quiques na cabeça em 2 s ou 0,6 s em cima dele), troca de fase com 50% (ajoelha invulnerável), fase 2 com combo golpe largo + revés e passo de sombra (a poça aparece onde ele vai sair);
+  - visual `scripts/enemy/boss_guardiao_visuals.gd`: cada aviso segura a última pose até o golpe sair; fase 2 com tom teal, animações 15% mais rápidas e fumaça;
+  - barra de vida do chefe embaixo da tela (`scripts/ui/boss_health_bar.gd`), aparece quando ele acorda;
+  - 6 sons novos e graves em `gen_sfx.py` (aviso, golpe, lâmina no chão, troca de fase, afundar na sombra, morte);
+  - teste `tests/boss_guardiao_check.gd`.
 - Prompts de arte do chefe Guardião das Sombras (`docs/05_ai_handoffs/prompts_arte_guardiao.md`): conceito, tabela de golpes com aviso/fuga/castigo, duas fases, corte ascendente que impede o pogo infinito, 22 tiras com 3–5 quadros cada.
 - Teste `tests/ruinas_critical_path_check.gd`: anda a rota crítica de porta a porta (salas 1→9, sem teletransporte, Dash só depois de ganhá-lo na sala 6) e cada caminho opcional até a recompensa (Fragmentos das salas 2 e 4, Coração de Âmbar, Olhar Faminto, Fôlego do Colosso, atalho 7→3).
 - Áreas 5–9 no layout v2 (geradas por `build_ruinas_v2.gd`): Ponte das Correntes (abismo, ponte em pilares, lajes, atalho pelo túnel do teto), Poço da Galeria (4 andares, Dash no topo, nicho do Olhar Faminto), Âncora do Colosso (3 vãos com dash, Fôlego só com dash, Veio de Âmbar), Arena (lajes para fugir da investida) e Câmara da Visão.

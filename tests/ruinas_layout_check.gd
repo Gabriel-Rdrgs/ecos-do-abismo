@@ -129,10 +129,10 @@ func _check_boss_gate() -> void:
 	change_scene_to_file(DIR + "ruinas_08_arena.tscn")
 	await wait(0.5)
 	check(current_scene.has_node("BossGate"), "Arena: porta fechada antes do chefe")
-	current_scene.get_node("GuardiaoProvisorio")._die()
+	current_scene.get_node("Guardiao")._die()
 	await wait(0.2)
 	check(not current_scene.has_node("BossGate"), "Arena: porta abre quando o chefe morre")
 	change_scene_to_file(DIR + "ruinas_08_arena.tscn")
 	await wait(0.5)
-	check(not current_scene.has_node("BossGate") and not current_scene.has_node("GuardiaoProvisorio"),
+	check(not current_scene.has_node("BossGate") and not current_scene.has_node("Guardiao"),
 		"Arena: chefe e porta continuam fora ao voltar")

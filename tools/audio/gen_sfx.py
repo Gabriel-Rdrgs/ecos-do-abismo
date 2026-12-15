@@ -573,6 +573,69 @@ def whisper_placeholder(i: int) -> np.ndarray:
     return highpass(mix(*parts), 250)
 
 
+# ---------------------------------------------------------------- Guardião das Sombras (chefe)
+def guardiao_windup() -> np.ndarray:
+    """O Guardião prepara um golpe: armadura rangendo, a glaive arrastando e um rosnado fundo de eco."""
+    d = 0.8
+    t = t_axis(d)
+    f = 42 + 6 * np.sin(2 * np.pi * 3 * t) + 10 * (t / d)
+    saw = signal.sawtooth(2 * np.pi * np.cumsum(f) / SR)
+    growl = formant(saw, "o", 0.7) * swell(d, 0.25, 0.15) * 0.7
+    creak = bandpass(noise(d), 180, 900) * (0.5 + 0.5 * np.sin(2 * np.pi * 9 * t)) * swell(d, 0.3, 0.2) * 0.35
+    metal = bell(d, 96, decays=(0.8, 0.5, 0.3, 0.2)) * env(d, 0.01, 0.5, 3) * 0.25
+    return grit(mix(growl, creak, metal), 2.6)
+
+
+def guardiao_strike() -> np.ndarray:
+    """O golpe da glaive: ar pesado rasgado de uma vez e o peso do corpo indo junto."""
+    d = 0.55
+    air = sweep_bandpass(noise(d), 160, 1100, q=1.2) * env(d, 0.04, 0.2, 3) * 1.0
+    body = thump(d, 90, 38, 0.18) * 0.8
+    saw = signal.sawtooth(2 * np.pi * np.cumsum(np.linspace(70, 40, int(d * SR))) / SR)
+    grunt = formant(saw, "a", 0.7) * env(d, 0.02, 0.15, 4) * 0.5
+    return grit(mix(air, body, grunt), 2.4)
+
+
+def guardiao_impact() -> np.ndarray:
+    """A lâmina crava no chão: pancada surda, pedra lascando e o metal vibrando grave."""
+    d = 1.2
+    boom = thump(0.8, 110, 30, 0.3) * 1.3
+    chips = crackle(0.5, 120, 400, 2600) * env(0.5, 0.002, 0.3, 3) * 0.6
+    ring = bell(d, 74, decays=(1.0, 0.6, 0.3, 0.15)) * env(d, 0.003, 0.9, 2.5) * 0.35
+    dust = lowpass(brown(d), 1200) * env(d, 0.01, 0.6, 3) * 0.6
+    return grit(mix(boom, pad(chips, d), ring, dust), 2.2)
+
+
+def guardiao_phase() -> np.ndarray:
+    """Fase 2: a armadura racha e a sombra explode — rugido em coro, estrondo e vento puxado."""
+    d = 2.4
+    roar = choir(d, (55, 58, 82), "a", 0.5, 1.2, breath=0.5) * 0.8
+    boom = at(thump(1.2, 70, 24, 0.6), 0.45) * 1.2
+    crack = at(lowpass(noise(0.08), 2200) * env(0.08, 0.001, 0.06, 3), 0.42) * 0.9
+    wind = sweep_bandpass(noise(d), 200, 700, q=1.0) * swell(d, 0.6, 1.2) * 0.5
+    return tail(grit(mix(roar, pad(boom, d), pad(crack, d), wind), 2.0), 1.2, 0.3)
+
+
+def guardiao_sink() -> np.ndarray:
+    """Passo de sombra: o corpo afunda numa poça — borbulho grosso e um sopro que some."""
+    d = 0.9
+    t = t_axis(d)
+    bubbles = bandpass(noise(d), 80, 500) * (0.3 + 0.7 * (np.sin(2 * np.pi * 7 * t) > 0.6)) * swell(d, 0.1, 0.4) * 0.9
+    breath = formant(noise(d), "u", 0.7) * swell(d, 0.2, 0.5) * 0.5
+    low = sine_sweep(d, 70, 35) * swell(d, 0.1, 0.5) * 0.6
+    return grit(mix(bubbles, breath, low), 2.0)
+
+
+def guardiao_death() -> np.ndarray:
+    """O Guardião cai: a glaive bate na pedra, o eco geme e a armadura vira poeira."""
+    d = 3.0
+    clang = bell(1.6, 82, decays=(1.0, 0.6, 0.3, 0.2)) * env(1.6, 0.002, 1.2, 2.2) * 0.6
+    boom = thump(1.0, 90, 26, 0.5) * 1.1
+    moan = at(groan(1.8, 90, 40, "o") * swell(1.8, 0.3, 1.0), 0.6) * 0.6
+    ash = lowpass(brown(d), 1400) * swell(d, 0.8, 1.8) * 0.6
+    return tail(grit(mix(pad(clang, d), pad(boom, d), pad(moan, d), ash), 2.0), 1.5, 0.35)
+
+
 def main() -> None:
     global OUT
     os.makedirs(OUT, exist_ok=True)
@@ -621,6 +684,13 @@ def main() -> None:
     for i in range(3):
         save(f"provisorio_{i + 1}", whisper_placeholder(i), -3, soften=5000)
     OUT = sfx_out
+    # chefe (no fim, para não mudar a semente dos sons acima)
+    save("guardiao_windup", guardiao_windup(), -3, soften=3200)
+    save("guardiao_strike", guardiao_strike(), -2, soften=3400)
+    save("guardiao_impact", guardiao_impact(), -1, soften=3200)
+    save("guardiao_phase", guardiao_phase(), -1, soften=3000)
+    save("guardiao_sink", guardiao_sink(), -3, soften=3000)
+    save("guardiao_death", guardiao_death(), -1, soften=3000)
 
 
 if __name__ == "__main__":

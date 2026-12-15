@@ -1,8 +1,8 @@
 # Prompts de Arte — Guardião das Sombras (chefe das Ruínas Cinzentas)
 
-> **Status: prompts prontos (15/12/2026), arte a gerar pelo desenvolvedor.** Hoje o chefe é um Oco grande provisório
-> (`GuardiaoProvisorio` em `ruinas_08_arena.tscn`). Estes prompts geram a arte do chefe de verdade; a IA dele
-> (os golpes abaixo) entra depois, com a arte.
+> **Status: arte gerada e integrada (15/12/2026)** — `scenes/enemy/boss_guardiao.tscn`. Falta só a G3b (2ª metade do
+> andar): o jogo toca a 1ª metade em laço. Se gerar a G3b depois, salve em `assets/source/guardiao_andar_b_tira.jpg` e
+> peça ao agente de código para juntá-la à linha `walk` da folha.
 
 ## O conceito
 **Guardião das Sombras**: o eco de um guardião dos Colossos que continua de vigia na arena, séculos depois de tudo ruir.

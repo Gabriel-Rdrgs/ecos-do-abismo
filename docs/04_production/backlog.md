@@ -133,8 +133,9 @@ Itens organizados por prioridade e área. Cada item deve ser pequeno o suficient
 - [ ] Criar primeiro encontro guiado
 - Guardião das Sombras (chefe; golpes, fases e avisos em `docs/05_ai_handoffs/prompts_arte_guardiao.md`)
   - [x] Prompts de arte G1–G12 (cavaleiro com glaive; golpe largo, investida, corte ascendente anti-pogo, 2 fases, passo de sombra; 4–10 quadros por golpe)
-  - [ ] Gerar as artes G1–G12 (desenvolvedor)
-  - [ ] Recortar a folha e montar a cena do chefe com a IA (avisos longos, castigo largo, regra anti-pogo)
+  - [x] Gerar as artes G1–G12 (desenvolvedor) — falta só a G3b (2ª metade do andar; o jogo usa a 1ª metade em laço)
+  - [x] Recortar a folha e montar a cena do chefe com a IA (avisos longos, castigo largo, regra anti-pogo) — `scenes/enemy/boss_guardiao.tscn`, teste `tests/boss_guardiao_check.gd`
+  - [ ] Jogar a luta e ajustar números (vida, dano, tempos dos avisos) com o desenvolvedor
 
 ---
 
