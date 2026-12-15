@@ -3,7 +3,14 @@
 ## [Unreleased]
 
 ### Added
-- Parede falsa desmorona: ao quebrar, vira blocos de pedra que voam para longe do golpe, caem, quicam no chão e somem, com poeira e tremor de câmera (`WallDebris`). Cada golpe antes disso também treme um pouco.
+- Parede falsa com a arte do desenvolvedor (`parede_falsa_quebra.png`): o 1º golpe mostra o impacto rachando, o 2º a parede partindo; ao quebrar, ela explode, desaba e vira um monte de entulho que some devagar.
+- Tremor de câmera leve a cada golpe na parede falsa e forte ao quebrar.
+
+### Fixed
+- Entulhos que pareciam flutuar: os montes de pedra (decoração das salas e o entulho da parede quebrada) agora afundam alguns pixels no piso (`DECO_SINK` no gerador, `RUBBLE_SINK` no `WallDebris`). Salas 1–7 regeradas; cenas de teste ajustadas.
+
+### Removed
+- Os blocos cinza gerados em código que voavam da parede falsa (ficou só a arte do asset).
 
 ### Added
 - Suporte a controle (layout Xbox): analógico/direcional move, A pula, X ataca, Y magia, B interage, RB/RT dash, LB âmbar, LT troca magia. **Start** abre o menu de pausa; **Select** abre o inventário (no teclado: Tab ou I).

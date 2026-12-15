@@ -1,28 +1,30 @@
 extends Node2D
 class_name WallDebris
 
-## Desmoronamento da parede falsa: a parede vira pedaços de pedra (com a mesma arte do Terrain)
-## que voam para longe de quem bateu, caem com gravidade, quicam no chão e somem.
-## Os blocos não saem todos juntos: começam pelo lado do golpe e de cima para baixo (parece ruir).
+## Desmoronamento da parede falsa (só visual, sem colisão): a folha desenhada pelo dev
+## (assets/sprites/world/ruinas/parede_falsa_quebra.png, 6 quadros) em cima da parede, com o pé no
+## chão: partindo → explodindo → desabando → monte de entulho, que fica um pouco e apaga devagar.
 ## Criado por BreakableWall._break() com WallDebris.spawn(); some sozinho (FreeTimer).
-## Só visual: sem colisão, não atrapalha o jogador.
+## (Os blocos cinza gerados em código saíram: o dev preferiu só a arte do asset.)
 
-const CHUNK := 16.0
-const GRAVITY := 900.0
-## Quanto tempo cada pedaço fica (depois apaga em FADE_TIME).
-const LIFETIME := 1.3
-const FADE_TIME := 0.35
-## Atraso máximo entre o primeiro e o último pedaço a se soltar.
-const STAGGER := 0.18
+const COLLAPSE_SHEET: Texture2D = preload("res://assets/sprites/world/ruinas/parede_falsa_quebra.png")
+const COLLAPSE_FRAMES := 6
+## Largura do pilar dentro de cada quadro da folha (px da textura): vira a largura da parede.
+const COLLAPSE_PILLAR := 64.0
+## Quadros usados e quanto tempo cada um fica (s). O último (entulho) fica até apagar.
+## O 1º (2 = partindo) é recortado na altura da parede; os outros aparecem inteiros.
+const COLLAPSE_SEQUENCE: Array[int] = [2, 3, 4, 5]
+const COLLAPSE_TIMES: Array[float] = [0.07, 0.2, 0.35, 0.0]
+## A folha é mais escura que a pedra das salas: clareia para casar com o Terrain.
+const SHEET_TINT := Color(1.4, 1.4, 1.36)
+## Os quadros de entulho (desabando e monte) afundam isto no chão (px do jogo): as pedrinhas
+## de baixo são soltas e, com o pé exatamente na linha do chão, o monte parecia flutuar.
+const RUBBLE_SINK := 6.0
+## O entulho começa a apagar aqui e some em RUBBLE_FADE.
+const RUBBLE_HOLD := 1.4
+const RUBBLE_FADE := 0.8
 
-var _chunks: Array[Sprite2D] = []
-var _velocity: Array[Vector2] = []
-var _spin: Array[float] = []
-var _delay: Array[float] = []
-var _start: Array[Vector2] = []
-var _age: float = 0.0
-## y do chão (pé da parede, em coordenadas deste nó): os pedaços quicam aqui.
-var _floor_y: float = 0.0
+var _sheet_scale: float = 1.0
 
 ## rect: retângulo da parede em coordenadas globais; push: 1 = voa para a direita, -1 = esquerda.
 static func spawn(parent: Node, rect: Rect2, push: int) -> WallDebris:
@@ -31,83 +33,66 @@ static func spawn(parent: Node, rect: Rect2, push: int) -> WallDebris:
 	debris.z_index = 2
 	parent.add_child(debris)
 	debris.global_position = rect.position
-	debris._build(rect.size, push)
+	debris._build_collapse(rect.size, push)
 	return debris
 
-func _build(size: Vector2, push: int) -> void:
-	_floor_y = size.y
-	var cols := maxi(1, int(size.x / CHUNK))
-	var rows := maxi(1, int(size.y / CHUNK))
-	var tex_size := float(RuinDualPieces.TEX_SIZE)
-	var solid_columns := _solid_columns()
-	for row: int in rows:
-		for col: int in cols:
-			var sprite := Sprite2D.new()
-			var atlas := AtlasTexture.new()
-			atlas.atlas = RuinTerrainArt.DUAL_TEX
-			# peça "toda pedra" (máscara 15) do dual grid; um quarto dela = um bloco de 16 px
-			var column: int = solid_columns[randi() % solid_columns.size()]
-			var quarter := Vector2(randi() % 2, randi() % 2) * tex_size / 2.0
-			atlas.region = Rect2(Vector2(column * tex_size, 15 * tex_size) + quarter, Vector2.ONE * tex_size / 2.0)
-			sprite.texture = atlas
-			sprite.scale = Vector2.ONE * (CHUNK / (tex_size / 2.0)) * randf_range(0.75, 1.0)
-			sprite.position = Vector2(col + 0.5, row + 0.5) * CHUNK
-			sprite.rotation = randf_range(-0.2, 0.2)
-			add_child(sprite)
-			_chunks.append(sprite)
-			_start.append(sprite.position)
-			# mais força em cima e no lado do golpe; um pouco para cima
-			var height := 1.0 - float(row) / rows
-			_velocity.append(Vector2(push * randf_range(40.0, 160.0) * (0.6 + height),
-				-randf_range(60.0, 200.0) * (0.4 + height)))
-			_spin.append(randf_range(-9.0, 9.0))
-			var from_hit := float(col) / cols if push > 0 else 1.0 - float(col) / cols
-			_delay.append(STAGGER * (from_hit * 0.6 + (1.0 - height) * 0.4) + randf_range(0.0, 0.04))
+## Escala da folha para uma parede deste tamanho: pilar da largura da parede; se a parede for
+## mais alta que o desenho, cresce até cobrir a altura.
+static func sheet_scale(size: Vector2) -> float:
+	return maxf(size.x / COLLAPSE_PILLAR, size.y / float(COLLAPSE_SHEET.get_height()))
+
+## Um quadro da folha. crop_height > 0: só a parte de baixo, com essa altura (px da textura) —
+## para os quadros de parede inteira não passarem do topo da parede.
+static func sheet_frame(index: int, crop_height: float = -1.0) -> AtlasTexture:
+	var frame_w := float(COLLAPSE_SHEET.get_width()) / COLLAPSE_FRAMES
+	var frame_h := float(COLLAPSE_SHEET.get_height())
+	var h := frame_h if crop_height <= 0.0 else minf(crop_height, frame_h)
+	var atlas := AtlasTexture.new()
+	atlas.atlas = COLLAPSE_SHEET
+	atlas.region = Rect2(index * frame_w, frame_h - h, frame_w, h)
+	return atlas
+
+## A folha do dev: pé no chão, centrada na parede (WallDebris.sheet_scale).
+func _build_collapse(size: Vector2, push: int) -> void:
+	var frames := SpriteFrames.new()
+	frames.remove_animation(&"default")
+	frames.add_animation(&"ruir")
+	frames.set_animation_loop(&"ruir", false)
+	frames.set_animation_speed(&"ruir", 1.0)
+	var s := sheet_scale(size)
+	for i: int in COLLAPSE_SEQUENCE.size():
+		var crop := size.y / s if i == 0 else -1.0
+		frames.add_frame(&"ruir", sheet_frame(COLLAPSE_SEQUENCE[i], crop), maxf(COLLAPSE_TIMES[i], 0.01))
+	var sprite := AnimatedSprite2D.new()
+	sprite.name = "Colapso"
+	sprite.sprite_frames = frames
+	sprite.scale = Vector2(s * push, s) # espelha: a explosão vai para longe do golpe
+	_sheet_scale = s
+	sprite.modulate = SHEET_TINT
+	# centered: cada quadro (de alturas diferentes) é centrado; o offset põe o pé no chão
+	sprite.centered = true
+	sprite.position = Vector2(size.x / 2.0, size.y)
+	add_child(sprite)
+	sprite.frame_changed.connect(func() -> void: _foot_on_floor(sprite))
+	_foot_on_floor(sprite)
+	sprite.play(&"ruir")
 	var timer := Timer.new()
 	timer.name = "FreeTimer"
 	timer.one_shot = true
-	timer.wait_time = LIFETIME + STAGGER + 0.1
+	timer.wait_time = RUBBLE_HOLD + RUBBLE_FADE + 0.1
 	timer.timeout.connect(queue_free)
 	add_child(timer)
 	timer.start()
+	var fade := sprite.create_tween()
+	fade.tween_interval(RUBBLE_HOLD)
+	fade.tween_property(sprite, "modulate:a", 0.0, RUBBLE_FADE)
 
-static func _solid_columns() -> Array:
-	var columns: Array = []
-	for piece: Vector3i in RuinDualPieces.PIECES:
-		if piece.x == 15:
-			columns.append(piece.z)
-	if columns.is_empty():
-		columns.append(0)
-	return columns
+func _foot_on_floor(sprite: AnimatedSprite2D) -> void:
+	var tex := sprite.sprite_frames.get_frame_texture(&"ruir", sprite.frame)
+	var sink := RUBBLE_SINK / _sheet_scale if sprite.frame >= 2 else 0.0
+	sprite.offset = Vector2(0.0, -tex.get_height() / 2.0 + sink)
 
-func _process(delta: float) -> void:
-	_age += delta
-	for i: int in _chunks.size():
-		if _age < _delay[i]:
-			continue
-		var chunk := _chunks[i]
-		_velocity[i].y += GRAVITY * delta
-		chunk.position += _velocity[i] * delta
-		chunk.rotation += _spin[i] * delta
-		# quica no chão uma vez e vai perdendo força
-		if chunk.position.y > _floor_y - CHUNK * 0.3 and _velocity[i].y > 0.0:
-			chunk.position.y = _floor_y - CHUNK * 0.3
-			_velocity[i] = Vector2(_velocity[i].x * 0.45, -_velocity[i].y * 0.3)
-			_spin[i] *= 0.4
-		var left := LIFETIME + _delay[i] - _age
-		chunk.modulate.a = clampf(left / FADE_TIME, 0.0, 1.0)
-
-## Quantos pedaços ainda estão visíveis (para o teste).
-func visible_chunks() -> int:
-	var count := 0
-	for chunk: Sprite2D in _chunks:
-		if chunk.modulate.a > 0.01:
-			count += 1
-	return count
-
-## Maior distância que algum pedaço já andou desde a parede (para o teste).
-func max_travel() -> float:
-	var best := 0.0
-	for i: int in _chunks.size():
-		best = maxf(best, _chunks[i].position.distance_to(_start[i]))
-	return best
+## Quadro atual do colapso (para o teste): 0 partindo, 1 explodindo, 2 desabando, 3 entulho.
+func collapse_frame() -> int:
+	var sprite := get_node_or_null("Colapso") as AnimatedSprite2D
+	return sprite.frame if sprite != null else -1

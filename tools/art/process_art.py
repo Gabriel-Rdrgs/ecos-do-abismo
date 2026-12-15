@@ -1014,6 +1014,63 @@ def build_parallax() -> None:
         _save_rgba(crop_alpha(piece), PARALLAX_OUT / f"{names[i - 1]}.png")
 
 
+
+# --- Parede falsa desmoronando (arte do desenvolvedor, assets/source/parede_falsa_quebra.jpg, fundo magenta) ---
+# 6 quadros lado a lado: inteira, rachada, partindo, explodindo, ruindo, monte de entulho.
+# Cada quadro é recortado numa célula de 330 px centrada no pilar (o pilar tem 182 px de largura)
+# e reduzido para o pilar ficar com 64 px (2x do jogo: 32 px = 1 tile). Saída: folha de 6 quadros.
+WALL_BREAK_SOURCE = "parede_falsa_quebra.jpg"
+WALL_BREAK_CENTERS = [165, 498, 831, 1165, 1500, 1835]
+WALL_BREAK_CELL = 330
+WALL_BREAK_PILLAR = 182
+WALL_BREAK_PILLAR_OUT = 64
+
+
+def _key_magenta_grey(path: Path) -> np.ndarray:
+    """Fundo magenta com desenho cinza (pedra, poeira): P = a*cinza + (1-a)*magenta.
+    O quanto o pixel é "mais vermelho/azul que verde" dá a parte de fundo; sem tom rosa na poeira."""
+    p = np.asarray(Image.open(path).convert("RGB")).astype(np.float64)
+    bg = 1.0 - np.clip((np.minimum(p[..., 0], p[..., 2]) - p[..., 1]) / 255.0, 0, 1)
+    a = np.clip((bg - 0.12) / 0.88, 0, 1)
+    k = (1.0 - bg)[..., None] * MAGENTA
+    fg = (p - k) / np.maximum(bg, 0.05)[..., None]
+    fg = np.clip(fg, 0, 255)
+    # o que sobrou de rosa vira cinza (média dos canais)
+    fg = np.where((a < 0.95)[..., None], fg.mean(axis=2, keepdims=True).repeat(3, axis=2), fg)
+    return np.dstack([fg, a * 255]).astype(np.uint8)
+
+
+def _soften_box(crop: np.ndarray, top: int, ramp: float = 60.0) -> None:
+    """O quadro 5 veio com a poeira dentro de um retângulo (bordas retas). Apaga devagar a poeira
+    (só o translúcido; pedra opaca fica) perto das laterais da célula e do topo do retângulo."""
+    h, w = crop.shape[:2]
+    x = np.arange(w)[None, :]
+    y = np.arange(h)[:, None]
+    rx = np.clip(np.minimum(x, w - 1 - x) / ramp, 0, 1)
+    ry = np.clip((y - top) / ramp, 0, 1)
+    mask = np.minimum(rx, ry)
+    a = crop[..., 3].astype(np.float64)
+    soft = a < 0.85 * 255
+    crop[..., 3] = np.where(soft, a * mask, a).astype(np.uint8)
+
+
+def build_wall_break() -> None:
+    rgba = _key_magenta_grey(SRC / WALL_BREAK_SOURCE)
+    h = rgba.shape[0]
+    f = WALL_BREAK_PILLAR_OUT / WALL_BREAK_PILLAR
+    fw, fh = round(WALL_BREAK_CELL * f), round(h * f)
+    sheet = np.zeros((fh, fw * len(WALL_BREAK_CENTERS), 4), dtype=np.uint8)
+    for i, cx in enumerate(WALL_BREAK_CENTERS):
+        x0 = max(0, cx - WALL_BREAK_CELL // 2)
+        crop = np.zeros((h, WALL_BREAK_CELL, 4), dtype=np.uint8)
+        part = rgba[:, x0:x0 + WALL_BREAK_CELL]
+        crop[:, :part.shape[1]] = part
+        if i == 4:
+            _soften_box(crop, top=705)
+        sheet[:, i * fw:(i + 1) * fw] = _resized(crop, fw, fh)
+    _save_rgba(sheet, ROOT / "assets" / "sprites" / "world" / "ruinas" / "parede_falsa_quebra.png")
+
+
 if __name__ == "__main__":
     build_player_sheet()
     build_oco_sheet()
@@ -1032,6 +1089,7 @@ if __name__ == "__main__":
     build_tileset_v2()
     build_decor()
     build_spikes()
+    build_wall_break()
     build_colossus()
     build_ledge()
     build_ability_art()

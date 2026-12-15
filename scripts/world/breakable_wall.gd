@@ -5,7 +5,9 @@ class_name BreakableWall
 ## (ataque ou magia, pela HurtBox na Layer 8, como um inimigo). Ao quebrar, os tiles são apagados
 ## do Terrain (e a arte do RuinTerrainArt é mandada redesenhar) e a parede vai para o save como
 ## "coletada": ao voltar, o GameManager chama apply_collected() e ela já está aberta.
-## A rachadura desenhada por cima é a pista para o jogador; cresce a cada golpe.
+## A rachadura desenhada por cima é a pista para o jogador. Ao levar golpes, a parede mostra os
+## quadros 2 e 3 da folha do dev (parede_falsa_quebra.png, recortados na altura da parede): o
+## impacto rachando e a parede partindo.
 ## Ao quebrar, a parede desmorona: vira blocos de pedra que voam para longe de quem bateu (WallDebris),
 ## com poeira e um tremor de câmera. Cada golpe antes disso solta poeira e treme um pouco.
 ## Nós: HurtBox (forma criada em código), Dust (partículas), FreeTimer.
@@ -44,6 +46,20 @@ func _ready() -> void:
 	free_timer.timeout.connect(queue_free)
 	queue_redraw()
 
+## Mostra o quadro de dano da folha (1 = rachada, 2 = partindo) por cima dos tiles da parede.
+func _show_damage_frame(index: int) -> void:
+	var sprite := get_node_or_null("Dano") as Sprite2D
+	if sprite == null:
+		sprite = Sprite2D.new()
+		sprite.name = "Dano"
+		sprite.modulate = WallDebris.SHEET_TINT
+		add_child(sprite)
+	var s := WallDebris.sheet_scale(_rect.size)
+	sprite.texture = WallDebris.sheet_frame(index, _rect.size.y / s)
+	var push := 1 if _last_hit_from == Vector2.INF or _last_hit_from.x <= to_global(_rect.get_center()).x else -1
+	sprite.scale = Vector2(s * push, s) # o lado do impacto acompanha o golpe
+	sprite.position = Vector2(_rect.get_center().x, _rect.end.y - sprite.texture.get_height() * s / 2.0)
+
 func _on_hurt(_amount: int, source_position: Vector2) -> void:
 	if _broken:
 		return
@@ -55,6 +71,7 @@ func _on_hurt(_amount: int, source_position: Vector2) -> void:
 		_break()
 	else:
 		GameFeel.shake(1.5, 0.08)
+		_show_damage_frame(mini(_hits, 2))
 		queue_redraw()
 
 func _break() -> void:
@@ -83,6 +100,9 @@ func _push_direction(player: Node2D) -> int:
 func apply_collected() -> void:
 	_broken = true
 	hurt_box.set_deferred("monitorable", false)
+	var damage := get_node_or_null("Dano")
+	if damage != null:
+		damage.queue_free()
 	if terrain != null:
 		for y: int in range(cells.position.y, cells.end.y):
 			for x: int in range(cells.position.x, cells.end.x):

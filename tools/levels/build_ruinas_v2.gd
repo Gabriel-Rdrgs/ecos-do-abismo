@@ -259,13 +259,18 @@ func lore_stone(lore_id: String, x: float, y: float) -> void:
 	var lore: Node = inst("res://scenes/world/lore_stone.tscn", room.get_node("Decor"), "Lapide_" + lore_id, Vector2(x, y))
 	lore.set("lore_id", lore_id)
 
+## Quanto cada decoração afunda no chão (px do jogo, na escala da frente). Montes de pedra têm
+## pedrinhas soltas embaixo: com o pé exatamente na linha do chão pareciam flutuar (dev, 15/12).
+const DECO_SINK := {"deco_entulho.png": 6.0, "deco_coluna_caida.png": 4.0, "deco_cristais.png": 2.0}
+
 func deco(file: String, x: float, y: float, back := false) -> void:
 	var s := Sprite2D.new()
 	var parent := room.get_node("DecorBack" if back else "Decor")
 	s.name = file.get_basename().to_pascal_case() + str(parent.get_child_count())
 	s.texture = load(DECO + file)
 	s.offset = Vector2(0, -s.texture.get_height() / 2.0)
-	s.position = Vector2(x, y + 2)
+	var sink: float = DECO_SINK.get(file, 0.0) * (0.8 if back else 1.0)
+	s.position = Vector2(x, y + 2 + sink)
 	if back:
 		s.scale = Vector2(0.4, 0.4)
 		s.modulate = Color(0.78, 0.84, 0.88, 0.8)

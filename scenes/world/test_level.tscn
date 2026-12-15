@@ -62,13 +62,13 @@ texture = ExtResource("6_8t0xb")
 offset = Vector2(0, -98)
 
 [node name="DecoEntulho" type="Sprite2D" parent="Decor" unique_id=1981902257]
-position = Vector2(1330, 239)
+position = Vector2(1330, 245)
 scale = Vector2(0.5, 0.5)
 texture = ExtResource("7_wjw27")
 offset = Vector2(0, -49)
 
 [node name="DecoCristais" type="Sprite2D" parent="Decor" unique_id=1590833825]
-position = Vector2(1810, 237)
+position = Vector2(1810, 239)
 scale = Vector2(0.5, 0.5)
 texture = ExtResource("8_10c1e")
 offset = Vector2(0, -56)
