@@ -3,6 +3,7 @@
 ## [Unreleased]
 
 ### Added
+- Exportação pronta: `export_presets.cfg` (Windows e Linux, um arquivo só, sem tests/tools/docs) e o passo a passo em `docs/04_production/exportar.md`. `build/` no `.gitignore`.
 - **Tela de créditos**: botão "Créditos" no título e, no **fim do level 1**, uma passagem à direita da sala 9 que salva, mostra "Fim da demonstração" e rola os créditos (autor, músicas com a licença CC-BY, efeitos e sons CC0, fonte, ferramentas e licença da Godot; as ferramentas de imagem entram só nos créditos finais), voltando ao título. Segurar J acelera, Esc volta.
 - Artes finais da visão da sala 9 (5 camadas do dev): vale, Colossos, Eco Perfeito, ruptura e Colossos caídos. O Eco Perfeito agora é camada normal (não somada como luz), para não estourar em branco sobre o céu claro.
 - Artes finais da intro (9 imagens do dev em `assets/cutscenes/intro/`) e animação própria do despertar na sala 0 (tira de 8 quadros: cinza, redemoinho, caído, apoiado, ajoelhado, olhando a mão, levantando, em pé).
