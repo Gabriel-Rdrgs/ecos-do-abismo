@@ -21,8 +21,8 @@ placeholder_tint = Color(0.2, 0.3, 0.36, 1)
 [sub_resource type="Resource" id="Resource_bticw"]
 script = ExtResource("2_hxfjs")
 layers = Array[ExtResource("3_venpa")]([SubResource("Resource_3o7ur")])
-text = "No princípio, nada era esquecido.
-Toda vida deixava um eco, e os ecos desciam ao fundo do mundo como folhas num rio escuro."
+text = "Houve um tempo em que nada se perdia.
+Toda vida, ao se apagar, deixava um eco, e os ecos caíam no escuro como neve que nunca toca o chão."
 text_at = 2.0
 zoom_to = 1.07
 pan_from = Vector2(0, 24)
@@ -46,8 +46,8 @@ placeholder_tint = Color(0.95, 0.88, 0.7, 1)
 [sub_resource type="Resource" id="Resource_te3ae"]
 script = ExtResource("2_hxfjs")
 layers = Array[ExtResource("3_venpa")]([SubResource("Resource_oi6bq"), SubResource("Resource_r0luw")])
-text = "Os Colossos ouviam esses ecos como quem ouve irmãos.
-Com mãos de pedra cavaram as profundezas para guardá-los, e chamaram o fundo de Abismo."
+text = "Os Colossos ouviam cada eco cair, e choravam por eles como por irmãos.
+Com mãos de pedra cavaram-lhes um leito no fundo do mundo: o Abismo."
 zoom_to = 1.1
 pan_from = Vector2(30, 0)
 pan_to = Vector2(-12, 0)
@@ -77,14 +77,14 @@ pulse_speed_to = 1.6
 [sub_resource type="Resource" id="Resource_tiau1"]
 script = ExtResource("2_hxfjs")
 layers = Array[ExtResource("3_venpa")]([SubResource("Resource_pb12b"), SubResource("Resource_rpl5v")])
-text = "Mas guardar não lhes bastou. Sonharam um ser que lembrasse de tudo.
-Ele lembrou. E os Colossos caíram para nunca mais se erguer."
+text = "Guardar não lhes bastou. Sonharam um coração capaz de lembrar por todos.
+Ele lembrou. E os Colossos nunca mais se ergueram."
 zoom_from = 1.02
 zoom_to = 1.14
 particles = &"converge"
 transition_time = 1.6
 tint_to = Color(0.95, 0.75, 0.65, 1)
-flash_at = 4.4
+flash_at = 3.23
 flash_color = Color(1, 0.85, 0.7, 1)
 shake = 6.0
 flash_sound = &"cine_rumble"
@@ -103,8 +103,8 @@ placeholder_tint = Color(0.5, 0.6, 0.85, 1)
 [sub_resource type="Resource" id="Resource_685st"]
 script = ExtResource("2_hxfjs")
 layers = Array[ExtResource("3_venpa")]([SubResource("Resource_5n6h7"), SubResource("Resource_pi7pg")])
-text = "Sobre as ruínas vieram os Oráculos, que aprenderam a arrancar uma lembrança como quem arranca um espinho.
-Apagaram guerras. Apagaram nomes. Chamaram isso de paz."
+text = "Sobre os ossos dos gigantes vieram os Oráculos, de mãos frias e vozes mansas.
+Arrancavam lembranças como quem arranca espinhos. Apagaram guerras, apagaram nomes, e chamaram o silêncio de paz."
 zoom_from = 1.08
 pan_from = Vector2(40, 0)
 pan_to = Vector2(-40, 0)
@@ -128,8 +128,8 @@ placeholder_tint = Color(1.25, 1.2, 1.05, 1)
 [sub_resource type="Resource" id="Resource_ckwpb"]
 script = ExtResource("2_hxfjs")
 layers = Array[ExtResource("3_venpa")]([SubResource("Resource_p1yfs"), SubResource("Resource_fyfgf")])
-text = "Depois, o Conclave da Lótus Branca acendeu a Grande Chama Branca.
-Ela queimou o que julgou impuro, selou o Abismo e ensinou o mundo a lembrar só do que era permitido."
+text = "Então o Conclave da Lótus Branca ergueu a Grande Chama Branca.
+O que ela julgava impuro virava cinza. Selaram o Abismo, e o mundo aprendeu a lembrar só o que lhe era permitido."
 zoom_from = 1.04
 zoom_to = 1.1
 pan_from = Vector2(0, -28)
@@ -152,14 +152,14 @@ placeholder_tint = Color(1, 0.78, 0.6, 1)
 [sub_resource type="Resource" id="Resource_m271i"]
 script = ExtResource("2_hxfjs")
 layers = Array[ExtResource("3_venpa")]([SubResource("Resource_rwhf0"), SubResource("Resource_u1i1a")])
-text = "Até que quiseram reescrever o mundo inteiro.
-No meio do rito, a Chama se partiu: seis fragmentos, seis feridas abertas sobre a terra."
+text = "Mas quiseram mais. Quiseram reescrever o próprio mundo.
+No meio do rito, a Chama se partiu: seis fragmentos, seis feridas acesas na carne da terra."
 zoom_from = 1.14
 zoom_to = 1.0
 particles = &"embers"
 transition_time = 1.2
 tint_to = Color(1.1, 0.65, 0.45, 1)
-flash_at = 3.0
+flash_at = 3.35
 shake = 14.0
 flash_sound = &"cine_flash"
 
@@ -173,7 +173,7 @@ placeholder_tint = Color(0.72, 0.75, 0.8, 1)
 script = ExtResource("2_hxfjs")
 layers = Array[ExtResource("3_venpa")]([SubResource("Resource_lmo04")])
 text = "Desde então, nada morre por inteiro.
-Das fendas do Abismo sobem almas partidas, feitas do que sobrou de outras vidas."
+Das fendas do Abismo sobem almas remendadas, costuradas com o que restou de outras vidas."
 zoom_from = 1.06
 zoom_to = 1.06
 pan_from = Vector2(30, 0)
@@ -200,7 +200,7 @@ script = ExtResource("2_hxfjs")
 layers = Array[ExtResource("3_venpa")]([SubResource("Resource_uyf0x"), SubResource("Resource_hg6vv")])
 duration = 6.0
 text = "Os vivos as chamam de Eco-Vagantes.
-E as temem."
+Fecham as portas quando elas passam, e rezam para não serem lembrados."
 zoom_to = 1.1
 particles = &"embers"
 transition_time = 1.6
@@ -226,7 +226,7 @@ pulse_speed_to = 0.9
 script = ExtResource("2_hxfjs")
 layers = Array[ExtResource("3_venpa")]([SubResource("Resource_5dd05"), SubResource("Resource_gmn7t")])
 text = "Você é um deles.
-Sem nome. Sem passado. Só uma brasa de lembrança que se recusa a apagar."
+Sem nome. Sem rosto. Uma brasa de memória alheia que, por alguma razão, se recusa a apagar."
 zoom_to = 1.12
 pan_from = Vector2(0, -36)
 pan_to = Vector2(0, 36)

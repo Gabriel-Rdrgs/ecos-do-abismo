@@ -18,6 +18,8 @@
 - Roteiro (`docs/01_game_design/roteiro_cutscenes.md`) e prompts das imagens (`docs/05_ai_handoffs/prompts_arte_cutscenes.md`).
 
 ### Changed
+- Textos da intro e da visão reescritos: mais poéticos, tensos e melancólicos (roteiro em `docs/01_game_design/roteiro_cutscenes.md`).
+- Dica "Pular" adiantada: agora fica no chão da sala 1, antes do primeiro degrau (o primeiro pulo obrigatório), e não em cima dele.
 - Atalho da sala 7 para a sala 3 fechado: a passagem embaixo da porta do chefe chegava a uma sacada vazia. A sacada e a porta trancada da sala 3 ficam guardadas para o backtracking futuro.
 - Um pouco mais de inimigos onde estava vazio: um Oco no fundo da Escadaria (sala 2), um no andar 1 do Poço (sala 6) e um no bloco alto da sala 7.
 

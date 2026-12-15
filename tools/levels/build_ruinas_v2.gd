@@ -469,7 +469,7 @@ func _run() -> void:
 	place_marks()
 	drop_exit(61, 66, 11, "ruinas_02_escadaria.tscn", "queda")
 	door_left(7, "ruinas_00_leito.tscn") # volta para o Leito de Cinzas (a dica "Andar" ficou lá)
-	hint(25, 5, ["space"], "Pular")
+	hint(10, 7, ["space"], "Pular") # antes do primeiro degrau (col. 14): o primeiro pulo obrigatório
 	deco("estatua_colosso.png", cx(22), fy(5), true)
 	deco("estatua_colosso.png", cx(56), fy(4), true)
 	deco("deco_entulho.png", cx(10), fy(7))
