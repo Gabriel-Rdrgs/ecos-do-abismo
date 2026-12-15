@@ -5,6 +5,7 @@
 [ext_resource type="Script" path="res://scripts/enemy/boss_guardiao_visuals.gd" id="3_visuals"]
 [ext_resource type="Script" path="res://scripts/ui/boss_health_bar.gd" id="4_bar"]
 [ext_resource type="Texture2D" path="res://assets/vfx/guardiao_corte.png" id="5_slash"]
+[ext_resource type="Script" path="res://scripts/enemy/boss_music.gd" id="6_music"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_body"]
 size = Vector2(36, 88)
@@ -178,3 +179,6 @@ one_shot = true
 
 [node name="HealthBar" type="CanvasLayer" parent="."]
 script = ExtResource("4_bar")
+
+[node name="Music" type="Node" parent="."]
+script = ExtResource("6_music")

@@ -3,6 +3,10 @@
 ## [Unreleased]
 
 ### Added
+- Música: "Ruinous Laments" (el-corleo, CC-BY 3.0) baixinha em todo o 1º nível, atrás do vento; "Laments of the War" (Cethiel, CC0) na luta do Guardião, cortada em duas partes: a fase 1 só com percussão e o zumbido, a fase 2 com a orquestra, entrando no compasso seguinte à troca de fase. Na morte do chefe a música some e, depois de um silêncio, volta a das Ruínas. Novo bus `Music`, `AudioManager.play_music` e `BossMusic`.
+- Outras trilhas guardadas para o futuro em `assets/source/terceiros/musica/`.
+
+### Added
 - Sons gravados (CC0, OpenGameArt): passos na pedra, correntes, entulho quando a parede rachada quebra (junto com o estrondo), estalo de pedra ao golpear parede, pedra arrastando quando a laje vira. Ambiente das Ruínas ganha uma 2ª camada em laço (vento grave de masmorra e gotas) por baixo do vento. `AudioManager`: chave `"with"` (tocar um som junto com outro) e camada de ambiente `.ogg`.
 
 ### Changed

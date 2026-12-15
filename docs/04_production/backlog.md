@@ -121,14 +121,15 @@ Itens organizados por prioridade e área. Cada item deve ser pequeno o suficient
 - [x] Conferir as salas 6–9 com o teste de porta a porta (passam; caminhos opcionais também)
 - [x] Dash ganho na sala 6 (trava até ganhar, vai no save) e gate de dash na sala 7
 - [x] Atalho sala 7 → sala 3 (poço no último patamar da sala 7 → corredor da sacada da sala 3, porta que só abre por um lado, no save)
-- [ ] Trilha sonora própria do chefe (Guardião das Sombras) — pedido do dev, para depois
+- [x] Trilha sonora do chefe (Guardião das Sombras): "Laments of the War", em 2 fases
 - [ ] Sussurros em latim gravados pelo dev (o sistema já toca; guia em `docs/05_ai_handoffs/sussurros_latim.md`)
 - [ ] Primeira visão animada (prompts em `docs/05_ai_handoffs/prompts_arte_visao.md`)
 - [x] Fundo em camadas com parallax (sistema pronto, `ruin_backdrop.tscn`), névoa (shader) e partículas de cinza e eco
 - [x] Gerar a arte das camadas do fundo (C0–C4) e integrar
 - [ ] Sujeira/vinheta na tela (opcional, depois da arte das camadas)
 - [x] Sons CC0 ligados no jogo: passos, correntes, entulho, estalo de pedra, laje virando, camada de ambiente
-- [ ] Escolher a trilha do chefe (candidatas sombrias/introspectivas no OpenGameArt) e criar o tocador de música
+- [x] Trilha do chefe (Laments of the War, em 2 fases) e música do 1º nível (Ruinous Laments)
+- [ ] Tela de créditos no jogo (obrigatória para as músicas CC-BY; lista em `docs/creditos.md`)
 - Tileset
   - [x] Prompts de arte do tileset (`docs/05_ai_handoffs/arquivo/prompts_arte_tileset.md`)
   - [x] Gerar as imagens (T1–T6, D1, D2)

@@ -1,5 +1,11 @@
 # Créditos
 
+## Música
+- **"Ruinous Laments"** — el-corleo (OpenGameArt), licença **CC-BY 3.0** (crédito obrigatório). https://opengameart.org/content/ruinous-laments — versão sem percussão, cortada em laço: música de fundo das Ruínas (`assets/audio/music/ruinas_lamentos.ogg`).
+- **"Laments of the War"** — Cethiel (OpenGameArt), CC0. https://opengameart.org/content/laments-of-the-war — cortada em duas partes para a luta do Guardião (`assets/audio/music/guardiao_fase1.ogg` e `guardiao_fase2.ogg`).
+
+> Antes de publicar o jogo, os créditos CC-BY precisam aparecer dentro do jogo (tela de créditos).
+
 ## Assets de terceiros (CC0)
 Licença CC0: crédito não obrigatório; registrado por gratidão e para rastrear a origem.
 Originais e links em `assets/source/terceiros/LEIAME.md`.

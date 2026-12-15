@@ -17,6 +17,8 @@ extends SceneTree
 ## - com 50% da vida: ajoelha (invulnerável, a vida para na metade), levanta na fase 2 (fumaça);
 ## - fase 2: passo de sombra (a poça persegue o player, trava perto dele e ele sai golpeando) e investida dupla;
 ## - morte: porta abre, barra some, o corpo sai da cena depois da animação.
+## - música: a das Ruínas antes da luta; ao acordar, a fase 1; ao ajoelhar, a fase 2 entra no começo do
+##   próximo compasso (6 s); na morte some, e depois de um silêncio volta a das Ruínas.
 ## Sem tipos do jogo (ver room_transition_check.gd).
 
 const DIR := "res://scenes/world/ruinas/"
@@ -140,9 +142,12 @@ func _check_dormant_and_wake() -> void:
 	check(int(b.get("facing_direction")) == -1, "Parado, olha para a entrada (esquerda)")
 	check(not bar.visible, "Barra de vida escondida antes de acordar")
 	check(absf(b.global_position.y - FLOOR_Y) < 2.0, "Pés no chão da arena (y=%.0f)" % b.global_position.y)
+	var audio: Node = root.get_node("AudioManager")
+	check(audio.call("music_id") == &"ruinas", "Antes da luta: música das Ruínas (%s)" % audio.call("music_id"))
 	_put_player(b.global_position.x - 330.0)
 	await wait(0.3)
 	check(int(b.get("state")) != S.DORMANT, "Acorda quando o player entra na arena")
+	check(audio.call("music_id") == &"guardiao_1", "Ao acordar: música do chefe, fase 1")
 	check(bar.visible, "Barra de vida aparece ao acordar")
 
 func _check_sweep() -> void:
@@ -348,6 +353,9 @@ func _check_phase_change() -> void:
 	await physics_frame
 	check(int(b.get("current_hp")) == max_hp / 2, "Na fase 1 a vida para na metade (%d)" % int(b.get("current_hp")))
 	check(int(b.get("state")) == S.PHASE_DOWN, "Com 50%: ajoelha (troca de fase)")
+	var audio: Node = root.get_node("AudioManager")
+	check(audio.call("music_id") == &"guardiao_1", "Ajoelhando: a fase 1 continua até o fim do compasso")
+	_watch_phase2_music(6.0 - fmod(float(audio.call("music_position")), 6.0)) # roda em paralelo
 	check(_boxes_on().is_empty(), "Troca de fase: nenhuma hitbox ligada")
 	hurt.call("take_damage", 50, Vector2.INF)
 	await physics_frame
@@ -357,6 +365,7 @@ func _check_phase_change() -> void:
 	await _until(S.WALK, 4.0)
 	check(int(b.get("phase")) == 2, "Levanta na fase 2")
 	check(bool(b.get_node("Visual/Smoke").get("emitting")), "Fase 2: fumaça saindo da armadura")
+
 
 func _check_shadow_step() -> void:
 	_heal()
@@ -404,6 +413,16 @@ func _check_double_charge() -> void:
 	b.set("double_charge_chance", 0.5)
 	b.set("far_weights", FAR_DEFAULT)
 
+## Mede, sem segurar o resto do teste, quando a música da fase 2 entra.
+func _watch_phase2_music(bar_wait: float) -> void:
+	var audio: Node = root.get_node("AudioManager")
+	var t0 := Time.get_ticks_msec() / 1000.0
+	while audio.call("music_id") != &"guardiao_2" and Time.get_ticks_msec() / 1000.0 - t0 < 7.0:
+		await process_frame
+	var elapsed := Time.get_ticks_msec() / 1000.0 - t0
+	check(audio.call("music_id") == &"guardiao_2" and absf(elapsed - bar_wait) < 0.3,
+		"Fase 2 (orquestral) entra no próximo compasso (%.2f s; esperado %.2f s)" % [elapsed, bar_wait])
+
 func _check_death() -> void:
 	var gate_before := current_scene.has_node("BossGate")
 	b.get_node("HurtBox").call("take_damage", 9999, Vector2.INF)
@@ -412,5 +431,10 @@ func _check_death() -> void:
 	await wait(0.2)
 	check(not current_scene.has_node("BossGate"), "A porta da arena abre")
 	check(_boxes_on().is_empty(), "Morto: nenhuma hitbox ligada")
+	var audio: Node = root.get_node("AudioManager")
+	check(audio.call("music_id") == &"", "Morte: a música do chefe some")
 	await wait(5.0)
 	check(not current_scene.has_node("Guardiao"), "Depois da animação de morte, o corpo sai da cena")
+	check(audio.call("music_id") == &"", "Silêncio depois da luta")
+	await wait(5.5)
+	check(audio.call("music_id") == &"ruinas", "Depois do silêncio, volta a música das Ruínas")

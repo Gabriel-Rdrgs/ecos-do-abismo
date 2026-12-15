@@ -8,6 +8,7 @@ extends SceneTree
 ## - o intervalo mínimo ("gap") impede o mesmo som duas vezes no mesmo instante;
 ## - a sala liga o vento em laço (e a camada da masmorra por baixo), e a sala seguinte continua
 ##   o mesmo laço (não recomeça);
+## - a música das Ruínas toca baixa, em laço, no bus "Music";
 ## - um som com "with" toca o outro junto (parede quebrando = estrondo + entulho gravado);
 ## - a área das Ruínas carrega os sussurros (pasta) e eles tocam no bus "Ecos";
 ## - correr toca passos, golpear toca o corte;
@@ -104,6 +105,13 @@ func _run() -> void:
 	var amb: AudioStreamPlayer = audio.get_node_or_null("AmbienceLoop")
 	var bed: AudioStreamPlayer = audio.get_node_or_null("AmbienceBed")
 	check(amb != null and amb.playing, "vento tocando")
+	var music: AudioStreamPlayer = null
+	for m in [audio.get_node_or_null("Music1"), audio.get_node_or_null("Music2")]:
+		if m != null and m.playing:
+			music = m
+	check(audio.call("music_id") == &"ruinas" and music != null and music.bus == &"Music"
+		and (music.stream as AudioStreamOggVorbis).loop, "música das Ruínas tocando em laço no bus Music")
+	check(music != null and music.volume_db < -8.0, "música das Ruínas baixa, atrás do vento (%.1f dB)" % (music.volume_db if music else 0.0))
 	check(bed != null and bed.playing and bed.bus == &"Ambience" and (bed.stream as AudioStreamOggVorbis).loop,
 		"camada da masmorra (gotas, vento grave) tocando em laço por baixo")
 	check(amb != null and (amb.stream as AudioStreamWAV).loop_mode == AudioStreamWAV.LOOP_FORWARD, "vento em laço")

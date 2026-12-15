@@ -7,6 +7,8 @@ extends Node
 ##   AudioManager.play(&"ui_confirm")             # som "na cabeça" (menus, telas)
 ##   AudioManager.play_ambience(&"ruinas")        # fundo em laço + sussurros; trocar de sala não reinicia
 ##   AudioManager.play(&"land", pos, 0.0, &"SFXSeco")  # mesmo som, com menos reverberação
+##   AudioManager.play_music(&"guardiao_1")      # troca a música (com fade cruzado)
+##   AudioManager.resume_area_music()            # volta a música da área (a do ambiente atual)
 ##
 ## Cada id aponta para 1 ou mais arquivos (sorteia um a cada vez) e traz o volume, a variação de
 ## tom e um intervalo mínimo entre repetições (evita 5 acertos no mesmo frame virarem um estouro).
@@ -15,7 +17,8 @@ extends Node
 ## "with": outro id que toca junto, por cima (ex.: o estrondo sintetizado + o entulho gravado).
 ##
 ## Buses (default_bus_layout.tres): "SFX" (reverberação de ruína), "SFXSeco" (quase sem),
-## "Ambience" (o laço de fundo) e "Ecos" (os sussurros: abafados, com eco longo, mandam no Ambience).
+## "Ambience" (o laço de fundo), "Ecos" (os sussurros: abafados, com eco longo, mandam no Ambience)
+## e "Music" (a trilha).
 ## Roda mesmo com o jogo pausado: menus e a tela de habilidade também fazem som.
 
 const SFX_DIR := "res://assets/audio/sfx/"
@@ -26,7 +29,17 @@ const AMBIENCE: Dictionary = {
 	&"ruinas": {
 		"loop": "amb_ruinas", "whispers": "res://assets/audio/ambience/sussurros",
 		"bed": "res://assets/audio/ambience/masmorra_loop.ogg", "bed_volume": 2.0,
+		"music": &"ruinas",
 	},
+}
+## Músicas em laço: id -> { file (.ogg), volume (dB), loop_offset (s: para onde o laço volta) }.
+## Origem e licença em docs/creditos.md. A das Ruínas fica baixa: o vento e os sons vêm na frente.
+## As do Guardião são cortes de "Laments of the War" (fase 1: sem a orquestra; fase 2: orquestral),
+## feitos em compassos inteiros de 6 s (ver docs/02_technical/tech_design.md, Áudio).
+const MUSIC: Dictionary = {
+	&"ruinas": { "file": "res://assets/audio/music/ruinas_lamentos.ogg", "volume": -13.0 },
+	&"guardiao_1": { "file": "res://assets/audio/music/guardiao_fase1.ogg", "volume": -4.0, "loop_offset": 11.98 },
+	&"guardiao_2": { "file": "res://assets/audio/music/guardiao_fase2.ogg", "volume": -4.0 },
 }
 ## Canais simultâneos. Se todos estiverem ocupados, o som mais antigo é cortado.
 const WORLD_VOICES := 24
@@ -96,6 +109,13 @@ var _bed: AudioStreamPlayer
 var _ambience_id: StringName = &""
 var _ambience_tween: Tween
 var _whispers: AmbientWhispers
+## Dois tocadores de música: um sai enquanto o outro entra (fade cruzado).
+var _music: Array[AudioStreamPlayer] = []
+var _music_active := 0
+var _music_id: StringName = &""
+var _music_tweens: Dictionary = {} # tocador -> Tween
+var _area_music: StringName = &""
+var _resume_timer: Timer
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
@@ -130,6 +150,16 @@ func _ready() -> void:
 	add_child(_bed)
 	_whispers = AmbientWhispers.new()
 	add_child(_whispers)
+	for i in 2:
+		var m := AudioStreamPlayer.new()
+		m.name = "Music%d" % (i + 1)
+		m.bus = &"Music"
+		add_child(m)
+		_music.append(m)
+	_resume_timer = Timer.new()
+	_resume_timer.one_shot = true
+	_resume_timer.timeout.connect(resume_area_music)
+	add_child(_resume_timer)
 
 ## Toca o som `id`. Com `at` (posição no mundo) ele soa de lá; sem, soa "na cabeça".
 ## volume_offset soma ao volume da tabela (ex.: -6 para um pouso leve).
@@ -189,6 +219,9 @@ func play_ambience(id: StringName, fade: float = 1.5) -> void:
 		return
 	var info: Dictionary = AMBIENCE[id]
 	_whispers.set_folder(str(info.get("whispers", "")))
+	_area_music = info.get("music", &"")
+	_resume_timer.stop()
+	play_music(_area_music, fade * 2.0)
 	var stream := load(SFX_DIR + str(info["loop"]) + ".wav") as AudioStreamWAV
 	if stream == null:
 		return
@@ -225,3 +258,57 @@ func ambience_id() -> StringName:
 
 func whispers() -> AmbientWhispers:
 	return _whispers
+
+## Troca a música para `id` (vazio = silêncio), com fade cruzado de `fade` s.
+## Pedir a que já toca não faz nada (não recomeça).
+func play_music(id: StringName, fade: float = 2.0) -> void:
+	if id == _music_id:
+		return
+	_music_id = id
+	_resume_timer.stop()
+	var old := _music[_music_active]
+	if old.playing:
+		_fade_music(old, -60.0, fade, true)
+	if id == &"" or not MUSIC.has(id):
+		return
+	var info: Dictionary = MUSIC[id]
+	var ogg := load(str(info["file"])) as AudioStreamOggVorbis
+	if ogg == null:
+		push_warning("[AudioManager] música não encontrada: %s" % info["file"])
+		return
+	ogg = ogg.duplicate() as AudioStreamOggVorbis
+	ogg.loop = true
+	ogg.loop_offset = float(info.get("loop_offset", 0.0))
+	_music_active = 1 - _music_active
+	var next := _music[_music_active]
+	next.stream = ogg
+	next.volume_db = -60.0
+	next.play()
+	_fade_music(next, float(info.get("volume", 0.0)), fade, false)
+
+## A música da área atual (a do ambiente), com fade.
+func resume_area_music(fade: float = 3.0) -> void:
+	play_music(_area_music, fade)
+
+## Some com a música em `fade` s e, depois de `silence` s, volta a da área.
+func fade_to_area_music(fade: float, silence: float) -> void:
+	play_music(&"", fade)
+	_resume_timer.start(fade + silence)
+
+func music_id() -> StringName:
+	return _music_id
+
+## Posição (s) dentro do arquivo da música que está tocando.
+func music_position() -> float:
+	var p := _music[_music_active]
+	return p.get_playback_position() if p.playing else 0.0
+
+func _fade_music(player: AudioStreamPlayer, to_db: float, time: float, stop_after: bool) -> void:
+	var old_tween: Tween = _music_tweens.get(player)
+	if old_tween != null:
+		old_tween.kill()
+	var tween := create_tween()
+	tween.tween_property(player, "volume_db", to_db, maxf(time, 0.01))
+	if stop_after:
+		tween.tween_callback(player.stop)
+	_music_tweens[player] = tween
