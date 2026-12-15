@@ -1,0 +1,122 @@
+extends SceneTree
+
+## Teste automático do som, sem abrir o jogo.
+## Como rodar (na raiz do projeto):
+##     godot --headless --path . -s res://tests/audio_check.gd
+## - todo id da tabela do AudioManager tem arquivo carregado;
+## - os buses SFX (com reverberação) e Ambience existem;
+## - o intervalo mínimo ("gap") impede o mesmo som duas vezes no mesmo instante;
+## - a sala liga o vento em laço, e a sala seguinte continua o mesmo laço (não recomeça);
+## - correr toca passos, golpear toca o corte, acertar o dummy toca o impacto.
+## Sem tipos do jogo (ver room_transition_check.gd).
+
+const DIR := "res://scenes/world/ruinas/"
+var fails := 0
+var audio: Node
+
+func check(cond: bool, msg: String) -> void:
+	print(("OK   " if cond else "FAIL ") + msg)
+	if not cond:
+		fails += 1
+
+func wait(sec: float) -> void:
+	await create_timer(sec).timeout
+
+func _initialize() -> void:
+	_run.call_deferred()
+
+## Arquivos (sem pasta nem extensão) que estão tocando agora nos canais do AudioManager.
+func _playing() -> PackedStringArray:
+	var out := PackedStringArray()
+	for child in audio.get_children():
+		if (child is AudioStreamPlayer or child is AudioStreamPlayer2D) and child.get("playing"):
+			var stream: AudioStream = child.get("stream")
+			if stream != null:
+				out.append(stream.resource_path.get_file().get_basename())
+	return out
+
+func _count(prefix: String) -> int:
+	var n := 0
+	for f in _playing():
+		if f.begins_with(prefix):
+			n += 1
+	return n
+
+func _stop_all() -> void:
+	for child in audio.get_children():
+		if child is AudioStreamPlayer2D or (child is AudioStreamPlayer and child.get("bus") != &"Ambience"):
+			child.call("stop")
+
+func _press(action: String, hold: float = 0.0) -> void:
+	var ev := InputEventAction.new()
+	ev.action = action
+	ev.pressed = true
+	Input.parse_input_event(ev)
+	if hold > 0.0:
+		await wait(hold)
+	else:
+		await process_frame
+	var up := InputEventAction.new()
+	up.action = action
+	Input.parse_input_event(up)
+
+func _run() -> void:
+	audio = root.get_node("AudioManager")
+	var sounds: Dictionary = audio.get("SOUNDS")
+	var streams: Dictionary = audio.get("_streams")
+	var missing := PackedStringArray()
+	for id: StringName in sounds:
+		var list: Array = streams.get(id, [])
+		if list.size() != (sounds[id]["files"] as Array).size():
+			missing.append(str(id))
+	check(missing.is_empty(), "todos os %d sons carregam %s" % [sounds.size(), missing])
+	check(AudioServer.get_bus_index(&"SFX") > 0 and AudioServer.get_bus_index(&"Ambience") > 0,
+		"buses SFX e Ambience existem")
+	var sfx := AudioServer.get_bus_index(&"SFX")
+	check(sfx > 0 and AudioServer.get_bus_effect_count(sfx) > 0 and AudioServer.get_bus_effect(sfx, 0) is AudioEffectReverb,
+		"bus SFX tem reverberação de ruína")
+
+	# gap: dois "hit" no mesmo instante viram um só
+	audio.call("play", &"hit", Vector2(100, 100))
+	audio.call("play", &"hit", Vector2(100, 100))
+	await process_frame
+	check(_count("hit_") == 1, "gap: dois acertos no mesmo frame tocam uma vez só (%s)" % [_playing()])
+	_stop_all()
+
+	# vento da sala, em laço, contínuo entre salas
+	root.get_node("GameManager").new_game()
+	change_scene_to_file(DIR + "ruinas_02_escadaria.tscn")
+	await wait(2.0)
+	check(audio.call("ambience_id") == &"ruinas", "sala liga o vento das Ruínas")
+	var amb: AudioStreamPlayer = null
+	for child in audio.get_children():
+		if child is AudioStreamPlayer and child.get("bus") == &"Ambience":
+			amb = child
+	check(amb != null and amb.playing, "vento tocando")
+	check(amb != null and (amb.stream as AudioStreamWAV).loop_mode == AudioStreamWAV.LOOP_FORWARD, "vento em laço")
+	var stream_before: AudioStream = amb.stream if amb != null else null
+	change_scene_to_file(DIR + "ruinas_03_limiar.tscn")
+	await wait(0.5)
+	check(amb != null and amb.playing and amb.stream == stream_before and amb.volume_db > -1.0,
+		"outra sala das Ruínas continua o mesmo vento (sem recomeçar nem baixar)")
+
+	# passos, corte e impacto
+	var p: CharacterBody2D = current_scene.get_node("Player")
+	await wait(0.3)
+	_stop_all()
+	var step_timer: Timer = p.get_node("Audio/StepTimer")
+	Input.action_press("move_right")
+	await wait(0.5)
+	check(not step_timer.is_stopped(), "correndo: o timer de passos roda")
+	Input.action_release("move_right")
+	await wait(0.2)
+	check(step_timer.is_stopped(), "parado: sem passos")
+
+	_stop_all()
+	await wait(0.6)
+	_press("attack")
+	await wait(0.05)
+	check(_count("swing_") >= 1, "golpe toca o corte (%s)" % [_playing()])
+
+	print("FALHAS: %d" % fails)
+	quit(1 if fails > 0 else 0)

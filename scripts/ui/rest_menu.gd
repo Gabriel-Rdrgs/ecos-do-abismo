@@ -87,6 +87,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 	if event.is_action_pressed("pause") or event.is_action_pressed("ui_cancel"):
 		get_viewport().set_input_as_handled()
+		AudioManager.play(&"ui_back")
 		if level_panel.visible or memory_panel.visible:
 			_show_main()
 		else:

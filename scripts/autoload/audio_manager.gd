@@ -1,0 +1,167 @@
+extends Node
+
+## Sons do jogo, global como autoload `AudioManager`.
+##
+## Como usar (de qualquer script):
+##   AudioManager.play(&"hit", global_position)   # som no mundo: fica mais baixo longe da câmera
+##   AudioManager.play(&"ui_confirm")             # som "na cabeça" (menus, telas)
+##   AudioManager.play_ambience(&"ruinas")        # fundo em laço; trocar de sala não reinicia
+##
+## Cada id aponta para 1 ou mais arquivos (sorteia um a cada vez) e traz o volume, a variação de
+## tom e um intervalo mínimo entre repetições (evita 5 acertos no mesmo frame virarem um estouro).
+## Os arquivos são gerados por tools/audio/gen_sfx.py (placeholder, até termos sons definitivos).
+##
+## Buses (default_bus_layout.tres): "SFX" (com um pouco de reverberação de ruína) e "Ambience".
+## Roda mesmo com o jogo pausado: menus e a tela de habilidade também fazem som.
+
+const SFX_DIR := "res://assets/audio/sfx/"
+const AMBIENCE: Dictionary = {
+	&"ruinas": "amb_ruinas",
+}
+## Canais simultâneos. Se todos estiverem ocupados, o som mais antigo é cortado.
+const WORLD_VOICES := 24
+const UI_VOICES := 8
+## Distância (px) a partir da qual um som do mundo some de vez.
+const MAX_DISTANCE := 1100.0
+
+## id -> { files, volume (dB), pitch (variação ±), gap (s entre repetições) }
+const SOUNDS: Dictionary = {
+	&"swing": { "files": ["swing_1", "swing_2", "swing_3"], "volume": -6.0, "pitch": 0.06 },
+	&"hit": { "files": ["hit_1", "hit_2", "hit_3"], "volume": -2.0, "pitch": 0.07, "gap": 0.04 },
+	&"hit_stone": { "files": ["hit_stone"], "volume": -5.0, "pitch": 0.08, "gap": 0.05 },
+	&"enemy_death": { "files": ["enemy_death"], "volume": -3.0, "pitch": 0.05 },
+	&"player_hurt": { "files": ["player_hurt"], "volume": -1.0, "pitch": 0.03 },
+	&"player_death": { "files": ["player_death"], "volume": -1.0 },
+	&"step": { "files": ["step_1", "step_2", "step_3", "step_4"], "volume": -15.0, "pitch": 0.08 },
+	&"jump": { "files": ["jump"], "volume": -10.0, "pitch": 0.06 },
+	&"land": { "files": ["land"], "volume": -9.0, "pitch": 0.06, "gap": 0.08 },
+	&"land_heavy": { "files": ["land_heavy"], "volume": -3.0, "pitch": 0.04 },
+	&"dash": { "files": ["dash"], "volume": -6.0, "pitch": 0.05 },
+	&"cast": { "files": ["cast"], "volume": -5.0, "pitch": 0.04 },
+	&"spell_impact": { "files": ["spell_impact"], "volume": -6.0, "pitch": 0.06, "gap": 0.05 },
+	&"pogo": { "files": ["pogo"], "volume": -4.0, "pitch": 0.02 },
+	&"pogo_soft": { "files": ["pogo_soft"], "volume": -7.0, "pitch": 0.03 },
+	&"heal": { "files": ["heal"], "volume": -4.0 },
+	&"anchor_light": { "files": ["anchor_light"], "volume": -2.0 },
+	&"anchor_rest": { "files": ["anchor_rest"], "volume": -5.0 },
+	&"pickup": { "files": ["pickup"], "volume": -5.0, "pitch": 0.02 },
+	&"item_get": { "files": ["item_get"], "volume": -3.0 },
+	&"ability_get": { "files": ["ability_get"], "volume": -1.0 },
+	&"amber_burn": { "files": ["amber_burn"], "volume": -3.0 },
+	&"wall_break": { "files": ["wall_break"], "volume": -2.0, "pitch": 0.04 },
+	&"chain": { "files": ["chain_1", "chain_2"], "volume": -11.0, "pitch": 0.08, "gap": 0.1 },
+	&"slab_creak": { "files": ["slab_creak"], "volume": -6.0, "pitch": 0.06 },
+	&"door_open": { "files": ["door_open"], "volume": -4.0 },
+	&"moth_windup": { "files": ["moth_windup"], "volume": -9.0, "pitch": 0.08 },
+	&"moth_dive": { "files": ["moth_dive"], "volume": -8.0, "pitch": 0.08 },
+	&"oco_windup": { "files": ["oco_windup"], "volume": -8.0, "pitch": 0.1 },
+	&"oco_attack": { "files": ["oco_attack"], "volume": -7.0, "pitch": 0.08 },
+	&"eco_recover": { "files": ["eco_recover"], "volume": -3.0 },
+	&"hazard_return": { "files": ["hazard_return"], "volume": -5.0 },
+	&"ui_move": { "files": ["ui_move"], "volume": -12.0, "pitch": 0.03, "gap": 0.03 },
+	&"ui_confirm": { "files": ["ui_confirm"], "volume": -8.0 },
+	&"ui_back": { "files": ["ui_back"], "volume": -9.0 },
+	&"ui_open": { "files": ["ui_open"], "volume": -8.0 },
+}
+
+var _streams: Dictionary = {} # id -> Array[AudioStream]
+var _last_played: Dictionary = {} # id -> tempo (s) do último play
+var _world_players: Array[AudioStreamPlayer2D] = []
+var _ui_players: Array[AudioStreamPlayer] = []
+var _next_world := 0
+var _next_ui := 0
+var _ambience: AudioStreamPlayer
+var _ambience_id: StringName = &""
+var _ambience_tween: Tween
+
+func _ready() -> void:
+	process_mode = Node.PROCESS_MODE_ALWAYS
+	for id: StringName in SOUNDS:
+		var list: Array[AudioStream] = []
+		for file: String in SOUNDS[id]["files"]:
+			var stream := load(SFX_DIR + file + ".wav") as AudioStream
+			if stream == null:
+				push_warning("[AudioManager] som não encontrado: %s" % file)
+				continue
+			list.append(stream)
+		_streams[id] = list
+	for i in WORLD_VOICES:
+		var p := AudioStreamPlayer2D.new()
+		p.bus = &"SFX"
+		p.max_distance = MAX_DISTANCE
+		p.attenuation = 1.6
+		add_child(p)
+		_world_players.append(p)
+	for i in UI_VOICES:
+		var p := AudioStreamPlayer.new()
+		p.bus = &"SFX"
+		add_child(p)
+		_ui_players.append(p)
+	_ambience = AudioStreamPlayer.new()
+	_ambience.bus = &"Ambience"
+	add_child(_ambience)
+
+## Toca o som `id`. Com `at` (posição no mundo) ele soa de lá; sem, soa "na cabeça".
+## volume_offset soma ao volume da tabela (ex.: -6 para um pouso leve).
+func play(id: StringName, at: Vector2 = Vector2.INF, volume_offset: float = 0.0) -> void:
+	var list: Array = _streams.get(id, [])
+	if list.is_empty():
+		return
+	var info: Dictionary = SOUNDS[id]
+	var now := Time.get_ticks_msec() / 1000.0
+	var gap: float = info.get("gap", 0.0)
+	if gap > 0.0 and now - float(_last_played.get(id, -10.0)) < gap:
+		return
+	_last_played[id] = now
+
+	var stream: AudioStream = list[randi() % list.size()]
+	var jitter: float = info.get("pitch", 0.0)
+	var pitch := 1.0 + randf_range(-jitter, jitter)
+	var volume: float = float(info.get("volume", 0.0)) + volume_offset
+	if at == Vector2.INF:
+		var p := _ui_players[_next_ui]
+		_next_ui = (_next_ui + 1) % _ui_players.size()
+		_start(p, stream, volume, pitch)
+	else:
+		var p2 := _world_players[_next_world]
+		_next_world = (_next_world + 1) % _world_players.size()
+		p2.global_position = at
+		_start(p2, stream, volume, pitch)
+
+func _start(p: Node, stream: AudioStream, volume: float, pitch: float) -> void:
+	p.set(&"stream", stream)
+	p.set(&"volume_db", volume)
+	p.set(&"pitch_scale", pitch)
+	p.call(&"play")
+
+## Fundo em laço. Pedir o mesmo que já toca não faz nada (a sala seguinte continua o vento).
+## id vazio = silêncio (com fade).
+func play_ambience(id: StringName, fade: float = 1.5) -> void:
+	if id == _ambience_id:
+		return
+	_ambience_id = id
+	if _ambience_tween != null:
+		_ambience_tween.kill()
+	_ambience_tween = create_tween()
+	if _ambience.playing:
+		_ambience_tween.tween_property(_ambience, "volume_db", -60.0, fade * 0.5)
+		_ambience_tween.tween_callback(_ambience.stop)
+	if id == &"" or not AMBIENCE.has(id):
+		return
+	var stream := load(SFX_DIR + str(AMBIENCE[id]) + ".wav") as AudioStreamWAV
+	if stream == null:
+		return
+	stream = stream.duplicate() as AudioStreamWAV
+	stream.loop_mode = AudioStreamWAV.LOOP_FORWARD
+	stream.loop_begin = 0
+	stream.loop_end = int(stream.get_length() * stream.mix_rate)
+	_ambience_tween.tween_callback(_start_ambience.bind(stream))
+	_ambience_tween.tween_property(_ambience, "volume_db", 0.0, fade)
+
+func _start_ambience(stream: AudioStream) -> void:
+	_ambience.stream = stream
+	_ambience.volume_db = -60.0
+	_ambience.play()
+
+func ambience_id() -> StringName:
+	return _ambience_id

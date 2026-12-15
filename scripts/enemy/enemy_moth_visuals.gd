@@ -31,7 +31,10 @@ func setup(enemy: EnemyMoth) -> void:
 ## No mergulho o sprite aponta para a direção do mergulho (a arte do mergulho voa para a direita).
 func _on_ai_state_changed(state: EnemyMoth.AiState) -> void:
 	animation_player.play(ANIMATION_BY_STATE[state])
+	if state == EnemyMoth.AiState.WINDUP:
+		AudioManager.play(&"moth_windup", _enemy.global_position) # o guincho avisa o mergulho
 	if state == EnemyMoth.AiState.DIVE:
+		AudioManager.play(&"moth_dive", _enemy.global_position)
 		var dir := _enemy.dive_direction
 		# o Visual já está espelhado por scale.x (facing): desfaz o espelho no ângulo
 		sprite.rotation = Vector2(dir.x * _enemy.facing_direction, dir.y).angle()

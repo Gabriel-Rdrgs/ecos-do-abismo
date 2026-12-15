@@ -139,6 +139,7 @@ func _on_attack_area_area_entered(area: Area2D) -> void:
         return
     var damage := CombatCalculator.calculate_physical_damage(player.stats)
     (area as HurtBox).take_damage(damage, player.global_position)
+    AudioManager.play(&"hit" if _is_enemy_target(area) else &"hit_stone", area.global_position)
     # Eco Residual: acertar logo depois de apanhar devolve parte da vida perdida
     # (só criatura conta: bater em parede rachada ou espinhos não cura)
     if _is_enemy_target(area):

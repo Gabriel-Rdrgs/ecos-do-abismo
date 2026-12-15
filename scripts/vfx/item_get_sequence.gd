@@ -41,6 +41,7 @@ func _start(visual: Node2D) -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	z_index = 20
 	get_tree().paused = true
+	AudioManager.play(&"item_get")
 	var top := _player.global_position + Vector2(0, -ABOVE)
 	var tween := create_tween()
 	# sobe girando um pouco

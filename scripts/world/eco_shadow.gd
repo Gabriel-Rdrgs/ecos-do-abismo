@@ -8,6 +8,7 @@ func _on_body_entered(body: Node2D) -> void:
     if not body is Player:
         return
     GameManager.try_recover_eco(body as Player)
+    AudioManager.play(&"eco_recover", global_position)
     queue_free()
 
 func _create_placeholder_visual() -> void:

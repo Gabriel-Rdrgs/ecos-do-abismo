@@ -36,8 +36,10 @@ func _on_ai_state_changed(state: EnemyBasic.AiState) -> void:
 			animation_player.play("walk")
 		EnemyBasic.AiState.WINDUP:
 			animation_player.play("windup") # o aviso é só a pose de preparo, sem brilho
+			AudioManager.play(&"oco_windup", _enemy.global_position) # o gemido também avisa
 		EnemyBasic.AiState.ATTACK:
 			animation_player.play("attack")
+			AudioManager.play(&"oco_attack", _enemy.global_position)
 		EnemyBasic.AiState.RECOVER:
 			animation_player.play("recover")
 

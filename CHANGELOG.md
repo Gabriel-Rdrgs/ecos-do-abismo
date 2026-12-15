@@ -3,6 +3,10 @@
 ## [Unreleased]
 
 ### Added
+- Som (antes o jogo era mudo): autoload `AudioManager` com canais em rodízio, som posicional (some longe da câmera), variação de tom e intervalo mínimo por som; buses `SFX` (reverberação de ruína) e `Ambience`.
+  - 45 efeitos placeholder gerados por síntese em `tools/audio/gen_sfx.py` (`assets/audio/sfx/`): corte, acerto em criatura e em pedra, morte de inimigo, dano e morte do player, passos, pulo, pouso leve/pesado, dash, magia e impacto, pogo (sino teal; mais fraco se fora do tempo), cura, Âncora (acender/descansar), coleta, memória, habilidade, âmbar queimado, parede caindo, correntes, rangido da laje, porta de pedra, Mariposa e Oco (aviso e ataque), eco recuperado, volta dos espinhos, menus e o vento das Ruínas em laço.
+  - `PlayerAudio` (nó `Audio` do player) só escuta sinais; passos por Timer enquanto corre.
+  - Teste `tests/audio_check.gd`.
 - Estrutura inicial do projeto
 - Protótipo inicial do player
 - HUD inicial

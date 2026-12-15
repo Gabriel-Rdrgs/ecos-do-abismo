@@ -139,6 +139,7 @@ func _play_gather() -> void:
 ## Flame (em loop) assume no mesmo lugar. Clarão forte e anel de luz grande.
 func _play_ignite() -> void:
 	_spawn_awaken_vfx(3, 5, 9.0, FLAME_SCALE)
+	AudioManager.play(&"anchor_light", flame.global_position)
 	flame.scale = Vector2.ZERO
 	var tween := create_tween().set_parallel()
 	tween.tween_property(flame, "scale", Vector2.ONE * FLAME_SCALE, 0.08).set_delay(0.3)
@@ -148,6 +149,7 @@ func _play_ignite() -> void:
 
 ## Descanso numa Âncora já acesa: a chama incha e volta, clarão leve e anel de luz.
 func _play_flare() -> void:
+	AudioManager.play(&"anchor_rest", flame.global_position)
 	flame.scale = Vector2.ONE * FLAME_SCALE
 	var grow := create_tween()
 	grow.tween_property(flame, "scale", Vector2.ONE * FLAME_SCALE * 1.4, 0.15)

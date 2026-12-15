@@ -161,6 +161,7 @@ func _particles(amount: int, lifetime: float, spread_x: float, direction: Vector
 
 func _play() -> void:
 	get_tree().paused = true
+	AudioManager.play(&"ability_get")
 	var t := create_tween()
 	# 1) escurece e os raios acendem
 	t.set_parallel()
@@ -233,6 +234,7 @@ func _unhandled_input(event: InputEvent) -> void:
 
 func close() -> void:
 	_closing = true
+	AudioManager.play(&"ui_confirm")
 	var t := create_tween()
 	t.set_parallel()
 	for node: CanvasItem in [_emblem, _kicker, _title, _desc, _keys, _prompt, _motes]:

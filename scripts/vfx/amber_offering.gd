@@ -32,6 +32,7 @@ func play(from: Vector2, flame: Vector2) -> void:
 	_amber.global_position = from
 	_embers = _make_embers()
 	add_child(_embers)
+	AudioManager.play(&"amber_burn") # o sopro acompanha o arco; o baque cai na ignição
 	var tween := create_tween()
 	# arco do player até a chama, girando
 	tween.tween_method(_arc.bind(from - flame), 0.0, 1.0, FLY_TIME).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)

@@ -310,6 +310,13 @@ res://
 ### Sistemas (autoloads futuros)
 - `GameManager.gd` e `SaveManager.gd` (já existem, ver acima)
 - `GameFeel` (`scripts/autoload/game_feel.gd`): `hitstop(seg)` (põe `Engine.time_scale` em 0,05 por um instante, com Timer em tempo real) e `shake(força, seg)` (sinal `shake_requested`, ouvido pela `GameCamera`). Usos: acerto do player numa criatura (`PlayerCombat.hit_stop_time` 0,045 s + tremor 2,5), golpe em pedra (só tremor 1,25), morte de inimigo (0,08 s + 4), player apanha (0,09 s + 6).
+- `AudioManager` (`scripts/autoload/audio_manager.gd`, roda com o jogo pausado): `play(id, posição = INF, volume_extra = 0)` e `play_ambience(id)`.
+  - Tabela `SOUNDS`: id → arquivos (sorteia um), volume em dB, variação de tom (±) e `gap` (intervalo mínimo entre repetições do mesmo id).
+  - Com posição, toca num dos 24 `AudioStreamPlayer2D` (some a 1100 px da câmera); sem posição, num dos 8 `AudioStreamPlayer` (menus, cerimônias). Canais em rodízio: se todos estão ocupados, o mais antigo é cortado.
+  - Ambiente: `Room.ambience` (padrão `&"ruinas"`) chama `play_ambience` no `_ready`; pedir o mesmo id que já toca não faz nada (o vento continua entre salas). O laço é ligado no código (`loop_mode` numa cópia do `AudioStreamWAV`), sem mexer no `.import`.
+  - Buses em `default_bus_layout.tres`: `SFX` (reverberação leve de ruína, wet 0,14) e `Ambience` (−4 dB).
+  - Sons em `assets/audio/sfx/*.wav`, gerados por `tools/audio/gen_sfx.py` (síntese com numpy/scipy; mesma semente = mesmos arquivos). São placeholders: para trocar um som, substitua o `.wav` mantendo o nome.
+  - Quem toca: `PlayerAudio` (nó `Audio` do player, escuta sinais: passos por `StepTimer` só em RUN a cada 0,3 s, pulo, pouso leve/pesado, corte, pogo preciso/fraco, dash, magia, dano por queda de HP, morte, cura, volta dos espinhos); `PlayerCombat` (acerto em criatura/pedra); `EnemyBase` (morte); visuais do Oco e da Mariposa (aviso e ataque: o som também avisa); `EcoProjectile` (impacto); parede rachada, Âncora (acender/descansar), lajes (corrente ao pousar, rangido antes de virar), porta de um lado só, sombra de eco, coletas, tela de habilidade, oferenda de âmbar, `MenuButtons` (foco/confirmar), pausa e menu da Âncora.
 - `SceneFlow.gd` (por enquanto a troca de sala e a tela preta ficam no `GameManager` + `ScreenFade`)
 
 ### Combate
@@ -338,6 +345,7 @@ res://
 - `tests/moth_check.gd`: Mariposa flutua sem cair, não ataca sem ver o player, recua no aviso, mergulha na direção dele e machuca, depois do mergulho persegue de novo (não volta para casa) e ataca outra vez perto do player, a mira acompanha o player no aviso, volta para casa só se o player fugir para longe, golpe no aviso cancela, pogo nela quica, morre no 3º golpe de espada e cai.
 - `tests/jump_feel_check.gd`: toque rápido = pulo curto, segurar = pulo inteiro (~110 px), meio-termo, buffer antes de tocar o chão, coiote logo depois de sair do chão (e vencido depois de 0,2 s), soltar o espaço não corta o pogo.
 - `tests/pogo_stamina_check.gd`: conta de `calculate_pogo_refund` e, no jogo, pogo preciso no dummy (−12 +6), no mesmo dummy de novo (−12), atrasado (−12) e preciso num obstáculo do grupo `pogo_obstacle` (−12 +10).
+- `tests/audio_check.gd`: todos os ids carregam arquivo, buses SFX (com reverb) e Ambience, o `gap` corta repetição no mesmo frame, o vento liga em laço e continua entre salas, passos só correndo, golpe toca o corte.
 - `tests/magic_balance_check.gd`: mana máxima pela fórmula, custo do Dardo, número de disparos com a mana cheia e alcance do Dardo e da Lança.
 - Sem plugin (GUT/GdUnit4): é um script `SceneTree` simples. Não usa os tipos do jogo, porque com `-s` ele compila antes dos autoloads.
 

@@ -56,6 +56,7 @@ func _break() -> void:
 	if player != null:
 		GameManager.register_collected(self, player)
 	apply_collected()
+	AudioManager.play(&"wall_break", global_position)
 	dust.amount = 40
 	dust.restart()
 	free_timer.start(dust.lifetime + 0.2)

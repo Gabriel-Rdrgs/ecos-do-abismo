@@ -32,9 +32,11 @@ func _unhandled_input(event: InputEvent) -> void:
 func open() -> void:
 	root.visible = true
 	get_tree().paused = true
+	AudioManager.play(&"ui_open")
 	continue_button.grab_focus()
 
 func close() -> void:
+	AudioManager.play(&"ui_back")
 	root.visible = false
 	get_tree().paused = false
 

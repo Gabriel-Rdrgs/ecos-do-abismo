@@ -52,7 +52,7 @@ Itens organizados por prioridade e área. Cada item deve ser pequeno o suficient
 - [x] Integrar feedback simples de ataque (corte + faísca + flash no alvo)
 - [x] Integrar feedback simples de dash (rastro)
 - [x] Integrar feedback simples de cast (dardo animado + explosão de eco)
-- [ ] Sons placeholder de ataque, dash, cast e acerto (ainda não há arquivos de áudio)
+- [x] Sons placeholder de ataque, dash, cast e acerto — e de todo o resto (passos, pouso, inimigos, Âncora, coletas, menus, vento das Ruínas): `AudioManager` + `tools/audio/gen_sfx.py`
 
 ---
 

@@ -22,6 +22,7 @@ func _ready() -> void:
 	new_game_button.pressed.connect(_fade_out_then.bind(_start_new_game))
 	quit_button.pressed.connect(_on_quit_pressed)
 	(continue_button if continue_button.visible else new_game_button).grab_focus()
+	AudioManager.play_ambience(&"ruinas", 3.0) # o vento das Ruínas já sopra no título
 
 	fade.color.a = 1.0
 	fade.mouse_filter = Control.MOUSE_FILTER_IGNORE
