@@ -3,6 +3,8 @@
 [ext_resource type="Script" path="res://scripts/world/ruin_parallax.gd" id="1_par"]
 [ext_resource type="Script" path="res://scripts/world/ambient_motes.gd" id="2_motes"]
 [ext_resource type="Shader" path="res://assets/shaders/fog.gdshader" id="3_fog"]
+[ext_resource type="Texture2D" path="res://assets/textures/parallax/frente_coluna.png" id="4_col"]
+[ext_resource type="Texture2D" path="res://assets/textures/parallax/frente_cabeca.png" id="5_head"]
 
 [sub_resource type="Gradient" id="Gradient_dot"]
 offsets = PackedFloat32Array(0, 0.45, 1)
@@ -89,9 +91,27 @@ scale_amount_max = 0.4
 color = Color(0.45, 0.95, 0.86, 0.75)
 color_ramp = SubResource("Gradient_eco")
 
+[node name="FrontPieces" type="Parallax2D" parent="."]
+scroll_scale = Vector2(1.25, 0.1)
+repeat_size = Vector2(2600, 0)
+repeat_times = 2
+
+[node name="Column" type="Sprite2D" parent="FrontPieces"]
+position = Vector2(300, 286)
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("4_col")
+centered = false
+
+[node name="Head" type="Sprite2D" parent="FrontPieces"]
+position = Vector2(1500, 358)
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("5_head")
+centered = false
+
 [node name="FogFront" type="Parallax2D" parent="."]
 scroll_scale = Vector2(1.25, 0.1)
 repeat_size = Vector2(1280, 0)
+repeat_times = 3
 
 [node name="Fog" type="Sprite2D" parent="FogFront"]
 texture_repeat = 2

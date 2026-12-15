@@ -971,6 +971,49 @@ def build_ability_art() -> None:
     _save_rgba(np.asarray(out), out_path)
 
 
+# --- Fundo em camadas (parallax) das Ruínas --------------------------------------
+# Prompts em docs/05_ai_handoffs/prompts_arte_parallax.md. C1–C3 vêm em magenta: o fundo vira
+# transparente e as bordas esquerda/direita são misturadas (faixa de PARALLAX_BLEND px) para a
+# camada repetir sem costura. C4 (frente) vira peças soltas. Cena: scenes/world/ruin_backdrop.tscn.
+PARALLAX_OUT = ROOT / "assets" / "textures" / "parallax"
+PARALLAX_LAYERS = [("fundo_c1_longe", "ruinas_longe"), ("fundo_c2_meio", "ruinas_meio"), ("fundo_c3_perto", "ruinas_perto")]
+PARALLAX_BLEND = 300
+
+
+def make_tileable(rgba: np.ndarray, band: int) -> np.ndarray:
+    """Tira `band` px da direita e mistura com o começo: a borda direita do resultado continua
+    na esquerda (mistura em alpha pré-multiplicado, para o fundo transparente não sujar a cor)."""
+    f = rgba.astype(np.float64)
+    a = f[..., 3:4] / 255.0
+    pre = np.concatenate([f[..., :3] * a, a], axis=2)
+    w = f.shape[1]
+    out = pre[:, : w - band].copy()
+    t = (np.arange(band) / band)[None, :, None]
+    out[:, :band] = pre[:, :band] * t + pre[:, w - band:] * (1.0 - t)
+    alpha = out[..., 3:4]
+    rgb = out[..., :3] / np.maximum(alpha, 1e-4)
+    return np.dstack([np.clip(rgb, 0, 255), alpha * 255]).astype(np.uint8)
+
+
+def build_parallax() -> None:
+    for src, out in PARALLAX_LAYERS:
+        rgba = key_color(SRC / f"{src}.jpg", TEAL, MAGENTA, solid_core=True)
+        _save_rgba(make_tileable(rgba, PARALLAX_BLEND), PARALLAX_OUT / f"{out}.png")
+    sky = np.asarray(Image.open(SRC / "fundo_c0_ceu.jpg").convert("RGBA"))
+    _save_rgba(make_tileable(sky, PARALLAX_BLEND), PARALLAX_OUT / "ceu.png")
+    # C4: três silhuetas separadas por colunas vazias -> uma textura por peça
+    front = key_color(SRC / "fundo_c4_frente.jpg", TEAL, MAGENTA, solid_core=True)
+    cols = front[..., 3].max(axis=0) > 40
+    labels, n = ndimage.label(cols)
+    names = ["frente_coluna", "frente_corrente", "frente_cabeca"]
+    for i in range(1, n + 1):
+        xs = np.where(labels == i)[0]
+        if xs.size < 80 or i > len(names):
+            continue
+        piece = front[:, xs[0]: xs[-1] + 1]
+        _save_rgba(crop_alpha(piece), PARALLAX_OUT / f"{names[i - 1]}.png")
+
+
 if __name__ == "__main__":
     build_player_sheet()
     build_oco_sheet()
@@ -992,3 +1035,4 @@ if __name__ == "__main__":
     build_colossus()
     build_ledge()
     build_ability_art()
+    build_parallax()

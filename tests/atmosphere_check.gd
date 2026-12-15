@@ -5,8 +5,9 @@ extends SceneTree
 ##     godot --headless --path . -s res://tests/atmosphere_check.gd
 ## Em cada uma das 9 salas das Ruínas confere que:
 ## - o fundo (`Backdrop`) é desenhado antes de tudo e a frente (`Foreground`) logo depois do player;
-## - com a câmera no canto mais alto e no mais baixo da sala, as ruínas ao longe cobrem a tela
-##   de cima a baixo (nenhuma faixa vazia) e a névoa de trás chega até a base da tela;
+## - o céu e as três camadas de ruínas (longe, meio, perto) têm arte;
+## - com a câmera no canto mais alto e no mais baixo da sala, as camadas de ruínas chegam até a
+##   base da tela (nenhuma faixa vazia embaixo) e a névoa de trás também;
 ## - a camada de longe anda bem menos que o mundo (é o efeito parallax);
 ## - as partículas (cinza e fagulhas de eco) acompanham a câmera.
 ## O save é guardado antes e devolvido no fim. Sem tipos do jogo (ver room_transition_check.gd).
@@ -75,7 +76,11 @@ func _check_room(file: String) -> void:
 		return
 	var cam: Camera2D = room.get_node("GameCamera")
 	cam.set_process(false) # a câmera para de seguir o player; o teste a move
-	var far: Sprite2D = backdrop.get_node("Far/A")
+	var far: Sprite2D = backdrop.get_node("Far/Art")
+	var layers: Array[Sprite2D] = [far, backdrop.get_node("Mid/Art"), backdrop.get_node("Near/Art")]
+	var sky: TextureRect = backdrop.get_node("Sky/Clouds")
+	check(sky.texture != null and layers.all(func(l: Sprite2D) -> bool: return l.texture != null),
+		"%s: céu e as três camadas de ruínas têm arte" % tag)
 	var fog: Sprite2D = backdrop.get_node("FogBack/Fog")
 	var half := SCREEN * 0.5 / cam.zoom
 	var x := (cam.limit_left + cam.limit_right) * 0.5
@@ -85,10 +90,10 @@ func _check_room(file: String) -> void:
 	var fog_low := true
 	for y: float in [top, bottom]:
 		await _place_camera(cam, Vector2(x, y))
-		var r := screen_rect(far)
-		covered = covered and r.position.y <= 0.0 and r.end.y >= SCREEN.y
+		for l: Sprite2D in layers:
+			covered = covered and screen_rect(l).end.y >= SCREEN.y
 		fog_low = fog_low and screen_rect(fog).end.y >= SCREEN.y
-	check(covered, "%s: ruínas ao longe cobrem a tela no alto e no fundo da sala" % tag)
+	check(covered, "%s: as camadas de ruínas chegam à base da tela no alto e no fundo da sala" % tag)
 	check(fog_low, "%s: névoa de trás chega à base da tela" % tag)
 	# parallax: a câmera anda 300 px no mundo; a camada de longe anda bem menos na tela
 	var before := screen_rect(far).position.x

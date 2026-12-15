@@ -5,6 +5,7 @@
 ### Added
 - Ambientação das salas das Ruínas: fundo em camadas com **parallax** (`scenes/world/ruin_backdrop.tscn`: céu, ruínas ao longe que andam devagar, névoa de trás, vagas para as camadas do meio e de perto), **névoa** feita por shader (`assets/shaders/fog.gdshader`, sem imagem) atrás e rente ao chão na frente, e **partículas** de cinza caindo e fagulhas de eco subindo (`scenes/world/ruin_foreground.tscn`). Uma cena para as 9 salas. Teste `tests/atmosphere_check.gd`.
 - Prompts das camadas do fundo para gerar a arte: `docs/05_ai_handoffs/prompts_arte_parallax.md`.
+- Arte das camadas do fundo (céu, ruínas ao longe, do meio e de perto) e silhuetas da frente (coluna, cabeça de estátua) integradas; substituem o fundo provisório. Processadas por `build_parallax()` (`tools/art/process_art.py`).
 
 ### Fixed
 - Parede rachada: depois de quebrar, a colisão sumia mas o desenho da parede ficava. O `RuinTerrainArt` não se redesenha sozinho quando um tile é apagado no jogo; a parede agora pede o redesenho (`RuinTerrainArt.refresh_for`).

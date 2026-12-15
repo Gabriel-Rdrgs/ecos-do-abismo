@@ -125,7 +125,7 @@ Itens organizados por prioridade e área. Cada item deve ser pequeno o suficient
 - [ ] Sussurros em latim gravados pelo dev (o sistema já toca; guia em `docs/05_ai_handoffs/sussurros_latim.md`)
 - [ ] Primeira visão animada (prompts em `docs/05_ai_handoffs/prompts_arte_visao.md`)
 - [x] Fundo em camadas com parallax (sistema pronto, `ruin_backdrop.tscn`), névoa (shader) e partículas de cinza e eco
-- [ ] Gerar a arte das camadas do fundo (prompts em `docs/05_ai_handoffs/prompts_arte_parallax.md`) e integrar
+- [x] Gerar a arte das camadas do fundo (C0–C4) e integrar
 - [ ] Sujeira/vinheta na tela (opcional, depois da arte das camadas)
 - Tileset
   - [x] Prompts de arte do tileset (`docs/05_ai_handoffs/arquivo/prompts_arte_tileset.md`)

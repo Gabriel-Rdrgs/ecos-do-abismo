@@ -1,7 +1,8 @@
 # Prompts de Arte — Fundo em camadas (parallax) das Ruínas Cinzentas
 
-**Status: aguardando geração.** O sistema já está no jogo (`scenes/world/ruin_backdrop.tscn`), usando
-`ruinas_fundo_longe_01` como camada de longe provisória. Névoa e partículas são feitas por código
+**Status: C0–C4 geradas e integradas (15/12/2026)** (`build_parallax()` no `process_art.py`). Ajustes no jogo:
+a camada de perto (C3) ficou escurecida (50%) e menor, para não competir com as plataformas; a do meio, um pouco escurecida;
+da C4 entraram a coluna e a cabeça (a corrente ficou guardada). Névoa e partículas são feitas por código
 (não precisam de imagem).
 
 ## Como funciona no jogo
@@ -118,6 +119,6 @@ Dá para misturar arte de pacotes gratuitos, desde que a licença permita uso em
 - **CC-BY**: pode usar, mas precisa de **crédito** (anote em `docs/creditos.md`).
 - **Evite** "non-commercial" (CC-BY-NC), "não modificar" (ND) e pacotes sem licença escrita.
 
-O ambiente do agente não acessa itch.io nem OpenGameArt (rede bloqueada). Baixe você, coloque em
-`assets/source/terceiros/<nome_do_pacote>/` junto com o arquivo de licença, e me avise: eu adapto as cores
-para a paleta das Ruínas e ligo nas camadas.
+O ambiente de nuvem `ecos-do-abismo` libera opengameart.org, kenney.nl e itch.io (img.itch.zone) para o agente.
+Pacotes baixados vão em `assets/source/terceiros/<nome_do_pacote>/`, junto com o arquivo de licença; as cores são
+adaptadas para a paleta das Ruínas antes de entrar no jogo.
