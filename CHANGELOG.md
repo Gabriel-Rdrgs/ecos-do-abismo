@@ -3,6 +3,7 @@
 ## [Unreleased]
 
 ### Added
+- Ícone do jogo: o Eco-Vagante de olhos acesos dentro do medalhão rúnico, com o capuz saindo do círculo e halo teal (no `.exe` e na janela; versão só com o cristal nos tamanhos pequenos).
 - Exportação automática no GitHub (`.github/workflows/exportar.yml`): a cada push na master, o `.exe` do Windows fica para baixar em Actions → Artifacts.
 - Exportação pronta: `export_presets.cfg` (Windows e Linux, um arquivo só, sem tests/tools/docs) e o passo a passo em `docs/04_production/exportar.md`. `build/` no `.gitignore`.
 - **Tela de créditos**: botão "Créditos" no título e, no **fim do level 1**, uma passagem à direita da sala 9 que salva, mostra "Fim da demonstração" e rola os créditos (autor, músicas com a licença CC-BY, efeitos e sons CC0, fonte, ferramentas e licença da Godot; as ferramentas de imagem entram só nos créditos finais), voltando ao título. Segurar J acelera, Esc volta.
