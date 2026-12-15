@@ -51,6 +51,14 @@
     "pogo": {
       "row": 11,
       "frames": 3
+    },
+    "wake": {
+      "row": 12,
+      "frames": 6
+    },
+    "wake_end": {
+      "row": 13,
+      "frames": 2
     }
   }
 }
