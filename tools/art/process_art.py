@@ -1112,6 +1112,133 @@ def build_wall_break() -> None:
     _save_rgba(sheet, ROOT / "assets" / "sprites" / "world" / "ruinas" / "parede_falsa_quebra.png")
 
 
+ICON_DIR = ROOT / "assets" / "ui" / "icone"
+ICON_SIZES = [256, 128, 64, 48, 32, 24, 16]
+ICON_SMALL = 32  # deste tamanho para baixo: só o medalhão com o cristal (o busto vira borrão)
+
+
+def _glow(rgba: Image.Image, radius: float, strength: float, color: tuple | None = None) -> Image.Image:
+    """Brilho: desfoca o alfa (ou a cor) e devolve uma camada para somar por cima."""
+    from PIL import ImageFilter
+    src = rgba if color is None else Image.new("RGBA", rgba.size, color + (0,))
+    if color is not None:
+        src.putalpha(rgba.getchannel("A"))
+    g = src.filter(ImageFilter.GaussianBlur(radius))
+    a = np.asarray(g).astype(np.float64)
+    a[..., 3] = np.clip(a[..., 3] * strength, 0, 255)
+    return Image.fromarray(a.astype(np.uint8), "RGBA")
+
+
+def _add(base: Image.Image, light: Image.Image) -> Image.Image:
+    """Soma a luz (cor × alfa) por cima, como luz; o alfa da base cresce para caber o brilho."""
+    b = np.asarray(base).astype(np.float64)
+    l = np.asarray(light).astype(np.float64)
+    k = l[..., 3:4] / 255.0
+    rgb = np.clip(b[..., :3] + l[..., :3] * k, 0, 255)
+    a = np.clip(np.maximum(b[..., 3], l[..., 3]), 0, 255)
+    return Image.fromarray(np.dstack([rgb, a]).astype(np.uint8), "RGBA")
+
+
+def build_game_icon() -> None:
+    """Ícone do jogo (.exe e janela): o medalhão rúnico da HUD com o busto do Eco-Vagante (olhos e
+    runa do peito acesos) dentro, o capuz saindo do círculo e um halo teal em volta.
+    Tamanhos pequenos (<= 32 px) usam só o medalhão com o cristal, que lê melhor."""
+    from PIL import ImageDraw, ImageFilter
+    N = 1024
+    c = N / 2
+    med_src = Image.fromarray(key_color(SRC / "hud_medalhao_01.jpg", TEAL, MAGENTA, solid_core=True), "RGBA")
+    # medalhão: centro 511,5 e raio 434 na fonte; raio interno (dentro das runas) ~290
+    scale = 448 / 434
+    med = med_src.resize((round(1024 * scale), round(1024 * scale)), Image.LANCZOS)
+    off = round(c - 511.5 * scale)
+    r_out = 434 * scale
+    r_in = 288 * scale
+
+    def disc(r: float, blur: float = 0) -> Image.Image:
+        m = Image.new("L", (N, N), 0)
+        ImageDraw.Draw(m).ellipse((c - r, c - r, c + r, c + r), fill=255)
+        return m.filter(ImageFilter.GaussianBlur(blur)) if blur else m
+
+    # 1. halo teal atrás do aro
+    icon = Image.new("RGBA", (N, N), (0, 0, 0, 0))
+    halo = Image.new("RGBA", (N, N), (60, 230, 210, 0))
+    halo.putalpha(disc(r_out + 18, 22).point(lambda v: int(v * 0.85)))
+    icon.alpha_composite(halo)
+    # 2. medalhão
+    layer = Image.new("RGBA", (N, N), (0, 0, 0, 0))
+    layer.alpha_composite(med, (off, off))
+    icon.alpha_composite(layer)
+    # 3. miolo: pedra bem escura com uma luz teal atrás da cabeça (cobre o cristal)
+    yy, xx = np.mgrid[0:N, 0:N].astype(np.float64)
+    d_head = np.hypot(xx - c, (yy - (c - 60)) * 0.9) / r_in
+    glow = np.clip(1.0 - d_head, 0, 1) ** 1.6
+    stone = np.asarray(layer).astype(np.float64)[..., :3] * 0.22
+    inner = stone + glow[..., None] * np.array([40.0, 190.0, 175.0])
+    inner_img = Image.fromarray(np.dstack([np.clip(inner, 0, 255), np.full((N, N), 255.0)]).astype(np.uint8), "RGBA")
+    inner_img.putalpha(disc(r_in, 2))
+    icon.alpha_composite(inner_img)
+
+    # 4. busto (vista de frente da referência): cabeça e peito
+    ref = Image.fromarray(key_color(SRC / "ecovagante_referencia_01.jpg", TEAL, MAGENTA), "RGBA")
+    bust = ref.crop((1322 + 96, 40, 1322 + 476, 410))
+    bw = 700
+    bust = bust.resize((bw, round(bust.height * bw / bust.width)), Image.LANCZOS)
+    bx = round(c - bw / 2 + 4)
+    by = round(c - r_in - 110)  # o capuz sai acima do círculo, por cima das runas
+    bl = Image.new("RGBA", (N, N), (0, 0, 0, 0))
+    bl.alpha_composite(bust, (bx, by))
+    # máscara: dentro do círculo, ou acima do meio (o capuz pode passar por cima das runas e do aro)
+    mask = np.asarray(disc(r_in - 2, 1.5)).astype(np.float64) / 255.0
+    top = np.clip((c - 60 - yy) / 50.0, 0, 1)
+    keep = np.maximum(mask, top)
+    arr = np.asarray(bl).astype(np.float64)
+    arr[..., 3] *= keep
+    bl = Image.fromarray(arr.astype(np.uint8), "RGBA")
+    # contraluz teal em volta da silhueta (dentro do círculo) e sombra para descolar o capuz do aro
+    back = _glow(bl, 26, 1.4, (70, 235, 215))
+    back_arr = np.asarray(back).astype(np.float64)
+    back_arr[..., 3] *= np.asarray(disc(r_in, 3)).astype(np.float64) / 255.0
+    icon = _add(icon, Image.fromarray(back_arr.astype(np.uint8), "RGBA"))
+    shadow = Image.new("RGBA", (N, N), (0, 0, 0, 0))
+    shadow.putalpha(bl.getchannel("A").filter(ImageFilter.GaussianBlur(12)).point(lambda v: int(v * 0.85)))
+    icon.alpha_composite(shadow, (0, 8))
+    icon.alpha_composite(bl)
+    # 5. olhos e runa do peito brilham (bloom só nos pixels teal fortes)
+    b = np.asarray(bl).astype(np.float64)
+    teal = (b[..., 1] > 150) & (b[..., 2] > 140) & (b[..., 0] < 150) & (b[..., 3] > 100)
+    hot = np.zeros((N, N, 4))
+    hot[teal] = [90, 255, 235, 255]
+    hot_img = Image.fromarray(hot.astype(np.uint8), "RGBA")
+    icon = _add(icon, _glow(hot_img, 8, 1.5))
+    icon = _add(icon, _glow(hot_img, 30, 1.3))
+
+    ICON_DIR.mkdir(parents=True, exist_ok=True)
+    big = icon.crop(icon.getbbox())
+    side = max(big.size)
+    sq = Image.new("RGBA", (side, side), (0, 0, 0, 0))
+    sq.alpha_composite(big, ((side - big.width) // 2, (side - big.height) // 2))
+
+    # versão pequena: medalhão original com o cristal e um halo curto
+    small = Image.new("RGBA", (N, N), (0, 0, 0, 0))
+    halo2 = Image.new("RGBA", (N, N), (60, 230, 210, 0))
+    halo2.putalpha(disc(r_out + 10, 14).point(lambda v: int(v * 0.7)))
+    small.alpha_composite(halo2)
+    small.alpha_composite(layer)
+    small = small.crop(small.getbbox())
+
+    images = []
+    for size in ICON_SIZES:
+        src = small if size <= ICON_SMALL else sq
+        im = src.resize((size, size), Image.LANCZOS)
+        if size <= 64:
+            im = im.filter(ImageFilter.UnsharpMask(1, 60, 0))
+        images.append(im)
+        if size in (256, 64, 32):
+            im.save(ICON_DIR / ("icone_%d.png" % size))
+    images[0].save(ICON_DIR / "icone.ico", sizes=[(s, s) for s in ICON_SIZES], append_images=images[1:])
+    print("icone", ICON_SIZES)
+
+
 VISION_SRC = SRC / "visao"
 VISION_OUT = ROOT / "assets" / "cutscenes" / "visao"
 # camada: (cor de destaque do brilho, centralizar o desenho no quadro?)
@@ -1167,3 +1294,4 @@ if __name__ == "__main__":
     build_ability_art()
     build_parallax()
     build_vision_layers()
+    build_game_icon()

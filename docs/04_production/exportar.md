@@ -39,6 +39,9 @@ godot --headless --path . --export-release "Windows Desktop" build/windows/EcosD
 - O save do testador fica em `%APPDATA%\Godot\app_userdata\Ecos do Abismo\saves\`.
 - Controles: teclado (J ataca, K magia, Espaço pula, E interage, Esc pausa) ou controle de Xbox.
 
-## Ícone do .exe (opcional)
-O ícone do arquivo `.exe` precisa de um `.ico` em `application/icon` no preset do Windows. Sem ele, o
-`.exe` fica com o ícone padrão do Godot (o jogo funciona igual).
+## Ícone
+`assets/ui/icone/icone.ico` (16 a 256 px) vai no `.exe` (`application/icon` no preset do Windows e
+`config/windows_native_icon` no projeto); `icone_256.png` é o ícone da janela (`config/icon`).
+O Godot 4.8 grava o ícone no `.exe` sozinho, sem rcedit. Gerado por `build_game_icon()` no
+`tools/art/process_art.py`: medalhão rúnico da HUD + busto do Eco-Vagante da referência; de 32 px para
+baixo, só o medalhão com o cristal (o busto vira borrão).
