@@ -9,9 +9,9 @@ class_name EnemyBasicVisuals
 @export var walk_reference_speed: float = 40.0
 ## Primeiro quadro da linha "stun" (linha 6 da folha × 6 colunas).
 const STUN_FIRST_FRAME := 36
-## Golpe de misericórdia (provisório até a arte própria: tranco do "hurt" + queda da morte;
-## levantar = a queda ao contrário).
-const MERCY_FALL_FRAMES: Array[int] = [24, 30, 31, 32, 33]
+## Golpe de misericórdia: linha 7 = leva o golpe e cai de costas; linha 8 = levanta.
+const MERCY_FALL_FRAMES: Array[int] = [42, 43, 44, 45, 46]
+const MERCY_GETUP_FRAMES: Array[int] = [48, 49, 50, 51]
 
 @onready var sprite: Sprite2D = $Sprite2D
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
@@ -28,9 +28,7 @@ func setup(enemy: EnemyBasic) -> void:
 	enemy.stunned.connect(_on_stunned)
 	enemy.stun_ended.connect(_on_stun_ended)
 	StunAnimation.add(animation_player, &"mercy_fall", MERCY_FALL_FRAMES, 0.6)
-	var getup := MERCY_FALL_FRAMES.duplicate()
-	getup.reverse()
-	StunAnimation.add(animation_player, &"mercy_getup", getup, enemy.getup_time)
+	StunAnimation.add(animation_player, &"mercy_getup", MERCY_GETUP_FRAMES, enemy.getup_time)
 	enemy.mercy_started.connect(_on_mercy_started)
 	enemy.mercy_hit.connect(_on_mercy_hit)
 	enemy.getting_up.connect(_on_getting_up)

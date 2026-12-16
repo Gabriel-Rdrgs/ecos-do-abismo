@@ -63,6 +63,18 @@
     "attack_heavy": {
       "row": 14,
       "frames": 6
+    },
+    "mercy_oco": {
+      "row": 15,
+      "frames": 6
+    },
+    "mercy_mariposa": {
+      "row": 16,
+      "frames": 6
+    },
+    "mercy_guardiao": {
+      "row": 17,
+      "frames": 6
     }
   }
 }

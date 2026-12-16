@@ -34,12 +34,17 @@ const HEAVY_FIRST_FRAME := 84
 const HEAVY_SLASH_SCALE := 1.55
 const HEAVY_SLASH_OFFSET := Vector2(44, -10)
 ## Golpe de misericórdia: quadros de cada cena ("mercy_" + tipo do inimigo) e qual deles é o impacto
-## (a lâmina entra). Provisório: os 6 quadros do golpe pesado para todos; quando chegarem as tiras
-## próprias, só trocar os números aqui.
+## (a lâmina entra). Linhas mercy_oco (15), mercy_mariposa (16) e mercy_guardiao (17) da folha.
 const MERCY_FRAMES: Dictionary = {
-	&"oco": [[84, 85, 86, 87, 88, 89], 3],
-	&"mariposa": [[84, 85, 86, 87, 88, 89], 3],
-	&"guardiao": [[84, 85, 86, 87, 88, 89], 3],
+	&"oco": [[90, 91, 92, 93, 94, 95], 3], # agarra, puxa, estoca, crava, chuta, guarda
+	&"mariposa": [[96, 97, 98, 99, 100, 101], 3], # agacha, salta e agarra, ergue, corta, pousa, guarda
+	&"guardiao": [[102, 103, 104, 105, 106, 107], 3], # corre, salta, no alto, crava, mortal, pousa
+}
+## Salto extra (px no jogo, por quadro: x = para a frente, y = para cima) somado ao desenho: o Guardião
+## é alto e, só com o salto da tira, a lâmina entrava na coxa dele, longe do corpo; assim ela entra no
+## peito, e o mortal para trás devolve o player ao lugar. Quem não está aqui fica parado.
+const MERCY_LIFT: Dictionary = {
+	&"guardiao": [Vector2(0, 0), Vector2(14, 18), Vector2(26, 32), Vector2(30, 34), Vector2(12, 20), Vector2(0, 0)],
 }
 
 ## Estado do player -> nome da animação no AnimationPlayer.
@@ -58,6 +63,8 @@ const ANIMATION_BY_STATE: Dictionary = {
 
 @onready var player: Player = get_parent() as Player
 @onready var sprite: Sprite2D = player.get_node("Sprite2D")
+## Posição de descanso do sprite (o salto extra da cena de misericórdia sai dela e volta para ela).
+@onready var _sprite_rest: Vector2 = sprite.position
 @onready var animation_player: AnimationPlayer = player.get_node("AnimationPlayer")
 @onready var blink_timer: Timer = $BlinkTimer
 
@@ -196,6 +203,12 @@ func _on_mercy_started(enemy: EnemyBase) -> void:
 		var time := enemy.mercy_impact_time * i / maxf(hit, 1) if i <= hit \
 			else enemy.mercy_impact_time + after * (i - hit) / maxf(frames.size() - 1 - hit, 1)
 		anim.track_insert_key(t, time, frames[i])
+		if MERCY_LIFT.has(enemy.mercy_kind):
+			if i == 0:
+				_add_lift_track(anim)
+			var lift: Vector2 = MERCY_LIFT[enemy.mercy_kind][i]
+			anim.track_insert_key(anim.get_track_count() - 1, time,
+				_sprite_rest + Vector2(lift.x * player.facing_direction, -lift.y))
 	var anim_name := StringName("mercy_" + String(enemy.mercy_kind))
 	var library := animation_player.get_animation_library(&"")
 	if library.has_animation(anim_name):
@@ -204,7 +217,14 @@ func _on_mercy_started(enemy: EnemyBase) -> void:
 	play_scripted(anim_name)
 
 func _on_mercy_finished() -> void:
+	sprite.position = _sprite_rest
 	end_scripted()
+
+## Trilha da posição do sprite (o salto extra), suave entre os quadros.
+func _add_lift_track(anim: Animation) -> void:
+	var track := anim.add_track(Animation.TYPE_VALUE)
+	anim.track_set_path(track, NodePath("Sprite2D:position"))
+	anim.track_set_interpolation_type(track, Animation.INTERPOLATION_CUBIC)
 
 ## Pogo: o corpo sobe encolhido (animação "pogo"), um anel de ressonância fica no ponto
 ## do acerto (no mundo, porque o player sobe e o anel não) e um flash rápido no corpo.

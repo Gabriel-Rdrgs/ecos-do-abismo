@@ -17,7 +17,7 @@ class_name BossGuardiaoVisuals
 
 const SHEET: Texture2D = preload("res://assets/sprites/enemy/guardiao_sheet.png")
 ## Medidas da folha (iguais ao guardiao_sheet.json; o teste boss_guardiao_check confere).
-const CELL := Vector2i(228, 216)
+const CELL := Vector2i(252, 240)
 const BASELINE_Y: int = 212
 const ROWS: Dictionary = {
 	&"idle": [0, 5], &"walk": [1, 4], &"turn": [2, 3], &"sweep_windup": [3, 5], &"sweep": [4, 4],
@@ -25,6 +25,7 @@ const ROWS: Dictionary = {
 	&"charge_stop": [9, 4], &"rise_windup": [10, 4], &"rise": [11, 4], &"backhand": [12, 4],
 	&"phase_down": [13, 5], &"phase_up": [14, 5], &"sink": [15, 5], &"emerge": [16, 5],
 	&"hurt": [17, 3], &"death_a": [18, 5], &"death_b": [19, 5], &"stagger": [20, 4],
+	&"mercy_fall": [21, 5], &"mercy_getup": [22, 4],
 }
 ## Animações do jogo: [linha da folha, quadros usados, peso de cada quadro, em laço].
 ## O peso diz quanto cada quadro fica na tela em relação aos outros.
@@ -52,6 +53,8 @@ const ANIMS: Dictionary = {
 	&"death_b": [&"death_b", [0, 1, 2, 3, 4], [1, 1, 1, 1.5, 2], false],
 	&"stagger": [&"stagger", [0, 1], [1, 1.5], false], # postura quebrada: o tranco
 	&"stagger_loop": [&"stagger", [2, 3], [], true], # apoiado na glaive, cambaleando
+	&"mercy_fall": [&"mercy_fall", [0, 1, 2, 3, 4], [1, 1, 1, 1, 2], false], # golpe de misericórdia: cai de joelhos
+	&"mercy_getup": [&"mercy_getup", [0, 1, 2, 3], [1, 1, 1, 1.5], false], # levanta e retoma a glaive
 }
 ## Quadros por segundo das animações em laço (fase 2: × phase2_speed).
 const LOOP_FPS: Dictionary = { &"idle": 6.0, &"walk": 6.0, &"charge": 12.0, &"stagger_loop": 3.0 }
@@ -263,17 +266,16 @@ func _on_health_changed(current: int, _maximum: int) -> void:
 	sprite.speed_scale = 1.0
 	sprite.play(&"hurt", 3.0 / 0.25)
 
-## Golpe de misericórdia (provisório até a arte própria): cambaleando, cai de joelhos (a queda da
-## troca de fase) e levanta (a subida da troca de fase).
+## Golpe de misericórdia: cambaleando, leva o golpe e cai de joelhos; depois levanta.
 func _on_mercy_started() -> void:
 	_play_loop(&"stagger_loop")
 
 func _on_mercy_hit() -> void:
 	if not _boss.is_dead and _boss.state == BossGuardiao.State.STAGGER:
-		play_timed(&"phase_down", 0.7)
+		play_timed(&"mercy_fall", 0.8)
 
 func _on_getting_up() -> void:
-	play_timed(&"phase_up", _boss.getup_time)
+	play_timed(&"mercy_getup", _boss.getup_time)
 
 func _on_phase_changed(_phase: int) -> void:
 	sprite.self_modulate = phase2_tint

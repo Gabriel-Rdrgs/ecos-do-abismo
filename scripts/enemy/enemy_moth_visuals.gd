@@ -17,9 +17,9 @@ const ANIMATION_BY_STATE: Dictionary = {
 
 ## Primeiro quadro da linha "stun" (linha 4 da folha × 6 colunas).
 const STUN_FIRST_FRAME := 24
-## Golpe de misericórdia (provisório até a arte própria): dano + queda da linha hurt_death;
-## levantar voo = a queda ao contrário.
-const MERCY_FALL_FRAMES: Array[int] = [18, 19, 20, 21]
+## Golpe de misericórdia: linha 5 = leva o golpe e cai no chão; linha 6 = levanta voo.
+const MERCY_FALL_FRAMES: Array[int] = [30, 31, 32, 33, 34]
+const MERCY_GETUP_FRAMES: Array[int] = [36, 37, 38, 39]
 
 @onready var sprite: Sprite2D = $Sprite2D
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
@@ -36,9 +36,7 @@ func setup(enemy: EnemyMoth) -> void:
 	enemy.stunned.connect(_on_stunned)
 	enemy.stun_ended.connect(_on_stun_ended)
 	StunAnimation.add(animation_player, &"mercy_fall", MERCY_FALL_FRAMES, 0.5)
-	var getup := MERCY_FALL_FRAMES.duplicate()
-	getup.reverse()
-	StunAnimation.add(animation_player, &"mercy_getup", getup, enemy.getup_time)
+	StunAnimation.add(animation_player, &"mercy_getup", MERCY_GETUP_FRAMES, enemy.getup_time)
 	enemy.mercy_started.connect(_on_mercy_started)
 	enemy.mercy_hit.connect(_on_mercy_hit)
 	enemy.getting_up.connect(_on_getting_up)

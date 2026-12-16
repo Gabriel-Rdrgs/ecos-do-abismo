@@ -266,7 +266,7 @@ script = ExtResource("3_visuals")
 scale = Vector2(0.333, 0.333)
 texture = ExtResource("4_sheet")
 hframes = 6
-vframes = 5
+vframes = 7
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="Visual"]
 libraries = {

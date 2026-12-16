@@ -1,8 +1,8 @@
 # Prompts de arte — Golpe de misericórdia (cenas encaixadas, estilo "golpe crítico" dos Souls)
 
-**Status:** pendente. A cena já funciona no jogo com animações provisórias (quadros do golpe pesado no
-player; nos inimigos, a queda da morte e a mesma queda ao contrário para levantar). Quando as tiras
-chegarem, eu corto e troco os quadros (o tempo da cena não muda).
+**Status:** feito (16/12). As 9 tiras estão em `assets/source/*_misericordia_*_tira.jpg`, cortadas pelo
+`tools/art/process_art.py`: player linhas 14–17 (`PLAYER_EXTRA_ROWS`), Oco linhas 7–8, Mariposa 5–6,
+Guardião 21–22.
 
 **Como a cena funciona (para desenhar no ritmo certo):**
 - golpe pesado com o inimigo atordoado (dourado) perto → o inimigo é posto na frente do player e os dois
