@@ -278,6 +278,14 @@ corrente de escalar, beiral com suporte (arte), sujeira/vinheta na tela.
 - O **Conclave invade o Santuário** uma vez, perto do fim do jogo: o lugar seguro deixa de ser seguro (dev, 16/12; ❓ quando e como).
 - Um chefe que **aprende** com o seu jeito de lutar (ex.: se você só faz parry, ele passa a segurar golpes — liga com a seção 2).
 
+### NPCs do Santuário (dev, 16/12) ✅
+- **NPCs novos chegam ao Santuário conforme a história avança**, inclusive **mercadores novos** (cada um com o seu
+  estoque e o seu lugar no hub; o 4º lugar sem dono é o primeiro a ser ocupado).
+- As **sidequests acompanham o backtracking**: cada NPC pede algo que fica em áreas já visitadas, em lugares que só se
+  alcançam com habilidades ganhas depois. Voltar a um cenário antigo sempre tem um motivo de história.
+- O primeiro é o **Cartógrafo** (`mapa_no_jogo.md`, seção 3).
+- Ordem de trabalho (dev, 16/12): **terminar tudo do Santuário antes da Vila** (os inimigos da Vila esperam).
+
 ### Personagens e história (GDD 2.3, 2.4, 6.2)
 Liriel (Vila → Santuário, Ritos), Elowen (Arquivo, Arcana, Lamparina), Eco-Sussurrante (Fendas, Chamas), cartógrafo.
 Quatro finais (GDD 2.4) e as facções. ✅ conforme as áreas forem feitas.

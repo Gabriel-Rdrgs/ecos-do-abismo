@@ -20,28 +20,55 @@ Regras:
 - O que já foi visitado **nunca some** do mapa.
 - Segredos (paredes falsas, nichos) só aparecem depois de achados, mesmo com o mapa comprado.
 - O jogador aparece no mapa (marca teal); as Âncoras acesas também.
-- ❓ **Opcional, decidir ao jogar:** o rascunho só registra as salas novas quando o jogador **descansa numa Âncora**
-  (como no Hollow Knight). Liga/desliga por uma opção no código, para testar das duas formas.
+- ✅ **Passar a limpo ao descansar** (dev, 16/12): a sala por onde você passou entra no mapa na hora, mas **fraca**
+  (rascunho). Quando você descansa numa Âncora, todas as salas visitadas ficam **firmes** (e, com a arte do Gemini,
+  pintadas). Arte e prompts: `docs/05_ai_handoffs/prompts_arte_mapa.md`.
 
 ## 3. O Cartógrafo
-- Mora na **banca do Mercado** da Praça (S2), o lugar `LugarCartografo` que já existe. É o **único NPC presente desde
-  a chegada** ao Santuário (muda a regra antiga "Santuário sem NPCs no começo": os outros continuam chegando depois).
-- 1º encontro: conversa curta, entrega de graça o mapa do **Santuário** e o das **Ruínas passado a limpo**, e ensina a
-  tela de mapa (Select). É o momento calmo certo para o tutorial.
-- Depois: **vende o mapa de cada área** por Eco. Preço sugerido: **150–300 Eco** (um Oco dá 40), mais caro nas áreas
-  mais fundas. Dá ao Eco um uso além de subir de nível, e perder Eco na morte passa a pesar mais.
-- ❓ Nome, facção e aparência. ❓ Ele também aparece dentro das áreas (vendendo o mapa no caminho, como o Cornifer do
-  Hollow Knight) ou só no Santuário?
+**Decidido (dev, 16/12):** não tem facção. É **um homem tentando ganhar a vida**: passa os dias explorando o que tem
+coragem de explorar e vende **mapas inacabados** a quem tem mais coragem que ele para terminá-los. Uma figura no
+espírito do Cornifer do Hollow Knight, com profundidade própria. A proposta abaixo é para o dev avaliar (❓).
 
-## 4. Tela
-- Select abre o inventário; o mapa entra como **aba** dessa tela (decisão de controles de 16/12).
-- Desenho das salas: o mesmo estilo da página `mapa_mundo.html` (contorno irregular na cor da área, corredores nas portas).
-- Os dados saem de `tools/map/mapa_mundo.json`, que precisa ser **acertado com as salas reais** (Ruínas 0–9 e
-  Santuário S1–S5) antes de virar fonte do jogo.
-- Save: lista de salas visitadas, áreas compradas e marcos de destino (pelo `GameManager`, como as Âncoras).
+### 3.1 Quem é (proposta ❓)
+- **Nome:** ❓ sugestões: **Bento Meia-Folha** (apelido: os mapas dele param no meio da folha), Tomé Rabisco, Orsino Traço.
+- **Vivo**, não é um Vagante. Filho de um lamparineiro da Vila Cerrada, endividado. Os vivos não descem às Ruínas;
+  os Vagantes sim: são os únicos clientes que ele tem. Por isso é o único vivo que **não** fecha a porta para eles.
+- **Por que aceita Eco:** vela comum apaga lá embaixo; **Eco queima** na lanterna dele. Ele precisa de luz para não
+  morrer de medo. (Dá sentido ao preço em Eco.)
+- **Jeito:** falador quando está nervoso, medroso assumido, humor seco ("Eu desenho. Você anda. É uma boa sociedade."),
+  honesto nos negócios. Assobia uma melodia própria quando desenha.
 
-## 5. Ordem de trabalho sugerida
-1. Acertar o `mapa_mundo.json` com as salas reais.
-2. Rascunho automático + aba de mapa (sem Cartógrafo): já dá para jogar e testar.
+### 3.2 Como aparece no jogo
+- **No Santuário:** a banca do Mercado (S2) é a casa dele. 1º encontro: entrega de graça o mapa do Santuário e o das
+  Ruínas e ensina a tela de mapa. Depois vende o mapa de cada área que ele já "começou".
+- **Nas áreas (como o Cornifer):** perto da entrada de cada área nova, sentado num canto seguro, desenhando. Dá para
+  achá-lo **pelo assobio** e por folhas de papel caídas no chão. Ali vende o mapa daquela área **mais barato** que no
+  Santuário (prêmio por explorar).
+- **Os mapas são inacabados de verdade:** onde ele teve medo, o desenho para e há uma **anotação na margem**
+  ("aqui ouvi alguma coisa respirar. voltei."). Essas notas são **dicas de segredos** nos lugares onde ele não foi.
+- **Ele cria coragem:** em cada área seguinte ele está um pouco mais fundo ("fui um pouco mais longe dessa vez").
+
+### 3.3 Profundidade: a história dele (proposta ❓, missão que acompanha o backtracking)
+- Ele não era o explorador da dupla: era quem desenhava. Quem ia na frente era a **irmã mais velha** (❓ nome), que
+  desceu rumo ao Abismo e não voltou. Ele vende mapas aos Vagantes esperando que alguém chegue aonde ele não chegou.
+- Ela deixava uma **marca de trilha** riscada nas paredes. O jogador acha essas marcas em várias áreas, muitas em
+  lugares que só se alcançam **voltando com habilidades novas**; cada marca achada aparece no mapa e abre uma conversa.
+- A última marca leva ao que restou dela (❓: a lanterna dela, a irmã como Vagante Partida, ou um eco que fala). O que o
+  jogador conta a ele decide o fim dele: ele **desce sozinho e termina o último mapa** (o do Núcleo), ou **desiste**
+  e fica no Santuário, só vendendo.
+
+### 3.4 Preços (ponto de partida)
+150–300 Eco no Santuário, mais caro nas áreas mais fundas; ~30% mais barato quando comprado com ele dentro da área.
+
+## 4. Tela (feita em 16/12: o rascunho)
+- Select / Tab abre o inventário; o mapa é a **aba "Mapa"** (troca com F, ← / → ou LB / RB).
+- Desenho: o terreno de verdade de cada sala visitada, 1 ponto por tile (parede na cor da área, vão escuro).
+- A posição das salas no mundo é **montada sozinha pelas portas** (`tools/map/build_world_map.gd` → `data/world_map.tres`);
+  o `mapa_mundo.json` continua sendo o planejamento das áreas futuras.
+- Save: salas visitadas (`visited_rooms`). Depois: áreas compradas e marcos de destino.
+
+## 5. Ordem de trabalho
+1. ~~Posição das salas no mundo~~ ✅ (montada pelas portas).
+2. ~~Rascunho automático + aba de mapa~~ ✅ (16/12).
 3. Marco de destino da visão (sala 9).
-4. Cartógrafo (precisa de arte do NPC e do diálogo) e a compra por Eco.
+4. Cartógrafo (aprovar a proposta da seção 3 → arte → diálogo e loja) e o mapa limpo comprado.

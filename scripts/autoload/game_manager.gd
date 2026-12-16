@@ -42,6 +42,9 @@ var lit_checkpoints: Array[String] = []
 var collected_items: Array[String] = []
 ## Salas por onde o player já passou (arquivo da cena): o rascunho da tela de mapa.
 var visited_rooms: Array[String] = []
+## Salas já "passadas a limpo" no mapa: as visitadas entram aqui quando o player descansa numa Âncora
+## (até lá o mapa mostra só o rascunho fraco). Decisão do dev de 16/12.
+var mapped_rooms: Array[String] = []
 
 var _eco_shadow_instance: Node = null
 ## Fase e player atuais (registrados por begin_level).
@@ -170,6 +173,9 @@ func rest_at(player: Player, spawn_position: Vector2, checkpoint: Node = null) -
         var key := _node_key(checkpoint)
         if not lit_checkpoints.has(key):
             lit_checkpoints.append(key)
+    for room: String in visited_rooms:
+        if not mapped_rooms.has(room):
+            mapped_rooms.append(room)
     player.rest()
     player_rested.emit(player)
     _save(player)
@@ -334,6 +340,7 @@ func _reset_state() -> void:
     lit_checkpoints.clear()
     collected_items.clear()
     visited_rooms.clear()
+    mapped_rooms.clear()
     _eco_shadow_instance = null
     _player_to_respawn = null
     _respawn_timer.stop()
@@ -364,6 +371,7 @@ func _build_save_data(player: Player) -> Dictionary:
         "lit_checkpoints": lit_checkpoints.duplicate(),
         "collected_items": collected_items.duplicate(),
         "visited_rooms": visited_rooms.duplicate(),
+        "mapped_rooms": mapped_rooms.duplicate(),
     }
     if has_lost_eco:
         data["lost_eco"] = {
@@ -434,6 +442,8 @@ func _load_save_state(data: Dictionary) -> void:
         lit_checkpoints.append(_saved_key(str(key), scene))
     for room: Variant in data.get("visited_rooms", []): # saves antigos: começa só com a sala atual
         visited_rooms.append(str(room))
+    for room: Variant in data.get("mapped_rooms", []):
+        mapped_rooms.append(str(room))
 
     var lost: Variant = data.get("lost_eco")
     if lost is Dictionary and int((lost as Dictionary).get("amount", 0)) > 0:

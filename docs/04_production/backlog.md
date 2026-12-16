@@ -185,10 +185,11 @@ Itens organizados por prioridade e área. Cada item deve ser pequeno o suficient
 - [ ] Passar o mapa aprovado para o GDD (3.x, 8.x, 9)
 - [ ] Teasers nas Ruínas: nicho visível e inalcançável na sala 4 (Investida) e piso selado na sala 7 (Queda)
 - [x] Como o mapa aparece no jogo (dev, 16/12): rascunho automático + Cartógrafo + marco de destino da visão (`mapa_no_jogo.md`)
-- [ ] Acertar o `mapa_mundo.json` com as salas reais (Ruínas 0–9, Santuário S1–S5)
-- [ ] Tela de mapa no jogo (aba do inventário, Select) com o rascunho automático das salas visitadas
+- [x] Posição das salas no mundo: montada sozinha pelas portas (`tools/map/build_world_map.gd`), em vez de acertar o `mapa_mundo.json` à mão
+- [x] Tela de mapa no jogo (aba do inventário, Select) com o rascunho automático das salas visitadas (`MapPanel`, `data/world_map.tres`)
 - [ ] Marco de destino da visão (sala 9 marca a Praça do Santuário)
-- [ ] Cartógrafo na banca da Praça: mapa grátis do Santuário e das Ruínas, venda dos outros por Eco (falta nome e arte)
+- [ ] Cartógrafo: dev aprova a proposta (nome, a irmã, `mapa_no_jogo.md` seção 3) → prompt de arte → diálogo e loja (ainda não existe sistema de NPC nem de loja)
+- [ ] Mapa limpo (comprado): portas, travas, Âncoras e salas não visitadas da área
 - [x] **Santuário das Almas**: layout sala a sala (`layout_santuario.md`) → salas S1–S5 → teste de rota (`tests/santuario_route_check.gd`); a demo acabou (sala 9 sobe para o Santuário)
 - [x] Santuário: arte A1–A7 integrada (tileset próprio, fundo de 6 camadas, elevador, painéis, trava, alçapão, sino, lugares dos NPCs, altar da Âncora principal)
 - [x] Santuário: decoração própria (A8)
@@ -198,7 +199,7 @@ Itens organizados por prioridade e área. Cada item deve ser pequeno o suficient
 - [ ] Abrir as saídas fechadas do Santuário quando as áreas existirem (Pântano na S3, Cavernas na S4, Vila na S5)
 - [x] Inimigos da Vila Cerrada (dev, 16/12): Vagante Partido, Lanterneiro Oco e o Carrasco (`inimigos_vila.md`)
 - [ ] Vila Cerrada: layout sala a sala → salas
-- [ ] Vila: aprovar os números de `inimigos_vila.md` → prompts de arte (Partido, Lanterneiro, Carrasco)
+- [ ] Vila: aprovar os números de `inimigos_vila.md` → prompts de arte (Partido, Lanterneiro, Carrasco) — **depois de terminar o Santuário** (dev, 16/12)
 - [ ] Layout do Pântano sala a sala
 
 ---

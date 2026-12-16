@@ -5,7 +5,8 @@ class_name MapPanel
 ## (data/world_map.tres, WorldMapData), só as salas por onde o player já passou
 ## (GameManager.visited_rooms): o RASCUNHO — o contorno das paredes e o vão por dentro, sem portas,
 ## travas nem segredos (decisão do dev de 16/12, docs/01_game_design/mapa_no_jogo.md).
-## Marcas: o player (ponto teal pulsando) e as Âncoras acesas (losango dourado).
+## Sala visitada e ainda não "passada a limpo" aparece fraca; ao descansar numa Âncora ela fica firme
+## (GameManager.mapped_rooms). Marcas: o player (ponto teal pulsando) e as Âncoras acesas (losango dourado).
 ## Analógico esquerdo / teclas de andar arrastam o mapa; Esc ou "Voltar" fecha (sinal `closed`).
 ## O mapa limpo do Cartógrafo e o marco de destino da visão entram depois.
 
@@ -14,6 +15,8 @@ signal closed
 ## Pixels de mapa por tile.
 const SCALE := 4.0
 const PAN_SPEED := 700.0
+## Transparência da sala visitada que ainda não foi passada a limpo (descansando numa Âncora).
+const SKETCH_ALPHA := 0.35
 const VIEW_RECT := Rect2(96, 124, 960, 404)
 const COLOR_TEXT := Color(0.86, 0.82, 0.7)
 const COLOR_SUB := Color(0.7, 0.66, 0.56)
@@ -144,7 +147,9 @@ func _draw_map() -> void:
 	for r: Dictionary in visible_rooms():
 		var wr := WorldMapData.world_rect(r)
 		var rect := Rect2(to_view(wr.position), wr.size * (SCALE / WorldMapData.TILE))
-		var tint := Color.WHITE if r["scene"] == _current_scene else Color(0.8, 0.8, 0.8)
+		var tint := Color.WHITE if r["scene"] == _current_scene else Color(0.85, 0.85, 0.85)
+		if not GameManager.mapped_rooms.has(r["scene"]):
+			tint.a = SKETCH_ALPHA # rascunho: ainda não descansou desde que passou por ela
 		_view.draw_texture_rect(_room_texture(r), rect, false, tint)
 		for a: Dictionary in r["anchors"]:
 			if GameManager.lit_checkpoints.has(r["scene"] + GameManager.KEY_SEPARATOR + str(a["path"])):
