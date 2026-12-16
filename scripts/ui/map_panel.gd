@@ -18,8 +18,12 @@ class_name MapPanel
 
 signal closed
 
-## Pixels de mapa por tile.
+## Pixels de mapa por tile no zoom mais perto.
 const SCALE := 4.0
+## Zoom (dev, 16/12: ver o mapa inteiro): 0 perto, 1 a área, 2 tudo o que já está no mapa.
+## Troca com switch_spell / switch_spell_prev (R, direcional ↑ / ↓) ou a roda do mouse.
+const ZOOM_NAMES: Array[String] = ["perto", "área", "mundo"]
+const ZOOM_TIME := 0.25
 const PAN_SPEED := 700.0
 ## Transparência da sala visitada que ainda não foi passada a limpo (descansando numa Âncora).
 const SKETCH_ALPHA := 0.35
@@ -50,6 +54,11 @@ var _textures: Dictionary = {} # cena -> ImageTexture (cache: o desenho de uma s
 var _player_world := Vector2.INF
 var _current_scene := ""
 var _time := 0.0
+## Pixels de mapa por tile agora (muda com o zoom).
+var map_scale := SCALE
+var zoom_level := 0
+var _zoom_tween: Tween
+var _zoom_label: Label
 var _icons: Dictionary = {} # arquivo -> Texture2D
 var _art: Dictionary = {} # área -> {papel, completo, tinta: Texture2D} (só as que têm arte)
 
@@ -99,6 +108,12 @@ func _ready() -> void:
 	pan.glyph_size = 26.0
 	legend.add_child(pan)
 	legend.add_child(_label("mover o mapa    ", 16, COLOR_SUB))
+	var zoom := ActionPrompt.new()
+	zoom.actions = [&"switch_spell"]
+	zoom.glyph_size = 26.0
+	legend.add_child(zoom)
+	_zoom_label = _label("zoom: perto    ", 16, COLOR_SUB)
+	legend.add_child(_zoom_label)
 	legend.add_child(_icon_rect("icone_voce.png", 26.0))
 	legend.add_child(_label("você    ", 16, COLOR_SUB))
 	legend.add_child(_icon_rect("icone_ancora_acesa.png", 26.0))
@@ -123,6 +138,9 @@ func open(player: Player) -> void:
 	if not here.is_empty() and player != null:
 		_player_world = (here["origin"] as Vector2) + player.global_position
 		center = _player_world
+	zoom_level = 0
+	map_scale = SCALE
+	_update_zoom_label()
 	_area_label.text = AREA_NAMES.get(here.get("area", ""), "")
 	_empty_label.visible = visible_rooms().is_empty() and GameManager.destinations().is_empty()
 	visible = true
@@ -144,6 +162,20 @@ func visible_rooms() -> Array[Dictionary]:
 	return list
 
 func _unhandled_input(event: InputEvent) -> void:
+	if visible:
+		var step := 0
+		if event.is_action_pressed("switch_spell"):
+			step = 1
+		elif event.is_action_pressed("switch_spell_prev"):
+			step = -1
+		elif event is InputEventMouseButton and event.pressed:
+			var button := (event as InputEventMouseButton).button_index
+			step = 1 if button == MOUSE_BUTTON_WHEEL_DOWN else (-1 if button == MOUSE_BUTTON_WHEEL_UP else 0)
+		if step != 0:
+			get_viewport().set_input_as_handled()
+			# o R do teclado é uma tecla só: dá a volta (perto → área → mundo → perto)
+			set_zoom(posmod(zoom_level + step, ZOOM_NAMES.size()))
+			return
 	if visible and (event.is_action_pressed("ui_cancel") or event.is_action_pressed("pause")):
 		get_viewport().set_input_as_handled()
 		AudioManager.play(&"ui_back")
@@ -154,12 +186,56 @@ func _process(delta: float) -> void:
 		return
 	_time += delta
 	var dir := Input.get_vector("move_left", "move_right", "move_up", "move_down")
-	center += dir * PAN_SPEED * delta * (WorldMapData.TILE / SCALE)
+	center += dir * PAN_SPEED * delta * (WorldMapData.TILE / map_scale)
 	_view.queue_redraw() # o ponto do player pulsa
+
+## Muda o zoom (0 perto, 1 área, 2 mundo), com uma transição curta. O centro vai para o player (perto),
+## para a área dele (área) ou para tudo o que aparece no mapa (mundo).
+func set_zoom(level: int, animate: bool = true) -> void:
+	zoom_level = clampi(level, 0, ZOOM_NAMES.size() - 1)
+	var target_scale := SCALE
+	var target_center := _player_world if _player_world != Vector2.INF else center
+	if zoom_level > 0:
+		var bounds := _zoom_bounds(zoom_level == 1)
+		if bounds.size != Vector2.ZERO:
+			var tiles := bounds.size / WorldMapData.TILE
+			target_scale = minf(SCALE, minf((VIEW_RECT.size.x - 60.0) / tiles.x, (VIEW_RECT.size.y - 60.0) / tiles.y))
+			target_center = bounds.get_center()
+	_update_zoom_label()
+	AudioManager.play(&"ui_move")
+	if _zoom_tween != null:
+		_zoom_tween.kill()
+	if not animate:
+		map_scale = target_scale
+		center = target_center
+		return
+	_zoom_tween = create_tween().set_parallel().set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	_zoom_tween.tween_property(self, "map_scale", target_scale, ZOOM_TIME)
+	_zoom_tween.tween_property(self, "center", target_center, ZOOM_TIME)
+
+## Retângulo (mundo) que o zoom mostra: só a área do player ou tudo o que está no mapa (e os destinos).
+func _zoom_bounds(area_only: bool) -> Rect2:
+	var here_area: String = data.room(_current_scene).get("area", "") if data != null else ""
+	var rooms := visible_rooms()
+	for scene: String in GameManager.destinations():
+		var d := data.room(scene) if data != null else {}
+		if not d.is_empty():
+			rooms.append(d)
+	var bounds := Rect2()
+	for r: Dictionary in rooms:
+		if area_only and r["area"] != here_area:
+			continue
+		var wr := WorldMapData.world_rect(r)
+		bounds = wr if bounds.size == Vector2.ZERO else bounds.merge(wr)
+	return bounds
+
+func _update_zoom_label() -> void:
+	if _zoom_label != null:
+		_zoom_label.text = "zoom: %s    " % ZOOM_NAMES[zoom_level]
 
 ## Mundo (px) -> ponto na vista.
 func to_view(world: Vector2) -> Vector2:
-	return (world - center) * (SCALE / WorldMapData.TILE) + VIEW_RECT.size / 2.0
+	return (world - center) * (map_scale / WorldMapData.TILE) + VIEW_RECT.size / 2.0
 
 func _draw_map() -> void:
 	_view.draw_rect(Rect2(Vector2.ZERO, VIEW_RECT.size), Color(0.02, 0.025, 0.035, 0.92))
@@ -185,7 +261,7 @@ func _draw_map() -> void:
 		_view.draw_texture_rect(tex, Rect2(top_left, (layout["size"] as Vector2) * _art_scale(layout)), false)
 	for r: Dictionary in rooms:
 		var wr := WorldMapData.world_rect(r)
-		var rect := Rect2(to_view(wr.position), wr.size * (SCALE / WorldMapData.TILE))
+		var rect := Rect2(to_view(wr.position), wr.size * (map_scale / WorldMapData.TILE))
 		var mapped := GameManager.mapped_rooms.has(r["scene"])
 		var visited := GameManager.visited_rooms.has(r["scene"])
 		var tint := Color(1, 1, 1, 1.0 if visited else BOUGHT_ALPHA) # do mapa comprado, ainda não visitada
@@ -251,7 +327,7 @@ func _world_to_art(layout: Dictionary, world: Vector2) -> Vector2:
 
 ## Pixels da vista por pixel da textura.
 func _art_scale(layout: Dictionary) -> float:
-	return SCALE / float(layout["ppt"])
+	return map_scale / float(layout["ppt"])
 
 func _load_art() -> void:
 	for area: String in MapArtLayout.AREAS:

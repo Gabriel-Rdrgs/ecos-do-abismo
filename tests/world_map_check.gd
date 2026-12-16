@@ -93,6 +93,23 @@ func _check_visits() -> void:
 	check(map.get("_player_world") != Vector2.INF, "o player aparece no mapa")
 	gm.get("visited_rooms").append(ESCADA)
 	check((map.call("visible_rooms") as Array).size() == 2, "sala nova visitada aparece no mapa")
+	for f in ["00_leito", "03_limiar", "07_ancora_colosso"]:
+		gm.get("visited_rooms").append("res://scenes/world/ruinas/ruinas_%s.tscn" % f)
+	var zoom_in := InputEventAction.new()
+	zoom_in.action = &"switch_spell"
+	zoom_in.pressed = true
+	Input.parse_input_event(zoom_in)
+	await process_frame
+	check(map.get("zoom_level") == 1, "R / direcional ↑ afasta o zoom (área)")
+	map.call("set_zoom", 2, false)
+	var view: Vector2 = map.get("VIEW_RECT").size
+	var all_in := true
+	for r: Dictionary in map.call("visible_rooms"):
+		var p0: Vector2 = map.call("to_view", Vector2(r["origin"]))
+		var p1: Vector2 = map.call("to_view", Vector2(r["origin"]) + Vector2(r["size"]) * 32.0)
+		all_in = all_in and Rect2(Vector2.ZERO, view).grow(1.0).encloses(Rect2(p0, p1 - p0))
+	check(all_in, "zoom \"mundo\": todas as salas do mapa cabem na tela (Ruínas e Santuário)")
+	map.call("set_zoom", 0, false)
 	map.call("close")
 	await process_frame
 	check(not paused, "fechar o mapa despausa o jogo")

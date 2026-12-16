@@ -20,6 +20,7 @@ Regras:
 - O que já foi visitado **nunca some** do mapa.
 - Segredos (paredes falsas, nichos) só aparecem depois de achados, mesmo com o mapa comprado.
 - O jogador aparece no mapa (marca teal); as Âncoras acesas também.
+- ✅ **Zoom** (dev, 16/12): perto, a área inteira e o mundo (tudo o que está no mapa do jogador).
 - ✅ **Passar a limpo ao descansar** (dev, 16/12): a sala por onde você passou entra no mapa na hora, mas **fraca**
   (rascunho). Quando você descansa numa Âncora, todas as salas visitadas ficam **firmes** (e, com a arte do Gemini,
   pintadas). Arte e prompts: `docs/05_ai_handoffs/prompts_arte_mapa.md`.
