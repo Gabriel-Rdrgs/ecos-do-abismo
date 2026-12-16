@@ -1151,6 +1151,7 @@ def build_parallax() -> None:
     for src, out in PARALLAX_LAYERS:
         rgba = key_color(SRC / f"{src}.jpg", TEAL, MAGENTA, solid_core=True)
         _save_rgba(make_tileable(rgba, PARALLAX_BLEND), PARALLAX_OUT / f"{out}.png")
+    build_ruins_very_far()
     sky = np.asarray(Image.open(SRC / "fundo_c0_ceu.jpg").convert("RGBA"))
     _save_rgba(make_tileable(sky, PARALLAX_BLEND), PARALLAX_OUT / "ceu.png")
     # C4: três silhuetas separadas por colunas vazias -> uma textura por peça
@@ -1164,6 +1165,13 @@ def build_parallax() -> None:
             continue
         piece = front[:, xs[0]: xs[-1] + 1]
         _save_rgba(crop_alpha(piece), PARALLAX_OUT / f"{names[i - 1]}.png")
+
+
+def build_ruins_very_far() -> None:
+    """C1b das Ruínas (penhascos, brilho do Abismo, a torre do Santuário): veio em 1920x1080, vai para o
+    tamanho das outras camadas (2000x1125) antes de emendar."""
+    rgba = _despill(key_color(SRC / "fundo_c1b_muito_longe.jpg", TEAL, MAGENTA, solid_core=True))
+    _save_rgba(make_tileable(_resized(rgba, 2000, 1125), PARALLAX_BLEND), PARALLAX_OUT / "ruinas_muito_longe.png")
 
 
 
@@ -1507,15 +1515,46 @@ def build_santuario_parallax() -> None:
         _save_rgba(crop_alpha(rgba[b]), PARALLAX_OUT / f"{name}.png")
 
 
+# A8: folha de decoração. Ordem na folha: no chão (esquerda -> direita) e pendurados (esquerda -> direita).
+SANT_DECO_FLOOR = [("deco_velas", 30), ("deco_lampiao", 92), ("deco_peregrino", 66), ("deco_bacia_lotus", 40),
+                   ("deco_cajados", 56), ("deco_sino_caido", 34)]
+SANT_DECO_HANGING = [("deco_estandarte", 100), ("deco_sineta", 64)]
+
+
+def build_santuario_decor() -> None:
+    rgba = key_color(SANT_SRC / "decoracao.jpg", TEAL, MAGENTA, solid_core=True)
+    rgba = _despill(_unpink(rgba))
+    # tira as linhas finas de chão/teto que a IA desenhou: só fica o que tem 9 px de altura ou mais
+    solid = rgba[..., 3] > 40
+    core = ndimage.binary_opening(solid, structure=np.ones((9, 1)))
+    rgba[..., 3] = np.where(ndimage.binary_dilation(core, iterations=2) & solid, rgba[..., 3], 0)
+    # agrupa as peças de um objeto (cajados + lápide, sino + telhas) juntando o que está a menos de 30 px
+    lab, _ = ndimage.label(ndimage.binary_dilation(rgba[..., 3] > 40, iterations=15))
+    sizes = ndimage.sum(rgba[..., 3] > 40, lab, index=np.arange(1, lab.max() + 1))
+    boxes = [b for b, n in zip(ndimage.find_objects(lab), sizes) if n > 3000]
+    hanging = sorted([b for b in boxes if b[0].start < 400], key=lambda b: b[1].start)
+    floor = sorted([b for b in boxes if b[0].start >= 400], key=lambda b: b[1].start)
+    assert len(floor) == len(SANT_DECO_FLOOR) and len(hanging) == len(SANT_DECO_HANGING), \
+        f"decoração: esperava 6 + 2 objetos, achei {len(floor)} + {len(hanging)}"
+    for box, (name, game_h) in zip(floor + hanging, SANT_DECO_FLOOR + SANT_DECO_HANGING):
+        piece = rgba[box].copy()
+        piece[..., 3] = np.where(lab[box] == lab[box][piece[..., 3] > 40][0], piece[..., 3], 0) # só este objeto
+        _save_game_px(piece, f"{name}.png", game_h)
+
+
 def build_santuario() -> None:
     build_santuario_tileset()
     build_santuario_props()
     build_santuario_parallax()
+    build_santuario_decor()
 
 if __name__ == "__main__":
     # `python3 tools/art/process_art.py santuario` refaz só a arte do Santuário
     if sys.argv[1:] == ["santuario"]:
         build_santuario()
+        sys.exit(0)
+    if sys.argv[1:] == ["ruinas_muito_longe"]:
+        build_ruins_very_far()
         sys.exit(0)
     build_player_sheet()
     build_oco_sheet()

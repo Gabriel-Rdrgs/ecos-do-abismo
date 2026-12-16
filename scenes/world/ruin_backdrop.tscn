@@ -4,6 +4,7 @@
 [ext_resource type="Shader" path="res://assets/shaders/fog.gdshader" id="3_fog"]
 [ext_resource type="Texture2D" path="res://assets/textures/parallax/ceu.png" id="4_sky"]
 [ext_resource type="Texture2D" path="res://assets/vfx/ambiente/nevoa_densa.png" id="8_fogtex"]
+[ext_resource type="Texture2D" path="res://assets/textures/parallax/ruinas_muito_longe.png" id="9_veryfar"]
 [ext_resource type="Texture2D" path="res://assets/textures/parallax/ruinas_longe.png" id="5_far"]
 [ext_resource type="Texture2D" path="res://assets/textures/parallax/ruinas_meio.png" id="6_mid"]
 [ext_resource type="Texture2D" path="res://assets/textures/parallax/ruinas_perto.png" id="7_near"]
@@ -34,6 +35,18 @@ mouse_filter = 2
 texture = ExtResource("4_sky")
 expand_mode = 1
 stretch_mode = 6
+
+[node name="VeryFar" type="Parallax2D" parent="."]
+scroll_scale = Vector2(0.05, 0.02)
+repeat_size = Vector2(680, 0)
+repeat_times = 3
+
+[node name="Art" type="Sprite2D" parent="VeryFar"]
+self_modulate = Color(0.72, 0.76, 0.82, 0.9)
+position = Vector2(0, -10)
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("9_veryfar")
+centered = false
 
 [node name="Far" type="Parallax2D" parent="."]
 scroll_scale = Vector2(0.12, 0.05)
