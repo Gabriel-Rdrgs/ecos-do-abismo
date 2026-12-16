@@ -59,6 +59,10 @@
     "wake_end": {
       "row": 13,
       "frames": 2
+    },
+    "attack_heavy": {
+      "row": 14,
+      "frames": 6
     }
   }
 }

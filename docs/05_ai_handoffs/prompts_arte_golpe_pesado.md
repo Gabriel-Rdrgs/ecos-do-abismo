@@ -1,9 +1,6 @@
 # Prompt de arte — Golpe pesado do Eco-Vagante (opcional)
 
-**Status:** o golpe pesado já funciona no jogo com os quadros do golpe leve: o 1º quadro (espada
-erguida no ombro) fica parado no preparo, o corpo acende em teal e sai um corte 1,55× maior.
-Esta tira dá ao golpe uma animação própria. Quando ela existir, eu corto e ponho na folha do player
-(linha `attack_heavy`, no lugar da animação montada em código).
+**Status:** feito (16/12). A tira do dev está em `assets/source/ecovagante_golpe_pesado_tira.jpg` e virou a linha `attack_heavy` da folha do player (`build_heavy_rows()` no `process_art.py`).
 
 Anexe `assets/source/ecovagante_referencia_01.jpg` e `assets/source/ecovagante_attack_tira.jpg`
 (para a escala, a espada e o traço baterem com o golpe leve).

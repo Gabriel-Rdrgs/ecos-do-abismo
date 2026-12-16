@@ -225,6 +225,7 @@ def build_player_sheet() -> None:
     (out / "ecovagante_sheet.json").write_text(json.dumps(meta, indent=2))
     print("folha do player:", sheet.size, meta)
     build_wake_rows()
+    build_heavy_rows()
 
 
 # Despertar da sala 0 (8 quadros: cinza → redemoinho → caído → apoiado → ajoelhado → olhando a mão →
@@ -265,6 +266,47 @@ def build_wake_rows() -> None:
     sheet.save(out / "ecovagante_sheet.png", optimize=True)
     (out / "ecovagante_sheet.json").write_text(json.dumps(meta, indent=2))
     print("despertar na folha do player: linhas", base_rows, base_rows + 1, "escala %.3f" % s, sheet.size)
+
+
+# Golpe pesado (6 quadros: guarda alta → espada atrás da cabeça → descida → extensão → espada no
+# chão → recuperação). Vai numa linha "attack_heavy" no FIM da folha, depois do despertar.
+HEAVY_FILE = "ecovagante_golpe_pesado_tira.jpg"
+HEAVY_FRAMES = 6
+# Altura "em pé" equivalente na tira (px): o quadro em estocada fica da mesma altura que a estocada
+# do golpe leve (linha "attack").
+HEAVY_STAND_H = 430
+
+
+def build_heavy_rows() -> None:
+    """Cada quadro com os pés na linha de base. O x vem do tronco medido numa faixa fixa acima dos pés
+    (não a partir do topo, porque no quadro 2 a espada erguida seria o "topo")."""
+    out = ROOT / "assets" / "sprites" / "player"
+    meta = json.loads((out / "ecovagante_sheet.json").read_text())
+    meta["rows"].pop("attack_heavy", None)
+    base_rows = len(meta["rows"])
+    cw, ch, base = meta["cell_w"], meta["cell_h"], meta["baseline_y"]
+    old = Image.open(out / "ecovagante_sheet.png").convert("RGBA").crop((0, 0, cw * COLUMNS, ch * base_rows))
+    rgba = key_color(SRC / HEAVY_FILE, TEAL, MAGENTA)
+    s = STAND_PX / HEAVY_STAND_H
+    sheet = Image.new("RGBA", (cw * COLUMNS, ch * (base_rows + 1)), (0, 0, 0, 0))
+    sheet.alpha_composite(old, (0, 0))
+    for c, crop in enumerate(split_frames(rgba, HEAVY_FRAMES)):
+        fr = np.asarray(Image.fromarray(crop).resize(
+            (round(crop.shape[1] * s), round(crop.shape[0] * s)), Image.LANCZOS))
+        ys, xs = np.nonzero(fr[..., 3] > 40)
+        feet = ys.max()
+        band = (ys > feet - 0.88 * STAND_PX) & (ys < feet - 0.62 * STAND_PX)
+        ax = float(np.median(xs[band]))
+        x = round(cw / 2 - ax)
+        if x < 0 or x + fr.shape[1] > cw:
+            print("  aviso: quadro %d do golpe pesado passa da célula (%d px)" % (c + 1, max(-x, x + fr.shape[1] - cw)))
+        cell_im = Image.new("RGBA", (cw, ch), (0, 0, 0, 0))
+        cell_im.alpha_composite(Image.fromarray(fr), (x, base - feet))
+        sheet.alpha_composite(cell_im, (c * cw, base_rows * ch))
+    meta["rows"]["attack_heavy"] = {"row": base_rows, "frames": HEAVY_FRAMES}
+    sheet.save(out / "ecovagante_sheet.png", optimize=True)
+    (out / "ecovagante_sheet.json").write_text(json.dumps(meta, indent=2))
+    print("golpe pesado na folha do player: linha", base_rows, "escala %.3f" % s, sheet.size)
 
 
 def build_oco_sheet() -> None:

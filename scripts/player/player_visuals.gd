@@ -26,9 +26,10 @@ const SLASH_OFFSET_DOWN := Vector2(0, 42)
 const ATTACK_UP_ANIMATION := &"attack_up"
 const ATTACK_DOWN_ANIMATION := &"attack_down"
 const POGO_ANIMATION := &"pogo"
-## Golpe pesado: montado em código a partir dos quadros do golpe leve (ver _build_heavy_animation),
-## até existir uma tira própria.
+## Golpe pesado: linha "attack_heavy" da folha (quadros 84–89). A animação é montada em código
+## (ver _build_heavy_animation) para seguir os tempos de preparo/golpe/recuperação do PlayerCombat.
 const HEAVY_ANIMATION := &"attack_heavy"
+const HEAVY_FIRST_FRAME := 84
 ## O corte do golpe pesado: maior e mais à frente que o do leve.
 const HEAVY_SLASH_SCALE := 1.55
 const HEAVY_SLASH_OFFSET := Vector2(44, -10)
@@ -152,23 +153,19 @@ func _on_heavy_interrupted() -> void:
 
 ## "attack_heavy" = quadros do golpe leve com o primeiro (espada erguida) parado durante o preparo.
 func _build_heavy_animation(windup: float, active: float, recovery: float) -> void:
-	if animation_player.has_animation(HEAVY_ANIMATION) or not animation_player.has_animation(&"attack"):
+	if animation_player.has_animation(HEAVY_ANIMATION):
 		return
-	var light := animation_player.get_animation(&"attack")
-	var frame_track := light.find_track(NodePath("Sprite2D:frame"), Animation.TYPE_VALUE)
-	if frame_track < 0:
-		return
-	var frames: Array[int] = []
-	for k in light.track_get_key_count(frame_track):
-		frames.append(int(light.track_get_key_value(frame_track, k)))
 	var heavy := Animation.new()
 	heavy.length = windup + active + recovery
 	var t := heavy.add_track(Animation.TYPE_VALUE)
 	heavy.track_set_path(t, NodePath("Sprite2D:frame"))
 	heavy.value_track_set_update_mode(t, Animation.UPDATE_DISCRETE)
-	var times := [0.0, windup, windup + active * 0.5, windup + active + recovery * 0.35]
-	for i in mini(frames.size(), times.size()):
-		heavy.track_insert_key(t, times[i], frames[i])
+	# 1–2 preparo (guarda alta, espada atrás da cabeça), 3 descida no fim do preparo,
+	# 4 extensão quando o golpe fica ativo, 5–6 recuperação (espada no chão, volta à guarda)
+	var times: Array[float] = [0.0, windup * 0.4, windup * 0.8, windup,
+			windup + active, windup + active + recovery * 0.5]
+	for i in times.size():
+		heavy.track_insert_key(t, times[i], HEAVY_FIRST_FRAME + i)
 	var library := animation_player.get_animation_library(&"")
 	library.add_animation(HEAVY_ANIMATION, heavy)
 
