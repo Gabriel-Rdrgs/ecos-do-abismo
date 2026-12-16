@@ -66,8 +66,10 @@ Itens organizados por prioridade e área. Cada item deve ser pequeno o suficient
 - [x] Pulo com altura variável (toque curto, segurar longo), tempo de coiote e buffer de pulo
 - [x] Espinhos: 25% da vida máxima (mín. 30) e volta ao último chão seguro; dá para fazer pogo neles
 - [x] Arte dos espinhos (`espinhos_tira.png`, gerada por `build_spikes()`)
-- [ ] Golpe pesado (L, desde o início) com a espada
+- [x] Layout de controle estilo Souls (A pula, RB/RT ataques, LT dash, LB parry, B magia, X âmbar, Y interage, direcional troca magia/item); `tests/controls_check.gd`
+- [ ] Golpe pesado (L / RT, desde o início) com a espada
 - [ ] Postura e atordoamento dos inimigos (golpe de misericórdia)
+- [ ] Parry estilo Souls (U / LB): janela ~0,15 s, erro deixa vulnerável, custa stamina, acerto quebra muita postura; golpes sem parry brilham em laranja (depois da postura)
 - [ ] Técnicas (não ocupam espaço de Memória): leve carregado (estocada), pesado carregado (impacto)
 - [ ] Ground Pound (no ar: S + K): habilidade de movimento, quebra piso selado e afunda placas
 - [ ] Machado do Carrasco e Lâminas Gêmeas (mais adiante, com a arte delas)

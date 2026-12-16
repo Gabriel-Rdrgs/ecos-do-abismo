@@ -5,7 +5,7 @@ class_name CreditsScreen
 ## "Obrigado por jogar." e volta ao título. Texto em `credits_data.gd`.
 ## Aberta pelo botão "Créditos" do título e no fim do level 1 (`credits_ending.tscn`, com `ending`
 ## ligado: antes da rolagem aparece o letreiro "Fim da demonstração").
-## Segurar J / Espaço / Enter (A ou X no controle) acelera; Esc / Start / B volta ao título.
+## Segurar J / Espaço / Enter (A ou RB no controle) acelera; Esc / Start / B / Y volta ao título.
 
 @export_file("*.tscn") var title_scene: String = "res://scenes/ui/title_screen.tscn"
 ## Fim do level: mostra o letreiro de fim antes dos créditos.

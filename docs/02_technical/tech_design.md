@@ -272,7 +272,24 @@ res://
 - `scripts/systems/item_data.gd` (`class_name ItemData`, Resource): `id`, `display_name`, `icon`, `description` (o que faz), `lore` (o que é); `ItemData.find(id)`. Arquivos em `data/items/`: eco, lasca_de_ambar, ambar_de_colosso, fragmento_de_memoria, dash (habilidades: o id é o da `PlayerAbilities`).
 - `scripts/ui/inventory_panel.gd` (`class_name InventoryPanel`, Control montado em código, nó `InventoryScreen/Inventory` da cena do menu de pausa): só leitura. Lista com rolagem (`ScrollContainer`, `follow_focus`) em seções — Itens (Eco com a quantidade, Lascas atual/máx., Âmbar de Colosso e Fragmentos de Memória só se tiver), Habilidades (`PlayerAbilities.to_list()`), Memórias (conhecidas, marca "equipada") — e, à direita, ícone, nome, tipo/quantidade, descrição e lore entre aspas. Monta a lista a cada `open(player)`. Esc/Voltar fecha (sinal `closed`).
 - `scripts/ui/inventory_screen.gd` (`class_name InventoryScreen`, CanvasLayer 10, `process_mode` Always, filho de `pause_menu.tscn` — toda sala com menu de pausa tem o inventário): ação `inventory` (**Select** no controle, **Tab**/**I** no teclado) abre e fecha; pausa e abafa o som como o menu de pausa. Não abre com o jogo já pausado (outro menu) nem com o player morto. Lugar do mapa no futuro.
-- **Controle (layout Xbox; proposta, o dev pode trocar em Projeto > Configurações > Mapa de entrada):** analógico esquerdo/direcional = mover (zona morta 0,4); A pular; X atacar (com ↑/↓ = golpe para cima/baixo); Y magia; B interagir/descansar (nos menus, B = voltar, `ui_cancel` padrão); RB ou RT dash; LB âmbar; LT troca magia; Start pausa; Select inventário. Menus usam as ações `ui_*` padrão do Godot (direcional/analógico, A confirma).
+- **Controle (layout Xbox, estilo Souls — decisão do dev, 16/12; `tests/controls_check.gd` confere a tabela):**
+
+  | Ação (`project.godot`) | Teclado | Controle |
+  |---|---|---|
+  | `move_*` | A/D (W/S e ↑/↓ para mirar) | analógico esquerdo (zona morta 0,4); **o direcional não move** |
+  | `jump` | Espaço | A |
+  | `attack` (com ↑/↓ = golpe para cima/baixo) | J | RB |
+  | `heavy_attack` *(reservada)* | L | RT |
+  | `dash` | Shift | LT |
+  | `parry` *(reservada)* | U | LB |
+  | `cast_spell` | K | B |
+  | `heal` (âmbar) | Q | X |
+  | `interact` (descansar, ler, pegar) | E | Y |
+  | `switch_spell` / `switch_spell_prev` | R | direcional ↑ / ↓ (`PlayerMemories.cycle_spell(1 / -1)`) |
+  | `switch_item` / `switch_item_prev` *(reservadas)* | F | direcional → / ← |
+  | `pause` / `inventory` | Esc / Tab ou I | Start / Select |
+
+  Reservada = a ação já existe no Mapa de entrada, a mecânica ainda não. Menus usam as ações `ui_*` padrão do Godot (direcional/analógico, A confirma, B volta).
   - Player dentro da área: mostra `Prompt` ("[E] Descansar"). A ação `interact` (tecla **E**) chama `rest()` (`GameManager.rest_at(player, SpawnPoint, self)`) e depois abre o menu da Âncora (`call_group("rest_menu", "open", player)`). Chamar `rest()` direto só descansa.
   - `light()`: acende a chama sem efeito (usado ao carregar o save).
   - `Visual/Altar`: `assets/sprites/world/altar_descanso.png` (40 px de altura no jogo, base na origem).

@@ -230,6 +230,8 @@ func _handle_action_input(direction: float) -> void:
 
 	if Input.is_action_just_pressed("switch_spell"):
 		memories.cycle_spell()
+	elif Input.is_action_just_pressed("switch_spell_prev"):
+		memories.cycle_spell(-1)
 
 ## Os tempos editáveis no Inspector (exports) são a fonte única: copiados para os Timers.
 func _apply_timer_settings() -> void:
