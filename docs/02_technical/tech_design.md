@@ -125,6 +125,7 @@ res://
 - `scenes/ui/credits_screen.tscn` + `scripts/ui/credits_screen.gd` (`class_name CreditsScreen`, montada em código): Ruínas escurecidas, partículas teal e os nomes subindo (`scroll_speed` 42 px/s; segurar J/Espaço/Enter acelera ×5; Esc/Start/E volta ao título). No fim, "Obrigado por jogar." e volta sozinha ao título. Toca o ambiente `ruinas` (com "Ruinous Laments"). Inclui no fim a licença MIT da Godot (`Engine.get_license_text()`).
   - Texto em `scripts/ui/credits_data.gd` (`CreditsData.LINES`, linhas `[tipo, texto]`: secao/nome/linha/nota/espaco). Manter igual a `docs/creditos.md`.
   - `scenes/ui/credits_ending.tscn`: a mesma cena com `ending = true` — antes da rolagem, o letreiro "Fim da demonstração / Ruínas Cinzentas".
+- **Golpe pesado** (`player_combat.gd`, `try_heavy_attack()`): só de lado (no chão ou no ar), nunca quica. Preparo `heavy_windup` 0,28 s (Timer `HeavyWindupTimer` criado em código; sinal `heavy_windup_started`) → hitbox `heavy_active` 0,16 s (`attack_started`) → recuperação `heavy_recovery` 0,42 s. Hitbox = a de lado × `heavy_reach` (1,5 × 1,4), com a borda perto do corpo no lugar. Dano `CombatCalculator.calculate_heavy_damage()` = físico × `HEAVY_MULTIPLIER` (1,8). 20 de stamina. No chão anda a `heavy_move_factor` (0,15) e não vira durante o golpe. `interrupt_heavy()` (chamado em `Player.take_damage`) cancela no preparo (`heavy_interrupted`). Visual (`player_visuals.gd`): animação `attack_heavy` montada em código dos quadros do golpe leve (1º quadro parado no preparo), corpo acende em teal, corte 1,55× (`HEAVY_SLASH_*`). Sons `heavy_windup`, `heavy_swing`, `heavy_hit` (este junto do `hit`). Teste: `tests/heavy_attack_check.gd`.
 - `scripts/world/demo_end.gd` (`class_name DemoEnd`, Area2D `Exits/FimDaDemo` na passagem à direita da sala 9, criada por `demo_end()` no gerador): ao entrar, salva (`GameManager.save_progress()`), o player sai andando, a tela escurece (1,6 s) e abre `credits_ending.tscn`. "Continuar" depois volta do último descanso.
   - Mouse e teclado: ações padrão `ui_up`/`ui_down`/`ui_accept` (setas, Enter, Espaço). Mouse por cima dá foco ao botão, então há um só "selecionado".
   - Botão selecionado: texto teal e placa clara (estilo `hover` aplicado como `normal` enquanto tem foco).
@@ -279,7 +280,7 @@ res://
   | `move_*` | A/D (W/S e ↑/↓ para mirar) | analógico esquerdo (zona morta 0,4); **o direcional não move** |
   | `jump` | Espaço | A |
   | `attack` (com ↑/↓ = golpe para cima/baixo) | J | RB |
-  | `heavy_attack` *(reservada)* | L | RT |
+  | `heavy_attack` | L | RT |
   | `dash` | Shift | LT |
   | `parry` *(reservada)* | U | LB |
   | `cast_spell` | K | B |

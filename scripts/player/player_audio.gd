@@ -23,6 +23,7 @@ func _ready() -> void:
 	var combat := player.get_node("Combat")
 	combat.attack_started.connect(_on_attack_started)
 	combat.pogo_bounced.connect(_on_pogo_bounced)
+	combat.heavy_windup_started.connect(_on_heavy_windup_started)
 	var amber := player.get_node("Amber") as PlayerAmber
 	amber.heal_applied.connect(_on_heal_applied)
 	var hazard := player.get_node("Hazard") as PlayerHazard
@@ -65,7 +66,10 @@ func _on_jumped() -> void:
 	_play(&"jump")
 
 func _on_attack_started(_direction: Vector2i) -> void:
-	_play(&"swing")
+	_play(&"heavy_swing" if bool(player.get_node("Combat").is_heavy) else &"swing")
+
+func _on_heavy_windup_started() -> void:
+	_play(&"heavy_windup")
 
 func _on_pogo_bounced(_point: Vector2, precise: bool) -> void:
 	_play(&"pogo" if precise else &"pogo_soft")

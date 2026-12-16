@@ -67,7 +67,8 @@ Itens organizados por prioridade e área. Cada item deve ser pequeno o suficient
 - [x] Espinhos: 25% da vida máxima (mín. 30) e volta ao último chão seguro; dá para fazer pogo neles
 - [x] Arte dos espinhos (`espinhos_tira.png`, gerada por `build_spikes()`)
 - [x] Layout de controle estilo Souls (A pula, RB/RT ataques, LT dash, LB parry, B magia, X âmbar, Y interage, direcional troca magia/item); `tests/controls_check.gd`
-- [ ] Golpe pesado (L / RT, desde o início) com a espada
+- [x] Golpe pesado (L / RT, desde o início) com a espada: preparo 0,28 s, 1,8× dano, hitbox 1,5×, 20 de stamina; `tests/heavy_attack_check.gd`
+- [ ] (Arte, opcional) Tira própria do golpe pesado (`prompts_arte_golpe_pesado.md`); hoje usa os quadros do leve
 - [ ] Postura e atordoamento dos inimigos (golpe de misericórdia)
 - [ ] Parry estilo Souls (U / LB): janela ~0,15 s, erro deixa vulnerável, custa stamina, acerto quebra muita postura; golpes sem parry brilham em laranja (depois da postura)
 - [ ] Técnicas (não ocupam espaço de Memória): leve carregado (estocada), pesado carregado (impacto)

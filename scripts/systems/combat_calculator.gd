@@ -9,6 +9,13 @@ static func calculate_physical_damage(stats: PlayerStats) -> int:
 	var base_damage := (stats.strength * 1.5) + stats.dexterity
 	return maxi(int(base_damage), 1)
 
+## Golpe pesado: o dano físico × HEAVY_MULTIPLIER (arredondado para baixo, mínimo 1).
+## (Quando a postura existir, o dano de postura do pesado também será maior: combate_v2.md, seção 2.)
+const HEAVY_MULTIPLIER := 1.8
+
+static func calculate_heavy_damage(stats: PlayerStats) -> int:
+	return maxi(int(calculate_physical_damage(stats) * HEAVY_MULTIPLIER), 1)
+
 static func calculate_spell_damage(
 	stats: PlayerStats,
 	base_damage: int,

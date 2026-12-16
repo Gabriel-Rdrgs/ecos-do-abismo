@@ -56,6 +56,9 @@ const MAX_DISTANCE := 1100.0
 const SOUNDS: Dictionary = {
 	&"swing": { "files": ["rec_swing_1", "rec_swing_2", "rec_swing_3"], "volume": -5.0, "pitch": 0.06 },
 	&"hit": { "files": ["rec_hit_1", "rec_hit_2", "rec_hit_3"], "volume": -2.0, "pitch": 0.07, "gap": 0.04 },
+	&"heavy_windup": { "files": ["heavy_windup"], "volume": -7.0, "pitch": 0.04 },
+	&"heavy_swing": { "files": ["heavy_swing"], "volume": -4.0, "pitch": 0.05 },
+	&"heavy_hit": { "files": ["heavy_hit"], "volume": -3.0, "pitch": 0.05 },
 	&"hit_stone": { "files": ["hit_stone"], "volume": -5.0, "pitch": 0.08, "gap": 0.05, "with": &"rock_tick" },
 	&"rock_tick": { "files": ["rec_rock_hit_1", "rec_rock_hit_2"], "volume": -8.0, "pitch": 0.08 },
 	&"enemy_death": { "files": ["rec_oco_death_1", "rec_oco_death_2"], "volume": -3.0, "pitch": 0.05 },

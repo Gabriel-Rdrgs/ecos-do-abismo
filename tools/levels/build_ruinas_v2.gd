@@ -489,6 +489,7 @@ func _run() -> void:
 	entry("queda", Vector2(mx(4) + 16, fy(-26)), 1, 0.0) # cai do Despertar pelo poço do teto
 	door_right(48, 4, "ruinas_03_limiar.tscn")
 	hint(11, -20, ["j"], "Atacar")
+	hint(22, -13, [], "Golpe pesado: lento e forte", PackedStringArray(["L"])) # antes do 1º Oco (col. 34)
 	pillar(cx(12), fy(-4), fy(-18))   # sob a sacada A
 	pillar(cx(19), fy(-4), fy(-11))   # sob o patamar B
 	pillar(cx(38), fy(-4), fy(-11))

@@ -180,7 +180,7 @@ func _physics_process(delta: float) -> void:
 	elif transition.is_active:
 		direction = float(transition.walk_direction) # passando por uma porta: anda sozinho
 
-	if direction != 0 and not is_dashing:
+	if direction != 0 and not is_dashing and not combat.is_heavy:
 		var new_facing := int(sign(direction))
 		if new_facing != facing_direction:
 			facing_direction = new_facing
@@ -190,6 +190,7 @@ func _physics_process(delta: float) -> void:
 		velocity.x = direction * move_speed
 		if amber.is_healing:
 			velocity.x *= amber.heal_move_factor # curando: anda bem devagar
+		velocity.x *= combat.move_factor() # golpe pesado no chão: quase parado
 
 	# Curando com o âmbar: nenhuma outra ação até terminar (é o risco de se curar).
 	var busy := amber.is_healing or rester.is_resting or transition.is_active or hazard.is_returning
@@ -221,6 +222,8 @@ func _physics_process(delta: float) -> void:
 func _handle_action_input(direction: float) -> void:
 	if Input.is_action_just_pressed("attack"):
 		combat.try_attack()
+	elif Input.is_action_just_pressed("heavy_attack"):
+		combat.try_heavy_attack()
 
 	if Input.is_action_just_pressed("dash"):
 		dash.try_dash(direction)
@@ -278,6 +281,7 @@ func take_damage(amount: int) -> void:
 	current_hp = maxi(current_hp - amount, 0)
 	hp_changed.emit(current_hp, max_hp)
 	amber.interrupt() # apanhou antes da cura: perde a lasca
+	combat.interrupt_heavy() # apanhou no preparo do golpe pesado: ele não sai
 	if current_hp <= 0:
 		residual.clear()
 		_on_death()

@@ -26,6 +26,12 @@ const SLASH_OFFSET_DOWN := Vector2(0, 42)
 const ATTACK_UP_ANIMATION := &"attack_up"
 const ATTACK_DOWN_ANIMATION := &"attack_down"
 const POGO_ANIMATION := &"pogo"
+## Golpe pesado: montado em código a partir dos quadros do golpe leve (ver _build_heavy_animation),
+## até existir uma tira própria.
+const HEAVY_ANIMATION := &"attack_heavy"
+## O corte do golpe pesado: maior e mais à frente que o do leve.
+const HEAVY_SLASH_SCALE := 1.55
+const HEAVY_SLASH_OFFSET := Vector2(44, -10)
 
 ## Estado do player -> nome da animação no AnimationPlayer.
 const ANIMATION_BY_STATE: Dictionary = {
@@ -66,6 +72,9 @@ func _ready() -> void:
 	rester.rest_ended.connect(_on_rest_ended)
 	var combat := player.get_node("Combat")
 	combat.attack_started.connect(_on_attack_started)
+	combat.heavy_windup_started.connect(_on_heavy_windup_started)
+	combat.heavy_interrupted.connect(_on_heavy_interrupted)
+	_build_heavy_animation(combat.heavy_windup, combat.heavy_active, combat.heavy_recovery)
 	combat.pogo_bounced.connect(_on_pogo_bounced)
 	var hazard := player.get_node("Hazard") as PlayerHazard
 	hazard.return_started.connect(_on_hazard_return_started)
@@ -119,6 +128,8 @@ func finish_scripted_animation() -> void:
 ## No golpe para cima/baixo usa a animação própria, se ela já existir.
 func _animation_for(current: Player.State) -> StringName:
 	if current == Player.State.ATTACK:
+		if bool(player.get_node("Combat").is_heavy) and animation_player.has_animation(HEAVY_ANIMATION):
+			return HEAVY_ANIMATION
 		var direction: Vector2i = player.get_node("Combat").attack_direction
 		if direction == Vector2i.UP and animation_player.has_animation(ATTACK_UP_ANIMATION):
 			return ATTACK_UP_ANIMATION
@@ -127,7 +138,39 @@ func _animation_for(current: Player.State) -> StringName:
 	return ANIMATION_BY_STATE[current]
 
 func _on_attack_started(direction: Vector2i) -> void:
-	_spawn_slash(direction)
+	_spawn_slash(direction, bool(player.get_node("Combat").is_heavy))
+
+## Preparo do golpe pesado: o corpo recua um pouco (espada erguida) e a lâmina acende em teal.
+func _on_heavy_windup_started() -> void:
+	_squash(Vector2(1.06, 0.95), 0.3)
+	var tween := create_tween()
+	tween.tween_property(sprite, "self_modulate", Color(1.15, 1.6, 1.55), 0.24).set_ease(Tween.EASE_IN)
+	tween.tween_property(sprite, "self_modulate", Color(1, 1, 1), 0.12)
+
+func _on_heavy_interrupted() -> void:
+	sprite.self_modulate = Color(1, 1, 1)
+
+## "attack_heavy" = quadros do golpe leve com o primeiro (espada erguida) parado durante o preparo.
+func _build_heavy_animation(windup: float, active: float, recovery: float) -> void:
+	if animation_player.has_animation(HEAVY_ANIMATION) or not animation_player.has_animation(&"attack"):
+		return
+	var light := animation_player.get_animation(&"attack")
+	var frame_track := light.find_track(NodePath("Sprite2D:frame"), Animation.TYPE_VALUE)
+	if frame_track < 0:
+		return
+	var frames: Array[int] = []
+	for k in light.track_get_key_count(frame_track):
+		frames.append(int(light.track_get_key_value(frame_track, k)))
+	var heavy := Animation.new()
+	heavy.length = windup + active + recovery
+	var t := heavy.add_track(Animation.TYPE_VALUE)
+	heavy.track_set_path(t, NodePath("Sprite2D:frame"))
+	heavy.value_track_set_update_mode(t, Animation.UPDATE_DISCRETE)
+	var times := [0.0, windup, windup + active * 0.5, windup + active + recovery * 0.35]
+	for i in mini(frames.size(), times.size()):
+		heavy.track_insert_key(t, times[i], frames[i])
+	var library := animation_player.get_animation_library(&"")
+	library.add_animation(HEAVY_ANIMATION, heavy)
 
 ## Pogo: o corpo sobe encolhido (animação "pogo"), um anel de ressonância fica no ponto
 ## do acerto (no mundo, porque o player sobe e o anel não) e um flash rápido no corpo.
@@ -219,9 +262,14 @@ func _on_blink_timer_timeout() -> void:
 ## O corte acompanha o player (é filho dele) e dura só ~0,17 s.
 ## A arte foi desenhada com a curva para a esquerda, por isso espelha ao olhar para a direita.
 ## Para cima/baixo, o mesmo corte é girado 90°.
-func _spawn_slash(direction: Vector2i) -> void:
+func _spawn_slash(direction: Vector2i, heavy: bool = false) -> void:
 	var slash := SLASH_VFX.instantiate() as Sprite2D
-	if direction == Vector2i.UP:
+	if heavy:
+		slash.position = Vector2(HEAVY_SLASH_OFFSET.x * player.facing_direction, HEAVY_SLASH_OFFSET.y)
+		slash.flip_h = player.facing_direction > 0
+		slash.scale *= HEAVY_SLASH_SCALE
+		slash.modulate = Color(1.25, 1.2, 1.1) # um pouco mais quente e forte que o leve
+	elif direction == Vector2i.UP:
 		slash.position = SLASH_OFFSET_UP
 		slash.rotation = PI / 2.0 # a "esquerda" da arte passa a apontar para cima
 		slash.flip_v = player.facing_direction > 0
