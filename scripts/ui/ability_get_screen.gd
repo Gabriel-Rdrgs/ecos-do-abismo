@@ -4,9 +4,10 @@ class_name AbilityGetScreen
 ## Tela de "Nova habilidade" (habilidades essenciais, ex.: Dash), no espírito do Hollow Knight:
 ## o jogo pausa, a tela escurece, raios de luz giram atrás do medalhão da habilidade (arte única,
 ## assets/ui/habilidades/), o nome aparece entre dois filetes dourados, depois a descrição e as teclas.
-## Só depois de `min_show_time` aparece "J Continuar"; J, Espaço ou E fecham. Sinal `closed`.
+## Só depois de `min_show_time` aparece "J Continuar" (no controle, "A Continuar"); J, Espaço ou E fecham. Sinal `closed`.
 ## Montada em código (como as placas de tutorial); roda pausada (process_mode = Always).
-## Uso: AbilityGetScreen.open(get_tree(), titulo, descricao, arte, teclas, letras_extras)
+## Uso: AbilityGetScreen.open(get_tree(), titulo, descricao, arte, acoes, lore)
+## (acoes = ações do InputMap, ex.: [&"dash"]: tecla no teclado, botão no controle).
 
 signal closed
 
@@ -37,21 +38,21 @@ var _desc: Label
 ## Lore da habilidade (linha poética, embaixo das teclas). Vazia: não aparece.
 var _lore: Label
 var _keys: HBoxContainer
-var _prompt: Label
+var _prompt: HBoxContainer
 var _sparks: CPUParticles2D
 var _motes: CPUParticles2D
 var _prompt_timer: Timer
 
 static func open(tree: SceneTree, title: String, description: String, art: Texture2D,
-		keys: Array[Texture2D] = [], key_labels := PackedStringArray(), lore := "") -> AbilityGetScreen:
+		actions: Array[StringName] = [], lore := "") -> AbilityGetScreen:
 	var screen := AbilityGetScreen.new()
 	tree.current_scene.add_child(screen)
-	screen._build(title, description, art, keys, key_labels)
+	screen._build(title, description, art, actions)
 	screen._set_lore(lore)
 	screen._play()
 	return screen
 
-func _build(title: String, description: String, art: Texture2D, keys: Array[Texture2D], key_labels: PackedStringArray) -> void:
+func _build(title: String, description: String, art: Texture2D, actions: Array[StringName]) -> void:
 	layer = 60
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	var root := Control.new()
@@ -106,14 +107,11 @@ func _build(title: String, description: String, art: Texture2D, keys: Array[Text
 	_keys = HBoxContainer.new()
 	_keys.alignment = BoxContainer.ALIGNMENT_CENTER
 	_keys.add_theme_constant_override("separation", 8)
-	for texture: Texture2D in keys:
-		var icon := TextureRect.new()
-		icon.texture = texture
-		icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-		icon.custom_minimum_size = Vector2(44, 44)
-		_keys.add_child(icon)
-	for letter: String in key_labels:
-		_keys.add_child(_label(letter, 24, TEAL, false))
+	if not actions.is_empty():
+		var prompt := ActionPrompt.new()
+		prompt.actions = actions
+		prompt.glyph_size = 44.0
+		_keys.add_child(prompt)
 	_keys.size = Vector2(SCREEN.x, 44)
 	_keys.position = Vector2(0, _desc.position.y + 34.0)
 	_keys.modulate.a = 0.0
@@ -122,8 +120,10 @@ func _build(title: String, description: String, art: Texture2D, keys: Array[Text
 	_lore.position.y = _keys.position.y + 52.0
 	_lore.modulate.a = 0.0
 	root.add_child(_lore)
-	_prompt = _label("J  Continuar", 16, GOLD)
-	_prompt.position.y = SCREEN.y - 30.0
+	_prompt = ActionPrompt.with_text([&"attack"], "Continuar", 22.0, 16, GOLD, [&"jump"])
+	_prompt.size = Vector2(SCREEN.x, 26)
+	_prompt.position.y = SCREEN.y - 32.0
+	_prompt.modulate.a = 0.0
 	root.add_child(_prompt)
 	_prompt_timer = Timer.new()
 	_prompt_timer.one_shot = true

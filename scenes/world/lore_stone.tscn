@@ -4,7 +4,7 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/world/ruinas/deco_estela_runa.png" id="2_stone"]
 [ext_resource type="Texture2D" path="res://assets/ui/placa_texto.png" id="3_plate"]
 [ext_resource type="Texture2D" path="res://assets/sprites/world/ruinas/deco_estela_runa_brilho.png" id="6_rune"]
-[ext_resource type="Texture2D" path="res://assets/ui/teclas/pequenas/tecla_e.png" id="4_key"]
+[ext_resource type="Script" path="res://scripts/ui/action_prompt.gd" id="4_key"]
 [ext_resource type="Theme" path="res://assets/ui/tema_padrao.tres" id="5_theme"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_lore"]
@@ -52,14 +52,14 @@ patch_margin_top = 18
 patch_margin_right = 24
 patch_margin_bottom = 18
 
-[node name="Key" type="TextureRect" parent="Prompt"]
+[node name="Key" type="HBoxContainer" parent="Prompt"]
 offset_left = -88.0
 offset_top = -26.0
 offset_right = -36.0
 offset_bottom = 26.0
-texture = ExtResource("4_key")
-expand_mode = 1
-stretch_mode = 5
+alignment = 1
+script = ExtResource("4_key")
+actions = Array[StringName]([&"interact"])
 
 [node name="Text" type="Label" parent="Prompt"]
 theme = ExtResource("5_theme")

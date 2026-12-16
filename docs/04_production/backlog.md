@@ -151,7 +151,7 @@ Itens organizados por prioridade e área. Cada item deve ser pequeno o suficient
 - [x] Inimigos morrem no abismo e nos espinhos (chefe imune) — `tests/hazard_kill_check.gd`
 - [x] Sala 5: aviso das chamas (Estela da Borda) na entrada
 - [x] Controle: Start = pausa, Select = inventário (tela própria; o mapa vai entrar aqui), botões para todas as ações
-- [ ] Placas de tutorial mostrando o botão do controle quando o jogador estiver usando controle
+- [x] Placas de tutorial mostrando o botão do controle quando o jogador estiver usando controle (também Âncora, porta, lápide, tela de habilidade e de lore) — `tests/input_glyph_check.gd`
 - [x] Animação da parede falsa desmoronando (`WallDebris`)
 - [x] Dash depois do chefe (sala 9); Lança Cristalina no nicho secreto da sala 6; sala 7 com fossos de pogo no lugar dos vãos de dash
 - [x] Chefe: corte ascendente em quem fica parado na laje da arena

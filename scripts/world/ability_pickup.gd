@@ -17,9 +17,9 @@ const PICKUP_VFX: PackedScene = preload("res://scenes/vfx/vfx_eco_impact.tscn")
 ## Lore (linha poética embaixo das teclas, na tela de "Nova habilidade"). Vazio: usa a do
 ## Inventário (data/items/<ability_id>.tres), para o texto ficar num lugar só.
 @export var lore: String = ""
-## Arte única da habilidade (medalhão) e as teclas mostradas na tela.
+## Arte única da habilidade (medalhão) e as ações mostradas na tela (tecla ou botão do controle).
 @export var art: Texture2D = preload("res://assets/ui/habilidades/habilidade_dash.png")
-@export var keys: Array[Texture2D] = [preload("res://assets/ui/teclas/pequenas/tecla_shift.png")]
+@export var actions: Array[StringName] = [&"dash"]
 @export var bob_height: float = 5.0
 @export var bob_time: float = 1.4
 
@@ -51,5 +51,5 @@ func lore_text() -> String:
 
 ## Entrou no player: a tela de "Nova habilidade".
 func _on_absorbed() -> void:
-	AbilityGetScreen.open(get_tree(), title, subtitle, art, keys, PackedStringArray(), lore_text())
+	AbilityGetScreen.open(get_tree(), title, subtitle, art, actions, lore_text())
 	queue_free()

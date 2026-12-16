@@ -5,7 +5,7 @@
 [ext_resource type="Script" path="res://scripts/vfx/sprite_vfx.gd" id="3_vfx"]
 [ext_resource type="Texture2D" path="res://assets/vfx/vfx_chama_eco.png" id="4_flame"]
 [ext_resource type="Texture2D" path="res://assets/ui/placa_texto.png" id="5_plate"]
-[ext_resource type="Texture2D" path="res://assets/ui/teclas/pequenas/tecla_e.png" id="6_key"]
+[ext_resource type="Script" path="res://scripts/ui/action_prompt.gd" id="6_key"]
 [ext_resource type="Theme" path="res://assets/ui/tema_padrao.tres" id="7_theme"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_cp"]
@@ -58,14 +58,14 @@ patch_margin_top = 18
 patch_margin_right = 24
 patch_margin_bottom = 18
 
-[node name="Key" type="TextureRect" parent="Prompt"]
+[node name="Key" type="HBoxContainer" parent="Prompt"]
 offset_left = -116.0
 offset_top = -26.0
 offset_right = -64.0
 offset_bottom = 26.0
-texture = ExtResource("6_key")
-expand_mode = 1
-stretch_mode = 5
+alignment = 1
+script = ExtResource("6_key")
+actions = Array[StringName]([&"interact"])
 
 [node name="Text" type="Label" parent="Prompt"]
 theme = ExtResource("7_theme")

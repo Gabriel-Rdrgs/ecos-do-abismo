@@ -135,7 +135,7 @@ func _check_ability_screen() -> void:
 	pickup.free()
 	check(lore.length() > 20, "o Dash tem lore")
 	var script: GDScript = load("res://scripts/ui/ability_get_screen.gd")
-	var screen: Node = script.call("open", self, "Dash", "desc", null, [] as Array[Texture2D], PackedStringArray(), lore)
+	var screen: Node = script.call("open", self, "Dash", "desc", null, [&"dash"] as Array[StringName], lore)
 	await process_frame
 	var label: Label = screen.get("_lore")
 	check(label != null and label.text.contains(lore), "a tela de Nova habilidade mostra a lore")

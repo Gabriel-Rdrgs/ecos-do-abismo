@@ -23,7 +23,7 @@ const CLOSE_ACTIONS: Array[StringName] = [&"interact", &"attack", &"ui_cancel", 
 var _ready_to_close: bool = false
 var _closing: bool = false
 var _root: Control
-var _prompt: Label
+var _prompt: HBoxContainer
 var _close_timer: Timer
 
 static func open(tree: SceneTree, data: LoreData) -> LorePanel:
@@ -81,10 +81,9 @@ func _build(data: LoreData) -> void:
 		sign_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 		box.add_child(sign_label)
 
-	_prompt = _label("E  Fechar", 16, SIGN)
-	_prompt.position = Vector2(plate.position.x, plate.position.y + PANEL_SIZE.y + 10)
-	_prompt.size = Vector2(PANEL_SIZE.x, 24)
-	_prompt.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_prompt = ActionPrompt.with_text([&"interact"], "Fechar", 22.0, 16, SIGN)
+	_prompt.position = Vector2(plate.position.x, plate.position.y + PANEL_SIZE.y + 8)
+	_prompt.size = Vector2(PANEL_SIZE.x, 26)
 	_prompt.modulate.a = 0.0
 	_root.add_child(_prompt)
 
