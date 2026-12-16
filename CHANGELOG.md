@@ -3,6 +3,7 @@
 ## [Unreleased]
 
 ### Added
+- **Parry mais difícil** (o dev achou fácil, sobretudo na Mariposa): janela de 0,15 → 0,12 s; errar prende 0,5 s (era 0,35); acertar devolve só metade da stamina; aparar a Mariposa a empurra e tira 60% da postura, mas não atordoa mais sozinho (falta um golpe). O Oco continua atordoando com um parry.
 - **Arte do parry** (tira do dev): guarda, a lâmina desviando o golpe e o desequilíbrio quando erra. Substitui os quadros provisórios do golpe pesado.
 - **Parry** (U / LB): apertar no instante do golpe apara: sem dano, a stamina volta e o inimigo perde postura — o Oco e a Mariposa ficam atordoados na hora (aí o golpe pesado é o golpe de misericórdia), o Guardião perde 1/3 da postura e recua. Errar a janela (0,15 s) deixa o Vagante aberto por um instante. A investida, o golpe ascendente e a onda do Guardião não podem ser aparados: o aviso deles brilha em laranja (desvie com o dash). Faísca, som e dica "Aparar" no andar de baixo da Escadaria. Animação provisória até a tira própria (prompt em `prompts_arte_parry.md`).
 - **Golpe pesado mais proporcional:** dano 1,35× o leve (era 1,8×). Um Oco que cai com 4 golpes leves agora cai com 3 pesados (antes, 2), para o pesado não virar "spam". A vantagem dele fica na postura (2,5×) e no golpe de misericórdia (agora 97 de dano em vez de 130; ainda derruba um Oco inteiro).

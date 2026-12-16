@@ -61,6 +61,8 @@ enum AiState { HOVER, WINDUP, DIVE, RECOVER, RETURN, CHASE }
 @export_range(0.0, 1.5) var aim_lead: float = 1.0
 ## Velocidade do recuo durante o aviso.
 @export var recoil_speed: float = 25.0
+## Mergulho aparado (sem quebrar a postura): é empurrada para trás a esta velocidade (px/s).
+@export var parried_push_speed: float = 260.0
 @export var dive_speed: float = 520.0
 ## Duração máxima do mergulho (520 px/s × 0,5 s ≈ 260 px ≈ 8 tiles): passa do ponto mirado.
 @export var dive_time: float = 0.5
@@ -264,6 +266,12 @@ func _start_dive() -> void:
 	_set_ai_state(AiState.DIVE)
 	attack_hitbox.monitoring = true
 	state_timer.start(dive_time)
+
+## Mergulho aparado: a postura aguentou (o parry tira 60%: falta um golpe para atordoar). O mergulho
+## acaba e ela é empurrada para trás, tonta, no tempo da recuperação normal.
+func _on_parried() -> void:
+	_start_recover()
+	velocity = -dive_direction * parried_push_speed
 
 func _start_recover() -> void:
 	attack_hitbox.set_deferred("monitoring", false)

@@ -245,6 +245,7 @@ collision_layer = 0
 collision_mask = 16
 motion_mode = 1
 script = ExtResource("1_moth")
+parry_posture_ratio = 0.6
 mercy_kind = &"mariposa"
 mercy_distance = 30.0
 mercy_height = -36.0

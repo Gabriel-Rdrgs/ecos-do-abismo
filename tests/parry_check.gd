@@ -5,10 +5,10 @@ extends SceneTree
 ##     godot --headless --path . -s res://tests/parry_check.gd
 ## Confere:
 ## - CombatCalculator: postura que o parry tira (Oco quebra; Guardião em 3 parries);
-## - aparar o golpe do Oco na janela: sem dano, stamina de volta, Oco atordoado (misericórdia liberada);
+## - aparar o golpe do Oco na janela (0,12 s): sem dano, metade da stamina de volta, Oco atordoado (misericórdia liberada);
 ## - apertar cedo demais: errou, fica preso sem agir (sem atacar, sem repetir o parry) e leva o golpe;
 ## - golpe por trás não é aparado;
-## - Mariposa: aparar o mergulho a deixa atordoada;
+## - Mariposa: aparar o mergulho a empurra e tira 60% da postura (não atordoa); +1 golpe leve atordoa;
 ## - Guardião: golpe largo aparado = sem dano, perde ~1/3 da postura e recua (PARRIED) e volta a andar;
 ##   3 parries quebram a postura; a investida não pode ser aparada (dano mesmo aparando) e o aviso dela
 ##   acende o brilho laranja.
@@ -100,6 +100,8 @@ func _check_oco(p: Node2D) -> void:
 	parry.connect("succeeded", func(_a: Node2D) -> void: got[0] += 1)
 	var o := _spawn(OCO, p.global_position + Vector2(36, -10))
 	var hp0: int = p.get("current_hp")
+	var regen: float = p.get("stamina_recover_rate")
+	p.set("stamina_recover_rate", 0.0) # sem regeneração: mede só a devolução do parry
 	await _parry_oco_attack(o)
 	check(bool(parry.get("is_active")), "U no chão: parry começa")
 	var sta_after_press: float = p.get("current_stamina")
@@ -107,7 +109,9 @@ func _check_oco(p: Node2D) -> void:
 	check(got[0] == 1, "aparou o golpe do Oco")
 	check(int(p.get("current_hp")) == hp0, "aparado: sem dano")
 	check(bool(o.get("is_stunned")), "Oco atordoado pelo parry (misericórdia liberada)")
-	check(float(p.get("current_stamina")) >= sta_after_press + 9.0, "stamina do parry volta ao aparar")
+	var back := float(p.get("current_stamina")) - sta_after_press
+	check(absf(back - 5.0) < 0.5, "metade da stamina do parry volta ao aparar (+%.1f)" % back)
+	p.set("stamina_recover_rate", regen)
 	await wait(0.2)
 	check(not bool(parry.get("is_active")), "depois do desvio o player volta a agir")
 	o.queue_free()
@@ -129,7 +133,9 @@ func _check_whiff(p: Node2D) -> void:
 	await _press("attack")
 	check(not bool(p.get_node("Combat").get("is_heavy")) and bool(p.get("can_attack")), "preso no erro: não ataca")
 	check(float(p.get("current_stamina")) >= sta1 and whiffs[0] == 1, "apertar de novo no erro não gasta nem recomeça")
-	await wait(0.4)
+	await wait(0.25)
+	check(bool(parry.get("is_active")), "o erro prende ~0,5 s (ainda preso)")
+	await wait(0.3)
 	check(not bool(parry.get("is_active")), "recuperação do erro acaba")
 	# cedo demais: o golpe do Oco chega depois da janela e acerta
 	_reset(p)
@@ -140,7 +146,7 @@ func _check_whiff(p: Node2D) -> void:
 			break
 		await physics_frame
 	var hp0: int = p.get("current_hp")
-	await _press("parry") # no começo do aviso (0,45 s): a janela de 0,15 s acaba antes
+	await _press("parry") # no começo do aviso (0,45 s): a janela de 0,12 s acaba antes
 	await wait(0.6)
 	check(int(p.get("current_hp")) < hp0, "parry cedo demais: leva o golpe")
 	check(not bool(o.get("is_stunned")), "parry errado não atordoa")
@@ -168,7 +174,7 @@ func _check_behind(p: Node2D) -> void:
 func _check_moth(p: Node2D) -> void:
 	_reset(p)
 	await wait(0.15)
-	var m := _spawn(MOTH, p.global_position + Vector2(50, -40))
+	var m := _spawn(MOTH, p.global_position + Vector2(40, -30))
 	m.get_node("DetectionArea").set_deferred("monitoring", false) # parada até o mergulho do teste
 	m.set("_home", m.global_position)
 	await wait(0.4)
@@ -176,10 +182,18 @@ func _check_moth(p: Node2D) -> void:
 	m.set("target", p)
 	m.set("dive_direction", (p.global_position + Vector2(0, -10) - m.global_position).normalized())
 	await _press("parry")
-	m.call("_start_dive") # 520 px/s: chega em ~0,1 s, dentro da janela
-	await wait(0.3)
+	m.call("_start_dive") # 520 px/s: chega em ~0,06 s, dentro da janela
+	var at_parry := [INF]
+	m.connect("parried", func() -> void: at_parry[0] = m.global_position.x)
+	await wait(0.15)
 	check(int(p.get("current_hp")) == hp0, "mergulho da Mariposa aparado")
-	check(bool(m.get("is_stunned")), "Mariposa atordoada pelo parry")
+	check(not bool(m.get("is_stunned")), "Mariposa NÃO atordoa só com o parry (decisão do dev)")
+	var post: float = m.get_node("Posture").get("current")
+	check(absf(post - 9.0) < 0.5, "parry tira 60%% da postura da Mariposa (sobra %.0f de 24)" % post)
+	check(m.global_position.x > at_parry[0] + 4.0, "Mariposa empurrada para trás")
+	(m.get_node("HurtBox") as Area2D).call("take_damage", 1, Vector2.INF, 12.0, false) # um golpe leve
+	await physics_frame
+	check(bool(m.get("is_stunned")), "parry + 1 golpe leve atordoam a Mariposa")
 	m.queue_free()
 	await wait(0.6)
 

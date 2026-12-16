@@ -34,6 +34,7 @@ func setup(enemy: EnemyMoth) -> void:
 	animation_player.animation_finished.connect(_on_animation_finished)
 	StunAnimation.add_to(animation_player, STUN_FIRST_FRAME)
 	enemy.stunned.connect(_on_stunned)
+	enemy.parried.connect(_on_parried)
 	enemy.stun_ended.connect(_on_stun_ended)
 	StunAnimation.add(animation_player, &"mercy_fall", MERCY_FALL_FRAMES, 0.5)
 	StunAnimation.add(animation_player, &"mercy_getup", MERCY_GETUP_FRAMES, enemy.getup_time)
@@ -69,6 +70,13 @@ func _on_health_changed(current: int, _maximum: int) -> void:
 func _on_animation_finished(animation_name: StringName) -> void:
 	if animation_name == &"hurt" and not _enemy.is_dead:
 		_on_ai_state_changed(_enemy.ai_state)
+
+## Mergulho aparado (sem atordoar): o tranco de quem apanhou, já endireitada.
+func _on_parried() -> void:
+	if _enemy.is_stunned:
+		return # o parry quebrou a postura: _on_stunned cuida
+	sprite.rotation = 0.0
+	animation_player.play(&"hurt")
 
 ## Postura quebrada: o tranco uma vez e depois tonta, batendo as asas fraco.
 func _on_stunned() -> void:

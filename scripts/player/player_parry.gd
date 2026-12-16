@@ -2,9 +2,9 @@ extends Node
 class_name PlayerParry
 
 ## Parry estilo Souls (nó "Parry", U / LB). Só no chão, de frente para o golpe.
-## - Apertou: gasta stamina e abre a janela de aparar (`window`, ~0,15 s), parado no lugar.
+## - Apertou: gasta stamina e abre a janela de aparar (`window`, 0,12 s), parado no lugar.
 ## - Um golpe que pode ser aparado chega na janela: nenhum dano, o inimigo perde postura
-##   (EnemyBase.receive_parry) e a stamina volta. Segue um instante de "desvio" (`deflect_time`) em
+##   (EnemyBase.receive_parry) e metade da stamina volta. Segue um instante de "desvio" (`deflect_time`) em
 ##   que outro golpe aparável também é aparado (golpes com mais de uma hitbox).
 ## - Janela passou sem golpe: errou. Fica `whiff_recovery` s sem poder agir (vulnerável): é o que
 ##   impede apertar U sem parar.
@@ -21,14 +21,14 @@ signal whiffed
 signal finished
 
 @export var stamina_cost: float = 10.0
-## Janela de aparar (s) a partir do aperto.
-@export var window: float = 0.15
+## Janela de aparar (s) a partir do aperto (decisão do dev, 16/12: 0,12 s; era 0,15).
+@export var window: float = 0.12
 ## Depois de aparar: tempo (s) ainda aparando, antes de voltar a agir.
 @export var deflect_time: float = 0.2
-## Errou: tempo (s) parado e vulnerável depois da janela.
-@export var whiff_recovery: float = 0.35
-## Fração da stamina devolvida ao aparar (1 = de graça quando acerta).
-@export_range(0.0, 1.0) var success_refund: float = 1.0
+## Errou: tempo (s) parado e vulnerável depois da janela (0,5 s: tentar no chute é perigoso).
+@export var whiff_recovery: float = 0.5
+## Fração da stamina devolvida ao aparar (decisão do dev, 16/12: metade; cada tentativa custa algo).
+@export_range(0.0, 1.0) var success_refund: float = 0.5
 ## O golpe tem que vir da frente: atacante até isto (px) atrás do centro do player ainda vale.
 @export var behind_tolerance: float = 10.0
 
