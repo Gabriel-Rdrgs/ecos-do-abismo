@@ -40,8 +40,10 @@ Proposta de sistema único que dá identidade às armas:
   pesado/carregado faz um **golpe de misericórdia** (dano extra grande).
 - Chefes têm muita postura e atordoamento curto; o Oco quebra em ~3 golpes de machado.
 
-Implementação prevista: `PostureComponent` (nó reutilizável no inimigo, escuta a HurtBox), dano de
-postura calculado pelo `CombatCalculator` (fica separado do visual).
+**Implementado (16/12):** `PostureComponent` + `CombatCalculator` (ver tech_design, Inimigos).
+Números iniciais: golpe leve 12 de postura, pesado 30; Oco 40, Mariposa 24, Guardião 160 (atordoamento de 1 s);
+atordoado leva ×1,5 e o golpe de misericórdia (pesado no atordoado) dá ×2,5 do dano do pesado.
+Magias ainda não tiram postura.
 
 ---
 

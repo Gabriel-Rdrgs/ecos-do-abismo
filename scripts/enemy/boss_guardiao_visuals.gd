@@ -211,6 +211,9 @@ func _on_state_changed(state: BossGuardiao.State) -> void:
 			play_timed(&"phase_down", b.phase_down_time)
 		BossGuardiao.State.PHASE_UP:
 			play_timed(&"phase_up", b.phase_up_time)
+		BossGuardiao.State.STAGGER:
+			# postura quebrada: curvado, glaive baixa, pelo tempo do atordoamento
+			play_timed(&"rise_recover", b.posture.stun_time if b.posture != null else 1.0)
 		BossGuardiao.State.DEAD:
 			pass # _on_died cuida
 

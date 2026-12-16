@@ -10,11 +10,28 @@ static func calculate_physical_damage(stats: PlayerStats) -> int:
 	return maxi(int(base_damage), 1)
 
 ## Golpe pesado: o dano físico × HEAVY_MULTIPLIER (arredondado para baixo, mínimo 1).
-## (Quando a postura existir, o dano de postura do pesado também será maior: combate_v2.md, seção 2.)
 const HEAVY_MULTIPLIER := 1.8
 
 static func calculate_heavy_damage(stats: PlayerStats) -> int:
 	return maxi(int(calculate_physical_damage(stats) * HEAVY_MULTIPLIER), 1)
+
+## Postura (combate_v2.md, seção 2). Quanto cada golpe de espada tira da postura do inimigo
+## (por enquanto não depende dos atributos; cada arma terá o seu valor). O pesado tira 2,5×.
+const SWORD_POSTURE := 12.0
+const HEAVY_POSTURE_MULTIPLIER := 2.5
+## Inimigo atordoado (postura zerada) leva +50% de dano...
+const STUN_DAMAGE_MULTIPLIER := 1.5
+## ...e o golpe pesado nele é o golpe de misericórdia: dano do pesado × 2,5.
+const MERCY_MULTIPLIER := 2.5
+
+static func calculate_posture_damage(heavy: bool) -> float:
+	return SWORD_POSTURE * (HEAVY_POSTURE_MULTIPLIER if heavy else 1.0)
+
+## Dano final num inimigo: igual fora do atordoamento; × 1,5 atordoado; × 2,5 no golpe de misericórdia.
+static func calculate_stagger_damage(amount: int, stunned: bool, heavy: bool) -> int:
+	if not stunned:
+		return amount
+	return maxi(int(amount * (MERCY_MULTIPLIER if heavy else STUN_DAMAGE_MULTIPLIER)), 1)
 
 static func calculate_spell_damage(
 	stats: PlayerStats,

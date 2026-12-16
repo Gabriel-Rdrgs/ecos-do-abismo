@@ -1,5 +1,6 @@
 [gd_scene format=3]
 
+[ext_resource type="Script" path="res://scripts/systems/posture_component.gd" id="20_posture"]
 [ext_resource type="Script" path="res://scripts/enemy/boss_guardiao.gd" id="1_boss"]
 [ext_resource type="Script" uid="uid://b1va1nqipjkn0" path="res://scripts/systems/hurt_box.gd" id="2_hurt"]
 [ext_resource type="Script" path="res://scripts/enemy/boss_guardiao_visuals.gd" id="3_visuals"]
@@ -183,3 +184,10 @@ script = ExtResource("4_bar")
 
 [node name="Music" type="Node" parent="."]
 script = ExtResource("6_music")
+
+[node name="Posture" type="Node" parent="."]
+script = ExtResource("20_posture")
+max_posture = 160.0
+stun_time = 1.0
+regen_delay = 2.5
+regen_rate = 30.0

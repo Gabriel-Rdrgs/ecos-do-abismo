@@ -40,6 +40,7 @@ enum State {
 	SINK, HIDDEN, EMERGE,
 	PHASE_DOWN, PHASE_UP, DEAD,
 	ENERGY_WINDUP, ENERGY,
+	STAGGER, # postura quebrada (atordoado)
 }
 
 const WAVE_SCENE: PackedScene = preload("res://scenes/projectiles/guardiao_wave.tscn")
@@ -505,6 +506,23 @@ func _on_hurt(amount: int, source_position: Vector2) -> void:
 			return
 	super._on_hurt(amount, source_position)
 
+## Ajoelhado na troca de fase ou dentro da poça: nem dano nem postura.
+func _ignores_hits() -> bool:
+	return state in [State.PHASE_DOWN, State.PHASE_UP, State.HIDDEN, State.DEAD]
+
+## Postura quebrada: o golpe em andamento para e ele cambaleia (atordoamento curto, ver Posture).
+func _on_stunned() -> void:
+	state_timer.stop()
+	for box: Area2D in _hitbox_offsets.keys():
+		_end_strike(box)
+	rise_pending = false
+	_set_state(State.STAGGER)
+	velocity.x = 0.0
+
+func _on_stun_ended() -> void:
+	if state == State.STAGGER:
+		_back_to_walk(0.1)
+
 ## Chefe não é empurrado pelos golpes do player.
 func _apply_knockback(_source_position: Vector2) -> void:
 	pass
@@ -512,6 +530,8 @@ func _apply_knockback(_source_position: Vector2) -> void:
 func _start_phase_change() -> void:
 	if state == State.PHASE_DOWN or state == State.PHASE_UP:
 		return
+	if posture != null:
+		posture.end_stun() # a troca de fase manda mais que o atordoamento
 	for box: Area2D in _hitbox_offsets.keys():
 		_end_strike(box)
 	hurt_box.set_deferred("monitorable", false)

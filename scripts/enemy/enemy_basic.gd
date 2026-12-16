@@ -125,6 +125,15 @@ func _on_facing_changed() -> void:
 	wall_ray.target_position = Vector2(_wall_ray_target.x * facing_direction, _wall_ray_target.y)
 	ledge_ray.position = Vector2(_ledge_ray_offset.x * facing_direction, _ledge_ray_offset.y)
 
+## Postura quebrada: o golpe em andamento é cancelado e ele fica cambaleando (pose de recuperação).
+func _on_stunned() -> void:
+	state_timer.stop()
+	attack_hitbox.set_deferred("monitoring", false)
+	_set_ai_state(AiState.RECOVER)
+
+func _on_stun_ended() -> void:
+	_set_ai_state(AiState.CHASE if target != null else AiState.PATROL)
+
 func _on_died() -> void:
 	state_timer.stop()
 	attack_hitbox.set_deferred("monitoring", false)

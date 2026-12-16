@@ -1,9 +1,9 @@
-"""Sons do golpe pesado (L / RT). Síntese procedural, mesma direção do gen_sfx.py (denso, grave,
+"""Sons do golpe pesado (L / RT) e da postura (quebra e golpe de misericórdia). Síntese procedural, mesma direção do gen_sfx.py (denso, grave,
 abafado). Separado dele para não mudar a semente dos sons antigos.
 
 Uso (na raiz do repositório):
     python3 tools/audio/gen_sfx_pesado.py
-Saída: assets/audio/sfx/heavy_*.wav. Depois rode `godot --headless --path . --import`.
+Saída: assets/audio/sfx/heavy_*.wav, posture_break.wav e mercy_strike.wav. Depois rode `godot --headless --path . --import`.
 """
 from __future__ import annotations
 
@@ -42,11 +42,31 @@ def heavy_hit() -> np.ndarray:
     return g.tail(g.grit(g.mix(boom, g.pad(crunch, 0.6)), 1.6), 0.5, 0.3, 1400)
 
 
+def posture_break() -> np.ndarray:
+    """Postura quebrada: pedra rachando + sino rachado que fica soando (o inimigo está aberto)."""
+    d = 0.9
+    crack = g.crackle(0.18, 420, 600, 3800) * g.env(0.18, 0.001, 0.12, 2.5) * 0.7
+    thud = g.thump(0.35, 140, 60, 0.12) * 0.8
+    ring = g.bell(d, 523.0, ratios=(1.0, 2.76, 5.4), decays=(0.8, 0.4, 0.2), amps=(1, 0.5, 0.25), detune=0.012) * 0.3
+    return g.tail(g.mix(g.pad(crack, d), g.pad(thud, d), ring), 0.7, 0.3, 3000)
+
+
+def mercy_strike() -> np.ndarray:
+    """Golpe de misericórdia: baque enorme, lâmina atravessando e um eco grave que demora a sumir."""
+    d = 1.4
+    boom = g.thump(0.9, 70, 26, 0.4) * 1.5
+    blade = g.sweep_bandpass(g.noise(0.35), 3200, 500, q=2.0) * g.env(0.35, 0.002, 0.25, 3) * 0.6
+    echo = g.bell(d, 98.0, ratios=(1.0, 2.0, 3.01), decays=(1.2, 0.7, 0.4), amps=(1, 0.4, 0.2), detune=0.01) * 0.35
+    return g.tail(g.grit(g.mix(g.pad(boom, d), g.pad(blade, d), echo), 1.4), 1.1, 0.4, 1600)
+
+
 def main() -> None:
     os.makedirs(g.OUT, exist_ok=True)
     g.save("heavy_windup", heavy_windup(), -4, soften=3500)
     g.save("heavy_swing", heavy_swing(), -3, soften=3000)
     g.save("heavy_hit", heavy_hit(), -2, soften=2600)
+    g.save("posture_break", posture_break(), -3, soften=3600)
+    g.save("mercy_strike", mercy_strike(), -1, soften=2400)
 
 
 if __name__ == "__main__":

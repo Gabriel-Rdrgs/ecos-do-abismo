@@ -3,6 +3,7 @@
 ## [Unreleased]
 
 ### Added
+- **Postura e golpe de misericórdia**: cada golpe de espada tira postura do inimigo (barrinha dourada sobre a cabeça; no chefe, embaixo da vida). Zerou, ele fica atordoado (para o ataque, fica dourado com faíscas girando, leva +50% de dano) e o **golpe pesado** nele é o golpe de misericórdia (2,5× o dano, som e tremor próprios). A postura volta sozinha depois de ~2 s sem apanhar. O Guardião tem muita postura e cambaleia só 1 s.
 - Arte própria do golpe pesado (6 quadros do dev: guarda alta, espada atrás da cabeça, descida, extensão, espada no chão, volta à guarda); a extensão aparece junto com o corte.
 - **Golpe pesado** (L / RT): o Eco-Vagante ergue a espada (preparo de 0,28 s, corpo acende em teal), solta um corte maior e mais longe (1,8× o dano, 20 de stamina) com tremor e congelamento mais fortes. No chão quase para durante o golpe; apanhar no preparo cancela. Sons novos (`tools/audio/gen_sfx_pesado.py`). Dica "Golpe pesado" na sala 2, antes do primeiro Oco.
 - Ícone do jogo: o Eco-Vagante de olhos acesos dentro do medalhão rúnico, com o capuz saindo do círculo e halo teal (no `.exe` e na janela; versão só com o cristal nos tamanhos pequenos).

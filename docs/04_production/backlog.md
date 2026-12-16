@@ -69,7 +69,8 @@ Itens organizados por prioridade e área. Cada item deve ser pequeno o suficient
 - [x] Layout de controle estilo Souls (A pula, RB/RT ataques, LT dash, LB parry, B magia, X âmbar, Y interage, direcional troca magia/item); `tests/controls_check.gd`
 - [x] Golpe pesado (L / RT, desde o início) com a espada: preparo 0,28 s, 1,8× dano, hitbox 1,5×, 20 de stamina; `tests/heavy_attack_check.gd`
 - [x] (Arte) Tira própria do golpe pesado (6 quadros do dev, linha `attack_heavy` da folha do player)
-- [ ] Postura e atordoamento dos inimigos (golpe de misericórdia)
+- [x] Postura e atordoamento dos inimigos (golpe de misericórdia): Oco 40, Mariposa 24, Guardião 160; leve 12, pesado 30; atordoado +50%, misericórdia 2,5×; `tests/posture_check.gd`
+- [ ] (Arte) Tiras de atordoamento do Oco, da Mariposa e do Guardião (`docs/05_ai_handoffs/prompts_arte_atordoamento.md`); hoje: pose de recuperação + dourado + faíscas
 - [ ] Parry estilo Souls (U / LB): janela ~0,15 s, erro deixa vulnerável, custa stamina, acerto quebra muita postura; golpes sem parry brilham em laranja (depois da postura)
 - [ ] Técnicas (não ocupam espaço de Memória): leve carregado (estocada), pesado carregado (impacto)
 - [ ] Ground Pound (no ar: S + K): habilidade de movimento, quebra piso selado e afunda placas

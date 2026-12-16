@@ -50,6 +50,8 @@ func _check_doors() -> void:
 	for f: String in files:
 		var room: Node = load(DIR + f).instantiate()
 		for exit: Node in room.get_node("Exits").get_children():
+			if exit.get("target_scene") == null:
+				continue # não é porta (ex.: FimDaDemo da sala 9, que vai para os créditos)
 			var target: String = exit.get("target_scene")
 			var entry: StringName = exit.get("target_entry")
 			var ok := ResourceLoader.exists(target)

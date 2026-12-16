@@ -333,6 +333,16 @@ func _on_knockback_timeout() -> void:
 	super._on_knockback_timeout()
 	velocity.y = 0.0
 
+## Postura quebrada: o mergulho é cancelado e ela fica tonta, parada no ar.
+func _on_stunned() -> void:
+	state_timer.stop()
+	attack_hitbox.set_deferred("monitoring", false)
+	velocity = Vector2.ZERO
+	_set_ai_state(AiState.RECOVER)
+
+func _on_stun_ended() -> void:
+	_after_recover()
+
 func _on_died() -> void:
 	state_timer.stop()
 	cooldown_timer.stop()

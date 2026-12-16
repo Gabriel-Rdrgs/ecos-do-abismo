@@ -226,7 +226,9 @@ func _on_attack_area_area_entered(area: Area2D) -> void:
         return
     var damage := CombatCalculator.calculate_heavy_damage(player.stats) if is_heavy \
         else CombatCalculator.calculate_physical_damage(player.stats)
-    (area as HurtBox).take_damage(damage, player.global_position)
+    # o inimigo ajusta pelo atordoamento (EnemyBase._on_hit); a postura vai junto do dano
+    (area as HurtBox).take_damage(damage, player.global_position,
+        CombatCalculator.calculate_posture_damage(is_heavy), is_heavy)
     AudioManager.play(&"hit" if _is_enemy_target(area) else &"hit_stone", area.global_position)
     if is_heavy:
         AudioManager.play(&"heavy_hit", area.global_position)
