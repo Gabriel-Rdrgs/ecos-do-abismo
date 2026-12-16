@@ -1,0 +1,189 @@
+extends SceneTree
+
+## Monta o mundo para a tela de mapa (data/world_map.tres, WorldMapData) a partir das cenas das salas.
+## Como rodar (na raiz do projeto), sempre que uma sala mudar:
+##     godot --headless --path . -s res://tools/map/build_world_map.gd
+##
+## Ninguém escreve a posição das salas à mão: a primeira sala fica em (0, 0) e cada vizinha é encaixada
+## pela PORTA que as liga (busca em largura pelas RoomExit). Porta na borda direita da sala A: a borda
+## esquerda da sala B encosta na direita de A, e a altura das duas saídas da porta (a de A e a de volta,
+## em B) fica igual. Poço (borda de cima ou de baixo): o mesmo, na vertical.
+## No fim confere: toda porta encaixa (erro em px) e nenhuma sala fica por cima de outra.
+
+const AREAS := ["res://scenes/world/ruinas/", "res://scenes/world/santuario/"]
+const FIRST := "res://scenes/world/ruinas/ruinas_00_leito.tscn"
+const SOLID_ATLAS := Vector2i(0, 0)
+const PLATFORM_ATLAS := Vector2i(1, 0)
+## Sem tipos do jogo (RoomExit, Checkpoint): eles usam o GameManager, que ainda não existe quando
+## este script é compilado (ver room_transition_check.gd).
+const CHECKPOINT_SCRIPT := "res://scripts/world/checkpoint.gd"
+
+## Por cena: {limits: Rect2, exits: [{pos, target, entry, side}], entries: {id: pos}, ...}
+var info: Dictionary = {}
+var problems: Array[String] = []
+
+func _initialize() -> void:
+	_run.call_deferred() # depois dos autoloads (as salas usam o GameManager)
+
+func _run() -> void:
+	var data := build()
+	var err := ResourceSaver.save(data, WorldMapData.PATH)
+	print("salas no mapa: %d (salvo em %s, erro %d)" % [data.rooms.size(), WorldMapData.PATH, err])
+	for p in problems:
+		print("ATENÇÃO: ", p)
+	quit(1 if err != OK else 0)
+
+## Monta os dados (o teste usa isto para ver se o arquivo salvo está atualizado).
+func build() -> WorldMapData:
+	var scenes: Array[String] = []
+	for dir_path: String in AREAS:
+		for f in DirAccess.get_files_at(dir_path):
+			if f.ends_with(".tscn"):
+				scenes.append(dir_path + f)
+	scenes.sort()
+	var rooms: Dictionary = {}
+	for scene in scenes:
+		rooms[scene] = _read_room(scene)
+	var origins := _place(rooms)
+	var data := WorldMapData.new()
+	for scene in scenes:
+		if not origins.has(scene):
+			problems.append("%s não liga com nenhuma sala do mapa" % scene)
+			continue
+		var r: Dictionary = rooms[scene]
+		data.rooms.append({
+			"scene": scene,
+			"area": scene.get_base_dir().get_file(),
+			"origin": origins[scene],
+			"cell_origin": r["cell_origin"],
+			"size": r["size"],
+			"cells": r["cells"],
+			"anchors": r["anchors"],
+		})
+	_check(rooms, origins)
+	return data
+
+func _read_room(scene: String) -> Dictionary:
+	var room: Node = (load(scene) as PackedScene).instantiate()
+	var cam := room.get_node("GameCamera") as Camera2D
+	var limits := Rect2(cam.limit_left, cam.limit_top, cam.limit_right - cam.limit_left, cam.limit_bottom - cam.limit_top)
+	var terrain := room.get_node("Terrain") as TileMapLayer
+	var used := terrain.get_used_rect()
+	var cells := PackedByteArray()
+	cells.resize(used.size.x * used.size.y)
+	for cell: Vector2i in terrain.get_used_cells():
+		var atlas := terrain.get_cell_atlas_coords(cell)
+		var i := (cell.y - used.position.y) * used.size.x + (cell.x - used.position.x)
+		cells[i] = WorldMapData.PLATFORM if atlas == PLATFORM_ATLAS else WorldMapData.SOLID
+	var exits: Array[Dictionary] = []
+	for e: Node in room.get_node("Exits").get_children():
+		var target := str(e.get("target_scene")) if e.get("target_scene") != null else ""
+		if not target.is_empty():
+			var pos := (e as Node2D).position
+			exits.append({"pos": pos, "target": target, "entry": str(e.get("target_entry")), "side": _side(pos, limits)})
+	var entries: Dictionary = {}
+	for n: Node in room.get_node("Entries").get_children():
+		if n.get("entry_id") != null:
+			entries[str(n.get("entry_id"))] = (n as Node2D).position
+	var anchors: Array = []
+	for c: Node in room.find_children("*", "", true, false):
+		if c.get_script() != null and (c.get_script() as Script).resource_path == CHECKPOINT_SCRIPT:
+			anchors.append({"pos": (c as Node2D).position, "path": str(room.get_path_to(c))})
+	var cell_origin := terrain.position + Vector2(used.position) * WorldMapData.TILE
+	room.free()
+	return {
+		"limits": limits,
+		"cell_origin": cell_origin,
+		"size": used.size,
+		"cells": cells,
+		"exits": exits,
+		"entries": entries,
+		"anchors": anchors,
+	}
+
+## Em que borda da sala a saída está: "left", "right", "top" ou "bottom".
+func _side(pos: Vector2, limits: Rect2) -> String:
+	var d := {
+		"left": absf(pos.x - limits.position.x), "right": absf(pos.x - limits.end.x),
+		"top": absf(pos.y - limits.position.y), "bottom": absf(pos.y - limits.end.y),
+	}
+	var best := "left"
+	for k: String in d:
+		if d[k] < d[best]:
+			best = k
+	return best
+
+const OPPOSITE := {"left": "right", "right": "left", "top": "bottom", "bottom": "top"}
+
+## A saída de volta: em `to`, a que leva para `from`, na borda oposta. {} se for de mão única.
+func _back_exit(rooms: Dictionary, from: String, exit: Dictionary) -> Dictionary:
+	var to: String = exit["target"]
+	if not rooms.has(to):
+		return {}
+	for e: Dictionary in rooms[to]["exits"]:
+		if e["target"] == from and e["side"] == OPPOSITE[exit["side"]]:
+			return e
+	return {}
+
+## Onde fica a origem da sala de destino, dada a origem da sala de saída.
+func _target_origin(rooms: Dictionary, from: String, from_origin: Vector2, exit: Dictionary) -> Variant:
+	if not rooms.has(exit["target"]):
+		return null
+	# ponto da sala de destino que fica "na mesma porta": a saída de volta; numa passagem de mão
+	# única (queda), a entrada onde o player aparece
+	var back := _back_exit(rooms, from, exit)
+	var q: Vector2
+	if not back.is_empty():
+		q = back["pos"]
+	elif (rooms[exit["target"]]["entries"] as Dictionary).has(exit["entry"]):
+		q = rooms[exit["target"]]["entries"][exit["entry"]]
+	else:
+		return null
+	var a: Rect2 = rooms[from]["limits"]
+	var b: Rect2 = rooms[exit["target"]]["limits"]
+	var p: Vector2 = exit["pos"]
+	match exit["side"]:
+		"right":
+			return from_origin + Vector2(a.end.x - b.position.x, p.y - q.y)
+		"left":
+			return from_origin + Vector2(a.position.x - b.end.x, p.y - q.y)
+		"bottom":
+			return from_origin + Vector2(p.x - q.x, a.end.y - b.position.y)
+		_:
+			return from_origin + Vector2(p.x - q.x, a.position.y - b.end.y)
+
+func _place(rooms: Dictionary) -> Dictionary:
+	var origins: Dictionary = {FIRST: Vector2.ZERO}
+	var queue: Array[String] = [FIRST]
+	while not queue.is_empty():
+		var scene: String = queue.pop_front()
+		for exit: Dictionary in rooms[scene]["exits"]:
+			var target: String = exit["target"]
+			if origins.has(target) or not rooms.has(target):
+				continue
+			var origin: Variant = _target_origin(rooms, scene, origins[scene], exit)
+			if origin == null:
+				continue
+			origins[target] = origin
+			queue.append(target)
+	return origins
+
+func _check(rooms: Dictionary, origins: Dictionary) -> void:
+	for scene: String in origins:
+		for exit: Dictionary in rooms[scene]["exits"]:
+			if not origins.has(exit["target"]):
+				continue
+			var expected: Variant = _target_origin(rooms, scene, origins[scene], exit)
+			if expected != null and (expected as Vector2).distance_to(origins[exit["target"]]) > 1.0:
+				problems.append("porta %s -> %s não encaixa (erro %s px)" % [scene.get_file(), (exit["target"] as String).get_file(),
+					(expected as Vector2) - (origins[exit["target"]] as Vector2)])
+	var keys := origins.keys()
+	for i in keys.size():
+		for j in range(i + 1, keys.size()):
+			var a: Rect2 = (rooms[keys[i]]["limits"] as Rect2)
+			var b: Rect2 = (rooms[keys[j]]["limits"] as Rect2)
+			a.position += origins[keys[i]]
+			b.position += origins[keys[j]]
+			var overlap := a.intersection(b)
+			if overlap.size.x > 1.0 and overlap.size.y > 1.0:
+				problems.append("%s e %s se sobrepõem (%s)" % [(keys[i] as String).get_file(), (keys[j] as String).get_file(), overlap.size])

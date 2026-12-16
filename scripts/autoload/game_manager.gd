@@ -40,6 +40,8 @@ var has_respawn_point: bool = false
 var lit_checkpoints: Array[String] = []
 ## Itens já coletados (Veios de Âmbar, memórias), mesmo formato: não voltam.
 var collected_items: Array[String] = []
+## Salas por onde o player já passou (arquivo da cena): o rascunho da tela de mapa.
+var visited_rooms: Array[String] = []
 
 var _eco_shadow_instance: Node = null
 ## Fase e player atuais (registrados por begin_level).
@@ -131,6 +133,8 @@ func begin_level(level: Node, player: Player, default_spawn: Vector2) -> void:
     _pending_entry = &""
 
     _apply_room_state(level)
+    if not level.scene_file_path.is_empty() and not visited_rooms.has(level.scene_file_path):
+        visited_rooms.append(level.scene_file_path)
     _is_traveling = false
     _screen_fade.fade_in(ROOM_FADE_IN_TIME)
 
@@ -329,6 +333,7 @@ func _reset_state() -> void:
     has_respawn_point = false
     lit_checkpoints.clear()
     collected_items.clear()
+    visited_rooms.clear()
     _eco_shadow_instance = null
     _player_to_respawn = null
     _respawn_timer.stop()
@@ -358,6 +363,7 @@ func _build_save_data(player: Player) -> Dictionary:
         "lost_eco": null,
         "lit_checkpoints": lit_checkpoints.duplicate(),
         "collected_items": collected_items.duplicate(),
+        "visited_rooms": visited_rooms.duplicate(),
     }
     if has_lost_eco:
         data["lost_eco"] = {
@@ -426,6 +432,8 @@ func _load_save_state(data: Dictionary) -> void:
         collected_items.append(_saved_key(str(key), scene))
     for key: Variant in data.get("lit_checkpoints", []):
         lit_checkpoints.append(_saved_key(str(key), scene))
+    for room: Variant in data.get("visited_rooms", []): # saves antigos: começa só com a sala atual
+        visited_rooms.append(str(room))
 
     var lost: Variant = data.get("lost_eco")
     if lost is Dictionary and int((lost as Dictionary).get("amount", 0)) > 0:
