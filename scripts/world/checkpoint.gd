@@ -17,8 +17,9 @@ signal rested_here
 
 const REST_VFX: PackedScene = preload("res://scenes/vfx/vfx_descanso.tscn")
 const AWAKEN_VFX: PackedScene = preload("res://scenes/vfx/vfx_ancora_despertar.tscn")
-## Base da chama (no topo da bacia do altar), relativa à Âncora.
-const FLAME_BASE_Y: float = -36.0
+## Base da chama (no topo da bacia do altar): quantos px abaixo do centro da Flame. Assim um altar
+## de outro tamanho (a Âncora principal do Santuário) só precisa mudar a posição da Flame.
+const FLAME_BASE_BELOW: float = 13.0
 ## Distância, na folha do despertar, do centro do quadro até a base da chama (px).
 const AWAKEN_BASE_OFFSET: float = 59.0
 const FLAME_SCALE: float = 0.22
@@ -165,7 +166,7 @@ func _spawn_awaken_vfx(first: int, last: int, fps: float, size: float) -> Sprite
 	vfx.last_frame = last
 	vfx.fps = fps
 	vfx.scale = Vector2.ONE * size
-	vfx.position = Vector2(0, FLAME_BASE_Y - AWAKEN_BASE_OFFSET * size)
+	vfx.position = Vector2(0, flame.position.y + FLAME_BASE_BELOW - AWAKEN_BASE_OFFSET * size)
 	add_child(vfx)
 	return vfx
 

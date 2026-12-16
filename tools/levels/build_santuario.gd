@@ -11,16 +11,18 @@ extends "res://tools/levels/level_builder.gd"
 ## existem (Pântano, Cavernas, Vila, Fortaleza) ficam FECHADAS no mapa (decisão do dev, 16/12): quando a
 ## área existir, abra o bloco no mapa .txt e ligue com door_left()/door_right().
 ## A S6 (Poço do Elevador até a Cidade Afundada) entra com a Cidade: por enquanto o elevador da S4 está parado.
-## Arte provisória: o terreno das Ruínas, mais claro e quente (`TINT`); elevador, alçapão, sino e lugares
-## dos NPCs desenhados em código.
+## Arte própria (skin "santuario" do terreno e das lajes, fundo de 6 camadas em santuario_backdrop.tscn,
+## silhuetas de frente em santuario_foreground.tscn). A decoração ainda é a das Ruínas (falta a folha A8).
 
-const TINT := Color(1.14, 1.1, 1.02)
 const RUINAS := "res://scenes/world/ruinas/"
 
 func _run() -> void:
 	out_dir = "res://scenes/world/santuario/"
 	maps_dir = "res://tools/levels/santuario/"
 	DirAccess.make_dir_recursive_absolute(out_dir)
+	skin = "santuario"
+	backdrop_scene = "res://scenes/world/santuario_backdrop.tscn"
+	foreground_scene = "res://scenes/world/santuario_foreground.tscn"
 
 	# S1. Escada do Peregrino (1 x 3,3 telas): sobe da sala 9 das Ruínas até a Praça, em zigue-zague.
 	#     Andar 1: vão de 7 que só passa com pulo + dash (o Dash acabou de ser ganho). Andar 2: laje fixa;
@@ -57,7 +59,13 @@ func _run() -> void:
 	door_left(12, "santuario_03_passagem.tscn")
 	door_right(120, 24, "santuario_04_fenda.tscn")
 	var anchor: Node2D = room.get_node("Checkpoint")
-	anchor.scale = Vector2(1.4, 1.4) # a Âncora principal: maior (arte própria depois, A5)
+	# a Âncora principal (arte A5): altar maior, com a bacia no alto; a chama acende dentro da bacia
+	room.set_editable_instance(anchor, true) # para salvar as mudanças nos filhos da cena da Âncora
+	var altar: Sprite2D = anchor.get_node("Visual/Altar")
+	altar.texture = load("res://assets/sprites/world/santuario/altar_ancora_principal.png")
+	altar.scale = Vector2(0.5, 0.5)
+	altar.position = Vector2(0, -altar.texture.get_height() * 0.25)
+	(anchor.get_node("Visual/Flame") as Node2D).position = Vector2(0, -78)
 	light_shaft(cx(62) + 16, fy(0), fy(24))
 	npc_spot("LugarLiriel", &"liriel", "capela", 14, 24)
 	npc_spot("LugarElowen", &"elowen", "leitoril", 20, 12)
@@ -147,10 +155,9 @@ func _run() -> void:
 	finish("santuario_05_torre.tscn", 48, fy(-66.5), fy(8))
 	quit()
 
-## Começa a sala: lê o mapa, põe as letras e clareia o terreno (provisório: pedra das Ruínas mais quente).
+## Começa a sala: lê o mapa e põe as letras.
 func begin_room(node_name: String, map_file: String) -> void:
 	begin(node_name)
-	layer.modulate = TINT
 	load_map(map_file)
 	place_marks()
 

@@ -8,7 +8,7 @@ class_name ElevatorConsole
 ##   - plataforma aqui → "[E] Subir/Descer" (manda para a outra parada; quem está em cima vai junto);
 ##   - plataforma longe → "[E] Chamar" (traz para esta parada).
 ## Tudo por sinais (entrar/sair da zona, plataforma partiu/chegou, trava solta): nada de polling.
-## Visual provisório: poste de pedra com alavanca, desenhado em código (arte A1 depois).
+## Arte (A1): pedestal com alavanca; fechadura apagada enquanto falta o requisito, acesa (teal) quando pode usar.
 
 @export var platform_path: NodePath
 ## Qual parada da plataforma é esta (0 = onde ela foi posta, 1 = a outra).
@@ -22,9 +22,10 @@ class_name ElevatorConsole
 @export var ride_text: String = "Subir"
 
 const PROMPT_SCENE: PackedScene = preload("res://scenes/world/world_prompt.tscn")
-const STONE := Color(0.46, 0.46, 0.47)
-const IRON := Color(0.2, 0.2, 0.22)
-const GOLD := Color(0.62, 0.52, 0.3)
+const ART_LOCKED: Texture2D = preload("res://assets/sprites/world/santuario/elevador_painel.png")
+const ART_READY: Texture2D = preload("res://assets/sprites/world/santuario/elevador_painel_chave.png")
+## Altura do painel no jogo (px); a base fica na origem (no chão).
+const ART_HEIGHT := 56.0
 
 var platform: MovingPlatform
 var lock: ElevatorLock
@@ -70,6 +71,7 @@ func _lacks_requirement() -> bool:
 	return required_ability != &"" and (_player == null or not _player.abilities.has(required_ability))
 
 func _refresh() -> void:
+	queue_redraw() # a fechadura acende quando o player tem o requisito
 	if _player == null or platform == null or platform.is_moving:
 		prompt.visible = false
 	elif _lacks_requirement():
@@ -100,7 +102,8 @@ func use() -> bool:
 	return true
 
 func _draw() -> void:
-	draw_rect(Rect2(-8, -40, 16, 40), STONE)
-	draw_rect(Rect2(-8, -40, 16, 40), Color(0.1, 0.1, 0.11), false, 2.0)
-	draw_line(Vector2(0, -36), Vector2(10, -52), IRON, 4.0)
-	draw_circle(Vector2(10, -52), 4.0, GOLD)
+	# sem o player por perto não dá para saber se ele tem o requisito: mostra trancado se houver um
+	var locked := required_ability != &"" and (_player == null or _lacks_requirement())
+	var tex := ART_LOCKED if locked else ART_READY
+	var w := ART_HEIGHT * tex.get_width() / tex.get_height()
+	draw_texture_rect(tex, Rect2(-w / 2.0, -ART_HEIGHT, w, ART_HEIGHT), false)

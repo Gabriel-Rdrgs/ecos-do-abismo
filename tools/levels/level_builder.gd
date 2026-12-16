@@ -62,6 +62,10 @@ func inst(path: String, parent: Node, node_name: String, pos: Vector2) -> Node:
 ## Voltam a 1 a cada begin(); a sala muda antes do finish().
 var fog_front := 1.0
 var fog_back := 1.0
+## Arte da área: skin do terreno e das lajes (RuinTerrainArt.SKINS) e as cenas de fundo e de frente.
+var skin := "ruinas"
+var backdrop_scene := "res://scenes/world/ruin_backdrop.tscn"
+var foreground_scene := "res://scenes/world/ruin_foreground.tscn"
 
 func begin(node_name: String) -> void:
 	fog_front = 1.0
@@ -69,9 +73,9 @@ func begin(node_name: String) -> void:
 	room = Node2D.new()
 	room.name = node_name
 	room.set_script(load("res://scripts/world/room.gd"))
-	# Fundo com parallax (céu, ruínas ao longe, névoa). Uma cena só para as 9 salas:
-	# trocar a arte em `ruin_backdrop.tscn` muda o fundo de todas.
-	inst("res://scenes/world/ruin_backdrop.tscn", room, "Backdrop", Vector2.ZERO)
+	# Fundo com parallax (céu, camadas ao longe, névoa). Uma cena só por área:
+	# trocar a arte em `backdrop_scene` muda o fundo de todas as salas dela.
+	inst(backdrop_scene, room, "Backdrop", Vector2.ZERO)
 	node2d("DecorBack")
 	node2d("Colossi")
 	layer = TileMapLayer.new()
@@ -82,6 +86,8 @@ func begin(node_name: String) -> void:
 	var art := Node2D.new()
 	art.name = "Art"
 	art.set_script(load("res://scripts/world/ruin_terrain_art.gd"))
+	if skin != "ruinas":
+		art.set("skin", skin)
 	own(art, layer)
 	slab_count = 0
 	for n in ["Slabs", "Decor", "Hints", "Items", "Entries", "Exits"]:
@@ -189,6 +195,8 @@ func _place_slabs(ch: String, chains: int) -> void:
 			Vector2(cx(start.x) + 16.0 * width, fy(start.y)))
 		slab.set("chain_count", chains)
 		slab.set("width_tiles", width)
+		if skin != "ruinas":
+			slab.set("skin", skin)
 		i += width
 
 func spawn_point() -> Vector2:
@@ -436,7 +444,7 @@ func finish(file: String, w: int, limit_top: float, limit_bottom: float, limit_r
 	own(sp, room)
 	inst("res://scenes/player/player.tscn", room, "Player", spawn)
 	# Na frente do player: cinza e fagulhas de eco no ar, névoa rasteira.
-	var fg: Node = inst("res://scenes/world/ruin_foreground.tscn", room, "Foreground", Vector2.ZERO)
+	var fg: Node = inst(foreground_scene, room, "Foreground", Vector2.ZERO)
 	if not is_equal_approx(fog_front, 1.0):
 		fg.set("fog_amount", fog_front)
 	if not is_equal_approx(fog_back, 1.0):

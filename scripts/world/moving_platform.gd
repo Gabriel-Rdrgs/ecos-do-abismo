@@ -18,9 +18,8 @@ signal arrived(stop: int)
 @export var chain_height: float = 320.0
 
 const THICKNESS := 24.0
-const IRON := Color(0.2, 0.2, 0.22)
-const STONE := Color(0.5, 0.5, 0.5)
-const GOLD := Color(0.62, 0.52, 0.3)
+## Arte (A1): laje de ferro e pedra com o emblema da Lótus, esticada na largura da plataforma.
+const ART: Texture2D = preload("res://assets/sprites/world/santuario/elevador_plataforma.png")
 const CHAIN := Color(0.32, 0.32, 0.34)
 
 ## Parada onde ela está (ou para onde vai, se andando).
@@ -79,7 +78,5 @@ func _draw() -> void:
 		while y < 0.0:
 			draw_rect(Rect2(x - 3.0, y, 6.0, 9.0), CHAIN, false, 2.0)
 			y += 10.0
-	draw_rect(Rect2(-w / 2.0, 0, w, THICKNESS), IRON)
-	draw_rect(Rect2(-w / 2.0 + 4.0, 4.0, w - 8.0, 8.0), STONE)
-	draw_rect(Rect2(-12.0, 13.0, 24.0, 8.0), GOLD) # emblema
-	draw_rect(Rect2(-w / 2.0, 0, w, THICKNESS), Color(0.08, 0.08, 0.09), false, 2.0)
+	var h := w * ART.get_height() / ART.get_width()
+	draw_texture_rect(ART, Rect2(-w / 2.0, -1.0, w, h), false)

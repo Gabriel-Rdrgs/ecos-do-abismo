@@ -12,12 +12,6 @@ class_name HangingSlab
 ## (Area2D, Mask 1: sabe quem está em cima para reagir ao sinal `landed` do player).
 
 const TILE := 32.0
-const SLAB_LEFT_TEX: Texture2D = preload("res://assets/tilesets/ruinas/ruinas_laje_esq.png")
-const SLAB_MIDDLE_TEX: Array[Texture2D] = [
-	preload("res://assets/tilesets/ruinas/ruinas_laje_meio1.png"),
-	preload("res://assets/tilesets/ruinas/ruinas_laje_meio2.png"),
-]
-const SLAB_RIGHT_TEX: Texture2D = preload("res://assets/tilesets/ruinas/ruinas_laje_dir.png")
 const CHAIN_TEX: Texture2D = preload("res://assets/sprites/world/ruinas/deco_corrente.png")
 ## Corrente mais fina e apagada que a decoração comum: ela é informação de fundo; quem tem que saltar aos
 ## olhos é a laje (onde pisar). Ajuste aqui se a sala ficar "poluída" de linhas verticais.
@@ -25,6 +19,14 @@ const CHAIN_SCALE := 0.4
 const CHAIN_TINT := Color(0.7, 0.68, 0.72)
 const DUST_VFX: PackedScene = preload("res://scenes/vfx/vfx_dust.tscn")
 
+## Arte da laje: a mesma "skin" do terreno da sala (RuinTerrainArt.SKINS: "ruinas", "santuario").
+@export var skin: String = "ruinas":
+	set(value):
+		skin = value
+		_load_skin()
+		queue_redraw()
+		if _pivot != null:
+			_pivot.queue_redraw()
 @export_range(1, 2) var chain_count: int = 2:
 	set(value):
 		chain_count = value
@@ -161,17 +163,30 @@ func _draw() -> void:
 	if _pivot != null:
 		_pivot.queue_redraw()
 
+var _slab_left: Texture2D
+var _slab_middle: Array[Texture2D] = []
+var _slab_right: Texture2D
+
+func _load_skin() -> void:
+	var data: Dictionary = RuinTerrainArt.SKINS.get(skin, RuinTerrainArt.SKINS["ruinas"])
+	var base: String = data["dir"]
+	_slab_left = load(base + "laje_esq.png")
+	_slab_middle = [load(base + "laje_meio1.png"), load(base + "laje_meio2.png")]
+	_slab_right = load(base + "laje_dir.png")
+
 func _draw_slab() -> void:
 	_draw_slab_on(_pivot, width_tiles * TILE)
 
 func _draw_slab_on(canvas: CanvasItem, w: float) -> void:
 	var x0 := -w / 2.0
 	for i in width_tiles:
-		var tex: Texture2D = SLAB_MIDDLE_TEX[i % SLAB_MIDDLE_TEX.size()]
+		if _slab_left == null:
+			_load_skin()
+		var tex: Texture2D = _slab_middle[i % _slab_middle.size()]
 		if i == 0:
-			tex = SLAB_LEFT_TEX
+			tex = _slab_left
 		elif i == width_tiles - 1:
-			tex = SLAB_RIGHT_TEX
+			tex = _slab_right
 		canvas.draw_texture_rect(tex, Rect2(x0 + i * TILE, 0.0, TILE, TILE), false)
 	if chain_count == 1:
 		# argola de ferro onde a corrente única se prende

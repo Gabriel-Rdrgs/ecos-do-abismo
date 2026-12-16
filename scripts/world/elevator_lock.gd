@@ -3,12 +3,13 @@ class_name ElevatorLock
 
 ## Trava de um elevador: enquanto ela existir, ele não anda (atalho que abre de um lado só).
 ## O painel com `can_unlock` a solta (`release()`): vai para o save como "coletada" e, ao voltar à sala,
-## ela não existe mais. Visual provisório: grampo de ferro preso na parede, com corrente.
+## ela não existe mais. Arte (A1): grampo de ferro com corrente, preso na parede À DIREITA da origem
+## (a placa da parede fica em x = +10; a base, no chão).
 
 signal released
 
-const IRON := Color(0.22, 0.22, 0.24)
-const RUST := Color(0.45, 0.3, 0.2)
+const ART: Texture2D = preload("res://assets/sprites/world/santuario/elevador_trava.png")
+const ART_HEIGHT := 48.0
 
 var _releasing: bool = false
 
@@ -29,6 +30,5 @@ func is_releasing() -> bool:
 	return _releasing
 
 func _draw() -> void:
-	draw_rect(Rect2(-10, -40, 20, 40), IRON)
-	draw_rect(Rect2(-18, -8, 36, 10), RUST)
-	draw_rect(Rect2(-10, -40, 20, 40), Color(0.06, 0.06, 0.07), false, 2.0)
+	var w := ART_HEIGHT * ART.get_width() / ART.get_height()
+	draw_texture_rect(ART, Rect2(10.0 - w, -ART_HEIGHT, w, ART_HEIGHT), false)

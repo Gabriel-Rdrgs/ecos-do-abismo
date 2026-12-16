@@ -11,9 +11,8 @@ class_name SealedHatch
 @export var floor_depth: float = 320.0
 
 const PROMPT_SCENE: PackedScene = preload("res://scenes/world/world_prompt.tscn")
-const STONE := Color(0.62, 0.6, 0.55)
-const IRON := Color(0.22, 0.22, 0.24)
-const LIGHT := Color(0.95, 0.85, 0.55, 0.8)
+## Arte (A5): laje com o selo da Lótus e luz vazando pelas frestas, esticada na largura do alçapão.
+const ART: Texture2D = preload("res://assets/sprites/world/santuario/alcapao.png")
 
 var prompt: WorldPrompt
 
@@ -39,10 +38,5 @@ func _ready() -> void:
 
 func _draw() -> void:
 	var w := width_tiles * 32.0
-	var r := Rect2(-w / 2.0, -14.0, w, 18.0)
-	draw_rect(Rect2(r.position - Vector2(2, 2), r.size + Vector2(4, 4)), LIGHT) # luz vazando pelas frestas
-	draw_rect(r, STONE)
-	for x: float in [-w / 4.0, w / 4.0]:
-		draw_rect(Rect2(x - 5.0, -14.0, 10.0, 18.0), IRON)
-	draw_circle(Vector2(0, -5), 8.0, Color(0.85, 0.78, 0.55)) # selo da Lótus
-	draw_circle(Vector2(0, -5), 8.0, Color(0.4, 0.34, 0.2), false, 2.0)
+	var h := w * ART.get_height() / ART.get_width()
+	draw_texture_rect(ART, Rect2(-w / 2.0, 6.0 - h, w, h), false) # embutido no teto, sobra um pouco embaixo
