@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="LoreData" format=3]
+
+[ext_resource type="Script" path="res://scripts/systems/lore_data.gd" id="1_lore"]
+
+[resource]
+script = ExtResource("1_lore")
+id = "estela_fenda"
+title = "No Fundo da Fenda"
+text = "Os Oráculos abriram esta pedra para ouvir o que ela lembrava.
+A pedra respondeu com vento, e o vento não parou mais.
+
+Do outro lado, os cristais ainda repetem as vozes que guardaram.
+Quem passa depressa não ouve nada."
+signature = "— um aprendiz dos Oráculos"

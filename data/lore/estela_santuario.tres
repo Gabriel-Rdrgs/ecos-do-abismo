@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="LoreData" format=3]
+
+[ext_resource type="Script" path="res://scripts/systems/lore_data.gd" id="1_lore"]
+
+[resource]
+script = ExtResource("1_lore")
+id = "estela_santuario"
+title = "Estela do Santuário"
+text = "Aqui os que sobem do fundo param de cair.
+Não é um templo: ninguém reza ao Colosso sentado.
+É só o lugar onde o eco descansa antes de escolher o caminho.
+
+Os que vierem depois de ti também vão parar aqui.
+Deixa a chama acesa."
+signature = "— gravado por muitas mãos"

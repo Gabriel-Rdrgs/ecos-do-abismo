@@ -1,0 +1,43 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/world/world_prompt.gd" id="1_prompt"]
+[ext_resource type="Texture2D" path="res://assets/ui/placa_texto.png" id="2_plate"]
+[ext_resource type="Script" path="res://scripts/ui/action_prompt.gd" id="3_key"]
+[ext_resource type="Theme" path="res://assets/ui/tema_padrao.tres" id="4_theme"]
+
+[node name="WorldPrompt" type="Node2D"]
+z_index = 5
+scale = Vector2(0.25, 0.25)
+script = ExtResource("1_prompt")
+
+[node name="Plate" type="NinePatchRect" parent="."]
+offset_left = -330.0
+offset_top = -32.0
+offset_right = 330.0
+offset_bottom = 32.0
+texture = ExtResource("2_plate")
+patch_margin_left = 24
+patch_margin_top = 18
+patch_margin_right = 24
+patch_margin_bottom = 18
+
+[node name="Key" type="HBoxContainer" parent="."]
+offset_left = -318.0
+offset_top = -26.0
+offset_right = -266.0
+offset_bottom = 26.0
+alignment = 1
+script = ExtResource("3_key")
+actions = Array[StringName]([&"interact"])
+
+[node name="Text" type="Label" parent="."]
+offset_left = -260.0
+offset_top = -32.0
+offset_right = 320.0
+offset_bottom = 32.0
+theme = ExtResource("4_theme")
+theme_override_colors/font_color = Color(0.87, 0.84, 0.74, 1)
+theme_override_font_sizes/font_size = 32
+text = "Usar"
+horizontal_alignment = 1
+vertical_alignment = 1
