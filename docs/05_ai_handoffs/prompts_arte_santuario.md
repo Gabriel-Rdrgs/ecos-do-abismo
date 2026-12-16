@@ -4,15 +4,15 @@
 código). Gere quando puder, na ordem que preferir; o agente de código integra (recorte do magenta, escala, cena).
 Layout e mapas: `docs/01_game_design/layout_santuario.md`.
 
-| Prompt | Onde entra | Peça provisória hoje |
+| Prompt | Onde entra | No jogo |
 |---|---|---|
-| A1 Elevador | elevador da Torre (S5) e o parado da Fenda (S4); painéis e a trava | `MovingPlatform`, `ElevatorConsole`, `ElevatorLock` (`_draw`) |
-| A2 Alçapão selado | teto da S4 (atalho da Fortaleza, só abre de cima) | `SealedHatch` (`_draw`) |
-| A3 Sino | topo da Torre (S5), visível e inalcançável sem Pulo Duplo | `BellProp` (`_draw`) |
-| A4 Lugares dos NPCs | Capela, Leitoril, banca do Cartógrafo (S2) e o 4º lugar sem dono | `NpcSpot` (`_draw`) |
-| A5 Altar da Âncora principal | Âncora da Praça (S2) | `checkpoint.tscn` em escala 1,4 |
-| A6 Fundo do Santuário (6 camadas, C0–C5) | parallax de todas as salas | parallax das Ruínas |
-| A7 Tileset do Santuário (piso, parede, teto, beirais) | todas as salas | tileset das Ruínas clareado (`TINT` no gerador) |
+| A1 Elevador | elevador da Torre (S5) e o parado da Fenda (S4); painéis e a trava | `elevador_plataforma`, `elevador_painel(_chave)`, `elevador_trava` em `MovingPlatform`, `ElevatorConsole`, `ElevatorLock` |
+| A2 Alçapão selado | teto da S4 (atalho da Fortaleza, só abre de cima) | `alcapao` em `SealedHatch` |
+| A3 Sino | topo da Torre (S5), visível e inalcançável sem Pulo Duplo | `sino` em `BellProp` |
+| A4 Lugares dos NPCs | Capela, Leitoril, banca do Cartógrafo (S2) e o 4º lugar sem dono | `lugar_capela/leitoril/banca` em `NpcSpot` (a forja fica guardada; o 4º lugar é só a lanterna) |
+| A5 Altar da Âncora principal | Âncora da Praça (S2) | `altar_ancora_principal` no `Visual/Altar` da Âncora |
+| A6 Fundo do Santuário (6 camadas, C0–C5) | parallax de todas as salas | `santuario_backdrop.tscn` (C0–C4) e `santuario_foreground.tscn` (C5) |
+| A7 Tileset do Santuário (piso, parede, teto, beirais) | todas as salas | skin `"santuario"` do `RuinTerrainArt` e da `HangingSlab` |
 | A8 Decoração do Santuário | todas as salas (no lugar das estátuas, colunas e cristais das Ruínas) | decoração das Ruínas |
 
 **Regra de cenário (dev, 16/12):** cada área tem o **seu** piso, a **sua** parede e a **sua** decoração, mesmo quando
@@ -20,8 +20,10 @@ fica no mesmo lugar do mundo; e o fundo de cada área tem **6 camadas**, um prom
 
 **Recebido (16/12), em `assets/source/santuario/`:** A1 `elevador_folha`, A2 `alcapao_selado`, A3 `sino`, A4
 `lugares_npcs`, A5 `altar_ancora_principal`, A6 C0 `fundo_c0_ceu_amanhecer`, C1 `fundo_c1_muito_longe`, C2
-`fundo_c2_vale`, C3 `fundo_c3_santuario`, C5 `fundo_c5_frente`, A7 `santuario_terreno_01` (T1, forma 99% igual ao
-molde), `santuario_terreno_02` (T2) e `santuario_plataformas_01` (T3). **Faltam:** A6 C4 (claustro) e A8 (decoração). Ainda não estão no jogo: entram quando eu integrar a arte do Santuário.
+`fundo_c2_vale`, C3 `fundo_c3_santuario`, C4 `fundo_c4_claustro`, C5 `fundo_c5_frente`, A7 `santuario_terreno_01` (T1,
+forma 99% igual ao molde), `santuario_terreno_02` (T2) e `santuario_plataformas_01` (T3). **Tudo isso já está no jogo**
+(16/12; recortes por `python3 tools/art/process_art.py santuario`). **Falta:** A8 (decoração); até ela chegar, as salas
+usam a decoração das Ruínas.
 
 O **Sopro do Eco** (coluna teal nos poços que dá para subir) é feito de partículas no jogo: não precisa de arte.
 
