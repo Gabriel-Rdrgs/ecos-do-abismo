@@ -1,6 +1,7 @@
 # Mapa do Mundo — Ecos do Abismo
 
-> **Status: PROPOSTA v1 (16/12/2026), aguardando o desenvolvedor.** Nada aqui muda o GDD até ser aprovado.
+> **Status: PROPOSTA v2 (16/12/2026), aguardando o desenvolvedor.** Nada aqui muda o GDD até ser aprovado.
+> **Aprovado (16/12):** o mapa de salas como base para as próximas áreas; a Cripta do Limiar levando ao Poço da Galeria (sala 6); as Fendas em dois trechos (embaixo das Ruínas, caindo na Cidade; a Garganta embaixo do Ninhal, para o Abismo).
 > As áreas marcadas **núcleo** já estão no GDD (3.2); as marcadas **expansão** são novas.
 > **Mais fácil de ler:** `mapa_mundo.html` (abra no navegador). Duas vistas: o **mapa de salas** (98 salas, como o jogador vai ver o mapa: clique numa sala para ver portas e travas, aproxime e arraste) e o **mapa de áreas** (uma caixa por área). O passo a passo mostra o que cada habilidade abre. Gerado por `python3 tools/map/build_map_page.py`.
 > `mapa_mundo.png` abaixo é o mapa de salas com tudo aberto (`node tools/map/export_map_png.js`).
