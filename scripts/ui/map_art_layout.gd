@@ -1,0 +1,11 @@
+# GERADO por tools/art/process_art.py (build_map_art). Não edite à mão.
+class_name MapArtLayout
+
+## Pintura do mapa por área: px da textura por tile, margem (px) e canto do mundo (px) que fica
+## no canto da margem. px da textura = margem + (mundo - canto) / 32 * px_por_tile.
+const AREAS := {
+	"ruinas": {"ppt": 3.0, "margin": Vector2(213.0, 509.0), "world_top_left": Vector2(-192.0, -757.0), "size": Vector2(2199, 1237)},
+	"santuario": {"ppt": 5.0, "margin": Vector2(197.0, 178.0), "world_top_left": Vector2(12896.0, -5557.0), "size": Vector2(2034, 1143)},
+}
+
+const DIR := "res://assets/ui/mapa/"

@@ -1548,10 +1548,148 @@ def build_santuario() -> None:
     build_santuario_parallax()
     build_santuario_decor()
 
+
+# --- Mapa pintado (Gemini sobre os moldes de tools/map/build_map_molds.gd) ---
+MAP_SRC = SRC / "mapa"
+MAP_MOLDS = SRC / "moldes"
+MAP_OUT = ROOT / "assets" / "ui" / "mapa"
+MAP_LAYOUT_GD = ROOT / "scripts" / "ui" / "map_art_layout.gd"
+MAP_AREAS = ["ruinas", "santuario"]
+MAP_ICONS = ["ancora_acesa", "ancora_apagada", "voce", "porta", "trancada", "elevador",
+             "alcapao", "lapide", "destino", "nota", "segredo", "mercador"]
+
+
+def _fill_holes_blur(rgb: np.ndarray, hole: np.ndarray, sigma: float) -> np.ndarray:
+    """Preenche `hole` com a média borrada do que está em volta (convolução normalizada), várias vezes
+    com raio crescente até cobrir tudo: vira papel liso sem o desenho das salas."""
+    out = rgb.astype(np.float64)
+    known = (~hole).astype(np.float64)
+    todo = hole.copy()
+    s = sigma
+    while todo.any():
+        w = ndimage.gaussian_filter(known, s)
+        acc = np.dstack([ndimage.gaussian_filter(out[..., c] * known, s) for c in range(3)])
+        ok = todo & (w > 1e-3)
+        out[ok] = acc[ok] / w[ok][:, None]
+        todo &= ~ok
+        s *= 2
+    return out
+
+
+def _kill_pink_halo(rgba: np.ndarray) -> np.ndarray:
+    """Brilho/borda meio transparente que ficou rosado (o fundo magenta misturado): some."""
+    out = rgba.copy()
+    rgb = out[..., :3].astype(np.int16)
+    spill = np.minimum(rgb[..., 0], rgb[..., 2]) - rgb[..., 1]
+    pink = (spill > 25) | ((spill > 10) & (out[..., 3] < 230))
+    out[pink, 3] = 0
+    return _despill(out)
+
+
+def build_map_art() -> None:
+    """Para cada área: `papel` (a pintura sem as salas: o fundo), `completo` (a pintura inteira, recortada
+    sala a sala pelo jogo) e `tinta` (o mapa cru só com a tinta, papel transparente: o rascunho).
+    Tudo no tamanho do molde, então a escala do .json do molde vale para as três. Gera também
+    scripts/ui/map_art_layout.gd com essa escala, os ícones e as peças da moldura."""
+    import json
+    MAP_OUT.mkdir(parents=True, exist_ok=True)
+    layout = {}
+    for area in MAP_AREAS:
+        meta = json.loads((MAP_MOLDS / f"mapa_{area}_molde.json").read_text())
+        w, h = meta["size"]
+        mold = np.asarray(Image.open(MAP_MOLDS / f"mapa_{area}_molde.png").convert("L"))
+        full = np.asarray(Image.open(MAP_SRC / f"mapa_{area}_completo.jpg").convert("RGB").resize((w, h), Image.LANCZOS))
+        raw = np.asarray(Image.open(MAP_SRC / f"mapa_{area}_cru.jpg").convert("RGB").resize((w, h), Image.LANCZOS))
+        # papel: tira as salas (e a sombra/hachura em volta). A borda do buraco é irregular, a cor vem da
+        # média em volta e a textura (fibra, manchas) é copiada de outro pedaço de papel vazio.
+        rng = np.random.default_rng(7)
+        dist = ndimage.distance_transform_edt(mold >= 250)
+        wobble = ndimage.gaussian_filter(rng.normal(0, 1, (h, w)), 18) * 18 * 25
+        rooms = dist < (w * 0.035 + wobble)
+        low = _fill_holes_blur(ndimage.gaussian_filter(full.astype(np.float64), (20, 20, 0)), rooms, 60.0)
+        detail = full.astype(np.float64) - ndimage.gaussian_filter(full.astype(np.float64), (20, 20, 0))
+        detail = np.clip(detail, -18, 18)  # só a fibra e manchas leves, nada de traço
+        energy = ndimage.gaussian_filter(np.abs(detail).mean(axis=2), 12)
+        inner = np.zeros((h, w), bool)
+        inner[int(h * 0.08):int(h * 0.92), int(w * 0.06):int(w * 0.94)] = True  # longe da borda rasgada
+        plain = ~rooms & inner & (energy < np.percentile(energy[~rooms & inner], 55))
+        plain = ndimage.binary_erosion(plain, iterations=6)
+        fill_detail = np.zeros_like(detail)
+        todo = rooms.copy()
+        shifts = [(0, w // 3), (0, -w // 3), (h // 3, 0), (-h // 3, 0), (h // 3, w // 3), (-h // 3, -w // 3),
+                  (h // 3, -w // 3), (-h // 3, w // 3), (0, w // 2), (0, -w // 2), (h // 2, 0), (-h // 2, 0)]
+        shifts += [(int(dy), int(dx) * 2) for dy, dx in rng.integers(-h // 2, h // 2, (40, 2))]
+        for dy, dx in shifts:
+            src_known = np.roll(plain, (-dy, -dx), axis=(0, 1))
+            ok = todo & src_known
+            fill_detail[ok] = np.roll(detail, (-dy, -dx), axis=(0, 1))[ok]
+            todo &= ~ok
+        paper = np.where(rooms[..., None], low + fill_detail * 0.8, full.astype(np.float64))
+        Image.fromarray(paper.clip(0, 255).astype(np.uint8)).save(MAP_OUT / f"mapa_{area}_papel.jpg", quality=90)
+        Image.fromarray(full).save(MAP_OUT / f"mapa_{area}_completo.jpg", quality=92)
+        # tinta: o quanto cada pixel é mais escuro que o papel em volta vira opacidade
+        lum = raw.astype(np.float64).mean(axis=2)
+        local = ndimage.maximum_filter(ndimage.median_filter(lum, 9), 25)
+        local = ndimage.gaussian_filter(local, 8)
+        a = np.clip((local - lum) / np.maximum(local * 0.55, 1) - 0.06, 0, 1) / 0.94
+        ink = np.dstack([np.full((h, w), c) for c in (52, 38, 28)] + [a * 255]).astype(np.uint8)
+        Image.fromarray(ink).save(MAP_OUT / f"mapa_{area}_tinta.png", optimize=True)
+        layout[area] = (meta["px_per_tile"], meta["margin"], meta["world_top_left"], (w, h))
+        print("mapa", area, w, "x", h)
+
+    # ícones: grade 4 x 3 de células 500 x 500; o nome escrito embaixo de cada um fica de fora
+    sheet = _kill_pink_halo(key_color(MAP_SRC / "mapa_icones.jpg", TEAL, MAGENTA, solid_core=True))
+    cw, ch = sheet.shape[1] // 4, sheet.shape[0] // 3
+    for i, name in enumerate(MAP_ICONS):
+        x, y = (i % 4) * cw, (i // 4) * ch
+        cell = sheet[y:y + int(ch * 0.79), x:x + cw].copy()
+        lab, n = ndimage.label(cell[..., 3] > 40, structure=np.ones((3, 3)))
+        if n:  # só a maior peça (e o que estiver colado nela): tira restos da letra
+            sizes = ndimage.sum(np.ones(lab.shape), lab, index=np.arange(1, n + 1))
+            keep = ndimage.binary_dilation(lab == int(np.argmax(sizes)) + 1, iterations=12)
+            cell[~keep, 3] = 0
+        icon = crop_alpha(cell, 2)
+        s = 64 / max(icon.shape[:2])
+        _save_rgba(_resized(icon, max(1, round(icon.shape[1] * s)), max(1, round(icon.shape[0] * s))), MAP_OUT / f"icone_{name}.png")
+
+    # moldura: 4 cantos, a cartela do título, a rosa dos ventos e um trecho de borda
+    rgba, boxes = _sheet_objects(MAP_SRC / "mapa_moldura.jpg", 20000)
+    rgba = _kill_pink_halo(rgba)
+    H, W = rgba.shape[:2]
+    pieces = {}
+    for b in boxes:
+        cy, cx = (b[0].start + b[0].stop) / 2, (b[1].start + b[1].stop) / 2
+        bw, bh = b[1].stop - b[1].start, b[0].stop - b[0].start
+        if bw > W * 0.4:
+            name = "cartela" if cy < H / 2 else "borda"
+        elif abs(cx - W / 2) < W * 0.15:
+            name = "rosa"
+        else:
+            name = "canto_" + ("c" if cy < H / 2 else "b") + ("e" if cx < W / 2 else "d")
+        pieces[name] = crop_alpha(rgba[b], 2)
+    for name, img in pieces.items():
+        s = 0.5
+        _save_rgba(_resized(img, round(img.shape[1] * s), round(img.shape[0] * s)), MAP_OUT / f"moldura_{name}.png")
+
+    lines = ["# GERADO por tools/art/process_art.py (build_map_art). Não edite à mão.",
+             "class_name MapArtLayout", "",
+             "## Pintura do mapa por área: px da textura por tile, margem (px) e canto do mundo (px) que fica",
+             "## no canto da margem. px da textura = margem + (mundo - canto) / 32 * px_por_tile.",
+             "const AREAS := {"]
+    for area, (ppt, margin, wtl, size) in layout.items():
+        lines.append(f'\t"{area}": {{"ppt": {float(ppt)}, "margin": Vector2({margin[0]}, {margin[1]}), '
+                     f'"world_top_left": Vector2({wtl[0]}, {wtl[1]}), "size": Vector2({size[0]}, {size[1]})}},')
+    lines += ["}", "", 'const DIR := "res://assets/ui/mapa/"', ""]
+    MAP_LAYOUT_GD.write_text("\n".join(lines))
+    print("pecas da moldura:", sorted(pieces))
+
 if __name__ == "__main__":
     # `python3 tools/art/process_art.py santuario` refaz só a arte do Santuário
     if sys.argv[1:] == ["santuario"]:
         build_santuario()
+        sys.exit(0)
+    if sys.argv[1:] == ["mapa"]:
+        build_map_art()
         sys.exit(0)
     if sys.argv[1:] == ["ruinas_muito_longe"]:
         build_ruins_very_far()

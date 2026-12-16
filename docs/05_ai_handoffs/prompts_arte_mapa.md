@@ -1,5 +1,7 @@
 # Prompts de arte — Mapa pintado (Gemini)
 
+> **Status: Ruínas e Santuário gerados e no jogo (16/12/2026)**, mais a moldura e os ícones. Para uma área nova: gere o molde, faça M1 e M2 e rode `python3 tools/art/process_art.py mapa` (acrescente a área em `MAP_AREAS`).
+
 > Pedido do dev (16/12/2026): um mapa **bonito e no estilo do jogo**, em duas versões por área:
 > - **Mapa cru** (o que o Cartógrafo vende): só o traço a tinta, sem cor, com cara de inacabado.
 > - **Mapa completo**: o mesmo desenho, **pintado**. O jogador libera sala por sala: explora a sala e,

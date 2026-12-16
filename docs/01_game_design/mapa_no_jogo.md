@@ -13,7 +13,7 @@ do fim de cada área, que marca o próximo destino.
 | Fonte | Quando | O que mostra |
 |---|---|---|
 | **Rascunho automático** | toda sala por onde o jogador passa | só o contorno da sala, apagado, sem portas, travas nem segredos |
-| **Mapa do Cartógrafo** | grátis no 1º encontro (Santuário + Ruínas); comprado com Eco (cada área nova) | a área inteira, limpa: salas não visitadas também (mais apagadas), portas, travas (bolinha da cor da habilidade), Âncoras, lápides |
+| **Mapa do Cartógrafo** | grátis no 1º encontro (Santuário + Ruínas); comprado com Eco (cada área nova) | a área **quase** inteira (✅ dev, 16/12: como no Hollow Knight, o mapa dele **não tem todas as salas**; as que ele não alcançou, como segredos, salas atrás de habilidades e cantos perigosos, só entram no mapa quando o jogador passa por elas): salas não visitadas (mais apagadas), portas, travas (bolinha da cor da habilidade), Âncoras, lápides |
 | **Visão do fim de área** | ao ver a visão (ex.: sala 9 das Ruínas) | um **marco de destino** na sala onde a história continua (a visão das Ruínas marca a Praça do Santuário). Não revela salas |
 
 Regras:
@@ -49,11 +49,11 @@ espírito do Cornifer do Hollow Knight, com profundidade própria. **Nome e hist
 - **Ele cria coragem:** em cada área seguinte ele está um pouco mais fundo ("fui um pouco mais longe dessa vez").
 
 ### 3.3 Profundidade: a história dele (✅ aprovada pelo dev, 16/12; missão que acompanha o backtracking)
-- Ele não era o explorador da dupla: era quem desenhava. Quem ia na frente era a **irmã mais velha** (❓ nome), que
+- Ele não era o explorador da dupla: era quem desenhava. Quem ia na frente era a **irmã mais velha, Lira** (✅ dev, 16/12), que
   desceu rumo ao Abismo e não voltou. Ele vende mapas aos Vagantes esperando que alguém chegue aonde ele não chegou.
 - Ela deixava uma **marca de trilha** riscada nas paredes. O jogador acha essas marcas em várias áreas, muitas em
   lugares que só se alcançam **voltando com habilidades novas**; cada marca achada aparece no mapa e abre uma conversa.
-- A última marca leva ao que restou dela (❓: a lanterna dela, a irmã como Vagante Partida, ou um eco que fala). O que o
+- A última marca leva ao que restou dela: ✅ **só a lanterna dela** (dev, 16/12). O que o
   jogador conta a ele decide o fim dele: ele **desce sozinho e termina o último mapa** (o do Núcleo), ou **desiste**
   e fica no Santuário, só vendendo.
 

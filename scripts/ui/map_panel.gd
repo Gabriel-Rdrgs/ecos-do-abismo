@@ -5,8 +5,12 @@ class_name MapPanel
 ## (data/world_map.tres, WorldMapData), só as salas por onde o player já passou
 ## (GameManager.visited_rooms): o RASCUNHO — o contorno das paredes e o vão por dentro, sem portas,
 ## travas nem segredos (decisão do dev de 16/12, docs/01_game_design/mapa_no_jogo.md).
-## Sala visitada e ainda não "passada a limpo" aparece fraca; ao descansar numa Âncora ela fica firme
-## (GameManager.mapped_rooms). Marcas: o player (ponto teal pulsando) e as Âncoras acesas (losango dourado).
+## Arte pintada (assets/ui/mapa/, recortada por tools/art/process_art.py `mapa`; escala em MapArtLayout):
+## embaixo, o papel de cada área (a pintura sem as salas); por cima, cada sala visitada mostra o pedaço dela:
+## - visitada e ainda não "passada a limpo": o traço a tinta do mapa cru (rascunho);
+## - passada a limpo (descansou numa Âncora, GameManager.mapped_rooms): o pedaço do mapa pintado.
+## Área sem arte: desenho simples (linhas), mais fraco enquanto não passada a limpo.
+## Marcas: o player (alfinete teal) e as Âncoras acesas (altar com chama).
 ## Analógico esquerdo / teclas de andar arrastam o mapa; Esc ou "Voltar" fecha (sinal `closed`).
 ## O mapa limpo do Cartógrafo e o marco de destino da visão entram depois.
 
@@ -42,21 +46,24 @@ var _textures: Dictionary = {} # cena -> ImageTexture (cache: o desenho de uma s
 var _player_world := Vector2.INF
 var _current_scene := ""
 var _time := 0.0
+var _art: Dictionary = {} # área -> {papel, completo, tinta: Texture2D} (só as que têm arte)
 
 func _ready() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var title := _label("Mapa", 40, COLOR_TEXT)
-	title.add_theme_color_override("font_outline_color", Color(0.04, 0.04, 0.06))
-	title.add_theme_constant_override("outline_size", 6)
-	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	title.position = Vector2(0, 52)
-	title.size = Vector2(1152, 56)
-	add_child(title)
-	_area_label = _label("", 18, COLOR_SUB)
+	# o nome da área numa cartela de pergaminho (o "Mapa" já está na aba de cima)
+	var cartouche := _icon_rect("moldura_cartela.png", 92.0)
+	cartouche.stretch_mode = TextureRect.STRETCH_SCALE
+	cartouche.custom_minimum_size = Vector2(400, 92)
+	cartouche.size = cartouche.custom_minimum_size
+	cartouche.position = Vector2(576 - 200, 36)
+	cartouche.z_index = 1 # por cima da borda da moldura
+	add_child(cartouche)
+	_area_label = _label("", 22, Color(0.22, 0.15, 0.1))
 	_area_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	_area_label.position = Vector2(0, 96)
-	_area_label.size = Vector2(1152, 24)
+	_area_label.position = Vector2(0, 63)
+	_area_label.size = Vector2(1152, 32)
+	_area_label.z_index = 1
 	add_child(_area_label)
 
 	_view = Control.new()
@@ -65,7 +72,10 @@ func _ready() -> void:
 	_view.clip_contents = true
 	_view.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_view.draw.connect(_draw_map)
+	_view.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
 	add_child(_view)
+	_load_art()
+	_add_frame()
 	_empty_label = _label("Nada explorado ainda.", 20, COLOR_SUB)
 	_empty_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_empty_label.position = Vector2(VIEW_RECT.position.x, VIEW_RECT.get_center().y - 14)
@@ -83,7 +93,11 @@ func _ready() -> void:
 	pan.actions = [&"move_left", &"move_right", &"move_up", &"move_down"]
 	pan.glyph_size = 26.0
 	legend.add_child(pan)
-	legend.add_child(_label("mover o mapa      ●  você      ◆  Âncora acesa", 16, COLOR_SUB))
+	legend.add_child(_label("mover o mapa    ", 16, COLOR_SUB))
+	legend.add_child(_icon_rect("icone_voce.png", 26.0))
+	legend.add_child(_label("você    ", 16, COLOR_SUB))
+	legend.add_child(_icon_rect("icone_ancora_acesa.png", 26.0))
+	legend.add_child(_label("Âncora acesa", 16, COLOR_SUB))
 
 	_back = Button.new()
 	_back.text = "Voltar"
@@ -143,27 +157,121 @@ func to_view(world: Vector2) -> Vector2:
 	return (world - center) * (SCALE / WorldMapData.TILE) + VIEW_RECT.size / 2.0
 
 func _draw_map() -> void:
-	_view.draw_rect(Rect2(Vector2.ZERO, VIEW_RECT.size), Color(0.02, 0.025, 0.035, 0.88))
-	for r: Dictionary in visible_rooms():
+	_view.draw_rect(Rect2(Vector2.ZERO, VIEW_RECT.size), Color(0.02, 0.025, 0.035, 0.92))
+	var rooms := visible_rooms()
+	# papel das áreas com sala visível (a do player por último, por cima)
+	var areas: Array[String] = []
+	for r: Dictionary in rooms:
+		if _art.has(r["area"]) and not areas.has(r["area"]):
+			areas.append(r["area"])
+	var here_area: String = data.room(_current_scene).get("area", "") if data != null else ""
+	if areas.has(here_area):
+		areas.erase(here_area)
+		areas.append(here_area)
+	for area in areas:
+		var layout: Dictionary = MapArtLayout.AREAS[area]
+		var tex: Texture2D = _art[area]["papel"]
+		var top_left := to_view(_art_to_world(layout, Vector2.ZERO))
+		_view.draw_texture_rect(tex, Rect2(top_left, (layout["size"] as Vector2) * _art_scale(layout)), false)
+	for r: Dictionary in rooms:
 		var wr := WorldMapData.world_rect(r)
 		var rect := Rect2(to_view(wr.position), wr.size * (SCALE / WorldMapData.TILE))
-		var tint := Color.WHITE if r["scene"] == _current_scene else Color(0.85, 0.85, 0.85)
-		if not GameManager.mapped_rooms.has(r["scene"]):
-			tint.a = SKETCH_ALPHA # rascunho: ainda não descansou desde que passou por ela
-		_view.draw_texture_rect(_room_texture(r), rect, false, tint)
+		var mapped := GameManager.mapped_rooms.has(r["scene"])
+		if _art.has(r["area"]):
+			var layout: Dictionary = MapArtLayout.AREAS[r["area"]]
+			var src := Rect2(_world_to_art(layout, wr.position), wr.size / WorldMapData.TILE * float(layout["ppt"]))
+			# rascunho = só a tinta do mapa cru; passada a limpo = o pedaço pintado
+			_view.draw_texture_rect_region(_art[r["area"]]["completo" if mapped else "tinta"], rect, src)
+		else:
+			var tint := Color.WHITE if r["scene"] == _current_scene else Color(0.85, 0.85, 0.85)
+			if not mapped:
+				tint.a = SKETCH_ALPHA
+			_view.draw_texture_rect(_room_texture(r), rect, false, tint)
 		for a: Dictionary in r["anchors"]:
 			if GameManager.lit_checkpoints.has(r["scene"] + GameManager.KEY_SEPARATOR + str(a["path"])):
 				_draw_anchor(to_view((r["origin"] as Vector2) + (a["pos"] as Vector2)))
 	if _player_world != Vector2.INF:
 		var p := to_view(_player_world)
 		var pulse := 1.0 + 0.25 * sin(_time * 5.0)
-		_view.draw_circle(p, 7.0 * pulse, Color(COLOR_PLAYER, 0.25))
-		_view.draw_circle(p, 4.0, COLOR_PLAYER)
-	_view.draw_rect(Rect2(Vector2.ZERO, VIEW_RECT.size), COLOR_FRAME, false, 2.0)
+		_view.draw_circle(p, 9.0 * pulse, Color(COLOR_PLAYER, 0.22))
+		var pin: Texture2D = _icon("icone_voce.png")
+		if pin != null:
+			var h := 30.0
+			var w := h * pin.get_width() / pin.get_height()
+			_view.draw_texture_rect(pin, Rect2(p - Vector2(w / 2.0, h), Vector2(w, h)), false) # a ponta marca o lugar
+		else:
+			_view.draw_circle(p, 4.0, COLOR_PLAYER)
 
 func _draw_anchor(p: Vector2) -> void:
+	var icon: Texture2D = _icon("icone_ancora_acesa.png")
+	if icon != null:
+		var h := 22.0
+		var w := h * icon.get_width() / icon.get_height()
+		_view.draw_texture_rect(icon, Rect2(p - Vector2(w / 2.0, h), Vector2(w, h)), false) # base no chão
+		return
 	var d := 5.0
 	_view.draw_colored_polygon(PackedVector2Array([p + Vector2(0, -d), p + Vector2(d, 0), p + Vector2(0, d), p + Vector2(-d, 0)]), COLOR_ANCHOR)
+
+## px da textura da área -> mundo, e o contrário (MapArtLayout: px = margem + (mundo - canto) / 32 * ppt).
+func _art_to_world(layout: Dictionary, px: Vector2) -> Vector2:
+	return (layout["world_top_left"] as Vector2) + (px - (layout["margin"] as Vector2)) / float(layout["ppt"]) * WorldMapData.TILE
+
+func _world_to_art(layout: Dictionary, world: Vector2) -> Vector2:
+	return (layout["margin"] as Vector2) + (world - (layout["world_top_left"] as Vector2)) / WorldMapData.TILE * float(layout["ppt"])
+
+## Pixels da vista por pixel da textura.
+func _art_scale(layout: Dictionary) -> float:
+	return SCALE / float(layout["ppt"])
+
+func _load_art() -> void:
+	for area: String in MapArtLayout.AREAS:
+		var pack := {}
+		for kind: String in ["papel", "completo", "tinta"]:
+			var ext := ".png" if kind == "tinta" else ".jpg"
+			var path := MapArtLayout.DIR + "mapa_%s_%s%s" % [area, kind, ext]
+			if not ResourceLoader.exists(path):
+				break
+			pack[kind] = load(path)
+		if pack.size() == 3:
+			_art[area] = pack
+
+func _icon(file: String) -> Texture2D:
+	var path := MapArtLayout.DIR + file
+	return load(path) as Texture2D if ResourceLoader.exists(path) else null
+
+## TextureRect com a altura dada (largura pela proporção da imagem).
+func _icon_rect(file: String, height: float) -> TextureRect:
+	var rect := TextureRect.new()
+	rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	rect.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	rect.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	var tex := _icon(file)
+	rect.texture = tex
+	var w := height * tex.get_width() / tex.get_height() if tex != null else height
+	rect.custom_minimum_size = Vector2(w, height)
+	rect.size = rect.custom_minimum_size
+	return rect
+
+## Moldura de ferro e ouro em volta da vista: os 4 cantos, as bordas de cima e de baixo e a rosa dos ventos.
+func _add_frame() -> void:
+	var v := VIEW_RECT
+	for side: float in [v.position.y - 12.0, v.end.y - 11.0]:
+		var bar := _icon_rect("moldura_borda.png", 23.0)
+		bar.stretch_mode = TextureRect.STRETCH_SCALE
+		bar.position = Vector2(v.position.x + 40.0, side)
+		bar.size = Vector2(v.size.x - 80.0, 23.0)
+		add_child(bar)
+	var c := 92.0
+	var corners := {"ce": v.position + Vector2(-14, -14), "cd": Vector2(v.end.x - c + 14, v.position.y - 14),
+		"be": Vector2(v.position.x - 14, v.end.y - c + 14), "bd": v.end - Vector2(c - 14, c - 14)}
+	for k: String in corners:
+		var corner := _icon_rect("moldura_canto_%s.png" % k, c)
+		corner.position = corners[k]
+		add_child(corner)
+	var rose := _icon_rect("moldura_rosa.png", 78.0)
+	rose.position = v.end - Vector2(rose.size.x + 34.0, 78.0 + 30.0)
+	rose.modulate = Color(1, 1, 1, 0.9)
+	add_child(rose)
 
 ## Desenho de uma sala, 1 pixel por tile: parede que encosta no vão = linha clara; plataforma = linha
 ## mais fraca; vão = preenchimento escuro; pedra maciça = nada.
