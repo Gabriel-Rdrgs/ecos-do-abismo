@@ -5,11 +5,15 @@ class_name VisionTrigger
 ## a tela clareia em branco e a cutscene `cutscene` toca com o jogo pausado. No fim a tela volta,
 ## ele se levanta e o controle volta. Guarda-se como "coletada" (salva): não repete.
 ## Roteiro: docs/01_game_design/roteiro_cutscenes.md.
+## A visão mostra para onde ir: `destination_scene` ganha o marco de destino no mapa (estrela dourada),
+## que some quando o player entra na sala.
 
 signal vision_started
 signal vision_finished
 
 @export var cutscene: CutsceneData
+## Sala que a visão marca no mapa (vazio = nenhuma).
+@export_file("*.tscn") var destination_scene: String = ""
 ## Tempo ajoelhado antes do clarão (s).
 @export var kneel_time: float = 1.1
 @export var white_time: float = 0.9
@@ -45,7 +49,9 @@ func _on_body_entered(body: Node2D) -> void:
 	_started = true
 	_player = player
 	_visuals = player.get_node("Visuals") as PlayerVisuals
-	GameManager.register_collected(self, player)
+	if not destination_scene.is_empty() and not GameManager.visited_rooms.has(destination_scene):
+		GameManager.set_flag(GameManager.DESTINATION_PREFIX + destination_scene)
+	GameManager.register_collected(self, player) # salva (o marco junto)
 	player.transition.hold()
 	_visuals.play_scripted(&"rest", &"rest_loop") # ajoelha e respira
 	vision_started.emit()

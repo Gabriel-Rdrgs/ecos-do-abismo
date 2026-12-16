@@ -411,7 +411,8 @@ func light_shaft(x: float, top_y: float, floor_y: float) -> void:
 	l.set("length", floor_y - top_y + 40.0)
 
 ## Área da visão (VisionTrigger) nas colunas c0..c1, do chão da linha floor_row até 4 tiles acima.
-func vision_trigger(c0: int, c1: int, floor_row: int, cutscene: String) -> void:
+## `destination`: sala que a visão marca no mapa.
+func vision_trigger(c0: int, c1: int, floor_row: int, cutscene: String, destination: String = "") -> void:
 	var v := Area2D.new()
 	v.name = "Visao"
 	v.set_script(load("res://scripts/world/vision_trigger.gd"))
@@ -421,6 +422,8 @@ func vision_trigger(c0: int, c1: int, floor_row: int, cutscene: String) -> void:
 	v.monitorable = false
 	own(v, room)
 	v.set("cutscene", load(cutscene))
+	if not destination.is_empty():
+		v.set("destination_scene", destination)
 	var shape := CollisionShape2D.new()
 	shape.name = "CollisionShape2D"
 	var rect := RectangleShape2D.new()

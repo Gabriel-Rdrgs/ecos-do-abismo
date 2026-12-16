@@ -11,7 +11,8 @@ class_name MapPanel
 ## - passada a limpo (descansou numa Âncora, GameManager.mapped_rooms): o pedaço do mapa pintado;
 ## - só no mapa do Cálamo (comprado/ganho, ainda não visitada): o traço a tinta, mais apagado.
 ## Área sem arte: desenho simples (linhas), mais fraco enquanto não passada a limpo.
-## Marcas: o player (alfinete teal) e as Âncoras acesas (altar com chama).
+## Marcas: o player (alfinete teal), as Âncoras acesas (altar com chama) e o marco de destino deixado por
+## uma visão (estrela dourada pulsando, na Âncora da sala ou no meio dela; GameManager.destinations()).
 ## Analógico esquerdo / teclas de andar arrastam o mapa; Esc ou "Voltar" fecha (sinal `closed`).
 ## O mapa limpo do Cartógrafo e o marco de destino da visão entram depois.
 
@@ -49,6 +50,7 @@ var _textures: Dictionary = {} # cena -> ImageTexture (cache: o desenho de uma s
 var _player_world := Vector2.INF
 var _current_scene := ""
 var _time := 0.0
+var _icons: Dictionary = {} # arquivo -> Texture2D
 var _art: Dictionary = {} # área -> {papel, completo, tinta: Texture2D} (só as que têm arte)
 
 func _ready() -> void:
@@ -122,7 +124,7 @@ func open(player: Player) -> void:
 		_player_world = (here["origin"] as Vector2) + player.global_position
 		center = _player_world
 	_area_label.text = AREA_NAMES.get(here.get("area", ""), "")
-	_empty_label.visible = visible_rooms().is_empty()
+	_empty_label.visible = visible_rooms().is_empty() and GameManager.destinations().is_empty()
 	visible = true
 	_back.grab_focus()
 	_view.queue_redraw()
@@ -164,7 +166,12 @@ func _draw_map() -> void:
 	var rooms := visible_rooms()
 	# papel das áreas com sala visível (a do player por último, por cima)
 	var areas: Array[String] = []
-	for r: Dictionary in rooms:
+	var marked: Array[Dictionary] = []
+	for scene: String in GameManager.destinations():
+		var d := data.room(scene)
+		if not d.is_empty():
+			marked.append(d)
+	for r: Dictionary in rooms + marked:
 		if _art.has(r["area"]) and not areas.has(r["area"]):
 			areas.append(r["area"])
 	var here_area: String = data.room(_current_scene).get("area", "") if data != null else ""
@@ -194,6 +201,8 @@ func _draw_map() -> void:
 		for a: Dictionary in r["anchors"]:
 			if GameManager.lit_checkpoints.has(r["scene"] + GameManager.KEY_SEPARATOR + str(a["path"])):
 				_draw_anchor(to_view((r["origin"] as Vector2) + (a["pos"] as Vector2)))
+	for d: Dictionary in marked:
+		_draw_destination(to_view(destination_point(d)))
 	if _player_world != Vector2.INF:
 		var p := to_view(_player_world)
 		var pulse := 1.0 + 0.25 * sin(_time * 5.0)
@@ -205,6 +214,23 @@ func _draw_map() -> void:
 			_view.draw_texture_rect(pin, Rect2(p - Vector2(w / 2.0, h), Vector2(w, h)), false) # a ponta marca o lugar
 		else:
 			_view.draw_circle(p, 4.0, COLOR_PLAYER)
+
+## Onde fica o marco de destino da sala: na Âncora (se tiver) ou no meio da sala.
+func destination_point(r: Dictionary) -> Vector2:
+	var anchors: Array = r["anchors"]
+	if not anchors.is_empty():
+		return (r["origin"] as Vector2) + (anchors[0]["pos"] as Vector2) + Vector2(0, -12)
+	return WorldMapData.world_rect(r).get_center()
+
+func _draw_destination(p: Vector2) -> void:
+	var pulse := 1.0 + 0.12 * sin(_time * 3.0)
+	_view.draw_circle(p, 24.0 * pulse, Color(1.0, 0.85, 0.45, 0.22))
+	var icon: Texture2D = _icon("icone_destino.png")
+	var s := 40.0 * pulse
+	if icon != null:
+		_view.draw_texture_rect(icon, Rect2(p - Vector2(s, s) / 2.0, Vector2(s, s)), false)
+	else:
+		_view.draw_circle(p, 6.0, COLOR_ANCHOR)
 
 func _draw_anchor(p: Vector2) -> void:
 	var icon: Texture2D = _icon("icone_ancora_acesa.png")
@@ -239,9 +265,13 @@ func _load_art() -> void:
 		if pack.size() == 3:
 			_art[area] = pack
 
+## Ícone guardado no cache: textura desenhada com draw_* precisa de alguém segurando a referência até o
+## quadro ser desenhado (senão vira um quadrado branco).
 func _icon(file: String) -> Texture2D:
-	var path := MapArtLayout.DIR + file
-	return load(path) as Texture2D if ResourceLoader.exists(path) else null
+	if not _icons.has(file):
+		var path := MapArtLayout.DIR + file
+		_icons[file] = load(path) as Texture2D if ResourceLoader.exists(path) else null
+	return _icons[file]
 
 ## TextureRect com a altura dada (largura pela proporção da imagem).
 func _icon_rect(file: String, height: float) -> TextureRect:

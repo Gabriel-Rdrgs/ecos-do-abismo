@@ -19,6 +19,8 @@ const ROOM_FADE_IN_TIME: float = 0.4
 const ROOM_EXIT_FADE_DELAY: float = 0.15
 ## Separa a cena do caminho do nó nas chaves de lit_checkpoints e collected_items.
 const KEY_SEPARATOR: String = "::"
+## Marco de destino no mapa (deixado por uma visão): story flag "destino::<cena>"; some ao entrar na sala.
+const DESTINATION_PREFIX: String = "destino::"
 
 ## Como o player chega na próxima fase carregada (begin_level).
 enum Arrival { NONE, ENTRY, RESPAWN }
@@ -140,6 +142,7 @@ func begin_level(level: Node, player: Player, default_spawn: Vector2) -> void:
     _apply_room_state(level)
     if not level.scene_file_path.is_empty() and not visited_rooms.has(level.scene_file_path):
         visited_rooms.append(level.scene_file_path)
+    story_flags.erase(DESTINATION_PREFIX + level.scene_file_path) # chegou ao destino
     _is_traveling = false
     _screen_fade.fade_in(ROOM_FADE_IN_TIME)
 
@@ -227,6 +230,14 @@ func has_flag(flag: String) -> bool:
 func set_flag(flag: String) -> void:
     if not story_flags.has(flag):
         story_flags.append(flag)
+
+## Cenas marcadas como destino no mapa.
+func destinations() -> Array[String]:
+    var list: Array[String] = []
+    for flag: String in story_flags:
+        if flag.begins_with(DESTINATION_PREFIX):
+            list.append(flag.trim_prefix(DESTINATION_PREFIX))
+    return list
 
 ## Item pego uma vez só (ex.: AmberVein): guarda o caminho e salva na hora.
 func register_collected(item: Node, player: Player) -> void:

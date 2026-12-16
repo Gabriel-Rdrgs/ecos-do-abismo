@@ -53,8 +53,14 @@ func _check_data() -> void:
 func _check_visits() -> void:
 	var gm := root.get_node("GameManager")
 	gm.call("new_game")
+	var vision: Node = (load("res://scenes/world/ruinas/ruinas_09_visao.tscn") as PackedScene).instantiate()
+	check(vision.get_node("Visao").get("destination_scene") == PRACA, "a visão das Ruínas marca a Praça do Santuário")
+	vision.free()
+	gm.call("set_flag", "destino::" + PRACA)
+	check((gm.call("destinations") as Array).has(PRACA), "o marco de destino entra na lista do mapa")
 	change_scene_to_file(PRACA)
 	await create_timer(0.6).timeout
+	check(not (gm.call("destinations") as Array).has(PRACA), "chegando à Praça, o marco some")
 	var visited: Array = gm.get("visited_rooms")
 	check(visited.has(PRACA), "a sala onde se entra fica marcada como visitada")
 	check(not visited.has(ESCADA), "a sala ainda não visitada não está marcada")

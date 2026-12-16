@@ -225,7 +225,8 @@ func _run() -> void:
 	place_marks()
 	door_left(4, "ruinas_08_arena.tscn")
 	inst("res://scenes/world/ability_pickup.tscn", room.get_node("Items"), "DashColossoVeloz", Vector2(mx(15), fy(2) - 40))
-	vision_trigger(6, 9, 4, "res://data/cutscenes/visao_ruinas.tres")
+	vision_trigger(6, 9, 4, "res://data/cutscenes/visao_ruinas.tres",
+		"res://scenes/world/santuario/santuario_02_praca.tscn") # a visão mostra a Praça do Santuário
 	shaft_up(19, 22, -7, "res://scenes/world/santuario/santuario_01_escada.tscn", "da_visao", "da_escada")
 	echo_draft(19, 22, fy(4), fy(-12))
 	light_shaft(cx(20.5), fy(-7), fy(4))

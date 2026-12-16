@@ -157,6 +157,7 @@ collision_layer = 0
 monitorable = false
 script = ExtResource("18_8im2g")
 cutscene = ExtResource("19_2v2ky")
+destination_scene = "res://scenes/world/santuario/santuario_02_praca.tscn"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Visao" unique_id=741384117]
 shape = SubResource("RectangleShape2D_2w2a5")

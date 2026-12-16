@@ -187,7 +187,7 @@ Itens organizados por prioridade e área. Cada item deve ser pequeno o suficient
 - [x] Como o mapa aparece no jogo (dev, 16/12): rascunho automático + Cartógrafo + marco de destino da visão (`mapa_no_jogo.md`)
 - [x] Posição das salas no mundo: montada sozinha pelas portas (`tools/map/build_world_map.gd`), em vez de acertar o `mapa_mundo.json` à mão
 - [x] Tela de mapa no jogo (aba do inventário, Select) com o rascunho automático das salas visitadas (`MapPanel`, `data/world_map.tres`)
-- [ ] Marco de destino da visão (sala 9 marca a Praça do Santuário)
+- [x] Marco de destino da visão (sala 9 marca a Praça do Santuário)
 - [ ] Cartógrafo **Cálamo** (nome e história aprovados 16/12: a irmã Lira, e no fim da trilha resta só a lanterna dela) → ✅ arte e presença na banca (`scenes/npc/calamo.tscn`) → ✅ conversa (DialogBox) e os mapas grátis → loja (ainda não existe sistema de NPC nem de loja). Proposta: `mapa_no_jogo.md` seção 3
 - [x] Arte do mapa no jogo (Gemini): papel, traço a tinta (rascunho), pintura (passada a limpo), moldura e ícones
 - [x] Mapa do Cálamo: as salas que ele percorreu aparecem apagadas (`CartographerMaps`, sala de fora em `skip`)
