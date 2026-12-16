@@ -5,7 +5,7 @@ class_name ElevatorConsole
 ## painel e a plataforma parada ali. Avisos (WorldPrompt), conforme o estado:
 ##   - falta o requisito (`required_ability`, ex.: a chave da Vila) → `missing_text`, sem tecla;
 ##   - preso pela trava (ElevatorLock): `can_unlock` → "[E] Destravar"; senão `locked_text`;
-##   - plataforma aqui → "[E] Subir/Descer" (manda para a outra parada; quem está em cima vai junto);
+##   - plataforma aqui → nada (basta subir nela: ela parte sozinha, ver MovingPlatform);
 ##   - plataforma longe → "[E] Chamar" (traz para esta parada).
 ## Tudo por sinais (entrar/sair da zona, plataforma partiu/chegou, trava solta): nada de polling.
 ## Arte (A1): pedestal com alavanca; fechadura apagada enquanto falta o requisito, acesa (teal) quando pode usar.
@@ -18,8 +18,6 @@ class_name ElevatorConsole
 @export var required_ability: StringName = &""
 @export var missing_text: String = "Trancado"
 @export var locked_text: String = "Preso lá em cima"
-## Texto do "usar" (a outra parada fica acima ou abaixo).
-@export var ride_text: String = "Subir"
 
 const PROMPT_SCENE: PackedScene = preload("res://scenes/world/world_prompt.tscn")
 const ART_LOCKED: Texture2D = preload("res://assets/sprites/world/santuario/elevador_painel.png")
@@ -79,7 +77,7 @@ func _refresh() -> void:
 	elif _is_locked():
 		prompt.show_text("Destravar" if can_unlock else locked_text, can_unlock)
 	elif platform.stop == stop:
-		prompt.show_text(ride_text, true)
+		prompt.visible = false
 	else:
 		prompt.show_text("Chamar", true)
 
@@ -98,7 +96,9 @@ func use() -> bool:
 			return false
 		lock.release()
 		return true
-	platform.go_to(1 - stop if platform.stop == stop else stop)
+	if platform.stop == stop:
+		return false # já está aqui: é só subir
+	platform.go_to(stop)
 	return true
 
 func _draw() -> void:

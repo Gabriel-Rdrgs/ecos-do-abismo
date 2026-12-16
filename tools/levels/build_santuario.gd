@@ -105,7 +105,7 @@ func _run() -> void:
 	begin_room("Santuario04Fenda", "04_fenda.txt")
 	door_left(8, "santuario_02_praca.tscn")
 	var lift: Node = moving_platform("Elevador", 32, 8, 0.0, 96.0)
-	elevator_console("PainelDoElevador", 29, 8, 28, 36, lift, 0, false, "Descer",
+	elevator_console("PainelDoElevador", 29, 8, 28, 36, lift, 0, false,
 		&"chave_elevador", "Trancado: falta a Chave do Elevador")
 	sealed_hatch("Alcapao", 58, 61, -2, 8)
 	lore_stone("estela_fenda", cx(81) + 16, fy(14))
@@ -129,8 +129,9 @@ func _run() -> void:
 	lock.set_script(load("res://scripts/world/elevator_lock.gd"))
 	lock.position = Vector2(cx(48) - 10, fy(-49) - 2)
 	own(lock, room)
-	elevator_console("PainelDeCima", 39, -49, 37, 47, tower_lift, 0, true, "Descer", &"", "", lock)
-	elevator_console("PainelDeBaixo", 39, 4, 37, 47, tower_lift, 1, false, "Subir", &"", "", lock)
+	tower_lift.set("lock_path", tower_lift.get_path_to(lock))
+	elevator_console("PainelDeCima", 39, -49, 37, 47, tower_lift, 0, true, &"", "", lock)
+	elevator_console("PainelDeBaixo", 39, 4, 37, 47, tower_lift, 1, false, &"", "", lock)
 	var bell := Node2D.new()
 	bell.name = "Sino"
 	bell.set_script(load("res://scripts/world/bell_prop.gd"))
@@ -191,7 +192,7 @@ func npc_spot(node_name: String, npc_id: StringName, kind: String, c: int, floor
 	n.set("kind", kind)
 
 ## Elevador (MovingPlatform) de 5 tiles com o canto esquerdo na coluna c0, o topo rente ao chão da linha
-## floor_row. `travel`: px até a outra parada (para baixo). `chain_height`: correntes desenhadas acima.
+## floor_row. `travel`: px até a outra parada (para baixo). `chain_height`: a roldana fica isso acima da parada mais alta.
 func moving_platform(node_name: String, c0: int, floor_row: int, travel: float, chain_height: float) -> Node:
 	var p := AnimatableBody2D.new()
 	p.name = node_name
@@ -205,7 +206,7 @@ func moving_platform(node_name: String, c0: int, floor_row: int, travel: float, 
 ## Painel do elevador (ElevatorConsole) em pé na coluna c, chão floor_row; a zona cobre as colunas zc0..zc1
 ## (o chão do painel e a plataforma parada ali).
 func elevator_console(node_name: String, c: int, floor_row: int, zc0: int, zc1: int, platform: Node, stop: int,
-		can_unlock: bool, ride_text: String, required: StringName, missing_text: String, lock: Node = null) -> void:
+		can_unlock: bool, required: StringName, missing_text: String, lock: Node = null) -> void:
 	var e := Area2D.new()
 	e.name = node_name
 	e.set_script(load("res://scripts/world/elevator_console.gd"))
@@ -214,7 +215,6 @@ func elevator_console(node_name: String, c: int, floor_row: int, zc0: int, zc1: 
 	e.set("platform_path", e.get_path_to(platform))
 	e.set("stop", stop)
 	e.set("can_unlock", can_unlock)
-	e.set("ride_text", ride_text)
 	if required != &"":
 		e.set("required_ability", required)
 		e.set("missing_text", missing_text)

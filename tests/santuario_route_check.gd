@@ -171,15 +171,12 @@ const S5 := [
 	["interact"],
 	["no_node", "TravaDoElevador", "a trava do elevador se solta"],
 	["saved", "TravaDoElevador", "a trava solta vai para o save"],
-	["prompt", "PainelDeCima", "Descer"],
 	["edge", 42],
 	["miss", "move_right", -55, 43, 47, "Portão Branco: não alcança sem Pulo Duplo"],
-	["walk", 45],
-	["interact"],
+	["walk", 45], # basta subir: ele afunda um pouco e desce sozinho
 	["ride", "ElevadorDaTorre", 1],
 	["land", 4, 43, 47, "o elevador desce com o player em cima"],
 	["walk", 38],
-	["prompt", "PainelDeBaixo", "Subir"],
 	["exit", "move_left", "santuario_02_praca.tscn"],
 ]
 
