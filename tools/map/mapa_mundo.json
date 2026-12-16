@@ -1,0 +1,181 @@
+{
+  "_doc": "PROPOSTA do mapa do mundo (v1, 16/12/2026). Unidade = 1 tela do jogo (24 x 13,5 tiles). Cada sala: [id, nome, x, y, largura, altura, marcas]. Marcas: A = Âncora, B = chefe, b = mini-chefe, H = habilidade, F = fragmento da Chama, N = NPC, T = tesouro visível e inalcançável (volta depois), S = segredo. Desenho: tools/map/draw_world_map.py. Texto: docs/01_game_design/mapa_mundo.md",
+  "areas": [
+    {"id": "ruinas", "nome": "Ruínas Cinzentas", "cor": "#8f9aa0", "estado": "feito", "rotulo": [41, 18.4],
+     "salas": [
+      ["R0", "Leito de Cinzas", 28, 21.2, 2, 1.5, ""],
+      ["R1", "Despertar", 30, 20, 3, 1, ""],
+      ["R2", "Escadaria Partida", 33, 20, 2, 3, "S"],
+      ["R3", "Âncora do Limiar", 35, 22, 2, 2, "A"],
+      ["R3c", "Cripta do Limiar", 35.4, 20.2, 1.6, 1.4, "S"],
+      ["R4", "Salão dos Colossos", 37, 22, 4, 2, ""],
+      ["R4t", "Alcova do Colosso", 38.6, 20.6, 1.4, 0.9, "T"],
+      ["R5", "Ponte das Correntes", 41, 22.5, 4, 2, ""],
+      ["R6", "Poço da Galeria", 45, 19, 2, 3.8, ""],
+      ["R7", "Âncora do Colosso", 47, 19, 3, 2, "A"],
+      ["R8", "Arena do Guardião", 50, 19.3, 2, 1.5, "B"],
+      ["R9", "Câmara da Visão", 52, 19.3, 1.6, 1.3, "H"]
+     ]},
+    {"id": "santuario", "nome": "Santuário das Almas", "cor": "#c9b27a", "estado": "nucleo", "rotulo": [50.6, 10.4],
+     "salas": [
+      ["S1", "Escada do Peregrino", 52.2, 15.4, 1.2, 3.9, ""],
+      ["S2", "Praça da Âncora", 50.5, 13, 5, 2.4, "AN"],
+      ["S3", "Passagem Oeste", 47, 13.4, 3.5, 1, ""],
+      ["S4", "Fenda Leste", 55.5, 13.6, 3.5, 1, ""],
+      ["S5", "Torre do Sino", 54.2, 7.5, 1.8, 5.5, ""],
+      ["S6", "Poço do Elevador", 56.3, 15.4, 1.2, 14.6, ""]
+     ]},
+    {"id": "vila", "nome": "Vila Cerrada", "cor": "#b9a58c", "estado": "expansao", "rotulo": [46.5, 2.6],
+     "salas": [
+      ["V1", "Portões Fechados", 50.5, 5, 3.7, 2, "N"],
+      ["V2", "Ruas de Lótus", 46.5, 4.2, 4, 2.4, ""],
+      ["V3", "Capela de Liriel", 43.5, 4.8, 3, 1.8, "N"],
+      ["V4", "Porão do Coletor", 46.8, 6.6, 3, 1.4, "bS"],
+      ["V5", "Ponte Partida", 30, 5.4, 13.5, 1, "T"]
+     ]},
+    {"id": "fortaleza", "nome": "Fortaleza da Lótus", "cor": "#e8dcb0", "estado": "nucleo", "rotulo": [64.5, 3.6],
+     "salas": [
+      ["F1", "Portão Branco", 59, 8.6, 3, 2.2, ""],
+      ["F2", "Muralha", 62, 6, 4, 3, "b"],
+      ["F3", "Claustro das Cinzas", 66, 8, 4, 3, "A"],
+      ["F4", "Biblioteca Queimada", 64.5, 11, 3.5, 1.8, "S"],
+      ["F5", "Catedral da Chama", 70, 2, 4, 6, "N"],
+      ["F6", "Torres de Vigia", 74, 0.4, 2, 4.4, ""],
+      ["F7", "Salão do Senhor da Lótus", 74, 6, 3.6, 2.2, "BHF"]
+     ]},
+    {"id": "trilha", "nome": "Trilha dos Penitentes", "cor": "#f4f0e4", "estado": "expansao", "rotulo": [84.5, 7.2],
+     "salas": [
+      ["P1", "Escadaria do Voto", 76, 0.2, 7, 1.2, ""],
+      ["P2", "Via Sem Repouso", 83, 0.2, 2, 5, ""],
+      ["P3", "Altar do Primeiro Vagante", 85, 3.6, 3, 1.8, "HS"]
+     ]},
+    {"id": "vale", "nome": "Vale dos Colossos Caídos", "cor": "#9fae9a", "estado": "expansao", "rotulo": [13, 4.6],
+     "salas": [
+      ["C1", "Mirante", 21.5, 9.5, 4.5, 2, "A"],
+      ["C2", "Ombro do Colosso", 16.5, 7.6, 5, 2, ""],
+      ["C3", "Rosto de Pedra", 7.5, 6.2, 5, 4, "S"],
+      ["C4", "Braço Estendido", 12.5, 9.6, 4, 2.4, ""],
+      ["C5", "Peito Aberto", 9, 12, 6, 3, "N"],
+      ["C6", "Pé do Colosso", 18.5, 12.2, 4, 3, "b"],
+      ["C7", "Leito do Colosso Veloz", 3.5, 11, 4.5, 2.6, "BHF"]
+     ]},
+    {"id": "pantano", "nome": "Pântano da Podridão", "cor": "#7d9a63", "estado": "nucleo", "rotulo": [36, 12.6],
+     "salas": [
+      ["M1", "Margem", 42.5, 13.6, 4.5, 1.2, ""],
+      ["M2", "Charco Raso", 36, 14.4, 6.5, 1.8, ""],
+      ["M3", "Academia Afundada", 29.5, 14.6, 6.5, 2.6, "A"],
+      ["M4", "Estufas de Esporos", 24, 16, 5.5, 2.8, "b"],
+      ["M5", "Torre dos Alunos", 20.6, 16, 2.6, 6, "S"],
+      ["M6", "Brejo Profundo", 23.5, 19, 4.5, 2.2, ""],
+      ["M7", "Lagoa dos Sapos", 23, 21.4, 4.8, 2, "N"],
+      ["M8", "Trono dos Esporos", 15.4, 19.4, 4.6, 2.6, "BHF"],
+      ["M9", "Canal Velho", 26.4, 23.4, 2, 4.2, ""]
+     ]},
+    {"id": "ninhal", "nome": "Ninhal de Cinza", "cor": "#a08c9c", "estado": "expansao", "rotulo": [16, 33.6],
+     "salas": [
+      ["N1", "Boca Escura", 19.5, 23.4, 3, 2, "S"],
+      ["N2", "Galerias de Seda", 15, 25.4, 5, 3, ""],
+      ["N3", "Câmara dos Casulos", 20, 26, 5, 3, "A"],
+      ["N4", "Poço de Cinza", 23.4, 29, 2, 5, ""],
+      ["N5", "Ninho da Mãe-Mariposa", 13, 29, 6, 3, "BH"],
+      ["N6", "Fio para o Abismo", 25.4, 32.4, 3.4, 1.2, ""]
+     ]},
+    {"id": "fendas", "nome": "Fendas do Abismo", "cor": "#5e6f7a", "estado": "expansao", "rotulo": [38.5, 28.2],
+     "salas": [
+      ["E1", "Poço Selado", 48, 21, 1.2, 4.6, "T"],
+      ["E2", "Queda do Leito", 28.4, 22.8, 1.4, 3.6, ""],
+      ["E3", "Galeria das Almas", 29.8, 25.6, 18, 1.4, "N"],
+      ["E4", "Garganta do Abismo", 28.8, 27, 2, 14, "A"]
+     ]},
+    {"id": "cavernas", "nome": "Cavernas de Cristal", "cor": "#8db8d8", "estado": "nucleo", "rotulo": [66, 27.6],
+     "salas": [
+      ["K1", "Galeria Refratária", 59, 14.6, 5, 3, ""],
+      ["K2", "Mina dos Lapidários", 64, 15.4, 4.5, 2, "b"],
+      ["K3", "Poço Cristalino", 68.5, 14, 2, 8, "A"],
+      ["K4", "Laboratório", 59.5, 17.6, 5, 3, "N"],
+      ["K5", "Criptas Cristalinas", 64.5, 20.2, 4, 3, "S"],
+      ["K6", "Salão dos Espelhos", 59.5, 20.6, 4.5, 2.6, ""],
+      ["K7", "Coração Refletido", 64, 23.4, 5, 2.6, "BHF"],
+      ["K8", "Descida Fria", 60, 23.2, 2, 6.4, ""]
+     ]},
+    {"id": "arquivo", "nome": "Arquivo Silente", "cor": "#9db1c8", "estado": "expansao", "rotulo": [79.5, 22.5],
+     "salas": [
+      ["Q1", "Átrio dos Nomes", 70.5, 14, 4, 2, ""],
+      ["Q2", "Estantes Infinitas", 74.5, 12.6, 5, 4.4, ""],
+      ["Q3", "Sala dos Jarros", 79.5, 13.6, 4, 3, "S"],
+      ["Q4", "Scriptorium", 73.5, 17, 5, 3, "A"],
+      ["Q5", "Cofre da Memória", 78.5, 16.6, 4.5, 3, "NH"],
+      ["Q6", "Calha dos Pergaminhos", 73.6, 20, 1.2, 10, ""],
+      ["Q7", "Saída da Calha", 62, 30, 12.8, 1, ""]
+     ]},
+    {"id": "cidade", "nome": "Cidade Afundada", "cor": "#5f9ea8", "estado": "nucleo", "rotulo": [59.5, 38.6],
+     "salas": [
+      ["U1", "Bairro dos Escribas", 31, 29.6, 6, 3, ""],
+      ["U2", "Canais", 37, 30, 8, 2, "b"],
+      ["U3", "Praça das Águas", 52, 30, 6, 3, "A"],
+      ["U4", "Grande Cripta", 39, 32.2, 8, 5, "S"],
+      ["U5", "Torre do Oráculo", 47, 31, 3, 7, "N"],
+      ["U6", "Reservatório", 50.2, 33.2, 6, 3, ""],
+      ["U7", "Comportas", 33, 37.4, 6, 2, ""],
+      ["U8", "Fosso da Arquivista", 50.5, 36.4, 5.5, 2.6, "BHF"],
+      ["U9", "Ponte de Gelo", 58, 30.4, 3.6, 1.2, ""],
+      ["U10", "Biblioteca Inundada", 58, 33.4, 4.6, 4, "T"]
+     ]},
+    {"id": "abismo", "nome": "Abismo Ígneo", "cor": "#d0784a", "estado": "nucleo", "rotulo": [34, 47.2],
+     "salas": [
+      ["I1", "Fundo da Garganta", 28, 41, 4, 3, ""],
+      ["I2", "Portão da Chama", 39.8, 39.4, 3, 2.4, ""],
+      ["I3", "Campos de Brasa", 32, 42.4, 8, 3, "A"],
+      ["I4", "Ruínas de Todas as Eras", 40, 41.8, 7, 4, "N"],
+      ["I5", "Forja Partida", 47, 42, 5, 3, "b"],
+      ["I6", "Rio de Lava", 52, 41.4, 7, 2.4, "S"],
+      ["I7", "Cicatriz do Fragmento", 59, 40.6, 5, 3.4, ""],
+      ["I8", "Trono do Titã", 52.6, 43.8, 6, 3, "BHF"],
+      ["I9", "Descida ao Núcleo", 45, 45.8, 3, 4, ""]
+     ]},
+    {"id": "nucleo", "nome": "Núcleo do Vazio", "cor": "#7f6fb0", "estado": "nucleo", "rotulo": [55.5, 56.4],
+     "salas": [
+      ["Z1", "Limiar do Vazio", 44, 49.8, 6, 2, ""],
+      ["Z2", "Espelhos das Eras", 38, 51.8, 6, 3, "A"],
+      ["Z3", "Salão dos Ecos", 50, 51.8, 6, 3, ""],
+      ["Z4", "Coração do Eco Primordial", 43.8, 54.6, 6.4, 3.6, "B"]
+     ]}
+  ],
+  "_ligacoes": "[sala A, sala B, tipo, trava]. tipo: principal | alternativa | atalho (só abre de A) | segredo. trava: '' ou D Dash, P Pulo Duplo, G Garra (parede), I Investida, V Véu de Cinza, Q Queda (ground pound), X Dash Aéreo, C Cálice, L Lamparina, E chave do Elevador, R parede rachada, F fragmentos",
+  "ligacoes": [
+    ["R9", "S1", "principal", ""],
+    ["S1", "S2", "principal", ""],
+    ["S2", "S3", "principal", ""],
+    ["S3", "M1", "principal", ""],
+    ["S2", "S4", "principal", ""],
+    ["S4", "K1", "alternativa", "D"],
+    ["S2", "S5", "principal", ""],
+    ["S5", "V1", "principal", ""],
+    ["S5", "F1", "principal", "P"],
+    ["S6", "U3", "alternativa", "E"],
+    ["M9", "U1", "principal", "P"],
+    ["M4", "C6", "alternativa", "G"],
+    ["M5", "N1", "segredo", "RL"],
+    ["V5", "C1", "alternativa", "I"],
+    ["V2", "V5", "alternativa", ""],
+    ["K3", "Q1", "alternativa", "G"],
+    ["Q7", "U9", "atalho", ""],
+    ["K8", "U9", "principal", ""],
+    ["U9", "U3", "principal", ""],
+    ["U7", "I2", "principal", "C"],
+    ["N6", "E4", "alternativa", ""],
+    ["E4", "I1", "alternativa", "V"],
+    ["E2", "E3", "alternativa", "V"],
+    ["R0", "E2", "segredo", "V"],
+    ["R7", "E1", "segredo", "Q"],
+    ["E1", "E3", "segredo", ""],
+    ["R3", "R3c", "segredo", "P"],
+    ["R3c", "S1", "atalho", ""],
+    ["R4", "R4t", "segredo", "I"],
+    ["U10", "U9", "segredo", "G"],
+    ["F6", "P1", "segredo", "X"],
+    ["I9", "Z1", "principal", "FX"],
+    ["K1", "K4", "principal", ""],
+    ["F4", "S4", "atalho", ""]
+  ]
+}

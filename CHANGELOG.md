@@ -3,6 +3,7 @@
 ## [Unreleased]
 
 ### Added
+- **Proposta do mapa do mundo** (`docs/01_game_design/mapa_mundo.md` + desenho `mapa_mundo.png`): 14 áreas ligadas no espaço (as 8 do GDD + Vila Cerrada, Vale dos Colossos Caídos, Arquivo Silente, Ninhal de Cinza, Fendas do Abismo e Trilha dos Penitentes), rota principal, rotas opcionais e quebras de sequência, 7 habilidades de movimento e as travas de cada uma, 4 lugares nas Ruínas que só abrem bem depois. O desenho sai de `tools/map/mapa_mundo.json` (`python3 tools/map/draw_world_map.py`). Aguarda as decisões do dev.
 - **Placas e avisos mostram o botão do controle**: jogando com controle, as placas de tutorial trocam a tecla pelo botão (Andar = analógico ← →, Pular = A, Atacar = RB, Pesado = RT, Aparar = LB, Âmbar = X, Magia = B, golpe para baixo = analógico ↓ + RB); apertar uma tecla volta ao teclado. O mesmo na Âncora, na porta e na lápide (E / Y), na tela de "Nova habilidade" (Shift / LT, "Continuar" J / A) e no painel de lore. Os ícones são lidos do mapa de controles: se uma tecla mudar, a placa muda junto. Novo autoload `InputDevice`.
 - **Parry mais difícil** (o dev achou fácil, sobretudo na Mariposa): janela de 0,15 → 0,12 s; errar prende 0,5 s (era 0,35); acertar devolve só metade da stamina; aparar a Mariposa a empurra e tira 60% da postura, mas não atordoa mais sozinho (falta um golpe). O Oco continua atordoando com um parry.
 - **Arte do parry** (tira do dev): guarda, a lâmina desviando o golpe e o desequilíbrio quando erra. Substitui os quadros provisórios do golpe pesado.
