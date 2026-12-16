@@ -2,12 +2,18 @@
 
 Uso (na raiz do projeto):
     python3 tools/map/build_map_page.py
-Lê as salas de tools/map/mapa_mundo.json; o resto (posições das áreas na página, caminhos entre
-áreas, textos) está aqui embaixo. É a versão "fácil de ler" do mapa: uma caixa por área, o caminho
-escrito por extenso e o passo a passo do que cada habilidade abre.
+Lê as salas e portas de tools/map/mapa_mundo.json. Duas vistas:
+- Salas: o mapa sala a sala, estilo mapa de metroidvânia (desenhado por room_map.py);
+- Áreas: uma caixa por área, com o caminho escrito por extenso.
+O resto (caixas das áreas, caminhos entre áreas, passos, textos) está aqui embaixo.
+Também confere o mapa: salas sobrepostas ou portas entre salas que não encostam param o gerador.
 """
 import json
 import os
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import room_map  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 DATA = os.path.join(ROOT, "tools", "map", "mapa_mundo.json")
@@ -85,6 +91,7 @@ EDGES = [
     ["ninhal", "fendas", [[]], "", "livre"],
     ["ruinas", "fendas", [["Q"], ["V"]], "Queda ou Véu", "segredo", 0.62],
     ["fendas", "abismo", [["V"]], "Véu de Cinza", "trava"],
+    ["fendas", "cidade", [[]], "queda: só desce", "atalho", 0.7],
     ["cidade", "abismo", [["C"]], "Cálice", "trava"],
     ["fortaleza", "trilha", [["X"]], "Dash Aéreo", "segredo"],
     ["abismo", "nucleo", [["X", "F4"]], "Dash Aéreo + 4 fragmentos", "trava"],
@@ -104,7 +111,7 @@ STEPS = [
 ]
 
 RUINAS_BACK = [
-    ["Sala 3, sacada atrás da porta trancada", "uma passagem escura acima da sacada", "P", "Cripta do Limiar: Coração de Âmbar e atalho até o Santuário"],
+    ["Sala 3, sacada atrás da porta trancada", "uma passagem escura acima da sacada", "P", "Cripta do Limiar: Coração de Âmbar e atalho de volta ao Poço da Galeria (sala 6)"],
     ["Sala 4, Salão dos Colossos", "um nicho alto com brilho dourado, do outro lado de um vão enorme", "I", "Alcova do Colosso: Fragmento de Memória"],
     ["Sala 7, o poço antigo", "um piso de pedra com runas que o golpe para baixo não quebra", "Q", "Poço Selado: desce às Fendas do Abismo"],
     ["Sala 0, Leito de Cinzas", "o fogo do Abismo na fenda de onde o Vagante veio", "V", "desce às Fendas: o Eco-Sussurrante espera ali"],
@@ -157,6 +164,31 @@ figcaption{color:var(--dim);font-size:14px;padding:6px 6px 2px}
 .sel rect.box{stroke:#fff;stroke-width:3}
 .edge{transition:opacity .25s}
 .edge.off{opacity:.25}
+.tabs{display:flex;gap:8px;margin-bottom:10px}
+.tabs button[aria-selected=true]{background:var(--gold);color:#0e1016;border-color:var(--gold)}
+.viewport{position:relative;background:#050608;border-radius:10px;overflow:hidden;touch-action:none;cursor:grab}
+.viewport.drag{cursor:grabbing}
+#rmap{background:#050608}
+.mapbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:0 0 8px}
+.mapbar span{color:var(--dim);font-size:14px}
+.room{cursor:pointer}
+.room .fill{fill:color-mix(in srgb,var(--c) 11%,#07080b);transition:opacity .25s}
+.room .glow{fill:none;stroke:var(--c);stroke-opacity:.25;stroke-width:3}
+.room .line{fill:none;stroke:var(--c);stroke-width:1.15;stroke-linejoin:round;transition:stroke .25s,opacity .25s}
+.room.exp .line{stroke-opacity:.75}
+.room:hover .line{stroke:#fff}
+.room.locked{opacity:.2}
+.room.new .line{stroke:#6fe0d0;stroke-width:2}
+.room.new .glow{stroke:#6fe0d0;stroke-opacity:.45}
+.room.here .glow{stroke-opacity:.5}
+.room.sel .line{stroke:#fff;stroke-width:2.2}
+.door text{font:700 4.6px "Alegreya Sans",sans-serif;fill:#111;pointer-events:none}
+.door{pointer-events:none}
+.q{font:700 7px serif;fill:#ffd46e}.s{font:700 8px serif;fill:#d2c8ff}
+.alabel{font:700 8.5px "Alegreya SC",Georgia,serif;fill:var(--c);paint-order:stroke;stroke:#050608;stroke-width:3;pointer-events:none}
+#tip{position:absolute;pointer-events:none;background:#232838;border:1px solid var(--line);border-radius:8px;padding:4px 10px;font-size:14px;display:none;white-space:nowrap}
+.key{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px;color:var(--dim);margin-top:8px}
+.key i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:5px;vertical-align:-1px;border:1px solid #000}
 .card{background:var(--band);border-radius:14px;padding:18px 18px 14px;position:sticky;top:12px}
 @media(max-width:900px){.card{position:static}}
 .card h3{font-size:28px;margin-bottom:2px}
@@ -197,7 +229,7 @@ ol li{margin:6px 0}
 <main>
 <header>
 <h1>Mapa do Abismo</h1>
-<p>Proposta v1 do mundo de Ecos do Abismo: 14 áreas, uma caixa por área. Avance pelos passos para ver o que cada habilidade abre, ou clique numa área para ler o que há nela. As caixas com contorno tracejado são áreas novas (proposta); as outras já estão no GDD.</p>
+<p>Proposta do mundo de Ecos do Abismo: 14 áreas e 98 salas. O mapa de salas mostra o mundo como o jogador vai vê-lo; o mapa de áreas resume quem liga com quem. Avance pelos passos para ver o que cada habilidade abre, ou clique numa sala ou área para ler o que há nela.</p>
 </header>
 
 <div class="top">
@@ -208,7 +240,14 @@ ol li{margin:6px 0}
 <div class="chips" id="chips"></div>
 <p class="hint">As habilidades acesas são as que o jogador já tem neste passo. Clique nelas para testar outra combinação (por exemplo, acender a Lamparina e o Véu para ver o atalho pelo Ninhal).</p>
 </div>
-<figure>
+<div class="tabs" role="tablist"><button role="tab" id="tabRooms" aria-selected="true">Mapa de salas</button><button role="tab" id="tabAreas" aria-selected="false">Mapa de áreas</button></div>
+<figure id="roomFig">
+<div class="mapbar"><button id="zin" aria-label="Aproximar">+</button><button id="zout" aria-label="Afastar">−</button><button id="zall">Ver tudo</button><span>Arraste para mover; roda do mouse ou + e − para aproximar.</span></div>
+<div class="viewport" id="vp"><svg id="rmap" viewBox="__VB__" role="img" aria-label="Mapa sala a sala do mundo: cada polígono é uma sala, na cor da sua área; os vãos com corredor são portas">__ROOMSVG__</svg><div id="tip"></div></div>
+<div class="key" id="key"></div>
+<figcaption>Cada polígono é uma sala (1 quadradinho da grade = 1 tela do jogo), na cor da sua área. Onde duas salas se ligam, um corredor curto atravessa o vão entre elas; bolinha colorida no corredor = precisa daquela habilidade; setinha = atalho que só abre num sentido. Ícones: anel = Âncora, losango vermelho = chefe, losango pequeno = mini-chefe, estrela = habilidade, chama = fragmento, ponto branco = personagem, ? = visível, volta depois, * = segredo. Clique numa sala para ver o que há nela.</figcaption>
+</figure>
+<figure id="areaFig" hidden>
 <svg id="map" viewBox="0 0 1200 975" role="img" aria-label="Mapa das 14 áreas: Santuário no centro, superfície em cima, Pântano e Cavernas no meio, Cidade Afundada, Abismo Ígneo e Núcleo do Vazio embaixo, com o que abre cada caminho"></svg>
 <figcaption>Linha cheia: caminho sem trava. Linha com etiqueta: precisa do que está escrito. Tracejado: segredo ou atalho. Contorno dourado: onde o jogador está; teal: o que acabou de abrir; apagado: ainda fechado.</figcaption>
 </figure>
@@ -323,8 +362,53 @@ function drawStepper(){
   document.querySelectorAll("#route button").forEach((b,i)=>b.classList.toggle("on",i===step));
 }
 
-function render(){drawMap();drawCard();drawStepper()}
-function goStep(i){step=Math.max(0,Math.min(D.steps.length-1,i));owned=new Set(D.steps[step].tem);selected=D.steps[step].area;render()}
+const GATE={D:"Dash",E:"Chave do elevador",P:"Pulo Duplo",G:"Garra",C:"Cálice",Q:"Queda do Colosso",X:"Dash Aéreo",I:"Investida",L:"Lamparina",V:"Véu de Cinza",R:"parede rachada",F:"4 fragmentos"};
+let view="rooms", selRoom="R0";
+function roomReach(have){
+  const reach=new Set(["R0"]);let changed=true;
+  while(changed){changed=false;
+    const frags=[...reach].filter(r=>D.rooms[r].marks.includes("F")).length;
+    for(const [a,b,kind,gate=""] of D.doors){
+      const ok=[...gate].every(k=>k==="R"||(k==="F"?frags>=4:have.has(k)));
+      if(!ok)continue;
+      if(reach.has(a)&&!reach.has(b)){reach.add(b);changed=true}
+      if(kind!=="atalho"&&reach.has(b)&&!reach.has(a)){reach.add(a);changed=true}
+    }}
+  return reach;
+}
+function drawRooms(){
+  const reach=roomReach(owned);
+  const before=step>0?roomReach(new Set(D.steps[step-1].tem)):new Set();
+  const here=D.steps[step].area;
+  for(const g of document.querySelectorAll("#rmap .room")){
+    const id=g.dataset.id,inR=reach.has(id);
+    g.classList.toggle("locked",!inR);
+    g.classList.toggle("new",inR&&step>0&&!before.has(id));
+    g.classList.toggle("here",g.dataset.area===here);
+    g.classList.toggle("sel",id===selRoom&&view==="rooms");
+  }
+}
+function drawRoomCard(){
+  const r=D.rooms[selRoom],a=D.areas[r.area];
+  const marks=[...r.marks].map(c=>D.marks[c]).filter(Boolean);
+  const doors=D.doors.filter(d=>d[0]===selRoom||d[1]===selRoom).map(([x,y,kind,gate="",txt=""])=>{
+    const other=x===selRoom?y:x,o=D.rooms[other];
+    const need=[...gate].map(k=>GATE[k]).join(" + ");
+    const dir=kind==="atalho"?(x===selRoom?" (só sai daqui)":" (só chega aqui)"):"";
+    const extra=[need?"precisa de "+need:"",txt&&!need?txt:""].filter(Boolean).join("; ");
+    return `<li>${esc(o.nome)}${o.area!==r.area?` <span style="color:var(--dim)">(${esc(D.areas[o.area].nome)})</span>`:""}${extra?": "+esc(extra):""}${dir}</li>`}).join("");
+  document.getElementById("card").innerHTML=`<h3 style="color:${a.cor}">${esc(r.nome)}</h3><span class="tag">${esc(a.nome)}</span><span class="tag">${r.w} × ${r.h} telas</span>
+  ${marks.length?`<p>Tem: ${esc(marks.join(", "))}</p>`:""}
+  <p style="margin:10px 0 0;color:var(--dim)">Portas</p><ul style="margin:4px 0 0;padding-left:20px">${doors}</ul>
+  <p style="margin:14px 0 4px;color:var(--dim)">A área</p><p style="margin:0">${esc(a.resumo)}</p>
+  <p style="margin:8px 0 0"><button id="seeArea">Ver a área ${esc(a.nome)}</button></p>`;
+  document.getElementById("seeArea").addEventListener("click",()=>{selected=r.area;setView("areas")});
+}
+function setView(v){view=v;document.getElementById("roomFig").hidden=v!=="rooms";document.getElementById("areaFig").hidden=v!=="areas";
+  document.getElementById("tabRooms").setAttribute("aria-selected",v==="rooms");document.getElementById("tabAreas").setAttribute("aria-selected",v==="areas");render()}
+function render(){drawMap();drawRooms();view==="rooms"?drawRoomCard():drawCard();drawStepper()}
+function goStep(i){step=Math.max(0,Math.min(D.steps.length-1,i));owned=new Set(D.steps[step].tem);selected=D.steps[step].area;
+  selRoom=Object.keys(D.rooms).find(r=>D.rooms[r].area===selected&&/[BH]/.test(D.rooms[r].marks))||Object.keys(D.rooms).find(r=>D.rooms[r].area===selected);render()}
 
 document.getElementById("route").innerHTML=D.steps.map((s,i)=>`<button data-i="${i}">${i+1}. ${esc(s.titulo)}<span>${esc(D.areas[s.area].nome)}</span></button>`).join("");
 document.getElementById("abil").innerHTML=Object.entries(D.abil).map(([k,n])=>{
@@ -335,13 +419,38 @@ document.getElementById("abil").innerHTML=Object.entries(D.abil).map(([k,n])=>{
 document.getElementById("back").innerHTML=D.back.map(b=>`<tr><td>${esc(b[0])}</td><td>${esc(b[1])}</td><td><b>${esc(D.abil[b[2]])}</b></td><td>${esc(b[3])}</td></tr>`).join("");
 document.getElementById("dec").innerHTML=D.decisions.map(d=>`<li>${esc(d)}</li>`).join("");
 
+document.getElementById("tabRooms").addEventListener("click",()=>setView("rooms"));
+document.getElementById("tabAreas").addEventListener("click",()=>setView("areas"));
+document.getElementById("key").innerHTML=Object.entries(GATE).filter(([k])=>k!=="F").map(([k,n])=>`<span><i style="background:${D.gateColors[k]}"></i>${esc(n)}</span>`).join("");
+const rsvg=document.getElementById("rmap"),vp=document.getElementById("vp"),tip=document.getElementById("tip");
+const full=rsvg.getAttribute("viewBox").split(" ").map(Number);let vb=[...full];
+function setVB(){rsvg.setAttribute("viewBox",vb.map(v=>v.toFixed(1)).join(" "))}
+function zoom(f,cx,cy){const nw=Math.min(full[2],Math.max(full[2]/8,vb[2]*f)),k=nw/vb[2];if(cx===undefined){cx=vb[0]+vb[2]/2;cy=vb[1]+vb[3]/2}
+  vb=[cx-(cx-vb[0])*k,cy-(cy-vb[1])*k,nw,vb[3]*k];setVB()}
+function svgPoint(e){const r=rsvg.getBoundingClientRect();return [vb[0]+(e.clientX-r.left)/r.width*vb[2],vb[1]+(e.clientY-r.top)/r.height*vb[3]]}
+vp.addEventListener("wheel",e=>{e.preventDefault();const [x,y]=svgPoint(e);zoom(e.deltaY>0?1.2:1/1.2,x,y)},{passive:false});
+let drag=null,moved=false;
+vp.addEventListener("pointerdown",e=>{drag=[e.clientX,e.clientY,vb[0],vb[1]];moved=false;vp.setPointerCapture(e.pointerId)});
+vp.addEventListener("pointermove",e=>{
+  if(drag){const r=rsvg.getBoundingClientRect(),dx=(e.clientX-drag[0])/r.width*vb[2],dy=(e.clientY-drag[1])/r.height*vb[3];
+    if(Math.abs(e.clientX-drag[0])+Math.abs(e.clientY-drag[1])>4){moved=true;vp.classList.add("drag")}
+    if(moved){vb[0]=drag[2]-dx;vb[1]=drag[3]-dy;setVB()}}
+  const g=document.elementFromPoint(e.clientX,e.clientY)?.closest?.(".room");
+  if(g&&!drag){const r=D.rooms[g.dataset.id],box=vp.getBoundingClientRect();tip.textContent=`${r.nome} · ${D.areas[r.area].nome}`;tip.style.display="block";
+    tip.style.left=Math.min(e.clientX-box.left+14,box.width-tip.offsetWidth-6)+"px";tip.style.top=(e.clientY-box.top+14)+"px"}else tip.style.display="none"});
+vp.addEventListener("pointerup",e=>{vp.classList.remove("drag");const wasDrag=moved;drag=null;
+  if(!wasDrag){const g=document.elementFromPoint(e.clientX,e.clientY)?.closest?.(".room");if(g){selRoom=g.dataset.id;render()}}});
+vp.addEventListener("pointerleave",()=>{tip.style.display="none"});
+document.getElementById("zin").addEventListener("click",()=>zoom(1/1.4));
+document.getElementById("zout").addEventListener("click",()=>zoom(1.4));
+document.getElementById("zall").addEventListener("click",()=>{vb=[...full];setVB()});
 svg.addEventListener("click",e=>{const g=e.target.closest(".area");if(g){selected=g.dataset.id;render()}});
 svg.addEventListener("keydown",e=>{const g=e.target.closest(".area");if(g&&(e.key==="Enter"||e.key===" ")){e.preventDefault();selected=g.dataset.id;render();svg.querySelector(`[data-id="${selected}"]`)?.focus()}});
 document.getElementById("prev").addEventListener("click",()=>goStep(step-1));
 document.getElementById("next").addEventListener("click",()=>goStep(step+1));
 document.getElementById("chips").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;const k=b.dataset.k;owned.has(k)?owned.delete(k):owned.add(k);render()});
 document.getElementById("route").addEventListener("click",e=>{const b=e.target.closest("button");if(b)goStep(+b.dataset.i)});
-document.addEventListener("keydown",e=>{if(e.target.closest("button,.area"))return;if(e.key==="ArrowRight")goStep(step+1);if(e.key==="ArrowLeft")goStep(step-1)});
+document.addEventListener("keydown",e=>{if(e.target.closest("button,.area,input"))return;if(e.key==="ArrowRight")goStep(step+1);if(e.key==="ArrowLeft")goStep(step-1)});
 render();
 }
 </script>
@@ -358,9 +467,13 @@ def main():
         info = dict(AREAS[area["id"]])
         info.update({"nome": area["nome"], "cor": area["cor"], "estado": area["estado"], "salas": area["salas"]})
         areas[area["id"]] = info
-    payload = {"areas": areas, "edges": EDGES, "steps": STEPS, "abil": ABILITIES, "back": RUINAS_BACK,
+    vb, room_svg = room_map.build_svg(data)
+    rooms = {rid: {"nome": r["nome"], "area": r["area"], "marks": r["marks"], "w": r["w"], "h": r["h"]}
+             for rid, r in room_map.rooms_of(data).items()}
+    payload = {"rooms": rooms, "doors": data["portas"], "gateColors": room_map.GATE_COLORS, "areas": areas, "edges": EDGES, "steps": STEPS, "abil": ABILITIES, "back": RUINAS_BACK,
                "decisions": DECISIONS, "marks": MARKS}
-    html = PAGE.replace("__DATA__", json.dumps(payload, ensure_ascii=False).replace("</", "<\\/"))
+    html = (PAGE.replace("__VB__", vb).replace("__ROOMSVG__", room_svg)
+            .replace("__DATA__", json.dumps(payload, ensure_ascii=False).replace("</", "<\\/")))
     with open(OUT, "w", encoding="utf-8") as fh:
         fh.write(html)
     print("salvo:", OUT)

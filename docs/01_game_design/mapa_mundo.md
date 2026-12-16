@@ -2,9 +2,9 @@
 
 > **Status: PROPOSTA v1 (16/12/2026), aguardando o desenvolvedor.** Nada aqui muda o GDD até ser aprovado.
 > As áreas marcadas **núcleo** já estão no GDD (3.2); as marcadas **expansão** são novas.
-> **Mais fácil de ler:** `mapa_mundo.html` (abra no navegador): uma caixa por área, o caminho escrito por extenso e o passo a passo do que cada habilidade abre. Gerado por `python3 tools/map/build_map_page.py`.
-> Desenho sala a sala: `mapa_mundo.png` (visão geral) e `mapa_mundo_detalhado.png` (com o nome de cada sala).
-> Dados: `tools/map/mapa_mundo.json`; para redesenhar: `python3 tools/map/draw_world_map.py`.
+> **Mais fácil de ler:** `mapa_mundo.html` (abra no navegador). Duas vistas: o **mapa de salas** (98 salas, como o jogador vai ver o mapa: clique numa sala para ver portas e travas, aproxime e arraste) e o **mapa de áreas** (uma caixa por área). O passo a passo mostra o que cada habilidade abre. Gerado por `python3 tools/map/build_map_page.py`.
+> `mapa_mundo.png` abaixo é o mapa de salas com tudo aberto (`node tools/map/export_map_png.js`).
+> Dados: `tools/map/mapa_mundo.json` (v2: grade de telas; o gerador recusa salas sobrepostas e portas entre salas que não encostam).
 
 ![Mapa do Abismo](mapa_mundo.png)
 
@@ -92,7 +92,7 @@ O jogador **nasce no fundo** (Leito de Cinzas, à beira do Abismo) e **sobe** pe
 | **Vale dos Colossos Caídos** | Colossos | Os corpos gigantes da visão ("caímos de olhos abertos"), deitados ao ar livre. Anda-se por ombros, braços, rostos | 7 | carniceiro de pedra, eco de Colosso | **Eco do Colosso Veloz** (novo) → **Investida** + Fragmento VI | Pântano (Garra) | O Titã Remanescente (NPC do GDD); a Investida volta pela Ponte Partida até a Vila (laço) |
 | **Arquivo Silente** | Oráculos | A biblioteca onde as memórias tiradas das pessoas foram guardadas em jarros. Silêncio total: inimigos que ouvem | 7 | vigia cego, jarro com memória viva | — (mini-chefe opcional) → **Lamparina** | Cavernas (Garra) | Sábia Elowen; a Calha dos Pergaminhos desce até a Cidade (atalho) |
 | **Ninhal de Cinza** | Abismo | O ninho das Mariposas de Cinza (o inimigo das Ruínas tem casa). Escuro: sem Lamparina só se vê perto do Vagante | 6 | larva, casulo que estoura, enxame | **Mãe-Mariposa** (nova) → **Véu de Cinza** | Pântano (parede rachada + escuro) | Abre o caminho "proibido" para o Abismo antes do Cálice |
-| **Fendas do Abismo** | Abismo | De onde sobem os Eco-Vagantes (intro, quadro 8). Túneis entre as áreas, embaixo de tudo | 4 | Vagantes que não acordaram direito | — | Ruínas (Poço Selado: Queda; Leito: Véu), Ninhal | Eco-Sussurrante (NPC da Voz do Vazio); atalho do fim ao começo do jogo |
+| **Fendas do Abismo** | Abismo | De onde sobem os Eco-Vagantes (intro, quadro 8). Túneis entre as áreas, embaixo de tudo | 4 | Vagantes que não acordaram direito | — | Ruínas (Poço Selado: Queda; Leito: Véu), Ninhal | Dois trechos: embaixo das Ruínas (cai na Cidade, só desce) e a Garganta embaixo do Ninhal (para o Abismo). Eco-Sussurrante (NPC da Voz do Vazio) |
 | **Trilha dos Penitentes** | Conclave | O caminho dos fiéis que subiam até a Chama descalços. Desafio de plataforma puro, sem Âncora | 3 | — | — → item do **final secreto** | Fortaleza (topo; Dash Aéreo) | O desafio mais difícil do jogo; o Altar do Primeiro Vagante liga ao final "Eco Silencioso" |
 
 **Os 6 Fragmentos da Chama** (GDD 2.2: "seis feridas acesas na carne da terra"): Pântano, Cavernas, Fortaleza, Cidade,
@@ -151,9 +151,9 @@ As Ruínas ganham 4 lugares que **já aparecem agora** e só se alcançam muito 
 
 | Onde | O que o jogador vê agora | Abre com | O que tem |
 |---|---|---|---|
-| **Sala 3** (sacada atrás da porta trancada) | a sacada e uma passagem escura acima dela | Pulo Duplo | **Cripta do Limiar**: Coração de Âmbar + atalho de mão única até o Santuário |
+| **Sala 3** (sacada atrás da porta trancada) | a sacada e uma passagem escura acima dela | Pulo Duplo | **Cripta do Limiar**: Coração de Âmbar; a Galeria da Cripta segue até um atalho de mão única para o Poço da Galeria (sala 6) |
 | **Sala 4** (Salão dos Colossos) | um nicho alto do outro lado de um vão enorme, com um brilho dourado | Investida | **Alcova do Colosso**: Fragmento de Memória |
-| **Sala 7** (o poço antigo) | um piso de pedra selado com runas, que o golpe para baixo não quebra | Queda do Colosso | **Poço Selado** → Fendas do Abismo (atalho para o fim do jogo) |
+| **Sala 7** (o poço antigo) | um piso de pedra selado com runas, que o golpe para baixo não quebra | Queda do Colosso | **Poço Selado** → Fendas do Abismo → queda até a Cidade Afundada |
 | **Sala 0** (Leito de Cinzas) | o fogo do Abismo na fenda à esquerda, de onde o Vagante veio | Véu de Cinza | desce às Fendas: o Eco-Sussurrante espera ali |
 
 **Pode ser feito já:** pôr na sala 4 o nicho visível e inalcançável, e na sala 7 o piso selado. É barato e já ensina ao jogador
@@ -196,5 +196,7 @@ Um mapa desse tamanho precisa de uma tela de mapa (o Select já está reservado 
 
 ## Como mexer no mapa
 - Abra `tools/map/mapa_mundo.json`. Cada sala é `[id, nome, x, y, largura, altura, marcas]` em telas (x para a direita, y para baixo).
-- Ligações: `[sala A, sala B, tipo, trava]` (tipos e letras no começo do arquivo).
-- Rode `python3 tools/map/draw_world_map.py`: os dois PNGs desta pasta são refeitos.
+- Cada sala ocupa um retângulo da grade; duas salas ligadas precisam encostar uma na outra.
+- Portas: `[sala A, sala B, tipo, trava, texto]` (tipos e letras no começo do arquivo). Atalho vai só de A para B.
+- Rode `python3 tools/map/build_map_page.py` (refaz o `mapa_mundo.html`) e depois `node tools/map/export_map_png.js` (refaz o PNG).
+- O desenho das salas (contorno irregular, corredores nas portas) está em `tools/map/room_map.py`; o formato de cada sala sai sempre igual para a mesma sala.

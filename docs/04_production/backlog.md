@@ -179,6 +179,7 @@ Itens organizados por prioridade e área. Cada item deve ser pequeno o suficient
 
 ## P0 — Mapa do mundo (proposta em `docs/01_game_design/mapa_mundo.md`)
 - [x] Proposta v1 do mapa: 14 áreas (8 do GDD + 6 novas), ~96 salas, rotas, travas, backtracking, desenho gerado de `tools/map/mapa_mundo.json`
+- [x] Mapa sala a sala (estilo mapa de metroidvânia) na página `mapa_mundo.html`: 98 salas, portas com trava, passo a passo, clique e zoom
 - [ ] Desenvolvedor decide (seção 10 do documento): escopo, áreas novas, habilidades, fragmentos, chefes, mapa no jogo
 - [ ] Passar o mapa aprovado para o GDD (3.x, 8.x, 9)
 - [ ] Teasers nas Ruínas: nicho visível e inalcançável na sala 4 (Investida) e piso selado na sala 7 (Queda)
