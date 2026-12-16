@@ -57,7 +57,7 @@ espírito do Cornifer do Hollow Knight, com profundidade própria. **Nome e hist
   jogador conta a ele decide o fim dele: ele **desce sozinho e termina o último mapa** (o do Núcleo), ou **desiste**
   e fica no Santuário, só vendendo.
 
-### 3.4 Salas fora do mapa dele (proposta, ajustável)
+### 3.4 Salas fora do mapa dele (✅ aprovado pelo dev, 16/12; falas também)
 Ruínas: a arena do Guardião e a sala da visão (ele não passou do Guardião). Santuário: a Fenda Leste ("aqui ouvi alguma coisa respirar. voltei."). Lista em `scripts/systems/cartographer_maps.gd`.
 
 ### 3.5 Preços (ponto de partida)
