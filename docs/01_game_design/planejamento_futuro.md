@@ -37,11 +37,11 @@
 | Expansões (Vale, Arquivo, Ninhal, Fendas, Trilha) | ✅ entram; ordem a definir |
 | Teasers nas Ruínas: nicho visível e inalcançável na sala 4 (Investida) e piso selado na sala 7 (Queda) | ✅ barato, pode ser feito já |
 | Backtracking nas Ruínas: Cripta do Limiar (sala 3, Pulo Duplo), Alcova (sala 4), Poço Selado (sala 7), fogo do Leito (sala 0) | ✅ com as habilidades |
-| Tela de mapa no jogo (Select), lendo o `mapa_mundo.json` | ✅ (como mostrar: ❓ item 6 da seção 10 do mapa) |
+| Tela de mapa no jogo (Select), lendo o `mapa_mundo.json` | ✅ como mostrar decidido em 16/12: `mapa_no_jogo.md` |
 | Habilidades: Investida, Véu de Cinza, Queda do Colosso na Cidade | ❓ item 3 da seção 10 do mapa |
 | Fragmentos (4 dos 6 para o Núcleo? final secreto?) | ❓ item 4 |
 | Chefes novos: Arquivista Afogada, Eco do Colosso Veloz, Mãe-Mariposa | ❓ item 5 |
-| Cartógrafo que vende mapas (nome e facção) | ❓ |
+| Cartógrafo que vende mapas | ✅ papel decidido (16/12, `mapa_no_jogo.md`); ❓ nome e facção |
 | Passar o mapa aprovado para o GDD (3.x, 8.x, 9) | ✅ |
 
 ---
@@ -275,6 +275,7 @@ corrente de escalar, beiral com suporte (arte), sujeira/vinheta na tela.
 - Os sussurros em latim **reagem**: calam perto de perigo, sobem perto de segredo.
 - Suas **mortes deixam ecos** que repetem o último movimento (aviso/pista).
 - Uma memória que **reconstrói a sala como era** por alguns segundos (plataformas que só existem enquanto dura).
+- O **Conclave invade o Santuário** uma vez, perto do fim do jogo: o lugar seguro deixa de ser seguro (dev, 16/12; ❓ quando e como).
 - Um chefe que **aprende** com o seu jeito de lutar (ex.: se você só faz parry, ele passa a segurar golpes — liga com a seção 2).
 
 ### Personagens e história (GDD 2.3, 2.4, 6.2)
@@ -292,7 +293,7 @@ Sussurros em latim gravados · revisar texto da intro/visão e da lore · G3b (2
 ---
 
 ## 7. Ordem de trabalho ✅
-1. **Santuário** (layout → salas) e **Vila** (com o Carrasco, mas o Machado só quando a arte existir).
+1. **Santuário** (layout → salas) e **Vila** (com o Carrasco, mas o Machado só quando a arte existir). Inimigos da Vila: `inimigos_vila.md` (16/12).
 2. `WeaponData` (refatorar a espada) + decisão de arte das armas (3.4) → prompts do Machado.
 3. Ritmo dos inimigos no `EnemyBase` (seção 2.4), já usado nos inimigos do Pântano.
 4. Pântano (inimigos novos com ritmos diferentes) → Rei dos Esporos → Pulo Duplo.

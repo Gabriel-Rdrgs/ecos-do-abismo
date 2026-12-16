@@ -178,7 +178,7 @@ Um mapa desse tamanho precisa de uma tela de mapa (o Select já está reservado 
 1. **Aprovar este mapa** (seção 10) e passar o resumo para o GDD.
 2. **Teasers nas Ruínas** (nicho da sala 4 e piso selado da sala 7): pequeno, já serve o backtracking.
 3. **Tela de mapa** (sistema), lendo o `mapa_mundo.json`.
-4. **Santuário** (6 salas, sem NPCs no começo) + **Vila Cerrada** (pequena, pouca luta).
+4. **Santuário** (6 salas; no começo só o Cartógrafo, ver `mapa_no_jogo.md`) + **Vila Cerrada** (pequena, pouca luta).
 5. **Pântano**: documento de layout sala a sala (como o `layout_ruinas_cinzentas.md`) → inimigos novos → salas → Rei dos Esporos → Pulo Duplo.
 6. Depois, uma área por vez na ordem da rota principal, encaixando as expansões quando a área vizinha ficar pronta.
 
@@ -191,7 +191,7 @@ Um mapa desse tamanho precisa de uma tela de mapa (o Select já está reservado 
 3. **Habilidades**: aprovar a Investida (super dash), o Véu de Cinza e a Queda do Colosso na Cidade (em vez do Abismo)?
 4. **Fragmentos**: o Núcleo pede 4 dos 6? Todos os 6 + o item da Trilha = final secreto?
 5. **Chefes novos**: Arquivista Afogada (Cidade), Eco do Colosso Veloz (Vale), Mãe-Mariposa (Ninhal)?
-6. **Mapa no jogo**: as salas visitadas aparecem sozinhas e o mapa comprado mostra o resto (proposta), ou só com o mapa comprado (como Hollow Knight)?
+6. ~~**Mapa no jogo**~~ ✅ **decidido (16/12):** rascunho automático das salas visitadas + mapa limpo do Cartógrafo (grátis no Santuário, comprado com Eco nas outras áreas) + a visão de cada área marca o próximo destino. Detalhes em `mapa_no_jogo.md`.
 7. **Posição das áreas** no desenho: alguma área deveria ficar em outro lugar (mais fundo, mais alto, ao lado de outra)?
 
 ---

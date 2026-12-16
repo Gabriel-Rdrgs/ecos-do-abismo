@@ -33,7 +33,8 @@ Colosso sentado, lugares vazios onde alguém vai morar, e cinco caminhos que sae
 2. **S1**: sobe em zigue-zague; logo no 1º andar um **vão de 7 tiles que só passa com dash** (o Dash recém-ganho já serve).
    Letreiro "Santuário das Almas — Escada do Peregrino" na primeira entrada.
 3. **S2**: sai do poço do chão e dá de cara com a **Âncora principal**, aos pés de um Colosso sentado; o céu aberto em cima.
-   Descansa. Os lugares dos NPCs estão vazios (lanternas apagadas).
+   Descansa. Os lugares dos NPCs estão vazios (lanternas apagadas), menos a banca do Cartógrafo (decisão de 16/12,
+   `mapa_no_jogo.md`): ele já está lá e entrega o mapa do Santuário e o das Ruínas.
 4. Escolhe: **S3** (oeste, Pântano: rota segura), **S4** (leste: elevador parado, alçapão fechado, a Fenda) ou **S5**
    (a torre: Vila no alto, Fortaleza num beiral que não alcança).
 
