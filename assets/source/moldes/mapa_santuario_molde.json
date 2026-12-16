@@ -1,0 +1,16 @@
+{
+  "area": "santuario",
+  "margin": [
+    197.0,
+    178.0
+  ],
+  "px_per_tile": 5.0,
+  "size": [
+    2034,
+    1143
+  ],
+  "world_top_left": [
+    12896.0,
+    -5557.0
+  ]
+}
