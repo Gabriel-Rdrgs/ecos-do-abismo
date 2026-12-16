@@ -1,6 +1,6 @@
 # Prompts de Arte — Fundo em camadas (parallax) das Ruínas Cinzentas
 
-**Status: C0–C4 geradas e integradas (15/12/2026); falta a 6ª camada, C1b (16/12)** (`build_parallax()` no `process_art.py`). Ajustes no jogo:
+**Status: as 6 camadas geradas e integradas (C0–C4 em 15/12/2026; C1b em 16/12, `ruinas_muito_longe.png`, nó `VeryFar` do `ruin_backdrop.tscn`)** (`build_parallax()` no `process_art.py`). Ajustes no jogo:
 a camada de perto (C3) ficou escurecida (50%) e menor, para não competir com as plataformas; a do meio, um pouco escurecida;
 da C4 entraram a coluna e a cabeça (a corrente ficou guardada). Névoa e partículas são feitas por código
 (não precisam de imagem).
@@ -17,7 +17,7 @@ as de longe quase param, as de perto passam mais rápido. É isso que dá profun
 | C2 Meio | `Mid` | 30% | ruínas maiores, mais nítidas, ainda claras |
 | C3 Perto | `Near` | 60% | pilares e arcos escuros, só na parte de baixo |
 | C4 Frente (opcional) | `ruin_foreground.tscn` | 125% | 2–3 silhuetas quase pretas que passam na frente do jogador |
-| **C1b Muito longe (nova)** | (a criar, atrás do `Far`) | 5% | penhascos enormes, o brilho laranja do Abismo no horizonte e, num penhasco alto, a torre do Santuário |
+| **C1b Muito longe** | `VeryFar` (atrás do `Far`) | 5% | penhascos enormes, o brilho laranja do Abismo no horizonte e, num penhasco alto, a torre do Santuário |
 
 ### 6 camadas (dev, 16/12)
 Regra nova: todo cenário tem **6 camadas**, um prompt por camada (`art_bible.md`). As Ruínas tinham 5; a 6ª é a

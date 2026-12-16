@@ -187,8 +187,9 @@ Itens organizados por prioridade e área. Cada item deve ser pequeno o suficient
 - [ ] Tela de mapa no jogo (Select), lendo o `mapa_mundo.json`
 - [x] **Santuário das Almas**: layout sala a sala (`layout_santuario.md`) → salas S1–S5 → teste de rota (`tests/santuario_route_check.gd`); a demo acabou (sala 9 sobe para o Santuário)
 - [x] Santuário: arte A1–A7 integrada (tileset próprio, fundo de 6 camadas, elevador, painéis, trava, alçapão, sino, lugares dos NPCs, altar da Âncora principal)
-- [ ] Santuário: decoração própria (A8, falta a folha) e jogar as salas com o dev
-- [ ] Ruínas com fundo de 6 camadas: entra a C1b "muito longe" quando a arte chegar (prompt em `prompts_arte_parallax.md`; o Santuário já tem 6)
+- [x] Santuário: decoração própria (A8)
+- [ ] Santuário: jogar as salas com o dev
+- [x] Ruínas com fundo de 6 camadas (C1b "muito longe": penhascos, o brilho do Abismo e a torre do Santuário)
 - [ ] Santuário S6: viagem do elevador da Fenda (animação) quando a Cidade Afundada e a Chave do Elevador existirem
 - [ ] Abrir as saídas fechadas do Santuário quando as áreas existirem (Pântano na S3, Cavernas na S4, Vila na S5)
 - [ ] Vila Cerrada (salas)

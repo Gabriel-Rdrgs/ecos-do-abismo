@@ -13,7 +13,7 @@ Layout e mapas: `docs/01_game_design/layout_santuario.md`.
 | A5 Altar da Âncora principal | Âncora da Praça (S2) | `altar_ancora_principal` no `Visual/Altar` da Âncora |
 | A6 Fundo do Santuário (6 camadas, C0–C5) | parallax de todas as salas | `santuario_backdrop.tscn` (C0–C4) e `santuario_foreground.tscn` (C5) |
 | A7 Tileset do Santuário (piso, parede, teto, beirais) | todas as salas | skin `"santuario"` do `RuinTerrainArt` e da `HangingSlab` |
-| A8 Decoração do Santuário | todas as salas (no lugar das estátuas, colunas e cristais das Ruínas) | decoração das Ruínas |
+| A8 Decoração do Santuário | todas as salas (no lugar das colunas e cristais das Ruínas) | `deco_velas`, `deco_lampiao`, `deco_peregrino`, `deco_bacia_lotus`, `deco_cajados`, `deco_sino_caido`, `deco_estandarte`, `deco_sineta` (`deco_dir` do gerador) |
 
 **Regra de cenário (dev, 16/12):** cada área tem o **seu** piso, a **sua** parede e a **sua** decoração, mesmo quando
 fica no mesmo lugar do mundo; e o fundo de cada área tem **6 camadas**, um prompt para cada uma.
@@ -21,9 +21,8 @@ fica no mesmo lugar do mundo; e o fundo de cada área tem **6 camadas**, um prom
 **Recebido (16/12), em `assets/source/santuario/`:** A1 `elevador_folha`, A2 `alcapao_selado`, A3 `sino`, A4
 `lugares_npcs`, A5 `altar_ancora_principal`, A6 C0 `fundo_c0_ceu_amanhecer`, C1 `fundo_c1_muito_longe`, C2
 `fundo_c2_vale`, C3 `fundo_c3_santuario`, C4 `fundo_c4_claustro`, C5 `fundo_c5_frente`, A7 `santuario_terreno_01` (T1,
-forma 99% igual ao molde), `santuario_terreno_02` (T2) e `santuario_plataformas_01` (T3). **Tudo isso já está no jogo**
-(16/12; recortes por `python3 tools/art/process_art.py santuario`). **Falta:** A8 (decoração); até ela chegar, as salas
-usam a decoração das Ruínas.
+forma 99% igual ao molde), `santuario_terreno_02` (T2), `santuario_plataformas_01` (T3) e A8 `decoracao`. **Tudo está no
+jogo** (16/12; recortes por `python3 tools/art/process_art.py santuario`).
 
 O **Sopro do Eco** (coluna teal nos poços que dá para subir) é feito de partículas no jogo: não precisa de arte.
 
