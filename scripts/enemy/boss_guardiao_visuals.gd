@@ -17,14 +17,14 @@ class_name BossGuardiaoVisuals
 
 const SHEET: Texture2D = preload("res://assets/sprites/enemy/guardiao_sheet.png")
 ## Medidas da folha (iguais ao guardiao_sheet.json; o teste boss_guardiao_check confere).
-const CELL := Vector2i(210, 216)
+const CELL := Vector2i(228, 216)
 const BASELINE_Y: int = 212
 const ROWS: Dictionary = {
 	&"idle": [0, 5], &"walk": [1, 4], &"turn": [2, 3], &"sweep_windup": [3, 5], &"sweep": [4, 4],
 	&"sweep_recover": [5, 4], &"recover": [6, 3], &"charge_windup": [7, 4], &"charge": [8, 4],
 	&"charge_stop": [9, 4], &"rise_windup": [10, 4], &"rise": [11, 4], &"backhand": [12, 4],
 	&"phase_down": [13, 5], &"phase_up": [14, 5], &"sink": [15, 5], &"emerge": [16, 5],
-	&"hurt": [17, 3], &"death_a": [18, 5], &"death_b": [19, 5],
+	&"hurt": [17, 3], &"death_a": [18, 5], &"death_b": [19, 5], &"stagger": [20, 4],
 }
 ## Animações do jogo: [linha da folha, quadros usados, peso de cada quadro, em laço].
 ## O peso diz quanto cada quadro fica na tela em relação aos outros.
@@ -50,9 +50,11 @@ const ANIMS: Dictionary = {
 	&"hurt": [&"hurt", [0, 1, 2], [], false],
 	&"death_a": [&"death_a", [0, 1, 2, 3, 4], [], false],
 	&"death_b": [&"death_b", [0, 1, 2, 3, 4], [1, 1, 1, 1.5, 2], false],
+	&"stagger": [&"stagger", [0, 1], [1, 1.5], false], # postura quebrada: o tranco
+	&"stagger_loop": [&"stagger", [2, 3], [], true], # apoiado na glaive, cambaleando
 }
 ## Quadros por segundo das animações em laço (fase 2: × phase2_speed).
-const LOOP_FPS: Dictionary = { &"idle": 6.0, &"walk": 6.0, &"charge": 12.0 }
+const LOOP_FPS: Dictionary = { &"idle": 6.0, &"walk": 6.0, &"charge": 12.0, &"stagger_loop": 3.0 }
 ## Fração do aviso usada para passar pelos quadros; o resto segura a pose final.
 const WINDUP_PLAY: float = 0.7
 const DEATH_A_TIME: float = 1.4
@@ -212,8 +214,8 @@ func _on_state_changed(state: BossGuardiao.State) -> void:
 		BossGuardiao.State.PHASE_UP:
 			play_timed(&"phase_up", b.phase_up_time)
 		BossGuardiao.State.STAGGER:
-			# postura quebrada: curvado, glaive baixa, pelo tempo do atordoamento
-			play_timed(&"rise_recover", b.posture.stun_time if b.posture != null else 1.0)
+			# postura quebrada: o tranco (0,35 s) e depois apoiado na glaive, em laço
+			play_timed(&"stagger", 0.35)
 		BossGuardiao.State.DEAD:
 			pass # _on_died cuida
 
@@ -267,6 +269,8 @@ func _on_animation_finished() -> void:
 		return
 	if sprite.animation == &"hurt":
 		_hurt_playing = false
+	elif sprite.animation == &"stagger" and _boss.state == BossGuardiao.State.STAGGER:
+		_play_loop(&"stagger_loop")
 	elif sprite.animation == &"death_a":
 		play_timed(&"death_b", DEATH_B_TIME)
 	elif sprite.animation == &"death_b":

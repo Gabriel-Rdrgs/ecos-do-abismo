@@ -81,6 +81,8 @@ OCO_ANIMS = [
     ("recover", "oco_recover_tira.jpg", 2, 735, 811),
     ("hurt", "oco_hurt_tira.jpg", 2, 735, 811),
     ("death", "oco_death_tira.jpg", 5, 614, 745),
+    # atordoado (postura quebrada): tira de 2000x500, escala menor; quadros 1-2 tranco, 3-4 em laço
+    ("stun", "oco_atordoado_tira.jpg", 4, 435, 474),
 ]
 OCO_STAND_PX = 180  # 60 px no jogo com escala 1/3
 # Mariposa de Cinza (voa: sem linha de chão). Cada tira veio num tamanho diferente, então cada
@@ -92,6 +94,7 @@ MOTH_ANIMS = [
     ("windup", "mariposa_aviso_tira.jpg", 3, 0.26, (-105, 60)),
     ("dive", "mariposa_mergulho_tira.jpg", 2, 0.21, (-236, 10)),
     ("hurt_death", "mariposa_dano_morte_tira.jpg", 5, 0.43, (-63, 37)),
+    ("stun", "mariposa_atordoada_tira.jpg", 4, 0.45, (-60, 35)),  # atordoada: 1-2 tranco, 3-4 em laço
 ]
 
 TEAL = np.array([0.2, 0.9, 0.85])
@@ -378,10 +381,13 @@ GUARD_ANIMS = [
     ("hurt", "guardiao_dano_tira.jpg", 3, "feet"),
     ("death_a", "guardiao_morte_a_tira.jpg", 5, "head"),
     ("death_b", "guardiao_morte_b_tira.jpg", 5, "feet"),
+    ("stagger", "guardiao_atordoado_tira.jpg", 4, "feet"),  # postura quebrada: 1-2 tranco, 3-4 em laço
 ]
 GUARD_STAND_SRC = 755   # altura do cavaleiro em pé nas tiras (idle)
 GUARD_STAND_PX = 192    # na folha (o jogo desenha a 0,5: 96 px = 3 tiles)
 GUARD_COLUMNS = 5
+# Tiras que vieram em outra escala (2000x500): altura do cavaleiro em pé nelas.
+GUARD_STAND_SRC_BY_ANIM = {"stagger": 435}
 
 
 def split_frames_cut(rgba: np.ndarray, n: int, thr: int = 40, claims: list = ()) -> list:
@@ -466,9 +472,9 @@ def _guard_anchor(fr: np.ndarray, mode: str) -> float:
 
 def build_guardiao_sheet() -> None:
     """Folha do Guardião das Sombras: uma linha por animação, pés na linha de base de cada célula."""
-    s = GUARD_STAND_PX / GUARD_STAND_SRC
     anims = {}
     for name, file, n, mode, *claims in GUARD_ANIMS:
+        s = GUARD_STAND_PX / GUARD_STAND_SRC_BY_ANIM.get(name, GUARD_STAND_SRC)
         rgba = key_color(SRC / file, TEAL, MAGENTA)
         frames = []
         for crop, _x0, _y0 in split_frames_cut(rgba, n, claims=claims[0] if claims else ()):

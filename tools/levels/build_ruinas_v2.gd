@@ -490,6 +490,8 @@ func _run() -> void:
 	door_right(48, 4, "ruinas_03_limiar.tscn")
 	hint(11, -20, ["j"], "Atacar")
 	hint(22, -13, [], "Golpe pesado: lento e forte", PackedStringArray(["L"])) # antes do 1º Oco (col. 34)
+	# postura: depois do 1º Oco, onde o player cai do patamar (col. 42-44); o 2º Oco (col. 18) serve de treino
+	hint(38, -4, [], "Inimigo dourado: golpe de misericórdia", PackedStringArray(["L"]))
 	pillar(cx(12), fy(-4), fy(-18))   # sob a sacada A
 	pillar(cx(19), fy(-4), fy(-11))   # sob o patamar B
 	pillar(cx(38), fy(-4), fy(-11))

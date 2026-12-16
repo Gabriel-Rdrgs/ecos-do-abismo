@@ -1,10 +1,11 @@
 # Prompts de arte: atordoamento dos inimigos (postura quebrada)
 
-**Status:** pendente. Hoje o jogo mostra o atordoamento com o que já existe:
-- pose de recuperação (Oco, Mariposa) ou de "recupera do corte ascendente" (Guardião);
-- corpo dourado, a barrinha de postura branco-dourada pulsando e três faíscas girando sobre a cabeça.
+**Status:** feito (16/12). As três tiras do dev viraram linhas novas nas folhas:
+- Oco: linha `stun` (quadros 36–39);
+- Mariposa: linha `stun` (quadros 24–27);
+- Guardião: linha `stagger` (célula passou para 228 px de largura).
 
-As tiras abaixo substituem a pose. O dourado e as faíscas continuam, feitos em código.
+O dourado e as faíscas continuam, feitos em código.
 
 **Como a animação será usada (igual para os três):**
 - quadros 1–2 tocam **uma vez** quando a postura quebra (o tranco);

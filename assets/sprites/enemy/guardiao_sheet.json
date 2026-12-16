@@ -1,5 +1,5 @@
 {
-  "cell_w": 210,
+  "cell_w": 228,
   "cell_h": 216,
   "baseline_y": 212,
   "columns": 5,
@@ -83,6 +83,10 @@
     "death_b": {
       "row": 19,
       "frames": 5
+    },
+    "stagger": {
+      "row": 20,
+      "frames": 4
     }
   }
 }

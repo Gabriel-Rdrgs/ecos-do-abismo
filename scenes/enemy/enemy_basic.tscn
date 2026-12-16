@@ -193,7 +193,7 @@ scale = Vector2(0.333, 0.333)
 texture = ExtResource("4_sheet")
 offset = Vector2(0, -84)
 hframes = 6
-vframes = 6
+vframes = 7
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="Visual"]
 libraries = {

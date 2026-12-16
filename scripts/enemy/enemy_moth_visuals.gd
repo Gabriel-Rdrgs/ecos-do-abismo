@@ -15,6 +15,9 @@ const ANIMATION_BY_STATE: Dictionary = {
 	EnemyMoth.AiState.CHASE: &"hover",
 }
 
+## Primeiro quadro da linha "stun" (linha 4 da folha × 6 colunas).
+const STUN_FIRST_FRAME := 24
+
 @onready var sprite: Sprite2D = $Sprite2D
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
 
@@ -26,6 +29,9 @@ func setup(enemy: EnemyMoth) -> void:
 	enemy.health_changed.connect(_on_health_changed)
 	enemy.died.connect(_on_died)
 	animation_player.animation_finished.connect(_on_animation_finished)
+	StunAnimation.add_to(animation_player, STUN_FIRST_FRAME)
+	enemy.stunned.connect(_on_stunned)
+	enemy.stun_ended.connect(_on_stun_ended)
 	_on_ai_state_changed(enemy.ai_state)
 
 ## No mergulho o sprite aponta para a direção do mergulho (a arte do mergulho voa para a direita).
@@ -43,8 +49,8 @@ func _on_ai_state_changed(state: EnemyMoth.AiState) -> void:
 
 ## No aviso e no mergulho ela não troca de pose ao apanhar (só pisca), para o aviso não sumir.
 func _on_health_changed(current: int, _maximum: int) -> void:
-	if current <= 0:
-		return
+	if current <= 0 or _enemy.is_stunned:
+		return # atordoada: continua tonta (o corpo só pisca)
 	match _enemy.ai_state:
 		EnemyMoth.AiState.WINDUP, EnemyMoth.AiState.DIVE:
 			pass
@@ -54,6 +60,15 @@ func _on_health_changed(current: int, _maximum: int) -> void:
 func _on_animation_finished(animation_name: StringName) -> void:
 	if animation_name == &"hurt" and not _enemy.is_dead:
 		_on_ai_state_changed(_enemy.ai_state)
+
+## Postura quebrada: o tranco uma vez e depois tonta, batendo as asas fraco.
+func _on_stunned() -> void:
+	sprite.rotation = 0.0
+	animation_player.play(StunAnimation.STUN)
+	animation_player.queue(StunAnimation.STUN_LOOP)
+
+func _on_stun_ended() -> void:
+	_on_ai_state_changed(_enemy.ai_state)
 
 ## Desfaz em cinzas enquanto cai (o EnemyBase liga a gravidade e apaga o nó no DeathTimer).
 func _on_died() -> void:

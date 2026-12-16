@@ -18,6 +18,10 @@
     "hurt_death": {
       "row": 3,
       "frames": 5
+    },
+    "stun": {
+      "row": 4,
+      "frames": 4
     }
   }
 }
