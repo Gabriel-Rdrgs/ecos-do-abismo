@@ -81,7 +81,8 @@ A primeira área deve comunicar imediatamente a identidade do jogo [file:1]:
   lugar do mundo que outra (ex.: Ruínas e Santuário). Piso e parede diferentes entre si, construídos juntos.
 - Todo cenário tem **fundo em 6 camadas** (parallax), **um prompt por camada**: C0 céu (fixo), C1 muito longe, C2 longe,
   C3 meio, C4 perto (escura), C5 frente (silhuetas quase pretas). Névoa entre elas é feita por código.
-  As Ruínas ainda têm 5 (C0–C4); o Santuário é o primeiro com 6 (`docs/05_ai_handoffs/prompts_arte_santuario.md`).
+  As Ruínas ganham a 6ª (a "muito longe", com o brilho do Abismo e a torre do Santuário no alto: `prompts_arte_parallax.md`);
+  o Santuário: `docs/05_ai_handoffs/prompts_arte_santuario.md`.
 
 ## Texturas e assets iniciais
 Priorizar:

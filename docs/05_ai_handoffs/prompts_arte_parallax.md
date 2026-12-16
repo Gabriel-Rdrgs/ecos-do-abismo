@@ -1,6 +1,6 @@
 # Prompts de Arte — Fundo em camadas (parallax) das Ruínas Cinzentas
 
-**Status: C0–C4 geradas e integradas (15/12/2026)** (`build_parallax()` no `process_art.py`). Ajustes no jogo:
+**Status: C0–C4 geradas e integradas (15/12/2026); falta a 6ª camada, C1b (16/12)** (`build_parallax()` no `process_art.py`). Ajustes no jogo:
 a camada de perto (C3) ficou escurecida (50%) e menor, para não competir com as plataformas; a do meio, um pouco escurecida;
 da C4 entraram a coluna e a cabeça (a corrente ficou guardada). Névoa e partículas são feitas por código
 (não precisam de imagem).
@@ -17,6 +17,13 @@ as de longe quase param, as de perto passam mais rápido. É isso que dá profun
 | C2 Meio | `Mid` | 30% | ruínas maiores, mais nítidas, ainda claras |
 | C3 Perto | `Near` | 60% | pilares e arcos escuros, só na parte de baixo |
 | C4 Frente (opcional) | `ruin_foreground.tscn` | 125% | 2–3 silhuetas quase pretas que passam na frente do jogador |
+| **C1b Muito longe (nova)** | (a criar, atrás do `Far`) | 5% | penhascos enormes, o brilho laranja do Abismo no horizonte e, num penhasco alto, a torre do Santuário |
+
+### 6 camadas (dev, 16/12)
+Regra nova: todo cenário tem **6 camadas**, um prompt por camada (`art_bible.md`). As Ruínas tinham 5; a 6ª é a
+**C1b Muito longe**, a mais distante, atrás da C1. No padrão de 6 camadas as Ruínas ficam assim (os arquivos antigos
+não mudam de nome): C0 céu = `fundo_c0_ceu` · **C1 muito longe = `fundo_c1b_muito_longe` (nova)** · C2 longe =
+`fundo_c1_longe` · C3 meio = `fundo_c2_meio` · C4 perto = `fundo_c3_perto` · C5 frente = `fundo_c4_frente`.
 
 As camadas **se repetem na horizontal** (a sala mais larga tem 3 telas). Por isso a borda da
 esquerda precisa emendar com a da direita. A IA nunca acerta isso 100%: o script de arte
@@ -110,6 +117,24 @@ They are VERY close to the camera: almost black, slightly out of focus, simple s
 1920x1080. Flat solid magenta (#FF00FF) background everywhere else. No text, no border.
 ```
 Salvar: `fundo_c4_frente.png`
+
+### C1b. Muito longe (nova, a 6ª camada)
+Gere numa conversa nova, anexando `assets/source/fundo_c0_ceu.jpg` e `assets/source/fundo_c1_longe.jpg` (as camadas
+que ficam logo atrás e logo na frente dela: mesmo horizonte, mesma luz).
+Ela também **mostra antes de alcançar**: lá no alto, a torre do Santuário, para onde o jogador vai depois da sala 9.
+```
+STYLE GUIDE — "Ecos do Abismo", a 2D dark fantasy metroidvania (Soulsvania). Theme: ruin, melancholy, mystery, corrupted spirituality. Not clean medieval fantasy.
+Rendering: stylized hand-painted 2D illustration, soft painterly shading, clean readable silhouettes. No photorealism, no 3D render look, no pixel art.
+Palette: very pale cold grey-blue, almost the color of the sky. One accent only: a faint igneous orange glow (the Abyss), very soft.
+
+The two attached images are the sky layer and the far ruins layer of the same background: use the same style, the same light and the same horizon. Paint a NEW PARALLAX LAYER that goes BETWEEN them, the farthest of all: a range of enormous, very distant cliffs and broken mountain walls, as if the ruins lay at the bottom of a gigantic chasm. In one place the horizon dips into a deep cleft, and from inside it rises a faint, soft igneous orange glow (the Abyss), like embers far away. On top of the tallest cliff, tiny, the silhouette of a slender bell tower and a few pale rooftops (a sanctuary high above).
+Atmospheric perspective: extremely pale and low contrast, softer and lighter than the far ruins layer; no black, no strong shadows, no detail.
+Composition: the cliffs rise from the bottom edge and reach 60-75% of the image height (taller than the far ruins, so they show above them); the sanctuary cliff is the tallest point, at about two thirds of the width; the orange cleft at about one quarter. The bottom 20% is a continuous pale band that touches both side edges.
+SEAMLESS HORIZONTAL TILE: the left edge and the right edge must continue each other exactly (same height, nothing cut at the edges).
+No ruins in the foreground, no characters, no birds, no sky.
+1920x1080. Flat solid magenta (#FF00FF) everywhere else (all the sky area is magenta). No text, no border.
+```
+Salvar: `fundo_c1b_muito_longe.png`
 
 ---
 
