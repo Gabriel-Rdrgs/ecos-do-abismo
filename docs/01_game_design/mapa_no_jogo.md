@@ -27,9 +27,9 @@ Regras:
 ## 3. O Cartógrafo
 **Decidido (dev, 16/12):** não tem facção. É **um homem tentando ganhar a vida**: passa os dias explorando o que tem
 coragem de explorar e vende **mapas inacabados** a quem tem mais coragem que ele para terminá-los. Uma figura no
-espírito do Cornifer do Hollow Knight, com profundidade própria. A proposta abaixo é para o dev avaliar (❓).
+espírito do Cornifer do Hollow Knight, com profundidade própria. **Nome e história aprovados (dev, 16/12).**
 
-### 3.1 Quem é (proposta ❓)
+### 3.1 Quem é (aprovado)
 - **Nome:** ✅ **Cálamo** (dev, 16/12; o cálamo é a pena de junco usada para escrever e desenhar).
 - **Vivo**, não é um Vagante. Filho de um lamparineiro da Vila Cerrada, endividado. Os vivos não descem às Ruínas;
   os Vagantes sim: são os únicos clientes que ele tem. Por isso é o único vivo que **não** fecha a porta para eles.
@@ -48,7 +48,7 @@ espírito do Cornifer do Hollow Knight, com profundidade própria. A proposta ab
   ("aqui ouvi alguma coisa respirar. voltei."). Essas notas são **dicas de segredos** nos lugares onde ele não foi.
 - **Ele cria coragem:** em cada área seguinte ele está um pouco mais fundo ("fui um pouco mais longe dessa vez").
 
-### 3.3 Profundidade: a história dele (proposta ❓, missão que acompanha o backtracking)
+### 3.3 Profundidade: a história dele (✅ aprovada pelo dev, 16/12; missão que acompanha o backtracking)
 - Ele não era o explorador da dupla: era quem desenhava. Quem ia na frente era a **irmã mais velha** (❓ nome), que
   desceu rumo ao Abismo e não voltou. Ele vende mapas aos Vagantes esperando que alguém chegue aonde ele não chegou.
 - Ela deixava uma **marca de trilha** riscada nas paredes. O jogador acha essas marcas em várias áreas, muitas em
