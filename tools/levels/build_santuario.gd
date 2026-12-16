@@ -12,7 +12,8 @@ extends "res://tools/levels/level_builder.gd"
 ## área existir, abra o bloco no mapa .txt e ligue com door_left()/door_right().
 ## A S6 (Poço do Elevador até a Cidade Afundada) entra com a Cidade: por enquanto o elevador da S4 está parado.
 ## Arte própria (skin "santuario" do terreno e das lajes, fundo de 6 camadas em santuario_backdrop.tscn,
-## silhuetas de frente em santuario_foreground.tscn). A decoração ainda é a das Ruínas (falta a folha A8).
+## silhuetas de frente em santuario_foreground.tscn), decoração A8 em assets/sprites/world/santuario/ (o
+## entulho das passagens fechadas, a coluna caída e as estátuas dos Colossos ao fundo vêm das Ruínas).
 
 const RUINAS := "res://scenes/world/ruinas/"
 
@@ -23,6 +24,7 @@ func _run() -> void:
 	skin = "santuario"
 	backdrop_scene = "res://scenes/world/santuario_backdrop.tscn"
 	foreground_scene = "res://scenes/world/santuario_foreground.tscn"
+	deco_dir = "res://assets/sprites/world/santuario/"
 
 	# S1. Escada do Peregrino (1 x 3,3 telas): sobe da sala 9 das Ruínas até a Praça, em zigue-zague.
 	#     Andar 1: vão de 7 que só passa com pulo + dash (o Dash acabou de ser ganho). Andar 2: laje fixa;
@@ -42,8 +44,8 @@ func _run() -> void:
 	deco("estatua_colosso.png", cx(12), fy(4), true)
 	deco("estatua_colosso.png", cx(4), fy(-23), true)
 	deco("deco_entulho.png", cx(4), fy(4))
-	deco("deco_coluna_quebrada.png", cx(21), fy(-23))
-	deco("deco_cristais.png", cx(2), fy(-36))
+	deco("deco_lampiao.png", cx(21), fy(-23))
+	deco("deco_velas.png", cx(2), fy(-36))
 	finish("santuario_01_escada.tscn", 24, fy(-40.5), fy(8))
 
 	# S2. Praça da Âncora (5 x 1,8 telas): a Âncora principal aos pés de um Colosso sentado (a cena das
@@ -76,8 +78,8 @@ func _run() -> void:
 		pillar(cx(c), fy(24), fy(14)) # arcos sob os terraços
 	deco("estatua_colosso.png", cx(30), fy(12), true)
 	deco("estatua_colosso.png", cx(100), fy(12), true)
-	deco("deco_coluna_quebrada.png", cx(2), fy(12))
-	deco("deco_cristais.png", cx(114), fy(24))
+	deco("deco_peregrino.png", cx(2), fy(12))
+	deco("deco_bacia_lotus.png", cx(114), fy(24))
 	hang("deco_estandarte.png", cx(8), fy(14))
 	hang("deco_estandarte.png", cx(116), fy(14))
 	finish("santuario_02_praca.tscn", 120, fy(0), fy(27))
@@ -89,9 +91,9 @@ func _run() -> void:
 	door_right(96, 8, "santuario_02_praca.tscn")
 	deco("deco_entulho.png", cx(2), fy(10)) # a passagem do Pântano, desmoronada
 	deco("deco_coluna_caida.png", cx(6), fy(10))
-	deco("deco_coluna_quebrada.png", cx(20), fy(10))
-	deco("deco_coluna_quebrada.png", cx(72), fy(8))
-	deco("deco_cristais.png", cx(88), fy(8))
+	deco("deco_lampiao.png", cx(20), fy(10))
+	deco("deco_peregrino.png", cx(72), fy(8))
+	deco("deco_cajados.png", cx(88), fy(8)) # cajados de peregrinos e uma lápide
 	deco("estatua_colosso.png", cx(34), fy(9), true)
 	deco("estatua_colosso.png", cx(80), fy(8), true)
 	hang("deco_estandarte.png", cx(60), fy(-1))
@@ -108,9 +110,9 @@ func _run() -> void:
 	sealed_hatch("Alcapao", 58, 61, -2, 8)
 	lore_stone("estela_fenda", cx(81) + 16, fy(14))
 	deco("deco_entulho.png", cx(93), fy(8)) # a passagem das Cavernas, desmoronada
-	deco("deco_coluna_caida.png", cx(89), fy(8))
-	deco("deco_coluna_quebrada.png", cx(14), fy(8))
-	deco("deco_cristais.png", cx(70), fy(8))
+	deco("deco_sino_caido.png", cx(89), fy(8)) # um sino que caiu da torre
+	deco("deco_lampiao.png", cx(14), fy(8))
+	deco("deco_velas.png", cx(70), fy(8))
 	deco("estatua_colosso.png", cx(48), fy(8), true)
 	hang("deco_estandarte.png", cx(20), fy(-2))
 	finish("santuario_04_fenda.tscn", 96, fy(-2.5), fy(14.5))
@@ -149,9 +151,10 @@ func _run() -> void:
 	deco("deco_entulho.png", cx(2), fy(-49)) # a passagem da Vila, desmoronada
 	deco("estatua_colosso.png", cx(12), fy(4), true)
 	deco("estatua_colosso.png", cx(30), fy(-29), true)
-	deco("deco_coluna_quebrada.png", cx(32), fy(-40))
-	deco("deco_cristais.png", cx(10), fy(-7))
+	deco("deco_peregrino.png", cx(32), fy(-40))
+	deco("deco_bacia_lotus.png", cx(10), fy(-7))
 	hang("deco_estandarte.png", cx(10), fy(-48)) # sob o andar da Vila
+	hang("deco_sineta.png", cx(16), fy(-48))
 	finish("santuario_05_torre.tscn", 48, fy(-66.5), fy(8))
 	quit()
 

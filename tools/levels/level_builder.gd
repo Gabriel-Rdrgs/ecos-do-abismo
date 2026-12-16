@@ -66,6 +66,8 @@ var fog_back := 1.0
 var skin := "ruinas"
 var backdrop_scene := "res://scenes/world/ruin_backdrop.tscn"
 var foreground_scene := "res://scenes/world/ruin_foreground.tscn"
+## Pasta da decoração da área. Arquivo que não existe nela vem das Ruínas (`DECO`): entulho, estátuas...
+var deco_dir := DECO
 
 func begin(node_name: String) -> void:
 	fog_front = 1.0
@@ -305,13 +307,18 @@ func lore_stone(lore_id: String, x: float, y: float) -> void:
 
 ## Quanto cada decoração afunda no chão (px do jogo, na escala da frente). Montes de pedra têm
 ## pedrinhas soltas embaixo: com o pé exatamente na linha do chão pareciam flutuar (dev, 15/12).
-const DECO_SINK := {"deco_entulho.png": 6.0, "deco_coluna_caida.png": 4.0, "deco_cristais.png": 2.0}
+const DECO_SINK := {"deco_entulho.png": 6.0, "deco_coluna_caida.png": 4.0, "deco_cristais.png": 2.0,
+	"deco_sino_caido.png": 4.0, "deco_velas.png": 1.0}
+
+## Textura de decoração: a da área (`deco_dir`) se existir, senão a das Ruínas.
+func deco_texture(file: String) -> Texture2D:
+	return load(deco_dir + file) if ResourceLoader.exists(deco_dir + file) else load(DECO + file)
 
 func deco(file: String, x: float, y: float, back := false) -> void:
 	var s := Sprite2D.new()
 	var parent := room.get_node("DecorBack" if back else "Decor")
 	s.name = file.get_basename().to_pascal_case() + str(parent.get_child_count())
-	s.texture = load(DECO + file)
+	s.texture = deco_texture(file)
 	s.offset = Vector2(0, -s.texture.get_height() / 2.0)
 	var sink: float = DECO_SINK.get(file, 0.0) * (0.8 if back else 1.0)
 	s.position = Vector2(x, y + 2 + sink)
@@ -339,7 +346,7 @@ func hang(file: String, x: float, ceiling_y: float) -> void:
 	var s := Sprite2D.new()
 	var parent := room.get_node("Decor")
 	s.name = "Pendurado" + file.get_basename().to_pascal_case() + str(parent.get_child_count())
-	s.texture = load(DECO + file)
+	s.texture = deco_texture(file)
 	s.scale = Vector2(0.5, 0.5)
 	s.offset = Vector2(0, s.texture.get_height() / 2.0)
 	s.position = Vector2(x, ceiling_y - 2.0)
