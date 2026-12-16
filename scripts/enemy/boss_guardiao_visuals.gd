@@ -122,6 +122,9 @@ func setup(boss: BossGuardiao) -> void:
 	boss.health_changed.connect(_on_health_changed)
 	boss.phase_changed.connect(_on_phase_changed)
 	boss.died.connect(_on_died)
+	boss.mercy_started.connect(_on_mercy_started)
+	boss.mercy_hit.connect(_on_mercy_hit)
+	boss.getting_up.connect(_on_getting_up)
 	sprite.animation_finished.connect(_on_animation_finished)
 	_on_state_changed(boss.state)
 
@@ -259,6 +262,18 @@ func _on_health_changed(current: int, _maximum: int) -> void:
 	_hurt_playing = true
 	sprite.speed_scale = 1.0
 	sprite.play(&"hurt", 3.0 / 0.25)
+
+## Golpe de misericórdia (provisório até a arte própria): cambaleando, cai de joelhos (a queda da
+## troca de fase) e levanta (a subida da troca de fase).
+func _on_mercy_started() -> void:
+	_play_loop(&"stagger_loop")
+
+func _on_mercy_hit() -> void:
+	if not _boss.is_dead and _boss.state == BossGuardiao.State.STAGGER:
+		play_timed(&"phase_down", 0.7)
+
+func _on_getting_up() -> void:
+	play_timed(&"phase_up", _boss.getup_time)
 
 func _on_phase_changed(_phase: int) -> void:
 	sprite.self_modulate = phase2_tint

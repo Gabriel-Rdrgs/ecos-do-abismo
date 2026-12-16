@@ -71,6 +71,8 @@ Itens organizados por prioridade e área. Cada item deve ser pequeno o suficient
 - [x] (Arte) Tira própria do golpe pesado (6 quadros do dev, linha `attack_heavy` da folha do player)
 - [x] Postura e atordoamento dos inimigos (golpe de misericórdia): Oco 40, Mariposa 24, Guardião 160; leve 12, pesado 30; atordoado +50%, misericórdia 2,5×; `tests/posture_check.gd`
 - [x] (Arte) Tiras de atordoamento do Oco, da Mariposa e do Guardião (linhas `stun`/`stagger` das folhas) + dica "Inimigo dourado: golpe de misericórdia" na sala 2
+- [x] Golpe de misericórdia encaixado (cena player + inimigo, estilo golpe crítico): golpe pesado com o atordoado perto; câmera aproxima, player invulnerável; vivo cai e levanta; `PlayerMercy`, `tests/posture_check.gd`
+- [ ] (Arte) Tiras do golpe de misericórdia: 3 do player (Oco, Mariposa, Guardião) + "queda"/"levanta" de cada inimigo (`docs/05_ai_handoffs/prompts_arte_misericordia.md`); hoje animações provisórias
 - [ ] Parry estilo Souls (U / LB): janela ~0,15 s, erro deixa vulnerável, custa stamina, acerto quebra muita postura; golpes sem parry brilham em laranja (depois da postura)
 - [ ] Técnicas (não ocupam espaço de Memória): leve carregado (estocada), pesado carregado (impacto)
 - [ ] Ground Pound (no ar: S + K): habilidade de movimento, quebra piso selado e afunda placas

@@ -343,6 +343,14 @@ func _on_stunned() -> void:
 func _on_stun_ended() -> void:
 	_after_recover()
 
+## Golpe de misericórdia: cai até o chão; levantando, volta a voar subindo.
+func _on_mercy_hit() -> void:
+	gravity = death_gravity
+
+func _on_getting_up() -> void:
+	gravity = 0.0
+	velocity.y = -110.0
+
 func _on_died() -> void:
 	state_timer.stop()
 	cooldown_timer.stop()

@@ -508,7 +508,7 @@ func _on_hurt(amount: int, source_position: Vector2) -> void:
 
 ## Ajoelhado na troca de fase ou dentro da poça: nem dano nem postura.
 func _ignores_hits() -> bool:
-	return state in [State.PHASE_DOWN, State.PHASE_UP, State.HIDDEN, State.DEAD]
+	return super() or state in [State.PHASE_DOWN, State.PHASE_UP, State.HIDDEN, State.DEAD]
 
 ## Postura quebrada: o golpe em andamento para e ele cambaleia (atordoamento curto, ver Posture).
 func _on_stunned() -> void:
@@ -518,6 +518,10 @@ func _on_stunned() -> void:
 	rise_pending = false
 	_set_state(State.STAGGER)
 	velocity.x = 0.0
+
+## Golpe de misericórdia que o fez trocar de fase: a troca de fase cuida do resto (sem cair e levantar).
+func _on_mercy_survived() -> bool:
+	return state not in [State.PHASE_DOWN, State.PHASE_UP]
 
 func _on_stun_ended() -> void:
 	if state == State.STAGGER:

@@ -3,6 +3,7 @@
 ## [Unreleased]
 
 ### Added
+- **Golpe de misericórdia encaixado** (como o golpe crítico dos Souls): golpe pesado com um inimigo atordoado perto toca uma cena com os dois (o inimigo é posto na frente, a câmera aproxima, o player fica invulnerável). A lâmina entra, o inimigo cai e, se sobreviver, levanta depois de ~1 s. Uma cena por tipo de inimigo (Oco, Mariposa no ar, Guardião); animações provisórias até as artes próprias (prompts em `prompts_arte_misericordia.md`).
 - Animações de atordoamento do Oco, da Mariposa e do Guardião (tranco + cambaleando em laço), das tiras do dev. Dica "Inimigo dourado: golpe de misericórdia" na Escadaria (sala 2), depois do 1º Oco.
 - **Postura e golpe de misericórdia**: cada golpe de espada tira postura do inimigo (barrinha dourada sobre a cabeça; no chefe, embaixo da vida). Zerou, ele fica atordoado (para o ataque, fica dourado com faíscas girando, leva +50% de dano) e o **golpe pesado** nele é o golpe de misericórdia (2,5× o dano, som e tremor próprios). A postura volta sozinha depois de ~2 s sem apanhar. O Guardião tem muita postura e cambaleia só 1 s.
 - Arte própria do golpe pesado (6 quadros do dev: guarda alta, espada atrás da cabeça, descida, extensão, espada no chão, volta à guarda); a extensão aparece junto com o corte.

@@ -12,6 +12,9 @@ extends SceneTree
 ## - Mariposa atordoada para no ar;
 ## - Chefe: cambaleia (STAGGER) e volta a andar; a faixa da barra dele mostra a postura;
 ##   troca de fase cancela o atordoamento; ajoelhado na troca de fase não perde postura.
+## - Cena do golpe de misericórdia (golpe pesado com o atordoado perto): player preso e invulnerável,
+##   câmera aproxima, inimigo posto na frente, dano no impacto, cai e levanta; pode matar;
+##   Mariposa no ar também; no chefe, se a cena o leva à troca de fase, ele não "cai e levanta".
 ## Sem tipos do jogo (ver room_transition_check.gd).
 
 const TEST_LEVEL := "res://scenes/world/test_level.tscn"
@@ -52,6 +55,9 @@ func _run() -> void:
 	await _check_player_heavy(p)
 	await _check_moth(p)
 	await _check_boss(p)
+	await _check_mercy_scene(p)
+	await _check_mercy_moth(p)
+	await _check_mercy_boss(p)
 	print("FALHAS: %d" % fails)
 	quit(fails)
 
@@ -106,7 +112,7 @@ func _check_oco(p: Node2D) -> void:
 	check(hp0 - int(o.get("current_hp")) == 10, "o golpe que quebra ainda dá o dano normal")
 	hp0 = o.get("current_hp")
 	hb.call("take_damage", 10, Vector2.INF, 12.0, false)
-	check(hp0 - int(o.get("current_hp")) == 15, "atordoado leva +50% (10 → %d)" % (hp0 - int(o.get("current_hp"))))
+	check(hp0 - int(o.get("current_hp")) == 15, "atordoado leva +50%% (10 → %d)" % (hp0 - int(o.get("current_hp"))))
 	check(bool(o.get("is_stunned")), "golpe leve não acaba o atordoamento")
 	hp0 = o.get("current_hp")
 	hb.call("take_damage", 20, Vector2.INF, 30.0, true)
@@ -185,3 +191,100 @@ func _check_boss(p: Node2D) -> void:
 	hb.call("take_damage", 5, Vector2.INF, 50.0, false)
 	check(is_equal_approx(post.get("current"), before), "ajoelhado na troca de fase não perde postura")
 	b.queue_free()
+
+func _press_heavy() -> void:
+	Input.action_press("heavy_attack")
+	await physics_frame
+	await physics_frame
+	Input.action_release("heavy_attack")
+
+## Inimigo atordoado na frente do player (sem ver o player, para não atacar).
+func _stunned_in_front(p: Node2D, path: String, dx: float, dy: float = -10.0) -> Node2D:
+	var e := _spawn(path, p.global_position + Vector2(dx * int(p.get("facing_direction")), dy))
+	e.get_node("DetectionArea").set_deferred("monitoring", false)
+	if path == MOTH:
+		e.set("_home", e.global_position)
+	await wait(0.4)
+	(e.get_node("HurtBox") as Area2D).call("take_damage", 1, Vector2.INF, 500.0, false)
+	await physics_frame
+	return e
+
+func _check_mercy_scene(p: Node2D) -> void:
+	var cam: Camera2D = current_scene.get_node("GameCamera")
+	var zoom0 := cam.zoom
+	var mercy: Node = p.get_node("Mercy")
+	var o := await _stunned_in_front(p, OCO, 50.0)
+	check(bool(o.get("is_stunned")), "cena: Oco atordoado na frente")
+	var hp0: int = o.get("current_hp")
+	await _press_heavy()
+	check(bool(mercy.get("is_active")), "golpe pesado perto do atordoado começa a cena")
+	check(bool(o.get("in_mercy")) and not bool(o.get("is_stunned")), "inimigo preso na cena (atordoamento acabou)")
+	var gap := (o.global_position.x - p.global_position.x) * int(p.get("facing_direction"))
+	check(absf(gap - float(o.get("mercy_distance"))) < 3.0, "inimigo posto na frente do player (%.0f px)" % gap)
+	check(not bool(p.get_node("Combat").get("is_heavy_windup")), "não sai o golpe pesado comum")
+	var php: int = p.get("current_hp")
+	p.call("take_damage", 50)
+	check(int(p.get("current_hp")) == php, "player invulnerável na cena")
+	await wait(0.2)
+	check(cam.zoom.x > zoom0.x * 1.1, "câmera aproxima (%.2f -> %.2f)" % [zoom0.x, cam.zoom.x])
+	check(int(o.get("current_hp")) == hp0, "antes do impacto, sem dano")
+	await wait(0.25)
+	var dmg := hp0 - int(o.get("current_hp"))
+	var stats: Resource = p.get("stats")
+	var expected: int = load("res://scripts/systems/combat_calculator.gd").call("calculate_mercy_damage", stats)
+	check(dmg == expected, "impacto: dano do golpe de misericórdia (%d, esperado %d)" % [dmg, expected])
+	await wait(0.8)
+	check(not bool(mercy.get("is_active")) and bool(p.get("can_attack")), "fim da cena: player livre")
+	check(bool(o.get("is_knocked_down")), "inimigo vivo fica caído")
+	await wait(0.3)
+	check(absf(cam.zoom.x - zoom0.x) < 0.01, "câmera volta ao zoom normal")
+	await wait(1.4)
+	check(not bool(o.get("is_knocked_down")) and int(o.get("ai_state")) != OCO_RECOVER, "levanta e volta a agir")
+	o.queue_free()
+	# a cena pode matar
+	o = await _stunned_in_front(p, OCO, 50.0)
+	o.set("current_hp", 40)
+	await _press_heavy()
+	await wait(0.6)
+	check(bool(o.get("is_dead")), "golpe de misericórdia mata o Oco ferido")
+	await wait(1.0)
+	check(not bool(mercy.get("is_active")), "cena acaba mesmo com o inimigo morto")
+	# longe demais: golpe pesado comum
+	o = await _stunned_in_front(p, OCO, 140.0)
+	await _press_heavy()
+	check(not bool(mercy.get("is_active")) and bool(p.get_node("Combat").get("is_heavy_windup")), "atordoado longe: golpe pesado comum")
+	o.queue_free()
+	await wait(1.0)
+
+func _check_mercy_moth(p: Node2D) -> void:
+	var mercy: Node = p.get_node("Mercy")
+	var m := await _stunned_in_front(p, MOTH, 40.0, -70.0)
+	await _press_heavy()
+	check(bool(mercy.get("is_active")) and bool(m.get("in_mercy")), "Mariposa atordoada no ar: cena começa")
+	check(absf(m.global_position.y - (p.global_position.y - 36.0)) < 3.0, "Mariposa posta na altura do peito do player")
+	await wait(0.9)
+	check(m.global_position.y > p.global_position.y - 30.0, "depois do golpe ela cai (y %.0f, player %.0f)" % [m.global_position.y, p.global_position.y])
+	await wait(1.6)
+	check(not bool(m.get("is_knocked_down")), "Mariposa levanta voo")
+	m.queue_free()
+	await wait(0.3)
+
+func _check_mercy_boss(p: Node2D) -> void:
+	var mercy: Node = p.get_node("Mercy")
+	var b: Node2D = load(BOSS).instantiate()
+	current_scene.add_child(b)
+	b.global_position = p.global_position + Vector2(70 * int(p.get("facing_direction")), -10)
+	await wait(0.4)
+	b.call("_awaken")
+	b.set("current_hp", int(b.get("max_hp")) / 2 + 20)
+	(b.get_node("HurtBox") as Area2D).call("take_damage", 1, Vector2.INF, 500.0, false)
+	await physics_frame
+	check(int(b.get("state")) == BOSS_STAGGER, "chefe cambaleando")
+	await _press_heavy()
+	check(bool(mercy.get("is_active")), "golpe de misericórdia no chefe")
+	await wait(0.6)
+	check(int(b.get("state")) == BOSS_PHASE_DOWN, "a cena leva o chefe à troca de fase")
+	await wait(1.0)
+	check(not bool(b.get("is_knocked_down")), "na troca de fase ele não cai e levanta (a fase cuida)")
+	b.queue_free()
+

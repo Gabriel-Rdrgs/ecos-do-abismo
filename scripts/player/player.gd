@@ -54,6 +54,7 @@ enum State { IDLE, RUN, JUMP, FALL, ATTACK, DASH, CAST, HURT, DEAD, HEAL, REST }
 @onready var memories: PlayerMemories = $Memories
 ## Andar sozinho ao sair/entrar por uma porta entre salas.
 @onready var transition: PlayerTransition = $Transition
+@onready var mercy: PlayerMercy = $Mercy
 @onready var abilities: PlayerAbilities = $Abilities
 @onready var jump: PlayerJump = $Jump
 ## Espinhos: último chão seguro e a volta para ele.
@@ -223,7 +224,8 @@ func _handle_action_input(direction: float) -> void:
 	if Input.is_action_just_pressed("attack"):
 		combat.try_attack()
 	elif Input.is_action_just_pressed("heavy_attack"):
-		combat.try_heavy_attack()
+		if not mercy.try_start(): # inimigo atordoado na frente: golpe de misericórdia
+			combat.try_heavy_attack()
 
 	if Input.is_action_just_pressed("dash"):
 		dash.try_dash(direction)

@@ -12,6 +12,7 @@
 [ext_resource type="Script" path="res://scripts/player/player_rest.gd" id="11_rest"]
 [ext_resource type="Script" path="res://scripts/player/player_memories.gd" id="12_mem"]
 [ext_resource type="Script" path="res://scripts/player/player_transition.gd" id="13_trans"]
+[ext_resource type="Script" path="res://scripts/player/player_mercy.gd" id="30_mercy"]
 [ext_resource type="Script" path="res://scripts/player/player_abilities.gd" id="14_abil"]
 [ext_resource type="Script" path="res://scripts/player/player_jump.gd" id="15_jump"]
 [ext_resource type="Script" path="res://scripts/player/player_hazard.gd" id="16_hazard"]
@@ -456,6 +457,9 @@ script = ExtResource("9_def")
 
 [node name="BlinkTimer" type="Timer" parent="Visuals"]
 wait_time = 0.06
+
+[node name="Mercy" type="Node" parent="."]
+script = ExtResource("30_mercy")
 
 [node name="Transition" type="Node" parent="."]
 script = ExtResource("13_trans")

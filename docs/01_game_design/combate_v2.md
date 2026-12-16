@@ -45,6 +45,11 @@ Números iniciais: golpe leve 12 de postura, pesado 30; Oco 40, Mariposa 24, Gua
 atordoado leva ×1,5 e o golpe de misericórdia (pesado no atordoado) dá ×2,5 do dano do pesado.
 Magias ainda não tiram postura.
 
+**Golpe de misericórdia encaixado (decisão do dev, 16/12):** golpe pesado com o inimigo atordoado **perto** toca uma
+cena (player + inimigo), uma por tipo de inimigo, como os golpes críticos do Elden Ring. Câmera aproxima e o player
+fica invulnerável; os outros inimigos continuam agindo. Se o inimigo sobrevive, cai e levanta (~1 s caído).
+Golpe pesado de longe num atordoado continua valendo × 2,5, sem cena.
+
 ---
 
 ## 3. Três armas

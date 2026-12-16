@@ -24,6 +24,8 @@ func _ready() -> void:
 	combat.attack_started.connect(_on_attack_started)
 	combat.pogo_bounced.connect(_on_pogo_bounced)
 	combat.heavy_windup_started.connect(_on_heavy_windup_started)
+	var mercy := player.get_node("Mercy") as PlayerMercy
+	mercy.started.connect(_on_mercy_started)
 	var amber := player.get_node("Amber") as PlayerAmber
 	amber.heal_applied.connect(_on_heal_applied)
 	var hazard := player.get_node("Hazard") as PlayerHazard
@@ -88,3 +90,7 @@ func _on_hazard_return_started() -> void:
 
 func _play(id: StringName, volume_offset: float = 0.0, bus: StringName = &"SFX") -> void:
 	AudioManager.play(id, player.global_position, volume_offset, bus)
+
+## Golpe de misericórdia: o preparo do pesado no começo da cena (o impacto toca "mercy_strike").
+func _on_mercy_started(_enemy: EnemyBase) -> void:
+	_play(&"heavy_windup")

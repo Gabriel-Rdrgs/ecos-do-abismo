@@ -33,6 +33,14 @@ const HEAVY_FIRST_FRAME := 84
 ## O corte do golpe pesado: maior e mais à frente que o do leve.
 const HEAVY_SLASH_SCALE := 1.55
 const HEAVY_SLASH_OFFSET := Vector2(44, -10)
+## Golpe de misericórdia: quadros de cada cena ("mercy_" + tipo do inimigo) e qual deles é o impacto
+## (a lâmina entra). Provisório: os 6 quadros do golpe pesado para todos; quando chegarem as tiras
+## próprias, só trocar os números aqui.
+const MERCY_FRAMES: Dictionary = {
+	&"oco": [[84, 85, 86, 87, 88, 89], 3],
+	&"mariposa": [[84, 85, 86, 87, 88, 89], 3],
+	&"guardiao": [[84, 85, 86, 87, 88, 89], 3],
+}
 
 ## Estado do player -> nome da animação no AnimationPlayer.
 const ANIMATION_BY_STATE: Dictionary = {
@@ -77,6 +85,9 @@ func _ready() -> void:
 	combat.heavy_interrupted.connect(_on_heavy_interrupted)
 	_build_heavy_animation(combat.heavy_windup, combat.heavy_active, combat.heavy_recovery)
 	combat.pogo_bounced.connect(_on_pogo_bounced)
+	var mercy := player.get_node("Mercy") as PlayerMercy
+	mercy.started.connect(_on_mercy_started)
+	mercy.finished.connect(_on_mercy_finished)
 	var hazard := player.get_node("Hazard") as PlayerHazard
 	hazard.return_started.connect(_on_hazard_return_started)
 	hazard.return_finished.connect(_on_hazard_return_finished)
@@ -168,6 +179,32 @@ func _build_heavy_animation(windup: float, active: float, recovery: float) -> vo
 		heavy.track_insert_key(t, times[i], HEAVY_FIRST_FRAME + i)
 	var library := animation_player.get_animation_library(&"")
 	library.add_animation(HEAVY_ANIMATION, heavy)
+
+## Golpe de misericórdia: monta a animação no tempo deste inimigo (quadros até o impacto espalhados
+## até mercy_impact_time; os outros até 80% da cena; o último fica até o fim) e toca como cena.
+func _on_mercy_started(enemy: EnemyBase) -> void:
+	var spec: Array = MERCY_FRAMES.get(enemy.mercy_kind, MERCY_FRAMES[&"oco"])
+	var frames: Array = spec[0]
+	var hit: int = spec[1]
+	var anim := Animation.new()
+	anim.length = enemy.mercy_length
+	var t := anim.add_track(Animation.TYPE_VALUE)
+	anim.track_set_path(t, NodePath("Sprite2D:frame"))
+	anim.value_track_set_update_mode(t, Animation.UPDATE_DISCRETE)
+	var after := enemy.mercy_length * 0.8 - enemy.mercy_impact_time
+	for i in frames.size():
+		var time := enemy.mercy_impact_time * i / maxf(hit, 1) if i <= hit \
+			else enemy.mercy_impact_time + after * (i - hit) / maxf(frames.size() - 1 - hit, 1)
+		anim.track_insert_key(t, time, frames[i])
+	var anim_name := StringName("mercy_" + String(enemy.mercy_kind))
+	var library := animation_player.get_animation_library(&"")
+	if library.has_animation(anim_name):
+		library.remove_animation(anim_name)
+	library.add_animation(anim_name, anim)
+	play_scripted(anim_name)
+
+func _on_mercy_finished() -> void:
+	end_scripted()
 
 ## Pogo: o corpo sobe encolhido (animação "pogo"), um anel de ressonância fica no ponto
 ## do acerto (no mundo, porque o player sobe e o anel não) e um flash rápido no corpo.
