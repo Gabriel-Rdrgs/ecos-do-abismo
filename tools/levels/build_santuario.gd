@@ -1,0 +1,230 @@
+extends "res://tools/levels/level_builder.gd"
+
+## Gera as salas S1–S5 do Santuário das Almas (layout em docs/01_game_design/layout_santuario.md) a partir
+## dos mapas ASCII de tools/levels/santuario/. A legenda dos mapas e os helpers estão em level_builder.gd.
+## Como rodar (na raiz do projeto):
+##     godot --headless --path . -s res://tools/levels/build_santuario.gd
+## ATENÇÃO: reescreve as cenas santuario_01..05 do zero (ajustes feitos à mão no editor se perdem).
+##
+## Sem inimigos e sem abismo: quem cai sempre volta a pé. Passagens verticais nos dois sentidos (poço no chão
+## da sala de cima, poço no teto da de baixo), marcadas pelo Sopro do Eco. Saídas para áreas que ainda não
+## existem (Pântano, Cavernas, Vila, Fortaleza) ficam FECHADAS no mapa (decisão do dev, 16/12): quando a
+## área existir, abra o bloco no mapa .txt e ligue com door_left()/door_right().
+## A S6 (Poço do Elevador até a Cidade Afundada) entra com a Cidade: por enquanto o elevador da S4 está parado.
+## Arte provisória: o terreno das Ruínas, mais claro e quente (`TINT`); elevador, alçapão, sino e lugares
+## dos NPCs desenhados em código.
+
+const TINT := Color(1.14, 1.1, 1.02)
+const RUINAS := "res://scenes/world/ruinas/"
+
+func _run() -> void:
+	out_dir = "res://scenes/world/santuario/"
+	maps_dir = "res://tools/levels/santuario/"
+	DirAccess.make_dir_recursive_absolute(out_dir)
+
+	# S1. Escada do Peregrino (1 x 3,3 telas): sobe da sala 9 das Ruínas até a Praça, em zigue-zague.
+	#     Andar 1: vão de 7 que só passa com pulo + dash (o Dash acabou de ser ganho). Andar 2: laje fixa;
+	#     andar 3: laje que vira; no topo, laje fixa e a sacada embaixo do poço de cima.
+	#     Desvio: nicho na parede direita (Veio de Âmbar). Cada queda leva só ao andar de baixo.
+	begin_room("Santuario01Escada", "01_escada.txt")
+	shaft_down(19, 22, 4, RUINAS + "ruinas_09_visao.tscn", "da_escada", "da_visao", -1)
+	shaft_up(4, 7, -41, "santuario_02_praca.tscn", "da_escada", "da_praca")
+	echo_draft(4, 7, fy(-36), fy(-46))
+	area_title(10, 18, 4, "Santuário das Almas", "Escada do Peregrino")
+	hint(6, -5, ["jump", "dash"], "Pulo + dash: vãos largos")
+	pillar(cx(6) + 16, fy(4), fy(-3))     # sob o andar 1 (esquerda)
+	pillar(cx(17) + 16, fy(-5), fy(-12))  # sob o andar 2 (direita)
+	pillar(cx(10) + 16, fy(-14), fy(-21)) # sob o andar 3 (esquerda)
+	light_shaft(cx(6), fy(-41), fy(-36))
+	light_shaft(cx(12), fy(-40), fy(-23))
+	deco("estatua_colosso.png", cx(12), fy(4), true)
+	deco("estatua_colosso.png", cx(4), fy(-23), true)
+	deco("deco_entulho.png", cx(4), fy(4))
+	deco("deco_coluna_quebrada.png", cx(21), fy(-23))
+	deco("deco_cristais.png", cx(2), fy(-36))
+	finish("santuario_01_escada.tscn", 24, fy(-40.5), fy(8))
+
+	# S2. Praça da Âncora (5 x 1,8 telas): a Âncora principal aos pés de um Colosso sentado (a cena das
+	#     Ruínas: degraus à direita, é a escada do meio). Ponte de vigas entre os terraços passando pela
+	#     cabeça dele. Lugares dos NPCs, vazios: capela (Liriel) e banca (cartógrafo) embaixo, leitoril
+	#     (Elowen) e um 4º lugar em cima. Saídas: poço no chão (S1), porta de cima à esquerda (S3), porta de
+	#     baixo à direita (S4), poço no teto da base da torre (S5).
+	begin_room("Santuario02Praca", "02_praca.txt")
+	colossus(66, 12)
+	shaft_down(52, 55, 24, "santuario_01_escada.tscn", "da_praca", "da_escada", 1)
+	shaft_up(116, 119, 1, "santuario_05_torre.tscn", "da_praca", "da_torre")
+	echo_draft(116, 119, fy(12), fy(-6))
+	door_left(12, "santuario_03_passagem.tscn")
+	door_right(120, 24, "santuario_04_fenda.tscn")
+	var anchor: Node2D = room.get_node("Checkpoint")
+	anchor.scale = Vector2(1.4, 1.4) # a Âncora principal: maior (arte própria depois, A5)
+	light_shaft(cx(62) + 16, fy(0), fy(24))
+	npc_spot("LugarLiriel", &"liriel", "capela", 14, 24)
+	npc_spot("LugarElowen", &"elowen", "leitoril", 20, 12)
+	npc_spot("LugarCartografo", &"cartografo", "banca", 104, 24)
+	npc_spot("LugarReservado", &"", "", 92, 12)
+	lore_stone("estela_santuario", cx(46), fy(24))
+	for c: int in [12, 24, 36, 86, 98, 110]:
+		pillar(cx(c), fy(24), fy(14)) # arcos sob os terraços
+	deco("estatua_colosso.png", cx(30), fy(12), true)
+	deco("estatua_colosso.png", cx(100), fy(12), true)
+	deco("deco_coluna_quebrada.png", cx(2), fy(12))
+	deco("deco_cristais.png", cx(114), fy(24))
+	hang("deco_estandarte.png", cx(8), fy(14))
+	hang("deco_estandarte.png", cx(116), fy(14))
+	finish("santuario_02_praca.tscn", 120, fy(0), fy(27))
+
+	# S3. Passagem Oeste (4 x 0,8 telas): colunata que desce para o oeste, rumo ao Pântano. Poça funda no
+	#     meio (com degrau para sair). No teto baixo, o nicho do Fragmento de Memória: 6 tiles acima do chão,
+	#     só com Pulo Duplo. A porta do Pântano (esquerda) está fechada até ele existir.
+	begin_room("Santuario03Passagem", "03_passagem.txt")
+	door_right(96, 8, "santuario_02_praca.tscn")
+	deco("deco_entulho.png", cx(2), fy(10)) # a passagem do Pântano, desmoronada
+	deco("deco_coluna_caida.png", cx(6), fy(10))
+	deco("deco_coluna_quebrada.png", cx(20), fy(10))
+	deco("deco_coluna_quebrada.png", cx(72), fy(8))
+	deco("deco_cristais.png", cx(88), fy(8))
+	deco("estatua_colosso.png", cx(34), fy(9), true)
+	deco("estatua_colosso.png", cx(80), fy(8), true)
+	hang("deco_estandarte.png", cx(60), fy(-1))
+	finish("santuario_03_passagem.tscn", 96, fy(-1.5), fy(12.5))
+
+	# S4. Fenda Leste (4 x 0,75 telas): o elevador parado (falta a chave da Vila), o alçapão selado no teto
+	#     (atalho da Fortaleza: só abre de cima) e a Fenda, um vão de 7 tiles (pulo + dash). No fundo da
+	#     Fenda, uma lápide; um degrau leva de volta. A passagem das Cavernas (direita) está fechada.
+	begin_room("Santuario04Fenda", "04_fenda.txt")
+	door_left(8, "santuario_02_praca.tscn")
+	var lift: Node = moving_platform("Elevador", 32, 8, 0.0, 96.0)
+	elevator_console("PainelDoElevador", 29, 8, 28, 36, lift, 0, false, "Descer",
+		&"chave_elevador", "Trancado: falta a Chave do Elevador")
+	sealed_hatch("Alcapao", 58, 61, -2, 8)
+	lore_stone("estela_fenda", cx(81) + 16, fy(14))
+	deco("deco_entulho.png", cx(93), fy(8)) # a passagem das Cavernas, desmoronada
+	deco("deco_coluna_caida.png", cx(89), fy(8))
+	deco("deco_coluna_quebrada.png", cx(14), fy(8))
+	deco("deco_cristais.png", cx(70), fy(8))
+	deco("estatua_colosso.png", cx(48), fy(8), true)
+	hang("deco_estandarte.png", cx(20), fy(-2))
+	finish("santuario_04_fenda.tscn", 96, fy(-2.5), fy(14.5))
+
+	# S5. Torre do Sino (2 x 5,2 telas): cinco lances até o andar da Vila (porta fechada até a Vila existir).
+	#     Elevador interno (coluna da direita): preso lá em cima; [E] Destravar no andar da Vila (uma vez, vai
+	#     no save) e ele passa a ligar a base ao andar da Vila. No beiral 6 tiles acima, o Portão Branco da
+	#     Fortaleza; acima dele, a câmara do sino (Veio de Âmbar): os dois só com Pulo Duplo.
+	begin_room("Santuario05Torre", "05_torre.txt")
+	shaft_down(20, 23, 4, "santuario_02_praca.tscn", "da_torre", "da_praca", -1)
+	var tower_lift: Node = moving_platform("ElevadorDaTorre", 43, -49, fy(4) - fy(-49), 128.0)
+	var lock := Node2D.new()
+	lock.name = "TravaDoElevador"
+	lock.set_script(load("res://scripts/world/elevator_lock.gd"))
+	lock.position = Vector2(cx(48) - 10, fy(-49) - 2)
+	own(lock, room)
+	elevator_console("PainelDeCima", 39, -49, 37, 47, tower_lift, 0, true, "Descer", &"", "", lock)
+	elevator_console("PainelDeBaixo", 39, 4, 37, 47, tower_lift, 1, false, "Subir", &"", "", lock)
+	var bell := Node2D.new()
+	bell.name = "Sino"
+	bell.set_script(load("res://scripts/world/bell_prop.gd"))
+	bell.position = Vector2(cx(20), fy(-66))
+	own(bell, room.get_node("Decor"))
+	var white_gold := Node2D.new() # luz do Portão Branco (Fortaleza), vista de baixo
+	white_gold.name = "LuzDoPortaoBranco"
+	white_gold.set_script(load("res://scripts/world/light_shaft.gd"))
+	white_gold.position = Vector2(cx(47), fy(-59))
+	own(white_gold, room.get_node("DecorBack"))
+	white_gold.set("length", 128.0)
+	white_gold.set("top_width", 60.0)
+	white_gold.set("bottom_width", 140.0)
+	white_gold.set("color", Color(1.0, 0.92, 0.7, 0.3))
+	pillar(cx(21) + 16, fy(-7), fy(-16))  # sob o piso -18 (meio)
+	pillar(cx(9) + 16, fy(-18), fy(-27))  # sob o piso -29 (esquerda)
+	pillar(cx(20) + 16, fy(-40), fy(-48)) # sob o andar da Vila
+	deco("deco_entulho.png", cx(2), fy(-49)) # a passagem da Vila, desmoronada
+	deco("estatua_colosso.png", cx(12), fy(4), true)
+	deco("estatua_colosso.png", cx(30), fy(-29), true)
+	deco("deco_coluna_quebrada.png", cx(32), fy(-40))
+	deco("deco_cristais.png", cx(10), fy(-7))
+	hang("deco_estandarte.png", cx(10), fy(-48)) # sob o andar da Vila
+	finish("santuario_05_torre.tscn", 48, fy(-66.5), fy(8))
+	quit()
+
+## Começa a sala: lê o mapa, põe as letras e clareia o terreno (provisório: pedra das Ruínas mais quente).
+func begin_room(node_name: String, map_file: String) -> void:
+	begin(node_name)
+	layer.modulate = TINT
+	load_map(map_file)
+	place_marks()
+
+## Letreiro da área (AreaTitleTrigger) na zona das colunas c0..c1, do chão da linha floor_row até 4 acima.
+func area_title(c0: int, c1: int, floor_row: int, title: String, subtitle: String) -> void:
+	var a := Area2D.new()
+	a.name = "Letreiro"
+	a.set_script(load("res://scripts/world/area_title_trigger.gd"))
+	a.position = Vector2((cx(c0) + cx(c1 + 1)) / 2.0, fy(floor_row) - 64.0)
+	own(a, room)
+	a.set("title", title)
+	a.set("subtitle", subtitle)
+	var shape := CollisionShape2D.new()
+	shape.name = "CollisionShape2D"
+	var rect := RectangleShape2D.new()
+	rect.size = Vector2(cx(c1 + 1) - cx(c0), 128.0)
+	shape.shape = rect
+	own(shape, a)
+
+## Lugar de NPC (NpcSpot), vazio por enquanto, em pé no chão da linha floor_row.
+func npc_spot(node_name: String, npc_id: StringName, kind: String, c: int, floor_row: int) -> void:
+	var n := Node2D.new()
+	n.name = node_name
+	n.set_script(load("res://scripts/world/npc_spot.gd"))
+	n.position = Vector2(mx(c), fy(floor_row))
+	own(n, room.get_node("Decor"))
+	n.set("npc_id", npc_id)
+	n.set("kind", kind)
+
+## Elevador (MovingPlatform) de 5 tiles com o canto esquerdo na coluna c0, o topo rente ao chão da linha
+## floor_row. `travel`: px até a outra parada (para baixo). `chain_height`: correntes desenhadas acima.
+func moving_platform(node_name: String, c0: int, floor_row: int, travel: float, chain_height: float) -> Node:
+	var p := AnimatableBody2D.new()
+	p.name = node_name
+	p.set_script(load("res://scripts/world/moving_platform.gd"))
+	p.position = Vector2(cx(c0) + 80.0, fy(floor_row))
+	own(p, room)
+	p.set("travel", travel)
+	p.set("chain_height", chain_height)
+	return p
+
+## Painel do elevador (ElevatorConsole) em pé na coluna c, chão floor_row; a zona cobre as colunas zc0..zc1
+## (o chão do painel e a plataforma parada ali).
+func elevator_console(node_name: String, c: int, floor_row: int, zc0: int, zc1: int, platform: Node, stop: int,
+		can_unlock: bool, ride_text: String, required: StringName, missing_text: String, lock: Node = null) -> void:
+	var e := Area2D.new()
+	e.name = node_name
+	e.set_script(load("res://scripts/world/elevator_console.gd"))
+	e.position = Vector2(mx(c), fy(floor_row))
+	own(e, room)
+	e.set("platform_path", e.get_path_to(platform))
+	e.set("stop", stop)
+	e.set("can_unlock", can_unlock)
+	e.set("ride_text", ride_text)
+	if required != &"":
+		e.set("required_ability", required)
+		e.set("missing_text", missing_text)
+	if lock != null:
+		e.set("lock_path", e.get_path_to(lock))
+	var shape := CollisionShape2D.new()
+	shape.name = "CollisionShape2D"
+	var rect := RectangleShape2D.new()
+	rect.size = Vector2(cx(zc1 + 1) - cx(zc0), 96.0)
+	shape.shape = rect
+	shape.position = Vector2((cx(zc0) + cx(zc1 + 1)) / 2.0 - mx(c), -48.0)
+	own(shape, e)
+
+## Alçapão selado (SealedHatch) no teto das colunas c0..c1: `ceiling_row` é a primeira linha aberta embaixo
+## dele (a face de baixo do teto fica em fy(ceiling_row)); floor_row é o chão embaixo.
+func sealed_hatch(node_name: String, c0: int, c1: int, ceiling_row: int, floor_row: int) -> void:
+	var h := Area2D.new()
+	h.name = node_name
+	h.set_script(load("res://scripts/world/sealed_hatch.gd"))
+	h.position = Vector2((cx(c0) + cx(c1 + 1)) / 2.0, fy(ceiling_row))
+	own(h, room)
+	h.set("width_tiles", c1 - c0 + 1)
+	h.set("floor_depth", fy(floor_row) - fy(ceiling_row))

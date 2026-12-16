@@ -218,17 +218,20 @@ func _run() -> void:
 	# 9. Câmara da Visão: a Estátua do Colosso Veloz dá o Dash no pedestal (recompensa do chefe);
 	#    logo na entrada, a visão (VisionTrigger: a memória do Colosso, fim da fatia).
 	#    A Lança Cristalina foi para o nicho secreto da sala 6.
-	#    Saída à direita (DemoEnd): fim do level 1 → "Fim da demonstração" e créditos → título.
+	#    Saída: um poço no teto, à direita (col. 19-22), com dois beirais na parede; sobe para a Escada do
+	#    Peregrino (Santuário). A passagem da direita, que levava ao "Fim da demonstração", fechou (dev, 16/12).
 	begin("Ruinas09Visao")
 	load_map("09_visao.txt")
 	place_marks()
 	door_left(4, "ruinas_08_arena.tscn")
 	inst("res://scenes/world/ability_pickup.tscn", room.get_node("Items"), "DashColossoVeloz", Vector2(mx(15), fy(2) - 40))
 	vision_trigger(6, 9, 4, "res://data/cutscenes/visao_ruinas.tres")
-	demo_end(24, 4) # passagem à direita: fim do level 1 e créditos
+	shaft_up(19, 22, -7, "res://scenes/world/santuario/santuario_01_escada.tscn", "da_visao", "da_escada")
+	echo_draft(19, 22, fy(4), fy(-12))
+	light_shaft(cx(20.5), fy(-7), fy(4))
 	deco("estatua_colosso.png", cx(19), fy(4), true)
 	lore_stone("estela_escolha", cx(5), fy(4))
 	hang("deco_estandarte.png", cx(10), fy(-6))
-	hang("deco_estandarte.png", cx(20), fy(-6))
+	hang("deco_estandarte.png", cx(15), fy(-6))
 	finish("ruinas_09_visao.tscn", 24, fy(-6.5), fy(9))
 	quit()

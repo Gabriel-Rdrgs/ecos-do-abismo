@@ -195,7 +195,7 @@ func spawn_point() -> Vector2:
 	var c: Vector2i = cells_of("p")[0]
 	return Vector2(mx(c.x), py(c.y + 1))
 
-func entry(id: String, pos: Vector2, facing: int, walk_in_time := 0.7) -> void:
+func entry(id: String, pos: Vector2, facing: int, walk_in_time := 0.7, launch_speed := 0.0) -> void:
 	var e := Marker2D.new()
 	e.name = id.to_pascal_case()
 	e.set_script(load("res://scripts/world/room_entry.gd"))
@@ -204,6 +204,8 @@ func entry(id: String, pos: Vector2, facing: int, walk_in_time := 0.7) -> void:
 	e.set("entry_id", StringName(id))
 	e.set("facing", facing)
 	e.set("walk_in_time", walk_in_time)
+	if launch_speed > 0.0:
+		e.set("launch_speed", launch_speed)
 
 func exit_to(node_name: String, pos: Vector2, scene: String, target_entry: String) -> Node:
 	var x := inst("res://scenes/world/room_exit.tscn", room.get_node("Exits"), node_name, pos)
@@ -223,9 +225,9 @@ func door_right(w: int, f: int, scene: String, target_entry := "porta_esq") -> v
 
 ## Saída no fundo de um buraco (colunas c0..c1, na altura da linha r): o player cai por ela.
 ## Montada aqui (não instanciada) para a forma larga e baixa ficar salva na cena.
-func drop_exit(c0: int, c1: int, r: int, scene: String, target_entry: String) -> void:
+func drop_exit(c0: int, c1: int, r: int, scene: String, target_entry: String, node_name := "Queda") -> Area2D:
 	var x := Area2D.new()
-	x.name = "Queda"
+	x.name = node_name
 	x.set_script(load("res://scripts/world/room_exit.gd"))
 	x.position = Vector2((cx(c0) + cx(c1 + 1)) / 2.0, fy(r))
 	x.collision_layer = 0
@@ -242,6 +244,37 @@ func drop_exit(c0: int, c1: int, r: int, scene: String, target_entry: String) ->
 	shape.shape = rect
 	shape.debug_color = Color(0.25, 0.85, 0.8, 0.35)
 	own(shape, x)
+	return x
+
+## Poço vertical entre duas salas (a de cima tem um buraco no chão, a de baixo um poço no teto, nas mesmas
+## colunas c0..c1). Medidas: pulo inteiro ~3,4 tiles; o player tem 2 tiles de altura.
+##
+## Na sala de BAIXO: a saída para cima fica na linha `r` do poço (escolha r = linha do beiral de onde se pula
+## - 5: a cabeça chega lá com folga). Ao passar, o player ganha um impulso para cima e some pelo poço.
+## A entrada de quem cai da sala de cima fica 3 linhas abaixo (fora da saída), e ele cai com controle.
+func shaft_up(c0: int, c1: int, r: int, scene: String, target_entry: String, entry_id: String, node_name := "Subida") -> void:
+	var x := drop_exit(c0, c1, r, scene, target_entry, node_name)
+	x.set("push_up", 420.0)
+	entry(entry_id, Vector2((cx(c0) + cx(c1 + 1)) / 2.0, py(r + 3)), 1, 0.0)
+
+## Na sala de CIMA: buraco no chão da linha `f` (colunas c0..c1). Quem cai passa pela saída 4 linhas abaixo
+## do chão; quem sobe chega pela entrada `entry_id`, dentro do poço, encostado no lado `facing` (1 direita,
+## -1 esquerda), saltando para fora e andando para esse lado até pousar na beirada.
+func shaft_down(c0: int, c1: int, f: int, scene: String, target_entry: String, entry_id: String, facing: int, node_name := "Queda") -> void:
+	drop_exit(c0, c1, f + 4, scene, target_entry, node_name)
+	var c := c1 if facing > 0 else c0
+	entry(entry_id, Vector2(mx(c), py(f + 2)), facing, 0.6, 560.0)
+
+## Sopro do Eco (EchoDraft, só visual): coluna de fagulhas teal subindo pelas colunas c0..c1, de y0 (pé)
+## até y1 (alto). Marca toda passagem por onde dá para SUBIR; quedas sem volta não têm.
+func echo_draft(c0: int, c1: int, y0: float, y1: float) -> void:
+	var d := Node2D.new()
+	d.name = "SoproDoEco%d" % room.get_node("DecorBack").get_child_count()
+	d.set_script(load("res://scripts/world/echo_draft.gd"))
+	d.position = Vector2((cx(c0) + cx(c1 + 1)) / 2.0, y0)
+	own(d, room.get_node("DecorBack"))
+	d.set("width", cx(c1 + 1) - cx(c0))
+	d.set("height", y0 - y1)
 
 ## Placa de tutorial: `actions` são ações do InputMap (ex.: ["attack"]); a placa mostra a tecla
 ## no teclado e o botão no controle, e troca sozinha (TutorialHint + ActionPrompt).
@@ -379,25 +412,6 @@ func vision_trigger(c0: int, c1: int, floor_row: int, cutscene: String) -> void:
 	rect.size = Vector2(cx(c1 + 1) - cx(c0), 128.0)
 	shape.shape = rect
 	own(shape, v)
-
-## Fim do level (DemoEnd): passagem à direita da sala de largura w, chão na linha f. O player sai
-## andando por ela, a tela escurece e rolam os créditos.
-func demo_end(w: int, f: int) -> void:
-	var d := Area2D.new()
-	d.name = "FimDaDemo"
-	d.set_script(load("res://scripts/world/demo_end.gd"))
-	d.position = Vector2(cx(w) + 44, fy(f) - 64)
-	d.collision_layer = 0
-	d.collision_mask = 1
-	d.monitorable = false
-	own(d, room.get_node("Exits"))
-	var shape := CollisionShape2D.new()
-	shape.name = "CollisionShape2D"
-	var rect := RectangleShape2D.new()
-	rect.size = Vector2(24, 128)
-	shape.shape = rect
-	shape.debug_color = Color(0.25, 0.85, 0.8, 0.35)
-	own(shape, d)
 
 ## Memória com nome próprio (Olhar Faminto, Fôlego do Colosso...) em pé no chão da linha `floor_row`.
 func memory(node_name: String, id: String, c: int, floor_row: int) -> void:
