@@ -180,12 +180,23 @@ Itens organizados por prioridade e área. Cada item deve ser pequeno o suficient
 ## P0 — Mapa do mundo (proposta em `docs/01_game_design/mapa_mundo.md`)
 - [x] Proposta v1 do mapa: 14 áreas (8 do GDD + 6 novas), ~96 salas, rotas, travas, backtracking, desenho gerado de `tools/map/mapa_mundo.json`
 - [x] Mapa sala a sala (estilo mapa de metroidvânia) na página `mapa_mundo.html`: 98 salas, portas com trava, passo a passo, clique e zoom
-- [ ] Desenvolvedor decide (seção 10 do documento): escopo, áreas novas, habilidades, fragmentos, chefes, mapa no jogo
+- [x] Escopo e áreas novas: as 14 áreas entram (dev, 16/12)
+- [ ] Desenvolvedor decide (seção 10 do documento): habilidades, fragmentos, chefes, mapa no jogo
 - [ ] Passar o mapa aprovado para o GDD (3.x, 8.x, 9)
 - [ ] Teasers nas Ruínas: nicho visível e inalcançável na sala 4 (Investida) e piso selado na sala 7 (Queda)
 - [ ] Tela de mapa no jogo (Select), lendo o `mapa_mundo.json`
-- [ ] Santuário das Almas + Vila Cerrada (salas)
+- [ ] **Santuário das Almas**: layout sala a sala (`layout_santuario.md`) → salas → teste de rota (prompt em `docs/05_ai_handoffs/prompt_proximo_chat.md`)
+- [ ] Vila Cerrada (salas)
 - [ ] Layout do Pântano sala a sala
+
+---
+
+## P1 — Planejamento futuro (propostas em `docs/01_game_design/planejamento_futuro.md`, aguardam o dev)
+- [ ] Ritmo dos inimigos: golpe segurado, lento que bate rápido, finta, agarrão (seção 2) — `EnemyBase` com aviso sorteado e estado HOLD
+- [ ] Armas novas (seção 3): decidir o caminho de arte (A/B/C) e a misericórdia por arma; depois refatorar a espada para `WeaponData`
+- [ ] Machado do Carrasco (Vila, com o mini-chefe Carrasco) e Lâminas Gêmeas (Cavernas, com o Lapidário): prompts de arte, integração
+- [ ] Magias que não são tiro (seção 4): uma por escola para começar
+- [ ] Relíquia Sede da Lâmina: golpe físico devolve mana (seção 5)
 
 ---
 
