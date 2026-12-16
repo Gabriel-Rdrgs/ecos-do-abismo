@@ -19,6 +19,8 @@
 - ✅ As **duas armas novas** (Machado do Carrasco e Lâminas Gêmeas) precisam de planejamento cuidadoso: tudo novo,
   animação e assets (seção 3).
 - ✅ Ideia: **amuleto que recupera mana com ataques físicos** (seção 5).
+- ✅ **Armas (16/12):** arte pelo **caminho B** (movimento editado, ataques novos) e **golpe de misericórdia por arma**:
+  um para inimigos **de chão**, um para inimigos **voadores** e um **diferente para cada chefe** (seção 3.4).
 
 ---
 
@@ -123,7 +125,7 @@ As entradas são sempre as mesmas; o **resultado** muda com a arma.
   têm o mesmo brilho teal, cada uma com o formato da original. Isso justifica trocar na Âncora (lá o eco "lembra" a
   forma que quer usar).
 
-### 3.4 Arte: o tamanho do trabalho ❓ (decisão mais importante)
+### 3.4 Arte: o tamanho do trabalho ✅ (decidido em 16/12: caminho B)
 Hoje o Vagante segura a espada em **todos os quadros** da folha (`ecovagante_sheet.png`: 19 linhas, ~90 quadros).
 Uma arma nova pede uma folha quase inteira. Três caminhos:
 
@@ -133,9 +135,16 @@ Uma arma nova pede uma folha quase inteira. Três caminhos:
 | **B. Arma por cima (recomendado)** | linhas de **movimento** (parado, correr, pular, dash, magia, dano, cura, descanso): **editar** os quadros que já temos, trocando só a espada pela arma (a IA faz bem esse tipo de edição). Linhas de **ataque** (leve, cima, baixo, pogo, pesado, parry, misericórdia): **geradas do zero**, porque o corpo se move diferente | ~37 editados + ~30 novos | boa; o corpo fica idêntico nas três armas |
 | **C. Arma separada** | corpo sem arma + sprite da arma preso na mão, com posição e giro por quadro | 1 folha sem arma + posição por quadro | a mais flexível no código, a pior para o estilo pintado |
 
-Também precisa decidir: **golpe de misericórdia por inimigo** (hoje há um para Oco, Mariposa e Guardião). Com ~30
-inimigos e 3 armas, não cabe. Proposta 🟡: **uma misericórdia por arma** (o player), e cada inimigo só tem a sua
-"queda/levanta" (como já é). Os chefes podem ter uma especial.
+**Golpe de misericórdia (decisão de 16/12) ✅:** não é mais um por inimigo (com ~30 inimigos e 3 armas não caberia).
+Cada **arma** tem:
+- **um para inimigos de chão** (todos os que andam: Oco, sapo, cavaleiro...);
+- **um para inimigos voadores** (Mariposa e os outros que voam);
+- **um diferente para cada chefe**.
+
+Cada inimigo comum só tem a sua animação de "queda/levanta" (como já é). A espada **já segue a regra**: `mercy_oco` vira
+o de chão, `mercy_mariposa` o de voadores e `mercy_guardiao` o do Guardião (só renomear quando chegar o `WeaponData`).
+Custo a lembrar: cada chefe novo pede **3 misericórdias do player** (uma por arma), além da reação do próprio chefe.
+São 9 chefes grandes no mapa: até ~27 tiras de 6 quadros só para isso, feitas junto com cada chefe.
 
 ### 3.5 Lista de assets por arma 🟡
 
@@ -146,7 +155,8 @@ inimigos e 3 armas, não cabe. Proposta 🟡: **uma misericórdia por arma** (o 
 | Golpe para cima, para baixo, pogo | 4 + 3 + 3 |
 | Golpe pesado | 6 |
 | Parry (guarda, aparou ×2, errou ×2) | 5 |
-| Misericórdia (uma por arma) | 6 |
+| Misericórdia: chão + voadores (por arma) | 2 × 6 |
+| Misericórdia de cada chefe (por arma, feita junto com o chefe) | 6 por chefe |
 | Técnicas (leve e pesado carregados) — quando existirem | 2 × ~6 |
 | Rastro/corte do golpe (VFX) com o formato da arma | 1 folha |
 | Ícone (inventário/Âncora), arte da tela "nova arma", arma no chão (coletável) | 3 |
@@ -165,7 +175,7 @@ inimigos e 3 armas, não cabe. Proposta 🟡: **uma misericórdia por arma** (o 
 
 ### 3.7 Ordem de trabalho 🟡
 1. Refatorar a espada para `WeaponData` (sem mudar nada no jogo) — pode ser feito já.
-2. Decidir A/B/C (3.4) e a misericórdia por arma.
+2. ~~Decidir A/B/C e a misericórdia~~ (16/12: caminho B; chão / voadores / um por chefe).
 3. Prompts de arte do Machado (`prompts_arte_machado.md`) → o dev gera → integrar.
 4. Machado jogável na Vila (com o Carrasco).
 5. O mesmo para as Lâminas, nas Cavernas.

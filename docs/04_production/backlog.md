@@ -193,7 +193,8 @@ Itens organizados por prioridade e área. Cada item deve ser pequeno o suficient
 
 ## P1 — Planejamento futuro (propostas em `docs/01_game_design/planejamento_futuro.md`, aguardam o dev)
 - [ ] Ritmo dos inimigos: golpe segurado, lento que bate rápido, finta, agarrão (seção 2) — `EnemyBase` com aviso sorteado e estado HOLD
-- [ ] Armas novas (seção 3): decidir o caminho de arte (A/B/C) e a misericórdia por arma; depois refatorar a espada para `WeaponData`
+- [x] Armas novas: arte pelo caminho B; misericórdia por arma (chão, voadores, uma por chefe) — dev, 16/12
+- [ ] Refatorar a espada para `WeaponData` (sem mudar o jogo; renomear as misericórdias para chão/voador/chefe)
 - [ ] Machado do Carrasco (Vila, com o mini-chefe Carrasco) e Lâminas Gêmeas (Cavernas, com o Lapidário): prompts de arte, integração
 - [ ] Magias que não são tiro (seção 4): uma por escola para começar
 - [ ] Relíquia Sede da Lâmina: golpe físico devolve mana (seção 5)
