@@ -75,6 +75,10 @@
     "mercy_guardiao": {
       "row": 17,
       "frames": 6
+    },
+    "parry": {
+      "row": 18,
+      "frames": 5
     }
   }
 }

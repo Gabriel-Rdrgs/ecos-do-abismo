@@ -291,12 +291,15 @@ def build_wake_rows() -> None:
 #  - chão = y do chão na tira: quadros no ar ficam no ar (os saltos das cenas de misericórdia).
 # x: golpe pesado = tronco medido numa faixa fixa acima dos pés; cenas = mediana do corpo sem a espada
 # acesa (a capa puxa para trás igual em todo quadro) + o ajuste à mão.
+# 6º item (opcional): altura "em pé" equivalente de uma tira que veio em outra escala.
 PLAYER_EXTRA_STAND_H = 430
 PLAYER_EXTRA_ROWS = [
     ("attack_heavy", "ecovagante_golpe_pesado_tira.jpg", 6, None, None),
     ("mercy_oco", "ecovagante_misericordia_oco_tira.jpg", 6, 705, [0, 0, 0, 0, 0, 0]),
     ("mercy_mariposa", "ecovagante_misericordia_mariposa_tira.jpg", 6, 705, [0, 0, 0, 0, 0, 0]),
     ("mercy_guardiao", "ecovagante_misericordia_guardiao_tira.jpg", 6, 705, [0, 0, 0, 0, 0, 0]),
+    # parry (2000x400, personagem menor): 1 guarda, 2-3 aparou, 4-5 errou; pés na linha de base
+    ("parry", "ecovagante_parry_tira.jpg", 5, None, None, 385),
 ]
 
 
@@ -318,8 +321,8 @@ def build_player_extra_rows() -> None:
     old = Image.open(out / "ecovagante_sheet.png").convert("RGBA").crop((0, 0, cw * COLUMNS, ch * base_rows))
     sheet = Image.new("RGBA", (cw * COLUMNS, ch * (base_rows + len(PLAYER_EXTRA_ROWS))), (0, 0, 0, 0))
     sheet.alpha_composite(old, (0, 0))
-    s = STAND_PX / PLAYER_EXTRA_STAND_H
-    for r, (name, file, n, ground, dx) in enumerate(PLAYER_EXTRA_ROWS):
+    for r, (name, file, n, ground, dx, *stand) in enumerate(PLAYER_EXTRA_ROWS):
+        s = STAND_PX / (stand[0] if stand else PLAYER_EXTRA_STAND_H)
         row = base_rows + r
         rgba = key_color(SRC / file, TEAL, MAGENTA)
         for c, (crop, top) in enumerate(split_frames(rgba, n, keep_y=True)):

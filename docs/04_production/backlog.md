@@ -74,7 +74,7 @@ Itens organizados por prioridade e área. Cada item deve ser pequeno o suficient
 - [x] Golpe de misericórdia encaixado (cena player + inimigo, estilo golpe crítico): golpe pesado com o atordoado perto; câmera aproxima, player invulnerável; vivo cai e levanta; `PlayerMercy`, `tests/posture_check.gd`
 - [x] (Arte) Tiras do golpe de misericórdia: 3 do player (Oco, Mariposa, Guardião) + "queda"/"levanta" de cada inimigo (`docs/05_ai_handoffs/prompts_arte_misericordia.md`)
 - [x] Parry estilo Souls (U / LB): janela 0,15 s, erro deixa vulnerável 0,35 s, custa 10 de stamina (volta ao acertar); Oco e Mariposa ficam atordoados, Guardião perde 1/3 da postura e recua; investida/ascendente/onda não aparáveis (brilho laranja); dica na sala 2; `tests/parry_check.gd`
-- [ ] (Arte) Tira do parry do Eco-Vagante (5 quadros: guarda, aparou ×2, errou ×2) — `docs/05_ai_handoffs/prompts_arte_parry.md`; hoje quadros provisórios do golpe pesado
+- [x] (Arte) Tira do parry do Eco-Vagante (5 quadros: guarda, aparou ×2, errou ×2; linha 18 da folha) — `docs/05_ai_handoffs/prompts_arte_parry.md`
 - [ ] Técnicas (não ocupam espaço de Memória): leve carregado (estocada), pesado carregado (impacto)
 - [ ] Ground Pound (no ar: S + K): habilidade de movimento, quebra piso selado e afunda placas
 - [ ] Machado do Carrasco e Lâminas Gêmeas (mais adiante, com a arte delas)

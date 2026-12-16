@@ -1,8 +1,7 @@
 # Prompts de arte — Parry (aparar)
 
-**Status:** pendente. O parry já funciona no jogo com quadros provisórios do golpe pesado
-(guarda = quadro 84, aparou = 86 → 89, errou = 88 → 89). Quando a tira chegar, eu corto e troco os quadros
-(os tempos do jogo não mudam).
+**Status:** feito (16/12). A tira está em `assets/source/ecovagante_parry_tira.jpg` (2000×400, outra escala:
+6º item de `PLAYER_EXTRA_ROWS` no `process_art.py`), linha 18 da folha do player, quadros 108–112.
 
 **Como o parry funciona (para desenhar no ritmo certo):**
 - o jogador aperta U / LB: o Vagante fica parado na **guarda** durante a janela (~0,15 s);

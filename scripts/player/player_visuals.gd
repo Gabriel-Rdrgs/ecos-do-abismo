@@ -48,11 +48,11 @@ const MERCY_LIFT: Dictionary = {
 	&"guardiao": [Vector2(0, 0), Vector2(14, 18), Vector2(26, 32), Vector2(30, 34), Vector2(12, 20), Vector2(0, 0)],
 }
 
-## Parry (provisório até a tira própria): guarda = espada erguida do golpe pesado (84); aparou =
-## a espada varre para cima (86) e volta (89); errou = espada baixa, desequilibrado (88, 89).
-const PARRY_GUARD_FRAMES: Array[int] = [84]
-const PARRY_DEFLECT_FRAMES: Array[int] = [86, 89]
-const PARRY_WHIFF_FRAMES: Array[int] = [88, 89]
+## Parry: linha 18 da folha (quadros 108–112, tira do dev). Guarda = 108; aparou = a lâmina varre
+## para cima (109) e volta à guarda (110); errou = espada baixa, aberto (111) e se recompondo (112).
+const PARRY_GUARD_FRAMES: Array[int] = [108]
+const PARRY_DEFLECT_FRAMES: Array[int] = [109, 110]
+const PARRY_WHIFF_FRAMES: Array[int] = [111, 112]
 ## Onde sai a faísca do parry (relativo ao player olhando para a direita): na lâmina, à frente.
 const PARRY_SPARK_OFFSET := Vector2(20, -16)
 
