@@ -2,7 +2,8 @@
 
 > **Status: PROPOSTA v1 (16/12/2026), aguardando o desenvolvedor.** Nada aqui muda o GDD até ser aprovado.
 > As áreas marcadas **núcleo** já estão no GDD (3.2); as marcadas **expansão** são novas.
-> Desenho: `mapa_mundo.png` (visão geral) e `mapa_mundo_detalhado.png` (com o nome de cada sala).
+> **Mais fácil de ler:** `mapa_mundo.html` (abra no navegador): uma caixa por área, o caminho escrito por extenso e o passo a passo do que cada habilidade abre. Gerado por `python3 tools/map/build_map_page.py`.
+> Desenho sala a sala: `mapa_mundo.png` (visão geral) e `mapa_mundo_detalhado.png` (com o nome de cada sala).
 > Dados: `tools/map/mapa_mundo.json`; para redesenhar: `python3 tools/map/draw_world_map.py`.
 
 ![Mapa do Abismo](mapa_mundo.png)
