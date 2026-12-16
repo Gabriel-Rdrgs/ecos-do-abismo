@@ -186,7 +186,8 @@ Itens organizados por prioridade e área. Cada item deve ser pequeno o suficient
 - [ ] Teasers nas Ruínas: nicho visível e inalcançável na sala 4 (Investida) e piso selado na sala 7 (Queda)
 - [ ] Tela de mapa no jogo (Select), lendo o `mapa_mundo.json`
 - [x] **Santuário das Almas**: layout sala a sala (`layout_santuario.md`) → salas S1–S5 → teste de rota (`tests/santuario_route_check.gd`); a demo acabou (sala 9 sobe para o Santuário)
-- [ ] Santuário: arte (prompts A1–A7 em `docs/05_ai_handoffs/prompts_arte_santuario.md`) e jogar as salas com o dev
+- [ ] Santuário: arte (prompts A1–A8 em `docs/05_ai_handoffs/prompts_arte_santuario.md`: fundo de 6 camadas, tileset e decoração próprios) e jogar as salas com o dev
+- [ ] Fundo de 6 camadas no código (hoje o `ruin_backdrop` tem 5) quando chegar a arte do Santuário; decidir se as Ruínas ganham a 6ª
 - [ ] Santuário S6: viagem do elevador da Fenda (animação) quando a Cidade Afundada e a Chave do Elevador existirem
 - [ ] Abrir as saídas fechadas do Santuário quando as áreas existirem (Pântano na S3, Cavernas na S4, Vila na S5)
 - [ ] Vila Cerrada (salas)
