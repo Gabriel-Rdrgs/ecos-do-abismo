@@ -198,7 +198,7 @@ Itens organizados por prioridade e área. Cada item deve ser pequeno o suficient
 - [ ] Santuário: jogar as salas com o dev
 - [x] Santuário: música própria (Cathedral in the forest)
 - [ ] Santuário: Liriel na Capela e Elowen no Leitoril (conversa; lojas depois) — aguardando arte
-- [ ] Santuário: anotações do Cálamo nas margens do mapa
+- [x] Santuário: anotações do Cálamo nas margens do mapa
 - [ ] Cálamo: novo visual (capuz, lanterna da Lira) — aguardando arte
 - [x] Ruínas com fundo de 6 camadas (C1b "muito longe": penhascos, o brilho do Abismo e a torre do Santuário)
 - [ ] Santuário S6: viagem do elevador da Fenda (animação) quando a Cidade Afundada e a Chave do Elevador existirem
