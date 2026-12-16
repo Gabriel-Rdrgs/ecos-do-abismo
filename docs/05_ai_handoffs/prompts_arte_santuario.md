@@ -20,8 +20,8 @@ fica no mesmo lugar do mundo; e o fundo de cada área tem **6 camadas**, um prom
 
 **Recebido (16/12), em `assets/source/santuario/`:** A1 `elevador_folha`, A2 `alcapao_selado`, A3 `sino`, A4
 `lugares_npcs`, A5 `altar_ancora_principal`, A6 C0 `fundo_c0_ceu_amanhecer`, C1 `fundo_c1_muito_longe`, C2
-`fundo_c2_vale`, C3 `fundo_c3_santuario`, C5 `fundo_c5_frente`. **Faltam:** A6 C4 (claustro), A7 (materiais) e A8
-(decoração). Ainda não estão no jogo: entram quando eu integrar a arte do Santuário.
+`fundo_c2_vale`, C3 `fundo_c3_santuario`, C5 `fundo_c5_frente`, A7 `santuario_terreno_01` (T1, forma 99% igual ao
+molde), `santuario_terreno_02` (T2) e `santuario_plataformas_01` (T3). **Faltam:** A6 C4 (claustro) e A8 (decoração). Ainda não estão no jogo: entram quando eu integrar a arte do Santuário.
 
 O **Sopro do Eco** (coluna teal nos poços que dá para subir) é feito de partículas no jogo: não precisa de arte.
 
