@@ -60,6 +60,8 @@ func _run() -> void:
 
 func _check_first_talk(calamo: Node2D, gm: Node) -> void:
 	check(calamo.call("can_talk"), "depois do susto dá para falar com ele")
+	var maps: GDScript = load("res://scripts/systems/cartographer_maps.gd")
+	check((maps.call("notes") as Array).is_empty(), "sem os mapas dele, nenhuma anotação no mapa")
 	var prompt: Node2D = calamo.get_node("Prompt")
 	check(prompt.visible, "a placa \"Falar\" aparece")
 	calamo.call("talk")
@@ -83,6 +85,12 @@ func _check_first_talk(calamo: Node2D, gm: Node) -> void:
 	var shown: Array = panel.rooms_shown()
 	check(shown.has("res://scenes/world/santuario/santuario_03_passagem.tscn"), "o mapa mostra a sala que ele desenhou, mesmo sem visitar")
 	check(not shown.has("res://scenes/world/santuario/santuario_04_fenda.tscn"), "mas não a Fenda, onde ele não foi")
+	var notes: Array = maps.call("notes")
+	var data: Resource = load("res://data/world_map.tres")
+	var known := true
+	for n: Dictionary in notes:
+		known = known and not (data.call("room", n["scene"]) as Dictionary).is_empty() and str(n["text"]) != ""
+	check(notes.size() == 10 and known, "com os mapas vêm as 10 anotações, cada uma numa sala que existe (%d)" % notes.size())
 
 func _box() -> Node:
 	return current_scene.get_node_or_null("DialogBox")

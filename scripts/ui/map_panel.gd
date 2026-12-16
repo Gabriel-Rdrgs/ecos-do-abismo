@@ -29,6 +29,12 @@ const PAN_SPEED := 700.0
 const SKETCH_ALPHA := 0.35
 ## Transparência da sala que só está no mapa do Cálamo (ainda não visitada).
 const BOUGHT_ALPHA := 0.45
+## Anotações do Cálamo: tinta, tamanho da letra no zoom de perto (e o menor que ainda se lê), inclinação.
+const NOTE_INK := Color(0.16, 0.1, 0.06, 0.9)
+const NOTE_FONT_SIZE := 14.0
+const NOTE_MIN_SIZE := 8
+const NOTE_ICON_MIN := 14.0
+const NOTE_TILT := -0.035
 const VIEW_RECT := Rect2(96, 124, 960, 404)
 const COLOR_TEXT := Color(0.86, 0.82, 0.7)
 const COLOR_SUB := Color(0.7, 0.66, 0.56)
@@ -277,6 +283,7 @@ func _draw_map() -> void:
 		for a: Dictionary in r["anchors"]:
 			if GameManager.lit_checkpoints.has(r["scene"] + GameManager.KEY_SEPARATOR + str(a["path"])):
 				_draw_anchor(to_view((r["origin"] as Vector2) + (a["pos"] as Vector2)))
+	_draw_notes()
 	for d: Dictionary in marked:
 		_draw_destination(to_view(destination_point(d)))
 	if _player_world != Vector2.INF:
@@ -290,6 +297,28 @@ func _draw_map() -> void:
 			_view.draw_texture_rect(pin, Rect2(p - Vector2(w / 2.0, h), Vector2(w, h)), false) # a ponta marca o lugar
 		else:
 			_view.draw_circle(p, 4.0, COLOR_PLAYER)
+
+## Anotações do Cálamo (CartographerMaps.notes): à mão, em tinta escura, um pouco tortas. Diminuem com o
+## zoom e somem quando ficariam pequenas demais para ler (zoom do mundo).
+func _draw_notes() -> void:
+	if zoom_level >= 2:
+		return
+	var size := roundi(NOTE_FONT_SIZE * map_scale / SCALE)
+	var text := size >= NOTE_MIN_SIZE # pequena demais: fica só o ícone (abra o zoom de perto para ler)
+	var font := _view.get_theme_default_font()
+	var icon: Texture2D = _icon("icone_nota.png")
+	for n: Dictionary in CartographerMaps.notes():
+		var r := data.room(n["scene"])
+		if r.is_empty():
+			continue
+		var p := to_view(WorldMapData.world_rect(r).position + (n["at"] as Vector2) * WorldMapData.TILE)
+		_view.draw_set_transform(p, NOTE_TILT)
+		if icon != null:
+			var h := maxf(size * 1.6, NOTE_ICON_MIN)
+			_view.draw_texture_rect(icon, Rect2(Vector2(-h - 4.0, 0.0), Vector2(h * icon.get_width() / icon.get_height(), h)), false)
+		if text: # `at` é o canto de cima do texto (a 1ª linha desce a altura da letra)
+			_view.draw_multiline_string(font, Vector2(0, font.get_ascent(size)), n["text"], HORIZONTAL_ALIGNMENT_LEFT, -1, size, -1, NOTE_INK)
+	_view.draw_set_transform(Vector2.ZERO)
 
 ## Onde fica o marco de destino da sala: na Âncora (se tiver) ou no meio da sala.
 func destination_point(r: Dictionary) -> Vector2:

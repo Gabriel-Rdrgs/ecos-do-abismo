@@ -47,6 +47,8 @@ espírito do Cornifer do Hollow Knight, com profundidade própria. **Nome e hist
   Santuário (prêmio por explorar).
 - **Os mapas são inacabados de verdade:** onde ele teve medo, o desenho para e há uma **anotação na margem**
   ("aqui ouvi alguma coisa respirar. voltei."). Essas notas são **dicas de segredos** nos lugares onde ele não foi.
+  ✅ **Feito (dev, 16/12):** 10 anotações nos mapas das Ruínas e do Santuário (textos em `scripts/systems/cartographer_maps.gd`):
+  avisos (degraus podres, correntes, Guardião), a Lira, os colossos, Liriel e Elowen, a Fenda e o elevador.
 - **Ele cria coragem:** em cada área seguinte ele está um pouco mais fundo ("fui um pouco mais longe dessa vez").
 
 ### 3.3 Profundidade: a história dele (✅ aprovada pelo dev, 16/12; missão que acompanha o backtracking)
