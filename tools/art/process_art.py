@@ -24,6 +24,7 @@ Se uma animação nova ficar maior/menor que as outras, ajuste a "altura_em_pe"
 dela em ANIMS (altura, na imagem original, que o personagem teria em pé).
 """
 import json
+import sys
 from pathlib import Path
 
 import numpy as np
@@ -848,12 +849,17 @@ def _dual_mask(piece: np.ndarray) -> int:
 
 
 def build_tileset_v2() -> None:
-    """Corta as pinturas M1/M2 em peças de 16 combinações e monta ruinas_dual.png + ruinas_dual.json.
-    Cada peça guarda também a combinação da peça de CIMA na pintura ("above"): no jogo, quando dá,
+    """Corta as pinturas M1/M2 em peças de 16 combinações e monta ruinas_dual.png + ruin_dual_pieces.gd."""
+    _build_dual([SRC / n for n in DUAL_SOURCES], TILESET_OUT / "ruinas_dual.png", DUAL_PIECES_GD, "RuinDualPieces")
+    _build_tileset_v2_extras()
+
+
+def _build_dual(sources: list, out_png: Path, pieces_gd: Path, class_name: str) -> None:
+    """Cada peça guarda também a combinação da peça de CIMA na pintura ("above"): no jogo, quando dá,
     escolhemos uma peça que tinha o mesmo vizinho de cima, para as fiadas de pedra se alinharem."""
     pieces: list[tuple[int, int, np.ndarray]] = []
-    for name in DUAL_SOURCES:
-        rgba = _resized(key_magenta(SRC / name), *DUAL_MOLD_SIZE)
+    for path in sources:
+        rgba = _resized(key_magenta(path), *DUAL_MOLD_SIZE)
         cols, rows = DUAL_MOLD_SIZE[0] // DUAL_CELL, DUAL_MOLD_SIZE[1] // DUAL_CELL
         masks = [[_dual_mask(rgba[r * DUAL_CELL:(r + 1) * DUAL_CELL, c * DUAL_CELL:(c + 1) * DUAL_CELL])
                   for c in range(cols)] for r in range(rows)]
@@ -886,17 +892,20 @@ def build_tileset_v2() -> None:
         for i, (above, img) in enumerate(group):
             atlas[mask * DUAL_TEX:(mask + 1) * DUAL_TEX, i * DUAL_TEX:(i + 1) * DUAL_TEX] = img
             meta.append(f"\tVector3i({mask}, {above}, {i}),")
-    _save_rgba(atlas, TILESET_OUT / "ruinas_dual.png")
-    DUAL_PIECES_GD.write_text(
-        "# GERADO por build_tileset_v2() em tools/art/process_art.py: não edite à mão.\n"
-        "class_name RuinDualPieces\n\n"
-        "## Peças do atlas assets/tilesets/ruinas/ruinas_dual.png: (combinação, combinação de cima na pintura, coluna).\n"
+    _save_rgba(atlas, out_png)
+    rel = out_png.relative_to(ROOT).as_posix()
+    pieces_gd.write_text(
+        "# GERADO por tools/art/process_art.py: não edite à mão.\n"
+        f"class_name {class_name}\n\n"
+        f"## Peças do atlas {rel}: (combinação, combinação de cima na pintura, coluna).\n"
         "## A combinação também é a linha do atlas. Bits: cima-esq 8, cima-dir 4, baixo-esq 2, baixo-dir 1 (1 = pedra).\n"
         "## \"De cima\" = -1 quando a peça estava na primeira linha da pintura.\n"
         f"const TEX_SIZE: int = {DUAL_TEX}\n"
         "const PIECES: Array[Vector3i] = [\n" + "\n".join(meta) + "\n]\n")
-    print("ruinas_dual", {m: len(g) for m, g in sorted(by_mask.items())})
+    print(out_png.stem, {m: len(g) for m, g in sorted(by_mask.items())})
 
+
+def _build_tileset_v2_extras() -> None:
     # Plataforma atravessável: laje caída cortada em ponta esq., 2 meios e ponta dir. (1 tile cada)
     plat = _resized(key_magenta(SRC / PLAT2_SOURCE), *DUAL_MOLD_SIZE)
     x0, y0 = PLAT2_FALLEN
@@ -1372,7 +1381,142 @@ def build_vision_layers() -> None:
         print("visao", name)
 
 
+
+# --- Santuário das Almas (arte do dev em assets/source/santuario/, prompts em prompts_arte_santuario*.md) ---
+SANT_SRC = SRC / "santuario"
+SANT_TILES = ROOT / "assets" / "tilesets" / "santuario"
+SANT_SPRITES = ROOT / "assets" / "sprites" / "world" / "santuario"
+SANT_PIECES_GD = ROOT / "scripts" / "world" / "santuario_dual_pieces.gd"
+# Nas pinturas T1–T3 (2000 x 1333), 1 tile do molde = 128 px do molde = 166,7 px da pintura; a textura
+# fica em 2x do jogo (64 px por tile): 64 / 166,7.
+SANT_TILE_SCALE = 64 / (128 * 2000 / 1536)
+SANT_LEDGE_BEAM_BOX = (333, 498, 836, 556)     # beiral da esquerda: a laje (ponta livre à direita)
+SANT_LEDGE_BRACKET_BOX = (333, 552, 580, 754)  # o suporte de lótus embaixo dela, encostado na parede
+
+
+def build_santuario_tileset() -> None:
+    """Piso, parede e teto (T1, T2), lajes atravessáveis e beiral (T3) do Santuário."""
+    _build_dual([SANT_SRC / "santuario_terreno_01.jpg", SANT_SRC / "santuario_terreno_02.jpg"],
+                SANT_TILES / "santuario_dual.png", SANT_PIECES_GD, "SantuarioDualPieces")
+    plat = _resized(key_magenta(SANT_SRC / "santuario_plataformas_01.jpg"), *DUAL_MOLD_SIZE)
+    x0, y0 = PLAT2_FALLEN
+    for i, name in enumerate(["esq", "meio1", "meio2", "dir"]):
+        crop = plat[y0:y0 + DUAL_CELL, x0 + i * DUAL_CELL:x0 + (i + 1) * DUAL_CELL]
+        _save_rgba(_resized(crop, DUAL_TEX, DUAL_TEX), SANT_TILES / f"santuario_laje_{name}.png")
+    full = key_color(SANT_SRC / "santuario_plataformas_01.jpg", TEAL, MAGENTA, solid_core=True)
+    for box, name in ((SANT_LEDGE_BEAM_BOX, "santuario_beiral_viga.png"),
+                      (SANT_LEDGE_BRACKET_BOX, "santuario_beiral_suporte.png")):
+        crop = full[box[1]:box[3], box[0]:box[2]]
+        w, h = round(crop.shape[1] * SANT_TILE_SCALE), round(crop.shape[0] * SANT_TILE_SCALE)
+        _save_rgba(_resized(crop, w, h), SANT_TILES / name)
+
+
+def _unpink(rgba: np.ndarray, max_hole: int = 4000) -> np.ndarray:
+    """Vidro de lanterna que a IA deixou magenta (o fundo vazou): vira vidro escuro e opaco (lanterna
+    apagada). Pega o que sobrou rosado e os buracos pequenos fechados pelo desenho (as vidraças)."""
+    rgb = rgba[..., :3].astype(np.int32)
+    out = rgba.copy()
+    pink = (rgb[..., 0] - rgb[..., 1] > 25) & (rgb[..., 2] - rgb[..., 1] > 25) & (rgba[..., 3] > 0)
+    solid = rgba[..., 3] > 128
+    holes = ndimage.binary_fill_holes(solid) & ~solid
+    lab, n = ndimage.label(holes)
+    if n:
+        sizes = ndimage.sum(np.ones(lab.shape), lab, index=np.arange(1, n + 1))
+        small = np.isin(lab, np.nonzero(sizes < max_hole)[0] + 1)
+        pink |= small
+    out[pink, :3] = (38, 34, 36)
+    out[pink, 3] = 255
+    return out
+
+
+def _sheet_objects(path: Path, min_px: int = 3000) -> tuple[np.ndarray, list]:
+    """Recorta a folha (fundo magenta) e devolve os objetos grandes da esquerda para a direita."""
+    rgba = key_color(path, TEAL, MAGENTA, solid_core=True)
+    lab, _ = ndimage.label(rgba[..., 3] > 40, structure=np.ones((3, 3)))
+    sizes = ndimage.sum(np.ones(lab.shape), lab, index=np.arange(1, lab.max() + 1))
+    boxes = [b for b, n in zip(ndimage.find_objects(lab), sizes) if n > min_px]
+    boxes.sort(key=lambda b: b[1].start)
+    return rgba, boxes
+
+
+def _save_game_px(rgba: np.ndarray, name: str, game_h: float) -> None:
+    """Salva com altura de 2x `game_h` (o jogo desenha a textura com metade do tamanho)."""
+    rgba = crop_alpha(rgba, 0)
+    h = round(game_h * 2)
+    w = max(1, round(rgba.shape[1] * h / rgba.shape[0]))
+    _save_rgba(_resized(rgba, w, h), SANT_SPRITES / name)
+
+
+def build_santuario_props() -> None:
+    # A1: elevador (só a laje; as correntes são do jogo), painel trancado e com a chave, trava
+    rgba, boxes = _sheet_objects(SANT_SRC / "elevador_folha.jpg")
+    assert len(boxes) == 4, f"elevador: esperava 4 objetos, achei {len(boxes)}"
+    platform = rgba[boxes[0]]
+    cover = (platform[..., 3] > 40).mean(axis=1)
+    top = int(np.argmax(cover > 0.6))
+    slab = platform[top:]
+    _save_rgba(_resized(crop_alpha(slab, 0), 320, round(320 * slab.shape[0] / slab.shape[1])),
+               SANT_SPRITES / "elevador_plataforma.png")
+    _save_game_px(rgba[boxes[1]], "elevador_painel.png", 56)
+    _save_game_px(rgba[boxes[2]], "elevador_painel_chave.png", 56)
+    _save_game_px(rgba[boxes[3]], "elevador_trava.png", 48)
+    # A2, A3, A5: alçapão (4 tiles de largura), sino, altar da Âncora principal
+    hatch = crop_alpha(key_color(SANT_SRC / "alcapao_selado.jpg", TEAL, MAGENTA, solid_core=True), 0)
+    _save_rgba(_resized(hatch, 256, round(256 * hatch.shape[0] / hatch.shape[1])), SANT_SPRITES / "alcapao.png")
+    _save_game_px(key_color(SANT_SRC / "sino.jpg", TEAL, MAGENTA, solid_core=True), "sino.png", 168)
+    altar = crop_alpha(key_color(SANT_SRC / "altar_ancora_principal.jpg", TEAL, MAGENTA, solid_core=True), 0)
+    _save_rgba(_resized(altar, 256, round(256 * altar.shape[0] / altar.shape[1])), SANT_SPRITES / "altar_ancora_principal.png")
+    # A4: lugares dos NPCs (sem a faixa de piso que a IA pôs embaixo: o chão é o da sala)
+    rgba, boxes = _sheet_objects(SANT_SRC / "lugares_npcs.jpg")
+    assert len(boxes) == 4, f"lugares: esperava 4 objetos, achei {len(boxes)}"
+    for b, (name, h) in zip(boxes, [("capela", 60), ("leitoril", 62), ("banca", 92), ("forja", 52)]):
+        obj = _unpink(rgba[b][:-26])
+        _save_game_px(obj, f"lugar_{name}.png", h)
+
+
+SANT_PARALLAX = [("fundo_c1_muito_longe", "santuario_muito_longe"), ("fundo_c2_vale", "santuario_vale"),
+                 ("fundo_c3_santuario", "santuario_meio"), ("fundo_c4_claustro", "santuario_perto")]
+
+
+def _despill(rgba: np.ndarray) -> np.ndarray:
+    """Tira o rosa do fundo que a IA misturou na névoa e nos contornos: onde a cor tem mais vermelho E
+    azul que verde (rosa/lilás, que não existe nesta paleta), baixa os dois até perto do verde."""
+    out = rgba.astype(np.int16)
+    m = np.minimum(out[..., 0], out[..., 2])
+    spill = np.clip(m - out[..., 1] - 6, 0, None)
+    out[..., 0] -= spill
+    out[..., 2] -= spill
+    return out.clip(0, 255).astype(np.uint8)
+
+
+def build_santuario_parallax() -> None:
+    for src, out in SANT_PARALLAX:
+        rgba = key_color(SANT_SRC / f"{src}.jpg", TEAL, MAGENTA, solid_core=True)
+        if src == "fundo_c4_claustro":
+            rgba = _unpink(rgba)
+        rgba = _despill(rgba)
+        _save_rgba(make_tileable(rgba, PARALLAX_BLEND), PARALLAX_OUT / f"{out}.png")
+    sky = np.asarray(Image.open(SANT_SRC / "fundo_c0_ceu_amanhecer.jpg").convert("RGBA"))
+    _save_rgba(make_tileable(sky, PARALLAX_BLEND), PARALLAX_OUT / "santuario_ceu.png")
+    # C5: coluna, lanterna e os dois panos (um objeto só) -> uma textura por peça
+    rgba, boxes = _sheet_objects(SANT_SRC / "fundo_c5_frente.jpg")
+    assert len(boxes) == 4, f"frente: esperava 4 objetos, achei {len(boxes)}"
+    column, lantern, cloth_a, cloth_b = boxes
+    cloths = (slice(0, max(cloth_a[0].stop, cloth_b[0].stop)), slice(cloth_a[1].start, cloth_b[1].stop))
+    for b, name in ((column, "santuario_frente_coluna"), (lantern, "santuario_frente_lanterna"), (cloths, "santuario_frente_panos")):
+        _save_rgba(crop_alpha(rgba[b]), PARALLAX_OUT / f"{name}.png")
+
+
+def build_santuario() -> None:
+    build_santuario_tileset()
+    build_santuario_props()
+    build_santuario_parallax()
+
 if __name__ == "__main__":
+    # `python3 tools/art/process_art.py santuario` refaz só a arte do Santuário
+    if sys.argv[1:] == ["santuario"]:
+        build_santuario()
+        sys.exit(0)
     build_player_sheet()
     build_oco_sheet()
     build_moth_sheet()
@@ -1397,3 +1541,4 @@ if __name__ == "__main__":
     build_parallax()
     build_vision_layers()
     build_game_icon()
+    build_santuario()
