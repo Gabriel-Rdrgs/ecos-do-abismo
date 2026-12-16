@@ -231,6 +231,11 @@ res://
 - `Terrain` em `(6, 11)`: chão A de x -58 a 742 (topo y 235), buraco de 96 px com `KillZone`, chão B de x 838 a 1862, plataforma de x 1062 a 1254 (topo y 139), paredes de 1 tile nas pontas.
 - `Background` (`CanvasLayer`, layer -10) com `FarRuins`: fundo distante fixo na tela (só na cena de teste; as salas das Ruínas usam o fundo com parallax abaixo).
 
+### NPCs
+- `scenes/npc/` + `scripts/npc/` (pasta nova). O `NpcSpot` (lugar no Santuário) instancia o NPC do seu `npc_id` (`NpcSpot.NPCS`), ao lado da arte do ofício (`NPC_OFFSET`).
+- **Cálamo** (`scenes/npc/calamo.tscn`, `scripts/npc/calamo.gd`, `class_name Calamo`): `Sprite2D` com a folha `assets/sprites/npc/calamo.png` (4 × 3, 2x o jogo; célula, âncora no chão e linhas em `scripts/npc/calamo_sheet.gd`, gerado por `python3 tools/art/process_art.py calamo`), `FrameTimer` (um tempo por quadro, `FRAME_TIME`) e `NoticeArea` (Mask 1: o player). Sem a marca `calamo_met`: `desenhando` em laço → player perto → `susto` (fica no último quadro) e marca. Com a marca: `falando` parado no 1º quadro, em laço com o player perto, virado para ele. Sinal `met`.
+- **Marcos da história:** `GameManager.story_flags` (`has_flag` / `set_flag`), vão para o save (`story_flags`). Use para encontros e missões (não use `collected_items`: o nó "coletado" é apagado ao voltar à sala).
+
 ### Tela de mapa
 - **Dados:** `data/world_map.tres` (`WorldMapData`, `scripts/systems/world_map_data.gd`), **gerado** por `tools/map/build_world_map.gd` (`godot --headless --path . -s res://tools/map/build_world_map.gd`; rode de novo quando uma sala mudar — o `tests/world_map_check.gd` falha se o arquivo ficou velho). Para cada sala: origem no mundo, grade do `Terrain` (0 ar, 1 pedra, 2 plataforma) e as Âncoras (posição + caminho do nó).
 - **Montagem do mundo sem posições à mão:** a 1ª sala (`ruinas_00`) fica em (0, 0); cada vizinha é encaixada pela porta (`RoomExit`): a borda da sala de destino encosta na borda da saída (limites da `GameCamera`) e a altura (ou, nos poços, o x) da saída de volta fica igual à da saída de ida. Queda de mão única (sem saída de volta) usa a `RoomEntry` de chegada. A ferramenta avisa se uma porta não encaixa ou se duas salas se sobrepõem.

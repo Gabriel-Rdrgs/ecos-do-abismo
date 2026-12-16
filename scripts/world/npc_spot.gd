@@ -20,9 +20,16 @@ const ART: Dictionary = {
 ## Altura no jogo (px) de cada arte; a base fica no chão.
 const ART_HEIGHT: Dictionary = {"capela": 60.0, "leitoril": 62.0, "banca": 92.0}
 const IRON := Color(0.2, 0.2, 0.22)
+## NPCs que já existem: aparecem no lugar deles, ao lado (NPC_OFFSET) da arte do ofício.
+const NPCS: Dictionary = {&"cartografo": "res://scenes/npc/calamo.tscn"}
+const NPC_OFFSET := Vector2(-84, 0)
 
 func _ready() -> void:
 	add_to_group(GROUP)
+	if NPCS.has(npc_id):
+		var npc := (load(NPCS[npc_id]) as PackedScene).instantiate() as Node2D
+		npc.position = NPC_OFFSET
+		add_child(npc)
 
 func _draw() -> void:
 	if ART.has(kind):

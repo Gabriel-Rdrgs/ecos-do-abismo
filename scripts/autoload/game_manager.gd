@@ -45,6 +45,8 @@ var visited_rooms: Array[String] = []
 ## Salas já "passadas a limpo" no mapa: as visitadas entram aqui quando o player descansa numa Âncora
 ## (até lá o mapa mostra só o rascunho fraco). Decisão do dev de 16/12.
 var mapped_rooms: Array[String] = []
+## Marcos da história e das missões (ex.: "calamo_met"). Vão para o save.
+var story_flags: Array[String] = []
 
 var _eco_shadow_instance: Node = null
 ## Fase e player atuais (registrados por begin_level).
@@ -218,6 +220,14 @@ func try_recover_eco(player: Player) -> void:
     eco_recovered.emit(recovered)
     _save(player)
 
+func has_flag(flag: String) -> bool:
+    return story_flags.has(flag)
+
+## Marca um ponto da história (salva junto no próximo descanso / morte / troca de save).
+func set_flag(flag: String) -> void:
+    if not story_flags.has(flag):
+        story_flags.append(flag)
+
 ## Item pego uma vez só (ex.: AmberVein): guarda o caminho e salva na hora.
 func register_collected(item: Node, player: Player) -> void:
     mark_collected(item)
@@ -341,6 +351,7 @@ func _reset_state() -> void:
     collected_items.clear()
     visited_rooms.clear()
     mapped_rooms.clear()
+    story_flags.clear()
     _eco_shadow_instance = null
     _player_to_respawn = null
     _respawn_timer.stop()
@@ -372,6 +383,7 @@ func _build_save_data(player: Player) -> Dictionary:
         "collected_items": collected_items.duplicate(),
         "visited_rooms": visited_rooms.duplicate(),
         "mapped_rooms": mapped_rooms.duplicate(),
+        "story_flags": story_flags.duplicate(),
     }
     if has_lost_eco:
         data["lost_eco"] = {
@@ -444,6 +456,8 @@ func _load_save_state(data: Dictionary) -> void:
         visited_rooms.append(str(room))
     for room: Variant in data.get("mapped_rooms", []):
         mapped_rooms.append(str(room))
+    for flag: Variant in data.get("story_flags", []):
+        story_flags.append(str(flag))
 
     var lost: Variant = data.get("lost_eco")
     if lost is Dictionary and int((lost as Dictionary).get("amount", 0)) > 0:

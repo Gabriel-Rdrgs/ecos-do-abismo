@@ -1683,10 +1683,90 @@ def build_map_art() -> None:
     MAP_LAYOUT_GD.write_text("\n".join(lines))
     print("pecas da moldura:", sorted(pieces))
 
+
+# --- Cálamo, o Cartógrafo (docs/05_ai_handoffs/prompts_arte_calamo.md) ---
+CALAMO_SRC = SRC / "calamo"
+NPC_SPRITES = ROOT / "assets" / "sprites" / "npc"
+CALAMO_SHEET_GD = ROOT / "scripts" / "npc" / "calamo_sheet.gd"
+CALAMO_STAND_PX = 124  # em pé, do chapéu à bota, na folha (2x: 62 px no jogo, um pouco menor que o Vagante)
+
+
+def _strip_frames(name: str, n: int) -> list:
+    rgba = _kill_pink_halo(key_color(CALAMO_SRC / name, TEAL, MAGENTA, solid_core=True))
+    return [crop_alpha(f, 0) for f in split_frames(rgba, n)]
+
+
+def build_calamo() -> None:
+    """Três linhas numa folha só, célula e âncora (o chão) iguais para todas:
+    0 desenhando (4, sentado, a mochila no chão), 1 susto (3), 2 falando (4, em pé, mochila nas costas).
+    Sentado, o alinhamento é pela borda esquerda (o saco de dormir no chão não se mexe); em pé, pelas botas."""
+    draw = _strip_frames("calamo_desenhando_tira.jpg", 4)
+    jump = _strip_frames("calamo_susto_tira.jpg", 3)
+    talk = _strip_frames("calamo_falando_tira.jpg", 4)
+    s_jump = CALAMO_STAND_PX / jump[2].shape[0]               # o 3º do susto está em pé
+    s_draw = s_jump * jump[0].shape[0] / draw[0].shape[0]     # o 1º do susto = sentado como no desenho
+    s_talk = CALAMO_STAND_PX / float(np.median([f.shape[0] for f in talk]))
+
+    def scaled(frames, sc):
+        return [_resized(f, max(1, round(f.shape[1] * sc)), max(1, round(f.shape[0] * sc))) for f in frames]
+
+    draw, jump, talk = scaled(draw, s_draw), scaled(jump, s_jump), scaled(talk, s_talk)
+    seat_x = round(draw[0].shape[1] * 0.45)  # a âncora fica a esta distância da borda esquerda, sentado
+
+    def boots_x(f):
+        rows = f[int(f.shape[0] * 0.9):, :, 3] > 100
+        xs = np.nonzero(rows.any(axis=0))[0]
+        return int((xs.min() + xs.max()) / 2)
+
+    rows = [[(f, seat_x) for f in draw], [(f, seat_x) for f in jump], [(f, boots_x(f)) for f in talk]]
+    left = max(ax for r in rows for _, ax in r) + 2
+    right = max(f.shape[1] - ax for r in rows for f, ax in r) + 2
+    up = max(f.shape[0] for r in rows for f, _ in r) + 2
+    cw, ch = left + right, up
+    sheet = np.zeros((ch * 3, cw * 4, 4), np.uint8)
+    for ri, r in enumerate(rows):
+        for fi, (f, ax) in enumerate(r):
+            x0, y0 = fi * cw + left - ax, ri * ch + up - f.shape[0]
+            sheet[y0:y0 + f.shape[0], x0:x0 + f.shape[1]] = f
+    _save_rgba(sheet, NPC_SPRITES / "calamo.png")
+
+    # objetos: 3 folhas, o tinteiro e as 3 marcas da Lira (do mais nítido ao mais gasto)
+    rgba, boxes = _sheet_objects(CALAMO_SRC / "calamo_objetos.jpg", 20000)
+    rgba = _kill_pink_halo(rgba)
+    top = sorted([b for b in boxes if b[0].start < rgba.shape[0] / 2], key=lambda b: b[1].start)
+    bottom = sorted([b for b in boxes if b[0].start >= rgba.shape[0] / 2], key=lambda b: b[1].start)
+    names = ["folha_1", "folha_2", "folha_3", "tinteiro"]
+    widths = [44, 44, 40, 20]  # 2x a largura no jogo
+    for b, name, w in zip(top, names, widths):
+        _save_game_w(crop_alpha(rgba[b], 0), NPC_SPRITES / f"calamo_{name}.png", w)
+    for i, b in enumerate(bottom):
+        _save_game_w(crop_alpha(rgba[b], 0), NPC_SPRITES / f"marca_lira_{i + 1}.png", 64)
+
+    CALAMO_SHEET_GD.parent.mkdir(parents=True, exist_ok=True)
+    CALAMO_SHEET_GD.write_text("\n".join([
+        "# GERADO por tools/art/process_art.py (build_calamo). Não edite à mão.",
+        "class_name CalamoSheet", "",
+        "## Folha assets/sprites/npc/calamo.png: 4 colunas x 3 linhas, a folha tem 2x o tamanho do jogo.",
+        f"const CELL := Vector2({cw}, {ch})",
+        "## Ponto da célula que fica no chão (onde o nó do Cálamo está).",
+        f"const ANCHOR := Vector2({left}, {up})",
+        "## nome -> [linha, quadros]",
+        f'const ROWS := {{"desenhando": [0, {len(draw)}], "susto": [1, {len(jump)}], "falando": [2, {len(talk)}]}}',
+        ""]))
+    print("calamo: celula", cw, "x", ch)
+
+
+def _save_game_w(rgba: np.ndarray, path: Path, w: int) -> None:
+    h = max(1, round(rgba.shape[0] * w / rgba.shape[1]))
+    _save_rgba(_resized(rgba, w, h), path)
+
 if __name__ == "__main__":
     # `python3 tools/art/process_art.py santuario` refaz só a arte do Santuário
     if sys.argv[1:] == ["santuario"]:
         build_santuario()
+        sys.exit(0)
+    if sys.argv[1:] == ["calamo"]:
+        build_calamo()
         sys.exit(0)
     if sys.argv[1:] == ["mapa"]:
         build_map_art()
