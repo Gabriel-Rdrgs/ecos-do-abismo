@@ -40,67 +40,69 @@ Comece pelo **Santuário** (é a área que estamos terminando).
 ---
 
 ## Guia de estilo (cole antes de cada prompt)
+> Os prompts estão em **inglês**: o gerador de imagem responde melhor assim (dev, 16/12). As explicações continuam em português.
+
 ```
-Estilo: mapa de cartógrafo desenhado à mão para um jogo 2D metroidvânia sombrio (estilo Hollow Knight / Blasphemous),
-tema de ruína, melancolia e espiritualidade corrompida. Papel/pergaminho velho, off-white amarelado, manchado,
-com bordas gastas e pequenos rasgos. Desenho a nanquim sépia escuro (marrom-preto), traço firme nas paredes, hachuras
-finas para sombra. Paleta: cinzas frios, preto desbotado, off-white envelhecido, dourado gasto, marrom mineral; acentos
-raros de teal espectral (eco) e laranja ígneo (Abismo). Nada de fantasia medieval limpa, nada de cores saturadas.
-Sem texto legível (só rabiscos que parecem letra). Visão lateral (corte), não vista de cima.
+Style: a hand-drawn cartographer's map for a dark 2D metroidvania game (in the spirit of Hollow Knight and
+Blasphemous), themed around ruin, melancholy and corrupted spirituality. Old parchment paper, yellowed off-white,
+stained, with worn edges and small tears. Drawn in dark sepia ink (brown-black): firm strokes for walls, fine
+hatching for shadows. Palette: cold greys, faded black, aged off-white, worn gold, mineral brown; rare accents of
+spectral teal and fiery orange. No clean medieval fantasy look, no saturated colors. No readable text (only
+scribbles that look like handwriting). Side view (cross-section), not a top-down view.
 ```
 
 ## M1 — Mapa cru (o que o Cartógrafo vende)
 ```
-Use a imagem anexa como molde EXATO. Mantenha o tamanho e a proporção da imagem e a posição de cada forma.
-Transforme o molde em um mapa desenhado à mão a nanquim sobre pergaminho velho:
-- as áreas pretas do molde viram as PAREDES, desenhadas a nanquim com traço firme e um pouco irregular (feito à mão);
-- as áreas cinza-claras são os corredores e salas por dentro: deixe-as com a cor do papel, SEM pintura, só com
-  algumas hachuras leves perto das paredes;
-- os traços cinza-escuros finos viram plataformas (uma linha dupla fina);
-- o branco em volta vira o pergaminho, vazio.
-Aparência de mapa INACABADO, de quem desenhou com medo: alguns traços de construção a lápis, uma ou outra linha que
-para no meio, pequenos borrões de tinta, anotações rabiscadas nas margens (sem texto legível), uma régua desenhada e
-marcas de dobra no papel. Nada de cor além do sépia e do papel. Sem moldura decorada, sem rosa dos ventos, sem ícones.
+Use the attached image as an EXACT template. Keep the exact image size and aspect ratio, and the exact position of
+every shape. Turn the template into a hand-drawn ink map on old parchment:
+- the black areas of the template become the WALLS, drawn in ink with firm, slightly irregular hand-made strokes;
+- the light grey areas are the inside of rooms and corridors: leave them paper-colored, NOT painted, with only a
+  little light hatching near the walls;
+- the thin dark grey lines become platforms (a thin double line);
+- the white surrounding area becomes empty parchment.
+It must look like an UNFINISHED map, drawn by someone who was afraid: a few pencil construction lines, some lines that
+stop halfway, small ink blots, scribbled notes in the margins (no readable text), a drawn scale ruler and fold marks
+on the paper. No color other than sepia ink and paper. No decorative frame, no compass rose, no icons.
 ```
 
 ## M2 — Mapa completo (pintado)
 ```
-Pinte ESTE MESMO mapa (a imagem anexa), sem mover nem redesenhar nenhuma parede. Mantenha o tamanho da imagem.
-- Dentro das salas e corredores: aguada (aquarela) suave, mais escura perto das paredes e mais clara no meio.
-  [RUÍNAS: cinza-azulado frio, com um brilho laranja fraco subindo do fundo, perto do Abismo.]
-  [SANTUÁRIO: off-white quente e dourado gasto, com um leve brilho teal nos poços que sobem.]
-- Paredes: o mesmo nanquim, agora com sombra hachurada por fora.
-- Nas margens (no papel vazio, LONGE das salas): pequenas ilustrações a nanquim com aguada, discretas, ligadas à área.
-  [RUÍNAS: a cabeça de um Colosso de pedra caído, correntes, arcos quebrados, a borda do Abismo com brilho laranja.]
-  [SANTUÁRIO: a torre do sino, uma flor de lótus, o altar da Âncora com a chama, lanternas.]
-- Papel mais limpo e "passado a limpo" que no mapa cru, mas ainda velho e manchado.
-Sem texto legível. Sem moldura, rosa dos ventos ou ícones (vêm em outra folha).
+Paint THIS SAME map (the attached image) without moving or redrawing any wall. Keep the exact image size.
+- Inside rooms and corridors: soft watercolor wash, darker near the walls and lighter in the middle.
+  [RUINS: cold bluish grey, with a faint orange glow rising from the bottom, near the Abyss.]
+  [SANCTUARY: warm off-white and worn gold, with a faint teal glow in the vertical shafts.]
+- Walls: the same ink, now with hatched shadow on the outside.
+- In the margins (on the empty paper, FAR from the rooms): small, subtle ink-and-wash illustrations tied to the area.
+  [RUINS: the head of a fallen stone Colossus, chains, broken arches, the edge of the Abyss glowing orange.]
+  [SANCTUARY: the bell tower, a lotus flower, the anchor altar with its flame, lanterns.]
+- The paper looks cleaner and more "finished" than the raw map, but still old and stained.
+No readable text. No frame, compass rose or icons (they come on a separate sheet).
 ```
 (Apague o colchete da área que não é a sua.)
 
 ## M3 — Moldura do mapa (uma vez)
 ```
-Folha de peças decorativas para a tela de mapa de um jogo, sobre fundo magenta liso (#FF00FF), cada peça separada
-das outras por bastante espaço, sem sombra no fundo:
-1. quatro cantos de moldura (cima-esquerda, cima-direita, baixo-esquerda, baixo-direita), em ferro escurecido e
-   dourado gasto, com uma pequena flor de lótus;
-2. uma cartela de título vazia (faixa de pergaminho com pontas enroladas), sem texto;
-3. uma rosa dos ventos a nanquim e dourado gasto, com a ponta norte em teal suave;
-4. um trecho reto de borda de moldura (horizontal), que possa ser repetido lado a lado.
-Mesmo estilo do mapa: nanquim sépia, dourado gasto, desgaste.
+A sheet of decorative pieces for a game's map screen, on a flat solid magenta background (#FF00FF), every piece well
+separated from the others, no drop shadow on the background:
+1. four frame corners (top-left, top-right, bottom-left, bottom-right), in blackened iron and worn gold, each with a
+   small lotus flower;
+2. an empty title cartouche (a parchment banner with rolled ends), no text;
+3. a compass rose in ink and worn gold, with the north point in soft teal;
+4. a straight horizontal stretch of frame border that can be tiled side by side.
+Same style as the map: sepia ink, worn gold, weathering.
 ```
 
 ## M4 — Ícones do mapa (uma vez)
 ```
-Folha de ícones pequenos para o mapa de um jogo, sobre fundo magenta liso (#FF00FF), em uma grade de 4 × 3, cada ícone
-centrado na sua célula, bem separado, sem sombra no fundo. Estilo: nanquim com um toque de cor, legível em tamanho
-pequeno (32 px), silhueta clara:
-1. Âncora acesa (pequeno altar com chama teal); 2. Âncora apagada (o mesmo, sem chama, cinza);
-3. "você está aqui" (alfinete com cabeça teal brilhante); 4. porta / passagem (arco de pedra);
-5. passagem trancada (cadeado de ferro); 6. elevador (plataforma com correntes);
-7. alçapão selado (laje com selo de lótus); 8. lápide (pedra com runa);
-9. marco de destino (estrela de oito pontas dourada); 10. anotação do Cartógrafo (folhinha de papel dobrada);
-11. segredo (olho fechado); 12. mercador (saco de moedas / lanterna).
+A sheet of small icons for a game map, on a flat solid magenta background (#FF00FF), in a 4 x 3 grid, each icon
+centered in its cell, well separated, no drop shadow on the background. Style: ink with a touch of color, readable at
+a small size (32 px), clear silhouette:
+1. lit anchor (small altar with a teal flame); 2. unlit anchor (the same, no flame, grey);
+3. "you are here" (pin with a bright teal head); 4. door / passage (stone arch);
+5. locked passage (iron padlock); 6. elevator (platform with chains);
+7. sealed hatch (stone slab with a lotus seal); 8. gravestone (stone with a rune);
+9. destination marker (golden eight-pointed star); 10. cartographer's note (small folded piece of paper);
+11. secret (closed eye); 12. merchant (coin pouch / lantern).
 ```
 
 ---

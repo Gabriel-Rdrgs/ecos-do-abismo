@@ -188,7 +188,7 @@ Itens organizados por prioridade e área. Cada item deve ser pequeno o suficient
 - [x] Posição das salas no mundo: montada sozinha pelas portas (`tools/map/build_world_map.gd`), em vez de acertar o `mapa_mundo.json` à mão
 - [x] Tela de mapa no jogo (aba do inventário, Select) com o rascunho automático das salas visitadas (`MapPanel`, `data/world_map.tres`)
 - [ ] Marco de destino da visão (sala 9 marca a Praça do Santuário)
-- [ ] Cartógrafo: dev aprova a proposta (nome, a irmã, `mapa_no_jogo.md` seção 3) → prompt de arte → diálogo e loja (ainda não existe sistema de NPC nem de loja)
+- [ ] Cartógrafo **Cálamo** (nome decidido 16/12): dev aprova o resto da proposta (a irmã, `mapa_no_jogo.md` seção 3) → prompt de arte → diálogo e loja (ainda não existe sistema de NPC nem de loja)
 - [ ] Mapa limpo (comprado): portas, travas, Âncoras e salas não visitadas da área
 - [x] **Santuário das Almas**: layout sala a sala (`layout_santuario.md`) → salas S1–S5 → teste de rota (`tests/santuario_route_check.gd`); a demo acabou (sala 9 sobe para o Santuário)
 - [x] Santuário: arte A1–A7 integrada (tileset próprio, fundo de 6 camadas, elevador, painéis, trava, alçapão, sino, lugares dos NPCs, altar da Âncora principal)

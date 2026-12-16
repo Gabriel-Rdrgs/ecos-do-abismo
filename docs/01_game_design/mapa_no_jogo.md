@@ -30,7 +30,7 @@ coragem de explorar e vende **mapas inacabados** a quem tem mais coragem que ele
 espírito do Cornifer do Hollow Knight, com profundidade própria. A proposta abaixo é para o dev avaliar (❓).
 
 ### 3.1 Quem é (proposta ❓)
-- **Nome:** ❓ sugestões: **Bento Meia-Folha** (apelido: os mapas dele param no meio da folha), Tomé Rabisco, Orsino Traço.
+- **Nome:** ✅ **Cálamo** (dev, 16/12; o cálamo é a pena de junco usada para escrever e desenhar).
 - **Vivo**, não é um Vagante. Filho de um lamparineiro da Vila Cerrada, endividado. Os vivos não descem às Ruínas;
   os Vagantes sim: são os únicos clientes que ele tem. Por isso é o único vivo que **não** fecha a porta para eles.
 - **Por que aceita Eco:** vela comum apaga lá embaixo; **Eco queima** na lanterna dele. Ele precisa de luz para não

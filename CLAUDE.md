@@ -57,6 +57,8 @@ Regras: Player → Layer 1/Mask 16. Chão/paredes → Layer 16/Mask 0. AttackAre
 
 ## Testes
 - Ainda não há testes automáticos. Ao implementar lógica de cálculo (dano, stats), proponha testes com GdUnit4 ou GUT e peça aprovação antes de adicionar o plugin.
+- **Rode só os testes ligados ao que mudou** (cada um abre o Godot: a bateria inteira leva ~15 min). A bateria
+  completa só antes de mexer em algo compartilhado (GameManager, player, salas) ou quando o dev pedir.
 - Sempre diga ao desenvolvedor **como testar manualmente** no Godot (qual cena abrir, quais teclas apertar, o que deve acontecer).
 
 ## Arte (resumo da art_bible)
@@ -64,7 +66,7 @@ Regras: Player → Layer 1/Mask 16. Chão/paredes → Layer 16/Mask 0. AttackAre
 - Paleta base: cinzas frios, preto desbotado, off-white envelhecido, dourado gasto, marrom mineral.
 - Acentos: teal espectral (eco), branco-dourado (Conclave), laranja ígneo (Abismo).
 - Legibilidade acima de detalhe. Silhueta clara em visão lateral.
-- Ao pedir imagens a outra IA: escreva o prompt com a paleta acima, peça fundo sólido liso e salve em `assets/sprites/` com nomes padronizados (`personagem_acao_frame.png`).
+- Ao pedir imagens a outra IA: escreva o prompt **em inglês** (o gerador responde melhor; a explicação em volta fica em português), com a paleta acima, peça fundo sólido liso e salve em `assets/sprites/` com nomes padronizados (`personagem_acao_frame.png`).
 
 ## Divisão entre ferramentas
 - Um agente de código por vez no repositório. Faça commit antes de trocar de ferramenta.
