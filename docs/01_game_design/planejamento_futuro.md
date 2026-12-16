@@ -2,7 +2,8 @@
 
 > **Criado em 16/12/2026.** Junta num lugar só **tudo o que já foi pensado e ainda não foi feito**, mais as ideias novas
 > do desenvolvedor de 16/12 (amuleto de mana, ritmo dos inimigos, magias que não são só tiro, as duas armas novas).
-> Cada item diz o **estado**: ✅ aprovado (falta fazer) · 🟡 proposta (precisa do OK do dev) · ❓ decisão em aberto.
+> **Aprovado pelo dev em 16/12** (tudo, menos os itens com ❓). Cada item diz o **estado**: ✅ aprovado (falta fazer) ·
+> ❓ decisão em aberto. Nomes e números continuam ajustáveis no playtest.
 > Quando um item for feito, ele sai daqui e vai para o `CHANGELOG.md`. Detalhe de cada assunto fica no documento dele
 > (link em cada seção); aqui fica o resumo e o que ainda falta decidir.
 
@@ -14,7 +15,9 @@
   Fendas do Abismo, Trilha dos Penitentes). Escopo: 12–16 h, ~98 salas (`mapa_mundo.md`).
 - ✅ **Próxima área: Santuário das Almas** (depois a Vila Cerrada).
 - ✅ Mapa de salas aprovado; Cripta do Limiar → Poço da Galeria; Fendas em dois trechos.
-- ✅ Combate precisa ser **variado**: o parry é uma ferramenta, não o único jeito de jogar (seção 2).
+- ✅ Combate precisa ser **variado**: o parry é uma ferramenta, não o único jeito de jogar. Toda área tem inimigos em que o
+  parry é útil **e** inimigos em que outras mecânicas são melhores (seção 2).
+- ✅ **Todo o resto deste planejamento aprovado** (ritmos, armas, magias, relíquias, identidade, ordem); ficam abertos só os ❓.
 - ✅ Magias e milagres **não podem ser só "disparar coisas"** (seção 4).
 - ✅ As **duas armas novas** (Machado do Carrasco e Lâminas Gêmeas) precisam de planejamento cuidadoso: tudo novo,
   animação e assets (seção 3).
@@ -49,11 +52,17 @@
 parry resolve tudo com parry. O pedido: **inimigos com atraso, chefes com atraso, inimigos que parecem lentos mas batem
 rápido**, para que esquiva, distância, golpe pesado, pogo e magia também sejam respostas.
 
-### 2.1 A regra 🟡
-Cada inimigo novo tem **uma pergunta** e **uma resposta principal** que **não é sempre o parry**. Cada área nova traz
-pelo menos **um inimigo em que o parry é ruim ou perigoso**. Cada chefe mistura pelo menos três ritmos.
+### 2.1 A regra
+Regra do dev (16/12): **toda área tem os dois tipos de inimigo**:
+- pelo menos **um inimigo em que o parry é útil** (a melhor resposta, ou a mais recompensadora): o duelista da área;
+- pelo menos **um inimigo em que outra mecânica é melhor** (esquiva/dash, distância, golpe pesado, pogo, magia), em que o
+  parry é ruim ou perigoso.
 
-### 2.2 O cardápio de ritmos 🟡
+Cada inimigo novo tem **uma pergunta** e **uma resposta principal**, escrita no documento de layout da área (tabela
+"inimigo → ritmo → resposta"). Cada chefe mistura pelo menos três ritmos, com golpes aparáveis e não aparáveis.
+As Ruínas já cumprem: Oco (parry), Mariposa (pogo/golpe para cima; parry só tira postura).
+
+### 2.2 O cardápio de ritmos
 
 | Ritmo | Como é | O que pune | Resposta principal | Exemplo (área) |
 |---|---|---|---|---|
@@ -69,13 +78,13 @@ pelo menos **um inimigo em que o parry é ruim ou perigoso**. Cada chefe mistura
 | **Enxame** | vários fracos juntos | golpe a golpe | golpe largo (Machado), magia de área | mariposas do Ninhal |
 | **Ouvido** | não enxerga, ouve passos e golpes | correr e bater à toa | andar devagar, golpe certeiro | vigia cego (Arquivo) |
 
-### 2.3 Chefes 🟡
+### 2.3 Chefes
 - Todo chefe novo tem **pelo menos um golpe segurado** e **um golpe "lento que bate rápido"**, além dos aparáveis e dos
   não aparáveis (laranja).
 - O Guardião das Sombras ganha na revisão de números (item aberto do backlog) **um golpe segurado** (o golpe largo
-  às vezes segura 0,5 s antes de descer), para ensinar o atraso já no primeiro chefe. ❓ (o dev decide se mexe nele)
+  às vezes segura 0,5 s antes de descer), para ensinar o atraso já no primeiro chefe. Fazer na revisão de números com o dev.
 
-### 2.4 Código 🟡
+### 2.4 Código
 - `EnemyBase` ganha um **aviso com duração sorteada** (`windup_min`/`windup_max`) e o estado **HOLD** (segura a pose,
   com um tremor leve de "vai sair"), e a opção de **finta** (cancela o aviso). Tudo exportado, para ajustar no Inspector.
 - `strike(area, dano, parryable)` já existe; o agarrão é um golpe não aparável com animação própria do player preso.
@@ -102,7 +111,7 @@ Aprovadas em 14/12 (`combate_v2.md`, seção 3 e decisão 3): **Machado do Carra
 | Escala | FOR C / DES C | FOR B | DES B |
 | Extra | — | quebra parede rachada em 1 golpe; empurra inimigos leves; aguenta golpe leve durante o preparo (armadura) | cancela o fim do combo com dash; Eco Residual em mais golpes; pogo mais rápido |
 
-### 3.2 O que muda em cada ação 🟡
+### 3.2 O que muda em cada ação
 As entradas são sempre as mesmas; o **resultado** muda com a arma.
 
 | Ação | Machado | Lâminas Gêmeas |
@@ -116,7 +125,7 @@ As entradas são sempre as mesmas; o **resultado** muda com a arma.
 | Parry (U) | **mais lento e mais forte**: janela 0,10 s, mas quebra mais postura | **mais rápido**: janela 0,14 s, quebra menos |
 | Golpe de misericórdia | execução do carrasco | sequência de cortes |
 
-### 3.3 Onde se ganha 🟡 (proposta; o dev decide)
+### 3.3 Onde se ganha ✅
 - **Machado do Carrasco → Vila Cerrada, Porão do Coletor (sala V4)**, com o mini-chefe da vila (o **Carrasco**, que o
   Conclave deixou guardando o porão). Chega cedo, logo depois do Santuário: o jogador testa a arma pesada já no Pântano.
 - **Lâminas Gêmeas → Cavernas de Cristal, Mina dos Lapidários (sala K2)**, com o mini-chefe de lá (um **Lapidário**
@@ -146,7 +155,7 @@ o de chão, `mercy_mariposa` o de voadores e `mercy_guardiao` o do Guardião (s�
 Custo a lembrar: cada chefe novo pede **3 misericórdias do player** (uma por arma), além da reação do próprio chefe.
 São 9 chefes grandes no mapa: até ~27 tiras de 6 quadros só para isso, feitas junto com cada chefe.
 
-### 3.5 Lista de assets por arma 🟡
+### 3.5 Lista de assets por arma
 
 | Asset | Quantos |
 |---|---|
@@ -163,7 +172,7 @@ São 9 chefes grandes no mapa: até ~27 tiras de 6 quadros só para isso, feitas
 | Sons: corte, acerto, pesado (Machado grave e seco; Lâminas finas e rápidas) | ~6 |
 | Mini-chefe que dá a arma (folha própria, como a Mariposa) | 1 inimigo |
 
-### 3.6 Código 🟡
+### 3.6 Código
 - `WeaponData` (Resource, em `data/weapons/*.tres`): números da tabela 3.1, formas das hitboxes, tempos, nome das
   animações. `PlayerCombat` lê a arma equipada em vez de números fixos. A espada vira o primeiro `WeaponData`
   (sem mudar nada no jogo — conferir com os testes de combate).
@@ -173,7 +182,7 @@ São 9 chefes grandes no mapa: até ~27 tiras de 6 quadros só para isso, feitas
 - Testes: `tests/weapon_check.gd` (cada arma: dano, postura, stamina, combo, quebra de parede do Machado, cancelamento
   das Lâminas).
 
-### 3.7 Ordem de trabalho 🟡
+### 3.7 Ordem de trabalho
 1. Refatorar a espada para `WeaponData` (sem mudar nada no jogo) — pode ser feito já.
 2. ~~Decidir A/B/C e a misericórdia~~ (16/12: caminho B; chão / voadores / um por chefe).
 3. Prompts de arte do Machado (`prompts_arte_machado.md`) → o dev gera → integrar.
@@ -186,7 +195,7 @@ São 9 chefes grandes no mapa: até ~27 tiras de 6 quadros só para isso, feitas
 
 **O problema:** hoje as duas magias são projéteis (Dardo de Eco, Lança Cristalina). O GDD planeja Ritos (cura, buff) e
 Chamas do Abismo, mas ainda pouco variados. A proposta é que cada escola tenha um **jeito próprio** de mudar a luta
-**e a exploração**. 🟡 (nomes e números provisórios; tudo ocupa espaço de Memória, como hoje)
+**e a exploração**. (nomes e números provisórios; tudo ocupa espaço de Memória, como hoje)
 
 ### Arcana (INT) — controle do espaço e do tempo
 | Magia | O que faz | Por que é diferente |
@@ -216,12 +225,12 @@ Chamas do Abismo, mas ainda pouco variados. A proposta é que cada escola tenha 
 | **Corrente do Vazio** | puxa um inimigo leve até você, **ou** puxa você até um inimigo grande/gancho do Abismo | também serve para atravessar vãos (pontos de gancho) |
 | **Coração Aberto** | explosão em volta que tira 10% da sua vida | vida |
 
-### Exploração com magia 🟡
+### Exploração com magia
 Algumas magias **também abrem caminho**, mas **nunca são obrigatórias** (o jogador que não usa magia não pode
 travar): Marca de Retorno (atalhos de plataforma), Corrente do Vazio (ganchos opcionais), Juízo (alavancas no alto),
 Silêncio (passar pelo Arquivo sem acordar ninguém). Cada uma com um segredo/recompensa.
 
-### Onde se aprende 🟡
+### Onde se aprende
 Elowen (Arcana, Arquivo), Liriel (Ritos, Vila → Santuário), Eco-Sussurrante (Chamas, Fendas), pergaminhos pelo mundo
 (GDD 6.2). Também como memórias achadas, como hoje.
 
@@ -233,10 +242,10 @@ As relíquias já existem (Memórias: Olhar Faminto, Fôlego do Colosso, Coraç�
 
 | Relíquia | Espaços | Efeito | Estado |
 |---|---|---|---|
-| **Sede da Lâmina** (ideia do dev) | 2 | **cada golpe físico que acerta devolve mana**: leve 4, pesado 8, misericórdia 15; golpe no dummy de treino não conta. Com a espada, ~6 golpes = 1 Dardo de Eco | 🟡 nome e números a aprovar |
-| Promessa do Parry | 1 | parry certo devolve 10 de mana | 🟡 |
-| Lâmina Paciente | 1 | golpe pesado em inimigo atordoado dá +30% de dano | 🟡 |
-| Passo de Cinza | 1 | o dash passa **por dentro** de inimigos (sem empurrar) | 🟡 |
+| **Sede da Lâmina** (ideia do dev) | 2 | **cada golpe físico que acerta devolve mana**: leve 4, pesado 8, misericórdia 15; golpe no dummy de treino não conta. Com a espada, ~6 golpes = 1 Dardo de Eco | ✅ (números ajustáveis no playtest) |
+| Promessa do Parry | 1 | parry certo devolve 10 de mana | |
+| Lâmina Paciente | 1 | golpe pesado em inimigo atordoado dá +30% de dano | |
+| Passo de Cinza | 1 | o dash passa **por dentro** de inimigos (sem empurrar) | |
 | Coração de Âmbar, Olhar Faminto | 2 / 1 | já existem; entram nas áreas novas (Cripta do Limiar, Galeria) | ✅ |
 
 Regra da mana (GDD 4.1): mana só enche ao descansar/renascer. A Sede da Lâmina é a **única exceção** e por isso custa 2
@@ -256,13 +265,13 @@ espaços. Ela casa com as Lâminas Gêmeas (muitos golpes) e cria a build "espad
 Lajes que desabam (`CrumblingPlatform`), alavanca de golpe (`StrikeSwitch`), correntes de ar (`UpdraftZone`), elevador
 (`MovingPlatform`, Santuário ↔ Cidade), escape (o teto persegue), Mariposas como plataforma. ✅
 
-### Identidade (auditoria de 14/12, Etapa 2) — 🟡 aguardam ordem
+### Identidade (auditoria de 14/12, Etapa 2) — ✅ entram aos poucos, conforme a ordem (seção 7)
 E1 Mariposas de luz (pousam nas paredes rachadas: dica de segredo) · E2 Correntes que ressoam (pogo em corrente) ·
 E3 Colossos que observam · E4 Eco perdido como mariposa · E5 Cinzas que respondem · E6 Golpe com eco (fantasma + anel) ·
 E7 Âncoras como faróis (luz visível de longe). Também: luz teal + estela nos buracos de passagem, acabamento de bordas,
 corrente de escalar, beiral com suporte (arte), sujeira/vinheta na tela.
 
-### Ideias "nunca vistas" (pedido do dev de 15/12) — 🟡
+### Ideias "nunca vistas" (pedido do dev de 15/12) — ✅
 - Os sussurros em latim **reagem**: calam perto de perigo, sobem perto de segredo.
 - Suas **mortes deixam ecos** que repetem o último movimento (aviso/pista).
 - Uma memória que **reconstrói a sala como era** por alguns segundos (plataformas que só existem enquanto dura).
@@ -282,7 +291,7 @@ Sussurros em latim gravados · revisar texto da intro/visão e da lore · G3b (2
 
 ---
 
-## 7. Ordem sugerida (para conversar) 🟡
+## 7. Ordem de trabalho ✅
 1. **Santuário** (layout → salas) e **Vila** (com o Carrasco, mas o Machado só quando a arte existir).
 2. `WeaponData` (refatorar a espada) + decisão de arte das armas (3.4) → prompts do Machado.
 3. Ritmo dos inimigos no `EnemyBase` (seção 2.4), já usado nos inimigos do Pântano.

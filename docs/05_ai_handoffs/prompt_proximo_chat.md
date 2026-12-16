@@ -22,7 +22,8 @@ Pode fazer commit direto na `master` (commit, `git pull --no-rebase origin maste
 
 ## Decisões já tomadas (não reabrir)
 - As **14 áreas** entram (12–16 h, ~98 salas). O mapa de salas está aprovado, incluindo: Cripta do Limiar (sala 3 das Ruínas) → Galeria da Cripta → atalho de mão única para o Poço da Galeria (sala 6); Fendas do Abismo em dois trechos.
-- Combate tem que ser **variado** (o parry não pode ser a resposta para tudo), magias **não são só tiro**, as duas armas novas (Machado do Carrasco, Lâminas Gêmeas) pedem planejamento de arte cuidadoso. Tudo isso está em `planejamento_futuro.md` como proposta: **não implemente nada dali sem eu aprovar**.
+- Combate tem que ser **variado** (o parry não pode ser a resposta para tudo), magias **não são só tiro**, as duas armas novas (Machado do Carrasco, Lâminas Gêmeas) pedem planejamento de arte cuidadoso. Tudo isso está em `planejamento_futuro.md`, **aprovado em 16/12** (menos os itens marcados com ❓). Siga a ordem da seção 7, uma tarefa por vez; os detalhes de cada item (números, layout, arte) você me mostra antes de implementar.
+- **Regra dos inimigos:** toda área tem inimigos em que o **parry é útil** e inimigos em que **outras mecânicas são melhores** (esquiva, distância, golpe pesado, pogo, magia). Todo documento de layout de área traz a tabela "inimigo → ritmo → resposta principal" (seção 2 do `planejamento_futuro.md`).
 - Regras de design que já defini: nada flutua (pedra, plataforma ou decoração); nada "recortado por um quadrado"; no máximo ~4 correntes por tela; quem cai sempre tem como voltar; cura é rara; itens importantes têm cerimônia; cada beco sem saída tem recompensa; mostrar antes de alcançar (coisas visíveis e inalcançáveis que se pegam depois).
 
 ## Medidas que valem para qualquer sala

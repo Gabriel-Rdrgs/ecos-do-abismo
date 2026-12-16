@@ -191,7 +191,8 @@ Itens organizados por prioridade e área. Cada item deve ser pequeno o suficient
 
 ---
 
-## P1 — Planejamento futuro (propostas em `docs/01_game_design/planejamento_futuro.md`, aguardam o dev)
+## P1 — Planejamento futuro (`docs/01_game_design/planejamento_futuro.md`, aprovado em 16/12)
+- [ ] Regra (dev, 16/12): toda área tem inimigos em que o parry é útil **e** inimigos em que outra mecânica é melhor
 - [ ] Ritmo dos inimigos: golpe segurado, lento que bate rápido, finta, agarrão (seção 2) — `EnemyBase` com aviso sorteado e estado HOLD
 - [x] Armas novas: arte pelo caminho B; misericórdia por arma (chão, voadores, uma por chefe) — dev, 16/12
 - [ ] Refatorar a espada para `WeaponData` (sem mudar o jogo; renomear as misericórdias para chão/voador/chefe)
