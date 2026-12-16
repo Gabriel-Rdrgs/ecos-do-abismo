@@ -288,9 +288,7 @@ func _on_state_timer_timeout() -> void:
 			_after_recover()
 
 func _on_attack_hitbox_area_entered(area: Area2D) -> void:
-	if area is HurtBox:
-		var damage := CombatCalculator.calculate_enemy_damage(attack_damage)
-		(area as HurtBox).take_damage(damage, global_position)
+	strike(area, attack_damage) # pode ser aparado (parry)
 
 ## Entrou na área de visão (e não há parede no meio): passa a perseguir.
 func _on_detection_body_entered(body: Node2D) -> void:

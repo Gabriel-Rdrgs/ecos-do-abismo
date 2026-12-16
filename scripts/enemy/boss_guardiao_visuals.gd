@@ -77,6 +77,10 @@ const DEATH_FADE_TIME: float = 1.0
 
 ## Brilho do corpo no aviso do golpe carregado (pulsa entre o normal e isto).
 const ENERGY_GLOW := Color(0.7, 1.45, 1.4)
+## Golpe que não dá para aparar: o corpo pulsa em laranja e um brilho laranja acende no elmo.
+const PARRY_SPARK: Script = preload("res://scripts/vfx/parry_spark.gd")
+const UNPARRYABLE_TINT := Color(1.7, 0.85, 0.4)
+const UNPARRYABLE_GLINT_OFFSET := Vector2(6, -86)
 const ARC_TEAL := Color(0.6, 1.3, 1.25)
 var _glow_tween: Tween
 
@@ -163,6 +167,8 @@ func _on_state_changed(state: BossGuardiao.State) -> void:
 	var p2 := b.phase == 2
 	if state != BossGuardiao.State.ENERGY_WINDUP:
 		_stop_glow()
+	if state in BossGuardiao.UNPARRYABLE_WINDUPS:
+		_warn_unparryable()
 	match state:
 		BossGuardiao.State.DORMANT:
 			_play_loop(&"idle")
@@ -222,6 +228,8 @@ func _on_state_changed(state: BossGuardiao.State) -> void:
 		BossGuardiao.State.STAGGER:
 			# postura quebrada: o tranco (0,35 s) e depois apoiado na glaive, em laço
 			play_timed(&"stagger", 0.35)
+		BossGuardiao.State.PARRIED:
+			play_timed(&"stagger", b.parry_recoil_time) # golpe aparado: o tranco e segura
 		BossGuardiao.State.DEAD:
 			pass # _on_died cuida
 
@@ -241,6 +249,22 @@ func show_arc(kind: StringName, tint: Color = Color(1, 1, 1)) -> void:
 	_arc_tween.tween_property(slash_arc, "scale", full, 0.07)
 	_arc_tween.tween_property(slash_arc, "modulate:a", 0.0, ARC_TIME)
 	_arc_tween.tween_callback(slash_arc.hide)
+
+## Aviso de golpe que não dá para aparar (investida, ascendente, onda): brilho laranja no elmo, o corpo
+## pulsa em laranja duas vezes e um som de perigo. O jogador tem que desviar (dash), não aparar.
+func _warn_unparryable() -> void:
+	var glint := PARRY_SPARK.new() as ParrySpark
+	glint.core_color = ParrySpark.ORANGE_CORE
+	glint.ray_color = ParrySpark.ORANGE_RAY
+	glint.length = 34.0
+	glint.duration = 0.45
+	glint.global_position = _boss.global_position + Vector2(UNPARRYABLE_GLINT_OFFSET.x * _boss.facing_direction, UNPARRYABLE_GLINT_OFFSET.y)
+	_boss.get_parent().add_child(glint)
+	var base := phase2_tint if _boss.phase == 2 else Color(1, 1, 1)
+	var tween := create_tween().set_loops(2)
+	tween.tween_property(sprite, "self_modulate", UNPARRYABLE_TINT, 0.1)
+	tween.tween_property(sprite, "self_modulate", base, 0.14)
+	AudioManager.play(&"unparryable", _boss.global_position)
 
 ## Aviso do golpe carregado: o corpo pulsa em teal cada vez mais rápido e o eco converge na glaive.
 func _start_glow(seconds: float) -> void:

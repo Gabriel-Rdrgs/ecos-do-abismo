@@ -13,6 +13,15 @@ signal hurt(amount: int, source_position: Vector2)
 ## em inimigo atordoado).
 signal hit(amount: int, source_position: Vector2, posture_damage: float, heavy: bool)
 
+## Parry: quem pode aparar (o PlayerParry do player) põe aqui uma função (atacante) -> bool que
+## devolve true se o golpe foi aparado. Vazio = esta área nunca apara (inimigos).
+var parry_handler: Callable
+
+## Chamado por quem ataca ANTES de take_damage, só em golpes que podem ser aparados
+## (EnemyBase.strike). true = aparado: o atacante não aplica o dano.
+func try_parry(attacker: Node2D) -> bool:
+	return parry_handler.is_valid() and bool(parry_handler.call(attacker))
+
 func take_damage(amount: int, source_position: Vector2 = Vector2.INF, posture_damage: float = 0.0, heavy: bool = false) -> void:
 	hit.emit(amount, source_position, posture_damage, heavy)
 	hurt.emit(amount, source_position)

@@ -55,6 +55,8 @@ enum State { IDLE, RUN, JUMP, FALL, ATTACK, DASH, CAST, HURT, DEAD, HEAL, REST }
 ## Andar sozinho ao sair/entrar por uma porta entre salas.
 @onready var transition: PlayerTransition = $Transition
 @onready var mercy: PlayerMercy = $Mercy
+## Parry (U / LB): aparar golpes.
+@onready var parry: PlayerParry = $Parry
 @onready var abilities: PlayerAbilities = $Abilities
 @onready var jump: PlayerJump = $Jump
 ## Espinhos: último chão seguro e a volta para ele.
@@ -181,7 +183,7 @@ func _physics_process(delta: float) -> void:
 	elif transition.is_active:
 		direction = float(transition.walk_direction) # passando por uma porta: anda sozinho
 
-	if direction != 0 and not is_dashing and not combat.is_heavy:
+	if direction != 0 and not is_dashing and not combat.is_heavy and not parry.is_active:
 		var new_facing := int(sign(direction))
 		if new_facing != facing_direction:
 			facing_direction = new_facing
@@ -192,9 +194,12 @@ func _physics_process(delta: float) -> void:
 		if amber.is_healing:
 			velocity.x *= amber.heal_move_factor # curando: anda bem devagar
 		velocity.x *= combat.move_factor() # golpe pesado no chão: quase parado
+		if parry.is_active:
+			velocity.x = 0.0 # aparando: firme no lugar
 
 	# Curando com o âmbar: nenhuma outra ação até terminar (é o risco de se curar).
-	var busy := amber.is_healing or rester.is_resting or transition.is_active or hazard.is_returning
+	var busy := amber.is_healing or rester.is_resting or transition.is_active or hazard.is_returning \
+		or parry.is_active
 	jump.update(not busy)
 	if busy:
 		pass
@@ -221,6 +226,8 @@ func _physics_process(delta: float) -> void:
 	_update_state()
 
 func _handle_action_input(direction: float) -> void:
+	if Input.is_action_just_pressed("parry") and parry.try_start():
+		return # aparando: nada mais neste quadro
 	if Input.is_action_just_pressed("attack"):
 		combat.try_attack()
 	elif Input.is_action_just_pressed("heavy_attack"):
@@ -284,6 +291,7 @@ func take_damage(amount: int) -> void:
 	hp_changed.emit(current_hp, max_hp)
 	amber.interrupt() # apanhou antes da cura: perde a lasca
 	combat.interrupt_heavy() # apanhou no preparo do golpe pesado: ele não sai
+	parry.interrupt() # apanhou aparando (golpe que não dá para aparar, ou errou a janela)
 	if current_hp <= 0:
 		residual.clear()
 		_on_death()

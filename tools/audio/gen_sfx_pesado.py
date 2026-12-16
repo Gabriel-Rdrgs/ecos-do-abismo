@@ -3,7 +3,8 @@ abafado). Separado dele para não mudar a semente dos sons antigos.
 
 Uso (na raiz do repositório):
     python3 tools/audio/gen_sfx_pesado.py
-Saída: assets/audio/sfx/heavy_*.wav, posture_break.wav e mercy_strike.wav. Depois rode `godot --headless --path . --import`.
+Saída: assets/audio/sfx/heavy_*.wav, posture_break.wav, mercy_strike.wav, parry.wav e unparryable.wav.
+(Os novos ficam no fim do main(): assim os antigos saem iguais.) Depois rode `godot --headless --path . --import`.
 """
 from __future__ import annotations
 
@@ -60,6 +61,25 @@ def mercy_strike() -> np.ndarray:
     return g.tail(g.grit(g.mix(g.pad(boom, d), g.pad(blade, d), echo), 1.4), 1.1, 0.4, 1600)
 
 
+def parry() -> np.ndarray:
+    """Parry: lâmina contra lâmina — estalo claro e metal que canta curto (bem mais agudo que o acerto)."""
+    d = 0.7
+    click = g.crackle(0.05, 900, 2500, 6000) * g.env(0.05, 0.0005, 0.03, 3) * 0.9
+    ring = g.bell(d, 1318.0, ratios=(1.0, 1.51, 2.73, 4.1), decays=(0.5, 0.35, 0.2, 0.12),
+                  amps=(1, 0.6, 0.35, 0.2), detune=0.004) * 0.5
+    body = g.thump(0.2, 260, 120, 0.06) * 0.5
+    return g.tail(g.mix(g.pad(click, d), ring, g.pad(body, d)), 0.55, 0.15, 5200)
+
+
+def unparryable() -> np.ndarray:
+    """Golpe que não dá para aparar: um "vuum" grave que sobe e uma brasa chiando (perigo: desvie)."""
+    d = 0.55
+    rise = g.sweep_bandpass(g.noise(d), 180, 900, q=4.0) * g.swell(d, 0.4, 0.12) * 0.8
+    hum = g.bell(d, 147.0, ratios=(1.0, 1.5, 2.0), decays=(0.5, 0.4, 0.3), amps=(1, 0.5, 0.3), detune=0.02) * 0.35
+    sizzle = g.crackle(d, 300, 1500, 4500) * g.swell(d, 0.3, 0.1) * 0.25
+    return g.tail(g.mix(rise, hum, sizzle), 0.5, 0.2, 2600)
+
+
 def main() -> None:
     os.makedirs(g.OUT, exist_ok=True)
     g.save("heavy_windup", heavy_windup(), -4, soften=3500)
@@ -67,6 +87,8 @@ def main() -> None:
     g.save("heavy_hit", heavy_hit(), -2, soften=2600)
     g.save("posture_break", posture_break(), -3, soften=3600)
     g.save("mercy_strike", mercy_strike(), -1, soften=2400)
+    g.save("parry", parry(), -2, soften=6000)
+    g.save("unparryable", unparryable(), -4, soften=3200)
 
 
 if __name__ == "__main__":

@@ -41,7 +41,10 @@ enum State {
 	PHASE_DOWN, PHASE_UP, DEAD,
 	ENERGY_WINDUP, ENERGY,
 	STAGGER, # postura quebrada (atordoado)
+	PARRIED, # golpe aparado (sem quebrar a postura): recua um instante
 }
+## Avisos de golpes que NÃO podem ser aparados (brilham em laranja: desvie com o dash).
+const UNPARRYABLE_WINDUPS: Array[State] = [State.CHARGE_WINDUP, State.RISE_WINDUP, State.ENERGY_WINDUP]
 
 const WAVE_SCENE: PackedScene = preload("res://scenes/projectiles/guardiao_wave.tscn")
 
@@ -124,6 +127,9 @@ const WAVE_SCENE: PackedScene = preload("res://scenes/projectiles/guardiao_wave.
 ## Quão perto (px, na horizontal) ele chega embaixo do player antes do corte.
 @export var perch_rise_range: float = 36.0
 
+@export_group("Parry")
+## Golpe aparado sem quebrar a postura: tempo (s) recuando antes de voltar a andar (janela para punir).
+@export var parry_recoil_time: float = 0.55
 @export_group("Passo de sombra (fase 2)")
 ## A cada quantas decisões "longe" ele usa o passo de sombra em vez da investida.
 @export var shadow_every: int = 3
@@ -368,6 +374,8 @@ func _on_state_timer_timeout() -> void:
 				_strike(State.BACKHAND, backhand_hitbox, backhand_active)
 		State.SWEEP_RECOVER, State.BACKHAND_RECOVER, State.RISE_RECOVER:
 			_back_to_walk()
+		State.PARRIED:
+			_back_to_walk(0.1)
 		State.EMERGE:
 			# saiu da poça: já golpeia (com o passo à frente, se o player se afastou)
 			_lunge_speed = _lunge_distance() / sweep_active
@@ -559,8 +567,20 @@ func _on_detection_body_entered(body: Node2D) -> void:
 		_awaken()
 
 func _on_hitbox_area_entered(area: Area2D, _box: Area2D) -> void:
-	if area is HurtBox:
-		(area as HurtBox).take_damage(CombatCalculator.calculate_enemy_damage(_damage_of(_box)), global_position)
+	strike(area, _damage_of(_box), is_parryable())
+
+## Só o golpe largo e o revés podem ser aparados. A investida, o ascendente e a onda de energia não
+## (o aviso deles brilha em laranja: ver UNPARRYABLE_WINDUPS).
+func is_parryable() -> bool:
+	return state in [State.SWEEP, State.BACKHAND]
+
+## Golpe aparado (postura aguentou): o golpe para e ele recua por parry_recoil_time.
+func _on_parried() -> void:
+	state_timer.stop()
+	for box: Area2D in _hitbox_offsets.keys():
+		_end_strike(box)
+	_lunge_speed = 0.0
+	_start(State.PARRIED, parry_recoil_time)
 
 func _damage_of(box: Area2D) -> int:
 	if box == sweep_hitbox:

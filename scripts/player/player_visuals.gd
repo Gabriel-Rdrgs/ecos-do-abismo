@@ -10,6 +10,7 @@ const DASH_VFX: PackedScene = preload("res://scenes/vfx/vfx_dash.tscn")
 const POGO_VFX: PackedScene = preload("res://scenes/vfx/vfx_pogo_ressonancia.tscn")
 const HEAL_VFX: PackedScene = preload("res://scenes/vfx/vfx_cura_ambar.tscn")
 const DUST_VFX: PackedScene = preload("res://scenes/vfx/vfx_dust.tscn")
+const PARRY_SPARK: Script = preload("res://scripts/vfx/parry_spark.gd")
 ## Pouso: abaixo disto não faz nada (descer um degrau); acima de HARD é "pouso pesado" (treme).
 const LAND_MIN_SPEED := 200.0
 const LAND_HARD_SPEED := 640.0
@@ -46,6 +47,14 @@ const MERCY_FRAMES: Dictionary = {
 const MERCY_LIFT: Dictionary = {
 	&"guardiao": [Vector2(0, 0), Vector2(14, 18), Vector2(26, 32), Vector2(30, 34), Vector2(12, 20), Vector2(0, 0)],
 }
+
+## Parry (provisório até a tira própria): guarda = espada erguida do golpe pesado (84); aparou =
+## a espada varre para cima (86) e volta (89); errou = espada baixa, desequilibrado (88, 89).
+const PARRY_GUARD_FRAMES: Array[int] = [84]
+const PARRY_DEFLECT_FRAMES: Array[int] = [86, 89]
+const PARRY_WHIFF_FRAMES: Array[int] = [88, 89]
+## Onde sai a faísca do parry (relativo ao player olhando para a direita): na lâmina, à frente.
+const PARRY_SPARK_OFFSET := Vector2(20, -16)
 
 ## Estado do player -> nome da animação no AnimationPlayer.
 const ANIMATION_BY_STATE: Dictionary = {
@@ -95,6 +104,14 @@ func _ready() -> void:
 	var mercy := player.get_node("Mercy") as PlayerMercy
 	mercy.started.connect(_on_mercy_started)
 	mercy.finished.connect(_on_mercy_finished)
+	var parry := player.get_node("Parry") as PlayerParry
+	parry.started.connect(_on_parry_started)
+	parry.succeeded.connect(_on_parry_succeeded)
+	parry.whiffed.connect(_on_parry_whiffed)
+	parry.finished.connect(_on_parry_finished)
+	_add_frames_animation(&"parry_guard", PARRY_GUARD_FRAMES, parry.window)
+	_add_frames_animation(&"parry_deflect", PARRY_DEFLECT_FRAMES, parry.deflect_time)
+	_add_frames_animation(&"parry_whiff", PARRY_WHIFF_FRAMES, parry.whiff_recovery)
 	var hazard := player.get_node("Hazard") as PlayerHazard
 	hazard.return_started.connect(_on_hazard_return_started)
 	hazard.return_finished.connect(_on_hazard_return_finished)
@@ -186,6 +203,40 @@ func _build_heavy_animation(windup: float, active: float, recovery: float) -> vo
 		heavy.track_insert_key(t, times[i], HEAVY_FIRST_FRAME + i)
 	var library := animation_player.get_animation_library(&"")
 	library.add_animation(HEAVY_ANIMATION, heavy)
+
+## Animação curta passando pelos quadros `frames` em `length` s (o último fica até o fim).
+func _add_frames_animation(anim_name: StringName, frames: Array[int], length: float) -> void:
+	var anim := Animation.new()
+	anim.length = length
+	var t := anim.add_track(Animation.TYPE_VALUE)
+	anim.track_set_path(t, NodePath("Sprite2D:frame"))
+	anim.value_track_set_update_mode(t, Animation.UPDATE_DISCRETE)
+	for i in frames.size():
+		anim.track_insert_key(t, length * i / frames.size(), frames[i])
+	var library := animation_player.get_animation_library(&"")
+	if library.has_animation(anim_name):
+		library.remove_animation(anim_name)
+	library.add_animation(anim_name, anim)
+
+## Parry: guarda durante a janela; aparou = faísca, clarão e a espada varrendo; errou = desequilibrado.
+func _on_parry_started() -> void:
+	play_scripted(&"parry_guard")
+
+func _on_parry_succeeded(_attacker: Node2D) -> void:
+	animation_player.play(&"parry_deflect")
+	var spark := PARRY_SPARK.new() as Node2D
+	spark.global_position = player.global_position + Vector2(PARRY_SPARK_OFFSET.x * player.facing_direction, PARRY_SPARK_OFFSET.y)
+	player.get_parent().add_child(spark)
+	sprite.self_modulate = Color(1.7, 1.6, 1.3)
+	var tween := create_tween()
+	tween.tween_property(sprite, "self_modulate", Color(1, 1, 1), 0.2)
+
+func _on_parry_whiffed() -> void:
+	animation_player.play(&"parry_whiff")
+
+func _on_parry_finished() -> void:
+	if _scripted and not player.is_dead:
+		end_scripted()
 
 ## Golpe de misericórdia: monta a animação no tempo deste inimigo (quadros até o impacto espalhados
 ## até mercy_impact_time; os outros até 80% da cena; o último fica até o fim) e toca como cena.

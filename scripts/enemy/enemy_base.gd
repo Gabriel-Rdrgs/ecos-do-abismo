@@ -20,6 +20,8 @@ signal mercy_started
 signal mercy_hit
 signal getting_up
 signal got_up
+## Um golpe deste inimigo foi aparado pelo player (o visual mostra o tranco).
+signal parried
 
 const HIT_VFX: PackedScene = preload("res://scenes/vfx/vfx_hit.tscn")
 ## Cor do corpo atordoado (branco-dourado apagado: "aberto para o golpe de misericórdia").
@@ -39,6 +41,9 @@ const STUNNED_GROUP := &"stunned_enemies"
 ## Abismo e espinhos matam na hora (decisão de 15/12). O chefe liga isto: a arena é dele.
 @export var immune_to_hazards: bool = false
 
+@export_group("Parry")
+## Fração da postura máxima que um parry tira (1 = quebra na hora; o chefe usa ~1/3).
+@export_range(0.0, 1.0) var parry_posture_ratio: float = 1.0
 @export_group("Golpe de misericórdia")
 ## Qual cena o player toca ("mercy_" + tipo) e qual reação este inimigo toca.
 @export var mercy_kind: StringName = &"oco"
@@ -191,6 +196,35 @@ func _spawn_hit_vfx(size: float = 1.0) -> void:
 	vfx.scale *= size
 	vfx.global_position = hurt_box.global_position + Vector2(randf_range(-8, 8), randf_range(-10, 6))
 	get_parent().add_child.call_deferred(vfx)
+
+# ---------------------------------------------------------------- parry
+## Aplica um golpe deste inimigo na área atingida. Se `parryable` e o player aparou, não há dano:
+## o inimigo recebe o parry (perde postura e recua). Use isto em todos os ataques corpo a corpo.
+func strike(area: Area2D, damage: int, parryable: bool = true) -> void:
+	var box := area as HurtBox
+	if box == null or is_dead:
+		return
+	if parryable and box.try_parry(self):
+		receive_parry()
+		return
+	box.take_damage(CombatCalculator.calculate_enemy_damage(damage), global_position)
+
+## Golpe aparado: tira postura (CombatCalculator.calculate_parry_posture). Quebrou: atordoado (o
+## golpe de misericórdia fica liberado). Não quebrou: _on_parried() (a filha cancela o golpe e recua).
+func receive_parry() -> void:
+	if is_dead or _ignores_hits():
+		return
+	parried.emit()
+	if posture == null:
+		_on_parried()
+		return
+	posture.take(CombatCalculator.calculate_parry_posture(posture.max_posture, parry_posture_ratio))
+	if not is_stunned:
+		_on_parried()
+
+## Sobrescreva: o golpe foi aparado mas a postura aguentou (cancela o golpe, recua um instante).
+func _on_parried() -> void:
+	pass
 
 ## Postura zerada: para o que estava fazendo (cada filha cancela o ataque em _on_stunned).
 func _on_posture_broken() -> void:

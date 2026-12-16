@@ -161,6 +161,16 @@ Lajes balançando, correntes de ar e elevadores ficam para os biomas seguintes.
 
 ---
 
+## 6b. Parry (decisões de 16/12, implementado)
+
+- **U / LB**, só no chão, de frente. Janela de **0,15 s**; custa **10 de stamina**, que volta se aparar.
+- **Aparou:** sem dano. Oco e Mariposa ficam **atordoados na hora** (aparar + golpe pesado = o "riposte",
+  pelo golpe de misericórdia). O **Guardião** perde **1/3 da postura** e recua um instante (3 parries quebram).
+- **Errou:** 0,35 s parado e aberto. É o que impede apertar sem parar.
+- **Aparáveis:** corte do Oco, mergulho da Mariposa, golpe largo e revés do Guardião.
+  **Não aparáveis** (o aviso brilha em **laranja**, desvie com o dash): investida, ascendente e onda do Guardião.
+- **Sem bloqueio com escudo** por enquanto: a defesa é parry + dash (personagem ágil).
+
 ## 7. Pogo e stamina (implementado em 14/12)
 
 ### Regra

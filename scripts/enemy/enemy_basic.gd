@@ -103,9 +103,7 @@ func _on_state_timer_timeout() -> void:
 			_set_ai_state(AiState.CHASE if target != null else AiState.PATROL)
 
 func _on_attack_hitbox_area_entered(area: Area2D) -> void:
-	if area is HurtBox:
-		var damage := CombatCalculator.calculate_enemy_damage(attack_damage)
-		(area as HurtBox).take_damage(damage, global_position)
+	strike(area, attack_damage) # pode ser aparado (parry)
 
 func _on_detection_body_entered(body: Node2D) -> void:
 	if body is Player:

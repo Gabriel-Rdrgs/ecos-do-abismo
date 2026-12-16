@@ -29,6 +29,11 @@ const MERCY_MULTIPLIER := 2.5
 static func calculate_posture_damage(heavy: bool) -> float:
 	return SWORD_POSTURE * (HEAVY_POSTURE_MULTIPLIER if heavy else 1.0)
 
+## Parry: tira `ratio` da postura máxima do inimigo (1 = quebra na hora). Oco e Mariposa usam 1;
+## o Guardião ~1/3 (3 parries). Arredonda para cima para 3 × 1/3 sempre quebrar.
+static func calculate_parry_posture(max_posture: float, ratio: float) -> float:
+	return ceilf(max_posture * clampf(ratio, 0.0, 1.0))
+
 ## Golpe de misericórdia encaixado (cena com o inimigo atordoado): dano do pesado × MERCY_MULTIPLIER.
 static func calculate_mercy_damage(stats: PlayerStats) -> int:
 	return maxi(int(calculate_heavy_damage(stats) * MERCY_MULTIPLIER), 1)
