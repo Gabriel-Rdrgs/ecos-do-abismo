@@ -5,7 +5,8 @@ extends SceneTree
 ##     godot --headless --path . -s res://tests/calamo_check.gd
 ## Confere: ele aparece na banca da praça do Santuário; no 1º encontro está desenhando e leva um susto
 ## quando o player chega perto (marca "calamo_met", que vai para o save); já conhecido, espera em pé e
-## gesticula com o player perto.
+## gesticula com o player perto. Conversa (DialogBox): a 1ª dá os mapas do Santuário e das Ruínas (o mapa
+## passa a mostrar as salas que o Cálamo desenhou, menos as que ele pulou); depois, as conversas curtas.
 ## Sem tipos do jogo que citam o GameManager (ver room_transition_check.gd).
 
 const PRACA := "res://scenes/world/santuario/santuario_02_praca.tscn"
@@ -36,6 +37,7 @@ func _run() -> void:
 	check(gm.call("has_flag", "calamo_met"), "o encontro fica marcado")
 	await create_timer(1.0).timeout
 	check(calamo.get("_frame") == 2, "e fica em pé, abraçado na prancheta")
+	await _check_first_talk(calamo, gm)
 	var data: Dictionary = gm.call("_build_save_data", player)
 	check((data.get("story_flags", []) as Array).has("calamo_met"), "o encontro vai para o save")
 
@@ -48,7 +50,42 @@ func _run() -> void:
 	player.global_position = calamo.global_position + Vector2(-40, -20)
 	await create_timer(1.2).timeout
 	check(calamo.get("_frame") > 0, "com o player perto, gesticula")
+	calamo.call("talk")
+	var box: Node = _box()
+	check(box != null and box.get("data").get("id") == "calamo_conversa_1", "depois dos mapas: conversa curta")
+	if box != null:
+		box.call("close")
+	await create_timer(0.5).timeout
 	_end()
+
+func _check_first_talk(calamo: Node2D, gm: Node) -> void:
+	check(calamo.call("can_talk"), "depois do susto dá para falar com ele")
+	var prompt: Node2D = calamo.get_node("Prompt")
+	check(prompt.visible, "a placa \"Falar\" aparece")
+	calamo.call("talk")
+	var box: Node = _box()
+	check(box != null, "E abre a caixa de conversa")
+	if box == null:
+		return
+	check(paused, "o jogo pausa durante a conversa")
+	check(box.get("data").get("id") == "calamo_encontro", "a 1ª conversa é o encontro")
+	await create_timer(0.1).timeout
+	check(not box.call("is_line_complete"), "a fala aparece letra a letra")
+	box.call("complete_line")
+	check(box.call("is_line_complete"), "E mostra a fala inteira")
+	var lines: int = (box.get("data").get("lines") as PackedStringArray).size()
+	for i in lines:
+		box.call("next_line")
+	await create_timer(0.5).timeout
+	check(_box() == null and not paused, "depois da última fala a caixa fecha e o jogo volta")
+	check(gm.call("has_flag", "mapa_santuario") and gm.call("has_flag", "mapa_ruinas"), "ele dá os mapas do Santuário e das Ruínas")
+	var panel := MapPanelProbe.new()
+	var shown: Array = panel.rooms_shown()
+	check(shown.has("res://scenes/world/santuario/santuario_03_passagem.tscn"), "o mapa mostra a sala que ele desenhou, mesmo sem visitar")
+	check(not shown.has("res://scenes/world/santuario/santuario_04_fenda.tscn"), "mas não a Fenda, onde ele não foi")
+
+func _box() -> Node:
+	return current_scene.get_node_or_null("DialogBox")
 
 func _calamo() -> Node2D:
 	var found := current_scene.find_children("Calamo", "", true, false)
@@ -57,3 +94,16 @@ func _calamo() -> Node2D:
 func _end() -> void:
 	print("FALHAS: %d" % fails)
 	quit(fails)
+
+
+## O que o mapa mostraria (a mesma regra do MapPanel.visible_rooms), sem montar a tela.
+class MapPanelProbe:
+	func rooms_shown() -> Array:
+		var list: Array = []
+		var gm: Node = Engine.get_main_loop().root.get_node("GameManager")
+		var data: Resource = load("res://data/world_map.tres")
+		var maps: GDScript = load("res://scripts/systems/cartographer_maps.gd")
+		for r: Dictionary in data.get("rooms"):
+			if (gm.get("visited_rooms") as Array).has(r["scene"]) or maps.call("shows", r):
+				list.append(r["scene"])
+		return list

@@ -188,9 +188,10 @@ Itens organizados por prioridade e área. Cada item deve ser pequeno o suficient
 - [x] Posição das salas no mundo: montada sozinha pelas portas (`tools/map/build_world_map.gd`), em vez de acertar o `mapa_mundo.json` à mão
 - [x] Tela de mapa no jogo (aba do inventário, Select) com o rascunho automático das salas visitadas (`MapPanel`, `data/world_map.tres`)
 - [ ] Marco de destino da visão (sala 9 marca a Praça do Santuário)
-- [ ] Cartógrafo **Cálamo** (nome e história aprovados 16/12: a irmã Lira, e no fim da trilha resta só a lanterna dela) → ✅ arte e presença na banca (`scenes/npc/calamo.tscn`) → diálogo e loja (ainda não existe sistema de NPC nem de loja). Proposta: `mapa_no_jogo.md` seção 3
+- [ ] Cartógrafo **Cálamo** (nome e história aprovados 16/12: a irmã Lira, e no fim da trilha resta só a lanterna dela) → ✅ arte e presença na banca (`scenes/npc/calamo.tscn`) → ✅ conversa (DialogBox) e os mapas grátis → loja (ainda não existe sistema de NPC nem de loja). Proposta: `mapa_no_jogo.md` seção 3
 - [x] Arte do mapa no jogo (Gemini): papel, traço a tinta (rascunho), pintura (passada a limpo), moldura e ícones
-- [ ] Mapa limpo (comprado): portas, travas, Âncoras e as salas não visitadas **que o Cálamo percorreu** (nem todas: marcar por sala quais ficam de fora)
+- [x] Mapa do Cálamo: as salas que ele percorreu aparecem apagadas (`CartographerMaps`, sala de fora em `skip`)
+- [ ] Mapa do Cálamo: portas, travas, Âncoras e as anotações na margem (dicas de segredo)
 - [x] **Santuário das Almas**: layout sala a sala (`layout_santuario.md`) → salas S1–S5 → teste de rota (`tests/santuario_route_check.gd`); a demo acabou (sala 9 sobe para o Santuário)
 - [x] Santuário: arte A1–A7 integrada (tileset próprio, fundo de 6 camadas, elevador, painéis, trava, alçapão, sino, lugares dos NPCs, altar da Âncora principal)
 - [x] Santuário: decoração própria (A8)

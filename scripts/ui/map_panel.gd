@@ -8,7 +8,8 @@ class_name MapPanel
 ## Arte pintada (assets/ui/mapa/, recortada por tools/art/process_art.py `mapa`; escala em MapArtLayout):
 ## embaixo, o papel de cada área (a pintura sem as salas); por cima, cada sala visitada mostra o pedaço dela:
 ## - visitada e ainda não "passada a limpo": o traço a tinta do mapa cru (rascunho);
-## - passada a limpo (descansou numa Âncora, GameManager.mapped_rooms): o pedaço do mapa pintado.
+## - passada a limpo (descansou numa Âncora, GameManager.mapped_rooms): o pedaço do mapa pintado;
+## - só no mapa do Cálamo (comprado/ganho, ainda não visitada): o traço a tinta, mais apagado.
 ## Área sem arte: desenho simples (linhas), mais fraco enquanto não passada a limpo.
 ## Marcas: o player (alfinete teal) e as Âncoras acesas (altar com chama).
 ## Analógico esquerdo / teclas de andar arrastam o mapa; Esc ou "Voltar" fecha (sinal `closed`).
@@ -21,6 +22,8 @@ const SCALE := 4.0
 const PAN_SPEED := 700.0
 ## Transparência da sala visitada que ainda não foi passada a limpo (descansando numa Âncora).
 const SKETCH_ALPHA := 0.35
+## Transparência da sala que só está no mapa do Cálamo (ainda não visitada).
+const BOUGHT_ALPHA := 0.45
 const VIEW_RECT := Rect2(96, 124, 960, 404)
 const COLOR_TEXT := Color(0.86, 0.82, 0.7)
 const COLOR_SUB := Color(0.7, 0.66, 0.56)
@@ -128,13 +131,13 @@ func close() -> void:
 	visible = false
 	closed.emit()
 
-## Salas que aparecem: as visitadas que existem no mapa.
+## Salas que aparecem: as visitadas e as do mapa do Cálamo que o jogador tem (CartographerMaps).
 func visible_rooms() -> Array[Dictionary]:
 	var list: Array[Dictionary] = []
 	if data == null:
 		return list
 	for r: Dictionary in data.rooms:
-		if GameManager.visited_rooms.has(r["scene"]):
+		if GameManager.visited_rooms.has(r["scene"]) or CartographerMaps.shows(r):
 			list.append(r)
 	return list
 
@@ -177,13 +180,14 @@ func _draw_map() -> void:
 		var wr := WorldMapData.world_rect(r)
 		var rect := Rect2(to_view(wr.position), wr.size * (SCALE / WorldMapData.TILE))
 		var mapped := GameManager.mapped_rooms.has(r["scene"])
+		var visited := GameManager.visited_rooms.has(r["scene"])
+		var tint := Color(1, 1, 1, 1.0 if visited else BOUGHT_ALPHA) # do mapa comprado, ainda não visitada
 		if _art.has(r["area"]):
 			var layout: Dictionary = MapArtLayout.AREAS[r["area"]]
 			var src := Rect2(_world_to_art(layout, wr.position), wr.size / WorldMapData.TILE * float(layout["ppt"]))
 			# rascunho = só a tinta do mapa cru; passada a limpo = o pedaço pintado
-			_view.draw_texture_rect_region(_art[r["area"]]["completo" if mapped else "tinta"], rect, src)
+			_view.draw_texture_rect_region(_art[r["area"]]["completo" if mapped else "tinta"], rect, src, tint)
 		else:
-			var tint := Color.WHITE if r["scene"] == _current_scene else Color(0.85, 0.85, 0.85)
 			if not mapped:
 				tint.a = SKETCH_ALPHA
 			_view.draw_texture_rect(_room_texture(r), rect, false, tint)
