@@ -124,6 +124,20 @@ func _run() -> void:
 	check(amb != null and amb.playing and amb.stream == stream_before and amb.volume_db > -1.0,
 		"outra sala das Ruínas continua o mesmo vento (sem recomeçar nem baixar)")
 
+	# Santuário: música própria, sem a camada da masmorra
+	change_scene_to_file("res://scenes/world/santuario/santuario_02_praca.tscn")
+	await wait(3.5)
+	check(audio.call("ambience_id") == &"santuario", "Santuário liga o próprio ambiente")
+	var sant_music: AudioStreamPlayer = null
+	for m in [audio.get_node_or_null("Music1"), audio.get_node_or_null("Music2")]:
+		if m != null and m.playing:
+			sant_music = m
+	check(audio.call("music_id") == &"santuario" and sant_music != null
+		and (sant_music.stream as AudioStreamOggVorbis).loop, "música do Santuário (outra que a das Ruínas) em laço")
+	check(bed != null and not bed.playing, "Santuário sem as gotas da masmorra")
+	change_scene_to_file(DIR + "ruinas_03_limiar.tscn")
+	await wait(0.5)
+
 	# passos, corte e impacto
 	var p: CharacterBody2D = current_scene.get_node("Player")
 	await wait(0.3)

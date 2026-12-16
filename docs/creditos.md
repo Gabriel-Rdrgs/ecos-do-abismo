@@ -2,7 +2,13 @@
 
 ## Música
 - **"Ruinous Laments"** — el-corleo (OpenGameArt), licença **CC-BY 3.0** (crédito obrigatório). https://opengameart.org/content/ruinous-laments — versão sem percussão, cortada em laço: música de fundo das Ruínas (`assets/audio/music/ruinas_lamentos.ogg`).
+- **"Cathedral in the forest (ambient loop)"** — congusbongus (OpenGameArt), CC0. https://opengameart.org/content/cathedral-in-the-forest-ambient-loop — música do Santuário (`assets/audio/music/santuario_catedral.ogg`).
 - **"Laments of the War"** — Cethiel (OpenGameArt), CC0. https://opengameart.org/content/laments-of-the-war — cortada em duas partes para a luta do Guardião (`assets/audio/music/guardiao_fase1.ogg` e `guardiao_fase2.ogg`).
+
+### Guardadas para o futuro (ainda fora do jogo)
+Escolhidas pelo dev (16/12) para um chefe melancólico ou uma área que incomode o jogador. Ficam em `assets/source/musica_futura/` (pasta que o Godot ignora).
+- **"Wendale Abbey"** — yubatake (OpenGameArt), **CC-BY 4.0** (crédito obrigatório quando entrar no jogo). https://opengameart.org/content/wendale-abbey
+- **"Dark Shrine Loop"** — qubodup (OpenGameArt), CC0. https://opengameart.org/content/dark-shrine-loop
 
 > No jogo: tela de créditos (`scripts/ui/credits_data.gd`, botão "Créditos" do título e fim do level 1). Ao mudar esta lista, mude lá também.
 

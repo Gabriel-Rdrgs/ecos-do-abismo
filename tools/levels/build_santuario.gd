@@ -162,6 +162,7 @@ func _run() -> void:
 ## Começa a sala: lê o mapa e põe as letras.
 func begin_room(node_name: String, map_file: String) -> void:
 	begin(node_name)
+	room.set("ambience", &"santuario")
 	load_map(map_file)
 	place_marks()
 

@@ -36,6 +36,11 @@ const AMBIENCE: Dictionary = {
 		"bed": "res://assets/audio/ambience/masmorra_loop.ogg", "bed_volume": 2.0,
 		"music": &"ruinas",
 	},
+	## Santuário: só o vento (lugar alto e seguro: sem gotas da masmorra nem sussurros) e a música calma.
+	&"santuario": {
+		"loop": "amb_ruinas",
+		"music": &"santuario",
+	},
 }
 ## Músicas em laço: id -> { file (.ogg), volume (dB), loop_offset (s: para onde o laço volta) }.
 ## Origem e licença em docs/creditos.md. A das Ruínas fica baixa: o vento e os sons vêm na frente.
@@ -43,6 +48,7 @@ const AMBIENCE: Dictionary = {
 ## feitos em compassos inteiros de 6 s (ver docs/02_technical/tech_design.md, Áudio).
 const MUSIC: Dictionary = {
 	&"ruinas": { "file": "res://assets/audio/music/ruinas_lamentos.ogg", "volume": -19.0 },
+	&"santuario": { "file": "res://assets/audio/music/santuario_catedral.ogg", "volume": -15.0 },
 	&"guardiao_1": { "file": "res://assets/audio/music/guardiao_fase1.ogg", "volume": -4.0, "loop_offset": 11.98 },
 	&"guardiao_2": { "file": "res://assets/audio/music/guardiao_fase2.ogg", "volume": -4.0 },
 }
