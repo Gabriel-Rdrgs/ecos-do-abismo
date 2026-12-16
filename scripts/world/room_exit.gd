@@ -15,6 +15,9 @@ class_name RoomExit
 ## Porta: o player sai andando para o lado da saída. Desligue numa QUEDA (saída no fundo de um
 ## buraco): ele só continua caindo enquanto a tela escurece.
 @export var walk_out: bool = true
+## Subida (saída no alto de um poço): ao passar, o player ganha este impulso para cima (px/s) e some
+## pelo poço enquanto a tela escurece. Use com walk_out desligado. 0 = nada.
+@export var push_up: float = 0.0
 
 func _ready() -> void:
 	body_entered.connect(_on_body_entered)
@@ -30,4 +33,6 @@ func _on_body_entered(body: Node2D) -> void:
 	var direction := 1 if global_position.x >= player.global_position.x else -1
 	if not walk_out:
 		direction = 0
+	if push_up > 0.0:
+		player.velocity.y = minf(player.velocity.y, -push_up)
 	GameManager.change_room(target_scene, target_entry, direction)

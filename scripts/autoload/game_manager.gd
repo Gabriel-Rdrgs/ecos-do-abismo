@@ -276,6 +276,8 @@ func _place_at_entry(level: Node, player: Player, entry_id: StringName, fallback
             player.move_to_spawn(entry.global_position)
             player.face(entry.facing)
             player.transition.enter(entry.facing, entry.walk_in_time)
+            if entry.launch_speed > 0.0:
+                player.velocity.y = -entry.launch_speed # chegou por um poço de baixo: sai pulando
             return
     push_warning("[GameManager] Entrada '%s' não existe em %s." % [entry_id, level.scene_file_path])
     player.move_to_spawn(fallback)
