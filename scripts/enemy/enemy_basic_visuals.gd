@@ -7,6 +7,11 @@ class_name EnemyBasicVisuals
 
 ## Andar a 40 px/s toca a animação em velocidade 1; mais rápido acelera os passos.
 @export var walk_reference_speed: float = 40.0
+## Primeiro quadro da linha "stun" (linha 6 da folha × 6 colunas).
+const STUN_FIRST_FRAME := 36
+## Golpe de misericórdia: linha 7 = leva o golpe e cai de costas; linha 8 = levanta.
+const MERCY_FALL_FRAMES: Array[int] = [42, 43, 44, 45, 46]
+const MERCY_GETUP_FRAMES: Array[int] = [48, 49, 50, 51]
 
 @onready var sprite: Sprite2D = $Sprite2D
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
@@ -19,6 +24,15 @@ func setup(enemy: EnemyBasic) -> void:
 	enemy.health_changed.connect(_on_health_changed)
 	enemy.died.connect(_on_died)
 	animation_player.animation_finished.connect(_on_animation_finished)
+	StunAnimation.add_to(animation_player, STUN_FIRST_FRAME)
+	enemy.stunned.connect(_on_stunned)
+	enemy.stun_ended.connect(_on_stun_ended)
+	StunAnimation.add(animation_player, &"mercy_fall", MERCY_FALL_FRAMES, 0.6)
+	StunAnimation.add(animation_player, &"mercy_getup", MERCY_GETUP_FRAMES, enemy.getup_time)
+	enemy.mercy_started.connect(_on_mercy_started)
+	enemy.mercy_hit.connect(_on_mercy_hit)
+	enemy.getting_up.connect(_on_getting_up)
+	enemy.got_up.connect(_on_stun_ended)
 	_on_ai_state_changed(enemy.ai_state)
 
 func _process(_delta: float) -> void:
@@ -45,8 +59,8 @@ func _on_ai_state_changed(state: EnemyBasic.AiState) -> void:
 
 ## Durante o aviso e o golpe ele não reage ao dano (só pisca), para o aviso nunca sumir da tela.
 func _on_health_changed(current: int, _maximum: int) -> void:
-	if current <= 0:
-		return
+	if current <= 0 or _enemy.is_stunned or _enemy.in_mercy or _enemy.is_knocked_down:
+		return # atordoado: continua cambaleando (o corpo só pisca)
 	match _enemy.ai_state:
 		EnemyBasic.AiState.WINDUP, EnemyBasic.AiState.ATTACK:
 			pass
@@ -56,6 +70,25 @@ func _on_health_changed(current: int, _maximum: int) -> void:
 func _on_animation_finished(animation_name: StringName) -> void:
 	if animation_name == &"hurt" and not _enemy.is_dead:
 		_on_ai_state_changed(_enemy.ai_state)
+
+## Postura quebrada: o tranco uma vez e depois cambaleando até o fim do atordoamento.
+func _on_stunned() -> void:
+	animation_player.play(StunAnimation.STUN)
+	animation_player.queue(StunAnimation.STUN_LOOP)
+
+## Cena do golpe de misericórdia: parado cambaleando, leva o golpe e cai; depois levanta.
+func _on_mercy_started() -> void:
+	animation_player.play(StunAnimation.STUN_LOOP)
+
+func _on_mercy_hit() -> void:
+	if not _enemy.is_dead: # morrendo, a animação da morte já está tocando
+		animation_player.play(&"mercy_fall")
+
+func _on_getting_up() -> void:
+	animation_player.play(&"mercy_getup")
+
+func _on_stun_ended() -> void:
+	_on_ai_state_changed(_enemy.ai_state)
 
 func _on_died() -> void:
 	modulate = Color(1, 1, 1, 1)

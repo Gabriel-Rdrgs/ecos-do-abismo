@@ -14,6 +14,10 @@ class_name GameCamera
 @export var look_up_distance: float = 90.0
 @export var look_delay: float = 0.4
 @export var look_speed: float = 260.0
+@export_group("Golpe de misericórdia")
+## Aproximação da câmera durante a cena (× o zoom normal) e tempo para chegar/voltar.
+@export var mercy_zoom: float = 1.18
+@export var mercy_zoom_time: float = 0.25
 @export_group("")
 
 var _target: Player
@@ -28,15 +32,34 @@ var _look_vertical: float = 0.0
 var _shake_strength: float = 0.0
 var _shake_time: float = 0.0
 var _shake_total: float = 0.0
+var _base_zoom: Vector2
+var _zoom_tween: Tween
 
 func _ready() -> void:
+	_base_zoom = zoom
 	GameFeel.shake_requested.connect(_on_shake_requested)
+
+## Golpe de misericórdia: aproxima um pouco e volta no fim da cena.
+func _on_mercy_started(_enemy: EnemyBase) -> void:
+	_zoom_to(_base_zoom * mercy_zoom)
+
+func _on_mercy_finished() -> void:
+	_zoom_to(_base_zoom)
+
+func _zoom_to(goal: Vector2) -> void:
+	if _zoom_tween != null:
+		_zoom_tween.kill()
+	_zoom_tween = create_tween().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+	_zoom_tween.tween_property(self, "zoom", goal, mercy_zoom_time)
 
 
 func follow(player: Player) -> void:
 	_target = player
 	player.facing_changed.connect(_on_facing_changed)
 	player.respawned.connect(_on_respawned)
+	var mercy := player.get_node("Mercy") as PlayerMercy
+	mercy.started.connect(_on_mercy_started)
+	mercy.finished.connect(_on_mercy_finished)
 	_on_facing_changed(player.facing_direction)
 	_snap_to_target()
 

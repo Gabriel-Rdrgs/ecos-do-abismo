@@ -103,9 +103,7 @@ func _on_state_timer_timeout() -> void:
 			_set_ai_state(AiState.CHASE if target != null else AiState.PATROL)
 
 func _on_attack_hitbox_area_entered(area: Area2D) -> void:
-	if area is HurtBox:
-		var damage := CombatCalculator.calculate_enemy_damage(attack_damage)
-		(area as HurtBox).take_damage(damage, global_position)
+	strike(area, attack_damage) # pode ser aparado (parry)
 
 func _on_detection_body_entered(body: Node2D) -> void:
 	if body is Player:
@@ -124,6 +122,15 @@ func _on_facing_changed() -> void:
 	attack_shape.position = Vector2(_attack_shape_offset.x * facing_direction, _attack_shape_offset.y)
 	wall_ray.target_position = Vector2(_wall_ray_target.x * facing_direction, _wall_ray_target.y)
 	ledge_ray.position = Vector2(_ledge_ray_offset.x * facing_direction, _ledge_ray_offset.y)
+
+## Postura quebrada: o golpe em andamento é cancelado e ele fica cambaleando (pose de recuperação).
+func _on_stunned() -> void:
+	state_timer.stop()
+	attack_hitbox.set_deferred("monitoring", false)
+	_set_ai_state(AiState.RECOVER)
+
+func _on_stun_ended() -> void:
+	_set_ai_state(AiState.CHASE if target != null else AiState.PATROL)
 
 func _on_died() -> void:
 	state_timer.stop()

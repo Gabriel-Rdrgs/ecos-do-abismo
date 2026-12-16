@@ -20,7 +20,7 @@ const ZONE_WIDTH: float = 72.0
 @onready var open_zone: Area2D = $OpenZone
 @onready var locked_zone: Area2D = $LockedZone
 @onready var prompt: Node2D = $Prompt
-@onready var prompt_key: TextureRect = $Prompt/Key
+@onready var prompt_key: Control = $Prompt/Key
 @onready var prompt_text: Label = $Prompt/Text
 @onready var dust: CPUParticles2D = $Dust
 

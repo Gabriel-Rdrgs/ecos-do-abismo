@@ -10,6 +10,7 @@ const DASH_VFX: PackedScene = preload("res://scenes/vfx/vfx_dash.tscn")
 const POGO_VFX: PackedScene = preload("res://scenes/vfx/vfx_pogo_ressonancia.tscn")
 const HEAL_VFX: PackedScene = preload("res://scenes/vfx/vfx_cura_ambar.tscn")
 const DUST_VFX: PackedScene = preload("res://scenes/vfx/vfx_dust.tscn")
+const PARRY_SPARK: Script = preload("res://scripts/vfx/parry_spark.gd")
 ## Pouso: abaixo disto não faz nada (descer um degrau); acima de HARD é "pouso pesado" (treme).
 const LAND_MIN_SPEED := 200.0
 const LAND_HARD_SPEED := 640.0
@@ -26,6 +27,34 @@ const SLASH_OFFSET_DOWN := Vector2(0, 42)
 const ATTACK_UP_ANIMATION := &"attack_up"
 const ATTACK_DOWN_ANIMATION := &"attack_down"
 const POGO_ANIMATION := &"pogo"
+## Golpe pesado: linha "attack_heavy" da folha (quadros 84–89). A animação é montada em código
+## (ver _build_heavy_animation) para seguir os tempos de preparo/golpe/recuperação do PlayerCombat.
+const HEAVY_ANIMATION := &"attack_heavy"
+const HEAVY_FIRST_FRAME := 84
+## O corte do golpe pesado: maior e mais à frente que o do leve.
+const HEAVY_SLASH_SCALE := 1.55
+const HEAVY_SLASH_OFFSET := Vector2(44, -10)
+## Golpe de misericórdia: quadros de cada cena ("mercy_" + tipo do inimigo) e qual deles é o impacto
+## (a lâmina entra). Linhas mercy_oco (15), mercy_mariposa (16) e mercy_guardiao (17) da folha.
+const MERCY_FRAMES: Dictionary = {
+	&"oco": [[90, 91, 92, 93, 94, 95], 3], # agarra, puxa, estoca, crava, chuta, guarda
+	&"mariposa": [[96, 97, 98, 99, 100, 101], 3], # agacha, salta e agarra, ergue, corta, pousa, guarda
+	&"guardiao": [[102, 103, 104, 105, 106, 107], 3], # corre, salta, no alto, crava, mortal, pousa
+}
+## Salto extra (px no jogo, por quadro: x = para a frente, y = para cima) somado ao desenho: o Guardião
+## é alto e, só com o salto da tira, a lâmina entrava na coxa dele, longe do corpo; assim ela entra no
+## peito, e o mortal para trás devolve o player ao lugar. Quem não está aqui fica parado.
+const MERCY_LIFT: Dictionary = {
+	&"guardiao": [Vector2(0, 0), Vector2(14, 18), Vector2(26, 32), Vector2(30, 34), Vector2(12, 20), Vector2(0, 0)],
+}
+
+## Parry: linha 18 da folha (quadros 108–112, tira do dev). Guarda = 108; aparou = a lâmina varre
+## para cima (109) e volta à guarda (110); errou = espada baixa, aberto (111) e se recompondo (112).
+const PARRY_GUARD_FRAMES: Array[int] = [108]
+const PARRY_DEFLECT_FRAMES: Array[int] = [109, 110]
+const PARRY_WHIFF_FRAMES: Array[int] = [111, 112]
+## Onde sai a faísca do parry (relativo ao player olhando para a direita): na lâmina, à frente.
+const PARRY_SPARK_OFFSET := Vector2(20, -16)
 
 ## Estado do player -> nome da animação no AnimationPlayer.
 const ANIMATION_BY_STATE: Dictionary = {
@@ -43,6 +72,8 @@ const ANIMATION_BY_STATE: Dictionary = {
 
 @onready var player: Player = get_parent() as Player
 @onready var sprite: Sprite2D = player.get_node("Sprite2D")
+## Posição de descanso do sprite (o salto extra da cena de misericórdia sai dela e volta para ela).
+@onready var _sprite_rest: Vector2 = sprite.position
 @onready var animation_player: AnimationPlayer = player.get_node("AnimationPlayer")
 @onready var blink_timer: Timer = $BlinkTimer
 
@@ -66,7 +97,21 @@ func _ready() -> void:
 	rester.rest_ended.connect(_on_rest_ended)
 	var combat := player.get_node("Combat")
 	combat.attack_started.connect(_on_attack_started)
+	combat.heavy_windup_started.connect(_on_heavy_windup_started)
+	combat.heavy_interrupted.connect(_on_heavy_interrupted)
+	_build_heavy_animation(combat.heavy_windup, combat.heavy_active, combat.heavy_recovery)
 	combat.pogo_bounced.connect(_on_pogo_bounced)
+	var mercy := player.get_node("Mercy") as PlayerMercy
+	mercy.started.connect(_on_mercy_started)
+	mercy.finished.connect(_on_mercy_finished)
+	var parry := player.get_node("Parry") as PlayerParry
+	parry.started.connect(_on_parry_started)
+	parry.succeeded.connect(_on_parry_succeeded)
+	parry.whiffed.connect(_on_parry_whiffed)
+	parry.finished.connect(_on_parry_finished)
+	_add_frames_animation(&"parry_guard", PARRY_GUARD_FRAMES, parry.window)
+	_add_frames_animation(&"parry_deflect", PARRY_DEFLECT_FRAMES, parry.deflect_time)
+	_add_frames_animation(&"parry_whiff", PARRY_WHIFF_FRAMES, parry.whiff_recovery)
 	var hazard := player.get_node("Hazard") as PlayerHazard
 	hazard.return_started.connect(_on_hazard_return_started)
 	hazard.return_finished.connect(_on_hazard_return_finished)
@@ -119,6 +164,8 @@ func finish_scripted_animation() -> void:
 ## No golpe para cima/baixo usa a animação própria, se ela já existir.
 func _animation_for(current: Player.State) -> StringName:
 	if current == Player.State.ATTACK:
+		if bool(player.get_node("Combat").is_heavy) and animation_player.has_animation(HEAVY_ANIMATION):
+			return HEAVY_ANIMATION
 		var direction: Vector2i = player.get_node("Combat").attack_direction
 		if direction == Vector2i.UP and animation_player.has_animation(ATTACK_UP_ANIMATION):
 			return ATTACK_UP_ANIMATION
@@ -127,7 +174,108 @@ func _animation_for(current: Player.State) -> StringName:
 	return ANIMATION_BY_STATE[current]
 
 func _on_attack_started(direction: Vector2i) -> void:
-	_spawn_slash(direction)
+	_spawn_slash(direction, bool(player.get_node("Combat").is_heavy))
+
+## Preparo do golpe pesado: o corpo recua um pouco (espada erguida) e a lâmina acende em teal.
+func _on_heavy_windup_started() -> void:
+	_squash(Vector2(1.06, 0.95), 0.3)
+	var tween := create_tween()
+	tween.tween_property(sprite, "self_modulate", Color(1.15, 1.6, 1.55), 0.24).set_ease(Tween.EASE_IN)
+	tween.tween_property(sprite, "self_modulate", Color(1, 1, 1), 0.12)
+
+func _on_heavy_interrupted() -> void:
+	sprite.self_modulate = Color(1, 1, 1)
+
+## "attack_heavy" = quadros do golpe leve com o primeiro (espada erguida) parado durante o preparo.
+func _build_heavy_animation(windup: float, active: float, recovery: float) -> void:
+	if animation_player.has_animation(HEAVY_ANIMATION):
+		return
+	var heavy := Animation.new()
+	heavy.length = windup + active + recovery
+	var t := heavy.add_track(Animation.TYPE_VALUE)
+	heavy.track_set_path(t, NodePath("Sprite2D:frame"))
+	heavy.value_track_set_update_mode(t, Animation.UPDATE_DISCRETE)
+	# 1–2 preparo (guarda alta, espada atrás da cabeça), 3 descida no fim do preparo,
+	# 4 extensão quando o golpe fica ativo, 5–6 recuperação (espada no chão, volta à guarda)
+	var times: Array[float] = [0.0, windup * 0.4, windup * 0.8, windup,
+			windup + active, windup + active + recovery * 0.5]
+	for i in times.size():
+		heavy.track_insert_key(t, times[i], HEAVY_FIRST_FRAME + i)
+	var library := animation_player.get_animation_library(&"")
+	library.add_animation(HEAVY_ANIMATION, heavy)
+
+## Animação curta passando pelos quadros `frames` em `length` s (o último fica até o fim).
+func _add_frames_animation(anim_name: StringName, frames: Array[int], length: float) -> void:
+	var anim := Animation.new()
+	anim.length = length
+	var t := anim.add_track(Animation.TYPE_VALUE)
+	anim.track_set_path(t, NodePath("Sprite2D:frame"))
+	anim.value_track_set_update_mode(t, Animation.UPDATE_DISCRETE)
+	for i in frames.size():
+		anim.track_insert_key(t, length * i / frames.size(), frames[i])
+	var library := animation_player.get_animation_library(&"")
+	if library.has_animation(anim_name):
+		library.remove_animation(anim_name)
+	library.add_animation(anim_name, anim)
+
+## Parry: guarda durante a janela; aparou = faísca, clarão e a espada varrendo; errou = desequilibrado.
+func _on_parry_started() -> void:
+	play_scripted(&"parry_guard")
+
+func _on_parry_succeeded(_attacker: Node2D) -> void:
+	animation_player.play(&"parry_deflect")
+	var spark := PARRY_SPARK.new() as Node2D
+	spark.global_position = player.global_position + Vector2(PARRY_SPARK_OFFSET.x * player.facing_direction, PARRY_SPARK_OFFSET.y)
+	player.get_parent().add_child(spark)
+	sprite.self_modulate = Color(1.7, 1.6, 1.3)
+	var tween := create_tween()
+	tween.tween_property(sprite, "self_modulate", Color(1, 1, 1), 0.2)
+
+func _on_parry_whiffed() -> void:
+	animation_player.play(&"parry_whiff")
+
+func _on_parry_finished() -> void:
+	if _scripted and not player.is_dead:
+		end_scripted()
+
+## Golpe de misericórdia: monta a animação no tempo deste inimigo (quadros até o impacto espalhados
+## até mercy_impact_time; os outros até 80% da cena; o último fica até o fim) e toca como cena.
+func _on_mercy_started(enemy: EnemyBase) -> void:
+	var spec: Array = MERCY_FRAMES.get(enemy.mercy_kind, MERCY_FRAMES[&"oco"])
+	var frames: Array = spec[0]
+	var hit: int = spec[1]
+	var anim := Animation.new()
+	anim.length = enemy.mercy_length
+	var t := anim.add_track(Animation.TYPE_VALUE)
+	anim.track_set_path(t, NodePath("Sprite2D:frame"))
+	anim.value_track_set_update_mode(t, Animation.UPDATE_DISCRETE)
+	var after := enemy.mercy_length * 0.8 - enemy.mercy_impact_time
+	for i in frames.size():
+		var time := enemy.mercy_impact_time * i / maxf(hit, 1) if i <= hit \
+			else enemy.mercy_impact_time + after * (i - hit) / maxf(frames.size() - 1 - hit, 1)
+		anim.track_insert_key(t, time, frames[i])
+		if MERCY_LIFT.has(enemy.mercy_kind):
+			if i == 0:
+				_add_lift_track(anim)
+			var lift: Vector2 = MERCY_LIFT[enemy.mercy_kind][i]
+			anim.track_insert_key(anim.get_track_count() - 1, time,
+				_sprite_rest + Vector2(lift.x * player.facing_direction, -lift.y))
+	var anim_name := StringName("mercy_" + String(enemy.mercy_kind))
+	var library := animation_player.get_animation_library(&"")
+	if library.has_animation(anim_name):
+		library.remove_animation(anim_name)
+	library.add_animation(anim_name, anim)
+	play_scripted(anim_name)
+
+func _on_mercy_finished() -> void:
+	sprite.position = _sprite_rest
+	end_scripted()
+
+## Trilha da posição do sprite (o salto extra), suave entre os quadros.
+func _add_lift_track(anim: Animation) -> void:
+	var track := anim.add_track(Animation.TYPE_VALUE)
+	anim.track_set_path(track, NodePath("Sprite2D:position"))
+	anim.track_set_interpolation_type(track, Animation.INTERPOLATION_CUBIC)
 
 ## Pogo: o corpo sobe encolhido (animação "pogo"), um anel de ressonância fica no ponto
 ## do acerto (no mundo, porque o player sobe e o anel não) e um flash rápido no corpo.
@@ -219,9 +367,14 @@ func _on_blink_timer_timeout() -> void:
 ## O corte acompanha o player (é filho dele) e dura só ~0,17 s.
 ## A arte foi desenhada com a curva para a esquerda, por isso espelha ao olhar para a direita.
 ## Para cima/baixo, o mesmo corte é girado 90°.
-func _spawn_slash(direction: Vector2i) -> void:
+func _spawn_slash(direction: Vector2i, heavy: bool = false) -> void:
 	var slash := SLASH_VFX.instantiate() as Sprite2D
-	if direction == Vector2i.UP:
+	if heavy:
+		slash.position = Vector2(HEAVY_SLASH_OFFSET.x * player.facing_direction, HEAVY_SLASH_OFFSET.y)
+		slash.flip_h = player.facing_direction > 0
+		slash.scale *= HEAVY_SLASH_SCALE
+		slash.modulate = Color(1.25, 1.2, 1.1) # um pouco mais quente e forte que o leve
+	elif direction == Vector2i.UP:
 		slash.position = SLASH_OFFSET_UP
 		slash.rotation = PI / 2.0 # a "esquerda" da arte passa a apontar para cima
 		slash.flip_v = player.facing_direction > 0

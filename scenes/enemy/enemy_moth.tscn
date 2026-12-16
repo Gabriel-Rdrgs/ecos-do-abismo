@@ -1,5 +1,7 @@
 [gd_scene format=3]
 
+[ext_resource type="Script" path="res://scripts/systems/posture_component.gd" id="20_posture"]
+[ext_resource type="Script" path="res://scripts/ui/posture_bar.gd" id="21_posture_bar"]
 [ext_resource type="Script" path="res://scripts/enemy/enemy_moth.gd" id="1_moth"]
 [ext_resource type="Script" uid="uid://b1va1nqipjkn0" path="res://scripts/systems/hurt_box.gd" id="2_hurt"]
 [ext_resource type="Script" path="res://scripts/enemy/enemy_moth_visuals.gd" id="3_visuals"]
@@ -243,6 +245,15 @@ collision_layer = 0
 collision_mask = 16
 motion_mode = 1
 script = ExtResource("1_moth")
+parry_posture_ratio = 0.6
+mercy_kind = &"mariposa"
+mercy_distance = 30.0
+mercy_height = -36.0
+mercy_reach_y = 110.0
+mercy_impact_time = 0.4
+mercy_length = 1.1
+knockdown_time = 0.8
+getup_time = 0.5
 max_hp = 70
 knockback_speed = 160.0
 eco_reward = 30
@@ -256,7 +267,7 @@ script = ExtResource("3_visuals")
 scale = Vector2(0.333, 0.333)
 texture = ExtResource("4_sheet")
 hframes = 6
-vframes = 4
+vframes = 7
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="Visual"]
 libraries = {
@@ -313,3 +324,12 @@ one_shot = true
 
 [node name="CooldownTimer" type="Timer" parent="."]
 one_shot = true
+
+[node name="Posture" type="Node" parent="."]
+script = ExtResource("20_posture")
+max_posture = 24.0
+stun_time = 1.5
+
+[node name="PostureBar" type="Node2D" parent="."]
+position = Vector2(0, -30)
+script = ExtResource("21_posture_bar")

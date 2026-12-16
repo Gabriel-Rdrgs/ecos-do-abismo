@@ -61,6 +61,8 @@ enum AiState { HOVER, WINDUP, DIVE, RECOVER, RETURN, CHASE }
 @export_range(0.0, 1.5) var aim_lead: float = 1.0
 ## Velocidade do recuo durante o aviso.
 @export var recoil_speed: float = 25.0
+## Mergulho aparado (sem quebrar a postura): é empurrada para trás a esta velocidade (px/s).
+@export var parried_push_speed: float = 260.0
 @export var dive_speed: float = 520.0
 ## Duração máxima do mergulho (520 px/s × 0,5 s ≈ 260 px ≈ 8 tiles): passa do ponto mirado.
 @export var dive_time: float = 0.5
@@ -265,6 +267,12 @@ func _start_dive() -> void:
 	attack_hitbox.monitoring = true
 	state_timer.start(dive_time)
 
+## Mergulho aparado: a postura aguentou (o parry tira 60%: falta um golpe para atordoar). O mergulho
+## acaba e ela é empurrada para trás, tonta, no tempo da recuperação normal.
+func _on_parried() -> void:
+	_start_recover()
+	velocity = -dive_direction * parried_push_speed
+
 func _start_recover() -> void:
 	attack_hitbox.set_deferred("monitoring", false)
 	_set_ai_state(AiState.RECOVER)
@@ -288,9 +296,7 @@ func _on_state_timer_timeout() -> void:
 			_after_recover()
 
 func _on_attack_hitbox_area_entered(area: Area2D) -> void:
-	if area is HurtBox:
-		var damage := CombatCalculator.calculate_enemy_damage(attack_damage)
-		(area as HurtBox).take_damage(damage, global_position)
+	strike(area, attack_damage) # pode ser aparado (parry)
 
 ## Entrou na área de visão (e não há parede no meio): passa a perseguir.
 func _on_detection_body_entered(body: Node2D) -> void:
@@ -332,6 +338,24 @@ func _on_damaged(source_position: Vector2) -> void:
 func _on_knockback_timeout() -> void:
 	super._on_knockback_timeout()
 	velocity.y = 0.0
+
+## Postura quebrada: o mergulho é cancelado e ela fica tonta, parada no ar.
+func _on_stunned() -> void:
+	state_timer.stop()
+	attack_hitbox.set_deferred("monitoring", false)
+	velocity = Vector2.ZERO
+	_set_ai_state(AiState.RECOVER)
+
+func _on_stun_ended() -> void:
+	_after_recover()
+
+## Golpe de misericórdia: cai até o chão; levantando, volta a voar subindo.
+func _on_mercy_hit() -> void:
+	gravity = death_gravity
+
+func _on_getting_up() -> void:
+	gravity = 0.0
+	velocity.y = -110.0
 
 func _on_died() -> void:
 	state_timer.stop()

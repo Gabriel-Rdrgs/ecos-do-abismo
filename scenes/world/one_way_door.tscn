@@ -4,7 +4,7 @@
 [ext_resource type="TileSet" path="res://assets/tilesets/ruinas_tileset.tres" id="2_tiles"]
 [ext_resource type="Script" path="res://scripts/world/ruin_terrain_art.gd" id="3_art"]
 [ext_resource type="Texture2D" path="res://assets/ui/placa_texto.png" id="4_plate"]
-[ext_resource type="Texture2D" path="res://assets/ui/teclas/pequenas/tecla_e.png" id="5_key"]
+[ext_resource type="Script" path="res://scripts/ui/action_prompt.gd" id="5_key"]
 [ext_resource type="Theme" path="res://assets/ui/tema_padrao.tres" id="6_theme"]
 
 [sub_resource type="RectangleShape2D" id="Shape_door"]
@@ -63,14 +63,14 @@ patch_margin_top = 18
 patch_margin_right = 24
 patch_margin_bottom = 18
 
-[node name="Key" type="TextureRect" parent="Prompt"]
+[node name="Key" type="HBoxContainer" parent="Prompt"]
 offset_left = -188.0
 offset_top = -26.0
 offset_right = -136.0
 offset_bottom = 26.0
-texture = ExtResource("5_key")
-expand_mode = 1
-stretch_mode = 5
+alignment = 1
+script = ExtResource("5_key")
+actions = Array[StringName]([&"interact"])
 
 [node name="Text" type="Label" parent="Prompt"]
 offset_left = -130.0

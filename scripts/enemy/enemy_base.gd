@@ -5,11 +5,29 @@ class_name EnemyBase
 ## flash, faísca de acerto e morte. A IA fica nas classes filhas (_ai_process).
 ##
 ## Nós esperados na cena: Visual (Node2D), HurtBox, HitFlashTimer, KnockbackTimer, DeathTimer.
+## Opcional: Posture (PostureComponent). Com ele o inimigo pode ser atordoado (postura zerada):
+## para de agir e leva +50% de dano. Golpe pesado do player com ele atordoado e perto: cena do golpe
+## de misericórdia (PlayerMercy chama begin_mercy → receive_mercy → end_mercy); sobrevivendo, ele fica
+## caído `knockdown_time` s e levanta (`getup_time` s). Golpe pesado de longe num atordoado: ×2,5 sem cena.
 
 signal died
 signal health_changed(current: int, maximum: int)
+signal stunned
+signal stun_ended
+signal mercy_struck
+## Cena do golpe de misericórdia: começou (está preso na pose), levou o golpe, levantando, de pé.
+signal mercy_started
+signal mercy_hit
+signal getting_up
+signal got_up
+## Um golpe deste inimigo foi aparado pelo player (o visual mostra o tranco).
+signal parried
 
 const HIT_VFX: PackedScene = preload("res://scenes/vfx/vfx_hit.tscn")
+## Cor do corpo atordoado (branco-dourado apagado: "aberto para o golpe de misericórdia").
+const STUN_TINT := Color(1.22, 1.14, 0.94)
+## Inimigos atordoados ficam neste grupo (o PlayerMercy procura aqui, sem varrer a sala toda).
+const STUNNED_GROUP := &"stunned_enemies"
 
 @export var max_hp: int = 90
 @export var gravity: float = 980.0
@@ -23,23 +41,61 @@ const HIT_VFX: PackedScene = preload("res://scenes/vfx/vfx_hit.tscn")
 ## Abismo e espinhos matam na hora (decisão de 15/12). O chefe liga isto: a arena é dele.
 @export var immune_to_hazards: bool = false
 
+@export_group("Parry")
+## Fração da postura máxima que um parry tira (1 = quebra na hora; o chefe usa ~1/3).
+@export_range(0.0, 1.0) var parry_posture_ratio: float = 1.0
+@export_group("Golpe de misericórdia")
+## Qual cena o player toca ("mercy_" + tipo) e qual reação este inimigo toca.
+@export var mercy_kind: StringName = &"oco"
+## Distância do player até o inimigo durante a cena (o inimigo é posto lá).
+@export var mercy_distance: float = 30.0
+## Altura do inimigo em relação ao player na cena (voadores: negativa). 0 = fica onde está.
+@export var mercy_height: float = 0.0
+## Diferença de altura máxima para a cena começar.
+@export var mercy_reach_y: float = 40.0
+## Segundos até a lâmina entrar (o dano) e duração da cena inteira.
+@export var mercy_impact_time: float = 0.35
+@export var mercy_length: float = 1.1
+## Sobrevivendo: tempo caído e tempo levantando.
+@export var knockdown_time: float = 0.9
+@export var getup_time: float = 0.6
+@export_group("")
+
 @onready var visual: Node2D = $Visual
 @onready var hurt_box: HurtBox = $HurtBox
 @onready var hit_flash_timer: Timer = $HitFlashTimer
 @onready var knockback_timer: Timer = $KnockbackTimer
 @onready var death_timer: Timer = $DeathTimer
+@onready var posture: PostureComponent = get_node_or_null("Posture") as PostureComponent
 
 var current_hp: int
 var facing_direction: int = 1
 var is_dead: bool = false
 var is_knocked_back: bool = false
+var is_stunned: bool:
+	get:
+		return posture != null and posture.is_stunned
+## Preso na cena do golpe de misericórdia / caído ou levantando depois dela.
+var in_mercy: bool = false
+var is_knocked_down: bool = false
+var _mercy_timer: Timer
+## MercyTimer: primeiro conta o tempo caído, depois o tempo levantando.
+var _getting_up: bool = false
 
 func _ready() -> void:
 	current_hp = max_hp
-	hurt_box.hurt.connect(_on_hurt)
+	hurt_box.hit.connect(_on_hit)
+	if posture != null:
+		posture.broken.connect(_on_posture_broken)
+		posture.recovered.connect(_on_posture_recovered)
 	hit_flash_timer.timeout.connect(_on_hit_flash_timeout)
 	knockback_timer.timeout.connect(_on_knockback_timeout)
 	death_timer.timeout.connect(queue_free)
+	_mercy_timer = Timer.new()
+	_mercy_timer.name = "MercyTimer"
+	_mercy_timer.one_shot = true
+	add_child(_mercy_timer)
+	_mercy_timer.timeout.connect(_on_mercy_timer_timeout)
 
 func _physics_process(delta: float) -> void:
 	if not is_on_floor():
@@ -48,6 +104,8 @@ func _physics_process(delta: float) -> void:
 	if is_dead:
 		velocity.x = 0.0
 	elif is_knocked_back:
+		velocity.x = move_toward(velocity.x, 0.0, 600.0 * delta)
+	elif is_stunned or in_mercy or is_knocked_down:
 		velocity.x = move_toward(velocity.x, 0.0, 600.0 * delta)
 	else:
 		_ai_process(delta)
@@ -72,6 +130,27 @@ func set_facing(direction: int) -> void:
 ## Sobrescreva para espelhar hitboxes/raycasts.
 func _on_facing_changed() -> void:
 	pass
+
+## Todo golpe chega aqui (sinal "hit" da HurtBox): ajusta o dano pela postura e passa para _on_hurt.
+func _on_hit(amount: int, source_position: Vector2, posture_damage: float, heavy: bool) -> void:
+	if is_dead or _ignores_hits():
+		return
+	var was_stunned := is_stunned
+	var mercy := was_stunned and heavy
+	_on_hurt(CombatCalculator.calculate_stagger_damage(amount, was_stunned, heavy), source_position)
+	if mercy:
+		_mercy_feedback()
+	if is_dead or posture == null or _ignores_hits() or is_knocked_down:
+		return
+	if mercy:
+		posture.end_stun()
+	else:
+		posture.take(posture_damage)
+
+## Sobrescreva: true quando o inimigo não pode levar golpe agora (ex.: chefe trocando de fase).
+## (Na cena do golpe de misericórdia só o golpe da cena conta.)
+func _ignores_hits() -> bool:
+	return in_mercy
 
 func _on_hurt(amount: int, source_position: Vector2) -> void:
 	if is_dead:
@@ -105,16 +184,156 @@ func _flash() -> void:
 	hit_flash_timer.start()
 
 func _on_hit_flash_timeout() -> void:
-	visual.modulate = Color(1, 1, 1, visual.modulate.a)
+	_restore_tint()
 
-func _spawn_hit_vfx() -> void:
+## Cor normal do corpo (dourada enquanto atordoado).
+func _restore_tint() -> void:
+	var tint := STUN_TINT if is_stunned and not is_dead else Color(1, 1, 1)
+	visual.modulate = Color(tint, visual.modulate.a)
+
+func _spawn_hit_vfx(size: float = 1.0) -> void:
 	var vfx := HIT_VFX.instantiate() as Node2D
+	vfx.scale *= size
 	vfx.global_position = hurt_box.global_position + Vector2(randf_range(-8, 8), randf_range(-10, 6))
 	get_parent().add_child.call_deferred(vfx)
+
+# ---------------------------------------------------------------- parry
+## Aplica um golpe deste inimigo na área atingida. Se `parryable` e o player aparou, não há dano:
+## o inimigo recebe o parry (perde postura e recua). Use isto em todos os ataques corpo a corpo.
+func strike(area: Area2D, damage: int, parryable: bool = true) -> void:
+	var box := area as HurtBox
+	if box == null or is_dead:
+		return
+	if parryable and box.try_parry(self):
+		receive_parry()
+		return
+	box.take_damage(CombatCalculator.calculate_enemy_damage(damage), global_position)
+
+## Golpe aparado: tira postura (CombatCalculator.calculate_parry_posture). Quebrou: atordoado (o
+## golpe de misericórdia fica liberado). Não quebrou: _on_parried() (a filha cancela o golpe e recua).
+func receive_parry() -> void:
+	if is_dead or _ignores_hits():
+		return
+	parried.emit()
+	if posture == null:
+		_on_parried()
+		return
+	posture.take(CombatCalculator.calculate_parry_posture(posture.max_posture, parry_posture_ratio))
+	if not is_stunned:
+		_on_parried()
+
+## Sobrescreva: o golpe foi aparado mas a postura aguentou (cancela o golpe, recua um instante).
+func _on_parried() -> void:
+	pass
+
+## Postura zerada: para o que estava fazendo (cada filha cancela o ataque em _on_stunned).
+func _on_posture_broken() -> void:
+	add_to_group(STUNNED_GROUP)
+	is_knocked_back = false
+	_on_stunned()
+	_restore_tint()
+	stunned.emit()
+	AudioManager.play(&"posture_break", global_position)
+	GameFeel.hitstop(0.1)
+	GameFeel.shake(5.0, 0.2)
+
+func _on_posture_recovered() -> void:
+	remove_from_group(STUNNED_GROUP)
+	if is_dead or in_mercy or is_knocked_down:
+		_restore_tint()
+		return # quem volta a agir é a cena do golpe de misericórdia (got_up)
+	_restore_tint()
+	_on_stun_ended()
+	stun_ended.emit()
+
+## Sobrescreva: cancela o ataque em andamento (hitbox, timers) e põe uma pose de atordoado.
+func _on_stunned() -> void:
+	pass
+
+## Sobrescreva: volta a agir depois do atordoamento.
+func _on_stun_ended() -> void:
+	pass
+
+# ---------------------------------------------------------------- golpe de misericórdia (cena)
+## O player começou a cena: este inimigo vai para a frente dele, vira para ele e fica preso.
+## O atordoamento acaba aqui (postura cheia), mas ele só volta a agir depois de levantar.
+func begin_mercy(player_position: Vector2, player_facing: int) -> void:
+	in_mercy = true
+	is_knocked_back = false
+	velocity = Vector2.ZERO
+	if posture != null:
+		posture.end_stun()
+	global_position.x = player_position.x + player_facing * mercy_distance
+	if mercy_height != 0.0:
+		global_position.y = player_position.y + mercy_height
+	set_facing(-player_facing)
+	_on_mercy_started()
+	mercy_started.emit()
+
+## A lâmina entrou: dano da cena (sem knockback), feedback grande. Pode matar.
+func receive_mercy(amount: int) -> void:
+	if is_dead:
+		return
+	_on_hurt(amount, Vector2.INF)
+	_mercy_feedback()
+	mercy_hit.emit()
+	_on_mercy_hit()
+
+## Fim da cena: morto fica onde caiu; vivo fica caído e depois levanta.
+func end_mercy() -> void:
+	if not in_mercy:
+		return
+	in_mercy = false
+	if is_dead:
+		return
+	if not _on_mercy_survived():
+		return
+	is_knocked_down = true
+	_mercy_timer.start(knockdown_time)
+
+func _on_mercy_timer_timeout() -> void:
+	if is_dead:
+		return
+	if not _getting_up:
+		_getting_up = true
+		getting_up.emit()
+		_on_getting_up()
+		_mercy_timer.start(getup_time)
+		return
+	_getting_up = false
+	is_knocked_down = false
+	_on_stun_ended()
+	got_up.emit()
+
+## Sobrescreva (opcionais): começo da cena, golpe, levantando.
+func _on_mercy_started() -> void:
+	pass
+
+func _on_mercy_hit() -> void:
+	pass
+
+func _on_getting_up() -> void:
+	pass
+
+## Sobrescreva: false se a filha cuida do que vem depois (ex.: chefe que entrou na troca de fase).
+func _on_mercy_survived() -> bool:
+	return true
+
+## Golpe de misericórdia: o golpe mais pesado do jogo (congela mais, treme mais, faísca dupla).
+func _mercy_feedback() -> void:
+	mercy_struck.emit()
+	AudioManager.play(&"mercy_strike", global_position)
+	GameFeel.hitstop(0.18)
+	GameFeel.shake(9.0, 0.35)
+	_spawn_hit_vfx(1.8)
 
 ## Morre: para de receber dano e se apaga quando o DeathTimer acaba.
 func _die() -> void:
 	is_dead = true
+	remove_from_group(STUNNED_GROUP)
+	_mercy_timer.stop()
+	if posture != null:
+		posture.end_stun()
 	hurt_box.set_deferred("monitorable", false)
 	if fade_on_death:
 		visual.modulate = Color(1, 1, 1, 0.4)

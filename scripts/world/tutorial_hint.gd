@@ -5,7 +5,9 @@ class_name TutorialHint
 ## Aparece aos poucos quando o player entra na área "Zone" e some quando ele sai.
 ## Mesma montagem do aviso da Âncora: tudo 4× maior dentro de "Sign" (escala 0,25)
 ## para o texto ficar nítido com o zoom da câmera.
-## Tecla sem desenho (ex.: Q, R): use key_labels; ela vira uma letra numa placa pequena.
+## Use `actions` (ações do InputMap): a placa mostra a tecla no teclado e o botão no controle,
+## e troca sozinha quando o jogador troca de aparelho (ActionPrompt + autoload InputDevice).
+## `keys`/`key_labels` ficam como reserva para placas antigas (ícone fixo, só teclado).
 
 const PLATE: Texture2D = preload("res://assets/ui/placa_texto.png")
 const THEME: Theme = preload("res://assets/ui/tema_padrao.tres")
@@ -13,7 +15,9 @@ const KEY_SIZE: float = 52.0
 const PAD: float = 14.0
 const TEXT_COLOR := Color(0.87, 0.84, 0.74, 1)
 
-## Ícones das teclas (assets/ui/teclas/pequenas/tecla_*.png), na ordem.
+## Ações mostradas (ex.: [&"attack"]); no controle, move_left + move_right viram um analógico ← →.
+@export var actions: Array[StringName] = []
+## Reserva (placas antigas): ícones das teclas (assets/ui/teclas/pequenas/tecla_*.png), na ordem.
 @export var keys: Array[Texture2D] = []
 ## Teclas sem desenho, escritas como letra depois dos ícones (ex.: "Q").
 @export var key_labels: PackedStringArray = []
@@ -24,17 +28,25 @@ const TEXT_COLOR := Color(0.87, 0.84, 0.74, 1)
 @onready var sign_root: Node2D = $Sign
 
 var _tween: Tween
+var _row: HBoxContainer
+var _plate: NinePatchRect
 
 func _ready() -> void:
 	_build_sign()
 	sign_root.modulate.a = 0.0
 	zone.body_entered.connect(_on_body_entered)
 	zone.body_exited.connect(_on_body_exited)
+	InputDevice.device_changed.connect(_on_device_changed)
 
 func _build_sign() -> void:
 	var row := HBoxContainer.new()
 	row.theme = THEME
 	row.add_theme_constant_override("separation", 6)
+	if not actions.is_empty():
+		var prompt := ActionPrompt.new()
+		prompt.actions = actions
+		prompt.glyph_size = KEY_SIZE
+		row.add_child(prompt)
 	for texture: Texture2D in keys:
 		var icon := TextureRect.new()
 		icon.texture = texture
@@ -61,11 +73,20 @@ func _build_sign() -> void:
 	plate.patch_margin_bottom = 18
 	sign_root.add_child(plate)
 	sign_root.add_child(row)
-	var size := row.get_combined_minimum_size()
-	row.size = size
-	row.position = -size / 2.0
-	plate.size = size + Vector2(PAD * 2.0 + 12.0, PAD * 2.0)
-	plate.position = -plate.size / 2.0
+	_row = row
+	_plate = plate
+	_layout()
+
+## Centraliza a fileira e ajusta a placa ao tamanho dela (muda quando troca teclado/controle).
+func _layout() -> void:
+	var size := _row.get_combined_minimum_size()
+	_row.size = size
+	_row.position = -size / 2.0
+	_plate.size = size + Vector2(PAD * 2.0 + 12.0, PAD * 2.0)
+	_plate.position = -_plate.size / 2.0
+
+func _on_device_changed(_using_gamepad: bool) -> void:
+	_layout.call_deferred()
 
 ## Tecla sem ícone: letra dentro de uma plaquinha.
 func _letter_key(letter: String) -> Control:

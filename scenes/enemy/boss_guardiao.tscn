@@ -1,5 +1,6 @@
 [gd_scene format=3]
 
+[ext_resource type="Script" path="res://scripts/systems/posture_component.gd" id="20_posture"]
 [ext_resource type="Script" path="res://scripts/enemy/boss_guardiao.gd" id="1_boss"]
 [ext_resource type="Script" uid="uid://b1va1nqipjkn0" path="res://scripts/systems/hurt_box.gd" id="2_hurt"]
 [ext_resource type="Script" path="res://scripts/enemy/boss_guardiao_visuals.gd" id="3_visuals"]
@@ -51,6 +52,14 @@ colors = PackedColorArray(0.31, 0.72, 0.69, 0, 0.45, 0.88, 0.84, 0.9, 0.85, 1, 0
 collision_layer = 0
 collision_mask = 16
 script = ExtResource("1_boss")
+parry_posture_ratio = 0.34
+mercy_kind = &"guardiao"
+mercy_distance = 56.0
+mercy_reach_y = 60.0
+mercy_impact_time = 0.5
+mercy_length = 1.4
+knockdown_time = 0.8
+getup_time = 1.1
 max_hp = 1000
 immune_to_hazards = true
 knockback_speed = 0.0
@@ -183,3 +192,10 @@ script = ExtResource("4_bar")
 
 [node name="Music" type="Node" parent="."]
 script = ExtResource("6_music")
+
+[node name="Posture" type="Node" parent="."]
+script = ExtResource("20_posture")
+max_posture = 160.0
+stun_time = 1.0
+regen_delay = 2.5
+regen_rate = 30.0

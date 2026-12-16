@@ -18,6 +18,18 @@
     "hurt_death": {
       "row": 3,
       "frames": 5
+    },
+    "stun": {
+      "row": 4,
+      "frames": 4
+    },
+    "mercy_fall": {
+      "row": 5,
+      "frames": 5
+    },
+    "mercy_getup": {
+      "row": 6,
+      "frames": 4
     }
   }
 }

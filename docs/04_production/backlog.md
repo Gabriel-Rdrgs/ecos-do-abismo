@@ -66,8 +66,15 @@ Itens organizados por prioridade e área. Cada item deve ser pequeno o suficient
 - [x] Pulo com altura variável (toque curto, segurar longo), tempo de coiote e buffer de pulo
 - [x] Espinhos: 25% da vida máxima (mín. 30) e volta ao último chão seguro; dá para fazer pogo neles
 - [x] Arte dos espinhos (`espinhos_tira.png`, gerada por `build_spikes()`)
-- [ ] Golpe pesado (L, desde o início) com a espada
-- [ ] Postura e atordoamento dos inimigos (golpe de misericórdia)
+- [x] Layout de controle estilo Souls (A pula, RB/RT ataques, LT dash, LB parry, B magia, X âmbar, Y interage, direcional troca magia/item); `tests/controls_check.gd`
+- [x] Golpe pesado (L / RT, desde o início) com a espada: preparo 0,28 s, 1,35× dano (era 1,8×; 4 leves ≈ 3 pesados), hitbox 1,5×, 20 de stamina; `tests/heavy_attack_check.gd`
+- [x] (Arte) Tira própria do golpe pesado (6 quadros do dev, linha `attack_heavy` da folha do player)
+- [x] Postura e atordoamento dos inimigos (golpe de misericórdia): Oco 40, Mariposa 24, Guardião 160; leve 12, pesado 30; atordoado +50%, misericórdia 2,5×; `tests/posture_check.gd`
+- [x] (Arte) Tiras de atordoamento do Oco, da Mariposa e do Guardião (linhas `stun`/`stagger` das folhas) + dica "Inimigo dourado: golpe de misericórdia" na sala 2
+- [x] Golpe de misericórdia encaixado (cena player + inimigo, estilo golpe crítico): golpe pesado com o atordoado perto; câmera aproxima, player invulnerável; vivo cai e levanta; `PlayerMercy`, `tests/posture_check.gd`
+- [x] (Arte) Tiras do golpe de misericórdia: 3 do player (Oco, Mariposa, Guardião) + "queda"/"levanta" de cada inimigo (`docs/05_ai_handoffs/prompts_arte_misericordia.md`)
+- [x] Parry estilo Souls (U / LB): janela 0,12 s, erro deixa vulnerável 0,5 s, custa 10 de stamina (metade volta ao acertar); Oco fica atordoado, Mariposa perde 60% da postura e é empurrada, Guardião perde 1/3 da postura e recua; investida/ascendente/onda não aparáveis (brilho laranja); dica na sala 2; `tests/parry_check.gd`
+- [x] (Arte) Tira do parry do Eco-Vagante (5 quadros: guarda, aparou ×2, errou ×2; linha 18 da folha) — `docs/05_ai_handoffs/prompts_arte_parry.md`
 - [ ] Técnicas (não ocupam espaço de Memória): leve carregado (estocada), pesado carregado (impacto)
 - [ ] Ground Pound (no ar: S + K): habilidade de movimento, quebra piso selado e afunda placas
 - [ ] Machado do Carrasco e Lâminas Gêmeas (mais adiante, com a arte delas)
@@ -144,7 +151,7 @@ Itens organizados por prioridade e área. Cada item deve ser pequeno o suficient
 - [x] Inimigos morrem no abismo e nos espinhos (chefe imune) — `tests/hazard_kill_check.gd`
 - [x] Sala 5: aviso das chamas (Estela da Borda) na entrada
 - [x] Controle: Start = pausa, Select = inventário (tela própria; o mapa vai entrar aqui), botões para todas as ações
-- [ ] Placas de tutorial mostrando o botão do controle quando o jogador estiver usando controle
+- [x] Placas de tutorial mostrando o botão do controle quando o jogador estiver usando controle (também Âncora, porta, lápide, tela de habilidade e de lore) — `tests/input_glyph_check.gd`
 - [x] Animação da parede falsa desmoronando (`WallDebris`)
 - [x] Dash depois do chefe (sala 9); Lança Cristalina no nicho secreto da sala 6; sala 7 com fossos de pogo no lugar dos vãos de dash
 - [x] Chefe: corte ascendente em quem fica parado na laje da arena
@@ -167,6 +174,31 @@ Itens organizados por prioridade e área. Cada item deve ser pequeno o suficient
   - [x] 1ª rodada de ajuste (dev: "fácil demais"): mais vida, alcance maior, sorteio de golpes, golpe carregado com onda, investida dupla, passo de sombra que sai golpeando
   - [x] 2ª rodada: ~20% mais rápido (andar, avisos, recuperações, investida)
   - [ ] Jogar de novo e ajustar números (vida, dano, tempos dos avisos) com o desenvolvedor
+
+---
+
+## P0 — Mapa do mundo (proposta em `docs/01_game_design/mapa_mundo.md`)
+- [x] Proposta v1 do mapa: 14 áreas (8 do GDD + 6 novas), ~96 salas, rotas, travas, backtracking, desenho gerado de `tools/map/mapa_mundo.json`
+- [x] Mapa sala a sala (estilo mapa de metroidvânia) na página `mapa_mundo.html`: 98 salas, portas com trava, passo a passo, clique e zoom
+- [x] Escopo e áreas novas: as 14 áreas entram (dev, 16/12)
+- [ ] Desenvolvedor decide (seção 10 do documento): habilidades, fragmentos, chefes, mapa no jogo
+- [ ] Passar o mapa aprovado para o GDD (3.x, 8.x, 9)
+- [ ] Teasers nas Ruínas: nicho visível e inalcançável na sala 4 (Investida) e piso selado na sala 7 (Queda)
+- [ ] Tela de mapa no jogo (Select), lendo o `mapa_mundo.json`
+- [ ] **Santuário das Almas**: layout sala a sala (`layout_santuario.md`) → salas → teste de rota (prompt em `docs/05_ai_handoffs/prompt_proximo_chat.md`)
+- [ ] Vila Cerrada (salas)
+- [ ] Layout do Pântano sala a sala
+
+---
+
+## P1 — Planejamento futuro (`docs/01_game_design/planejamento_futuro.md`, aprovado em 16/12)
+- [ ] Regra (dev, 16/12): toda área tem inimigos em que o parry é útil **e** inimigos em que outra mecânica é melhor
+- [ ] Ritmo dos inimigos: golpe segurado, lento que bate rápido, finta, agarrão (seção 2) — `EnemyBase` com aviso sorteado e estado HOLD
+- [x] Armas novas: arte pelo caminho B; misericórdia por arma (chão, voadores, uma por chefe) — dev, 16/12
+- [ ] Refatorar a espada para `WeaponData` (sem mudar o jogo; renomear as misericórdias para chão/voador/chefe)
+- [ ] Machado do Carrasco (Vila, com o mini-chefe Carrasco) e Lâminas Gêmeas (Cavernas, com o Lapidário): prompts de arte, integração
+- [ ] Magias que não são tiro (seção 4): uma por escola para começar
+- [ ] Relíquia Sede da Lâmina: golpe físico devolve mana (seção 5)
 
 ---
 

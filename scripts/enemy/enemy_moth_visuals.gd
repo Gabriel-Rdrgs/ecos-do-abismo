@@ -15,6 +15,12 @@ const ANIMATION_BY_STATE: Dictionary = {
 	EnemyMoth.AiState.CHASE: &"hover",
 }
 
+## Primeiro quadro da linha "stun" (linha 4 da folha × 6 colunas).
+const STUN_FIRST_FRAME := 24
+## Golpe de misericórdia: linha 5 = leva o golpe e cai no chão; linha 6 = levanta voo.
+const MERCY_FALL_FRAMES: Array[int] = [30, 31, 32, 33, 34]
+const MERCY_GETUP_FRAMES: Array[int] = [36, 37, 38, 39]
+
 @onready var sprite: Sprite2D = $Sprite2D
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
 
@@ -26,6 +32,16 @@ func setup(enemy: EnemyMoth) -> void:
 	enemy.health_changed.connect(_on_health_changed)
 	enemy.died.connect(_on_died)
 	animation_player.animation_finished.connect(_on_animation_finished)
+	StunAnimation.add_to(animation_player, STUN_FIRST_FRAME)
+	enemy.stunned.connect(_on_stunned)
+	enemy.parried.connect(_on_parried)
+	enemy.stun_ended.connect(_on_stun_ended)
+	StunAnimation.add(animation_player, &"mercy_fall", MERCY_FALL_FRAMES, 0.5)
+	StunAnimation.add(animation_player, &"mercy_getup", MERCY_GETUP_FRAMES, enemy.getup_time)
+	enemy.mercy_started.connect(_on_mercy_started)
+	enemy.mercy_hit.connect(_on_mercy_hit)
+	enemy.getting_up.connect(_on_getting_up)
+	enemy.got_up.connect(_on_stun_ended)
 	_on_ai_state_changed(enemy.ai_state)
 
 ## No mergulho o sprite aponta para a direção do mergulho (a arte do mergulho voa para a direita).
@@ -43,8 +59,8 @@ func _on_ai_state_changed(state: EnemyMoth.AiState) -> void:
 
 ## No aviso e no mergulho ela não troca de pose ao apanhar (só pisca), para o aviso não sumir.
 func _on_health_changed(current: int, _maximum: int) -> void:
-	if current <= 0:
-		return
+	if current <= 0 or _enemy.is_stunned or _enemy.in_mercy or _enemy.is_knocked_down:
+		return # atordoada: continua tonta (o corpo só pisca)
 	match _enemy.ai_state:
 		EnemyMoth.AiState.WINDUP, EnemyMoth.AiState.DIVE:
 			pass
@@ -54,6 +70,34 @@ func _on_health_changed(current: int, _maximum: int) -> void:
 func _on_animation_finished(animation_name: StringName) -> void:
 	if animation_name == &"hurt" and not _enemy.is_dead:
 		_on_ai_state_changed(_enemy.ai_state)
+
+## Mergulho aparado (sem atordoar): o tranco de quem apanhou, já endireitada.
+func _on_parried() -> void:
+	if _enemy.is_stunned:
+		return # o parry quebrou a postura: _on_stunned cuida
+	sprite.rotation = 0.0
+	animation_player.play(&"hurt")
+
+## Postura quebrada: o tranco uma vez e depois tonta, batendo as asas fraco.
+func _on_stunned() -> void:
+	sprite.rotation = 0.0
+	animation_player.play(StunAnimation.STUN)
+	animation_player.queue(StunAnimation.STUN_LOOP)
+
+## Cena do golpe de misericórdia: tonta no ar, leva o golpe e cai; depois levanta voo.
+func _on_mercy_started() -> void:
+	sprite.rotation = 0.0
+	animation_player.play(StunAnimation.STUN_LOOP)
+
+func _on_mercy_hit() -> void:
+	if not _enemy.is_dead:
+		animation_player.play(&"mercy_fall")
+
+func _on_getting_up() -> void:
+	animation_player.play(&"mercy_getup")
+
+func _on_stun_ended() -> void:
+	_on_ai_state_changed(_enemy.ai_state)
 
 ## Desfaz em cinzas enquanto cai (o EnemyBase liga a gravidade e apaga o nó no DeathTimer).
 func _on_died() -> void:

@@ -17,14 +17,15 @@ class_name BossGuardiaoVisuals
 
 const SHEET: Texture2D = preload("res://assets/sprites/enemy/guardiao_sheet.png")
 ## Medidas da folha (iguais ao guardiao_sheet.json; o teste boss_guardiao_check confere).
-const CELL := Vector2i(210, 216)
+const CELL := Vector2i(252, 240)
 const BASELINE_Y: int = 212
 const ROWS: Dictionary = {
 	&"idle": [0, 5], &"walk": [1, 4], &"turn": [2, 3], &"sweep_windup": [3, 5], &"sweep": [4, 4],
 	&"sweep_recover": [5, 4], &"recover": [6, 3], &"charge_windup": [7, 4], &"charge": [8, 4],
 	&"charge_stop": [9, 4], &"rise_windup": [10, 4], &"rise": [11, 4], &"backhand": [12, 4],
 	&"phase_down": [13, 5], &"phase_up": [14, 5], &"sink": [15, 5], &"emerge": [16, 5],
-	&"hurt": [17, 3], &"death_a": [18, 5], &"death_b": [19, 5],
+	&"hurt": [17, 3], &"death_a": [18, 5], &"death_b": [19, 5], &"stagger": [20, 4],
+	&"mercy_fall": [21, 5], &"mercy_getup": [22, 4],
 }
 ## Animações do jogo: [linha da folha, quadros usados, peso de cada quadro, em laço].
 ## O peso diz quanto cada quadro fica na tela em relação aos outros.
@@ -50,9 +51,13 @@ const ANIMS: Dictionary = {
 	&"hurt": [&"hurt", [0, 1, 2], [], false],
 	&"death_a": [&"death_a", [0, 1, 2, 3, 4], [], false],
 	&"death_b": [&"death_b", [0, 1, 2, 3, 4], [1, 1, 1, 1.5, 2], false],
+	&"stagger": [&"stagger", [0, 1], [1, 1.5], false], # postura quebrada: o tranco
+	&"stagger_loop": [&"stagger", [2, 3], [], true], # apoiado na glaive, cambaleando
+	&"mercy_fall": [&"mercy_fall", [0, 1, 2, 3, 4], [1, 1, 1, 1, 2], false], # golpe de misericórdia: cai de joelhos
+	&"mercy_getup": [&"mercy_getup", [0, 1, 2, 3], [1, 1, 1, 1.5], false], # levanta e retoma a glaive
 }
 ## Quadros por segundo das animações em laço (fase 2: × phase2_speed).
-const LOOP_FPS: Dictionary = { &"idle": 6.0, &"walk": 6.0, &"charge": 12.0 }
+const LOOP_FPS: Dictionary = { &"idle": 6.0, &"walk": 6.0, &"charge": 12.0, &"stagger_loop": 3.0 }
 ## Fração do aviso usada para passar pelos quadros; o resto segura a pose final.
 const WINDUP_PLAY: float = 0.7
 const DEATH_A_TIME: float = 1.4
@@ -72,6 +77,10 @@ const DEATH_FADE_TIME: float = 1.0
 
 ## Brilho do corpo no aviso do golpe carregado (pulsa entre o normal e isto).
 const ENERGY_GLOW := Color(0.7, 1.45, 1.4)
+## Golpe que não dá para aparar: o corpo pulsa em laranja e um brilho laranja acende no elmo.
+const PARRY_SPARK: Script = preload("res://scripts/vfx/parry_spark.gd")
+const UNPARRYABLE_TINT := Color(1.7, 0.85, 0.4)
+const UNPARRYABLE_GLINT_OFFSET := Vector2(6, -86)
 const ARC_TEAL := Color(0.6, 1.3, 1.25)
 var _glow_tween: Tween
 
@@ -120,6 +129,9 @@ func setup(boss: BossGuardiao) -> void:
 	boss.health_changed.connect(_on_health_changed)
 	boss.phase_changed.connect(_on_phase_changed)
 	boss.died.connect(_on_died)
+	boss.mercy_started.connect(_on_mercy_started)
+	boss.mercy_hit.connect(_on_mercy_hit)
+	boss.getting_up.connect(_on_getting_up)
 	sprite.animation_finished.connect(_on_animation_finished)
 	_on_state_changed(boss.state)
 
@@ -155,6 +167,8 @@ func _on_state_changed(state: BossGuardiao.State) -> void:
 	var p2 := b.phase == 2
 	if state != BossGuardiao.State.ENERGY_WINDUP:
 		_stop_glow()
+	if state in BossGuardiao.UNPARRYABLE_WINDUPS:
+		_warn_unparryable()
 	match state:
 		BossGuardiao.State.DORMANT:
 			_play_loop(&"idle")
@@ -211,6 +225,11 @@ func _on_state_changed(state: BossGuardiao.State) -> void:
 			play_timed(&"phase_down", b.phase_down_time)
 		BossGuardiao.State.PHASE_UP:
 			play_timed(&"phase_up", b.phase_up_time)
+		BossGuardiao.State.STAGGER:
+			# postura quebrada: o tranco (0,35 s) e depois apoiado na glaive, em laço
+			play_timed(&"stagger", 0.35)
+		BossGuardiao.State.PARRIED:
+			play_timed(&"stagger", b.parry_recoil_time) # golpe aparado: o tranco e segura
 		BossGuardiao.State.DEAD:
 			pass # _on_died cuida
 
@@ -230,6 +249,22 @@ func show_arc(kind: StringName, tint: Color = Color(1, 1, 1)) -> void:
 	_arc_tween.tween_property(slash_arc, "scale", full, 0.07)
 	_arc_tween.tween_property(slash_arc, "modulate:a", 0.0, ARC_TIME)
 	_arc_tween.tween_callback(slash_arc.hide)
+
+## Aviso de golpe que não dá para aparar (investida, ascendente, onda): brilho laranja no elmo, o corpo
+## pulsa em laranja duas vezes e um som de perigo. O jogador tem que desviar (dash), não aparar.
+func _warn_unparryable() -> void:
+	var glint := PARRY_SPARK.new() as ParrySpark
+	glint.core_color = ParrySpark.ORANGE_CORE
+	glint.ray_color = ParrySpark.ORANGE_RAY
+	glint.length = 34.0
+	glint.duration = 0.45
+	glint.global_position = _boss.global_position + Vector2(UNPARRYABLE_GLINT_OFFSET.x * _boss.facing_direction, UNPARRYABLE_GLINT_OFFSET.y)
+	_boss.get_parent().add_child(glint)
+	var base := phase2_tint if _boss.phase == 2 else Color(1, 1, 1)
+	var tween := create_tween().set_loops(2)
+	tween.tween_property(sprite, "self_modulate", UNPARRYABLE_TINT, 0.1)
+	tween.tween_property(sprite, "self_modulate", base, 0.14)
+	AudioManager.play(&"unparryable", _boss.global_position)
 
 ## Aviso do golpe carregado: o corpo pulsa em teal cada vez mais rápido e o eco converge na glaive.
 func _start_glow(seconds: float) -> void:
@@ -255,6 +290,17 @@ func _on_health_changed(current: int, _maximum: int) -> void:
 	sprite.speed_scale = 1.0
 	sprite.play(&"hurt", 3.0 / 0.25)
 
+## Golpe de misericórdia: cambaleando, leva o golpe e cai de joelhos; depois levanta.
+func _on_mercy_started() -> void:
+	_play_loop(&"stagger_loop")
+
+func _on_mercy_hit() -> void:
+	if not _boss.is_dead and _boss.state == BossGuardiao.State.STAGGER:
+		play_timed(&"mercy_fall", 0.8)
+
+func _on_getting_up() -> void:
+	play_timed(&"mercy_getup", _boss.getup_time)
+
 func _on_phase_changed(_phase: int) -> void:
 	sprite.self_modulate = phase2_tint
 	smoke.emitting = true
@@ -264,6 +310,8 @@ func _on_animation_finished() -> void:
 		return
 	if sprite.animation == &"hurt":
 		_hurt_playing = false
+	elif sprite.animation == &"stagger" and _boss.state == BossGuardiao.State.STAGGER:
+		_play_loop(&"stagger_loop")
 	elif sprite.animation == &"death_a":
 		play_timed(&"death_b", DEATH_B_TIME)
 	elif sprite.animation == &"death_b":

@@ -5,7 +5,7 @@ class_name PlayerMemories
 ## Equipar/desequipar só no menu da Âncora de Eco. A soma dos espaços das equipadas
 ## não passa da capacidade:
 ##   capacidade = 3 + 1 a cada 4 pontos de INT+FTH acima de 19 (o inicial) + Fragmentos de Memória
-## Em combate, a tecla R (ação "switch_spell") troca a magia ativa entre as equipadas.
+## Em combate, R / direcional ↑ (ação "switch_spell") e direcional ↓ ("switch_spell_prev") trocam a magia ativa.
 
 signal memories_changed
 signal active_spell_changed(spell: MemoryData)
@@ -109,12 +109,12 @@ func unequip(id: String) -> void:
 	equipped.erase(id)
 	_on_changed()
 
-## Próxima magia equipada (tecla R).
-func cycle_spell() -> void:
+## Próxima magia equipada (R ou direcional ↑); step = -1 volta uma (direcional ↓).
+func cycle_spell(step: int = 1) -> void:
 	var spells := equipped_spells()
 	if spells.size() < 2:
 		return
-	_active_index = (_active_index + 1) % spells.size()
+	_active_index = posmod(_active_index + step, spells.size())
 	active_spell_changed.emit(active_spell())
 
 # --- Save ---

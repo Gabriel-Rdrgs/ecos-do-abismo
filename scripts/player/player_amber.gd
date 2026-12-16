@@ -2,7 +2,7 @@ extends Node
 class_name PlayerAmber
 
 ## Cura do player: Lascas de Âmbar (nó "Amber"). Conceito no GDD 7.4.
-## Apertar "heal" (tecla Q) usa uma lasca: o player aperta o âmbar contra a runa do peito.
+## Apertar "heal" (Q / X no controle) usa uma lasca: o player aperta o âmbar contra a runa do peito.
 ##   - use_time: tempo exposto até a cura acontecer (a lasca se esfarela). Dano antes disso
 ##     interrompe: sem cura, e a lasca já foi gasta.
 ##   - recover_time: braço descendo depois da cura; ainda sem outras ações.

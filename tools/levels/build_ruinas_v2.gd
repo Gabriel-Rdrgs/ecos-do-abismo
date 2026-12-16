@@ -19,7 +19,6 @@ const OUT := "res://scenes/world/ruinas/"
 const MAPS := "res://tools/levels/ruinas_v2/"
 const SOLID := Vector2i(0, 0)
 const PLAT := Vector2i(1, 0)
-const KEYS := "res://assets/ui/teclas/pequenas/tecla_%s.png"
 const DECO := "res://assets/sprites/world/ruinas/"
 
 var room: Node2D
@@ -241,14 +240,15 @@ func drop_exit(c0: int, c1: int, r: int, scene: String, target_entry: String) ->
 	shape.debug_color = Color(0.25, 0.85, 0.8, 0.35)
 	own(shape, x)
 
-func hint(c: int, floor_row: int, keys: Array, text: String, letters := PackedStringArray()) -> void:
+## Placa de tutorial: `actions` são ações do InputMap (ex.: ["attack"]); a placa mostra a tecla
+## no teclado e o botão no controle, e troca sozinha (TutorialHint + ActionPrompt).
+func hint(c: int, floor_row: int, actions: Array, text: String) -> void:
 	var hints := room.get_node("Hints")
 	var h := inst("res://scenes/world/tutorial_hint.tscn", hints, "Dica%d" % hints.get_child_count(), Vector2(mx(c), fy(floor_row) - 84))
-	var tex: Array[Texture2D] = []
-	for k: String in keys:
-		tex.append(load(KEYS % k))
-	h.set("keys", tex)
-	h.set("key_labels", letters)
+	var list: Array[StringName] = []
+	for a: String in actions:
+		list.append(StringName(a))
+	h.set("actions", list)
 	h.set("text", text)
 
 ## Decoração em pé no chão (y = topo do chão). back = atrás do cenário, menor e apagada na névoa.
@@ -452,7 +452,7 @@ func _run() -> void:
 	wake.set_script(load("res://scripts/world/awakening.gd"))
 	wake.position = spawn_point()
 	own(wake, room)
-	hint(17, 7, ["a", "d"], "Andar")
+	hint(17, 7, ["move_left", "move_right"], "Andar")
 	light_shaft(cx(27.5), fy(-8), fy(7))
 	deco("estatua_colosso.png", cx(31), fy(7), true)
 	deco("deco_cristais.png", cx(10), fy(7))
@@ -469,7 +469,7 @@ func _run() -> void:
 	place_marks()
 	drop_exit(61, 66, 11, "ruinas_02_escadaria.tscn", "queda")
 	door_left(7, "ruinas_00_leito.tscn") # volta para o Leito de Cinzas (a dica "Andar" ficou lá)
-	hint(10, 7, ["space"], "Pular") # antes do primeiro degrau (col. 14): o primeiro pulo obrigatório
+	hint(10, 7, ["jump"], "Pular") # antes do primeiro degrau (col. 14): o primeiro pulo obrigatório
 	deco("estatua_colosso.png", cx(22), fy(5), true)
 	deco("estatua_colosso.png", cx(56), fy(4), true)
 	deco("deco_entulho.png", cx(10), fy(7))
@@ -488,7 +488,12 @@ func _run() -> void:
 	place_marks()
 	entry("queda", Vector2(mx(4) + 16, fy(-26)), 1, 0.0) # cai do Despertar pelo poço do teto
 	door_right(48, 4, "ruinas_03_limiar.tscn")
-	hint(11, -20, ["j"], "Atacar")
+	hint(11, -20, ["attack"], "Atacar")
+	hint(22, -13, ["heavy_attack"], "Golpe pesado: lento e forte") # antes do 1º Oco (col. 34)
+	# postura: depois do 1º Oco, onde o player cai do patamar (col. 42-44); o 2º Oco (col. 18) serve de treino
+	hint(38, -4, ["heavy_attack"], "Inimigo dourado: golpe de misericórdia")
+	# parry: no andar de baixo, antes do 3º Oco (col. 28): aparar também deixa o inimigo dourado
+	hint(20, 3, ["parry"], "Aparar: no instante do golpe")
 	pillar(cx(12), fy(-4), fy(-18))   # sob a sacada A
 	pillar(cx(19), fy(-4), fy(-11))   # sob o patamar B
 	pillar(cx(38), fy(-4), fy(-11))
@@ -515,7 +520,7 @@ func _run() -> void:
 	# A sacada do alto à esquerda, atrás da porta trancada (só abre do lado da sacada), fica guardada para o
 	# backtracking futuro (decisão do dev, 15/12): o atalho que vinha da sala 7 foi fechado, porque chegava
 	# a um lugar vazio. Quando houver o que encontrar ali (ex.: com o Dash), ligue de novo com side_door().
-	hint(13, 6, [], "No ar: golpe para baixo. Quica nos espinhos!", PackedStringArray(["S", "J"]))
+	hint(13, 6, ["move_down", "attack"], "No ar: golpe para baixo. Quica nos espinhos!")
 	deco("estatua_colosso.png", cx(22), fy(6), true)
 	hang("deco_estandarte.png", cx(14), fy(-7))
 	hang("deco_estandarte.png", cx(24), fy(-7))
@@ -535,7 +540,7 @@ func _run() -> void:
 	colossus(55, -6, "_b")
 	door_left(-6, "ruinas_03_limiar.tscn")
 	door_right(96, -4, "ruinas_05_corredor.tscn")
-	hint(86, -4, [], "Curar com âmbar", PackedStringArray(["Q"]))
+	hint(86, -4, ["heal"], "Curar com âmbar")
 	deco("estatua_colosso.png", cx(22), fy(6), true)
 	deco("estatua_colosso.png", cx(52), fy(6), true)
 	deco("deco_coluna_caida.png", cx(18), fy(6))
@@ -556,7 +561,7 @@ func _run() -> void:
 	door_left(0, "ruinas_04_salao.tscn")
 	door_right(96, -1, "ruinas_06_galeria.tscn")
 	abyss(cx(10), cx(80), fy(8))
-	hint(46, 0, [], "Magia: acerta de longe", PackedStringArray(["K"]))
+	hint(46, 0, ["cast_spell"], "Magia: acerta de longe")
 	# aviso das chamas logo na entrada, antes do 1º buraco (decisão do dev, 15/12)
 	lore_stone("estela_abismo", cx(7), fy(0))
 	deco("estatua_colosso.png", cx(5), fy(0), true)

@@ -1,5 +1,7 @@
 [gd_scene format=3]
 
+[ext_resource type="Script" path="res://scripts/systems/posture_component.gd" id="20_posture"]
+[ext_resource type="Script" path="res://scripts/ui/posture_bar.gd" id="21_posture_bar"]
 [ext_resource type="Script" path="res://scripts/enemy/enemy_basic.gd" id="1_basic"]
 [ext_resource type="Script" uid="uid://b1va1nqipjkn0" path="res://scripts/systems/hurt_box.gd" id="2_hurt"]
 [ext_resource type="Script" path="res://scripts/enemy/enemy_basic_visuals.gd" id="3_visuals"]
@@ -191,7 +193,7 @@ scale = Vector2(0.333, 0.333)
 texture = ExtResource("4_sheet")
 offset = Vector2(0, -84)
 hframes = 6
-vframes = 6
+vframes = 9
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="Visual"]
 libraries = {
@@ -254,3 +256,12 @@ one_shot = true
 
 [node name="StateTimer" type="Timer" parent="."]
 one_shot = true
+
+[node name="Posture" type="Node" parent="."]
+script = ExtResource("20_posture")
+max_posture = 40.0
+stun_time = 1.5
+
+[node name="PostureBar" type="Node2D" parent="."]
+position = Vector2(0, -46)
+script = ExtResource("21_posture_bar")

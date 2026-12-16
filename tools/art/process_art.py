@@ -81,6 +81,14 @@ OCO_ANIMS = [
     ("recover", "oco_recover_tira.jpg", 2, 735, 811),
     ("hurt", "oco_hurt_tira.jpg", 2, 735, 811),
     ("death", "oco_death_tira.jpg", 5, 614, 745),
+    # atordoado (postura quebrada): tira de 2000x500, escala menor; quadros 1-2 tranco, 3-4 em laço
+    ("stun", "oco_atordoado_tira.jpg", 4, 435, 474),
+    # golpe de misericórdia: chão None = cada quadro apoiado na linha de base (o chão da tira "desce");
+    # o 6º item ajusta o x de cada quadro (px da tira) para o corpo cair sem "pular" de lugar;
+    # o 7º desce o quadro (px da folha): deitado, quem encostava na linha era a espada caída (mais
+    # baixa no desenho por causa da perspectiva) e o corpo ficava no ar
+    ("mercy_fall", "oco_misericordia_queda_tira.jpg", 5, 440, None, [0, -20, -60, -140, -150], [0, 0, 8, 17, 15]),
+    ("mercy_getup", "oco_misericordia_levanta_tira.jpg", 4, 440, None, [-150, -50, 0, 0], [18, 5, 0, 0]),
 ]
 OCO_STAND_PX = 180  # 60 px no jogo com escala 1/3
 # Mariposa de Cinza (voa: sem linha de chão). Cada tira veio num tamanho diferente, então cada
@@ -92,7 +100,15 @@ MOTH_ANIMS = [
     ("windup", "mariposa_aviso_tira.jpg", 3, 0.26, (-105, 60)),
     ("dive", "mariposa_mergulho_tira.jpg", 2, 0.21, (-236, 10)),
     ("hurt_death", "mariposa_dano_morte_tira.jpg", 5, 0.43, (-63, 37)),
+    ("stun", "mariposa_atordoada_tira.jpg", 4, 0.45, (-60, 35)),  # atordoada: 1-2 tranco, 3-4 em laço
+    # golpe de misericórdia: leva o golpe e cai (deitada no fim) / levanta voo
+    # (aqui a poeira clara confunde a busca do olho: em vez do deslocamento, um dict com o chão da tira e,
+    #  por quadro, "a" = no ar (centro do desenho no centro da célula) ou "c" = no chão (o chão da tira
+    #  fica MOTH_FLOOR_PX abaixo do centro: o corpo dela é um círculo de 9 px, sprite a 1/3))
+    ("mercy_fall", "mariposa_misericordia_queda_tira.jpg", 5, 0.45, {"ground": 366, "modes": "aaacc"}),
+    ("mercy_getup", "mariposa_misericordia_levanta_tira.jpg", 4, 0.45, {"ground": 448, "modes": "ccaa"}),
 ]
+MOTH_FLOOR_PX = 27
 
 TEAL = np.array([0.2, 0.9, 0.85])
 EMBER = np.array([1.0, 0.5, 0.12])
@@ -225,6 +241,7 @@ def build_player_sheet() -> None:
     (out / "ecovagante_sheet.json").write_text(json.dumps(meta, indent=2))
     print("folha do player:", sheet.size, meta)
     build_wake_rows()
+    build_player_extra_rows()
 
 
 # Despertar da sala 0 (8 quadros: cinza → redemoinho → caído → apoiado → ajoelhado → olhando a mão →
@@ -267,22 +284,89 @@ def build_wake_rows() -> None:
     print("despertar na folha do player: linhas", base_rows, base_rows + 1, "escala %.3f" % s, sheet.size)
 
 
+# Linhas extras no FIM da folha do player (os números dos quadros antigos não mudam). Todas as tiras
+# são 2000x857, na escala do golpe pesado (PLAYER_EXTRA_STAND_H = altura "em pé" equivalente na tira).
+# (nome da linha, arquivo, quadros, chão da tira ou None, ajuste x por quadro em px da tira)
+#  - chão None: cada quadro com os pés na linha de base (golpe pesado, tudo no chão);
+#  - chão = y do chão na tira: quadros no ar ficam no ar (os saltos das cenas de misericórdia).
+# x: golpe pesado = tronco medido numa faixa fixa acima dos pés; cenas = mediana do corpo sem a espada
+# acesa (a capa puxa para trás igual em todo quadro) + o ajuste à mão.
+# 6º item (opcional): altura "em pé" equivalente de uma tira que veio em outra escala.
+PLAYER_EXTRA_STAND_H = 430
+PLAYER_EXTRA_ROWS = [
+    ("attack_heavy", "ecovagante_golpe_pesado_tira.jpg", 6, None, None),
+    ("mercy_oco", "ecovagante_misericordia_oco_tira.jpg", 6, 705, [0, 0, 0, 0, 0, 0]),
+    ("mercy_mariposa", "ecovagante_misericordia_mariposa_tira.jpg", 6, 705, [0, 0, 0, 0, 0, 0]),
+    ("mercy_guardiao", "ecovagante_misericordia_guardiao_tira.jpg", 6, 705, [0, 0, 0, 0, 0, 0]),
+    # parry (2000x400, personagem menor): 1 guarda, 2-3 aparou, 4-5 errou; pés na linha de base
+    ("parry", "ecovagante_parry_tira.jpg", 5, None, None, 385),
+]
+
+
+def _body_x(fr: np.ndarray) -> float:
+    """Mediana x do corpo, sem os pixels da espada (teal forte e claro)."""
+    rgb = fr[..., :3].astype(int)
+    teal = (rgb[..., 2] > 140) & (rgb[..., 1] > 140) & (rgb[..., 0] < rgb[..., 2] - 40)
+    ys, xs = np.nonzero((fr[..., 3] > 40) & ~teal)
+    return float(np.median(xs))
+
+
+def build_player_extra_rows() -> None:
+    out = ROOT / "assets" / "sprites" / "player"
+    meta = json.loads((out / "ecovagante_sheet.json").read_text())
+    for name, *_ in PLAYER_EXTRA_ROWS:
+        meta["rows"].pop(name, None)
+    base_rows = len(meta["rows"])
+    cw, ch, base = meta["cell_w"], meta["cell_h"], meta["baseline_y"]
+    old = Image.open(out / "ecovagante_sheet.png").convert("RGBA").crop((0, 0, cw * COLUMNS, ch * base_rows))
+    sheet = Image.new("RGBA", (cw * COLUMNS, ch * (base_rows + len(PLAYER_EXTRA_ROWS))), (0, 0, 0, 0))
+    sheet.alpha_composite(old, (0, 0))
+    for r, (name, file, n, ground, dx, *stand) in enumerate(PLAYER_EXTRA_ROWS):
+        s = STAND_PX / (stand[0] if stand else PLAYER_EXTRA_STAND_H)
+        row = base_rows + r
+        rgba = key_color(SRC / file, TEAL, MAGENTA)
+        for c, (crop, top) in enumerate(split_frames(rgba, n, keep_y=True)):
+            fr = np.asarray(Image.fromarray(crop).resize(
+                (round(crop.shape[1] * s), round(crop.shape[0] * s)), Image.LANCZOS))
+            ys, xs = np.nonzero(fr[..., 3] > 40)
+            if ground is None:
+                feet = ys.max()
+                band = (ys > feet - 0.88 * STAND_PX) & (ys < feet - 0.62 * STAND_PX)
+                ax = float(np.median(xs[band]))
+                y = base - feet
+            else:
+                ax = _body_x(fr) + dx[c] * s
+                y = round(base - (ground - top) * s)
+            x = round(cw / 2 - ax)
+            if x < 0 or x + fr.shape[1] > cw or y < 0:
+                print("  aviso: %s quadro %d passa da célula (x %d..%d, y %d)" % (name, c + 1, x, x + fr.shape[1], y))
+            cell_im = Image.new("RGBA", (cw, ch), (0, 0, 0, 0))
+            cell_im.alpha_composite(Image.fromarray(fr), (x, y))
+            sheet.alpha_composite(cell_im, (c * cw, row * ch))
+        meta["rows"][name] = {"row": row, "frames": n}
+    sheet.save(out / "ecovagante_sheet.png", optimize=True)
+    (out / "ecovagante_sheet.json").write_text(json.dumps(meta, indent=2))
+    print("linhas extras do player:", [n for n, *_ in PLAYER_EXTRA_ROWS], "a partir da linha", base_rows, sheet.size)
+
+
 def build_oco_sheet() -> None:
     """Folha do Oco Cinzento. Diferente do player, cada quadro fica na altura em que foi
     desenhado na tira (chao_y), assim ajoelhar/cair na morte não "pula" para o chão."""
     anims = {}
-    for name, file, n, stand_h, ground_y in OCO_ANIMS:
+    for name, file, n, stand_h, ground_y, *dx in OCO_ANIMS:
         s = OCO_STAND_PX / stand_h
         rgba = key_color(SRC / file, EMBER)
         if name == "death":
             # espadas caídas ficam abaixo da linha dos pés e "afundariam" no chão do jogo
             rgba = remove_loose_parts(rgba, below_y=725, min_px=5000, max_px=15000)
         frames = []
-        for crop, top in split_frames(rgba, n, keep_y=True):
+        for i, (crop, top) in enumerate(split_frames(rgba, n, keep_y=True)):
             im = Image.fromarray(crop).resize(
                 (max(1, round(crop.shape[1] * s)), max(1, round(crop.shape[0] * s))), Image.LANCZOS)
             fr = np.asarray(im)
-            frames.append((fr, anchor_x(fr), (ground_y - top) * s))
+            ground = top + crop.shape[0] if ground_y is None else ground_y
+            dy = dx[1][i] if len(dx) > 1 else 0
+            frames.append((fr, anchor_x(fr) - (dx[0][i] * s if dx else 0.0), (ground - top) * s - dy))
         anims[name] = frames
     left = max(ax for v in anims.values() for _, ax, _ in v)
     right = max(fr.shape[1] - ax for v in anims.values() for fr, ax, _ in v)
@@ -336,10 +420,18 @@ GUARD_ANIMS = [
     ("hurt", "guardiao_dano_tira.jpg", 3, "feet"),
     ("death_a", "guardiao_morte_a_tira.jpg", 5, "head"),
     ("death_b", "guardiao_morte_b_tira.jpg", 5, "feet"),
+    ("stagger", "guardiao_atordoado_tira.jpg", 4, "feet"),  # postura quebrada: 1-2 tranco, 3-4 em laço
+    ("mercy_fall", "guardiao_misericordia_queda_tira.jpg", 5, "feet"),  # golpe de misericórdia: cai de joelhos
+    ("mercy_getup", "guardiao_misericordia_levanta_tira.jpg", 4, "feet"),  # levanta e retoma a glaive
 ]
 GUARD_STAND_SRC = 755   # altura do cavaleiro em pé nas tiras (idle)
 GUARD_STAND_PX = 192    # na folha (o jogo desenha a 0,5: 96 px = 3 tiles)
 GUARD_COLUMNS = 5
+# Tiras que vieram em outra escala (2000x500): altura do cavaleiro em pé nelas.
+GUARD_STAND_SRC_BY_ANIM = {"stagger": 435, "mercy_fall": 340, "mercy_getup": 445}
+# Quadros que descem (px da folha) abaixo do apoio pelo pé: ajoelhado, quem encostava na linha era a
+# glaive deitada (mais baixa no desenho por causa da perspectiva) e os joelhos ficavam no ar.
+GUARD_DY_BY_ANIM = {"mercy_fall": [0, 0, 6, 24, 20], "mercy_getup": [21, 2, 0, 0]}
 
 
 def split_frames_cut(rgba: np.ndarray, n: int, thr: int = 40, claims: list = ()) -> list:
@@ -424,9 +516,9 @@ def _guard_anchor(fr: np.ndarray, mode: str) -> float:
 
 def build_guardiao_sheet() -> None:
     """Folha do Guardião das Sombras: uma linha por animação, pés na linha de base de cada célula."""
-    s = GUARD_STAND_PX / GUARD_STAND_SRC
     anims = {}
     for name, file, n, mode, *claims in GUARD_ANIMS:
+        s = GUARD_STAND_PX / GUARD_STAND_SRC_BY_ANIM.get(name, GUARD_STAND_SRC)
         rgba = key_color(SRC / file, TEAL, MAGENTA)
         frames = []
         for crop, _x0, _y0 in split_frames_cut(rgba, n, claims=claims[0] if claims else ()):
@@ -435,18 +527,19 @@ def build_guardiao_sheet() -> None:
             fr = np.asarray(im)
             frames.append((fr, _guard_anchor(fr, mode)))
         anims[name] = frames
+    drop = {name: GUARD_DY_BY_ANIM.get(name, [0] * len(frames)) for name, frames in anims.items()}
     left = max(ax for v in anims.values() for _, ax in v)
     right = max(fr.shape[1] - ax for v in anims.values() for fr, ax in v)
     half = int(np.ceil(max(left, right))) + 4
     cw = 2 * half
     above = max(fr.shape[0] for v in anims.values() for fr, _ in v)
     base = above + 4
-    ch = base + 4
+    ch = base + 4 + max(max(v) for v in drop.values())
     sheet = Image.new("RGBA", (cw * GUARD_COLUMNS, ch * len(anims)), (0, 0, 0, 0))
     meta = {"cell_w": cw, "cell_h": ch, "baseline_y": base, "columns": GUARD_COLUMNS, "rows": {}}
     for r, (name, frames) in enumerate(anims.items()):
         for c, (fr, ax) in enumerate(frames):
-            sheet.alpha_composite(Image.fromarray(fr), (int(round(c * cw + half - ax)), r * ch + base - fr.shape[0]))
+            sheet.alpha_composite(Image.fromarray(fr), (int(round(c * cw + half - ax)), r * ch + base - fr.shape[0] + drop[name][c]))
         meta["rows"][name] = {"row": r, "frames": len(frames)}
     out = ROOT / "assets" / "sprites" / "enemy"
     sheet.save(out / "guardiao_sheet.png", optimize=True)
@@ -481,6 +574,15 @@ def build_moth_sheet() -> None:
         last_rel = None
         for i in range(n):
             x0, x1 = int(round(i * cw)), int(round((i + 1) * cw))
+            if isinstance(off, dict):
+                cell = rgba[:, x0:x1]
+                im = Image.fromarray(cell).resize((max(1, round(cell.shape[1] * s)), max(1, round(cell.shape[0] * s))), Image.LANCZOS)
+                fr = np.asarray(im)
+                ys, xs = np.nonzero(fr[..., 3] > 40)
+                cx = (xs.min() + xs.max()) / 2.0
+                cy = (ys.min() + ys.max()) / 2.0 if off["modes"][i] == "a" else off["ground"] * s - MOTH_FLOOR_PX
+                frames.append((fr, cx, cy))
+                continue
             eye = _eye_position(rgba, x0, x1)
             if eye is None:  # sem olho (fim da morte): mesmo lugar do quadro anterior
                 ax, ay = x0 + last_rel[0], last_rel[1]

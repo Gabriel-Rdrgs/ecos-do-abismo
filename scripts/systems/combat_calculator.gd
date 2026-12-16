@@ -9,6 +9,41 @@ static func calculate_physical_damage(stats: PlayerStats) -> int:
 	var base_damage := (stats.strength * 1.5) + stats.dexterity
 	return maxi(int(base_damage), 1)
 
+## Golpe pesado: o dano físico × HEAVY_MULTIPLIER (arredondado para baixo, mínimo 1).
+## Proporcional ao leve (decisão do dev, 16/12): quem cai com 4 leves cai com 3 pesados (~4/3; 1,35 para
+## o arredondamento não virar 4 pesados). O pesado compensa na postura (2,5×), não no dano: sem "spam".
+const HEAVY_MULTIPLIER := 1.35
+
+static func calculate_heavy_damage(stats: PlayerStats) -> int:
+	return maxi(int(calculate_physical_damage(stats) * HEAVY_MULTIPLIER), 1)
+
+## Postura (combate_v2.md, seção 2). Quanto cada golpe de espada tira da postura do inimigo
+## (por enquanto não depende dos atributos; cada arma terá o seu valor). O pesado tira 2,5×.
+const SWORD_POSTURE := 12.0
+const HEAVY_POSTURE_MULTIPLIER := 2.5
+## Inimigo atordoado (postura zerada) leva +50% de dano...
+const STUN_DAMAGE_MULTIPLIER := 1.5
+## ...e o golpe pesado nele é o golpe de misericórdia: dano do pesado × 2,5.
+const MERCY_MULTIPLIER := 2.5
+
+static func calculate_posture_damage(heavy: bool) -> float:
+	return SWORD_POSTURE * (HEAVY_POSTURE_MULTIPLIER if heavy else 1.0)
+
+## Parry: tira `ratio` da postura máxima do inimigo (1 = quebra na hora). Oco e Mariposa usam 1;
+## o Guardião ~1/3 (3 parries). Arredonda para cima para 3 × 1/3 sempre quebrar.
+static func calculate_parry_posture(max_posture: float, ratio: float) -> float:
+	return ceilf(max_posture * clampf(ratio, 0.0, 1.0))
+
+## Golpe de misericórdia encaixado (cena com o inimigo atordoado): dano do pesado × MERCY_MULTIPLIER.
+static func calculate_mercy_damage(stats: PlayerStats) -> int:
+	return maxi(int(calculate_heavy_damage(stats) * MERCY_MULTIPLIER), 1)
+
+## Dano final num inimigo: igual fora do atordoamento; × 1,5 atordoado; × 2,5 no golpe de misericórdia.
+static func calculate_stagger_damage(amount: int, stunned: bool, heavy: bool) -> int:
+	if not stunned:
+		return amount
+	return maxi(int(amount * (MERCY_MULTIPLIER if heavy else STUN_DAMAGE_MULTIPLIER)), 1)
+
 static func calculate_spell_damage(
 	stats: PlayerStats,
 	base_damage: int,

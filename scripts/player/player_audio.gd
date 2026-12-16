@@ -23,6 +23,10 @@ func _ready() -> void:
 	var combat := player.get_node("Combat")
 	combat.attack_started.connect(_on_attack_started)
 	combat.pogo_bounced.connect(_on_pogo_bounced)
+	combat.heavy_windup_started.connect(_on_heavy_windup_started)
+	var mercy := player.get_node("Mercy") as PlayerMercy
+	mercy.started.connect(_on_mercy_started)
+	(player.get_node("Parry") as PlayerParry).succeeded.connect(_on_parry_succeeded)
 	var amber := player.get_node("Amber") as PlayerAmber
 	amber.heal_applied.connect(_on_heal_applied)
 	var hazard := player.get_node("Hazard") as PlayerHazard
@@ -65,7 +69,10 @@ func _on_jumped() -> void:
 	_play(&"jump")
 
 func _on_attack_started(_direction: Vector2i) -> void:
-	_play(&"swing")
+	_play(&"heavy_swing" if bool(player.get_node("Combat").is_heavy) else &"swing")
+
+func _on_heavy_windup_started() -> void:
+	_play(&"heavy_windup")
 
 func _on_pogo_bounced(_point: Vector2, precise: bool) -> void:
 	_play(&"pogo" if precise else &"pogo_soft")
@@ -84,3 +91,11 @@ func _on_hazard_return_started() -> void:
 
 func _play(id: StringName, volume_offset: float = 0.0, bus: StringName = &"SFX") -> void:
 	AudioManager.play(id, player.global_position, volume_offset, bus)
+
+## Parry: lâmina contra lâmina.
+func _on_parry_succeeded(_attacker: Node2D) -> void:
+	AudioManager.play(&"parry", player.global_position)
+
+## Golpe de misericórdia: o preparo do pesado no começo da cena (o impacto toca "mercy_strike").
+func _on_mercy_started(_enemy: EnemyBase) -> void:
+	_play(&"heavy_windup")

@@ -40,8 +40,15 @@ Proposta de sistema único que dá identidade às armas:
   pesado/carregado faz um **golpe de misericórdia** (dano extra grande).
 - Chefes têm muita postura e atordoamento curto; o Oco quebra em ~3 golpes de machado.
 
-Implementação prevista: `PostureComponent` (nó reutilizável no inimigo, escuta a HurtBox), dano de
-postura calculado pelo `CombatCalculator` (fica separado do visual).
+**Implementado (16/12):** `PostureComponent` + `CombatCalculator` (ver tech_design, Inimigos).
+Números iniciais: golpe leve 12 de postura, pesado 30; Oco 40, Mariposa 24, Guardião 160 (atordoamento de 1 s);
+atordoado leva ×1,5 e o golpe de misericórdia (pesado no atordoado) dá ×2,5 do dano do pesado.
+Magias ainda não tiram postura.
+
+**Golpe de misericórdia encaixado (decisão do dev, 16/12):** golpe pesado com o inimigo atordoado **perto** toca uma
+cena (player + inimigo), uma por tipo de inimigo, como os golpes críticos do Elden Ring. Câmera aproxima e o player
+fica invulnerável; os outros inimigos continuam agindo. Se o inimigo sobrevive, cai e levanta (~1 s caído).
+Golpe pesado de longe num atordoado continua valendo × 2,5, sem cena.
 
 ---
 
@@ -78,6 +85,10 @@ Uma tecla nova: **L = golpe pesado** (J leve, K magia, L pesado ficam lado a lad
 | Pesado | L | início (ou cedo, na Área 2) | 1 golpe lento, mais dano e postura, mais stamina |
 | Leve carregado | segurar J ~0,6 s | Técnica 1 (meio das Ruínas) | **estocada**: avança ~3 tiles com a lâmina; atravessa vãos curtos |
 | Pesado carregado | segurar L ~1 s | Técnica 2 (fim das Ruínas / bioma 2) | **impacto**: onda no chão que atordoa quem estiver perto; quebra piso rachado |
+
+**Dano do pesado (decisão do dev, 16/12):** proporcional ao leve — quem cai com 4 leves cai com 3 pesados
+(1,35× o leve). A vantagem do pesado é a postura (2,5×) e o golpe de misericórdia, não o dano: assim não
+compensa só repetir o pesado.
 
 Cada arma muda o **resultado** das quatro entradas (o machado carregado gira, as lâminas carregadas
 fazem uma sequência de cortes etc.), mas as entradas são sempre as mesmas.
@@ -149,6 +160,19 @@ Lajes balançando, correntes de ar e elevadores ficam para os biomas seguintes.
    machado e lâminas com a arte deles.
 
 ---
+
+## 6b. Parry (decisões de 16/12, implementado)
+
+- **U / LB**, só no chão, de frente. Janela de **0,12 s**; custa **10 de stamina**, e **metade** volta se aparar.
+- **Aparou:** sem dano. O **Oco** (o duelista) fica **atordoado na hora** (aparar + golpe pesado = o "riposte",
+  pelo golpe de misericórdia). A **Mariposa** (mergulho fácil de ler) perde **60% da postura** e é empurrada:
+  falta mais um golpe para atordoar. O **Guardião** perde **1/3 da postura** e recua um instante (3 parries quebram).
+- **Errou:** **0,5 s** parado e aberto. É o que impede apertar sem parar.
+- Ajuste de 16/12 (dev achou fácil, sobretudo na Mariposa): janela 0,15 → 0,12 s, erro 0,35 → 0,5 s, devolução da
+  stamina inteira → metade, Mariposa não atordoa mais com um parry só.
+- **Aparáveis:** corte do Oco, mergulho da Mariposa, golpe largo e revés do Guardião.
+  **Não aparáveis** (o aviso brilha em **laranja**, desvie com o dash): investida, ascendente e onda do Guardião.
+- **Sem bloqueio com escudo** por enquanto: a defesa é parry + dash (personagem ágil).
 
 ## 7. Pogo e stamina (implementado em 14/12)
 
