@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="DialogData" format=3]
+
+[ext_resource type="Script" path="res://scripts/systems/dialog_data.gd" id="1_dialog"]
+
+[resource]
+script = ExtResource("1_dialog")
+id = "elowen_conversa_2"
+speaker = "Sábia Elowen"
+lines = PackedStringArray("A irmã lá embaixo quer apagar o que dói. Eu quero entender o que dói.", "Diga-me, Eco: qual de nós duas você deixaria tocar a sua memória?", "...Não precisa responder agora. As boas perguntas envelhecem bem.")

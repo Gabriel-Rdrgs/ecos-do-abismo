@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="DialogData" format=3]
+
+[ext_resource type="Script" path="res://scripts/systems/dialog_data.gd" id="1_dialog"]
+
+[resource]
+script = ExtResource("1_dialog")
+id = "elowen_encontro"
+speaker = "Sábia Elowen"
+lines = PackedStringArray("Ah. Você tem cheiro de memória velha.", "Diga: o que você lembra de antes da cinza? Nada? Excelente. Uma página em branco.", "Os Ecos não são prisões. São rascunhos. E rascunhos se corrigem.", "Se achar pergaminhos lá embaixo, traga para mim. Tinta não deve apodrecer no escuro.")

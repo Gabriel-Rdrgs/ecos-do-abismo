@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="DialogData" format=3]
+
+[ext_resource type="Script" path="res://scripts/systems/dialog_data.gd" id="1_dialog"]
+
+[resource]
+script = ExtResource("1_dialog")
+id = "liriel_conversa_3"
+speaker = "Irmã Liriel"
+lines = PackedStringArray("A sábia lá em cima diz que memórias são rascunhos.", "Rascunho se joga fora. Ela só não diz isso em voz alta.")
