@@ -1,7 +1,8 @@
 # Layout do Santuário das Almas
 
-> **Status (16/12/2026): PROPOSTA, aguardando o desenvolvedor.** Nada foi construído ainda. Os mapas ASCII abaixo já
-> estão na legenda do gerador (1 caractere = 1 tile de 32 px) e viram as salas como estão, depois de aprovados.
+> **Status (16/12/2026): APROVADO e CONSTRUÍDO (S1–S5).** A S6 fica para quando a Cidade Afundada existir. Os mapas
+> ASCII abaixo são os mesmos arquivos de `tools/levels/santuario/` (1 caractere = 1 tile de 32 px); as cenas saem de
+> `tools/levels/build_santuario.gd`. Respostas do dev e mudanças feitas na construção: seção 8.
 > Base: `mapa_mundo.md` (seção 4 e mapa de salas S1–S6), GDD 3.3 (Santuário) e 2.3 (Liriel, Elowen, Eco-Sussurrante),
 > `planejamento_futuro.md` (regras de 16/12). Mesmo formato do `layout_ruinas_cinzentas.md`.
 
@@ -217,7 +218,7 @@ alçapão, lugares dos NPCs, lápides e decoração ficam no código do gerador,
 - **Caminho:** o Colosso é a escada do meio (degraus de 3 tiles do lado direito: entulho → mão → ombro → cabeça, como
   nas Ruínas). A cabeça (linha 12) fica no meio de uma **ponte de vigas** que liga os dois terraços. Do terraço da
   esquerda sai a **porta para a S3** (linha 12). O terraço da direita entra na **base da torre** por uma porta (verga nas
-  col. 84–85); lá dentro, dois beirais na parede (linhas 8 e 5) e o **poço para a S5** (col. 116–119), para cima.
+  col. 84–85); lá dentro, dois beirais na parede (linhas 9 e 6) e o **poço para a S5** (col. 116–119), para cima.
   A **porta para a S4** fica embaixo à direita, no chão da praça (linha 24).
 - **Lápide:** perto da Âncora (col. ~47), "o que é o Santuário" (texto rascunhado a partir do GDD; você revisa).
 - **Saídas:** S1 (poço no chão, cair), S3 (porta esquerda, em cima), S4 (porta direita, embaixo), S5 (poço no teto da
@@ -238,23 +239,23 @@ alçapão, lugares dos NPCs, lápides e decoração ficam no código do gerador,
 ######....................................................................................##..................................######
 ######....................................................................................##..................................######
 ######....................................................................................##..................................######
+######....................................................................................##..................................######
 ######....................................................................................##..............................----######
 ######....................................................................................##..................................######
-######....................................................................................##..................................######
+..............................................................................................................................######
 ..........................................................................................................................----######
 ..............................................................................................................................######
 ..............................................................................................................................######
-..............................................................................................................................######
-############################################------------------------------..------------############################################
-############################################............................................############################################
+######----##################################--------------------------..........--------############################################
+######....##################################............................................############################################
+######........................................................................................................................######
+######----....................................................................................................................######
 ######........................................................................................................................######
 ######........................................................................................................................######
-######........................................................................................................................######
-######........................................................................................................................######
-######........................................................................................................................######
+######----....................................................................................................................######
 ######........................................................................................................................######
 ######..............................................................................................................................
-######..............................................................................................................................
+######----..........................................................................................................................
 ######..............................................................................................................................
 ######.........................................................p....k...............................................................
 ##########################################################....######################################################################
@@ -290,10 +291,10 @@ alçapão, lugares dos NPCs, lápides e decoração ficam no código do gerador,
 ######................................................................................................######
 ######......................................................................................................
 ######......................................................................................................
-............................................................................................................
-................................................................................................p...........
-..............................................#####################.....####################################
-....................................###############################.....####################################
+######......................................................................................................
+######..........................................................................................p...........
+######........................................#####################.....####################################
+######..............................###############################.....####################################
 ####################################################################....####################################
 ####################################################################....####################################
 ############################################################################################################
@@ -331,10 +332,10 @@ alçapão, lugares dos NPCs, lápides e decoração ficam no código do gerador,
 ######................................................................................................######
 ######................................................................................................######
 ######................................................................................................######
-............................................................................................................
-............................................................................................................
-............................................................................................................
-..............p.............................................................................................
+......................................................................................................######
+......................................................................................................######
+......................................................................................................######
+..............p.......................................................................................######
 ######################################.....########################################.......##################
 ######################################.....########################################.......##################
 ######################################.....########################################.......##################
@@ -383,16 +384,16 @@ alçapão, lugares dos NPCs, lápides e decoração ficam no código do gerador,
 ######................................................######
 ######................................................######
 ######....a...........................................######
-######-------------------------------------.................
-######......................................................
-######......................................................
-######......................................................
+######-------------------------------------...............##
+######....................................................##
+######....................................................##
+######....................................................##
 ######...........................................###########
 ######...........................................###########
-......................................................######
-......................................................######
-......................................................######
-......................................................######
+######................................................######
+######................................................######
+######................................................######
+######................................................######
 ######----#######################################.....######
 ######....#######################################.....######
 ######.........................................##.....######
@@ -426,11 +427,11 @@ alçapão, lugares dos NPCs, lápides e decoração ficam no código do gerador,
 ######.........................................##.....######
 #####################.....###########----------##.....######
 #####################.....###########..........##.....######
-######.....................................----##.....######
+######.........................................##.....######
+######..................................-------##.....######
 ######.........................................##.....######
 ######.........................................##.....######
-######...............................~~~.......##.....######
-######.........................................##.....######
+######..............................~~~........##.....######
 ######.........................................##.....######
 ######.........................===.............##.....######
 ######.........................................##.....######
@@ -545,23 +546,37 @@ As travas do Santuário são de **três tipos**, cada uma com cara própria (reg
 | A7 | Tileset próprio do Santuário (pedra clara, juntas com dourado gasto), pelo mesmo molde M1 das Ruínas | todas | baixa (depois de jogar) |
 | — | Sons: sino, vento aberto, elevador (corrente + engrenagem) | todas | baixa (dá para gerar no `gen_sfx.py`) |
 
-## 8. Perguntas para você
+## 8. Decisões do desenvolvedor (16/12) e mudanças na construção
 
-1. **Fim da demonstração** (hoje na passagem da direita da sala 9). Proposta: a sala 9 sobe para o Santuário, e o
-   "Fim da demonstração" e os créditos passam para as **saídas que levam a áreas que ainda não existem**: a porta do
-   Pântano (S3), a porta da Vila (S5) e a das Cavernas, depois da Fenda (S4). Quem chega numa delas vê os créditos, e o
-   "Continuar" volta à Âncora principal. Alternativa: essas saídas ficam **bloqueadas por entulho** (sem texto) e os
-   créditos saem do jogo até haver outra área.
-2. **Elevador interno da Torre** (S5): aprova? Sem ele, a Torre fica 5 lances a pé toda vez que você for à Vila ou à
-   Fortaleza. Com ele, o código é o mesmo do elevador da Cidade.
-3. **Recompensas:** Veio de Âmbar na S1 (desvio) e na câmara do sino (Pulo Duplo); Fragmento de Memória no nicho da
-   S3 (Pulo Duplo); lápide no fundo da Fenda (S4) e perto da Âncora (S2). Muda alguma?
-4. **4º lugar de NPC** (terraço da direita): Tecelão Kael, Guardião Vorath (ferreiro), ou deixar sem dono por enquanto?
-5. **S6 com metade da altura do mapa** (6 telas, ~13 s de viagem), ok?
-6. **Arte:** construo com o provisório (tileset das Ruínas clareado, peças desenhadas em código) e você gera A1–A6
-   quando puder? Os prompts estão no apêndice.
+### Respostas
+1. **Fim da demonstração: sai.** "Feche essa saída e a demo deixará de existir; vamos seguir como o jogo completo." A
+   passagem da direita da sala 9 foi fechada e o `DemoEnd` saiu do jogo (a tela de créditos fica para o fim do jogo).
+   As saídas para áreas que ainda não existem (Pântano na S3, Cavernas na S4, Vila na S5) ficam **fechadas por
+   entulho**, sem texto, até a área existir.
+2. **Elevador interno da Torre: aprovado** e construído (S5).
+3. **Recompensas: aprovadas.**
+4. **4º lugar de NPC: sem dono por enquanto** (NPCs novos e sidequests vêm com a história).
+5. **S6:** se é só uma viagem, vira **animação** (o tamanho no mapa não muda). Fica para quando houver a Cidade e a
+   Chave do Elevador; por enquanto o elevador da S4 está parado e trancado ("Trancado: falta a Chave do Elevador").
+6. **Arte provisória** agora; os prompts saem conforme as peças ficam prontas (`docs/05_ai_handoffs/prompts_arte_santuario.md`).
 
-## 9. Ordem de construção (depois de aprovado)
+### Ideia nova do dev: subir de volta pelos poços (o "Sopro do Eco")
+Como no Hollow Knight, toda passagem vertical que se alcança pulando é **de ida e volta**: quem caiu por um poço do chão
+sobe de volta pulando nele (a sala de cima recebe o player com um impulso para fora do buraco, que pousa na beirada).
+O nosso jeito: **toda passagem que dá para subir tem o Sopro do Eco** — uma coluna de fagulhas teal subindo pelo poço
+(o eco dos Vagantes que subiram antes), com uma rajada em volta do player quando ele pula para dentro. Queda sem volta
+não tem sopro. Peças: `shaft_up`/`shaft_down` no gerador, `RoomExit.push_up`, `RoomEntry.launch_speed`, `EchoDraft`.
+
+### Mudanças feitas na construção (o teste de rota achou)
+- **S2:** o chão da Âncora não tinha como subir (o Colosso tem as costas lisas para esse lado). Entraram **3 beirais na
+  parede esquerda** (linhas 21, 18, 15) e o terraço da esquerda virou viga nas col. 0–3 (linha 12). A ponte ganhou
+  **dois vãos** (col. 64–67 e 70–73), um de cada lado da cabeça do Colosso: é por eles que se desce do andar de cima.
+- **S2:** os beirais da base da torre desceram para as linhas 9 e 6 (de 4 em 4 linhas não dava para pular).
+- **S5 (lance B):** a laje que vira desceu para a linha −12 (col. 30–32) e o beiral da coluna para a linha −15 (col.
+  34–40): subir 3 linhas com um vão de 3 tiles não alcançava.
+- **S3:** a porta da esquerda (Pântano) e a da direita da S4 (Cavernas) estão fechadas por entulho.
+
+## 9. Ordem de construção (feita)
 1. Gerador compartilhado (as Ruínas não mudam: comparo as cenas antes e depois).
 2. Transição vertical (para cima) + sala 9 com o poço + S1 e S2 ligadas. Testo a subida e a queda.
 3. S3, S4, S5 (sem elevadores), saídas para as áreas futuras (pergunta 1), lápides, lugares dos NPCs.
@@ -570,7 +585,7 @@ As travas do Santuário são de **três tipos**, cada uma com cara própria (reg
 
 ---
 
-## Apêndice: prompts de arte (propostos)
+## Apêndice: prompts de arte (também em `docs/05_ai_handoffs/prompts_arte_santuario.md`)
 
 Todos começam pelo mesmo guia de estilo das Ruínas (copie antes de cada prompt):
 
