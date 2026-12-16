@@ -67,7 +67,7 @@ Itens organizados por prioridade e área. Cada item deve ser pequeno o suficient
 - [x] Espinhos: 25% da vida máxima (mín. 30) e volta ao último chão seguro; dá para fazer pogo neles
 - [x] Arte dos espinhos (`espinhos_tira.png`, gerada por `build_spikes()`)
 - [x] Layout de controle estilo Souls (A pula, RB/RT ataques, LT dash, LB parry, B magia, X âmbar, Y interage, direcional troca magia/item); `tests/controls_check.gd`
-- [x] Golpe pesado (L / RT, desde o início) com a espada: preparo 0,28 s, 1,8× dano, hitbox 1,5×, 20 de stamina; `tests/heavy_attack_check.gd`
+- [x] Golpe pesado (L / RT, desde o início) com a espada: preparo 0,28 s, 1,35× dano (era 1,8×; 4 leves ≈ 3 pesados), hitbox 1,5×, 20 de stamina; `tests/heavy_attack_check.gd`
 - [x] (Arte) Tira própria do golpe pesado (6 quadros do dev, linha `attack_heavy` da folha do player)
 - [x] Postura e atordoamento dos inimigos (golpe de misericórdia): Oco 40, Mariposa 24, Guardião 160; leve 12, pesado 30; atordoado +50%, misericórdia 2,5×; `tests/posture_check.gd`
 - [x] (Arte) Tiras de atordoamento do Oco, da Mariposa e do Guardião (linhas `stun`/`stagger` das folhas) + dica "Inimigo dourado: golpe de misericórdia" na sala 2

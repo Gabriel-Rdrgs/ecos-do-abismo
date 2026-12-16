@@ -86,6 +86,10 @@ Uma tecla nova: **L = golpe pesado** (J leve, K magia, L pesado ficam lado a lad
 | Leve carregado | segurar J ~0,6 s | Técnica 1 (meio das Ruínas) | **estocada**: avança ~3 tiles com a lâmina; atravessa vãos curtos |
 | Pesado carregado | segurar L ~1 s | Técnica 2 (fim das Ruínas / bioma 2) | **impacto**: onda no chão que atordoa quem estiver perto; quebra piso rachado |
 
+**Dano do pesado (decisão do dev, 16/12):** proporcional ao leve — quem cai com 4 leves cai com 3 pesados
+(1,35× o leve). A vantagem do pesado é a postura (2,5×) e o golpe de misericórdia, não o dano: assim não
+compensa só repetir o pesado.
+
 Cada arma muda o **resultado** das quatro entradas (o machado carregado gira, as lâminas carregadas
 fazem uma sequência de cortes etc.), mas as entradas são sempre as mesmas.
 As Técnicas são ganhas como o Dash: uma estátua de Colosso (`AbilityPickup`), que vai no save.

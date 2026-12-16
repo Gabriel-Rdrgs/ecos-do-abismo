@@ -3,6 +3,7 @@
 ## [Unreleased]
 
 ### Added
+- **Golpe pesado mais proporcional:** dano 1,35× o leve (era 1,8×). Um Oco que cai com 4 golpes leves agora cai com 3 pesados (antes, 2), para o pesado não virar "spam". A vantagem dele fica na postura (2,5×) e no golpe de misericórdia (agora 97 de dano em vez de 130; ainda derruba um Oco inteiro).
 - **Arte do golpe de misericórdia** (9 tiras do dev): o Eco-Vagante tem um golpe próprio para cada inimigo (Oco, Mariposa, Guardião) e cada inimigo tem a sua queda e o seu "levantar" (o Oco cai de costas, a Mariposa cai no chão e levanta voo, o Guardião cai de joelhos e retoma a glaive). Substitui as animações provisórias. Ajustes: o Oco deitado e o Guardião ajoelhado não flutuam mais (a arma caída era tomada como chão), e contra o Guardião o salto do player vai mais alto e mais à frente para a lâmina entrar no peito dele.
 - **Golpe de misericórdia encaixado** (como o golpe crítico dos Souls): golpe pesado com um inimigo atordoado perto toca uma cena com os dois (o inimigo é posto na frente, a câmera aproxima, o player fica invulnerável). A lâmina entra, o inimigo cai e, se sobreviver, levanta depois de ~1 s. Uma cena por tipo de inimigo (Oco, Mariposa no ar, Guardião); animações provisórias até as artes próprias (prompts em `prompts_arte_misericordia.md`).
 - Animações de atordoamento do Oco, da Mariposa e do Guardião (tranco + cambaleando em laço), das tiras do dev. Dica "Inimigo dourado: golpe de misericórdia" na Escadaria (sala 2), depois do 1º Oco.

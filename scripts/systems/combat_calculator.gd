@@ -10,7 +10,9 @@ static func calculate_physical_damage(stats: PlayerStats) -> int:
 	return maxi(int(base_damage), 1)
 
 ## Golpe pesado: o dano físico × HEAVY_MULTIPLIER (arredondado para baixo, mínimo 1).
-const HEAVY_MULTIPLIER := 1.8
+## Proporcional ao leve (decisão do dev, 16/12): quem cai com 4 leves cai com 3 pesados (~4/3; 1,35 para
+## o arredondamento não virar 4 pesados). O pesado compensa na postura (2,5×), não no dano: sem "spam".
+const HEAVY_MULTIPLIER := 1.35
 
 static func calculate_heavy_damage(stats: PlayerStats) -> int:
 	return maxi(int(calculate_physical_damage(stats) * HEAVY_MULTIPLIER), 1)

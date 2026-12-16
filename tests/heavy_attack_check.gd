@@ -114,4 +114,7 @@ func _check_calculator() -> void:
 	var stats: Resource = load("res://scripts/player/player_stats.gd").new()
 	var light: int = calc.call("calculate_physical_damage", stats)
 	var heavy: int = calc.call("calculate_heavy_damage", stats)
-	check(heavy == int(light * 1.8), "CombatCalculator: pesado = leve × 1,8 (%d -> %d)" % [light, heavy])
+	check(heavy == int(light * 1.35), "CombatCalculator: pesado = leve × 1,35 (%d -> %d)" % [light, heavy])
+	# proporção 4:3 (decisão do dev): o Oco (90) cai com 4 leves e com 3 pesados, não com 2
+	check(ceili(90.0 / light) == 4 and ceili(90.0 / heavy) == 3,
+		"Oco: %d leves, %d pesados (esperado 4 e 3)" % [ceili(90.0 / light), ceili(90.0 / heavy)])
