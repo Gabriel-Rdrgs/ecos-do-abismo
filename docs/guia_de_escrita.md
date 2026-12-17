@@ -96,7 +96,9 @@ O Eco-Vagante **não fala**. Os outros falam com ele, e ele ouve. É isso que o 
 - **Estelas:** vozes anônimas de outras épocas, talhadas às pressas ou com cuidado. Cada uma tem quem escreveu
   (assinatura) e o que não conseguiu dizer.
 - **Irmã Liriel:** mansa, acolhedora, de quem cuida. Oferece fechar feridas e **não precisar lembrar**. É doce, e
-  é aí que mora o perigo: a fala dela deve soar boa à primeira leitura.
+  é aí que mora o perigo: a fala dela deve soar boa à primeira leitura. (É a leitura
+  das falas atuais dela, "Aqui ninguém vai te pedir que lembre"; o papel dela no tema se confirma no roteiro do
+  subtexto, 4.1.)
 - **Sábia Elowen:** seca, curiosa, irônica. Fala de livros, páginas e marcas. Pergunta mais do que responde.
 - **Cálamo:** nervoso, gentil, piada sobre o próprio medo. Hesita (reticências). Desenha "a primeira metade"
   dos mapas. Carrega a irmã, Lira, em cada margem.

@@ -213,6 +213,8 @@ Itens organizados por prioridade e área. Cada item deve ser pequeno o suficient
 - [x] Sebo Consagrado na loja da Liriel
 - [x] Cinto de consumíveis (F troca, Q usa; Âmbar é o primeiro) + Elowen (Agulhas de Cristal, Sebo de Lampadário, Gume de Eco)
 - [x] Inventário v2 (abas estilo Souls, autoload `Inventory`, cinto equipável de 5 espaços, Mapa em branco sem mapa): `docs/02_technical/inventario.md`; passos 1.2–1.6 (17/12)
+- [x] Guia de escrita (tom poético, vocabulário, vozes, proibidos, exemplos): `docs/guia_de_escrita.md`, rascunho para o dev aprovar (17/12)
+- [ ] Roteiro do subtexto (4.1), depois a reescrita dos textos em lotes (3.2–3.6, ver seção 10 do guia)
 - [ ] Etapa 2: conferir no jogo o mapa em branco até o Cálamo + save (o grosso entrou no passo 1.5)
 - [ ] Animação própria de arremesso / passar sebo (hoje usa a pose de conjurar)
 - [x] Elowen: Leque de Eco, pergaminho na Fenda Leste, Dardo Errante
