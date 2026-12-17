@@ -68,6 +68,8 @@ var backdrop_scene := "res://scenes/world/ruin_backdrop.tscn"
 var foreground_scene := "res://scenes/world/ruin_foreground.tscn"
 ## Pasta da decoração da área. Arquivo que não existe nela vem das Ruínas (`DECO`): entulho, estátuas...
 var deco_dir := DECO
+## Grãos de poeira em cada facho de luz (LightShaft.dust); 0 = sem poeira (Ruínas).
+var shaft_dust := 0
 
 func begin(node_name: String) -> void:
 	fog_front = 1.0
@@ -409,6 +411,8 @@ func light_shaft(x: float, top_y: float, floor_y: float) -> void:
 	l.position = Vector2(x, top_y)
 	own(l, room.get_node("DecorBack"))
 	l.set("length", floor_y - top_y + 40.0)
+	if shaft_dust > 0:
+		l.set("dust", shaft_dust)
 
 ## Área da visão (VisionTrigger) nas colunas c0..c1, do chão da linha floor_row até 4 tiles acima.
 ## `destination`: sala que a visão marca no mapa.

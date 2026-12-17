@@ -36,6 +36,22 @@ func _ready() -> void:
 		var npc := (load(NPCS[npc_id]) as PackedScene).instantiate() as Node2D
 		npc.position = NPC_OFFSETS.get(npc_id, NPC_OFFSET)
 		add_child(npc)
+		if kind == "capela": # com a Liriel na Capela, as velas do altar ficam acesas
+			_light_altar()
+
+## As duas velas do altar da Capela (pavios em px da arte, 201 x 120, desenhada com altura 60).
+func _light_altar() -> void:
+	var flames := CandleFlames.new()
+	flames.name = "VelasDoAltar"
+	flames.points = PackedVector2Array([Vector2(-25.25, -55.5), Vector2(22.75, -53.0)])
+	flames.flame_height = 5.0
+	flames.glow_radius = 12.0
+	add_child(flames)
+	var moths := MothSwarm.new()
+	moths.name = "Mariposas"
+	moths.position = Vector2(-25, -66)
+	moths.count = 2
+	add_child(moths)
 
 func _draw() -> void:
 	if ART.has(kind):

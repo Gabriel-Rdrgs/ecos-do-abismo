@@ -133,13 +133,16 @@ var _next_ui := 0
 var _ambience: AudioStreamPlayer
 var _bed: AudioStreamPlayer
 var _ambience_id: StringName = &""
-var _ambience_tween: Tween
+var _layer_path: Dictionary = {} # camada de ambiente -> caminho do arquivo que ela toca
+## Fades de música e ambiente (_fade): tocador -> ganho atual (0..1), volume cheio (dB), Tween.
+var _gain: Dictionary = {}
+var _base_db: Dictionary = {}
+var _fades: Dictionary = {}
 var _whispers: AmbientWhispers
 ## Dois tocadores de música: um sai enquanto o outro entra (fade cruzado).
 var _music: Array[AudioStreamPlayer] = []
 var _music_active := 0
 var _music_id: StringName = &""
-var _music_tweens: Dictionary = {} # tocador -> Tween
 var _area_music: StringName = &""
 var _resume_timer: Timer
 var _pause_tween: Tween
@@ -231,58 +234,64 @@ func _start(p: Node, stream: AudioStream, volume: float, pitch: float) -> void:
 	p.set(&"pitch_scale", pitch)
 	p.call(&"play")
 
-## Fundo em laço. Pedir o mesmo que já toca não faz nada (a sala seguinte continua o vento).
-## id vazio = silêncio (com fade).
-func play_ambience(id: StringName, fade: float = 1.5) -> void:
+## Fundo da área: o laço (vento), a camada de baixo (bed), os sussurros e a música da área.
+## Pedir o mesmo que já toca não faz nada (a sala seguinte continua o vento). id vazio = silêncio.
+## Trocar de área MISTURA (dev, 17/12): a música nova entra enquanto a velha sai, em `fade * 2` s, com
+## volume constante na soma (curvas de potência igual, `_fade`); uma camada que é o mesmo arquivo nas
+## duas áreas (o vento) continua sem recomeçar; a que muda sai devagar e a nova entra devagar.
+func play_ambience(id: StringName, fade: float = 3.0) -> void:
 	if id == _ambience_id:
 		return
 	_ambience_id = id
-	if _ambience_tween != null:
-		_ambience_tween.kill()
-	_ambience_tween = create_tween()
-	if _ambience.playing or _bed.playing:
-		_ambience_tween.tween_property(_ambience, "volume_db", -60.0, fade * 0.5)
-		_ambience_tween.parallel().tween_property(_bed, "volume_db", -60.0, fade * 0.5)
-		_ambience_tween.tween_callback(_ambience.stop)
-		_ambience_tween.tween_callback(_bed.stop)
-	if id == &"" or not AMBIENCE.has(id):
-		_whispers.set_folder("")
-		return
-	var info: Dictionary = AMBIENCE[id]
+	var info: Dictionary = AMBIENCE.get(id, {})
 	_whispers.set_folder(str(info.get("whispers", "")))
 	_area_music = info.get("music", &"")
 	_resume_timer.stop()
 	play_music(_area_music, fade * 2.0)
-	var stream := load(SFX_DIR + str(info["loop"]) + ".wav") as AudioStreamWAV
+	var loop := str(info.get("loop", ""))
+	_swap_layer(_ambience, SFX_DIR + loop + ".wav" if loop != "" else "", 0.0, fade)
+	_swap_layer(_bed, str(info.get("bed", "")), float(info.get("bed_volume", 0.0)), fade)
+
+## Troca o que uma camada de ambiente toca. Mesmo arquivo: continua (só ajusta o volume). Outro: a velha
+## some em `fade` s e a nova entra em `fade` s. Caminho vazio: só some.
+func _swap_layer(player: AudioStreamPlayer, path: String, volume_db: float, fade: float) -> void:
+	if path == str(_layer_path.get(player, "")) and player.playing:
+		_fade(player, volume_db, 1.0, fade, false)
+		return
+	_layer_path[player] = path
+	var stream := _load_loop(path)
+	if not player.playing:
+		_start_layer(player, stream, volume_db, fade)
+		return
+	var tween := _fade(player, float(_base_db.get(player, 0.0)), 0.0, fade, true)
+	tween.tween_callback(_start_layer.bind(player, stream, volume_db, fade))
+
+func _start_layer(player: AudioStreamPlayer, stream: AudioStream, volume_db: float, fade: float) -> void:
 	if stream == null:
 		return
-	stream = stream.duplicate() as AudioStreamWAV
-	stream.loop_mode = AudioStreamWAV.LOOP_FORWARD
-	stream.loop_begin = 0
-	stream.loop_end = int(stream.get_length() * stream.mix_rate)
-	_ambience_tween.tween_callback(_start_ambience.bind(_ambience, stream))
-	_ambience_tween.tween_property(_ambience, "volume_db", 0.0, fade)
-	var bed := _load_bed(str(info.get("bed", "")))
-	if bed != null:
-		_ambience_tween.parallel().tween_callback(_start_ambience.bind(_bed, bed))
-		_ambience_tween.parallel().tween_property(_bed, "volume_db", float(info.get("bed_volume", 0.0)), fade)
+	player.stream = stream
+	_apply_gain(0.0, player)
+	player.play()
+	_fade(player, volume_db, 1.0, fade, false)
 
-## Camada de baixo em laço (.ogg). Cópia, para o laço não mudar o arquivo importado.
-func _load_bed(path: String) -> AudioStream:
+## Laço de ambiente: .wav (o vento, sintetizado) ou .ogg (a camada de baixo). Cópia com o laço ligado,
+## para não mudar o arquivo importado.
+func _load_loop(path: String) -> AudioStream:
 	if path.is_empty():
 		return null
-	var ogg := load(path) as AudioStreamOggVorbis
-	if ogg == null:
-		push_warning("[AudioManager] camada de ambiente não encontrada: %s" % path)
-		return null
-	ogg = ogg.duplicate() as AudioStreamOggVorbis
-	ogg.loop = true
-	return ogg
-
-func _start_ambience(player: AudioStreamPlayer, stream: AudioStream) -> void:
-	player.stream = stream
-	player.volume_db = -60.0
-	player.play()
+	var res := load(path)
+	if res is AudioStreamWAV:
+		var wav := (res as AudioStreamWAV).duplicate() as AudioStreamWAV
+		wav.loop_mode = AudioStreamWAV.LOOP_FORWARD
+		wav.loop_begin = 0
+		wav.loop_end = int(wav.get_length() * wav.mix_rate)
+		return wav
+	if res is AudioStreamOggVorbis:
+		var ogg := (res as AudioStreamOggVorbis).duplicate() as AudioStreamOggVorbis
+		ogg.loop = true
+		return ogg
+	push_warning("[AudioManager] laço de ambiente não encontrado: %s" % path)
+	return null
 
 func ambience_id() -> StringName:
 	return _ambience_id
@@ -299,7 +308,7 @@ func play_music(id: StringName, fade: float = 2.0) -> void:
 	_resume_timer.stop()
 	var old := _music[_music_active]
 	if old.playing:
-		_fade_music(old, -60.0, fade, true)
+		_fade(old, float(_base_db.get(old, 0.0)), 0.0, fade, true)
 	if id == &"" or not MUSIC.has(id):
 		return
 	var info: Dictionary = MUSIC[id]
@@ -313,9 +322,9 @@ func play_music(id: StringName, fade: float = 2.0) -> void:
 	_music_active = 1 - _music_active
 	var next := _music[_music_active]
 	next.stream = ogg
-	next.volume_db = -60.0
+	_apply_gain(0.0, next)
 	next.play()
-	_fade_music(next, float(info.get("volume", 0.0)), fade, false)
+	_fade(next, float(info.get("volume", 0.0)), 1.0, fade, false)
 
 ## A música da área atual (a do ambiente), com fade.
 func resume_area_music(fade: float = 3.0) -> void:
@@ -334,15 +343,27 @@ func music_position() -> float:
 	var p := _music[_music_active]
 	return p.get_playback_position() if p.playing else 0.0
 
-func _fade_music(player: AudioStreamPlayer, to_db: float, time: float, stop_after: bool) -> void:
-	var old_tween: Tween = _music_tweens.get(player)
+## Leva o "ganho" (0 = mudo, 1 = volume cheio `base_db`) do tocador até `to_gain` em `time` s.
+## Curvas de potência igual (seno): quem entra sobe rápido no começo, quem sai desce devagar no começo;
+## numa troca, a soma das duas fica com o mesmo volume, sem o "buraco" no meio de um fade em dB.
+## Devolve o Tween (para emendar algo depois). stop_after: para o tocador no fim.
+func _fade(player: AudioStreamPlayer, base_db: float, to_gain: float, time: float, stop_after: bool) -> Tween:
+	_base_db[player] = base_db
+	var old_tween: Tween = _fades.get(player)
 	if old_tween != null:
 		old_tween.kill()
+	var from: float = _gain.get(player, 0.0) if player.playing else 0.0
 	var tween := create_tween()
-	tween.tween_property(player, "volume_db", to_db, maxf(time, 0.01))
+	tween.tween_method(_apply_gain.bind(player), from, to_gain, maxf(time, 0.01)) \
+		.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT if to_gain > from else Tween.EASE_IN)
 	if stop_after:
 		tween.tween_callback(player.stop)
-	_music_tweens[player] = tween
+	_fades[player] = tween
+	return tween
+
+func _apply_gain(gain: float, player: AudioStreamPlayer) -> void:
+	_gain[player] = gain
+	player.volume_db = float(_base_db.get(player, 0.0)) + linear_to_db(maxf(gain, 0.001))
 
 ## Pausa: o som do jogo (efeitos, ambiente, música) baixa e fica abafado; os menus não.
 func set_paused_mix(paused: bool, time: float = 0.25) -> void:

@@ -25,6 +25,7 @@ func _run() -> void:
 	backdrop_scene = "res://scenes/world/santuario_backdrop.tscn"
 	foreground_scene = "res://scenes/world/santuario_foreground.tscn"
 	deco_dir = "res://assets/sprites/world/santuario/"
+	shaft_dust = 40
 
 	# S1. Escada do Peregrino (1 x 3,3 telas): sobe da sala 9 das Ruínas até a Praça, em zigue-zague.
 	#     Andar 1: vão de 7 que só passa com pulo + dash (o Dash acabou de ser ganho). Andar 2: laje fixa;
@@ -44,8 +45,8 @@ func _run() -> void:
 	deco("estatua_colosso.png", cx(12), fy(4), true)
 	deco("estatua_colosso.png", cx(4), fy(-23), true)
 	deco("deco_entulho.png", cx(4), fy(4))
-	deco("deco_lampiao.png", cx(21), fy(-23))
-	deco("deco_velas.png", cx(2), fy(-36))
+	lampiao(cx(21), fy(-23))
+	velas(cx(2), fy(-36))
 	finish("santuario_01_escada.tscn", 24, fy(-40.5), fy(8))
 
 	# S2. Praça da Âncora (5 x 1,8 telas): a Âncora principal aos pés de um Colosso sentado (a cena das
@@ -91,7 +92,7 @@ func _run() -> void:
 	door_right(96, 8, "santuario_02_praca.tscn")
 	deco("deco_entulho.png", cx(2), fy(10)) # a passagem do Pântano, desmoronada
 	deco("deco_coluna_caida.png", cx(6), fy(10))
-	deco("deco_lampiao.png", cx(20), fy(10))
+	lampiao(cx(20), fy(10))
 	deco("deco_peregrino.png", cx(72), fy(8))
 	deco("deco_cajados.png", cx(88), fy(8)) # cajados de peregrinos e uma lápide
 	deco("estatua_colosso.png", cx(34), fy(9), true)
@@ -111,8 +112,8 @@ func _run() -> void:
 	lore_stone("estela_fenda", cx(81) + 16, fy(14))
 	deco("deco_entulho.png", cx(93), fy(8)) # a passagem das Cavernas, desmoronada
 	deco("deco_sino_caido.png", cx(89), fy(8)) # um sino que caiu da torre
-	deco("deco_lampiao.png", cx(14), fy(8))
-	deco("deco_velas.png", cx(70), fy(8))
+	lampiao(cx(14), fy(8))
+	velas(cx(70), fy(8))
 	deco("estatua_colosso.png", cx(48), fy(8), true)
 	hang("deco_estandarte.png", cx(20), fy(-2))
 	finish("santuario_04_fenda.tscn", 96, fy(-2.5), fy(14.5))
@@ -158,6 +159,52 @@ func _run() -> void:
 	hang("deco_sineta.png", cx(16), fy(-48))
 	finish("santuario_05_torre.tscn", 48, fy(-66.5), fy(8))
 	quit()
+
+## Velas da área (deco_velas) acesas: CandleFlames nos seis pavios (px da textura 66 x 60).
+const VELAS_PAVIOS := [Vector2(25, 3), Vector2(15.5, 13), Vector2(37.5, 14.5), Vector2(32, 24), Vector2(23.5, 35), Vector2(49, 33)]
+## Lampião (deco_lampiao, 50 x 184): o meio do vidro, em px da textura.
+const LAMPIAO_VIDRO := Vector2(24, 54)
+
+## Velas acesas, com mariposas em volta (`moths` = quantas).
+func velas(x: float, y: float, moths := 2) -> void:
+	deco("deco_velas.png", x, y)
+	var s := room.get_node("Decor").get_child(-1) as Sprite2D
+	var pts := PackedVector2Array()
+	for p: Vector2 in VELAS_PAVIOS:
+		pts.append(p - Vector2(33, 60)) # textura -> local do sprite (a base está no chão)
+	_flames(s, pts, 9.0, 18.0)
+	_moths(s, Vector2(37, 10) - Vector2(33, 60), moths)
+
+## Lampião aceso: chaminha e o vidro todo brilhando, e mariposas.
+func lampiao(x: float, y: float, moths := 3) -> void:
+	deco("deco_lampiao.png", x, y)
+	var s := room.get_node("Decor").get_child(-1) as Sprite2D
+	var glass := LAMPIAO_VIDRO - Vector2(25, 184)
+	var f := _flames(s, PackedVector2Array([glass + Vector2(0, 10)]), 14.0, 0.0)
+	f.set("halo_center", glass)
+	f.set("halo_radius", 40.0)
+	_moths(s, glass, moths)
+
+func _flames(sprite: Sprite2D, pts: PackedVector2Array, height: float, glow: float) -> Node2D:
+	var f := Node2D.new()
+	f.name = "Chamas"
+	f.set_script(load("res://scripts/world/candle_flames.gd"))
+	own(f, sprite)
+	f.set("points", pts)
+	f.set("flame_height", height)
+	f.set("glow_radius", glow)
+	return f
+
+## Mariposas no mundo (fora do sprite, para não encolher com a escala dele), em volta do ponto da textura.
+func _moths(sprite: Sprite2D, tex_point: Vector2, n: int) -> void:
+	if n <= 0:
+		return
+	var m := Node2D.new()
+	m.name = "Mariposas" + sprite.name
+	m.set_script(load("res://scripts/world/moth_swarm.gd"))
+	m.position = sprite.position + tex_point * sprite.scale
+	own(m, room.get_node("Decor"))
+	m.set("count", n)
 
 ## Começa a sala: lê o mapa e põe as letras.
 func begin_room(node_name: String, map_file: String) -> void:
