@@ -426,6 +426,26 @@ Roteiro e texto: `docs/01_game_design/roteiro_cutscenes.md`; prompts das artes: 
   - `bell_prop.gd` (`BellProp`): o sino. `echo_draft.gd` (`EchoDraft`): o **Sopro do Eco**, coluna de fagulhas teal (somada como luz) nos poços que dá para subir, com uma rajada em volta do player quando ele pula para dentro.
 - Teste: `tests/santuario_route_check.gd`.
 
+### Vila Cerrada (`feat/vila`)
+- Layout, decisões e mapas: `docs/01_game_design/layout_vila.md` (imagens `layout_vila*.png`, de `tools/levels/vila/render_vila.py`). Inimigos: `docs/01_game_design/inimigos_vila.md`. Prompts de arte: `docs/05_ai_handoffs/prompts_arte_vila.md`.
+- `tools/levels/build_vila.gd` (estende `level_builder.gd`) → `scenes/world/vila/vila_0X_*.tscn` a partir de `tools/levels/vila/0X_*.txt` (os mapas saem de `python3 tools/levels/vila/gen_mapas.py tools/levels/vila`). Rodar: `godot --headless --path . -s res://tools/levels/build_vila.gd`. Letras só da Vila: `v` Vagante Partido, `l` Lanterneiro Oco, `C` Carrasco (posto por `carrasco_arena()`, fora do nó `Enemies`: chefe não renasce). Ambiente `&"vila"` (`AudioManager.AMBIENCE`, só o vento por enquanto). Arte provisória: terreno das Ruínas, céu do Santuário nas salas abertas, decoração do Santuário/Ruínas.
+  - Ligações: V1 (porta da direita) → `santuario_05_torre.tscn` entrada `porta_esq` (o lado do Santuário é aberto depois do merge); V1 ↔ V2 ↔ V3 ↔ V5 por portas; V2 → V4 pela boca do porão (`shaft_down`) e V4 → V2 pelo poço com o Sopro do Eco (`shaft_up`). A V5 acaba na quebra da ponte (`KillZone` no vale).
+  - Helpers do `build_vila.gd`: `facade()`, `door_voice()`, `camera_peek()`, `carrasco_arena()`, `area_title()` (cópia do Santuário: os geradores não dependem um do outro).
+- Peças (`scripts/world/vila_*.gd`, visual provisório em `_draw`):
+  - `vila_shutters.gd` (`VilaShutters`): fachada com janelas acesas que fecham em onda (`Timer`) quando o player chega a `trigger_distance`; `keep_lit_flag`/`keep_lit_window` deixa uma acesa (casa da Dália, com `carrasco_vencido`).
+  - `vila_door_voice.gd` (`VilaDoorVoice`, Area2D Mask 1): "Escutar" (`WorldPrompt`) abre `data/dialog/<dialog_id>.tres` no `DialogBox`; `alt_dialog_id` vale com a marca `alt_flag` ou quando o nó `alt_when_gone` saiu da sala (o portão da V1 aberto).
+  - `vila_camera_peek.gd` (`VilaCameraPeek`): dentro da zona troca o `look_ahead_distance` da `GameCamera` (e volta ao sair).
+  - `vila_arena_gate.gd` (`VilaArenaGate`, estende `BossGate`): começa aberto, fecha no `awakened` do chefe, abre quando ele morre.
+  - `vila_boss_drop.gd` (`VilaBossDrop`): a Chave do Elevador (`AbilityPickup`, `ability_id = chave_elevador`) fica escondida até o chefe cair e aparece onde ele morreu; pegar marca `chave_elevador` (o item `data/items/chave_elevador.tres`, categoria KEY, aparece em Objetos). O painel da S4 continua checando `player.abilities`; a aba Habilidades do inventário só lista itens da categoria ABILITY.
+- Inimigos (`scripts/enemy/vila_*.gd`, `scenes/enemy/vila_*.tscn`):
+  - **Golpe segurado** (`EnemyBase`, bloco no fim do arquivo): `windup_min`/`windup_max` → `roll_windup(padrão)` sorteia o aviso (sem sorteio quando `windup_max <= 0`: os inimigos antigos não mudam); `start_hold_tremor(duração, atraso)`/`stop_hold_tremor()` tremem o nó `Visual` durante a espera.
+  - `VilaPartido` (estende `EnemyBasic`, cena herdada de `enemy_basic.tscn` com a folha do Oco em cinza): aviso 0,35–1,0 s, segundo corte (`second_cut_chance`), recuo com rastro depois de 2 golpes seguidos (usa o knockback).
+  - `VilaLanterneiro` (estende `EnemyBase`; visual `VilaLanterneiroVisuals` com a lanterna em `_draw`): estados IDLE/WALK/THROW_*/SWING_*/RECOVER; `blocked(dir)` por raycast; `throw_flask()` usa `VilaFrasco.launch_velocity()`.
+  - Projéteis: `vila_frasco` (Area2D Layer 32 / Mask 4+16, arco com `fall_gravity`, não se apara, quebra e põe fogo no chão achado por raycast) e `vila_fogo` (Layer 32 / Mask 4, 3 s, dano a cada `tick_time` em quem está em cima).
+  - `VilaCarrasco` (chefe, `DEFEATED_FLAG := "carrasco_vencido"`): estados DORMANT/WALK/TURN/CHOP_*/SWEEP_*/GRAB_*/CHAIN_*/PARRIED/STAGGER/DEAD; aparáveis só CHOP e SWEEP (`is_parryable`); fase 2 em 50% (a corrente: `ChainHitbox` move a forma até `chain_length`, limitada pela parede). `BossHealthBar` ("Carrasco"). Música provisória: `guardiao_1` (a trilha própria espera o ok do dev). Visual provisório `VilaCarrascoVisuals` em `_draw`.
+- Sons provisórios (`AudioManager.SOUNDS`, fim da lista): `vila_*` e `carrasco_*` reaproveitam arquivos que já existem.
+- Testes: `tests/vila_route_check.gd` (rota de porta a porta, chave no save, nada solto no ar, saídas com entrada), `tests/vila_carrasco_check.gd`, `tests/enemy_rhythm_check.gd`.
+
 ### Save em disco
 - `scripts/autoload/save_manager.gd` (autoload `SaveManager`, registrado **antes** do `GameManager`): só lê e grava o arquivo.
   - `save_game(data)`, `load_game() -> Dictionary` (`{}` se não houver save, se estiver corrompido, de outra versão ou se a fase não existir mais), `has_save()`, `delete_save()`.

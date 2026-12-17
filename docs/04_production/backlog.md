@@ -271,8 +271,9 @@ Ver `docs/05_ai_handoffs/trabalho_paralelo.md`.
 - [ ] Polimento do Santuário (atmosfera, chama da Âncora, som, acabamento)
 
 ### Vila Cerrada (`feat/vila`)
-- [ ] Layout da Vila (aprovado pelo dev) e as 5 salas
-- [ ] Inimigos da Vila (Vagante Partido, Lanterneiro Oco) e o Carrasco
+- [x] Layout da Vila (aprovado pelo dev) e as 5 salas
+- [x] Inimigos da Vila (Vagante Partido, Lanterneiro Oco) e o Carrasco; a Chave do Elevador cai dele
+- [ ] Arte da Vila (prompts prontos em `prompts_arte_vila.md`) e a música da Vila e do Carrasco (esperam o dev)
 - [ ] `WeaponData` (a espada vira dados, sem mudar o jogo) e troca de arma na Âncora
 - [ ] Machado: a pedra onde ele está cravado, item e integração; chave do elevador
 

@@ -6,6 +6,11 @@
 #### Santuário (`feat/santuario-polish`)
 
 #### Vila Cerrada (`feat/vila`)
+- **As 5 salas da Vila Cerrada** (layout aprovado em `docs/01_game_design/layout_vila.md`): V1 Portões Fechados (sobe a torre de vigia, passa pela muralha e abre o portão por dentro), V2 Ruas de Lótus (três terraços, a Âncora, a sacada que pede Pulo Duplo), V3 Capela da Lótus (a torre da capela e a câmara do sino com um Fragmento de Memória), V4 Porão do Coletor (a arena do Carrasco e um nicho secreto atrás da parede rachada) e V5 Ponte Partida (13 telas de vãos, guarita, pilares e a quebra que só a Investida vai passar). Ligadas à Torre do Sino do Santuário pela V1. Arte provisória.
+- **Inimigos novos:** o **Vagante Partido** (golpe segurado com tempo sorteado: espere a lâmina e apare; às vezes um segundo corte; recua depois de apanhar duas vezes) e o **Lanterneiro Oco** (joga frascos de óleo que não se aparam e deixam o chão em chamas; foge de perto).
+- **O Carrasco**, mini-chefe do porão: machado segurado, varredura rápida e baixa, agarrão se você ficar colado e, na metade da vida, o machado na corrente. Vencido, deixa a **Chave do Elevador** (liga o elevador da Fenda Leste) e abre a câmara da pedra.
+- **A Vila fecha as portas:** as janelas fecham em onda quando você chega; atrás de algumas portas dá para **Escutar** os moradores. Na quebra da Ponte a câmera mostra o outro lado.
+- Testes novos: `tests/vila_route_check.gd`, `tests/vila_carrasco_check.gd`, `tests/enemy_rhythm_check.gd`.
 
 #### Cavernas de Cristal (`feat/cavernas`)
 
