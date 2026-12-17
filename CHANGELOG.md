@@ -8,6 +8,13 @@
 #### Vila Cerrada (`feat/vila`)
 
 #### Cavernas de Cristal (`feat/cavernas`)
+- **As 8 salas das Cavernas de Cristal** (K1 Galeria → K8 Descida), geradas por `tools/levels/build_cavernas.gd` a partir dos mapas de `tools/levels/cavernas/`; porta da K1 para a Fenda Leste (entrada `porta_dir`, que o Santuário ainda vai abrir). Cenário desenhado em código (tiles, fundo em camadas, escuridão, cristal que quebra com investida, parede lisa da Garra) e ambiente sonoro próprio.
+- **Inimigos:** Golem de Cristal (lento, golpe que prende no chão, costas expostas), Eco Retido (um corte falso antes do verdadeiro: só o verdadeiro se apara) e Prisma Vigia (feixe laranja que quica no teto espelhado; devolve magia).
+- **Lapidário** (mini-chefe da Mina): cortes rápidos, estocada que deixa as costas abertas, X segurado (parry atordoa), lascas do teto; a arena tranca.
+- **Cristal Vivo** (chefe do Coração Refletido): núcleo fechado que resiste à espada e devolve magia; abre com parry no reflexo do Vagante ou com o chefe atordoado; mão gigante que fica presa no chão, espinhos, feixe; fase 2 com dois reflexos e feixe que quica.
+- Recompensa do chefe: **Garra** (tela de nova habilidade; o movimento no player entra depois do merge da Vila), **Fragmento da Chama II** e uma visão curta de 4 quadros.
+- Testes novos: `cavernas_rooms_check`, `cavernas_enemies_check`, `cavernas_bosses_check`, `cavernas_route_check` (da porta do Santuário até a arena do Cristal Vivo, e de volta).
+- Prompts de arte em `docs/05_ai_handoffs/prompts_arte_cavernas.md`.
 
 
 ### Added

@@ -277,8 +277,12 @@ Ver `docs/05_ai_handoffs/trabalho_paralelo.md`.
 - [ ] Machado: a pedra onde ele está cravado, item e integração; chave do elevador
 
 ### Cavernas de Cristal (`feat/cavernas`)
-- [ ] Layout das Cavernas (aprovado pelo dev) e as salas
-- [ ] Inimigos das Cavernas, o Lapidário e o Cristal Vivo (Garra)
+- [x] Layout das Cavernas (aprovado pelo dev) e as salas
+- [x] Inimigos das Cavernas, o Lapidário e o Cristal Vivo (Garra: lado do chefe, cerimônia e save)
+- [ ] Garra no player (agarrar parede lisa, escorregar, pular dela): depois do merge da Vila
+- [ ] Frases dos cristais de eco (texto mostrado ao dev antes)
+- [ ] Arte final das Cavernas (prompts em `docs/05_ai_handoffs/prompts_arte_cavernas.md`)
+- [ ] Mapa do mundo com as Cavernas (`AREAS` do `build_world_map.gd`) quando a S4 tiver a `porta_dir`
 - [ ] Lâminas Gêmeas: o túmulo, item e integração (depois do `WeaponData` da Vila)
 - [ ] Garra numa área antiga: parede lisa + nicho nas Ruínas (dev, 17/12: escolha deste chat)
 - [ ] Depois (fora desta rodada): melhoria da Garra que deixa escalar qualquer parede (dev, 17/12; onde, a decidir)
