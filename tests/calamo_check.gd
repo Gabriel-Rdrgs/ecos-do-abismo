@@ -53,7 +53,14 @@ func _run() -> void:
 	calamo.call("talk")
 	var menu: Node = current_scene.get_node_or_null("NpcMenu")
 	check(menu != null and _box() == null, "depois dos mapas: falar abre o menu (Conversar / Comprar / Sair)")
+	var first_greeting := ""
 	if menu != null:
+		first_greeting = str(menu.get("greeting"))
+		check(first_greeting != "" and not menu.call("is_greeting_done"), "o menu abre com uma saudação sendo digitada")
+		check((menu.get("buttons") as Array)[0].modulate.a < 0.1, "as opções só entram depois da saudação")
+		menu.call("complete_greeting")
+		await create_timer(0.4).timeout
+		check((menu.get("buttons") as Array)[0].modulate.a > 0.9, "E completa a saudação e as opções aparecem")
 		menu.call("_choose", &"talk")
 	await create_timer(0.1).timeout
 	var box: Node = _box()
@@ -63,6 +70,7 @@ func _run() -> void:
 	await create_timer(0.5).timeout
 	calamo.call("talk")
 	menu = current_scene.get_node_or_null("NpcMenu")
+	check(menu != null and str(menu.get("greeting")) != first_greeting, "na visita seguinte, outra saudação")
 	if menu != null:
 		menu.call("_choose", &"shop")
 	await create_timer(0.1).timeout

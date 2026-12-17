@@ -43,6 +43,7 @@ var _desc: Label
 var _lore: Label
 var _status: Label
 var _closing := false
+var _content: Control # tudo menos o fundo escuro: entra subindo (UiAnim)
 
 static func open(tree: SceneTree, shop_data: ShopData, buyer: Player) -> ShopScreen:
 	var screen := ShopScreen.new()
@@ -117,11 +118,22 @@ func _build() -> void:
 	keys.position = Vector2(780, 558)
 	_root.add_child(keys)
 
+	_content = Control.new()
+	_content.name = "Content"
+	_content.size = SCREEN
+	_content.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	for child in _root.get_children():
+		if child != shade:
+			_root.remove_child(child)
+			_content.add_child(child)
+	_root.add_child(_content)
+
 func _ready() -> void:
 	get_tree().paused = true
 	AudioManager.play(&"ui_open")
-	_root.modulate.a = 0.0
-	create_tween().tween_property(_root, "modulate:a", 1.0, 0.2)
+	UiAnim.fade_in(_root, 0.2)
+	UiAnim.enter(_content, UiAnim.RISE, 0.05)
+	UiAnim.cascade(rows, 0.15)
 	if not rows.is_empty():
 		rows[0].grab_focus.call_deferred()
 	_refresh()
@@ -251,6 +263,7 @@ func close() -> void:
 	var tween := create_tween()
 	tween.tween_property(_root, "modulate:a", 0.0, 0.2)
 	tween.tween_callback(_finish)
+	UiAnim.leave(_content)
 
 func _finish() -> void:
 	get_tree().paused = false

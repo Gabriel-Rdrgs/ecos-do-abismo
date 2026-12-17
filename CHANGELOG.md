@@ -3,6 +3,8 @@
 ## [Unreleased]
 
 ### Added
+- **NPCs cumprimentam antes do menu**: Liriel, Elowen e Cálamo dizem uma fala curta (4 por NPC, uma por visita) no alto da placa; as opções entram depois, em cascata (E pula a fala).
+- **Telas animadas** (`UiAnim`): menu de NPC, conversa, loja, pausa (e Som) e inventário/mapa aparecem com fade e um deslize curto para cima; listas entram em cascata; menu de NPC, conversa e loja somem descendo.
 - **Cálamo: "nada à venda"**: depois de dar os mapas, falar com ele abre o mesmo menu da Liriel e da Elowen (Conversar / Comprar / Sair). Conversar repete as conversas curtas; Comprar dá a fala "Ainda não comecei nenhum outro. Volte quando eu tiver criado coragem." (`calamo_nada_a_venda`). A loja de mapas de verdade entra com a Vila.
 - **Arte de verdade dos ícones da loja**: Luz Reconfortante, Lâmina Sagrada, Agulhas de Cristal, Sebo Consagrado, Sebo de Lampadário, Gume de Eco, Leque de Eco e Dardo Errante trocam os provisórios, e a agulha arremessada ganhou sprite pintado. Novo comando `python3 tools/art/process_art.py loja` (recorte para fundo liso cinza, que deixa o brilho semitransparente); `placeholder_icons.py` não sobrescreve mais esses.
 - **Arcanas da Elowen e o pergaminho da Fenda** (proposta aprovada):

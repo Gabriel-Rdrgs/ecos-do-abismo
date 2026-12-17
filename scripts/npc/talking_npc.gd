@@ -93,11 +93,11 @@ func talk() -> void:
 	else:
 		open_dialog()
 
-## "Conversar / Comprar / Sair".
+## "Conversar / Comprar / Sair", com uma saudação curta em cima (data/dialog/<npc>_saudacao.tres).
 func open_menu() -> void:
 	var shop := ShopData.find(shop_id)
 	var menu := NpcMenu.open(get_tree(), shop.keeper_name if shop != null else npc_id,
-		[[&"talk", "Conversar"], [&"shop", "Comprar"]])
+		[[&"talk", "Conversar"], [&"shop", "Comprar"]], DialogData.next_line_of("%s_saudacao" % npc_id))
 	_box = menu
 	menu.chosen.connect(_on_menu_chosen)
 	_hold_while_open()

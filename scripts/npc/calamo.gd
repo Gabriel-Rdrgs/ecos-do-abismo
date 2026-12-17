@@ -80,9 +80,10 @@ func talk() -> void:
 	else:
 		open_dialog(FIRST_TALK)
 
-## "Conversar / Comprar / Sair".
+## "Conversar / Comprar / Sair", com uma saudação curta em cima (calamo_saudacao).
 func open_menu() -> void:
-	var menu := NpcMenu.open(get_tree(), KEEPER_NAME, [[&"talk", "Conversar"], [&"shop", "Comprar"]])
+	var menu := NpcMenu.open(get_tree(), KEEPER_NAME, [[&"talk", "Conversar"], [&"shop", "Comprar"]],
+		DialogData.next_line_of("calamo_saudacao"))
 	_box = menu
 	menu.chosen.connect(_on_menu_chosen)
 	_hold_while_open()

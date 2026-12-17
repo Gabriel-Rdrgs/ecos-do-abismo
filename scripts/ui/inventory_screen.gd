@@ -9,6 +9,8 @@ class_name InventoryScreen
 ## Select de novo, Esc/B ou "Voltar" fecham. Não abre por cima de outro menu (jogo já pausado).
 ## Nós: Shade (fundo escuro) e Inventory (InventoryPanel, que monta a lista e o detalhe).
 ## Fica dentro da cena do PauseMenu, então toda sala que tem o menu de pausa também tem o inventário.
+## Entrada animada (UiAnim): o fundo escurece, as abas aparecem e o painel sobe; trocar de aba faz o
+## painel novo subir um pouco. Fechar é na hora (o estado "aberto" é a visibilidade dos painéis).
 
 const TAB_INVENTORY := 0
 const TAB_MAP := 1
@@ -99,6 +101,8 @@ func open(player: Player, start_tab: int = -1) -> void:
 	get_tree().paused = true
 	AudioManager.set_paused_mix(true)
 	AudioManager.play(&"ui_open")
+	UiAnim.fade_in(shade, 0.2)
+	UiAnim.fade_in(_tab_bar, 0.2, 0.05)
 	set_tab(last_tab if start_tab < 0 else start_tab)
 
 ## Mostra a aba (sem fechar a tela).
@@ -109,8 +113,10 @@ func set_tab(index: int) -> void:
 	map_panel.visible = false
 	if index == TAB_MAP:
 		map_panel.open(_player)
+		UiAnim.enter(map_panel, 14.0, 0.0, 0.22)
 	else:
 		inventory.open(_player)
+		UiAnim.enter(inventory, 14.0, 0.0, 0.22)
 	for i in _tab_labels.size():
 		_tab_labels[i].add_theme_color_override("font_color", COLOR_ON if i == index else COLOR_OFF)
 

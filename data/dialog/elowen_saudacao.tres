@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="DialogData" format=3]
+
+[ext_resource type="Script" path="res://scripts/systems/dialog_data.gd" id="1_dialog"]
+
+[resource]
+script = ExtResource("1_dialog")
+id = "elowen_saudacao"
+speaker = "Sábia Elowen"
+lines = PackedStringArray("Hm. Passos de quem desceu fundo. O que traz?", "Não precisa se anunciar. Seu eco chega antes de você.", "Uma pergunta, uma compra ou um silêncio? Os três custam.", "Fale. Eu estava lendo, mas o livro espera. Ele não tem pressa.")

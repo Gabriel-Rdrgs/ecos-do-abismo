@@ -101,8 +101,7 @@ func _label(text: String, size: int, color: Color) -> Label:
 func _ready() -> void:
 	get_tree().paused = true
 	AudioManager.play(&"ui_open")
-	_root.modulate.a = 0.0
-	create_tween().tween_property(_root, "modulate:a", 1.0, 0.2)
+	UiAnim.enter(_root, 14.0)
 	next_line()
 
 ## Fala inteira na tela?
@@ -160,9 +159,7 @@ func close() -> void:
 	_closing = true
 	_type_timer.stop()
 	AudioManager.play(&"ui_back")
-	var tween := create_tween()
-	tween.tween_property(_root, "modulate:a", 0.0, 0.2)
-	tween.tween_callback(_finish)
+	UiAnim.leave(_root, _finish, 0.2)
 
 func _finish() -> void:
 	get_tree().paused = false
