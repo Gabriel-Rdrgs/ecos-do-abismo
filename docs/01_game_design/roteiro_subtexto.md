@@ -270,12 +270,18 @@ passo dela que ele não viu.
 
 | Etapa | Quando | O que acontece | Fala-chave (rascunho) |
 |---|---|---|---|
-| 1. A 1ª marca | aprofundamento ouvido; **lugar a definir** (era a sacada da sala 3, mas o atalho 7 → 3 continua fechado, dev 17/12) | um círculo com uma flecha, riscado na pedra. Ele põe a marca no mapa dele | "É dela. Ela marcava assim para eu achar o caminho. Eu nunca precisei. Até agora." |
+| 1. A 1ª marca | aprofundamento ouvido; **sala 9 das Ruínas, a Câmara da Visão** (dev, 17/12): a primeira sala depois do Guardião, onde o mapa dele acaba. A flecha aponta para o poço de luz que sobe ao Santuário | um círculo com uma flecha, riscado na pedra. Ele põe a marca no mapa dele | "É dela. Ela marcava assim para eu achar o caminho. Eu nunca precisei. Até agora." |
 | 2. Onde ele voltou | fundo da Fenda Leste | a 2ª marca fica **depois** do ponto onde ele parou. Ela seguiu sozinha | "Foi aqui que eu voltei. Ela foi mais um pouco. Só um pouco. Eu achava que tinha ido junto." |
 | 3. O Cálamo no Pântano* | Pântano | ele **está lá**, mapeando na beira de uma descida, sem descer. Dá o mapa do Pântano. 3ª marca ali perto | "Vim até a borda. A borda eu sei desenhar." |
 | 4. As marcas tortas* | Cidade Afundada ou Cavernas | as marcas ficam tortas, apressadas: ela estava cansada. Ele não aguenta ver; o jogador traz o decalque | "Ela também cansou. Eu achava que só eu cansava." |
 | 5. A lanterna* | Abismo Ígneo | a última marca fica no alto de uma escada que desce para a borda do Núcleo. Ele vai até lá **com** o jogador | "Daqui eu não sei desenhar. Espera aqui no alto? Se você esperar, eu volto." |
 | 6. Desfecho* | etapa 5 + esperar (ficar perto da escada, sem descansar nem sair) | ele desce, volta. O último mapa sai com **as duas letras**, a dele e a da Lira | "Ela deixou o caminho de volta marcado também. Só eu não tinha olhado para trás." |
+
+Regra das marcas (dev, 17/12): **cada marca da Lira fica logo depois de um lugar onde o Cálamo voltou e ela
+seguiu.** A 1ª depois do Guardião (de quem ele correu), a 2ª no fundo da Fenda Leste ("Aqui ouvi alguma coisa
+respirar. Voltei."). Cada marca existe no mundo desde o começo: com E, "Um círculo com uma flecha, riscado na
+pedra." e uma marca no save; o Cálamo reage quando o arco chega nela (quem achou antes não perde nada). O risco é
+desenhado no código (pedra arranhada, brilho teal fraco), sem arte nova.
 
 #### Se o jogador se afasta (arcos que param)
 - **Liriel:** usar o Rito do Alívio **duas vezes** enquanto o arco dela está aberto: ela esquece a cinza (a
