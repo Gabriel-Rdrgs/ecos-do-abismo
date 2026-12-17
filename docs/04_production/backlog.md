@@ -224,7 +224,7 @@ Itens organizados por prioridade e área. Cada item deve ser pequeno o suficient
 - [ ] Pântano: ligar o pedido da Elowen e pôr a `StillWater` na fonte da academia
 - [x] Fenda Leste revisada (17/12): o pergaminho foi para a Torre do Sino (lance D, depois do vão do Dash), o alçapão aparece (a câmera sobe embaixo dele), a Fenda ganhou beiradas quebradas e vento
 - [ ] Arte: o frasco fechado ao lado dos livros da Elowen depois da entrega
-- [ ] Arco da Liriel, etapas 1–2 (a cinza; o Rito do Alívio pede a mecânica 4.2)
+- [x] Arco da Liriel, etapas 1–2 (ver a seção da branch `feat/santuario-polish` no fim)
 - [x] Arco do Cálamo, etapas 1–2 (17/12): marcas da Lira na sala 9 das Ruínas e no fundo da Fenda Leste (`LiraMark`), conversas `calamo_marca_1`/`_2`, anotações no mapa dele
 - [ ] Arcos: etapas 3–6 junto com cada área nova (Pântano, Cavernas, Fortaleza, Cidade Afundada, Abismo Ígneo)
 - [ ] Sistema de conquistas (platina): proposta de lista, save e tela para o dev aprovar
@@ -267,7 +267,7 @@ Itens organizados por prioridade e área. Cada item deve ser pequeno o suficient
 Ver `docs/05_ai_handoffs/trabalho_paralelo.md`.
 
 ### Santuário (`feat/santuario-polish`)
-- [ ] Arco da Liriel, etapas 1–2 (a cinza; o Rito do Alívio)
+- [x] Arco da Liriel, etapas 1–2 (a cinza; o Rito do Alívio): `RiteOfRelief`, fases em `data/talks/liriel.tres`, `tests/liriel_arc_check.gd`
 - [ ] Polimento do Santuário (atmosfera, chama da Âncora, som, acabamento)
 
 ### Inimigos e NPCs (`feat/inimigos-npcs`)

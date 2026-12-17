@@ -144,6 +144,7 @@ func begin_level(level: Node, player: Player, default_spawn: Vector2) -> void:
     _apply_room_state(level)
     if not level.scene_file_path.is_empty() and not visited_rooms.has(level.scene_file_path):
         visited_rooms.append(level.scene_file_path)
+    RiteOfRelief.on_room_entered(level.scene_file_path) # a área nova abre a oferta do rito da Liriel
     story_flags.erase(DESTINATION_PREFIX + level.scene_file_path) # chegou ao destino
     _is_traveling = false
     _screen_fade.fade_in(ROOM_FADE_IN_TIME)
@@ -189,8 +190,9 @@ func rest_at(player: Player, spawn_position: Vector2, checkpoint: Node = null) -
 
 func on_player_death(player: Player) -> void:
     # Se morrer com 0 de eco, a sombra anterior (se existir) continua onde está,
-    # com o valor dela intacto.
-    if player.eco > 0:
+    # com o valor dela intacto. Com o Rito do Alívio (RiteOfRelief), o Eco não cai e o rito cobra o preço.
+    var relieved := RiteOfRelief.on_death()
+    if player.eco > 0 and not relieved:
         lost_eco = player.eco
         eco_lost_position = player.last_grounded_position
         eco_lost_scene = _level.scene_file_path if is_instance_valid(_level) else ""
@@ -232,6 +234,10 @@ func has_flag(flag: String) -> bool:
 func set_flag(flag: String) -> void:
     if not story_flags.has(flag):
         story_flags.append(flag)
+
+## Desfaz uma marca (ex.: o rito ativo foi usado; um NPC esquecido voltou a conhecer o jogador).
+func clear_flag(flag: String) -> void:
+    story_flags.erase(flag)
 
 ## Cenas marcadas como destino no mapa.
 func destinations() -> Array[String]:

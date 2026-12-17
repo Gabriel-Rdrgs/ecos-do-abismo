@@ -4,6 +4,7 @@
 
 ### Frentes em paralelo (17/12): cada branch escreve só na sua seção
 #### Santuário (`feat/santuario-polish`)
+- **Arco da Liriel, etapas 1 e 2**: depois do aprofundamento, a Irmã Liriel entrega a **Cinza do Incensário** ("Não sei por que guardei. Leve. Aqui ela me olha.") e ganha duas conversas novas. Na primeira área nova depois disso (Pântano, Vila...), ela oferece o **Rito do Alívio**: o menu dela ganha a opção e, aceito, na próxima queda o Eco não cai. O preço vem sem aviso: as salas desde o último descanso somem do mapa e Liriel, Elowen e Cálamo começam a conversa seguinte sem conhecer o jogador ("Ah. Um Vagante. Só um Vagante."). Dois usos com o arco aberto: ela esquece a cinza e volta às conversas do encontro. Teste novo: `tests/liriel_arc_check.gd`.
 
 #### Inimigos e NPCs (`feat/inimigos-npcs`)
 
