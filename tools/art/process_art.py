@@ -797,7 +797,11 @@ SHOP_ICONS = {
     "agulhas_de_cristal": "consumiveis",
     "lamina_sagrada": "memorias",
     "luz_reconfortante": "memorias",
+    "leque_de_eco": "memorias",
+    "dardo_errante": "memorias",
 }
+# Sprites de projétil da mesma leva: fonte -> (arquivo, largura, altura); ponta para a direita.
+SHOP_VFX = {"agulha_em_voo": ("vfx_agulha_cristal.png", 96, 16)}
 
 
 def key_flat_bg(path: Path, lo: float = 6.0, hi: float = 40.0) -> np.ndarray:
@@ -830,6 +834,14 @@ def build_shop_icons() -> None:
         out = ROOT / "assets" / "ui" / folder / f"icone_{name}.png"
         icon.save(out, optimize=True)
         print(out.name, icon.size)
+    for name, (file, w, h) in SHOP_VFX.items():
+        crop = crop_alpha(key_flat_bg(SRC / "icones_loja" / f"{name}.jpg"))
+        s = min(w / crop.shape[1], h / crop.shape[0])
+        im = Image.fromarray(crop).resize((max(1, round(crop.shape[1] * s)), max(1, round(crop.shape[0] * s))), Image.LANCZOS)
+        spr = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+        spr.alpha_composite(im, ((w - im.size[0]) // 2, (h - im.size[1]) // 2))
+        spr.save(ROOT / "assets" / "vfx" / file, optimize=True)
+        print(file, spr.size)
 
 
 

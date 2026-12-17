@@ -140,12 +140,9 @@ def errante():
 
 
 if __name__ == "__main__":
-    # Agulhas, sebos, Luz Reconfortante e Lâmina Sagrada já têm arte de verdade
+    # Agulhas (ícone e projétil), sebos, Luz, Lâmina, Leque e Dardo Errante já têm arte de verdade
     # (process_art.py loja); aqui ficam só os ícones que ainda esperam arte.
-    leque().save(os.path.join(OUT, "icone_leque_de_eco.png"))
-    errante().save(os.path.join(OUT, "icone_dardo_errante.png"))
     ui = os.path.join(OUT, "..", "consumiveis")
     os.makedirs(ui, exist_ok=True)
     _sword(True).save(os.path.join(OUT, "icone_gume_de_eco.png"))
-    agulha_projetil().save(os.path.join(OUT, "..", "..", "vfx", "vfx_agulha_cristal.png"))
     print("ok")

@@ -1,11 +1,10 @@
 # Prompts de arte — ícones da loja do Santuário
 
-**Entregues (17/12):** Luz Reconfortante, Lâmina Sagrada, Agulhas de Cristal, Sebo Consagrado e Sebo de
-Lampadário. As fontes ficam em `assets/source/icones_loja/<nome>.jpg`; `python3 tools/art/process_art.py loja`
+**Entregues (17/12):** Luz Reconfortante, Lâmina Sagrada, Agulhas de Cristal, Sebo Consagrado, Sebo de
+Lampadário, Leque de Eco, Dardo Errante e a agulha em voo (`agulha_em_voo.jpg` → `assets/vfx/vfx_agulha_cristal.png`, `SHOP_VFX`). As fontes ficam em `assets/source/icones_loja/<nome>.jpg`; `python3 tools/art/process_art.py loja`
 recorta o fundo, centra e grava os PNGs de 64 × 64 nos lugares abaixo.
 
-**Ainda provisórios** (desenhados por `tools/art/placeholder_icons.py`): Gume de Eco, Leque de Eco, Dardo Errante e
-a agulha em voo. Para trocar: gere a imagem com fundo cinza-escuro liso, salve em `assets/source/icones_loja/` com o
+**Ainda provisório** (desenhado por `tools/art/placeholder_icons.py`): Gume de Eco. Para trocar: gere a imagem com fundo cinza-escuro liso, salve em `assets/source/icones_loja/` com o
 nome do item, acrescente o nome em `SHOP_ICONS` (`process_art.py`), tire a linha dele de `placeholder_icons.py` e
 rode o comando acima.
 
@@ -34,7 +33,7 @@ Palette: cold grey steel, white-gold glow, faded gold, mineral brown.
 Plain flat solid dark grey background (#2a2a2e) for easy cutout. Square 1:1.
 ```
 
-## Cinto e Elowen (agulhas e sebos entregues; Gume de Eco e agulha em voo provisórios)
+## Cinto e Elowen (entregues, menos o Gume de Eco)
 Memória vai em `assets/ui/memorias/`; consumível em `assets/ui/consumiveis/`. Mesmo estilo e fundo dos prompts acima.
 
 ### Gume de Eco → `assets/ui/memorias/icone_gume_de_eco.png`
@@ -80,7 +79,7 @@ point to the right, with a short faint glow trail. Hand-painted dark fantasy sty
 Plain flat solid dark grey background (#2a2a2e). Wide 6:1 image.
 ```
 
-## Arcanas da Elowen (provisórias)
+## Arcanas da Elowen (entregues)
 
 ### Leque de Eco → `assets/ui/memorias/icone_leque_de_eco.png`
 ```
