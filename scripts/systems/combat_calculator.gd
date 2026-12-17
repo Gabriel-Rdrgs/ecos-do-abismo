@@ -62,6 +62,51 @@ static func calculate_spell_damage(
 
 	return maxi(int(scaled_damage), 1)
 
+## Afinidade (tipos de dano, seção 9 de lojas_santuario.md): fraco × 1,5, resistente × 0,5, imune × 0.
+const AFFINITY_MULTIPLIER := {
+	Damage.Affinity.NORMAL: 1.0,
+	Damage.Affinity.WEAK: 1.5,
+	Damage.Affinity.RESISTANT: 0.5,
+	Damage.Affinity.IMMUNE: 0.0,
+}
+
+## Dano de um golpe num alvo com afinidades. parts = { Damage.Type: quantidade };
+## affinities = { Damage.Type: Damage.Affinity } (tipo que falta = normal). Cada parte usa a sua
+## afinidade e as partes somam: a espada com Sebo ainda fere quem é imune a físico (só a parte mágica).
+## Mínimo 1, a não ser que TODAS as partes tenham sido anuladas (imune): aí 0.
+static func calculate_affinity_damage(parts: Dictionary, affinities: Dictionary) -> int:
+	var total := 0.0
+	var any_through := false
+	for type: int in parts:
+		var mult: float = AFFINITY_MULTIPLIER[affinities.get(type, Damage.Affinity.NORMAL)]
+		if mult > 0.0 and int(parts[type]) > 0:
+			any_through = true
+		total += float(parts[type]) * mult
+	if not any_through:
+		return 0
+	return maxi(int(total), 1)
+
+## Como o golpe "soou" no alvo (para o feedback): imune se nada passou; fraco se alguma parte achou
+## fraqueza; resistente se tudo o que passou foi resistido; senão normal.
+static func classify_hit(parts: Dictionary, affinities: Dictionary) -> Damage.Affinity:
+	var weak := false
+	var normal := false
+	var resisted := false
+	for type: int in parts:
+		if int(parts[type]) <= 0:
+			continue
+		match affinities.get(type, Damage.Affinity.NORMAL):
+			Damage.Affinity.WEAK: weak = true
+			Damage.Affinity.NORMAL: normal = true
+			Damage.Affinity.RESISTANT: resisted = true
+	if weak:
+		return Damage.Affinity.WEAK
+	if normal:
+		return Damage.Affinity.NORMAL
+	if resisted:
+		return Damage.Affinity.RESISTANT
+	return Damage.Affinity.IMMUNE
+
 ## Stamina devolvida por um pogo (golpe para baixo que quicou). Regras:
 ## - só pogo **preciso** devolve (acertou logo depois de apertar, ver pogo_precise_window);
 ## - devolve refund_ratio do custo do golpe (obstáculo 0,85; inimigo 0,5);

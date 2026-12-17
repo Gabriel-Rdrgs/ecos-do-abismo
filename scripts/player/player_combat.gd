@@ -229,13 +229,15 @@ func _on_attack_area_area_entered(area: Area2D) -> void:
     # o inimigo ajusta pelo atordoamento (EnemyBase._on_hit); a postura vai junto do dano
     (area as HurtBox).take_damage(damage, player.global_position,
         CombatCalculator.calculate_posture_damage(is_heavy), is_heavy)
-    if not area.is_in_group(BellRing.GROUP): # o sino tem o som dele (BellRing)
+    # imune a físico: o inimigo toca o "tinido" (EnemyBase), sem o som de carne e sem curar
+    var immune := _is_immune(area)
+    if not area.is_in_group(BellRing.GROUP) and not immune: # o sino tem o som dele (BellRing)
         AudioManager.play(&"hit" if _is_enemy_target(area) else &"hit_stone", area.global_position)
     if is_heavy:
         AudioManager.play(&"heavy_hit", area.global_position)
     # Eco Residual: acertar logo depois de apanhar devolve parte da vida perdida
     # (só criatura conta: bater em parede rachada ou espinhos não cura)
-    if _is_enemy_target(area):
+    if _is_enemy_target(area) and not immune:
         (player as Player).residual.on_hit_dealt(damage)
         GameFeel.hitstop(heavy_hit_stop_time if is_heavy else hit_stop_time)
         GameFeel.shake(heavy_shake if is_heavy else hit_shake, 0.18 if is_heavy else 0.12)
@@ -271,5 +273,10 @@ func _pogo(target: Area2D) -> void:
 
 ## Obstáculo = parede rachada ou qualquer área no grupo "pogo_obstacle" (espinhos, no futuro).
 ## O resto (HurtBox de criatura, inclusive o dummy) conta como inimigo.
+## O alvo é um inimigo imune a dano físico? (O pogo continua valendo: dá para quicar nele.)
+func _is_immune(target: Area2D) -> bool:
+    var enemy := target.get_parent() as EnemyBase
+    return enemy != null and enemy.affinity(Damage.Type.PHYSICAL) == Damage.Affinity.IMMUNE
+
 func _is_enemy_target(target: Area2D) -> bool:
     return not (target.get_parent() is BreakableWall or target.is_in_group(&"pogo_obstacle"))

@@ -18,6 +18,8 @@ const IMPACT_VFX: PackedScene = preload("res://scenes/vfx/vfx_eco_impact.tscn")
 @export var intelligence_scaling: float = 0.7
 @export var faith_scaling: float = 0.0
 @export var pierce: bool = false
+## Tipo do dano (Damage.Type). Magias de INT: mágico; um projétil de rito (FÉ) usaria sagrado.
+@export var damage_type: Damage.Type = Damage.Type.MAGIC
 
 @onready var sprite: Sprite2D = $Sprite2D
 @onready var lifetime_timer: Timer = $LifetimeTimer
@@ -56,7 +58,7 @@ func _on_area_entered(area: Area2D) -> void:
 	var final_damage := CombatCalculator.calculate_spell_damage(
 		caster_stats, base_damage, intelligence_scaling, faith_scaling
 	)
-	(area as HurtBox).take_damage(final_damage, global_position)
+	(area as HurtBox).take_damage(final_damage, global_position, 0.0, false, damage_type)
 	if pierce:
 		_spawn_impact_vfx() # atravessa: só a faísca
 	else:

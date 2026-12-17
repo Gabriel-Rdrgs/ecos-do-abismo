@@ -204,7 +204,12 @@ Itens organizados por prioridade e área. Cada item deve ser pequeno o suficient
 - [x] Santuário: vida no ambiente (velas acesas, mariposas, poeira nos fachos)
 - [x] Áudio: trocas de música e de ambiente misturadas (sem corte)
 - [x] Santuário: sinos de decoração que tocam quando acertados
-- [ ] Lojas do Santuário (proposta em aprovação)
+- [x] Lojas do Santuário: proposta aprovada (17/12; `lojas_santuario.md`, seções 9 e 10)
+- [x] Tipos de dano (físico, mágico, sagrado) e afinidade dos inimigos (fraco, resistente, imune), com feedback
+- [ ] Tela de loja + Liriel (Luz Reconfortante, Lâmina Sagrada; Sebo Consagrado)
+- [ ] Cinto de consumíveis (F troca, Q usa; Âmbar é o primeiro) + Elowen (Agulhas de Cristal, Sebo de Lampadário, Gume de Eco)
+- [ ] Elowen: Leque de Eco, pergaminho na Fenda Leste, Dardo Errante
+- [ ] Cálamo: fala de "nada à venda" até a Vila
 - [x] Ruínas com fundo de 6 camadas (C1b "muito longe": penhascos, o brilho do Abismo e a torre do Santuário)
 - [ ] Santuário S6: viagem do elevador da Fenda (animação) quando a Cidade Afundada e a Chave do Elevador existirem
 - [ ] Abrir as saídas fechadas do Santuário quando as áreas existirem (Pântano na S3, Cavernas na S4, Vila na S5)

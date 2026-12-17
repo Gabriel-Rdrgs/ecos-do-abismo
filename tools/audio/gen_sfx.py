@@ -767,8 +767,45 @@ def main_sinos() -> None:
     save("sino_grande", sino_grande(), -2, soften=2500)
 
 
+# --- Afinidade do inimigo ao tipo de dano (dev 17/12). `python3 gen_sfx.py afinidade` (semente própria).
+def afinidade_imune() -> np.ndarray:
+    """Imune: "tinido" seco e curto, metal sem carne (o golpe não entrou)."""
+    d = 0.35
+    ring = bell(d, 1320.0, ratios=(1.0, 2.4, 3.9), decays=(0.25, 0.15, 0.08), amps=(1, 0.5, 0.3), detune=0.01)
+    tick = sweep_bandpass(noise(0.02), 5000, 3000, q=3.0) * env(0.02, 0.0005, 0.015, 3.0)
+    return _shaped(mix(ring * 0.7, pad(tick, d)), 0.0008, d * 0.6, 3.0)
+
+
+def afinidade_fraco() -> np.ndarray:
+    """Fraqueza: um baque mais cheio com um brilho por cima (o golpe "entrou fundo")."""
+    d = 0.55
+    body = thump(d, 140, 55, 0.18)
+    shine = bell(d, 660.0, ratios=(1.0, 2.0, 3.0), decays=(0.35, 0.2, 0.12), amps=(0.45, 0.25, 0.12))
+    crack = bandpass(noise(0.06), 900, 3000) * env(0.06, 0.001, 0.05, 3.0) * 0.5
+    return tail(mix(body, shine, pad(crack, d)), 0.25, 0.2)
+
+
+def afinidade_resistido() -> np.ndarray:
+    """Resistido: batida abafada, sem brilho (como bater num saco de areia)."""
+    d = 0.3
+    body = thump(d, 110, 70, 0.08) * 0.8
+    muff = lowpass(noise(0.08), 500) * env(0.08, 0.001, 0.07, 3.0) * 0.6
+    return mix(body, pad(muff, d))
+
+
+def main_afinidade() -> None:
+    global rng
+    rng = np.random.default_rng(1717)
+    os.makedirs(OUT, exist_ok=True)
+    save("afinidade_imune", afinidade_imune(), -4, soften=6000)
+    save("afinidade_fraco", afinidade_fraco(), -2, soften=4000)
+    save("afinidade_resistido", afinidade_resistido(), -4, soften=1800)
+
+
 if __name__ == "__main__":
     if sys.argv[1:] == ["sinos"]:
         main_sinos()
+    elif sys.argv[1:] == ["afinidade"]:
+        main_afinidade()
     else:
         main()

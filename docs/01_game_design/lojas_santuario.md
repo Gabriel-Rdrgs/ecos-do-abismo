@@ -1,4 +1,4 @@
-# Lojas do Santuário — proposta (aguardando aprovação do dev)
+# Lojas do Santuário — aprovado pelo dev em 17/12 (ver seções 9 e 10; as anteriores são o histórico)
 
 > 17/12/2026. Base: GDD 2.3 (Liriel vende ritos; Elowen vende arcana e recebe pergaminhos), GDD 6 (escolas e
 > números das magias), `mapa_no_jogo.md` 3.5 (preços dos mapas). Nada aqui está implementado.
@@ -132,3 +132,43 @@ ocupa espaço. Não é consumível. Proposta: ela **vira consumível** (Cera Con
 2. Tela de loja + Liriel (Luz Reconfortante, Lâmina Sagrada).
 3. Cinto de consumíveis + Elowen (Agulhas, Sebo); depois Leque, pergaminho e Dardo Errante.
 4. Cálamo: fala de "nada à venda".
+
+---
+
+## 10. Aprovado pelo dev (17/12): proposta 3 + quatro encantamentos + regras contra "encurralar"
+- Proposta 3 aprovada: três tipos de dano, afinidades, **Q usa o item do cinto** (Âmbar é o primeiro, F troca).
+- O dev quer **quatro jeitos de encantar a lâmina**: um sebo sagrado, um sebo mágico, um rito e uma magia.
+
+### Os quatro encantamentos (só um ativo por vez: usar outro troca)
+| Vendedor | Nome | Tipo | Preço | Requisito / custo | Efeito |
+|---|---|---|---|---|---|
+| Liriel | **Lâmina Sagrada** (rito) | Memória, 1 espaço | 500 | FÉ 12, mana 25 | 20 s: cada golpe ganha 20% do dano da espada + FÉ × 0,5 como **sagrado** |
+| Elowen | **Gume de Eco** (magia) | Memória, 1 espaço | 500 | INT 12, mana 25 | 20 s: cada golpe ganha 20% do dano da espada + INT × 0,5 como **mágico** |
+| Liriel | **Sebo Consagrado** | consumível, até 3 | 150 | nenhum | 30 s: cada golpe ganha **+12 sagrado** |
+| Elowen | **Sebo de Lampadário** | consumível, até 3 | 150 | nenhum | 30 s: cada golpe ganha **+12 mágico** |
+
+- Rito e magia crescem com FÉ/INT (premiam a build); os sebos são fixos e servem para qualquer build (a "saída"
+  de quem só tem força).
+- Agulhas de Cristal (Elowen, 15 cada, até 10, 18 de dano físico) continuam.
+
+### Regras de afinidade (para não encurralar o player)
+A preocupação do dev: um inimigo que a espada não fere pode travar quem só subiu Força/Destreza. Regras:
+1. **Nada imune a físico no caminho obrigatório** (rota principal e chefes). Imunidade a físico só em inimigo
+   opcional ou que dá para evitar.
+2. **Chefe: no máximo resistente** a um tipo (× 0,5), nunca imune a nada.
+3. **A saída vem antes do problema:** o primeiro inimigo resistente a físico só aparece depois que os Sebos já
+   estão à venda no Santuário (sem requisito de atributo).
+4. **O parry sempre resolve:** o golpe de misericórdia ignora afinidade; o pogo quica até em imune.
+5. **Avisar antes:** o acerto já mostra a afinidade (tinido, faísca); um inimigo especial ganha uma dica antes
+   (fala de NPC, anotação do Cálamo, lore).
+6. **Fraqueza a físico** é bem-vinda (prêmio para quem bate de perto), mas sem deixar o inimigo trivial: quem é
+   fraco a físico costuma ser resistente a outra coisa.
+7. Todo inimigo novo decide os três campos no Inspector (grupo **Afinidade** do `EnemyBase`). Os atuais
+   (Oco, Mariposa, Guardião) ficam neutros.
+
+### Ordem de trabalho (atual)
+1. ✅ Tipos de dano + afinidade + feedback (`tests/damage_types_check.gd`).
+2. Tela de loja + Liriel (Luz Reconfortante, Lâmina Sagrada, Sebo Consagrado).
+3. Cinto de consumíveis + Elowen (Agulhas, Sebo de Lampadário, Gume de Eco).
+4. Elowen: Leque de Eco, pergaminho na Fenda, Dardo Errante.
+5. Cálamo: "nada à venda" até a Vila.

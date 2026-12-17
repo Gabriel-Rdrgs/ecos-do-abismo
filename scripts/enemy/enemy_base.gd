@@ -28,6 +28,8 @@ const HIT_VFX: PackedScene = preload("res://scenes/vfx/vfx_hit.tscn")
 const STUN_TINT := Color(1.22, 1.14, 0.94)
 ## Inimigos atordoados ficam neste grupo (o PlayerMercy procura aqui, sem varrer a sala toda).
 const STUNNED_GROUP := &"stunned_enemies"
+## Faísca do golpe que não entrou (imune): cinza e pequena.
+const IMMUNE_SPARK := Color(0.55, 0.55, 0.58, 0.85)
 
 @export var max_hp: int = 90
 @export var gravity: float = 980.0
@@ -59,7 +61,18 @@ const STUNNED_GROUP := &"stunned_enemies"
 ## Sobrevivendo: tempo caído e tempo levantando.
 @export var knockdown_time: float = 0.9
 @export var getup_time: float = 0.6
+@export_group("Afinidade")
+## Como este inimigo recebe cada tipo de dano (Damage.Affinity): normal × 1, fraco × 1,5,
+## resistente × 0,5, imune × 0. Todo inimigo NOVO deve decidir os três (regras na seção 10 de
+## docs/01_game_design/lojas_santuario.md: nunca imune a físico no caminho obrigatório).
+## O golpe de misericórdia ignora a afinidade (é a resposta do parry para qualquer build).
+@export var affinity_physical: Damage.Affinity = Damage.Affinity.NORMAL
+@export var affinity_magic: Damage.Affinity = Damage.Affinity.NORMAL
+@export var affinity_sacred: Damage.Affinity = Damage.Affinity.NORMAL
 @export_group("")
+
+## Tamanho da faísca do próximo acerto (fraco maior, resistente menor); volta a 1 depois.
+var _hit_vfx_size: float = 1.0
 
 @onready var visual: Node2D = $Visual
 @onready var hurt_box: HurtBox = $HurtBox
@@ -131,10 +144,29 @@ func set_facing(direction: int) -> void:
 func _on_facing_changed() -> void:
 	pass
 
-## Todo golpe chega aqui (sinal "hit" da HurtBox): ajusta o dano pela postura e passa para _on_hurt.
-func _on_hit(amount: int, source_position: Vector2, posture_damage: float, heavy: bool) -> void:
+## As três afinidades num Dictionary { Damage.Type: Damage.Affinity } (para o CombatCalculator).
+func affinities() -> Dictionary:
+	return {
+		Damage.Type.PHYSICAL: affinity_physical,
+		Damage.Type.MAGIC: affinity_magic,
+		Damage.Type.SACRED: affinity_sacred,
+	}
+
+func affinity(type: Damage.Type) -> Damage.Affinity:
+	return affinities()[type]
+
+## Todo golpe chega aqui (sinal "hit" da HurtBox): aplica a afinidade, ajusta o dano pela postura e
+## passa para _on_hurt. Imune: só o "tinido" (sem dano, sem postura, sem recuo).
+func _on_hit(parts: Dictionary, source_position: Vector2, posture_damage: float, heavy: bool) -> void:
 	if is_dead or _ignores_hits():
 		return
+	var kind := CombatCalculator.classify_hit(parts, affinities())
+	var amount := CombatCalculator.calculate_affinity_damage(parts, affinities())
+	_affinity_feedback(kind)
+	if kind == Damage.Affinity.IMMUNE:
+		_spawn_hit_vfx(0.6, IMMUNE_SPARK)
+		return
+	_hit_vfx_size = 1.5 if kind == Damage.Affinity.WEAK else (0.6 if kind == Damage.Affinity.RESISTANT else 1.0)
 	var was_stunned := is_stunned
 	var mercy := was_stunned and heavy
 	_on_hurt(CombatCalculator.calculate_stagger_damage(amount, was_stunned, heavy), source_position)
@@ -159,7 +191,8 @@ func _on_hurt(amount: int, source_position: Vector2) -> void:
 	current_hp = maxi(current_hp - amount, 0)
 	health_changed.emit(current_hp, max_hp)
 	_flash()
-	_spawn_hit_vfx()
+	_spawn_hit_vfx(_hit_vfx_size)
+	_hit_vfx_size = 1.0
 
 	if current_hp <= 0:
 		_die()
@@ -191,9 +224,17 @@ func _restore_tint() -> void:
 	var tint := STUN_TINT if is_stunned and not is_dead else Color(1, 1, 1)
 	visual.modulate = Color(tint, visual.modulate.a)
 
-func _spawn_hit_vfx(size: float = 1.0) -> void:
+## Som extra do acerto conforme a afinidade (o normal não tem: fica o som de sempre).
+func _affinity_feedback(kind: Damage.Affinity) -> void:
+	match kind:
+		Damage.Affinity.WEAK: AudioManager.play(&"afinidade_fraco", global_position)
+		Damage.Affinity.RESISTANT: AudioManager.play(&"afinidade_resistido", global_position)
+		Damage.Affinity.IMMUNE: AudioManager.play(&"afinidade_imune", global_position)
+
+func _spawn_hit_vfx(size: float = 1.0, tint: Color = Color(1, 1, 1)) -> void:
 	var vfx := HIT_VFX.instantiate() as Node2D
 	vfx.scale *= size
+	vfx.modulate = tint
 	vfx.global_position = hurt_box.global_position + Vector2(randf_range(-8, 8), randf_range(-10, 6))
 	get_parent().add_child.call_deferred(vfx)
 
