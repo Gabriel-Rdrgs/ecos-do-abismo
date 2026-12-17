@@ -61,9 +61,10 @@ Inventory (autoload, scripts/autoload/inventory.gd)
 
 ### 2.3 Cinto: o jogador escolhe o que vai nele
 - `PlayerBelt` deixa de montar o cinto sozinho. Passa a guardar **espaços equipados**:
-  `equipped: Array[String]` com `MAX_SLOTS - 1` = **3 espaços** de consumível. O **âmbar é fixo no 1º espaço**
-  (cura sempre à mão; dá para mudar se o dev preferir).
-- F / direcional ↔ continuam girando **só** pelo que está equipado (âmbar + os escolhidos que ainda têm).
+  `equipped: Array[String]` com **5 espaços** (✅ dev, 17/12). A Lasca de Âmbar é um item do cinto como os
+  outros: começa equipada no 1º espaço, mas **pode ser tirada** (✅ dev). Na grade da aba Consumíveis ela fica
+  **sempre em primeiro**, para ser fácil equipar de novo. Cinto vazio: Q não faz nada.
+- F / direcional ↔ continuam girando **só** pelo que está equipado (os escolhidos que ainda têm).
 - Acabou um consumível: ele **fica no espaço**, apagado, com 0 (como no Souls); o giro pula ele. Comprar de
   novo já reabastece o espaço.
 - Comprou um consumível que não está no cinto e há espaço vazio: entra sozinho (o fluxo de hoje continua igual).
@@ -85,14 +86,14 @@ Uma faixa de abas só, com o Mapa no fim:
 │  (grade 5 colunas, ícone     │ │  descrição                           │
 │   64 px + quantidade)        │ │  “lore”                              │
 │                              │ │                                      │
-│  Cinto: [Âmbar][Ag][ — ][ — ]│ │  [E] Equipar no cinto                │
+│Cinto:[Âm][Ag][ — ][ — ][ — ]│ │  [E] Equipar no cinto                │
 └──────────────────────────────┘ └─────────────────────────────────────┘
 ```
 - **Grade** de ícones (5 colunas) com a quantidade no canto; **painel lateral** com ícone grande, nome,
   categoria · quantidade/máximo, descrição e lore.
 - **Seleção:** moldura teal + leve aumento do ícone e o som `ui_move`; trocar de aba faz o painel subir
   (UiAnim) com `ui_move`; equipar toca `ui_confirm`; aba vazia mostra um texto curto.
-- **Equipar consumível** (aba Consumíveis; pode em qualquer lugar, com o jogo pausado; as Memórias continuam
+- **Equipar consumível** (aba Consumíveis; ✅ dev: em qualquer lugar, com o jogo pausado; as Memórias continuam
   só na Âncora):
   - Confirmar num item **fora** do cinto → vai para o 1º espaço vazio. Cinto cheio → a faixa do cinto acende e
     ←/→ escolhe qual espaço trocar (confirmar troca, voltar cancela).
@@ -129,8 +130,8 @@ Mudança: hoje o direcional ←/→ troca de aba; na grade ele passa a mover a s
    Teste da navegação (teclado/controle) + prints.
 5. **1.6 Fechamento:** docs (`tech_design.md`, CHANGELOG, backlog, CLAUDE.md se os controles mudarem).
 
-## 4. Decisões para o dev
-1. Âmbar fixo no 1º espaço do cinto (proposto) ou também removível?
-2. 3 espaços de consumível (proposto; é o total de hoje) ou mais?
-3. Equipar consumíveis em qualquer lugar (proposto) ou só na Âncora, como as Memórias?
-4. Nome das abas: "Chaves" e "Materiais" estão bons?
+## 4. Decisões
+1. ✅ (dev, 17/12) Âmbar removível do cinto, mas sempre no topo da lista de Consumíveis.
+2. ✅ (dev, 17/12) 5 espaços no cinto.
+3. ✅ (dev, 17/12) Consumíveis se equipam em qualquer lugar.
+4. Aberta: abas "Chaves" e "Materiais" (hoje o único material é o Âmbar de Colosso; ver a resposta ao dev).
