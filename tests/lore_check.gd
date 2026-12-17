@@ -157,6 +157,7 @@ func _check_inventory() -> void:
 	await _press("inventory") # Select / Tab
 	await process_frame
 	var inv: Control = pause.get_node("InventoryScreen/Inventory")
+	var screen: Node = pause.get_node("InventoryScreen") # fechar: o jogo volta na hora, o painel some animado
 	check(inv.visible and paused and not (pause.get_node("Root") as Control).visible,
 		"Select abre o inventário sozinho (jogo pausado, sem o menu de pausa)")
 	var rows: Array = inv.get("_rows")
@@ -170,20 +171,26 @@ func _check_inventory() -> void:
 	check(name_label.text == "Lasca de Âmbar" and lore_label.text.length() > 20, "a linha selecionada mostra nome e lore (%s)" % name_label.text)
 	await _press("inventory")
 	await process_frame
-	check(not inv.visible and not paused, "Select de novo fecha e o jogo volta")
+	check(not screen.call("is_open") and not paused, "Select de novo fecha e o jogo volta")
+	await create_timer(0.3).timeout
+	check(not inv.visible, "o painel do inventário some depois da animação de saída")
 	await _press("inventory")
 	await process_frame
 	await _press("pause")
 	await process_frame
-	check(not inv.visible and not paused and not (pause.get_node("Root") as Control).visible,
+	check(not screen.call("is_open") and not paused and not pause.call("is_open"),
 		"Esc/Start fecha o inventário (sem abrir o menu de pausa junto)")
 	pause.call("open")
 	await process_frame
 	await _press("inventory")
 	await process_frame
-	check(not inv.visible, "com o menu de pausa aberto, Select não abre o inventário por cima")
+	check(not screen.call("is_open"), "com o menu de pausa aberto, Select não abre o inventário por cima")
 	pause.call("close")
 	await process_frame
+	check(not paused and not pause.call("is_open") and (pause.get_node("Root") as Control).visible,
+		"pausa: fechar devolve o jogo na hora, e a tela ainda está sumindo")
+	await create_timer(0.3).timeout
+	check(not (pause.get_node("Root") as Control).visible, "pausa: depois da saída, a tela some")
 
 func _has_joypad(action: String, button: int) -> bool:
 	for event: InputEvent in InputMap.action_get_events(action):

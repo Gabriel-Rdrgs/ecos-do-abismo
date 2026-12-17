@@ -7,8 +7,9 @@ class_name PauseMenu
 ## Root/Volume (VolumePanel: os controles de volume, abre no lugar do Menu).
 ## O inventário é outra tela (InventoryScreen, filho desta cena): abre com Select / Tab.
 ## Com o jogo pausado, o som do jogo fica mais baixo e abafado (AudioManager.set_paused_mix).
-## Entrada animada (UiAnim): o fundo escurece, o título e o menu sobem, os botões entram em cascata.
-## Fechar é na hora (o estado "aberto" é o root.visible, que outras telas consultam).
+## Animada (UiAnim): ao abrir, o fundo escurece, o título e o menu sobem e os botões entram em cascata;
+## ao fechar, o jogo volta na hora e a tela some descendo. Aberto = is_open() (não a visibilidade, que dura
+## até o fim da saída).
 
 const TITLE_SCENE: String = "res://scenes/ui/title_screen.tscn"
 
@@ -21,6 +22,8 @@ const TITLE_SCENE: String = "res://scenes/ui/title_screen.tscn"
 @onready var quit_button: Button = $Root/Menu/QuitButton
 @onready var shade: Control = $Root/Shade
 @onready var title: Control = $Root/Title
+var _open := false
+var _shade_tween: Tween
 
 func _ready() -> void:
 	root.visible = false
@@ -33,31 +36,54 @@ func _ready() -> void:
 
 func _unhandled_input(event: InputEvent) -> void:
 	# Jogo já pausado por outro menu (ex.: o da Âncora de Eco): o Esc é dele.
-	var other_menu_open := get_tree().paused and not root.visible
+	var other_menu_open := get_tree().paused and not _open
 	if event.is_action_pressed("pause") and not other_menu_open and not volume.visible:
 		get_viewport().set_input_as_handled()
-		if root.visible:
+		if _open:
 			close()
 		else:
 			open()
 
+## Aberto (a tela pode continuar visível um instante depois de fechar, sumindo).
+func is_open() -> bool:
+	return _open
+
 func open() -> void:
+	_open = true
 	root.visible = true
 	menu.visible = true
 	get_tree().paused = true
 	AudioManager.set_paused_mix(true)
 	AudioManager.play(&"ui_open")
-	UiAnim.fade_in(shade, 0.2)
+	_fade_shade(1.0, 0.2)
 	UiAnim.enter(title, 14.0)
 	UiAnim.enter(menu, UiAnim.RISE, 0.05)
 	UiAnim.cascade([continue_button, sound_button, title_button, quit_button], 0.1)
 	continue_button.grab_focus()
 
 func close() -> void:
+	if not _open:
+		return
+	_open = false
 	AudioManager.play(&"ui_back")
-	root.visible = false
 	get_tree().paused = false
 	AudioManager.set_paused_mix(false)
+	root.get_viewport().gui_release_focus() # durante a saída, nenhum botão pega o Espaço do jogo
+	_fade_shade(0.0, UiAnim.OUT_TIME)
+	UiAnim.leave(title)
+	UiAnim.leave(menu, _hide_root)
+
+func _hide_root() -> void:
+	if not _open:
+		root.visible = false
+
+func _fade_shade(alpha: float, time: float) -> void:
+	if _shade_tween != null:
+		_shade_tween.kill()
+	if alpha > 0.0:
+		shade.modulate.a = 0.0
+	_shade_tween = create_tween()
+	_shade_tween.tween_property(shade, "modulate:a", alpha, time)
 
 func _open_volume() -> void:
 	menu.visible = false

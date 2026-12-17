@@ -9,8 +9,9 @@ class_name InventoryScreen
 ## Select de novo, Esc/B ou "Voltar" fecham. Não abre por cima de outro menu (jogo já pausado).
 ## Nós: Shade (fundo escuro) e Inventory (InventoryPanel, que monta a lista e o detalhe).
 ## Fica dentro da cena do PauseMenu, então toda sala que tem o menu de pausa também tem o inventário.
-## Entrada animada (UiAnim): o fundo escurece, as abas aparecem e o painel sobe; trocar de aba faz o
-## painel novo subir um pouco. Fechar é na hora (o estado "aberto" é a visibilidade dos painéis).
+## Animada (UiAnim): ao abrir, o fundo escurece, as abas aparecem e o painel sobe; trocar de aba faz o
+## painel novo subir um pouco. Ao fechar, o jogo volta na hora e o painel some descendo (sem teclas
+## nem _process, e não conta como aberto em is_open()).
 
 const TAB_INVENTORY := 0
 const TAB_MAP := 1
@@ -28,6 +29,8 @@ var tab: int = TAB_INVENTORY
 var _tab_bar: HBoxContainer
 var _tab_labels: Array[Label] = []
 var _player: Player
+var _leaving: Control = null # painel que está sumindo depois de fechar
+var _fade_tween: Tween
 
 func _ready() -> void:
 	shade.visible = false
@@ -92,17 +95,18 @@ func _is_tab_switch(event: InputEvent) -> bool:
 	return false
 
 func is_open() -> bool:
-	return inventory.visible or map_panel.visible
+	return (inventory.visible or map_panel.visible) and _leaving == null
 
 func open(player: Player, start_tab: int = -1) -> void:
+	if _leaving != null:
+		_finish_leave()
 	_player = player
 	shade.visible = true
 	_tab_bar.visible = true
 	get_tree().paused = true
 	AudioManager.set_paused_mix(true)
 	AudioManager.play(&"ui_open")
-	UiAnim.fade_in(shade, 0.2)
-	UiAnim.fade_in(_tab_bar, 0.2, 0.05)
+	_fade(1.0, 0.2)
 	set_tab(last_tab if start_tab < 0 else start_tab)
 
 ## Mostra a aba (sem fechar a tela).
@@ -126,8 +130,39 @@ func _close_current() -> void:
 	else:
 		inventory.close()
 
+## O painel já fechou (e se escondeu): o jogo volta na hora; ele reaparece desligado só para sumir.
 func _on_closed() -> void:
-	shade.visible = false
-	_tab_bar.visible = false
+	if _leaving != null:
+		return
 	get_tree().paused = false
 	AudioManager.set_paused_mix(false)
+	_leaving = map_panel if tab == TAB_MAP else inventory
+	_set_live(_leaving, false) # sem teclas nem _process (não PROCESS_MODE_DISABLED: congelaria o Tween)
+	_leaving.visible = true
+	get_viewport().gui_release_focus()
+	_fade(0.0, UiAnim.OUT_TIME)
+	UiAnim.leave(_leaving, _finish_leave)
+
+func _finish_leave() -> void:
+	if _leaving == null:
+		return
+	_leaving.visible = false
+	_set_live(_leaving, true)
+	_leaving = null
+	shade.visible = false
+	_tab_bar.visible = false
+
+func _set_live(panel: Control, live: bool) -> void:
+	panel.set_process_unhandled_input(live)
+	panel.set_process(live)
+
+## Fundo escuro e barra de abas juntos.
+func _fade(alpha: float, time: float) -> void:
+	if _fade_tween != null:
+		_fade_tween.kill()
+	if alpha > 0.0:
+		shade.modulate.a = 0.0
+		_tab_bar.modulate.a = 0.0
+	_fade_tween = create_tween().set_parallel()
+	_fade_tween.tween_property(shade, "modulate:a", alpha, time)
+	_fade_tween.tween_property(_tab_bar, "modulate:a", alpha, time)
