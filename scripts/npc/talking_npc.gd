@@ -1,16 +1,20 @@
 extends Node2D
 class_name TalkingNpc
 
-## NPC do Santuário que só conversa (por enquanto): Irmã Liriel (Capela) e Sábia Elowen (Leitoril).
-## As lojas vêm depois. O Cálamo tem script próprio (dá os mapas, leva susto).
+## NPC do Santuário que conversa e pode ter loja: Irmã Liriel (Capela) e Sábia Elowen (Leitoril).
+## O Cálamo tem script próprio (dá os mapas, leva susto).
 ## - Longe: animação de parado em loop (Liriel reza ajoelhada, Elowen lê).
 ## - Player chega perto: "notou" (Liriel levanta, Elowen fecha o livro) e fica em pé falando enquanto ele
 ##   estiver perto. Player se afasta: a mesma animação de trás para frente e volta a ficar parado.
 ## - Falar (E / Y): a 1ª vez é o encontro "<npc>_encontro"; depois roda "<npc>_conversa_1..3".
 ##   Marca "<npc>_encontro" na história (vai para o save).
+## - Com loja (shop_id): depois do encontro, falar abre "Conversar / Comprar / Sair" (NpcMenu);
+##   Comprar abre a ShopScreen com data/shops/<shop_id>.tres.
 ## Folha gerada por tools/art/process_art.py `npcs`: scripts/npc/<npc>_sheet.gd (célula, âncora, linhas).
 
 signal talked(dialog_id: String)
+## Abriu a tela de compra (para os testes e para quem quiser reagir).
+signal shop_opened(screen: ShopScreen)
 
 const SHEET_SCALE := 0.5 # a folha tem 2x o tamanho do jogo
 const TALK_COUNT := 3
@@ -19,6 +23,8 @@ const TALK_COUNT := 3
 @export var npc_id: String = "liriel"
 ## Parado, olha para a esquerda (a arte olha para a direita).
 @export var face_left := false
+## Loja (data/shops/<id>.tres). Vazio = só conversa.
+@export var shop_id: String = ""
 ## Segundos de cada quadro: parado (loop), notou, falando (loop).
 @export var idle_times: Array[float] = [0.8, 0.8, 0.8, 0.8]
 @export var notice_times: Array[float] = [0.22, 0.3, 0.3]
@@ -34,7 +40,8 @@ var _frame := 0
 var _step := 1 # 1 para frente, -1 de trás para frente (voltando a ficar parado)
 var _loop := false
 var _player: Node2D = null
-var _box: DialogBox = null
+## Tela aberta por este NPC (conversa, menu ou loja); null = nenhuma.
+var _box: Node = null
 var _sheet: Dictionary = {} # constantes da folha (CELL, ANCHOR, ROWS, IDLE, NOTICE, TALK)
 static var _talk_index: Dictionary = {} # npc -> próxima conversa curta (não vai para o save)
 
@@ -73,8 +80,45 @@ func _unhandled_input(event: InputEvent) -> void:
 		get_viewport().set_input_as_handled()
 		talk()
 
-## Abre a conversa certa (também usado pelos testes).
+## Falar (E / Y): com loja e depois do encontro, abre o menu; senão, a conversa (também nos testes).
 func talk() -> void:
+	if shop_id != "" and GameManager.has_flag(first_talk_id()):
+		open_menu()
+	else:
+		open_dialog()
+
+## "Conversar / Comprar / Sair".
+func open_menu() -> void:
+	var shop := ShopData.find(shop_id)
+	var menu := NpcMenu.open(get_tree(), shop.keeper_name if shop != null else npc_id,
+		[[&"talk", "Conversar"], [&"shop", "Comprar"]])
+	_box = menu
+	menu.chosen.connect(_on_menu_chosen)
+	_hold_while_open()
+
+func _on_menu_chosen(option: StringName) -> void:
+	_box = null
+	match option:
+		&"talk":
+			open_dialog()
+		&"shop":
+			open_shop()
+		_:
+			_on_ui_closed()
+
+func open_shop() -> void:
+	var shop := ShopData.find(shop_id)
+	if shop == null or _player == null:
+		_on_ui_closed()
+		return
+	var screen := ShopScreen.open(get_tree(), shop, _player as Player)
+	_box = screen
+	screen.closed.connect(_on_ui_closed)
+	_hold_while_open()
+	shop_opened.emit(screen)
+
+## Abre a conversa certa.
+func open_dialog() -> void:
 	var dialog_id := first_talk_id()
 	if GameManager.has_flag(first_talk_id()):
 		var i: int = _talk_index.get(npc_id, 0)
@@ -83,21 +127,29 @@ func talk() -> void:
 	var data := DialogData.find(dialog_id)
 	if data == null:
 		return
-	_box = DialogBox.open(get_tree(), data)
-	_box.closed.connect(_on_talk_closed.bind(dialog_id))
-	process_mode = Node.PROCESS_MODE_ALWAYS # continua animando com o jogo pausado
+	var box := DialogBox.open(get_tree(), data)
+	_box = box
+	box.closed.connect(_on_talk_closed.bind(dialog_id))
+	_hold_while_open()
+
+## Com uma tela aberta (jogo pausado) o NPC continua animando, virado para o player.
+func _hold_while_open() -> void:
+	process_mode = Node.PROCESS_MODE_ALWAYS
 	_face_player()
 	_update_prompt()
 
 func _on_talk_closed(dialog_id: String) -> void:
-	_box = null
-	process_mode = Node.PROCESS_MODE_INHERIT
 	if dialog_id == first_talk_id():
 		GameManager.set_flag(first_talk_id())
+	_on_ui_closed()
+	talked.emit(dialog_id)
+
+func _on_ui_closed() -> void:
+	_box = null
+	process_mode = Node.PROCESS_MODE_INHERIT
 	if _player == null:
 		_sit_back()
 	_update_prompt()
-	talked.emit(dialog_id)
 
 func _update_prompt() -> void:
 	if can_talk():

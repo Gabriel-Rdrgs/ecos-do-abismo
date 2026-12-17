@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="ShopData" format=3]
+
+[ext_resource type="Script" path="res://scripts/systems/shop_data.gd" id="1_shop"]
+[ext_resource type="Script" path="res://scripts/systems/shop_item.gd" id="2_item"]
+
+[sub_resource type="Resource" id="Item_luz"]
+script = ExtResource("2_item")
+memory_id = "luz_reconfortante"
+price = 350
+
+[sub_resource type="Resource" id="Item_lamina"]
+script = ExtResource("2_item")
+memory_id = "lamina_sagrada"
+price = 500
+
+[resource]
+script = ExtResource("1_shop")
+id = "liriel"
+keeper_name = "Irmã Liriel"
+stock = Array[ExtResource("2_item")]([SubResource("Item_luz"), SubResource("Item_lamina")])
+greeting = "Os ritos não se vendem, Vagante. Mas o Eco que você traz mantém as velas acesas. Escolha."
+bought_line = "Diga a prece devagar. Ela lembra o resto por você."
+poor_line = "Ainda não. Volte quando o Abismo lhe tiver devolvido um pouco mais."

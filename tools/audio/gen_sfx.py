@@ -793,6 +793,40 @@ def afinidade_resistido() -> np.ndarray:
     return mix(body, pad(muff, d))
 
 
+# --- Ritos da Liriel (dev 17/12). `python3 gen_sfx.py ritos` (semente própria).
+def rito_cura() -> np.ndarray:
+    """Luz Reconfortante: um acorde morno que sobe e se abre, com um sino leve."""
+    d = 1.6
+    pad_ = chord(d, (392.0, 493.9, 587.3), 0.25, 1.1, shimmer=0.3) * 0.6
+    ring = bell(d, 1174.7, ratios=(1.0, 2.0), decays=(0.6, 0.3), amps=(0.35, 0.12))
+    return tail(mix(pad_, at(ring, 0.12)), 0.6, 0.3)
+
+
+def rito_lamina() -> np.ndarray:
+    """Lâmina Sagrada: a lâmina "acende": um raspar metálico que vira um brilho agudo."""
+    d = 1.1
+    scrape = sweep_bandpass(noise(0.35), 1800, 5200, q=4.0) * env(0.35, 0.05, 0.28, 2.0) * 0.5
+    ring = bell(d, 1568.0, ratios=(1.0, 1.5, 2.0), decays=(0.8, 0.5, 0.3), amps=(0.6, 0.25, 0.2), detune=0.003)
+    return tail(mix(pad(scrape, d), at(ring, 0.18)), 0.5, 0.3)
+
+
+def loja_compra() -> np.ndarray:
+    """Compra na loja: o Eco sai num sopro e um sino curto confirma."""
+    d = 0.9
+    breath = sweep_bandpass(noise(0.4), 900, 2600, q=2.5) * env(0.4, 0.08, 0.3, 2.0) * 0.35
+    ring = bell(d, 880.0, ratios=(1.0, 2.0, 3.0), decays=(0.5, 0.3, 0.2), amps=(0.5, 0.2, 0.1))
+    return tail(mix(pad(breath, d), at(ring, 0.2)), 0.4, 0.25)
+
+
+def main_ritos() -> None:
+    global rng
+    rng = np.random.default_rng(1718)
+    os.makedirs(OUT, exist_ok=True)
+    save("rito_cura", rito_cura(), -4, soften=5000)
+    save("rito_lamina", rito_lamina(), -4, soften=6000)
+    save("loja_compra", loja_compra(), -4, soften=5000)
+
+
 def main_afinidade() -> None:
     global rng
     rng = np.random.default_rng(1717)
@@ -805,6 +839,8 @@ def main_afinidade() -> None:
 if __name__ == "__main__":
     if sys.argv[1:] == ["sinos"]:
         main_sinos()
+    elif sys.argv[1:] == ["ritos"]:
+        main_ritos()
     elif sys.argv[1:] == ["afinidade"]:
         main_afinidade()
     else:

@@ -424,6 +424,7 @@ func _player_data(player: Player, with_vitals: bool) -> Dictionary:
             "amber": player.amber.current_shards,
             "facing": player.facing_direction,
         }
+        data["buffs"] = player.buffs.to_dict() # cura e lâmina encantada continuam na sala nova
     return data
 
 ## Aplica _player_data() num player recém-criado (continuar o jogo ou chegar de outra sala).
@@ -446,6 +447,8 @@ func _apply_player_data(player: Player, pd: Dictionary) -> void:
         player.restore_vitals(int(v.get("hp", player.max_hp)), float(v.get("stamina", player.max_stamina)), int(v.get("mana", player.max_mana)))
         player.amber.set_current_shards(int(v.get("amber", player.amber.max_shards)))
         player.face(int(v.get("facing", 1)))
+    if pd.get("buffs") is Dictionary:
+        player.buffs.from_dict(pd["buffs"])
 
 ## Continuar: lê o save para o estado do GameManager. O begin_level() depois põe o player
 ## na Âncora (com HP, stamina e mana cheios), aplica os dados dele e arruma a sala.

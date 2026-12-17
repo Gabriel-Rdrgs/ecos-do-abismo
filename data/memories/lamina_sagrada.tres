@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="MemoryData" format=3]
+
+[ext_resource type="Script" path="res://scripts/systems/memory_data.gd" id="1_mem"]
+[ext_resource type="Texture2D" path="res://assets/ui/memorias/icone_lamina_sagrada.png" id="3_icon"]
+
+[resource]
+script = ExtResource("1_mem")
+id = "lamina_sagrada"
+display_name = "Lâmina Sagrada"
+kind = 0
+icon = ExtResource("3_icon")
+slot_cost = 1
+description = "Rito. A espada brilha em branco-dourado por 20 segundos: cada golpe ganha dano sagrado (20% do golpe, mais com FÉ). Fere o que a lâmina sozinha não fere."
+lore = "Uma prece curta, dita entre os dentes, sobre o fio. O Conclave chamava de bênção; os soldados, de \"esquentar o ferro\"."
+mana_cost = 25
+stamina_cost = 6.0
+required_faith = 12
+self_effect = &"enchant"
+self_duration = 20.0
+self_amount = 0.2
+self_damage_type = 2

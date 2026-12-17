@@ -56,6 +56,13 @@ func _check_npc(id: String, anims: Array, player: Node2D, gm: Node) -> void:
 	await create_timer(0.3).timeout
 	check(gm.call("has_flag", id + "_encontro"), "%s: o encontro fica marcado" % id)
 	npc.call("talk")
+	var menu := current_scene.get_node_or_null("NpcMenu")
+	if str(npc.get("shop_id")) != "": # com loja: Conversar / Comprar / Sair
+		check(menu != null, "%s: com loja, falar abre o menu" % id)
+		if menu != null:
+			menu.call("_choose", &"talk")
+	else:
+		check(menu == null, "%s: sem loja, sem menu" % id)
 	box = _box()
 	check(box != null and box.get("data").get("id") == id + "_conversa_1", "%s: depois, conversa curta" % id)
 	if box != null:

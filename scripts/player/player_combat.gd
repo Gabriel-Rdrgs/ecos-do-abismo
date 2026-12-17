@@ -226,11 +226,14 @@ func _on_attack_area_area_entered(area: Area2D) -> void:
         return
     var damage := CombatCalculator.calculate_heavy_damage(player.stats) if is_heavy \
         else CombatCalculator.calculate_physical_damage(player.stats)
-    # o inimigo ajusta pelo atordoamento (EnemyBase._on_hit); a postura vai junto do dano
-    (area as HurtBox).take_damage(damage, player.global_position,
+    # o inimigo ajusta pelo atordoamento e pela afinidade (EnemyBase._on_hit); a postura vai junto.
+    # Lâmina encantada (rito, sebo): o golpe leva uma parte extra de outro tipo (PlayerBuffs).
+    var parts := { Damage.Type.PHYSICAL: damage }
+    parts.merge((player as Player).buffs.enchant_parts(damage))
+    (area as HurtBox).take_mixed_damage(parts, player.global_position,
         CombatCalculator.calculate_posture_damage(is_heavy), is_heavy)
     # imune a físico: o inimigo toca o "tinido" (EnemyBase), sem o som de carne e sem curar
-    var immune := _is_immune(area)
+    var immune := _is_immune(area) and parts.size() == 1
     if not area.is_in_group(BellRing.GROUP) and not immune: # o sino tem o som dele (BellRing)
         AudioManager.play(&"hit" if _is_enemy_target(area) else &"hit_stone", area.global_position)
     if is_heavy:

@@ -6,4 +6,4 @@
 script = ExtResource("1_dialog")
 id = "liriel_encontro"
 speaker = "Irmã Liriel"
-lines = PackedStringArray("Mais um Eco subindo a escada. Vocês sempre sobem.", "Não tenha medo. Aqui ninguém vai te pedir que lembre.", "Lembrar é uma ferida que não fecha. Eu sei fechar feridas.", "Quando o peso ficar grande demais, volte. A Chama Branca ainda aquece, mesmo fraca.")
+lines = PackedStringArray("Mais um Eco subindo a escada. Vocês sempre sobem.", "Não tenha medo. Aqui ninguém vai te pedir que lembre.", "Lembrar é uma ferida que não fecha. Eu sei fechar feridas.", "Quando o peso ficar grande demais, volte. A Chama Branca ainda aquece, mesmo fraca.", "E se quiser levar um pouco dela com você, eu ensino os ritos. Não de graça: as velas não se acendem sozinhas.", "> A Irmã Liriel ensina ritos em troca de Eco. Fale com ela de novo e escolha Comprar.")

@@ -52,6 +52,8 @@ enum State { IDLE, RUN, JUMP, FALL, ATTACK, DASH, CAST, HURT, DEAD, HEAL, REST }
 @onready var rester: PlayerRest = $Rest
 ## Magias e relíquias (a magia conjurada é memories.active_spell()).
 @onready var memories: PlayerMemories = $Memories
+## Efeitos temporários: cura aos poucos e lâmina encantada (ritos, sebos).
+@onready var buffs: PlayerBuffs = $Buffs
 ## Andar sozinho ao sair/entrar por uma porta entre salas.
 @onready var transition: PlayerTransition = $Transition
 @onready var mercy: PlayerMercy = $Mercy
@@ -147,6 +149,7 @@ func _ready() -> void:
 	residual.setup(self)
 	rester.setup(self)
 	memories.setup(self)
+	buffs.setup(self)
 	transition.setup(self)
 	jump.setup(self)
 	hazard.setup(self)
@@ -413,6 +416,13 @@ func _set_stamina(value: float) -> void:
 func _set_mana(value: int) -> void:
 	current_mana = clampi(value, 0, max_mana)
 	mana_changed.emit(current_mana, max_mana)
+
+## Gasta Eco (loja). false se não tem o bastante (e nada muda).
+func spend_eco(amount: int) -> bool:
+	if amount > eco:
+		return false
+	_set_eco(eco - amount)
+	return true
 
 func add_eco(amount: int) -> void:
 	_set_eco(eco + amount)

@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="MemoryData" format=3]
+
+[ext_resource type="Script" path="res://scripts/systems/memory_data.gd" id="1_mem"]
+[ext_resource type="Texture2D" path="res://assets/ui/memorias/icone_luz_reconfortante.png" id="3_icon"]
+
+[resource]
+script = ExtResource("1_mem")
+id = "luz_reconfortante"
+display_name = "Luz Reconfortante"
+kind = 0
+icon = ExtResource("3_icon")
+slot_cost = 1
+description = "Rito. Uma luz morna envolve o corpo e fecha as rachaduras aos poucos: recupera 60 de vida em 6 segundos. Dá para lutar enquanto cura."
+lore = "As irmãs do Conclave a acendiam à cabeceira dos que não iam acordar. Liriel ainda a acende, por hábito, para quem passa."
+mana_cost = 20
+stamina_cost = 6.0
+required_faith = 12
+self_effect = &"regen"
+self_duration = 6.0
+self_amount = 60.0

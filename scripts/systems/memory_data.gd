@@ -25,6 +25,15 @@ enum Kind { SPELL, RELIC }
 @export var stamina_cost: float = 0.0
 @export var required_intelligence: int = 0
 @export var required_faith: int = 0
+## Magia em si mesmo (ritos, encantamentos), no lugar do projétil: &"regen" (cura aos poucos)
+## ou &"enchant" (a espada ganha dano extra do tipo self_damage_type). Ver PlayerBuffs.
+@export var self_effect: StringName = &""
+## Segundos que o efeito dura.
+@export var self_duration: float = 0.0
+## regen: vida total curada no tempo todo. enchant: fração do dano da espada que vira dano extra.
+@export var self_amount: float = 0.0
+## enchant: tipo do dano extra (sagrado escala com FÉ, mágico com INT).
+@export var self_damage_type: Damage.Type = Damage.Type.SACRED
 
 @export_group("Relíquia")
 ## Efeito multiplicador: eco_gain (Eco dos inimigos), stamina_regen, amber_heal.

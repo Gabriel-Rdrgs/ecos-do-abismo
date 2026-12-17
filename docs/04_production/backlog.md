@@ -206,7 +206,9 @@ Itens organizados por prioridade e área. Cada item deve ser pequeno o suficient
 - [x] Santuário: sinos de decoração que tocam quando acertados
 - [x] Lojas do Santuário: proposta aprovada (17/12; `lojas_santuario.md`, seções 9 e 10)
 - [x] Tipos de dano (físico, mágico, sagrado) e afinidade dos inimigos (fraco, resistente, imune), com feedback
-- [ ] Tela de loja + Liriel (Luz Reconfortante, Lâmina Sagrada; Sebo Consagrado)
+- [x] Tela de loja + Liriel (Luz Reconfortante, Lâmina Sagrada)
+- [ ] Ícones de verdade da Luz Reconfortante e da Lâmina Sagrada (prompts em `prompts_arte_loja.md`) — dev
+- [ ] Sebo Consagrado na loja da Liriel (junto com o cinto de consumíveis)
 - [ ] Cinto de consumíveis (F troca, Q usa; Âmbar é o primeiro) + Elowen (Agulhas de Cristal, Sebo de Lampadário, Gume de Eco)
 - [ ] Elowen: Leque de Eco, pergaminho na Fenda Leste, Dardo Errante
 - [ ] Cálamo: fala de "nada à venda" até a Vila

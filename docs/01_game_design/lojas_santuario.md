@@ -168,7 +168,7 @@ A preocupação do dev: um inimigo que a espada não fere pode travar quem só s
 
 ### Ordem de trabalho (atual)
 1. ✅ Tipos de dano + afinidade + feedback (`tests/damage_types_check.gd`).
-2. Tela de loja + Liriel (Luz Reconfortante, Lâmina Sagrada, Sebo Consagrado).
+2. ✅ Tela de loja + Liriel (Luz Reconfortante, Lâmina Sagrada). O Sebo Consagrado entra com o cinto (passo 3).
 3. Cinto de consumíveis + Elowen (Agulhas, Sebo de Lampadário, Gume de Eco).
 4. Elowen: Leque de Eco, pergaminho na Fenda, Dardo Errante.
 5. Cálamo: "nada à venda" até a Vila.

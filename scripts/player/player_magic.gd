@@ -25,11 +25,15 @@ func try_cast_spell() -> void:
     if not player.can_cast_spell or player.is_dashing:
         return
     var spell: MemoryData = player.memories.active_spell()
-    if spell == null or spell.spell_scene == null:
+    if spell == null or (spell.spell_scene == null and spell.self_effect == &""):
         return # nenhuma magia equipada
     if player.current_mana < spell.mana_cost:
         return
     if player.current_stamina < spell.stamina_cost:
+        return
+
+    if spell.self_effect != &"":
+        _cast_on_self(spell)
         return
 
     var projectile := spell.spell_scene.instantiate() as EcoProjectile
@@ -47,6 +51,16 @@ func try_cast_spell() -> void:
     projectile.global_position = spell_spawn_point.global_position
     player.get_tree().current_scene.add_child(projectile)
 
+    spell_cooldown_timer.start()
+
+## Rito / encantamento: o efeito é no próprio player (PlayerBuffs), sem projétil.
+func _cast_on_self(spell: MemoryData) -> void:
+    if not player.buffs.apply_spell(spell):
+        return
+    player.can_cast_spell = false
+    player._set_mana(player.current_mana - spell.mana_cost)
+    player._set_stamina(player.current_stamina - spell.stamina_cost)
+    AudioManager.play(&"rito_cura" if spell.self_effect == &"regen" else &"rito_lamina", player.global_position)
     spell_cooldown_timer.start()
 
 func update_spawn_point_direction() -> void:

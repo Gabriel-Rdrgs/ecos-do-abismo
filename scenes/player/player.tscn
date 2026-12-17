@@ -11,6 +11,7 @@
 [ext_resource type="Script" path="res://scripts/player/player_residual.gd" id="10_residual"]
 [ext_resource type="Script" path="res://scripts/player/player_rest.gd" id="11_rest"]
 [ext_resource type="Script" path="res://scripts/player/player_memories.gd" id="12_mem"]
+[ext_resource type="Script" path="res://scripts/player/player_buffs.gd" id="40_buffs"]
 [ext_resource type="Script" path="res://scripts/player/player_transition.gd" id="13_trans"]
 [ext_resource type="Script" path="res://scripts/player/player_mercy.gd" id="30_mercy"]
 [ext_resource type="Script" path="res://scripts/player/player_parry.gd" id="31_parry"]
@@ -417,6 +418,9 @@ one_shot = true
 
 [node name="Memories" type="Node" parent="."]
 script = ExtResource("12_mem")
+
+[node name="Buffs" type="Node" parent="."]
+script = ExtResource("40_buffs")
 
 [node name="Residual" type="Node" parent="."]
 script = ExtResource("10_residual")

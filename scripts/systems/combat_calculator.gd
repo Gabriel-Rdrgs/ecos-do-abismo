@@ -107,6 +107,20 @@ static func classify_hit(parts: Dictionary, affinities: Dictionary) -> Damage.Af
 		return Damage.Affinity.RESISTANT
 	return Damage.Affinity.IMMUNE
 
+## Encantamento da lâmina (lojas_santuario.md, seção 10). Dano extra por golpe:
+## - rito/magia (ratio > 0): ratio × dano do golpe + atributo × ENCHANT_STAT_SCALING
+##   (sagrado usa FÉ, mágico usa INT);
+## - sebo (ratio = 0): só o valor fixo `flat` (+12), para qualquer build.
+const ENCHANT_STAT_SCALING := 0.5
+
+static func calculate_enchant_bonus(stats: PlayerStats, hit_damage: int, ratio: float, flat: int,
+		damage_type: Damage.Type) -> int:
+	var bonus := float(flat) + float(hit_damage) * ratio
+	if ratio > 0.0 and stats != null:
+		var stat := stats.faith if damage_type == Damage.Type.SACRED else stats.intelligence
+		bonus += stat * ENCHANT_STAT_SCALING
+	return maxi(int(bonus), 0)
+
 ## Stamina devolvida por um pogo (golpe para baixo que quicou). Regras:
 ## - só pogo **preciso** devolve (acertou logo depois de apertar, ver pogo_precise_window);
 ## - devolve refund_ratio do custo do golpe (obstáculo 0,85; inimigo 0,5);

@@ -73,6 +73,10 @@ const SOUNDS: Dictionary = {
 	&"sineta": { "files": ["sineta_1", "sineta_2", "sineta_3"], "volume": -6.0, "pitch": 0.03, "gap": 0.08 },
 	&"sino_caido": { "files": ["sino_caido"], "volume": -5.0, "pitch": 0.05, "gap": 0.08 },
 	&"sino_grande": { "files": ["sino_grande"], "volume": -3.0, "pitch": 0.0, "gap": 0.5 },
+	# ritos em si mesmo (PlayerMagic._cast_on_self)
+	&"rito_cura": { "files": ["rito_cura"], "volume": -6.0, "pitch": 0.02 },
+	&"rito_lamina": { "files": ["rito_lamina"], "volume": -6.0, "pitch": 0.02 },
+	&"loja_compra": { "files": ["loja_compra"], "volume": -5.0, "pitch": 0.03, "bus": &"UI" },
 	# acerto num inimigo fraco / resistente / imune ao tipo de dano (EnemyBase._affinity_feedback)
 	&"afinidade_fraco": { "files": ["afinidade_fraco"], "volume": -4.0, "pitch": 0.05, "gap": 0.05 },
 	&"afinidade_resistido": { "files": ["afinidade_resistido"], "volume": -4.0, "pitch": 0.06, "gap": 0.05 },

@@ -3,6 +3,10 @@
 ## [Unreleased]
 
 ### Added
+- **Loja da Irmã Liriel** (proposta aprovada pelo dev): depois do primeiro encontro, falar com ela abre **Conversar / Comprar / Sair**. Na tela de compra aparecem os ritos com preço em Eco, a descrição e o aviso do requisito; comprar pede confirmação (aperta duas vezes). O que você compra vira Memória: equipe numa Âncora de Eco.
+  - **Luz Reconfortante** (350 Eco, FÉ 12, 20 de mana): cura 60 de vida aos poucos, em 6 s, com faíscas âmbar subindo do corpo. Dá para lutar enquanto cura.
+  - **Lâmina Sagrada** (500 Eco, FÉ 12, 25 de mana): por 20 s a espada solta faíscas branco-douradas e cada golpe ganha dano **sagrado** (20% do golpe + FÉ × 0,5). Fere inimigos imunes a físico.
+  - Os dois efeitos passam de uma sala para outra e acabam ao morrer. Ícones provisórios (prompts em `docs/05_ai_handoffs/prompts_arte_loja.md`). Teste novo: `tests/shop_check.gd`.
 - **Tipos de dano e afinidade dos inimigos** (proposta aprovada pelo dev): todo golpe agora tem tipo (físico, mágico ou sagrado) e cada inimigo pode ser fraco (× 1,5), resistente (× 0,5) ou imune (× 0) a cada tipo. Dá para ouvir e ver: fraqueza faz faísca maior e um som mais fundo; resistência, faísca menor e som abafado; imune, um "tinido" seco com faísca cinza, sem dano e sem recuo. Os inimigos de hoje continuam neutros (nada muda no jogo atual); os novos já nascem com afinidade. O golpe de misericórdia ignora a afinidade. Teste novo: `tests/damage_types_check.gd`.
 - **Sinos que tocam** (ideia do dev): a sineta pendurada e o sino grande da Torre balançam, e o sino caído da Fenda treme, quando acertados com a espada ou com magia, cada um com o seu som (sintetizado: `python3 tools/audio/gen_sfx.py sinos`). O golpe para baixo quica neles. Só enfeite: não dá Eco. Teste novo: `tests/bell_check.gd`.
 - **Troca de música sem corte** (pedido do dev): ao mudar de área (ou do título para o jogo salvo noutra área), a música nova entra enquanto a velha sai, durante uns 6 s, sem o "buraco" de silêncio no meio. O vento continua de uma área para a outra sem recomeçar, e as gotas da masmorra saem devagar ao subir para o Santuário.

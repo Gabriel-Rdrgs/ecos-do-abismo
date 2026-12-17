@@ -214,6 +214,14 @@ func _show_detail(data: MemoryData) -> void:
 		var damage := _spell_damage(data)
 		if damage > 0:
 			numbers.append("Dano %d" % damage)
+		elif data.self_effect == &"regen":
+			numbers.append("Cura %d em %d s" % [roundi(data.self_amount), roundi(data.self_duration)])
+		elif data.self_effect == &"enchant":
+			var sword := CombatCalculator.calculate_physical_damage(_player.stats)
+			var bonus := CombatCalculator.calculate_enchant_bonus(_player.stats, sword, data.self_amount, 0,
+				data.self_damage_type)
+			numbers.append("+%d %s por golpe · %d s" % [bonus,
+				"sagrado" if data.self_damage_type == Damage.Type.SACRED else "mágico", roundi(data.self_duration)])
 	var requirement := data.requirement_text()
 	if requirement != "":
 		numbers.append("Requer %s" % requirement)
