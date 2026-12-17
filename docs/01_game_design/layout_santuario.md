@@ -315,6 +315,8 @@ alçapão, lugares dos NPCs, lápides e decoração ficam no código do gerador,
     quando ela existir, abre-se lá de cima e se cai aqui.
   - **A Fenda** (col. 77–83): uma rachadura de 7 tiles no chão, com vento subindo. **Só passa com pulo + dash.**
 - **Desvio:** quem cai na Fenda (4 tiles de fundo) acha uma **lápide** (col. 81) e sobe por um degrau de volta.
+- **Acabamento (dev, 17/12):** beiradas quebradas (entulho nas duas bordas) e vento claro subindo do fundo. O
+  Pergaminho Selado saiu daqui (foi para a S5). Embaixo do alçapão, a câmera sobe um pouco para ele aparecer.
 - **Saídas:** esquerda → S2 (embaixo); direita → Cavernas, sala K1 (depois da Fenda); elevador → S6 (chave);
   alçapão ← F4 (só de lá).
 - **Visível e inalcançável:** o elevador parado e o alçapão. A Fenda, "se ainda não tiver Dash", não acontece na rota
@@ -367,6 +369,8 @@ alçapão, lugares dos NPCs, lápides e decoração ficam no código do gerador,
 - **Visível e inalcançável:** o **Portão Branco** da Fortaleza, aberto, com luz branco-dourada (Conclave), no beiral
   (col. 43–47, linha −55) que o pulo não alcança; e a **câmara do sino** (piso de vigas na linha −59), que se alcança
   do beiral do Portão Branco com Pulo Duplo.
+- **Pergaminho Selado (dev, 17/12):** no lance D, logo depois do vão de 7 (col. 26), com velas acesas ao lado: um
+  escriba do Conclave subia para a Fortaleza e o largou com pressa. A Elowen decifra (Dardo Errante).
 - **Recompensa do topo:** **Veio de Âmbar** na câmara do sino (col. 4). Proposta extra (barata): golpear o sino o faz
   **tocar** (som grave que se ouve em todo o Santuário), sem prêmio.
 

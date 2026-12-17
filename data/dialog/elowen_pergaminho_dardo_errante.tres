@@ -6,4 +6,4 @@
 script = ExtResource("1_dialog")
 id = "elowen_pergaminho_dardo_errante"
 speaker = "Sábia Elowen"
-lines = PackedStringArray("Isto veio da Fenda. Sinto o frio do fundo na tinta.", "Selo do Conclave, mas a letra é de um escriba cansado. Ele escreveu sobre um dardo que não sabia parar de procurar.", "Deixe comigo. Quando quiser, eu lhe ensino o que ele queria dizer. Pelo preço do papel, claro.", "> A Sábia Elowen decifrou o pergaminho: o Dardo Errante agora está na loja dela.")
+lines = PackedStringArray("Isto veio da torre. A tinta ainda treme com o sino.", "Selo do Conclave, mas a letra é de um escriba cansado. Ele escreveu sobre um dardo que não sabia parar de procurar.", "Deixe comigo. Quando quiser, eu lhe ensino o que ele queria dizer. Pelo preço do papel, claro.", "> A Sábia Elowen decifrou o pergaminho: o Dardo Errante agora está na loja dela.")

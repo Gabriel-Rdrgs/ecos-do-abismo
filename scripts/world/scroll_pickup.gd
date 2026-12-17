@@ -17,6 +17,9 @@ const PICKUP_VFX: PackedScene = preload("res://scenes/vfx/vfx_eco_impact.tscn")
 @onready var visual: Node2D = $Visual
 
 func _ready() -> void:
+	if GameManager.has_flag(flag_id):
+		queue_free() # já pego (também se o pergaminho mudou de sala: saves de quando ele ficava na Fenda)
+		return
 	body_entered.connect(_on_body_entered)
 	var tween := create_tween().set_loops().set_trans(Tween.TRANS_SINE)
 	tween.tween_property(visual, "position:y", -bob_height, bob_time)

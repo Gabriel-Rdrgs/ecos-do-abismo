@@ -156,7 +156,7 @@ Itens organizados por prioridade e área. Cada item deve ser pequeno o suficient
 - [x] Dash depois do chefe (sala 9); Lança Cristalina no nicho secreto da sala 6; sala 7 com fossos de pogo no lugar dos vãos de dash
 - [x] Chefe: corte ascendente em quem fica parado na laje da arena
 - [x] Fechar o atalho 7→3 (chegava a uma sacada vazia); +3 inimigos em áreas vazias (salas 2, 6 e 7)
-- [x] Backtracking: o antigo poço da sala 7 reaberto, com a água parada da Elowen atrás de um buraco que pede o Dash, e o atalho para a sacada da sala 3 (17/12); a sacada ganha a 1ª marca da Lira no arco do Cálamo
+- [ ] Backtracking: usar a sacada da sala 3 (atrás da porta trancada) e o antigo poço da sala 7 para algo que se alcança com o Dash (dev, 17/12: a sala 7 continua fechada; nada de reabrir salas prontas sem um plano)
 - [x] Tela de créditos no jogo (obrigatória para as músicas CC-BY; lista em `docs/creditos.md`): botão no título + fim do level 1 (passagem à direita da sala 9)
 - Tileset
   - [x] Prompts de arte do tileset (`docs/05_ai_handoffs/arquivo/prompts_arte_tileset.md`)
@@ -220,8 +220,9 @@ Itens organizados por prioridade e área. Cada item deve ser pequeno o suficient
 - [x] Conversas por fase (4.2, passo 1): `NpcTalks`/`TalkPhase`, `data/talks/`, aprofundamento de Liriel, Elowen e Cálamo (17/12)
 - [x] Condições do aprofundamento (4.2, passo 2): marca `guardiao_vencido` (com migração de saves antigos), marco de cada NPC na fase 1, itens Frasco de Cristal (vazio e cheio) e Cinza do Incensário (17/12)
 - [x] Arcos longos de Elowen, Liriel e Cálamo (roteiro, 3.8): aprovados pelo dev (17/12)
-- [x] Arco da Elowen, etapas 1–2: o pedido do frasco, a água parada no poço da sala 7 (Dash), a entrega e as conversas do frasco guardado (17/12)
-- [ ] Dev: jogar o túnel da água parada (o buraco de 4 tiles com pulo + Dash está justo?)
+- [x] Arco da Elowen, etapas 1–2, preparado (17/12): falas, itens e a água parada (`StillWater`) prontos; a água fica no **Pântano** (fonte da academia dos Oráculos) e o pedido só entra na roda quando o Pântano existir
+- [ ] Pântano: ligar o pedido da Elowen e pôr a `StillWater` na fonte da academia
+- [x] Fenda Leste revisada (17/12): o pergaminho foi para a Torre do Sino (lance D, depois do vão do Dash), o alçapão aparece (a câmera sobe embaixo dele), a Fenda ganhou beiradas quebradas e vento
 - [ ] Arte: o frasco fechado ao lado dos livros da Elowen depois da entrega
 - [ ] Arco da Liriel, etapas 1–2 (a cinza; o Rito do Alívio pede a mecânica 4.2)
 - [ ] Arco do Cálamo, etapas 1–2 (a marca na sacada da sala 3 e a do fundo da Fenda Leste)

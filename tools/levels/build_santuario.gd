@@ -101,8 +101,9 @@ func _run() -> void:
 	finish("santuario_03_passagem.tscn", 96, fy(-1.5), fy(12.5))
 
 	# S4. Fenda Leste (4 x 0,75 telas): o elevador parado (falta a chave da Vila), o alçapão selado no teto
-	#     (atalho da Fortaleza: só abre de cima) e a Fenda, um vão de 7 tiles (pulo + dash). No fundo da
-	#     Fenda, uma lápide; um degrau leva de volta. A passagem das Cavernas (direita) está fechada.
+	#     (atalho da Fortaleza: só abre de cima) e a Fenda, um vão de 7 tiles (pulo + dash), com as beiradas
+	#     quebradas e vento subindo. No fundo da Fenda, uma lápide; um degrau leva de volta. A passagem das
+	#     Cavernas (direita) está fechada. (O Pergaminho Selado saiu daqui para a Torre do Sino, dev 17/12.)
 	begin_room("Santuario04Fenda", "04_fenda.txt")
 	door_left(8, "santuario_02_praca.tscn")
 	var lift: Node = moving_platform("Elevador", 32, 8, 0.0, 96.0)
@@ -110,7 +111,9 @@ func _run() -> void:
 		&"chave_elevador", "Trancado: falta a Chave do Elevador")
 	sealed_hatch("Alcapao", 58, 61, -2, 8)
 	lore_stone("estela_fenda", cx(81) + 16, fy(14))
-	scroll("PergaminhoDardoErrante", "pergaminho_dardo_errante", 83, 14) # ao pé da lápide (Elowen decifra)
+	deco("deco_entulho.png", cx(75) + 16, fy(8)) # beiradas quebradas da Fenda
+	deco("deco_entulho.png", cx(85) + 16, fy(8))
+	updraft(cx(77), cx(84), fy(14), 300.0) # vento subindo do fundo
 	deco("deco_entulho.png", cx(93), fy(8)) # a passagem das Cavernas, desmoronada
 	deco("deco_sino_caido.png", cx(89), fy(8)) # um sino que caiu da torre
 	bell_ring(_last_decor(), "chao", &"sino_caido", 2.0)
@@ -159,6 +162,10 @@ func _run() -> void:
 	deco("estatua_colosso.png", cx(12), fy(4), true)
 	deco("estatua_colosso.png", cx(30), fy(-29), true)
 	deco("deco_peregrino.png", cx(32), fy(-40))
+	# Lance D, logo depois do vão de 7 (Dash): o Pergaminho Selado (Elowen decifra), largado com pressa por um
+	# escriba do Conclave que subia para a Fortaleza; as velas dele ainda acesas ao lado (dev, 17/12).
+	scroll("PergaminhoDardoErrante", "pergaminho_dardo_errante", 26, -29)
+	velas(cx(28), fy(-29), 0)
 	deco("deco_bacia_lotus.png", cx(10), fy(-7))
 	hang("deco_estandarte.png", cx(10), fy(-48)) # sob o andar da Vila
 	hang("deco_sineta.png", cx(16), fy(-48))
@@ -224,6 +231,31 @@ func bell_ring(target: Node2D, kind: String, sound: StringName, strength: float,
 	r.set("strength", strength)
 	r.set("swing_time", swing_time)
 	r.set("hit_rect", rect)
+
+## Vento subindo de um buraco: fiapos claros que nascem no fundo (x0..x1, `bottom`) e sobem `height` px.
+func updraft(x0: float, x1: float, bottom: float, height: float) -> void:
+	var p := CPUParticles2D.new()
+	p.name = "Vento"
+	p.position = Vector2((x0 + x1) / 2.0, bottom)
+	p.amount = 22
+	p.lifetime = 2.6
+	p.preprocess = 2.6
+	p.emission_shape = CPUParticles2D.EMISSION_SHAPE_RECTANGLE
+	p.emission_rect_extents = Vector2((x1 - x0) / 2.0, 4.0)
+	p.direction = Vector2(0, -1)
+	p.spread = 8.0
+	p.gravity = Vector2.ZERO
+	p.initial_velocity_min = height / 2.6 * 0.8
+	p.initial_velocity_max = height / 2.6 * 1.2
+	p.scale_amount_min = 1.5
+	p.scale_amount_max = 3.0
+	var fade := Gradient.new()
+	fade.set_color(0, Color(0.92, 0.9, 0.82, 0.0))
+	fade.set_color(1, Color(0.92, 0.9, 0.82, 0.0))
+	fade.add_point(0.25, Color(0.92, 0.9, 0.82, 0.45))
+	fade.add_point(0.75, Color(0.92, 0.9, 0.82, 0.3))
+	p.color_ramp = fade
+	own(p, room.get_node("Decor"))
 
 func _last_decor() -> Node2D:
 	return room.get_node("Decor").get_child(-1) as Node2D

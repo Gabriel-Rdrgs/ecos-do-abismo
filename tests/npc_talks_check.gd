@@ -11,7 +11,7 @@ extends SceneTree
 ## - depois de ouvir tudo, a roda junta as duas fases; uma fase com replaces_previous tira as antigas;
 ## - na praça: falar com a Liriel e fechar a caixa marca a conversa como ouvida (e isso vai para o save);
 ## - o Cálamo também usa as fases;
-## - Elowen: o pedido dá o frasco, a água parada (StillWater) enche, a entrega abre a fase do frasco guardado;
+## - Elowen: o pedido fica fora da roda (espera o Pântano); a marca dá o frasco, a água parada (StillWater) enche;
 ## - na praça: com a água, falar com a Elowen abre a reação (elowen_agua_parada) antes do menu.
 ## Sem tipos do jogo que citam o GameManager (ver room_transition_check.gd).
 
@@ -118,17 +118,19 @@ func _run() -> void:
 	check(int(elowen.call("phase")) == 1, "Elowen: com o pergaminho entregue, abre a fase 1")
 
 	# --- Elowen: o pedido do frasco e a água parada (roteiro, 3.8, etapas 1 e 2) ---
+	# O pedido espera o Pântano existir (dev, 17/12): as falas e os itens já existem, fora da roda.
 	var item_script: GDScript = load("res://scripts/systems/item_data.gd")
 	var empty_flask: Resource = item_script.call("find", "frasco_de_cristal")
 	var full_flask: Resource = item_script.call("find", "frasco_com_agua")
 	elowen.call("heard", "elowen_fase1_1")
-	check(int(elowen.call("phase")) == 1, "Elowen: o pedido só vem depois das duas conversas do aprofundamento")
 	elowen.call("heard", "elowen_fase1_2")
-	check(elowen.call("next") == "elowen_pedido_frasco", "Elowen: ouvido o aprofundamento, ela pede a água parada")
+	var pool_now := {}
+	for i in 12:
+		pool_now[elowen.call("next")] = true
+	check(not pool_now.has("elowen_pedido_frasco"), "Elowen: o pedido do frasco fica fora da roda até o Pântano existir")
 	check(not empty_flask.call("owned_by_flags"), "sem o pedido, nada de frasco")
-	elowen.call("heard", "elowen_pedido_frasco")
+	gm.call("set_flag", "elowen_pedido_frasco") # como se a conversa do pedido tivesse sido ouvida
 	check(empty_flask.call("owned_by_flags") and not full_flask.call("owned_by_flags"), "o pedido dá o Frasco de Cristal (vazio)")
-	check(elowen.call("next") == "elowen_espera_frasco", "depois do pedido, a fala de espera (onde fica o poço)")
 	var water: Node = load("res://scenes/world/still_water.tscn").instantiate()
 	root.add_child(water)
 	check(bool(water.call("can_fill")), "com o frasco vazio, a água parada pode encher")
@@ -150,11 +152,6 @@ func _run() -> void:
 	check(gm.call("has_flag", "elowen_agua_parada"), "fechar a reação marca a entrega")
 	elowen_npc.queue_free()
 	check(not full_flask.call("owned_by_flags"), "entregue: o frasco fica com a Elowen")
-	var after := {}
-	for i in 12:
-		after[elowen.call("next")] = true
-	check(after.has("elowen_frasco_1") and not after.has("elowen_espera_frasco") and not after.has("elowen_conversa_1"),
-		"frasco guardado: a fase nova tira o pedido e as conversas curtas da roda (%s)" % [after.keys()])
 
 	# --- A marca do Guardião ---
 	var boss_script: GDScript = load("res://scripts/enemy/boss_guardiao.gd")

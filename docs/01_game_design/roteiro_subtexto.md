@@ -198,7 +198,7 @@ Regras gerais:
 | Personagem | Aprofundamento abre com | Pedido (sidequest) | Desfecho positivo |
 |---|---|---|---|
 | **Cálamo** | ouviu as conversas curtas **e venceu o Guardião** (o jogador passou de onde ele correu) | **As marcas da Lira:** achar as marcas de trilha dela (o "círculo com uma flecha" que ele já deixa escapar). 1ª na sacada da sala 3 das Ruínas (Dash); 2ª no fundo da Fenda Leste (onde ele "voltou"); as outras nas áreas novas, até a lanterna | ele desce, mas pede que o Vagante espere no alto da escada; volta; o último mapa sai com as duas letras. Cada marca achada já rende uma conversa e um traço novo no mapa dele |
-| **Elowen** | ouviu as conversas curtas **e trouxe o pergaminho da Fenda** (ela leu o medo de um escriba e se reconhece) | **A água parada:** trazer água do antigo poço da sala 7 das Ruínas (Dash), num frasco de cristal que ela empresta | diante da água, ela tira a venda e olha: "Não é bonito. Não é rascunho também. É o que tem." Depois passa a ajudar a Liriel |
+| **Elowen** | ouviu as conversas curtas **e trouxe o pergaminho da Torre do Sino** (ela leu o medo de um escriba e se reconhece) | **A água parada:** trazer água da fonte da velha academia dos Oráculos, no Pântano, num frasco de cristal que ela empresta | diante da água, ela tira a venda e olha: "Não é bonito. Não é rascunho também. É o que tem." Depois passa a ajudar a Liriel |
 | **Liriel** | ouviu as conversas curtas **e ouviu o Cálamo falar da irmã** (ela sabe que o jogador sabe) | **Uma letra do nome:** ela entrega a cinza do incensário ("Não sei por que guardei."); só depois do desfecho da Elowen a sábia aceita ler a cinza | a Elowen lê uma letra do nome queimado. A Liriel põe a letra ao lado da vela, para de oferecer o Rito do Alívio e pede à Elowen que continue lendo, devagar |
 
 Itens novos (aba Objetos, `KEY`): **Frasco de Cristal** (com e sem água) e **Cinza do Incensário**.
@@ -245,7 +245,7 @@ Fio: ela lê a dor dos outros para nunca ler a própria. A água devolve uma car
 | Etapa | Quando | O que acontece | Fala-chave (rascunho) |
 |---|---|---|---|
 | 1. Pedido | aprofundamento ouvido | ela empresta o **Frasco de Cristal**: "traga água que não se mexe" | "Um frasco vazio. Encha de água parada. Não me pergunte para quê. Ainda não sei." |
-| 2. O poço | Dash; poço da sala 7 das Ruínas | o jogador traz a água. **Ela não olha.** Guarda o frasco fechado ao lado dos livros | "Está parada. Eu não. Deixe aqui. Um dia eu olho." |
+| 2. A fonte* | Pântano; a fonte da velha academia dos Oráculos (dev, 17/12: não nas Ruínas) | o jogador traz a água. **Ela não olha.** Guarda o frasco fechado ao lado dos livros | "Está parada. Eu não. Deixe aqui. Um dia eu olho." |
 | 3. O registro* | Pântano (ruínas dos Oráculos) | numa sala da academia, o jogador acha um **Caderno de Aluna** com o nome dela, cheio de "rascunhos se corrigem" copiado mil vezes | "Eu repetia até acreditar. Funcionou por muito tempo. Funciona menos agora." |
 | 4. O cristal* | Cavernas de Cristal | ela **está lá**, de venda, diante de um cristal que reflete. Não consegue passar. Pede que o jogador diga o que o cristal mostra. Ele não diz nada (o Vagante não fala); ela entende assim mesmo | "Você ficou em silêncio. Obrigada. Era o que eu precisava ouvir." |
 | 5. O reflexo* | Cidade Afundada; vencer o **Eco Distorcido** (4.3) | o reflexo que repetia o jogador senta e vira reflexo comum. De volta ao Santuário, ela abre o frasco do poço | "Você brigou com o próprio reflexo e ele sentou. Então dá para sentar." |
@@ -270,7 +270,7 @@ passo dela que ele não viu.
 
 | Etapa | Quando | O que acontece | Fala-chave (rascunho) |
 |---|---|---|---|
-| 1. A 1ª marca | aprofundamento ouvido; Dash; sacada da sala 3 das Ruínas | um círculo com uma flecha, riscado na pedra. Ele põe a marca no mapa dele | "É dela. Ela marcava assim para eu achar o caminho. Eu nunca precisei. Até agora." |
+| 1. A 1ª marca | aprofundamento ouvido; **lugar a definir** (era a sacada da sala 3, mas o atalho 7 → 3 continua fechado, dev 17/12) | um círculo com uma flecha, riscado na pedra. Ele põe a marca no mapa dele | "É dela. Ela marcava assim para eu achar o caminho. Eu nunca precisei. Até agora." |
 | 2. Onde ele voltou | fundo da Fenda Leste | a 2ª marca fica **depois** do ponto onde ele parou. Ela seguiu sozinha | "Foi aqui que eu voltei. Ela foi mais um pouco. Só um pouco. Eu achava que tinha ido junto." |
 | 3. O Cálamo no Pântano* | Pântano | ele **está lá**, mapeando na beira de uma descida, sem descer. Dá o mapa do Pântano. 3ª marca ali perto | "Vim até a borda. A borda eu sei desenhar." |
 | 4. As marcas tortas* | Cidade Afundada ou Cavernas | as marcas ficam tortas, apressadas: ela estava cansada. Ele não aguenta ver; o jogador traz o decalque | "Ela também cansou. Eu achava que só eu cansava." |
@@ -288,8 +288,8 @@ passo dela que ele não viu.
 - Cada arco parado conta como **esquecimento** nos finais (5.1); cada desfecho conta como **laço**.
 
 #### O que entra agora e o que espera
-- **Agora** (Ruínas, Santuário e Fenda Leste já existem): Elowen 1–2, Liriel 1–2 (o rito pede a mecânica 4.2) e
-  Cálamo 1–2. Só falas, itens e duas marcas no mundo.
+- **Agora** (Ruínas, Santuário e Fenda Leste já existem): Liriel 1–2 (o rito pede a mecânica 4.2) e Cálamo 1–2.
+  Elowen 1–2 esperam o Pântano (a água fica lá; dev, 17/12). Só falas, itens e duas marcas no mundo.
 - **Com cada área nova:** as etapas marcadas com * da área.
 - Nenhum desfecho é possível antes do meio do jogo. É a intenção.
 
@@ -403,7 +403,7 @@ E a escolha final com os Fragmentos (GDD 2.4) diz **o que** o Vagante faz; os la
 | O quê | Quando |
 |---|---|
 | Falas novas de Liriel, Elowen e Cálamo (aprofundamento) | ✅ 17/12: fase 1 das conversas por fase (`data/talks/`); abre com as três conversas curtas e o marco de cada um (3.7) |
-| Arco da Elowen, etapas 1–2 (3.8) | ✅ 17/12: pedido do frasco, água parada no poço reaberto da sala 7 (pulo + Dash), entrega e conversas do frasco guardado |
+| Arco da Elowen, etapas 1–2 (3.8) | 17/12: falas, itens e a água parada prontos; a água fica no **Pântano** (dev) e o pedido entra quando a área existir |
 | Base das sidequests (3.7) | ✅ 17/12: marca `guardiao_vencido`, itens Frasco de Cristal (vazio e cheio) e Cinza do Incensário; as sidequests vêm na ordem Elowen → Liriel → Cálamo |
 | Visão e estelas | lotes 3.5 e 3.6 |
 | Oziel e Ilma (cena, arte, falas) | 4.2+, um por vez (precisam de arte: prompts em inglês) |

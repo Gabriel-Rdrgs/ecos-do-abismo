@@ -31,7 +31,7 @@ Fala dela ao vender: "A Chama não se vende. Mas o óleo que a mantém acesa, si
 | **Dardo Errante** *(só com o pergaminho)* | 600 | Um dardo lento que persegue o inimigo mais próximo. | 32 | INT 16 | 2 |
 
 - **Pergaminhos**: itens raros escondidos no mundo. Entregar um à Elowen põe uma magia nova na loja dela.
-- **O primeiro pergaminho fica na Fenda Leste** (a sala onde o Cálamo não teve coragem de entrar): premia quem explora.
+- **O primeiro pergaminho fica na Torre do Sino**, no lance D, logo depois do vão do Dash (dev, 17/12; antes ficava no fundo da Fenda Leste): um escriba do Conclave que subia para a Fortaleza o largou com pressa.
   Ele libera o Dardo Errante.
 
 ## 5. Cálamo — mapas

@@ -28,6 +28,9 @@ var _look_ahead: float = 0.0
 ## Olhar para cima/baixo: quanto tempo está segurando e o deslocamento atual.
 var _look_hold: float = 0.0
 var _look_vertical: float = 0.0
+## Olhar pedido por uma zona da sala (ex.: embaixo do alçapão do Santuário, a câmera sobe para mostrá-lo).
+## Negativo = para cima. Vale enquanto o jogador não estiver segurando ↑/↓.
+var zone_look: float = 0.0
 ## Tremor (GameFeel.shake): força em px e tempo que falta.
 var _shake_strength: float = 0.0
 var _shake_time: float = 0.0
@@ -80,7 +83,7 @@ func _vertical_look_goal(delta: float) -> float:
 	var axis := Input.get_axis("move_up", "move_down") if still else 0.0
 	if axis == 0.0:
 		_look_hold = 0.0
-		return 0.0
+		return zone_look
 	_look_hold += delta
 	if _look_hold < look_delay:
 		return 0.0

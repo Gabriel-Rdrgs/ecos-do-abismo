@@ -1,7 +1,8 @@
 extends Area2D
 class_name StillWater
 
-## Água parada (o antigo poço da sala 7 das Ruínas; roteiro_subtexto.md, 3.8, arco da Elowen, etapa 2).
+## Água parada (roteiro_subtexto.md, 3.8, arco da Elowen, etapa 2): a fonte da academia dos Oráculos, no
+## Pântano (dev, 17/12). Ainda sem sala: entra quando o Pântano for feito, junto com o pedido da Elowen.
 ## Com o Frasco de Cristal (marca `needs_flag`) e ainda sem a água (marca `fill_flag`), o player perto vê
 ## "Encher" e, apertando "interact", marca `fill_flag` na história (vai no save) e vê o letreiro do item.
 ## Sem o frasco, é só água: não mostra nada. Origem embaixo, no meio da bacia; a água cobre os pés do player.

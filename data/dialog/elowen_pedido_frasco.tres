@@ -6,4 +6,4 @@
 script = ExtResource("1_dialog")
 id = "elowen_pedido_frasco"
 speaker = "Sábia Elowen"
-lines = PackedStringArray("Um frasco de cristal. Do tempo em que eu ainda olhava as coisas de frente.", "Encha de água parada. Há um poço velho nas Ruínas, embaixo da Âncora do Colosso. Dizem que a água de lá não se mexe.", "Não me pergunte para quê. Ainda não sei.", "> Recebeu: Frasco de Cristal.")
+lines = PackedStringArray("Um frasco de cristal. Do tempo em que eu ainda olhava as coisas de frente.", "Encha de água parada. No Pântano, na velha academia dos Oráculos, há uma fonte que não apodrece. Dizem que a água de lá não se mexe.", "Não me pergunte para quê. Ainda não sei.", "> Recebeu: Frasco de Cristal.")

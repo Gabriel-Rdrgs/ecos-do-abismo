@@ -157,6 +157,8 @@ const S5 := [
 	["hop", "", -29, 0, 3, "C: piso"],
 	["edge", 14],
 	["dash", -29, 22, 40, "D: vão de 7 com pulo + dash"],
+	["walk", 26],
+	["got", "PergaminhoDardoErrante", "D: o Pergaminho Selado, logo depois do vão"],
 	["walk", 38],
 	["hop", "", -32, 37, 40, "D: beiral"],
 	["hop", "", -35, 37, 40, "D: beiral"],

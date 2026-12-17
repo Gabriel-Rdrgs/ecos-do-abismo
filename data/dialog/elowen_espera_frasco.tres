@@ -6,4 +6,4 @@
 script = ExtResource("1_dialog")
 id = "elowen_espera_frasco"
 speaker = "Sábia Elowen"
-lines = PackedStringArray("O frasco não pesa. Pesa o que ele vai trazer.", "O poço fica embaixo da Âncora do Colosso. O caminho pede pés mais rápidos que um pulo.")
+lines = PackedStringArray("O frasco não pesa. Pesa o que ele vai trazer.", "A fonte fica na academia dos Oráculos, no Pântano. Tudo lá apodrece, menos ela.")

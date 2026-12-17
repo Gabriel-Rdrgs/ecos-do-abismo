@@ -6,12 +6,13 @@ extends SceneTree
 ## Confere:
 ## - Leque de Eco: um cast solta 3 dardos (para cima, reto, para baixo); de perto os três acertam o Oco;
 ## - Dardo Errante: lançado reto, faz a curva e acerta um Oco que está acima da linha;
-## - o Dardo Errante só aparece na loja depois do pergaminho; o pergaminho está na Fenda e marca a
+## - o Dardo Errante só aparece na loja depois do pergaminho; o pergaminho está na Torre do Sino (saiu da Fenda) e marca a
 ##   história ao ser pego; a Elowen comenta o pergaminho uma vez e depois volta ao menu.
 ## Sem tipos do jogo que citam o GameManager (ver room_transition_check.gd).
 
 const TEST_LEVEL := "res://scenes/world/test_level.tscn"
 const FENDA := "res://scenes/world/santuario/santuario_04_fenda.tscn"
+const TORRE := "res://scenes/world/santuario/santuario_05_torre.tscn"
 const PRACA := "res://scenes/world/santuario/santuario_02_praca.tscn"
 const OCO := "res://scenes/enemy/enemy_basic.tscn"
 var fails := 0
@@ -110,8 +111,11 @@ func _check_scroll(gm: Node) -> void:
 
 	change_scene_to_file(FENDA)
 	await wait(0.8)
+	check(current_scene.find_child("PergaminhoDardoErrante", true, false) == null, "o pergaminho não fica mais na Fenda")
+	change_scene_to_file(TORRE)
+	await wait(0.8)
 	var scroll := current_scene.find_child("PergaminhoDardoErrante", true, false) as Node2D
-	check(scroll != null, "o pergaminho está na Fenda")
+	check(scroll != null, "o pergaminho está na Torre do Sino (lance D)")
 	if scroll == null:
 		return
 	var p: Node2D = current_scene.get_node("Player")

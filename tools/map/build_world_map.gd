@@ -22,10 +22,6 @@ const CHECKPOINT_SCRIPT := "res://scripts/world/checkpoint.gd"
 var info: Dictionary = {}
 var problems: Array[String] = []
 
-## Metadado de uma RoomExit que o mapa não usa para encaixar as salas: a porta leva a uma sala que não
-## fica encostada (um túnel longo, um atalho). Ponha no gerador da sala: exit.set_meta("map_skip", true).
-const MAP_SKIP := "map_skip"
-
 func _initialize() -> void:
 	_run.call_deferred() # depois dos autoloads (as salas usam o GameManager)
 
@@ -81,8 +77,6 @@ func _read_room(scene: String) -> Dictionary:
 		cells[i] = WorldMapData.PLATFORM if atlas == PLATFORM_ATLAS else WorldMapData.SOLID
 	var exits: Array[Dictionary] = []
 	for e: Node in room.get_node("Exits").get_children():
-		if e.has_meta(MAP_SKIP):
-			continue # passagem longa (ex.: o atalho 7 -> 3 das Ruínas): não encosta uma sala na outra
 		var target := str(e.get("target_scene")) if e.get("target_scene") != null else ""
 		if not target.is_empty():
 			var pos := (e as Node2D).position

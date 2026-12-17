@@ -222,38 +222,8 @@ const R7_B := [
 ]
 const R7_C := [
 	["walk", 58],
-	["hop", "move_right", -1, 63, 69, "pula o poço do atalho"],
+	["walk", 66],
 	["exit", "move_right", "ruinas_08_arena.tscn"],
-]
-const R7_DOWN := [ # poço no último patamar -> câmara de baixo
-	["walk", 61],
-	["land", 0, 61, 62, "poço: viga do meio"],
-	["walk", 60],
-	["land", 3, 60, 61, "poço: viga de baixo"],
-	["walk", 63],
-	["land", 6, 60, 68, "câmara de baixo do poço"],
-]
-const R7_SHORTCUT := [ # o atalho: câmara -> passagem -> porta trancada da sala 3
-	["exit", "move_right", "ruinas_03_limiar.tscn"],
-	["walk", 3],
-	["interact"],
-	["walk", 6],
-	["got_door", "PortaTrancada1", "atalho 7 -> 3: a porta trancada abre por trás"],
-]
-const R7_WATER := [ # túnel baixo para a esquerda: sem Dash cai no buraco e volta por baixo; com Dash, a água
-	["walk", 52],
-	["edge_left", 50],
-	["hop", "move_left", 10, 46, 49, "sem Dash: o teto corta o pulo e ele cai no buraco"],
-	["walk", 51],
-	["hop", "", 8, 50, 52, "fundo do buraco: 1º beiral de volta"],
-	["hop", "", 6, 50, 52, "fundo do buraco: 2º beiral, de volta ao túnel"],
-	["unlock_dash"],
-	["walk", 52],
-	["edge_left", 50],
-	["dash", 6, 40, 45, "pulo + Dash passa o buraco", "move_left"],
-	["walk", 38],
-	["interact"],
-	["flag", "agua_parada", "água parada: com o frasco, Encher marca a história"],
 ]
 const R8 := [
 	["boss"],
@@ -302,14 +272,9 @@ func _optional_paths() -> void:
 		["Opcional 4 (Fragmento)", "ruinas_04_salao.tscn", "porta_esq", false, R4_OPT],
 		["Opcional 5 (Fôlego do Colosso)", "ruinas_05_corredor.tscn", "porta_esq", false, R5_A + R5_OPT],
 		["Opcional 6 (Lança Cristalina)", "ruinas_06_galeria.tscn", "porta_esq", false, R6_A + R6_SECRET],
-		["Opcional 7 (atalho para a sala 3)", "ruinas_07_ancora_colosso.tscn", "porta_esq", false,
-			R7_A + R7_B + R7_DOWN + R7_SHORTCUT],
-		["Opcional 7 (água parada da Elowen)", "ruinas_07_ancora_colosso.tscn", "porta_esq", false,
-			R7_A + R7_B + R7_DOWN + R7_WATER],
 	]
 	for run: Array in runs:
 		await _enter(run[1], run[2], run[3])
-		root.get_node("GameManager").call("set_flag", "elowen_pedido_frasco") # o frasco da Elowen (água parada)
 		await _play(run[0], run[4])
 
 ## Abre a sala como se o player tivesse acabado de passar pela porta `entry` (jogo novo).
@@ -344,18 +309,11 @@ func _play(label: String, steps: Array) -> void:
 				await _walk_to(mx(s[1]))
 			"edge":
 				await _walk_to((s[1] + 1) * 32.0 - 12.0)
-			"edge_left":
-				await _walk_to(s[1] * 32.0 + 12.0)
-			"unlock_dash":
-				p.get("abilities").call("unlock", &"dash")
-			"flag":
-				await _wait(0.3)
-				check(bool(root.get_node("GameManager").call("has_flag", s[1])), "%s: %s" % [label, s[2]])
 			"hop":
 				var pos := await _hop(s[1], s[2], s[3], s[4])
 				check(_landed(pos, s[2], s[3], s[4]), "%s: %s (%s)" % [label, s[5], pos])
 			"dash":
-				var pos := await _dash_jump(s[5] if s.size() > 5 else "move_right")
+				var pos := await _dash_jump()
 				check(_landed(pos, s[1], s[2], s[3]), "%s: %s (%s)" % [label, s[4], pos])
 			"pogo":
 				var pos := await _pogo(s[1])
@@ -525,8 +483,8 @@ func _hop(dir: String, row: float, c0: float, c1: float) -> Vector2:
 
 ## Corre 0,1 s para a direita (o pulo sai no tempo de coiote, como quem pula no último instante),
 ## pula e dá o dash quando a subida perde força. Devolve onde pousou.
-func _dash_jump(dir := "move_right") -> Vector2:
-	Input.action_press(dir)
+func _dash_jump() -> Vector2:
+	Input.action_press("move_right")
 	await _wait(0.1)
 	Input.action_press("jump")
 	await _tick()

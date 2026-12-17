@@ -399,21 +399,14 @@ func _check_poco() -> void:
 	var cam: Camera2D = current_scene.get_node("GameCamera")
 	check(cam.limit_right >= cx_of(49), "Poço: a câmera mostra o nicho dentro da parede")
 
-## Âncora do Colosso: o poço do último patamar desce ao atalho para a sala 3 e ao túnel da água parada
-## (reabertos em 17/12, roteiro 3.8). O caminho a pé, com e sem Dash, está no ruinas_critical_path_check.
+## Âncora do Colosso: o poço e a passagem do antigo atalho para a sala 3 estão fechados (backtracking futuro).
 func _check_colosso() -> void:
 	await _open("ruinas_07_ancora_colosso.tscn")
 	var terrain: TileMapLayer = current_scene.get_node("Terrain")
-	var shaft_open := true
-	for r in [-1, 1, 2]:
-		if terrain.get_cell_source_id(Vector2i(60, r)) != -1:
-			shaft_open = false
-	check(shaft_open and current_scene.has_node("Exits/ParaAtalho"), "Âncora do Colosso: o poço e o atalho para a sala 3 estão abertos")
-	var pit_open := true
-	for c in range(46, 50):
-		if terrain.get_cell_source_id(Vector2i(c, 6)) != -1:
-			pit_open = false
-	var low_ceiling := terrain.get_cell_source_id(Vector2i(47, 2)) != -1
-	check(pit_open and low_ceiling, "Âncora do Colosso: túnel baixo com o buraco de 4 tiles (só com Dash)")
-	check(current_scene.has_node("Decor/AguaParada"), "Âncora do Colosso: a água parada no fim do túnel")
+	var closed := true
+	for c in range(60, 69):
+		for r in range(-1, 6):
+			if terrain.get_cell_source_id(Vector2i(c, r)) == -1:
+				closed = false
+	check(closed and not current_scene.has_node("Exits/ParaAtalho"), "Âncora do Colosso: o atalho para a sala 3 está fechado")
 

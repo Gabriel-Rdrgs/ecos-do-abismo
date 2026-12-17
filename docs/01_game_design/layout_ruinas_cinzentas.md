@@ -90,8 +90,6 @@ Meta: **25–35 minutos** na primeira vez (antes: ~8).
   coiote); com o dash no alto do pulo, ~8. O único **Veio de Âmbar** do nível fica logo depois do 1º vão. (O nicho no teto, sobre a
   Âncora, foi fechado; o Fôlego foi para a sala 5.) **Atalho:** um poço no último patamar desce à
   passagem que sai na sala 3, atrás da porta trancada da sacada (que se abre por este lado). 2 Ocos.
-  (Fechado em 15/12, reaberto em 17/12: embaixo do poço, um túnel baixo para a esquerda com um buraco que só passa com
-  pulo + Dash leva à **água parada** do arco da Elowen; roteiro_subtexto.md, 3.8.)
 - **8 Arena**: chão largo com duas lajes fixas (para fugir da investida); a porta da direita só abre com o chefe morto.
 - **9 Câmara da Visão**: a Lança Cristalina num pedestal; placa provisória da visão.
 
