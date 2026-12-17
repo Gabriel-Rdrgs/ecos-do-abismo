@@ -216,7 +216,7 @@ Itens organizados por prioridade e área. Cada item deve ser pequeno o suficient
 - [x] Guia de escrita (tom poético, vocabulário, vozes, proibidos, exemplos): `docs/guia_de_escrita.md`, rascunho para o dev aprovar (17/12)
 - [x] Roteiro do subtexto (4.1): `docs/01_game_design/roteiro_subtexto.md`, revisado com o dev (17/12): Cálamo, Liriel, Elowen, Oziel, Ilma e esboços de encontros pelo caminho; mecânicas discretas; decisões em aberto D1, D2, D4, D5, D6
 - [x] Finais bons e ruins aprovados (17/12): GDD 2.4 e roteiro do subtexto, seção 5.1
-- [ ] Reescrita dos textos em lotes (3.2–3.6, ver seção 10 do guia de escrita): ✅ 3.2 itens e consumíveis, ✅ 3.3 memórias, ✅ 3.4 falas de NPC, ✅ 3.5 estelas e anotações (17/12); próximo 3.6 cutscenes
+- [x] Reescrita dos textos em lotes (3.2–3.6, guia de escrita): itens, memórias, falas de NPC, estelas e cutscenes (17/12)
 - [ ] Etapa 2: conferir no jogo o mapa em branco até o Cálamo + save (o grosso entrou no passo 1.5)
 - [ ] Animação própria de arremesso / passar sebo (hoje usa a pose de conjurar)
 - [x] Elowen: Leque de Eco, pergaminho na Fenda Leste, Dardo Errante

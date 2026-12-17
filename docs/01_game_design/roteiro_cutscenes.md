@@ -86,7 +86,7 @@ intro só insinuou: **a falha do Eco Perfeito e o colapso dos Colossos** (GDD 3.
 | V-b | V1 + V2 + V3 (aparece pequeno) | o Eco Perfeito nasce no centro e cresce; ecos convergem | *Cada eco que caía era uma voz que o mundo perdia.*<br>*Não suportamos o silêncio. Juntamos todas num só coração.* |
 | V-c | V1 + V2 + V3 (grande) | a luz pulsa cada vez mais rápido; a cor esquenta | *Demos a ele cada canção, cada luto, cada nome que amamos.*<br>*E ele abriu os olhos...* |
 | V-d | V4 rachaduras (luz) por cima | **rachaduras se abrem do centro**, clarão, tremor forte, teal → laranja | *...e gritou com todas as bocas que lembrava.* |
-| V-e | V1 escuro + V5 colossos caídos | poeira e cinza caindo; câmera recua devagar | *Nenhum corpo foi feito para carregar tudo.*<br>*Caímos de olhos abertos. Somos a pedra onde você pisa, o pó que você respira.* |
+| V-e | V1 escuro + V5 colossos caídos | poeira e cinza caindo; câmera recua devagar | *Nenhum coração foi feito para carregar tudo sozinho.*<br>*Caímos de olhos abertos. Somos a pedra onde você pisa, o pó que você respira.* |
 | V-f | (preto) | um único eco teal cai devagar | *Lembre-se de nós, Eco.*<br>*Mas nunca lembre de tudo.* |
 
 Depois a tela volta à sala 9; o Eco-Vagante se levanta. A estátua com o Dash está logo à frente.
