@@ -41,6 +41,7 @@ Fala dela ao vender: "A Chama não se vende. Mas o óleo que a mantém acesa, si
 
 ## 6. O que vai precisar de arte (prompts em inglês depois da aprovação)
 - 4 ícones de Memória (64 × 64): Luz Reconfortante, Lâmina Sagrada, Leque de Eco, Dardo Errante.
+  (Se a proposta 2 passar: 3 Memórias + 4 ícones de consumível; ver seção 8.)
 - 1 pergaminho (item no chão + ícone).
 - Brilho da cura e da espada abençoada: começo desenhando em código; arte depois, se precisar.
 
@@ -53,3 +54,81 @@ Fala dela ao vender: "A Chama não se vende. Mas o óleo que a mantém acesa, si
 1. Os itens e os preços estão bons?
 2. O primeiro pergaminho na Fenda Leste está bom?
 3. Comprar abre por um menu (Conversar / Comprar / Sair) ou prefere outra forma?
+
+---
+
+## 8. Consumíveis — proposta 2 (o dev pediu em 17/12; aguardando aprovação)
+O dev aprovou a ideia geral da loja e pediu consumíveis (adagas, fôlego de stamina...). Ficou a dúvida da
+**Lâmina Sagrada**: na proposta 1 ela é uma *magia* (Memória): comprada uma vez, é sua para sempre, gasta mana e
+ocupa espaço. Não é consumível. Proposta: ela **vira consumível** (Cera Consagrada) e a Liriel fica com um só rito.
+
+### Como os consumíveis funcionam
+- Ficam no **cinto** (até 4 tipos). **F** (controle: ←/→) troca o item do cinto; **Q** (controle: X) usa.
+  A **Lasca de Âmbar** passa a ser o primeiro item do cinto (como o Estus): a tecla continua a mesma.
+- Gastou, acabou: só a Lasca de Âmbar volta ao descansar. Os comprados se repõem comprando de novo.
+- Limite por tipo (para não comprar 99 e passar o boss na força): o número na tabela.
+- Não ocupam espaço de Memória. Usar trava o jogador por um instante (como a Lasca), para ter risco.
+
+| Vendedor | Consumível | Preço | Efeito | Limite |
+|---|---|---|---|---|
+| Liriel | **Cera Consagrada** (era a Lâmina Sagrada) | 120 | Passa na espada: +20% de dano por 30 s, brilho branco-dourado. | 3 |
+| Liriel | **Incenso de Vigília** | 90 | Por 20 s a stamina volta 50% mais rápido. | 3 |
+| Elowen | **Agulhas de Cristal** (arremessáveis) | 15 cada | Arremessa reto, 18 de dano, sem mana. Atravessa nada. | 10 |
+| Elowen | **Brasa de Vela** (arremessável) | 80 | Arco curto; explode em fogo: 40 de dano em área. | 3 |
+
+- A Liriel fica com **Luz Reconfortante** (350) como rito, e as duas primeiras linhas acima.
+- Mais tarde (Vila): um mercador de sucata pode vender adagas de ferro, óleo e outros; os preços desta tabela servem
+  de régua.
+
+### Perguntas (proposta 2)
+1. Lâmina Sagrada vira consumível (Cera Consagrada)? Ou volta a ser magia e a Cera é um item à parte?
+2. Cinto com **Q usando o item escolhido** (Âmbar dentro do cinto) ou uma tecla nova só para consumíveis?
+3. Itens, preços e limites estão bons?
+
+---
+
+## 9. Decisões do dev (17/12) e proposta 3 — tipos de dano
+**Decidido:**
+- **Lâmina Sagrada continua rito da Liriel** (magia, 500 Eco, ocupa espaço). Item banalizaria.
+- **Elowen vende os consumíveis:** Agulhas de Cristal (18 de dano) e um **sebo** que encanta a lâmina com dano mágico.
+- Incenso de Vigília e Brasa de Vela saem do Santuário (ficam guardados para o mercador da Vila, se fizer sentido).
+- Inimigos novos nascem com **fraqueza / resistência / imunidade** por tipo de dano. Os atuais ficam neutros
+  (com o campo preenchido em "normal", como boa prática).
+
+**Proposta 3 (aguardando aprovação):**
+
+### Três tipos de dano
+| Tipo | De onde vem | Cor do acerto |
+|---|---|---|
+| **Físico** | espada, golpe forte, pogo, Agulhas de Cristal | branco (o de hoje) |
+| **Mágico** | magias de INT (Dardo de Eco, Lança Cristalina, Leque, Dardo Errante) e o Sebo | teal |
+| **Sagrado** | ritos de FÉ (Lâmina Sagrada; futuros ritos de ataque) | branco-dourado |
+
+### Afinidade de cada inimigo (um multiplicador por tipo)
+| Afinidade | Multiplicador | O que o jogador vê/ouve |
+|---|---|---|
+| Fraco | × 1,5 | faísca maior, som mais forte |
+| Normal | × 1,0 | igual hoje |
+| Resistente | × 0,5 | faísca menor, som abafado |
+| Imune | × 0 | "tinido" seco, faísca cinza, sem número/sem recuo |
+
+- Mora no inimigo (um campo exportado por tipo) e a conta passa pelo `CombatCalculator`.
+- Exemplos para os novos: espectro do Conclave imune a físico e fraco a sagrado; constructo de cristal resistente
+  a mágico; criatura do Abismo fraca a mágico e resistente a sagrado.
+- Golpe com dois tipos (espada com Sebo ou Lâmina Sagrada): cada parte usa a sua afinidade e soma.
+  Assim a espada encantada ainda acerta um inimigo imune a físico, só que mais fraca.
+
+### Rito e Sebo ajustados aos tipos
+| Vendedor | Item | Tipo | Preço | Efeito |
+|---|---|---|---|---|
+| Liriel | **Lâmina Sagrada** (rito) | Memória, 1 espaço, mana 25, FÉ 12 | 500 | 20 s: cada golpe de espada ganha **+20% como dano sagrado** |
+| Elowen | **Agulhas de Cristal** | consumível, até 10 | 15 cada | arremesso reto, 18 de dano **físico**, sem mana |
+| Elowen | **Sebo de Lampadário** | consumível, até 3 | 150 | 30 s: cada golpe de espada ganha **+10 + INT × 0,5 de dano mágico** |
+
+- Sebo e Lâmina não se somam: usar um tira o outro (para não virar "buff empilhado").
+
+### Ordem de trabalho (nova)
+1. Tipos de dano + afinidade nos inimigos (atuais neutros) + feedback de fraco/resistente/imune.
+2. Tela de loja + Liriel (Luz Reconfortante, Lâmina Sagrada).
+3. Cinto de consumíveis + Elowen (Agulhas, Sebo); depois Leque, pergaminho e Dardo Errante.
+4. Cálamo: fala de "nada à venda".
