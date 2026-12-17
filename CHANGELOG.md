@@ -105,6 +105,7 @@
 - Tremor de câmera leve a cada golpe na parede falsa e forte ao quebrar.
 
 ### Fixed
+- Inventário: ícones grandes (como o do Dash) vazavam da célula da grade e cobriam a tela; agora todos ficam do tamanho da célula (também na faixa do cinto).
 - Entulhos que pareciam flutuar: os montes de pedra (decoração das salas e o entulho da parede quebrada) agora afundam alguns pixels no piso (`DECO_SINK` no gerador, `RUBBLE_SINK` no `WallDebris`). Salas 1–7 regeradas; cenas de teste ajustadas.
 
 ### Removed

@@ -9,7 +9,8 @@ extends SceneTree
 ## - confirmar tira do cinto / põe no 1º espaço vazio; cinto cheio: escolhe o espaço com ← / →
 ##   (confirmar troca, Esc cancela sem fechar a tela);
 ## - abas Memórias, Objetos (mapas, pergaminho, Âmbar de Colosso) e Habilidades listam o que o player tem;
-## - aba Mapa em branco até o primeiro mapa do Cálamo.
+## - aba Mapa em branco até o primeiro mapa do Cálamo;
+## - ícone grande (o do Dash) fica do tamanho da célula.
 ## Sem tipos do jogo que citam o GameManager (ver room_transition_check.gd).
 
 const PRACA := "res://scenes/world/santuario/santuario_02_praca.tscn"
@@ -164,6 +165,10 @@ func _run() -> void:
 	p.get("abilities").call("unlock", &"dash")
 	screen.call("set_tab", TAB_ABILITIES)
 	check(_ids(panel) == ["dash"], "Habilidades: o Dash depois de ganho")
+	await process_frame
+	var dash_icon: Control = (panel.get("_rows")[0] as Node).get_node("Icon")
+	check(dash_icon.size.x <= 52.0 and dash_icon.size.y <= 52.0,
+		"ícone grande (Dash) cabe na célula (%s)" % [dash_icon.size])
 
 	await _send(_action("ui_cancel"))
 	check(not screen.call("is_open") and not paused, "Esc fecha a tela e o jogo volta")

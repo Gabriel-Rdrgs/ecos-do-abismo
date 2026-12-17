@@ -154,12 +154,13 @@ func _build_belt() -> void:
 		slot.position = Vector2(70 + i * 70, 0)
 		slot.size = Vector2(60, 60)
 		slot.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		slot.clip_contents = true
 		var icon := TextureRect.new()
 		icon.name = "Icon"
-		icon.position = Vector2(8, 8)
-		icon.size = Vector2(44, 44)
 		icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		icon.position = Vector2(8, 8)
+		icon.size = Vector2(44, 44)
 		slot.add_child(icon)
 		var badge := _badge()
 		badge.position = Vector2(2, 38)
@@ -379,6 +380,7 @@ func _memory_entry(data: MemoryData) -> Dictionary:
 func _add_cell(entry: Dictionary) -> void:
 	var button := Button.new()
 	button.custom_minimum_size = Vector2(CELL, CELL)
+	button.clip_contents = true
 	var normal := _cell_style(COLOR_CELL, COLOR_FRAME, 2)
 	for state in ["normal", "hover", "pressed", "disabled"]:
 		button.add_theme_stylebox_override(state, normal)
@@ -387,12 +389,13 @@ func _add_cell(entry: Dictionary) -> void:
 	button.add_theme_stylebox_override("focus", focus)
 	var icon := TextureRect.new()
 	icon.name = "Icon"
+	# expand_mode antes do tamanho: senão o TextureRect fica do tamanho da imagem (ícones grandes vazavam)
+	icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	icon.texture = entry["icon"]
 	icon.position = Vector2.ONE * (CELL - ICON) / 2.0
 	icon.size = Vector2(ICON, ICON)
 	icon.pivot_offset = icon.size / 2.0
-	icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	if entry["dim"]:
 		icon.modulate = DIM
