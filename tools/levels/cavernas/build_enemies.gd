@@ -22,6 +22,7 @@ func _build() -> void:
 	_golem()
 	_eco_retido()
 	_prisma()
+	_lapidario()
 	quit()
 
 # ---------------------------------------------------------------- peças
@@ -166,3 +167,36 @@ func _prisma() -> void:
 	# pulso: faixa na altura do prisma (quem quica por cima não é atingido)
 	_area(r, "PulseArea", 32, 4, Vector2(150, 56), Vector2(0, -28))
 	_save(r, "cavernas_prisma.tscn")
+
+## Lapidário (mini-chefe): alto e magro; acorda quando o jogador desce para a arena (DetectionArea
+## larga e baixa: o degrau da entrada fica de fora). Barra de chefe e música própria.
+func _lapidario() -> void:
+	var r := _base("CavernasLapidario", "res://scripts/enemy/cavernas_lapidario.gd",
+		"res://scripts/enemy/cavernas_lapidario_visuals.gd", Vector2(22, 70), Vector2(28, 80))
+	r.set("max_hp", 700)
+	r.set("eco_reward", 450)
+	r.set("knockback_speed", 0.0)
+	r.set("fade_on_death", true)
+	_area(r, "DetectionArea", 0, 1, Vector2(1500, 300), Vector2(0, -150))
+	_area(r, "AttackHitbox", 32, 4, Vector2(60, 50), Vector2(36, -30))
+	var p := Node.new()
+	p.name = "Posture"
+	p.set_script(POSTURE)
+	p.set("max_posture", 110.0)
+	p.set("stun_time", 2.0)
+	r.add_child(p)
+	_boss_ui(r, "Lapidário", &"")
+	_save(r, "cavernas_lapidario.tscn")
+
+## Barra de chefe (BossHealthBar) e música (CavernasBossMusic; phase2 vazio = uma faixa só).
+func _boss_ui(r: Node, boss_name: String, phase2: StringName) -> void:
+	var bar := CanvasLayer.new()
+	bar.name = "HealthBar"
+	bar.set_script(load("res://scripts/ui/boss_health_bar.gd"))
+	bar.set("boss_name", boss_name)
+	r.add_child(bar)
+	var music := Node.new()
+	music.name = "Music"
+	music.set_script(load("res://scripts/enemy/cavernas_boss_music.gd"))
+	music.set("phase2", phase2)
+	r.add_child(music)
