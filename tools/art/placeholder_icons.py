@@ -140,9 +140,8 @@ def errante():
 
 
 if __name__ == "__main__":
-    # Agulhas (ícone e projétil), sebos, Luz, Lâmina, Leque e Dardo Errante já têm arte de verdade
-    # (process_art.py loja); aqui ficam só os ícones que ainda esperam arte.
+    # Todos os ícones da loja já têm arte de verdade (process_art.py loja). Este script fica
+    # como referência para provisórios de itens futuros.
     ui = os.path.join(OUT, "..", "consumiveis")
     os.makedirs(ui, exist_ok=True)
-    _sword(True).save(os.path.join(OUT, "icone_gume_de_eco.png"))
     print("ok")

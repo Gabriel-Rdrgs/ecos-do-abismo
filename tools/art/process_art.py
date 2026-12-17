@@ -799,6 +799,7 @@ SHOP_ICONS = {
     "luz_reconfortante": "memorias",
     "leque_de_eco": "memorias",
     "dardo_errante": "memorias",
+    "gume_de_eco": "memorias",
 }
 # Sprites de projétil da mesma leva: fonte -> (arquivo, largura, altura); ponta para a direita.
 SHOP_VFX = {"agulha_em_voo": ("vfx_agulha_cristal.png", 96, 16)}

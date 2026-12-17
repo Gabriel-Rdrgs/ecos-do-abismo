@@ -209,7 +209,7 @@ Itens organizados por prioridade e área. Cada item deve ser pequeno o suficient
 - [x] Tela de loja + Liriel (Luz Reconfortante, Lâmina Sagrada)
 - [x] Ícones de verdade da Luz Reconfortante, Lâmina Sagrada, Agulhas e dos dois sebos (`process_art.py loja`)
 - [x] Ícones de verdade do Leque de Eco, Dardo Errante e sprite da agulha em voo
-- [ ] Ícone de verdade do Gume de Eco (prompt em `prompts_arte_loja.md`) — dev
+- [x] Ícone de verdade do Gume de Eco
 - [x] Sebo Consagrado na loja da Liriel
 - [x] Cinto de consumíveis (F troca, Q usa; Âmbar é o primeiro) + Elowen (Agulhas de Cristal, Sebo de Lampadário, Gume de Eco)
 - [ ] Consumíveis na tela de Inventário (hoje só aparecem no cinto e na loja)
