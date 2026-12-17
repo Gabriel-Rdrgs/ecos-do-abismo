@@ -68,7 +68,24 @@ func _run() -> void:
 	altar.texture = load("res://assets/sprites/world/santuario/altar_ancora_principal.png")
 	altar.scale = Vector2(0.5, 0.5)
 	altar.position = Vector2(0, -altar.texture.get_height() * 0.25)
-	(anchor.get_node("Visual/Flame") as Node2D).position = Vector2(0, -78)
+	var flame: Sprite2D = anchor.get_node("Visual/Flame")
+	flame.position = Vector2(0, -78)
+	# a chama feita no código (SantuarioAnchorFlame) substitui o desenho do sprite pequeno; ela é filha
+	# da Flame para aparecer, sumir e crescer junto com ela (o checkpoint.gd continua igual)
+	flame.self_modulate = Color(1, 1, 1, 0)
+	var fire := Node2D.new()
+	fire.name = "ChamaDoSantuario"
+	fire.set_script(load("res://scripts/world/santuario_anchor_flame.gd"))
+	fire.scale = Vector2.ONE / flame.scale.x
+	fire.position = Vector2(0, 13.0 / flame.scale.y) # a base da chama (FLAME_BASE_BELOW do checkpoint)
+	own(fire, flame)
+	# pássaros bem longe, lá no céu aberto (CC0, isaiah658; ver CREDITS.md)
+	var birds := AudioStreamPlayer.new()
+	birds.name = "PassarosDistantes"
+	birds.set_script(load("res://scripts/world/santuario_ambient_loop.gd"))
+	birds.set("file", "res://assets/audio/ambience/santuario_passaros.ogg")
+	birds.set("target_db", -17.0)
+	own(birds, room)
 	light_shaft(cx(62) + 16, fy(0), fy(24))
 	npc_spot("LugarLiriel", &"liriel", "capela", 14, 24)
 	npc_spot("LugarElowen", &"elowen", "leitoril", 20, 12)

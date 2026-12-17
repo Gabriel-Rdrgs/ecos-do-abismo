@@ -41,6 +41,9 @@ Só licenças que permitem uso comercial (CC0, CC-BY 3.0/4.0, OFL...). CC-BY exi
 (`scripts/ui/credits_data.gd`): **não** edite esse arquivo na branch; o dev atualiza depois do merge, a partir desta lista.
 
 ### Santuário (`feat/santuario-polish`)
+- "wind whoosh loop" — SketchMan3 (OpenGameArt), CC0. https://opengameart.org/content/wind-whoosh-loop — `assets/audio/ambience/santuario_vento.ogg`: o vento aberto do Santuário (4 voltas, volume que respira, abafado, laço com emenda cruzada).
+- "Fireplace Sound loop" — PagDev (OpenGameArt), CC0. https://opengameart.org/content/fireplace-sound-loop — `assets/audio/ambience/ancora_fogo.ogg`: o crepitar da chama da Âncora principal (mono, laço com emenda cruzada).
+- "Ambient Bird Sounds" — isaiah658 (OpenGameArt), CC0. https://opengameart.org/content/ambient-bird-sounds — `assets/audio/ambience/santuario_passaros.ogg`: pássaros bem longe no céu da Praça (abafados).
 
 ### Vila Cerrada (`feat/vila`)
 
