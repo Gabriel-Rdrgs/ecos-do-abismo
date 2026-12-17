@@ -3,6 +3,7 @@
 ## [Unreleased]
 
 ### Added
+- **Inventário v2 concluído** (passo 5, documentação): `tech_design.md`, `inventario.md`, backlog e CLAUDE.md descrevem a tela nova, a bolsa e o cinto; README reescrito com o estado atual do jogo.
 - **Inventário v2, passo 4 (tela nova)**: abas **Consumíveis · Memórias · Objetos · Habilidades · Mapa** (F / R no teclado, RB / LB no controle). Grade de ícones com a quantidade e, ao lado, nome, tipo, descrição e lore. Na aba Consumíveis dá para montar o cinto em qualquer lugar: E (ou J, Espaço, Enter / A) põe no 1º espaço vazio ou tira; com o cinto cheio, ← / → escolhe o espaço a trocar. A Lasca de Âmbar fica sempre em primeiro. A aba Mapa fica em branco ("Você ainda não tem nenhum mapa.") até o Cálamo dar o primeiro mapa. O direcional do controle não troca mais de aba: anda na grade. Teste novo: `tests/inventory_screen_check.gd`.
 - **Inventário v2, passo 3 (cinto equipável)**: o cinto tem 5 espaços escolhidos pelo jogador; o âmbar começa no 1º e pode sair; comprar equipa sozinho se houver espaço; F gira só pelos equipados; item que acabou fica no espaço e o giro pula. Com o cinto vazio, Q não faz nada e a HUD fica vazia. A tela para equipar vem no próximo passo.
 - **Inventário v2, passo 2 (bolsa)**: autoload `Inventory` guarda as quantidades de consumíveis e do Âmbar de Colosso, com o sinal `changed`. Save versão 3 (`"inventory"`); saves da versão 2 abrem e são convertidos. Nada muda para o jogador.

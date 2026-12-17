@@ -1,6 +1,6 @@
 # Inventário v2: arquitetura (proposta, 17/12)
 
-Status: **aprovado pelo dev (17/12)**; implementando em passos (ver seção 3).
+Status: **aprovado pelo dev e implementado (17/12)**: passos 1.2–1.6 feitos (ver seção 3).
 Pedido do dev (17/12): inventário em abas, estilo Souls; itens como Resource; um autoload de inventário com
 sinais; save; tela para **equipar consumíveis no cinto** (ter 10 tipos e alternar só entre 2); a aba Mapa fica
 **em branco, com um aviso**, até o Cálamo dar os mapas iniciais (ele continua dando de graça).
@@ -136,7 +136,7 @@ RB/LB só no controle (no teclado o J confirma). Na aba Mapa o R é o zoom.
    na aba Consumíveis, Mapa em branco sem mapas (`CartographerMaps.has_any()`, `MapPanel.is_blank`). Na aba Mapa o
    R continua sendo o zoom (o mapa pega a tecla antes da tela); F dá a volta. O aviso provisório é
    "Você ainda não tem nenhum mapa." (texto final na etapa de escrita).
-5. **1.6 Fechamento:** docs (`tech_design.md`, CHANGELOG, backlog, CLAUDE.md se os controles mudarem).
+5. ✅ **1.6 Fechamento** (17/12): `tech_design.md`, CHANGELOG, backlog, controles da tela no CLAUDE.md e README.
 
 ## 4. Decisões
 1. ✅ (dev, 17/12) Âmbar removível do cinto, mas sempre no topo da lista de Consumíveis.
