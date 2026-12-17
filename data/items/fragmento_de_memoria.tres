@@ -9,5 +9,5 @@ id = "fragmento_de_memoria"
 display_name = "Fragmento de Memória"
 icon = ExtResource("2_icon")
 description = "Cada fragmento dá um espaço de memória a mais, para equipar magias e relíquias nas Âncoras de Eco."
-lore = "Um pedaço de alguém que você nunca conheceu. Cabe exatamente no vazio que você é."
+lore = "Um pedaço de alguém que você nunca conheceu. Cabe no vazio que você carrega, como se fosse dali."
 category = 4
