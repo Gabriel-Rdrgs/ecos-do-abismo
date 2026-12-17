@@ -108,6 +108,7 @@ func _run() -> void:
 	shaft_up(52, 55, -6, "cavernas_05_criptas.tscn", "do_coracao", "das_criptas")
 	pillars()
 	crystals([[4, 16, false], [12, 0, true], [40, 0, true]])
+	boss_reward()
 	finish("cavernas_07_coracao.tscn", 56, fy(-8), fy(19.5))
 
 	# K8. Descida Fria: patamares presos às paredes, alternando os lados (cada queda leva só ao patamar de
@@ -272,3 +273,47 @@ func tomb_spot() -> void:
 		m.name = "LugarDoTumulo"
 		m.position = pos
 		own(m, room.get_node("Decor"))
+
+## K7: o que aparece quando o Cristal Vivo cai (CavernasReward): a Garra (cerimônia de habilidade, como o
+## Dash) e o Fragmento II no meio da arena, onde o núcleo caiu; a luz nas paredes lisas da queda e a dica
+## da Garra; depois da Garra, a visão curta das Cavernas (data/cutscenes/visao_cavernas.tres).
+func boss_reward() -> void:
+	var items := room.get_node("Items")
+	var garra := inst("res://scenes/world/ability_pickup.tscn", items, "Garra", Vector2(mx(28), fy(16) - 40))
+	garra.set("ability_id", &"garra")
+	garra.set("title", "Garra")
+	garra.set("subtitle", "Agarre as paredes lisas e pule delas.")
+	garra.set("art", load("res://assets/sprites/world/cavernas/habilidade_garra.png"))
+	var acts: Array[StringName] = [&"jump"]
+	garra.set("actions", acts)
+	scroll("FragmentoDaChama2", "fragmento_chama_2", 25, 16)
+	var frag := items.get_node("FragmentoDaChama2")
+	frag.set("title", "Fragmento da Chama II")
+	frag.set("subtitle", "Um dos seis Fragmentos da Chama Branca")
+	var sprite := frag.get_node("Visual/Sprite2D") as Sprite2D
+	sprite.texture = load("res://assets/sprites/world/cavernas/fragmento_chama_2.png")
+	sprite.scale = Vector2(0.08, 0.08)
+	room.set_editable_instance(frag, true) # guarda a troca da imagem dentro da cena instanciada
+	hint(49, 16, ["jump"], "Agarre a parede lisa e pule dela")
+	var hint_node := room.get_node("Hints").get_child(room.get_node("Hints").get_child_count() - 1)
+	vision_trigger(25, 31, 16, "res://data/cutscenes/visao_cavernas.tres")
+	# luz teal nas paredes lisas da queda (a dica de que agora dá para subir)
+	var glow := Node2D.new()
+	glow.name = "LuzDaQueda"
+	own(glow, room)
+	for strip: Array in [[cx(52), fy(-8), fy(0)], [cx(56) - 6, fy(-8), fy(16)]]:
+		var poly := Polygon2D.new()
+		poly.color = Color(0.45, 0.95, 0.9, 0.35)
+		poly.polygon = PackedVector2Array([Vector2(strip[0], strip[1]), Vector2(strip[0] + 6, strip[1]),
+			Vector2(strip[0] + 6, strip[2]), Vector2(strip[0], strip[2])])
+		own(poly, glow)
+	var reward := Node2D.new()
+	reward.name = "Recompensa"
+	reward.set_script(load("res://scripts/world/cavernas_reward.gd"))
+	own(reward, room)
+	reward.set("boss_path", NodePath("../Enemies/CristalVivo"))
+	var paths: Array[NodePath] = [NodePath("../Items/Garra"), NodePath("../Items/FragmentoDaChama2"),
+		NodePath("../Hints/" + hint_node.name), NodePath("../LuzDaQueda")]
+	reward.set("reward_paths", paths)
+	var after: Array[NodePath] = [NodePath("../Visao")]
+	reward.set("after_paths", after)

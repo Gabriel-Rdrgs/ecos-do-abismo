@@ -278,6 +278,72 @@ func _check_cristal_vivo() -> void:
 	hb.call("take_damage", 5000, (hb as Node2D).global_position + Vector2(-30, 0), 0.0, false)
 	await wait(0.5)
 	check(bool(root.get_node("GameManager").call("has_flag", "cristal_vivo_vencido")), "Cristal Vivo: a vitória vira marca da história")
+	await _check_reward()
+
+## Depois do Cristal Vivo: a recompensa aparece; Fragmento II e Garra vão para o save; a visão vem depois
+## da Garra; voltando à sala, nada se repete.
+func _check_reward() -> void:
+	var gm := root.get_node("GameManager")
+	var garra: Node2D = current_scene.get_node("Items/Garra")
+	var frag: Node2D = current_scene.get_node("Items/FragmentoDaChama2")
+	var visao: Node = current_scene.get_node("Visao")
+	check(not garra.visible and not frag.visible, "Recompensa: escondida logo que o chefe cai")
+	await wait(2.6)
+	check(garra.visible and frag.visible, "Recompensa: Garra e Fragmento II aparecem na arena")
+	check((current_scene.get_node("LuzDaQueda") as Node2D).visible, "Recompensa: as paredes lisas da queda se acendem")
+	check(visao.process_mode == Node.PROCESS_MODE_DISABLED, "Recompensa: a visão espera a Garra")
+	_stand(frag.global_position.x)
+	await _close_screens(3.0)
+	check(bool(gm.call("has_flag", "fragmento_chama_2")), "Fragmento II: pego (marca no save, aparece nos Itens)")
+	while paused:
+		await _tick_paused()
+	_stand(garra.global_position.x)
+	var got := false
+	for i in 120:
+		await _tick_paused()
+		if bool(p.get("abilities").call("has", &"garra")):
+			got = true
+			break
+	check(got, "Garra: o player ganhou a habilidade")
+	check(FileAccess.get_file_as_string(SAVE).contains("\"garra\""), "Garra: vai no save")
+	var started := false
+	for i in 60 * 40:
+		await _tick_paused()
+		if is_instance_valid(visao) and bool(visao.call("has_started")):
+			started = true
+		if started and not paused and not bool(p.get("transition").get("is_active")):
+			break
+	check(started, "Visão das Cavernas: toca depois da cerimônia da Garra")
+	check(not paused and not bool(p.get("transition").get("is_active")), "Visão das Cavernas: no fim o controle volta")
+	# voltando à sala
+	await _enter("cavernas_07_coracao.tscn", "do_coracao")
+	check(not current_scene.has_node("Enemies/CristalVivo"), "Cristal Vivo: voltando à sala, ele não está mais lá")
+	check(not current_scene.has_node("Items/Garra") and not current_scene.has_node("Items/FragmentoDaChama2"),
+		"Recompensa: já pega, não aparece de novo")
+	await wait(0.5)
+	check(not current_scene.has_node("Visao") or not bool(current_scene.get_node("Visao").call("has_started")),
+		"Visão das Cavernas: não se repete")
+
+## Fecha as telas de cerimônia (J) enquanto o jogo estiver pausado.
+func _close_screens(max_sec: float) -> void:
+	var t := 0.0
+	while t < max_sec:
+		await _tick_paused()
+		t += 1.0 / 60.0
+
+var _paused_frames := 0
+func _tick_paused() -> void:
+	await process_frame
+	if paused:
+		_paused_frames += 1
+		if _paused_frames % 30 == 0:
+			for pressed: bool in [true, false]:
+				var ev := InputEventAction.new()
+				ev.action = "attack"
+				ev.pressed = pressed
+				Input.parse_input_event(ev)
+	else:
+		_paused_frames = 0
 
 func _fixed_rng() -> RandomNumberGenerator:
 	var r := RandomNumberGenerator.new()
