@@ -1,0 +1,21 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/enemy/enemy_basic.tscn" id="1_base"]
+[ext_resource type="Script" path="res://scripts/enemy/vila_partido.gd" id="2_partido"]
+
+[node name="VilaPartido" instance=ExtResource("1_base")]
+script = ExtResource("2_partido")
+max_hp = 120
+eco_reward = 60
+patrol_speed = 45.0
+chase_speed = 120.0
+attack_range = 44.0
+attack_damage = 45
+windup_min = 0.35
+windup_max = 1.0
+
+[node name="Sprite2D" parent="Visual"]
+self_modulate = Color(0.7, 0.72, 0.78, 1)
+
+[node name="Posture" parent="."]
+max_posture = 45.0

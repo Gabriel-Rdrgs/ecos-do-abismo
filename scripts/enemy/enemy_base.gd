@@ -402,3 +402,46 @@ func die_by_hazard() -> void:
 ## Sobrescreva para desligar ataques etc.
 func _on_died() -> void:
 	pass
+
+# ---------------------------------------------------------------- ritmos: golpe segurado (planejamento 2.4)
+## O aviso do golpe com duração SORTEADA (o "segurado": o jogador não pode apertar o parry no tempo de
+## sempre). Com windup_max = 0 (padrão) nada muda: cada inimigo usa o aviso fixo dele.
+## Durante a espera, a pose treme de leve ("vai sair"): start_hold_tremor / stop_hold_tremor.
+## Usado pelo Vagante Partido e pelo Carrasco (Vila Cerrada); teste em tests/enemy_rhythm_check.gd.
+@export_group("Golpe segurado")
+## Menor e maior duração do aviso (s). windup_max <= 0: sem sorteio.
+@export var windup_min: float = 0.0
+@export var windup_max: float = 0.0
+## Quanto a pose treme durante a espera (px para cada lado). 0 = parada.
+@export var hold_tremor: float = 1.2
+@export_group("")
+
+var _hold_tween: Tween
+var _hold_origin_x: float = 0.0
+
+## Duração do próximo aviso: sorteada entre windup_min e windup_max, ou `default_time` sem sorteio.
+func roll_windup(default_time: float) -> float:
+	if windup_max <= 0.0:
+		return default_time
+	return randf_range(minf(windup_min, windup_max), windup_max)
+
+## Treme a pose (o nó Visual) por `duration` s, começando depois de `delay` s (o tempo de erguer a arma).
+func start_hold_tremor(duration: float, delay: float = 0.15) -> void:
+	stop_hold_tremor()
+	if hold_tremor <= 0.0 or duration - delay <= 0.0:
+		return
+	_hold_origin_x = visual.position.x
+	var shakes := maxi(int((duration - delay) / 0.08), 1)
+	_hold_tween = create_tween()
+	_hold_tween.tween_interval(delay)
+	for i in shakes:
+		_hold_tween.tween_property(visual, "position:x", _hold_origin_x + hold_tremor, 0.04)
+		_hold_tween.tween_property(visual, "position:x", _hold_origin_x - hold_tremor, 0.04)
+	_hold_tween.tween_property(visual, "position:x", _hold_origin_x, 0.02)
+
+func stop_hold_tremor() -> void:
+	if _hold_tween == null:
+		return
+	_hold_tween.kill()
+	_hold_tween = null
+	visual.position.x = _hold_origin_x

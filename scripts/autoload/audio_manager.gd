@@ -141,6 +141,14 @@ const SOUNDS: Dictionary = {
 	&"ui_confirm": { "files": ["ui_confirm"], "volume": -8.0, "bus": &"UI" },
 	&"ui_back": { "files": ["ui_back"], "volume": -9.0, "bus": &"UI" },
 	&"ui_open": { "files": ["ui_open"], "volume": -8.0, "bus": &"UI" },
+	# Vila Cerrada (provisórios: reaproveitam sons que já existem até termos os próprios)
+	&"vila_frasco": { "files": ["rec_rock_hit_1", "rec_rock_hit_2"], "volume": -4.0, "pitch": 0.12, "gap": 0.05 },
+	&"vila_lanterna_aviso": { "files": ["moth_windup"], "volume": -6.0, "pitch": 0.05 },
+	&"vila_arremesso": { "files": ["rec_swing_1", "rec_swing_2"], "volume": -7.0, "pitch": 0.1 },
+	&"carrasco_windup": { "files": ["guardiao_windup"], "volume": -4.0, "pitch": 0.05 },
+	&"carrasco_impact": { "files": ["guardiao_impact"], "volume": -2.0, "pitch": 0.04, "with": &"rock_tick" },
+	&"carrasco_chain": { "files": ["rec_chain_1", "rec_chain_2", "rec_chain_3"], "volume": -3.0, "pitch": 0.06, "gap": 0.08 },
+	&"carrasco_death": { "files": ["guardiao_death"], "volume": -2.0, "pitch": 0.0 },
 }
 
 var _streams: Dictionary = {} # id -> Array[AudioStream]
