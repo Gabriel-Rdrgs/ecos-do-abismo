@@ -3,6 +3,7 @@
 ## [Unreleased]
 
 ### Added
+- **Conversas por fase**: Liriel, Elowen e Cálamo passam a ter conversas que se abrem com a história (`NpcTalks`, `data/talks/<npc>.tres`). Conversa ainda não ouvida vem primeiro; depois, todas em roda. Quem volta para conversar com eles e ouve as três conversas curtas abre uma camada mais funda: a vela da Liriel, a venda da Elowen, a irmã do Cálamo (duas falas novas de cada). Conversas ouvidas vão para o save. Teste novo: `tests/npc_talks_check.gd`.
 - **Roteiro do subtexto** (`docs/01_game_design/roteiro_subtexto.md`, proposta): o coração narrativo do jogo em cinco arcos de personagem (Cálamo, Liriel, Elowen e dois novos, Oziel e Ilma), cada um com falas de encontro, aprofundamento e desfecho; mecânicas discretas (a névoa que os laços aliviam, o Rito do Alívio, o Eco Distorcido, o sino tocado por alguém) e as decisões que ficam com o dev.
 - **Guia de escrita** (`docs/guia_de_escrita.md`): o tom poético do jogo (frases curtas, uma imagem por frase, lacunas), o que fica sempre claro (efeitos, dicas, onde ir), o vocabulário recorrente (eco, névoa, abismo, peso, silêncio, água parada, luz), a voz de cada personagem, o que é proibido escrever e exemplos. Base para reescrever os textos em lotes.
 - **Inventário v2 concluído** (passo 5, documentação): `tech_design.md`, `inventario.md`, backlog e CLAUDE.md descrevem a tela nova, a bolsa e o cinto; README reescrito com o estado atual do jogo.

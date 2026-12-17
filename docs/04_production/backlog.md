@@ -217,6 +217,7 @@ Itens organizados por prioridade e área. Cada item deve ser pequeno o suficient
 - [x] Roteiro do subtexto (4.1): `docs/01_game_design/roteiro_subtexto.md`, revisado com o dev (17/12): Cálamo, Liriel, Elowen, Oziel, Ilma e esboços de encontros pelo caminho; mecânicas discretas; decisões em aberto D1, D2, D4, D5, D6
 - [x] Finais bons e ruins aprovados (17/12): GDD 2.4 e roteiro do subtexto, seção 5.1
 - [x] Reescrita dos textos em lotes (3.2–3.6, guia de escrita): itens, memórias, falas de NPC, estelas e cutscenes (17/12)
+- [x] Conversas por fase (4.2, passo 1): `NpcTalks`/`TalkPhase`, `data/talks/`, aprofundamento de Liriel, Elowen e Cálamo (17/12)
 - [ ] Etapa 2: conferir no jogo o mapa em branco até o Cálamo + save (o grosso entrou no passo 1.5)
 - [ ] Animação própria de arremesso / passar sebo (hoje usa a pose de conjurar)
 - [x] Elowen: Leque de Eco, pergaminho na Fenda Leste, Dardo Errante

@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="DialogData" format=3]
+
+[ext_resource type="Script" path="res://scripts/systems/dialog_data.gd" id="1_dialog"]
+
+[resource]
+script = ExtResource("1_dialog")
+id = "elowen_fase1_2"
+speaker = "Sábia Elowen"
+lines = PackedStringArray("A venda? Não é pelos livros. É pela água.", "Ela insiste em me devolver uma cara.")

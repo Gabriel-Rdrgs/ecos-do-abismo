@@ -6,7 +6,8 @@ class_name TalkingNpc
 ## - Longe: animação de parado em loop (Liriel reza ajoelhada, Elowen lê).
 ## - Player chega perto: "notou" (Liriel levanta, Elowen fecha o livro) e fica em pé falando enquanto ele
 ##   estiver perto. Player se afasta: a mesma animação de trás para frente e volta a ficar parado.
-## - Falar (E / Y): a 1ª vez é o encontro "<npc>_encontro"; depois roda "<npc>_conversa_1..3".
+## - Falar (E / Y): a 1ª vez é o encontro "<npc>_encontro"; depois, as conversas curtas por fase
+##   (NpcTalks, data/talks/<npc>.tres): as não ouvidas primeiro, depois em roda.
 ##   Marca "<npc>_encontro" na história (vai para o save).
 ## - Com loja (shop_id): depois do encontro, falar abre "Conversar / Comprar / Sair" (NpcMenu);
 ##   Comprar abre a ShopScreen com data/shops/<shop_id>.tres.
@@ -17,7 +18,6 @@ signal talked(dialog_id: String)
 signal shop_opened(screen: ShopScreen)
 
 const SHEET_SCALE := 0.5 # a folha tem 2x o tamanho do jogo
-const TALK_COUNT := 3
 
 ## "liriel" ou "elowen": acha a folha, a tabela da folha e as conversas.
 @export var npc_id: String = "liriel"
@@ -46,7 +46,6 @@ var _player: Node2D = null
 ## Tela aberta por este NPC (conversa, menu ou loja); null = nenhuma.
 var _box: Node = null
 var _sheet: Dictionary = {} # constantes da folha (CELL, ANCHOR, ROWS, IDLE, NOTICE, TALK)
-static var _talk_index: Dictionary = {} # npc -> próxima conversa curta (não vai para o save)
 
 func _ready() -> void:
 	_sheet = (load("res://scripts/npc/%s_sheet.gd" % npc_id) as GDScript).get_script_constant_map()
@@ -137,9 +136,8 @@ func open_dialog(forced_id: String = "") -> void:
 	if forced_id != "":
 		dialog_id = forced_id
 	elif GameManager.has_flag(first_talk_id()):
-		var i: int = _talk_index.get(npc_id, 0)
-		dialog_id = "%s_conversa_%d" % [npc_id, i % TALK_COUNT + 1]
-		_talk_index[npc_id] = i + 1
+		var talks := NpcTalks.find(npc_id)
+		dialog_id = talks.next() if talks != null else ""
 	var data := DialogData.find(dialog_id)
 	if data == null:
 		return
@@ -157,6 +155,9 @@ func _hold_while_open() -> void:
 func _on_talk_closed(dialog_id: String) -> void:
 	if dialog_id == first_talk_id() or (dialog_id != "" and dialog_id == pending_reaction()):
 		GameManager.set_flag(dialog_id)
+	var talks := NpcTalks.find(npc_id)
+	if talks != null:
+		talks.heard(dialog_id)
 	_on_ui_closed()
 	talked.emit(dialog_id)
 

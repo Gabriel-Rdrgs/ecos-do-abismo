@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="NpcTalks" format=3]
+
+[ext_resource type="Script" path="res://scripts/systems/npc_talks.gd" id="1_talks"]
+[ext_resource type="Script" path="res://scripts/systems/talk_phase.gd" id="2_phase"]
+
+[sub_resource type="Resource" id="Phase_encontro"]
+script = ExtResource("2_phase")
+talks = PackedStringArray("calamo_conversa_1", "calamo_conversa_2", "calamo_conversa_3")
+
+[sub_resource type="Resource" id="Phase_aprofundamento"]
+script = ExtResource("2_phase")
+requires = PackedStringArray("calamo_conversa_1", "calamo_conversa_2", "calamo_conversa_3")
+talks = PackedStringArray("calamo_fase1_1", "calamo_fase1_2")
+
+[resource]
+script = ExtResource("1_talks")
+npc_id = "calamo"
+phases = Array[ExtResource("2_phase")]([SubResource("Phase_encontro"), SubResource("Phase_aprofundamento")])

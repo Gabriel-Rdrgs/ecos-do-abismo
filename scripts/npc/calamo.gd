@@ -7,8 +7,8 @@ class_name Calamo
 ##   prancheta, até o fim da visita. Marca a história ("calamo_met", vai para o save).
 ## - Já conhecido: espera em pé, virado para o player, e gesticula enquanto ele está perto.
 ## - Falar: a 1ª conversa ("calamo_encontro") dá os mapas do Santuário e das Ruínas (CartographerMaps) e
-##   salva; depois, falar abre "Conversar / Comprar / Sair" (NpcMenu): Conversar repete, em roda, as
-##   conversas curtas "calamo_conversa_1..3"; Comprar dá a fala de nada à venda ("calamo_nada_a_venda",
+##   salva; depois, falar abre "Conversar / Comprar / Sair" (NpcMenu): Conversar abre as conversas
+##   curtas por fase (NpcTalks, data/talks/calamo.tres: as não ouvidas primeiro, depois em roda); Comprar dá a fala de nada à venda ("calamo_nada_a_venda",
 ##   lojas_santuario.md seção 5: a loja de mapas de verdade entra com a Vila).
 ## Folha gerada por tools/art/process_art.py `calamo` (CalamoSheet: célula, âncora no chão, linhas).
 
@@ -18,7 +18,7 @@ signal talked(dialog_id: String)
 const FLAG := "calamo_met"
 const FLAG_MAPS := "calamo_mapas"
 const FIRST_TALK := "calamo_encontro"
-const TALKS: Array[String] = ["calamo_conversa_1", "calamo_conversa_2", "calamo_conversa_3"]
+const TALKS_ID := "calamo" # data/talks/calamo.tres
 const NOTHING_TO_SELL := "calamo_nada_a_venda"
 const KEEPER_NAME := "Cálamo"
 const SHEET_SCALE := 0.5 # a folha tem 2x o tamanho do jogo
@@ -38,7 +38,6 @@ var _frame := 0
 var _loop := false
 var _player: Node2D = null
 var _box: CanvasLayer = null # DialogBox ou NpcMenu aberto
-static var _talk_index := 0 # roda entre as conversas curtas (não vai para o save)
 
 func _ready() -> void:
 	sprite.hframes = 4
@@ -92,8 +91,8 @@ func _on_menu_chosen(option: StringName) -> void:
 	_box = null
 	match option:
 		&"talk":
-			open_dialog(TALKS[_talk_index % TALKS.size()])
-			_talk_index += 1
+			var talks := NpcTalks.find(TALKS_ID)
+			open_dialog(talks.next() if talks != null else "")
 		&"shop":
 			open_dialog(NOTHING_TO_SELL)
 		_:
@@ -124,6 +123,9 @@ func _on_talk_closed(dialog_id: String) -> void:
 			CartographerMaps.give(area)
 		GameManager.set_flag(FLAG_MAPS)
 		GameManager.save_progress()
+	var talks := NpcTalks.find(TALKS_ID)
+	if talks != null:
+		talks.heard(dialog_id)
 	_on_ui_closed()
 	talked.emit(dialog_id)
 
