@@ -229,7 +229,8 @@ func _on_attack_area_area_entered(area: Area2D) -> void:
     # o inimigo ajusta pelo atordoamento (EnemyBase._on_hit); a postura vai junto do dano
     (area as HurtBox).take_damage(damage, player.global_position,
         CombatCalculator.calculate_posture_damage(is_heavy), is_heavy)
-    AudioManager.play(&"hit" if _is_enemy_target(area) else &"hit_stone", area.global_position)
+    if not area.is_in_group(BellRing.GROUP): # o sino tem o som dele (BellRing)
+        AudioManager.play(&"hit" if _is_enemy_target(area) else &"hit_stone", area.global_position)
     if is_heavy:
         AudioManager.play(&"heavy_hit", area.global_position)
     # Eco Residual: acertar logo depois de apanhar devolve parte da vida perdida
