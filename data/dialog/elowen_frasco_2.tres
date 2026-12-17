@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="DialogData" format=3]
+
+[ext_resource type="Script" path="res://scripts/systems/dialog_data.gd" id="1_dialog"]
+
+[resource]
+script = ExtResource("1_dialog")
+id = "elowen_frasco_2"
+speaker = "Sábia Elowen"
+lines = PackedStringArray("Os Oráculos tinham uma academia no Pântano. Estudei lá, antes da venda.", "Se passar por lá, não leia meus cadernos. Ou leia. Eu não vou saber.")

@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="DialogData" format=3]
+
+[ext_resource type="Script" path="res://scripts/systems/dialog_data.gd" id="1_dialog"]
+
+[resource]
+script = ExtResource("1_dialog")
+id = "elowen_agua_parada"
+speaker = "Sábia Elowen"
+lines = PackedStringArray("Está parada. Eu não.", "Não, não abra. Deixe aqui, ao lado dos livros.", "Um dia eu olho. Hoje eu só sei que ela está aqui.", "> O Frasco com Água Parada ficou com a Sábia Elowen.")

@@ -214,12 +214,13 @@ Consequências e perguntas para o dev:
 - **Oziel e Ilma:** as sidequests deles já estão nas seções 3.4 e 3.5 (a pedra, o sino); entram quando os dois
   tiverem arte.
 
-### 3.8 Arcos longos: Elowen, Liriel e Cálamo (proposta, 17/12, aguarda o dev)
+### 3.8 Arcos longos: Elowen, Liriel e Cálamo (✅ aprovado pelo dev, 17/12)
 
 Pedido do dev (17/12): as três sidequests da 3.7 eram curtas e se resolviam de repente. **Esses três arcos
-acompanham o jogador por quase toda a jornada** e só fecham perto do fim. Os outros (Oziel, Ilma, encontrados
-pelo caminho) podem ser curtos, e nem todos precisam chegar ao fim. A tabela da 3.7 vira só o **começo** de cada
-arco (as condições do aprofundamento continuam valendo).
+acompanham o jogador por quase toda a jornada** e só fecham perto do fim. Outros arcos (encontrados pelo
+caminho, e talvez Oziel e Ilma) podem ser **curtos**: fecham em poucas interações, no meio do jogo. A tabela da
+3.7 vira só o **começo** de cada arco (as condições do aprofundamento continuam valendo).
+✅ dev (17/12): arcos longos aprovados, inclusive os fins alternativos (arcos que param).
 
 Regras dos arcos longos:
 - **Cada etapa pede um lugar novo do mundo** (área alcançada, chefe vencido ou habilidade), além da etapa
@@ -402,6 +403,7 @@ E a escolha final com os Fragmentos (GDD 2.4) diz **o que** o Vagante faz; os la
 | O quê | Quando |
 |---|---|
 | Falas novas de Liriel, Elowen e Cálamo (aprofundamento) | ✅ 17/12: fase 1 das conversas por fase (`data/talks/`); abre com as três conversas curtas e o marco de cada um (3.7) |
+| Arco da Elowen, etapas 1–2 (3.8) | ✅ 17/12: pedido do frasco, água parada no poço reaberto da sala 7 (pulo + Dash), entrega e conversas do frasco guardado |
 | Base das sidequests (3.7) | ✅ 17/12: marca `guardiao_vencido`, itens Frasco de Cristal (vazio e cheio) e Cinza do Incensário; as sidequests vêm na ordem Elowen → Liriel → Cálamo |
 | Visão e estelas | lotes 3.5 e 3.6 |
 | Oziel e Ilma (cena, arte, falas) | 4.2+, um por vez (precisam de arte: prompts em inglês) |

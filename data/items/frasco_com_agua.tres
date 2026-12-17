@@ -11,5 +11,5 @@ icon = ExtResource("2_icon")
 description = "Água do antigo poço das Ruínas. Leve para a Sábia Elowen, no Santuário."
 lore = "Não se mexe, nem quando você corre. Parece esperar alguém olhar para ela."
 category = 1
-owned_flag = "elowen_frasco_cheio"
-gone_flag = "elowen_agua_entregue"
+owned_flag = "agua_parada"
+gone_flag = "elowen_agua_parada"

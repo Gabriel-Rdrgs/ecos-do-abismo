@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="DialogData" format=3]
+
+[ext_resource type="Script" path="res://scripts/systems/dialog_data.gd" id="1_dialog"]
+
+[resource]
+script = ExtResource("1_dialog")
+id = "elowen_espera_frasco"
+speaker = "Sábia Elowen"
+lines = PackedStringArray("O frasco não pesa. Pesa o que ele vai trazer.", "O poço fica embaixo da Âncora do Colosso. O caminho pede pés mais rápidos que um pulo.")

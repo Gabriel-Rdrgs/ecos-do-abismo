@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="DialogData" format=3]
+
+[ext_resource type="Script" path="res://scripts/systems/dialog_data.gd" id="1_dialog"]
+
+[resource]
+script = ExtResource("1_dialog")
+id = "elowen_pedido_frasco"
+speaker = "Sábia Elowen"
+lines = PackedStringArray("Um frasco de cristal. Do tempo em que eu ainda olhava as coisas de frente.", "Encha de água parada. Há um poço velho nas Ruínas, embaixo da Âncora do Colosso. Dizem que a água de lá não se mexe.", "Não me pergunte para quê. Ainda não sei.", "> Recebeu: Frasco de Cristal.")

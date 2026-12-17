@@ -455,6 +455,8 @@ func side_door(exit_name: String, entry_id: String, right: bool, w: int, f: int,
 		entry(entry_id, Vector2(-78, py(f)), 1)
 
 ## limit_right: borda direita da câmera (padrão: 1 tile depois da sala).
+## Para gerar só algumas salas (as outras ficam como estão), passe os arquivos na variável ONLY_ROOMS:
+##     ONLY_ROOMS=ruinas_03_limiar.tscn,ruinas_07_ancora_colosso.tscn godot --headless --path . -s res://tools/levels/build_ruinas_v2.gd
 func finish(file: String, w: int, limit_top: float, limit_bottom: float, limit_right := -1.0) -> void:
 	var spawn := spawn_point()
 	var sp := Marker2D.new()
@@ -476,6 +478,11 @@ func finish(file: String, w: int, limit_top: float, limit_bottom: float, limit_r
 	cam.limit_bottom = int(limit_bottom)
 	inst("res://scenes/ui/pause_menu.tscn", room, "PauseMenu", Vector2.ZERO)
 	inst("res://scenes/ui/rest_menu.tscn", room, "RestMenu", Vector2.ZERO)
+	var only := OS.get_environment("ONLY_ROOMS")
+	if not only.is_empty() and not file in only.split(",", false):
+		print(file, " pulada (ONLY_ROOMS)")
+		room.free()
+		return
 	var packed := PackedScene.new()
 	packed.pack(room)
 	print(file, " ", error_string(ResourceSaver.save(packed, out_dir + file)))

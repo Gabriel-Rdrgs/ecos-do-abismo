@@ -156,7 +156,7 @@ Itens organizados por prioridade e área. Cada item deve ser pequeno o suficient
 - [x] Dash depois do chefe (sala 9); Lança Cristalina no nicho secreto da sala 6; sala 7 com fossos de pogo no lugar dos vãos de dash
 - [x] Chefe: corte ascendente em quem fica parado na laje da arena
 - [x] Fechar o atalho 7→3 (chegava a uma sacada vazia); +3 inimigos em áreas vazias (salas 2, 6 e 7)
-- [ ] Backtracking: usar a sacada da sala 3 (atrás da porta trancada) e o antigo poço da sala 7 para algo que se alcança com o Dash
+- [x] Backtracking: o antigo poço da sala 7 reaberto, com a água parada da Elowen atrás de um buraco que pede o Dash, e o atalho para a sacada da sala 3 (17/12); a sacada ganha a 1ª marca da Lira no arco do Cálamo
 - [x] Tela de créditos no jogo (obrigatória para as músicas CC-BY; lista em `docs/creditos.md`): botão no título + fim do level 1 (passagem à direita da sala 9)
 - Tileset
   - [x] Prompts de arte do tileset (`docs/05_ai_handoffs/arquivo/prompts_arte_tileset.md`)
@@ -219,7 +219,13 @@ Itens organizados por prioridade e área. Cada item deve ser pequeno o suficient
 - [x] Reescrita dos textos em lotes (3.2–3.6, guia de escrita): itens, memórias, falas de NPC, estelas e cutscenes (17/12)
 - [x] Conversas por fase (4.2, passo 1): `NpcTalks`/`TalkPhase`, `data/talks/`, aprofundamento de Liriel, Elowen e Cálamo (17/12)
 - [x] Condições do aprofundamento (4.2, passo 2): marca `guardiao_vencido` (com migração de saves antigos), marco de cada NPC na fase 1, itens Frasco de Cristal (vazio e cheio) e Cinza do Incensário (17/12)
-- [ ] Arcos longos de Elowen, Liriel e Cálamo (roteiro, 3.8): proposta aguarda o dev; depois, etapas 1–2 de cada (Ruínas, Santuário, Fenda Leste) e as outras junto com cada área nova
+- [x] Arcos longos de Elowen, Liriel e Cálamo (roteiro, 3.8): aprovados pelo dev (17/12)
+- [x] Arco da Elowen, etapas 1–2: o pedido do frasco, a água parada no poço da sala 7 (Dash), a entrega e as conversas do frasco guardado (17/12)
+- [ ] Dev: jogar o túnel da água parada (o buraco de 4 tiles com pulo + Dash está justo?)
+- [ ] Arte: o frasco fechado ao lado dos livros da Elowen depois da entrega
+- [ ] Arco da Liriel, etapas 1–2 (a cinza; o Rito do Alívio pede a mecânica 4.2)
+- [ ] Arco do Cálamo, etapas 1–2 (a marca na sacada da sala 3 e a do fundo da Fenda Leste)
+- [ ] Arcos: etapas 3–6 junto com cada área nova (Pântano, Cavernas, Fortaleza, Cidade Afundada, Abismo Ígneo)
 - [ ] Sistema de conquistas (platina): proposta de lista, save e tela para o dev aprovar
 - [ ] Ícones de verdade do Frasco de Cristal (vazio e cheio) e da Cinza do Incensário (hoje reusam os das Agulhas e do Sebo)
 - [ ] Etapa 2: conferir no jogo o mapa em branco até o Cálamo + save (o grosso entrou no passo 1.5)
