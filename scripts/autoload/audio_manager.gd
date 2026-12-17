@@ -41,6 +41,13 @@ const AMBIENCE: Dictionary = {
 		"loop": "amb_ruinas",
 		"music": &"santuario",
 	},
+	## Cavernas de Cristal (feat/cavernas): o vento baixo, as gotas da masmorra e os sussurros (os cristais
+	## repetem vozes); provisório até a área ter som e música próprios (usa a música das Ruínas).
+	&"cavernas": {
+		"loop": "amb_ruinas", "whispers": "res://assets/audio/ambience/sussurros",
+		"bed": "res://assets/audio/ambience/masmorra_loop.ogg", "bed_volume": 4.0,
+		"music": &"ruinas",
+	},
 }
 ## Músicas em laço: id -> { file (.ogg), volume (dB), loop_offset (s: para onde o laço volta) }.
 ## Origem e licença em CREDITS.md. A das Ruínas fica baixa: o vento e os sons vêm na frente.

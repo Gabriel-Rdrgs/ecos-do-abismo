@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="LoreData" format=3]
+
+[ext_resource type="Script" path="res://scripts/systems/lore_data.gd" id="1_lore"]
+
+[resource]
+script = ExtResource("1_lore")
+id = "estela_cavernas_descida"
+title = "Descida Fria"
+text = "Daqui para baixo a água esquece de correr.
+Desci contando os patamares, para saber voltar.
+Perdi a conta no décimo.
+
+Voltei assim mesmo."
+signature = "— riscado na pedra, sem nome"

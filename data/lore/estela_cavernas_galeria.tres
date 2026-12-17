@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="LoreData" format=3]
+
+[ext_resource type="Script" path="res://scripts/systems/lore_data.gd" id="1_lore"]
+
+[resource]
+script = ExtResource("1_lore")
+id = "estela_cavernas_galeria"
+title = "Galeria Refratária"
+text = "Aqui a luz entrava inteira e saía partida.
+Os Oráculos diziam que a memória também:
+entra uma, sai em pedaços que se pode guardar.
+
+Guardamos tanto que as paredes começaram a falar."
+signature = "— inscrição dos laboratórios"

@@ -22,7 +22,7 @@ ROOMS = [
     ("04_laboratorio.txt", "K4 Laboratório", 0, 26),
     ("05_criptas.txt", "K5 Criptas Cristalinas", 108, 28),
     ("06_espelhos.txt", "K6 Salão dos Espelhos", 0, 57),
-    ("07_coracao.txt", "K7 Coração Refletido", 132, 60),
+    ("07_coracao.txt", "K7 Coração Refletido", 106, 60),
     ("08_descida.txt", "K8 Descida Fria", 62, 81),
 ]
 

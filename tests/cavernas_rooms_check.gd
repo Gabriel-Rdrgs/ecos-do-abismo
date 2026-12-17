@@ -1,0 +1,100 @@
+extends SceneTree
+
+## Teste das salas das Cavernas de Cristal (K1–K8), sem jogar: as cenas abrem, as portas e os poços apontam
+## para salas e entradas que existem (e as duas pontas combinam), o player e as entradas não nascem dentro da
+## pedra, nada flutua (as regras do ruinas_v2_route_check) e as travas estão no lugar.
+## Como rodar (na raiz do projeto):
+##     godot --headless --path . -s res://tests/cavernas_rooms_check.gd
+
+const DIR := "res://scenes/world/cavernas/"
+const ROOMS := ["cavernas_01_galeria.tscn", "cavernas_02_mina.tscn", "cavernas_03_poco.tscn", "cavernas_04_laboratorio.tscn",
+	"cavernas_05_criptas.tscn", "cavernas_06_espelhos.tscn", "cavernas_07_coracao.tscn", "cavernas_08_descida.tscn"]
+## Ligações que o lado de lá ainda não tem (a porta da Fenda Leste é do chat A, depois do merge).
+const PENDING := ["res://scenes/world/santuario/santuario_04_fenda.tscn::porta_dir"]
+var fails := 0
+
+func check(cond: bool, msg: String) -> void:
+	print(("OK   " if cond else "FAIL ") + msg)
+	if not cond:
+		fails += 1
+
+func _initialize() -> void:
+	_run.call_deferred()
+
+func _run() -> void:
+	var links := {}
+	for scene: String in ROOMS:
+		check(ResourceLoader.exists(DIR + scene), "%s existe" % scene)
+		var room: Node = load(DIR + scene).instantiate()
+		_check_inside_free(room, scene)
+		for x: Node in room.get_node("Exits").get_children():
+			var target: String = x.get("target_scene")
+			var entry: String = str(x.get("target_entry"))
+			links[DIR + scene + "::" + x.name] = target + "::" + entry
+			var key := target + "::" + entry
+			if PENDING.has(key):
+				print("     (pendente: %s -> %s, o chat A abre a passagem)" % [scene, key])
+				continue
+			check(ResourceLoader.exists(target), "%s/%s leva a uma sala que existe (%s)" % [scene, x.name, target])
+			if ResourceLoader.exists(target):
+				check(_entries_of(target).has(entry), "%s/%s: a entrada \"%s\" existe em %s" % [scene, x.name, entry, target.get_file()])
+		room.free()
+	_check_traps()
+	var rules: Object = load("res://tests/ruinas_v2_route_check.gd").new()
+	for scene: String in ROOMS:
+		rules.call("_check_decor_grounded", load(DIR + scene).instantiate())
+		rules.call("_check_nothing_floats", load(DIR + scene).instantiate())
+	fails += int(rules.get("fails"))
+	rules.free()
+	print("FALHAS: %d" % fails)
+	quit(fails)
+
+func _entries_of(scene: String) -> Array[String]:
+	var room: Node = load(scene).instantiate()
+	var list: Array[String] = []
+	for e: Node in room.get_node("Entries").get_children():
+		list.append(str(e.get("entry_id")))
+	room.free()
+	return list
+
+## O PlayerSpawn e as entradas de porta estão no ar (não dentro da pedra).
+func _check_inside_free(room: Node, scene: String) -> void:
+	var terrain: TileMapLayer = room.get_node("Terrain")
+	var points: Array = [["PlayerSpawn", (room.get_node("PlayerSpawn") as Node2D).position]]
+	for e: Node in room.get_node("Entries").get_children():
+		points.append([e.name, (e as Node2D).position])
+	for p: Array in points:
+		var pos: Vector2 = p[1]
+		var cell := Vector2i(floori(pos.x / 32.0), floori((pos.y - 11.0) / 32.0))
+		check(terrain.get_cell_source_id(cell) == -1, "%s: %s fora da pedra (%s)" % [scene, p[0], pos])
+
+## Cada trava no lugar certo (o que o layout promete).
+func _check_traps() -> void:
+	var k1: Node = load(DIR + "cavernas_01_galeria.tscn").instantiate()
+	check(k1.has_node("TravaLisa"), "K1: a chaminé tem parede lisa (Garra)")
+	check(k1.has_node("Decor/LugarCalamo"), "K1: lugar do Cálamo no começo da área")
+	k1.free()
+	var k2: Node = load(DIR + "cavernas_02_mina.tscn").instantiate()
+	check(k2.has_node("PortaoDeCristal") and k2.has_node("TrancaDaArena"), "K2: portão de cristal e a tranca da arena")
+	k2.free()
+	var k3: Node = load(DIR + "cavernas_03_poco.tscn").instantiate()
+	check(k3.has_node("Checkpoint"), "K3: Âncora")
+	var t3: TileMapLayer = k3.get_node("Terrain")
+	check(t3.get_cell_source_id(Vector2i(15, -51)) != -1, "K3: a boca do Arquivo está fechada (entulho)")
+	k3.free()
+	var k4: Node = load(DIR + "cavernas_04_laboratorio.tscn").instantiate()
+	check(k4.has_node("TravaCristal"), "K4: cristal grosso (Investida)")
+	check(k4.has_node("Decor/LugarNara"), "K4: lugar da Nara")
+	k4.free()
+	var k5: Node = load(DIR + "cavernas_05_criptas.tscn").instantiate()
+	check(k5.has_node("Checkpoint") and k5.has_node("Escuro"), "K5: Âncora e o escuro (Lamparina)")
+	k5.free()
+	var k6: Node = load(DIR + "cavernas_06_espelhos.tscn").instantiate()
+	check(k6.has_node("Decor/LugarElowen") and k6.has_node("TravaEspelho"), "K6: lugar da Elowen e o teto espelhado")
+	k6.free()
+	var k7: Node = load(DIR + "cavernas_07_coracao.tscn").instantiate()
+	check(k7.has_node("Pilar4"), "K7: quatro pilares de cristal")
+	k7.free()
+	var k8: Node = load(DIR + "cavernas_08_descida.tscn").instantiate()
+	check(k8.has_node("TravaGelo"), "K8: o gelo fecha a Descida Fria")
+	k8.free()
