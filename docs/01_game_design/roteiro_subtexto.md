@@ -180,6 +180,40 @@ Cada um tem um lugar, um drama e um gesto do jogador. Falas completas quando a �
   ver os Vagantes passarem. É o guardar tudo pelo medo. O desfecho é uma porta entreaberta e uma xícara a mais na
   mesa. (Pode se ligar à história de algum Vagante encontrado.)
 
+### 3.7 Liberação das falas e sidequests de desfecho (proposta, 17/12)
+
+Pedido do dev (17/12): **toda fase além do encontro abre com uma condição da história**, não só por ouvir as
+conversas; e **cada personagem tem um desfecho positivo, alcançado por uma sidequest**.
+
+Regras gerais:
+- Ouvir as conversas da fase anterior continua sendo pedido (é a presença: voltar para conversar), mas **nunca
+  sozinho**: sempre junto de um marco da história.
+- Cada arco tem cinco fases: **encontro → aprofundamento → pedido → caminho → desfecho**. O pedido é a
+  sidequest; o caminho são as conversas no meio dela; o desfecho tira da roda as falas antigas
+  (`replaces_previous`).
+- Entregar algo ou voltar de um lugar abre uma **reação** (o mecanismo que a Elowen já usa com o pergaminho).
+- As sidequests usam lugares que hoje pedem volta com o Dash (backlog: a sacada da sala 3 e o poço da sala 7 das
+  Ruínas), e mais tarde as áreas novas.
+
+| Personagem | Aprofundamento abre com | Pedido (sidequest) | Desfecho positivo |
+|---|---|---|---|
+| **Cálamo** | ouviu as conversas curtas **e venceu o Guardião** (o jogador passou de onde ele correu) | **As marcas da Lira:** achar as marcas de trilha dela (o "círculo com uma flecha" que ele já deixa escapar). 1ª na sacada da sala 3 das Ruínas (Dash); 2ª no fundo da Fenda Leste (onde ele "voltou"); as outras nas áreas novas, até a lanterna | ele desce, mas pede que o Vagante espere no alto da escada; volta; o último mapa sai com as duas letras. Cada marca achada já rende uma conversa e um traço novo no mapa dele |
+| **Elowen** | ouviu as conversas curtas **e trouxe o pergaminho da Fenda** (ela leu o medo de um escriba e se reconhece) | **A água parada:** trazer água do antigo poço da sala 7 das Ruínas (Dash), num frasco de cristal que ela empresta | diante da água, ela tira a venda e olha: "Não é bonito. Não é rascunho também. É o que tem." Depois passa a ajudar a Liriel |
+| **Liriel** | ouviu as conversas curtas **e ouviu o Cálamo falar da irmã** (ela sabe que o jogador sabe) | **Uma letra do nome:** ela entrega a cinza do incensário ("Não sei por que guardei."); só depois do desfecho da Elowen a sábia aceita ler a cinza | a Elowen lê uma letra do nome queimado. A Liriel põe a letra ao lado da vela, para de oferecer o Rito do Alívio e pede à Elowen que continue lendo, devagar |
+
+Itens novos (aba Objetos, `KEY`): **Frasco de Cristal** (com e sem água) e **Cinza do Incensário**.
+Marca nova da história: **"guardiao_vencido"** (hoje a vitória só fica como item coletado da arena).
+
+Consequências e perguntas para o dev:
+- **Elowen:** o desfecho dela passa a vir pela sidequest da água; o **Eco Distorcido** (4.3) continua existindo
+  na Cidade Afundada, mas não é mais a condição da venda. Pode ser um reflexo do próprio Vagante.
+- **Liriel:** de quem é o nome que ela queimou? Ninguém precisa saber agora. Uma possibilidade forte (decisão do
+  dev): a letra é um "L", e o jogador fica sem saber se é da Lira.
+- **Rito do Alívio:** a Liriel o oferece entre o aprofundamento e o desfecho (o atalho aparece justamente quando
+  ela está mais perto de lembrar).
+- **Oziel e Ilma:** as sidequests deles já estão nas seções 3.4 e 3.5 (a pedra, o sino); entram quando os dois
+  tiverem arte.
+
 ### Fala de companhia (para quem fecha o arco perto do jogador)
 "Você não precisa me explicar o abismo. Eu só fico aqui." — proposta para o **último** encontro com o Cálamo ou
 com a Ilma, quando é o jogador que chega cansado (depois de muitas mortes seguidas, ver 4.1). O personagem
