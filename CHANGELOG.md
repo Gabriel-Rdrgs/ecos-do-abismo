@@ -3,6 +3,7 @@
 ## [Unreleased]
 
 ### Added
+- **Arte de verdade dos ícones da loja**: Luz Reconfortante, Lâmina Sagrada, Agulhas de Cristal, Sebo Consagrado e Sebo de Lampadário trocam os provisórios. Novo comando `python3 tools/art/process_art.py loja` (recorte para fundo liso cinza, que deixa o brilho semitransparente); `placeholder_icons.py` não sobrescreve mais esses cinco.
 - **Arcanas da Elowen e o pergaminho da Fenda** (proposta aprovada):
   - **Leque de Eco** (450 Eco, INT 12, 30 de mana, 1 espaço): três dardos menores saem em leque (para cima, reto, para baixo). Pega inimigos no alto e no chão; de perto, os três acertam o mesmo alvo.
   - **Dardo Errante** (600 Eco, INT 16, 32 de mana, 2 espaços): um dardo mais lento que faz a curva atrás do inimigo mais perto à frente. Só aparece na loja depois do **Pergaminho Selado**, escondido no fundo da Fenda Leste, ao lado da lápide. Ao levar o pergaminho, a Elowen comenta uma vez e o Dardo Errante entra na loja.

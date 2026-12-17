@@ -207,7 +207,8 @@ Itens organizados por prioridade e área. Cada item deve ser pequeno o suficient
 - [x] Lojas do Santuário: proposta aprovada (17/12; `lojas_santuario.md`, seções 9 e 10)
 - [x] Tipos de dano (físico, mágico, sagrado) e afinidade dos inimigos (fraco, resistente, imune), com feedback
 - [x] Tela de loja + Liriel (Luz Reconfortante, Lâmina Sagrada)
-- [ ] Ícones de verdade da Luz Reconfortante e da Lâmina Sagrada (prompts em `prompts_arte_loja.md`) — dev
+- [x] Ícones de verdade da Luz Reconfortante, Lâmina Sagrada, Agulhas e dos dois sebos (`process_art.py loja`)
+- [ ] Ícones de verdade do Gume de Eco, Leque de Eco, Dardo Errante e da agulha em voo (prompts em `prompts_arte_loja.md`) — dev
 - [x] Sebo Consagrado na loja da Liriel
 - [x] Cinto de consumíveis (F troca, Q usa; Âmbar é o primeiro) + Elowen (Agulhas de Cristal, Sebo de Lampadário, Gume de Eco)
 - [ ] Consumíveis na tela de Inventário (hoje só aparecem no cinto e na loja)

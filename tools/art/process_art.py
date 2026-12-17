@@ -789,6 +789,49 @@ def build_memories() -> None:
         icon.save(out / f"icone_{name}.png", optimize=True)
         print(f"icone_{name}", icon.size)
 
+# Ícones da loja do Santuário (um JPG por ícone em assets/source/icones_loja, fundo cinza-escuro liso).
+# nome -> pasta em assets/ui.
+SHOP_ICONS = {
+    "sebo_de_lampadario": "consumiveis",
+    "sebo_consagrado": "consumiveis",
+    "agulhas_de_cristal": "consumiveis",
+    "lamina_sagrada": "memorias",
+    "luz_reconfortante": "memorias",
+}
+
+
+def key_flat_bg(path: Path, lo: float = 6.0, hi: float = 40.0) -> np.ndarray:
+    """Recorte para fundo liso quase cinza (onde key_color fica instável: o fundo e o cinza
+    do modelo quase coincidem). alpha cresce com a distância de cor até o fundo; a cor é
+    "des-misturada" do fundo, então o brilho em volta vira semitransparente sem halo cinza.
+    Só fica o que toca o objeto principal (some o ruído do JPG no fundo)."""
+    p = np.asarray(Image.open(path).convert("RGB")).astype(np.float64)
+    bg = border_color(p)
+    d = np.linalg.norm(p - bg, axis=2)
+    a = np.clip((d - lo) / (hi - lo), 0, 1)
+    lab, num = ndimage.label(ndimage.binary_dilation(a > 0.05, iterations=6))
+    if num > 1:
+        sizes = ndimage.sum(np.ones_like(a), lab, range(1, num + 1))
+        a = np.where(lab == 1 + int(np.argmax(sizes)), a, 0.0)
+    fg = bg + (p - bg) / np.maximum(a, 0.05)[..., None]
+    core = ndimage.binary_erosion(a > 0.95, iterations=3)
+    fg = np.where(core[..., None], p, fg)
+    return np.dstack([np.clip(fg, 0, 255), a * 255]).astype(np.uint8)
+
+
+def build_shop_icons() -> None:
+    """Ícones das memórias e consumíveis vendidos no Santuário: PNG de 64x64, objeto centrado."""
+    for name, folder in SHOP_ICONS.items():
+        crop = crop_alpha(key_flat_bg(SRC / "icones_loja" / f"{name}.jpg"))
+        s = MEMORY_ICON_PX / max(crop.shape[:2])
+        im = Image.fromarray(crop).resize((max(1, round(crop.shape[1] * s)), max(1, round(crop.shape[0] * s))), Image.LANCZOS)
+        icon = Image.new("RGBA", (MEMORY_ICON_PX, MEMORY_ICON_PX), (0, 0, 0, 0))
+        icon.alpha_composite(im, ((MEMORY_ICON_PX - im.size[0]) // 2, (MEMORY_ICON_PX - im.size[1]) // 2))
+        out = ROOT / "assets" / "ui" / folder / f"icone_{name}.png"
+        icon.save(out, optimize=True)
+        print(out.name, icon.size)
+
+
 
 def build_vfx() -> None:
     for file, out_name, n, s in VFX:
@@ -1876,6 +1919,9 @@ if __name__ == "__main__":
     if sys.argv[1:] == ["calamo"]:
         build_calamo()
         sys.exit(0)
+    if sys.argv[1:] == ["loja"]:
+        build_shop_icons()
+        sys.exit(0)
     if sys.argv[1:] == ["mapa"]:
         build_map_art()
         sys.exit(0)
@@ -1894,6 +1940,7 @@ if __name__ == "__main__":
     build_hud()
     build_amber()
     build_memories()
+    build_shop_icons()
     build_vfx()
     build_textures()
     build_tileset_v2()

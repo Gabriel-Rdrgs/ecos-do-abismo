@@ -1,13 +1,18 @@
 # Prompts de arte — ícones da loja do Santuário
 
-Os ícones de hoje (`icone_luz_reconfortante.png`, `icone_lamina_sagrada.png`) são **provisórios**, desenhados por
-script (`tools/art/placeholder_icons.py`). Para trocar: gere a imagem, recorte, reduza para **64 × 64** com fundo
-transparente e salve **com o mesmo nome** em `assets/ui/memorias/`. O jogo pega sozinho.
+**Entregues (17/12):** Luz Reconfortante, Lâmina Sagrada, Agulhas de Cristal, Sebo Consagrado e Sebo de
+Lampadário. As fontes ficam em `assets/source/icones_loja/<nome>.jpg`; `python3 tools/art/process_art.py loja`
+recorta o fundo, centra e grava os PNGs de 64 × 64 nos lugares abaixo.
+
+**Ainda provisórios** (desenhados por `tools/art/placeholder_icons.py`): Gume de Eco, Leque de Eco, Dardo Errante e
+a agulha em voo. Para trocar: gere a imagem com fundo cinza-escuro liso, salve em `assets/source/icones_loja/` com o
+nome do item, acrescente o nome em `SHOP_ICONS` (`process_art.py`), tire a linha dele de `placeholder_icons.py` e
+rode o comando acima.
 
 Referência de estilo: os ícones que já existem (`icone_dardo_de_eco.png`, `icone_olhar_faminto.png`): objeto
 pintado, sem moldura, um pouco de brilho, legível pequeno.
 
-## Agora (loja da Liriel)
+## Loja da Liriel (entregue)
 
 ### Luz Reconfortante (rito de cura)
 ```
@@ -29,7 +34,7 @@ Palette: cold grey steel, white-gold glow, faded gold, mineral brown.
 Plain flat solid dark grey background (#2a2a2e) for easy cutout. Square 1:1.
 ```
 
-## Cinto e Elowen (também provisórios)
+## Cinto e Elowen (agulhas e sebos entregues; Gume de Eco e agulha em voo provisórios)
 Memória vai em `assets/ui/memorias/`; consumível em `assets/ui/consumiveis/`. Mesmo estilo e fundo dos prompts acima.
 
 ### Gume de Eco → `assets/ui/memorias/icone_gume_de_eco.png`
