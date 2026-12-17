@@ -9,9 +9,12 @@ extends Node
 const SAVE_DIR: String = "user://saves"
 const SAVE_PATH: String = "user://saves/save_01.json"
 const TEMP_PATH: String = "user://saves/save_01.tmp"
-## Mude quando o formato do save mudar de um jeito incompatível.
+## Mude quando o formato do save mudar.
 ## 2: "eco" passou a ser o eco carregado (antes era a mana).
-const SAVE_VERSION: int = 2
+## 3: consumíveis e Âmbar de Colosso saíram do player para "inventory" (autoload Inventory).
+const SAVE_VERSION: int = 3
+## Saves a partir desta versão ainda abrem (o GameManager converte: ver _load_save_state).
+const OLDEST_LOADABLE_VERSION: int = 2
 
 ## Grava primeiro num arquivo temporário e só depois troca pelo definitivo:
 ## se o jogo fechar no meio da escrita, o save antigo continua inteiro.
@@ -43,7 +46,8 @@ func load_game() -> Dictionary:
 		push_warning("[SaveManager] Save corrompido, ignorando: %s" % SAVE_PATH)
 		return {}
 	var data := parsed as Dictionary
-	if int(data.get("version", 0)) != SAVE_VERSION:
+	var version := int(data.get("version", 0))
+	if version < OLDEST_LOADABLE_VERSION or version > SAVE_VERSION:
 		push_warning("[SaveManager] Save de outra versão (%s), ignorando." % str(data.get("version")))
 		return {}
 	if not ResourceLoader.exists(str(data.get("scene", ""))):

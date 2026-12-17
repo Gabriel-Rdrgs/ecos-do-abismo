@@ -51,10 +51,10 @@ func _run() -> void:
 
 	await _buy(p, gm)
 	await _use_items(p, belt)
-	var data: Dictionary = gm.call("_player_data", p, false)
-	check(int((data.get("belt", {}) as Dictionary).get("counts", {}).get("agulhas_de_cristal", 0)) == 0
-		and int((data.get("belt", {}) as Dictionary).get("counts", {}).get("sebo_de_lampadario", 0)) == 1,
-		"o cinto vai no save (%s)" % str(data.get("belt")))
+	var data: Dictionary = gm.call("_build_save_data", p)
+	var counts: Dictionary = (data.get("inventory", {}) as Dictionary).get("counts", {})
+	check(int(counts.get("agulhas_de_cristal", 0)) == 0 and int(counts.get("sebo_de_lampadario", 0)) == 1,
+		"as quantidades vão no save, no inventário (%s)" % str(data.get("inventory")))
 	print("FALHAS: %d" % fails)
 	quit(fails)
 
@@ -136,7 +136,7 @@ func _use_items(p: Node2D, belt: Node) -> void:
 	await wait(0.4)
 	check(hp - int(oco.get("current_hp")) == 18, "agulha: 18 de dano (tirou %d)" % (hp - int(oco.get("current_hp"))))
 	oco.queue_free()
-	belt.get("counts")["agulhas_de_cristal"] = 1
+	root.get_node("Inventory").call("set_count", "agulhas_de_cristal", 1)
 	await wait(0.6)
 	await press(&"heal")
 	await wait(0.1)

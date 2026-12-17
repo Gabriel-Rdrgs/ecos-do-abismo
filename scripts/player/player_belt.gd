@@ -5,8 +5,9 @@ class_name PlayerBelt
 ## depois vêm os consumíveis que o player tem (ConsumableData.ORDER), no máximo MAX_SLOTS no total.
 ## - F / direcional → troca para o próximo (switch_item); direcional ← volta (switch_item_prev);
 ## - Q / X ("heal") usa o escolhido: âmbar cura (PlayerAmber); consumível faz o efeito dele.
-## Acabou o consumível: o cinto volta para o âmbar. Os consumíveis vão no save e não voltam ao
-## descansar nem somem ao morrer. Usar um consumível trava por um instante (o mesmo tempo da magia).
+## Acabou o consumível: o cinto volta para o âmbar. As quantidades ficam na bolsa (autoload Inventory):
+## vão no save e não voltam ao descansar nem somem ao morrer. Usar um consumível trava por um instante
+## (o mesmo tempo da magia).
 ## A HUD escuta `changed`.
 
 signal changed
@@ -17,13 +18,15 @@ const AMBER := "lasca_de_ambar"
 const MAX_SLOTS := 4
 
 var player: Player
-## { id do consumível: quantos tem }.
-var counts: Dictionary = {}
 var _selected := AMBER
 
 func setup(owner_player: Player) -> void:
 	player = owner_player
 	player.amber.shards_changed.connect(func(_c: int, _m: int) -> void: changed.emit())
+	Inventory.changed.connect(_on_inventory_changed)
+
+func _on_inventory_changed(_item_id: String) -> void:
+	changed.emit()
 
 # --- Consultas ---
 
@@ -41,22 +44,18 @@ func selected() -> String:
 func count(item_id: String) -> int:
 	if item_id == AMBER:
 		return player.amber.current_shards
-	return int(counts.get(item_id, 0))
+	return Inventory.count(item_id)
 
 ## Quantos ainda cabem (0 = cheio).
 func room_for(item_id: String) -> int:
-	var data := ConsumableData.find(item_id)
-	return 0 if data == null else maxi(data.max_carry - count(item_id), 0)
+	return Inventory.room_for(item_id) if ConsumableData.find(item_id) != null else 0
 
 # --- Mudanças ---
 
 func add(item_id: String, amount: int = 1) -> int:
-	var added := mini(amount, room_for(item_id))
-	if added <= 0:
+	if ConsumableData.find(item_id) == null:
 		return 0
-	counts[item_id] = count(item_id) + added
-	changed.emit()
-	return added
+	return Inventory.add(item_id, amount)
 
 func cycle(step: int = 1) -> void:
 	var list := slots()
@@ -88,9 +87,7 @@ func use(item_id: String) -> bool:
 				return false
 		ConsumableData.Effect.ENCHANT:
 			player.buffs.start_enchant(data.enchant_type, data.duration, 0.0, data.enchant_flat)
-	counts[item_id] = count(item_id) - 1
-	if counts[item_id] <= 0:
-		counts.erase(item_id)
+	Inventory.remove(item_id)
 	if data.use_sound != &"":
 		AudioManager.play(data.use_sound, player.global_position)
 	player.can_cast_spell = false # trava curta (o tempo da magia), com a pose de conjurar
@@ -112,15 +109,10 @@ func _throw(data: ConsumableData) -> bool:
 
 # --- Save ---
 
+## Só o que é do cinto: as quantidades vão no save do Inventory.
 func to_dict() -> Dictionary:
-	return { "counts": counts.duplicate(), "selected": _selected }
+	return { "selected": _selected }
 
 func from_dict(data: Dictionary) -> void:
-	counts.clear()
-	var saved: Variant = data.get("counts", {})
-	if saved is Dictionary:
-		for id: String in saved:
-			if ConsumableData.find(id) != null and int(saved[id]) > 0:
-				counts[id] = int(saved[id])
 	_selected = str(data.get("selected", AMBER))
 	changed.emit()

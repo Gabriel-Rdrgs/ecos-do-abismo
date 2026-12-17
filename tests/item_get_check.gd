@@ -56,8 +56,8 @@ func _run() -> void:
 	await wait(0.8)
 	check(not is_instance_valid(vein), "âmbar: o veio some")
 	var save: Dictionary = root.get_node("SaveManager").load_game()
-	check(int((save.get("player", {}) as Dictionary).get("amber_raw", -1)) == 1 or str(save).contains("\"amber_raw\": 1"),
-		"âmbar: o save guarda o âmbar na bolsa")
+	check(int(((save.get("inventory", {}) as Dictionary).get("counts", {}) as Dictionary).get("ambar_de_colosso", -1)) == 1,
+		"âmbar: o save guarda o âmbar na bolsa (inventário)")
 
 	# Queimar na Âncora: menu da Âncora, botão "Queimar âmbar"
 	var menu: Node = current_scene.get_node("RestMenu")

@@ -8,6 +8,7 @@ class_name PlayerAmber
 ##   - recover_time: braço descendo depois da cura; ainda sem outras ações.
 ## Recarregam ao descansar e ao renascer. O Veio de Âmbar dá um "Âmbar de Colosso" (carregado,
 ## `raw`); só ao queimá-lo numa Âncora de Eco (menu da Âncora) ele vira +1 lasca máxima.
+## O Âmbar de Colosso fica na bolsa (autoload Inventory); `raw` e `raw_changed` só repassam.
 ## Nós filhos: UseTimer, RecoverTimer.
 
 signal shards_changed(current: int, maximum: int)
@@ -34,8 +35,10 @@ signal raw_changed(count: int)
 var player: Player
 ## Veios de Âmbar já coletados (vai no save).
 var upgrades: int = 0
-## Âmbar de Colosso carregado, à espera de ser queimado numa Âncora (vai no save).
-var raw: int = 0
+## Âmbar de Colosso carregado, à espera de ser queimado numa Âncora (fica no Inventory).
+var raw: int:
+	get:
+		return Inventory.count(Inventory.AMBER_RAW)
 var max_shards: int
 var current_shards: int
 ## true do aperto da tecla até o fim da recuperação.
@@ -48,6 +51,7 @@ func setup(p_player: Player) -> void:
 	recover_timer.wait_time = recover_time
 	use_timer.timeout.connect(_on_use_timer_timeout)
 	recover_timer.timeout.connect(_on_recover_timer_timeout)
+	Inventory.changed.connect(_on_inventory_changed)
 	set_upgrades(upgrades)
 
 func try_use() -> void:
@@ -89,11 +93,14 @@ func add_upgrade() -> void:
 
 ## Pegou um Veio de Âmbar: mais um Âmbar de Colosso para queimar na Âncora.
 func add_raw() -> void:
-	set_raw(raw + 1)
+	Inventory.add(Inventory.AMBER_RAW)
 
 func set_raw(value: int) -> void:
-	raw = maxi(value, 0)
-	raw_changed.emit(raw)
+	Inventory.set_count(Inventory.AMBER_RAW, maxi(value, 0))
+
+func _on_inventory_changed(item_id: String) -> void:
+	if item_id == Inventory.AMBER_RAW or item_id.is_empty():
+		raw_changed.emit(raw)
 
 ## Queimou um Âmbar de Colosso na Âncora: vira +1 lasca máxima. false se não tinha nenhum.
 func offer() -> bool:

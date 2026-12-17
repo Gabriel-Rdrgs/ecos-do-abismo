@@ -373,6 +373,7 @@ func _reset_state() -> void:
     _pending_entry = &""
     _carried_player = {}
     _screen_fade.clear()
+    Inventory.reset()
 
 # --- Save em disco -----------------------------------------------------------
 # O SaveManager só grava/lê o arquivo; aqui decidimos o que entra no save.
@@ -395,6 +396,7 @@ func _build_save_data(player: Player) -> Dictionary:
         "visited_rooms": visited_rooms.duplicate(),
         "mapped_rooms": mapped_rooms.duplicate(),
         "story_flags": story_flags.duplicate(),
+        "inventory": Inventory.to_dict(), # consumíveis e materiais (desde o save versão 3)
     }
     if has_lost_eco:
         data["lost_eco"] = {
@@ -411,11 +413,10 @@ func _player_data(player: Player, with_vitals: bool) -> Dictionary:
     var data := {
         "eco": player.eco,
         "amber_upgrades": player.amber.upgrades,
-        "amber_raw": player.amber.raw,
         "stats": player.stats.to_dict(),
         "memories": player.memories.to_dict(),
         "abilities": player.abilities.to_list(),
-        "belt": player.belt.to_dict(), # consumíveis (o âmbar vai à parte)
+        "belt": player.belt.to_dict(), # só o item escolhido; as quantidades estão no Inventory
     }
     if with_vitals:
         data["vitals"] = {
@@ -442,7 +443,6 @@ func _apply_player_data(player: Player, pd: Dictionary) -> void:
         player.abilities.from_list(pd["abilities"])
     # "flask_upgrades": nome antigo (antes do Âmbar dos Colossos)
     player.amber.set_upgrades(int(pd.get("amber_upgrades", pd.get("flask_upgrades", 0))))
-    player.amber.set_raw(int(pd.get("amber_raw", 0)))
 
     var vitals: Variant = pd.get("vitals")
     if vitals is Dictionary:
@@ -464,6 +464,10 @@ func _load_save_state(data: Dictionary) -> void:
 
     if data.get("player") is Dictionary:
         _carried_player = data["player"]
+    if data.get("inventory") is Dictionary:
+        Inventory.from_dict(data["inventory"])
+    elif data.get("player") is Dictionary:
+        Inventory.migrate_v2(data["player"]) # save v2: as quantidades ficavam no player
 
     for key: Variant in data.get("collected_items", []):
         collected_items.append(_saved_key(str(key), scene))

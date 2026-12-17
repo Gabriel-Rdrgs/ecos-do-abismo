@@ -20,6 +20,7 @@ config/windows_native_icon="res://assets/ui/icone/icone.ico"
 
 SaveManager="*res://scripts/autoload/save_manager.gd"
 GameManager="*uid://1abalv75ivyu"
+Inventory="*res://scripts/autoload/inventory.gd"
 GameFeel="*res://scripts/autoload/game_feel.gd"
 AudioManager="*res://scripts/autoload/audio_manager.gd"
 InputDevice="*res://scripts/autoload/input_device.gd"

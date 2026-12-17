@@ -127,7 +127,7 @@ Mudança: hoje o direcional ←/→ troca de aba; na grade ele passa a mover a s
 ## 3. Passos (um commit cada, com teste)
 1. ✅ **1.2 Dados** (17/12; teste `tests/item_catalog_check.gd`): `ItemData.category/max_carry/owned_flag`, `ConsumableData extends ItemData`, `ItemCatalog`,
    itens dos mapas. Nada muda no jogo. Teste: catálogo acha tudo, categorias certas.
-2. **1.3 Autoload `Inventory`** + migração dos consumíveis e do Âmbar de Colosso + save v3 com conversão.
+2. ✅ **1.3 Autoload `Inventory`** (17/12; teste `tests/inventory_check.gd`) + migração dos consumíveis e do Âmbar de Colosso + save v3 com conversão.
    Teste: comprar, usar, morrer, trocar de sala, salvar/carregar, save antigo.
 3. **1.4 Cinto equipável** (`PlayerBelt.equipped`), HUD e loja ajustados. Teste: equipar, tirar, girar só
    entre os equipados, acabar o item.
