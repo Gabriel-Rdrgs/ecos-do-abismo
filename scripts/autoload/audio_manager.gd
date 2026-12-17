@@ -69,6 +69,10 @@ const SOUNDS: Dictionary = {
 	&"mercy_strike": { "files": ["mercy_strike"], "volume": -2.0, "pitch": 0.03 },
 	&"parry": { "files": ["parry"], "volume": -2.0, "pitch": 0.05 },
 	&"unparryable": { "files": ["unparryable"], "volume": -5.0, "pitch": 0.03 },
+	# sinos de decoração do Santuário (BellRing): tocam quando acertados
+	&"sineta": { "files": ["sineta_1", "sineta_2", "sineta_3"], "volume": -6.0, "pitch": 0.03, "gap": 0.08 },
+	&"sino_caido": { "files": ["sino_caido"], "volume": -5.0, "pitch": 0.05, "gap": 0.08 },
+	&"sino_grande": { "files": ["sino_grande"], "volume": -3.0, "pitch": 0.0, "gap": 0.5 },
 	&"hit_stone": { "files": ["hit_stone"], "volume": -5.0, "pitch": 0.08, "gap": 0.05, "with": &"rock_tick" },
 	&"rock_tick": { "files": ["rec_rock_hit_1", "rec_rock_hit_2"], "volume": -8.0, "pitch": 0.08 },
 	&"enemy_death": { "files": ["rec_oco_death_1", "rec_oco_death_2"], "volume": -3.0, "pitch": 0.05 },

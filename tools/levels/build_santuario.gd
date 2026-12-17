@@ -112,6 +112,7 @@ func _run() -> void:
 	lore_stone("estela_fenda", cx(81) + 16, fy(14))
 	deco("deco_entulho.png", cx(93), fy(8)) # a passagem das Cavernas, desmoronada
 	deco("deco_sino_caido.png", cx(89), fy(8)) # um sino que caiu da torre
+	bell_ring(_last_decor(), "chao", &"sino_caido", 2.0)
 	lampiao(cx(14), fy(8))
 	velas(cx(70), fy(8))
 	deco("estatua_colosso.png", cx(48), fy(8), true)
@@ -138,6 +139,9 @@ func _run() -> void:
 	bell.set_script(load("res://scripts/world/bell_prop.gd"))
 	bell.position = Vector2(cx(20), fy(-66))
 	own(bell, room.get_node("Decor"))
+	var bell_tex: Texture2D = load("res://assets/sprites/world/santuario/sino.png")
+	var bell_w := 168.0 * bell_tex.get_width() / bell_tex.get_height()
+	bell_ring(bell, "pendurado", &"sino_grande", 0.05, 1.3, Rect2(-bell_w / 2.0, 60.0, bell_w, 108.0))
 	var white_gold := Node2D.new() # luz do Portão Branco (Fortaleza), vista de baixo
 	white_gold.name = "LuzDoPortaoBranco"
 	white_gold.set_script(load("res://scripts/world/light_shaft.gd"))
@@ -157,6 +161,7 @@ func _run() -> void:
 	deco("deco_bacia_lotus.png", cx(10), fy(-7))
 	hang("deco_estandarte.png", cx(10), fy(-48)) # sob o andar da Vila
 	hang("deco_sineta.png", cx(16), fy(-48))
+	bell_ring(_last_decor(), "pendurado", &"sineta", 0.4)
 	finish("santuario_05_torre.tscn", 48, fy(-66.5), fy(8))
 	quit()
 
@@ -205,6 +210,22 @@ func _moths(sprite: Sprite2D, tex_point: Vector2, n: int) -> void:
 	m.position = sprite.position + tex_point * sprite.scale
 	own(m, room.get_node("Decor"))
 	m.set("count", n)
+
+## Faz um sino de decoração tocar quando acertado (BellRing, filho dele).
+func bell_ring(target: Node2D, kind: String, sound: StringName, strength: float, swing_time := 0.45,
+		rect := Rect2()) -> void:
+	var r := Node.new()
+	r.name = "BellRing"
+	r.set_script(load("res://scripts/world/bell_ring.gd"))
+	own(r, target)
+	r.set("kind", kind)
+	r.set("sound", sound)
+	r.set("strength", strength)
+	r.set("swing_time", swing_time)
+	r.set("hit_rect", rect)
+
+func _last_decor() -> Node2D:
+	return room.get_node("Decor").get_child(-1) as Node2D
 
 ## Começa a sala: lê o mapa e põe as letras.
 func begin_room(node_name: String, map_file: String) -> void:

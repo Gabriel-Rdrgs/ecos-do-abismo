@@ -16,6 +16,7 @@ A reverberação fica nos buses do Godot (default_bus_layout.tres).
 from __future__ import annotations
 
 import os
+import sys
 import wave
 
 import numpy as np
@@ -715,5 +716,59 @@ def main() -> None:
     save("guardiao_wave", guardiao_wave(), -2, soften=3200)
 
 
+
+# --- Sinos que tocam quando acertados (Santuário, dev 17/12). Gerados à parte: `python3 gen_sfx.py sinos`
+# (semente própria: não mexe nos outros sons).
+def _shaped(x: np.ndarray, attack: float, decay: float, curve: float) -> np.ndarray:
+    """x * envelope, com o envelope do mesmo tamanho de x (os arredondamentos não batem sempre)."""
+    e = env(len(x) / SR, attack, decay, curve)
+    n = min(len(x), len(e))
+    return x[:n] * e[:n]
+
+
+def sineta(i: int) -> np.ndarray:
+    """Sineta pendurada: aguda, clara, com um batimento leve; cada variação num tom."""
+    f = (880.0, 988.0, 784.0)[i]
+    d = 2.2
+    ring = bell(d, f, ratios=(1.0, 2.0, 2.76, 4.1), decays=(1.0, 0.55, 0.35, 0.18), amps=(1, 0.35, 0.3, 0.12),
+                detune=0.004)
+    beat = bell(d, f * 1.006, ratios=(1.0,), decays=(0.8,), amps=(0.35,))
+    clap = sweep_bandpass(noise(0.03), 4000, 2500, q=2.0) * env(0.03, 0.001, 0.02, 3.0) * 0.4
+    return tail(_shaped(mix(ring, beat, pad(clap, d)), 0.002, d * 0.95, 1.6), 0.3, 0.2)
+
+
+def sino_caido() -> np.ndarray:
+    """Sino caído no chão, rachado: um "clonc" abafado e desafinado que morre logo."""
+    d = 1.4
+    ring = bell(d, 392.0, ratios=(1.0, 1.52, 2.31, 3.2), decays=(0.7, 0.4, 0.25, 0.15), amps=(1, 0.7, 0.4, 0.2),
+                detune=0.02)
+    crack = bell(d, 397.0, ratios=(1.0, 1.5), decays=(0.5, 0.3), amps=(0.7, 0.3))
+    knock = thump(0.25, 220, 90, 0.12) * 0.6
+    return grit(_shaped(mix(ring, crack, pad(knock, d)), 0.002, d * 0.9, 2.2), 1.4)
+
+
+def sino_grande() -> np.ndarray:
+    """O sino grande da torre (de longe, só uma magia alcança): "bong" grave e longo, com batimento."""
+    d = 5.0
+    ring = bell(d, 98.0, ratios=(1.0, 2.0, 2.4, 3.0, 4.2, 5.4), decays=(1.0, 0.8, 0.6, 0.45, 0.3, 0.2),
+                amps=(1, 0.6, 0.5, 0.35, 0.2, 0.12), detune=0.003)
+    beat = bell(d, 98.0 * 1.004, ratios=(1.0, 2.0), decays=(1.0, 0.7), amps=(0.5, 0.25))
+    strike = thump(0.3, 160, 70, 0.15) * 0.5
+    return tail(_shaped(mix(ring, beat, pad(strike, d)), 0.004, d * 0.97, 1.3), 0.8, 0.35)
+
+
+def main_sinos() -> None:
+    global rng
+    rng = np.random.default_rng(1712)
+    os.makedirs(OUT, exist_ok=True)
+    for i in range(3):
+        save(f"sineta_{i + 1}", sineta(i), -6, soften=6000)
+    save("sino_caido", sino_caido(), -4, soften=3500)
+    save("sino_grande", sino_grande(), -2, soften=2500)
+
+
 if __name__ == "__main__":
-    main()
+    if sys.argv[1:] == ["sinos"]:
+        main_sinos()
+    else:
+        main()
