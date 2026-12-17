@@ -3,6 +3,8 @@
 ## [Unreleased]
 
 ### Added
+- **Liriel e Elowen no Santuário** (arte do dev, 17/12): a Irmã Liriel reza ajoelhada diante do altar da Capela e a Sábia Elowen lê ao lado do atril. Quando você chega perto, Liriel se levanta e Elowen fecha o livro; com E / Y elas conversam (encontro + três conversas curtas cada). Quando você se afasta, voltam a rezar e a ler. As lojas vêm depois. Teste novo: `tests/sanctuary_npcs_check.gd`.
+- **Cálamo com visual novo**: capuz, óculos redondos, capa cinza e a lanterna da Lira no cinto, no estilo escuro do jogo. A arte antiga ficou em `assets/source/calamo/v1/`.
 - **Liriel, Elowen e o novo Cálamo (preparação)**: prompts de arte em inglês (`docs/05_ai_handoffs/prompts_arte_npcs_santuario.md`), com o diagnóstico do Cálamo (limpo e marrom demais; o novo tem capuz, óculos trincados e a lanterna da Lira no cinto). Conversas de Liriel e Elowen já escritas em `data/dialog/` (encontro + 3 cada). Elas entram na Praça quando a arte chegar.
 - **Anotações do Cálamo no mapa**: com os mapas dele, aparecem frases escritas à mão nas margens (dez, nas Ruínas e no Santuário): avisos, lembranças da Lira e a Fenda onde ele não teve coragem de entrar. No zoom "área" a letra fica pequena (ou só o ícone de nota); no zoom "mundo" somem.
 - **Música do Santuário** (escolha do dev, 16/12): "Cathedral in the forest", de congusbongus (CC0), no lugar da música das Ruínas. No Santuário fica só o vento, sem as gotas da masmorra nem os sussurros. "Wendale Abbey" e "Dark Shrine Loop" ficaram guardadas para um chefe melancólico ou uma área que incomode (`assets/source/musica_futura/`).

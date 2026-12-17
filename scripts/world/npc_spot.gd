@@ -21,14 +21,20 @@ const ART: Dictionary = {
 const ART_HEIGHT: Dictionary = {"capela": 60.0, "leitoril": 62.0, "banca": 92.0}
 const IRON := Color(0.2, 0.2, 0.22)
 ## NPCs que já existem: aparecem no lugar deles, ao lado (NPC_OFFSET) da arte do ofício.
-const NPCS: Dictionary = {&"cartografo": "res://scenes/npc/calamo.tscn"}
+const NPCS: Dictionary = {
+	&"cartografo": "res://scenes/npc/calamo.tscn",
+	&"liriel": "res://scenes/npc/liriel.tscn",
+	&"elowen": "res://scenes/npc/elowen.tscn",
+}
 const NPC_OFFSET := Vector2(-84, 0)
+## Quem fica em outro lugar: Elowen à direita do atril (à esquerda há a corrente da lanterna).
+const NPC_OFFSETS: Dictionary = {&"elowen": Vector2(76, 0)}
 
 func _ready() -> void:
 	add_to_group(GROUP)
 	if NPCS.has(npc_id):
 		var npc := (load(NPCS[npc_id]) as PackedScene).instantiate() as Node2D
-		npc.position = NPC_OFFSET
+		npc.position = NPC_OFFSETS.get(npc_id, NPC_OFFSET)
 		add_child(npc)
 
 func _draw() -> void:

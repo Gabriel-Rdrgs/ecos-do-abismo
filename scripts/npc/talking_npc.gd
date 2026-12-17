@@ -1,0 +1,169 @@
+extends Node2D
+class_name TalkingNpc
+
+## NPC do Santuário que só conversa (por enquanto): Irmã Liriel (Capela) e Sábia Elowen (Leitoril).
+## As lojas vêm depois. O Cálamo tem script próprio (dá os mapas, leva susto).
+## - Longe: animação de parado em loop (Liriel reza ajoelhada, Elowen lê).
+## - Player chega perto: "notou" (Liriel levanta, Elowen fecha o livro) e fica em pé falando enquanto ele
+##   estiver perto. Player se afasta: a mesma animação de trás para frente e volta a ficar parado.
+## - Falar (E / Y): a 1ª vez é o encontro "<npc>_encontro"; depois roda "<npc>_conversa_1..3".
+##   Marca "<npc>_encontro" na história (vai para o save).
+## Folha gerada por tools/art/process_art.py `npcs`: scripts/npc/<npc>_sheet.gd (célula, âncora, linhas).
+
+signal talked(dialog_id: String)
+
+const SHEET_SCALE := 0.5 # a folha tem 2x o tamanho do jogo
+const TALK_COUNT := 3
+
+## "liriel" ou "elowen": acha a folha, a tabela da folha e as conversas.
+@export var npc_id: String = "liriel"
+## Parado, olha para a esquerda (a arte olha para a direita).
+@export var face_left := false
+## Segundos de cada quadro: parado (loop), notou, falando (loop).
+@export var idle_times: Array[float] = [0.8, 0.8, 0.8, 0.8]
+@export var notice_times: Array[float] = [0.22, 0.3, 0.3]
+@export var talk_times: Array[float] = [0.45, 0.5, 0.6, 0.45]
+
+@onready var sprite: Sprite2D = $Sprite2D
+@onready var frame_timer: Timer = $FrameTimer
+@onready var notice_area: Area2D = $NoticeArea
+@onready var prompt: WorldPrompt = $Prompt
+
+var anim := ""
+var _frame := 0
+var _step := 1 # 1 para frente, -1 de trás para frente (voltando a ficar parado)
+var _loop := false
+var _player: Node2D = null
+var _box: DialogBox = null
+var _sheet: Dictionary = {} # constantes da folha (CELL, ANCHOR, ROWS, IDLE, NOTICE, TALK)
+static var _talk_index: Dictionary = {} # npc -> próxima conversa curta (não vai para o save)
+
+func _ready() -> void:
+	_sheet = (load("res://scripts/npc/%s_sheet.gd" % npc_id) as GDScript).get_script_constant_map()
+	sprite.texture = load("res://assets/sprites/npc/%s.png" % npc_id)
+	sprite.hframes = 4
+	sprite.vframes = 3
+	sprite.centered = false
+	sprite.scale = Vector2.ONE * SHEET_SCALE
+	sprite.offset = -(_sheet["ANCHOR"] as Vector2)
+	frame_timer.timeout.connect(_next_frame)
+	frame_timer.timeout.connect(_update_prompt)
+	notice_area.body_entered.connect(_on_body_entered)
+	notice_area.body_exited.connect(_on_body_exited)
+	sprite.flip_h = face_left
+	_apply_flip()
+	play(_sheet["IDLE"], true)
+	_update_prompt()
+
+func first_talk_id() -> String:
+	return npc_id + "_encontro"
+
+func play(anim_name: String, loop: bool, backwards: bool = false) -> void:
+	anim = anim_name
+	_loop = loop
+	_step = -1 if backwards else 1
+	_show(_count() - 1 if backwards else 0)
+
+## Pode conversar agora? (player perto, já em pé, sem conversa aberta)
+func can_talk() -> bool:
+	return _player != null and _box == null and anim == _sheet["TALK"]
+
+func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed("interact") and can_talk() and (_player as Player).can_rest():
+		get_viewport().set_input_as_handled()
+		talk()
+
+## Abre a conversa certa (também usado pelos testes).
+func talk() -> void:
+	var dialog_id := first_talk_id()
+	if GameManager.has_flag(first_talk_id()):
+		var i: int = _talk_index.get(npc_id, 0)
+		dialog_id = "%s_conversa_%d" % [npc_id, i % TALK_COUNT + 1]
+		_talk_index[npc_id] = i + 1
+	var data := DialogData.find(dialog_id)
+	if data == null:
+		return
+	_box = DialogBox.open(get_tree(), data)
+	_box.closed.connect(_on_talk_closed.bind(dialog_id))
+	process_mode = Node.PROCESS_MODE_ALWAYS # continua animando com o jogo pausado
+	_face_player()
+	_update_prompt()
+
+func _on_talk_closed(dialog_id: String) -> void:
+	_box = null
+	process_mode = Node.PROCESS_MODE_INHERIT
+	if dialog_id == first_talk_id():
+		GameManager.set_flag(first_talk_id())
+	if _player == null:
+		_sit_back()
+	_update_prompt()
+	talked.emit(dialog_id)
+
+func _update_prompt() -> void:
+	if can_talk():
+		prompt.show_text("Falar", true)
+	else:
+		prompt.visible = false
+
+func _count() -> int:
+	return int(_sheet["ROWS"][anim][1])
+
+func _times() -> Array[float]:
+	if anim == _sheet["IDLE"]:
+		return idle_times
+	if anim == _sheet["NOTICE"]:
+		return notice_times
+	return talk_times
+
+func _show(i: int) -> void:
+	_frame = i
+	sprite.frame = int(_sheet["ROWS"][anim][0]) * 4 + i
+	var times := _times()
+	frame_timer.start(times[i % times.size()])
+
+func _next_frame() -> void:
+	var nxt := _frame + _step
+	if nxt >= 0 and nxt < _count():
+		_show(nxt)
+	elif _loop:
+		_show(0)
+	elif anim == _sheet["NOTICE"]:
+		if _step > 0:
+			play(_sheet["TALK"], true) # terminou de levantar: em pé, gesticulando
+		else:
+			play(_sheet["IDLE"], true) # voltou a rezar / ler
+	else:
+		frame_timer.stop()
+
+func _on_body_entered(body: Node2D) -> void:
+	if not body is Player:
+		return
+	_player = body
+	_face_player()
+	if anim == _sheet["IDLE"] or (anim == _sheet["NOTICE"] and _step < 0):
+		play(_sheet["NOTICE"], false)
+	_update_prompt()
+
+func _on_body_exited(body: Node2D) -> void:
+	if body != _player:
+		return
+	_player = null
+	if _box == null:
+		_sit_back()
+	_update_prompt()
+
+## Volta a ficar parado: a animação de "notou" de trás para frente.
+func _sit_back() -> void:
+	if anim == _sheet["TALK"] or anim == _sheet["NOTICE"]:
+		play(_sheet["NOTICE"], false, true)
+
+func _face_player() -> void:
+	if _player != null:
+		sprite.flip_h = _player.global_position.x < global_position.x
+		_apply_flip()
+
+## Virado, a âncora espelha: o ponto do chão continua embaixo da cabeça.
+func _apply_flip() -> void:
+	var cell: Vector2 = _sheet["CELL"]
+	var anchor: Vector2 = _sheet["ANCHOR"]
+	sprite.offset.x = -(cell.x - anchor.x) if sprite.flip_h else -anchor.x

@@ -197,9 +197,10 @@ Itens organizados por prioridade e área. Cada item deve ser pequeno o suficient
 - [x] Santuário: decoração própria (A8)
 - [ ] Santuário: jogar as salas com o dev
 - [x] Santuário: música própria (Cathedral in the forest)
-- [ ] Santuário: Liriel na Capela e Elowen no Leitoril (conversa; lojas depois) — aguardando arte
+- [x] Santuário: Liriel na Capela e Elowen no Leitoril (conversa)
+- [ ] Lojas de Liriel (ritos) e Elowen (arcana; pergaminhos)
 - [x] Santuário: anotações do Cálamo nas margens do mapa
-- [ ] Cálamo: novo visual (capuz, lanterna da Lira) — aguardando arte
+- [x] Cálamo: novo visual (capuz, lanterna da Lira)
 - [x] Ruínas com fundo de 6 camadas (C1b "muito longe": penhascos, o brilho do Abismo e a torre do Santuário)
 - [ ] Santuário S6: viagem do elevador da Fenda (animação) quando a Cidade Afundada e a Chave do Elevador existirem
 - [ ] Abrir as saídas fechadas do Santuário quando as áreas existirem (Pântano na S3, Cavernas na S4, Vila na S5)

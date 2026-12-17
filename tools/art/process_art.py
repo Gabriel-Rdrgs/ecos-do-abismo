@@ -1728,7 +1728,7 @@ def build_calamo() -> None:
         for fi, (f, ax) in enumerate(r):
             x0, y0 = fi * cw + left - ax, ri * ch + up - f.shape[0]
             sheet[y0:y0 + f.shape[0], x0:x0 + f.shape[1]] = f
-    _save_rgba(sheet, NPC_SPRITES / "calamo.png")
+    _save_rgba(_depink(sheet, (0.72, 0.8, 0.8)), NPC_SPRITES / "calamo.png")  # lentes dos óculos
 
     # objetos: 3 folhas, o tinteiro e as 3 marcas da Lira (do mais nítido ao mais gasto)
     rgba, boxes = _sheet_objects(CALAMO_SRC / "calamo_objetos.jpg", 20000)
@@ -1756,6 +1756,109 @@ def build_calamo() -> None:
     print("calamo: celula", cw, "x", ch)
 
 
+# --- NPCs do Santuário: Liriel e Elowen (docs/05_ai_handoffs/prompts_arte_npcs_santuario.md) ---
+# Três tiras por NPC: parado (loop), notou o jogador (a última pose é a 1ª da conversa), falando (loop).
+NPC_ROWS = {
+    "liriel": {"stand_px": 132, "tint": (1.0, 0.86, 0.6), "rows": [("rezando", 4), ("levanta", 3), ("falando", 4)]},
+    "elowen": {"stand_px": 126, "rows": [("lendo", 4), ("fecha", 3), ("falando", 4)]},
+}
+
+
+def _body(f: np.ndarray) -> np.ndarray:
+    """Máscara do maior pedaço (o corpo), sem as folhas soltas, a fumaça e o incensário no chão."""
+    lab, n = ndimage.label(f[..., 3] > 100, structure=np.ones((3, 3)))
+    if n == 0:
+        return f[..., 3] > 100
+    sizes = ndimage.sum(np.ones(lab.shape), lab, index=np.arange(1, n + 1))
+    return lab == int(np.argmax(sizes)) + 1
+
+
+def _head_x(f: np.ndarray) -> int:
+    """x do meio da cabeça: o corpo nos 10% de cima. A cabeça fica parada entre os quadros (sem tremer)."""
+    m = _body(f)
+    ys = np.nonzero(m.any(axis=1))[0]
+    top = m[ys.min():ys.min() + max(2, int((ys.max() - ys.min()) * 0.1))]
+    xs = np.nonzero(top.any(axis=0))[0]
+    return int((xs.min() + xs.max()) / 2)
+
+
+def _body_h(f: np.ndarray) -> int:
+    ys = np.nonzero(_body(f).any(axis=1))[0]
+    return int(ys.max() - ys.min())
+
+
+def _depink(rgba: np.ndarray, tint: tuple) -> np.ndarray:
+    """Brilhos e vidros semitransparentes pegam o magenta do fundo (o incensário da Liriel, as lentes do
+    Cálamo). O que ficou rosado vira a cor `tint` (0..1), com o mesmo brilho."""
+    out = rgba.copy()
+    c = out[..., :3].astype(np.float32)
+    r, g, b = c[..., 0], c[..., 1], c[..., 2]
+    pink = (r - g > 20) & (b - g > 4) & (out[..., 3] > 0)
+    lum = (0.3 * r + 0.59 * g + 0.11 * b)[pink]
+    k = lum / max(1e-3, 0.3 * tint[0] + 0.59 * tint[1] + 0.11 * tint[2])
+    for i in range(3):
+        out[..., i][pink] = np.clip(k * tint[i], 0, 255).astype(np.uint8)
+    return out
+
+
+def build_npc(name: str) -> None:
+    """Folha 4 colunas x 3 linhas (2x o jogo), célula e âncora iguais. Escala: a linha "notou" termina em pé
+    (o último quadro define a escala e a 1ª linha, ajoelhada ou não, segue o 1º quadro dela). As outras linhas
+    em pé usam a altura mediana. Âncora x = a cabeça; o chão = embaixo do desenho."""
+    spec = NPC_ROWS[name]
+    src = SRC / name
+    rows = []
+    for anim, n in spec["rows"]:
+        path = next(src.glob(f"{name}_{anim}_tira.*"))
+        rgba = _kill_pink_halo(key_color(path, TEAL, MAGENTA, solid_core=True))
+        if "tint" in spec:
+            rgba = _depink(rgba, spec["tint"])
+        rows.append([crop_alpha(f, 0) for f in split_frames(rgba, n)])
+    idle, notice, talk = rows
+    s_notice = spec["stand_px"] / _body_h(notice[-1])
+    s_idle = s_notice * _body_h(notice[0]) / _body_h(idle[0])
+    s_talk = spec["stand_px"] / float(np.median([_body_h(f) for f in talk]))
+
+    def scaled(frames, sc):
+        return [_resized(f, max(1, round(f.shape[1] * sc)), max(1, round(f.shape[0] * sc))) for f in frames]
+
+    rows = [scaled(idle, s_idle), scaled(notice, s_notice), scaled(talk, s_talk)]
+    placed = [[(f, _head_x(f)) for f in r] for r in rows]
+    left = max(ax for r in placed for _, ax in r) + 2
+    right = max(f.shape[1] - ax for r in placed for f, ax in r) + 2
+    up = max(f.shape[0] for r in placed for f, _ in r) + 2
+    cw, ch = left + right, up
+    sheet = np.zeros((ch * 3, cw * 4, 4), np.uint8)
+    for ri, r in enumerate(placed):
+        for fi, (f, ax) in enumerate(r):
+            x0, y0 = fi * cw + left - ax, ri * ch + up - f.shape[0]
+            sheet[y0:y0 + f.shape[0], x0:x0 + f.shape[1]] = f
+    _save_rgba(sheet, NPC_SPRITES / f"{name}.png")
+    out = ROOT / "scripts" / "npc" / f"{name}_sheet.gd"
+    names = [a for a, _ in spec["rows"]]
+    out.write_text("\n".join([
+        f"# GERADO por tools/art/process_art.py (build_npc {name}). Não edite à mão.",
+        f"class_name {name.capitalize()}Sheet", "",
+        f"## Folha assets/sprites/npc/{name}.png: 4 colunas x 3 linhas, a folha tem 2x o tamanho do jogo.",
+        f"const CELL := Vector2({cw}, {ch})",
+        "## Ponto da célula que fica no chão, embaixo da cabeça (onde o nó do NPC está).",
+        f"const ANCHOR := Vector2({left}, {up})",
+        "## nome -> [linha, quadros]. Ordem: parado, notou, falando.",
+        "const ROWS := {" + ", ".join(f'"{a}": [{i}, {len(rows[i])}]' for i, a in enumerate(names)) + "}",
+        f'const IDLE := "{names[0]}"', f'const NOTICE := "{names[1]}"', f'const TALK := "{names[2]}"',
+        ""]))
+    print(name, ": celula", cw, "x", ch)
+
+
+def build_elowen_objects() -> None:
+    """O Leitoril: atril alto (com livro), pilha de livros com vela, porta-pergaminho no chão."""
+    rgba, boxes = _sheet_objects(SRC / "elowen" / "elowen_objetos.jpg", 20000)
+    rgba = _kill_pink_halo(rgba)
+    boxes = sorted(boxes, key=lambda b: b[1].start)
+    for b, obj, w in zip(boxes, ["atril", "livros", "pergaminho"], [60, 44, 52]):
+        _save_game_w(crop_alpha(rgba[b], 0), NPC_SPRITES / f"elowen_{obj}.png", w)
+
+
 def _save_game_w(rgba: np.ndarray, path: Path, w: int) -> None:
     h = max(1, round(rgba.shape[0] * w / rgba.shape[1]))
     _save_rgba(_resized(rgba, w, h), path)
@@ -1764,6 +1867,11 @@ if __name__ == "__main__":
     # `python3 tools/art/process_art.py santuario` refaz só a arte do Santuário
     if sys.argv[1:] == ["santuario"]:
         build_santuario()
+        sys.exit(0)
+    if sys.argv[1:] == ["npcs"]:
+        build_npc("liriel")
+        build_npc("elowen")
+        build_elowen_objects()
         sys.exit(0)
     if sys.argv[1:] == ["calamo"]:
         build_calamo()

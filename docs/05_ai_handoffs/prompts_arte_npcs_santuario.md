@@ -2,6 +2,7 @@
 
 > Aprovado pelo dev (16/12/2026): Liriel e Elowen já ficam no Santuário (só conversa; as lojas vêm depois) e o Cálamo
 > ganha um visual novo, mais perto da estética do jogo.
+> ✅ **Gerado e integrado (17/12).** Fontes em `assets/source/liriel/`, `assets/source/elowen/`, `assets/source/calamo/`.
 > Prompts em **inglês** (o gerador responde melhor). Uma **conversa por personagem**, na ordem (referência primeiro).
 > Em **todo** pedido anexe: a referência do Vagante (`assets/source/ecovagante_referencia_01.jpg`, para o estilo) e a
 > folha de referência do próprio personagem (depois que ela existir).
