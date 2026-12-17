@@ -22,6 +22,9 @@ Consequências para o roteiro:
   Apesar de tudo, ele decide continuar. (✅ dev, 17/12)
 - O vínculo vai **nos dois sentidos**: o Vagante é ajudado e também ajuda. Os personagens contam com ele, e ele
   aprende a contar com eles.
+- **O Vagante deixa de se definir pelo vazio aos poucos** (✅ dev, 17/12). No começo do jogo os textos podem
+  chamá-lo de vazio ("vazios como você", Estela dos Que Voltam); conforme ele segue em frente e entende mais de si,
+  os textos mais adiante passam a tratar o vazio como algo que ele **carrega**, não como o que ele **é**.
 - O **sorriso que diz "está tudo bem"** é uma das imagens mais importantes (Oziel).
 - Os personagens **não vêm todos para o Santuário**: são encontrados ao longo da jornada, cada um no seu lugar,
   com o seu drama (✅ dev, 17/12). Alguns sobem ao Santuário depois; outros ficam onde estão.
