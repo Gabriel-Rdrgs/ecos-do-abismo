@@ -28,17 +28,24 @@ func _run() -> void:
 	deco_dir = "res://assets/sprites/world/santuario/" # provisório: o que não existe lá vem das Ruínas
 
 	# V1. Portões Fechados (4 x 1,3 telas): o player chega da Torre do Sino (direita). A muralha (col. 52–57)
-	#     fecha a rua; o portão (col. 55) só abre por dentro. Sobe-se pela torre de vigia (col. 63–66, beirais
-	#     na face direita), pula-se a muralha e abre-se o portão por dentro (atalho de volta).
+	#     fecha a rua (o arco do portão apoiado em dois pilares, col. 52 e 57); o portão (col. 55) só abre por dentro. Sobe-se pela torre de vigia (col. 63–66, beirais
+	#     na face direita), desce-se no adarve (col. 58–62), sobe-se na muralha e abre-se o portão por dentro (atalho).
 	outdoor()
 	begin_room("Vila01Portoes", "01_portoes.txt")
 	door_right(96, 12, SANTUARIO_TORRE, "porta_esq")
 	door_left(12, "vila_02_ruas.tscn")
 	area_title(78, 95, 12, "Vila Cerrada", "Portões Fechados")
-	lore_stone("vila_edito", cx(60), fy(12))
+	lore_stone("vila_edito", cx(76), fy(12)) # na rua, antes da torre de vigia
 	deco("deco_entulho.png", cx(84), fy(12))
 	deco("deco_coluna_caida.png", cx(40), fy(12))
 	deco("deco_peregrino.png", cx(10), fy(12), true)
+	pillar(cx(52) + 16, fy(12), fy(8)) # os dois pilares do arco do portão (a muralha não flutua)
+	pillar(cx(57) + 16, fy(12), fy(8))
+	facade(8, 12)
+	facade(22, 12, 4, 2)
+	facade(38, 12)
+	var gate: Node = room.get_node("PortaTrancada1")
+	door_voice("VozDoVigia", 71, 12, "vila_vigia", "vila_vigia_aberto", "", gate)
 	finish("vila_01_portoes.tscn", 96, fy(-6), fy(15))
 
 	# V2. Ruas de Lótus (5 x 1,8 telas): três terraços descendo para oeste (A chão 11, B chão 17, C chão 23),
@@ -49,10 +56,15 @@ func _run() -> void:
 	door_right(120, 11, "vila_01_portoes.tscn")
 	door_left(23, "vila_03_capela.tscn")
 	shaft_down(14, 17, 23, "vila_04_porao.tscn", "da_rua", "do_porao", 1)
-	pillar(cx(117), fy(11), fy(6)) # a sacada alta, apoiada
 	deco("deco_entulho.png", cx(50), fy(17))
 	deco("deco_coluna_caida.png", cx(100), fy(11))
 	deco("deco_peregrino.png", cx(26), fy(23))
+	facade(96, 11, 6, 3, "carrasco_vencido", 1) # a casa da Dália: depois do Carrasco, uma janela fica acesa
+	facade(110, 11, 5, 2)
+	facade(48, 17, 5, 2)
+	facade(6, 23, 6, 3)
+	door_voice("VozDaDalia", 96, 11, "vila_dalia")
+	door_voice("VozDaFamilia", 58, 17, "vila_familia")
 	finish("vila_02_ruas.tscn", 120, fy(0), fy(26))
 
 	# V3. Capela da Lótus (3 x 1,5 telas): a nave (chão 20) e a torre da capela à esquerda, subida por quatro
@@ -65,6 +77,7 @@ func _run() -> void:
 	deco("deco_entulho.png", cx(58), fy(20))
 	light_shaft(cx(40), fy(0), fy(20))
 	light_shaft(cx(28), fy(0), fy(20))
+	door_voice("VozDoConfessionario", 30, 20, "vila_confessionario")
 	finish("vila_03_capela.tscn", 72, fy(-1.5), fy(23.5))
 
 	# V4. Porão do Coletor (3 x 1,2 telas + poço): cai-se pelo poço (col. 60–63) na antessala. Arena (col. 8–49)
@@ -86,17 +99,18 @@ func _run() -> void:
 	finish("vila_04_porao.tscn", 72, fy(-2), fy(23))
 
 	# V5. Ponte Partida (13 x 1 telas): da porta da torre da capela (direita) até a quebra (col. 10–23).
-	#     Vãos de 5, 7 (dash) e 6, a guarita, os topos de pilares e dois Lanterneiros. Embaixo, o vale: KillZone.
+	#     Vãos de 5, 7 (dash) e 5, a guarita, os topos de pilares e dois Lanterneiros. Embaixo, o vale: KillZone.
 	#     O outro lado (col. 0–9) só se vê: a estrada do Vale espera a Investida.
 	outdoor()
 	begin_room("Vila05Ponte", "05_ponte.txt")
 	door_right(312, 9, "vila_03_capela.tscn")
 	abyss(cx(-6), cx(318), fy(16))
-	lore_stone("vila_estela_ponte", cx(26), fy(9))
-	deco("deco_entulho.png", cx(24), fy(9)) # a beirada da quebra
+	lore_stone("vila_estela_ponte", cx(31), fy(9))
+	deco("deco_entulho.png", cx(27), fy(9)) # a beirada da quebra
 	deco("deco_entulho.png", cx(9), fy(9))
 	deco("deco_lampiao.png", cx(4), fy(9)) # o lampião apagado do outro lado
 	deco("deco_coluna_caida.png", cx(290), fy(9))
+	camera_peek(22, 44, 9)
 	finish("vila_05_ponte.tscn", 312, fy(-1), fy(15))
 	quit()
 
@@ -165,6 +179,63 @@ func carrasco_arena(gate_c: int, stone_c: int, key_c: int, floor_row: int) -> vo
 	own(drop, room)
 	drop.set("boss", boss)
 	drop.set("pickup", key)
+
+## Fachada de casa com venezianas que fecham quando o player chega (VilaShutters), com o meio na coluna c e o pé
+## no chão da linha floor_row. Fica no DecorBack (atrás do player). keep_flag/keep_window: a janela que não fecha.
+func facade(c: int, floor_row: int, width_tiles := 6, windows := 3, keep_flag := "", keep_window := -1) -> void:
+	var f := Node2D.new()
+	f.name = "Fachada%d" % room.get_node("DecorBack").get_child_count()
+	f.set_script(load("res://scripts/world/vila_shutters.gd"))
+	f.position = Vector2(mx(c), fy(floor_row))
+	own(f, room.get_node("DecorBack"))
+	f.set("width", width_tiles * 32.0)
+	f.set("windows", windows)
+	if not keep_flag.is_empty():
+		f.set("keep_lit_flag", keep_flag)
+		f.set("keep_lit_window", keep_window)
+
+## Voz atrás de uma porta (VilaDoorVoice): "Escutar" com o player perto (3 tiles para cada lado da coluna c).
+## alt_dialog: a fala que vale com a marca alt_flag, ou quando o nó alt_gone (ex.: o portão) já não está na sala.
+func door_voice(node_name: String, c: int, floor_row: int, dialog: String, alt_dialog := "", alt_flag := "",
+		alt_gone: Node = null) -> void:
+	var v := Area2D.new()
+	v.name = node_name
+	v.set_script(load("res://scripts/world/vila_door_voice.gd"))
+	v.position = Vector2(mx(c), fy(floor_row))
+	v.collision_layer = 0
+	v.collision_mask = 1
+	v.monitorable = false
+	own(v, room)
+	v.set("dialog_id", dialog)
+	v.set("alt_dialog_id", alt_dialog)
+	v.set("alt_flag", alt_flag)
+	if alt_gone != null:
+		v.set("alt_when_gone", v.get_path_to(alt_gone))
+	var shape := CollisionShape2D.new()
+	shape.name = "CollisionShape2D"
+	var rect := RectangleShape2D.new()
+	rect.size = Vector2(192.0, 96.0)
+	shape.shape = rect
+	shape.position = Vector2(0, -48)
+	own(shape, v)
+	inst("res://scenes/world/world_prompt.tscn", v, "Prompt", Vector2(0, -96))
+
+## Zona em que a câmera olha mais longe (VilaCameraPeek), colunas c0..c1, do chão da linha floor_row até 4 acima.
+func camera_peek(c0: int, c1: int, floor_row: int) -> void:
+	var z := Area2D.new()
+	z.name = "OlharLonge"
+	z.set_script(load("res://scripts/world/vila_camera_peek.gd"))
+	z.position = Vector2((cx(c0) + cx(c1 + 1)) / 2.0, fy(floor_row) - 64.0)
+	z.collision_layer = 0
+	z.collision_mask = 1
+	z.monitorable = false
+	own(z, room)
+	var shape := CollisionShape2D.new()
+	shape.name = "CollisionShape2D"
+	var rect := RectangleShape2D.new()
+	rect.size = Vector2(cx(c1 + 1) - cx(c0), 128.0)
+	shape.shape = rect
+	own(shape, z)
 
 ## Letreiro da área (AreaTitleTrigger) na zona das colunas c0..c1, do chão da linha floor_row até 4 acima.
 ## (Cópia do helper do build_santuario.gd: os geradores não dependem um do outro.)

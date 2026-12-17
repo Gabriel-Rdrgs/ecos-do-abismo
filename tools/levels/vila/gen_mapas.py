@@ -20,7 +20,8 @@ rooms = {}
 v = G(96, -12, 17)
 v.fill(0, 95, -6, 11, '.')
 v.fill(-6, -1, 8, 11, '.'); v.fill(96, 101, 8, 11, '.')    # portas
-v.fill(52, 57, 0, 11, '#'); v.fill(52, 57, 8, 11, '.'); v.put(55, 11, 'D')  # muralha + portão
+v.fill(52, 57, 3, 11, '#'); v.fill(52, 57, 8, 11, '.'); v.put(55, 11, 'D')  # muralha + portão (os pilares do arco são decoração: pillar())
+v.fill(58, 62, 6, 11, '#')  # adarve entre a muralha e a torre (sem fosso: ninguém fica preso ali)
 v.fill(63, 66, 2, 11, '#')                                  # torre de vigia
 for r in (9, 6, 3): v.fill(67, 69, r, r, "-")
 v.put(26, 11, 'v'); v.put(90, 11, 'p')
@@ -41,7 +42,7 @@ v = G(72, -6, 25)
 v.fill(0, 71, 0, 19, '.')
 v.fill(18, 19, 0, 15, '#')                                  # parede da torre
 for r in (17, 14, 11, 8): v.fill(0, 3, r, r, '-')
-v.fill(8, 17, 5, 6, '#'); v.put(14, 4, 'r')                 # câmara do sino
+v.fill(6, 17, 5, 6, '#'); v.put(14, 4, 'r')                 # câmara do sino
 v.fill(-6, -1, 4, 7, '.'); v.fill(72, 77, 16, 19, '.')
 v.put(46, 19, 'v'); v.put(66, 19, 'p')
 rooms['03_capela'] = v
@@ -62,7 +63,7 @@ v.fill(0, W - 1, 0, 12, '.'); v.fill(0, W - 1, 13, 18, '.')
 v.fill(0, 9, 9, 10, '#')                      # lado de lá (o Vale)
 v.fill(24, W + 5, 9, 10, '#')                 # tabuleiro
 v.fill(-6, -1, 0, 18, '#'); v.fill(W, W + 5, 11, 18, '#'); v.fill(W, W + 5, 5, 8, '.')
-for c0, c1 in ((276, 280), (186, 192), (122, 154), (64, 69)):   # vãos: pulo 5, dash 7, pilares, pulo 6
+for c0, c1 in ((276, 280), (186, 192), (122, 154), (65, 69)):   # vãos: pulo 5, dash 7, pilares, pulo 5 (6 já não passa só pulando)
     v.fill(c0, c1, 9, 10, '.')
 for c in (125, 133, 141, 149):                # pilares sem tabuleiro (pula-se de topo em topo)
     v.fill(c, c + 2, 11, 18, '#')
