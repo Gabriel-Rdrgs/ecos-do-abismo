@@ -1,0 +1,106 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/enemy/cavernas_golem.gd" id="1_u0ttg"]
+[ext_resource type="Script" path="res://scripts/enemy/cavernas_golem_visuals.gd" id="2_5wkuw"]
+[ext_resource type="Script" path="res://scripts/systems/hurt_box.gd" id="3_4ub84"]
+[ext_resource type="Script" path="res://scripts/systems/posture_component.gd" id="4_20jbw"]
+[ext_resource type="Script" path="res://scripts/ui/posture_bar.gd" id="5_wweby"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7bkqo"]
+size = Vector2(48, 50)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wyna6"]
+size = Vector2(54, 56)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ya33y"]
+size = Vector2(420, 100)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_haq1p"]
+size = Vector2(44, 40)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_eqs4y"]
+size = Vector2(80, 44)
+
+[node name="CavernasGolem" type="CharacterBody2D" unique_id=1812876008]
+collision_layer = 0
+collision_mask = 16
+script = ExtResource("1_u0ttg")
+max_hp = 220
+knockback_speed = 0.0
+eco_reward = 90
+parry_posture_ratio = 0.25
+
+[node name="Visual" type="Node2D" parent="." unique_id=727033602]
+script = ExtResource("2_5wkuw")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1834672852]
+position = Vector2(0, -25)
+shape = SubResource("RectangleShape2D_7bkqo")
+
+[node name="HurtBox" type="Area2D" parent="." unique_id=649539922]
+collision_layer = 8
+collision_mask = 2
+monitoring = false
+script = ExtResource("3_4ub84")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HurtBox" unique_id=2027668555]
+position = Vector2(0, -28)
+shape = SubResource("RectangleShape2D_wyna6")
+
+[node name="HitFlashTimer" type="Timer" parent="." unique_id=1962320655]
+wait_time = 0.1
+one_shot = true
+
+[node name="KnockbackTimer" type="Timer" parent="." unique_id=1458906384]
+wait_time = 0.15
+one_shot = true
+
+[node name="DeathTimer" type="Timer" parent="." unique_id=1775681293]
+wait_time = 1.6
+one_shot = true
+
+[node name="StateTimer" type="Timer" parent="." unique_id=1694383289]
+one_shot = true
+
+[node name="DetectionArea" type="Area2D" parent="." unique_id=1679599384]
+collision_layer = 0
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DetectionArea" unique_id=1482423630]
+position = Vector2(0, -30)
+shape = SubResource("RectangleShape2D_ya33y")
+
+[node name="AttackHitbox" type="Area2D" parent="." unique_id=111901033]
+collision_layer = 32
+collision_mask = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AttackHitbox" unique_id=542283491]
+position = Vector2(44, -20)
+shape = SubResource("RectangleShape2D_haq1p")
+
+[node name="ShakeHitbox" type="Area2D" parent="." unique_id=1479281589]
+collision_layer = 32
+collision_mask = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ShakeHitbox" unique_id=1909551225]
+position = Vector2(0, -74)
+shape = SubResource("RectangleShape2D_eqs4y")
+
+[node name="WallRay" type="RayCast2D" parent="." unique_id=1305362492]
+position = Vector2(0, -16)
+target_position = Vector2(32, 0)
+collision_mask = 16
+
+[node name="LedgeRay" type="RayCast2D" parent="." unique_id=622948125]
+position = Vector2(28, -2)
+target_position = Vector2(0, 40)
+collision_mask = 16
+
+[node name="Posture" type="Node" parent="." unique_id=127106097]
+script = ExtResource("4_20jbw")
+max_posture = 90.0
+stun_time = 1.6
+
+[node name="PostureBar" type="Node2D" parent="." unique_id=1419937232]
+position = Vector2(0, -70)
+script = ExtResource("5_wweby")
