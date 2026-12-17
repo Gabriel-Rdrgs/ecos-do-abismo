@@ -268,7 +268,8 @@ Ver `docs/05_ai_handoffs/trabalho_paralelo.md`.
 
 ### Santuário (`feat/santuario-polish`)
 - [x] Arco da Liriel, etapas 1–2 (a cinza; o Rito do Alívio): `RiteOfRelief`, fases em `data/talks/liriel.tres`, `tests/liriel_arc_check.gd`
-- [ ] Polimento do Santuário (atmosfera, chama da Âncora, som, acabamento)
+- [x] Polimento do Santuário (atmosfera, chama da Âncora, som, acabamento): chama nova da Âncora, vento e pássaros, pedra envelhecida, luzes quentes, vagalumes, estandartes ao vento
+- [ ] Depois do merge da Vila e das Cavernas: abrir as passagens do Santuário (chão da S5, saída da S4) e gerar de novo o mapa-múndi
 
 ### Vila Cerrada (`feat/vila`)
 - [ ] Layout da Vila (aprovado pelo dev) e as 5 salas
