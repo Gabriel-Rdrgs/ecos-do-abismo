@@ -100,7 +100,7 @@ Itens organizados por prioridade e área. Cada item deve ser pequeno o suficient
 - [x] Memórias: espaços de memória (magias/relíquias de 1–3 espaços; capacidade por INT + FTH e itens raros)
 - [x] Lança Cristalina e as 3 primeiras relíquias; coletáveis na fase; R troca a magia
 - [x] Arte das memórias: ícones, coletável e Lança Cristalina (`prompts_arte_memorias.md`)
-- [ ] Ritos (FTH): Luz Reconfortante e Lâmina Sagrada (GDD 6.3)
+- [x] Ritos (FTH): Luz Reconfortante e Lâmina Sagrada (GDD 6.3), vendidos pela Liriel
 
 ---
 
@@ -198,7 +198,7 @@ Itens organizados por prioridade e área. Cada item deve ser pequeno o suficient
 - [ ] Santuário: jogar as salas com o dev
 - [x] Santuário: música própria (Cathedral in the forest)
 - [x] Santuário: Liriel na Capela e Elowen no Leitoril (conversa)
-- [ ] Lojas de Liriel (ritos) e Elowen (arcana; pergaminhos)
+- [x] Lojas de Liriel (ritos) e Elowen (arcana; pergaminhos)
 - [x] Santuário: anotações do Cálamo nas margens do mapa
 - [x] Cálamo: novo visual (capuz, lanterna da Lira)
 - [x] Santuário: vida no ambiente (velas acesas, mariposas, poeira nos fachos)
@@ -212,7 +212,7 @@ Itens organizados por prioridade e área. Cada item deve ser pequeno o suficient
 - [x] Ícone de verdade do Gume de Eco
 - [x] Sebo Consagrado na loja da Liriel
 - [x] Cinto de consumíveis (F troca, Q usa; Âmbar é o primeiro) + Elowen (Agulhas de Cristal, Sebo de Lampadário, Gume de Eco)
-- [ ] Consumíveis na tela de Inventário (hoje só aparecem no cinto e na loja)
+- [ ] Inventário v2 (abas estilo Souls, autoload `Inventory`, cinto equipável, Mapa em branco sem mapa): proposta em `docs/02_technical/inventario.md`, aguardando aprovação
 - [ ] Animação própria de arremesso / passar sebo (hoje usa a pose de conjurar)
 - [x] Elowen: Leque de Eco, pergaminho na Fenda Leste, Dardo Errante
 - [ ] Dev: jogar e calibrar o Leque de Eco (de perto, 3 acertos = ~2× o Dardo de Eco por 6 de mana a mais)
