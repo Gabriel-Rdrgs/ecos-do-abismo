@@ -212,7 +212,8 @@ Itens organizados por prioridade e área. Cada item deve ser pequeno o suficient
 - [x] Ícone de verdade do Gume de Eco
 - [x] Sebo Consagrado na loja da Liriel
 - [x] Cinto de consumíveis (F troca, Q usa; Âmbar é o primeiro) + Elowen (Agulhas de Cristal, Sebo de Lampadário, Gume de Eco)
-- [ ] Inventário v2 (abas estilo Souls, autoload `Inventory`, cinto equipável, Mapa em branco sem mapa): proposta aprovada em `docs/02_technical/inventario.md`; passos 1.2–1.5 feitos (dados, bolsa, cinto, tela), falta o 1.6 (fechamento dos docs)
+- [x] Inventário v2 (abas estilo Souls, autoload `Inventory`, cinto equipável de 5 espaços, Mapa em branco sem mapa): `docs/02_technical/inventario.md`; passos 1.2–1.6 (17/12)
+- [ ] Etapa 2: conferir no jogo o mapa em branco até o Cálamo + save (o grosso entrou no passo 1.5)
 - [ ] Animação própria de arremesso / passar sebo (hoje usa a pose de conjurar)
 - [x] Elowen: Leque de Eco, pergaminho na Fenda Leste, Dardo Errante
 - [ ] Dev: jogar e calibrar o Leque de Eco (de perto, 3 acertos = ~2× o Dardo de Eco por 6 de mana a mais)

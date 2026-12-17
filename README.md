@@ -1,134 +1,122 @@
 # Ecos do Abismo
 
-> Metroidvânia 2D com elementos Souls (Soulsvania), desenvolvido em Godot 4 com GDScript.
+> Metroidvânia 2D com elementos Souls (Soulsvania), feito em **Godot 4.8** com **GDScript tipado**.
 
-Ecos do Abismo é um jogo de ação e exploração em 2D ambientado em um mundo em ruínas, onde o jogador assume o papel de um **Eco-Vagante**, um fragmento de alma que desperta nas profundezas do Abismo. O projeto combina exploração interconectada, combate com stamina e eco, progressão por habilidades, builds variadas e narrativa filosófica baseada em memórias, facções e múltiplos finais.
+Você é o **Eco-Vagante**, um fragmento de alma que desperta no fundo do Abismo, num mundo em ruínas. Ao absorver
+Ecos — memórias e vidas partidas — você reconstrói a sua forma, entende as civilizações que caíram e decide o
+destino do mundo. Exploração interconectada, combate com stamina e postura, builds por atributos e uma narrativa
+contada por memórias, lápides e pelas pessoas que ainda resistem.
 
-## Status do projeto
+## Status
 
-**Fase atual:** protótipo técnico inicial
+**Fase atual:** primeiro slice jogável (Ruínas Cinzentas + Santuário das Almas), com o polimento do combate e do
+inventário em andamento. O que está pronto e o que falta fica no [backlog](docs/04_production/backlog.md); o
+histórico, no [CHANGELOG](CHANGELOG.md).
 
-Implementado até o momento:
-- Movimento básico do player
-- Pulo
-- HUD inicial
-- Ataque melee
-- Dash horizontal
-- Magia simples
-- Cena de teste
-- Dummy/inimigo de teste com recebimento de dano
+### O que já dá para jogar
+- **Tela de título** (Continuar, Novo jogo, Créditos, Sair), **intro em cutscene** e **save** automático
+  (versão 3, com conversão de saves antigos).
+- **Ruínas Cinzentas**: 10 salas, do Leito à Câmara da Visão, com o chefe **Guardião das Sombras** (2 fases) e o
+  fim do nível com créditos.
+- **Santuário das Almas** (hub): 5 salas, com a Irmã **Liriel**, a Sábia **Elowen** e o cartógrafo **Cálamo**.
+- **Combate**: ataque leve e pesado, golpes para cima e para baixo no ar (pogo), dash, **parry**, postura e
+  atordoamento, **golpe de misericórdia** e tipos de dano (físico, mágico, sagrado) com fraquezas e resistências.
+- **Âncoras de Eco** (checkpoints): descansar, subir de nível com Eco e equipar **Memórias** (magias e relíquias).
+- **Morte estilo Souls**: o Eco fica numa sombra no lugar da morte e precisa ser recuperado.
+- **Cura com Âmbar dos Colossos** e um **cinto de consumíveis** de 5 espaços (agulhas, sebos de encantamento).
+- **Lojas** da Liriel (ritos) e da Elowen (arcanas e consumíveis).
+- **Inventário estilo Souls** com abas (Consumíveis, Memórias, Objetos, Habilidades, Mapa) e **mapa do mundo**
+  desenhado a partir das salas visitadas e dos mapas do Cálamo, com as anotações dele na margem.
+- Arte pintada, trilha sonora com troca sem corte entre áreas, sons de tudo e ambiente vivo (velas, mariposas,
+  poeira de luz).
 
-Em estruturação:
-- documentação do projeto;
-- pipeline entre programação, animação e assets;
-- roadmap de produção;
-- organização por chats/agentes especializados.
+## Controles
 
-## Visão do jogo
+| Ação | Teclado | Controle |
+|---|---|---|
+| Andar | A / D | analógico esquerdo |
+| Pular | Espaço | A |
+| Ataque (W/S + ataque no ar: para cima / para baixo) | J | RB |
+| Ataque forte | L | RT |
+| Dash | Shift | LT |
+| Parry | U | LB |
+| Magia | K | B |
+| Usar o item do cinto | Q | X |
+| Interagir / descansar | E | Y |
+| Trocar magia | R | direcional ↑ / ↓ |
+| Trocar item do cinto | F | direcional ← / → |
+| Pausa | Esc | Start |
+| Inventário | Tab / I | Select |
 
-### Fantasia principal
-Você é um Eco-Vagante, um fragmento de alma que acorda nas profundezas de um mundo destruído. Ao absorver Ecos — memórias e vidas fragmentadas — você reconstrói sua forma, compreende civilizações passadas e decide o destino final do mundo.
-
-### Pilares de design
-- Exploração metroidvânia com mapa interconectado e gating por habilidades.
-- Combate Souls-like com gestão de vida, stamina e eco.
-- Builds significativas com atributos STR, DEX, INT e FTH.
-- Narrativa ambígua, facções rivais e múltiplos finais.
-
-## Stack
-
-- **Engine:** Godot 4
-- **Linguagem:** GDScript
-- **Tipo de projeto:** jogo 2D
-- **Estrutura:** cenas, scripts, HUD, protótipos de combate e documentação em evolução
+**Na tela do inventário:** F / R (teclado) ou RB / LB (controle) trocam de aba; setas, WASD ou o direcional andam
+na grade; E, J, Espaço ou Enter (A no controle) põem e tiram itens do cinto; Esc (B) volta. Na aba Mapa, o R é o
+zoom. A tabela completa e o motivo de cada escolha estão em `docs/02_technical/tech_design.md` e são conferidos pelo
+teste `tests/controls_check.gd`. As teclas mostradas no jogo trocam sozinhas para os botões quando você pega o
+controle.
 
 ## Como rodar
 
-### Requisitos
-- Godot 4 instalado
-- Repositório clonado localmente
+1. Instale o **Godot 4.8** (versão padrão, não a .NET).
+2. Clone o repositório.
+3. No Godot: **Importar** → escolha a pasta do projeto → abra o `project.godot`.
+4. Aperte **F5**: o jogo abre na tela de título (`scenes/ui/title_screen.tscn`).
+   Para testar uma sala só, abra a cena dela (por exemplo `scenes/world/santuario/santuario_02_praca.tscn`) e
+   aperte **F6**.
 
-### Passos
-1. Abra o Godot.
-2. Selecione **Import**.
-3. Escolha a pasta do projeto.
-4. Abra o arquivo `project.godot`.
-5. Rode a cena principal configurada no projeto ou uma cena de teste, como `test_level.tscn`, se estiver definida no fluxo atual.
+**Executável para Windows:** a cada push na `master` o GitHub Actions exporta o jogo (aba **Actions → Exportar
+jogo → Artifacts**). Passo a passo, inclusive a exportação manual, em
+[`docs/04_production/exportar.md`](docs/04_production/exportar.md).
+
+## Testes automáticos
+
+São 41 testes em `tests/`, cada um um script simples (sem plugin) que abre o jogo sem janela e imprime
+`FALHAS: n` no fim:
+
+```bash
+godot --headless --path . -s res://tests/inventory_screen_check.gd
+```
+
+Cada teste abre o Godot, e a bateria inteira leva uns 15 minutos: rode os ligados ao que você mudou e a bateria
+completa antes de mexer em algo compartilhado (GameManager, player, salas). A lista do que cada um confere está
+na seção "Testes automáticos" do `tech_design.md`.
 
 ## Estrutura do repositório
 
 ```text
-Ecos-do-Abismo/
-├── assets/
-├── autoloads/
-├── docs/
-├── scenes/
-├── scripts/
-├── .gitignore
+ecos-do-abismo/
+├── assets/          sprites, texturas, ui, vfx, áudio (assets/source/ = artes originais, fora do jogo)
+├── data/            recursos .tres: itens, consumíveis, memórias, lojas, diálogos, lore, cutscenes, mapa
+├── docs/            documentação (ver abaixo)
+├── scenes/          player, enemy, npc, ui, world (ruinas/, santuario/), projectiles
+├── scripts/         o mesmo de scenes/ + autoload/ e systems/ (CombatCalculator, catálogos de itens...)
+├── tests/           testes automáticos (scripts SceneTree)
+├── tools/           geradores: art/ (recorte das artes), audio/ (sons), levels/ (salas), map/ (mapa do mundo)
 ├── CHANGELOG.md
-├── README.md
+├── CLAUDE.md        regras para os agentes de IA que trabalham no código
 └── project.godot
 ```
 
-### Estrutura de documentação
-- `docs/00_overview/` → visão geral e contexto permanente
-- `docs/01_game_design/` → GDD e design macro
-- `docs/02_technical/` → arquitetura técnica
-- `docs/03_art_animation/` → direção visual, assets e animação
-- `docs/04_production/` → roadmap e produção
-- `docs/05_ai_handoffs/` → protocolos de handoff entre chats/agentes
+Autoloads: `SaveManager`, `GameManager`, `Inventory`, `GameFeel`, `AudioManager` e `InputDevice`.
 
-## Roadmap resumido
+## Documentação
 
-### Fase 0 — Estruturação
-- Repositório remoto
-- README, CHANGELOG e `.gitignore`
-- Migração do planejamento para docs
-- Criação de documentos operacionais
-- Definição dos chats/agentes
+- [`docs/01_game_design/gdd.md`](docs/01_game_design/gdd.md) — design do jogo (lore, mundo, atributos, magia, finais)
+- `docs/01_game_design/` — também: combate v2, mapa do mundo, layouts das Ruínas e do Santuário, lojas, roteiro
+  das cutscenes e planejamento futuro
+- [`docs/02_technical/tech_design.md`](docs/02_technical/tech_design.md) — arquitetura, collision layers, sinais,
+  save, testes
+- [`docs/02_technical/inventario.md`](docs/02_technical/inventario.md) — inventário v2 (bolsa, cinto, tela)
+- `docs/03_art_animation/` — `art_bible.md` (tom e paleta) e `animation_bible.md`
+- [`docs/04_production/backlog.md`](docs/04_production/backlog.md) — o que fazer agora; também roadmap e exportação
+- `docs/05_ai_handoffs/` — fluxo entre áreas e os prompts de arte enviados às IAs de imagem
 
-### Fase 1 — Protótipo jogável base
-- Player completo para protótipo
-- HUD inicial
-- Magia básica
-- Inimigo básico
-- Testes de parâmetros
+## Como o projeto é feito
 
-### Fase 2 — Player Feel Pass 1
-- Animações básicas
-- Feedback visual de hit
-- Feedback de dash e cast
-- Melhorias de sensação do combate
-
-### Fase 3 — Primeiro slice jogável
-- Ruínas Cinzentas
-- Fluxo tutorial
-- Primeiro chefe placeholder
-- Primeiro gate de progressão
-
-## Organização por chats/agentes
-
-O projeto está sendo organizado em 4 frentes principais:
-
-- **Programação:** gameplay, sistemas, Godot 4 e GDScript
-- **Animação:** estados, timing, feedback e legibilidade
-- **Assets:** sprites, texturas, efeitos visuais e direção de arte
-- **Produção:** roadmap, backlog, dependências e documentação
-
-Cada frente deve se alinhar pelos documentos em `docs/` e por protocolos de handoff padronizados.
-
-## Documentação principal
-
-Quando a estrutura de docs estiver concluída, estes serão os documentos de referência:
-- `docs/00_overview/context_resume.md`
-- `docs/01_game_design/gdd.md`
-- `docs/04_production/roadmap.md`
-- `docs/05_ai_handoffs/chat_protocol.md`
+O desenvolvedor decide o design; agentes de IA de código (Claude Code e outros) implementam uma tarefa do backlog
+por vez, seguindo o [`CLAUDE.md`](CLAUDE.md): commits pequenos, GDScript tipado, comunicação por sinais, teste
+para toda lógica nova e docs atualizados a cada tarefa. As imagens são geradas por IAs de imagem a partir de
+prompts em inglês com a paleta da `art_bible.md`, e os scripts de `tools/art/` as recortam e integram ao Godot.
 
 ## Changelog
 
-As mudanças relevantes do projeto devem ser registradas em [`CHANGELOG.md`](./CHANGELOG.md).
-
-## Observações
-
-Este projeto está em fase inicial de prototipagem e estruturação. O foco atual não é acabamento final, mas construir uma base técnica e de produção sólida para evolução contínua.
+As mudanças de cada tarefa ficam em [`CHANGELOG.md`](CHANGELOG.md).
