@@ -219,9 +219,7 @@ Itens organizados por prioridade e área. Cada item deve ser pequeno o suficient
 - [x] Reescrita dos textos em lotes (3.2–3.6, guia de escrita): itens, memórias, falas de NPC, estelas e cutscenes (17/12)
 - [x] Conversas por fase (4.2, passo 1): `NpcTalks`/`TalkPhase`, `data/talks/`, aprofundamento de Liriel, Elowen e Cálamo (17/12)
 - [x] Condições do aprofundamento (4.2, passo 2): marca `guardiao_vencido` (com migração de saves antigos), marco de cada NPC na fase 1, itens Frasco de Cristal (vazio e cheio) e Cinza do Incensário (17/12)
-- [ ] Sidequest da Elowen, "A água parada" (frasco emprestado, poço da sala 7 das Ruínas, desfecho: tira a venda)
-- [ ] Sidequest da Liriel, "Uma letra do nome" (cinza do incensário, letra "L"; Rito do Alívio entre aprofundamento e desfecho)
-- [ ] Sidequest do Cálamo, "As marcas da Lira" (sacada da sala 3, Fenda Leste; desce, mas não sozinho)
+- [ ] Arcos longos de Elowen, Liriel e Cálamo (roteiro, 3.8): proposta aguarda o dev; depois, etapas 1–2 de cada (Ruínas, Santuário, Fenda Leste) e as outras junto com cada área nova
 - [ ] Sistema de conquistas (platina): proposta de lista, save e tela para o dev aprovar
 - [ ] Ícones de verdade do Frasco de Cristal (vazio e cheio) e da Cinza do Incensário (hoje reusam os das Agulhas e do Sebo)
 - [ ] Etapa 2: conferir no jogo o mapa em branco até o Cálamo + save (o grosso entrou no passo 1.5)

@@ -180,7 +180,7 @@ Cada um tem um lugar, um drama e um gesto do jogador. Falas completas quando a �
   ver os Vagantes passarem. É o guardar tudo pelo medo. O desfecho é uma porta entreaberta e uma xícara a mais na
   mesa. (Pode se ligar à história de algum Vagante encontrado.)
 
-### 3.7 Liberação das falas e sidequests de desfecho (proposta, 17/12)
+### 3.7 Liberação das falas e sidequests de desfecho (17/12; os pedidos viraram arcos longos na 3.8)
 
 Pedido do dev (17/12): **toda fase além do encontro abre com uma condição da história**, não só por ouvir as
 conversas; e **cada personagem tem um desfecho positivo, alcançado por uma sidequest**.
@@ -213,6 +213,84 @@ Consequências e perguntas para o dev:
   ela está mais perto de lembrar).
 - **Oziel e Ilma:** as sidequests deles já estão nas seções 3.4 e 3.5 (a pedra, o sino); entram quando os dois
   tiverem arte.
+
+### 3.8 Arcos longos: Elowen, Liriel e Cálamo (proposta, 17/12, aguarda o dev)
+
+Pedido do dev (17/12): as três sidequests da 3.7 eram curtas e se resolviam de repente. **Esses três arcos
+acompanham o jogador por quase toda a jornada** e só fecham perto do fim. Os outros (Oziel, Ilma, encontrados
+pelo caminho) podem ser curtos, e nem todos precisam chegar ao fim. A tabela da 3.7 vira só o **começo** de cada
+arco (as condições do aprofundamento continuam valendo).
+
+Regras dos arcos longos:
+- **Cada etapa pede um lugar novo do mundo** (área alcançada, chefe vencido ou habilidade), além da etapa
+  anterior. O arco anda junto com o jogo, nunca na frente dele.
+- **Entre uma etapa e outra, há conversas novas** (o "caminho"): o personagem muda aos poucos, não de uma vez.
+- **Os três se cruzam:** o Cálamo falar da irmã abre a Liriel; o desfecho da Elowen abre a leitura da cinza; a
+  letra que a cinza mostra ecoa no nome da Lira. Ninguém melhora sozinho.
+- **Os personagens também andam:** em algumas etapas o jogador os encontra fora do Santuário (o Cálamo no
+  Pântano, a Elowen nas Cavernas). Isso é "conhecer pelo caminho".
+- **Sem diário de missões** (tom Souls). Quem guia é a descrição dos itens de missão (sempre diz onde ir, pelo
+  guia de escrita) e a fala mais recente do personagem.
+- **Um arco pode parar** (ver "Se o jogador se afasta"), mas nunca termina em morte ou sumiço. Parar é ficar
+  onde estava, e isso já é triste o bastante.
+
+Ordem das áreas usada abaixo (GDD 3.2 e 9): Ruínas → Santuário → Pântano → Cavernas ou Fortaleza → Cidade
+Afundada (a qualquer momento) → Abismo Ígneo → Núcleo do Vazio. As etapas marcadas com * pedem áreas que ainda
+não existem; entram quando a área for feita.
+
+#### Elowen: "A água parada" (do pergaminho até a Cidade Afundada)
+Fio: ela lê a dor dos outros para nunca ler a própria. A água devolve uma cara; a venda é para não ver.
+
+| Etapa | Quando | O que acontece | Fala-chave (rascunho) |
+|---|---|---|---|
+| 1. Pedido | aprofundamento ouvido | ela empresta o **Frasco de Cristal**: "traga água que não se mexe" | "Um frasco vazio. Encha de água parada. Não me pergunte para quê. Ainda não sei." |
+| 2. O poço | Dash; poço da sala 7 das Ruínas | o jogador traz a água. **Ela não olha.** Guarda o frasco fechado ao lado dos livros | "Está parada. Eu não. Deixe aqui. Um dia eu olho." |
+| 3. O registro* | Pântano (ruínas dos Oráculos) | numa sala da academia, o jogador acha um **Caderno de Aluna** com o nome dela, cheio de "rascunhos se corrigem" copiado mil vezes | "Eu repetia até acreditar. Funcionou por muito tempo. Funciona menos agora." |
+| 4. O cristal* | Cavernas de Cristal | ela **está lá**, de venda, diante de um cristal que reflete. Não consegue passar. Pede que o jogador diga o que o cristal mostra. Ele não diz nada (o Vagante não fala); ela entende assim mesmo | "Você ficou em silêncio. Obrigada. Era o que eu precisava ouvir." |
+| 5. O reflexo* | Cidade Afundada; vencer o **Eco Distorcido** (4.3) | o reflexo que repetia o jogador senta e vira reflexo comum. De volta ao Santuário, ela abre o frasco do poço | "Você brigou com o próprio reflexo e ele sentou. Então dá para sentar." |
+| 6. Desfecho | etapa 5 + voltar a ela | **tira a venda diante da água.** Passa a ajudar a Liriel (abre a leitura da cinza) | "Olhei. Não é bonito. Não é rascunho também. É o que tem." |
+
+#### Liriel: "Uma letra do nome" (do Santuário até o Abismo Ígneo)
+Fio: ela queimou um nome para doer menos e oferece aos outros o mesmo atalho. A chama que ela guarda é o que
+sobrou de lembrar.
+
+| Etapa | Quando | O que acontece | Fala-chave (rascunho) |
+|---|---|---|---|
+| 1. A cinza | aprofundamento ouvido | ela entrega a **Cinza do Incensário** | "Não sei por que guardei. Leve. Aqui ela me olha." |
+| 2. O atalho | etapa 1 + qualquer área nova | ela **oferece o Rito do Alívio** (4.2). Aceitar ou recusar não muda a fala dela: ninguém diz que é errado | "Posso tirar o peso de você. Fiz isso comigo. Doeu menos. Lembro menos também." |
+| 3. As vigílias* | Fortaleza da Lótus | o jogador acha o **Livro de Vigílias** do Conclave: acólitas queimavam os nomes dos que caíam no Abismo, "para a Chama não pesar". Há uma página arrancada | "Nos ensinaram que lembrar pesa na Chama. Ninguém disse que esquecer pesa em quem fica." |
+| 4. A leitura | desfecho da Elowen | a Elowen lê a cinza devagar: **uma letra, "L"** (aprovado). Ninguém diz de quem é | Elowen: "Uma letra. Só uma. Leio o resto quando você aguentar." |
+| 5. A vela* | Abismo Ígneo (onde a Chama se partiu) | a Liriel pede uma brasa do lugar onde a Chama Branca se estilhaçou. Ela põe a letra ao lado da vela, acesa com a brasa | "A vela é a mesma. A luz é outra. Agora ela ilumina alguém." |
+| 6. Desfecho | etapa 5 | **para de oferecer o Rito do Alívio** (some do jogo) e pede à Elowen que continue lendo, devagar | "Não quero mais esquecer correndo. Quero lembrar devagar, com alguém do lado." |
+
+#### Cálamo: "As marcas da Lira" (das Ruínas até a borda do Núcleo)
+Fio: a irmã desceu e ele voltou. Desde então, ele mapeia tudo para nunca precisar descer. Cada marca achada é um
+passo dela que ele não viu.
+
+| Etapa | Quando | O que acontece | Fala-chave (rascunho) |
+|---|---|---|---|
+| 1. A 1ª marca | aprofundamento ouvido; Dash; sacada da sala 3 das Ruínas | um círculo com uma flecha, riscado na pedra. Ele põe a marca no mapa dele | "É dela. Ela marcava assim para eu achar o caminho. Eu nunca precisei. Até agora." |
+| 2. Onde ele voltou | fundo da Fenda Leste | a 2ª marca fica **depois** do ponto onde ele parou. Ela seguiu sozinha | "Foi aqui que eu voltei. Ela foi mais um pouco. Só um pouco. Eu achava que tinha ido junto." |
+| 3. O Cálamo no Pântano* | Pântano | ele **está lá**, mapeando na beira de uma descida, sem descer. Dá o mapa do Pântano. 3ª marca ali perto | "Vim até a borda. A borda eu sei desenhar." |
+| 4. As marcas tortas* | Cidade Afundada ou Cavernas | as marcas ficam tortas, apressadas: ela estava cansada. Ele não aguenta ver; o jogador traz o decalque | "Ela também cansou. Eu achava que só eu cansava." |
+| 5. A lanterna* | Abismo Ígneo | a última marca fica no alto de uma escada que desce para a borda do Núcleo. Ele vai até lá **com** o jogador | "Daqui eu não sei desenhar. Espera aqui no alto? Se você esperar, eu volto." |
+| 6. Desfecho* | etapa 5 + esperar (ficar perto da escada, sem descansar nem sair) | ele desce, volta. O último mapa sai com **as duas letras**, a dele e a da Lira | "Ela deixou o caminho de volta marcado também. Só eu não tinha olhado para trás." |
+
+#### Se o jogador se afasta (arcos que param)
+- **Liriel:** usar o Rito do Alívio **duas vezes** enquanto o arco dela está aberto: ela esquece a cinza (a
+  conversa volta a ser a do encontro) e o arco para na etapa 2. A vela continua acesa, igual. Ela continua
+  oferecendo o rito.
+- **Cálamo:** na etapa 5, sair de perto da escada antes de ele voltar. Ele volta, mas não encontra ninguém; o
+  arco fecha sem as duas letras. Ele fica no alto da escada, mapeando a borda, e diz "Tudo bem. Eu também já
+  fui embora de alguém." (Não desce sozinho e não some.)
+- **Elowen:** não para. Pode só ficar esperando sem fim na etapa 2, com o frasco fechado.
+- Cada arco parado conta como **esquecimento** nos finais (5.1); cada desfecho conta como **laço**.
+
+#### O que entra agora e o que espera
+- **Agora** (Ruínas, Santuário e Fenda Leste já existem): Elowen 1–2, Liriel 1–2 (o rito pede a mecânica 4.2) e
+  Cálamo 1–2. Só falas, itens e duas marcas no mundo.
+- **Com cada área nova:** as etapas marcadas com * da área.
+- Nenhum desfecho é possível antes do meio do jogo. É a intenção.
 
 ### Fala de companhia (para quem fecha o arco perto do jogador)
 "Você não precisa me explicar o abismo. Eu só fico aqui." — proposta para o **último** encontro com o Cálamo ou
