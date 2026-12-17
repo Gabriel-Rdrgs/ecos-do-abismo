@@ -3,6 +3,10 @@
 ## [Unreleased]
 
 ### Added
+- **Cinto de consumíveis** (proposta aprovada): **Q / X** usa o item escolhido e **F / direcional ← →** troca. A Lasca de Âmbar é sempre o primeiro item; depois vêm os consumíveis que você tem (até 4 no total). Acabou um consumível, o cinto volta ao âmbar. A HUD mostra o ícone e a quantidade do item escolhido, com a tecla de trocar ao lado. Os consumíveis não voltam ao descansar e não somem ao morrer; vão no save.
+  - **Agulhas de Cristal** (Elowen, 15 Eco cada, até 10): arremesso reto, 18 de dano físico, sem mana.
+  - **Sebo de Lampadário** (Elowen, 150, até 3) e **Sebo Consagrado** (Liriel, 150, até 3): 30 s com +12 de dano mágico / sagrado por golpe, sem pedir atributo.
+- **Loja da Sábia Elowen**: Gume de Eco (500, INT 12, 25 de mana: a espada ganha dano **mágico** por 20 s, 20% do golpe + INT × 0,5), Agulhas de Cristal e Sebo de Lampadário. Na loja, consumíveis se compram um por aperto, sem confirmação. Ícones provisórios. Teste novo: `tests/belt_check.gd`.
 - **Loja da Irmã Liriel** (proposta aprovada pelo dev): depois do primeiro encontro, falar com ela abre **Conversar / Comprar / Sair**. Na tela de compra aparecem os ritos com preço em Eco, a descrição e o aviso do requisito; comprar pede confirmação (aperta duas vezes). O que você compra vira Memória: equipe numa Âncora de Eco.
   - **Luz Reconfortante** (350 Eco, FÉ 12, 20 de mana): cura 60 de vida aos poucos, em 6 s, com faíscas âmbar subindo do corpo. Dá para lutar enquanto cura.
   - **Lâmina Sagrada** (500 Eco, FÉ 12, 25 de mana): por 20 s a espada solta faíscas branco-douradas e cada golpe ganha dano **sagrado** (20% do golpe + FÉ × 0,5). Fere inimigos imunes a físico.

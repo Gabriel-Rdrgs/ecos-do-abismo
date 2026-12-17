@@ -32,6 +32,10 @@ var _eco_tween: Tween
 var _glow_tween: Tween
 ## "+1" ao lado das lascas: Âmbar de Colosso na bolsa, ainda não queimado na Âncora.
 var _raw_label: Label
+## Cinto: a linha do âmbar mostra o item escolhido (âmbar ou consumível) e, se há mais de um,
+## o ícone da tecla de trocar (F / direcional).
+var _belt: PlayerBelt
+var _switch_prompt: ActionPrompt
 
 func _ready() -> void:
 	_use_lining_numbers(eco_label)
@@ -43,6 +47,13 @@ func _ready() -> void:
 	_raw_label.visible = false
 	amber_label.get_parent().add_child(_raw_label)
 	_use_lining_numbers(_raw_label)
+	_switch_prompt = ActionPrompt.new()
+	_switch_prompt.name = "BeltSwitchPrompt"
+	_switch_prompt.actions = [&"switch_item"]
+	_switch_prompt.glyph_size = 22.0
+	_switch_prompt.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	_switch_prompt.visible = false
+	amber_label.get_parent().add_child(_switch_prompt)
 	_start_glow_pulse()
 
 ## A Alegreya SC desenha números "antigos" (o 0 parece um o minúsculo). Os recursos
@@ -66,6 +77,8 @@ func connect_to_player(player: Player) -> void:
 	player.eco_changed.connect(_on_eco_changed)
 	player.amber.shards_changed.connect(_on_shards_changed)
 	player.amber.raw_changed.connect(_on_raw_changed)
+	_belt = player.belt
+	_belt.changed.connect(_on_belt_changed)
 	player.residual.residual_changed.connect(hp_bar.set_residual)
 	player.residual.recovered.connect(_on_residual_recovered)
 	GameManager.eco_lost.connect(_on_eco_lost)
@@ -81,6 +94,7 @@ func connect_to_player(player: Player) -> void:
 	_raw_label.visible = player.amber.raw > 0
 	_raw_label.text = "+%d" % player.amber.raw
 	_set_crystal_lit(not GameManager.has_lost_eco)
+	_on_belt_changed()
 
 func _on_hp_changed(current: int, maximum: int) -> void:
 	hp_bar.set_values(current, maximum)
@@ -97,6 +111,9 @@ func _on_residual_recovered(_amount: int) -> void:
 ## Lascas restantes; sem nenhuma, o ícone vira a lasca gasta (opaca e rachada).
 ## O máximo subiu (Veio de Âmbar): o ícone pulsa dourado.
 func _on_shards_changed(current: int, maximum: int) -> void:
+	if _belt != null and _belt.selected() != PlayerBelt.AMBER:
+		_amber_max = maximum # mostrando um consumível: só guarda o máximo
+		return
 	amber_label.text = str(current)
 	amber_icon.texture = AMBER_ICON if current > 0 else AMBER_ICON_SPENT
 	if _amber_max >= 0 and maximum > _amber_max:
@@ -104,9 +121,24 @@ func _on_shards_changed(current: int, maximum: int) -> void:
 	_amber_max = maximum
 
 ## Pegou (ou queimou) Âmbar de Colosso: "+N" ao lado das lascas; ao pegar, dá um pulinho.
+## Trocou o item do cinto (ou a quantidade mudou).
+func _on_belt_changed() -> void:
+	var item := _belt.selected()
+	_switch_prompt.visible = _belt.slots().size() > 1
+	if item == PlayerBelt.AMBER:
+		amber_icon.custom_minimum_size = Vector2(18, 30)
+		_on_shards_changed(_belt.player.amber.current_shards, _belt.player.amber.max_shards)
+		_raw_label.visible = _belt.player.amber.raw > 0
+		return
+	var data := ConsumableData.find(item)
+	amber_icon.custom_minimum_size = Vector2(24, 30)
+	amber_icon.texture = data.icon if data != null else null
+	amber_label.text = str(_belt.count(item))
+	_raw_label.visible = false
+
 func _on_raw_changed(count: int) -> void:
 	var grew := count > int(_raw_label.text.trim_prefix("+")) or not _raw_label.visible
-	_raw_label.visible = count > 0
+	_raw_label.visible = count > 0 and (_belt == null or _belt.selected() == PlayerBelt.AMBER)
 	_raw_label.text = "+%d" % count
 	if count > 0 and grew:
 		_raw_label.pivot_offset = _raw_label.size / 2.0

@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="ShopData" format=3]
+
+[ext_resource type="Script" path="res://scripts/systems/shop_data.gd" id="1_shop"]
+[ext_resource type="Script" path="res://scripts/systems/shop_item.gd" id="2_item"]
+
+[sub_resource type="Resource" id="Item_gume"]
+script = ExtResource("2_item")
+item_id = "gume_de_eco"
+price = 500
+
+[sub_resource type="Resource" id="Item_agulhas"]
+script = ExtResource("2_item")
+kind = 1
+item_id = "agulhas_de_cristal"
+price = 15
+
+[sub_resource type="Resource" id="Item_sebo"]
+script = ExtResource("2_item")
+kind = 1
+item_id = "sebo_de_lampadario"
+price = 150
+
+[resource]
+script = ExtResource("1_shop")
+id = "elowen"
+keeper_name = "Sábia Elowen"
+stock = Array[ExtResource("2_item")]([SubResource("Item_gume"), SubResource("Item_agulhas"), SubResource("Item_sebo")])
+greeting = "Conhecimento custa. Não para mim: para você. Eu só cobro o papel."
+bought_line = "Anotado. Não perca; não faço segunda via."
+poor_line = "Faltam páginas nesse seu Eco. Volte com o volume completo."

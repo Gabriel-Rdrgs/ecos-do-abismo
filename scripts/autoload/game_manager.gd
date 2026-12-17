@@ -415,6 +415,7 @@ func _player_data(player: Player, with_vitals: bool) -> Dictionary:
         "stats": player.stats.to_dict(),
         "memories": player.memories.to_dict(),
         "abilities": player.abilities.to_list(),
+        "belt": player.belt.to_dict(), # consumíveis (o âmbar vai à parte)
     }
     if with_vitals:
         data["vitals"] = {
@@ -435,6 +436,8 @@ func _apply_player_data(player: Player, pd: Dictionary) -> void:
         player.apply_stats()
     if pd.get("memories") is Dictionary:
         player.memories.from_dict(pd["memories"])
+    if pd.get("belt") is Dictionary:
+        player.belt.from_dict(pd["belt"])
     if pd.get("abilities") is Array:
         player.abilities.from_list(pd["abilities"])
     # "flask_upgrades": nome antigo (antes do Âmbar dos Colossos)

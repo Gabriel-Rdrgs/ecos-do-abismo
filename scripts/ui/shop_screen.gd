@@ -4,11 +4,12 @@ class_name ShopScreen
 ## Tela de compra de uma loja de NPC (lojas_santuario.md, seção 2). O jogo pausa.
 ## Esquerda: a lista (ícone, nome, preço). Direita: o item escolhido (ícone grande, custo, requisito,
 ## descrição, lore) e o aviso do que acontece ao comprar. Embaixo: o Eco carregado e as teclas.
-## Comprar pede confirmação: E / J / Espaço uma vez mostra "Confirmar?", de novo compra.
+## Memória: comprar pede confirmação (E / J / Espaço uma vez mostra "Confirmar?", de novo compra).
+## Consumível: cada aperto compra um (até encher a bolsa), sem confirmação.
 ## Esc (ou Start) fecha. As regras ficam em Shop; esta tela só mostra e chama Shop.buy.
 ## Uso: ShopScreen.open(get_tree(), ShopData.find("liriel"), player)
 
-signal bought(memory_id: String)
+signal bought(item_id: String)
 signal closed
 
 const THEME: Theme = preload("res://assets/ui/tema_padrao.tres")
@@ -156,9 +157,8 @@ func _plate(at: Vector2, size: Vector2) -> NinePatchRect:
 
 ## Linha: ícone · nome · preço (ou "Aprendida").
 func _make_row(i: int) -> Button:
-	var data := MemoryCatalog.find(items[i].memory_id)
 	var button := Button.new()
-	button.name = items[i].memory_id
+	button.name = items[i].item_id
 	button.custom_minimum_size = Vector2(380, 46)
 	for state in ["normal", "hover", "pressed", "focus"]:
 		button.add_theme_stylebox_override(state, MenuButtons.compact_style(_root, "hover" if state != "normal" else "normal"))
@@ -170,14 +170,14 @@ func _make_row(i: int) -> Button:
 	inner.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	button.add_child(inner)
 	var icon := TextureRect.new()
-	icon.texture = data.icon if data != null else null
+	icon.texture = items[i].icon()
 	icon.custom_minimum_size = Vector2(34, 34)
 	icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	icon.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	inner.add_child(icon)
-	var name_label := _label(data.display_name if data != null else items[i].memory_id, 19, COLOR_TEXT)
+	var name_label := _label(items[i].display_name(), 19, COLOR_TEXT)
 	name_label.name = "Name"
 	name_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	name_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
@@ -200,7 +200,7 @@ func _select(i: int) -> void:
 	confirming = -1
 	_refresh()
 
-## Comprar: a 1ª vez pede confirmação, a 2ª compra (também usado pelos testes).
+## Comprar: Memória pede confirmação (2 apertos); consumível compra um por aperto (também nos testes).
 func press(i: int) -> void:
 	selected = i
 	var reason := Shop.block_reason(items[i], player)
@@ -211,7 +211,7 @@ func press(i: int) -> void:
 			_speech.text = shop.poor_line
 		_refresh()
 		return
-	if confirming != i:
+	if confirming != i and not items[i].is_consumable():
 		confirming = i
 		AudioManager.play(&"ui_move")
 		_refresh()
@@ -221,7 +221,7 @@ func press(i: int) -> void:
 		AudioManager.play(&"loja_compra")
 		if shop.bought_line != "":
 			_speech.text = shop.bought_line
-		bought.emit(items[i].memory_id)
+		bought.emit(items[i].item_id)
 	_refresh()
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -262,9 +262,10 @@ func _finish() -> void:
 func _refresh() -> void:
 	_eco.text = "Eco: %d" % player.eco
 	for i in rows.size():
-		var owned := player.memories.known.has(items[i].memory_id)
+		var reason := Shop.block_reason(items[i], player)
+		var owned := reason == Shop.OWNED or reason == Shop.FULL
 		var price := rows[i].find_child("Price", true, false) as Label
-		price.text = "Aprendida" if owned else "%d" % items[i].price
+		price.text = ("Aprendida" if reason == Shop.OWNED else "Cheia") if owned else "%d" % items[i].price
 		price.add_theme_color_override("font_color", COLOR_DONE if owned else
 			(COLOR_ECO if player.eco >= items[i].price else COLOR_WARN))
 		(rows[i].find_child("Name", true, false) as Label).add_theme_color_override("font_color",
@@ -272,33 +273,46 @@ func _refresh() -> void:
 	if items.is_empty():
 		return
 	var item := items[selected]
-	var data := MemoryCatalog.find(item.memory_id)
+	var data := item.data()
 	if data == null:
 		return
-	_icon.texture = data.icon
-	_title.text = data.display_name
+	_icon.texture = item.icon()
+	_title.text = item.display_name()
 	var meta: Array[String] = []
-	meta.append("%d de mana" % data.mana_cost)
-	meta.append("%d espaço%s" % [data.slot_cost, "" if data.slot_cost == 1 else "s"])
-	if data.requirement_text() != "":
-		meta.append("requer " + data.requirement_text())
+	if item.is_consumable():
+		var max_carry: int = data.get("max_carry")
+		meta.append("Consumível do cinto")
+		meta.append("você tem %d de %d" % [max_carry - player.belt.room_for(item.item_id), max_carry])
+	else:
+		var memory := data as MemoryData
+		meta.append("%d de mana" % memory.mana_cost)
+		meta.append("%d espaço%s" % [memory.slot_cost, "" if memory.slot_cost == 1 else "s"])
+		if memory.requirement_text() != "":
+			meta.append("requer " + memory.requirement_text())
 	_meta.text = " · ".join(meta)
-	_desc.text = data.description
-	_lore.text = "\"%s\"" % data.lore if data.lore != "" else ""
+	_desc.text = str(data.get("description"))
+	var lore := str(data.get("lore"))
+	_lore.text = "\"%s\"" % lore if lore != "" else ""
 	_status.text = _status_text(item, data)
 
-func _status_text(item: ShopItem, data: MemoryData) -> String:
+func _status_text(item: ShopItem, data: Resource) -> String:
 	var reason := Shop.block_reason(item, player)
 	_status.add_theme_color_override("font_color", COLOR_ECO)
 	if reason == Shop.OWNED:
 		_status.add_theme_color_override("font_color", COLOR_DONE)
 		return "Aprendida. Equipe numa Âncora de Eco (Memórias)."
+	if reason == Shop.FULL:
+		_status.add_theme_color_override("font_color", COLOR_DONE)
+		return "Bolsa cheia. Use no cinto (Q) e volte para comprar mais."
 	if reason == Shop.NO_ECO:
 		_status.add_theme_color_override("font_color", COLOR_WARN)
 		return "Faltam %d de Eco." % (item.price - player.eco)
 	if confirming == selected:
 		return "Comprar por %d de Eco? Aperte de novo para confirmar." % item.price
-	if not data.meets_requirements(player.stats):
+	if item.is_consumable():
+		return "%d de Eco cada. Cada aperto compra um." % item.price
+	var memory := data as MemoryData
+	if not memory.meets_requirements(player.stats):
 		_status.add_theme_color_override("font_color", COLOR_WARN)
-		return "Você pode comprar, mas só equipa com %s." % data.requirement_text()
+		return "Você pode comprar, mas só equipa com %s." % memory.requirement_text()
 	return "%d de Eco." % item.price

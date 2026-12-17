@@ -77,6 +77,9 @@ const SOUNDS: Dictionary = {
 	&"rito_cura": { "files": ["rito_cura"], "volume": -6.0, "pitch": 0.02 },
 	&"rito_lamina": { "files": ["rito_lamina"], "volume": -6.0, "pitch": 0.02 },
 	&"loja_compra": { "files": ["loja_compra"], "volume": -5.0, "pitch": 0.03, "bus": &"UI" },
+	# consumíveis do cinto (PlayerBelt)
+	&"agulha_arremesso": { "files": ["agulha_arremesso"], "volume": -6.0, "pitch": 0.06, "gap": 0.05 },
+	&"sebo_lamina": { "files": ["sebo_lamina"], "volume": -6.0, "pitch": 0.03 },
 	# acerto num inimigo fraco / resistente / imune ao tipo de dano (EnemyBase._affinity_feedback)
 	&"afinidade_fraco": { "files": ["afinidade_fraco"], "volume": -4.0, "pitch": 0.05, "gap": 0.05 },
 	&"afinidade_resistido": { "files": ["afinidade_resistido"], "volume": -4.0, "pitch": 0.06, "gap": 0.05 },

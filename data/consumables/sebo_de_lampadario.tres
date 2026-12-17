@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="ConsumableData" format=3]
+
+[ext_resource type="Script" path="res://scripts/systems/consumable_data.gd" id="1_c"]
+[ext_resource type="Texture2D" path="res://assets/ui/consumiveis/icone_sebo_de_lampadario.png" id="2_icon"]
+
+[resource]
+script = ExtResource("1_c")
+id = "sebo_de_lampadario"
+display_name = "Sebo de Lampadário"
+icon = ExtResource("2_icon")
+description = "Consumível. Passado na lâmina: por 30 segundos cada golpe ganha 12 de dano mágico. Não pede atributo. Troca qualquer outro encantamento."
+lore = "Gordura de lampião misturada com pó de cristal. Elowen garante que funciona. Também garante que não cheira a nada."
+max_carry = 3
+effect = 1
+enchant_type = 1
+enchant_flat = 12
+duration = 30.0
+use_sound = &"sebo_lamina"

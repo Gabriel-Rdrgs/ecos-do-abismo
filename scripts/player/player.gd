@@ -54,6 +54,8 @@ enum State { IDLE, RUN, JUMP, FALL, ATTACK, DASH, CAST, HURT, DEAD, HEAL, REST }
 @onready var memories: PlayerMemories = $Memories
 ## Efeitos temporários: cura aos poucos e lâmina encantada (ritos, sebos).
 @onready var buffs: PlayerBuffs = $Buffs
+## Cinto: Lasca de Âmbar + consumíveis (Q usa o escolhido, F troca).
+@onready var belt: PlayerBelt = $Belt
 ## Andar sozinho ao sair/entrar por uma porta entre salas.
 @onready var transition: PlayerTransition = $Transition
 @onready var mercy: PlayerMercy = $Mercy
@@ -150,6 +152,7 @@ func _ready() -> void:
 	rester.setup(self)
 	memories.setup(self)
 	buffs.setup(self)
+	belt.setup(self)
 	transition.setup(self)
 	jump.setup(self)
 	hazard.setup(self)
@@ -207,7 +210,7 @@ func _physics_process(delta: float) -> void:
 	if busy:
 		pass
 	elif Input.is_action_just_pressed("heal"):
-		amber.try_use()
+		belt.use_selected() # âmbar (cura) ou o consumível escolhido no cinto
 	else:
 		_handle_action_input(direction)
 
@@ -242,6 +245,11 @@ func _handle_action_input(direction: float) -> void:
 
 	if Input.is_action_just_pressed("cast_spell"):
 		magic.try_cast_spell()
+
+	if Input.is_action_just_pressed("switch_item"):
+		belt.cycle()
+	elif Input.is_action_just_pressed("switch_item_prev"):
+		belt.cycle(-1)
 
 	if Input.is_action_just_pressed("switch_spell"):
 		memories.cycle_spell()

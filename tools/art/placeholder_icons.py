@@ -52,7 +52,70 @@ def lamina_sagrada():
     return im.resize((64, 64), Image.LANCZOS)
 
 
+def _sword(teal):
+    n = 64 * S
+    im = Image.new("RGBA", (n, n), (0, 0, 0, 0))
+    im.alpha_composite(glow(n, (n / 2, n / 2), 20 * S, (90, 235, 215, 150) if teal else (255, 235, 170, 140)))
+    blade = Image.new("RGBA", (n, n), (0, 0, 0, 0))
+    d = ImageDraw.Draw(blade)
+    cx = n / 2
+    edge = (150, 255, 235, 255) if teal else (255, 246, 214, 255)
+    d.polygon([(cx, 6 * S), (cx + 4 * S, 14 * S), (cx + 4 * S, 42 * S), (cx - 4 * S, 42 * S), (cx - 4 * S, 14 * S)],
+              fill=(200, 210, 210, 255), outline=(70, 90, 90, 255))
+    d.line([(cx, 10 * S), (cx, 41 * S)], fill=edge, width=S)
+    d.rectangle([cx - 12 * S, 42 * S, cx + 12 * S, 46 * S], fill=(120, 120, 126, 255), outline=(50, 50, 56, 255))
+    d.rectangle([cx - 2 * S, 46 * S, cx + 2 * S, 56 * S], fill=(70, 60, 54, 255))
+    d.ellipse([cx - 4 * S, 55 * S, cx + 4 * S, 61 * S], fill=(120, 120, 126, 255))
+    if teal:  # cacos de cristal em volta do fio
+        for (x, y) in [(cx + 9 * S, 18 * S), (cx - 10 * S, 28 * S), (cx + 8 * S, 34 * S)]:
+            d.polygon([(x, y - 3 * S), (x + 2 * S, y), (x, y + 3 * S), (x - 2 * S, y)], fill=(120, 245, 225, 255))
+    im.alpha_composite(blade.rotate(-35, resample=Image.BICUBIC, center=(n / 2, n / 2)))
+    return im.resize((64, 64), Image.LANCZOS)
+
+
+def _pot(body, seal, label):
+    n = 64 * S
+    im = Image.new("RGBA", (n, n), (0, 0, 0, 0))
+    im.alpha_composite(glow(n, (n / 2, 30 * S), 16 * S, seal[:3] + (110,)))
+    d = ImageDraw.Draw(im)
+    d.rounded_rectangle([18 * S, 22 * S, 46 * S, 56 * S], radius=6 * S, fill=body, outline=(40, 32, 26, 255), width=S)
+    d.rectangle([20 * S, 16 * S, 44 * S, 24 * S], fill=seal, outline=(60, 48, 30, 255), width=S)
+    d.ellipse([27 * S, 34 * S, 37 * S, 44 * S], fill=label)
+    return im.resize((64, 64), Image.LANCZOS)
+
+
+def agulhas():
+    n = 64 * S
+    im = Image.new("RGBA", (n, n), (0, 0, 0, 0))
+    im.alpha_composite(glow(n, (n / 2, n / 2), 18 * S, (90, 235, 215, 120)))
+    d = ImageDraw.Draw(im)
+    for dx in (-8, 0, 8):
+        x = n / 2 + dx * S
+        d.polygon([(x, 8 * S), (x + 2.5 * S, 16 * S), (x + 1.5 * S, 54 * S), (x - 1.5 * S, 54 * S), (x - 2.5 * S, 16 * S)],
+                  fill=(150, 240, 228, 255), outline=(40, 110, 104, 255))
+    d.rectangle([n / 2 - 13 * S, 38 * S, n / 2 + 13 * S, 42 * S], fill=(110, 84, 60, 255))
+    return im.resize((64, 64), Image.LANCZOS)
+
+
+def agulha_projetil():
+    """Sprite do projétil (96x16): agulha de cristal deitada, ponta para a direita."""
+    im = Image.new("RGBA", (96 * S, 16 * S), (0, 0, 0, 0))
+    im.alpha_composite(glow(96 * S, (60 * S, 8 * S), 7 * S, (90, 235, 215, 120)).crop((0, 52 * S, 96 * S, 68 * S)))
+    d = ImageDraw.Draw(im)
+    d.polygon([(4 * S, 8 * S), (70 * S, 5 * S), (92 * S, 8 * S), (70 * S, 11 * S)], fill=(160, 245, 232, 255),
+              outline=(40, 120, 112, 255))
+    d.line([(10 * S, 8 * S), (88 * S, 8 * S)], fill=(235, 255, 250, 255), width=S)
+    return im.resize((96, 16), Image.LANCZOS)
+
+
 if __name__ == "__main__":
+    ui = os.path.join(OUT, "..", "consumiveis")
+    os.makedirs(ui, exist_ok=True)
+    _sword(True).save(os.path.join(OUT, "icone_gume_de_eco.png"))
+    agulhas().save(os.path.join(ui, "icone_agulhas_de_cristal.png"))
+    _pot((214, 200, 168, 255), (240, 222, 150, 255), (255, 244, 205, 255)).save(os.path.join(ui, "icone_sebo_consagrado.png"))
+    _pot((70, 74, 78, 255), (60, 150, 140, 255), (120, 245, 225, 255)).save(os.path.join(ui, "icone_sebo_de_lampadario.png"))
+    agulha_projetil().save(os.path.join(OUT, "..", "..", "vfx", "vfx_agulha_cristal.png"))
     luz_reconfortante().save(os.path.join(OUT, "icone_luz_reconfortante.png"))
     lamina_sagrada().save(os.path.join(OUT, "icone_lamina_sagrada.png"))
     print("ok")

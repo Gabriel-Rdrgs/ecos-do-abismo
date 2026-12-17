@@ -6,4 +6,4 @@
 script = ExtResource("1_dialog")
 id = "elowen_encontro"
 speaker = "Sábia Elowen"
-lines = PackedStringArray("Ah. Você tem cheiro de memória velha.", "Diga: o que você lembra de antes da cinza? Nada? Excelente. Uma página em branco.", "Os Ecos não são prisões. São rascunhos. E rascunhos se corrigem.", "Se achar pergaminhos lá embaixo, traga para mim. Tinta não deve apodrecer no escuro.")
+lines = PackedStringArray("Ah. Você tem cheiro de memória velha.", "Diga: o que você lembra de antes da cinza? Nada? Excelente. Uma página em branco.", "Os Ecos não são prisões. São rascunhos. E rascunhos se corrigem.", "Se achar pergaminhos lá embaixo, traga para mim. Tinta não deve apodrecer no escuro.", "E se quiser aprender alguma coisa, eu vendo o que já decifrei. Agulhas, sebo, uma ou outra arcana.", "> A Sábia Elowen vende arcanas e consumíveis em troca de Eco. Fale com ela de novo e escolha Comprar.")

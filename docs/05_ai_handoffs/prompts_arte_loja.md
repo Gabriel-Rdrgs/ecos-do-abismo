@@ -29,8 +29,48 @@ Palette: cold grey steel, white-gold glow, faded gold, mineral brown.
 Plain flat solid dark grey background (#2a2a2e) for easy cutout. Square 1:1.
 ```
 
-## Depois (cinto e Elowen) — só quando chegar a vez
-- **Gume de Eco** (magia de encantamento): mesma espada, mas o fio em **teal espectral** com fragmentos de cristal.
-- **Sebo Consagrado**: pote de barro pequeno com sebo claro, selo de cera branco-dourado.
-- **Sebo de Lampadário**: lata de lampião amassada com sebo escuro e pó de cristal teal.
-- **Agulhas de Cristal**: três agulhas finas de cristal teal presas por um cordão.
+## Cinto e Elowen (também provisórios)
+Memória vai em `assets/ui/memorias/`; consumível em `assets/ui/consumiveis/`. Mesmo estilo e fundo dos prompts acima.
+
+### Gume de Eco → `assets/ui/memorias/icone_gume_de_eco.png`
+```
+Game inventory icon, hand-painted dark fantasy style. A worn steel sword seen diagonally (hilt bottom-left,
+tip top-right), its edge coated in spectral teal crystallized echo, small translucent crystal shards
+floating off the blade. Cold, arcane, melancholic. Single centered object, readable at small size,
+no frame, no text. Palette: cold grey steel, spectral teal glow, faded black.
+Plain flat solid dark grey background (#2a2a2e) for easy cutout. Square 1:1.
+```
+
+### Agulhas de Cristal → `assets/ui/consumiveis/icone_agulhas_de_cristal.png`
+```
+Game inventory icon, hand-painted dark fantasy style. Three long thin needles of translucent teal crystal,
+bundled with a worn leather cord, slightly fanned out. Faint inner glow. Scholar's tool turned weapon.
+Single centered object, readable at small size, no frame, no text.
+Palette: spectral teal, off-white highlights, mineral brown leather.
+Plain flat solid dark grey background (#2a2a2e) for easy cutout. Square 1:1.
+```
+
+### Sebo Consagrado → `assets/ui/consumiveis/icone_sebo_consagrado.png`
+```
+Game inventory icon, hand-painted dark fantasy style. A small cracked clay jar of pale candle tallow,
+sealed with white-gold wax stamped with a small sun sigil, a soft warm glow seeping from the rim.
+Humble sacred object from a ruined chapel. Single centered object, readable at small size, no frame, no text.
+Palette: aged off-white, faded gold, warm amber glow, mineral brown clay.
+Plain flat solid dark grey background (#2a2a2e) for easy cutout. Square 1:1.
+```
+
+### Sebo de Lampadário → `assets/ui/consumiveis/icone_sebo_de_lampadario.png`
+```
+Game inventory icon, hand-painted dark fantasy style. A dented old tin lamp-oil can filled with dark tallow
+mixed with glittering teal crystal dust, a faint teal glow at the opening. Alchemical, scholarly, worn.
+Single centered object, readable at small size, no frame, no text.
+Palette: cold grey tin, faded black, spectral teal sparkle.
+Plain flat solid dark grey background (#2a2a2e) for easy cutout. Square 1:1.
+```
+
+### Agulha em voo → `assets/vfx/vfx_agulha_cristal.png` (96 × 16)
+```
+2D game projectile sprite, side view: a single thin needle of translucent teal crystal flying horizontally,
+point to the right, with a short faint glow trail. Hand-painted dark fantasy style.
+Plain flat solid dark grey background (#2a2a2e). Wide 6:1 image.
+```

@@ -818,6 +818,22 @@ def loja_compra() -> np.ndarray:
     return tail(mix(pad(breath, d), at(ring, 0.2)), 0.4, 0.25)
 
 
+def agulha_arremesso() -> np.ndarray:
+    """Agulha de cristal: um "fiu" curto e agudo, com um tilintar de vidro."""
+    d = 0.4
+    whoosh = sweep_bandpass(noise(0.18), 2500, 6000, q=3.0) * env(0.18, 0.01, 0.15, 2.5) * 0.6
+    tink = bell(d, 2093.0, ratios=(1.0, 2.7), decays=(0.25, 0.12), amps=(0.35, 0.15))
+    return mix(pad(whoosh, d), tink)
+
+
+def sebo_lamina() -> np.ndarray:
+    """Sebo passado na lâmina: um chiado gorduroso que acende num brilho."""
+    d = 0.9
+    sizzle = bandpass(noise(0.5), 2000, 6000) * env(0.5, 0.03, 0.45, 1.5) * 0.35
+    ring = bell(d, 1318.5, ratios=(1.0, 2.0), decays=(0.5, 0.3), amps=(0.4, 0.15))
+    return tail(mix(pad(sizzle, d), at(ring, 0.25)), 0.3, 0.2)
+
+
 def main_ritos() -> None:
     global rng
     rng = np.random.default_rng(1718)
@@ -825,6 +841,8 @@ def main_ritos() -> None:
     save("rito_cura", rito_cura(), -4, soften=5000)
     save("rito_lamina", rito_lamina(), -4, soften=6000)
     save("loja_compra", loja_compra(), -4, soften=5000)
+    save("agulha_arremesso", agulha_arremesso(), -5, soften=7000)
+    save("sebo_lamina", sebo_lamina(), -5, soften=6000)
 
 
 def main_afinidade() -> None:
