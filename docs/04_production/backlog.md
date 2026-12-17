@@ -270,10 +270,14 @@ Ver `docs/05_ai_handoffs/trabalho_paralelo.md`.
 - [ ] Arco da Liriel, etapas 1–2 (a cinza; o Rito do Alívio)
 - [ ] Polimento do Santuário (atmosfera, chama da Âncora, som, acabamento)
 
-### Inimigos e NPCs (`feat/inimigos-npcs`)
+### Vila Cerrada (`feat/vila`)
+- [ ] Layout da Vila (aprovado pelo dev) e as 5 salas
+- [ ] Inimigos da Vila (Vagante Partido, Lanterneiro Oco) e o Carrasco
 - [ ] `WeaponData` (a espada vira dados, sem mudar o jogo) e troca de arma na Âncora
-- [ ] Machado do Carrasco: a pedra onde ele está cravado, item e integração
+- [ ] Machado: a pedra onde ele está cravado, item e integração; chave do elevador
 
-### Cenário (`feat/cenario`)
-- [ ] Lâminas Gêmeas: o túmulo, item e integração (depois do `WeaponData`)
+### Cavernas de Cristal (`feat/cavernas`)
+- [ ] Layout das Cavernas (aprovado pelo dev) e as salas
+- [ ] Inimigos das Cavernas, o Lapidário e o Cristal Vivo (Garra)
+- [ ] Lâminas Gêmeas: o túmulo, item e integração (depois do `WeaponData` da Vila)
 

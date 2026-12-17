@@ -42,6 +42,6 @@ Só licenças que permitem uso comercial (CC0, CC-BY 3.0/4.0, OFL...). CC-BY exi
 
 ### Santuário (`feat/santuario-polish`)
 
-### Inimigos e NPCs (`feat/inimigos-npcs`)
+### Vila Cerrada (`feat/vila`)
 
-### Cenário (`feat/cenario`)
+### Cavernas de Cristal (`feat/cavernas`)

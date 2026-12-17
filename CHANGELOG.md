@@ -5,9 +5,9 @@
 ### Frentes em paralelo (17/12): cada branch escreve só na sua seção
 #### Santuário (`feat/santuario-polish`)
 
-#### Inimigos e NPCs (`feat/inimigos-npcs`)
+#### Vila Cerrada (`feat/vila`)
 
-#### Cenário (`feat/cenario`)
+#### Cavernas de Cristal (`feat/cavernas`)
 
 
 ### Added
