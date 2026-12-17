@@ -103,25 +103,38 @@ Este documento consolida a visão macro de design do jogo e evolui a partir do p
 
 ### 2.4. Finais
 
-1. **Final da Chama Restaurada**
-   - Jogador reune fragmentos e restaura Chama Branca para o Conclave.
-   - Mundo volta a uma versão estável; eras inteiras são apagadas.
-   - NPCs “se esquecem” do jogador; estabilidade, mas risco de repetir erros.
+✅ Revisado pelo dev em 17/12 (detalhe e cuidados em `docs/01_game_design/roteiro_subtexto.md`, seção 5.1).
+O final não depende de uma escolha só: o jogo soma, sem mostrar, os **laços** (arcos de personagem fechados,
+ajudas dadas) e os **esquecimentos** (usos do Rito do Alívio, arcos abandonados). A escolha com os Fragmentos diz
+**o que** o Vagante faz; os laços dizem **como** termina. Finais **ruins** vêm de esquecer e de carregar tudo
+sozinho; finais **bons**, de seguir em frente apesar das tragédias (inclusive com o Vagante). Nenhum final mostra
+o fim como alívio ou paz; cada final ruim deixa uma fresta.
 
-2. **Final da Reescrita**
-   - Jogador se alia aos Oráculos, usa fragmentos para reescrever passado e identidades.
-   - Algumas tragédias são evitadas, mas mundo se torna artificial, com livre-arbítrio questionável.
-   - Jogador vira “editor” da realidade.
+1. **Chama Restaurada** (ruim)
+   - O Vagante entrega os fragmentos ao Conclave; a Chama Branca volta.
+   - Mundo estável e sem cor; eras inteiras apagadas.
+   - Os amigos passam pelo Vagante sem reconhecê-lo.
 
-3. **Final do Abismo Desencadeado**
-   - Fragmentos são dissolvidos no Abismo: todas memórias de todas eras se libertam.
-   - Forma atual do mundo começa a se desfazer; todos lembram de tudo.
-   - Ambiguidade: libertação total ou aniquilação.
+2. **Reescrita** (ruim)
+   - Aliança com os Oráculos: os fragmentos reescrevem passado e identidades.
+   - Tragédias evitadas, mas o mundo fica artificial; o Vagante vira "editor" da realidade.
+   - O Cálamo desenha um mapa sem nenhuma marca da Lira e não sabe por que a mão para.
 
-4. **Final do Eco Silencioso (secreto)**
-   - Jogador absorve fragmentos em si, sem usá-los.
-   - Mundo permanece em ruínas, ciclos futuros ficam implícitos.
-   - Jogador se torna um novo “Eco Perfeito” observador, sugerindo repetição de ciclos.
+3. **Eco Silencioso** (ruim; antes "secreto")
+   - O Vagante absorve os fragmentos em si, sozinho, sem usá-los.
+   - Fica imóvel e vira pedra, como os Colossos; um novo Vagante acorda e caminha sobre ele. O ciclo se repete.
+
+4. **Abismo Desencadeado** (bom com laços, ruim sem)
+   - Os fragmentos se dissolvem no Abismo: todos lembram de tudo.
+   - Sem laços: o barulho de tudo lembrado é insuportável e o Vagante fica parado no meio dele.
+   - Com laços: as pessoas se seguram umas nas outras e seguem, o Vagante entre elas.
+
+5. **O Eco que Respondeu** (bom; novo)
+   - Pede muitos laços e nenhum (ou quase nenhum) Rito do Alívio.
+   - O Vagante divide os fragmentos: cada um que ele ajudou carrega uma parte.
+   - Há perda (a Lira não volta; o Vagante pode perder forma, voz ou memória), mas o mundo segue e ele também.
+
+Depois de qualquer final: a mensagem discreta de apoio (créditos, CVV).
 
 ---
 

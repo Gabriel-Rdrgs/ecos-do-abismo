@@ -246,7 +246,7 @@ Todas pequenas, nenhuma explicada por texto. Quem não percebe joga igual.
   proposta está na seção 5.1.
 - **Mensagem final fora da ficção** (etapa 5): a única linha direta do jogo, depois dos créditos, com o CVV.
 
-### 5.1 Estrutura dos finais (proposta para o dev)
+### 5.1 Estrutura dos finais (✅ aprovada pelo dev, 17/12; GDD 2.4)
 
 **O que decide o final não é uma escolha só, no fim. É o que o jogador fez pelo caminho.** Continuar é feito de
 passos pequenos; o final soma esses passos. O jogo não mostra placar nem avisa: quem esquece, esquece sem perceber.
@@ -316,8 +316,7 @@ Tomadas (dev, 17/12):
 - ✅ Oziel guarda a sombra só bem mais adiante, depois da quest dele, e devolve 50% do Eco (seção 4.5).
 - ✅ Finais bons e ruins: ruins vêm de esquecer e não contar com ninguém; bons, de seguir em frente apesar das
   tragédias, inclusive com o Vagante (seção 5.1).
+- ✅ Os cinco finais da seção 5.1 (aprovados e passados ao GDD 2.4).
 
 Em aberto:
-- **D5.** A tabela da seção 5.1: os cinco finais, o novo "O Eco que Respondeu" e o Abismo Desencadeado com duas
-  versões. Isso mexe na visão macro do GDD 2.4: só entra no GDD com o "ok" do dev.
 - **D6.** As falas: o dev corta e reescreve o que não soar verdadeiro, e traz mais conforme o jogo cresce.
