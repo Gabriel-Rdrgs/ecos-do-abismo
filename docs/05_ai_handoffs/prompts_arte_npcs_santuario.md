@@ -183,6 +183,8 @@ Salvar: `assets/source/elowen/elowen_objetos.png`
 ---
 
 ## Cálamo, o Cartógrafo (visual novo)
+> ✅ **Aprovado pelo dev (17/12), com o lenço no rosto** que o gerador acrescentou. Ao gerar poses novas, peça
+> "a dark grey cloth scarf tied over his nose and mouth" para manter igual.
 Mesmas poses e nomes de arquivo de antes (a folha do jogo e o código não mudam). Os objetos antigos (folhas, tinteiro,
 marcas da Lira) continuam.
 
