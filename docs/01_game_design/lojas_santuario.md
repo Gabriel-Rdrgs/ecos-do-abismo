@@ -37,7 +37,7 @@ Fala dela ao vender: "A Chama não se vende. Mas o óleo que a mantém acesa, si
 ## 5. Cálamo — mapas
 - Hoje ele não tem nada para vender (já deu o Santuário e as Ruínas). Quando a Vila existir: **Mapa da Vila, 200 Eco**
   no Santuário (140 Eco se comprado com ele dentro da Vila).
-- Até lá, se você pedir para comprar: "Ainda não comecei nenhum outro. Volte quando eu tiver criado coragem."
+- Até lá, se você pedir para comprar: "Ainda não comecei nenhum outro. Volte quando eu tiver criado coragem." *(feito em 17/12: menu Conversar / Comprar / Sair)*
 
 ## 6. O que vai precisar de arte (prompts em inglês depois da aprovação)
 - 4 ícones de Memória (64 × 64): Luz Reconfortante, Lâmina Sagrada, Leque de Eco, Dardo Errante.

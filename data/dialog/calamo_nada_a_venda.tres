@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="DialogData" format=3]
+
+[ext_resource type="Script" path="res://scripts/systems/dialog_data.gd" id="1_dialog"]
+
+[resource]
+script = ExtResource("1_dialog")
+id = "calamo_nada_a_venda"
+speaker = "Cálamo"
+lines = PackedStringArray("Vender? Ah. Os que eu tinha já são seus.", "Ainda não comecei nenhum outro. Volte quando eu tiver criado coragem.")

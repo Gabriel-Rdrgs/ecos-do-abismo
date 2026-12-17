@@ -7,7 +7,9 @@ class_name Calamo
 ##   prancheta, até o fim da visita. Marca a história ("calamo_met", vai para o save).
 ## - Já conhecido: espera em pé, virado para o player, e gesticula enquanto ele está perto.
 ## - Falar: a 1ª conversa ("calamo_encontro") dá os mapas do Santuário e das Ruínas (CartographerMaps) e
-##   salva; depois ele repete, em roda, as conversas curtas "calamo_conversa_1..3".
+##   salva; depois, falar abre "Conversar / Comprar / Sair" (NpcMenu): Conversar repete, em roda, as
+##   conversas curtas "calamo_conversa_1..3"; Comprar dá a fala de nada à venda ("calamo_nada_a_venda",
+##   lojas_santuario.md seção 5: a loja de mapas de verdade entra com a Vila).
 ## Folha gerada por tools/art/process_art.py `calamo` (CalamoSheet: célula, âncora no chão, linhas).
 
 signal met
@@ -17,6 +19,8 @@ const FLAG := "calamo_met"
 const FLAG_MAPS := "calamo_mapas"
 const FIRST_TALK := "calamo_encontro"
 const TALKS: Array[String] = ["calamo_conversa_1", "calamo_conversa_2", "calamo_conversa_3"]
+const NOTHING_TO_SELL := "calamo_nada_a_venda"
+const KEEPER_NAME := "Cálamo"
 const SHEET_SCALE := 0.5 # a folha tem 2x o tamanho do jogo
 ## Segundos de cada quadro.
 const FRAME_TIME := {
@@ -33,7 +37,7 @@ var anim := ""
 var _frame := 0
 var _loop := false
 var _player: Node2D = null
-var _box: DialogBox = null
+var _box: CanvasLayer = null # DialogBox ou NpcMenu aberto
 static var _talk_index := 0 # roda entre as conversas curtas (não vai para o save)
 
 func _ready() -> void:
@@ -69,35 +73,65 @@ func _unhandled_input(event: InputEvent) -> void:
 		get_viewport().set_input_as_handled()
 		talk()
 
-## Abre a conversa certa (também usado pelos testes).
+## Falar (E / Y): antes dos mapas, o encontro; depois, o menu (também usado pelos testes).
 func talk() -> void:
-	var dialog_id := FIRST_TALK
 	if GameManager.has_flag(FLAG_MAPS):
-		dialog_id = TALKS[_talk_index % TALKS.size()]
-		_talk_index += 1
+		open_menu()
+	else:
+		open_dialog(FIRST_TALK)
+
+## "Conversar / Comprar / Sair".
+func open_menu() -> void:
+	var menu := NpcMenu.open(get_tree(), KEEPER_NAME, [[&"talk", "Conversar"], [&"shop", "Comprar"]])
+	_box = menu
+	menu.chosen.connect(_on_menu_chosen)
+	_hold_while_open()
+
+func _on_menu_chosen(option: StringName) -> void:
+	_box = null
+	match option:
+		&"talk":
+			open_dialog(TALKS[_talk_index % TALKS.size()])
+			_talk_index += 1
+		&"shop":
+			open_dialog(NOTHING_TO_SELL)
+		_:
+			_on_ui_closed()
+
+## Abre uma conversa pelo id.
+func open_dialog(dialog_id: String) -> void:
 	var data := DialogData.find(dialog_id)
 	if data == null:
+		_on_ui_closed()
 		return
-	_box = DialogBox.open(get_tree(), data)
-	_box.closed.connect(_on_talk_closed.bind(dialog_id))
-	process_mode = Node.PROCESS_MODE_ALWAYS # continua animando com o jogo pausado
+	var box := DialogBox.open(get_tree(), data)
+	_box = box
+	box.closed.connect(_on_talk_closed.bind(dialog_id))
+	_hold_while_open()
+
+## Com uma tela aberta (jogo pausado) ele continua animando, virado para o player.
+func _hold_while_open() -> void:
+	process_mode = Node.PROCESS_MODE_ALWAYS
 	if anim == "falando":
 		_face_player()
 		play("falando", true)
 	_update_prompt()
 
 func _on_talk_closed(dialog_id: String) -> void:
-	_box = null
-	process_mode = Node.PROCESS_MODE_INHERIT
 	if dialog_id == FIRST_TALK:
 		for area: String in ["santuario", "ruinas"]:
 			CartographerMaps.give(area)
 		GameManager.set_flag(FLAG_MAPS)
 		GameManager.save_progress()
+	_on_ui_closed()
+	talked.emit(dialog_id)
+
+func _on_ui_closed() -> void:
+	_box = null
+	process_mode = Node.PROCESS_MODE_INHERIT
 	if anim == "falando" and _player == null:
 		_stop_at(0)
 	_update_prompt()
-	talked.emit(dialog_id)
 
 func _update_prompt() -> void:
 	if can_talk():

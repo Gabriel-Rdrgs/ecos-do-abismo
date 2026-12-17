@@ -216,7 +216,7 @@ Itens organizados por prioridade e área. Cada item deve ser pequeno o suficient
 - [ ] Animação própria de arremesso / passar sebo (hoje usa a pose de conjurar)
 - [x] Elowen: Leque de Eco, pergaminho na Fenda Leste, Dardo Errante
 - [ ] Dev: jogar e calibrar o Leque de Eco (de perto, 3 acertos = ~2× o Dardo de Eco por 6 de mana a mais)
-- [ ] Cálamo: fala de "nada à venda" até a Vila
+- [x] Cálamo: menu Conversar / Comprar / Sair; Comprar dá a fala de "nada à venda" até a Vila
 - [x] Ruínas com fundo de 6 camadas (C1b "muito longe": penhascos, o brilho do Abismo e a torre do Santuário)
 - [ ] Santuário S6: viagem do elevador da Fenda (animação) quando a Cidade Afundada e a Chave do Elevador existirem
 - [ ] Abrir as saídas fechadas do Santuário quando as áreas existirem (Pântano na S3, Cavernas na S4, Vila na S5)

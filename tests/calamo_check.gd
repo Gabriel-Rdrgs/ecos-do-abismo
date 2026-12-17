@@ -51,11 +51,33 @@ func _run() -> void:
 	await create_timer(1.2).timeout
 	check(calamo.get("_frame") > 0, "com o player perto, gesticula")
 	calamo.call("talk")
+	var menu: Node = current_scene.get_node_or_null("NpcMenu")
+	check(menu != null and _box() == null, "depois dos mapas: falar abre o menu (Conversar / Comprar / Sair)")
+	if menu != null:
+		menu.call("_choose", &"talk")
+	await create_timer(0.1).timeout
 	var box: Node = _box()
-	check(box != null and box.get("data").get("id") == "calamo_conversa_1", "depois dos mapas: conversa curta")
+	check(box != null and box.get("data").get("id") == "calamo_conversa_1", "Conversar: conversa curta")
 	if box != null:
 		box.call("close")
 	await create_timer(0.5).timeout
+	calamo.call("talk")
+	menu = current_scene.get_node_or_null("NpcMenu")
+	if menu != null:
+		menu.call("_choose", &"shop")
+	await create_timer(0.1).timeout
+	box = _box()
+	check(box != null and box.get("data").get("id") == "calamo_nada_a_venda", "Comprar: nada à venda (ainda)")
+	check(current_scene.get_node_or_null("ShopScreen") == null, "e não abre tela de loja")
+	if box != null:
+		box.call("close")
+	await create_timer(0.5).timeout
+	calamo.call("talk")
+	menu = current_scene.get_node_or_null("NpcMenu")
+	if menu != null:
+		menu.call("_choose", &"")
+	await create_timer(0.3).timeout
+	check(_box() == null and not paused and calamo.call("can_talk"), "Sair fecha e dá para falar de novo")
 	_end()
 
 func _check_first_talk(calamo: Node2D, gm: Node) -> void:
