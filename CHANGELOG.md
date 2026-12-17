@@ -3,6 +3,7 @@
 ## [Unreleased]
 
 ### Added
+- **Vida no ambiente do Santuário**: as velas e os lampiões estão acesos e as chamas tremem, com um brilho quente em volta. Mariposas voam em volta das luzes e se espalham quando você chega perto. Nos fachos de luz flutua poeira dourada. Com a Liriel na Capela, as velas do altar ficam acesas. As Ruínas não mudaram. Teste novo: `tests/santuario_life_check.gd`.
 - **Liriel e Elowen no Santuário** (arte do dev, 17/12): a Irmã Liriel reza ajoelhada diante do altar da Capela e a Sábia Elowen lê ao lado do atril. Quando você chega perto, Liriel se levanta e Elowen fecha o livro; com E / Y elas conversam (encontro + três conversas curtas cada). Quando você se afasta, voltam a rezar e a ler. As lojas vêm depois. Teste novo: `tests/sanctuary_npcs_check.gd`.
 - **Cálamo com visual novo**: capuz, óculos redondos, capa cinza e a lanterna da Lira no cinto, no estilo escuro do jogo. A arte antiga ficou em `assets/source/calamo/v1/`.
 - **Liriel, Elowen e o novo Cálamo (preparação)**: prompts de arte em inglês (`docs/05_ai_handoffs/prompts_arte_npcs_santuario.md`), com o diagnóstico do Cálamo (limpo e marrom demais; o novo tem capuz, óculos trincados e a lanterna da Lira no cinto). Conversas de Liriel e Elowen já escritas em `data/dialog/` (encontro + 3 cada). Elas entram na Praça quando a arte chegar.

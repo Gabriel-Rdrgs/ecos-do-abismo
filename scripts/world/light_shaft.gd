@@ -13,6 +13,8 @@ class_name LightShaft
 ## Quanto o brilho oscila (0 = parado) e a velocidade (ciclos por segundo).
 @export var breathe: float = 0.25
 @export var breathe_speed: float = 0.15
+## Grãos de poeira flutuando dentro do facho (0 = nenhum). O Santuário liga; as Ruínas, não.
+@export var dust: int = 0
 
 var _time: float = 0.0
 
@@ -20,6 +22,37 @@ func _ready() -> void:
 	var mat := CanvasItemMaterial.new()
 	mat.blend_mode = CanvasItemMaterial.BLEND_MODE_ADD
 	material = mat
+	if dust > 0:
+		_add_dust()
+
+## Poeira: grãos claros descendo devagar e balançando, só dentro do facho (somados como luz, como ele).
+func _add_dust() -> void:
+	var p := CPUParticles2D.new()
+	p.name = "Poeira"
+	p.use_parent_material = true
+	p.amount = dust
+	p.lifetime = 9.0
+	p.preprocess = 9.0
+	p.emission_shape = CPUParticles2D.EMISSION_SHAPE_RECTANGLE
+	p.position = Vector2(0, length * 0.45)
+	p.emission_rect_extents = Vector2((top_width + bottom_width) * 0.18, length * 0.42)
+	p.direction = Vector2(0, 1)
+	p.spread = 180.0
+	p.gravity = Vector2(0, 2.5)
+	p.initial_velocity_min = 1.0
+	p.initial_velocity_max = 5.0
+	p.angular_velocity_min = -20.0
+	p.angular_velocity_max = 20.0
+	p.scale_amount_min = 1.2
+	p.scale_amount_max = 2.4
+	p.color = Color(1.0, 0.95, 0.82, 0.8)
+	var ramp := Gradient.new()
+	ramp.set_color(0, Color(1, 1, 1, 0))
+	ramp.add_point(0.25, Color(1, 1, 1, 1))
+	ramp.add_point(0.75, Color(1, 1, 1, 1))
+	ramp.set_color(ramp.get_point_count() - 1, Color(1, 1, 1, 0))
+	p.color_ramp = ramp
+	add_child(p)
 
 func _process(delta: float) -> void:
 	_time += delta
