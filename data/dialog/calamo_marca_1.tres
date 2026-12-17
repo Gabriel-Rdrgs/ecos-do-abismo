@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="DialogData" format=3]
+
+[ext_resource type="Script" path="res://scripts/systems/dialog_data.gd" id="1_dialog"]
+
+[resource]
+script = ExtResource("1_dialog")
+id = "calamo_marca_1"
+speaker = "Cálamo"
+lines = PackedStringArray("Um círculo com uma flecha? Onde?", "...Depois do Guardião.", "É dela. Ela marcava assim para eu achar o caminho. Eu nunca precisei. Até agora.", "Ela passou de quem eu fugi. E deixou a flecha apontando para cima. Para a saída. Para mim.", "> O Cálamo pôs a marca no mapa dele.")

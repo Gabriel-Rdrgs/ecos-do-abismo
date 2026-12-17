@@ -225,7 +225,7 @@ Itens organizados por prioridade e área. Cada item deve ser pequeno o suficient
 - [x] Fenda Leste revisada (17/12): o pergaminho foi para a Torre do Sino (lance D, depois do vão do Dash), o alçapão aparece (a câmera sobe embaixo dele), a Fenda ganhou beiradas quebradas e vento
 - [ ] Arte: o frasco fechado ao lado dos livros da Elowen depois da entrega
 - [ ] Arco da Liriel, etapas 1–2 (a cinza; o Rito do Alívio pede a mecânica 4.2)
-- [ ] Arco do Cálamo, etapas 1–2 (a marca na sacada da sala 3 e a do fundo da Fenda Leste)
+- [x] Arco do Cálamo, etapas 1–2 (17/12): marcas da Lira na sala 9 das Ruínas e no fundo da Fenda Leste (`LiraMark`), conversas `calamo_marca_1`/`_2`, anotações no mapa dele
 - [ ] Arcos: etapas 3–6 junto com cada área nova (Pântano, Cavernas, Fortaleza, Cidade Afundada, Abismo Ígneo)
 - [ ] Sistema de conquistas (platina): proposta de lista, save e tela para o dev aprovar
 - [ ] Ícones de verdade do Frasco de Cristal (vazio e cheio) e da Cinza do Incensário (hoje reusam os das Agulhas e do Sebo)

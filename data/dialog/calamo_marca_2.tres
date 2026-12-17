@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="DialogData" format=3]
+
+[ext_resource type="Script" path="res://scripts/systems/dialog_data.gd" id="1_dialog"]
+
+[resource]
+script = ExtResource("1_dialog")
+id = "calamo_marca_2"
+speaker = "Cálamo"
+lines = PackedStringArray("No fundo da Fenda? Foi aqui que eu voltei.", "Ela foi mais um pouco. Só um pouco.", "Eu achava que tinha ido junto.", "> O Cálamo pôs a marca no mapa dele.")

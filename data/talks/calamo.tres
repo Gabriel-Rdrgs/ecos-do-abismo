@@ -12,7 +12,17 @@ script = ExtResource("2_phase")
 requires = PackedStringArray("calamo_conversa_1", "calamo_conversa_2", "calamo_conversa_3", "guardiao_vencido")
 talks = PackedStringArray("calamo_fase1_1", "calamo_fase1_2")
 
+[sub_resource type="Resource" id="Phase_marca_1"]
+script = ExtResource("2_phase")
+requires = PackedStringArray("calamo_fase1_1", "calamo_fase1_2", "lira_marca_1")
+talks = PackedStringArray("calamo_marca_1")
+
+[sub_resource type="Resource" id="Phase_marca_2"]
+script = ExtResource("2_phase")
+requires = PackedStringArray("calamo_marca_1", "lira_marca_2")
+talks = PackedStringArray("calamo_marca_2")
+
 [resource]
 script = ExtResource("1_talks")
 npc_id = "calamo"
-phases = Array[ExtResource("2_phase")]([SubResource("Phase_encontro"), SubResource("Phase_aprofundamento")])
+phases = Array[ExtResource("2_phase")]([SubResource("Phase_encontro"), SubResource("Phase_aprofundamento"), SubResource("Phase_marca_1"), SubResource("Phase_marca_2")])

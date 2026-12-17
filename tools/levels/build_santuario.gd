@@ -114,6 +114,9 @@ func _run() -> void:
 	deco("deco_entulho.png", cx(75) + 16, fy(8)) # beiradas quebradas da Fenda
 	deco("deco_entulho.png", cx(85) + 16, fy(8))
 	updraft(cx(77), cx(84), fy(14), 300.0) # vento subindo do fundo
+	# 2ª marca da Lira (roteiro 3.8): na parede do fundo da Fenda, a flecha aponta para o leste (as Cavernas).
+	# O Cálamo "ouviu alguma coisa respirar" e voltou; ela desceu e seguiu.
+	lira_mark("lira_marca_2", cx(84) + 10, fy(14), 0.0, 56.0, 80.0) # zona estreita: a lápide fica ao lado
 	deco("deco_entulho.png", cx(93), fy(8)) # a passagem das Cavernas, desmoronada
 	deco("deco_sino_caido.png", cx(89), fy(8)) # um sino que caiu da torre
 	bell_ring(_last_decor(), "chao", &"sino_caido", 2.0)

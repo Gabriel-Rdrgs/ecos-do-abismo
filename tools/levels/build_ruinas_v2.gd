@@ -232,6 +232,9 @@ func _run() -> void:
 	light_shaft(cx(20.5), fy(-7), fy(4))
 	deco("estatua_colosso.png", cx(19), fy(4), true)
 	lore_stone("estela_escolha", cx(5), fy(4))
+	# 1ª marca da Lira (roteiro 3.8, dev 17/12): na face da pedra do pedestal, a flecha aponta para o poço de luz.
+	# Ela passou do Guardião, de quem o Cálamo correu (o mapa dele acaba antes da arena).
+	lira_mark("lira_marca_1", cx(15) + 16, fy(4), -62.0, 30.0)
 	hang("deco_estandarte.png", cx(10), fy(-6))
 	hang("deco_estandarte.png", cx(15), fy(-6))
 	finish("ruinas_09_visao.tscn", 24, fy(-6.5), fy(9))

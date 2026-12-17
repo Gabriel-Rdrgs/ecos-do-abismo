@@ -197,7 +197,7 @@ Regras gerais:
 
 | Personagem | Aprofundamento abre com | Pedido (sidequest) | Desfecho positivo |
 |---|---|---|---|
-| **Cálamo** | ouviu as conversas curtas **e venceu o Guardião** (o jogador passou de onde ele correu) | **As marcas da Lira:** achar as marcas de trilha dela (o "círculo com uma flecha" que ele já deixa escapar). 1ª na sacada da sala 3 das Ruínas (Dash); 2ª no fundo da Fenda Leste (onde ele "voltou"); as outras nas áreas novas, até a lanterna | ele desce, mas pede que o Vagante espere no alto da escada; volta; o último mapa sai com as duas letras. Cada marca achada já rende uma conversa e um traço novo no mapa dele |
+| **Cálamo** | ouviu as conversas curtas **e venceu o Guardião** (o jogador passou de onde ele correu) | **As marcas da Lira:** achar as marcas de trilha dela (o "círculo com uma flecha" que ele já deixa escapar). 1ª na sala 9 das Ruínas (a Câmara da Visão); 2ª no fundo da Fenda Leste (onde ele "voltou"); as outras nas áreas novas, até a lanterna | ele desce, mas pede que o Vagante espere no alto da escada; volta; o último mapa sai com as duas letras. Cada marca achada já rende uma conversa e um traço novo no mapa dele |
 | **Elowen** | ouviu as conversas curtas **e trouxe o pergaminho da Torre do Sino** (ela leu o medo de um escriba e se reconhece) | **A água parada:** trazer água da fonte da velha academia dos Oráculos, no Pântano, num frasco de cristal que ela empresta | diante da água, ela tira a venda e olha: "Não é bonito. Não é rascunho também. É o que tem." Depois passa a ajudar a Liriel |
 | **Liriel** | ouviu as conversas curtas **e ouviu o Cálamo falar da irmã** (ela sabe que o jogador sabe) | **Uma letra do nome:** ela entrega a cinza do incensário ("Não sei por que guardei."); só depois do desfecho da Elowen a sábia aceita ler a cinza | a Elowen lê uma letra do nome queimado. A Liriel põe a letra ao lado da vela, para de oferecer o Rito do Alívio e pede à Elowen que continue lendo, devagar |
 
@@ -281,7 +281,8 @@ Regra das marcas (dev, 17/12): **cada marca da Lira fica logo depois de um lugar
 seguiu.** A 1ª depois do Guardião (de quem ele correu), a 2ª no fundo da Fenda Leste ("Aqui ouvi alguma coisa
 respirar. Voltei."). Cada marca existe no mundo desde o começo: com E, "Um círculo com uma flecha, riscado na
 pedra." e uma marca no save; o Cálamo reage quando o arco chega nela (quem achou antes não perde nada). O risco é
-desenhado no código (pedra arranhada, brilho teal fraco), sem arte nova.
+desenhado no código (pedra arranhada, brilho teal fraco), sem arte nova. **Só as seis do arco** (dev, 17/12):
+nenhuma marca solta pelas outras áreas (Vila, Fortaleza...); cada marca é uma etapa.
 
 #### Se o jogador se afasta (arcos que param)
 - **Liriel:** usar o Rito do Alívio **duas vezes** enquanto o arco dela está aberto: ela esquece a cinza (a
@@ -410,6 +411,7 @@ E a escolha final com os Fragmentos (GDD 2.4) diz **o que** o Vagante faz; os la
 |---|---|
 | Falas novas de Liriel, Elowen e Cálamo (aprofundamento) | ✅ 17/12: fase 1 das conversas por fase (`data/talks/`); abre com as três conversas curtas e o marco de cada um (3.7) |
 | Arco da Elowen, etapas 1–2 (3.8) | 17/12: falas, itens e a água parada prontos; a água fica no **Pântano** (dev) e o pedido entra quando a área existir |
+| Arco do Cálamo, etapas 1–2 (3.8) | ✅ 17/12: as duas marcas no mundo (`LiraMark`), as conversas `calamo_marca_1` e `_2` e as anotações no mapa dele |
 | Base das sidequests (3.7) | ✅ 17/12: marca `guardiao_vencido`, itens Frasco de Cristal (vazio e cheio) e Cinza do Incensário; as sidequests vêm na ordem Elowen → Liriel → Cálamo |
 | Visão e estelas | lotes 3.5 e 3.6 |
 | Oziel e Ilma (cena, arte, falas) | 4.2+, um por vez (precisam de arte: prompts em inglês) |

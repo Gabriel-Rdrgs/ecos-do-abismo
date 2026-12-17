@@ -20,6 +20,8 @@ const MAPS: Dictionary = {
 			{"scene": "res://scenes/world/ruinas/ruinas_04_salao.tscn", "at": Vector2(40, 35), "text": "Os colossos não dormem. Fingem."},
 			{"scene": "res://scenes/world/ruinas/ruinas_05_corredor.tscn", "at": Vector2(30, 31), "text": "As correntes rangem antes da laje cair.\nEscute."},
 			{"scene": "res://scenes/world/ruinas/ruinas_07_ancora_colosso.tscn", "at": Vector2(4, -14), "text": "Descanse antes do Guardião.\nEu não descansei. Por isso corri."},
+			# as marcas da Lira (roteiro 3.8): aparecem depois que o Cálamo fala da marca
+			{"scene": "res://scenes/world/ruinas/ruinas_09_visao.tscn", "at": Vector2(12, 4), "text": "Ela passou daqui.\nEu não.", "requires": "calamo_marca_1"},
 		],
 	},
 	"santuario": {
@@ -30,6 +32,7 @@ const MAPS: Dictionary = {
 			{"scene": "res://scenes/world/santuario/santuario_01_escada.tscn", "at": Vector2(38, 30), "text": "Contei 212 degraus.\nNa volta, 211."},
 			{"scene": "res://scenes/world/santuario/santuario_02_praca.tscn", "at": Vector2(-40, 38), "text": "Liriel cura. Elowen pergunta. Eu desenho.\nCada um foge do seu jeito."},
 			{"scene": "res://scenes/world/santuario/santuario_04_fenda.tscn", "at": Vector2(30, 6), "text": "Aqui ouvi alguma coisa respirar.\nVoltei."},
+			{"scene": "res://scenes/world/santuario/santuario_04_fenda.tscn", "at": Vector2(70, 12), "text": "Ela foi mais um pouco.\nSó um pouco.", "requires": "calamo_marca_2"},
 			{"scene": "res://scenes/world/santuario/santuario_05_torre.tscn", "at": Vector2(62, 30), "text": "O elevador ainda obedece.\nNão pergunte a quem."},
 		],
 	},
@@ -47,13 +50,15 @@ static func has_any() -> bool:
 			return true
 	return false
 
-## Anotações que o jogador já pode ler (as dos mapas que ele tem). Cada uma: scene, at (tiles), text.
+## Anotações que o jogador já pode ler (as dos mapas que ele tem). Cada uma: scene, at (tiles), text e,
+## opcional, requires (marca da história: a nota só aparece com ela, ex.: as marcas da Lira).
 static func notes() -> Array[Dictionary]:
 	var out: Array[Dictionary] = []
 	for area: String in MAPS:
 		if GameManager.has_flag(MAPS[area]["flag"]):
 			for n: Dictionary in MAPS[area].get("notes", []):
-				out.append(n)
+				if GameManager.has_flag(str(n.get("requires", ""))) or not n.has("requires"):
+					out.append(n)
 	return out
 
 ## Dá o mapa da área (marca da história).
