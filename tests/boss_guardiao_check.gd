@@ -16,7 +16,7 @@ extends SceneTree
 ## - anti-pogo: 2 quiques na cabeça em 2 s -> o próximo golpe é o corte ascendente (hitbox acima dele);
 ## - com 50% da vida: ajoelha (invulnerável, a vida para na metade), levanta na fase 2 (fumaça);
 ## - fase 2: passo de sombra (a poça persegue o player, trava perto dele e ele sai golpeando) e investida dupla;
-## - morte: porta abre, barra some, o corpo sai da cena depois da animação.
+## - morte: porta abre, marca "guardiao_vencido", barra some, o corpo sai da cena depois da animação.
 ## - música: a das Ruínas antes da luta; ao acordar, a fase 1; ao ajoelhar, a fase 2 entra no começo do
 ##   próximo compasso (6 s); na morte some, e depois de um silêncio volta a das Ruínas.
 ## Sem tipos do jogo (ver room_transition_check.gd).
@@ -454,6 +454,7 @@ func _check_death() -> void:
 	check(gate_before and bool(b.get("is_dead")), "Morre na fase 2")
 	await wait(0.2)
 	check(not current_scene.has_node("BossGate"), "A porta da arena abre")
+	check(bool(root.get_node("GameManager").call("has_flag", "guardiao_vencido")), "Vencer grava a marca guardiao_vencido")
 	check(_boxes_on().is_empty(), "Morto: nenhuma hitbox ligada")
 	var audio: Node = root.get_node("AudioManager")
 	check(audio.call("music_id") == &"", "Morte: a música do chefe some")

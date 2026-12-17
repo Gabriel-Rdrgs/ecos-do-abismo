@@ -9,7 +9,8 @@ const ORDER: Array[String] = [
 	# Consumíveis
 	"lasca_de_ambar", "agulhas_de_cristal", "sebo_consagrado", "sebo_de_lampadario",
 	# Objetos: chaves e materiais
-	"mapa_ruinas", "mapa_santuario", "pergaminho_selado", "ambar_de_colosso",
+	"mapa_ruinas", "mapa_santuario", "pergaminho_selado", "frasco_de_cristal", "frasco_com_agua", "cinza_do_incensario",
+	"ambar_de_colosso",
 	# Habilidades
 	"dash",
 	# Recursos (fora da grade)

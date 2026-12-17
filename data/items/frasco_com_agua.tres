@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Script" path="res://scripts/systems/item_data.gd" id="1_item"]
+[ext_resource type="Texture2D" path="res://assets/ui/consumiveis/icone_agulhas_de_cristal.png" id="2_icon"]
+
+[resource]
+script = ExtResource("1_item")
+id = "frasco_com_agua"
+display_name = "Frasco com Água Parada"
+icon = ExtResource("2_icon")
+description = "Água do antigo poço das Ruínas. Leve para a Sábia Elowen, no Santuário."
+lore = "Não se mexe, nem quando você corre. Parece esperar alguém olhar para ela."
+category = 1
+owned_flag = "elowen_frasco_cheio"
+gone_flag = "elowen_agua_entregue"

@@ -9,7 +9,7 @@ talks = PackedStringArray("calamo_conversa_1", "calamo_conversa_2", "calamo_conv
 
 [sub_resource type="Resource" id="Phase_aprofundamento"]
 script = ExtResource("2_phase")
-requires = PackedStringArray("calamo_conversa_1", "calamo_conversa_2", "calamo_conversa_3")
+requires = PackedStringArray("calamo_conversa_1", "calamo_conversa_2", "calamo_conversa_3", "guardiao_vencido")
 talks = PackedStringArray("calamo_fase1_1", "calamo_fase1_2")
 
 [resource]

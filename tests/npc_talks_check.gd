@@ -5,7 +5,9 @@ extends SceneTree
 ##     godot --headless --path . -s res://tests/npc_talks_check.gd
 ## Confere:
 ## - toda conversa das fases de Liriel, Elowen e Cálamo existe em data/dialog/;
-## - fase 0: as conversas curtas na ordem; ouvidas as três, abre a fase 1 (aprofundamento), que vem primeiro;
+## - fase 0: as conversas curtas na ordem; o aprofundamento (fase 1) só abre com as três E o marco de cada um
+##   (Liriel: ouviu o Cálamo falar da irmã; Elowen: o pergaminho; Cálamo: o Guardião vencido), e vem primeiro;
+## - vencer o Guardião grava a marca "guardiao_vencido"; save antigo (só a porta da arena) ganha a marca ao carregar;
 ## - depois de ouvir tudo, a roda junta as duas fases; uma fase com replaces_previous tira as antigas;
 ## - na praça: falar com a Liriel e fechar a caixa marca a conversa como ouvida (e isso vai para o save);
 ## - o Cálamo também usa as fases.
@@ -49,7 +51,9 @@ func _run() -> void:
 	check(liriel.call("next") == "liriel_conversa_2", "ouvida a 1ª, vem a 2ª")
 	liriel.call("heard", "liriel_conversa_2")
 	liriel.call("heard", "liriel_conversa_3")
-	check(int(liriel.call("phase")) == 1, "ouvidas as três: abre a fase 1 (aprofundamento)")
+	check(int(liriel.call("phase")) == 0, "ouvidas as três, sem o marco: ainda a fase 0")
+	gm.call("set_flag", "calamo_fase1_1")
+	check(int(liriel.call("phase")) == 1, "ouvidas as três e o Cálamo falou da irmã: abre a fase 1")
 	check(liriel.call("next") == "liriel_fase1_1", "a conversa nova vem primeiro")
 	liriel.call("heard", "liriel_fase1_1")
 	liriel.call("heard", "liriel_fase1_2")
@@ -83,6 +87,7 @@ func _run() -> void:
 	check(npc != null, "Liriel na praça")
 	if npc != null:
 		gm.call("set_flag", "liriel_encontro")
+		gm.call("set_flag", "calamo_fase1_1")
 		player.global_position = npc.global_position + Vector2(40, -20)
 		await create_timer(1.5).timeout
 		for expected in ["liriel_conversa_1", "liriel_conversa_2", "liriel_conversa_3", "liriel_fase1_1"]:
@@ -99,7 +104,25 @@ func _run() -> void:
 	gm.call("set_flag", "calamo_conversa_1")
 	gm.call("set_flag", "calamo_conversa_2")
 	gm.call("set_flag", "calamo_conversa_3")
-	check(calamo.call("next") == "calamo_fase1_1", "Cálamo: ouvidas as três, vem o aprofundamento")
+	check(int(calamo.call("phase")) == 0, "Cálamo: só as três conversas não bastam")
+	gm.call("set_flag", "guardiao_vencido")
+	check(int(calamo.call("phase")) == 1, "Cálamo: ouvidas as três e o Guardião vencido, abre o aprofundamento")
+
+	var elowen: Resource = talks_script.call("find", "elowen")
+	for i in [1, 2, 3]:
+		gm.call("set_flag", "elowen_conversa_%d" % i)
+	check(int(elowen.call("phase")) == 0, "Elowen: sem o pergaminho, ainda a fase 0")
+	gm.call("set_flag", "elowen_pergaminho_dardo_errante")
+	check(int(elowen.call("phase")) == 1, "Elowen: com o pergaminho entregue, abre a fase 1")
+
+	# --- A marca do Guardião ---
+	var boss_script: GDScript = load("res://scripts/enemy/boss_guardiao.gd")
+	check(boss_script.get_script_constant_map().get("DEFEATED_FLAG") == "guardiao_vencido", "o Guardião tem a marca DEFEATED_FLAG")
+	gm.call("new_game")
+	var gate_key: String = gm.get("GUARDIAN_GATE_KEY")
+	var old_save := {"scene": PRACA, "collected_items": [gate_key], "story_flags": []}
+	gm.call("_load_save_state", old_save)
+	check(gm.call("has_flag", "guardiao_vencido"), "save antigo com a porta da arena: ganha a marca ao carregar")
 	print("FALHAS: %d" % fails)
 	quit(fails)
 

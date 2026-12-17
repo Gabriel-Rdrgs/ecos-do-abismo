@@ -19,6 +19,8 @@ const ROOM_FADE_IN_TIME: float = 0.4
 const ROOM_EXIT_FADE_DELAY: float = 0.15
 ## Separa a cena do caminho do nó nas chaves de lit_checkpoints e collected_items.
 const KEY_SEPARATOR: String = "::"
+## A porta da arena do Guardião no save (para dar a marca "guardiao_vencido" a saves antigos).
+const GUARDIAN_GATE_KEY: String = "res://scenes/world/ruinas/ruinas_08_arena.tscn::BossGate"
 ## Marco de destino no mapa (deixado por uma visão): story flag "destino::<cena>"; some ao entrar na sala.
 const DESTINATION_PREFIX: String = "destino::"
 
@@ -479,6 +481,9 @@ func _load_save_state(data: Dictionary) -> void:
         mapped_rooms.append(str(room))
     for flag: Variant in data.get("story_flags", []):
         story_flags.append(str(flag))
+    # saves de antes da marca: o Guardião vencido ficava só como a porta da arena "coletada"
+    if collected_items.has(GUARDIAN_GATE_KEY) and not story_flags.has(BossGuardiao.DEFEATED_FLAG):
+        story_flags.append(BossGuardiao.DEFEATED_FLAG)
 
     var lost: Variant = data.get("lost_eco")
     if lost is Dictionary and int((lost as Dictionary).get("amount", 0)) > 0:

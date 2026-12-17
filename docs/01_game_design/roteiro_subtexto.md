@@ -323,7 +323,8 @@ E a escolha final com os Fragmentos (GDD 2.4) diz **o que** o Vagante faz; os la
 
 | O quê | Quando |
 |---|---|
-| Falas novas de Liriel, Elowen e Cálamo (aprofundamento) | ✅ 17/12: fase 1 das conversas por fase (`data/talks/`), abre depois de ouvir as três conversas curtas; desfecho quando houver os eventos |
+| Falas novas de Liriel, Elowen e Cálamo (aprofundamento) | ✅ 17/12: fase 1 das conversas por fase (`data/talks/`); abre com as três conversas curtas e o marco de cada um (3.7) |
+| Base das sidequests (3.7) | ✅ 17/12: marca `guardiao_vencido`, itens Frasco de Cristal (vazio e cheio) e Cinza do Incensário; as sidequests vêm na ordem Elowen → Liriel → Cálamo |
 | Visão e estelas | lotes 3.5 e 3.6 |
 | Oziel e Ilma (cena, arte, falas) | 4.2+, um por vez (precisam de arte: prompts em inglês) |
 | Névoa e laços | 4.2+ (sistema pequeno: `GameManager` conta mortes seguidas, a HUD desenha) |

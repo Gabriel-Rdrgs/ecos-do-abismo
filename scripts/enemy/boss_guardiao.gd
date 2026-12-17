@@ -1,6 +1,9 @@
 extends EnemyBase
 class_name BossGuardiao
 
+## Marca da história quando ele cai (BossGate): abre falas e sidequests (roteiro_subtexto.md, seção 3.7).
+const DEFEATED_FLAG := "guardiao_vencido"
+
 ## Guardião das Sombras: chefe das Ruínas Cinzentas (sala 8, arena).
 ## Todo golpe tem uma pose de aviso própria (dá para ler), mas não dá para fugir só andando para trás:
 ## o golpe largo avança e alcança longe, e perto ele sorteia entre o golpe largo e a investida. Design completo: docs/05_ai_handoffs/prompts_arte_guardiao.md.

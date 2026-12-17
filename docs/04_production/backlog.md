@@ -218,6 +218,12 @@ Itens organizados por prioridade e área. Cada item deve ser pequeno o suficient
 - [x] Finais bons e ruins aprovados (17/12): GDD 2.4 e roteiro do subtexto, seção 5.1
 - [x] Reescrita dos textos em lotes (3.2–3.6, guia de escrita): itens, memórias, falas de NPC, estelas e cutscenes (17/12)
 - [x] Conversas por fase (4.2, passo 1): `NpcTalks`/`TalkPhase`, `data/talks/`, aprofundamento de Liriel, Elowen e Cálamo (17/12)
+- [x] Condições do aprofundamento (4.2, passo 2): marca `guardiao_vencido` (com migração de saves antigos), marco de cada NPC na fase 1, itens Frasco de Cristal (vazio e cheio) e Cinza do Incensário (17/12)
+- [ ] Sidequest da Elowen, "A água parada" (frasco emprestado, poço da sala 7 das Ruínas, desfecho: tira a venda)
+- [ ] Sidequest da Liriel, "Uma letra do nome" (cinza do incensário, letra "L"; Rito do Alívio entre aprofundamento e desfecho)
+- [ ] Sidequest do Cálamo, "As marcas da Lira" (sacada da sala 3, Fenda Leste; desce, mas não sozinho)
+- [ ] Sistema de conquistas (platina): proposta de lista, save e tela para o dev aprovar
+- [ ] Ícones de verdade do Frasco de Cristal (vazio e cheio) e da Cinza do Incensário (hoje reusam os das Agulhas e do Sebo)
 - [ ] Etapa 2: conferir no jogo o mapa em branco até o Cálamo + save (o grosso entrou no passo 1.5)
 - [ ] Animação própria de arremesso / passar sebo (hoje usa a pose de conjurar)
 - [x] Elowen: Leque de Eco, pergaminho na Fenda Leste, Dardo Errante
