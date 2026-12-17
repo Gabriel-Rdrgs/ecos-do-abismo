@@ -100,6 +100,8 @@ func _run() -> void:
 	deco("deco_bacia_lotus.png", cx(114), fy(24))
 	hang("deco_estandarte.png", cx(8), fy(14))
 	hang("deco_estandarte.png", cx(116), fy(14))
+	fireflies(Vector2(cx(24), fy(24) - 70.0), Vector2(420, 110), 8) # sob os arcos dos terraços
+	fireflies(Vector2(cx(98), fy(24) - 70.0), Vector2(420, 110), 8)
 	finish("santuario_02_praca.tscn", 120, fy(0), fy(27))
 
 	# S3. Passagem Oeste (4 x 0,8 telas): colunata que desce para o oeste, rumo ao Pântano. Poça funda no
@@ -115,6 +117,8 @@ func _run() -> void:
 	deco("estatua_colosso.png", cx(34), fy(9), true)
 	deco("estatua_colosso.png", cx(80), fy(8), true)
 	hang("deco_estandarte.png", cx(60), fy(-1))
+	fireflies(Vector2(cx(20), fy(10) - 70.0), Vector2(520, 110), 12) # sob a colunata
+	fireflies(Vector2(cx(78), fy(8) - 70.0), Vector2(360, 100), 8)
 	finish("santuario_03_passagem.tscn", 96, fy(-1.5), fy(12.5))
 
 	# S4. Fenda Leste (4 x 0,75 telas): o elevador parado (falta a chave da Vila), o alçapão selado no teto
@@ -141,6 +145,7 @@ func _run() -> void:
 	velas(cx(70), fy(8))
 	deco("estatua_colosso.png", cx(48), fy(8), true)
 	hang("deco_estandarte.png", cx(20), fy(-2))
+	fireflies(Vector2(cx(80) + 16.0, fy(14) - 60.0), Vector2(150, 80), 6) # o fundo da Fenda, no escuro (vão: colunas 77–83)
 	finish("santuario_04_fenda.tscn", 96, fy(-2.5), fy(14.5))
 
 	# S5. Torre do Sino (2 x 5,2 telas): cinco lances até o andar da Vila (porta fechada até a Vila existir).
@@ -207,6 +212,7 @@ func velas(x: float, y: float, moths := 2) -> void:
 		pts.append(p - Vector2(33, 60)) # textura -> local do sprite (a base está no chão)
 	_flames(s, pts, 9.0, 18.0)
 	_moths(s, Vector2(37, 10) - Vector2(33, 60), moths)
+	warm_light(s.position + (Vector2(33, 20) - Vector2(33, 60)) * s.scale, 80.0, 0.3)
 
 ## Lampião aceso: chaminha e o vidro todo brilhando, e mariposas.
 func lampiao(x: float, y: float, moths := 3) -> void:
@@ -217,6 +223,37 @@ func lampiao(x: float, y: float, moths := 3) -> void:
 	f.set("halo_center", glass)
 	f.set("halo_radius", 40.0)
 	_moths(s, glass, moths)
+	warm_light(s.position + glass * s.scale, 120.0, 0.4)
+
+## Luz quente que treme (SantuarioWarmLight) num ponto do mundo.
+func warm_light(pos: Vector2, radius: float, energy: float) -> void:
+	var l := PointLight2D.new()
+	l.name = "LuzQuente%d" % room.get_node("Decor").get_child_count()
+	l.set_script(load("res://scripts/world/santuario_warm_light.gd"))
+	l.position = pos
+	own(l, room.get_node("Decor"))
+	l.set("radius", radius)
+	l.set("base_energy", energy)
+
+## Vagalumes de eco (SantuarioFireflies) numa área (centro, tamanho em px).
+func fireflies(center: Vector2, size: Vector2, n := 10) -> void:
+	var f := Node2D.new()
+	f.name = "Vagalumes%d" % room.get_node("Decor").get_child_count()
+	f.set_script(load("res://scripts/world/santuario_fireflies.gd"))
+	f.position = center
+	own(f, room.get_node("Decor"))
+	f.set("area", size)
+	f.set("count", n)
+
+## Fecha a sala: antes, os estandartes ganham o balanço do vento (SantuarioSway).
+func finish(file: String, w: int, limit_top: float, limit_bottom: float, limit_right := -1.0) -> void:
+	for d: Node in room.get_node("Decor").get_children():
+		if d.name.begins_with("PenduradoDecoEstandarte"):
+			var sway := Node2D.new()
+			sway.name = "Balanco"
+			sway.set_script(load("res://scripts/world/santuario_sway.gd"))
+			own(sway, d)
+	super.finish(file, w, limit_top, limit_bottom, limit_right)
 
 func _flames(sprite: Sprite2D, pts: PackedVector2Array, height: float, glow: float) -> Node2D:
 	var f := Node2D.new()
@@ -284,6 +321,8 @@ func _last_decor() -> Node2D:
 func begin_room(node_name: String, map_file: String) -> void:
 	begin(node_name)
 	room.set("ambience", &"santuario")
+	# a pedra envelhecida (só no Santuário): material da arte do terreno
+	(room.get_node("Terrain/Art") as CanvasItem).material = load("res://assets/shaders/santuario_pedra_gasta.tres")
 	load_map(map_file)
 	place_marks()
 
