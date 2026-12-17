@@ -102,6 +102,7 @@
 - Roteiro (`docs/01_game_design/roteiro_cutscenes.md`) e prompts das imagens (`docs/05_ai_handoffs/prompts_arte_cutscenes.md`).
 
 ### Changed
+- **Fogo do Abismo refeito** (pedido do dev: as chamas das Ruínas pareciam coladas por cima do jogo): as chamas em pixel art, todas iguais e em fileira, e as brasas quadradas saíram. No lugar, um fogo pintado no mesmo traço da chama da Âncora do Santuário: um leito de brasas no fundo, línguas de alturas diferentes que respiram e se entortam, miolo amarelo e pontas vermelhas, fumaça escura subindo, brasas redondas que balançam no ar quente e uma luz que tremula e pinta de laranja os tijolos em volta do buraco. Salas 0 e 5 das Ruínas.
 - **Textos, lote 5 (cutscenes)**: na visão das Ruínas, "Nenhum coração foi feito para carregar tudo sozinho." A intro ficou como estava. Com isso, todos os textos atuais passaram pelo guia de escrita.
 - **Textos, lote 4 (estelas e anotações)**: a Estela do Santuário passa a falar com "você", como o resto do jogo; as outras estelas e as anotações do Cálamo já estavam no tom.
 - **Textos, lote 3 (falas de NPC)**, pelo guia de escrita: Liriel ("Quando o peso dobrar seus ombros, volte."), Elowen ganha uma fala sobre o que os olhos mostram (primeira semente do reflexo dela) e o encontro do Cálamo ficou mais curto. As outras falas já estavam no tom.

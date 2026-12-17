@@ -34,7 +34,6 @@ const LINES: Array = [
 	["linha", "\"Thick Fog\" — LFA"],
 	["linha", "\"Smoke Vapor Particles\" — Fupi"],
 	["linha", "\"Particle Pack\" — Kenney"],
-	["linha", "\"Fire FX - Burning Fire Animation\" — Mikodrak"],
 	["nota", "CC0 — OpenGameArt e kenney.nl"],
 	["espaco", ""],
 
