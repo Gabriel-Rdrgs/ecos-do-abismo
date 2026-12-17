@@ -108,7 +108,8 @@ O Eco-Vagante **não fala**. Os outros falam com ele, e ele ouve. É isso que o 
 ## 6. Texto funcional
 
 Claro primeiro, bonito se der.
-- **Descrição de item:** `Tipo. Efeito com números. Condição.` Ex.: "Consumível. Arremessa uma agulha reta e
+- **Descrição de item** (✅ dev, 17/12: **só funcional**; a imagem fica toda na `lore`, sem repetir):
+  `Tipo. Efeito com números. Condição.` Ex.: "Consumível. Arremessa uma agulha reta e
   rápida: 18 de dano físico. Não gasta mana."
 - **Dica de tutorial:** verbo + condição, a tecla vem do `ActionPrompt` (nunca a letra escrita à mão). Ex.:
   "Aparar: no instante do golpe".
