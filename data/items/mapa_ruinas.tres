@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Script" path="res://scripts/systems/item_data.gd" id="1_item"]
+[ext_resource type="Texture2D" path="res://assets/ui/objetos/icone_mapa.png" id="2_icon"]
+
+[resource]
+script = ExtResource("1_item")
+id = "mapa_ruinas"
+display_name = "Mapa das Ruínas Cinzentas"
+icon = ExtResource("2_icon")
+description = "Desenhado pelo Cálamo. Abra o inventário (aba Mapa) para ver as salas que ele percorreu e as anotações na margem."
+lore = "Ele parou antes do Guardião. O traço treme onde ele começou a correr."
+category = 1
+owned_flag = "mapa_ruinas"

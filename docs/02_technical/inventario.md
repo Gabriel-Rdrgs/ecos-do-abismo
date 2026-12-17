@@ -1,6 +1,6 @@
 # Inventário v2: arquitetura (proposta, 17/12)
 
-Status: **aguardando aprovação do dev**. Nada daqui foi implementado ainda.
+Status: **aprovado pelo dev (17/12)**; implementando em passos (ver seção 3).
 Pedido do dev (17/12): inventário em abas, estilo Souls; itens como Resource; um autoload de inventário com
 sinais; save; tela para **equipar consumíveis no cinto** (ter 10 tipos e alternar só entre 2); a aba Mapa fica
 **em branco, com um aviso**, até o Cálamo dar os mapas iniciais (ele continua dando de graça).
@@ -26,7 +26,8 @@ consumíveis não aparecem).
 
 ### 2.1 Dados: um tipo base para tudo que aparece no inventário
 - `ItemData` ganha:
-  - `category` (enum `ItemData.Category`: `CONSUMABLE`, `KEY`, `MATERIAL`, `ABILITY`; as Memórias têm aba própria);
+  - `category` (enum `ItemData.Category`: `CONSUMABLE`, `KEY`, `MATERIAL`, `ABILITY`, `RESOURCE` (Eco e Fragmentos:
+    fora da grade); as Memórias têm aba própria; a aba **Objetos** junta `KEY` e `MATERIAL`);
   - `max_carry` (0 = sem limite);
   - `owned_flag` (itens-chave que são uma marca da história, ex.: os mapas: o item "existe" se a marca existe. Não
     duplica estado).
@@ -34,7 +35,9 @@ consumíveis não aparecem).
   `lore`, `max_carry` já têm os mesmos nomes, então os `.tres` continuam valendo). Fica só com o que é dele
   (efeito, projétil, encantamento, som).
 - `MemoryData` **não muda**: memórias não se acumulam e já têm dono (`PlayerMemories`).
-- Itens novos de dados: `data/items/mapa_santuario.tres`, `mapa_ruinas.tres` (categoria KEY, `owned_flag`).
+- Itens novos de dados: `data/items/mapa_santuario.tres`, `mapa_ruinas.tres` (categoria KEY, `owned_flag`) e
+  `pergaminho_selado.tres` (`owned_flag` = pegou, `gone_flag` = entregou à Elowen). Ícone provisório do mapa em
+  `assets/ui/objetos/icone_mapa.png` (`placeholder_icons.py`).
 - `ItemCatalog` (estática, como `MemoryCatalog`): `find(id)` procura em `data/items` e `data/consumables`;
   `all(category)`.
 
@@ -74,12 +77,14 @@ Inventory (autoload, scripts/autoload/inventory.gd)
 ### 2.4 Tela: abas no estilo Souls
 Uma faixa de abas só, com o Mapa no fim:
 
-**Consumíveis · Memórias · Chaves · Materiais · Habilidades · Mapa**
+**Consumíveis · Memórias · Objetos · Habilidades · Mapa**
 
-(O nome "Relíquias" já é um tipo de Memória no jogo. Por isso a aba de objetos importantes se chama **Chaves**.)
+(✅ dev, 17/12: "Objetos" junta chaves, mapas e materiais; hoje o único material é o Âmbar de Colosso. Quando
+chegarem o Tecelão Kael ou melhorias de arma, "Materiais" vira aba própria: os dados já separam KEY e MATERIAL.
+"Relíquias" não serve de nome: já é um tipo de Memória no jogo.)
 
 ```
- [LB] Consumíveis  Memórias  Chaves  Materiais  Habilidades  Mapa [RB]        Eco 1.240
+ [LB] Consumíveis  Memórias  Objetos  Habilidades  Mapa [RB]                 Eco 1.240
 ┌──────────────────────────────┐ ┌─────────────────────────────────────┐
 │ ▣ ▣ ▣ ▣ ▣                    │ │ [ícone]  Agulhas de Cristal          │
 │ ▣ ▣ ▣                        │ │          Consumível · 7 / 10         │
@@ -120,7 +125,7 @@ Mudança: hoje o direcional ←/→ troca de aba; na grade ele passa a mover a s
   consumíveis que o jogador tinha, na ordem de antes (fica como estava).
 
 ## 3. Passos (um commit cada, com teste)
-1. **1.2 Dados:** `ItemData.category/max_carry/owned_flag`, `ConsumableData extends ItemData`, `ItemCatalog`,
+1. ✅ **1.2 Dados** (17/12; teste `tests/item_catalog_check.gd`): `ItemData.category/max_carry/owned_flag`, `ConsumableData extends ItemData`, `ItemCatalog`,
    itens dos mapas. Nada muda no jogo. Teste: catálogo acha tudo, categorias certas.
 2. **1.3 Autoload `Inventory`** + migração dos consumíveis e do Âmbar de Colosso + save v3 com conversão.
    Teste: comprar, usar, morrer, trocar de sala, salvar/carregar, save antigo.
@@ -134,4 +139,4 @@ Mudança: hoje o direcional ←/→ troca de aba; na grade ele passa a mover a s
 1. ✅ (dev, 17/12) Âmbar removível do cinto, mas sempre no topo da lista de Consumíveis.
 2. ✅ (dev, 17/12) 5 espaços no cinto.
 3. ✅ (dev, 17/12) Consumíveis se equipam em qualquer lugar.
-4. Aberta: abas "Chaves" e "Materiais" (hoje o único material é o Âmbar de Colosso; ver a resposta ao dev).
+4. ✅ (dev, 17/12) Uma aba "Objetos" (chaves, mapas, materiais) por enquanto.

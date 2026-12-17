@@ -10,3 +10,4 @@ display_name = "Dash"
 icon = ExtResource("2_icon")
 description = "Shift: um avanço rápido que cruza vãos e escapa de golpes. Gasta stamina."
 lore = "Dizem que o Colosso Veloz não corria: ele esquecia a distância."
+category = 3

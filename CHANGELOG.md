@@ -3,6 +3,7 @@
 ## [Unreleased]
 
 ### Added
+- **Inventário v2, passo 1 (dados)**: todo item tem categoria (Consumível, Objeto, Habilidade...) e limite; os consumíveis viram um tipo de item; `ItemCatalog` lista os itens por aba. Itens novos para a aba Objetos: os dois mapas do Cálamo e o Pergaminho Selado (somem/aparecem pelas marcas da história). Nada muda no jogo ainda.
 - **NPCs cumprimentam antes do menu**: Liriel, Elowen e Cálamo dizem uma fala curta (4 por NPC, uma por visita) no alto da placa; as opções entram depois, em cascata (E pula a fala).
 - **Telas animadas** (`UiAnim`): menu de NPC, conversa, loja, pausa (e Som) e inventário/mapa aparecem com fade e um deslize curto para cima; listas entram em cascata; ao fechar, todas somem descendo (na pausa e no inventário o jogo volta na hora, a tela termina de sumir por cima).
 - **Cálamo: "nada à venda"**: depois de dar os mapas, falar com ele abre o mesmo menu da Liriel e da Elowen (Conversar / Comprar / Sair). Conversar repete as conversas curtas; Comprar dá a fala "Ainda não comecei nenhum outro. Volte quando eu tiver criado coragem." (`calamo_nada_a_venda`). A loja de mapas de verdade entra com a Vila.

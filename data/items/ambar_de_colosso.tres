@@ -10,3 +10,4 @@ display_name = "Âmbar de Colosso"
 icon = ExtResource("2_icon")
 description = "Âmbar bruto, tirado de um Veio de Âmbar. Queime-o numa Âncora de Eco para ganhar uma Lasca de Âmbar a mais."
 lore = "Pesa mais do que deveria. Dizem que o âmbar dos gigantes guarda um último pensamento, e que é isso que pesa."
+category = 2

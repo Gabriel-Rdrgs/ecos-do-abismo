@@ -139,9 +139,24 @@ def errante():
     return im.resize((64, 64), Image.LANCZOS)
 
 
+def mapa():
+    """Objeto: mapa enrolado pela metade (papel envelhecido, traço a tinta)."""
+    n = 64 * S
+    im = Image.new("RGBA", (n, n), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    d.polygon([(10 * S, 16 * S), (50 * S, 12 * S), (54 * S, 46 * S), (14 * S, 52 * S)], fill=(214, 198, 160, 255),
+              outline=(96, 78, 52, 255))
+    for x0, y0, x1, y1 in [(18, 22, 30, 26), (30, 26, 34, 38), (34, 38, 46, 36), (22, 40, 30, 44)]:
+        d.line([(x0 * S, y0 * S), (x1 * S, y1 * S)], fill=(70, 56, 40, 255), width=S)
+    d.ellipse([44 * S, 8 * S, 58 * S, 50 * S], fill=(186, 168, 128, 255), outline=(96, 78, 52, 255), width=S)
+    d.ellipse([48 * S, 12 * S, 54 * S, 46 * S], fill=(150, 132, 96, 255))
+    return im.resize((64, 64), Image.LANCZOS)
+
+
 if __name__ == "__main__":
-    # Todos os ícones da loja já têm arte de verdade (process_art.py loja). Este script fica
-    # como referência para provisórios de itens futuros.
-    ui = os.path.join(OUT, "..", "consumiveis")
-    os.makedirs(ui, exist_ok=True)
+    # Os ícones da loja já têm arte de verdade (process_art.py loja). Aqui ficam os provisórios
+    # de itens ainda sem arte (o mapa do Cálamo).
+    objetos = os.path.join(OUT, "..", "objetos")
+    os.makedirs(objetos, exist_ok=True)
+    mapa().save(os.path.join(objetos, "icone_mapa.png"))
     print("ok")

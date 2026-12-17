@@ -1,0 +1,32 @@
+extends RefCounted
+class_name ItemCatalog
+
+## Acha qualquer item do inventário (ItemData ou ConsumableData) pelo id e lista por aba, na ordem da tela.
+## Classe estática, como o MemoryCatalog. Item novo: crie o .tres e ponha o id em ORDER.
+
+## Ordem na tela. A Lasca de Âmbar fica sempre em primeiro nos Consumíveis (dev, 17/12).
+const ORDER: Array[String] = [
+	# Consumíveis
+	"lasca_de_ambar", "agulhas_de_cristal", "sebo_consagrado", "sebo_de_lampadario",
+	# Objetos: chaves e materiais
+	"mapa_ruinas", "mapa_santuario", "pergaminho_selado", "ambar_de_colosso",
+	# Habilidades
+	"dash",
+	# Recursos (fora da grade)
+	"eco", "fragmento_de_memoria",
+]
+
+static func find(item_id: String) -> ItemData:
+	var consumable := ConsumableData.find(item_id)
+	if consumable != null:
+		return consumable
+	return ItemData.find(item_id)
+
+## Todos os itens das categorias pedidas, na ordem de ORDER (tenha o jogador ou não).
+static func all(categories: Array[ItemData.Category]) -> Array[ItemData]:
+	var list: Array[ItemData] = []
+	for id in ORDER:
+		var item := find(id)
+		if item != null and categories.has(item.category):
+			list.append(item)
+	return list

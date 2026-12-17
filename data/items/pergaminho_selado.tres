@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Script" path="res://scripts/systems/item_data.gd" id="1_item"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npc/elowen_pergaminho.png" id="2_icon"]
+
+[resource]
+script = ExtResource("1_item")
+id = "pergaminho_selado"
+display_name = "Pergaminho Selado"
+icon = ExtResource("2_icon")
+description = "Um pergaminho de arcana, lacrado. Leve para a Sábia Elowen, no Santuário."
+lore = "O lacre ainda está morno. Alguém o escondeu com pressa, e não voltou para buscar."
+category = 1
+owned_flag = "pergaminho_dardo_errante"
+gone_flag = "elowen_pergaminho_dardo_errante"

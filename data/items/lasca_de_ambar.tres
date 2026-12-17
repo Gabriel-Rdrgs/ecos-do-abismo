@@ -10,3 +10,4 @@ display_name = "Lasca de Âmbar"
 icon = ExtResource("2_icon")
 description = "Q: aperta a lasca contra a runa do peito e cura 150 de vida (mais com o Coração de Âmbar). Levar dano no meio interrompe e a lasca se perde. Recarregam ao descansar."
 lore = "Seiva dos Colossos, endurecida em séculos de silêncio. Guarda o calor de um corpo que já não existe, e o empresta a quem ainda tem um."
+category = 0

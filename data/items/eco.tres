@@ -10,3 +10,4 @@ display_name = "Eco"
 icon = ExtResource("2_icon")
 description = "Fragmentos de memória arrancados dos que você derrota. Usados para subir de nível nas Âncoras de Eco. Ao morrer, ficam na sua sombra: volte até ela para recuperá-los."
 lore = "Tudo o que vive deixa um rastro. Você não junta riquezas: junta o que os outros deixaram de lembrar."
+category = 4
