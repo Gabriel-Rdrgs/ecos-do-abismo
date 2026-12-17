@@ -28,6 +28,8 @@ const HIT_VFX: PackedScene = preload("res://scenes/vfx/vfx_hit.tscn")
 const STUN_TINT := Color(1.22, 1.14, 0.94)
 ## Inimigos atordoados ficam neste grupo (o PlayerMercy procura aqui, sem varrer a sala toda).
 const STUNNED_GROUP := &"stunned_enemies"
+## Todo inimigo está neste grupo (o Dardo Errante procura alvo nele).
+const GROUP := &"enemies"
 ## Faísca do golpe que não entrou (imune): cinza e pequena.
 const IMMUNE_SPARK := Color(0.55, 0.55, 0.58, 0.85)
 
@@ -96,6 +98,7 @@ var _mercy_timer: Timer
 var _getting_up: bool = false
 
 func _ready() -> void:
+	add_to_group(GROUP)
 	current_hp = max_hp
 	hurt_box.hit.connect(_on_hit)
 	if posture != null:

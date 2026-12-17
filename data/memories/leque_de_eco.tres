@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="MemoryData" format=3]
+
+[ext_resource type="Script" path="res://scripts/systems/memory_data.gd" id="1_mem"]
+[ext_resource type="Texture2D" path="res://assets/ui/memorias/icone_leque_de_eco.png" id="3_icon"]
+[ext_resource type="PackedScene" path="res://scenes/projectiles/leque_de_eco.tscn" id="2_spell"]
+
+[resource]
+script = ExtResource("1_mem")
+id = "leque_de_eco"
+display_name = "Leque de Eco"
+kind = 0
+icon = ExtResource("3_icon")
+slot_cost = 1
+description = "Arcana. Três dardos menores saem em leque: cobrem o alto e o baixo, alcance curto. De perto, os três acertam o mesmo alvo."
+lore = "Uma lembrança contada três vezes, por três bocas diferentes. Nenhuma versão é a certa; todas ferem."
+spell_scene = ExtResource("2_spell")
+projectile_count = 3
+spread_degrees = 30.0
+mana_cost = 30
+stamina_cost = 10.0
+required_intelligence = 12

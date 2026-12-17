@@ -25,6 +25,9 @@ const TALK_COUNT := 3
 @export var face_left := false
 ## Loja (data/shops/<id>.tres). Vazio = só conversa.
 @export var shop_id: String = ""
+## Marcas da história que o NPC comenta uma vez: com a marca e sem ter comentado, falar abre
+## "<npc>_<marca>" antes de tudo (ex.: Elowen e o pergaminho da Fenda). Marca "<npc>_<marca>" depois.
+@export var reaction_flags: PackedStringArray = []
 ## Segundos de cada quadro: parado (loop), notou, falando (loop).
 @export var idle_times: Array[float] = [0.8, 0.8, 0.8, 0.8]
 @export var notice_times: Array[float] = [0.22, 0.3, 0.3]
@@ -82,7 +85,10 @@ func _unhandled_input(event: InputEvent) -> void:
 
 ## Falar (E / Y): com loja e depois do encontro, abre o menu; senão, a conversa (também nos testes).
 func talk() -> void:
-	if shop_id != "" and GameManager.has_flag(first_talk_id()):
+	var reaction := pending_reaction()
+	if reaction != "" and GameManager.has_flag(first_talk_id()):
+		open_dialog(reaction)
+	elif shop_id != "" and GameManager.has_flag(first_talk_id()):
 		open_menu()
 	else:
 		open_dialog()
@@ -117,10 +123,20 @@ func open_shop() -> void:
 	_hold_while_open()
 	shop_opened.emit(screen)
 
-## Abre a conversa certa.
-func open_dialog() -> void:
+## Conversa de reação ainda não vista ("" = nenhuma).
+func pending_reaction() -> String:
+	for flag in reaction_flags:
+		var dialog_id := "%s_%s" % [npc_id, flag]
+		if GameManager.has_flag(flag) and not GameManager.has_flag(dialog_id):
+			return dialog_id
+	return ""
+
+## Abre a conversa certa (ou a pedida).
+func open_dialog(forced_id: String = "") -> void:
 	var dialog_id := first_talk_id()
-	if GameManager.has_flag(first_talk_id()):
+	if forced_id != "":
+		dialog_id = forced_id
+	elif GameManager.has_flag(first_talk_id()):
 		var i: int = _talk_index.get(npc_id, 0)
 		dialog_id = "%s_conversa_%d" % [npc_id, i % TALK_COUNT + 1]
 		_talk_index[npc_id] = i + 1
@@ -139,8 +155,8 @@ func _hold_while_open() -> void:
 	_update_prompt()
 
 func _on_talk_closed(dialog_id: String) -> void:
-	if dialog_id == first_talk_id():
-		GameManager.set_flag(first_talk_id())
+	if dialog_id == first_talk_id() or (dialog_id != "" and dialog_id == pending_reaction()):
+		GameManager.set_flag(dialog_id)
 	_on_ui_closed()
 	talked.emit(dialog_id)
 

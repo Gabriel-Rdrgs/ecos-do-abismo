@@ -74,3 +74,23 @@ Plain flat solid dark grey background (#2a2a2e) for easy cutout. Square 1:1.
 point to the right, with a short faint glow trail. Hand-painted dark fantasy style.
 Plain flat solid dark grey background (#2a2a2e). Wide 6:1 image.
 ```
+
+## Arcanas da Elowen (provisórias)
+
+### Leque de Eco → `assets/ui/memorias/icone_leque_de_eco.png`
+```
+Game inventory icon, hand-painted dark fantasy style. Three small spectral teal echo darts bursting outward
+in a fan from a single glowing point, like a hand of cards made of light. Arcane, melancholic.
+Single centered composition, readable at small size, no frame, no text.
+Palette: spectral teal, off-white glow, faded black.
+Plain flat solid dark grey background (#2a2a2e) for easy cutout. Square 1:1.
+```
+
+### Dardo Errante → `assets/ui/memorias/icone_dardo_errante.png`
+```
+Game inventory icon, hand-painted dark fantasy style. A single spectral teal echo dart curving through the air,
+leaving a long curled glowing trail behind it, as if searching for something. Lonely, arcane, melancholic.
+Single centered composition, readable at small size, no frame, no text.
+Palette: spectral teal, off-white glow, faded black.
+Plain flat solid dark grey background (#2a2a2e) for easy cutout. Square 1:1.
+```

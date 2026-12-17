@@ -36,8 +36,8 @@ func try_cast_spell() -> void:
         _cast_on_self(spell)
         return
 
-    var projectile := spell.spell_scene.instantiate() as EcoProjectile
-    if projectile == null:
+    var first := spell.spell_scene.instantiate() as EcoProjectile
+    if first == null:
         push_warning("[PlayerMagic] a cena de %s não é um EcoProjectile — cast cancelado" % spell.id)
         return
 
@@ -46,10 +46,16 @@ func try_cast_spell() -> void:
     player._set_stamina(player.current_stamina - spell.stamina_cost)
 
     update_spawn_point_direction()
-    projectile.caster_stats = player.stats
-    projectile.direction = player.facing_direction
-    projectile.global_position = spell_spawn_point.global_position
-    player.get_tree().current_scene.add_child(projectile)
+    # Leque: os projéteis saem abertos por igual dentro de spread_degrees (um só: reto).
+    var count := spell.projectile_count
+    for i in count:
+        var projectile := first if i == 0 else spell.spell_scene.instantiate() as EcoProjectile
+        projectile.caster_stats = player.stats
+        projectile.direction = player.facing_direction
+        if count > 1:
+            projectile.angle = lerpf(-spell.spread_degrees / 2.0, spell.spread_degrees / 2.0, float(i) / (count - 1))
+        projectile.global_position = spell_spawn_point.global_position
+        player.get_tree().current_scene.add_child(projectile)
 
     spell_cooldown_timer.start()
 

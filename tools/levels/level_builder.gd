@@ -440,6 +440,11 @@ func memory(node_name: String, id: String, c: int, floor_row: int) -> void:
 	var m := inst("res://scenes/world/memory_pickup.tscn", room.get_node("Items"), node_name, Vector2(mx(c), fy(floor_row) - 23))
 	m.set("memory_id", id)
 
+## Pergaminho no chão (ScrollPickup): marca `flag` na história ao ser pego.
+func scroll(node_name: String, flag: String, c: int, floor_row: int) -> void:
+	var s := inst("res://scenes/world/scroll_pickup.tscn", room.get_node("Items"), node_name, Vector2(mx(c), fy(floor_row) - 16))
+	s.set("flag_id", flag)
+
 ## Saída e entrada extras (além das portas esquerda/direita padrão), com nomes próprios.
 func side_door(exit_name: String, entry_id: String, right: bool, w: int, f: int, scene: String, target_entry: String) -> void:
 	if right:

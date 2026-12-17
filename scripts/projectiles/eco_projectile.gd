@@ -8,6 +8,8 @@ class_name EcoProjectile
 ## Sem `pierce` acerta no máximo um alvo. Com `pierce` (Lança Cristalina) atravessa:
 ## acerta cada alvo uma vez e só some no cenário ou no fim do alcance.
 ## Os números de cada magia ficam nos exports da cena (eco_projectile.tscn, lanca_cristalina.tscn).
+## Leque de Eco: o caster põe `angle` (graus, para cima negativo) e o dardo voa inclinado.
+## Dardo Errante: `homing` > 0 vira na direção do inimigo vivo mais perto à frente (até `seek_radius`).
 
 const IMPACT_VFX: PackedScene = preload("res://scenes/vfx/vfx_eco_impact.tscn")
 
@@ -20,12 +22,20 @@ const IMPACT_VFX: PackedScene = preload("res://scenes/vfx/vfx_eco_impact.tscn")
 @export var pierce: bool = false
 ## Tipo do dano (Damage.Type). Magias de INT: mágico; um projétil de rito (FÉ) usaria sagrado.
 @export var damage_type: Damage.Type = Damage.Type.MAGIC
+## Quanto vira por segundo atrás do alvo (graus/s). 0 = voa reto.
+@export var homing: float = 0.0
+## Até que distância procura alvo (px).
+@export var seek_radius: float = 260.0
 
 @onready var sprite: Sprite2D = $Sprite2D
 @onready var lifetime_timer: Timer = $LifetimeTimer
 
 var direction: int = 1
+## Inclinação ao sair, em graus (o leque usa -12, 0, 12). Negativo = para cima.
+var angle: float = 0.0
 var caster_stats: PlayerStats
+## Direção do voo (calculada no _ready a partir de direction e angle; o homing gira ela).
+var heading: Vector2 = Vector2.RIGHT
 
 var _has_hit: bool = false
 ## Alvos já acertados (só importa com pierce).
@@ -39,12 +49,40 @@ func _ready() -> void:
 	if caster_stats == null:
 		push_warning("[EcoProjectile] caster_stats não foi atribuído — dano usará apenas base_damage, sem scaling de INT/FTH.")
 
+	heading = Vector2(direction, 0).rotated(deg_to_rad(angle) * direction)
 	sprite.flip_h = direction < 0
+	_aim_sprite()
 
 	lifetime_timer.start(max_range / speed)
 
 func _physics_process(delta: float) -> void:
-	position.x += speed * delta * direction
+	if homing > 0.0:
+		var target := _find_target()
+		if target != null:
+			var want := (target.global_position - global_position).normalized()
+			var turn := clampf(heading.angle_to(want), -deg_to_rad(homing) * delta, deg_to_rad(homing) * delta)
+			heading = heading.rotated(turn)
+			_aim_sprite()
+	position += heading * speed * delta
+
+## Inclina o desenho junto com o voo (o desenho aponta para a direita; virado, o flip_h cuida).
+func _aim_sprite() -> void:
+	sprite.rotation = heading.angle() if direction > 0 else heading.angle() - PI
+
+## O inimigo vivo mais perto, à frente do dardo e dentro do raio (a HurtBox dele).
+func _find_target() -> Area2D:
+	var best: Area2D = null
+	var best_dist := seek_radius
+	for node: Node in get_tree().get_nodes_in_group(EnemyBase.GROUP):
+		var enemy := node as EnemyBase
+		if enemy == null or enemy.is_dead or _hit_targets.has(enemy.hurt_box):
+			continue
+		var to := enemy.hurt_box.global_position - global_position
+		var dist := to.length()
+		if dist < best_dist and heading.dot(to) > 0.0:
+			best = enemy.hurt_box
+			best_dist = dist
+	return best
 
 ## Só o cenário chega aqui (a mask não inclui o player nem corpos de inimigos).
 func _on_body_entered(_body: Node2D) -> void:

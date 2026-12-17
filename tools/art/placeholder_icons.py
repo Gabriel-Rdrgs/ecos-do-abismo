@@ -108,7 +108,40 @@ def agulha_projetil():
     return im.resize((96, 16), Image.LANCZOS)
 
 
+def _dart(d, x, y, ang, s=1.0):
+    """Dardo de eco (losango alongado) em (x, y), apontando para `ang` (radianos)."""
+    c, sn = math.cos(ang), math.sin(ang)
+    pts = [(14, 0), (0, 4), (-10, 0), (0, -4)]
+    poly = [(x + (px * c - py * sn) * S * s, y + (px * sn + py * c) * S * s) for px, py in pts]
+    d.polygon(poly, fill=(150, 245, 230, 255), outline=(40, 120, 112, 255))
+
+
+def leque():
+    n = 64 * S
+    im = Image.new("RGBA", (n, n), (0, 0, 0, 0))
+    im.alpha_composite(glow(n, (22 * S, 32 * S), 14 * S, (90, 235, 215, 140)))
+    d = ImageDraw.Draw(im)
+    for a in (-0.45, 0.0, 0.45):
+        _dart(d, 22 * S + math.cos(a) * 22 * S, 32 * S + math.sin(a) * 22 * S, a)
+    return im.resize((64, 64), Image.LANCZOS)
+
+
+def errante():
+    n = 64 * S
+    im = Image.new("RGBA", (n, n), (0, 0, 0, 0))
+    im.alpha_composite(glow(n, (44 * S, 20 * S), 12 * S, (90, 235, 215, 150)))
+    d = ImageDraw.Draw(im)
+    pts = [(10 + i * 2.6, 50 - 22 * math.sin(i / 13 * math.pi / 2) - i * 0.6) for i in range(14)]
+    for i in range(len(pts) - 1):  # rastro curvo
+        a = int(40 + 12 * i)
+        d.line([(pts[i][0] * S, pts[i][1] * S), (pts[i + 1][0] * S, pts[i + 1][1] * S)], fill=(90, 235, 215, a), width=2 * S)
+    _dart(d, 46 * S, 20 * S, -0.5, 1.2)
+    return im.resize((64, 64), Image.LANCZOS)
+
+
 if __name__ == "__main__":
+    leque().save(os.path.join(OUT, "icone_leque_de_eco.png"))
+    errante().save(os.path.join(OUT, "icone_dardo_errante.png"))
     ui = os.path.join(OUT, "..", "consumiveis")
     os.makedirs(ui, exist_ok=True)
     _sword(True).save(os.path.join(OUT, "icone_gume_de_eco.png"))

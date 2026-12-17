@@ -3,6 +3,10 @@
 ## [Unreleased]
 
 ### Added
+- **Arcanas da Elowen e o pergaminho da Fenda** (proposta aprovada):
+  - **Leque de Eco** (450 Eco, INT 12, 30 de mana, 1 espaço): três dardos menores saem em leque (para cima, reto, para baixo). Pega inimigos no alto e no chão; de perto, os três acertam o mesmo alvo.
+  - **Dardo Errante** (600 Eco, INT 16, 32 de mana, 2 espaços): um dardo mais lento que faz a curva atrás do inimigo mais perto à frente. Só aparece na loja depois do **Pergaminho Selado**, escondido no fundo da Fenda Leste, ao lado da lápide. Ao levar o pergaminho, a Elowen comenta uma vez e o Dardo Errante entra na loja.
+  - Ícones provisórios. Teste novo: `tests/arcana_check.gd`.
 - **Cinto de consumíveis** (proposta aprovada): **Q / X** usa o item escolhido e **F / direcional ← →** troca. A Lasca de Âmbar é sempre o primeiro item; depois vêm os consumíveis que você tem (até 4 no total). Acabou um consumível, o cinto volta ao âmbar. A HUD mostra o ícone e a quantidade do item escolhido, com a tecla de trocar ao lado. Os consumíveis não voltam ao descansar e não somem ao morrer; vão no save.
   - **Agulhas de Cristal** (Elowen, 15 Eco cada, até 10): arremesso reto, 18 de dano físico, sem mana.
   - **Sebo de Lampadário** (Elowen, 150, até 3) e **Sebo Consagrado** (Liriel, 150, até 3): 30 s com +12 de dano mágico / sagrado por golpe, sem pedir atributo.

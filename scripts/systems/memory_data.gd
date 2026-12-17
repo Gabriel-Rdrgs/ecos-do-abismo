@@ -25,6 +25,9 @@ enum Kind { SPELL, RELIC }
 @export var stamina_cost: float = 0.0
 @export var required_intelligence: int = 0
 @export var required_faith: int = 0
+## Quantos projéteis saem de uma vez (Leque de Eco: 3) e a abertura total do leque, em graus.
+@export_range(1, 7) var projectile_count: int = 1
+@export var spread_degrees: float = 0.0
 ## Magia em si mesmo (ritos, encantamentos), no lugar do projétil: &"regen" (cura aos poucos)
 ## ou &"enchant" (a espada ganha dano extra do tipo self_damage_type). Ver PlayerBuffs.
 @export var self_effect: StringName = &""

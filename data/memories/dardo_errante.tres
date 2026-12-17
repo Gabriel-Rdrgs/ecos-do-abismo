@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="MemoryData" format=3]
+
+[ext_resource type="Script" path="res://scripts/systems/memory_data.gd" id="1_mem"]
+[ext_resource type="Texture2D" path="res://assets/ui/memorias/icone_dardo_errante.png" id="3_icon"]
+[ext_resource type="PackedScene" path="res://scenes/projectiles/dardo_errante.tscn" id="2_spell"]
+
+[resource]
+script = ExtResource("1_mem")
+id = "dardo_errante"
+display_name = "Dardo Errante"
+kind = 0
+icon = ExtResource("3_icon")
+slot_cost = 2
+description = "Arcana. Um dardo mais lento que procura sozinho o inimigo mais perto à frente e faz a curva atrás dele. Alcance longo."
+lore = "Decifrado de um pergaminho achado na Fenda. A memória de alguém que nunca parou de procurar, e que agora procura por você."
+spell_scene = ExtResource("2_spell")
+mana_cost = 32
+stamina_cost = 8.0
+required_intelligence = 16

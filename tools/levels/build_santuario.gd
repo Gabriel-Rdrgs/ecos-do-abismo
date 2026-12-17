@@ -110,6 +110,7 @@ func _run() -> void:
 		&"chave_elevador", "Trancado: falta a Chave do Elevador")
 	sealed_hatch("Alcapao", 58, 61, -2, 8)
 	lore_stone("estela_fenda", cx(81) + 16, fy(14))
+	scroll("PergaminhoDardoErrante", "pergaminho_dardo_errante", 83, 14) # ao pé da lápide (Elowen decifra)
 	deco("deco_entulho.png", cx(93), fy(8)) # a passagem das Cavernas, desmoronada
 	deco("deco_sino_caido.png", cx(89), fy(8)) # um sino que caiu da torre
 	bell_ring(_last_decor(), "chao", &"sino_caido", 2.0)

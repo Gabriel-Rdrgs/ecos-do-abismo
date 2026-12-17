@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="DialogData" format=3]
+
+[ext_resource type="Script" path="res://scripts/systems/dialog_data.gd" id="1_dialog"]
+
+[resource]
+script = ExtResource("1_dialog")
+id = "elowen_pergaminho_dardo_errante"
+speaker = "Sábia Elowen"
+lines = PackedStringArray("Isto veio da Fenda. Sinto o frio do fundo na tinta.", "Selo do Conclave, mas a letra é de um escriba cansado. Ele escreveu sobre um dardo que não sabia parar de procurar.", "Deixe comigo. Quando quiser, eu lhe ensino o que ele queria dizer. Pelo preço do papel, claro.", "> A Sábia Elowen decifrou o pergaminho: o Dardo Errante agora está na loja dela.")
