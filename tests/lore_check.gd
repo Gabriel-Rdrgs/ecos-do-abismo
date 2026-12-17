@@ -161,10 +161,8 @@ func _check_inventory() -> void:
 	check(inv.visible and paused and not (pause.get_node("Root") as Control).visible,
 		"Select abre o inventário sozinho (jogo pausado, sem o menu de pausa)")
 	var rows: Array = inv.get("_rows")
-	var p: Node = current_scene.get_node("Player")
-	var expected := 2 + (p.get("memories").get("known") as Array).size()
-	check(rows.size() >= expected, "lista com Eco, Lascas e as memórias (%d linhas, esperado ≥ %d)" % [rows.size(), expected])
-	(rows[1] as Button).grab_focus()
+	check(rows.size() >= 1, "a aba Consumíveis tem ao menos a Lasca de Âmbar (%d células)" % rows.size())
+	(rows[0] as Button).grab_focus()
 	await process_frame
 	var lore_label: Label = inv.get("_lore")
 	var name_label: Label = inv.get("_name")

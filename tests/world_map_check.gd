@@ -77,17 +77,18 @@ func _check_visits() -> void:
 	check((gm.get("mapped_rooms") as Array).has(PRACA), "as passadas a limpo também")
 
 	var inv: Node = current_scene.find_children("InventoryScreen", "", true, false)[0]
-	inv.call("open", current_scene.get_node("Player"), 0)
+	inv.call("open", current_scene.get_node("Player"), 3) # Habilidades, a aba antes do Mapa
 	await process_frame
 	var map: Node = inv.get("map_panel")
-	check(inv.get_node("Inventory").visible and not map.visible, "o inventário abre na aba Inventário")
+	check(inv.get_node("Inventory").visible and not map.visible, "o inventário abre na aba pedida (Habilidades)")
 	var ev := InputEventAction.new()
 	ev.action = &"switch_item"
 	ev.pressed = true
 	Input.parse_input_event(ev)
 	await process_frame
 	await process_frame
-	check(map.visible and not inv.get_node("Inventory").visible, "F / → troca para a aba Mapa")
+	check(map.visible and not inv.get_node("Inventory").visible, "F troca para a próxima aba (Mapa)")
+	check(map.get("is_blank"), "sem mapa do Cálamo, a aba Mapa fica em branco (mas as salas seguem anotadas)")
 	var shown: Array = map.call("visible_rooms")
 	check(shown.size() == 1 and (shown[0] as Dictionary)["scene"] == PRACA, "o mapa mostra só as salas visitadas")
 	check(map.get("_player_world") != Vector2.INF, "o player aparece no mapa")

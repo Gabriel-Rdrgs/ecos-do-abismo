@@ -19,8 +19,8 @@ sinais; save; tela para **equipar consumíveis no cinto** (ter 10 tipos e altern
 | Habilidades | `PlayerAbilities` | `ItemData` (`dash.tres`) | `abilities` |
 | Mapas do Cálamo | marcas `mapa_santuario`, `mapa_ruinas` | `CartographerMaps` | `story_flags` |
 
-Tela: `InventoryScreen` (abas Inventário | Mapa) → `InventoryPanel` (uma lista com 3 seções, só leitura;
-consumíveis não aparecem).
+Tela (antes do passo 1.5): `InventoryScreen` (abas Inventário | Mapa) → `InventoryPanel` (uma lista com 3 seções,
+só leitura; consumíveis não aparecem).
 
 ## 2. Proposta
 
@@ -116,7 +116,8 @@ chegarem o Tecelão Kael ou melhorias de arma, "Materiais" vira aba própria: os
 | Equipar / tirar do cinto | E, J, Espaço, Enter | A |
 | Voltar | Esc | B |
 
-Mudança: hoje o direcional ←/→ troca de aba; na grade ele passa a mover a seleção.
+Mudança: o direcional ←/→ trocava de aba; agora move a seleção na grade. F/R só trocam de aba no teclado e
+RB/LB só no controle (no teclado o J confirma). Na aba Mapa o R é o zoom.
 
 ### 2.6 Save (versão 3)
 - `inventory: { counts: { id: n } }` (vem do autoload).
@@ -131,8 +132,10 @@ Mudança: hoje o direcional ←/→ troca de aba; na grade ele passa a mover a s
    Teste: comprar, usar, morrer, trocar de sala, salvar/carregar, save antigo.
 3. ✅ **1.4 Cinto equipável** (17/12; teste `tests/belt_equip_check.gd`; o cinto segue a ordem da compra) (`PlayerBelt.equipped`), HUD e loja ajustados. Teste: equipar, tirar, girar só
    entre os equipados, acabar o item.
-4. **1.5 Tela nova:** abas, grade, painel lateral, sons, equipar na aba Consumíveis, Mapa em branco sem mapas.
-   Teste da navegação (teclado/controle) + prints.
+4. ✅ **1.5 Tela nova** (17/12; teste `tests/inventory_screen_check.gd`): abas, grade, painel lateral, sons, equipar
+   na aba Consumíveis, Mapa em branco sem mapas (`CartographerMaps.has_any()`, `MapPanel.is_blank`). Na aba Mapa o
+   R continua sendo o zoom (o mapa pega a tecla antes da tela); F dá a volta. O aviso provisório é
+   "Você ainda não tem nenhum mapa." (texto final na etapa de escrita).
 5. **1.6 Fechamento:** docs (`tech_design.md`, CHANGELOG, backlog, CLAUDE.md se os controles mudarem).
 
 ## 4. Decisões

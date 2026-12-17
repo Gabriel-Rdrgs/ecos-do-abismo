@@ -13,6 +13,7 @@ class_name MapPanel
 ## Área sem arte: desenho simples (linhas), mais fraco enquanto não passada a limpo.
 ## Marcas: o player (alfinete teal), as Âncoras acesas (altar com chama) e o marco de destino deixado por
 ## uma visão (estrela dourada pulsando, na Âncora da sala ou no meio dela; GameManager.destinations()).
+## Sem nenhum mapa do Cálamo (CartographerMaps.has_any()), a aba fica em branco, só com um aviso (dev, 17/12).
 ## Analógico esquerdo / teclas de andar arrastam o mapa; Esc ou "Voltar" fecha (sinal `closed`).
 ## O mapa limpo do Cartógrafo e o marco de destino da visão entram depois.
 
@@ -47,6 +48,8 @@ const AREA_COLORS := {
 	"santuario": [Color(0.92, 0.84, 0.62), Color(0.32, 0.29, 0.22, 0.7)],
 	"default": [Color(0.75, 0.75, 0.75), Color(0.25, 0.25, 0.25, 0.7)],
 }
+const EMPTY_TEXT := "Nada explorado ainda."
+const NO_MAP_TEXT := "Você ainda não tem nenhum mapa."
 const AREA_NAMES := {"ruinas": "Ruínas", "santuario": "Santuário das Almas"}
 
 var data: WorldMapData
@@ -55,6 +58,8 @@ var center := Vector2.ZERO
 var _view: Control
 var _area_label: Label
 var _empty_label: Label
+## Aba em branco (o jogador ainda não tem nenhum mapa do Cálamo).
+var is_blank := false
 var _back: Button
 var _textures: Dictionary = {} # cena -> ImageTexture (cache: o desenho de uma sala não muda)
 var _player_world := Vector2.INF
@@ -96,7 +101,7 @@ func _ready() -> void:
 	add_child(_view)
 	_load_art()
 	_add_frame()
-	_empty_label = _label("Nada explorado ainda.", 20, COLOR_SUB)
+	_empty_label = _label(EMPTY_TEXT, 20, COLOR_SUB)
 	_empty_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_empty_label.position = Vector2(VIEW_RECT.position.x, VIEW_RECT.get_center().y - 14)
 	_empty_label.size = Vector2(VIEW_RECT.size.x, 28)
@@ -148,7 +153,7 @@ func open(player: Player) -> void:
 	map_scale = SCALE
 	_update_zoom_label()
 	_area_label.text = AREA_NAMES.get(here.get("area", ""), "")
-	_empty_label.visible = visible_rooms().is_empty() and GameManager.destinations().is_empty()
+	_show_blank(not CartographerMaps.has_any())
 	visible = true
 	_back.grab_focus()
 	_view.queue_redraw()
@@ -156,6 +161,16 @@ func open(player: Player) -> void:
 func close() -> void:
 	visible = false
 	closed.emit()
+
+## Sem mapa do Cálamo a aba fica em branco: só o aviso e o "Voltar" (dev, 17/12). As salas visitadas
+## continuam sendo anotadas por baixo e aparecem quando chegar o primeiro mapa.
+func _show_blank(blank: bool) -> void:
+	is_blank = blank
+	for child in get_children():
+		if child != _back and child != _empty_label:
+			(child as CanvasItem).visible = not blank
+	_empty_label.text = NO_MAP_TEXT if blank else EMPTY_TEXT
+	_empty_label.visible = blank or (visible_rooms().is_empty() and GameManager.destinations().is_empty())
 
 ## Salas que aparecem: as visitadas e as do mapa do Cálamo que o jogador tem (CartographerMaps).
 func visible_rooms() -> Array[Dictionary]:

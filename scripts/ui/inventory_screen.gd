@@ -4,28 +4,31 @@ class_name InventoryScreen
 ## Tela do inventário: abre com a ação "inventory" (Select no controle; Tab ou I no teclado).
 ## Pausa o jogo e abafa o som, como o menu de pausa (Start/Esc), que só tem
 ## Continuar / Som / Voltar ao título / Sair.
-## Duas abas: Inventário (InventoryPanel) e Mapa (MapPanel, criado aqui). Troca de aba: F ou o
-## direcional ← / → (switch_item / switch_item_prev); no controle também LB / RB. Abre na última aba usada.
-## Select de novo, Esc/B ou "Voltar" fecham. Não abre por cima de outro menu (jogo já pausado).
+## Cinco abas (docs/02_technical/inventario.md, seção 2.4): Consumíveis, Memórias, Objetos e Habilidades
+## (InventoryPanel, o mesmo painel com outra lista) e Mapa (MapPanel, criado aqui).
+## Troca de aba: F avança e R volta (no teclado); RB avança e LB volta (no controle). O direcional e as
+## setas ficam para andar na grade. Na aba Mapa o R é o zoom (o mapa pega antes): F dá a volta.
+## Abre na última aba usada. Select de novo, Esc/B ou "Voltar" fecham.
+## Não abre por cima de outro menu (jogo já pausado).
 ## Nós: Shade (fundo escuro) e Inventory (InventoryPanel, que monta a lista e o detalhe).
 ## Fica dentro da cena do PauseMenu, então toda sala que tem o menu de pausa também tem o inventário.
 ## Animada (UiAnim): ao abrir, o fundo escurece, as abas aparecem e o painel sobe; trocar de aba faz o
 ## painel novo subir um pouco. Ao fechar, o jogo volta na hora e o painel some descendo (sem teclas
 ## nem _process, e não conta como aberto em is_open()).
 
-const TAB_INVENTORY := 0
-const TAB_MAP := 1
-const TAB_NAMES := ["Inventário", "Mapa"]
+const TAB_CONSUMABLES := InventoryPanel.TAB_CONSUMABLES
+const TAB_MAP := 4
+const TAB_NAMES := ["Consumíveis", "Memórias", "Objetos", "Habilidades", "Mapa"]
 const COLOR_ON := Color(0.55, 0.95, 0.9)
 const COLOR_OFF := Color(0.5, 0.47, 0.4)
 
 ## Aba aberta (fica a mesma entre uma abertura e outra).
-static var last_tab: int = TAB_INVENTORY
+static var last_tab: int = TAB_CONSUMABLES
 
 @onready var shade: ColorRect = $Shade
 @onready var inventory: InventoryPanel = $Inventory
 var map_panel: MapPanel
-var tab: int = TAB_INVENTORY
+var tab: int = TAB_CONSUMABLES
 var _tab_bar: HBoxContainer
 var _tab_labels: Array[Label] = []
 var _player: Player
@@ -52,16 +55,16 @@ func _build_tab_bar() -> void:
 	_tab_bar.visible = false
 	_tab_bar.theme = inventory.theme
 	add_child(_tab_bar)
-	_tab_bar.add_child(_prompt([], [&"parry"])) # teclado: só a F, à direita
+	_tab_bar.add_child(_prompt([&"switch_spell"], [&"parry"])) # R / LB volta
 	for i in TAB_NAMES.size():
 		var label := Label.new()
 		label.text = TAB_NAMES[i]
 		label.add_theme_font_size_override("font_size", 20)
 		_tab_labels.append(label)
 		_tab_bar.add_child(label)
-	_tab_bar.add_child(_prompt([&"switch_item"], [&"attack"]))
+	_tab_bar.add_child(_prompt([&"switch_item"], [&"attack"])) # F / RB avança
 
-## Ícone da tecla/botão de troca de aba (no teclado só existe F: ela gira as abas).
+## Ícone da tecla/botão de troca de aba.
 func _prompt(keys: Array[StringName], pad: Array[StringName]) -> ActionPrompt:
 	var p := ActionPrompt.new()
 	p.actions = keys
@@ -70,10 +73,11 @@ func _prompt(keys: Array[StringName], pad: Array[StringName]) -> ActionPrompt:
 	return p
 
 func _unhandled_input(event: InputEvent) -> void:
-	if is_open() and _is_tab_switch(event):
+	var step := _tab_step(event) if is_open() else 0
+	if step != 0:
 		get_viewport().set_input_as_handled()
 		AudioManager.play(&"ui_move")
-		set_tab((tab + 1) % TAB_NAMES.size())
+		set_tab(posmod(tab + step, TAB_NAMES.size()))
 		return
 	if not event.is_action_pressed("inventory"):
 		return
@@ -88,11 +92,22 @@ func _unhandled_input(event: InputEvent) -> void:
 		get_viewport().set_input_as_handled()
 		open(player)
 
-func _is_tab_switch(event: InputEvent) -> bool:
-	for action: StringName in [&"switch_item", &"switch_item_prev", &"parry", &"attack"]:
-		if event.is_action_pressed(action):
-			return true
-	return false
+## +1 (próxima aba), -1 (anterior) ou 0. F e R só fora do controle (lá são o direcional, que anda na
+## grade); RB e LB (ataque e parry) só no controle (no teclado J confirma e U não faz nada aqui).
+func _tab_step(event: InputEvent) -> int:
+	if event is InputEventJoypadMotion:
+		return 0 # analógico e gatilhos: não trocam de aba
+	if event is InputEventJoypadButton:
+		if event.is_action_pressed("attack"):
+			return 1
+		if event.is_action_pressed("parry"):
+			return -1
+		return 0
+	if event.is_action_pressed("switch_item"):
+		return 1
+	if event.is_action_pressed("switch_spell"):
+		return -1
+	return 0
 
 func is_open() -> bool:
 	return (inventory.visible or map_panel.visible) and _leaving == null
@@ -119,7 +134,7 @@ func set_tab(index: int) -> void:
 		map_panel.open(_player)
 		UiAnim.enter(map_panel, 14.0, 0.0, 0.22)
 	else:
-		inventory.open(_player)
+		inventory.open(_player, index)
 		UiAnim.enter(inventory, 14.0, 0.0, 0.22)
 	for i in _tab_labels.size():
 		_tab_labels[i].add_theme_color_override("font_color", COLOR_ON if i == index else COLOR_OFF)

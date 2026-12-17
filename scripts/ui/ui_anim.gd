@@ -60,6 +60,6 @@ static func _home(control: Control) -> float:
 	return float(control.get_meta(_HOME))
 
 static func _kill(control: Control) -> void:
-	var old: Variant = control.get_meta(_TWEEN, null)
+	var old: Variant = control.get_meta(_TWEEN) if control.has_meta(_TWEEN) else null # get_meta(k, null) ainda dá erro
 	if old is Tween and (old as Tween).is_valid():
 		(old as Tween).kill()
