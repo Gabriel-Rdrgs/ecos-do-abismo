@@ -224,12 +224,15 @@ Todas pequenas, nenhuma explicada por texto. Quem não percebe joga igual.
 
 ### 4.5 Oziel guarda o que ficou (a sombra que não se perde)
 - **Hoje:** morrer de novo antes de buscar a sombra de eco faz o Eco antigo se perder (como nos Souls).
-- **Depois do desfecho do Oziel:** quando isso acontece, o Eco antigo **não se perde**. O Oziel foi buscar. Ele
-  espera no Santuário com o que você deixou cair: "Achei isso no caminho. É seu."
+- **Depois do desfecho do Oziel** (✅ dev, 17/12: **bem mais adiante no jogo**, só depois que a quest dele termina):
+  quando isso acontece, **metade (50%)** do Eco antigo volta. O Oziel foi buscar o que conseguiu carregar. Ele
+  espera no Santuário com o que você deixou cair: "Achei isso no caminho. Não deu para trazer tudo. É seu."
+  A outra metade se perde, como antes: ajuda alivia, não apaga a queda.
 - **Por que importa:** é a frase do dev virando regra do jogo: há pessoas dispostas a carregar o fardo conosco.
   E só existe porque, antes, o jogador carregou o dele.
 - **Código (quando for feito):** `GameManager.on_player_death` hoje troca a sombra antiga pela nova; com a marca
-  da história do Oziel, a antiga vai para uma "sombra guardada" que ele devolve ao falar com ele.
+  da história do Oziel, metade do Eco da antiga vai para um "Eco guardado" que ele devolve ao falar com ele (vai no
+  save; se outra sombra se perder antes de falar com ele, soma).
 
 ## 5. Cutscenes e outros textos
 
@@ -238,23 +241,46 @@ Todas pequenas, nenhuma explicada por texto. Quem não percebe joga igual.
   cedeu primeiro por dentro." (proposta; revisar no lote 3.6).
 - **Estelas novas** (uma por área, ao longo do jogo): vozes anônimas que guardaram demais e uma que respondeu.
   Exemplo para o Santuário: "Escrevi isto para ninguém. / Se você leu, então não era para ninguém." 
-- **Finais (GDD 2.4) — atenção:** dois finais tocam nas diretrizes. A proposta abaixo **não muda o que acontece**
-  em cada final (a visão macro é do dev); muda **o que o final mostra e a última imagem** (D5).
-  - **Abismo Desencadeado** ("todos lembram de tudo", "libertação ou aniquilação"): o risco é soar como alívio pelo
-    fim. Proposta: o mundo **não some**. Fica barulhento, insuportável de memória, todos lembrando tudo de uma vez.
-    A última imagem não é o vazio: é gente se segurando umas nas outras no meio do barulho, e os personagens cujo
-    arco o jogador fechou ao lado do Vagante. A ambiguidade fica ("dá para viver assim?"), mas a resposta mostrada
-    é: só juntos. A palavra "aniquilação" sai do texto do jogo.
-  - **Eco Silencioso** (absorver tudo em si, sem usar, e virar observador): é o "guardar tudo" em forma de final.
-    O risco é soar como paz. Proposta: mostrar o **peso**. O Vagante absorve tudo, fica imóvel e vira pedra, como
-    os Colossos. Última imagem: um novo Vagante acorda e caminha sobre ele, como o jogador caminhou sobre os
-    Colossos nas Ruínas. Não é castigo nem paz: é o aviso de que o ciclo se repete quando alguém carrega tudo
-    sozinho.
-  - **Uma pergunta para o dev:** hoje nenhum final é o de "integrar" (caminhar com o que ficou). Os outros dois
-    finais (Chama Restaurada, Reescrita) são apagar e corrigir. Vale pensar se algum final, talvez o que pede os
-    vínculos fechados, deve ser o de seguir em frente com tudo o que ficou, junto dos outros. Isso é visão macro:
-    fica para quando você quiser discutir.
+- **Finais: bons e ruins** (✅ dev, 17/12: finais ruins decorrem de esquecer, não contar com ninguém e afins;
+  finais bons, de boas escolhas, de seguir em frente apesar das tragédias, inclusive com o Vagante). A estrutura
+  proposta está na seção 5.1.
 - **Mensagem final fora da ficção** (etapa 5): a única linha direta do jogo, depois dos créditos, com o CVV.
+
+### 5.1 Estrutura dos finais (proposta para o dev)
+
+**O que decide o final não é uma escolha só, no fim. É o que o jogador fez pelo caminho.** Continuar é feito de
+passos pequenos; o final soma esses passos. O jogo não mostra placar nem avisa: quem esquece, esquece sem perceber.
+
+Duas coisas são somadas, sem o jogador ver:
+- **Laços:** arcos fechados (Cálamo, Liriel, Elowen, Oziel, Ilma, os encontrados pelo caminho), o sino tocado
+  pela Ilma, o Vagante Deitado acompanhado.
+- **Esquecimentos:** usos do Rito do Alívio, arcos abandonados no meio, a escolha final de apagar ou guardar.
+
+E a escolha final com os Fragmentos (GDD 2.4) diz **o que** o Vagante faz; os laços dizem **como** termina.
+
+| Final | Quando | O que mostra (última imagem) |
+|---|---|---|
+| **Chama Restaurada** (ruim) | o Vagante entrega os fragmentos ao Conclave | o mundo calmo e sem cor; os amigos passam pelo Vagante sem reconhecê-lo (o preço do Rito, em escala do mundo inteiro) |
+| **Reescrita** (ruim) | alia-se aos Oráculos e corrige o passado | tudo certo demais; o Cálamo desenha um mapa sem nenhuma marca da Lira, e não sabe por que a mão para |
+| **Eco Silencioso** (ruim) | absorve tudo sozinho, com poucos laços | o Vagante vira pedra como os Colossos; um novo Vagante acorda e caminha sobre ele (o ciclo de quem carrega tudo sozinho) |
+| **Abismo Desencadeado** (bom com laços, ruim sem) | dissolve os fragmentos | todos lembram de tudo; **sem laços**, o barulho é insuportável e o Vagante fica parado no meio dele; **com laços**, as pessoas se seguram umas nas outras e seguem, o Vagante entre elas |
+| **O Eco que Respondeu** (bom, novo) | muitos laços e nenhum (ou quase nenhum) Rito do Alívio | o Vagante divide os fragmentos: cada um que ele ajudou carrega uma parte. Há perda (ver abaixo), mas o mundo segue e ele também |
+
+**Tragédias nos finais bons** (✅ dev: podem acontecer, inclusive com o Vagante):
+- Os finais bons não são cura. Algo se perde: a Lira não volta; o Vagante pode perder a forma, a voz ou parte do
+  que lembrava, ou ficar marcado pelo Abismo.
+- **Cuidado do guia:** a perda nunca é a morte do Vagante apresentada como paz, sacrifício bonito ou descanso. Se
+  o Vagante perde muito, a última imagem é ele **seguindo**, mesmo diferente, e alguém ao lado.
+
+**Finais ruins sem crueldade:**
+- São tristes, não punições: mostram o resultado de esquecer e de carregar tudo sozinho, sem dizer "você
+  errou". Quem entende, entende (✅ dev: não precisa ser explícito).
+- Cada final ruim deixa uma fresta: uma lanterna acesa ao fundo, uma xícara a mais na mesa da Dália, o novo
+  Vagante que acorda. A diretriz do jogo vale até aqui: nenhum final mostra o fim como alívio.
+- O final ruim depende das escolhas da **personagem** (esquecer, recusar ajuda, guardar tudo), não da
+  habilidade do jogador: quem joga mal, mas fica com os amigos, chega ao final bom.
+
+**Depois de qualquer final:** a mensagem discreta da etapa 5 (CVV).
 
 ## 6. Onde cada coisa entra no plano
 
@@ -283,14 +309,15 @@ Todas pequenas, nenhuma explicada por texto. Quem não percebe joga igual.
 Tomadas (dev, 17/12):
 - ✅ A morte do Vagante (voltar onde caiu e seguir) é a metáfora central.
 - ✅ **Oziel** (nome do dev) e **Ilma** entram. O Oziel ganhou o conceito novo (seção 3.4).
-- ✅ Personagens encontrados ao longo da jornada, não todos no Santuário (seção 3.6).
+- ✅ Personagens encontrados ao longo da jornada, não todos no Santuário (seção 3.6), com os esboços aprovados.
+- ✅ O novo desfecho do Cálamo (não desce sozinho; seção 3.1).
 - ✅ A névoa tem um efeito pequeno (seção 4.1).
 - ✅ NPCs esquecerem o jogador entra no preço do Rito do Alívio (seção 4.2).
+- ✅ Oziel guarda a sombra só bem mais adiante, depois da quest dele, e devolve 50% do Eco (seção 4.5).
+- ✅ Finais bons e ruins: ruins vêm de esquecer e não contar com ninguém; bons, de seguir em frente apesar das
+  tragédias, inclusive com o Vagante (seção 5.1).
 
 Em aberto:
-- **D1.** Os esboços da seção 3.6 (Vagante Deitado, Ivo, Nara, Dália): quais seguem, quais mudam.
-- **D2.** Desfecho do Cálamo (explicado em palavras simples na seção 3.1): entra?
-- **D4.** Oziel guardando a sombra (seção 4.5): entra?
-- **D5.** Finais: a proposta de última imagem do Abismo Desencadeado e do Eco Silencioso (seção 5), e a pergunta
-  sobre um final de integrar.
+- **D5.** A tabela da seção 5.1: os cinco finais, o novo "O Eco que Respondeu" e o Abismo Desencadeado com duas
+  versões. Isso mexe na visão macro do GDD 2.4: só entra no GDD com o "ok" do dev.
 - **D6.** As falas: o dev corta e reescreve o que não soar verdadeiro, e traz mais conforme o jogo cresce.
