@@ -30,7 +30,6 @@ Originais e links em `assets/source/terceiros/LEIAME.md`.
 - Névoa "Thick Fog" — LFA (OpenGameArt). No jogo: `assets/vfx/ambiente/nevoa_densa.png`.
 - "Smoke Vapor Particles" — Fupi (OpenGameArt). No jogo: `assets/vfx/ambiente/nevoa_rolo.png`.
 - "Particle Pack" — Kenney (kenney.nl).
-- "Fire FX - Burning Fire Animation" — Mikodrak (OpenGameArt). No jogo: `assets/vfx/abismo/chama_abismo.png`.
 - Sons no jogo (`assets/audio/sfx/rec_*.wav`, `assets/audio/ambience/masmorra_loop.ogg`): "Loopable Dungeon Ambience" — JaggedStone; "Fantozzi's Footsteps" — Fantozzi / qubodup; "75 CC0 breaking/falling/hit sfx", "80 CC0 RPG SFX" e "80 CC0 creature SFX" (1 e 2) — rubberduck; "Swishes Sound Pack" — artisticdude; "37 hits/punches" — qubodup (de Independent.nu); "20 Sword Sound Effects" e "10 Impact/Shield Blocks" — StarNinjas (OpenGameArt). Todos CC0.
 - Sons candidatos ainda não usados: Ogrebane, qubodup (gotas).
 
