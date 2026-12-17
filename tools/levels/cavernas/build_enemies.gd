@@ -23,6 +23,8 @@ func _build() -> void:
 	_eco_retido()
 	_prisma()
 	_lapidario()
+	_reflexo()
+	_cristal_vivo()
 	quit()
 
 # ---------------------------------------------------------------- peças
@@ -200,3 +202,62 @@ func _boss_ui(r: Node, boss_name: String, phase2: StringName) -> void:
 	music.set_script(load("res://scripts/enemy/cavernas_boss_music.gd"))
 	music.set("phase2", phase2)
 	r.add_child(music)
+
+## Reflexo do Vagante (solto pelo Cristal Vivo): silhueta do player em cristal; morre fácil.
+func _reflexo() -> void:
+	var r := _base("CavernasReflexo", "res://scripts/enemy/cavernas_reflexo.gd",
+		"res://scripts/enemy/cavernas_reflexo_visuals.gd", Vector2(20, 50), Vector2(24, 56))
+	r.set("max_hp", 60)
+	r.set("eco_reward", 0)
+	r.set("knockback_speed", 0.0)
+	_area(r, "AttackHitbox", 32, 4, Vector2(44, 40), Vector2(28, -28))
+	_save(r, "cavernas_reflexo.tscn")
+
+## Cristal Vivo (chefe): o corpo é fundo (sem colisão com o player); a HurtBox é o núcleo (o script a
+## sobe e desce); o Mirror segue o núcleo; a Mão é filha (posição de descanso à direita, no alto).
+func _cristal_vivo() -> void:
+	var r := _base("CavernasCristalVivo", "res://scripts/enemy/cavernas_cristal_vivo.gd",
+		"res://scripts/enemy/cavernas_cristal_vivo_visuals.gd", Vector2(40, 20), Vector2(64, 64))
+	r.set("max_hp", 1500)
+	r.set("eco_reward", 900)
+	r.set("knockback_speed", 0.0)
+	r.set("fade_on_death", true)
+	r.set("mercy_reach_y", 120.0)
+	(r.get_node("Visual") as Node2D).z_index = -1
+	(r.get_node("HurtBox/CollisionShape2D") as CollisionShape2D).position = Vector2.ZERO
+	(r.get_node("HurtBox") as Node2D).position = Vector2(0, -120)
+	(r.get_node("DeathTimer") as Timer).wait_time = 3.0
+	_area(r, "DetectionArea", 0, 1, Vector2(1700, 500), Vector2(0, -250))
+	var mirror := _area(r, "Mirror", 0, 2, Vector2(90, 90), Vector2.ZERO)
+	mirror.position = Vector2(0, -120)
+	mirror.monitorable = false
+	mirror.set_script(load("res://scripts/enemy/cavernas_mirror.gd"))
+	var beam := Node2D.new()
+	beam.name = "Beam"
+	beam.set_script(load("res://scripts/enemy/cavernas_beam.gd"))
+	beam.set("width", 14.0)
+	r.add_child(beam)
+	var hand := Node2D.new()
+	hand.name = "Mao"
+	hand.position = Vector2(150, -240)
+	hand.set_script(load("res://scripts/enemy/cavernas_crystal_hand.gd"))
+	r.add_child(hand)
+	_area(hand, "Hitbox", 32, 4, Vector2(76, 40), Vector2(0, -20))
+	var hb := Area2D.new()
+	hb.name = "HurtBox"
+	hb.collision_layer = 8
+	hb.collision_mask = 2
+	hb.monitoring = false
+	hb.set_script(HURT_BOX)
+	var hcs := _rect(Vector2(76, 86), Vector2(0, -43))
+	hcs.name = "CollisionShape2D"
+	hb.add_child(hcs)
+	hand.add_child(hb)
+	var p := Node.new()
+	p.name = "Posture"
+	p.set_script(POSTURE)
+	p.set("max_posture", 180.0)
+	p.set("stun_time", 3.0)
+	r.add_child(p)
+	_boss_ui(r, "Cristal Vivo", &"guardiao_2")
+	_save(r, "cavernas_cristal_vivo.tscn")

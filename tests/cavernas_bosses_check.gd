@@ -11,6 +11,12 @@ extends SceneTree
 ## - na metade da vida "lapida a sala": 3 pontos laranja no chão;
 ## - morto: grava "lapidario_vencido", abre a tranca e o portão de cristal, vai para o save; voltando à
 ##   sala ele não está mais lá e o portão continua aberto.
+## Cristal Vivo (K7, Coração Refletido):
+## - acorda quando o jogador cai na arena; com o núcleo fechado a magia volta e o físico tira 0,5×;
+## - parry no golpe segurado do reflexo: o reflexo estilhaça e o núcleo abre (2×);
+## - a mão segue o jogador, desce e quebra o pilar embaixo; golpes na mão presa tiram postura;
+## - o feixe da fase 1 é bloqueado pelos pilares (atrás do pilar não toma dano; na frente, toma);
+## - metade da vida: fase 2 (todos os pilares estouram); morto: marca "cristal_vivo_vencido" e save.
 ## (O save do jogador é guardado antes e devolvido no fim.)
 
 const DIR := "res://scenes/world/cavernas/"
@@ -45,6 +51,7 @@ func _run() -> void:
 	if had_save:
 		DirAccess.copy_absolute(SAVE, BACKUP)
 	await _check_lapidario()
+	await _check_cristal_vivo()
 	root.get_node("SaveManager").delete_save()
 	if had_save:
 		DirAccess.rename_absolute(BACKUP, SAVE)
@@ -169,6 +176,108 @@ func _check_lapidario() -> void:
 	await _enter("cavernas_02_mina.tscn", "porta_esq")
 	check(not current_scene.has_node("Enemies/Lapidario"), "Lapidário: voltando à sala, ele não está mais lá")
 	check(not bool(current_scene.get_node("PortaoDeCristal").get("is_closed")), "Lapidário: o portão continua aberto")
+
+## Player cheio, parado no chão da arena do Cristal Vivo em x.
+func _stand(x: float) -> void:
+	p.global_position = Vector2(x, fy(16) - 28.0)
+	p.set("velocity", Vector2.ZERO)
+	p.set("current_hp", int(p.get("max_hp")))
+	p.call("_set_stamina", float(p.get("max_stamina")))
+	p.get_node("Defense").call("reset")
+
+func _check_cristal_vivo() -> void:
+	root.get_node("GameManager").new_game()
+	await _enter("cavernas_07_coracao.tscn", "do_coracao")
+	var b: Node2D = current_scene.get_node_or_null("Enemies/CristalVivo")
+	check(b != null, "Cristal Vivo: está na arena")
+	if b == null:
+		return
+	await _until(func() -> bool: return bool(p.call("is_on_floor")), 3.0)
+	await wait(0.3)
+	check(int(b.get("ai_state")) != 0, "Cristal Vivo: acorda quando o jogador cai na arena")
+	# o teste comanda os golpes: ele descansa "para sempre" entre um e outro
+	b.set("idle_time", 999.0)
+	b.set("idle_time_phase2", 999.0)
+	(b.get_node("StateTimer") as Timer).start(999.0)
+	var bx: float = b.global_position.x
+	var hb: Area2D = b.get_node("HurtBox")
+	# magia no corpo volta
+	_stand(bx - 200.0)
+	p.call("face", 1)
+	await wait(0.2)
+	var hp_b: int = b.get("current_hp")
+	var spell: Node2D = load("res://scenes/projectiles/eco_projectile.tscn").instantiate()
+	spell.set("direction", 1)
+	spell.set("caster_stats", p.get("stats"))
+	current_scene.add_child(spell)
+	spell.global_position = (hb as Node2D).global_position + Vector2(-90, 0)
+	var back: bool = await _until(func() -> bool: return current_scene.has_node("TiroRefletido"), 1.0)
+	check(back and int(b.get("current_hp")) == hp_b, "Cristal Vivo: núcleo fechado, a magia volta")
+	# físico no núcleo fechado: metade
+	hp_b = b.get("current_hp")
+	hb.call("take_damage", 20, (hb as Node2D).global_position + Vector2(-30, 0), 0.0, false)
+	check(hp_b - int(b.get("current_hp")) == 10, "Cristal Vivo: núcleo fechado, golpe físico tira metade (%d)" % (hp_b - int(b.get("current_hp"))))
+	# reflexo: parry no segurado abre o núcleo
+	_stand(bx - 260.0)
+	p.call("face", 1) # o reflexo sai do lado do corpo (à direita do jogador)
+	b.call("start_reflection")
+	var refl: Array = b.get("reflections")
+	check(refl.size() == 1, "Cristal Vivo: solta um reflexo do Vagante")
+	var r: Node2D = refl[0]
+	var holding: bool = await _until(func() -> bool: return is_instance_valid(r) and bool(r.call("is_holding")) \
+		and (r.get_node("StateTimer") as Timer).time_left < 0.06, 6.0)
+	check(holding, "Cristal Vivo: o reflexo chega ao golpe segurado")
+	await _press("parry")
+	await wait(0.3)
+	check(bool(b.get("core_open")), "Cristal Vivo: parry no golpe segurado estilhaça o reflexo e abre o núcleo")
+	hp_b = b.get("current_hp")
+	hb.call("take_damage", 20, (hb as Node2D).global_position + Vector2(-30, 0), 0.0, false)
+	check(hp_b - int(b.get("current_hp")) == 40, "Cristal Vivo: núcleo aberto, o dobro (%d)" % (hp_b - int(b.get("current_hp"))))
+	await wait(3.2)
+	check(not bool(b.get("core_open")), "Cristal Vivo: o núcleo fecha de novo depois de 3 s")
+	# a mão quebra o pilar embaixo
+	var pillar: Node2D = current_scene.get_node("Pilar3")
+	_stand(pillar.global_position.x)
+	b.call("start_hand")
+	var broke: bool = await _until(func() -> bool: return bool(pillar.get("is_broken")), 4.0)
+	check(broke, "Cristal Vivo: a mão desce e quebra o pilar embaixo")
+	var hand: Node2D = b.get_node("Mao")
+	var posture: Node = b.get_node("Posture")
+	var pos0: float = posture.get("current")
+	(hand.get_node("HurtBox") as Area2D).call("take_damage", 10, hand.global_position + Vector2(-30, -20), 12.0, false)
+	check(float(posture.get("current")) < pos0, "Cristal Vivo: golpe na mão presa tira postura do chefe")
+	_stand(bx - 400.0)
+	await wait(2.0)
+	# feixe: atrás do pilar 2 não toma; entre o pilar e o corpo toma
+	var cover: Node2D = current_scene.get_node("Pilar2")
+	_stand(cover.global_position.x - 70.0)
+	var hp0: int = p.get("current_hp")
+	b.call("start_beam")
+	await wait(1.0)
+	check(int(p.get("current_hp")) == hp0, "Cristal Vivo: atrás do pilar o feixe não acerta")
+	(b.get_node("StateTimer") as Timer).start(999.0)
+	await wait(0.6)
+	_stand(cover.global_position.x + 90.0)
+	hp0 = p.get("current_hp")
+	b.call("start_beam")
+	await wait(1.0)
+	check(int(p.get("current_hp")) < hp0, "Cristal Vivo: sem cobertura o feixe acerta")
+	(b.get_node("StateTimer") as Timer).start(999.0)
+	# fase 2
+	_stand(bx - 400.0)
+	hb.call("take_damage", 1500, (hb as Node2D).global_position + Vector2(-30, 0), 0.0, false)
+	await wait(0.2)
+	check(bool(b.get("in_phase2")), "Cristal Vivo: passa da metade da vida (fase 2)")
+	var whole := 0
+	for n: Node in current_scene.get_children():
+		if n.name.begins_with("Pilar") and not bool(n.get("is_broken")):
+			whole += 1
+	check(whole == 0, "Cristal Vivo: na fase 2 os pilares estouram (%d inteiros)" % whole)
+	await wait(1.6)
+	(b.get_node("StateTimer") as Timer).start(999.0)
+	hb.call("take_damage", 5000, (hb as Node2D).global_position + Vector2(-30, 0), 0.0, false)
+	await wait(0.5)
+	check(bool(root.get_node("GameManager").call("has_flag", "cristal_vivo_vencido")), "Cristal Vivo: a vitória vira marca da história")
 
 func _fixed_rng() -> RandomNumberGenerator:
 	var r := RandomNumberGenerator.new()
