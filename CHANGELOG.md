@@ -2,6 +2,14 @@
 
 ## [Unreleased]
 
+### Frentes em paralelo (17/12): cada branch escreve só na sua seção
+#### Santuário (`feat/santuario-polish`)
+
+#### Inimigos e NPCs (`feat/inimigos-npcs`)
+
+#### Cenário (`feat/cenario`)
+
+
 ### Added
 - **Arco do Cálamo, etapas 1 e 2 (as marcas da Lira)**: um círculo com uma flecha, riscado na pedra, na **sala 9 das Ruínas** (na pedra do pedestal, a flecha aponta para o poço de luz) e no **fundo da Fenda Leste** (na parede, depois de onde ele voltou). Com E ("Olhar") a marca fica no save. Depois do aprofundamento, o Cálamo fala de cada marca achada, na ordem, e anota o lugar no mapa dele ("Ela passou daqui. Eu não." / "Ela foi mais um pouco. Só um pouco."). Quem achou a marca antes não perde nada. Teste novo: `tests/lira_marks_check.gd`.
 - **Fenda Leste revisada e o pergaminho na Torre do Sino** (pedido do dev): o **Pergaminho Selado** saiu do fundo da Fenda e fica agora na **Torre do Sino**, no lance logo depois do vão que pede o Dash, com velas acesas ao lado (um escriba do Conclave o largou com pressa). Quem já tinha pego não vê outro. Na Fenda, o **alçapão** do teto finalmente aparece: a placa "Não abre deste lado" falava de uma porta fora da tela; agora a câmera sobe um pouco embaixo dele e a laje com o selo da Lótus fica à vista. A Fenda continua como teste de Dash, com beiradas quebradas e vento subindo do fundo. A Elowen comenta que o pergaminho "veio da torre".

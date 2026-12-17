@@ -1,7 +1,7 @@
 # Assets de terceiros (originais)
 
 Quase tudo aqui é **CC0** (domínio público): pode usar, modificar e vender sem pedir permissão; crédito não é
-obrigatório, mas está registrado em `docs/creditos.md`. As músicas marcadas **CC-BY** exigem crédito. Esta pasta tem `.gdignore`: o Godot não importa
+obrigatório, mas está registrado em `CREDITS.md`. As músicas marcadas **CC-BY** exigem crédito. Esta pasta tem `.gdignore`: o Godot não importa
 nada daqui. O que vai para o jogo é copiado (e adaptado) para `assets/` (ex.: `assets/vfx/ambiente/`).
 
 | Pasta | Origem | Autor |

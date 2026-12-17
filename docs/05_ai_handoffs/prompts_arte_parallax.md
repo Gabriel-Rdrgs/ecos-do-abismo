@@ -141,7 +141,7 @@ Salvar: `fundo_c1b_muito_longe.png`
 ## Assets gratuitos (opcional)
 Dá para misturar arte de pacotes gratuitos, desde que a licença permita uso em jogo comercial:
 - **CC0** (domínio público): pode usar e modificar sem dar crédito. Ex.: Kenney (kenney.nl), parte do OpenGameArt.
-- **CC-BY**: pode usar, mas precisa de **crédito** (anote em `docs/creditos.md`).
+- **CC-BY**: pode usar, mas precisa de **crédito** (anote em `CREDITS.md`).
 - **Evite** "non-commercial" (CC-BY-NC), "não modificar" (ND) e pacotes sem licença escrita.
 
 O ambiente de nuvem `ecos-do-abismo` libera opengameart.org, kenney.nl e itch.io (img.itch.zone) para o agente.

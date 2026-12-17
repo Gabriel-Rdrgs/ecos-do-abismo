@@ -33,3 +33,15 @@ Originais e links em `assets/source/terceiros/LEIAME.md`.
 - "Fire FX - Burning Fire Animation" — Mikodrak (OpenGameArt). No jogo: `assets/vfx/abismo/chama_abismo.png`.
 - Sons no jogo (`assets/audio/sfx/rec_*.wav`, `assets/audio/ambience/masmorra_loop.ogg`): "Loopable Dungeon Ambience" — JaggedStone; "Fantozzi's Footsteps" — Fantozzi / qubodup; "75 CC0 breaking/falling/hit sfx", "80 CC0 RPG SFX" e "80 CC0 creature SFX" (1 e 2) — rubberduck; "Swishes Sound Pack" — artisticdude; "37 hits/punches" — qubodup (de Independent.nu); "20 Sword Sound Effects" e "10 Impact/Shield Blocks" — StarNinjas (OpenGameArt). Todos CC0.
 - Sons candidatos ainda não usados: Ogrebane, qubodup (gotas).
+
+## Assets novos por frente de trabalho (branches em paralelo, 17/12)
+Cada chat escreve **só na sua seção** (evita conflito no merge). Formato de cada linha:
+`- "Nome do asset" — Autor (site), LICENÇA. link — onde está no jogo (caminho) e para quê.`
+Só licenças que permitem uso comercial (CC0, CC-BY 3.0/4.0, OFL...). CC-BY exige crédito também na tela de créditos
+(`scripts/ui/credits_data.gd`): **não** edite esse arquivo na branch; o dev atualiza depois do merge, a partir desta lista.
+
+### Santuário (`feat/santuario-polish`)
+
+### Inimigos e NPCs (`feat/inimigos-npcs`)
+
+### Cenário (`feat/cenario`)

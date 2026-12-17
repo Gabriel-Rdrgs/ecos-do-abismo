@@ -43,7 +43,7 @@ const AMBIENCE: Dictionary = {
 	},
 }
 ## Músicas em laço: id -> { file (.ogg), volume (dB), loop_offset (s: para onde o laço volta) }.
-## Origem e licença em docs/creditos.md. A das Ruínas fica baixa: o vento e os sons vêm na frente.
+## Origem e licença em CREDITS.md. A das Ruínas fica baixa: o vento e os sons vêm na frente.
 ## As do Guardião são cortes de "Laments of the War" (fase 1: sem a orquestra; fase 2: orquestral),
 ## feitos em compassos inteiros de 6 s (ver docs/02_technical/tech_design.md, Áudio).
 const MUSIC: Dictionary = {

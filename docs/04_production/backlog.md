@@ -157,7 +157,7 @@ Itens organizados por prioridade e área. Cada item deve ser pequeno o suficient
 - [x] Chefe: corte ascendente em quem fica parado na laje da arena
 - [x] Fechar o atalho 7→3 (chegava a uma sacada vazia); +3 inimigos em áreas vazias (salas 2, 6 e 7)
 - [ ] Backtracking: usar a sacada da sala 3 (atrás da porta trancada) e o antigo poço da sala 7 para algo que se alcança com o Dash (dev, 17/12: a sala 7 continua fechada; nada de reabrir salas prontas sem um plano)
-- [x] Tela de créditos no jogo (obrigatória para as músicas CC-BY; lista em `docs/creditos.md`): botão no título + fim do level 1 (passagem à direita da sala 9)
+- [x] Tela de créditos no jogo (obrigatória para as músicas CC-BY; lista em `CREDITS.md`): botão no título + fim do level 1 (passagem à direita da sala 9)
 - Tileset
   - [x] Prompts de arte do tileset (`docs/05_ai_handoffs/arquivo/prompts_arte_tileset.md`)
   - [x] Gerar as imagens (T1–T6, D1, D2)
@@ -262,3 +262,18 @@ Itens organizados por prioridade e área. Cada item deve ser pequeno o suficient
 - Todo item deve ser acionável.
 - Itens grandes devem ser quebrados antes de entrar em execução.
 - Ao concluir algo relevante, atualizar também roadmap e changelog quando necessário.
+
+## Frentes em paralelo (17/12) — cada branch marca só os seus itens
+Ver `docs/05_ai_handoffs/trabalho_paralelo.md`.
+
+### Santuário (`feat/santuario-polish`)
+- [ ] Arco da Liriel, etapas 1–2 (a cinza; o Rito do Alívio)
+- [ ] Polimento do Santuário (atmosfera, chama da Âncora, som, acabamento)
+
+### Inimigos e NPCs (`feat/inimigos-npcs`)
+- [ ] `WeaponData` (a espada vira dados, sem mudar o jogo) e troca de arma na Âncora
+- [ ] Machado do Carrasco: a pedra onde ele está cravado, item e integração
+
+### Cenário (`feat/cenario`)
+- [ ] Lâminas Gêmeas: o túmulo, item e integração (depois do `WeaponData`)
+

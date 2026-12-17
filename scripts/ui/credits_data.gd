@@ -8,7 +8,7 @@ class_name CreditsData
 ##   "linha"   texto normal
 ##   "nota"    texto pequeno e apagado (licença, link)
 ##   "espaco"  respiro entre grupos (texto ignorado)
-## Origem e licença de cada asset: docs/creditos.md (mantenha os dois iguais).
+## Origem e licença de cada asset: CREDITS.md (mantenha os dois iguais).
 
 const LINES: Array = [
 	["secao", "Criado por"],
