@@ -29,7 +29,7 @@ m.box(0, 95, 1, 21)            # galeria
 m.box(0, 19, 6, 9)             # (entrada) ar acima da prateleira
 m.box(0, 19, 10, 21, '#')      # degrau alto da entrada (chão 10)
 m.door_l(10)
-m.plat(20, 23, 13); m.plat(20, 23, 16); m.plat(20, 23, 19)   # beirais de volta à prateleira
+m.plat(20, 23, 10); m.plat(20, 23, 13); m.plat(20, 23, 16); m.plat(20, 23, 19)   # beirais de volta (vazados: sobe-se 3)
 m.box(0, 95, 0, 0, '#')
 m.box(0, 3, -12, 0)                                            # chaminé lisa (Garra) que sobe do teto
 for r in range(-12, 6): m.put(-1, r, 'L')
@@ -48,7 +48,7 @@ maps['01_galeria'] = m
 m = M(72, -8, 23)
 m.box(0, 71, 0, 17)
 m.door_l(9); m.box(0, 9, 9, 17, '#')                            # degrau da entrada (chão 9)
-m.plat(10, 12, 12); m.plat(10, 12, 15)                          # volta à entrada
+m.plat(10, 12, 9); m.plat(10, 12, 12); m.plat(10, 12, 15)       # volta à entrada (vazados: sobe-se 3)
 m.box(62, 71, 14, 17, '#'); m.door_r(14)                        # saída K3 (chão 14), portão de cristal
 for r in range(10, 14): m.put(71, r, 'Y')
 m.plat(56, 61, 15)
@@ -79,7 +79,7 @@ m.door_r(20)
 m.box(20, 23, 20, 26)          # poço para K6
 m.box(-5, -3, 16, 19); m.put(-4, 19, 'r')                         # alcova atrás do cristal
 m.box(-2, -1, 16, 19, 'X')                                          # cristal (Investida)
-m.box(62, 71, 17, 19, '#'); m.box(58, 61, 19, 19, '#')             # bancada caída (degrau)
+m.box(62, 71, 17, 19, '#'); m.box(58, 61, 19, 19, '#'); m.box(72, 75, 19, 19, '#')   # bancada caída (degraus dos dois lados)
 m.put(8, 19, 'n'); m.put(30, 19, 'g'); m.put(84, 19, 'f'); m.put(66, 16, 'c')
 m.put(45, 19, 'p')
 maps['04_laboratorio'] = m
@@ -90,10 +90,10 @@ m.box(0, 71, 0, 17)
 m.door_l(18)
 m.box(50, 53, 18, 23)          # queda para o chefe (paredes lisas: só volta com a Garra)
 for r in range(18, 24): m.put(49, r, 'L'); m.put(54, r, 'L')
-m.box(12, 19, 15, 17, '#'); m.box(20, 27, 12, 17, '#'); m.box(28, 35, 9, 17, '#')   # criptas empilhadas (degraus)
-m.box(36, 71, 6, 6, '#')                                            # galeria alta (chão 6)
-m.box(58, 71, 1, 5, 'E'); m.put(70, 5, 'a')                         # canto escuro (Lamparina)
-m.put(6, 17, 'k'); m.put(42, 17, 'f'); m.put(44, 5, 'f'); m.put(66, 17, 'c')
+m.box(12, 19, 16, 17, '#'); m.box(20, 27, 14, 17, '#'); m.box(28, 35, 12, 17, '#')  # criptas empilhadas (degraus de 2)
+m.plat(36, 71, 9)                                                   # galeria alta (vazada, presa na parede direita)
+m.box(58, 71, 4, 8, 'E'); m.put(70, 8, 'a')                         # canto escuro (Lamparina)
+m.put(6, 17, 'k'); m.put(42, 17, 'f'); m.put(44, 8, 'f'); m.put(66, 17, 'c')
 m.put(3, 17, 'p')
 maps['05_criptas'] = m
 
