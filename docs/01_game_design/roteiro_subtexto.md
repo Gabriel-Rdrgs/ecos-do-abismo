@@ -1,8 +1,30 @@
 # Roteiro do subtexto — Ecos do Abismo
 
-Status: **proposta para o dev (17/12), etapa 4.1.** Nada aqui está no jogo ainda. As decisões em aberto estão na
-seção 8. O tom segue o `docs/guia_de_escrita.md`; as diretrizes obrigatórias estão na seção 7 dele e valem para
+Status: **proposta revisada com o dev (17/12), etapa 4.1.** Nada aqui está no jogo ainda. Decisões tomadas e em
+aberto na seção 8. O tom segue o `docs/guia_de_escrita.md`; as diretrizes obrigatórias estão na seção 7 dele e valem para
 cada linha abaixo.
+
+## 0. O norte (do dev, 17/12)
+
+O dev atravessou isso. Foi doloroso: houve dias em que não queria levantar da cama, e ainda assim olhava para
+todos com um sorriso, como quem diz que está tudo bem. Houve dias de se sentir invencível e dias tomado pelo
+abismo. O que fez a diferença: **ter pessoas com quem contar, e que contavam com ele**. E continuar.
+
+> **Continuar é o mais importante.** Voltar para onde caímos e seguir em frente a partir dali. A dor faz parte
+> do processo, e há pessoas dispostas a carregar esse fardo conosco.
+
+Inspiração citada pelo dev (Berserk): *"Humanos são fracos e morrem facilmente. Mas não importa o quão fracos,
+não importa o quanto somos torturados, não importa quanta dor nós sentimos, nós ainda queremos viver."*
+É a régua de tom, não texto do jogo (obra de outro autor; o jogo diz isso com as palavras dele).
+
+Consequências para o roteiro:
+- A **morte do Vagante** é a metáfora central: cair, voltar ao lugar da queda, buscar o que ficou e seguir.
+  Apesar de tudo, ele decide continuar. (✅ dev, 17/12)
+- O vínculo vai **nos dois sentidos**: o Vagante é ajudado e também ajuda. Os personagens contam com ele, e ele
+  aprende a contar com eles.
+- O **sorriso que diz "está tudo bem"** é uma das imagens mais importantes (Oziel).
+- Os personagens **não vêm todos para o Santuário**: são encontrados ao longo da jornada, cada um no seu lugar,
+  com o seu drama (✅ dev, 17/12). Alguns sobem ao Santuário depois; outros ficam onde estão.
 
 ## 1. A argumentação, em uma frase por tema
 
@@ -13,6 +35,7 @@ O texto do dev é a régua de tudo. Resumido em frases que o jogo nunca diz, mas
 3. **Integrar:** não escolhemos do que lembrar; escolhemos como caminhar com o que ficou.
 4. **Altos e baixos:** os dois dias são verdadeiros, nenhum define quem somos, a melhora não é linear.
 5. **Companhia:** o eco só atravessa o abismo porque alguém respondeu do outro lado. Pedir ajuda é a primeira luz.
+6. **Continuar:** cair faz parte. Voltar ao lugar da queda e seguir dali é o que o Vagante faz a cada morte.
 
 ## 2. O mundo já carrega o tema (usar, não explicar)
 
@@ -25,13 +48,14 @@ O texto do dev é a régua de tudo. Resumido em frases que o jogo nunca diz, mas
 | **Âncoras de Eco** | companhia, descanso | onde se para, se cuida, se sobe de nível |
 | **A sombra de eco** (morte) | o que fica para trás e pode ser recuperado | voltar ao lugar da queda para buscar o que é seu |
 
-A mecânica de morte (renascer, buscar a sombra) **nunca** vira metáfora de alívio. Ela fala de recomeçar e de
-voltar ao lugar onde se caiu, não de sumir.
+A mecânica de morte (renascer, buscar a sombra) é a metáfora central do jogo e **nunca** vira metáfora de alívio:
+ela fala de cair, voltar ao lugar onde se caiu e seguir dali, nunca de sumir.
 
 ## 3. Os cinco personagens
 
-Três já existem (Liriel, Elowen, Cálamo) e ganham fundo. Dois são novos (Ozias e Ilma), ambos no Santuário,
-seguindo a regra de 16/12: NPCs chegam ao hub com a história, e as sidequests acompanham o backtracking.
+Três já existem (Liriel, Elowen, Cálamo) e ganham fundo. Dois são novos e mais desenvolvidos (Oziel e Ilma).
+Outros são encontrados pelo caminho (seção 3.6), em esboço, para crescer junto com as áreas. Nem todos vão para
+o Santuário: cada um é achado onde está, e as sidequests acompanham o backtracking.
 
 Cada arco tem três níveis de revelação:
 - **Encontro:** a superfície. Quem não conhece o tema lê um personagem estranho e cansado.
@@ -43,9 +67,14 @@ Cada arco tem três níveis de revelação:
   quando a irmã seguiu; o medo como piada.
 - **Já existe:** a busca da Lira (marcas de trilha, a lanterna). O fim previsto: ele desce sozinho e termina o
   último mapa, ou desiste e fica só vendendo.
-- **Proposta para o desfecho:** um terceiro caminho, o que o tema pede: ele **não desce sozinho**. Pede ao
-  Vagante que o espere na escada, ou desce com a lanterna da Lira acesa ao lado da dele. O mapa final fica com
-  duas letras na margem. (Decisão D2.)
+- **Proposta para o desfecho, em palavras simples** (D2): hoje o plano tem dois finais para ele, e os dois são
+  solitários: **descer sozinho** até o Núcleo para terminar o último mapa, ou **desistir** e ficar só vendendo.
+  A proposta é um terceiro, que só acontece se o jogador **esteve presente** (voltou para conversar, levou as
+  marcas da Lira, ouviu): ele desce, mas **não sozinho**. Ele pede ao Vagante uma coisa pequena: esperar no alto
+  da escada até ele voltar. E ele volta. O último mapa sai com duas letras na margem: a dele e, copiadas das
+  paredes, as marcas da Lira. A dor continua (ela não volta), mas ele segue, e segue porque contou com alguém.
+- **E ele também conta com o Vagante ao contrário:** antes disso, é o Cálamo quem segura o jogador; os mapas
+  dele são a forma de dizer "eu estou aqui", mesmo com medo.
 - **Cuidado:** a Lira desceu para explorar, ia na frente. A história dela é de coragem e de perda, nunca de quem
   quis sumir. Nenhuma fala sugere que ela "encontrou paz" lá embaixo.
 
@@ -89,22 +118,29 @@ Cada arco tem três níveis de revelação:
 | Desfecho (depois do Eco Distorcido) | "Olhei. Não é bonito. Não é rascunho também. É o que tem." |
 | Desfecho | "A irmã me pediu ajuda com uma cinza. Engraçado: ajudando, eu leio mais devagar. Leio melhor." |
 
-### 3.4 Ozias, o Carregador (novo) — guardar tudo / fingir que está bem
-- **Quem é:** um homem grande que sobe pedras pelos 212 degraus do Santuário para reconstruir um muro que
-  ninguém pediu. Sempre sorri, sempre faz piada. "Estou ótimo, só cansado."
-- **Lugar:** chega ao Santuário depois do Guardião (o 4º lugar sem dono do hub). Pede uma pedra que ficou nas
-  Ruínas, num lugar que só se alcança com uma habilidade nova (backtracking).
-- **Desfecho:** o jogador carrega uma pedra com ele (sidequest). O muro não fica pronto. Ele se senta pela
-  primeira vez.
+### 3.4 Oziel, o Carregador (novo) — o sorriso que diz "está tudo bem"
+- **Quem é:** o homem com quem todo mundo conta. Carrega velas para a Liriel, livros para a Elowen, tábuas para
+  a banca do Cálamo, pedras para um muro que ninguém pediu. Sempre sorri, sempre tem uma piada. Nunca deixa
+  ninguém carregar nada para ele.
+- **O que ninguém vê:** há dias em que ele não levanta. O jogador descobre por acaso: numa visita, a banca dele
+  está vazia e ele está deitado atrás das caixas, de olhos abertos, "só descansando a vista". Na visita
+  seguinte, está de pé e sorrindo como se nada fosse.
+- **Onde é encontrado:** na estrada, carregando coisas para cima, a caminho do Santuário (fim das Ruínas ou começo
+  da escada). Depois ocupa o 4º lugar do hub.
+- **A virada:** ele pede, pela primeira vez, que o jogador busque algo que ele deixou cair lá embaixo (uma pedra
+  marcada, num lugar que só se alcança com uma habilidade nova: backtracking). Pedir é o que custa para ele.
+- **Desfecho:** o muro não fica pronto. Ele se senta pela primeira vez e deixa o jogador ver o cansaço. E
+  oferece, em troca, carregar o que o jogador deixou cair (mecânica 4.5). Os dois passam a contar um com o outro.
 
 | Nível | Fala |
 |---|---|
-| Encontro | "Tudo ótimo! Só cansado. Faz tempo que estou só cansado. Coisa de quem trabalha, né?" |
+| Encontro | "Tudo ótimo! Só cansado. Coisa de quem trabalha. Segura aqui? Não, deixa, eu levo." |
 | Encontro | "Esse muro? Ninguém pediu. Por isso tenho que fazer eu." |
-| Aprofundamento | "Se eu paro, desmonto. Então não paro. Simples." |
-| Aprofundamento | "Nunca contei a ninguém das pedras. Iam querer ajudar. E aí eu ia ter que dizer quantas são." |
-| Desfecho (a pedra trazida) | "Pesa igual. Mas agora pesa em dois. Faz diferença. Quem diria." |
-| Desfecho | "Vou sentar um pouco. Fica? Não precisa dizer nada." |
+| Aprofundamento (achado deitado) | "Ah! Vagante. Só descansando a vista. Já levanto. Já, já levanto." |
+| Aprofundamento | "Todo mundo aqui conta comigo. Se eu paro, quem carrega? Então não paro. Sorrio e não paro." |
+| Virada | "Deixei cair uma coisa lá embaixo. Não... deixa. Quer dizer. Você buscaria? É estranho pedir. Nunca pedi." |
+| Desfecho | "Pesa igual. Mas agora pesa em dois. Senta aqui. Hoje eu não sorrio, tudo bem?" |
+| Desfecho | "Quando você cair lá embaixo, deixa que eu busco o que ficou. Você buscou o meu." |
 
 ### 3.5 Ilma, a Sineira (nova) — altos e baixos
 - **Quem é:** a mulher que toca o sino grande da Torre. Há visitas em que ela está lá no alto, tocando e rindo.
@@ -122,6 +158,25 @@ Cada arco tem três níveis de revelação:
 | Desfecho (o jogador tocou por ela) | "Alguém tocou por mim. Daqui de baixo soa igual. Soa até melhor." |
 | Desfecho | "Hoje não subi. Mas vim. Vir também conta." |
 
+### 3.6 Encontrados pelo caminho (esboços para crescer com as áreas)
+Cada um tem um lugar, um drama e um gesto do jogador. Falas completas quando a área for feita.
+
+- **O Vagante Deitado** (Fendas do Abismo, perto de onde os Vagantes sobem). Um Eco que acordou e não levantou.
+  Nas primeiras passagens, só está ali. O jogador pode **sentar ao lado** (interagir, sem falas por um tempo).
+  Numa passagem, o lugar está vazio; mais adiante, em outra área, ele é **encontrado de pé**, andando devagar:
+  "Levantei. Não sei se era o dia certo. Foi o dia." (Cuidado obrigatório: o lugar vazio **não pode** ser lido
+  como morte. O reencontro vem logo e é claro.)
+- **Ivo, o Aluno** (Pântano da Podridão, academia dos Oráculos). Apagou cada erro que cometeu. Sem lembrar dos
+  erros, repete o mesmo, todo dia, e não sabe por quê. É o "sem raiz, só um vazio que se repete". O jogador leva
+  a ele um caderno antigo dele mesmo; ele lê os próprios erros e, pela primeira vez, erra um erro novo. Fica
+  orgulhoso disso.
+- **Nara** (Cavernas de Cristal, onde os cristais repetem vozes). Os cristais repetem a voz dela dizendo que é um
+  peso para quem a carrega. É a culpa de "ser um fardo". O jogador acha, num cristal escondido, outra voz: alguém
+  que contava com ela. "Eu tinha esquecido que alguém também precisava de mim."
+- **Dália** (Vila Cerrada, a vila que fecha as portas). Mãe de um filho que virou Vagante; tranca a porta para não
+  ver os Vagantes passarem. É o guardar tudo pelo medo. O desfecho é uma porta entreaberta e uma xícara a mais na
+  mesa. (Pode se ligar à história de algum Vagante encontrado.)
+
 ### Fala de companhia (para quem fecha o arco perto do jogador)
 "Você não precisa me explicar o abismo. Eu só fico aqui." — proposta para o **último** encontro com o Cálamo ou
 com a Ilma, quando é o jogador que chega cansado (depois de muitas mortes seguidas, ver 4.1). O personagem
@@ -138,8 +193,11 @@ Todas pequenas, nenhuma explicada por texto. Quem não percebe joga igual.
   arco fechado (seção 3) faz a névoa começar mais fraca para sempre: depois de dois laços, um nível a menos;
   depois de quatro, ela quase não aparece.
 - **Por que funciona:** o jogador sente sem ler. Falar com alguém alivia o peso; quanto mais vínculos, mais leve.
-- **Cuidado:** a névoa nunca pune o jogo de verdade (sem dano, sem stamina a menos) na proposta mínima. Uma versão
-  com efeito pequeno (stamina regenera 10% mais devagar no nível 3) fica como opção (D3).
+- **Efeito pequeno** (✅ dev, 17/12: a névoa tem efeito): a stamina regenera um pouco mais devagar, **5% por nível**
+  (no máximo 15% no nível 3). Nunca dano, nunca vida a menos, nunca algo que trave o jogo. O valor é ajustável no
+  teste de jogo.
+- **Cuidado:** a névoa não é castigo por morrer. Ela se acumula **sem descansar e sem falar com ninguém**; é isso
+  que o jogador aprende a desfazer.
 
 ### 4.2 O Rito do Alívio (apagar, com preço)
 - **O que é:** Liriel oferece, depois do aprofundamento dela, um rito que **apaga a sombra de eco**: ao morrer, você
@@ -147,9 +205,9 @@ Todas pequenas, nenhuma explicada por texto. Quem não percebe joga igual.
 - **O preço:** o que é esquecido vai junto.
   - as salas visitadas desde o último descanso somem do mapa (o caminho se apaga com a dor);
   - a próxima conversa de cada NPC amigo começa como se não te conhecesse ("Ah. Um Vagante. Só um Vagante.").
+- ✅ dev (17/12): os NPCs esquecerem o jogador entra no preço.
 - **Sem moral escrita:** ninguém diz que é errado. O jogador percebe sozinho que esqueceu o caminho e quem o
   conhecia. O desfecho da Liriel retira o rito do jogo.
-- Alternativa mais simples (D4): o preço é só o mapa.
 
 ### 4.3 Poças e o Eco Distorcido (o reflexo)
 - **Poças:** na água parada (Cidade Afundada, Arquivo), o reflexo do Vagante às vezes faz um gesto atrasado ou
@@ -164,6 +222,15 @@ Todas pequenas, nenhuma explicada por texto. Quem não percebe joga igual.
   ela diz a fala de desfecho. Sem marcador de missão: só a fala dela no pé da escada ("Hoje não. A escada está
   do mesmo tamanho.") e o sino lá em cima.
 
+### 4.5 Oziel guarda o que ficou (a sombra que não se perde)
+- **Hoje:** morrer de novo antes de buscar a sombra de eco faz o Eco antigo se perder (como nos Souls).
+- **Depois do desfecho do Oziel:** quando isso acontece, o Eco antigo **não se perde**. O Oziel foi buscar. Ele
+  espera no Santuário com o que você deixou cair: "Achei isso no caminho. É seu."
+- **Por que importa:** é a frase do dev virando regra do jogo: há pessoas dispostas a carregar o fardo conosco.
+  E só existe porque, antes, o jogador carregou o dele.
+- **Código (quando for feito):** `GameManager.on_player_death` hoje troca a sombra antiga pela nova; com a marca
+  da história do Oziel, a antiga vai para uma "sombra guardada" que ele devolve ao falar com ele.
+
 ## 5. Cutscenes e outros textos
 
 - **Intro:** fica como está ("Houve um tempo em que nada se perdia." → "Desperte."). Já conta guardar e apagar.
@@ -171,12 +238,22 @@ Todas pequenas, nenhuma explicada por texto. Quem não percebe joga igual.
   cedeu primeiro por dentro." (proposta; revisar no lote 3.6).
 - **Estelas novas** (uma por área, ao longo do jogo): vozes anônimas que guardaram demais e uma que respondeu.
   Exemplo para o Santuário: "Escrevi isto para ninguém. / Se você leu, então não era para ninguém." 
-- **Finais (GDD 2.4) — atenção:** dois finais tocam nas diretrizes e precisam de um ajuste de leitura (D5):
-  - "Abismo Desencadeado" ("todos lembram de tudo", "aniquilação"): não pode soar como alívio pelo fim.
-  - "Eco Silencioso" (absorver tudo sem usar, observador): é o "guardar tudo" em forma de final. Não pode soar
-    como paz; o texto mostra o peso.
-  - Proposta: o final de esperança é o que integra (caminhar com o que ficou), e o último texto de qualquer final
-    lembra quem respondeu ao Vagante pelo caminho.
+- **Finais (GDD 2.4) — atenção:** dois finais tocam nas diretrizes. A proposta abaixo **não muda o que acontece**
+  em cada final (a visão macro é do dev); muda **o que o final mostra e a última imagem** (D5).
+  - **Abismo Desencadeado** ("todos lembram de tudo", "libertação ou aniquilação"): o risco é soar como alívio pelo
+    fim. Proposta: o mundo **não some**. Fica barulhento, insuportável de memória, todos lembrando tudo de uma vez.
+    A última imagem não é o vazio: é gente se segurando umas nas outras no meio do barulho, e os personagens cujo
+    arco o jogador fechou ao lado do Vagante. A ambiguidade fica ("dá para viver assim?"), mas a resposta mostrada
+    é: só juntos. A palavra "aniquilação" sai do texto do jogo.
+  - **Eco Silencioso** (absorver tudo em si, sem usar, e virar observador): é o "guardar tudo" em forma de final.
+    O risco é soar como paz. Proposta: mostrar o **peso**. O Vagante absorve tudo, fica imóvel e vira pedra, como
+    os Colossos. Última imagem: um novo Vagante acorda e caminha sobre ele, como o jogador caminhou sobre os
+    Colossos nas Ruínas. Não é castigo nem paz: é o aviso de que o ciclo se repete quando alguém carrega tudo
+    sozinho.
+  - **Uma pergunta para o dev:** hoje nenhum final é o de "integrar" (caminhar com o que ficou). Os outros dois
+    finais (Chama Restaurada, Reescrita) são apagar e corrigir. Vale pensar se algum final, talvez o que pede os
+    vínculos fechados, deve ser o de seguir em frente com tudo o que ficou, junto dos outros. Isso é visão macro:
+    fica para quando você quiser discutir.
 - **Mensagem final fora da ficção** (etapa 5): a única linha direta do jogo, depois dos créditos, com o CVV.
 
 ## 6. Onde cada coisa entra no plano
@@ -185,9 +262,11 @@ Todas pequenas, nenhuma explicada por texto. Quem não percebe joga igual.
 |---|---|
 | Falas novas de Liriel, Elowen e Cálamo (aprofundamento) | lote 3.4 (falas de NPC), com as conversas atuais |
 | Visão e estelas | lotes 3.5 e 3.6 |
-| Ozias e Ilma (cena, arte, falas) | 4.2+, um por vez (precisam de arte: prompts em inglês) |
+| Oziel e Ilma (cena, arte, falas) | 4.2+, um por vez (precisam de arte: prompts em inglês) |
 | Névoa e laços | 4.2+ (sistema pequeno: `GameManager` conta mortes seguidas, a HUD desenha) |
-| Rito do Alívio | 4.2+ (depende de D4) |
+| Rito do Alívio | 4.2+ |
+| Oziel guarda a sombra | junto com o arco do Oziel (depende de D4) |
+| Encontrados pelo caminho (3.6) | com cada área (Fendas, Pântano, Cavernas, Vila) |
 | Eco Distorcido | quando a Cidade Afundada existir |
 | Desfechos (lanterna da Lira, Elowen sem venda) | conforme as áreas forem feitas |
 
@@ -199,12 +278,19 @@ Todas pequenas, nenhuma explicada por texto. Quem não percebe joga igual.
 4. O arco termina em vínculo, ajuda ou próximo passo?
 5. Duas falas de personagens diferentes dizem o mesmo do mesmo jeito? Mude uma.
 
-## 8. Decisões para o dev
+## 8. Decisões
 
-- **D1.** Os cinco personagens e as facetas (Cálamo: culpa; Liriel: apagar; Elowen: reflexo; Ozias: guardar
-  tudo; Ilma: altos e baixos). Trocar, juntar ou cortar algum?
-- **D2.** Desfecho do Cálamo: o terceiro caminho (não desce sozinho) entra, substitui ou fica fora?
-- **D3.** A névoa: só visual (recomendado) ou com um efeito pequeno?
-- **D4.** Rito do Alívio: o preço é mapa + NPCs que esquecem você (recomendado) ou só o mapa?
-- **D5.** Ajuste de leitura dos finais "Abismo Desencadeado" e "Eco Silencioso" (seção 5).
-- **D6.** As falas: o que soa verdadeiro e o que não soa. É a sua vivência; corte sem dó o que não for.
+Tomadas (dev, 17/12):
+- ✅ A morte do Vagante (voltar onde caiu e seguir) é a metáfora central.
+- ✅ **Oziel** (nome do dev) e **Ilma** entram. O Oziel ganhou o conceito novo (seção 3.4).
+- ✅ Personagens encontrados ao longo da jornada, não todos no Santuário (seção 3.6).
+- ✅ A névoa tem um efeito pequeno (seção 4.1).
+- ✅ NPCs esquecerem o jogador entra no preço do Rito do Alívio (seção 4.2).
+
+Em aberto:
+- **D1.** Os esboços da seção 3.6 (Vagante Deitado, Ivo, Nara, Dália): quais seguem, quais mudam.
+- **D2.** Desfecho do Cálamo (explicado em palavras simples na seção 3.1): entra?
+- **D4.** Oziel guardando a sombra (seção 4.5): entra?
+- **D5.** Finais: a proposta de última imagem do Abismo Desencadeado e do Eco Silencioso (seção 5), e a pergunta
+  sobre um final de integrar.
+- **D6.** As falas: o dev corta e reescreve o que não soar verdadeiro, e traz mais conforme o jogo cresce.
