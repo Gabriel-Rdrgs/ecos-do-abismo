@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="LoreData" format=3]
+
+[ext_resource type="Script" path="res://scripts/systems/lore_data.gd" id="1_lore"]
+
+[resource]
+script = ExtResource("1_lore")
+id = "vila_estela_ponte"
+title = "Na Quebra da Ponte"
+text = "A ponte caiu no ano da Chama.
+Ninguém mandou consertar.
+Do outro lado a estrada ainda espera.
+Estrada não sabe que ninguém vem."
+signature = "— riscado na pedra"

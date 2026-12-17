@@ -41,6 +41,10 @@ const AMBIENCE: Dictionary = {
 		"loop": "amb_ruinas",
 		"music": &"santuario",
 	},
+	## Vila Cerrada: o vento, sem música (a trilha da Vila entra depois, com o ok do dev).
+	&"vila": {
+		"loop": "amb_ruinas",
+	},
 }
 ## Músicas em laço: id -> { file (.ogg), volume (dB), loop_offset (s: para onde o laço volta) }.
 ## Origem e licença em CREDITS.md. A das Ruínas fica baixa: o vento e os sons vêm na frente.
