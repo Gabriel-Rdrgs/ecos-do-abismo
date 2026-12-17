@@ -7,7 +7,7 @@ extends SceneTree
 ## - cinto começa só com o âmbar; Q (heal) com o âmbar escolhido cura como antes;
 ## - comprar na Elowen: Agulhas (15 cada, um por aperto, sem confirmação, até 10), Sebo de Lampadário
 ##   (150, até 3), Gume de Eco (Memória, 500, com confirmação); a Liriel vende o Sebo Consagrado;
-## - F (switch_item) troca: âmbar -> agulhas -> sebo -> âmbar; a HUD mostra o ícone e a quantidade;
+## - F (switch_item) troca: âmbar -> agulhas -> sebos (na ordem da compra) -> âmbar; a HUD mostra o ícone e a quantidade;
 ## - Q com agulhas: arremessa (18 físico num Oco), gasta uma; acabou: o cinto volta ao âmbar;
 ## - Q com sebo: espada encantada (+12 mágico por golpe, 30 s);
 ## - o cinto vai no save e na troca de sala; Gume de Eco encanta com dano mágico.
@@ -112,8 +112,8 @@ func _buy(p: Node2D, gm: Node) -> void:
 
 func _use_items(p: Node2D, belt: Node) -> void:
 	p.global_position = Vector2(p.global_position.x, p.global_position.y)
-	check(belt.call("slots") == ["lasca_de_ambar", "agulhas_de_cristal", "sebo_consagrado", "sebo_de_lampadario"],
-		"cinto: âmbar, agulhas, sebo consagrado, sebo de lampadário")
+	check(belt.call("slots") == ["lasca_de_ambar", "agulhas_de_cristal", "sebo_de_lampadario", "sebo_consagrado"],
+		"cinto na ordem da compra: âmbar, agulhas, sebo de lampadário, sebo consagrado")
 	await press(&"switch_item")
 	check(belt.call("selected") == "agulhas_de_cristal", "F troca para as agulhas")
 	var hud := current_scene.find_child("Hud", true, false)
@@ -145,7 +145,10 @@ func _use_items(p: Node2D, belt: Node) -> void:
 
 	await wait(0.6)
 	await press(&"switch_item_prev")
-	check(belt.call("selected") == "sebo_de_lampadario", "direcional ← volta (vai para o último: sebo de lampadário)")
+	check(belt.call("selected") == "sebo_consagrado", "direcional ← volta (vai para o último: sebo consagrado)")
+	await wait(0.1)
+	await press(&"switch_item_prev")
+	check(belt.call("selected") == "sebo_de_lampadario", "← de novo: sebo de lampadário")
 	await press(&"heal")
 	var buffs: Node = p.get("buffs")
 	check(int(buffs.call("enchant_type")) == 1 and absf(float(buffs.call("enchant_time_left")) - 30.0) < 0.5,

@@ -130,6 +130,11 @@ func _on_belt_changed() -> void:
 		_on_shards_changed(_belt.player.amber.current_shards, _belt.player.amber.max_shards)
 		_raw_label.visible = _belt.player.amber.raw > 0
 		return
+	if item == PlayerBelt.EMPTY: # tirou tudo do cinto
+		amber_icon.texture = null
+		amber_label.text = ""
+		_raw_label.visible = false
+		return
 	var data := ConsumableData.find(item)
 	amber_icon.custom_minimum_size = Vector2(24, 30)
 	amber_icon.texture = data.icon if data != null else null

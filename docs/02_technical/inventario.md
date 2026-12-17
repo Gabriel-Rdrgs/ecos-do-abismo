@@ -129,7 +129,7 @@ Mudança: hoje o direcional ←/→ troca de aba; na grade ele passa a mover a s
    itens dos mapas. Nada muda no jogo. Teste: catálogo acha tudo, categorias certas.
 2. ✅ **1.3 Autoload `Inventory`** (17/12; teste `tests/inventory_check.gd`) + migração dos consumíveis e do Âmbar de Colosso + save v3 com conversão.
    Teste: comprar, usar, morrer, trocar de sala, salvar/carregar, save antigo.
-3. **1.4 Cinto equipável** (`PlayerBelt.equipped`), HUD e loja ajustados. Teste: equipar, tirar, girar só
+3. ✅ **1.4 Cinto equipável** (17/12; teste `tests/belt_equip_check.gd`; o cinto segue a ordem da compra) (`PlayerBelt.equipped`), HUD e loja ajustados. Teste: equipar, tirar, girar só
    entre os equipados, acabar o item.
 4. **1.5 Tela nova:** abas, grade, painel lateral, sons, equipar na aba Consumíveis, Mapa em branco sem mapas.
    Teste da navegação (teclado/controle) + prints.

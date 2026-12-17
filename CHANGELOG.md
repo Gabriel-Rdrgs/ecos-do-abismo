@@ -3,6 +3,7 @@
 ## [Unreleased]
 
 ### Added
+- **Inventário v2, passo 3 (cinto equipável)**: o cinto tem 5 espaços escolhidos pelo jogador; o âmbar começa no 1º e pode sair; comprar equipa sozinho se houver espaço; F gira só pelos equipados; item que acabou fica no espaço e o giro pula. Com o cinto vazio, Q não faz nada e a HUD fica vazia. A tela para equipar vem no próximo passo.
 - **Inventário v2, passo 2 (bolsa)**: autoload `Inventory` guarda as quantidades de consumíveis e do Âmbar de Colosso, com o sinal `changed`. Save versão 3 (`"inventory"`); saves da versão 2 abrem e são convertidos. Nada muda para o jogador.
 - **Inventário v2, passo 1 (dados)**: todo item tem categoria (Consumível, Objeto, Habilidade...) e limite; os consumíveis viram um tipo de item; `ItemCatalog` lista os itens por aba. Itens novos para a aba Objetos: os dois mapas do Cálamo e o Pergaminho Selado (somem/aparecem pelas marcas da história). Nada muda no jogo ainda.
 - **NPCs cumprimentam antes do menu**: Liriel, Elowen e Cálamo dizem uma fala curta (4 por NPC, uma por visita) no alto da placa; as opções entram depois, em cascata (E pula a fala).
