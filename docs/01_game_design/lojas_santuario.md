@@ -41,6 +41,7 @@ Fala dela ao vender: "A Chama não se vende. Mas o óleo que a mantém acesa, si
 
 ## 6. O que vai precisar de arte (prompts em inglês depois da aprovação)
 - 4 ícones de Memória (64 × 64): Luz Reconfortante, Lâmina Sagrada, Leque de Eco, Dardo Errante.
+  (Se a proposta 2 passar: 3 Memórias + 4 ícones de consumível; ver seção 8.)
 - 1 pergaminho (item no chão + ícone).
 - Brilho da cura e da espada abençoada: começo desenhando em código; arte depois, se precisar.
 
@@ -53,3 +54,33 @@ Fala dela ao vender: "A Chama não se vende. Mas o óleo que a mantém acesa, si
 1. Os itens e os preços estão bons?
 2. O primeiro pergaminho na Fenda Leste está bom?
 3. Comprar abre por um menu (Conversar / Comprar / Sair) ou prefere outra forma?
+
+---
+
+## 8. Consumíveis — proposta 2 (o dev pediu em 17/12; aguardando aprovação)
+O dev aprovou a ideia geral da loja e pediu consumíveis (adagas, fôlego de stamina...). Ficou a dúvida da
+**Lâmina Sagrada**: na proposta 1 ela é uma *magia* (Memória): comprada uma vez, é sua para sempre, gasta mana e
+ocupa espaço. Não é consumível. Proposta: ela **vira consumível** (Cera Consagrada) e a Liriel fica com um só rito.
+
+### Como os consumíveis funcionam
+- Ficam no **cinto** (até 4 tipos). **F** (controle: ←/→) troca o item do cinto; **Q** (controle: X) usa.
+  A **Lasca de Âmbar** passa a ser o primeiro item do cinto (como o Estus): a tecla continua a mesma.
+- Gastou, acabou: só a Lasca de Âmbar volta ao descansar. Os comprados se repõem comprando de novo.
+- Limite por tipo (para não comprar 99 e passar o boss na força): o número na tabela.
+- Não ocupam espaço de Memória. Usar trava o jogador por um instante (como a Lasca), para ter risco.
+
+| Vendedor | Consumível | Preço | Efeito | Limite |
+|---|---|---|---|---|
+| Liriel | **Cera Consagrada** (era a Lâmina Sagrada) | 120 | Passa na espada: +20% de dano por 30 s, brilho branco-dourado. | 3 |
+| Liriel | **Incenso de Vigília** | 90 | Por 20 s a stamina volta 50% mais rápido. | 3 |
+| Elowen | **Agulhas de Cristal** (arremessáveis) | 15 cada | Arremessa reto, 18 de dano, sem mana. Atravessa nada. | 10 |
+| Elowen | **Brasa de Vela** (arremessável) | 80 | Arco curto; explode em fogo: 40 de dano em área. | 3 |
+
+- A Liriel fica com **Luz Reconfortante** (350) como rito, e as duas primeiras linhas acima.
+- Mais tarde (Vila): um mercador de sucata pode vender adagas de ferro, óleo e outros; os preços desta tabela servem
+  de régua.
+
+### Perguntas (proposta 2)
+1. Lâmina Sagrada vira consumível (Cera Consagrada)? Ou volta a ser magia e a Cera é um item à parte?
+2. Cinto com **Q usando o item escolhido** (Âmbar dentro do cinto) ou uma tecla nova só para consumíveis?
+3. Itens, preços e limites estão bons?
