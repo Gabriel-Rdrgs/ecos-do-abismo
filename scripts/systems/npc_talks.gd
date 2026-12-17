@@ -49,6 +49,9 @@ func pool() -> Array[String]:
 
 ## A próxima conversa ("" se não há nenhuma). Não marca como ouvida: isso é heard(), ao fechar a caixa.
 func next() -> String:
+	var forgotten := RiteOfRelief.forgotten_talk(npc_id) # o Rito do Alívio: começa sem conhecer o jogador
+	if forgotten != "":
+		return forgotten
 	var list := pool()
 	if list.is_empty():
 		return ""
@@ -61,6 +64,9 @@ func next() -> String:
 
 ## A conversa foi ouvida (a caixa fechou): marca na história (abre as fases que pedem por ela).
 func heard(dialog_id: String) -> void:
+	if dialog_id != "" and dialog_id == RiteOfRelief.forgotten_talk(npc_id):
+		RiteOfRelief.remembered(npc_id)
+		return
 	for p in phases:
 		if p.talks.has(dialog_id):
 			GameManager.set_flag(dialog_id)

@@ -4,6 +4,9 @@
 
 ### Frentes em paralelo (17/12): cada branch escreve só na sua seção
 #### Santuário (`feat/santuario-polish`)
+- **A chama da Âncora principal refeita**: o foguinho pequeno da Praça virou um fogo feito no código (shader com ruído: base dourada, corpo teal do eco, miolo claro, duas camadas que não se repetem), com halo que pulsa, brasas subindo, uma luz que treme no cenário e o crepitar do fogo baixinho por perto. Aparece, some e cresce no descanso como antes. **Som do Santuário**: um vento aberto por baixo do vento de sempre e pássaros bem longe no céu da Praça (sons CC0, ver CREDITS.md).
+- **Santuário mais vivo**: a pedra das salas ganhou desgaste (manchas, escorridos e um pouco de líquen, diferentes em cada ponto); velas e lampiões iluminam o cenário em volta com uma luz quente que treme; vagalumes piscam na Praça, na Passagem e no poço da Fenda; os estandartes pendurados balançam devagar ao vento.
+- **Arco da Liriel, etapas 1 e 2**: depois do aprofundamento, a Irmã Liriel entrega a **Cinza do Incensário** ("Não sei por que guardei. Leve. Aqui ela me olha.") e ganha duas conversas novas. Na primeira área nova depois disso (Pântano, Vila...), ela oferece o **Rito do Alívio**: o menu dela ganha a opção e, aceito, na próxima queda o Eco não cai. O preço vem sem aviso: as salas desde o último descanso somem do mapa e Liriel, Elowen e Cálamo começam a conversa seguinte sem conhecer o jogador ("Ah. Um Vagante. Só um Vagante."). Dois usos com o arco aberto: ela esquece a cinza e volta às conversas do encontro. Teste novo: `tests/liriel_arc_check.gd`.
 
 #### Vila Cerrada (`feat/vila`)
 

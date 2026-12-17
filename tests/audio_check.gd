@@ -134,7 +134,10 @@ func _run() -> void:
 			sant_music = m
 	check(audio.call("music_id") == &"santuario" and sant_music != null
 		and (sant_music.stream as AudioStreamOggVorbis).loop, "música do Santuário (outra que a das Ruínas) em laço")
-	check(bed != null and not bed.playing, "Santuário sem as gotas da masmorra")
+	await create_timer(3.5).timeout # a camada velha some e a nova entra (fade)
+	var bed_path := str((audio.get("_layer_path") as Dictionary).get(bed, "")) if bed != null else ""
+	check(bed != null and bed.playing and bed_path.ends_with("santuario_vento.ogg"),
+		"Santuário sem as gotas da masmorra (a camada de baixo é o vento do alto: %s)" % bed_path)
 	change_scene_to_file(DIR + "ruinas_03_limiar.tscn")
 	await wait(0.5)
 
