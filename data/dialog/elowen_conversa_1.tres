@@ -6,4 +6,4 @@
 script = ExtResource("1_dialog")
 id = "elowen_conversa_1"
 speaker = "Sábia Elowen"
-lines = PackedStringArray("Você se pergunta como leio de olhos vendados?", "As palavras deste livro já morreram. Eu leio o eco delas. Os olhos só atrapalhariam.")
+lines = PackedStringArray("Você se pergunta como leio de olhos vendados?", "As palavras deste livro já morreram. Eu leio o eco delas. Os olhos só atrapalhariam.", "E os olhos mostram coisas que não pedi para ver.")

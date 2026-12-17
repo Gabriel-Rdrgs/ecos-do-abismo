@@ -86,6 +86,7 @@
 - Roteiro (`docs/01_game_design/roteiro_cutscenes.md`) e prompts das imagens (`docs/05_ai_handoffs/prompts_arte_cutscenes.md`).
 
 ### Changed
+- **Textos, lote 3 (falas de NPC)**, pelo guia de escrita: Liriel ("Quando o peso dobrar seus ombros, volte."), Elowen ganha uma fala sobre o que os olhos mostram (primeira semente do reflexo dela) e o encontro do Cálamo ficou mais curto. As outras falas já estavam no tom.
 - **Textos, lote 2 (memórias)**, pelo guia de escrita: as descrições das relíquias (Coração de Âmbar, Fôlego do Colosso, Olhar Faminto) ficam só com o efeito (a imagem fica na lore); lore do Dardo de Eco, do Dardo Errante e da Luz Reconfortante (que agora fala de companhia no escuro).
 - **Textos, lote 1 (itens)**, pelo guia de escrita: lore do Fragmento de Memória (o vazio é carregado, não é quem você é), do Âmbar de Colosso e do Eco; as descrições do Dash e da Lasca de Âmbar não escrevem mais a tecla à mão (no controle mostravam a errada); a do Eco diz que a sombra fica no lugar da queda.
 - **A demonstração acabou** (dev, 16/12): a passagem "Fim da demonstração" da sala 9 saiu; um facho de luz desce de um poço no teto e a sala sobe para o Santuário. A tela de créditos com o letreiro fica para o fim do jogo.
