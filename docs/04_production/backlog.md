@@ -280,4 +280,6 @@ Ver `docs/05_ai_handoffs/trabalho_paralelo.md`.
 - [ ] Layout das Cavernas (aprovado pelo dev) e as salas
 - [ ] Inimigos das Cavernas, o Lapidário e o Cristal Vivo (Garra)
 - [ ] Lâminas Gêmeas: o túmulo, item e integração (depois do `WeaponData` da Vila)
+- [ ] Garra numa área antiga: parede lisa + nicho nas Ruínas (dev, 17/12: escolha deste chat)
+- [ ] Depois (fora desta rodada): melhoria da Garra que deixa escalar qualquer parede (dev, 17/12; onde, a decidir)
 

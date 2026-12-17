@@ -1,6 +1,8 @@
 # Layout das Cavernas de Cristal
 
-> **Status (17/12/2026): PROPOSTA, aguardando o desenvolvedor.** Nada foi construído. Os mapas ASCII abaixo são os
+> **Status (17/12/2026): PROPOSTA, respostas do dev na seção 8; falta o ok final.** Nada foi construído.
+> **Para ver desenhado:** `layout_cavernas.png` (ou `layout_cavernas.html` no navegador), gerado dos mapas por
+> `python3 tools/levels/cavernas/render_layout.py`. Os mapas ASCII abaixo são os
 > mesmos arquivos de `tools/levels/cavernas/` (1 caractere = 1 tile de 32 px); as cenas vão sair de
 > `tools/levels/build_cavernas.gd`. Perguntas ao dev: seção 8.
 > Base: `mapa_mundo.md` (seção 4 e o mapa de salas K1–K8), GDD 3.2 (item 3), `planejamento_futuro.md` (seções 2 e 3),
@@ -113,7 +115,7 @@ nasce (só para testar a sala sozinha) · `a` Veio de Âmbar · `r` Fragmento de
 (trava da Lamparina) · `Z` gelo (sólido; a saída para a Cidade, fechada) · `M` cristal que reflete (sólido, arte de
 espelho) · `P` pilar de cristal que quebra (K7) · `Y` portão de cristal (abre com o Lapidário vencido) ·
 `g` Golem de Cristal · `f` Eco Retido · `c` Prisma Vigia · `b` Lapidário · `V` Cristal Vivo · `T` túmulo das Lâminas ·
-`n` lugar da Nara · `w` lugar da Elowen (etapa 4) · `l` lápide.
+`n` lugar da Nara · `w` lugar da Elowen (etapa 4) · `C` lugar do Cálamo · `l` lápide.
 Portas, poços, Sopro do Eco, letreiros, lápides e decoração ficam no código do gerador, como no Santuário.
 
 ### K1 — Galeria Refratária (4 × 1,6 telas)
@@ -126,7 +128,10 @@ Portas, poços, Sopro do Eco, letreiros, lápides e decoração ficam no código
   do poço, um **Eco Retido** (col. 60). Duas saídas:
   - **poço no chão** (col. 44–47) → K4, com Sopro do Eco para voltar;
   - **porta alta da direita** (chão 14) → K2: sobe por dois beirais (col. 68–74) **sob os feixes do Prisma** (col. 88).
-- **Lápide:** na prateleira da entrada (col. ~14), o que eram as Cavernas (texto depois, pelo guia de escrita).
+- **Lápide:** na prateleira da entrada (col. 10), o que eram as Cavernas (texto depois, pelo guia de escrita).
+- **Cálamo (dev, 17/12):** aparece aqui, **no começo da área**, na prateleira da entrada (col. 16), desenhando a galeria
+  lá de cima, sem descer (`NpcSpot` com `npc_id = "calamo"`). As falas são do chat A. Mais adiante ele volta num 2º lugar
+  (proposta: o alto do K8, olhando a Descida Fria; seção 8).
 - **Saídas:** esquerda → S4 (porta `door_left`, entrada `porta_dir` lá, pelo contrato); direita → K2; poço → K4.
 - **Visível e inalcançável:** a **chaminé lisa** (col. 0–3, sobe 12 linhas do teto) e, no alto, o nicho com um
   **Fragmento de Memória** (col. 8). Só com a **Garra**.
@@ -158,7 +163,7 @@ Portas, poços, Sopro do Eco, letreiros, lápides e decoração ficam no código
 ......................................................................................................######
 ......................................................................................................######
 ......................................................................................................######
-.........p............................................................................................######
+.........p......l.....C...............................................................................######
 ##########################..................................................................................
 ##########################..................................................................................
 ######......................................................................................................
@@ -185,8 +190,8 @@ Portas, poços, Sopro do Eco, letreiros, lápides e decoração ficam no código
   facetas perfeitas (fundo) e bancadas de lapidar. No fundo à direita, um **portão de cristal** fechado e, à frente dele,
   um volume coberto de cristal bruto (o túmulo, ainda fechado).
 - **Caminho:** entra por um degrau alto (chão 9) e desce à arena (chão 18; beirais na col. 10–12 para voltar). O
-  Lapidário está **de costas, lapidando**: começa a luta quando o jogador desce (as portas **não** trancam; quem foge,
-  foge: ele volta ao lugar e recupera a vida, como o Guardião ❓).
+  Lapidário está **de costas, lapidando**: a luta começa quando o jogador desce, e a **arena tranca** (a porta da
+  esquerda se fecha com cristal) até ele cair (dev, 17/12).
 - **Vencido:** o cristal sobre o túmulo **se parte** e mostra a lápide; o **portão de cristal** (col. 71) se desfaz e
   abre o caminho do K3. O túmulo (`T`, col. 66) fica sobre o degrau da direita (chão 14), que se sobe por uma viga
   (col. 56–59). Cerimônia das Lâminas: Tarefa 3 (lore do túmulo **a decidir com o dev**).
@@ -574,7 +579,7 @@ Portas, poços, Sopro do Eco, letreiros, lápides e decoração ficam no código
 | **Inimigos e chefes** | Golem, Eco Retido, Prisma, Lapidário, Cristal Vivo, como **subclasses** de `EnemyBase` (não mexo nele; o ritmo "segurado" usa o que o chat B acrescentar, ou fica na subclasse) | `scripts/enemy/cavernas_*.gd` |
 | **Garra (lado do chefe)** | a cerimônia, a habilidade `"garra"` na lista de habilidades do save (`abilities`, como o Dash) e a dica | K7 |
 | **Garra (lado do player)** | agarrar, escorregar, pular da parede. **Só depois do merge do chat B** (`scripts/player/**`) | `scripts/player/` |
-| **Teste de rota** | `tests/cavernas_route_check.gd`: S4 → K1 → K4 → K5 (descansa) → K7 → vence o chefe (teste dá dano direto) → sobe com a Garra ao K5; e K1 → K2 → (Lapidário vencido pelo teste) → K3 | `tests/` |
+| **Teste de rota** | `tests/cavernas_route_check.gd`: S4 → K1 → K4 → K5 (descansa) → K7 → vence o chefe (teste dá dano direto) → sobe com a Garra ao K5; e K1 → K2 → (a arena tranca; Lapidário vencido pelo teste) → K3 | `tests/` |
 | **Teste de salas** | todas abrem, as portas apontam para salas e entradas que existem, ninguém nasce dentro de parede | `tests/cavernas_rooms_check.gd` |
 
 ## 7. Assets
@@ -598,29 +603,32 @@ puxada para o azul-acinzentado; cristais com o `deco_cristais.png` das Ruínas e
 
 Assets de fora (se precisar, por exemplo sons de cristal): só depois do seu ok, com a lista antes.
 
-## 8. Perguntas ao desenvolvedor
+## 8. Respostas do desenvolvedor (17/12) e o que falta
 
-1. **Âncoras.** O mapa põe a Âncora no **K3** (atrás do Lapidário). Sem outra, a volta do chefe é K7 → Santuário (4
-   salas). Proponho **duas**: a do K3 (do mapa) e uma no **K5**, logo antes da queda do chefe. Pode?
-2. **Garra em todas as paredes ou só nas lisas?** (a) **todas**, como em Hollow Knight: mais natural, mas abre atalhos nas
-   Ruínas e no Santuário (alguns lugares do Pulo Duplo, como o nicho da S3, podem ficar alcançáveis); (b) **só nas
-   lisas** (`L`), sempre com a mesma arte: trava legível e nada antigo muda. **Recomendo (b)** nesta rodada: a regra 8 do
-   mapa ("parede lisa = Garra") fica literal, e dá para passar para (a) depois.
-3. **Garra numa área antiga** (regra 4 do mapa). Ruínas e Santuário não são deste chat. Sugestão para o chat A ou para
-   depois: uma parede lisa na Torre do Sino (S5) levando à câmara do sino por outro caminho, ou no Poço da Galeria
-   (sala 6 das Ruínas). Qual prefere, e quem faz?
-4. **Os cristais que repetem vozes.** Proponho 4–6 frases curtas para a área (registro poético, pelo guia de escrita),
-   em `data/dialog/cavernas_*`. Escrevo e te mostro antes, ou você prefere escrever?
-5. **A Nara (3.6):** marquei o lugar dela no **K4**. O "cristal escondido" com a outra voz poderia ficar na **alcova do
-   K3** (só com a Garra: o arco anda junto com o jogo). Fica como sugestão para o chat A, ou deixo o lugar marcado?
-6. **Cálamo, etapa 4 (marcas tortas):** o roteiro diz "Cidade Afundada **ou** Cavernas". Entra aqui? Se sim, onde: no
-   fundo do K8 (a Descida Fria, "ela desceu por aqui") seria natural.
-7. **Visão da área** (GDD: "a degeneração dos Oráculos diante do peso das memórias reprimidas"). Fica para depois, com
-   as cutscenes, ou entra agora depois do Cristal Vivo?
-8. **Fragmento II.** Ainda não existe item de Fragmento da Chama. Crio agora um item-chave (`fragmento_chama_2`, em
-   `key_items`, sem efeito ainda) ou só a marca no save?
-9. **Nomes provisórios:** Golem de Cristal, **Eco Retido** (fantasma), **Prisma Vigia** (o cristal que reflete). Bons?
-10. **Fugir do Lapidário:** a porta não tranca e ele volta ao lugar com a vida cheia (como o Guardião)? Ou a arena tranca?
+1. **Âncoras: duas** — a do K3 (do mapa) e a do K5, antes da queda do chefe. ✅
+2. **Garra só nas paredes lisas** (`L`) por enquanto. ✅ Mais tarde, uma **melhoria da Garra** em algum lugar do jogo
+   passa a deixar escalar qualquer parede (fica anotado no backlog, a decidir onde).
+3. **Garra numa área antiga: eu escolho e faço.** ✅ Vai nas **Ruínas** (nenhum outro chat mexe nelas nesta rodada): uma
+   parede lisa com um nicho e uma recompensa, sem mudar a rota de ninguém. Mostro o lugar desenhado antes de construir.
+4. **Cristais que repetem vozes: eu escrevo** (4–6 frases, pelo guia de escrita) e mostro antes de entrar no jogo. ✅
+5. **Nara (explicada de novo):** o arco dela (roteiro 3.6) é assim: os cristais repetem a voz dela dizendo que é um peso;
+   o desfecho é o jogador achar **outro cristal, escondido**, com a voz de alguém que contava com ela. A pergunta era só
+   **onde fica esse cristal escondido**. Proposta: na **alcova alta do K3**, que só se alcança com a Garra (o jogador
+   volta lá depois do chefe, e o arco anda junto com o jogo). Eu deixo o lugar marcado; a fala e a fase são do chat A. ❓
+6. **Cálamo: no começo da área** (K1, prateleira da entrada). ✅ O 2º lugar, onde ficar mais natural: proponho o **alto do
+   K8**, na beira da Descida Fria (ele desenha a borda, não desce: combina com o arco), com a **marca torta da Lira**
+   (etapa 4) no fundo do K8, que o jogador decalca. ❓
+7. **Visão da área — sugestão:** entra **agora**, curta (3–4 quadros), logo depois da cerimônia da Garra no K7, com o
+   mesmo sistema da visão da sala 9 das Ruínas. Tema do GDD: Oráculos nas bancadas cristalizando memórias, o cristal
+   crescendo, e um Oráculo que não consegue mais parar de guardar. Os quadros começam **provisórios** (fundo escuro e
+   legenda); os prompts das imagens vão em `prompts_arte_cavernas.md`; as legendas eu escrevo e te mostro. ❓
+8. **Fragmento II — sugestão:** um **item-chave** `fragmento_chama_2` (o mesmo jeito da Chave do Elevador: lista
+   `key_items` no save), que aparece no Inventário > Itens. Descrição funcional: "Um dos seis Fragmentos da Chama
+   Branca. O Núcleo do Vazio só se abre com quatro." + uma linha de lore. O id entra numa linha nova no fim do `ORDER`
+   do `item_catalog.gd` (regra do compartilhado). Quando o Núcleo existir, ele só conta quantos o jogador tem. ❓
+9. **Nomes aprovados:** Golem de Cristal, Eco Retido, Prisma Vigia. ✅
+10. **A arena do Lapidário tranca** (como a do Guardião) até ele cair. ✅ Quem morre volta à última Âncora em que descansou (a do
+    K3 fica atrás do portão).
 
 ## 9. Ordem de construção (depois do ok)
 
