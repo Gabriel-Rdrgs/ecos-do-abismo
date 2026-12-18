@@ -108,6 +108,11 @@ const DEFAULT_ID := &"espada_longa_cinzenta"
 @export var up_hit_index: int = 0
 @export var down_frames: Array[int] = []
 @export var down_hit_index: int = 0
+## Sons (ids do AudioManager): golpe no ar, acerto em inimigo, e os do pesado.
+@export var sfx_swing: StringName = &"swing"
+@export var sfx_hit: StringName = &"hit"
+@export var sfx_heavy_swing: StringName = &"heavy_swing"
+@export var sfx_heavy_hit: StringName = &"heavy_hit"
 ## A cena de misericórdia do Guardião tem um salto (MERCY_LIFT no PlayerVisuals) feito para a espada.
 ## Falso = a arma ainda não tem a cena dela e usa a do chão, sem o salto.
 @export var mercy_lift: bool = true

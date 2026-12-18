@@ -1,8 +1,7 @@
 # Prompts de arte — Machado de Ásper (a arma do player)
 
 **Status (18/12): tudo gerado e integrado** (`tools/levels/vila/process_axe_art.py` → `ecovagante_machado_sheet.png`,
-`machado_asper_icone.png`, `machado_asper_emblema.png`). Falta só: a misericórdia do machado contra o **Guardião** (hoje usa
-a do chão; regra de 16/12: cada chefe ganha a sua junto com ele) e os sons do machado.
+`machado_asper_icone.png`, `machado_asper_emblema.png`), inclusive o AX8 (inimigo grande). Sons: `build_axe_sfx.py`.
 
 **Caminho B (decisão do dev, 16/12; `planejamento_futuro.md` 3.4):**
 - linhas de **movimento** (parado, correr, pular, dash, magia, dano, cura, descanso): **editar** as tiras que já temos,

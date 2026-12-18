@@ -289,9 +289,9 @@ func _on_attack_area_area_entered(area: Area2D) -> void:
     # imune a físico: o inimigo toca o "tinido" (EnemyBase), sem o som de carne e sem curar
     var immune := _is_immune(area) and parts.size() == 1
     if not area.is_in_group(BellRing.GROUP) and not immune: # o sino tem o som dele (BellRing)
-        AudioManager.play(&"hit" if _is_enemy_target(area) else &"hit_stone", area.global_position)
+        AudioManager.play(weapon.sfx_hit if _is_enemy_target(area) else &"hit_stone", area.global_position)
     if is_heavy:
-        AudioManager.play(&"heavy_hit", area.global_position)
+        AudioManager.play(weapon.sfx_heavy_hit, area.global_position)
     # Eco Residual: acertar logo depois de apanhar devolve parte da vida perdida
     # (só criatura conta: bater em parede rachada ou espinhos não cura)
     if _is_enemy_target(area) and not immune:

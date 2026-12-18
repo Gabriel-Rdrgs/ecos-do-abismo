@@ -155,6 +155,11 @@ const SOUNDS: Dictionary = {
 	&"carrasco_chain": { "files": ["rec_chain_1", "rec_chain_2", "rec_chain_3"], "volume": -3.0, "pitch": 0.06, "gap": 0.08 },
 	&"carrasco_death": { "files": ["guardiao_death"], "volume": -2.0, "pitch": 0.0 },
 	&"vila_rajada": { "files": ["cine_whoosh"], "volume": -16.0, "pitch": 0.12 }, # ventania da Vila (provisório)
+	# Machado de Ásper (tools/levels/vila/build_axe_sfx.py, das mesmas gravações CC0 da espada)
+	&"axe_swing": { "files": ["axe_swing_1", "axe_swing_2"], "volume": -4.0, "pitch": 0.05 },
+	&"axe_heavy_swing": { "files": ["axe_heavy_swing"], "volume": -3.0, "pitch": 0.04 },
+	&"axe_hit": { "files": ["axe_hit_1", "axe_hit_2"], "volume": -2.0, "pitch": 0.06, "gap": 0.04 },
+	&"axe_heavy_hit": { "files": ["axe_heavy_hit"], "volume": -2.0, "pitch": 0.04 },
 }
 
 var _streams: Dictionary = {} # id -> Array[AudioStream]

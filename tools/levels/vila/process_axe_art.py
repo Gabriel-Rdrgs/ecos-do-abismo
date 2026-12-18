@@ -35,7 +35,8 @@ VILA_OUT = ROOT / "assets" / "sprites" / "world" / "vila"
 # (linha da folha, arquivo (sem "ecovagante_machado_" e "_tira.jpg"), quadros da tira, quais quadros usar,
 #  altura "em pé" equivalente na tira, opções)
 #  opções: "EMBER" = recorte com destaque âmbar (a cura); "AIR" = no ar: os quadros mantêm a altura relativa
-#  da tira (o pé mais baixo do grupo fica na linha de base).
+#  da tira (o pé mais baixo do grupo fica na linha de base); um número = o y do chão na tira (quem está
+#  acima dele fica no ar).
 # Movimento (AM): editadas a partir das tiras da espada, no mesmo tamanho: mesma altura em pé da espada.
 # Ataques (AX): geradas do zero, em outra escala: altura estimada a partir dos quadros em pé.
 ROWS = [
@@ -57,8 +58,9 @@ ROWS = [
     ("attack_heavy", "pesado", 6, None, 305, ()),
     ("mercy_oco", "misericordia_chao", 6, None, 305, ()),
     ("mercy_mariposa", "misericordia_voadores", 6, None, 305, ()),
-    # o Guardião ganha a cena dele com o machado junto com o chefe (regra de 16/12): por enquanto, a do chão
-    ("mercy_guardiao", "misericordia_chao", 6, None, 305, ()),
+    # inimigo grande (Guardião, Carrasco): salta e crava no elmo. Tira 2000x857 na escala da cena da espada;
+    # o número = y do chão na tira (os quadros 2-5 ficam no ar, como na da espada)
+    ("mercy_guardiao", "misericordia_grande", 6, None, 430, (705,)),
     ("parry", "parry", 5, None, 345, ()),
     ("attack_2", "golpe2", 5, None, 345, ()),
 ]
@@ -95,12 +97,13 @@ def _frames(file: str, n: int, pick, stand_h: float, opts) -> list:
     else:
         parts = split_frames(rgba, n, keep_y=True)
     parts = [parts[i] for i in pick] if pick else parts
-    ref_bottom = max(top + crop.shape[0] for crop, top in parts)
+    ground = next((o for o in opts if isinstance(o, int)), None)
+    ref_bottom = ground if ground is not None else max(top + crop.shape[0] for crop, top in parts)
     out = []
     for crop, top in parts:
         fr = np.asarray(Image.fromarray(crop).resize(
             (max(1, round(crop.shape[1] * s)), max(1, round(crop.shape[0] * s))), Image.LANCZOS))
-        drop = round((top + crop.shape[0] - ref_bottom) * s) if "AIR" in opts else 0
+        drop = round((top + crop.shape[0] - ref_bottom) * s) if "AIR" in opts or ground is not None else 0
         out.append((fr, _anchor(fr), drop))
     return out
 

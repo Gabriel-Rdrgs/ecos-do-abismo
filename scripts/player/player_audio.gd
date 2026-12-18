@@ -69,7 +69,8 @@ func _on_jumped() -> void:
 	_play(&"jump")
 
 func _on_attack_started(_direction: Vector2i) -> void:
-	_play(&"heavy_swing" if bool(player.get_node("Combat").is_heavy) else &"swing")
+	var weapon := (player.get_node("Weapons") as PlayerWeapons).current
+	_play(weapon.sfx_heavy_swing if bool(player.get_node("Combat").is_heavy) else weapon.sfx_swing)
 
 func _on_heavy_windup_started() -> void:
 	_play(&"heavy_windup")

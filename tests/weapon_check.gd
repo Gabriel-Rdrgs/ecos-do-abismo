@@ -191,6 +191,19 @@ func _check_axe_numbers() -> void:
 		and is_zero_approx(calc.call("calculate_parry_bonus_posture", 100.0, 0.34, sword)), "parry do machado tira postura a mais")
 	check(float(axe.get("pogo_velocity")) < float(sword.get("pogo_velocity")) and float(axe.get("parry_window")) < 0.12,
 		"machado: pogo mais alto, janela de parry menor")
+	# os sons da arma existem no AudioManager e têm os arquivos
+	var sounds: Dictionary = load("res://scripts/autoload/audio_manager.gd").get("SOUNDS")
+	var sfx_ok := true
+	for key: String in ["sfx_swing", "sfx_hit", "sfx_heavy_swing", "sfx_heavy_hit"]:
+		for w: Resource in [axe, sword]:
+			var id: StringName = w.get(key)
+			if not sounds.has(id):
+				sfx_ok = false
+				continue
+			for f: String in (sounds[id] as Dictionary)["files"]:
+				sfx_ok = sfx_ok and ResourceLoader.exists("res://assets/audio/sfx/" + f + ".wav")
+	check(sfx_ok and axe.get("sfx_swing") == &"axe_swing", "machado: sons próprios (e a espada continua com os dela)")
+	check(bool(axe.get("mercy_lift")), "machado: a misericórdia contra inimigo grande tem o salto")
 
 func _check_axe_play(p: Node2D) -> void:
 	var weapons: Node = p.get_node("Weapons")
