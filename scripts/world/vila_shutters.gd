@@ -24,6 +24,11 @@ const SHUTTER := Color(0.3, 0.22, 0.15)
 @export var close_time: float = 0.12
 @export var keep_lit_flag: String = ""
 @export var keep_lit_window: int = -1
+## Arte pintada (P1 dos prompts da Vila): a fachada aberta e a mesma fechada. Com as duas, a fachada é
+## desenhada com elas (largura = `width`, altura pela proporção) e cada janela da onda é uma faixa vertical
+## que passa da aberta para a fechada. Sem arte, o desenho provisório em código.
+@export var art_open: Texture2D
+@export var art_shut: Texture2D
 
 ## 0 = aberta (acesa), 1 = fechada, por janela.
 var closed: Array[float] = []
@@ -79,6 +84,9 @@ func lit_windows() -> int:
 	return n
 
 func _draw() -> void:
+	if art_open != null and art_shut != null:
+		_draw_art()
+		return
 	var left := -width / 2.0
 	draw_rect(Rect2(left, -height, width, height), WALL)
 	draw_rect(Rect2(left, -height, width, 8.0), WALL_DARK)
@@ -96,3 +104,14 @@ func _draw() -> void:
 		var leaf := r.size.x / 2.0 * closed[i]
 		draw_rect(Rect2(r.position.x, r.position.y, leaf, r.size.y), SHUTTER)
 		draw_rect(Rect2(r.end.x - leaf, r.position.y, leaf, r.size.y), SHUTTER)
+
+func _draw_art() -> void:
+	var h := width * art_open.get_height() / float(art_open.get_width())
+	var slice := width / float(windows)
+	var src := art_open.get_width() / float(windows)
+	for i in windows:
+		var dst := Rect2(-width / 2.0 + slice * i, -h, slice, h)
+		var region := Rect2(src * i, 0, src, art_open.get_height())
+		draw_texture_rect_region(art_open, dst, region)
+		if closed[i] > 0.0:
+			draw_texture_rect_region(art_shut, dst, region, Color(1, 1, 1, closed[i]))

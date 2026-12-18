@@ -11,14 +11,15 @@ extends "res://tools/levels/level_builder.gd"
 ## Ligações: V1 (direita) ↔ Torre do Sino do Santuário (S5, entrada "porta_esq"; o lado do Santuário é aberto
 ## depois do merge); V1 ↔ V2 ↔ V3 ↔ V5 por portas; V2 → V4 pela boca do porão (queda) e V4 → V2 pelo poço
 ## (Sopro do Eco). A V5 acaba na quebra da ponte (o outro lado só com a Investida).
-## Arte provisória: terreno "ruinas", céu do Santuário nas salas abertas (V1, V2, V5) e o fundo das Ruínas nas
-## fechadas (V3, V4). A arte própria vem dos prompts em docs/05_ai_handoffs/prompts_arte_vila.md.
+## Arte: a da Vila (fundos, terreno e peças pintadas pelo dev, recortadas por tools/levels/vila/process_vila_art.py;
+## prompts em docs/05_ai_handoffs/prompts_arte_vila.md). Torre, portão, adarve e ponte ainda são o terreno + o desenho provisório.
 
 const SANTUARIO_TORRE := "res://scenes/world/santuario/santuario_05_torre.tscn"
 const PARTIDO := "res://scenes/enemy/vila_partido.tscn"
 const LANTERNEIRO := "res://scenes/enemy/vila_lanterneiro.tscn"
 const CARRASCO := "res://scenes/enemy/vila_carrasco.tscn"
 const WEAPON_STONE := "res://scenes/world/weapon_stone.tscn"
+const VILA_ART := "res://assets/sprites/world/vila/"
 
 func _run() -> void:
 	out_dir = "res://scenes/world/vila/"
@@ -36,9 +37,11 @@ func _run() -> void:
 	door_left(12, "vila_02_ruas.tscn")
 	area_title(78, 95, 12, "Vila Cerrada", "Portões Fechados")
 	lore_stone("vila_edito", cx(76), fy(12)) # na rua, antes da torre de vigia
-	deco("deco_entulho.png", cx(84), fy(12))
-	deco("deco_coluna_caida.png", cx(40), fy(12))
-	deco("deco_peregrino.png", cx(10), fy(12), true)
+	prop("deco_telhas", cx(84), fy(12))
+	prop("deco_poco", cx(31), fy(12))
+	prop("deco_barril", cx(14) + 8, fy(12))
+	prop("deco_lenha", cx(44), fy(12))
+	prop("deco_oratorio", cx(48), fy(12)) # o oratório da Lótus antes do portão
 	pillar(cx(52) + 16, fy(12), fy(8)) # os dois pilares do arco do portão (a muralha não flutua)
 	pillar(cx(57) + 16, fy(12), fy(8))
 	facade(8, 12)
@@ -56,13 +59,23 @@ func _run() -> void:
 	door_right(120, 11, "vila_01_portoes.tscn")
 	door_left(23, "vila_03_capela.tscn")
 	shaft_down(14, 17, 23, "vila_04_porao.tscn", "da_rua", "do_porao", 1)
-	deco("deco_entulho.png", cx(50), fy(17))
-	deco("deco_coluna_caida.png", cx(100), fy(11))
-	deco("deco_peregrino.png", cx(26), fy(23))
+	prop("deco_carroca", cx(102), fy(11))
+	prop("deco_barril", cx(90), fy(11))
+	prop("deco_telhas", cx(54), fy(17))
+	prop("deco_lenha", cx(42), fy(17), false, true)
+	prop("deco_oratorio", cx(26), fy(23))
 	facade(96, 11, 6, 3, "carrasco_vencido", 1) # a casa da Dália: depois do Carrasco, uma janela fica acesa
 	facade(110, 11, 5, 2)
 	facade(48, 17, 5, 2)
-	facade(6, 23, 6, 3)
+	prop("casa_coletor", mx(6), fy(23), true) # a casa do Coletor, arrombada, ao lado da boca do porão
+	# a boca do porão (grade levantada, escada) é a moldura do buraco por onde o player cai: fica de propósito
+	# em cima do vão, então vai num nó próprio, fora da regra "decoração apoiada no chão"
+	var mouth := Node2D.new()
+	mouth.name = "BocaDoPorao"
+	own(mouth, room.get_node("DecorBack"))
+	var art := prop("boca_porao", cx(16), fy(23) + 22, true)
+	art.reparent(mouth)
+	art.owner = room
 	door_voice("VozDaDalia", 96, 11, "vila_dalia")
 	door_voice("VozDaFamilia", 58, 17, "vila_familia")
 	finish("vila_02_ruas.tscn", 120, fy(0), fy(26))
@@ -73,8 +86,12 @@ func _run() -> void:
 	begin_room("Vila03Capela", "03_capela.txt")
 	door_right(72, 20, "vila_02_ruas.tscn")
 	door_left(8, "vila_05_ponte.tscn")
-	deco("deco_bacia_lotus.png", cx(40), fy(20)) # o altar
-	deco("deco_entulho.png", cx(58), fy(20))
+	prop("altar_capela", cx(40), fy(20))
+	prop("banco_capela", cx(48), fy(20))
+	prop("banco_virado", cx(56), fy(20))
+	prop("banco_capela", cx(64), fy(20))
+	prop("confessionario", cx(30), fy(20), true) # a voz atrás da grade
+	hang_prop("sino_capela", cx(9) + 16, fy(0), 0.7) # na câmara do sino, em cima da torre
 	light_shaft(cx(40), fy(0), fy(20))
 	light_shaft(cx(28), fy(0), fy(20))
 	door_voice("VozDoConfessionario", 30, 20, "vila_confessionario")
@@ -94,8 +111,12 @@ func _run() -> void:
 	inst("res://scenes/world/amber_vein.tscn", room.get_node("Items"), "VeioDeAmbarDoNicho", Vector2(mx(66), fy(20) - 20))
 	lore_stone("vila_livro_coletor", cx(68), fy(20))
 	light_shaft(cx(62), fy(-8), fy(20))
-	deco("deco_entulho.png", cx(56), fy(20))
-	deco("deco_coluna_caida.png", cx(30), fy(20))
+	prop("caixas_numeradas", cx(56), fy(20))
+	prop("caixa_17", cx(58) + 8, fy(20)) # a caixa com o cavalinho
+	prop("caixas_numeradas", cx(46), fy(20), true, true)
+	prop("caixas_numeradas", cx(10), fy(20), true)
+	hang_prop("correntes_ganchos", cx(20), fy(4))
+	hang_prop("correntes_ganchos", cx(38), fy(4))
 	finish("vila_04_porao.tscn", 72, fy(-2), fy(23))
 
 	# V5. Ponte Partida (13 x 1 telas): da porta da torre da capela (direita) até a quebra (col. 10–23).
@@ -191,9 +212,35 @@ func facade(c: int, floor_row: int, width_tiles := 6, windows := 3, keep_flag :=
 	own(f, room.get_node("DecorBack"))
 	f.set("width", width_tiles * 32.0)
 	f.set("windows", windows)
+	# arte P1: a casa estreita (dois andares) até 5 tiles; a larga (térrea) com 6
+	var kind := "larga" if width_tiles >= 6 else "estreita"
+	f.set("art_open", load(VILA_ART + "fachada_%s_aberta.png" % kind))
+	f.set("art_shut", load(VILA_ART + "fachada_%s_fechada.png" % kind))
 	if not keep_flag.is_empty():
 		f.set("keep_lit_flag", keep_flag)
 		f.set("keep_lit_window", keep_window)
+
+## Peça pintada da Vila (assets/sprites/world/vila/, 2x o tamanho do jogo) com a base em (x, y).
+## back = atrás do terreno (DecorBack); flip = espelhada; size = escala extra (1 = o tamanho do recorte).
+func prop(file: String, x: float, y: float, back := false, flip := false, size := 1.0) -> Sprite2D:
+	var s := Sprite2D.new()
+	var parent := room.get_node("DecorBack" if back else "Decor")
+	s.name = file.to_pascal_case() + str(parent.get_child_count())
+	s.texture = load(VILA_ART + file + ".png")
+	s.offset = Vector2(0, -s.texture.get_height() / 2.0)
+	s.position = Vector2(x, y + 2)
+	s.scale = Vector2(-0.5 if flip else 0.5, 0.5) * size
+	own(s, parent)
+	return s
+
+## Peça pendurada (sino, correntes, lanterna de parede): o topo em (x, y).
+## O nome começa com "Pendurado" (o teste de "nada flutua" confere que há teto em cima).
+func hang_prop(file: String, x: float, y: float, size := 1.0) -> Sprite2D:
+	var s := prop(file, x, y, false, false, size)
+	s.name = "Pendurado" + s.name
+	s.offset = Vector2(0, s.texture.get_height() / 2.0)
+	s.position = Vector2(x, y - 2.0)
+	return s
 
 ## Voz atrás de uma porta (VilaDoorVoice): "Escutar" com o player perto (3 tiles para cada lado da coluna c).
 ## alt_dialog: a fala que vale com a marca alt_flag, ou quando o nó alt_gone (ex.: o portão) já não está na sala.

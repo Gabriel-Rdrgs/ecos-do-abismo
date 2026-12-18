@@ -5,7 +5,8 @@ extends SceneTree
 
 const SHOTS := [
 	["vila_01_portoes", Vector2(400, 330)], ["vila_01_portoes", Vector2(2500, 330)],
-	["vila_02_ruas", Vector2(1500, 330)], ["vila_03_capela", Vector2(1200, 620)],
+	["vila_02_ruas", Vector2(1500, 330)], ["vila_02_ruas", Vector2(3100, 330)], ["vila_02_ruas", Vector2(420, 700)],
+	["vila_03_capela", Vector2(1500, 620)], ["vila_03_capela", Vector2(300, 120)],
 	["vila_04_porao", Vector2(900, 620)], ["vila_05_ponte", Vector2(8400, 260)],
 ]
 
