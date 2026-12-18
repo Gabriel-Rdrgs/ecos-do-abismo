@@ -4,6 +4,9 @@
 
 ### Frentes em paralelo (17/12): cada branch escreve só na sua seção
 #### Santuário (`feat/santuario-polish`)
+- **A chama da Âncora principal refeita**: o foguinho pequeno da Praça virou um fogo feito no código (shader com ruído: base dourada, corpo teal do eco, miolo claro, duas camadas que não se repetem), com halo que pulsa, brasas subindo, uma luz que treme no cenário e o crepitar do fogo baixinho por perto. Aparece, some e cresce no descanso como antes. **Som do Santuário**: um vento aberto por baixo do vento de sempre e pássaros bem longe no céu da Praça (sons CC0, ver CREDITS.md).
+- **Santuário mais vivo**: a pedra das salas ganhou desgaste (manchas, escorridos e um pouco de líquen, diferentes em cada ponto); velas e lampiões iluminam o cenário em volta com uma luz quente que treme; vagalumes piscam na Praça, na Passagem e no poço da Fenda; os estandartes pendurados balançam devagar ao vento.
+- **Arco da Liriel, etapas 1 e 2**: depois do aprofundamento, a Irmã Liriel entrega a **Cinza do Incensário** ("Não sei por que guardei. Leve. Aqui ela me olha.") e ganha duas conversas novas. Na primeira área nova depois disso (Pântano, Vila...), ela oferece o **Rito do Alívio**: o menu dela ganha a opção e, aceito, na próxima queda o Eco não cai. O preço vem sem aviso: as salas desde o último descanso somem do mapa e Liriel, Elowen e Cálamo começam a conversa seguinte sem conhecer o jogador ("Ah. Um Vagante. Só um Vagante."). Dois usos com o arco aberto: ela esquece a cinza e volta às conversas do encontro. Teste novo: `tests/liriel_arc_check.gd`.
 
 #### Vila Cerrada (`feat/vila`)
 - **As 5 salas da Vila Cerrada** (layout aprovado em `docs/01_game_design/layout_vila.md`): V1 Portões Fechados (sobe a torre de vigia, passa pela muralha e abre o portão por dentro), V2 Ruas de Lótus (três terraços, a Âncora, a sacada que pede Pulo Duplo), V3 Capela da Lótus (a torre da capela e a câmara do sino com um Fragmento de Memória), V4 Porão do Coletor (a arena do Carrasco e um nicho secreto atrás da parede rachada) e V5 Ponte Partida (13 telas de vãos, guarita, pilares e a quebra que só a Investida vai passar). Ligadas à Torre do Sino do Santuário pela V1. Arte provisória.
@@ -104,6 +107,7 @@
 - Roteiro (`docs/01_game_design/roteiro_cutscenes.md`) e prompts das imagens (`docs/05_ai_handoffs/prompts_arte_cutscenes.md`).
 
 ### Changed
+- **Fogo do Abismo refeito** (pedido do dev: as chamas das Ruínas pareciam coladas por cima do jogo): as chamas em pixel art, todas iguais e em fileira, e as brasas quadradas saíram. No lugar, um fogo pintado no mesmo traço da chama da Âncora do Santuário: um leito de brasas no fundo, línguas de alturas diferentes que respiram e se entortam, miolo amarelo e pontas vermelhas, fumaça escura subindo, brasas redondas que balançam no ar quente e uma luz que tremula e pinta de laranja os tijolos em volta do buraco. Salas 0 e 5 das Ruínas.
 - **Textos, lote 5 (cutscenes)**: na visão das Ruínas, "Nenhum coração foi feito para carregar tudo sozinho." A intro ficou como estava. Com isso, todos os textos atuais passaram pelo guia de escrita.
 - **Textos, lote 4 (estelas e anotações)**: a Estela do Santuário passa a falar com "você", como o resto do jogo; as outras estelas e as anotações do Cálamo já estavam no tom.
 - **Textos, lote 3 (falas de NPC)**, pelo guia de escrita: Liriel ("Quando o peso dobrar seus ombros, volte."), Elowen ganha uma fala sobre o que os olhos mostram (primeira semente do reflexo dela) e o encontro do Cálamo ficou mais curto. As outras falas já estavam no tom.

@@ -36,9 +36,12 @@ const AMBIENCE: Dictionary = {
 		"bed": "res://assets/audio/ambience/masmorra_loop.ogg", "bed_volume": 2.0,
 		"music": &"ruinas",
 	},
-	## Santuário: só o vento (lugar alto e seguro: sem gotas da masmorra nem sussurros) e a música calma.
+	## Santuário: o mesmo vento sintetizado (continua sem emenda vindo das Ruínas) e, por baixo, o vento
+	## aberto do alto (gravação CC0, "wind whoosh loop", SketchMan3; ver CREDITS.md). Sem gotas da masmorra
+	## nem sussurros: lugar alto e seguro. Os pássaros da Praça e o fogo da Âncora são da sala.
 	&"santuario": {
 		"loop": "amb_ruinas",
+		"bed": "res://assets/audio/ambience/santuario_vento.ogg", "bed_volume": -7.0,
 		"music": &"santuario",
 	},
 	## Vila Cerrada: o vento, sem música (a trilha da Vila entra depois, com o ok do dev).

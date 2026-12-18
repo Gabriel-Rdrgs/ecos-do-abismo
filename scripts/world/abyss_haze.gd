@@ -2,9 +2,10 @@ extends Node2D
 class_name AbyssHaze
 
 ## A "boca" do abismo: o fogo do Abismo (art_bible: laranja ígneo) subindo do fundo do buraco.
-## Camadas, de trás para a frente: névoa escura (desenhada aqui), brilho laranja que tremula, faixa de
-## chamas por shader (assets/shaders/abyss_fire.gdshader), chamas animadas (assets/vfx/abismo/
-## chama_abismo.png, 40 quadros, "Fire FX" de Mikodrak, CC0) e brasas subindo.
+## Camadas, de trás para a frente: névoa escura (desenhada aqui), brilho laranja que tremula, o fogo
+## pintado por shader (assets/shaders/abyss_fire.gdshader: leito de brasas, línguas de chama de
+## alturas diferentes e fumaça escura subindo; mesmo traço da chama da Âncora do Santuário), brasas
+## redondas subindo e uma luz (PointLight2D) que tremula e pinta de laranja as paredes do buraco.
 ## Avisa o jogador de que aquele buraco machuca — diferente dos buracos de passagem, que não têm fogo.
 ## Criada pela KillZone. Procura sozinha os buracos: colunas do Terrain sem nenhum bloco na última linha
 ## (o buraco atravessa a sala até embaixo) dentro da largura da KillZone.
@@ -14,26 +15,24 @@ const FOG_COLOR := Color(0.035, 0.03, 0.04)
 const GLOW_COLOR := Color(0.95, 0.42, 0.12)
 const EMBER_RED := Color(0.45, 0.06, 0.02)
 const FIRE_SHADER: Shader = preload("res://assets/shaders/abyss_fire.gdshader")
-const FLAME_SHEET: Texture2D = preload("res://assets/vfx/abismo/chama_abismo.png")
-const FLAME_FRAME := Vector2i(81, 123)
-const FLAME_COLUMNS := 8
-const FLAME_FRAMES := 40
-## Laranja avermelhado: a chama original é amarela; com a soma de luz fica laranja forte.
-const FLAME_TINT := Color(1.0, 0.45, 0.2, 0.75)
+const LIGHT_COLOR := Color(1.0, 0.5, 0.22)
+## Parte de cima da faixa do fogo reservada à fumaça (px).
+const SMOKE_HEIGHT := 90.0
 
 ## Altura da névoa acima do topo da KillZone (px).
 @export var fog_height: float = 230.0
 ## Até onde as chamas sobem acima do topo da KillZone (px). Nas salas, a borda de baixo da câmera
 ## fica ~30 px acima da KillZone: as pontas aparecem, a base fica escondida.
-@export var fire_height: float = 165.0
-## Uma chama animada a cada tantos px do buraco.
-@export var flame_spacing: float = 34.0
+@export var fire_height: float = 235.0
+## Força da luz do fogo nas paredes do buraco.
+@export var light_energy: float = 0.9
 
 ## Borda de baixo da câmera da sala (y no mundo), INF se não houver.
 var _camera_bottom: float = INF
 
 static var _noise: NoiseTexture2D
-static var _flame_frames: SpriteFrames
+static var _ember_texture: GradientTexture2D
+static var _light_texture: GradientTexture2D
 
 var _fog_texture: GradientTexture2D
 var _glow_texture: GradientTexture2D
@@ -70,8 +69,8 @@ func setup(terrain: TileMapLayer, kill_top: float, kill_bottom: float, x_min: fl
 		var rect := _openings[i]
 		_add_glow(rect, i)
 		_add_fire_band(rect, i)
-		_add_flames(rect, i)
 		_add_embers(rect, i)
+		_add_light(rect, i)
 	queue_redraw()
 
 func _draw() -> void:
@@ -122,58 +121,67 @@ func _add_glow(rect: Rect2, index: int) -> void:
 	tween.tween_property(glow, "modulate:a", 0.7, randf_range(0.5, 0.8)).set_trans(Tween.TRANS_SINE)
 	tween.tween_property(glow, "modulate:a", 1.0, randf_range(0.5, 0.8)).set_trans(Tween.TRANS_SINE)
 
-## Faixa contínua de chamas (shader), da largura do buraco.
+## O fogo pintado (shader), da largura do buraco: leito de brasas, línguas e fumaça por cima.
 func _add_fire_band(rect: Rect2, index: int) -> void:
 	var band := ColorRect.new()
 	band.name = "Fogo%d" % index
-	band.position = Vector2(rect.position.x, _kill_top(rect) - fire_height)
-	band.size = Vector2(rect.size.x, fire_height + 60.0)
+	var height := fire_height + 30.0 + SMOKE_HEIGHT
+	band.position = Vector2(rect.position.x, _kill_top(rect) - fire_height - SMOKE_HEIGHT)
+	band.size = Vector2(rect.size.x, height)
 	band.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var mat := ShaderMaterial.new()
 	mat.shader = FIRE_SHADER
 	mat.set_shader_parameter("noise_tex", _get_noise())
-	mat.set_shader_parameter("tiles", Vector2(rect.size.x / 70.0, band.size.y / 110.0))
+	mat.set_shader_parameter("size_px", band.size)
+	mat.set_shader_parameter("fire_part", (fire_height + 30.0) / height)
 	band.material = mat
 	add_child(band)
 
-## Chamas animadas lado a lado, com tamanho, quadro e velocidade diferentes (não marcham juntas).
-func _add_flames(rect: Rect2, index: int) -> void:
-	var count := maxi(1, int((rect.size.x - 16.0) / flame_spacing))
-	var step := (rect.size.x - 16.0) / count
-	for i in count:
-		var flame := AnimatedSprite2D.new()
-		flame.name = "Chama%d_%d" % [index, i]
-		flame.sprite_frames = _get_flame_frames()
-		flame.centered = false
-		var scale_f := randf_range(1.25, 1.8)
-		flame.scale = Vector2(scale_f, scale_f * randf_range(1.0, 1.3))
-		flame.flip_h = randf() < 0.5
-		var w := FLAME_FRAME.x * flame.scale.x
-		var x := rect.position.x + 8.0 + step * (i + 0.5) - w / 2.0 + randf_range(-6.0, 6.0)
-		flame.position = Vector2(x, _kill_top(rect) + 40.0 + randf_range(0.0, 30.0) - FLAME_FRAME.y * flame.scale.y)
-		flame.modulate = FLAME_TINT
-		var add := CanvasItemMaterial.new()
-		add.blend_mode = CanvasItemMaterial.BLEND_MODE_ADD
-		flame.material = add
-		flame.speed_scale = randf_range(0.85, 1.15)
-		add_child(flame)
-		flame.play(&"fogo")
-		flame.frame = randi() % FLAME_FRAMES
+## Luz do fogo: pinta de laranja as paredes e as beiradas do buraco, e tremula.
+func _add_light(rect: Rect2, index: int) -> void:
+	var light := PointLight2D.new()
+	light.name = "Luz%d" % index
+	light.texture = _get_light_texture()
+	light.color = LIGHT_COLOR
+	light.energy = light_energy
+	light.position = Vector2(rect.get_center().x, _kill_top(rect) - 20.0)
+	# a textura tem 256 px: cobre o buraco e um pouco das beiradas dos lados
+	light.texture_scale = maxf(rect.size.x * 2.2, 380.0) / 256.0
+	add_child(light)
+	var tween := light.create_tween().set_loops()
+	for k in 3:
+		tween.tween_property(light, "energy", light_energy * randf_range(0.7, 1.1), randf_range(0.12, 0.35))
+	tween.tween_property(light, "energy", light_energy, 0.3)
 
-static func _get_flame_frames() -> SpriteFrames:
-	if _flame_frames == null:
-		_flame_frames = SpriteFrames.new()
-		_flame_frames.add_animation(&"fogo")
-		_flame_frames.set_animation_speed(&"fogo", 24.0)
-		_flame_frames.set_animation_loop(&"fogo", true)
-		for i in FLAME_FRAMES:
-			var atlas := AtlasTexture.new()
-			atlas.atlas = FLAME_SHEET
-			atlas.region = Rect2(Vector2((i % FLAME_COLUMNS) * FLAME_FRAME.x, (i / FLAME_COLUMNS) * FLAME_FRAME.y), FLAME_FRAME)
-			_flame_frames.add_frame(&"fogo", atlas)
-		if _flame_frames.has_animation(&"default"):
-			_flame_frames.remove_animation(&"default")
-	return _flame_frames
+static func _get_light_texture() -> GradientTexture2D:
+	if _light_texture == null:
+		var g := Gradient.new()
+		g.set_color(0, Color(1, 1, 1, 1))
+		g.add_point(0.35, Color(1, 1, 1, 0.45))
+		g.set_color(g.get_point_count() - 1, Color(1, 1, 1, 0))
+		_light_texture = GradientTexture2D.new()
+		_light_texture.gradient = g
+		_light_texture.fill = GradientTexture2D.FILL_RADIAL
+		_light_texture.fill_from = Vector2(0.5, 0.5)
+		_light_texture.fill_to = Vector2(1.0, 0.5)
+		_light_texture.width = 256
+		_light_texture.height = 256
+	return _light_texture
+
+static func _get_ember_texture() -> GradientTexture2D:
+	if _ember_texture == null:
+		var g := Gradient.new()
+		g.set_color(0, Color(1, 1, 1, 1))
+		g.add_point(0.4, Color(1, 1, 1, 0.6))
+		g.set_color(g.get_point_count() - 1, Color(1, 1, 1, 0))
+		_ember_texture = GradientTexture2D.new()
+		_ember_texture.gradient = g
+		_ember_texture.fill = GradientTexture2D.FILL_RADIAL
+		_ember_texture.fill_from = Vector2(0.5, 0.5)
+		_ember_texture.fill_to = Vector2(1.0, 0.5)
+		_ember_texture.width = 16
+		_ember_texture.height = 16
+	return _ember_texture
 
 static func _get_noise() -> NoiseTexture2D:
 	if _noise == null:
@@ -193,7 +201,8 @@ func _add_embers(rect: Rect2, index: int) -> void:
 	var embers := CPUParticles2D.new()
 	embers.name = "Brasas%d" % index
 	embers.position = Vector2(rect.get_center().x, _kill_top(rect) - 10.0)
-	embers.amount = maxi(14, int(rect.size.x / 5.0))
+	embers.texture = _get_ember_texture()
+	embers.amount = maxi(10, int(rect.size.x / 9.0))
 	embers.lifetime = 3.2
 	embers.preprocess = 3.2
 	embers.emission_shape = CPUParticles2D.EMISSION_SHAPE_RECTANGLE
@@ -203,8 +212,16 @@ func _add_embers(rect: Rect2, index: int) -> void:
 	embers.gravity = Vector2(0, -6.0)
 	embers.initial_velocity_min = 30.0
 	embers.initial_velocity_max = 75.0
-	embers.scale_amount_min = 2.0
-	embers.scale_amount_max = 5.0
+	embers.scale_amount_min = 0.25
+	embers.scale_amount_max = 0.7
+	# vão de um lado para o outro ao subir (o ar quente), em vez de subir em linha reta
+	embers.tangential_accel_min = -18.0
+	embers.tangential_accel_max = 18.0
+	embers.damping_min = 6.0
+	embers.damping_max = 14.0
+	var add := CanvasItemMaterial.new()
+	add.blend_mode = CanvasItemMaterial.BLEND_MODE_ADD
+	embers.material = add
 	var ramp := Gradient.new()
 	ramp.set_color(0, Color(1.0, 0.62, 0.25, 0.0))
 	ramp.add_point(0.15, Color(1.0, 0.55, 0.18, 0.95))

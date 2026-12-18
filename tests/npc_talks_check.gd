@@ -59,10 +59,15 @@ func _run() -> void:
 	check(liriel.call("next") == "liriel_fase1_1", "a conversa nova vem primeiro")
 	liriel.call("heard", "liriel_fase1_1")
 	liriel.call("heard", "liriel_fase1_2")
+	# arco da Liriel, etapa 1 (roteiro 3.8): ouvido o aprofundamento, ela entrega a cinza
+	check(liriel.call("next") == "liriel_cinza_entregue", "aprofundamento ouvido: a Liriel entrega a cinza")
+	liriel.call("heard", "liriel_cinza_entregue")
+	liriel.call("heard", "liriel_cinza_1")
+	liriel.call("heard", "liriel_cinza_2")
 	var seen := {}
 	for i in 10:
 		seen[liriel.call("next")] = true
-	check(seen.size() == 5, "tudo ouvido: a roda junta as duas fases (%d conversas)" % seen.size())
+	check(seen.size() == 4 and not seen.has("liriel_conversa_1"), "tudo ouvido: a roda da cinza guardada tira as do encontro (%d conversas)" % seen.size())
 	liriel.call("heard", "item_que_nao_e_conversa")
 	check(not gm.call("has_flag", "item_que_nao_e_conversa"), "heard() só marca conversas do NPC")
 
