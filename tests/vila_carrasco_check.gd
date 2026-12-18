@@ -59,6 +59,7 @@ func _run() -> void:
 	check(int(boss.get("state")) != DORMANT, "o player entra na arena: ele acorda")
 	check(not bool(gate.call("is_open")), "o portão da arena fecha")
 	_check_parryable(boss)
+	await _check_reach_precision(p, boss)
 	await _check_chop(p, boss)
 	await _check_grab(p, boss)
 	await _check_chain(p, boss)
@@ -68,6 +69,11 @@ func _run() -> void:
 
 func _place(p: Node2D, col: int) -> void:
 	p.global_position = Vector2(mx(col), fy(20) - 28)
+	p.set("velocity", Vector2.ZERO)
+	p.set("current_hp", int(p.get("max_hp")))
+
+func _place_x(p: Node2D, x: float) -> void:
+	p.global_position = Vector2(x, fy(20) - 28)
 	p.set("velocity", Vector2.ZERO)
 	p.set("current_hp", int(p.get("max_hp")))
 
@@ -81,6 +87,45 @@ func _check_parryable(boss: Node2D) -> void:
 	boss.set("state", saved)
 	check(ok, "aparáveis: machado e varredura; agarrão e corrente não")
 
+func _check_reach_precision(p: Node2D, boss: Node2D) -> void:
+	# Parado um pouco além do novo alcance, nenhum golpe acerta; dentro, acerta.
+	var facing: int = int(boss.get("facing_direction"))
+	var tests := [
+		["ChopHitbox", CHOP, 40.0, 82.0, "machado por cima"],
+		["SweepHitbox", SWEEP, 46.0, 90.0, "varredura baixa"],
+		["GrabHitbox", GRAB, 34.0, 74.0, "agarrão"],
+	]
+	for t: Array in tests:
+		var box := boss.get_node(String(t[0])) as Area2D
+		var st: int = t[1]
+		var inside_dx: float = t[2]
+		var outside_dx: float = t[3]
+		var label: String = t[4]
+		# Fora do alcance
+		boss.set("state", st)
+		(p.get_node("InvulnerabilityTimer") as Timer).stop()
+		_place_x(p, boss.global_position.x + outside_dx * facing)
+		var hp_before: int = int(p.get("current_hp"))
+		box.monitoring = true
+		await physics_frame
+		await physics_frame
+		box.monitoring = false
+		var hp_out: int = int(p.get("current_hp"))
+		check(hp_out == hp_before, "%s: fora do novo alcance (%.0f px) não acerta" % [label, outside_dx])
+		# Dentro do alcance
+		(p.get_node("InvulnerabilityTimer") as Timer).stop()
+		_place_x(p, boss.global_position.x + inside_dx * facing)
+		hp_before = int(p.get("current_hp"))
+		box.monitoring = true
+		await physics_frame
+		await physics_frame
+		box.monitoring = false
+		var hp_in: int = int(p.get("current_hp"))
+		check(hp_in < hp_before, "%s: dentro do alcance (%.0f px) acerta" % [label, inside_dx])
+		await wait(0.05)
+	boss.set("state", WALK)
+	(p.get_node("InvulnerabilityTimer") as Timer).stop()
+
 func _check_chop(p: Node2D, boss: Node2D) -> void:
 	var lo := 99.0
 	var hi := 0.0
@@ -92,7 +137,8 @@ func _check_chop(p: Node2D, boss: Node2D) -> void:
 	boss.set("sweep_chance", 0.0)
 	var seen := false
 	for i in 300:
-		_place(p, int(boss.global_position.x / 32.0) + 3)
+		var facing: int = int(boss.get("facing_direction"))
+		_place_x(p, boss.global_position.x + 52.0 * facing)
 		if int(boss.get("state")) == CHOP_WINDUP:
 			var t: float = (boss.get_node("StateTimer") as Timer).wait_time
 			seen = t >= 0.4 - 0.001 and t <= 1.2 + 0.001
@@ -102,19 +148,22 @@ func _check_chop(p: Node2D, boss: Node2D) -> void:
 	await wait(2.0)
 
 func _check_grab(p: Node2D, boss: Node2D) -> void:
+	var saved_chop: float = float(boss.get("chop_range"))
+	var saved_sweep: float = float(boss.get("sweep_range"))
 	boss.set("chop_range", 0.0) # só o agarrão sobra de perto
 	boss.set("sweep_range", 0.0)
 	var grabbed := false
 	for i in 300:
-		_place(p, int(boss.global_position.x / 32.0) + (1 if int(boss.get("facing_direction")) > 0 else -1))
+		var facing: int = int(boss.get("facing_direction"))
+		_place_x(p, boss.global_position.x + 36.0 * facing)
 		if int(boss.get("state")) == GRAB_WINDUP:
 			grabbed = true
 			break
 		await physics_frame
 	check(grabbed, "colado nele, vem o agarrão")
 	await wait(1.5)
-	boss.set("chop_range", 96.0)
-	boss.set("sweep_range", 110.0)
+	boss.set("chop_range", saved_chop)
+	boss.set("sweep_range", saved_sweep)
 
 func _check_chain(p: Node2D, boss: Node2D) -> void:
 	var hp: int = boss.get("max_hp")

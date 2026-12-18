@@ -49,14 +49,14 @@ const BODY_HEIGHT: float = 104.0
 @export var think_time_phase2: float = 0.3
 
 @export_group("Machado por cima (segurado)")
-@export var chop_range: float = 96.0
+@export var chop_range: float = 68.0
 @export var chop_active: float = 0.18
 ## Machado cravado no chão: a janela de castigo.
 @export var chop_stuck: float = 0.9
 @export var chop_damage: int = 55
 
 @export_group("Varredura baixa")
-@export var sweep_range: float = 110.0
+@export var sweep_range: float = 74.0
 ## Chance de escolher a varredura (em vez do machado por cima) quando está perto.
 @export_range(0.0, 1.0) var sweep_chance: float = 0.4
 @export var sweep_windup: float = 0.15
@@ -66,7 +66,7 @@ const BODY_HEIGHT: float = 104.0
 
 @export_group("Agarrão")
 ## Colado assim (px, na horizontal) conta como "colado".
-@export var grab_distance: float = 70.0
+@export var grab_distance: float = 54.0
 ## Tempo colado até ele agarrar.
 @export var grab_after: float = 1.5
 @export var grab_windup: float = 0.35

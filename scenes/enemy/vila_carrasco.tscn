@@ -16,13 +16,13 @@ size = Vector2(50, 104)
 size = Vector2(1700, 240)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_chop"]
-size = Vector2(70, 90)
+size = Vector2(52, 88)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_sweep"]
-size = Vector2(130, 26)
+size = Vector2(68, 26)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_grab"]
-size = Vector2(50, 70)
+size = Vector2(44, 64)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_chain"]
 size = Vector2(30, 30)
@@ -80,7 +80,7 @@ collision_mask = 4
 monitorable = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="ChopHitbox"]
-position = Vector2(62, -45)
+position = Vector2(34, -46)
 shape = SubResource("RectangleShape2D_chop")
 
 [node name="SweepHitbox" type="Area2D" parent="."]
@@ -89,7 +89,7 @@ collision_mask = 4
 monitorable = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="SweepHitbox"]
-position = Vector2(58, -13)
+position = Vector2(34, -14)
 shape = SubResource("RectangleShape2D_sweep")
 
 [node name="GrabHitbox" type="Area2D" parent="."]
@@ -98,7 +98,7 @@ collision_mask = 4
 monitorable = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="GrabHitbox"]
-position = Vector2(42, -45)
+position = Vector2(30, -45)
 shape = SubResource("RectangleShape2D_grab")
 
 [node name="ChainHitbox" type="Area2D" parent="."]

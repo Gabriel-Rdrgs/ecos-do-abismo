@@ -9,6 +9,7 @@ class_name VilaCarrascoVisuals
 
 const SHEET := preload("res://assets/sprites/enemy/vila_carrasco_sheet.png")
 const AXE := preload("res://assets/sprites/enemy/vila_carrasco_machado.png")
+const DUST_SCENE := preload("res://scenes/vfx/vfx_dust.tscn")
 const COLUMNS := 6
 const ROWS := 21
 const SCALE := 0.333
@@ -22,10 +23,16 @@ enum Row {
 	CHAIN_PULL,
 }
 
-const ORANGE := Color(1.0, 0.55, 0.15)
+enum Smear { NONE, CHOP, SWEEP, GRAB }
+
+const ORANGE := Color(1.0, 0.52, 0.14)
+const EMBER_HOT := Color(1.0, 0.84, 0.56)
+const STEEL := Color(0.84, 0.88, 0.92)
+const STEEL_SHADOW := Color(0.18, 0.16, 0.18)
 const STUN_GOLD := Color(1.0, 0.9, 0.6)
-const CHAIN := Color(0.42, 0.41, 0.4)
-const CHAIN_DARK := Color(0.2, 0.19, 0.19)
+const CHAIN_OUTLINE := Color(0.11, 0.10, 0.11)
+const CHAIN_BODY := Color(0.32, 0.31, 0.32)
+const CHAIN_HIGHLIGHT := Color(0.58, 0.57, 0.56)
 ## Até aqui a própria arte já mostra a corrente esticada, saindo da mão na altura do peito (quadros de
 ## arremesso e de puxar; px do jogo, virado para a direita). O resto, até o machado, é desenhado.
 const ART_CHAIN_END := 66.0
@@ -36,7 +43,10 @@ const AXE_OUT := 104.0
 var _boss: VilaCarrasco
 var _sprite: Sprite2D
 var _axe: Sprite2D
+var _embers: CPUParticles2D
+var _fx_layer: Node2D
 var _time: float = 0.0
+var _state_time: float = 0.0
 ## Sequência tocando: [[quadro, duração], ...].
 var _seq: Array = []
 var _seq_i: int = 0
@@ -45,6 +55,10 @@ var _loop: bool = false
 ## Depois de uma sequência sem laço, a que vem (ex.: erguer o machado -> segurar tremendo).
 var _next: Array = []
 var _next_loop: bool = false
+## Rastro do golpe ativo (desenhado estritamente dentro da hitbox do golpe).
+var _smear: Smear = Smear.NONE
+var _smear_t: float = 0.0
+var _smear_dur: float = 0.22
 
 
 func setup(boss: VilaCarrasco) -> void:
@@ -64,6 +78,13 @@ func setup(boss: VilaCarrasco) -> void:
 	# centrado na ponta (a hitbox): a corrente prende no fim do cabo, a lâmina vai à frente
 	_axe.visible = false
 	add_child(_axe)
+	_fx_layer = Node2D.new()
+	_fx_layer.name = "FxLayer"
+	_fx_layer.z_index = 1
+	_fx_layer.draw.connect(_draw_fx)
+	add_child(_fx_layer)
+	_embers = _make_ember_particles()
+	add_child(_embers)
 	boss.state_changed.connect(_on_state_changed)
 	boss.health_changed.connect(_on_health_changed)
 	boss.mercy_hit.connect(_on_mercy_hit)
@@ -71,6 +92,36 @@ func setup(boss: VilaCarrasco) -> void:
 	boss.got_up.connect(_on_got_up)
 	boss.died.connect(_on_died)
 	_on_state_changed(boss.state)
+
+
+func _make_ember_particles() -> CPUParticles2D:
+	var p := CPUParticles2D.new()
+	p.name = "BrasasForja"
+	p.z_index = 2
+	p.emitting = false
+	p.amount = 14
+	p.lifetime = 0.42
+	p.randomness = 0.35
+	p.emission_shape = CPUParticles2D.EMISSION_SHAPE_SPHERE
+	p.emission_sphere_radius = 10.0
+	p.direction = Vector2(-0.4, -1.0)
+	p.spread = 70.0
+	p.gravity = Vector2(0.0, 65.0)
+	p.initial_velocity_min = 24.0
+	p.initial_velocity_max = 68.0
+	p.damping_min = 20.0
+	p.damping_max = 45.0
+	p.scale_amount_min = 1.6
+	p.scale_amount_max = 3.2
+	var grad := Gradient.new()
+	grad.offsets = PackedFloat32Array([0.0, 0.35, 1.0])
+	grad.colors = PackedColorArray([
+		Color(1.0, 0.88, 0.58, 0.95),
+		Color(1.0, 0.48, 0.12, 0.8),
+		Color(0.35, 0.12, 0.05, 0.0),
+	])
+	p.color_ramp = grad
+	return p
 
 
 ## Quadros `frames` da linha `row`, cada um por `each` s.
@@ -95,8 +146,27 @@ func _idle() -> Array:
 	return _frames(Row.IDLE, [0, 1, 2, 3, 4, 3, 2, 1], 0.16)
 
 
+func _start_smear(kind: Smear, dur: float) -> void:
+	_smear = kind
+	_smear_t = 0.0
+	_smear_dur = maxf(dur, 0.08)
+
+
+func _spawn_dust(local_x: float) -> void:
+	if _boss == null or _boss.get_parent() == null:
+		return
+	var d := DUST_SCENE.instantiate() as Node2D
+	if d == null:
+		return
+	d.global_position = _boss.global_position + Vector2(local_x * _boss.facing_direction, -2.0)
+	_boss.get_parent().add_child(d)
+
+
 func _on_state_changed(state: VilaCarrasco.State) -> void:
 	var b := _boss
+	_state_time = 0.0
+	_sprite.self_modulate = Color.WHITE
+	_embers.emitting = false
 	match state:
 		VilaCarrasco.State.DORMANT:
 			_play(_idle(), true)
@@ -108,36 +178,51 @@ func _on_state_changed(state: VilaCarrasco.State) -> void:
 			_play(_frames(Row.CHOP_RAISE, [0, 1, 2, 3], 0.08), false, _frames(Row.CHOP_HOLD, [0, 1], 0.12))
 		VilaCarrasco.State.CHOP:
 			_play(_frames(Row.CHOP, [0, 1], b.chop_active / 2.0))
+			_start_smear(Smear.CHOP, b.chop_active + 0.08)
 		VilaCarrasco.State.CHOP_STUCK:
 			# cravado (a janela de bater) e, no fim, arranca o machado do chão e volta ao ombro
 			var stuck := b.chop_stuck
 			_play(_frames(Row.CHOP, [2, 3], stuck * 0.3) + _frames(Row.PULL, [0, 1, 2], stuck * 0.4 / 3.0))
+			_spawn_dust(44.0)
 		VilaCarrasco.State.SWEEP_WINDUP:
 			_play(_frames(Row.SWEEP_WINDUP, [0, 1], b.sweep_windup / 2.0))
 		VilaCarrasco.State.SWEEP:
 			_play(_frames(Row.SWEEP, [0, 1, 2], b.sweep_active / 3.0))
+			_start_smear(Smear.SWEEP, b.sweep_active + 0.07)
+			_spawn_dust(34.0)
 		VilaCarrasco.State.SWEEP_RECOVER:
 			_play(_frames(Row.SWEEP, [3], b.sweep_recover * 0.6), false, _idle())
 		VilaCarrasco.State.GRAB_WINDUP:
-			_play(_frames(Row.GRAB, [0, 1, 2], b.grab_windup / 3.0))
+			# preparo: mão fechada/recuada antes de avançar
+			_play(_frames(Row.GRAB, [0], b.grab_windup))
+			_embers.position = Vector2(18.0, -52.0)
+			_embers.emitting = true
 		VilaCarrasco.State.GRAB:
-			_play(_frames(Row.GRAB_THROW, [0, 1], b.grab_active / 2.0))
+			# mão e corrente estendidas para a frente durante toda a janela ativa da GrabHitbox
+			_play(_frames(Row.GRAB, [1, 2], b.grab_active * 0.35))
+			_start_smear(Smear.GRAB, b.grab_active + 0.06)
 		VilaCarrasco.State.GRAB_RECOVER:
-			_play(_frames(Row.GRAB_THROW, [2, 3], b.grab_recover / 2.0), false, _idle())
+			_play(_frames(Row.GRAB_THROW, [0, 1, 2, 3], b.grab_recover / 4.0), false, _idle())
 		VilaCarrasco.State.CHAIN_WINDUP:
 			_play(_frames(Row.CHAIN_WINDUP, [0, 1, 2, 3], b.chain_windup / 4.0))
+			_embers.position = Vector2(-10.0, -64.0)
+			_embers.emitting = true
 		VilaCarrasco.State.CHAIN_OUT, VilaCarrasco.State.CHAIN_BACK:
 			_seq = [] # o quadro segue a ponta da corrente (_chain_frame)
+			_embers.emitting = true
 		VilaCarrasco.State.CHAIN_RECOVER:
 			_play(_frames(Row.CHAIN_PULL, [3], b.chain_recover * 0.5), false, _idle())
 		VilaCarrasco.State.PARRIED:
 			# o tranco do parry: a mesma tira do dano, mais lenta
+			_smear = Smear.NONE
 			_play(_frames(Row.HURT, [0, 1, 2], b.parry_recoil_time / 3.0), false, _idle())
 		VilaCarrasco.State.STAGGER:
+			_smear = Smear.NONE
 			_play(_frames(Row.STUN, [0, 1, 2, 3, 2, 1], 0.18), true)
 		VilaCarrasco.State.PHASE:
 			_play(_frames(Row.PHASE, [0, 1, 2, 3, 4], b.phase_time / 5.0))
 		VilaCarrasco.State.DEAD:
+			_smear = Smear.NONE
 			pass # _on_died
 
 
@@ -164,6 +249,8 @@ func _on_got_up() -> void:
 
 ## Morre: cai de joelhos, tomba e vira cinzas (o machado fica no chão).
 func _on_died() -> void:
+	_embers.emitting = false
+	_sprite.self_modulate = Color.WHITE
 	_play(_frames(Row.DEATH, [0, 1, 2, 3, 4], 0.22) + _frames(Row.ASH, [0, 1, 2, 3, 4], 0.3))
 
 
@@ -171,6 +258,11 @@ func _process(delta: float) -> void:
 	if _boss == null:
 		return
 	_time += delta
+	_state_time += delta
+	if _smear != Smear.NONE:
+		_smear_t += delta
+		if _smear_t >= _smear_dur:
+			_smear = Smear.NONE
 	var on_chain := _boss.state in [VilaCarrasco.State.CHAIN_OUT, VilaCarrasco.State.CHAIN_BACK]
 	if on_chain:
 		_sprite.frame = _chain_frame()
@@ -179,7 +271,17 @@ func _process(delta: float) -> void:
 	_axe.visible = on_chain and _boss.chain_length > AXE_OUT
 	if _axe.visible:
 		_axe.position = Vector2(_boss.chain_length, -_boss.chain_height)
+		_embers.position = Vector2(_boss.chain_length - 16.0, -_boss.chain_height)
+	elif on_chain:
+		_embers.position = Vector2(ART_CHAIN_END, ART_CHAIN_Y)
+	# Calor de brasa integrado no próprio sprite durante avisos não aparáveis (sem círculo chapado).
+	if not _boss.is_dead and _boss.state in VilaCarrasco.UNPARRYABLE_WINDUPS:
+		var pulse := 0.5 + 0.5 * sin(_time * 16.0)
+		_sprite.self_modulate = Color(1.0 + 0.28 * pulse, 1.0 - 0.04 * pulse, 1.0 - 0.22 * pulse, 1.0)
+	else:
+		_sprite.self_modulate = Color.WHITE
 	queue_redraw()
+	_fx_layer.queue_redraw()
 
 
 func _advance(delta: float) -> void:
@@ -212,19 +314,189 @@ func _chain_frame() -> int:
 func _draw() -> void:
 	if _boss == null or _boss.is_dead:
 		return
-	if _boss.state in VilaCarrasco.UNPARRYABLE_WINDUPS:
-		var pulse := 0.35 + 0.25 * sin(_time * 18.0)
-		draw_circle(Vector2(0, -56), 64.0, Color(ORANGE, pulse * 0.35))
-	if _boss.is_stunned:
-		draw_circle(Vector2(0, -116), 8.0 + 2.0 * sin(_time * 8.0), Color(STUN_GOLD, 0.7))
 	if _axe.visible:
 		var butt := Vector2(_boss.chain_length - AXE.get_width() * SCALE * 0.5 + 2.0, -_boss.chain_height)
 		_draw_chain(Vector2(ART_CHAIN_END - 4.0, ART_CHAIN_Y), butt)
 
 
-## Elos alternando claro/escuro, da ponta da corrente da arte até o machado.
+## Camada frontal (z_index = 1): rastros de golpe e brilhos de aviso sempre acima do sprite.
+func _draw_fx() -> void:
+	if _boss == null or _boss.is_dead:
+		return
+	_draw_telegraph_glints()
+	if _smear != Smear.NONE:
+		_draw_smear()
+	if _boss.is_stunned:
+		_draw_glint(Vector2(0.0, -114.0), 11.0 + 2.5 * sin(_time * 8.0), STUN_GOLD, Color.WHITE, 0.85)
+
+
+## Brilhos discretos no gume/mão integrados à pose (aço frio nos aparáveis, brasa nos não aparáveis).
+func _draw_telegraph_glints() -> void:
+	match _boss.state:
+		VilaCarrasco.State.CHOP_WINDUP:
+			if _state_time >= 0.25:
+				var pulse := 0.55 + 0.45 * sin(_time * 18.0)
+				_draw_glint(Vector2(-8.0, -116.0), 10.0 + 4.0 * pulse, STEEL, Color.WHITE, 0.65 * pulse)
+		VilaCarrasco.State.SWEEP_WINDUP:
+			var t := clampf(_state_time / maxf(_boss.sweep_windup, 0.01), 0.0, 1.0)
+			_draw_glint(Vector2(-24.0, -18.0), 9.0 + 6.0 * t, STEEL, Color.WHITE, 0.8 * sin(t * PI))
+		VilaCarrasco.State.GRAB_WINDUP:
+			var t := clampf(_state_time / maxf(_boss.grab_windup, 0.01), 0.0, 1.0)
+			var size := 11.0 + 9.0 * t + 2.0 * sin(_time * 24.0)
+			_draw_glint(Vector2(20.0, -52.0), size, ORANGE, EMBER_HOT, 0.75 + 0.25 * t)
+		VilaCarrasco.State.CHAIN_WINDUP:
+			var t := clampf(_state_time / maxf(_boss.chain_windup, 0.01), 0.0, 1.0)
+			var pos := Vector2(-12.0, -66.0).lerp(Vector2(14.0, -60.0), t * 0.5)
+			var size := 12.0 + 11.0 * t + 2.5 * sin(_time * 22.0)
+			_draw_glint(pos, size, ORANGE, EMBER_HOT, 0.78 + 0.22 * t)
+
+
+## Estrela de quatro pontas com halo suave (brilho de lâmina ou ferro em brasa).
+func _draw_glint(pos: Vector2, radius: float, outer: Color, core: Color, alpha: float) -> void:
+	if alpha <= 0.02:
+		return
+	_fx_layer.draw_circle(pos, radius * 0.55, Color(outer, alpha * 0.22))
+	var thin := radius * 0.16
+	var h_pts := PackedVector2Array([
+		pos + Vector2(-radius, 0.0),
+		pos + Vector2(0.0, -thin),
+		pos + Vector2(radius, 0.0),
+		pos + Vector2(0.0, thin),
+	])
+	var v_pts := PackedVector2Array([
+		pos + Vector2(0.0, -radius * 0.82),
+		pos + Vector2(thin, 0.0),
+		pos + Vector2(0.0, radius * 0.82),
+		pos + Vector2(-thin, 0.0),
+	])
+	_fx_layer.draw_colored_polygon(h_pts, Color(outer, alpha * 0.85))
+	_fx_layer.draw_colored_polygon(v_pts, Color(outer, alpha * 0.85))
+	_fx_layer.draw_circle(pos, radius * 0.2, Color(core, alpha))
+
+
+## Rastros pintados estritamente dentro da hitbox de cada golpe (aço frio + fio de brasa).
+func _draw_smear() -> void:
+	var progress := clampf(_smear_t / _smear_dur, 0.0, 1.0)
+	var fade := pow(1.0 - progress, 1.35)
+	match _smear:
+		Smear.CHOP:
+			# Dentro de ChopHitbox: x [8..60], y [-90..-2]
+			var outer := PackedVector2Array([
+				Vector2(12.0, -88.0),
+				Vector2(34.0, -82.0),
+				Vector2(52.0, -64.0),
+				Vector2(59.0, -36.0),
+				Vector2(54.0, -6.0),
+			])
+			var inner := PackedVector2Array([
+				Vector2(10.0, -76.0),
+				Vector2(24.0, -68.0),
+				Vector2(36.0, -50.0),
+				Vector2(40.0, -28.0),
+				Vector2(36.0, -5.0),
+			])
+			_draw_ribbon(outer, inner, fade, true)
+		Smear.SWEEP:
+			# Dentro de SweepHitbox: x [0..68], y [-27..-1]
+			var outer := PackedVector2Array([
+				Vector2(4.0, -6.0),
+				Vector2(22.0, -4.0),
+				Vector2(44.0, -5.0),
+				Vector2(62.0, -9.0),
+				Vector2(67.0, -16.0),
+			])
+			var inner := PackedVector2Array([
+				Vector2(4.0, -16.0),
+				Vector2(20.0, -19.0),
+				Vector2(40.0, -22.0),
+				Vector2(56.0, -21.0),
+				Vector2(65.0, -17.0),
+			])
+			_draw_ribbon(outer, inner, fade, true)
+		Smear.GRAB:
+			# Dentro de GrabHitbox: x [8..52], y [-77..-13]
+			var outer := PackedVector2Array([
+				Vector2(10.0, -64.0),
+				Vector2(24.0, -62.0),
+				Vector2(38.0, -57.0),
+				Vector2(50.0, -48.0),
+			])
+			var inner := PackedVector2Array([
+				Vector2(10.0, -36.0),
+				Vector2(24.0, -38.0),
+				Vector2(38.0, -41.0),
+				Vector2(50.0, -45.0),
+			])
+			_draw_ribbon(outer, inner, fade * 0.85, false)
+
+
+func _draw_ribbon(outer: PackedVector2Array, inner: PackedVector2Array, alpha: float, steel_core: bool) -> void:
+	var n := outer.size()
+	if n < 2 or alpha <= 0.02:
+		return
+	var poly := PackedVector2Array()
+	var cols := PackedColorArray()
+	var base_col := STEEL if steel_core else ORANGE
+	var tail_col := STEEL_SHADOW if steel_core else Color(0.55, 0.22, 0.06)
+	for i in n:
+		var u := float(i) / float(n - 1)
+		poly.append(outer[i])
+		cols.append(Color(base_col, alpha * (0.14 + 0.78 * u)))
+	for i in range(n - 1, -1, -1):
+		var u := float(i) / float(n - 1)
+		poly.append(inner[i])
+		cols.append(Color(tail_col, alpha * 0.16 * u))
+	_fx_layer.draw_polygon(poly, cols)
+	# Fio de brasa na borda cortante (tom do Abismo).
+	for i in range(n - 1):
+		var u := float(i + 1) / float(n - 1)
+		var rim := Color(ORANGE, alpha * (0.28 + 0.68 * u))
+		_fx_layer.draw_line(outer[i], outer[i + 1], rim, 2.2 * u + 0.8, true)
+
+
+## Corrente forjada em 3 tons com elos alternados e catenária física (peso + leve balanço ao puxar).
 func _draw_chain(from: Vector2, to: Vector2) -> void:
-	var links := int(from.distance_to(to) / 7.0)
+	var dist := from.distance_to(to)
+	if dist < 4.0:
+		return
+	var links := maxi(int(dist / 8.5), 2)
+	var pulling := _boss.state == VilaCarrasco.State.CHAIN_BACK
+	var sag_max := (11.0 if pulling else 4.5) * clampf(dist / 220.0, 0.25, 1.0)
+	var pts: Array[Vector2] = []
+	for i in range(links + 1):
+		var u := float(i) / float(links)
+		var p := from.lerp(to, u)
+		var sag := sin(u * PI) * sag_max
+		var whip := sin(_time * 24.0 - u * 7.0) * (2.2 if pulling else 0.7) * sin(u * PI)
+		pts.append(p + Vector2(0.0, sag + whip))
 	for i in links:
-		var p := from.lerp(to, float(i) / maxf(links, 1))
-		draw_circle(p, 2.6 if i % 2 == 0 else 2.0, CHAIN if i % 2 == 0 else CHAIN_DARK)
+		var a := pts[i]
+		var b := pts[i + 1]
+		var mid := (a + b) * 0.5
+		var dir := (b - a).normalized()
+		var nrm := Vector2(-dir.y, dir.x)
+		if i % 2 == 0:
+			# Elo de lado (oval alongado com contorno, corpo de ferro e brilho superior)
+			_draw_chain_link_flat(mid, dir, nrm, 4.6, 2.6)
+		else:
+			# Elo de perfil (estreito, conectando os elos planos)
+			draw_line(a + dir * 0.8, b - dir * 0.8, CHAIN_OUTLINE, 4.0, true)
+			draw_line(a + dir * 1.2, b - dir * 1.2, CHAIN_BODY, 2.2, true)
+			draw_line(a + dir * 1.6 - nrm * 0.5, b - dir * 1.6 - nrm * 0.5, CHAIN_HIGHLIGHT, 0.9, true)
+
+
+func _draw_chain_link_flat(center: Vector2, dir: Vector2, nrm: Vector2, rx: float, ry: float) -> void:
+	var segs := 8
+	var outer_ring := PackedVector2Array()
+	var inner_ring := PackedVector2Array()
+	for s in range(segs + 1):
+		var ang := TAU * float(s) / float(segs)
+		var c := cos(ang)
+		var sn := sin(ang)
+		outer_ring.append(center + dir * (c * rx) + nrm * (sn * ry))
+		inner_ring.append(center + dir * (c * (rx - 1.1)) + nrm * (sn * (ry - 0.8)))
+	draw_polyline(outer_ring, CHAIN_OUTLINE, 2.6, true)
+	draw_polyline(inner_ring, CHAIN_BODY, 1.5, true)
+	# Brilho metálico na metade de cima do elo
+	draw_line(center - dir * (rx * 0.55) - nrm * (ry * 0.55), center + dir * (rx * 0.55) - nrm * (ry * 0.55), CHAIN_HIGHLIGHT, 0.9, true)
+
