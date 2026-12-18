@@ -30,6 +30,7 @@ func _run() -> void:
 	maps_dir = "res://tools/levels/cavernas/"
 	DirAccess.make_dir_recursive_absolute(out_dir)
 	backdrop_scene = "res://scenes/world/cavernas/cavernas_backdrop.tscn"
+	foreground_scene = "res://scenes/world/cavernas/cavernas_foreground.tscn"
 
 	# K1. Galeria Refratária: a porta da área. Do degrau alto da entrada se vê a galeria inteira: o Golem no
 	#     chão largo, o Prisma guardando a porta alta da Mina, a chaminé lisa com o Fragmento (Garra).

@@ -18,6 +18,7 @@
 - **Cristais que repetem vozes** (K1, K2, K4, K5, K6, K8): perto deles, um sussurro e uma frase curta, uma vez por visita.
 - **Túmulo das Lâminas Gêmeas** (Mina, K2): coberto de cristal até o Lapidário cair; depois, a lápide da aprendiz ("Ler") e as lâminas na laje ("Tomar", com cerimônia). Vão para o save e aparecem no Inventário; a troca de arma entra com o sistema de armas da Vila.
 - **Garra numa área antiga:** no Salão das Ruínas, uma torre desce do teto sobre a passagem da sacada; a face esquerda é lisa e leva a um nicho com um Fragmento de Memória (só com a Garra).
+- **Fundo das Cavernas com a arte do dev** (6 camadas: parede, vazio, cristais, mina, rochas e estalactites na frente). As camadas repetem na horizontal e somem aos poucos em cima e embaixo, então o Poço e a Descida (salas altas) não mostram borda cortada; a mina do meio saiu desfocada e mais escura para não parecer plataforma. Processadas por `tools/levels/cavernas/processar_fundo.py`; originais da 1ª rodada em `assets/source/cavernas/`. Para refazer só o terreno T1 e o portão de cristal (`docs/05_ai_handoffs/prompts_arte_cavernas_refazer.md`).
 
 
 ### Added

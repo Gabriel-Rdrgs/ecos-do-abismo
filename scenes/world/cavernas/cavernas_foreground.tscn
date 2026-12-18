@@ -1,0 +1,18 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/world/ruin_foreground.tscn" id="1_fg"]
+[ext_resource type="Texture2D" path="res://assets/textures/parallax/cavernas_frente_cima.png" id="2_top"]
+
+[node name="CavernasForeground" instance=ExtResource("1_fg")]
+
+[node name="C4Cima" type="Parallax2D" parent="." index="0"]
+scroll_scale = Vector2(1.25, 0)
+repeat_size = Vector2(595, 0)
+repeat_times = 4
+
+[node name="Art" type="Sprite2D" parent="C4Cima"]
+self_modulate = Color(0.55, 0.6, 0.64, 0.95)
+position = Vector2(0, -95)
+scale = Vector2(0.35, 0.35)
+texture = ExtResource("2_top")
+centered = false
