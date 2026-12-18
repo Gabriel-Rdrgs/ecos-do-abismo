@@ -270,7 +270,8 @@ Ver `docs/05_ai_handoffs/trabalho_paralelo.md`.
 - [x] Arco da Liriel, etapas 1–2 (a cinza; o Rito do Alívio): `RiteOfRelief`, fases em `data/talks/liriel.tres`, `tests/liriel_arc_check.gd`
 - [x] Polimento do Santuário (atmosfera, chama da Âncora, som, acabamento): chama nova da Âncora, vento e pássaros, pedra envelhecida, luzes quentes, vagalumes, estandartes ao vento
 - [x] Ícones de verdade da Cinza do Incensário e dos dois frascos (`assets/ui/objetos/`)
-- [ ] Depois do merge da Vila e das Cavernas: abrir as passagens do Santuário (chão da S5, saída da S4) e gerar de novo o mapa-múndi
+- [x] Vila: passagem aberta no alto da Torre do Sino (S5) e mapa do mundo gerado de novo (18/12; `tests/vila_passage_check.gd`)
+- [ ] Depois do merge das Cavernas: abrir a saída da Fenda Leste (S4) e gerar de novo o mapa do mundo
 
 ### Vila Cerrada (`feat/vila`)
 - [x] Layout da Vila (aprovado pelo dev) e as 5 salas
@@ -278,6 +279,8 @@ Ver `docs/05_ai_handoffs/trabalho_paralelo.md`.
 - [ ] Arte da Vila (prompts prontos em `prompts_arte_vila.md`) (a música da Vila já entrou; o Carrasco luta sem música; a arte do Carrasco entrou, 21 animações)
 - [x] `WeaponData` (a espada vira dados, sem mudar o jogo) e troca de arma na Âncora ("Arma", abaixo de Memórias; `tests/weapon_check.gd`)
 - [x] Machado de Ásper: a pedra (Olhar/Puxar, cerimônia, "NOVA ARMA"), o item, a arma jogável (combo de 2, preparo com armadura, pesado com onda, parry forte, pogo alto, parede em 1 golpe); chave do elevador. Arte do player com o machado integrada (folha de 20 linhas, ícone, emblema, misericórdia contra inimigo grande) e os sons do machado
+
+- [ ] Arco da Dália e acabamento da Vila (prompt do chat B2 em `prompts_chats_paralelos.md`)
 
 ### Cavernas de Cristal (`feat/cavernas`)
 - [ ] Layout das Cavernas (aprovado pelo dev) e as salas

@@ -10,7 +10,7 @@ extends SceneTree
 ## em B) fica igual. Poço (borda de cima ou de baixo): o mesmo, na vertical.
 ## No fim confere: toda porta encaixa (erro em px) e nenhuma sala fica por cima de outra.
 
-const AREAS := ["res://scenes/world/ruinas/", "res://scenes/world/santuario/"]
+const AREAS := ["res://scenes/world/ruinas/", "res://scenes/world/santuario/", "res://scenes/world/vila/"]
 const FIRST := "res://scenes/world/ruinas/ruinas_00_leito.tscn"
 const SOLID_ATLAS := Vector2i(0, 0)
 const PLATFORM_ATLAS := Vector2i(1, 0)
@@ -38,7 +38,8 @@ func build() -> WorldMapData:
 	var scenes: Array[String] = []
 	for dir_path: String in AREAS:
 		for f in DirAccess.get_files_at(dir_path):
-			if f.ends_with(".tscn"):
+			# só as salas (<área>_NN_<nome>.tscn): a Vila guarda na mesma pasta o fundo e a frente das cenas
+			if f.ends_with(".tscn") and _is_room_file(f):
 				scenes.append(dir_path + f)
 	scenes.sort()
 	var rooms: Dictionary = {}
@@ -62,6 +63,11 @@ func build() -> WorldMapData:
 		})
 	_check(rooms, origins)
 	return data
+
+## "vila_03_capela.tscn" é sala; "vila_capela_backdrop.tscn" não é.
+static func _is_room_file(f: String) -> bool:
+	var parts := f.get_basename().split("_")
+	return parts.size() >= 3 and parts[1].length() == 2 and parts[1].is_valid_int()
 
 func _read_room(scene: String) -> Dictionary:
 	var room: Node = (load(scene) as PackedScene).instantiate()

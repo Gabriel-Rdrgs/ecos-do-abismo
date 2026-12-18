@@ -91,7 +91,7 @@ func _run() -> void:
 	light_shaft(cx(40), fy(0), fy(20))
 	light_shaft(cx(28), fy(0), fy(20))
 	door_voice("VozDoConfessionario", 30, 20, "vila_confessionario")
-	finish("vila_03_capela.tscn", 72, fy(-1.5), fy(23.5))
+	finish("vila_03_capela.tscn", 72, fy(-1.5), fy(23)) # fy(23): sem pisar no Porão no mapa (18/12)
 
 	# V4. Porão do Coletor (3 x 1,2 telas + poço): chega-se pela escada da casa do Coletor no patamar do alto do
 	#     poço (col. 64–69, chão 5) e desce-se pelo poço (col. 60–63) até a antessala. Arena (col. 8–49)

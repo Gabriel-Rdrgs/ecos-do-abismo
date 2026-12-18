@@ -8,7 +8,7 @@ extends "res://tools/levels/level_builder.gd"
 ##
 ## Sem inimigos e sem abismo: quem cai sempre volta a pé. Passagens verticais nos dois sentidos (poço no chão
 ## da sala de cima, poço no teto da de baixo), marcadas pelo Sopro do Eco. Saídas para áreas que ainda não
-## existem (Pântano, Cavernas, Vila, Fortaleza) ficam FECHADAS no mapa (decisão do dev, 16/12): quando a
+## existem (Pântano, Cavernas, Fortaleza) ficam FECHADAS no mapa (decisão do dev, 16/12): quando a
 ## área existir, abra o bloco no mapa .txt e ligue com door_left()/door_right().
 ## A S6 (Poço do Elevador até a Cidade Afundada) entra com a Cidade: por enquanto o elevador da S4 está parado.
 ## Arte própria (skin "santuario" do terreno e das lajes, fundo de 6 camadas em santuario_backdrop.tscn,
@@ -148,7 +148,7 @@ func _run() -> void:
 	fireflies(Vector2(cx(80) + 16.0, fy(14) - 60.0), Vector2(150, 80), 6) # o fundo da Fenda, no escuro (vão: colunas 77–83)
 	finish("santuario_04_fenda.tscn", 96, fy(-2.5), fy(14.5))
 
-	# S5. Torre do Sino (2 x 5,2 telas): cinco lances até o andar da Vila (porta fechada até a Vila existir).
+	# S5. Torre do Sino (2 x 5,2 telas): cinco lances até o andar da Vila (porta à esquerda: a Vila Cerrada).
 	#     Elevador interno (coluna da direita): preso lá em cima; [E] Destravar no andar da Vila (uma vez, vai
 	#     no save) e ele passa a ligar a base ao andar da Vila. No beiral 6 tiles acima, o Portão Branco da
 	#     Fortaleza; acima dele, a câmara do sino (Veio de Âmbar): os dois só com Pulo Duplo.
@@ -183,7 +183,7 @@ func _run() -> void:
 	pillar(cx(21) + 16, fy(-7), fy(-16))  # sob o piso -18 (meio)
 	pillar(cx(9) + 16, fy(-18), fy(-27))  # sob o piso -29 (esquerda)
 	pillar(cx(20) + 16, fy(-40), fy(-48)) # sob o andar da Vila
-	deco("deco_entulho.png", cx(2), fy(-49)) # a passagem da Vila, desmoronada
+	door_left(-49, "res://scenes/world/vila/vila_01_portoes.tscn") # a Vila Cerrada (aberta em 18/12)
 	deco("estatua_colosso.png", cx(12), fy(4), true)
 	deco("estatua_colosso.png", cx(30), fy(-29), true)
 	deco("deco_peregrino.png", cx(32), fy(-40))

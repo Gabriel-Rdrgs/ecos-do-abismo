@@ -230,3 +230,109 @@ Ao fim de cada tarefa: o que mudou e por quê (em português, passos pequenos), 
 os arquivos compartilhados que tocou e como testar no Godot (cena, teclas, o que deve acontecer). Dúvida de lore
 ou estilo: pergunte, não suponha.
 ```
+
+
+## Chat B2 — Vila: o arco da Dália e o acabamento (`feat/vila-dalia`, 18/12)
+
+Para abrir depois do merge da Vila na master (18/12). A passagem da Torre do Sino para a Vila já está aberta e o
+mapa do mundo já inclui as 5 salas da Vila.
+
+```text
+# Contexto
+Projeto "Ecos do Abismo" (Godot 4.8, GDScript tipado), metroidvânia Souls. A Vila Cerrada já está na master:
+5 salas (scenes/world/vila/), Vagante Partido, Lanterneiro Oco, o Carrasco, o Machado de Ásper e o sistema de
+armas. A porta do alto da Torre do Sino (Santuário) já leva à Vila. Agora é FECHAR a Vila: o arco da Dália e o
+acabamento. Lore e jogabilidade estão decididas: construa o que foi aprovado, não redesenhe. Em paralelo, outro
+chat pode estar nas Cavernas de Cristal (feat/cavernas).
+
+Antes de tudo, leia: CLAUDE.md, docs/05_ai_handoffs/trabalho_paralelo.md (donos dos arquivos, checklist de
+merge), docs/04_production/backlog.md (seção Vila Cerrada), docs/01_game_design/layout_vila.md (INTEIRO, em
+especial a seção 12: a proposta do arco da Dália, "A xícara a mais"), docs/01_game_design/roteiro_subtexto.md
+(3.6 Dália, 3.8 regras dos arcos curtos, 5.1 laços e esquecimento nos finais), docs/guia_de_escrita.md,
+docs/02_technical/tech_design.md (NpcTalks/TalkPhase, ItemData com owned_flag/gone_flag, VilaShutters,
+Rito do Alívio) e docs/03_art_animation/art_bible.md.
+Depois me resuma em poucas linhas o arco da Dália e o que falta na Vila.
+
+# Branch
+Crie e use `feat/vila-dalia`, saindo da master atualizada. Push só nela.
+
+# Escopo: pode tocar
+- scenes/world/vila/**, tools/levels/build_vila.gd, tools/levels/vila/**, docs/01_game_design/layout_vila.md,
+  assets/sprites/world/vila/**, assets/tilesets/vila/**, scripts/world/vila_*.gd
+- inimigos da Vila (scenes/enemy/vila_*, scripts/enemy/vila_*, assets/sprites/enemy/vila_*) e o Carrasco
+- falas data/dialog/vila_*, data/talks/dalia.tres (novo, se usar NpcTalks), data/items/cavalinho_de_madeira.tres
+  (novo), assets/ui/objetos/icone_cavalinho_de_madeira.png (novo)
+- docs/05_ai_handoffs/prompts_arte_vila.md, tests/ novos (e os tests/vila_*)
+
+# Escopo: NÃO pode tocar
+- o Santuário e os NPCs dele (scenes/world/santuario/**, build_santuario.gd, scenes/npc/**, scripts/npc/**,
+  data/talks/liriel|elowen|calamo, falas liriel_/elowen_/calamo_), as Ruínas, as Cavernas
+- scripts/systems/rite_of_relief.gd, npc_talks.gd, talk_phase.gd: se o arco precisar de algo neles, me pergunte
+  antes e faça a mudança mínima, só acrescentando
+- project.godot e autoloads
+
+# Regras anti-conflito
+- Compartilhados: mudança mínima, avisada no commit e no resumo. item_catalog.gd: o id do cavalinho numa linha
+  NOVA no fim de ORDER. game_manager.gd: evite (o estado do arco vai em marcas da história, set_flag/has_flag).
+- Se mudar uma sala, gere de novo o mapa do mundo (godot --headless --path . -s res://tools/map/build_world_map.gd)
+  e rode tests/world_map_check.gd. O gerador agora só lê arquivos de sala (<área>_NN_<nome>.tscn); os fundos e
+  frentes podem ficar na pasta.
+- Já na master (18/12), não desfaça: o limite de baixo da câmera da Capela (V3) é fy(23), não fy(23.5), para ela
+  não pisar no Porão no mapa (build_vila.gd e vila_03_capela.tscn).
+- CHANGELOG, backlog e CREDITS.md: só na seção "Vila Cerrada". Não edite scripts/ui/credits_data.gd.
+- Não edite .uid nem .import à mão. Antes de pedir o merge: git merge master e resolva os conflitos.
+
+# Tarefa 1 — Fechar a proposta da Dália COMIGO (antes de construir)
+A seção 12 do layout_vila.md tem 4 perguntas abertas. Faça-as de novo, uma de cada vez, com a sua recomendação:
+1. O arco (5 etapas, curto) está bom?
+2. A condição da etapa 2: vencer o Carrasco, ou só ter descido ao porão?
+3. Ligar o filho a um Vagante específico agora? (sugestão do layout: não; fica a lacuna)
+4. As falas estão no tom? (mostre todas juntas, com o guia_de_escrita.md ao lado)
+E duas a mais, que a proposta não cobre:
+5. O Rito do Alívio da Liriel faz os NPCs que conhecem o jogador "esquecerem" na morte (RiteOfRelief.FRIENDS).
+   A Dália entra nessa lista? (ela nunca viu o rosto do jogador: proponha sim ou não, com o porquê)
+6. O que acontece se o jogador vender/perder o cavalinho? (proposta: ele é KEY, não sai do inventário até a soleira)
+Só construa depois das respostas.
+
+# Tarefa 2 — O arco da Dália
+- Use o que já existe: a voz atrás da porta da V2 (data/dialog/vila_dalia.tres), a caixa 17 com o cavalinho no
+  porão (V4), a janela que fica acesa com carrasco_vencido (VilaShutters.keep_lit_flag).
+- Estado só em marcas da história (como os arcos do Santuário). Conversas por fase com NpcTalks/TalkPhase
+  (data/talks/dalia.tres), se couber; a fala mais recente dela e a descrição do item guiam o jogador (sem diário).
+- Caixa 17: "Pegar" só depois da etapa 2. Porta: "Deixar na soleira" só com o cavalinho; o item sai do inventário
+  (gone_flag). Desfecho: sair da V2 e voltar mostra a porta entreaberta com luz e as duas xícaras em pé; até a arte
+  chegar, a fresta de luz desenhada em código (como a proposta diz).
+- Marca do desfecho para os finais (laço), com nome no padrão dos outros arcos (ex.: dalia_desfecho).
+- Ícone do cavalinho: recorte do sprite que já existe na caixa 17 (64 x 64, como os ícones de assets/ui/objetos/).
+- tests/vila_dalia_check.gd: as 5 etapas na ordem, a caixa que só abre na etapa 2, o item que entra e sai, o save
+  (marcas) e o desfecho só depois de sair e voltar.
+
+# Tarefa 3 — Acabamento da Vila
+1. Arte que falta (backlog: "Arte da Vila"): liste o que ainda é provisório e escreva os prompts que faltam em
+   prompts_arte_vila.md (em inglês, paleta da art_bible, fundo liso; uma peça por prompt). Inclua a porta
+   entreaberta da Dália com as duas xícaras. Eu gero as imagens; você integra.
+2. Revisão sala por sala, com capturas de antes e depois: decoração flutuando, z-index, beiradas de tile, colisão,
+   transições de porta (inclusive a da Torre do Sino ↔ V1, nos dois sentidos), câmera, desempenho (luzes e
+   partículas por sala). Corrija o que for da Vila; o que for do Santuário, só me avise.
+3. Atmosfera viva no tom da Vila ("a vila que fecha as portas"): o que já existe (vento com pó, janelas que
+   fecham) mais pequenos detalhes coerentes. Me proponha a lista ANTES de fazer; nada que mude mecânica,
+   balanceamento ou lore.
+
+# Assets
+Só gratuitos com uso comercial (CC0 de preferência): OpenGameArt, itch.io, Kenney. Me mostre a lista antes de
+baixar. Original em assets/source/terceiros/; autor, link e licença no CREDITS.md (seção Vila).
+
+# Commits
+Pequenos, Conventional Commits (feat(vila): ..., fix(vila): ..., docs(vila): ...). Não faça commit de código que
+não abre no Godot.
+
+# Critérios de aceite
+- O arco da Dália jogável do começo ao fim, e o teste dele com FALHAS: 0.
+- Passam: tests/vila_route_check.gd, vila_carrasco_check, vila_wind_check, weapon_check, world_map_check,
+  item_catalog_check, inventory_screen_check, liriel_arc_check (o Rito com a Vila como área nova).
+- Nenhuma mudança de mecânica, balanceamento ou lore fora do aprovado.
+
+# Como reportar
+No fim: o que mudou (em português, passos curtos), os testes que rodou e o resultado, como testar à mão (cena,
+teclas, o que deve acontecer) e o checklist de merge do trabalho_paralelo.md conferido item por item.
+```
