@@ -470,3 +470,39 @@ O teste `tests/vila_route_check.gd` joga a rota com a física de verdade; três 
   A voz do vigia e o édito ficam à direita da torre (col. 71 e 76), na rua por onde o jogador chega.
 - **V3:** a câmara do sino começa na col. 6 (era 8): o pulo do beiral de cima até ela era longo demais.
 - **V5:** o vão do Lanterneiro tem **5** tiles (era 6): só pulando, sem dash, 6 tiles não passa.
+
+## 12. O arco da Dália: "A xícara a mais" (proposta, 18/12; aguarda aprovação)
+
+Arco **curto** (roteiro 3.8: encontrados pelo caminho fecham em poucas interações). Ela nunca aparece: é só a porta
+da V2, a voz e a xícara no parapeito. Tudo cabe no que a Vila já tem (a voz atrás da porta, a caixa 17 com o
+cavalinho no porão, a janela que fica acesa depois do Carrasco). Sem diário de missões: guiam a fala mais recente
+dela e a descrição do item.
+
+**O fio:** ela tranca a porta para não ver os Vagantes passarem, porque um deles pode ser o filho. O Coletor levou
+as coisas do menino "para a Chama limpar". O arco é ela aceitar o que sobrou dele, sem que ele volte.
+
+| Etapa | Quando | O que acontece | Fala (rascunho) |
+|---|---|---|---|
+| 1. Encontro (já existe) | sempre | "Escutar" na porta | "Se for você, espera. Eu ainda não consigo abrir." |
+| 2. O pedido | ouviu a etapa 1 **e venceu o Carrasco** (a janela dela já fica acesa) | a voz muda: ela ouviu o barulho no porão | "Parou o barulho lá embaixo. / O Coletor levou as coisas do meu menino. Disse que era para a Chama. / Casa 17. Se ainda existir alguma coisa, eu não quero ver. / ... / Quero, sim." |
+| 3. A caixa | etapa 2 ouvida | no porão, a caixa 17 ganha "Pegar": o jogador leva o **Cavalinho de Madeira** (item de Objetos). Antes da etapa 2 a caixa é só cenário | — |
+| 4. A soleira | com o cavalinho | na porta, "Deixar na soleira" (ela não abre). Pequena pausa, a fala, e o item sai do inventário | "Ele dormia com esse cavalo. Tinha medo do escuro. / Não abre a porta. Eu pego depois." |
+| 5. Desfecho | sair da V2 e voltar | a **porta fica entreaberta**, com luz, e a xícara no parapeito está **em pé**, ao lado de outra. "Escutar" troca de fala e as antigas saem | "Deixei a porta assim. Se ele vier, entra. / Se não vier, tudo bem. A porta fica." |
+
+**O item:** Cavalinho de Madeira (Objetos, KEY).
+- `description` (funcional): "Estava na caixa 17 do porão do Coletor. A Dália, da porta com a xícara na rua das casas, mora no número 17."
+- `lore` (poético): "Uma perna mais curta que as outras. Alguém consertou com cera. Alguém tentou."
+
+**Para os finais (roteiro 5.1):** o desfecho conta como **laço**. O arco não para sozinho: quem nunca entrega o
+cavalinho deixa a Dália na etapa 2, esperando (conta como esquecimento, igual aos outros arcos parados).
+
+**Arte nova:** só 1 peça, uma variação da `porta_dalia`: porta entreaberta com luz quente de dentro e **duas
+xícaras em pé** no parapeito (prompt pronto depois da aprovação). Até lá, a porta atual com uma fresta de luz
+desenhada em código. O cavalinho já existe (está na caixa 17); o ícone sai dele recortado.
+
+**Perguntas para o dev:**
+1. O arco está bom assim (5 etapas, curto)?
+2. A condição da etapa 2 é **vencer o Carrasco**. Prefere outra (ex.: só ter descido ao porão)?
+3. Ligar o filho a um Vagante específico (roteiro 3.6: "pode se ligar a algum Vagante encontrado")? Sugestão:
+   **não agora**; fica a lacuna. Se quiser, depois um Vagante Partido da V2 que não ataca e segura um cordão.
+4. As falas estão no tom? (Seguem o `guia_de_escrita.md`; troco o que quiser.)
