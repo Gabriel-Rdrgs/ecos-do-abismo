@@ -282,6 +282,7 @@ Ver `docs/05_ai_handoffs/trabalho_paralelo.md`.
 - [ ] Garra no player (agarrar parede lisa, escorregar, pular dela): depois do merge da Vila
 - [x] Frases dos cristais de eco (aprovadas pelo dev em 18/12)
 - [ ] Arte final das Cavernas (prompts: `docs/05_ai_handoffs/prompts_arte_cavernas_cenario.md`, `prompts_arte_cavernas_inimigos.md` e `prompts_arte_laminas.md`; moldes em `assets/source/moldes/cavernas/`)
+- [ ] Fundo das Cavernas com as 6 camadas de arte (C0, C1b, C1, C2, C3, C4), repetindo na horizontal e na vertical (o K3 tem 4 telas de altura); hoje o `cavernas_backdrop.gd` desenha 3 camadas provisórias em código
 - [ ] Mapa do mundo com as Cavernas (`AREAS` do `build_world_map.gd`) quando a S4 tiver a `porta_dir`
 - [x] Lâminas Gêmeas: o túmulo da aprendiz (lore aprovada), "Tomar", cerimônia, item e save
 - [ ] Lâminas Gêmeas como arma: `data/weapons/laminas_gemeas.tres`, tela "nova arma" e troca na Âncora (depois do merge da Vila)

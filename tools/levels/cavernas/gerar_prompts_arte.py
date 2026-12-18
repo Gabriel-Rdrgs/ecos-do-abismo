@@ -186,9 +186,9 @@ Os moldes estão em `assets/source/moldes/cavernas/` (gerados por `tools/levels/
 arquivos `_guia` (grade azul, faixa amarela onde se pisa) são **só para você entender**: não anexe na IA.
 
 ## Ordem
-1. **C0, a amostra do material** (sem molde): fixa o visual da rocha. Todo o resto anexa ela.
-2. **C1** (todas as junções): sozinho já troca o terreno das 8 salas.
-3. C2, C3, C4 (variações, plataformas, travas), depois o fundo e a decoração.
+1. **T0, a amostra do material** (sem molde): fixa o visual da rocha. Todo o resto anexa ela.
+2. **T1** (todas as junções): sozinho já troca o terreno das 8 salas.
+3. T2, T3, T4 (variações, plataformas, travas), depois o fundo e a decoração.
 
 Confira antes de salvar cada terreno: o magenta continua no mesmo lugar (ponha lado a lado com o molde); os pisos
 (amarelo no guia) estão retos; nada de tijolo ou bloco cortado.
@@ -197,15 +197,15 @@ Confira antes de salvar cada terreno: o magenta continua no mesmo lugar (ponha l
 
 ## 1. Terreno
 """)
-    block(w, "C0 Amostra do material (sem molde)", "cavernas_material_amostra.png", "Gere esta primeiro. Nada para anexar.",
+    block(w, "T0 Amostra do material (sem molde)", "cavernas_material_amostra.png", "Gere esta primeiro. Nada para anexar.",
           SCENE + "\n\n" + CAVE_MATERIAL + "\n\nPaint a MATERIAL SAMPLE: a wide cross-section of a cave, 1536x768: a flat rock floor along the bottom third, a rough rock wall rising on the left, a low overhanging rock ceiling across the top with a few short stalactites, a few small pale teal crystals growing in the cracks. Pure side view, like a slice of the cave seen from the side. Everything that is not rock is flat solid magenta (#FF00FF). No characters, no text.")
-    block(w, "C1 Todas as junções (a principal)", "cavernas_terreno_01.png",
+    block(w, "T1 Todas as junções (a principal)", "cavernas_terreno_01.png",
           "Anexe, nesta ordem: 1) `assets/source/moldes/cavernas/molde_cavernas_terreno_01.png` 2) `cavernas_material_amostra.png`.",
           SCENE + "\n\n" + CAVE_MATERIAL + "\n\n" + MOLD_RULES + "\nThe SECOND attached image is the approved material sample: use the same rock, colors and brushwork. Image size 1536x1024.")
-    block(w, "C2 Variações (chão, teto, paredes e miolo)", "cavernas_terreno_02.png",
+    block(w, "T2 Variações (chão, teto, paredes e miolo)", "cavernas_terreno_02.png",
           "Anexe, nesta ordem: 1) `molde_cavernas_terreno_02.png` 2) `cavernas_material_amostra.png` 3) `cavernas_terreno_01.png` (já aprovado).",
           SCENE + "\n\n" + CAVE_MATERIAL + "\n\n" + MOLD_RULES + "\nThe SECOND attached image is the material sample and the THIRD is an approved painted template: match them exactly in rock, colors and brushwork, but vary the details (different cracks, pebbles and crystal buds) so the repeated pieces do not look identical. Image size 1536x1024.")
-    block(w, "C3 Plataformas: saliência de rocha, viga da mina e prancha", "cavernas_plataformas_01.png",
+    block(w, "T3 Plataformas: saliência de rocha, viga da mina e prancha", "cavernas_plataformas_01.png",
           "Anexe, nesta ordem: 1) `molde_cavernas_plataformas_01.png` 2) `cavernas_material_amostra.png`.",
           SCENE + "\n\n" + CAVE_MATERIAL + "\n\n" + MOLD_RULES + """
 What each grey shape is:
@@ -214,7 +214,7 @@ What each grey shape is:
 - the thin bar on the RIGHT (middle) with a diagonal under it: an old WOODEN MINE BEAM fixed into the right wall, flat on top, held by a diagonal wooden BRACE that goes down into the wall; dark weathered wood, rusty iron brackets and nails;
 - the thin bar at the bottom with two vertical posts: a wooden mine PLANK walkway on two wooden POSTS that go down to the ground; same old wood.
 The tops of the ledge, the beam and the plank are where the character walks: keep them flat. Image size 1536x1024.""")
-    block(w, "C4 Travas: parede lisa, cristal grosso, gelo negro e teto espelhado", "cavernas_travas_01.png",
+    block(w, "T4 Travas: parede lisa, cristal grosso, gelo negro e teto espelhado", "cavernas_travas_01.png",
           "Anexe, nesta ordem: 1) `molde_cavernas_travas_01.png` 2) `cavernas_material_amostra.png`. Estas quatro são blocos que o jogador precisa **reconhecer de longe** (cada uma pede uma habilidade).",
           SCENE + "\n\n" + MOLD_RULES + """
 Each grey rectangle is a special block that must look clearly DIFFERENT from the normal cave rock of the attached sample:
@@ -224,14 +224,46 @@ Each grey rectangle is a special block that must look clearly DIFFERENT from the
 - the flat one at the top right (4 x 1 tiles): a MIRROR CEILING: strips of tarnished silver mirror set into dark rock, facing down, with faint reflections.
 The flat ones repeat horizontally: their left and right edges must match. Image size 1536x640.""")
 
-    w("## 2. Fundo (parallax)\n")
-    w("Três camadas, da mais longe para a mais perto. A camada de longe cobre a tela inteira; as outras têm magenta onde é vazio. As três repetem na horizontal (as bordas esquerda e direita se encaixam).\n")
-    for k, (f, t, d, how) in enumerate([
-        ("cavernas_fundo_longe.png", "Longe", "FAR layer: a deep cave darkness; huge faint silhouettes of crystal spires in dark teal far away; a soft teal haze low in the image. Full background (NO magenta).", "Gere esta primeiro."),
-        ("cavernas_fundo_meio.png", "Meio", "MIDDLE layer: dark rock pillars and old mine scaffolding (wooden beams, ladders), abandoned laboratory worktables, in cold grey, half lost in the dark. Flat solid magenta (#FF00FF) where it is empty.", "Anexe `cavernas_fundo_longe.png`."),
-        ("cavernas_fundo_perto.png", "Perto", "NEAR layer: dark rock stalactites hanging from the top edge and crystal clusters rising from the bottom edge, almost black, with pale teal edges. The middle of the image stays empty (flat solid magenta #FF00FF).", "Anexe `cavernas_fundo_longe.png` e `cavernas_fundo_meio.png`."),
-    ], 1):
-        block(w, f"F{k} {t}", f, how, SCENE + "\n\nParallax background layer, 1920x1080, painterly, seamless left and right edges (it repeats horizontally). " + d + " No characters, no text.")
+    w("## 2. Fundo (parallax): 6 camadas\n")
+    w("""Seis camadas, como em todo cenário (`art_bible.md`), reinterpretadas para um lugar **fechado**: no lugar do céu, a
+parede de rocha do fundo; no lugar do horizonte, o grande vazio da caverna. Gere na ordem da tabela, cada uma numa
+conversa nova, anexando as que já estão prontas (o estilo e a luz ficam iguais).
+
+| Camada | O que tem | Anda com a câmera |
+|---|---|---|
+| C0 | parede de rocha do fundo (faz o papel do céu) | quase parada |
+| C1b | o grande vazio da caverna, brilho teal fraco lá no fundo | muito pouco |
+| C1 | formações de cristal gigantes na névoa | pouco |
+| C2 | andaimes da mina e bancadas do laboratório | médio |
+| C3 | rochas e estalactites próximas, quase pretas | quase como o mundo |
+| C4 | frente: estalactites e cristais passando na frente do player (opcional) | mais rápido que o mundo |
+
+**Regra de ouro: o fundo não pode competir com o chão.** Quanto mais longe, mais claro, mais azulado e com menos
+contraste; nada de superfície reta e horizontal nas C2 e C3 que pareça plataforma (rocha torta, andaime inclinado).
+**Todas repetem na horizontal e na vertical** (as bordas de cima e de baixo também se encaixam): o Poço (K3) tem 4
+telas de altura e a Descida (K8), 3,5, e sem céu o fundo aparece acima e abaixo do player.\n""")
+    LAYER = "Parallax background layer for a 2D side-scrolling game, 1920x1080, painterly. It must TILE SEAMLESSLY in both directions: the left edge continues into the right edge AND the top edge continues into the bottom edge (it repeats horizontally and vertically). Pure side view, no perspective floor. "
+    for k, (code, f, t, d, how) in enumerate([
+        ("C0", "cavernas_fundo_c0_parede.png", "Parede do fundo (o céu da caverna)",
+         "BACK WALL layer, the farthest: the far rock wall of an enormous cave, filling the WHOLE image: soft, very dark blue-grey rock with large vague natural shapes (folds, cracks, faint strata), almost no detail, very low contrast, a few tiny faint teal glints like distant crystals. It must stay calm behind everything. Full image, NO magenta.",
+         "Gere esta primeiro. Nada para anexar."),
+        ("C1b", "cavernas_fundo_c1b_vazio.png", "O grande vazio",
+         "VERY FAR layer, in front of the back wall: the great hollow of the cave: huge, very distant rock masses and columns framing a deep dark void; deep inside the void, a faint soft teal glow, as if a crystal heart were beating far below. Extremely pale and low contrast (lighter than everything in front of it), no black, no detail, softly blurred. Flat solid magenta (#FF00FF) where you can see the back wall through it (big gaps between the rock masses).",
+         "Anexe `cavernas_fundo_c0_parede.png`."),
+        ("C1", "cavernas_fundo_c1_cristais.png", "Cristais ao longe",
+         "FAR layer: giant crystal formations seen through a thin mist: enormous pale teal crystal spires and clusters rising from below and hanging from above, some broken, at different heights, with large gaps between groups. Pale, bluish, low contrast, softly blurred, a soft inner teal glow. Flat solid magenta (#FF00FF) in the gaps.",
+         "Anexe `cavernas_fundo_c0_parede.png` e `cavernas_fundo_c1b_vazio.png`."),
+        ("C2", "cavernas_fundo_c2_mina.png", "Mina e laboratório",
+         "MIDDLE layer: old mine scaffolding and the abandoned laboratories of the Oracles carved into the rock: leaning wooden scaffolds and ladders, rope pulleys, a stone balcony with worktables, glass vats with crystals, rock pillars. Medium cold grey with a blue tint, more detail than the far layers but still lighter and less contrasted than the game's ground. Nothing flat and horizontal that could look like a walkable platform: tilted beams, broken planks, crooked rock. Groups spread out with large gaps. Flat solid magenta (#FF00FF) where it is empty.",
+         "Anexe `cavernas_fundo_c0_parede.png`, `cavernas_fundo_c1_cristais.png`."),
+        ("C3", "cavernas_fundo_c3_rochas.png", "Rochas de perto",
+         "NEAR layer: big dark rock formations close to the viewer: stalactites hanging from above, rock spurs and crystal clusters rising from below, mostly along the top and bottom of the image, almost black (silhouettes) with thin pale teal rim light on the edges. The middle band of the image stays mostly empty. No flat horizontal surfaces. Flat solid magenta (#FF00FF) where it is empty.",
+         "Anexe `cavernas_fundo_c2_mina.png`."),
+        ("C4", "cavernas_fundo_c4_frente.png", "Frente (opcional)",
+         "FOREGROUND layer, passes IN FRONT of the character: only a few elements, far apart: two or three long dark stalactites hanging from the top edge and one or two dark crystal clusters at the bottom edge, pure near-black silhouettes with a very thin teal rim light, slightly blurred (very close to the camera). At least 80% of the image is empty: flat solid magenta (#FF00FF).",
+         "Anexe `cavernas_fundo_c3_rochas.png`."),
+    ]):
+        block(w, f"{code} {t}", f, how, SCENE + "\n\n" + LAYER + d + " No characters, no text.")
 
     w("## 3. Decoração\n")
     w("Cada folha tem 4 peças lado a lado, em células de 512 × 512, apoiadas numa linha de chão 40 px acima da borda de baixo (o que pende do teto encosta na borda de cima). Visão lateral pura.\n")
