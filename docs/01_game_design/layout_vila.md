@@ -471,7 +471,12 @@ O teste `tests/vila_route_check.gd` joga a rota com a física de verdade; três 
 - **V3:** a câmara do sino começa na col. 6 (era 8): o pulo do beiral de cima até ela era longo demais.
 - **V5:** o vão do Lanterneiro tem **5** tiles (era 6): só pulando, sem dash, 6 tiles não passa.
 
-## 12. O arco da Dália: "A xícara a mais" (proposta, 18/12; aguarda aprovação)
+- **V1 (18/12, volta):** o adarve virou passarela sobre uma **poterna** de 4 tiles livres (linhas 8–11) e o plinto da
+  torre de vigia virou `one_way_collision`, permitindo voltar pelo portão aberto até a Torre do Sino (S5).
+- **V5 (18/12, volta e névoa):** a guarita ganhou beirais espelhados na face esquerda (col. 223–225, linhas 6 e 3) e a
+  `KillZone` do vale usa `fire = false` (só névoa escura, sem Fogo do Abismo).
+
+## 12. O arco da Dália: "A xícara a mais" (✅ aprovado pelo dev, 18/12)
 
 Arco **curto** (roteiro 3.8: encontrados pelo caminho fecham em poucas interações). Ela nunca aparece: é só a porta
 da V2, a voz e a xícara no parapeito. Tudo cabe no que a Vila já tem (a voz atrás da porta, a caixa 17 com o
@@ -481,28 +486,29 @@ dela e a descrição do item.
 **O fio:** ela tranca a porta para não ver os Vagantes passarem, porque um deles pode ser o filho. O Coletor levou
 as coisas do menino "para a Chama limpar". O arco é ela aceitar o que sobrou dele, sem que ele volte.
 
-| Etapa | Quando | O que acontece | Fala (rascunho) |
+| Etapa | Quando | O que acontece | Fala |
 |---|---|---|---|
-| 1. Encontro (já existe) | sempre | "Escutar" na porta | "Se for você, espera. Eu ainda não consigo abrir." |
-| 2. O pedido | ouviu a etapa 1 **e venceu o Carrasco** (a janela dela já fica acesa) | a voz muda: ela ouviu o barulho no porão | "Parou o barulho lá embaixo. / O Coletor levou as coisas do meu menino. Disse que era para a Chama. / Casa 17. Se ainda existir alguma coisa, eu não quero ver. / ... / Quero, sim." |
-| 3. A caixa | etapa 2 ouvida | no porão, a caixa 17 ganha "Pegar": o jogador leva o **Cavalinho de Madeira** (item de Objetos). Antes da etapa 2 a caixa é só cenário | — |
-| 4. A soleira | com o cavalinho | na porta, "Deixar na soleira" (ela não abre). Pequena pausa, a fala, e o item sai do inventário | "Ele dormia com esse cavalo. Tinha medo do escuro. / Não abre a porta. Eu pego depois." |
-| 5. Desfecho | sair da V2 e voltar | a **porta fica entreaberta**, com luz, e a xícara no parapeito está **em pé**, ao lado de outra. "Escutar" troca de fala e as antigas saem | "Deixei a porta assim. Se ele vier, entra. / Se não vier, tudo bem. A porta fica." |
+| 1. Encontro (já existe) | sempre | "Escutar" na porta (`vila_dalia`) | "Se for você, espera. Eu ainda não consigo abrir." |
+| 2. O pedido | ouviu a etapa 1 **e venceu o Carrasco** (`carrasco_vencido`; a janela dela já fica acesa) | a voz muda (`vila_dalia_pedido`): ela ouviu o barulho no porão | "Parou o barulho lá embaixo. / O Coletor levou as coisas do meu menino. Disse que era para a Chama. / Casa 17. Se ainda existir alguma coisa, eu não quero ver. / ... / Quero, sim." |
+| 3. A caixa | etapa 2 ouvida (`vila_dalia_pedido`) | no porão (V4), a caixa 17 ganha "Pegar" (`VilaCaixa17`): o jogador leva o **Cavalinho de Madeira** (`dalia_cavalinho_pego`). Antes da etapa 2 a caixa é só cenário | — |
+| 4. A soleira | com o cavalinho (`dalia_cavalinho_pego`) | na porta (`VilaDaliaDoor`), "Deixar na soleira" (ela não abre). Pequena pausa (`Timer`), a fala (`vila_dalia_soleira`), e o item sai do inventário (`dalia_soleira`) | "Ele dormia com esse cavalo. Tinha medo do escuro. / Não abre a porta. Eu pego depois." |
+| 5. Desfecho | sair da V2 e voltar com `dalia_soleira` | marca `dalia_desfecho` (laço): a **porta fica entreaberta**, com luz quente, e a xícara no parapeito está **em pé**, ao lado de outra. "Escutar" troca para `vila_dalia_desfecho` e as antigas saem | "Deixei a porta assim. Se ele vier, entra. / Se não vier, tudo bem. A porta fica." |
 
-**O item:** Cavalinho de Madeira (Objetos, KEY).
+**O item:** Cavalinho de Madeira (Objetos, `KEY`, `owned_flag = "dalia_cavalinho_pego"`, `gone_flag = "dalia_soleira"`).
 - `description` (funcional): "Estava na caixa 17 do porão do Coletor. A Dália, da porta com a xícara na rua das casas, mora no número 17."
 - `lore` (poético): "Uma perna mais curta que as outras. Alguém consertou com cera. Alguém tentou."
 
-**Para os finais (roteiro 5.1):** o desfecho conta como **laço**. O arco não para sozinho: quem nunca entrega o
-cavalinho deixa a Dália na etapa 2, esperando (conta como esquecimento, igual aos outros arcos parados).
+**Para os finais (roteiro 5.1):** o desfecho (`dalia_desfecho`) conta como **laço**. O arco não para sozinho: quem
+nunca entrega o cavalinho deixa a Dália na etapa 2, esperando (conta como esquecimento, igual aos outros arcos parados).
 
-**Arte nova:** só 1 peça, uma variação da `porta_dalia`: porta entreaberta com luz quente de dentro e **duas
-xícaras em pé** no parapeito (prompt pronto depois da aprovação). Até lá, a porta atual com uma fresta de luz
-desenhada em código. O cavalinho já existe (está na caixa 17); o ícone sai dele recortado.
+**Arte nova:** só 1 peça (prompt **P1c** em `prompts_arte_vila.md`), uma variação da `porta_dalia`: porta entreaberta
+com luz quente de dentro e **duas xícaras em pé** no parapeito. Até lá, a porta atual com fresta de luz e segunda
+xícara desenhadas em código (`VilaDaliaDoor`). O ícone do cavalinho sai recortado de `caixa_17.png`.
 
-**Perguntas para o dev:**
-1. O arco está bom assim (5 etapas, curto)?
-2. A condição da etapa 2 é **vencer o Carrasco**. Prefere outra (ex.: só ter descido ao porão)?
-3. Ligar o filho a um Vagante específico (roteiro 3.6: "pode se ligar a algum Vagante encontrado")? Sugestão:
-   **não agora**; fica a lacuna. Se quiser, depois um Vagante Partido da V2 que não ataca e segura um cordão.
-4. As falas estão no tom? (Seguem o `guia_de_escrita.md`; troco o que quiser.)
+**Decisões do dev (18/12):**
+1. Arco curto em 5 etapas: **aprovado**.
+2. Condição da etapa 2: **vencer o Carrasco (`carrasco_vencido`)**.
+3. Filho ligado a um Vagante específico: **não agora** (mantém a lacuna).
+4. Falas e textos do item: **aprovados**.
+5. `RiteOfRelief.FRIENDS`: **não entra** (ela nunca viu o rosto do jogador).
+6. Vender/perder o cavalinho: impossível — é item `KEY` controlado por `owned_flag`/`gone_flag`.

@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="NpcTalks" format=3]
+
+[ext_resource type="Script" path="res://scripts/systems/npc_talks.gd" id="1_talks"]
+[ext_resource type="Script" path="res://scripts/systems/talk_phase.gd" id="2_phase"]
+
+[sub_resource type="Resource" id="Phase_encontro"]
+script = ExtResource("2_phase")
+talks = PackedStringArray("vila_dalia")
+
+[sub_resource type="Resource" id="Phase_pedido"]
+script = ExtResource("2_phase")
+requires = PackedStringArray("vila_dalia", "carrasco_vencido")
+talks = PackedStringArray("vila_dalia_pedido")
+replaces_previous = true
+
+[sub_resource type="Resource" id="Phase_desfecho"]
+script = ExtResource("2_phase")
+requires = PackedStringArray("dalia_desfecho")
+talks = PackedStringArray("vila_dalia_desfecho")
+replaces_previous = true
+
+[resource]
+script = ExtResource("1_talks")
+npc_id = "dalia"
+phases = Array[ExtResource("2_phase")]([SubResource("Phase_encontro"), SubResource("Phase_pedido"), SubResource("Phase_desfecho")])

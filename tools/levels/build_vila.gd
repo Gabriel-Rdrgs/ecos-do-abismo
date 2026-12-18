@@ -72,7 +72,7 @@ func _run() -> void:
 	var door_x := mx(8) - 45.0 * COLETOR_SIZE
 	passage("PortaDoColetor", door_x, fy(23), "vila_04_porao.tscn", "do_porao", "Entrar")
 	entry("da_rua", Vector2(door_x, py(23)), 1, 0.0)
-	door_voice("VozDaDalia", 96, 11, "vila_dalia")
+	dalia_door(96, 11)
 	door_voice("VozDaFamilia", 48, 17, "vila_familia") # na porta da casa da col. 48 (antes ficava no ar, na col. 58)
 	finish("vila_02_ruas.tscn", 120, fy(0), fy(26))
 
@@ -112,6 +112,7 @@ func _run() -> void:
 	light_shaft(cx(67), fy(1), fy(20)) # a luz da porta da casa, lá em cima
 	prop("caixas_numeradas", cx(56), fy(20))
 	prop("caixa_17", cx(58) + 8, fy(20)) # a caixa com o cavalinho
+	caixa_17(cx(58) + 8, fy(20))
 	prop("caixas_numeradas", cx(46), fy(20), true, true)
 	prop("caixas_numeradas", cx(10), fy(20), true)
 	hang_prop("correntes_ganchos", cx(20), fy(4))
@@ -125,6 +126,7 @@ func _run() -> void:
 	begin_room("Vila05Ponte", "05_ponte.txt")
 	door_right(312, 9, "vila_03_capela.tscn")
 	abyss(cx(-6), cx(318), fy(16))
+	room.get_node("KillZone").set("fire", false) # vale de névoa, sem Fogo do Abismo (18/12)
 	lore_stone("vila_estela_ponte", cx(31), fy(9))
 	deco("deco_entulho.png", cx(27), fy(9)) # a beirada da quebra
 	deco("deco_entulho.png", cx(9), fy(9))
@@ -230,12 +232,23 @@ func city_wall(w0: int, w1: int, a0: int, a1: int, floor_row: int) -> void:
 	# as ameias em cima da muralha (9 tiles), atrás da pedra: só aparece o que passa do topo
 	var ameias := _face_sprite("ameias", wall)
 	ameias.position = Vector2(x, fy(floor_row) - 32.0 * 9.0 + 4.0)
-	# a face do adarve na frente da pedra do mapa, com o topo no topo dele (6 tiles)
+	# a poterna (arco de 4 tiles livres) sob o adarve, atrás do player até chegar a arte pintada;
+	# nome "Sustentacao..." em DecorBack informa ao verificador estrutural que os pilares apoiam o adarve
+	var arch := Node2D.new()
+	arch.name = "SustentacaoPoterna"
+	arch.set_script(load("res://scripts/world/vila_poterna_arch.gd"))
+	arch.position = Vector2((cx(a0) + cx(a1 + 1)) / 2.0, fy(floor_row))
+	arch.set("width", float(a1 - a0 + 1) * 32.0)
+	arch.set("height", 128.0)
+	own(arch, room.get_node("DecorBack"))
+	# a face do adarve na frente da pedra da passarela (2 tiles de altura: linhas 6–7), sem cobrir o arco
 	var front := Node2D.new()
 	front.name = "Adarve"
 	own(front, room.get_node("Decor"))
 	var adarve := _face_sprite("adarve", front)
-	adarve.offset.y = adarve.texture.get_height() / 2.0
+	adarve.region_enabled = true
+	adarve.region_rect = Rect2(0, 0, adarve.texture.get_width(), 128)
+	adarve.offset.y = 64.0
 	adarve.position = Vector2((cx(a0) + cx(a1 + 1)) / 2.0, fy(floor_row) - 32.0 * 6.0 - 4.0)
 
 ## Sprite de uma peça da Vila (escala do jogo), com o pé no ponto do nó, dentro de `parent`.
@@ -249,8 +262,8 @@ func _face_sprite(file: String, parent: Node) -> Sprite2D:
 	return s
 
 ## Torre de vigia (arte torre_vigia, com o canto esquerdo em x e o pé no chão floor_row). A colisão sai das medidas
-## da arte (px da imagem, 2x o jogo): o plinto de pedra é sólido; as três tábuas da face direita e o piso da cabine
-## são de um lado só (sobe-se por baixo). Andaime e escada são só desenho.
+## da arte (px da imagem, 2x o jogo): o plinto de pedra é one-way (fica atrás da estrada e não bloqueia quem sai da
+## poterna); as três tábuas da face direita e o piso da cabine são de um lado só (sobe-se por baixo).
 const TOWER_PLINTH := Rect2(0, 745, 415, 180)                 # x, topo, largura, altura (até o pé)
 const TOWER_PLANKS := [[330, 480, 713], [320, 462, 569], [315, 455, 405], [80, 452, 264]] # x0, x1, topo
 func watchtower(x: float, floor_row: int) -> void:
@@ -269,6 +282,7 @@ func watchtower(x: float, floor_row: int) -> void:
 	var top: float = art_y.call(TOWER_PLINTH.position.y)
 	rect.size = Vector2(TOWER_PLINTH.size.x / 2.0, fy(floor_row) - top)
 	plinth.shape = rect
+	plinth.one_way_collision = true # atrás da rua: não trava a saída da poterna
 	plinth.position = Vector2(x + rect.size.x / 2.0, top + rect.size.y / 2.0)
 	own(plinth, body)
 	for i in TOWER_PLANKS.size():
@@ -436,3 +450,53 @@ func area_title(c0: int, c1: int, floor_row: int, title: String, subtitle: Strin
 	rect.size = Vector2(cx(c1 + 1) - cx(c0), 128.0)
 	shape.shape = rect
 	own(shape, a)
+
+## Porta da Dália em V2 (VilaDaliaDoor): fases de conversa via NpcTalks, soleira e desfecho entreaberto.
+func dalia_door(c: int, floor_row: int) -> void:
+	var d := Area2D.new()
+	d.name = "VozDaDalia"
+	d.set_script(load("res://scripts/world/vila_dalia_door.gd"))
+	d.position = Vector2(mx(c), fy(floor_row))
+	d.collision_layer = 0
+	d.collision_mask = 1
+	d.monitorable = false
+	d.z_index = -1 # atrás do player (a porta e a fresta de luz ficam na parede da casa)
+	own(d, room)
+	var art := Sprite2D.new()
+	art.name = "PortaArte"
+	art.texture = load(VILA_ART + "porta_dalia.png")
+	art.scale = Vector2(0.42, 0.42)
+	art.offset = Vector2(0, -art.texture.get_height() / 2.0)
+	art.position = Vector2(54.0, 4.0) # alinhada à porta direita da fachada, deixando a janela do meio livre
+	own(art, d)
+	d.set("door_offset_x", 54.0)
+	if ResourceLoader.exists(VILA_ART + "porta_dalia_aberta.png"):
+		d.set("open_art", load(VILA_ART + "porta_dalia_aberta.png"))
+	var shape := CollisionShape2D.new()
+	shape.name = "CollisionShape2D"
+	var rect := RectangleShape2D.new()
+	rect.size = Vector2(192.0, 96.0)
+	shape.shape = rect
+	shape.position = Vector2(0, -48)
+	own(shape, d)
+	var p: Node2D = inst("res://scenes/world/world_prompt.tscn", d, "Prompt", Vector2(0, -96))
+	p.z_index = 2
+
+## Caixa 17 no Porão (V4, VilaCaixa17): libera "Pegar" (Cavalinho de Madeira) só depois do pedido da Dália.
+func caixa_17(x: float, floor_y: float) -> void:
+	var b := Area2D.new()
+	b.name = "Caixa17"
+	b.set_script(load("res://scripts/world/vila_caixa_17.gd"))
+	b.position = Vector2(x, floor_y)
+	b.collision_layer = 0
+	b.collision_mask = 1
+	b.monitorable = false
+	own(b, room)
+	var shape := CollisionShape2D.new()
+	shape.name = "CollisionShape2D"
+	var rect := RectangleShape2D.new()
+	rect.size = Vector2(96.0, 80.0)
+	shape.shape = rect
+	shape.position = Vector2(0, -40)
+	own(shape, b)
+	inst("res://scenes/world/world_prompt.tscn", b, "Prompt", Vector2(0, -84))

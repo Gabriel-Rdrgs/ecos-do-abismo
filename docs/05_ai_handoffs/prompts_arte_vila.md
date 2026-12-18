@@ -34,7 +34,9 @@ Os prompts estão em **inglês** (o gerador segue melhor); as explicações, em 
 | CP0–CP5 | Fundo do **porão** (6 camadas) | V4 |
 | P1 | Fachadas: porta aberta/fechada, janela acesa/apagada, porta da Dália | V1, V2 (`VilaShutters`) |
 | P1b | Janela solta em 4 estados (acesa, fechando, fechada, apagada) para a onda de venezianas | V1, V2 (`VilaShutters`) |
+| P1c | **Porta entreaberta da Dália** com luz quente e duas xícaras em pé (desfecho) | V2 (`VilaDaliaDoor`) |
 | P2 | Muralha, portão fechado/aberto, postigo, **arco do portão nos dois pilares**, **adarve** | V1 |
+| P2b | **Adarve com poterna** (passarela de 2 tiles sobre arco aberto de 4 tiles) | V1 (`VilaPoternaArch`) |
 | P3 | Torre de vigia caída | V1 |
 | P4 | Capela: altar apagado, bancos virados, confessionário, sino pequeno | V3 |
 | P5 | Ponte: guarita, ponta quebrada, lampião apagado | V5 |
@@ -385,6 +387,23 @@ A sprite sheet of 4 SEPARATE window pieces, side view, all EXACTLY the same size
 4) The SAME window, shutters closed, completely dark, no light at all.
 ```
 
+**P1c — Porta entreaberta da Dália (desfecho)** (`vila_porta_dalia_aberta.png`)
+Anexe `assets/sprites/world/vila/porta_dalia.png` como referência (mesmo tamanho e moldura de pedra).
+```
+STYLE GUIDE — "Ecos do Abismo", a 2D side-scrolling dark fantasy metroidvania (Soulsvania).
+Theme: a closed village of the living on a windy highland, ruled by fear of the Conclave: shut doors, extinguished windows, quiet grief. NOT clean medieval fantasy, NOT cozy, NOT cartoonish, NOT anime.
+Rendering: stylized hand-painted 2D illustration, soft painterly shading, clean readable silhouettes, thin dark outline. No photorealism, no 3D render look, no pixel art.
+Palette: dark mineral brown, weathered timber brown, cold greys, faded black, aged off-white plaster. Accents only where asked: warm candle amber-orange inside the doorway.
+Lighting: soft, overcast, from the upper left, plus warm interior candlelight spilling out of the doorway. Seen exactly from the side / front-facing facade (same angle as the reference image).
+
+Background: perfectly flat solid magenta #FF00FF, no shadow or glow on it. No text, no frame, no characters.
+
+One object: the EXACT SAME stone doorframe and wooden village door with iron bands, small window grille, and iron ring knocker as the attached reference image (same proportions, 2.5 tiles wide, 2.7 tiles tall, flat stone threshold at the bottom), EXCEPT:
+- The wooden door leaf is now AJAR (cracked open inward on the right side by a few inches), letting a vertical strip of warm amber-orange interior candlelight shine out through the gap and softly illuminate the right edge of the stone threshold.
+- On the stone threshold on the right side, there are now TWO small ceramic tea cups sitting UPRIGHT side by side (warm off-white/cream clay, simple, quiet, ready for someone to come in).
+No person visible inside (only warm golden-orange interior glow). Flat base on the ground.
+```
+
 **P2 — Muralha e portão** (`vila_portao_folha.png`)
 ```
 STYLE GUIDE — "Ecos do Abismo", a 2D side-scrolling dark fantasy metroidvania (Soulsvania).
@@ -405,7 +424,25 @@ A sprite sheet of SEPARATE objects, side view, same scale (one game tile = 64 px
 ```
 
 No jogo (V1), o portão fica **entre dois pilares** que sustentam a passagem de cima (item 5), e logo depois da torre de
-vigia vem o **adarve**, o caminho no alto da muralha, por onde o player sobe da torre até o topo (item 6).
+vigia vem o **adarve**, o caminho no alto da muralha, por onde o player sobe da torre até o topo (item 6). Com a
+correção da volta (18/12), a base do adarve virou uma **poterna** (arco livre de 4 tiles) para quem abre o portão
+poder sair para a estrada da Torre do Sino.
+
+**P2b — Adarve com poterna** (`vila_adarve_poterna.png`)
+```
+STYLE GUIDE — "Ecos do Abismo", a 2D side-scrolling dark fantasy metroidvania (Soulsvania).
+Theme: a closed village of the living on a windy highland, ruled by fear of the Conclave: shut doors, extinguished windows, quiet grief. NOT clean medieval fantasy, NOT cozy, NOT cartoonish, NOT anime.
+Rendering: stylized hand-painted 2D illustration, soft painterly shading, clean readable silhouettes, thin dark outline. No photorealism, no 3D render look, no pixel art.
+Palette: dark mineral brown, weathered timber brown, cold greys, faded black, aged off-white plaster. Accents only where asked: white-gold (the Conclave's lotus seals), igneous orange (lantern fire), spectral teal (echo, very rare).
+Lighting: soft, overcast, from the upper left. Seen exactly from the side (no perspective, no top view).
+
+Background: perfectly flat solid magenta #FF00FF, no shadow or glow on it. No text, no frame, no characters.
+
+One object, side view, same scale (one game tile = 64 px): a stone RAMPART WALKWAY over a POSTERN ARCH, 5 tiles wide and 6 tiles tall in total.
+- TOP 2 TILES: a solid stone bridge-like walkway with worn flat flagstones on top (characters walk on it), rough weathered fieldstone face, moss in the joints, low dark parapet on the far side.
+- BOTTOM 4 TILES: a wide rounded stone arch (postern passage, 4 tiles tall and about 3.5 tiles wide inside) carried by two sturdy stone piers on the left and right edges, resting flat on the ground. The arched opening inside is completely dark deep shadow (or empty dark archway tunnel), so a character walking horizontally through the bottom 4 tiles passes cleanly under the walkway.
+Flat base on the ground, flat walkable top. No gate, no characters, no glow.
+```
 
 **P3 — Torre de vigia caída** (`vila_torre_vigia.png`)
 ```
