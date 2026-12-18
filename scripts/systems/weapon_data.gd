@@ -31,6 +31,10 @@ const DEFAULT_ID := &"espada_longa_cinzenta"
 ## Postura que cada golpe leve tira do inimigo (o pesado tira × heavy_posture_multiplier).
 @export var posture: float = 12.0
 @export var heavy_posture_multiplier: float = 2.5
+## Multiplicador do golpe de misericórdia sobre o dano pesado (espada 2,5; machado 2,0; lâminas 3,2).
+@export var mercy_multiplier: float = 2.5
+## Escala do dano fixo de sebos por golpe (espada 1,0; machado 1,4; lâminas 0,6), equilibrando DPS de sebo.
+@export var enchant_flat_scale: float = 1.0
 
 @export_group("Golpe leve")
 @export var stamina_cost: float = 12.0

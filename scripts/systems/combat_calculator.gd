@@ -49,9 +49,9 @@ static func calculate_parry_bonus_posture(max_posture: float, ratio: float, weap
 		return 0.0
 	return ceilf(calculate_parry_posture(max_posture, ratio) * extra)
 
-## Golpe de misericórdia encaixado (cena com o inimigo atordoado): dano do pesado × MERCY_MULTIPLIER.
+## Golpe de misericórdia encaixado (cena com o inimigo atordoado): dano do pesado × mercy_multiplier da arma.
 static func calculate_mercy_damage(stats: PlayerStats, weapon: WeaponData = null) -> int:
-	return maxi(int(calculate_heavy_damage(stats, weapon) * MERCY_MULTIPLIER), 1)
+	return maxi(int(calculate_heavy_damage(stats, weapon) * _weapon(weapon).mercy_multiplier), 1)
 
 ## Dano final num inimigo: igual fora do atordoamento; × 1,5 atordoado; × 2,5 no golpe de misericórdia.
 static func calculate_stagger_damage(amount: int, stunned: bool, heavy: bool) -> int:
@@ -129,8 +129,8 @@ static func classify_hit(parts: Dictionary, affinities: Dictionary) -> Damage.Af
 const ENCHANT_STAT_SCALING := 0.5
 
 static func calculate_enchant_bonus(stats: PlayerStats, hit_damage: int, ratio: float, flat: int,
-		damage_type: Damage.Type) -> int:
-	var bonus := float(flat) + float(hit_damage) * ratio
+		damage_type: Damage.Type, weapon: WeaponData = null) -> int:
+	var bonus := float(flat) * _weapon(weapon).enchant_flat_scale + float(hit_damage) * ratio
 	if ratio > 0.0 and stats != null:
 		var stat := stats.faith if damage_type == Damage.Type.SACRED else stats.intelligence
 		bonus += stat * ENCHANT_STAT_SCALING
