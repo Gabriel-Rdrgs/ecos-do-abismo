@@ -33,6 +33,7 @@ var rest_position: Vector2
 var floor_y: float
 var _queue: Array[float] = []
 var _timer: Timer
+var _sheet: Texture2D
 
 func setup(owner_boss: EnemyBase) -> void:
 	boss = owner_boss
@@ -113,24 +114,33 @@ func _land() -> void:
 	_go(HandState.STUCK)
 	_timer.start(stuck_time if _queue.is_empty() else chain_stuck)
 
+## Arte do dev (folha cavernas_cristal_vivo_mao_sheet.png, encaixe em CavernasCristalVivoArt): a ponta dos
+## dedos fica na origem do nó. Seguindo: tira "hover" em laço. Aviso: "warn" (pontas LARANJA). Descendo:
+## "slam" quadro 1; ao bater, "slam" quadro 2 (lascas) e depois "stuck" em laço.
 func _draw() -> void:
-	var col := Color(0.5, 0.82, 0.85)
-	if state == HandState.WARN:
-		col = Color(1.0, 0.56, 0.2) if fmod(state_time, 0.06) < 0.04 else Color(1.0, 0.8, 0.5)
-	elif state == HandState.SLAM:
-		col = Color(1.0, 0.6, 0.3)
-	var w := width / 2.0
-	# palma (a base fica no chão quando bate) e quatro dedos para baixo
-	var palm := PackedVector2Array([Vector2(-w, -46), Vector2(-w + 6, -86), Vector2(w - 6, -86), Vector2(w, -46)])
-	draw_colored_polygon(palm, col.darkened(0.25))
-	draw_polyline(palm + PackedVector2Array([palm[0]]), Color(0.05, 0.08, 0.1), 2.0)
-	for i in 4:
-		var x := -w + 8 + i * (width - 16) / 3.0
-		var finger := PackedVector2Array([Vector2(x - 7, -46), Vector2(x, 0), Vector2(x + 7, -46)])
-		draw_colored_polygon(finger, col)
-		draw_polyline(finger, Color(0.05, 0.08, 0.1), 1.5)
-	# braço subindo até o corpo (só um traço de cristal)
-	draw_line(Vector2(0, -86), Vector2(0, -150), Color(col, 0.5), 10.0)
+	if _sheet == null:
+		_sheet = load(CavernasCristalVivoArt.DIR + "mao_sheet.png")
+	var row := "hover"
+	var frame := int(state_time * 3.0) % 2
+	match state:
+		HandState.WARN:
+			row = "warn"
+			frame = mini(int(state_time / maxf(warn_time, 0.01) * 2.0), 1)
+		HandState.SLAM:
+			row = "slam"
+			frame = 0
+		HandState.STUCK:
+			if state_time < 0.12:
+				row = "slam"
+				frame = 1
+			else:
+				row = "stuck"
+				frame = int(state_time * 4.0) % 2
+	var cell := CavernasCristalVivoArt.HAND_CELL
+	var src := Rect2(Vector2(cell.x * frame, cell.y * CavernasCristalVivoArt.HAND_ROWS[row]), cell)
+	var dest := Rect2(-CavernasCristalVivoArt.HAND_TIP * 0.5, cell * 0.5)
+	draw_texture_rect_region(_sheet, dest, src)
 	if state == HandState.FOLLOW:
 		# sombra no chão: onde vai cair
+		var w := width / 2.0
 		draw_line(Vector2(-w, floor_y - global_position.y), Vector2(w, floor_y - global_position.y), Color(1, 0.56, 0.2, 0.35), 4.0)
