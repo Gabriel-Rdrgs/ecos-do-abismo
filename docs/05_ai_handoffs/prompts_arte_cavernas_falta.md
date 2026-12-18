@@ -793,9 +793,12 @@ Frame 3: he skids to a stop, still leaning forward.
 FRAME RULES: exactly 3 frames, each 512x512 (strip total 1536x512), left to right with no gaps and no borders. He is about 330 px tall standing. His feet stand on the SAME ground line in every frame, 40 px above the bottom edge, and his hips stay horizontally centered. Same scale in every frame. Flat solid magenta (#FF00FF) background. No ground shadow, no text, no frame numbers, no motion lines, no sparks or effects (the game draws its own).
 ```
 
-#### 4.9 Parado de costas depois da estocada: `lapidario_exposed_tira.png`
+#### 4.9 Exposto depois da estocada (REFAZER): `lapidario_exposed_tira.png`
 
-2 quadros, no jogo: **laço (0,8 s)**. Anexe `lapidario_referencia.png` + uma tira já aprovada deste personagem.
+2 quadros, no jogo: **laço (0,8 s)**. Anexe `lapidario_referencia.png` + `lapidario_thrust_tira.png`.
+A 1ª versão saiu igual à pose parada: "de costas" e "virado para a direita" se contradiziam numa vista de lado.
+No jogo ele passou pelo player na estocada e ainda olha para a frente: o player está ATRÁS dele (à esquerda).
+A pose tem de gritar "aberto": corpo esticado e curvado para a frente, lâminas caídas, costas largas à mostra.
 
 ```
 STYLE GUIDE — "Ecos do Abismo", a 2D side-scrolling dark fantasy metroidvania.
@@ -808,10 +811,16 @@ Readability over detail. The silhouette must read clearly at small size in pure 
 
 THE CHARACTER (keep identical in every image): "the Lapidary", an old Oracle who cut memories out of people with two blades, the way someone cuts a gem. Tall and THIN, a long workshop robe in dark mineral brown with the sleeves tied back, a leather apron, a jeweler's LENS (loupe) strapped over one eye glinting worn gold, grey skin, a calm and precise posture. He holds TWO SHORT CRYSTAL BLADES of pale teal, one in each hand.
 
-Using the attached reference image (same character, same scale, same ground line), create a horizontal sprite strip of 2 frames, pure side view facing RIGHT:
-Frame 1: standing with his BACK turned to where he came from, catching his breath, blades low.
-Frame 2: the same, shoulders rising (loops with frame 1).
-FRAME RULES: exactly 2 frames, each 512x512 (strip total 1024x512), left to right with no gaps and no borders. He is about 330 px tall standing. His feet stand on the SAME ground line in every frame, 40 px above the bottom edge, and his hips stay horizontally centered. Same scale in every frame. Flat solid magenta (#FF00FF) background. No ground shadow, no text, no frame numbers, no motion lines, no sparks or effects (the game draws its own).
+Using the attached images (same character, same scale, same ground line as the reference; the thrust strip shows the lunge he has just finished), create a horizontal sprite strip of 2 frames, side view, his body still pointing RIGHT.
+The moment: he has just lunged PAST his enemy, who is now BEHIND him on the left. He is OVEREXTENDED and VULNERABLE, and the pose must read that way at a glance, clearly different from his calm guard stance:
+- deep forward lunge: right (front) knee bent, left (back) leg stretched far behind, his weight thrown forward;
+- torso bent forward and low, almost horizontal, so his wide BACK and the back of his robe face up and toward the left (toward the enemy);
+- turn his upper body slightly AWAY from the viewer (three-quarter back view of the torso), so we see the shoulder blades, the apron straps crossing his back and the back of his head, not his chest or face; the loupe is hidden;
+- both arms hanging down in front of him, the two crystal blades pointing at the ground, their glow dim (no orange, no teal flare);
+- head bowed, white hair falling forward, catching his breath.
+Frame 1: as described.
+Frame 2: the same pose, his back rising a little with a breath (loops with frame 1); feet do not move.
+FRAME RULES: exactly 2 frames, each 512x512 (strip total 1024x512), left to right with no gaps and no borders. Same scale as the reference (about 330 px tall when standing; lower here because he is bent). His feet stand on the SAME ground line in every frame, 40 px above the bottom edge, and his hips stay horizontally centered. Flat solid magenta (#FF00FF) background. No ground shadow, no text, no frame numbers, no motion lines, no sparks or effects (the game draws its own).
 ```
 
 #### 4.10 X segurado (aparável): `lapidario_x_hold_tira.png`
