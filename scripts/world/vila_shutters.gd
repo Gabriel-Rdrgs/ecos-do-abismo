@@ -30,11 +30,14 @@ const SHUTTER := Color(0.3, 0.22, 0.15)
 @export var art_open: Texture2D
 @export var art_shut: Texture2D
 
+const DUST_SCENE: PackedScene = preload("res://scenes/vfx/vfx_dust.tscn")
+
 ## 0 = aberta (acesa), 1 = fechada, por janela.
 var closed: Array[float] = []
 var _triggered: bool = false
 var _wave: Timer
 var _next: int = 0
+var _flicker: float = 0.0
 
 func _ready() -> void:
 	closed.resize(windows)
@@ -44,12 +47,18 @@ func _ready() -> void:
 	_wave.timeout.connect(_close_next)
 	add_child(_wave)
 
-func _process(_delta: float) -> void:
+func _process(delta: float) -> void:
+	if _has_kept_lit_window():
+		_flicker += delta * 3.2
+		queue_redraw()
 	if _triggered:
 		return
 	var player := GameManager.current_player()
 	if player != null and absf(player.global_position.x - global_position.x) <= trigger_distance + width / 2.0:
 		trigger()
+
+func _has_kept_lit_window() -> bool:
+	return keep_lit_window >= 0 and not keep_lit_flag.is_empty() and GameManager.has_flag(keep_lit_flag)
 
 ## Começa a onda (também usado pelos testes).
 func trigger() -> void:
@@ -71,6 +80,17 @@ func _close_next() -> void:
 	var tween := create_tween()
 	tween.tween_method(_set_closed.bind(i), 0.0, 1.0, close_time)
 	AudioManager.play(&"slab_creak", global_position, -6.0)
+	_spawn_shutter_dust(i)
+
+func _spawn_shutter_dust(i: int) -> void:
+	var parent := get_parent()
+	if parent == null:
+		return
+	var dust := DUST_SCENE.instantiate() as Node2D
+	var step := width / float(windows + 1)
+	dust.position = position + Vector2(-width / 2.0 + step * (i + 1), -height * 0.45)
+	dust.set("strength", 0.45)
+	parent.add_child(dust)
 
 func _set_closed(amount: float, i: int) -> void:
 	closed[i] = amount
@@ -115,3 +135,7 @@ func _draw_art() -> void:
 		draw_texture_rect_region(art_open, dst, region)
 		if closed[i] > 0.0:
 			draw_texture_rect_region(art_shut, dst, region, Color(1, 1, 1, closed[i]))
+		elif i == keep_lit_window and _has_kept_lit_window():
+			var pulse := 0.11 + 0.04 * sin(_flicker)
+			var glow_center := Vector2(dst.position.x + dst.size.x * 0.5, -h * 0.42)
+			draw_circle(glow_center, slice * 0.45, Color(LIGHT, pulse))

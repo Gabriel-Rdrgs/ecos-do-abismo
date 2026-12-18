@@ -132,21 +132,29 @@ func _refresh_visual() -> void:
 		sprite.texture = open_art
 	queue_redraw()
 
+var _flicker: float = 0.0
+
+func _process(delta: float) -> void:
+	if is_resolved() and open_art == null:
+		_flicker += delta * 2.8
+		queue_redraw()
+
 func _draw() -> void:
 	if not is_resolved() or open_art != null:
 		return
 	var ox := door_offset_x
+	var pulse := 1.0 + 0.14 * sin(_flicker)
 	# Fresta vertical de luz quente da porta entreaberta (provisório até chegar porta_dalia_aberta.png)
 	var slit := Rect2(ox + 11.0, -60.0, 5.0, 56.0)
-	draw_rect(slit.grow(9.0), WARM_GLOW)
-	draw_rect(slit.grow(3.5), Color(WARM_LIGHT, 0.45))
+	draw_rect(slit.grow(9.0), Color(WARM_GLOW.r, WARM_GLOW.g, WARM_GLOW.b, WARM_GLOW.a * pulse))
+	draw_rect(slit.grow(3.5), Color(WARM_LIGHT, 0.45 * pulse))
 	draw_rect(slit, WARM_LIGHT)
 	# Feixe leve caindo na soleira
 	var spill := PackedVector2Array([
 		Vector2(ox + 11.0, -4.0), Vector2(ox + 16.0, -4.0),
 		Vector2(ox + 28.0, 2.0), Vector2(ox + 4.0, 2.0),
 	])
-	draw_colored_polygon(spill, Color(WARM_LIGHT, 0.28))
+	draw_colored_polygon(spill, Color(WARM_LIGHT, 0.28 * pulse))
 	# Segunda xícara em pé na soleira, ao lado da primeira
 	var cup := Rect2(ox + 20.0, -9.0, 7.0, 7.0)
 	draw_rect(cup, CUP_BODY)

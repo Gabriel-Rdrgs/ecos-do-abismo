@@ -39,15 +39,19 @@ func _run() -> void:
 	area_title(78, 95, 12, "Vila Cerrada", "Portões Fechados")
 	lore_stone("vila_edito", cx(76), fy(12)) # na rua, antes da torre de vigia
 	prop("deco_telhas", cx(84), fy(12))
+	prop("lampiao_poste", cx(80), fy(12), true)
 	prop("deco_poco", cx(31), fy(12))
+	prop("lampiao_poste", cx(18), fy(12), true)
 	prop("deco_barril", cx(14) + 8, fy(12))
 	prop("deco_lenha", cx(44), fy(12))
 	prop("deco_oratorio", cx(48), fy(12)) # o oratório da Lótus antes do portão
 	city_wall(52, 57, 58, 62, 12)
 	watchtower(cx(61), 12)
-	facade(8, 12)
+	var f_v1_a := facade(8, 12)
+	wall_lantern(f_v1_a, -72.0, -76.0)
 	facade(22, 12, 4, 2)
-	facade(38, 12)
+	var f_v1_c := facade(38, 12)
+	sway_ribbons(f_v1_c, 0.0, -98.0)
 	var gate: Node = room.get_node("PortaTrancada1")
 	door_voice("VozDoVigia", 70, 12, "vila_vigia", "vila_vigia_aberto", "", gate)
 	finish("vila_01_portoes.tscn", 96, fy(-6), fy(15))
@@ -61,12 +65,17 @@ func _run() -> void:
 	door_left(23, "vila_03_capela.tscn")
 	prop("deco_carroca", cx(102), fy(11))
 	prop("deco_barril", cx(90), fy(11))
+	prop("lampiao_poste", cx(88), fy(11), true)
 	prop("deco_telhas", cx(54), fy(17))
+	prop("lampiao_poste", cx(52), fy(17), true)
 	prop("deco_lenha", cx(42), fy(17), false, true)
 	prop("deco_oratorio", cx(26), fy(23))
+	prop("lampiao_poste", cx(22), fy(23), true)
 	facade(96, 11, 6, 3, "carrasco_vencido", 1) # a casa da Dália: depois do Carrasco, uma janela fica acesa
-	facade(110, 11, 5, 2)
-	facade(48, 17, 5, 2)
+	var f_v2_a := facade(110, 11, 5, 2)
+	wall_lantern(f_v2_a, -58.0, -76.0)
+	var f_v2_b := facade(48, 17, 5, 2)
+	sway_ribbons(f_v2_b, 0.0, -96.0)
 	# a casa do Coletor, arrombada: a porta (no desenho, 45 px à esquerda do meio, na escala 1) leva ao porão
 	prop("casa_coletor", mx(8), fy(23), true, false, COLETOR_SIZE)
 	var door_x := mx(8) - 45.0 * COLETOR_SIZE
@@ -115,8 +124,9 @@ func _run() -> void:
 	caixa_17(cx(58) + 8, fy(20))
 	prop("caixas_numeradas", cx(46), fy(20), true, true)
 	prop("caixas_numeradas", cx(10), fy(20), true)
-	hang_prop("correntes_ganchos", cx(20), fy(4))
-	hang_prop("correntes_ganchos", cx(38), fy(4))
+	add_sway(hang_prop("correntes_ganchos", cx(20), fy(4)), 1.4, 0.9)
+	add_sway(hang_prop("correntes_ganchos", cx(38), fy(4)), 1.6, 0.8)
+	porao_drips(14, 58, fy(4))
 	finish("vila_04_porao.tscn", 72, fy(0), fy(23))
 
 	# V5. Ponte Partida (13 x 1 telas): da porta da torre da capela (direita) até a quebra (col. 10–23).
@@ -130,7 +140,9 @@ func _run() -> void:
 	lore_stone("vila_estela_ponte", cx(31), fy(9))
 	deco("deco_entulho.png", cx(27), fy(9)) # a beirada da quebra
 	deco("deco_entulho.png", cx(9), fy(9))
-	deco("deco_lampiao.png", cx(4), fy(9)) # o lampião apagado do outro lado
+	prop("lampiao_poste", cx(4), fy(9), true) # o lampião apagado do outro lado (arte da Vila)
+	prop("lampiao_poste", cx(164), fy(9), true) # perto dos pilares centrais
+	prop("lampiao_poste", cx(294), fy(9), true) # cabeça da ponte
 	deco("deco_coluna_caida.png", cx(290), fy(9))
 	camera_peek(22, 44, 9)
 	finish("vila_05_ponte.tscn", 312, fy(-1), fy(15))
@@ -323,7 +335,7 @@ func portcullis(node_name: String, c0: int, c1: int, floor_row: int, boss: Node,
 const BACK_SINK := 8.0
 const ART_FOOT := {"torre_vigia": 0.5, "casa_coletor": 15.5, "fachada_larga": 3.5, "fachada_estreita": 1.0, "porta_dalia": 0.5}
 
-func facade(c: int, floor_row: int, width_tiles := 6, windows := 3, keep_flag := "", keep_window := -1) -> void:
+func facade(c: int, floor_row: int, width_tiles := 6, windows := 3, keep_flag := "", keep_window := -1) -> Node2D:
 	var f := Node2D.new()
 	f.name = "Fachada%d" % room.get_node("DecorBack").get_child_count()
 	f.set_script(load("res://scripts/world/vila_shutters.gd"))
@@ -340,6 +352,7 @@ func facade(c: int, floor_row: int, width_tiles := 6, windows := 3, keep_flag :=
 	if not keep_flag.is_empty():
 		f.set("keep_lit_flag", keep_flag)
 		f.set("keep_lit_window", keep_window)
+	return f
 
 ## Peça pintada da Vila (assets/sprites/world/vila/, 2x o tamanho do jogo) com a base em (x, y).
 ## back = atrás do terreno (DecorBack); flip = espelhada; size = escala extra (1 = o tamanho do recorte).
@@ -500,3 +513,49 @@ func caixa_17(x: float, floor_y: float) -> void:
 	shape.position = Vector2(0, -40)
 	own(shape, b)
 	inst("res://scenes/world/world_prompt.tscn", b, "Prompt", Vector2(0, -84))
+
+## Aplica balanço suave ao vento (VilaSway) a um sprite pendurado.
+func add_sway(sprite: Sprite2D, max_angle_deg := 2.8, speed := 1.6) -> void:
+	sprite.set_script(load("res://scripts/world/vila_sway.gd"))
+	sprite.set("max_angle_deg", max_angle_deg)
+	sprite.set("speed", speed)
+
+## Fitas de tecido presas numa fachada (com balanço ao vento).
+func sway_ribbons(parent: Node2D, x: float, y: float) -> void:
+	var s := Sprite2D.new()
+	s.name = "FitasVento"
+	s.texture = load(VILA_ART + "deco_fitas.png")
+	s.scale = Vector2(0.45, 0.45)
+	s.offset = Vector2(0, s.texture.get_height() / 2.0)
+	s.position = Vector2(x, y)
+	own(s, parent)
+	add_sway(s, 3.0, 1.8)
+
+## Lanterna apagada presa na parede de uma fachada.
+func wall_lantern(parent: Node2D, x: float, y: float) -> void:
+	var s := Sprite2D.new()
+	s.name = "LanternaParede"
+	s.texture = load(VILA_ART + "deco_lanterna_janela.png")
+	s.scale = Vector2(0.42, 0.42)
+	s.position = Vector2(x, y)
+	own(s, parent)
+
+## Gotas de umidade lentas caindo do teto do Porão (V4, só visual, 8 partículas).
+func porao_drips(c0: int, c1: int, top_y: float) -> void:
+	var p := CPUParticles2D.new()
+	p.name = "GotasPorao"
+	p.position = Vector2((cx(c0) + cx(c1 + 1)) / 2.0, top_y + 4.0)
+	p.amount = 8
+	p.lifetime = 2.6
+	p.preprocess = 2.6
+	p.emission_shape = CPUParticles2D.EMISSION_SHAPE_RECTANGLE
+	p.emission_rect_extents = Vector2((cx(c1 + 1) - cx(c0)) / 2.0, 4.0)
+	p.direction = Vector2(0, 1)
+	p.spread = 2.0
+	p.gravity = Vector2(0, 180)
+	p.initial_velocity_min = 12.0
+	p.initial_velocity_max = 26.0
+	p.scale_amount_min = 1.6
+	p.scale_amount_max = 2.6
+	p.color = Color(0.62, 0.72, 0.76, 0.35)
+	own(p, room.get_node("DecorBack"))
