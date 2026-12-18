@@ -2,7 +2,8 @@ extends SceneTree
 
 ## Teste das salas das Cavernas de Cristal (K1–K8), sem jogar: as cenas abrem, as portas e os poços apontam
 ## para salas e entradas que existem (e as duas pontas combinam), o player e as entradas não nascem dentro da
-## pedra, nada flutua (as regras do ruinas_v2_route_check) e as travas estão no lugar.
+## pedra, nada flutua (as regras do ruinas_v2_route_check), as travas estão no lugar e os cristais que repetem
+## vozes (um por sala, frases diferentes) falam quando o player chega, uma vez só.
 ## Como rodar (na raiz do projeto):
 ##     godot --headless --path . -s res://tests/cavernas_rooms_check.gd
 
@@ -40,6 +41,7 @@ func _run() -> void:
 				check(_entries_of(target).has(entry), "%s/%s: a entrada \"%s\" existe em %s" % [scene, x.name, entry, target.get_file()])
 		room.free()
 	_check_traps()
+	await _check_echo_crystals()
 	var rules: Object = load("res://tests/ruinas_v2_route_check.gd").new()
 	for scene: String in ROOMS:
 		rules.call("_check_decor_grounded", load(DIR + scene).instantiate())
@@ -98,3 +100,50 @@ func _check_traps() -> void:
 	var k8: Node = load(DIR + "cavernas_08_descida.tscn").instantiate()
 	check(k8.has_node("TravaGelo"), "K8: o gelo fecha a Descida Fria")
 	k8.free()
+
+## Cristais que repetem vozes: K1, K2, K4, K5, K6 e K8 têm um, cada um com uma frase diferente; o player
+## chegando perto faz a frase aparecer (e sumir depois), e só uma vez por visita.
+func _check_echo_crystals() -> void:
+	var seen: Array[String] = []
+	for scene: String in ROOMS:
+		var room: Node = load(DIR + scene).instantiate()
+		var cr: Node = room.get_node_or_null("Decor/CristalQueFala")
+		var wants := not (scene.begins_with("cavernas_03") or scene.begins_with("cavernas_07"))
+		check((cr != null) == wants, "%s: %s cristal que fala" % [scene, "tem" if wants else "não tem"])
+		if cr != null:
+			var text: String = cr.call("line")
+			check(text != "" and not seen.has(text), "%s: frase própria (\"%s\")" % [scene, text])
+			check(cr.get("whisper") != null, "%s: o cristal tem sussurro" % scene)
+			seen.append(text)
+		room.free()
+	var crystal: Node2D = load("res://scripts/world/cavernas_echo_crystal.gd").new()
+	crystal.set("dialog", load("res://data/dialog/cavernas_cristal_k1.tres"))
+	crystal.position = Vector2(4000, 4000)
+	root.add_child(crystal)
+	var player: Node2D = load("res://scenes/player/player.tscn").instantiate()
+	player.position = Vector2(3000, 4000)
+	root.add_child(player)
+	await _frames(4)
+	check(not crystal.get("has_spoken") and not _caption(crystal).visible, "cristal: calado com o player longe")
+	player.position = Vector2(4000, 3990)
+	await _frames(6)
+	check(crystal.get("has_spoken") and _caption(crystal).visible and _caption(crystal).text == crystal.call("line"), "cristal: fala quando o player chega")
+	await create_timer(0.8).timeout
+	check(_caption(crystal).modulate.a > 0.95, "cristal: a frase aparece inteira")
+	await create_timer(float(crystal.get("hold_time")) + 1.5).timeout
+	check(not _caption(crystal).visible, "cristal: a frase some sozinha")
+	player.position = Vector2(3000, 4000)
+	await _frames(4)
+	player.position = Vector2(4000, 3990)
+	await _frames(6)
+	check(not _caption(crystal).visible, "cristal: não repete na mesma visita")
+	player.queue_free()
+	crystal.queue_free()
+	await _frames(2)
+
+func _frames(n: int) -> void:
+	for i in n:
+		await physics_frame
+
+func _caption(crystal: Node) -> Label:
+	return crystal.get("caption") as Label

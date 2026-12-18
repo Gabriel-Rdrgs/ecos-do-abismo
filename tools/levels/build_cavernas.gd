@@ -41,7 +41,8 @@ func _run() -> void:
 	area_title(0, 12, 10, "Cavernas de Cristal", "Galeria Refratária")
 	lore_stone("estela_cavernas_galeria", mx(10), fy(10))
 	npc_spot("LugarCalamo", &"calamo", "borda", 16, 10)
-	crystals([[30, 22, false], [58, 22, false], [86, 14, false], [36, 1, true], [70, 1, true], [2, -9, false]])
+	echo_crystal("k1", 30, 22)
+	crystals([[58, 22, false], [86, 14, false], [36, 1, true], [70, 1, true], [2, -9, false]])
 	finish("cavernas_01_galeria.tscn", 96, fy(-12.5), fy(25.5))
 
 	# K2. Mina dos Lapidários: arena do Lapidário. A luta começa quando o Vagante desce; a porta da esquerda
@@ -57,7 +58,8 @@ func _run() -> void:
 		lapidario.set("arena_lock_path", lapidario.get_path_to(lock))
 		lapidario.set("gate_path", lapidario.get_path_to(gate))
 	tomb_spot()
-	crystals([[24, 18, false], [48, 18, false], [6, 9, false], [30, -1, true], [58, -1, true]])
+	echo_crystal("k2", 24, 18)
+	crystals([[48, 18, false], [6, 9, false], [30, -1, true], [58, -1, true]])
 	finish("cavernas_02_mina.tscn", 72, fy(-0.5), fy(21.5))
 
 	# K3. Poço Cristalino: a Âncora do braço de cima (atrás do portão do Lapidário). As paredes lisas sobem até
@@ -79,7 +81,8 @@ func _run() -> void:
 	shaft_down(20, 23, 20, "cavernas_06_espelhos.tscn", "do_laboratorio", "dos_espelhos", 1)
 	door_right(96, 20, "cavernas_05_criptas.tscn")
 	npc_spot("LugarNara", &"nara", "cristais", 8, 20)
-	crystals([[4, 20, false], [12, 20, false], [34, 20, false], [76, 20, false], [60, 12, true], [88, 12, true]])
+	echo_crystal("k4", 76, 20)
+	crystals([[4, 20, false], [12, 20, false], [34, 20, false], [60, 12, true], [88, 12, true]])
 	finish("cavernas_04_laboratorio.tscn", 96, fy(2), fy(24))
 
 	# K5. Criptas Cristalinas: Âncora antes do chefe (dev, 17/12). Criptas empilhadas sobem à galeria alta;
@@ -89,7 +92,8 @@ func _run() -> void:
 	door_left(18, "cavernas_04_laboratorio.tscn")
 	shaft_down(50, 53, 18, "cavernas_07_coracao.tscn", "das_criptas", "do_coracao", -1)
 	darkness()
-	crystals([[47, 18, false], [56, 18, false], [16, 15, false], [40, 6, false], [50, 0, true]])
+	echo_crystal("k5", 47, 18)
+	crystals([[56, 18, false], [16, 15, false], [40, 6, false], [50, 0, true]])
 	finish("cavernas_05_criptas.tscn", 72, fy(-0.5), fy(22))
 
 	# K6. Salão dos Espelhos: o lugar da Elowen (etapa 4), diante do corredor de teto espelhado, e a descida
@@ -99,7 +103,8 @@ func _run() -> void:
 	echo_draft(20, 23, fy(2), fy(-4))
 	shaft_down(64, 67, 14, "cavernas_08_descida.tscn", "dos_espelhos", "da_descida", -1)
 	npc_spot("LugarElowen", &"elowen", "espelho", 36, 14)
-	crystals([[6, 14, false], [30, 14, false], [60, 14, false], [70, 14, false], [10, 0, true]])
+	echo_crystal("k6", 60, 14)
+	crystals([[6, 14, false], [30, 14, false], [70, 14, false], [10, 0, true]])
 	finish("cavernas_06_espelhos.tscn", 72, fy(-4), fy(18))
 
 	# K7. Coração Refletido: arena do Cristal Vivo. Cai-se pelo canto direito; a parede lisa da direita sobe
@@ -117,7 +122,8 @@ func _run() -> void:
 	shaft_up(2, 5, -1, "cavernas_06_espelhos.tscn", "da_descida", "dos_espelhos")
 	echo_draft(2, 5, fy(4), fy(-4))
 	lore_stone("estela_cavernas_descida", mx(6), fy(46))
-	crystals([[24, 13, false], [6, 22, false], [28, 31, false]], Color(0.65, 0.85, 1.0))
+	echo_crystal("k8", 28, 31)
+	crystals([[24, 13, false], [6, 22, false]], Color(0.65, 0.85, 1.0))
 	finish("cavernas_08_descida.tscn", 32, fy(-4), fy(49.5))
 	quit()
 
@@ -190,6 +196,20 @@ func npc_spot(node_name: String, npc_id: StringName, kind: String, c: int, floor
 	own(n, room.get_node("Decor"))
 	n.set("npc_id", npc_id)
 	n.set("kind", kind)
+
+## Cristal que repete uma voz (CavernasEchoCrystal): a frase vem de data/dialog/cavernas_cristal_<id>.tres.
+## Fica no Decor, com origem no chão da linha `floor_row`; os três sussurros provisórios se alternam.
+var _echo_count := 0
+func echo_crystal(id: String, c: int, floor_row: int) -> void:
+	_echo_count += 1
+	var n := Area2D.new()
+	n.name = "CristalQueFala"
+	n.set_script(load("res://scripts/world/cavernas_echo_crystal.gd"))
+	n.position = Vector2(mx(c), fy(floor_row))
+	own(n, room.get_node("Decor"))
+	n.set("dialog", load("res://data/dialog/cavernas_cristal_%s.tres" % id))
+	n.set("whisper", load("res://assets/audio/ambience/sussurros/provisorio_%d.wav" % ((_echo_count - 1) % 3 + 1)))
+	n.set("seed_value", c * 31 + floor_row)
 
 ## Cristais de decoração: [coluna, linha do chão (ou do teto, se pendurado), pendurado].
 func crystals(list: Array, color := Color(0.3, 0.8, 0.8)) -> void:
