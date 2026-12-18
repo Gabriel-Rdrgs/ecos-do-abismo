@@ -405,7 +405,19 @@ jogador. Só a corrente (o machado arremessado, com a linha pontilhada) se lê b
    cada golpe. Meça na arte até onde o machado vai em cada golpe e proponha os números novos numa tabela (atual →
    proposto, e o porquê), com as hitboxes encostando no desenho do machado. Me mostre ANTES de mudar. O dano, a
    vida e os tempos de preparo ficam como estão (só alcance e hitbox).
-6. Para conferir: uma captura por golpe com a hitbox desenhada por cima da arte (modo debug ou um script de
+6. O arremesso pela corrente (pedido do dev: "essa sinalização do arremesso está muito feia"): hoje o aviso é um
+   círculo laranja chapado em volta dele e, no voo, uma linha de pontinhos até o machado. Troque por algo que
+   pareça parte do mundo, no estilo pintado. Me mostre 2 ou 3 opções em captura antes de escolher, por exemplo:
+   a) no preparo, ele gira o machado pela corrente ao lado do corpo (o arco do giro é o aviso) e o gume acende em
+      laranja; no voo, a corrente desenhada como corrente de verdade (elos, com peso e um leve balanço), com
+      faíscas onde ela raspa o chão;
+   b) no preparo, uma faixa estreita e translúcida na altura da corrente (onde ela vai passar), que se enche do pé
+      dele para a frente como calor no ar, e some quando o machado sai;
+   c) só pose e som (o machado puxado para trás, a corrente esticando e rangendo), sem desenho por cima, se a pose
+      for legível sozinha na arte.
+   O aviso continua dizendo "não aparável: pule ou passe por baixo" (o mesmo código de cor dos outros golpes não
+   aparáveis do jogo) e dura o mesmo tempo de hoje (chain_windup).
+7. Para conferir: uma captura por golpe com a hitbox desenhada por cima da arte (modo debug ou um script de
    captura), antes e depois. Teste novo (ou no vila_carrasco_check): parado um pouco além do novo alcance, nenhum
    golpe acerta; dentro dele, acerta. Rode também enemy_rhythm_check e weapon_check.
 
@@ -427,6 +439,7 @@ de saída ficam todas ATRÁS do jogador: ele anda por cima do desenho, como se a
 
 # Critérios de aceite
 - Nenhum dano do Carrasco sem algo visível encostando no jogador; alcances reduzidos com o meu ok.
+- O aviso e o voo do arremesso trocados pela opção que eu escolher.
 - A porta escolhida aprovada por mim, depois as outras; nada de mudança de mecânica nas portas.
 - Testes da Vila e do combate passando; resumo no formato de sempre (o que mudou, testes, como testar à mão,
   checklist de merge).
