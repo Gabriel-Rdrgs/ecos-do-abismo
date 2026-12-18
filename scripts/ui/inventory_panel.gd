@@ -347,7 +347,9 @@ func _collect() -> Array[Dictionary]:
 		TAB_ABILITIES:
 			for id in _player.abilities.to_list():
 				var item := ItemCatalog.find(id)
-				if item != null:
+				# só habilidades de verdade (a Chave do Elevador também é liberada como "habilidade" para o
+				# painel do elevador, mas aparece em Objetos)
+				if item != null and item.category == ItemData.Category.ABILITY:
 					list.append(_entry(item, "", "Habilidade"))
 	return list
 

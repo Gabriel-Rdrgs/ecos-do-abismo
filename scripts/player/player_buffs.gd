@@ -61,8 +61,9 @@ func enchant_time_left() -> float:
 func enchant_parts(hit_damage: int) -> Dictionary:
 	if _enchant_type < 0:
 		return {}
+	var weapon: WeaponData = player.weapons.current if player.weapons != null else null
 	var bonus := CombatCalculator.calculate_enchant_bonus(player.stats, hit_damage, _enchant_ratio,
-		_enchant_flat, _enchant_type as Damage.Type)
+		_enchant_flat, _enchant_type as Damage.Type, weapon)
 	return { _enchant_type: bonus } if bonus > 0 else {}
 
 # --- Mudanças ---

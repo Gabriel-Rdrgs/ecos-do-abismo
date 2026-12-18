@@ -21,6 +21,9 @@ nada daqui. O que vai para o jogo é copiado (e adaptado) para `assets/` (ex.: `
 | `sons/oga_hits_punches/` (seleção) | https://opengameart.org/content/37-hitspunches | qubodup (Independent.nu) |
 | `sons/oga_creature_sfx/` (seleção dos 2 pacotes) | https://opengameart.org/content/80-cc0-creature-sfx e https://opengameart.org/content/80-cc0-creture-sfx-2 | rubberduck |
 | `sons/oga_impacts_cardboard/` (seleção) | https://opengameart.org/content/10-impactshield-blocks | StarNinjas |
+| `sons/oga_wind_whoosh_loop/` | https://opengameart.org/content/wind-whoosh-loop | SketchMan3 |
+| `sons/oga_fireplace_loop/` (convertido para .ogg) | https://opengameart.org/content/fireplace-sound-loop | PagDev |
+| `sons/oga_ambient_birds/` | https://opengameart.org/content/ambient-bird-sounds | isaiah658 |
 
 Os sons de combate (`assets/audio/sfx/rec_swing_*`, `rec_hit_*`, `rec_pogo_*`, `rec_player_hurt_*`, `rec_oco_*`, `rec_moth_*`) são montados destes originais por `tools/audio/build_rec_combat.py`.
 
@@ -35,5 +38,6 @@ Os sons de combate (`assets/audio/sfx/rec_swing_*`, `rec_hit_*`, `rec_pogo_*`, `
 | `caves_of_sorrow_zhelanov.ogg` | https://opengameart.org/content/caves-of-sorrow | Alexandr Zhelanov | CC-BY 3.0 |
 | `forgotten_place_zhelanov.ogg` | https://opengameart.org/content/forgotten-place | Alexandr Zhelanov | CC-BY 3.0 |
 | `ghosts_in_the_dark_tausdei.ogg` | https://opengameart.org/content/ghosts-in-the-dark | Tausdei | CC-BY 3.0 |
+| `the_bards_tale_randommind.mp3` | https://opengameart.org/content/medieval-the-bards-tale | RandomMind | CC0 — **em uso** (Vila; o laço oficial do autor, convertido para .ogg) |
 
 Algumas foram reconvertidas para `.ogg` (originais em mp3/wav/flac) para ocupar menos espaço.

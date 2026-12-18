@@ -15,6 +15,9 @@ const ORDER: Array[String] = [
 	"dash",
 	# Recursos (fora da grade)
 	"eco", "fragmento_de_memoria",
+	"chave_elevador", # Vila Cerrada (feat/vila): cai do Carrasco
+	"machado_de_asper", # Vila Cerrada (feat/vila): a pedra atrás do Carrasco
+	"cavalinho_de_madeira", # Vila Cerrada (feat/vila-dalia): arco da Dália, caixa 17 do porão
 	"garra", "fragmento_chama_2", # Cavernas de Cristal (feat/cavernas): habilidade e item-chave
 	"laminas_gemeas", # Cavernas de Cristal (feat/cavernas): arma; vira WeaponData depois do merge da Vila
 ]

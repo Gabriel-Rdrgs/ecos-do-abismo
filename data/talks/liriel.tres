@@ -12,7 +12,29 @@ script = ExtResource("2_phase")
 requires = PackedStringArray("liriel_conversa_1", "liriel_conversa_2", "liriel_conversa_3", "calamo_fase1_1")
 talks = PackedStringArray("liriel_fase1_1", "liriel_fase1_2")
 
+[sub_resource type="Resource" id="Phase_cinza"]
+script = ExtResource("2_phase")
+requires = PackedStringArray("liriel_fase1_1", "liriel_fase1_2")
+talks = PackedStringArray("liriel_cinza_entregue")
+
+[sub_resource type="Resource" id="Phase_cinza_guardada"]
+script = ExtResource("2_phase")
+requires = PackedStringArray("liriel_cinza_entregue")
+talks = PackedStringArray("liriel_cinza_1", "liriel_cinza_2", "liriel_fase1_1", "liriel_fase1_2")
+replaces_previous = true
+
+[sub_resource type="Resource" id="Phase_atalho"]
+script = ExtResource("2_phase")
+requires = PackedStringArray("liriel_cinza_entregue", "liriel_area_nova")
+talks = PackedStringArray("liriel_rito_oferta")
+
+[sub_resource type="Resource" id="Phase_esqueceu_cinza"]
+script = ExtResource("2_phase")
+requires = PackedStringArray("liriel_esqueceu_cinza")
+talks = PackedStringArray("liriel_conversa_1", "liriel_conversa_2", "liriel_conversa_3")
+replaces_previous = true
+
 [resource]
 script = ExtResource("1_talks")
 npc_id = "liriel"
-phases = Array[ExtResource("2_phase")]([SubResource("Phase_encontro"), SubResource("Phase_aprofundamento")])
+phases = Array[ExtResource("2_phase")]([SubResource("Phase_encontro"), SubResource("Phase_aprofundamento"), SubResource("Phase_cinza"), SubResource("Phase_cinza_guardada"), SubResource("Phase_atalho"), SubResource("Phase_esqueceu_cinza")])

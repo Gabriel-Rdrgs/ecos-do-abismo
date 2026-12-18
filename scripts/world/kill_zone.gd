@@ -12,6 +12,8 @@ class_name KillZone
 
 ## Desenha a névoa e as brasas nos buracos que dão aqui (AbyssHaze). Desligue para um abismo sem aviso.
 @export var show_haze: bool = true
+## Fogo do Abismo na boca do buraco (Ruínas). Desligado: só a névoa escura (vales, como o da Ponte da Vila).
+@export var fire: bool = true
 
 func _ready() -> void:
 	body_entered.connect(_on_body_entered)
@@ -30,7 +32,10 @@ func _add_haze() -> void:
 	var center := shape.global_position
 	var haze := AbyssHaze.new()
 	haze.name = "AbyssHaze"
+	haze.fire = fire
 	get_parent().add_child(haze)
+	# logo atrás do terreno: o fogo e a névoa aparecem só no vão, nunca por cima do chão ou das paredes
+	get_parent().move_child(haze, terrain.get_index())
 	haze.setup(terrain, center.y - size.y / 2.0, center.y + size.y / 2.0, center.x - size.x / 2.0, center.x + size.x / 2.0)
 
 func _on_body_entered(body: Node2D) -> void:

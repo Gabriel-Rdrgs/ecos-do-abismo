@@ -39,6 +39,11 @@ const SKINS: Dictionary = {
 		"pieces": "res://scripts/world/santuario_dual_pieces.gd",
 		"bracket": "beiral_suporte",
 	},
+	"vila": { # Vila Cerrada (feat/vila): tools/levels/vila/process_vila_art.py
+		"dir": "res://assets/tilesets/vila/vila_",
+		"pieces": "res://scripts/world/vila_dual_pieces.gd",
+		"bracket": "beiral_suporte",
+	},
 	"cavernas": { # Cavernas de Cristal (feat/cavernas): tools/levels/cavernas/processar_terreno.py
 		"dir": "res://assets/tilesets/cavernas/cavernas_",
 		"pieces": "res://scripts/world/cavernas_dual_pieces.gd",

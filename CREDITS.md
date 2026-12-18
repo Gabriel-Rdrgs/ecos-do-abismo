@@ -30,7 +30,6 @@ Originais e links em `assets/source/terceiros/LEIAME.md`.
 - Névoa "Thick Fog" — LFA (OpenGameArt). No jogo: `assets/vfx/ambiente/nevoa_densa.png`.
 - "Smoke Vapor Particles" — Fupi (OpenGameArt). No jogo: `assets/vfx/ambiente/nevoa_rolo.png`.
 - "Particle Pack" — Kenney (kenney.nl).
-- "Fire FX - Burning Fire Animation" — Mikodrak (OpenGameArt). No jogo: `assets/vfx/abismo/chama_abismo.png`.
 - Sons no jogo (`assets/audio/sfx/rec_*.wav`, `assets/audio/ambience/masmorra_loop.ogg`): "Loopable Dungeon Ambience" — JaggedStone; "Fantozzi's Footsteps" — Fantozzi / qubodup; "75 CC0 breaking/falling/hit sfx", "80 CC0 RPG SFX" e "80 CC0 creature SFX" (1 e 2) — rubberduck; "Swishes Sound Pack" — artisticdude; "37 hits/punches" — qubodup (de Independent.nu); "20 Sword Sound Effects" e "10 Impact/Shield Blocks" — StarNinjas (OpenGameArt). Todos CC0.
 - Sons candidatos ainda não usados: Ogrebane, qubodup (gotas).
 
@@ -41,7 +40,12 @@ Só licenças que permitem uso comercial (CC0, CC-BY 3.0/4.0, OFL...). CC-BY exi
 (`scripts/ui/credits_data.gd`): **não** edite esse arquivo na branch; o dev atualiza depois do merge, a partir desta lista.
 
 ### Santuário (`feat/santuario-polish`)
+- "wind whoosh loop" — SketchMan3 (OpenGameArt), CC0. https://opengameart.org/content/wind-whoosh-loop — `assets/audio/ambience/santuario_vento.ogg`: o vento aberto do Santuário (4 voltas, volume que respira, abafado, laço com emenda cruzada).
+- "Fireplace Sound loop" — PagDev (OpenGameArt), CC0. https://opengameart.org/content/fireplace-sound-loop — `assets/audio/ambience/ancora_fogo.ogg`: o crepitar da chama da Âncora principal (mono, laço com emenda cruzada).
+- "Ambient Bird Sounds" — isaiah658 (OpenGameArt), CC0. https://opengameart.org/content/ambient-bird-sounds — `assets/audio/ambience/santuario_passaros.ogg`: pássaros bem longe no céu da Praça (abafados).
 
 ### Vila Cerrada (`feat/vila`)
+- "Medieval: The Bard's Tale" — RandomMind (OpenGameArt), CC0. https://opengameart.org/content/medieval-the-bards-tale — `assets/audio/music/vila_bardo.ogg`: música da Vila Cerrada (o laço do próprio autor, 58 s; original em `assets/source/terceiros/musica/`).
+- Sons do Machado de Ásper (`assets/audio/sfx/axe_*.wav`): montados das gravações CC0 já creditadas acima ("Swishes Sound Pack" — artisticdude; "37 hits/punches" — qubodup; "80 CC0 RPG SFX" e "75 CC0 breaking/falling/hit sfx" — rubberduck). Nada novo baixado.
 
 ### Cavernas de Cristal (`feat/cavernas`)

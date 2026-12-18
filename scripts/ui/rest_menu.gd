@@ -3,10 +3,12 @@ class_name RestMenu
 
 ## Menu da Âncora de Eco. Abre quando o player descansa com E (o Checkpoint chama
 ## o grupo "rest_menu"). Pausa o jogo enquanto está aberto.
-## Tela principal: Subir de nível · Memórias · Queimar âmbar (só com Âmbar de Colosso na bolsa) · Levantar.
+## Tela principal: Subir de nível · Memórias · Arma · Queimar âmbar (só com Âmbar de Colosso na bolsa) · Levantar.
 ## Queimar âmbar: o menu some, o âmbar voa do player para a chama da Âncora e queima (AmberOffering);
 ## vira +1 Lasca de Âmbar máxima, o letreiro aparece e o menu volta.
 ## Memórias: equipar magias e relíquias (MemoryPanel, cena própria).
+## Arma: trocar a forma da arma (WeaponPanel; botão e tela criados em código, a cena não muda). A troca de
+## arma só acontece aqui.
 ## Painel de nível: escolha os pontos (↑↓ escolhe o atributo, ←→ ou −/+ muda),
 ## veja o custo e os efeitos, e Confirme. Só ao confirmar o Eco é gasto.
 ## Esc volta do painel para a tela principal; na tela principal, levanta.
@@ -64,6 +66,9 @@ var _flame_point: Vector2 = Vector2.INF
 ## Posições originais (as animações partem de um deslocamento e voltam para elas).
 var _title_y: float
 var _main_y: float
+## "Arma" (logo abaixo de Memórias) e a tela dela.
+var weapon_button: Button
+var weapon_panel: WeaponPanel
 
 func _ready() -> void:
 	root.visible = false
@@ -73,11 +78,15 @@ func _ready() -> void:
 	_use_lining_numbers()
 	_build_stat_rows()
 	_build_effect_rows()
-	MenuButtons.setup([level_button, memory_button, offer_button, leave_button, confirm_button, back_button])
+	_build_weapon_entry()
+	MenuButtons.setup([level_button, memory_button, weapon_button, offer_button, leave_button, confirm_button,
+		back_button])
 	offer_button.pressed.connect(_on_offer_pressed)
 	level_button.pressed.connect(_show_level_panel)
 	memory_button.pressed.connect(_show_memory_panel)
 	memory_panel.back.connect(_show_main)
+	weapon_button.pressed.connect(_show_weapon_panel)
+	weapon_panel.back.connect(_show_main)
 	leave_button.pressed.connect(close)
 	confirm_button.pressed.connect(_on_confirm_pressed)
 	back_button.pressed.connect(_show_main)
@@ -88,7 +97,7 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("pause") or event.is_action_pressed("ui_cancel"):
 		get_viewport().set_input_as_handled()
 		AudioManager.play(&"ui_back")
-		if level_panel.visible or memory_panel.visible:
+		if level_panel.visible or memory_panel.visible or weapon_panel.visible:
 			_show_main()
 		else:
 			close()
@@ -117,6 +126,7 @@ func _finish_close() -> void:
 	root.visible = false
 	level_panel.visible = false
 	memory_panel.visible = false
+	weapon_panel.visible = false
 	get_tree().paused = false
 	closed.emit()
 
@@ -147,7 +157,7 @@ func _animate_open() -> void:
 	root.modulate.a = 0.0
 	title.position.y = _title_y - 18.0
 	main_menu.position.y = _main_y + 24.0
-	var buttons := [level_button, memory_button, leave_button]
+	var buttons := [level_button, memory_button, weapon_button, leave_button]
 	for button: Button in buttons:
 		button.modulate.a = 0.0
 	var tween := create_tween().set_parallel()
@@ -167,14 +177,38 @@ func _fade_in(control: Control) -> void:
 # --- Telas ---
 
 func _show_main() -> void:
-	var from_memories := memory_panel.visible
+	var from := level_button
+	if memory_panel.visible:
+		from = memory_button
+	elif weapon_panel.visible:
+		from = weapon_button
 	_pending.clear()
 	level_panel.visible = false
 	memory_panel.visible = false
+	weapon_panel.visible = false
 	main_menu.visible = true
 	_update_offer_button()
 	_fade_in(main_menu)
-	(memory_button if from_memories else level_button).grab_focus()
+	from.grab_focus()
+
+## Botão "Arma" (cópia do de Memórias, logo abaixo dele) e a tela, criados aqui para não mexer na cena.
+func _build_weapon_entry() -> void:
+	weapon_button = memory_button.duplicate() as Button
+	weapon_button.name = "WeaponButton"
+	weapon_button.text = "Arma"
+	main_menu.add_child(weapon_button)
+	main_menu.move_child(weapon_button, memory_button.get_index() + 1)
+	weapon_panel = WeaponPanel.new()
+	weapon_panel.name = "WeaponPanel"
+	weapon_panel.visible = false
+	root.add_child(weapon_panel)
+	root.move_child(weapon_panel, memory_panel.get_index() + 1)
+
+func _show_weapon_panel() -> void:
+	main_menu.visible = false
+	weapon_panel.visible = true
+	_fade_in(weapon_panel)
+	weapon_panel.open(_player)
 
 ## "Queimar âmbar (2)": só aparece com Âmbar de Colosso na bolsa.
 func _update_offer_button() -> void:

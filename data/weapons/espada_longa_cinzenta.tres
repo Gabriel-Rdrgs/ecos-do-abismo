@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="WeaponData" format=3]
+
+[ext_resource type="Script" path="res://scripts/systems/weapon_data.gd" id="1_w"]
+
+[resource]
+script = ExtResource("1_w")
+id = &"espada_longa_cinzenta"
+display_name = "Espada Longa Cinzenta"
+description = "Equilibrada. Golpes rápidos de alcance médio, pesado que quebra postura, pogo e parry no tempo de sempre. Escala com Força e Destreza. Troca-se na Âncora."
+lore = "A primeira forma que o eco lembrou. Não tem peso nem fio de verdade: é a lembrança de uma espada, e corta como uma."

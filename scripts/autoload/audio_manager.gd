@@ -36,10 +36,18 @@ const AMBIENCE: Dictionary = {
 		"bed": "res://assets/audio/ambience/masmorra_loop.ogg", "bed_volume": 2.0,
 		"music": &"ruinas",
 	},
-	## Santuário: só o vento (lugar alto e seguro: sem gotas da masmorra nem sussurros) e a música calma.
+	## Santuário: o mesmo vento sintetizado (continua sem emenda vindo das Ruínas) e, por baixo, o vento
+	## aberto do alto (gravação CC0, "wind whoosh loop", SketchMan3; ver CREDITS.md). Sem gotas da masmorra
+	## nem sussurros: lugar alto e seguro. Os pássaros da Praça e o fogo da Âncora são da sala.
 	&"santuario": {
 		"loop": "amb_ruinas",
+		"bed": "res://assets/audio/ambience/santuario_vento.ogg", "bed_volume": -7.0,
 		"music": &"santuario",
+	},
+	## Vila Cerrada: o vento e "The Bard's Tale" (RandomMind, CC0): camponesa e melancólica.
+	&"vila": {
+		"loop": "amb_ruinas",
+		"music": &"vila",
 	},
 	## Cavernas de Cristal (feat/cavernas): o vento baixo, as gotas da masmorra e os sussurros (os cristais
 	## repetem vozes); provisório até a área ter som e música próprios (usa a música das Ruínas).
@@ -58,6 +66,7 @@ const MUSIC: Dictionary = {
 	&"santuario": { "file": "res://assets/audio/music/santuario_catedral.ogg", "volume": -15.0 },
 	&"guardiao_1": { "file": "res://assets/audio/music/guardiao_fase1.ogg", "volume": -4.0, "loop_offset": 11.98 },
 	&"guardiao_2": { "file": "res://assets/audio/music/guardiao_fase2.ogg", "volume": -4.0 },
+	&"vila": { "file": "res://assets/audio/music/vila_bardo.ogg", "volume": -18.0 },
 }
 ## Canais simultâneos. Se todos estiverem ocupados, o som mais antigo é cortado.
 const WORLD_VOICES := 24
@@ -144,6 +153,20 @@ const SOUNDS: Dictionary = {
 	&"ui_confirm": { "files": ["ui_confirm"], "volume": -8.0, "bus": &"UI" },
 	&"ui_back": { "files": ["ui_back"], "volume": -9.0, "bus": &"UI" },
 	&"ui_open": { "files": ["ui_open"], "volume": -8.0, "bus": &"UI" },
+	# Vila Cerrada (provisórios: reaproveitam sons que já existem até termos os próprios)
+	&"vila_frasco": { "files": ["rec_rock_hit_1", "rec_rock_hit_2"], "volume": -4.0, "pitch": 0.12, "gap": 0.05 },
+	&"vila_lanterna_aviso": { "files": ["moth_windup"], "volume": -6.0, "pitch": 0.05 },
+	&"vila_arremesso": { "files": ["rec_swing_1", "rec_swing_2"], "volume": -7.0, "pitch": 0.1 },
+	&"carrasco_windup": { "files": ["guardiao_windup"], "volume": -4.0, "pitch": 0.05 },
+	&"carrasco_impact": { "files": ["guardiao_impact"], "volume": -2.0, "pitch": 0.04, "with": &"rock_tick" },
+	&"carrasco_chain": { "files": ["rec_chain_1", "rec_chain_2", "rec_chain_3"], "volume": -3.0, "pitch": 0.06, "gap": 0.08 },
+	&"carrasco_death": { "files": ["guardiao_death"], "volume": -2.0, "pitch": 0.0 },
+	&"vila_rajada": { "files": ["cine_whoosh"], "volume": -16.0, "pitch": 0.12 }, # ventania da Vila (provisório)
+	# Machado de Ásper (tools/levels/vila/build_axe_sfx.py, das mesmas gravações CC0 da espada)
+	&"axe_swing": { "files": ["axe_swing_1", "axe_swing_2"], "volume": -4.0, "pitch": 0.05 },
+	&"axe_heavy_swing": { "files": ["axe_heavy_swing"], "volume": -3.0, "pitch": 0.04 },
+	&"axe_hit": { "files": ["axe_hit_1", "axe_hit_2"], "volume": -2.0, "pitch": 0.06, "gap": 0.04 },
+	&"axe_heavy_hit": { "files": ["axe_heavy_hit"], "volume": -2.0, "pitch": 0.04 },
 }
 
 var _streams: Dictionary = {} # id -> Array[AudioStream]

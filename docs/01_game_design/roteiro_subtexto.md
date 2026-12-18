@@ -411,6 +411,7 @@ E a escolha final com os Fragmentos (GDD 2.4) diz **o que** o Vagante faz; os la
 |---|---|
 | Falas novas de Liriel, Elowen e Cálamo (aprofundamento) | ✅ 17/12: fase 1 das conversas por fase (`data/talks/`); abre com as três conversas curtas e o marco de cada um (3.7) |
 | Arco da Elowen, etapas 1–2 (3.8) | 17/12: falas, itens e a água parada prontos; a água fica no **Pântano** (dev) e o pedido entra quando a área existir |
+| Arco da Liriel, etapas 1–2 (3.8, 4.2) | ✅ 17/12: a cinza, a oferta na primeira área nova e o Rito do Alívio (`RiteOfRelief`); quem esquece a cinza continua com o item na bolsa |
 | Arco do Cálamo, etapas 1–2 (3.8) | ✅ 17/12: as duas marcas no mundo (`LiraMark`), as conversas `calamo_marca_1` e `_2` e as anotações no mapa dele |
 | Base das sidequests (3.7) | ✅ 17/12: marca `guardiao_vencido`, itens Frasco de Cristal (vazio e cheio) e Cinza do Incensário; as sidequests vêm na ordem Elowen → Liriel → Cálamo |
 | Visão e estelas | lotes 3.5 e 3.6 |

@@ -21,8 +21,12 @@ signal whiffed
 signal finished
 
 @export var stamina_cost: float = 10.0
-## Janela de aparar (s) a partir do aperto (decisão do dev, 16/12: 0,12 s; era 0,15).
-@export var window: float = 0.12
+## Janela de aparar (s) a partir do aperto: da arma equipada (WeaponData.parry_window; espada 0,12 s,
+## decisão do dev, 16/12; era 0,15).
+var window: float:
+	get:
+		var p := get_parent() as Player
+		return p.weapons.current.parry_window if p != null and p.weapons != null else 0.12
 ## Depois de aparar: tempo (s) ainda aparando, antes de voltar a agir.
 @export var deflect_time: float = 0.2
 ## Errou: tempo (s) parado e vulnerável depois da janela (0,5 s: tentar no chute é perigoso).
@@ -80,11 +84,23 @@ func _try_deflect(attacker: Node2D) -> bool:
 	_window_timer.stop()
 	if first:
 		player._set_stamina(minf(player.current_stamina + stamina_cost * success_refund, player.max_stamina))
+		_strong_parry(attacker)
 	_recovery_timer.start(deflect_time) # desvio: ainda apara; depois volta a agir
 	GameFeel.hitstop(0.11)
 	GameFeel.shake(4.0, 0.18)
 	succeeded.emit(attacker)
 	return true
+
+## Arma de parry forte (WeaponData.parry_posture_multiplier > 1, o Machado): o atacante perde postura a mais.
+## O resto do parry (a postura de sempre, o recuo) o próprio inimigo aplica em EnemyBase.receive_parry.
+func _strong_parry(attacker: Node2D) -> void:
+	var enemy := attacker as EnemyBase
+	if enemy == null or enemy.posture == null:
+		return
+	var extra := CombatCalculator.calculate_parry_bonus_posture(enemy.posture.max_posture,
+		enemy.parry_posture_ratio, player.weapons.current)
+	if extra > 0.0:
+		enemy.posture.take(extra)
 
 func _on_window_timeout() -> void:
 	is_guarding = false

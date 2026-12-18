@@ -45,8 +45,9 @@ func _run() -> void:
 	check(_ids(catalog, [CONSUMABLE_CAT]) == ["lasca_de_ambar", "agulhas_de_cristal", "sebo_consagrado", "sebo_de_lampadario"],
 		"Consumíveis: a Lasca de Âmbar em primeiro, depois os da loja (%s)" % [_ids(catalog, [CONSUMABLE_CAT])])
 	check(_ids(catalog, [KEY, MATERIAL]) == ["mapa_ruinas", "mapa_santuario", "pergaminho_selado",
-		"frasco_de_cristal", "frasco_com_agua", "cinza_do_incensario", "ambar_de_colosso", "fragmento_chama_2", "laminas_gemeas"],
-		"Objetos: mapas, pergaminho, frascos, cinza e Âmbar de Colosso (%s)" % [_ids(catalog, [KEY, MATERIAL])])
+		"frasco_de_cristal", "frasco_com_agua", "cinza_do_incensario", "ambar_de_colosso", "chave_elevador",
+		"machado_de_asper", "cavalinho_de_madeira", "fragmento_chama_2", "laminas_gemeas"],
+		"Objetos: mapas, pergaminho, frascos, cinza, Âmbar de Colosso, itens da Vila e das Cavernas (%s)" % [_ids(catalog, [KEY, MATERIAL])])
 	check(_ids(catalog, [ABILITY]) == ["dash", "garra"], "Habilidades: a Investida e a Garra")
 	check(_ids(catalog, [RESOURCE]) == ["eco", "fragmento_de_memoria"], "Recursos (fora da grade): Eco e Fragmento")
 

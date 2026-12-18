@@ -1,14 +1,14 @@
 [gd_resource type="Resource" script_class="ItemData" format=3]
 
 [ext_resource type="Script" path="res://scripts/systems/item_data.gd" id="1_item"]
-[ext_resource type="Texture2D" path="res://assets/ui/consumiveis/icone_sebo_consagrado.png" id="2_icon"]
+[ext_resource type="Texture2D" path="res://assets/ui/objetos/icone_cinza_do_incensario.png" id="2_icon"]
 
 [resource]
 script = ExtResource("1_item")
 id = "cinza_do_incensario"
 display_name = "Cinza do Incensário"
 icon = ExtResource("2_icon")
-description = "Cinza que a Guardiã Liriel guardou. Só a Sábia Elowen sabe lê-la."
+description = "Cinza que a Irmã Liriel guardou do incensário da Capela. Só a Sábia Elowen sabe lê-la."
 lore = "Ainda tem a forma de um nome. Ela não soube dizer por que guardou."
 category = 1
 owned_flag = "liriel_cinza_entregue"

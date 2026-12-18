@@ -1,42 +1,57 @@
 extends RefCounted
 class_name CombatCalculator
 
-static func calculate_physical_damage(stats: PlayerStats) -> int:
+## Dano do golpe leve da arma `weapon` (WeaponData; null = a espada, a arma de referência):
+## (FOR × escala de FOR + DES × escala de DES) × multiplicador da arma. Espada: FOR × 1,5 + DES.
+static func calculate_physical_damage(stats: PlayerStats, weapon: WeaponData = null) -> int:
 	if stats == null:
 		push_warning("CombatCalculator recebeu stats nulo.")
 		return 1
-
-	var base_damage := (stats.strength * 1.5) + stats.dexterity
+	var w := _weapon(weapon)
+	var base_damage := (stats.strength * w.strength_scaling + stats.dexterity * w.dexterity_scaling) \
+		* w.damage_multiplier
 	return maxi(int(base_damage), 1)
 
-## Golpe pesado: o dano físico × HEAVY_MULTIPLIER (arredondado para baixo, mínimo 1).
-## Proporcional ao leve (decisão do dev, 16/12): quem cai com 4 leves cai com 3 pesados (~4/3; 1,35 para
-## o arredondamento não virar 4 pesados). O pesado compensa na postura (2,5×), não no dano: sem "spam".
-const HEAVY_MULTIPLIER := 1.35
+static func _weapon(weapon: WeaponData) -> WeaponData:
+	return weapon if weapon != null else WeaponData.default_weapon()
 
-static func calculate_heavy_damage(stats: PlayerStats) -> int:
-	return maxi(int(calculate_physical_damage(stats) * HEAVY_MULTIPLIER), 1)
+## Golpe pesado: o dano físico × heavy_multiplier da arma (arredondado para baixo, mínimo 1).
+## Espada: 1,35. Proporcional ao leve (decisão do dev, 16/12): quem cai com 4 leves cai com 3 pesados (~4/3;
+## 1,35 para o arredondamento não virar 4 pesados). O pesado compensa na postura (2,5×), não no dano.
+static func calculate_heavy_damage(stats: PlayerStats, weapon: WeaponData = null) -> int:
+	return maxi(int(calculate_physical_damage(stats, weapon) * _weapon(weapon).heavy_multiplier), 1)
 
-## Postura (combate_v2.md, seção 2). Quanto cada golpe de espada tira da postura do inimigo
-## (por enquanto não depende dos atributos; cada arma terá o seu valor). O pesado tira 2,5×.
-const SWORD_POSTURE := 12.0
-const HEAVY_POSTURE_MULTIPLIER := 2.5
+## Postura (combate_v2.md, seção 2): quanto cada golpe tira da postura do inimigo. Não depende dos
+## atributos; vem da arma (espada: 12, o pesado 2,5×).
 ## Inimigo atordoado (postura zerada) leva +50% de dano...
 const STUN_DAMAGE_MULTIPLIER := 1.5
 ## ...e o golpe pesado nele é o golpe de misericórdia: dano do pesado × 2,5.
 const MERCY_MULTIPLIER := 2.5
 
-static func calculate_posture_damage(heavy: bool) -> float:
-	return SWORD_POSTURE * (HEAVY_POSTURE_MULTIPLIER if heavy else 1.0)
+static func calculate_posture_damage(heavy: bool, weapon: WeaponData = null) -> float:
+	var w := _weapon(weapon)
+	return w.posture * (w.heavy_posture_multiplier if heavy else 1.0)
 
 ## Parry: tira `ratio` da postura máxima do inimigo (1 = quebra na hora). Oco e Mariposa usam 1;
 ## o Guardião ~1/3 (3 parries). Arredonda para cima para 3 × 1/3 sempre quebrar.
 static func calculate_parry_posture(max_posture: float, ratio: float) -> float:
 	return ceilf(max_posture * clampf(ratio, 0.0, 1.0))
 
-## Golpe de misericórdia encaixado (cena com o inimigo atordoado): dano do pesado × MERCY_MULTIPLIER.
-static func calculate_mercy_damage(stats: PlayerStats) -> int:
-	return maxi(int(calculate_heavy_damage(stats) * MERCY_MULTIPLIER), 1)
+## Onda do pesado no chão (arma com heavy_ground_wave, o Machado): dano do pesado × wave_damage_ratio.
+static func calculate_wave_damage(stats: PlayerStats, weapon: WeaponData = null) -> int:
+	return maxi(int(calculate_heavy_damage(stats, weapon) * _weapon(weapon).wave_damage_ratio), 1)
+
+## Postura a mais que o parry tira com uma arma de parry "forte" (parry_posture_multiplier > 1, o Machado):
+## (multiplicador − 1) × o que o parry já tira. Espada (1): 0.
+static func calculate_parry_bonus_posture(max_posture: float, ratio: float, weapon: WeaponData = null) -> float:
+	var extra := _weapon(weapon).parry_posture_multiplier - 1.0
+	if extra <= 0.0:
+		return 0.0
+	return ceilf(calculate_parry_posture(max_posture, ratio) * extra)
+
+## Golpe de misericórdia encaixado (cena com o inimigo atordoado): dano do pesado × mercy_multiplier da arma.
+static func calculate_mercy_damage(stats: PlayerStats, weapon: WeaponData = null) -> int:
+	return maxi(int(calculate_heavy_damage(stats, weapon) * _weapon(weapon).mercy_multiplier), 1)
 
 ## Dano final num inimigo: igual fora do atordoamento; × 1,5 atordoado; × 2,5 no golpe de misericórdia.
 static func calculate_stagger_damage(amount: int, stunned: bool, heavy: bool) -> int:
@@ -114,8 +129,8 @@ static func classify_hit(parts: Dictionary, affinities: Dictionary) -> Damage.Af
 const ENCHANT_STAT_SCALING := 0.5
 
 static func calculate_enchant_bonus(stats: PlayerStats, hit_damage: int, ratio: float, flat: int,
-		damage_type: Damage.Type) -> int:
-	var bonus := float(flat) + float(hit_damage) * ratio
+		damage_type: Damage.Type, weapon: WeaponData = null) -> int:
+	var bonus := float(flat) * _weapon(weapon).enchant_flat_scale + float(hit_damage) * ratio
 	if ratio > 0.0 and stats != null:
 		var stat := stats.faith if damage_type == Damage.Type.SACRED else stats.intelligence
 		bonus += stat * ENCHANT_STAT_SCALING

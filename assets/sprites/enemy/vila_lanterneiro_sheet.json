@@ -1,0 +1,52 @@
+{
+  "cell_w": 262,
+  "cell_h": 196,
+  "baseline_y": 186,
+  "columns": 6,
+  "rows": {
+    "walk": {
+      "row": 0,
+      "frames": 6
+    },
+    "throw_windup": {
+      "row": 1,
+      "frames": 3
+    },
+    "throw": {
+      "row": 2,
+      "frames": 3
+    },
+    "swing_windup": {
+      "row": 3,
+      "frames": 2
+    },
+    "swing": {
+      "row": 4,
+      "frames": 3
+    },
+    "recover": {
+      "row": 5,
+      "frames": 2
+    },
+    "hurt": {
+      "row": 6,
+      "frames": 2
+    },
+    "death": {
+      "row": 7,
+      "frames": 5
+    },
+    "stun": {
+      "row": 8,
+      "frames": 4
+    },
+    "mercy_fall": {
+      "row": 9,
+      "frames": 5
+    },
+    "mercy_getup": {
+      "row": 10,
+      "frames": 4
+    }
+  }
+}

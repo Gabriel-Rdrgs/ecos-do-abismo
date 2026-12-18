@@ -224,7 +224,7 @@ Itens organizados por prioridade e área. Cada item deve ser pequeno o suficient
 - [ ] Pântano: ligar o pedido da Elowen e pôr a `StillWater` na fonte da academia
 - [x] Fenda Leste revisada (17/12): o pergaminho foi para a Torre do Sino (lance D, depois do vão do Dash), o alçapão aparece (a câmera sobe embaixo dele), a Fenda ganhou beiradas quebradas e vento
 - [ ] Arte: o frasco fechado ao lado dos livros da Elowen depois da entrega
-- [ ] Arco da Liriel, etapas 1–2 (a cinza; o Rito do Alívio pede a mecânica 4.2)
+- [x] Arco da Liriel, etapas 1–2 (ver a seção da branch `feat/santuario-polish` no fim)
 - [x] Arco do Cálamo, etapas 1–2 (17/12): marcas da Lira na sala 9 das Ruínas e no fundo da Fenda Leste (`LiraMark`), conversas `calamo_marca_1`/`_2`, anotações no mapa dele
 - [ ] Arcos: etapas 3–6 junto com cada área nova (Pântano, Cavernas, Fortaleza, Cidade Afundada, Abismo Ígneo)
 - [ ] Sistema de conquistas (platina): proposta de lista, save e tela para o dev aprovar
@@ -267,14 +267,22 @@ Itens organizados por prioridade e área. Cada item deve ser pequeno o suficient
 Ver `docs/05_ai_handoffs/trabalho_paralelo.md`.
 
 ### Santuário (`feat/santuario-polish`)
-- [ ] Arco da Liriel, etapas 1–2 (a cinza; o Rito do Alívio)
-- [ ] Polimento do Santuário (atmosfera, chama da Âncora, som, acabamento)
+- [x] Arco da Liriel, etapas 1–2 (a cinza; o Rito do Alívio): `RiteOfRelief`, fases em `data/talks/liriel.tres`, `tests/liriel_arc_check.gd`
+- [x] Polimento do Santuário (atmosfera, chama da Âncora, som, acabamento): chama nova da Âncora, vento e pássaros, pedra envelhecida, luzes quentes, vagalumes, estandartes ao vento
+- [x] Ícones de verdade da Cinza do Incensário e dos dois frascos (`assets/ui/objetos/`)
+- [x] Vila: passagem aberta no alto da Torre do Sino (S5) e mapa do mundo gerado de novo (18/12; `tests/vila_passage_check.gd`)
+- [ ] Depois do merge das Cavernas: abrir a saída da Fenda Leste (S4) e gerar de novo o mapa do mundo
 
 ### Vila Cerrada (`feat/vila`)
-- [ ] Layout da Vila (aprovado pelo dev) e as 5 salas
-- [ ] Inimigos da Vila (Vagante Partido, Lanterneiro Oco) e o Carrasco
-- [ ] `WeaponData` (a espada vira dados, sem mudar o jogo) e troca de arma na Âncora
-- [ ] Machado: a pedra onde ele está cravado, item e integração; chave do elevador
+- [x] Layout da Vila (aprovado pelo dev) e as 5 salas
+- [x] Inimigos da Vila (Vagante Partido, Lanterneiro Oco) e o Carrasco; a Chave do Elevador cai dele
+- [ ] Arte da Vila (prompts prontos em `prompts_arte_vila.md`) (a música da Vila já entrou; o Carrasco luta sem música; a arte do Carrasco entrou, 21 animações)
+- [x] `WeaponData` (a espada vira dados, sem mudar o jogo) e troca de arma na Âncora ("Arma", abaixo de Memórias; `tests/weapon_check.gd`)
+- [x] Machado de Ásper: a pedra (Olhar/Puxar, cerimônia, "NOVA ARMA"), o item, a arma jogável (combo de 2, preparo com armadura, pesado com onda, parry forte, pogo alto, parede em 1 golpe); chave do elevador. Arte do player com o machado integrada (folha de 20 linhas, ícone, emblema, misericórdia contra inimigo grande) e os sons do machado
+
+- [x] Vila sem volta em 2 pontos (portão da V1 e guarita da V5) + vale da Ponte com névoa: poterna na V1, plinto one-way da torre, beirais esquerdos da guarita na V5, `KillZone.fire = false`, `vila_route_check` com ida e volta até a Torre do Sino (`feat/vila-dalia`)
+- [x] Arco da Dália, acabamento e mais inimigos na Vila: arco completo (`VilaDaliaDoor`, `VilaCaixa17`, `cavalinho_de_madeira`, `tests/vila_dalia_check.gd`), prompts P1c/P2b, lampiões/atmosfera viva e 9 novos inimigos + Mariposas (`feat/vila-dalia`)
+- [x] Equilíbrio das armas (`mercy_multiplier`, `enchant_flat_scale`, Machado calibrado), legibilidade do Carrasco (hitboxes encostadas na arte, rastros, brasas/faíscas orgânicas e corrente forjada em 3 tons) e portais com profundidade lateral 3D (`DoorDepth` em todos os portais da Vila) (`feat/vila-dalia`)
 
 ### Cavernas de Cristal (`feat/cavernas`)
 - [x] Layout das Cavernas (aprovado pelo dev) e as salas

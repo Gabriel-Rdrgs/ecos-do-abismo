@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="LoreData" format=3]
+
+[ext_resource type="Script" path="res://scripts/systems/lore_data.gd" id="1_lore"]
+
+[resource]
+script = ExtResource("1_lore")
+id = "vila_edito"
+title = "Édito do Portão"
+text = "Por ordem do Conclave:
+Não abra a quem bate depois do sino.
+Não acenda lanterna para quem foi.
+O que foi, a Chama limpa."
+signature = "— Selo da Lótus"

@@ -52,6 +52,18 @@ func _on_hurt(amount: int, source_position: Vector2) -> void:
 	if is_invulnerable():
 		return
 
+	# armadura do preparo (Machado): perde a vida, mas não é empurrado nem perde o golpe
+	if player.combat.has_armor(amount):
+		player.take_damage(amount, true)
+		if player.is_dead:
+			return
+		GameFeel.hitstop(0.05)
+		GameFeel.shake(3.0, 0.15)
+		invulnerability_timer.start(invulnerability_time)
+		invulnerability_changed.emit(true)
+		player.combat.armor_held.emit()
+		return
+
 	player.take_damage(amount)
 	GameFeel.hitstop(0.09)
 	GameFeel.shake(6.0, 0.25)

@@ -7,6 +7,11 @@ extends Node
 ##   "pogo": o player quica para cima, ganha o dash de volta e pode continuar no ar.
 ## Golpe pesado (L / RT): só de lado, com preparo (o corpo ergue a espada), mais alcance, dano e
 ## stamina; no chão o player quase para. Apanhar durante o preparo cancela o golpe.
+## Números (stamina, tempos, alcance, dano, postura, pogo): da arma equipada, `weapon` (WeaponData,
+## player.weapons.current). O dano passa pelo CombatCalculator com a arma.
+## Extras de arma (o Machado de Ásper usa todos; a espada nenhum): preparo no golpe leve (`windup`), combo
+## (`combo_length`: o último golpe tem recuperação maior), armadura no preparo (`has_armor`), parede rachada
+## num golpe (`breaks_walls`) e a onda do pesado no chão (`heavy_ground_wave`, HeavyGroundWave).
 
 ## Disparado quando um golpe começa. direction: (±1, 0) lado, (0, -1) cima, (0, 1) baixo.
 signal attack_started(direction: Vector2i)
@@ -18,9 +23,11 @@ signal pogo_bounced(point: Vector2, precise: bool)
 signal heavy_windup_started
 ## Golpe pesado cancelado no preparo (apanhou).
 signal heavy_interrupted
+## Golpe leve com preparo (arma com `windup`): começou o preparo (a lâmina sai com attack_started).
+signal light_windup_started
+## A armadura do preparo aguentou um golpe (o visual pisca; o golpe continua).
+signal armor_held
 
-## Velocidade vertical do quique do pogo (negativa = para cima). 0 desliga o pogo.
-@export var pogo_velocity: float = -400.0
 ## Pogo bem executado: o golpe para baixo acertou até este tempo (s) depois de começar,
 ## ou seja, o jogador apertou perto de encostar no alvo. Ver CombatCalculator.calculate_pogo_refund.
 @export var pogo_precise_window: float = 0.08
@@ -33,27 +40,14 @@ signal heavy_interrupted
 @export var hit_shake: float = 2.5
 
 @export_group("Golpe pesado")
-@export var heavy_stamina_cost: float = 20.0
-## Preparo (s) antes de a lâmina sair: o aviso para o inimigo e o risco para o jogador.
-@export var heavy_windup: float = 0.28
-## Tempo (s) com a hitbox ligada.
-@export var heavy_active: float = 0.16
-## Recuperação (s) depois do golpe, antes de poder atacar de novo (o golpe leve tem 0,30).
-@export var heavy_recovery: float = 0.42
-## Hitbox do golpe pesado = hitbox de lado × isto (a borda perto do corpo fica no lugar).
-@export var heavy_reach: Vector2 = Vector2(1.5, 1.4)
-## No chão, durante o preparo e o golpe, anda a esta fração da velocidade.
-@export var heavy_move_factor: float = 0.15
 @export var heavy_hit_stop_time: float = 0.09
 @export var heavy_shake: float = 6.0
 @export_group("")
 
-## Hitboxes de cima e de baixo (a do lado vem da cena: AttackArea/CollisionShape2D).
-## Posição relativa ao centro do corpo (o corpo tem 20x56, de -28 a +28 no y).
+## Hitboxes de cima e de baixo (a do lado vem da cena: AttackArea/CollisionShape2D, × side_reach da arma).
+## Posição relativa ao centro do corpo (o corpo tem 20x56, de -28 a +28 no y). Tamanho: da arma.
 const UP_OFFSET := Vector2(0, -50)
-const UP_SIZE := Vector2(48, 48)
 const DOWN_OFFSET := Vector2(0, 46)
-const DOWN_SIZE := Vector2(40, 48)
 
 var player: CharacterBody2D
 var attack_area: Area2D
@@ -76,7 +70,29 @@ var _last_pogo_enemy: int = 0
 var is_heavy: bool = false
 ## Está no preparo do golpe pesado (a lâmina ainda não saiu).
 var is_heavy_windup: bool = false
+## Está no preparo do golpe leve (só armas com `windup`).
+var is_light_windup: bool = false
+## Golpe do combo (0 = primeiro). O PlayerVisuals espelha o corte nos golpes ímpares.
+var combo_index: int = 0
+## Até quando (ms, Time.get_ticks_msec) o próximo golpe leve continua o combo.
+var _combo_until: int = 0
 var _windup_timer: Timer
+
+## A arma equipada (atalho para player.weapons.current).
+var weapon: WeaponData:
+    get:
+        return (player as Player).weapons.current if player != null else WeaponData.default_weapon()
+
+## Tempos do golpe pesado da arma (o PlayerVisuals monta a animação com eles).
+var heavy_windup: float:
+    get:
+        return weapon.heavy_windup
+var heavy_active: float:
+    get:
+        return weapon.heavy_active
+var heavy_recovery: float:
+    get:
+        return weapon.heavy_recovery
 
 func setup(
     p_player: CharacterBody2D,
@@ -111,72 +127,108 @@ func setup(
         _windup_timer = Timer.new()
         _windup_timer.name = "HeavyWindupTimer"
         _windup_timer.one_shot = true
-        _windup_timer.timeout.connect(_on_heavy_windup_timeout)
+        _windup_timer.timeout.connect(_on_windup_timeout)
         add_child(_windup_timer)
 
 func try_attack() -> void:
     if not player.can_attack or player.is_dashing:
         return
 
-    if player.current_stamina < player.attack_stamina_cost:
+    if player.current_stamina < weapon.stamina_cost:
         return
 
     player.can_attack = false
     player.is_attacking = true
-    player._set_stamina(player.current_stamina - player.attack_stamina_cost)
+    player._set_stamina(player.current_stamina - weapon.stamina_cost)
 
     is_heavy = false
     attack_direction = _read_attack_direction()
     _pogo_used = false
+    var continues := weapon.combo_length > 1 and combo_index < weapon.combo_length - 1 \
+        and Time.get_ticks_msec() <= _combo_until
+    combo_index = combo_index + 1 if continues else 0
     update_attack_area_direction()
 
+    if weapon.windup > 0.0:
+        is_light_windup = true
+        _windup_timer.start(weapon.windup)
+        light_windup_started.emit()
+        return
+    _release_light()
+
+## A lâmina do golpe leve sai (na hora, ou no fim do preparo).
+func _release_light() -> void:
     attack_area.monitoring = true
-    attack_duration_timer.start(player.attack_duration)
-    attack_cooldown_timer.wait_time = player.attack_cooldown
+    attack_duration_timer.start(weapon.active_time)
+    var last := weapon.combo_length > 1 and combo_index >= weapon.combo_length - 1
+    attack_cooldown_timer.wait_time = weapon.combo_end_recovery if last else weapon.recovery
     attack_started.emit(attack_direction)
 
 ## Golpe pesado: sempre de lado (no chão ou no ar), nunca quica. O dano entra no fim do preparo.
 func try_heavy_attack() -> void:
     if not player.can_attack or player.is_dashing:
         return
-    if player.current_stamina < heavy_stamina_cost:
+    if player.current_stamina < weapon.heavy_stamina_cost:
         return
 
     player.can_attack = false
     player.is_attacking = true
-    player._set_stamina(player.current_stamina - heavy_stamina_cost)
+    player._set_stamina(player.current_stamina - weapon.heavy_stamina_cost)
 
     is_heavy = true
     is_heavy_windup = true
+    _combo_until = 0 # o pesado quebra o combo
     attack_direction = Vector2i(player.facing_direction, 0)
     _pogo_used = true
     update_attack_area_direction()
     _windup_timer.start(heavy_windup)
     heavy_windup_started.emit()
 
-func _on_heavy_windup_timeout() -> void:
+func _on_windup_timeout() -> void:
+    if is_light_windup:
+        is_light_windup = false
+        update_attack_area_direction()
+        _release_light()
+        return
     is_heavy_windup = false
     update_attack_area_direction()
     attack_area.monitoring = true
     attack_duration_timer.start(heavy_active)
     attack_cooldown_timer.wait_time = heavy_recovery
     attack_started.emit(attack_direction)
+    if weapon.heavy_ground_wave and player.is_on_floor():
+        _spawn_ground_wave()
 
-## Apanhou no preparo: o golpe pesado não sai (a stamina já foi gasta: é o risco).
+## Apanhou no preparo: o golpe (pesado, ou leve com preparo) não sai (a stamina já foi gasta: é o risco).
 func interrupt_heavy() -> void:
-    if not is_heavy_windup:
+    if not is_heavy_windup and not is_light_windup:
         return
     _windup_timer.stop()
+    var was_heavy := is_heavy_windup
     is_heavy_windup = false
+    is_light_windup = false
     player.is_attacking = false
-    attack_cooldown_timer.wait_time = heavy_recovery
+    attack_cooldown_timer.wait_time = heavy_recovery if was_heavy else weapon.recovery
     attack_cooldown_timer.start()
-    heavy_interrupted.emit()
+    _combo_until = 0
+    if was_heavy:
+        heavy_interrupted.emit()
+
+## Armadura do preparo: arma com `windup_armor`, no preparo (leve ou pesado), golpe de até armor_max_damage.
+## O PlayerDefense pergunta antes de empurrar o player.
+func has_armor(amount: int) -> bool:
+    return weapon.windup_armor and (is_light_windup or is_heavy_windup) and amount <= weapon.armor_max_damage
+
+## O golpe pesado afundou no chão: a onda curta sai da ponta da hitbox, rente ao chão.
+func _spawn_ground_wave() -> void:
+    var tip := absf(_attack_shape.position.x) + _rect.size.x / 2.0
+    var damage := CombatCalculator.calculate_wave_damage(player.stats, weapon)
+    HeavyGroundWave.spawn(player, tip, weapon.wave_reach, damage, CombatCalculator.calculate_posture_damage(false, weapon))
 
 ## Andando no chão durante o golpe pesado: velocidade × heavy_move_factor.
 func move_factor() -> float:
     if is_heavy and player.is_attacking and player.is_on_floor():
-        return heavy_move_factor
+        return weapon.heavy_move_factor
     return 1.0
 
 ## Cima vence baixo; baixo só vale no ar (no chão, S + ataque é um golpe normal).
@@ -193,18 +245,17 @@ func update_attack_area_direction() -> void:
         _last_pogo_enemy = 0
     if attack_direction == Vector2i.UP:
         _attack_shape.position = UP_OFFSET
-        _rect.size = UP_SIZE
+        _rect.size = weapon.up_size
     elif attack_direction == Vector2i.DOWN:
         _attack_shape.position = DOWN_OFFSET
-        _rect.size = DOWN_SIZE
+        _rect.size = weapon.down_size
     else:
         attack_direction = Vector2i(player.facing_direction, 0)
-        var size := _side_size
-        var offset_x := _side_offset.x
+        # maior (alcance da arma; o pesado mais ainda), mas a borda perto do corpo fica onde estava
+        var size := _side_size * weapon.side_reach
         if is_heavy:
-            # maior, mas a borda perto do corpo fica onde estava
-            size = _side_size * heavy_reach
-            offset_x = _side_offset.x - _side_size.x / 2.0 + size.x / 2.0
+            size = _side_size * weapon.heavy_reach
+        var offset_x := _side_offset.x - _side_size.x / 2.0 + size.x / 2.0
         _attack_shape.position = Vector2(offset_x * player.facing_direction, _side_offset.y)
         _rect.size = size
 
@@ -216,6 +267,7 @@ func _on_attack_duration_timeout() -> void:
 func _on_attack_cooldown_timeout() -> void:
     player.can_attack = true
     is_heavy = false
+    _combo_until = Time.get_ticks_msec() + int(weapon.combo_window * 1000.0)
     # Entre golpes a hitbox volta a ser a do lado (é a que o editor mostra).
     attack_direction = Vector2i(player.facing_direction, 0)
 
@@ -224,20 +276,22 @@ func _on_attack_cooldown_timeout() -> void:
 func _on_attack_area_area_entered(area: Area2D) -> void:
     if not area is HurtBox:
         return
-    var damage := CombatCalculator.calculate_heavy_damage(player.stats) if is_heavy \
-        else CombatCalculator.calculate_physical_damage(player.stats)
+    if weapon.breaks_walls and area.get_parent() is BreakableWall:
+        _crack_open(area.get_parent() as BreakableWall)
+    var damage := CombatCalculator.calculate_heavy_damage(player.stats, weapon) if is_heavy \
+        else CombatCalculator.calculate_physical_damage(player.stats, weapon)
     # o inimigo ajusta pelo atordoamento e pela afinidade (EnemyBase._on_hit); a postura vai junto.
     # Lâmina encantada (rito, sebo): o golpe leva uma parte extra de outro tipo (PlayerBuffs).
     var parts := { Damage.Type.PHYSICAL: damage }
     parts.merge((player as Player).buffs.enchant_parts(damage))
     (area as HurtBox).take_mixed_damage(parts, player.global_position,
-        CombatCalculator.calculate_posture_damage(is_heavy), is_heavy)
+        CombatCalculator.calculate_posture_damage(is_heavy, weapon), is_heavy)
     # imune a físico: o inimigo toca o "tinido" (EnemyBase), sem o som de carne e sem curar
     var immune := _is_immune(area) and parts.size() == 1
     if not area.is_in_group(BellRing.GROUP) and not immune: # o sino tem o som dele (BellRing)
-        AudioManager.play(&"hit" if _is_enemy_target(area) else &"hit_stone", area.global_position)
+        AudioManager.play(weapon.sfx_hit if _is_enemy_target(area) else &"hit_stone", area.global_position)
     if is_heavy:
-        AudioManager.play(&"heavy_hit", area.global_position)
+        AudioManager.play(weapon.sfx_heavy_hit, area.global_position)
     # Eco Residual: acertar logo depois de apanhar devolve parte da vida perdida
     # (só criatura conta: bater em parede rachada ou espinhos não cura)
     if _is_enemy_target(area) and not immune:
@@ -252,12 +306,12 @@ func _on_attack_area_area_entered(area: Area2D) -> void:
 
 ## Quique do golpe para baixo: sobe de novo e recupera o dash (como se tivesse tocado o chão).
 ## Se foi bem executado, devolve parte da stamina do golpe (o cálculo fica no CombatCalculator).
-## Para desligar o pogo no jogo todo, ponha pogo_velocity = 0 no Inspector do nó Combat.
+## A altura do quique é da arma (pogo_velocity; 0 = a arma não quica).
 func _pogo(target: Area2D) -> void:
-    if _pogo_used or pogo_velocity >= 0.0:
+    if _pogo_used or weapon.pogo_velocity >= 0.0:
         return
     _pogo_used = true
-    player.velocity.y = pogo_velocity
+    player.velocity.y = weapon.pogo_velocity
     player.can_dash = true
     (player as Player).jump.end_jump() # soltar o espaço não corta o quique
 
@@ -269,10 +323,15 @@ func _pogo(target: Area2D) -> void:
         _last_pogo_enemy = target.get_instance_id()
     var ratio := pogo_enemy_refund if is_enemy else pogo_obstacle_refund
     var refund := CombatCalculator.calculate_pogo_refund(
-        player.attack_stamina_cost, precise, ratio, repeated)
+        weapon.stamina_cost, precise, ratio, repeated)
     if refund > 0.0:
         player._set_stamina(player.current_stamina + refund)
     pogo_bounced.emit(player.global_position + DOWN_OFFSET, precise)
+
+## Arma que abre parede rachada num golpe: este golpe conta como o último (a parede quebra com o dano dele).
+## A contagem é interna da BreakableWall (_hits); fora do escopo da Vila, por isso lida aqui.
+func _crack_open(wall: BreakableWall) -> void:
+    wall.set("_hits", maxi(int(wall.get("_hits")), wall.hits_to_break - 1))
 
 ## Obstáculo = parede rachada ou qualquer área no grupo "pogo_obstacle" (espinhos, no futuro).
 ## O resto (HurtBox de criatura, inclusive o dummy) conta como inimigo.

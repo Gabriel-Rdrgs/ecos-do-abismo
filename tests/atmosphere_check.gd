@@ -138,11 +138,12 @@ func _check_abyss_fire() -> void:
 	if haze == null:
 		return
 	var bands: Array = haze.find_children("Fogo*", "ColorRect", false, false)
-	var flames: Array = haze.find_children("Chama*", "AnimatedSprite2D", false, false)
+	var lights: Array = haze.find_children("Luz*", "PointLight2D", false, false)
 	var openings: int = (haze.get("_openings") as Array).size()
 	check(openings > 0 and bands.size() == openings, "uma faixa de fogo por buraco (%d buracos, %d faixas)" % [openings, bands.size()])
-	check(flames.size() >= openings * 3 and (flames[0] as AnimatedSprite2D).is_playing(),
-		"chamas animadas tocando (%d)" % flames.size())
+	check(lights.size() == openings, "uma luz do fogo por buraco, pintando as paredes (%d)" % lights.size())
+	check(haze.find_children("*", "AnimatedSprite2D", false, false).is_empty(),
+		"sem as chamas em sprite de pixel art (o fogo é todo pintado pelo shader)")
 	var cam: Camera2D = current_scene.get_node("GameCamera")
 	var band: ColorRect = bands[0]
 	check(band.global_position.y < cam.limit_bottom - 100, "o fogo sobe para dentro da tela (topo %.0f, câmera até %d)" % [band.global_position.y, cam.limit_bottom])

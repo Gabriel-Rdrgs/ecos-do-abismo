@@ -1,0 +1,28 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/enemy/enemy_basic.tscn" id="1_base"]
+[ext_resource type="Script" path="res://scripts/enemy/vila_partido.gd" id="2_partido"]
+[ext_resource type="Script" path="res://scripts/enemy/vila_partido_visuals.gd" id="3_visuals"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemy/vila_partido_sheet.png" id="4_sheet"]
+
+[node name="VilaPartido" instance=ExtResource("1_base")]
+script = ExtResource("2_partido")
+max_hp = 120
+eco_reward = 60
+patrol_speed = 45.0
+chase_speed = 120.0
+attack_range = 44.0
+attack_damage = 45
+windup_min = 0.35
+windup_max = 1.0
+
+[node name="Visual" parent="."]
+script = ExtResource("3_visuals")
+
+[node name="Sprite2D" parent="Visual"]
+texture = ExtResource("4_sheet")
+offset = Vector2(0, -99)
+vframes = 12
+
+[node name="Posture" parent="."]
+max_posture = 45.0

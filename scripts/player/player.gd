@@ -28,9 +28,7 @@ enum State { IDLE, RUN, JUMP, FALL, ATTACK, DASH, CAST, HURT, DEAD, HEAL, REST }
 @export var jump_stamina_cost: float = 10.0
 @export var stamina_recover_rate: float = 20.0
 
-@export var attack_stamina_cost: float = 12.0
-@export var attack_duration: float = 0.15
-@export var attack_cooldown: float = 0.30
+## Golpe (stamina, tempos, alcance, dano): vem da arma equipada (weapons.current, um WeaponData).
 
 @export var dash_speed: float = 420.0
 @export var dash_duration: float = 0.18
@@ -40,6 +38,10 @@ enum State { IDLE, RUN, JUMP, FALL, ATTACK, DASH, CAST, HURT, DEAD, HEAL, REST }
 @export var spell_cooldown: float = 0.5
 
 @export var stats: PlayerStats
+
+## Armas conhecidas e a equipada. Criado no _init (antes dos filhos ficarem prontos: o PlayerVisuals e o
+## PlayerParry leem a arma no _ready deles).
+var weapons: PlayerWeapons
 
 @onready var attack_area: Area2D = $AttackArea
 @onready var spell_spawn_point: Marker2D = $SpellSpawnPoint
@@ -108,6 +110,11 @@ var last_grounded_position: Vector2
 ## Layer/mask originais da cena, restaurados ao renascer.
 var _alive_collision_layer: int
 var _alive_collision_mask: int
+
+func _init() -> void:
+	weapons = PlayerWeapons.new()
+	weapons.name = "Weapons"
+	add_child(weapons)
 
 func _ready() -> void:
 	if stats == null:
@@ -258,8 +265,8 @@ func _handle_action_input(direction: float) -> void:
 
 ## Os tempos editáveis no Inspector (exports) são a fonte única: copiados para os Timers.
 func _apply_timer_settings() -> void:
-	attack_duration_timer.wait_time = attack_duration
-	attack_cooldown_timer.wait_time = attack_cooldown
+	attack_duration_timer.wait_time = weapons.current.active_time
+	attack_cooldown_timer.wait_time = weapons.current.recovery
 	dash_duration_timer.wait_time = dash_duration
 	dash_cooldown_timer.wait_time = dash_cooldown
 	spell_cooldown_timer.wait_time = spell_cooldown
@@ -295,20 +302,24 @@ func _compute_state() -> State:
 		return State.RUN
 	return State.IDLE
 
-func take_damage(amount: int) -> void:
+## armored: a armadura do preparo da arma aguentou (PlayerDefense): perde a vida, mas o golpe continua e
+## ele não entra no estado de dano.
+func take_damage(amount: int, armored: bool = false) -> void:
 	if is_dead or rester.is_resting or transition.is_active:
 		return
 	current_hp = maxi(current_hp - amount, 0)
 	hp_changed.emit(current_hp, max_hp)
 	amber.interrupt() # apanhou antes da cura: perde a lasca
-	combat.interrupt_heavy() # apanhou no preparo do golpe pesado: ele não sai
+	if not armored:
+		combat.interrupt_heavy() # apanhou no preparo do golpe: ele não sai
 	parry.interrupt() # apanhou aparando (golpe que não dá para aparar, ou errou a janela)
 	if current_hp <= 0:
 		residual.clear()
 		_on_death()
 	else:
 		residual.on_damaged(amount)
-		hurt_timer.start()
+		if not armored:
+			hurt_timer.start()
 
 ## Vira para a direção dada (1 direita, -1 esquerda; 0 não muda).
 func face(direction: int) -> void:

@@ -18,6 +18,8 @@ signal talked(dialog_id: String)
 signal shop_opened(screen: ShopScreen)
 
 const SHEET_SCALE := 0.5 # a folha tem 2x o tamanho do jogo
+## O que a Liriel diz ao oferecer o rito pelo menu (a fala longa é "liriel_rito_oferta").
+const RITE_TEXT := "Feche os olhos. Na próxima queda, nada fica para trás."
 
 ## "liriel" ou "elowen": acha a folha, a tabela da folha e as conversas.
 @export var npc_id: String = "liriel"
@@ -94,9 +96,10 @@ func talk() -> void:
 
 ## "Conversar / Comprar / Sair", com uma saudação curta em cima (data/dialog/<npc>_saudacao.tres).
 func open_menu() -> void:
-	var shop := ShopData.find(shop_id)
-	var menu := NpcMenu.open(get_tree(), shop.keeper_name if shop != null else npc_id,
-		[[&"talk", "Conversar"], [&"shop", "Comprar"]], DialogData.next_line_of("%s_saudacao" % npc_id))
+	var options: Array = [[&"talk", "Conversar"], [&"shop", "Comprar"]]
+	if npc_id == RiteOfRelief.NPC and RiteOfRelief.can_offer():
+		options.append([&"rite", "Rito do Alívio"])
+	var menu := NpcMenu.open(get_tree(), _keeper_name(), options, DialogData.next_line_of("%s_saudacao" % npc_id))
 	_box = menu
 	menu.chosen.connect(_on_menu_chosen)
 	_hold_while_open()
@@ -108,8 +111,28 @@ func _on_menu_chosen(option: StringName) -> void:
 			open_dialog()
 		&"shop":
 			open_shop()
+		&"rite":
+			open_rite()
 		_:
 			_on_ui_closed()
+
+func _keeper_name() -> String:
+	var shop := ShopData.find(shop_id)
+	return shop.keeper_name if shop != null else npc_id
+
+## Rito do Alívio (só a Liriel; RiteOfRelief): receber ou sair. Ninguém diz que é errado.
+func open_rite() -> void:
+	var menu := NpcMenu.open(get_tree(), _keeper_name(), [[&"accept", "Receber o rito"]], RITE_TEXT)
+	_box = menu
+	menu.chosen.connect(_on_rite_chosen)
+	_hold_while_open()
+
+func _on_rite_chosen(option: StringName) -> void:
+	_box = null
+	if option == &"accept":
+		RiteOfRelief.accept()
+		get_tree().call_group("rest_menu", "show_banner", "Rito do Alívio", "Na próxima queda, o Eco não cai")
+	_on_ui_closed()
 
 func open_shop() -> void:
 	var shop := ShopData.find(shop_id)
