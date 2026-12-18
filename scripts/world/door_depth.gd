@@ -14,6 +14,8 @@ class_name DoorDepth
 ## Reutilizável em qualquer área (Vila, Santuário, Ruínas).
 
 @export var opening_size: Vector2 = Vector2(92.0, 118.0)
+## Altura nominal (px) usada pelo verificador estrutural quando o nó se chama "Sustentacao...".
+@export var height: float = 128.0
 ## Qual lado da moldura fica na frente do player: +1 = batente direito na frente (esquerdo atrás);
 ## -1 = batente esquerdo na frente (direito atrás).
 @export_enum("Esquerda na frente:-1", "Direita na frente:1") var near_side: int = 1
@@ -182,37 +184,48 @@ func _draw() -> void:
 	var near_bw := minf(bevel_width * 0.25, hw * 0.15)
 	var left_bw := far_bw if near_side > 0 else near_bw
 	var right_bw := near_bw if near_side > 0 else far_bw
-	# Vão escuro interno (atrás do personagem)
+	# Vão escuro interno (atrás do personagem) — polígono único sem sobreposição de alfa
+	var arch_r := hw
+	var rect_h := maxf(h - arch_r, 8.0) if arch_top else h
 	if arch_top:
-		var arch_r := hw
-		var rect_h := maxf(h - arch_r, 8.0)
-		draw_rect(Rect2(-hw, -rect_h, opening_size.x, rect_h), recess_color)
-		draw_circle(Vector2(0.0, -rect_h), arch_r, recess_color)
+		var poly := PackedVector2Array()
+		poly.append(Vector2(-hw, 0.0))
+		poly.append(Vector2(-hw, -rect_h))
+		var segs := 16
+		for i in range(1, segs):
+			var ang := PI + PI * float(i) / float(segs)
+			poly.append(Vector2(cos(ang) * arch_r, -rect_h + sin(ang) * arch_r))
+		poly.append(Vector2(hw, -rect_h))
+		poly.append(Vector2(hw, 0.0))
+		draw_colored_polygon(poly, recess_color)
 	else:
 		draw_rect(Rect2(-hw, -h, opening_size.x, h), recess_color)
 	# Chanfro lateral da parede interna (dá a espessura 3D da passagem)
+	var bevel_top := -rect_h if arch_top else -h
+	var bevel_inner_top := bevel_top + (0.0 if arch_top else 10.0)
 	var left_bevel := PackedVector2Array([
 		Vector2(-hw, 0.0),
 		Vector2(-hw + left_bw, -7.0),
-		Vector2(-hw + left_bw, -h + 10.0),
-		Vector2(-hw, -h),
+		Vector2(-hw + left_bw, bevel_inner_top),
+		Vector2(-hw, bevel_top),
 	])
 	var right_bevel := PackedVector2Array([
 		Vector2(hw, 0.0),
 		Vector2(hw - right_bw, -7.0),
-		Vector2(hw - right_bw, -h + 10.0),
-		Vector2(hw, -h),
-	])
-	var top_soffit := PackedVector2Array([
-		Vector2(-hw, -h),
-		Vector2(hw, -h),
-		Vector2(hw - right_bw, -h + 10.0),
-		Vector2(-hw + left_bw, -h + 10.0),
+		Vector2(hw - right_bw, bevel_inner_top),
+		Vector2(hw, bevel_top),
 	])
 	var far_col := bevel_color
 	var near_col := Color(bevel_color.r * 0.6, bevel_color.g * 0.6, bevel_color.b * 0.6, bevel_color.a)
 	draw_colored_polygon(left_bevel, far_col if near_side > 0 else near_col)
 	draw_colored_polygon(right_bevel, near_col if near_side > 0 else far_col)
-	draw_colored_polygon(top_soffit, Color(bevel_color.r * 0.55, bevel_color.g * 0.55, bevel_color.b * 0.55, bevel_color.a))
+	if not arch_top:
+		var top_soffit := PackedVector2Array([
+			Vector2(-hw, -h),
+			Vector2(hw, -h),
+			Vector2(hw - right_bw, -h + 10.0),
+			Vector2(-hw + left_bw, -h + 10.0),
+		])
+		draw_colored_polygon(top_soffit, Color(bevel_color.r * 0.55, bevel_color.g * 0.55, bevel_color.b * 0.55, bevel_color.a))
 	# Sombra suave projetada na soleira do chão
 	draw_rect(Rect2(-hw - 6.0, -4.0, opening_size.x + 12.0, 7.0), Color(0.03, 0.03, 0.04, 0.55))

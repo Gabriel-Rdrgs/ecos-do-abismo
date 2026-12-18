@@ -48,6 +48,7 @@ func _run() -> void:
 	prop("deco_oratorio", cx(48), fy(12)) # o oratório da Lótus antes do portão
 	city_wall(52, 57, 58, 62, 12)
 	watchtower(cx(61), 12)
+	room.get_node("DecorBack").move_child(room.get_node("DecorBack/SustentacaoPoterna"), -1)
 	moth(12, 7) # atraída pelas janelas acesas da primeira casa
 	var f_v1_a := facade(8, 12)
 	wall_lantern(f_v1_a, -72.0, -76.0)
@@ -279,10 +280,11 @@ func city_wall(w0: int, w1: int, a0: int, a1: int, floor_row: int) -> void:
 	open_depth.name = "PortaoAberto"
 	open_depth.set_script(load("res://scripts/world/door_depth.gd"))
 	open_depth.position = Vector2(x, fy(floor_row))
-	open_depth.set("opening_size", Vector2(70.0, 124.0))
+	open_depth.set("opening_size", Vector2(68.0, 118.0))
 	open_depth.set("arch_top", true)
 	open_depth.set("near_side", 1)
-	open_depth.set("bevel_width", 18.0)
+	open_depth.set("bevel_width", 14.0)
+	open_depth.set("bevel_color", Color(0.08, 0.08, 0.09, 0.72))
 	open_depth.set("back_texture", gate_tex)
 	open_depth.set("back_height", 162.5)
 	open_depth.set("back_offset", Vector2(0.0, BACK_SINK))
@@ -306,17 +308,31 @@ func city_wall(w0: int, w1: int, a0: int, a1: int, floor_row: int) -> void:
 	# as ameias em cima da muralha (9 tiles), atrás da pedra: só aparece o que passa do topo
 	var ameias := _face_sprite("ameias", wall)
 	ameias.position = Vector2(x, fy(floor_row) - 32.0 * 9.0 + 4.0)
-	# a poterna (arco de 4 tiles livres) sob o adarve, atrás do player até chegar a arte pintada;
+	# a poterna (arco de 4 tiles livres) sob o adarve, com arte pintada (poterna.png) e lateralidade 3D;
 	# nome "Sustentacao..." em DecorBack informa ao verificador estrutural que os pilares apoiam o adarve
 	var arch_x := (cx(a0) + cx(a1 + 1)) / 2.0
-	var arch := Node2D.new()
-	arch.name = "SustentacaoPoterna"
-	arch.set_script(load("res://scripts/world/vila_poterna_arch.gd"))
-	arch.position = Vector2(arch_x, fy(floor_row))
-	arch.set("width", float(a1 - a0 + 1) * 32.0)
-	arch.set("height", 128.0)
-	own(arch, room.get_node("DecorBack"))
-	door_depth_simple("PoternaProfundidade", arch_x, fy(floor_row), Vector2(112.0, 118.0), 1, true, 18.0, Color(0.27, 0.26, 0.25, 1.0), 140.0)
+	var poterna_tex: Texture2D = load(VILA_ART + "poterna.png")
+	var poterna := Node2D.new()
+	poterna.name = "SustentacaoPoterna"
+	poterna.set_script(load("res://scripts/world/door_depth.gd"))
+	poterna.position = Vector2(arch_x, fy(floor_row))
+	poterna.set("height", 128.0)
+	poterna.set("opening_size", Vector2(86.0, 108.0))
+	poterna.set("arch_top", true)
+	poterna.set("near_side", 1)
+	poterna.set("bevel_width", 14.0)
+	poterna.set("bevel_color", Color(0.08, 0.08, 0.09, 0.72))
+	poterna.set("back_texture", poterna_tex)
+	poterna.set("back_height", 134.0)
+	poterna.set("back_offset", Vector2(0.0, 4.0))
+	poterna.set("back_tint", back_tint())
+	poterna.set("front_texture", poterna_tex)
+	poterna.set("front_region", Rect2(247.0, 0.0, 73.0, 268.0))
+	poterna.set("front_height", 134.0)
+	poterna.set("front_offset", Vector2(61.75, 4.0))
+	poterna.set("front_tint", back_tint().lerp(Color.WHITE, 0.2))
+	poterna.set("shadow_width", 138.0)
+	own(poterna, room.get_node("DecorBack"))
 	# a face do adarve na frente da pedra da passarela (2 tiles de altura: linhas 6–7), sem cobrir o arco
 	var front := Node2D.new()
 	front.name = "Adarve"
