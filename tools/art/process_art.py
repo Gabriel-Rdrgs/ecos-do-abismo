@@ -800,6 +800,10 @@ SHOP_ICONS = {
     "leque_de_eco": "memorias",
     "dardo_errante": "memorias",
     "gume_de_eco": "memorias",
+    # objetos dos arcos (aba Objetos do inventário)
+    "cinza_do_incensario": "objetos",
+    "frasco_de_cristal": "objetos",
+    "frasco_com_agua": "objetos",
 }
 # Sprites de projétil da mesma leva: fonte -> (arquivo, largura, altura); ponta para a direita.
 SHOP_VFX = {"agulha_em_voo": ("vfx_agulha_cristal.png", 96, 16)}
@@ -827,7 +831,11 @@ def key_flat_bg(path: Path, lo: float = 6.0, hi: float = 40.0) -> np.ndarray:
 def build_shop_icons() -> None:
     """Ícones das memórias e consumíveis vendidos no Santuário: PNG de 64x64, objeto centrado."""
     for name, folder in SHOP_ICONS.items():
-        crop = crop_alpha(key_flat_bg(SRC / "icones_loja" / f"{name}.jpg"))
+        src = SRC / "icones_loja" / f"{name}.jpg"
+        if not src.exists():
+            print("falta a imagem:", src.name, "(pulado)")
+            continue
+        crop = crop_alpha(key_flat_bg(src))
         s = MEMORY_ICON_PX / max(crop.shape[:2])
         im = Image.fromarray(crop).resize((max(1, round(crop.shape[1] * s)), max(1, round(crop.shape[0] * s))), Image.LANCZOS)
         icon = Image.new("RGBA", (MEMORY_ICON_PX, MEMORY_ICON_PX), (0, 0, 0, 0))
