@@ -129,6 +129,55 @@ const V5 := [ # da porta da torre da capela (direita) até a quebra
 	["miss", "move_left", 9, -6, 9, "a quebra: o outro lado não se alcança sem a Investida"],
 	["land", 9, 24, 63, "caiu no vale e voltou ao último chão"],
 ]
+const V5_BACK := [ # VOLTA da quebra da Ponte até a porta da Capela (V3)
+	["edge", 64],
+	["hop", "move_right", 9, 70, 121, "volta: vão de 5 (o do Lanterneiro)"],
+	["edge", 121],
+	["hop", "move_right", 11, 125, 127, "volta: pilar 4"],
+	["edge", 127],
+	["hop", "move_right", 11, 133, 135, "volta: pilar 3"],
+	["edge", 135],
+	["hop", "move_right", 11, 141, 143, "volta: pilar 2"],
+	["edge", 143],
+	["hop", "move_right", 11, 149, 151, "volta: pilar 1"],
+	["edge", 151],
+	["hop", "move_right", 9, 155, 185, "volta: sobe ao tabuleiro"],
+	["edge", 185],
+	["dash_right", 9, 193, 225, "volta: vão de 7 com pulo + dash"],
+	["walk", 224],
+	["hop", "", 6, 223, 225, "volta: guarita beiral esquerdo 1"],
+	["hop", "", 3, 223, 225, "volta: guarita beiral esquerdo 2"],
+	["hop", "move_right", 2, 225, 233, "volta: telhado da guarita"],
+	["walk", 239],
+	["land", 9, 234, 275, "volta: desce da guarita"],
+	["edge", 275],
+	["hop", "move_right", 9, 281, 311, "volta: vão de 5"],
+	["exit", "move_right", "vila_03_capela.tscn"],
+]
+const V3_BACK := [ # VOLTA da torre da Capela (chão 8) até V2
+	["walk", 5],
+	["land", 20, 0, 17, "volta: desce a torre da capela"],
+	["exit", "move_right", "vila_02_ruas.tscn"],
+]
+const V2_BACK := [ # VOLTA dos três terraços (C -> B -> A) até V1
+	["walk", 37],
+	["hop", "", 20, 36, 39, "volta: beiral C -> B"],
+	["hop", "move_right", 17, 40, 59, "volta: terraço B"],
+	["walk", 57],
+	["hop", "move_right", 15, 58, 59, "volta: degrau oeste da casa"],
+	["hop", "move_right", 13, 60, 67, "volta: telhado da casa"],
+	["walk", 72],
+	["land", 17, 68, 83, "volta: desce pelo lado leste da casa"],
+	["walk", 81],
+	["hop", "", 14, 80, 83, "volta: beiral B -> A"],
+	["hop", "move_right", 11, 84, 119, "volta: terraço A"],
+	["exit", "move_right", "vila_01_portoes.tscn"],
+]
+const V1_BACK := [ # VOLTA pelo portão aberto + poterna do adarve até a Torre do Sino (S5)
+	["walk", 70],
+	["prompt", "VozDoVigia", "Escutar"],
+	["exit", "move_right", "santuario_05_torre.tscn"],
+]
 
 var _fails_at_start := 0
 
@@ -148,8 +197,12 @@ func _run() -> void:
 func _main_route() -> void:
 	await _enter_at(VILA + "vila_01_portoes.tscn", "porta_dir")
 	var legs := [["V1 Portões", V1], ["V2 Ruas (descida)", V2_DOWN], ["V4 Porão", V4], ["V2 -> V3", V2_TO_V3],
-		["V3 Capela", V3], ["V5 Ponte", V5]]
+		["V3 Capela", V3], ["V5 Ponte", V5], ["V5 Ponte (volta)", V5_BACK], ["V3 Capela (volta)", V3_BACK],
+		["V2 Ruas (volta)", V2_BACK], ["V1 Portões (volta à Torre)", V1_BACK]]
 	for leg: Array in legs:
+		if leg[0] == "V5 Ponte":
+			var kz: Node = current_scene.get_node_or_null("KillZone")
+			check(kz != null and not bool(kz.get("fire")), "V5 Ponte: vale tem névoa sem Fogo do Abismo (KillZone.fire == false)")
 		if not await _route("Rota " + leg[0], leg[1]):
 			print("     (a rota parou aqui)")
 			return
@@ -221,6 +274,9 @@ func _route(label: String, steps: Array) -> bool:
 			"dash_left":
 				var pos := await _dash_jump_left()
 				check(_landed(pos, s[1], s[2], s[3]), "%s: %s (%s)" % [label, s[4], pos])
+			"dash_right":
+				var pos := await _dash_jump_right()
+				check(_landed(pos, s[1], s[2], s[3]), "%s: %s (%s)" % [label, s[4], pos])
 			"carrasco":
 				await _carrasco(label)
 			"peek":
@@ -278,6 +334,22 @@ func _use(path: String, verb: String, scene: String) -> bool:
 ## Como o _dash_jump, para a esquerda.
 func _dash_jump_left() -> Vector2:
 	Input.action_press("move_left")
+	await _wait(0.1)
+	Input.action_press("jump")
+	await _tick()
+	await _tick()
+	while p.velocity.y < -40.0:
+		await _tick()
+	Input.action_press("dash")
+	await _tick()
+	await _tick()
+	Input.action_release("dash")
+	var landing := await _until_floor()
+	_release_all()
+	return landing
+
+func _dash_jump_right() -> Vector2:
+	Input.action_press("move_right")
 	await _wait(0.1)
 	Input.action_press("jump")
 	await _tick()

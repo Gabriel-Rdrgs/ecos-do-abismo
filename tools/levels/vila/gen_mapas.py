@@ -21,7 +21,7 @@ v = G(96, -12, 17)
 v.fill(0, 95, -6, 11, '.')
 v.fill(-6, -1, 8, 11, '.'); v.fill(96, 101, 8, 11, '.')    # portas
 v.fill(52, 57, 3, 11, '#'); v.fill(52, 57, 8, 11, '.'); v.put(55, 11, 'D')  # muralha + portão (os pilares do arco são decoração: pillar())
-v.fill(58, 62, 6, 11, '#')  # adarve entre a muralha e a torre (sem fosso: ninguém fica preso ali)
+v.fill(58, 62, 6, 7, '#')   # adarve sobre a poterna (linhas 8–11 livres: passagem de volta do portão)
 # torre de vigia (col. 61–68): é a arte pintada; a colisão (plinto, tábuas e piso da cabine) sai das medidas dela
 # no build_vila.gd (watchtower()), não do mapa: as tábuas não caem em linhas inteiras
 v.put(26, 11, 'v'); v.put(90, 11, 'p')
@@ -69,7 +69,9 @@ for c0, c1 in ((276, 280), (186, 192), (122, 154), (65, 69)):   # vãos: pulo 5,
 for c in (125, 133, 141, 149):                # pilares sem tabuleiro (pula-se de topo em topo)
     v.fill(c, c + 2, 11, 18, '#')
 v.fill(226, 233, 2, 8, '#')                   # guarita no meio da ponte
-for r in (6, 3): v.fill(234, 236, r, r, '-')
+for r in (6, 3):
+    v.fill(234, 236, r, r, '-')               # beirais na face direita (ida)
+    v.fill(223, 225, r, r, '-')               # beirais na face esquerda (volta)
 for c in (4, 30, 50, 80, 100, 160, 175, 205, 250, 262, 290):  # pilares da ponte
     if v.g[(c, 10)] == '#': v.fill(c, c + 1, 11, 18, '#')
 v.put(200, 8, 'v'); v.put(56, 8, 'l'); v.put(27, 8, 'l'); v.put(306, 8, 'p')
