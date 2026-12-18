@@ -53,7 +53,7 @@ v.fill(60, 63, 2, 3, '.')                                   # alto do poço (fec
 v.fill(64, 69, 1, 4, '.')                                   # patamar da escada para a casa do Coletor (chão 5)
 for r in (17, 14, 11, 8): v.fill(60, 63, r, r, '-')
 v.fill(50, 53, 4, 15, '#')                                  # verga do portão da arena
-v.fill(6, 7, 4, 15, '#')                                    # verga da câmara da pedra
+v.fill(6, 9, 4, 15, '#')                                    # verga da câmara da pedra (4 de largura: a grade)
 v.fill(64, 64, 17, 19, 'B'); v.fill(65, 69, 17, 19, '.')    # parede rachada + nicho
 v.put(16, 19, 'C'); v.put(57, 19, 'p')
 rooms['04_porao'] = v

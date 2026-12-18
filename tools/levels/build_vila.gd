@@ -103,7 +103,7 @@ func _run() -> void:
 	prop("porta_dalia", cx(67), fy(5), true)
 	passage("EscadaDoColetor", cx(67), fy(5), "vila_02_ruas.tscn", "da_rua", "Subir")
 	entry("do_porao", Vector2(cx(66), py(5)), -1, 0.0)
-	carrasco_arena(52, 7, 28, 20)
+	carrasco_arena(50, 53, 6, 9, 28, 20)
 	if ResourceLoader.exists(WEAPON_STONE):
 		inst(WEAPON_STONE, room, "PedraDoMachado", Vector2(mx(2), fy(20)))
 	inst("res://scenes/world/amber_vein.tscn", room.get_node("Items"), "VeioDeAmbarDoNicho", Vector2(mx(66), fy(20) - 20))
@@ -133,15 +133,26 @@ func _run() -> void:
 	finish("vila_05_ponte.tscn", 312, fy(-1), fy(15))
 	quit()
 
+## Cor do terreno nas salas fechadas: a pedra da rua é clara e, contra o fundo escuro, cada parede parecia um
+## bloco recortado e colado (revisão da V4, dev 18/12). O porão é o mais escuro.
+const INDOOR_TINT := {"capela": Color(0.74, 0.72, 0.7), "porao": Color(0.5, 0.47, 0.45)}
+var terrain_tint := Color.WHITE
+
+## Peças do fundo (DecorBack) nas salas fechadas: um pouco mais claras que o terreno (estão na luz da sala).
+func back_tint() -> Color:
+	return terrain_tint.lerp(Color.WHITE, 0.35)
+
 ## Salas abertas (céu nublado, a Ponte Partida ao longe): arte C0–C5 dos prompts da Vila.
 ## As cenas de fundo saem de tools/levels/vila/make_vila_backdrops.py; as texturas, de process_vila_art.py.
 func outdoor() -> void:
+	terrain_tint = Color.WHITE
 	skin = "vila"
 	backdrop_scene = "res://scenes/world/vila/vila_backdrop.tscn"
 	foreground_scene = "res://scenes/world/vila/vila_foreground.tscn"
 
 ## Salas fechadas: "capela" (V3, CC4/CC5) ou "porao" (V4, CP0–CP5).
 func indoor(place: String) -> void:
+	terrain_tint = INDOOR_TINT[place]
 	skin = "vila"
 	backdrop_scene = "res://scenes/world/vila/vila_%s_backdrop.tscn" % place
 	foreground_scene = "res://scenes/world/vila/vila_%s_foreground.tscn" % place
@@ -151,6 +162,7 @@ func begin_room(node_name: String, map_file: String) -> void:
 	begin(node_name)
 	room.set("ambience", &"vila")
 	load_map(map_file)
+	(room.get_node("Terrain/Art") as CanvasItem).modulate = terrain_tint
 	place_marks()
 	place_vila_marks()
 
@@ -171,20 +183,18 @@ func _enemy(path: String, parent: Node, node_name: String, pos: Vector2) -> void
 	inst(path, parent, node_name, pos)
 
 ## Arena do Carrasco: o chefe (na letra C do mapa, fora do nó Enemies: chefe não renasce), o portão da arena
-## (coluna gate_c; começa aberto e fecha quando ele acorda), o portão da câmara da pedra (stone_c; fechado até
-## ele cair) e a Chave do Elevador (escondida até ele cair; VilaBossDrop). key_c: onde a chave fica se o player
-## sair sem pegar. floor_row: o chão da arena.
-func carrasco_arena(gate_c: int, stone_c: int, key_c: int, floor_row: int) -> void:
+## (sob a verga das colunas gate_c0..gate_c1; começa aberto e fecha quando ele acorda), o portão da câmara da
+## pedra (sob a verga stone_c0..stone_c1; fechado até ele cair) e a Chave do Elevador (escondida até ele cair;
+## VilaBossDrop). key_c: onde a chave fica se o player sair sem pegar. floor_row: o chão da arena.
+## Os portões são a grade de ferro pintada (VilaArenaGate): a moldura com a grade levantada fica no fundo.
+func carrasco_arena(gate_c0: int, gate_c1: int, stone_c0: int, stone_c1: int, key_c: int, floor_row: int) -> void:
 	if not ResourceLoader.exists(CARRASCO):
 		print("  (sem vila_carrasco.tscn ainda: arena sem chefe)")
 		return
 	var c: Vector2i = cells_of("C")[0]
 	var boss: Node = inst(CARRASCO, room, "Carrasco", Vector2(mx(c.x), fy(c.y + 1) - 1))
-	var arena_gate: Node = inst("res://scenes/world/boss_gate.tscn", room, "PortaoDaArena", Vector2(mx(gate_c), fy(floor_row) - 64))
-	arena_gate.set_script(load("res://scripts/world/vila_arena_gate.gd"))
-	arena_gate.set("boss", boss)
-	var stone_gate: Node = inst("res://scenes/world/boss_gate.tscn", room, "PortaoDaPedra", Vector2(mx(stone_c), fy(floor_row) - 64))
-	stone_gate.set("boss", boss)
+	portcullis("PortaoDaArena", gate_c0, gate_c1, floor_row, boss, true)
+	portcullis("PortaoDaPedra", stone_c0, stone_c1, floor_row, boss, false)
 	var key: Node = inst("res://scenes/world/ability_pickup.tscn", room.get_node("Items"), "ChaveDoElevador",
 		Vector2(mx(key_c), fy(floor_row) - 40))
 	key.set("ability_id", &"chave_elevador")
@@ -199,6 +209,24 @@ func carrasco_arena(gate_c: int, stone_c: int, key_c: int, floor_row: int) -> vo
 	own(drop, room)
 	drop.set("boss", boss)
 	drop.set("pickup", key)
+
+## Portão de grade sob a verga das colunas c0..c1 (o vão de 4 tiles até o chão floor_row): o VilaArenaGate (com
+## a colisão e a grade fechada) e, no fundo, a moldura com a grade levantada (aparece quando ele abre).
+func portcullis(node_name: String, c0: int, c1: int, floor_row: int, boss: Node, starts_open: bool) -> void:
+	var x := (cx(c0) + cx(c1 + 1)) / 2.0
+	var frame := prop("grade_aberta", x, fy(floor_row), true)
+	frame.name = node_name + "Moldura"
+	var s := 128.0 / frame.texture.get_height()
+	frame.scale = Vector2(s, s)
+	frame.offset = Vector2(0, -frame.texture.get_height() / 2.0)
+	frame.position = Vector2(x, fy(floor_row) + 2.0)
+	var gate: Node = inst("res://scenes/world/boss_gate.tscn", room, node_name, Vector2(x, fy(floor_row) - 64))
+	gate.set_script(load("res://scripts/world/vila_arena_gate.gd"))
+	gate.set("boss", boss)
+	gate.set("starts_open", starts_open)
+	gate.set("closed_art", load(VILA_ART + "grade_fechada.png"))
+	gate.set("open_art", gate.get_path_to(frame))
+	(gate as CanvasItem).modulate = back_tint()
 
 ## Fachada de casa com venezianas que fecham quando o player chega (VilaShutters), com o meio na coluna c e o pé
 ## no chão da linha floor_row. Fica no DecorBack (atrás do player). keep_flag/keep_window: a janela que não fecha.
@@ -239,6 +267,7 @@ func prop(file: String, x: float, y: float, back := false, flip := false, size :
 	s.scale = Vector2(-0.5 if flip else 0.5, 0.5) * size
 	if back: # afunda pelo desenho (offset), não pela posição: o pé do nó continua na linha do chão
 		s.offset.y += (BACK_SINK + float(ART_FOOT.get(file, 0.0)) * size - 2.0) / s.scale.y
+		s.modulate = back_tint()
 	own(s, parent)
 	return s
 
