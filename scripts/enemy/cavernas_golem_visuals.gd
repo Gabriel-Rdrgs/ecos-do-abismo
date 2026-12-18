@@ -1,43 +1,39 @@
-extends CavernasVisuals
+extends CavernasSpriteVisuals
 class_name CavernasGolemVisuals
 
-## Golem de Cristal provisório: corpo largo e baixo de rocha, cristais nas costas, braço direito
-## que termina numa maça de cristal. Aviso: o braço sobe e a maça pisca (teal). Preso: maça
-## enterrada no chão na frente. Sacudir: os cristais das costas ficam laranja e tremem.
-## Origem = pés (o chão), virado para a direita.
+## Golem de Cristal com a arte das tiras (folha cavernas_golem_sheet.png). Aviso: braço erguido com a maça
+## de cristal, que pisca teal. Preso: maça enterrada, costas expostas. Sacudir: cristais das costas laranja
+## e o corpo treme. Origem = pés, virado para a direita.
 
-func _draw() -> void:
-	var s := CavernasGolem.AiState
-	var shake := Vector2.ZERO
-	if state == s.SHAKE_WINDUP or state == s.SHAKE:
-		shake = Vector2(sin(time * 70.0) * 2.0, 0)
-	var walk := sin(time * 5.0) * 1.5 if state in [s.PATROL, s.CHASE] else 0.0
-	# pernas
-	shape(PackedVector2Array([Vector2(-20, 0), Vector2(-20, -14 + walk), Vector2(-6, -14 - walk), Vector2(-6, 0)]), ROCK)
-	shape(PackedVector2Array([Vector2(6, 0), Vector2(6, -14 - walk), Vector2(20, -14 + walk), Vector2(20, 0)]), ROCK)
-	# corpo (lean para a frente ao virar)
-	var lean := -4.0 if state == s.TURN else 0.0
-	var body := PackedVector2Array([Vector2(-28, -12), Vector2(-26, -44), Vector2(-8 + lean, -54),
-		Vector2(18 + lean, -50), Vector2(26, -30), Vector2(24, -12)])
-	for i in body.size():
-		body[i] += shake
-	shape(body, ROCK_LIGHT)
-	# cristais das costas
-	var back := ORANGE if state in [s.SHAKE_WINDUP, s.SHAKE] else CRYSTAL
-	crystal(Vector2(-22, -40) + shake, 10, 22, back, -4)
-	crystal(Vector2(-12, -50) + shake, 12, 26, back, -2)
-	crystal(Vector2(-2, -52) + shake, 8, 16, CRYSTAL_DIM if back == CRYSTAL else back, 2)
-	# olho
-	draw_circle(Vector2(14, -40), 2.5, TEAL)
-	# braço + maça
-	var mace := Vector2(34, -26)
-	if state == s.WINDUP:
-		mace = Vector2(18, -72)
-	elif state == s.SLAM or state == s.STUCK:
-		mace = Vector2(46, -8)
-	draw_line(Vector2(18, -38), mace, OUTLINE, 9.0)
-	draw_line(Vector2(18, -38), mace, ROCK, 6.0)
-	var glow := state == s.WINDUP and fmod(state_time, 0.08) < 0.05
-	crystal(mace + Vector2(0, 10), 18, 22, TEAL if glow else CRYSTAL, 0)
-	if state == s.STUCK:
-		draw_line(Vector2(34, 0), Vector2(58, 0), Color(CRYSTAL_DIM, 0.8), 2.0) # rachado no chão
+const S := CavernasGolem.AiState
+
+func _init() -> void:
+	sheet_id = "golem"
+
+func _pick() -> Array:
+	var golem := enemy as CavernasGolem
+	draw_offset = Vector2.ZERO
+	tint = Color.WHITE
+	match state:
+		S.TURN:
+			return ["turn", spread("turn", state_time, golem.turn_time)]
+		S.WINDUP:
+			if fmod(state_time, 0.08) < 0.05:
+				tint = Color(0.9, 1.25, 1.2)
+			return ["windup", spread("windup", state_time, golem.windup_time * 0.7)]
+		S.SLAM:
+			return ["slam", spread("slam", state_time, golem.slam_active_time)]
+		S.STUCK:
+			return ["stuck", loop("stuck", state_time, 3.0)]
+		S.SHAKE_WINDUP:
+			draw_offset = Vector2(sin(time * 70.0) * 1.0, 0)
+			return ["shake", 0]
+		S.SHAKE:
+			draw_offset = Vector2(sin(time * 70.0) * 2.0, 0)
+			return ["shake", 1]
+	if absf(enemy.velocity.x) < 5.0:
+		return ["idle", loop("idle", time, 2.0)]
+	return ["walk", loop("walk", time, 6.0)]
+
+func can_flinch() -> bool:
+	return state in [S.PATROL, S.CHASE]

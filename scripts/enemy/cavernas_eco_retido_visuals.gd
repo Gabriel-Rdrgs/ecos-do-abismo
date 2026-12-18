@@ -1,49 +1,51 @@
-extends CavernasVisuals
+extends CavernasSpriteVisuals
 class_name CavernasEcoRetidoVisuals
 
-## Eco Retido provisório: vulto translúcido de avental e luvas compridas, bisturi de cristal na mão.
-## Aviso: bisturi erguido piscando teal + um contorno fraco do eco no lugar do corte. Corte: arco teal.
-## Eco: o mesmo arco, mais apagado, com o contorno do vulto repetindo. Some: fica quase invisível.
-## Origem = um pouco abaixo dos pés (ele flutua), virado para a direita.
+## Eco Retido com a arte das tiras (folha cavernas_eco_retido_sheet.png): vulto translúcido de avental,
+## bisturi de cristal. Aviso: bisturi erguido piscando teal + uma cópia fraca do vulto (o eco) a seu lado.
+## Corte: arco teal (ainda sem a tira do corte: usa o quadro de flutuar com o bisturi à frente).
+## Eco: o mesmo arco, mais apagado, e a cópia mais forte. Some: tira "fade".
+## Origem = um pouco abaixo da ponta do vulto (ele flutua), virado para a direita.
 
-const GHOST := Color(0.7, 0.88, 0.9)
+const S := CavernasEcoRetido.AiState
+const GHOST_ALPHA := 0.88
 
-func _draw() -> void:
-	var s := CavernasEcoRetido.AiState
-	var alpha := 0.75
-	if state == s.FADE:
-		alpha = 0.12
-	var bob := sin(time * 3.0) * 2.0
-	_figure(Vector2(0, bob), alpha, state == s.WINDUP)
-	# contorno do eco: aparece no aviso e espera até o eco sair
-	if state in [s.WINDUP, s.CUT, s.ECHO_WAIT, s.ECHO]:
-		var echo_alpha := 0.18 if state != s.ECHO else 0.45
-		_figure(Vector2(6, bob - 2), echo_alpha, false, true)
-	if state == s.CUT:
+func _init() -> void:
+	sheet_id = "eco_retido"
+
+func _pick() -> Array:
+	var eco := enemy as CavernasEcoRetido
+	draw_offset = Vector2(0, sin(time * 3.0) * 2.0)
+	tint = Color(1, 1, 1, GHOST_ALPHA)
+	match state:
+		S.WINDUP:
+			if state_time > eco.windup_time * 0.5 and fmod(state_time, 0.12) < 0.07:
+				tint = Color(0.8, 1.3, 1.25, GHOST_ALPHA)
+			return ["windup", spread("windup", state_time, eco.windup_time * 0.5)]
+		S.CUT, S.ECHO_WAIT, S.ECHO:
+			return ["float", 0]
+		S.FADE:
+			return ["fade", spread("fade", state_time, eco.fade_time)]
+	return ["float", loop("float", time, 6.0)]
+
+func _draw_effects() -> void:
+	var s := state
+	if _dead_t >= 0.0 or _stun_t >= 0.0:
+		return
+	# o eco: cópia teal do vulto, um pouco à frente, que espera e repete o corte
+	if s in [S.WINDUP, S.CUT, S.ECHO_WAIT, S.ECHO]:
+		var echo_alpha := 0.45 if s == S.ECHO else 0.2
+		var keep := draw_offset
+		draw_offset += Vector2(6, -2)
+		draw_frame("float", 0, Color(0.5, 1.4, 1.3, echo_alpha))
+		draw_offset = keep
+	if s == S.CUT:
 		_arc(1.0)
-	elif state == s.ECHO:
+	elif s == S.ECHO:
 		_arc(0.45)
 
-func _figure(at: Vector2, alpha: float, raised: bool, outline_only := false) -> void:
-	var body := PackedVector2Array([at + Vector2(-10, -4), at + Vector2(-12, -34), at + Vector2(-6, -48),
-		at + Vector2(6, -48), at + Vector2(12, -34), at + Vector2(14, -4), at + Vector2(0, 4)])
-	if outline_only:
-		var closed := body.duplicate()
-		closed.append(body[0])
-		draw_polyline(closed, Color(TEAL, alpha), 1.5)
-		return
-	shape(body, Color(GHOST, alpha * 0.6), Color(GHOST, alpha))
-	# avental
-	shape(PackedVector2Array([at + Vector2(-6, -30), at + Vector2(8, -30), at + Vector2(10, -6), at + Vector2(-8, -6)]),
-		Color(BONE, alpha * 0.5), Color(BONE, alpha * 0.8))
-	# cabeça (sem rosto)
-	draw_circle(at + Vector2(1, -54), 7.0, Color(GHOST, alpha * 0.7))
-	# luva + bisturi
-	var hand := at + (Vector2(10, -58) if raised else Vector2(16, -30))
-	draw_line(at + Vector2(6, -42), hand, Color(GHOST, alpha), 3.0)
-	var blink := raised and fmod(state_time, 0.12) < 0.07
-	var tip := hand + (Vector2(4, -14) if raised else Vector2(16, -2))
-	draw_line(hand, tip, Color(TEAL if blink else CRYSTAL, maxf(alpha, 0.5)), 3.0)
-
 func _arc(alpha: float) -> void:
-	draw_arc(Vector2(18, -26), 28.0, -1.3, 1.0, 12, Color(TEAL, alpha), 4.0)
+	draw_arc(Vector2(18, -26) + draw_offset, 28.0, -1.3, 1.0, 12, Color(TEAL, alpha), 4.0)
+
+func can_flinch() -> bool:
+	return state in [S.HOVER, S.CHASE, S.RECOVER]
