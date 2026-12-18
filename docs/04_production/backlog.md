@@ -280,7 +280,8 @@ Ver `docs/05_ai_handoffs/trabalho_paralelo.md`.
 - [x] `WeaponData` (a espada vira dados, sem mudar o jogo) e troca de arma na Âncora ("Arma", abaixo de Memórias; `tests/weapon_check.gd`)
 - [x] Machado de Ásper: a pedra (Olhar/Puxar, cerimônia, "NOVA ARMA"), o item, a arma jogável (combo de 2, preparo com armadura, pesado com onda, parry forte, pogo alto, parede em 1 golpe); chave do elevador. Arte do player com o machado integrada (folha de 20 linhas, ícone, emblema, misericórdia contra inimigo grande) e os sons do machado
 
-- [ ] Arco da Dália e acabamento da Vila (prompt do chat B2 em `prompts_chats_paralelos.md`)
+- [ ] Vila sem volta em 2 pontos (portão da V1 e guarita da V5) + vale da Ponte com névoa: tarefa 0 do chat B2
+- [ ] Arco da Dália, acabamento e mais inimigos na Vila (prompt do chat B2 em `prompts_chats_paralelos.md`)
 
 ### Cavernas de Cristal (`feat/cavernas`)
 - [ ] Layout das Cavernas (aprovado pelo dev) e as salas

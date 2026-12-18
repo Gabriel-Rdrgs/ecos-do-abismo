@@ -282,6 +282,25 @@ Crie e use `feat/vila-dalia`, saindo da master atualizada. Push só nela.
 - CHANGELOG, backlog e CREDITS.md: só na seção "Vila Cerrada". Não edite scripts/ui/credits_data.gd.
 - Não edite .uid nem .import à mão. Antes de pedir o merge: git merge master e resolva os conflitos.
 
+# Tarefa 0 — Caminhos de volta (BUGS: faça antes de tudo, achados pelo dev jogando em 18/12)
+A Vila foi testada só no sentido da ida: em dois pontos o jogador fica PRESO e não volta ao Santuário.
+1. V1, o portão: o adarve (col. 58–62, bloco maciço do chão até a linha 6) fica colado no portão. Quem abre o
+   portão por dentro e sai dá de cara com uma parede de 6 tiles: o atalho não leva a nada e não há volta para a
+   Torre do Sino. Solução aprovada: uma POTERNA, um arco de 4 tiles livres na base do adarve (o adarve vira uma
+   passarela de pedra sobre o arco). A ida pela torre de vigia e pela muralha continua igual; quem vem de fora
+   sem o portão aberto bate no portão fechado (nada se pula). Arte: um arco escuro desenhado em código até a arte
+   nova (escreva o prompt da face do adarve com o arco em prompts_arte_vila.md).
+2. V5, a guarita (col. 226–233, 7 tiles de altura): os dois beirais (linhas 6 e 3) estão só na face DIREITA. Quem
+   desce do outro lado (esquerda) não consegue voltar. Ponha beirais também na face esquerda (mesmas alturas), ou
+   outro jeito de subir pelo lado de lá, que caiba no desenho da guarita.
+3. V5, o vale: o layout pede "névoa no lugar do fogo", mas o vale está com o Fogo do Abismo das Ruínas. Desligue o
+   fogo na KillZone da Ponte (`fire = false`, export novo da KillZone, 18/12: só a névoa escura). O fogo e a névoa
+   agora ficam atrás do terreno (nunca por cima do tabuleiro); não mude isso.
+4. O teste de rota (tests/vila_route_check.gd) passa a fazer também a VOLTA: de cada sala até a V1 e, pela porta
+   da direita da V1, até a Torre do Sino (veja tests/vila_passage_check.gd). Regra para tudo o que você construir
+   daqui em diante: todo caminho de ida tem volta (ou é um atalho de mão única que leva a um lugar com saída).
+Antes de corrigir, procure outros pontos sem volta em todas as salas e me liste.
+
 # Tarefa 1 — Fechar a proposta da Dália COMIGO (antes de construir)
 A seção 12 do layout_vila.md tem 4 perguntas abertas. Faça-as de novo, uma de cada vez, com a sua recomendação:
 1. O arco (5 etapas, curto) está bom?
@@ -318,6 +337,22 @@ Só construa depois das respostas.
    fecham) mais pequenos detalhes coerentes. Me proponha a lista ANTES de fazer; nada que mude mecânica,
    balanceamento ou lore.
 
+# Tarefa 4 — Mais inimigos, bem colocados (pedido do dev, 18/12)
+A Vila tem pouca luta: o jogador passa muito tempo só andando. A ideia NÃO é aumentar a dificuldade à força, e sim
+deixar cada trecho mais divertido, com inimigos em lugares que pedem uma decisão (pular, esperar, fazer parry,
+dar a volta). Use os inimigos que já existem; nada de inimigo novo nem mudança de números.
+1. Torre de vigia da V1: um **Lanterneiro Oco** em cima da cabine, jogando frascos em quem sobe as tábuas e
+   desce no adarve (é o caminho obrigatório da ida: ele precisa ser vencível ou evitável sem dano por quem
+   presta atenção, e não pode derrubar o jogador num lugar sem volta).
+2. Mais inimigos espalhados pelas 5 salas, em pontos estratégicos (ex.: um Vagante Partido num terraço estreito da
+   V2, um Lanterneiro do outro lado de um vão), respeitando o ritmo do layout_vila.md: um desafio a cada 1–2 telas,
+   respiros antes da Âncora e do Carrasco, nada em cima de quem acaba de entrar por uma porta.
+3. As **Mariposas** das Ruínas também na Vila (scenes/enemy/enemy_moth.tscn, o inimigo voador; não confundir com
+   as mariposas de enfeite do Santuário, MothSwarm), perto das janelas acesas, dos lampiões e da capela.
+ANTES de colocar: me mostre uma tabela (sala, coluna/linha, inimigo, o que ele pede do jogador, por que ali) e só
+construa depois do meu ok. Depois: o teste de rota continua passando (com o dano do teste), inimigos não nascem
+em cima de porta nem de beiral, e o Eco que cada um dá é o mesmo das outras áreas.
+
 # Assets
 Só gratuitos com uso comercial (CC0 de preferência): OpenGameArt, itch.io, Kenney. Me mostre a lista antes de
 baixar. Original em assets/source/terceiros/; autor, link e licença no CREDITS.md (seção Vila).
@@ -327,12 +362,85 @@ Pequenos, Conventional Commits (feat(vila): ..., fix(vila): ..., docs(vila): ...
 não abre no Godot.
 
 # Critérios de aceite
+- Dá para voltar de qualquer sala da Vila até a Torre do Sino (teste de rota com a volta) e nenhum trecho prende.
 - O arco da Dália jogável do começo ao fim, e o teste dele com FALHAS: 0.
-- Passam: tests/vila_route_check.gd, vila_carrasco_check, vila_wind_check, weapon_check, world_map_check,
+- Passam: tests/vila_route_check.gd (ida e volta), vila_passage_check, vila_carrasco_check, vila_wind_check, weapon_check, world_map_check,
   item_catalog_check, inventory_screen_check, liriel_arc_check (o Rito com a Vila como área nova).
 - Nenhuma mudança de mecânica, balanceamento ou lore fora do aprovado.
 
 # Como reportar
 No fim: o que mudou (em português, passos curtos), os testes que rodou e o resultado, como testar à mão (cena,
 teclas, o que deve acontecer) e o checklist de merge do trabalho_paralelo.md conferido item por item.
+```
+
+
+## Chat B2, 2ª mensagem — o Carrasco justo e as portas com profundidade (18/12)
+
+Para mandar ao chat B2 (`feat/vila-dalia`) **depois** que ele terminar as tarefas 0 a 4 da primeira mensagem.
+Feedback do dev jogando a luta (vídeo de 18/12).
+
+```text
+# Contexto
+Terminadas as pendências, há dois problemas que o dev achou jogando a Vila. Leia de novo
+docs/01_game_design/inimigos_vila.md (o Carrasco), docs/01_game_design/combate_v2.md, scripts/enemy/vila_carrasco.gd
+e vila_carrasco_visuals.gd, e a seção "Feedback" e "Legibilidade" da art_bible. Mesma branch, mesmas regras de
+escopo da primeira mensagem.
+
+# Tarefa 5 — O Carrasco: todo golpe que acerta precisa ser VISTO acertando
+Problema (palavras do dev): "Não há nenhum sinalizador do trajeto do golpe, ou onda de choque, então simplesmente
+parece que ele nos acertou de longe. Isso dá a sensação de injustiça: você não vê nada te acertando, só o dano."
+No vídeo: o golpe de cima (chop), a varrida (sweep) e o agarrão (grab) tiram vida sem que nada visível chegue ao
+jogador. Só a corrente (o machado arremessado, com a linha pontilhada) se lê bem.
+1. Rastro do golpe: em cada golpe, um arco/rastro desenhado no caminho do machado (o "smear" dos jogos de ação),
+   no tom da art_bible (aço frio + laranja ígneo do Abismo), aparecendo no quadro ativo e sumindo rápido. A área
+   que machuca (hitbox) tem que ficar DENTRO do que esse rastro mostra: se o rastro não encostou, não pode doer.
+2. Golpe no chão: se o golpe de cima continua a acertar à frente do machado depois que ele bate no chão, isso vira
+   uma ONDA DE CHOQUE visível (rachadura/poeira/faísca correndo pelo chão, com o alcance exato dela). Se não deve
+   ir além do machado, tire o dano além do machado.
+3. Agarrão: a mão/corrente precisa ser vista indo até o jogador (hoje parece que ele puxa de longe).
+4. Aviso antes do golpe (o "telegraph"): confira que cada golpe tem pose de preparo legível + um sinal curto
+   (brilho no gume, som) e que os não aparáveis (agarrão, corrente) têm o sinal laranja de "não aparável" de
+   sempre. Nada de aviso só por som.
+5. Reduzir o alcance (pedido do dev): hoje chop_range 96, sweep_range 110, grab_distance 70, mais as hitboxes de
+   cada golpe. Meça na arte até onde o machado vai em cada golpe e proponha os números novos numa tabela (atual →
+   proposto, e o porquê), com as hitboxes encostando no desenho do machado. Me mostre ANTES de mudar. O dano, a
+   vida e os tempos de preparo ficam como estão (só alcance e hitbox).
+6. O arremesso pela corrente (pedido do dev: "essa sinalização do arremesso está muito feia"): hoje o aviso é um
+   círculo laranja chapado em volta dele e, no voo, uma linha de pontinhos até o machado. Troque por algo que
+   pareça parte do mundo, no estilo pintado. Me mostre 2 ou 3 opções em captura antes de escolher, por exemplo:
+   a) no preparo, ele gira o machado pela corrente ao lado do corpo (o arco do giro é o aviso) e o gume acende em
+      laranja; no voo, a corrente desenhada como corrente de verdade (elos, com peso e um leve balanço), com
+      faíscas onde ela raspa o chão;
+   b) no preparo, uma faixa estreita e translúcida na altura da corrente (onde ela vai passar), que se enche do pé
+      dele para a frente como calor no ar, e some quando o machado sai;
+   c) só pose e som (o machado puxado para trás, a corrente esticando e rangendo), sem desenho por cima, se a pose
+      for legível sozinha na arte.
+   O aviso continua dizendo "não aparável: pule ou passe por baixo" (o mesmo código de cor dos outros golpes não
+   aparáveis do jogo) e dura o mesmo tempo de hoje (chain_windup).
+7. Para conferir: uma captura por golpe com a hitbox desenhada por cima da arte (modo debug ou um script de
+   captura), antes e depois. Teste novo (ou no vila_carrasco_check): parado um pouco além do novo alcance, nenhum
+   golpe acerta; dentro dele, acerta. Rode também enemy_rhythm_check e weapon_check.
+
+# Tarefa 6 — Portas com profundidade (o jogador entra nelas, não passa por cima)
+Problema (palavras do dev): "esses portais têm que ter um aspecto meio 3D, com o personagem passando por dentro
+deles, não os atravessando assim." No vídeo, as portas de grade (moldura de pedra com grade) do Porão e as portas
+de saída ficam todas ATRÁS do jogador: ele anda por cima do desenho, como se a porta fosse um quadro na parede.
+1. Liste todas as portas e passagens da Vila (saídas de sala, portas da arena, a porta da casa do Coletor, o
+   portão da V1 e a poterna nova) e me mostre uma captura de cada uma. Confirme comigo quais são "esses portais".
+2. Proposta de profundidade, no estilo pintado do jogo: a moldura/umbral dividida em duas camadas (a parte de trás
+   e o vão escuro ATRÁS do jogador; o batente da frente, ou o arco, NA FRENTE dele), sombra/escuro dentro do vão,
+   e ao entrar o jogador escurece e some no escuro do vão (em vez de só sair pela borda da tela). Na chegada, o
+   contrário: sai do escuro. O passo automático de entrada/saída das portas (walk_in_time) continua.
+3. Faça primeiro UMA porta e me mostre (captura e um GIF curto, ou passos para eu ver no jogo). Só depois as outras.
+   Se precisar de arte nova (batente da frente separado), escreva o prompt em prompts_arte_vila.md e use um
+   recorte provisório da arte atual até lá.
+4. As portas do Santuário e das Ruínas são de outros chats: não mexa nelas. Se a solução for um nó/script
+   reutilizável (ex.: scripts/world/door_depth.gd), descreva no tech_design para usarmos depois nas outras áreas.
+
+# Critérios de aceite
+- Nenhum dano do Carrasco sem algo visível encostando no jogador; alcances reduzidos com o meu ok.
+- O aviso e o voo do arremesso trocados pela opção que eu escolher.
+- A porta escolhida aprovada por mim, depois as outras; nada de mudança de mecânica nas portas.
+- Testes da Vila e do combate passando; resumo no formato de sempre (o que mudou, testes, como testar à mão,
+  checklist de merge).
 ```
