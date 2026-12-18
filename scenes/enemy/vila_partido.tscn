@@ -22,7 +22,7 @@ script = ExtResource("3_visuals")
 [node name="Sprite2D" parent="Visual"]
 texture = ExtResource("4_sheet")
 offset = Vector2(0, -99)
-vframes = 10
+vframes = 12
 
 [node name="Posture" parent="."]
 max_posture = 45.0

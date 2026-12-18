@@ -25,6 +25,8 @@ signal backstepped
 const TRAIL_TINT := Color(0.62, 0.64, 0.68, 0.55)
 
 var _second_cut_pending: bool = false
+## Está no segundo corte (o visual troca o aviso + golpe pela animação própria dele).
+var in_second_cut: bool = false
 var _hits_in_row: int = 0
 var _last_hit_msec: int = -100000
 var _knockback_default: float = 0.15
@@ -34,6 +36,7 @@ func _ready() -> void:
 	_knockback_default = knockback_timer.wait_time
 
 func _start_windup() -> void:
+	in_second_cut = false
 	_set_ai_state(AiState.WINDUP)
 	velocity.x = 0.0
 	_second_cut_pending = randf() < second_cut_chance
@@ -47,6 +50,7 @@ func _on_state_timer_timeout() -> void:
 	if ai_state == AiState.ATTACK and _second_cut_pending:
 		# o segundo corte: aviso curto, sem segurar
 		_second_cut_pending = false
+		in_second_cut = true
 		attack_hitbox.set_deferred("monitoring", false)
 		_set_ai_state(AiState.WINDUP)
 		state_timer.start(second_cut_delay)

@@ -4,13 +4,14 @@ class_name VilaFrasco
 ## Frasco de óleo do Lanterneiro Oco (Vila Cerrada). Voa em arco (com gravidade) e quebra no que tocar:
 ## no player (25 de dano) ou no cenário. Onde quebra, o chão pega fogo (VilaFogo, se houver chão logo abaixo).
 ## É LARANJA: não dá para aparar (HurtBox.take_damage direto, sem try_parry).
-## Layer 32 (ataque inimigo) / Mask 4 + 16 (HurtBox do player e cenário). Visual desenhado aqui (provisório).
+## Layer 32 (ataque inimigo) / Mask 4 + 16 (HurtBox do player e cenário). Visual: Sprite2D girando
+## (vila_frasco_voo.png, 4 quadros); a quebra e as chamas são do VilaFogo.
 
 const FIRE_SCENE: PackedScene = preload("res://scenes/projectiles/vila_fogo.tscn")
 ## Até onde procura chão embaixo do ponto da quebra (px): mais fundo que isso (o vale), não há fogo.
 const FLOOR_SEARCH := 160.0
-const GLASS := Color(0.95, 0.55, 0.18)
-const GLOW := Color(1.0, 0.62, 0.2, 0.35)
+## Quadros por segundo do giro.
+const SPIN_FPS := 12.0
 
 @export var damage: int = 25
 @export var fall_gravity: float = 900.0
@@ -20,7 +21,8 @@ const GLOW := Color(1.0, 0.62, 0.2, 0.35)
 var velocity: Vector2 = Vector2.ZERO
 var _broken: bool = false
 var _age: float = 0.0
-var _spin: float = 0.0
+
+@onready var sprite: Sprite2D = $Sprite2D
 
 func _ready() -> void:
 	body_entered.connect(_on_body_entered)
@@ -36,19 +38,10 @@ func _physics_process(delta: float) -> void:
 		return
 	velocity.y += fall_gravity * delta
 	position += velocity * delta
-	_spin += delta * 10.0
 	_age += delta
-	queue_redraw()
+	sprite.frame = int(_age * SPIN_FPS) % sprite.hframes
 	if _age >= max_lifetime:
 		queue_free()
-
-func _draw() -> void:
-	if _broken:
-		return
-	draw_circle(Vector2.ZERO, 11.0, GLOW)
-	draw_set_transform(Vector2.ZERO, _spin)
-	draw_rect(Rect2(-5, -6, 10, 11), GLASS)
-	draw_rect(Rect2(-2, -9, 4, 3), Color(0.45, 0.35, 0.25))
 
 func _on_body_entered(_body: Node2D) -> void:
 	_shatter()
@@ -65,7 +58,7 @@ func _shatter() -> void:
 		return
 	_broken = true
 	set_deferred("monitoring", false)
-	queue_redraw()
+	sprite.visible = false
 	AudioManager.play(&"vila_frasco", global_position)
 	var floor_point: Variant = _floor_below()
 	if floor_point != null:

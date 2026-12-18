@@ -43,6 +43,14 @@
     "backstep": {
       "row": 9,
       "frames": 3
+    },
+    "hold": {
+      "row": 10,
+      "frames": 2
+    },
+    "attack2": {
+      "row": 11,
+      "frames": 3
     }
   }
 }
