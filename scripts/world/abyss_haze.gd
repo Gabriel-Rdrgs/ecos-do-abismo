@@ -24,6 +24,8 @@ const SMOKE_HEIGHT := 90.0
 ## Até onde as chamas sobem acima do topo da KillZone (px). Nas salas, a borda de baixo da câmera
 ## fica ~30 px acima da KillZone: as pontas aparecem, a base fica escondida.
 @export var fire_height: float = 235.0
+## Com fogo (Ruínas) ou só a névoa escura (vales). A KillZone passa o dela antes do setup().
+var fire: bool = true
 ## Força da luz do fogo nas paredes do buraco.
 @export var light_energy: float = 0.9
 
@@ -66,6 +68,8 @@ func setup(terrain: TileMapLayer, kill_top: float, kill_bottom: float, x_min: fl
 			_openings.append(Rect2(to_local(rect.position), rect.size))
 			run_start = -1
 	for i in _openings.size():
+		if not fire:
+			continue
 		var rect := _openings[i]
 		_add_glow(rect, i)
 		_add_fire_band(rect, i)
@@ -80,7 +84,8 @@ func _draw() -> void:
 		var base := _kill_top(rect)
 		var fog := Rect2(rect.position.x, base - fog_height, rect.size.x, fog_height)
 		draw_texture_rect(_fog_texture, fog, false)
-		draw_texture_rect(_glow_texture, fog, false)
+		if fire:
+			draw_texture_rect(_glow_texture, fog, false)
 		draw_rect(Rect2(rect.position.x, base, rect.size.x, rect.end.y - base), FOG_COLOR)
 
 func _make_vertical_gradient(colors: Dictionary) -> GradientTexture2D:

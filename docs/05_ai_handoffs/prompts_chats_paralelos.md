@@ -282,6 +282,25 @@ Crie e use `feat/vila-dalia`, saindo da master atualizada. Push só nela.
 - CHANGELOG, backlog e CREDITS.md: só na seção "Vila Cerrada". Não edite scripts/ui/credits_data.gd.
 - Não edite .uid nem .import à mão. Antes de pedir o merge: git merge master e resolva os conflitos.
 
+# Tarefa 0 — Caminhos de volta (BUGS: faça antes de tudo, achados pelo dev jogando em 18/12)
+A Vila foi testada só no sentido da ida: em dois pontos o jogador fica PRESO e não volta ao Santuário.
+1. V1, o portão: o adarve (col. 58–62, bloco maciço do chão até a linha 6) fica colado no portão. Quem abre o
+   portão por dentro e sai dá de cara com uma parede de 6 tiles: o atalho não leva a nada e não há volta para a
+   Torre do Sino. Solução aprovada: uma POTERNA, um arco de 4 tiles livres na base do adarve (o adarve vira uma
+   passarela de pedra sobre o arco). A ida pela torre de vigia e pela muralha continua igual; quem vem de fora
+   sem o portão aberto bate no portão fechado (nada se pula). Arte: um arco escuro desenhado em código até a arte
+   nova (escreva o prompt da face do adarve com o arco em prompts_arte_vila.md).
+2. V5, a guarita (col. 226–233, 7 tiles de altura): os dois beirais (linhas 6 e 3) estão só na face DIREITA. Quem
+   desce do outro lado (esquerda) não consegue voltar. Ponha beirais também na face esquerda (mesmas alturas), ou
+   outro jeito de subir pelo lado de lá, que caiba no desenho da guarita.
+3. V5, o vale: o layout pede "névoa no lugar do fogo", mas o vale está com o Fogo do Abismo das Ruínas. Desligue o
+   fogo na KillZone da Ponte (`fire = false`, export novo da KillZone, 18/12: só a névoa escura). O fogo e a névoa
+   agora ficam atrás do terreno (nunca por cima do tabuleiro); não mude isso.
+4. O teste de rota (tests/vila_route_check.gd) passa a fazer também a VOLTA: de cada sala até a V1 e, pela porta
+   da direita da V1, até a Torre do Sino (veja tests/vila_passage_check.gd). Regra para tudo o que você construir
+   daqui em diante: todo caminho de ida tem volta (ou é um atalho de mão única que leva a um lugar com saída).
+Antes de corrigir, procure outros pontos sem volta em todas as salas e me liste.
+
 # Tarefa 1 — Fechar a proposta da Dália COMIGO (antes de construir)
 A seção 12 do layout_vila.md tem 4 perguntas abertas. Faça-as de novo, uma de cada vez, com a sua recomendação:
 1. O arco (5 etapas, curto) está bom?
@@ -318,6 +337,22 @@ Só construa depois das respostas.
    fecham) mais pequenos detalhes coerentes. Me proponha a lista ANTES de fazer; nada que mude mecânica,
    balanceamento ou lore.
 
+# Tarefa 4 — Mais inimigos, bem colocados (pedido do dev, 18/12)
+A Vila tem pouca luta: o jogador passa muito tempo só andando. A ideia NÃO é aumentar a dificuldade à força, e sim
+deixar cada trecho mais divertido, com inimigos em lugares que pedem uma decisão (pular, esperar, fazer parry,
+dar a volta). Use os inimigos que já existem; nada de inimigo novo nem mudança de números.
+1. Torre de vigia da V1: um **Lanterneiro Oco** em cima da cabine, jogando frascos em quem sobe as tábuas e
+   desce no adarve (é o caminho obrigatório da ida: ele precisa ser vencível ou evitável sem dano por quem
+   presta atenção, e não pode derrubar o jogador num lugar sem volta).
+2. Mais inimigos espalhados pelas 5 salas, em pontos estratégicos (ex.: um Vagante Partido num terraço estreito da
+   V2, um Lanterneiro do outro lado de um vão), respeitando o ritmo do layout_vila.md: um desafio a cada 1–2 telas,
+   respiros antes da Âncora e do Carrasco, nada em cima de quem acaba de entrar por uma porta.
+3. As **Mariposas** das Ruínas também na Vila (scenes/enemy/enemy_moth.tscn, o inimigo voador; não confundir com
+   as mariposas de enfeite do Santuário, MothSwarm), perto das janelas acesas, dos lampiões e da capela.
+ANTES de colocar: me mostre uma tabela (sala, coluna/linha, inimigo, o que ele pede do jogador, por que ali) e só
+construa depois do meu ok. Depois: o teste de rota continua passando (com o dano do teste), inimigos não nascem
+em cima de porta nem de beiral, e o Eco que cada um dá é o mesmo das outras áreas.
+
 # Assets
 Só gratuitos com uso comercial (CC0 de preferência): OpenGameArt, itch.io, Kenney. Me mostre a lista antes de
 baixar. Original em assets/source/terceiros/; autor, link e licença no CREDITS.md (seção Vila).
@@ -327,8 +362,9 @@ Pequenos, Conventional Commits (feat(vila): ..., fix(vila): ..., docs(vila): ...
 não abre no Godot.
 
 # Critérios de aceite
+- Dá para voltar de qualquer sala da Vila até a Torre do Sino (teste de rota com a volta) e nenhum trecho prende.
 - O arco da Dália jogável do começo ao fim, e o teste dele com FALHAS: 0.
-- Passam: tests/vila_route_check.gd, vila_carrasco_check, vila_wind_check, weapon_check, world_map_check,
+- Passam: tests/vila_route_check.gd (ida e volta), vila_passage_check, vila_carrasco_check, vila_wind_check, weapon_check, world_map_check,
   item_catalog_check, inventory_screen_check, liriel_arc_check (o Rito com a Vila como área nova).
 - Nenhuma mudança de mecânica, balanceamento ou lore fora do aprovado.
 
