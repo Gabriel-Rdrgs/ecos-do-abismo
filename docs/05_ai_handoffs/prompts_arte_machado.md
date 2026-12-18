@@ -231,6 +231,30 @@ Use a linha [GROUND ENEMY] ou [FLYING ENEMY] (apague a outra). Salvar:
 `assets/source/ecovagante_machado_misericordia_chao_tira.jpg` e `..._voadores_tira.jpg`.
 A misericórdia do machado contra **cada chefe** é feita junto com o chefe (regra de 16/12).
 
+### AX8 — Misericórdia contra inimigo grande (Guardião, Carrasco e os próximos chefes)
+A mesma cena serve para todo inimigo grande (`mercy_kind = "guardiao"`). Segue o mesmo ritmo da tira da espada
+(corre, salta, no alto, crava, mortal para trás, pousa), porque o jogo soma um salto extra a esses quadros.
+Anexe `assets/source/ecovagante_referencia_01.jpg`, `assets/source/ecovagante_misericordia_guardiao_tira.jpg` (a da
+espada: o ritmo e a altura do salto) e `assets/source/ecovagante_machado_pesado_tira.jpg` (o machado e a escala).
+```
+STYLE GUIDE — "Ecos do Abismo", a 2D side-scrolling dark fantasy metroidvania.
+Mood: ruin, melancholy, mystery, corrupted spirituality. NOT clean medieval fantasy, NOT cartoonish, NOT anime.
+Rendering: stylized hand-painted 2D game art, crisp readable silhouette, soft cel-like shading, subtle texture, clean edges suitable for a game sprite. No photorealism, no 3D render look.
+Palette (base): cold greys, faded black, aged off-white, worn gold, dark mineral brown.
+Accent: spectral teal (#3FE0D0-ish) for the eyes, chest rune and the weapon.
+Lighting: neutral, even, from upper left.
+
+Using the attached character reference, the attached sword finishing-blow strip (copy its timing, poses of the legs and the height of the leap) and the attached axe slam strip (same scale, same spectral teal bearded axe), create a horizontal sprite strip of 6 frames: a FINISHING BLOW with the axe against a giant staggered knight (about 1.5 times his height) bent over in front of him (the knight is NOT drawn), pure side view facing RIGHT.
+Frame 1: running start, low, the axe held back and low with both hands.
+Frame 2: leaping up high and forward (feet well above the ground line), the axe swung up overhead with both hands.
+Frame 3: at the top of the leap, body arched back, the axe raised behind the head, ready to chop.
+Frame 4: IMPACT: still in the air, the axe chopped down and forward, the blade buried at the height of the giant's helm in front of him, arms straight, legs tucked.
+Frame 5: kicking off backward from the invisible giant, pulling the axe free, body turning in a back flip.
+Frame 6: landing in a low ready stance, the axe held low in front with both hands.
+Frames 512x512 each, left to right, no gaps (total 3072x512). Standing character about 400 px tall; the ground line is the same in every frame (frames 2-5 he is in the air, up to about 150 px above it). No slash effect, no blood, no motion trail. Flat solid magenta (#FF00FF) background. No ground shadow, no text, no frame borders.
+```
+Salvar: `assets/source/ecovagante_machado_misericordia_grande_tira.jpg`.
+
 ---
 
 ## Movimento (editar as tiras da espada)
