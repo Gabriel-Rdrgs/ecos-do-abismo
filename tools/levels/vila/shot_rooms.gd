@@ -31,7 +31,11 @@ func _process(_delta: float) -> bool:
 	var player := _room.find_child("Player", true, false) as Node2D
 	if player != null:
 		player.global_position = SHOTS[_i][1]
-	if _frames < 40:
+	if _frames == 20: # dispara uma rajada de vento (salas abertas) para ela sair na foto
+		var gust := _room.find_child("Ventania", true, false)
+		if gust != null:
+			gust.call("start_gust")
+	if _frames < 60:
 		return false
 	var img := root.get_texture().get_image()
 	var path := "user://vila_shots/%d_%s.png" % [_i, SHOTS[_i][0]]

@@ -59,7 +59,7 @@ shader_parameter/patch_speed = 0.012
 
 [node name="VilaPoraoForeground" type="Node2D"]
 script = ExtResource("1_par")
-fog_amount = 0.3
+fog_amount = 0.2
 
 [node name="Motes" type="Node2D" parent="."]
 script = ExtResource("2_motes")
@@ -121,7 +121,7 @@ angle_min = -180.0
 angle_max = 180.0
 scale_amount_min = 0.35
 scale_amount_max = 0.6
-color = Color(0.78, 0.82, 0.84, 0.3)
+color = Color(0.78, 0.82, 0.84, 0.06)
 color_ramp = SubResource("Gradient_puff")
 
 [node name="FogMid" type="Parallax2D" parent="."]

@@ -152,6 +152,7 @@ const SOUNDS: Dictionary = {
 	&"carrasco_impact": { "files": ["guardiao_impact"], "volume": -2.0, "pitch": 0.04, "with": &"rock_tick" },
 	&"carrasco_chain": { "files": ["rec_chain_1", "rec_chain_2", "rec_chain_3"], "volume": -3.0, "pitch": 0.06, "gap": 0.08 },
 	&"carrasco_death": { "files": ["guardiao_death"], "volume": -2.0, "pitch": 0.0 },
+	&"vila_rajada": { "files": ["cine_whoosh"], "volume": -16.0, "pitch": 0.12 }, # ventania da Vila (provisório)
 }
 
 var _streams: Dictionary = {} # id -> Array[AudioStream]
