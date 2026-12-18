@@ -68,16 +68,9 @@ func _run() -> void:
 	facade(110, 11, 5, 2)
 	facade(48, 17, 5, 2)
 	prop("casa_coletor", mx(6), fy(23), true) # a casa do Coletor, arrombada, ao lado da boca do porão
-	# a boca do porão (grade levantada, escada) é a moldura do buraco por onde o player cai: fica de propósito
-	# em cima do vão, então vai num nó próprio, fora da regra "decoração apoiada no chão"
-	var mouth := Node2D.new()
-	mouth.name = "BocaDoPorao"
-	own(mouth, room.get_node("DecorBack"))
-	var art := prop("boca_porao", cx(16), fy(23) + 22, true)
-	art.reparent(mouth)
-	art.owner = room
+	cellar_mouth(14, 17, 23)
 	door_voice("VozDaDalia", 96, 11, "vila_dalia")
-	door_voice("VozDaFamilia", 58, 17, "vila_familia")
+	door_voice("VozDaFamilia", 48, 17, "vila_familia") # na porta da casa da col. 48 (antes ficava no ar, na col. 58)
 	finish("vila_02_ruas.tscn", 120, fy(0), fy(26))
 
 	# V3. Capela da Lótus (3 x 1,5 telas): a nave (chão 20) e a torre da capela à esquerda, subida por quatro
@@ -241,6 +234,33 @@ func hang_prop(file: String, x: float, y: float, size := 1.0) -> Sprite2D:
 	s.offset = Vector2(0, s.texture.get_height() / 2.0)
 	s.position = Vector2(x, y - 2.0)
 	return s
+
+## A boca do porão (V2): o buraco das colunas c0..c1 no chão f escurece para baixo (o porão) e a grade de ferro
+## fica levantada na beirada direita. Fica de propósito em cima do vão, então vai num nó próprio, fora da regra
+## "decoração apoiada no chão". (A arte antiga, a caixa de pedra com a escada vista de cima, não combinava com a
+## vista de lado; dev, 18/12.)
+func cellar_mouth(c0: int, c1: int, f: int) -> void:
+	var mouth := Node2D.new()
+	mouth.name = "BocaDoPorao"
+	own(mouth, room.get_node("DecorBack"))
+	var dark := Polygon2D.new()
+	dark.name = "Escuro"
+	var x0 := cx(c0)
+	var x1 := cx(c1 + 1)
+	var y0 := fy(f) - 2.0
+	var y1 := fy(f + 6)
+	dark.polygon = PackedVector2Array([Vector2(x0, y0), Vector2(x1, y0), Vector2(x1, y1), Vector2(x0, y1)])
+	var top := Color(0.07, 0.06, 0.05, 0.94)
+	var bottom := Color(0.0, 0.0, 0.0, 1.0)
+	dark.vertex_colors = PackedColorArray([top, top, bottom, bottom])
+	own(dark, mouth)
+	var grate := Sprite2D.new()
+	grate.name = "GradeLevantada"
+	grate.texture = load(VILA_ART + "boca_porao_grade.png")
+	grate.scale = Vector2(-0.5, 0.5) # virada: a dobradiça na beirada do buraco, a grade aberta para fora
+	grate.offset = Vector2(-grate.texture.get_width() / 2.0, -grate.texture.get_height() / 2.0) # com a escala -x, fica à direita do ponto
+	grate.position = Vector2(x1 - 2.0, fy(f) + 3.0)
+	own(grate, mouth)
 
 ## Voz atrás de uma porta (VilaDoorVoice): "Escutar" com o player perto (3 tiles para cada lado da coluna c).
 ## alt_dialog: a fala que vale com a marca alt_flag, ou quando o nó alt_gone (ex.: o portão) já não está na sala.

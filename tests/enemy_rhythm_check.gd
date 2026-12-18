@@ -7,7 +7,7 @@ extends SceneTree
 ## - golpe segurado: o aviso sorteado fica entre windup_min e windup_max e varia; sem sorteio (Oco), o fixo;
 ## - Vagante Partido: o aviso real fica na faixa, a pose treme durante a espera; 2 golpes seguidos = recuo;
 ## - Lanterneiro Oco: joga o frasco com o player a média distância; foge quando ele chega perto;
-## - frasco: NÃO se apara (dano mesmo com o parry ativo) e deixa fogo no chão;
+## - frasco: NÃO se apara (dano mesmo com o parry ativo) e deixa fogo no chão; caindo no chão (sem o player), também;
 ## - fogo: machuca quem pisa e some depois de 3 s.
 ## Sem tipos do jogo (ver room_transition_check.gd).
 
@@ -45,6 +45,7 @@ func _run() -> void:
 	await _check_partido(p)
 	await _check_backstep(p)
 	await _check_flask(p)
+	await _check_flask_ground(p)
 	await _check_fire(p)
 	await _check_lanterneiro(p)
 	print("FALHAS: %d" % fails)
@@ -145,6 +146,21 @@ func _check_flask(p: Node2D) -> void:
 	for f in fires:
 		f.queue_free()
 	await wait(1.2)
+
+## Frasco que erra o player e cai rápido no chão: quebra e o fogo fica ali.
+func _check_flask_ground(p: Node2D) -> void:
+	_reset(p)
+	await wait(0.15)
+	var flask: Node2D = load(FRASCO).instantiate()
+	flask.set("velocity", Vector2(0, 420))
+	current_scene.add_child(flask)
+	flask.global_position = p.global_position + Vector2(260, -120)
+	await wait(1.0)
+	var fires := _fires()
+	check(fires.size() >= 1, "frasco: caindo no chão (longe do player), também deixa fogo")
+	for f in fires:
+		f.queue_free()
+	await wait(0.3)
 
 func _fires() -> Array:
 	var list := []

@@ -10,6 +10,8 @@ class_name VilaFrasco
 const FIRE_SCENE: PackedScene = preload("res://scenes/projectiles/vila_fogo.tscn")
 ## Até onde procura chão embaixo do ponto da quebra (px): mais fundo que isso (o vale), não há fogo.
 const FLOOR_SEARCH := 160.0
+## O raio que procura o chão começa esta altura acima da quebra (px).
+const FLOOR_LIFT := 40.0
 ## Quadros por segundo do giro.
 const SPIN_FPS := 12.0
 
@@ -37,7 +39,15 @@ func _physics_process(delta: float) -> void:
 	if _broken:
 		return
 	velocity.y += fall_gravity * delta
-	position += velocity * delta
+	var from := global_position
+	global_position += velocity * delta
+	# o cenário: raio do ponto anterior ao novo (rápido demais, a Area2D sozinha atravessava o chão)
+	var query := PhysicsRayQueryParameters2D.create(from, global_position, 16)
+	var hit := get_world_2d().direct_space_state.intersect_ray(query)
+	if not hit.is_empty():
+		global_position = hit["position"]
+		_shatter()
+		return
 	_age += delta
 	sprite.frame = int(_age * SPIN_FPS) % sprite.hframes
 	if _age >= max_lifetime:
@@ -67,8 +77,9 @@ func _shatter() -> void:
 		get_parent().add_child.call_deferred(fire)
 	queue_free()
 
-## Ponto do chão embaixo da quebra (ou null).
+## Ponto do chão embaixo da quebra (ou null). O raio sai de FLOOR_LIFT px acima: quando o frasco bate no
+## chão ele já entrou um pouco nele, e um raio que começa dentro da forma não a enxerga.
 func _floor_below() -> Variant:
-	var query := PhysicsRayQueryParameters2D.create(global_position + Vector2(0, -12), global_position + Vector2(0, FLOOR_SEARCH), 16)
+	var query := PhysicsRayQueryParameters2D.create(global_position + Vector2(0, -FLOOR_LIFT), global_position + Vector2(0, FLOOR_SEARCH), 16)
 	var hit := get_world_2d().direct_space_state.intersect_ray(query)
 	return hit.get("position") if not hit.is_empty() else null

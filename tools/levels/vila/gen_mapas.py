@@ -31,6 +31,7 @@ v = G(120, -6, 28)
 v.fill(0, 119, 0, 22, '.')
 v.fill(84, 119, 11, 28, '#'); v.fill(40, 83, 17, 28, '#')
 v.fill(60, 67, 13, 16, '#'); v.fill(68, 69, 15, 16, '#')    # casa no terraço B + degrau
+v.fill(58, 59, 15, 16, '#')    # degrau do lado oeste: na volta (de C para A) a parede de 4 tiles não se pulava (dev, 18/12)
 v.fill(80, 83, 14, 14, '-'); v.fill(36, 39, 20, 20, '-')
 v.fill(14, 17, 23, 28, '.')                                 # boca do porão
 v.fill(120, 125, 7, 10, '.'); v.fill(-6, -1, 19, 22, '.')
