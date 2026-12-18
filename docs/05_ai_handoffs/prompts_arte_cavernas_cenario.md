@@ -59,6 +59,8 @@ Paint a MATERIAL SAMPLE: a wide cross-section of a cave, 1536x768: a flat rock f
 
 Anexe, nesta ordem: 1) `assets/source/moldes/cavernas/molde_cavernas_terreno_01.png` 2) `cavernas_material_amostra.png`.
 
+**Atenção (1ª tentativa, 18/12):** a IA desenhou uma cena nova (chão em bacia, blocos em outros lugares) em vez de pintar o molde, e isso não serve: o jogo corta a imagem em peças de 128 px. Se acontecer de novo, use o modo de **editar imagem** sobre o próprio molde (em vez de gerar uma imagem nova) e confira lado a lado com o molde antes de salvar.
+
 ```
 STYLE GUIDE — "Ecos do Abismo", a 2D side-scrolling dark fantasy metroidvania. Area: THE CRYSTAL CAVES, natural caves and old mines under the world, where an order of Oracles once cut memories out of people and turned them into crystal.
 Mood: fascination and unease: everything glows beautifully, and everything that glows was taken from someone. Ruin, melancholy, mystery. NOT clean medieval fantasy, NOT cartoonish, NOT anime.
@@ -73,7 +75,7 @@ THE MATERIAL — NATURAL CAVE ROCK (not a building): no bricks, no blocks, no mo
 - The INSIDE of big shapes: dark rock fading toward faded black, low detail.
 
 TEMPLATE RULES: the FIRST attached image is a template: GREY = solid rock, MAGENTA = empty air. Paint the rock over EVERY grey area following its outline EXACTLY. The outline is already irregular on purpose: do NOT straighten it, do NOT add, remove or move rock, do NOT paint anything on the magenta. The result must have exactly the same size as the template and the magenta must stay flat solid magenta (#FF00FF) in exactly the same places. No grid lines, no text, no shadow or glow on the magenta.
-The SECOND attached image is the approved material sample: use the same rock, colors and brushwork. Image size 1536x1024.
+The SECOND attached image is the approved material sample: use the same rock, colors and brushwork. This is a TILESET SHEET, not a scene: the game cuts it into 128x128 pieces, so every grey shape must stay exactly where it is, even if the picture as a whole does not look like a natural cave. Image size 1536x1024.
 ```
 
 ### T2 Variações (chão, teto, paredes e miolo): `cavernas_terreno_02.png`
@@ -94,7 +96,7 @@ THE MATERIAL — NATURAL CAVE ROCK (not a building): no bricks, no blocks, no mo
 - The INSIDE of big shapes: dark rock fading toward faded black, low detail.
 
 TEMPLATE RULES: the FIRST attached image is a template: GREY = solid rock, MAGENTA = empty air. Paint the rock over EVERY grey area following its outline EXACTLY. The outline is already irregular on purpose: do NOT straighten it, do NOT add, remove or move rock, do NOT paint anything on the magenta. The result must have exactly the same size as the template and the magenta must stay flat solid magenta (#FF00FF) in exactly the same places. No grid lines, no text, no shadow or glow on the magenta.
-The SECOND attached image is the material sample and the THIRD is an approved painted template: match them exactly in rock, colors and brushwork, but vary the details (different cracks, pebbles and crystal buds) so the repeated pieces do not look identical. Image size 1536x1024.
+The SECOND attached image is the material sample and the THIRD is an approved painted template: match them exactly in rock, colors and brushwork, but vary the details (different cracks, pebbles and crystal buds) so the repeated pieces do not look identical. This is a TILESET SHEET, not a scene: the game cuts it into 128x128 pieces, so every grey shape must stay exactly where it is, even if the picture as a whole does not look like a natural cave. Image size 1536x1024.
 ```
 
 ### T3 Plataformas: saliência de rocha, viga da mina e prancha: `cavernas_plataformas_01.png`
@@ -338,7 +340,7 @@ Rendering: stylized hand-painted 2D game art, soft cel-like shading, subtle text
 Palette (base): cold greys, faded black, dark mineral brown, aged off-white. Accent: pale spectral TEAL in the crystals (the light of the area). Igneous orange only for danger. Gold only as worn metal fittings.
 Lighting: dim, cold; the light comes from the crystals (teal), from the lower parts of the image, never a sunlit look.
 
-A GATE made of raw crystal that grew across a narrow rock passage: a vertical wall of jagged pale teal crystal, 1 tile wide and 4 tiles tall (about 128 x 512 px), filling the opening from floor to ceiling. Two frames side by side, each 256x512 (total 512x512): Frame 1: CLOSED, solid. Frame 2: CRUMBLING: cracking apart into falling shards, half transparent. Flat solid magenta (#FF00FF) background. No text.
+A GATE made of raw crystal that grew across a narrow rock passage: a vertical wall of jagged pale teal crystal, 1 tile wide and 4 tiles tall (about 128 x 512 px), filling the opening from floor to ceiling. Draw ONLY the crystal: NO rock ceiling, NO floor, NO walls (the game already has them): the crystal touches the top and the bottom edges of each frame. Two frames side by side, each 256x512 (total 512x512): Frame 1: CLOSED, solid. Frame 2: CRUMBLING: cracking apart into falling shards, half transparent. Flat solid magenta (#FF00FF) everywhere else. No text.
 ```
 
 ### D8 Túmulo da aprendiz: Coberto de cristal (Lapidário vivo): `tumulo_coberto.png`
