@@ -22,14 +22,11 @@ const SLASH_OFFSET := Vector2(30, -8)
 ## Cortes para cima e para baixo (centro das hitboxes em player_combat.gd).
 const SLASH_OFFSET_UP := Vector2(0, -46)
 const SLASH_OFFSET_DOWN := Vector2(0, 42)
-## Animações próprias dos golpes para cima/baixo. Enquanto a arte não existir,
-## o corpo usa a animação "attack" normal (só o corte gira).
-const ATTACK_UP_ANIMATION := &"attack_up"
-const ATTACK_DOWN_ANIMATION := &"attack_down"
+## Os nomes das animações de golpe vêm da arma (WeaponData.anim_*: "attack", "attack_up", "attack_down",
+## "attack_heavy"). Cima/baixo: enquanto a arte não existir, o corpo usa "attack" (só o corte gira).
 const POGO_ANIMATION := &"pogo"
 ## Golpe pesado: linha "attack_heavy" da folha (quadros 84–89). A animação é montada em código
-## (ver _build_heavy_animation) para seguir os tempos de preparo/golpe/recuperação do PlayerCombat.
-const HEAVY_ANIMATION := &"attack_heavy"
+## (ver _build_heavy_animation) para seguir os tempos de preparo/golpe/recuperação da arma.
 const HEAVY_FIRST_FRAME := 84
 ## O corte do golpe pesado: maior e mais à frente que o do leve.
 const HEAVY_SLASH_SCALE := 1.55
@@ -82,6 +79,8 @@ var _scripted: bool = false
 ## Escala original do sprite (o "amassar/esticar" volta para ela).
 var _base_scale: Vector2
 var _squash_tween: Tween
+## A folha da cena (a da espada): volta a ela quando a arma não tem folha própria.
+var _base_texture: Texture2D
 
 func _ready() -> void:
 	player.state_changed.connect(_on_state_changed)
@@ -99,7 +98,7 @@ func _ready() -> void:
 	combat.attack_started.connect(_on_attack_started)
 	combat.heavy_windup_started.connect(_on_heavy_windup_started)
 	combat.heavy_interrupted.connect(_on_heavy_interrupted)
-	_build_heavy_animation(combat.heavy_windup, combat.heavy_active, combat.heavy_recovery)
+	(player.get_node("Weapons") as PlayerWeapons).weapon_changed.connect(_on_weapon_changed)
 	combat.pogo_bounced.connect(_on_pogo_bounced)
 	var mercy := player.get_node("Mercy") as PlayerMercy
 	mercy.started.connect(_on_mercy_started)
@@ -109,7 +108,6 @@ func _ready() -> void:
 	parry.succeeded.connect(_on_parry_succeeded)
 	parry.whiffed.connect(_on_parry_whiffed)
 	parry.finished.connect(_on_parry_finished)
-	_add_frames_animation(&"parry_guard", PARRY_GUARD_FRAMES, parry.window)
 	_add_frames_animation(&"parry_deflect", PARRY_DEFLECT_FRAMES, parry.deflect_time)
 	_add_frames_animation(&"parry_whiff", PARRY_WHIFF_FRAMES, parry.whiff_recovery)
 	var hazard := player.get_node("Hazard") as PlayerHazard
@@ -119,6 +117,16 @@ func _ready() -> void:
 	player.jumped.connect(_on_jumped)
 	_on_facing_changed(player.facing_direction)
 	_base_scale = sprite.scale
+	_base_texture = sprite.texture
+	_on_weapon_changed((player.get_node("Weapons") as PlayerWeapons).current)
+
+## Arma nova (só na Âncora): a folha dela (caminho B: as mesmas linhas) e as animações que dependem dos
+## tempos dela (golpe pesado, guarda do parry).
+func _on_weapon_changed(weapon: WeaponData) -> void:
+	sprite.texture = weapon.sheet if weapon.sheet != null else _base_texture
+	_build_heavy_animation(weapon.anim_attack_heavy, weapon.heavy_windup, weapon.heavy_active,
+		weapon.heavy_recovery)
+	_add_frames_animation(&"parry_guard", PARRY_GUARD_FRAMES, weapon.parry_window)
 
 func _on_state_changed(_previous: Player.State, current: Player.State) -> void:
 	if current == Player.State.DEAD:
@@ -161,16 +169,19 @@ func finish_scripted_animation() -> void:
 	if animation_player.current_animation != "":
 		animation_player.seek(animation_player.current_animation_length, true)
 
-## No golpe para cima/baixo usa a animação própria, se ela já existir.
+## No golpe usa as animações da arma (WeaponData.anim_*); cima/baixo só se a animação já existir.
 func _animation_for(current: Player.State) -> StringName:
 	if current == Player.State.ATTACK:
-		if bool(player.get_node("Combat").is_heavy) and animation_player.has_animation(HEAVY_ANIMATION):
-			return HEAVY_ANIMATION
+		var weapon := (player.get_node("Weapons") as PlayerWeapons).current
+		if bool(player.get_node("Combat").is_heavy) and animation_player.has_animation(weapon.anim_attack_heavy):
+			return weapon.anim_attack_heavy
 		var direction: Vector2i = player.get_node("Combat").attack_direction
-		if direction == Vector2i.UP and animation_player.has_animation(ATTACK_UP_ANIMATION):
-			return ATTACK_UP_ANIMATION
-		if direction == Vector2i.DOWN and animation_player.has_animation(ATTACK_DOWN_ANIMATION):
-			return ATTACK_DOWN_ANIMATION
+		if direction == Vector2i.UP and animation_player.has_animation(weapon.anim_attack_up):
+			return weapon.anim_attack_up
+		if direction == Vector2i.DOWN and animation_player.has_animation(weapon.anim_attack_down):
+			return weapon.anim_attack_down
+		if animation_player.has_animation(weapon.anim_attack):
+			return weapon.anim_attack
 	return ANIMATION_BY_STATE[current]
 
 func _on_attack_started(direction: Vector2i) -> void:
@@ -187,9 +198,8 @@ func _on_heavy_interrupted() -> void:
 	sprite.self_modulate = Color(1, 1, 1)
 
 ## "attack_heavy" = quadros do golpe leve com o primeiro (espada erguida) parado durante o preparo.
-func _build_heavy_animation(windup: float, active: float, recovery: float) -> void:
-	if animation_player.has_animation(HEAVY_ANIMATION):
-		return
+## Montada nos tempos da arma (refeita ao trocar de arma).
+func _build_heavy_animation(anim_name: StringName, windup: float, active: float, recovery: float) -> void:
 	var heavy := Animation.new()
 	heavy.length = windup + active + recovery
 	var t := heavy.add_track(Animation.TYPE_VALUE)
@@ -202,7 +212,9 @@ func _build_heavy_animation(windup: float, active: float, recovery: float) -> vo
 	for i in times.size():
 		heavy.track_insert_key(t, times[i], HEAVY_FIRST_FRAME + i)
 	var library := animation_player.get_animation_library(&"")
-	library.add_animation(HEAVY_ANIMATION, heavy)
+	if library.has_animation(anim_name):
+		library.remove_animation(anim_name)
+	library.add_animation(anim_name, heavy)
 
 ## Animação curta passando pelos quadros `frames` em `length` s (o último fica até o fim).
 func _add_frames_animation(anim_name: StringName, frames: Array[int], length: float) -> void:

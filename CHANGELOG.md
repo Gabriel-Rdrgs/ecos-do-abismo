@@ -22,7 +22,8 @@
 - **O Carrasco ganhou a arte final** (21 animações, K2–K20): anda com o machado no ombro, ergue e segura tremendo, crava o machado e o arranca do chão, varre rente ao chão, agarra, gira e arremessa o machado pela corrente e o puxa de volta mão sobre mão; cai de joelhos atordoado, tomba na misericórdia e vira cinzas ao morrer. Na metade da vida ele para um instante, ajoelha e solta a corrente (a fase 2 agora se anuncia).
 - **Casas no nível da rua:** as peças atrás do terreno (fachadas, casa do Coletor, portas) afundam um pouco na calçada (`BACK_SINK` + a sobra de cada arte abaixo da base da parede, `ART_FOOT`): pareciam equilibradas em cima do muro; a casa do Coletor flutuava ~20 px.
 - **Casa do Coletor em vez da boca do porão:** a rua da Âncora não tem mais buraco. Entra-se no porão pela porta arrombada da casa do Coletor ("Entrar") e volta-se pela escada no alto do poço ("Subir"), num patamar com a porta de madeira (`VilaPassage`).
-- Testes novos: `tests/vila_route_check.gd`, `tests/vila_carrasco_check.gd`, `tests/enemy_rhythm_check.gd`, `tests/vila_wind_check.gd`.
+- **Armas como dados (`WeaponData`):** a Espada Longa Cinzenta virou o primeiro arquivo de arma (`data/weapons/espada_longa_cinzenta.tres`); o combate, o parry e a misericórdia leem a arma equipada (com a espada, tudo igual). A Âncora ganhou **Arma**: a lista das formas que o eco lembra, com dano, postura e stamina; escolher troca e salva. A arma vai no save (saves antigos ficam com a espada).
+- Testes novos: `tests/vila_route_check.gd`, `tests/vila_carrasco_check.gd`, `tests/enemy_rhythm_check.gd`, `tests/vila_wind_check.gd`, `tests/weapon_check.gd`.
 
 #### Cavernas de Cristal (`feat/cavernas`)
 

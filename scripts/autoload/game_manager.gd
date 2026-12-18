@@ -425,6 +425,7 @@ func _player_data(player: Player, with_vitals: bool) -> Dictionary:
         "memories": player.memories.to_dict(),
         "abilities": player.abilities.to_list(),
         "belt": player.belt.to_dict(), # só o item escolhido; as quantidades estão no Inventory
+        "weapons": player.weapons.to_dict(), # armas conhecidas e a equipada
     }
     if with_vitals:
         data["vitals"] = {
@@ -449,6 +450,8 @@ func _apply_player_data(player: Player, pd: Dictionary) -> void:
         player.belt.from_dict(pd["belt"])
     if pd.get("abilities") is Array:
         player.abilities.from_list(pd["abilities"])
+    # saves antigos não têm "weapons": a espada
+    player.weapons.from_dict(pd["weapons"] if pd.get("weapons") is Dictionary else {})
     # "flask_upgrades": nome antigo (antes do Âmbar dos Colossos)
     player.amber.set_upgrades(int(pd.get("amber_upgrades", pd.get("flask_upgrades", 0))))
 

@@ -21,8 +21,12 @@ signal whiffed
 signal finished
 
 @export var stamina_cost: float = 10.0
-## Janela de aparar (s) a partir do aperto (decisão do dev, 16/12: 0,12 s; era 0,15).
-@export var window: float = 0.12
+## Janela de aparar (s) a partir do aperto: da arma equipada (WeaponData.parry_window; espada 0,12 s,
+## decisão do dev, 16/12; era 0,15).
+var window: float:
+	get:
+		var p := get_parent() as Player
+		return p.weapons.current.parry_window if p != null and p.weapons != null else 0.12
 ## Depois de aparar: tempo (s) ainda aparando, antes de voltar a agir.
 @export var deflect_time: float = 0.2
 ## Errou: tempo (s) parado e vulnerável depois da janela (0,5 s: tentar no chute é perigoso).
