@@ -38,5 +38,6 @@ Os sons de combate (`assets/audio/sfx/rec_swing_*`, `rec_hit_*`, `rec_pogo_*`, `
 | `caves_of_sorrow_zhelanov.ogg` | https://opengameart.org/content/caves-of-sorrow | Alexandr Zhelanov | CC-BY 3.0 |
 | `forgotten_place_zhelanov.ogg` | https://opengameart.org/content/forgotten-place | Alexandr Zhelanov | CC-BY 3.0 |
 | `ghosts_in_the_dark_tausdei.ogg` | https://opengameart.org/content/ghosts-in-the-dark | Tausdei | CC-BY 3.0 |
+| `the_bards_tale_randommind.mp3` | https://opengameart.org/content/medieval-the-bards-tale | RandomMind | CC0 — **em uso** (Vila; o laço oficial do autor, convertido para .ogg) |
 
 Algumas foram reconvertidas para `.ogg` (originais em mp3/wav/flac) para ocupar menos espaço.

@@ -16,6 +16,7 @@
 - **Arte da Vila (dev):** fundos em camadas (fora, capela e porão), terreno próprio, fachadas que fecham em onda com a arte pintada, capela (altar, bancos, sino), porão (caixas, correntes), decoração das ruas e o ícone da Chave do Elevador. Recorte e montagem: `tools/levels/vila/process_vila_art.py` e `make_vila_backdrops.py`.
 - **Menos neblina e ventania:** a neblina da Vila ficou bem mais fraca; nas salas abertas, de 9 a 18 s, uma rajada levanta um véu de poeira, fios de areia e pó (`VilaWindGust`).
 - **Vagante Partido e Lanterneiro Oco com arte própria:** folhas `vila_partido_sheet.png` (andar, aviso e o aviso SEGURADO tremendo, golpe, segundo corte, recuo com fumaça, dano, morte em cinzas, atordoado e misericórdia; da altura do player) e `vila_lanterneiro_sheet.png` (curvado, com a lanterna acesa: acende o frasco na lanterna e arremessa, golpe de lanterna, e na morte a lanterna fica no chão e apaga). O frasco gira no ar e o fogo no chão agora é pintado: o frasco quebra e as chamas ficam em laço. Tudo gerado por `tools/levels/vila/process_enemy_art.py`; foto das poses no jogo com `shot_enemies.gd`.
+- **Música da Vila:** "Medieval: The Bard's Tale" (RandomMind, CC0), camponesa e melancólica, baixa por trás do vento (`vila_bardo.ogg`). **O Carrasco luta sem música** (decisão do dev): ao acordar a música some e ficam as correntes; ela volta quando ele cai.
 - Testes novos: `tests/vila_route_check.gd`, `tests/vila_carrasco_check.gd`, `tests/enemy_rhythm_check.gd`, `tests/vila_wind_check.gd`.
 
 #### Cavernas de Cristal (`feat/cavernas`)

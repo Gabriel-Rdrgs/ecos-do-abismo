@@ -45,5 +45,6 @@ Só licenças que permitem uso comercial (CC0, CC-BY 3.0/4.0, OFL...). CC-BY exi
 - "Ambient Bird Sounds" — isaiah658 (OpenGameArt), CC0. https://opengameart.org/content/ambient-bird-sounds — `assets/audio/ambience/santuario_passaros.ogg`: pássaros bem longe no céu da Praça (abafados).
 
 ### Vila Cerrada (`feat/vila`)
+- "Medieval: The Bard's Tale" — RandomMind (OpenGameArt), CC0. https://opengameart.org/content/medieval-the-bards-tale — `assets/audio/music/vila_bardo.ogg`: música da Vila Cerrada (o laço do próprio autor, 58 s; original em `assets/source/terceiros/musica/`).
 
 ### Cavernas de Cristal (`feat/cavernas`)

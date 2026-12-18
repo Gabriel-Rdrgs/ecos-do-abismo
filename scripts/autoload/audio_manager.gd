@@ -44,9 +44,10 @@ const AMBIENCE: Dictionary = {
 		"bed": "res://assets/audio/ambience/santuario_vento.ogg", "bed_volume": -7.0,
 		"music": &"santuario",
 	},
-	## Vila Cerrada: o vento, sem música (a trilha da Vila entra depois, com o ok do dev).
+	## Vila Cerrada: o vento e "The Bard's Tale" (RandomMind, CC0): camponesa e melancólica.
 	&"vila": {
 		"loop": "amb_ruinas",
+		"music": &"vila",
 	},
 }
 ## Músicas em laço: id -> { file (.ogg), volume (dB), loop_offset (s: para onde o laço volta) }.
@@ -58,6 +59,7 @@ const MUSIC: Dictionary = {
 	&"santuario": { "file": "res://assets/audio/music/santuario_catedral.ogg", "volume": -15.0 },
 	&"guardiao_1": { "file": "res://assets/audio/music/guardiao_fase1.ogg", "volume": -4.0, "loop_offset": 11.98 },
 	&"guardiao_2": { "file": "res://assets/audio/music/guardiao_fase2.ogg", "volume": -4.0 },
+	&"vila": { "file": "res://assets/audio/music/vila_bardo.ogg", "volume": -18.0 },
 }
 ## Canais simultâneos. Se todos estiverem ocupados, o som mais antigo é cortado.
 const WORLD_VOICES := 24
