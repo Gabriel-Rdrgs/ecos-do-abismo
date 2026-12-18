@@ -7,7 +7,7 @@ extends SceneTree
 ## - o portão da arena começa aberto, o Carrasco dorme; o player entra, ele acorda e o portão fecha;
 ## - machado por cima: aviso segurado entre 0,4 e 1,2 s; só o machado e a varredura se aparam;
 ## - agarrão: colado por ~1,5 s, ele agarra (aviso laranja);
-## - fase 2 na metade da vida: arremessa o machado pela corrente (a ponta vai longe e volta);
+## - fase 2 na metade da vida: para um instante (PHASE: ajoelha e solta a corrente); arremessa o machado pela corrente (a ponta vai longe e volta);
 ## - ao cair: os dois portões abrem, a marca "carrasco_vencido", a Chave do Elevador aparece onde ele caiu;
 ##   pegar a chave libera o elevador (habilidade "chave_elevador") e marca o item em Objetos.
 ## Sem tipos do jogo (ver room_transition_check.gd).
@@ -22,6 +22,7 @@ const GRAB_WINDUP := 9
 const GRAB := 10
 const CHAIN_WINDUP := 12
 const CHAIN_OUT := 13
+const PHASE := 19
 var fails := 0
 
 func check(cond: bool, msg: String) -> void:
@@ -120,6 +121,9 @@ func _check_chain(p: Node2D, boss: Node2D) -> void:
 	(boss.get_node("HurtBox") as Area2D).call("take_damage", hp / 2 + 5, Vector2.INF)
 	await wait(0.2)
 	check(int(boss.get("phase")) == 2, "metade da vida: fase 2")
+	check(int(boss.get("state")) == PHASE, "na troca de fase ele para (ajoelha e solta a corrente)")
+	var frame: int = (boss.get_node("Visual/Sprite2D") as Sprite2D).frame
+	check(frame >= 14 * 6 and frame < 15 * 6, "o visual toca a linha da fase (quadro %d)" % frame)
 	var thrown := false
 	var reach := 0.0
 	for i in 400:

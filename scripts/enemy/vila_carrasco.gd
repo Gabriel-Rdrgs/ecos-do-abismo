@@ -14,7 +14,7 @@ const DEFEATED_FLAG := "carrasco_vencido"
 ## 2. Varredura baixa (lento que bate rápido): de perto, aviso de só `sweep_windup` s; a lâmina passa rente
 ##    ao chão (pular por cima). Aparável. Depois fica `sweep_recover` s parado.
 ## 3. Agarrão (LARANJA): se o player fica colado por mais de `grab_after` s. Não aparável: dash para trás.
-## 4. Fase 2 (metade da vida): arremessa o machado pela corrente na horizontal, na altura do peito (LARANJA),
+## 4. Fase 2 (metade da vida): para `phase_time` s (ajoelha e solta a corrente) e, de longe, arremessa o machado pela corrente na horizontal, na altura do peito (LARANJA),
 ##    e puxa de volta: pular ou ficar longe do alcance.
 ## Começa de costas (olhando a pedra do machado); acorda quando o player entra na arena ou bate nele.
 ## A IA só decide estados e liga/desliga as hitboxes; o visual (VilaCarrascoVisuals) escuta state_changed.
@@ -32,6 +32,7 @@ enum State {
 	GRAB_WINDUP, GRAB, GRAB_RECOVER,
 	CHAIN_WINDUP, CHAIN_OUT, CHAIN_BACK, CHAIN_RECOVER,
 	PARRIED, STAGGER, DEAD,
+	PHASE, # fase 2 chegando: ajoelha, desenrola a corrente e levanta (parado, ainda leva dano)
 }
 ## Avisos de golpes que NÃO podem ser aparados (brilham em laranja: desvie).
 const UNPARRYABLE_WINDUPS: Array[State] = [State.GRAB_WINDUP, State.CHAIN_WINDUP]
@@ -84,6 +85,8 @@ const BODY_HEIGHT: float = 104.0
 @export var chain_cooldown: float = 3.0
 ## Altura do machado na corrente (px acima do pé dele): o peito do player em pé.
 @export var chain_height: float = 34.0
+## Pausa da troca de fase (a animação de ajoelhar e soltar a corrente).
+@export var phase_time: float = 1.2
 
 @export_group("Parry")
 @export var parry_recoil_time: float = 0.6
@@ -110,6 +113,8 @@ var _last_attack: State = State.DORMANT
 var _repeat: int = 0
 var _hitbox_offsets: Dictionary = {}
 var _wall_ray_target: Vector2
+## Virou fase 2 atordoado: a pausa da fase vem quando ele se recuperar.
+var _phase_pending: bool = false
 
 func _ready() -> void:
 	super._ready()
@@ -234,7 +239,8 @@ func _on_state_timer_timeout() -> void:
 			_end_strike(chain_hitbox)
 			chain_length = 0.0
 			_start(State.CHAIN_RECOVER, chain_recover)
-		State.CHOP_STUCK, State.SWEEP_RECOVER, State.GRAB_RECOVER, State.CHAIN_RECOVER, State.PARRIED:
+		State.CHOP_STUCK, State.SWEEP_RECOVER, State.GRAB_RECOVER, State.CHAIN_RECOVER, State.PARRIED, \
+				State.PHASE:
 			_back_to_walk()
 
 func _strike_with(box: Area2D, active_state: State, time: float) -> void:
@@ -272,6 +278,15 @@ func _on_hurt(amount: int, source_position: Vector2) -> void:
 		phase = 2
 		phase_changed.emit(2)
 		_chain_ready_at = 0.0 # o primeiro arremesso pode vir logo
+		if is_stunned:
+			_phase_pending = true
+		elif state != State.DORMANT:
+			_start_phase()
+
+func _start_phase() -> void:
+	_phase_pending = false
+	_cancel_strikes()
+	_start(State.PHASE, phase_time)
 
 func _ignores_hits() -> bool:
 	return super() or state == State.DEAD
@@ -313,7 +328,10 @@ func _on_stunned() -> void:
 
 func _on_stun_ended() -> void:
 	if state == State.STAGGER:
-		_back_to_walk(0.2)
+		if _phase_pending:
+			_start_phase()
+		else:
+			_back_to_walk(0.2)
 
 func _on_facing_changed() -> void:
 	for box: Area2D in _hitbox_offsets.keys():

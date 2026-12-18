@@ -9,6 +9,8 @@ Saída: assets/sprites/enemy/vila_<inimigo>_sheet.png (+ .json com as medidas).
   cena e o EnemyBasicVisuals dela (os quadros são linha × 6 colunas). Depois: recuo, aviso segurado
   (tremor, em laço) e o segundo corte, tocados pelo VilaPartidoVisuals.
 - Lanterneiro: as linhas de LANTERNEIRO, na ordem das constantes do VilaLanterneiroVisuals.
+- Carrasco: as linhas de CARRASCO, na ordem das constantes do VilaCarrascoVisuals (K2–K20 dos prompts), e
+  vila_carrasco_machado.png (o machado sozinho, deitado: voa na ponta da corrente).
 - vfx: vila_frasco_voo.png (o frasco girando) e vila_fogo_sheet.png (quebra + chamas em laço).
 """
 from __future__ import annotations
@@ -169,9 +171,62 @@ def build_vfx() -> None:
 
 
 # (linhas, altura em pé na folha (o jogo desenha a 1/3), nome do arquivo)
+# Carrasco: tiras de alturas diferentes (o gerador devolveu quadros de 400, 500, 667 e 1000 px); em todas ele
+# ocupa ~92,5% da altura do quadro em pé, então a altura em pé é 0,925 x a altura da tira.
+def _stand(h: int) -> int:
+    return round(0.925 * h)
+
+
+CARRASCO = [
+    ("idle", "carrasco_parado_tira.jpg", 5, _stand(400), None, "torso", []),                 # K2
+    ("walk", "carrasco_andar_tira.jpg", 5, _stand(400), None, "torso", []),                  # K3
+    ("turn", "carrasco_virar_tira.jpg", 3, _stand(667), None, "torso", []),                  # K4
+    ("chop_raise", "carrasco_machado_levanta_tira.jpg", 4, _stand(500), None, "torso", []),  # K5
+    ("chop_hold", "carrasco_machado_segura_tira.jpg", 2, _stand(1000), None, "torso", []),   # K6
+    ("chop", "carrasco_machado_golpe_tira.jpg", 4, _stand(500), None, "torso", []),          # K7
+    ("pull", "carrasco_machado_arranca_tira.jpg", 3, _stand(667), None, "torso", []),        # K8
+    ("sweep_windup", "carrasco_varredura_aviso_tira.jpg", 2, _stand(1000), None, "torso", []),  # K9
+    ("sweep", "carrasco_varredura_tira.jpg", 4, _stand(500), None, "torso", []),             # K10
+    ("hurt", "carrasco_dano_tira.jpg", 3, _stand(667), None, "torso", []),                   # K18
+    ("grab", "carrasco_agarrao_estender_tira.jpg", 3, _stand(667), None, "torso", []),       # K12
+    ("grab_throw", "carrasco_agarrao_jogar_tira.jpg", 4, _stand(500), None, "torso", []),    # K13
+    ("chain_windup", "carrasco_corrente_aviso_tira.jpg", 4, _stand(500), None, "torso", []), # K14
+    ("chain_throw", "carrasco_corrente_arremesso_tira.jpg", 3, _stand(667), None, "torso", []),  # K15
+    ("phase", "carrasco_fase_tira.jpg", 5, _stand(400), None, "torso", []),                  # K17
+    ("stun", "carrasco_atordoado_tira.jpg", 4, _stand(500), None, "torso", []),              # K19
+    ("mercy_fall", "carrasco_misericordia_queda_tira.jpg", 5, _stand(400), None, ("tira", 0), []),
+    ("mercy_getup", "carrasco_misericordia_levanta_tira.jpg", 4, _stand(500), None, ("tira", 3), []),
+    ("death", "carrasco_morte_queda_tira.jpg", 5, _stand(400), None, ("tira", 0), []),       # K20
+    ("ash", "carrasco_morte_cinzas_tira.jpg", 5, _stand(400), None, ("tira", 0), []),
+    ("chain_pull", "carrasco_corrente_puxa_tira.jpg", 4, _stand(500), None, "torso", []),     # K16
+]
+# A tira "dano" (K18) chegou com o nome errado (era "recuperar"); K11 não existe: a recuperação usa o fim do golpe.
+
+
+def build_carrasco_axe() -> None:
+    """O machado sozinho, deitado (do 1º quadro das cinzas: o pedaço de baixo, comprido), na escala da folha."""
+    rgba = pa._despill(pa.key_color(SRC / "carrasco_morte_cinzas_tira.jpg", pa.TEAL))
+    crop, x0, y0 = pa.split_frames_cut(rgba, 5)[0]
+    lab, num = ndimage.label(crop[..., 3] > 40, structure=np.ones((3, 3)))
+    best, best_w = 0, 0
+    for i, sl in enumerate(ndimage.find_objects(lab), start=1):
+        w, h = sl[1].stop - sl[1].start, sl[0].stop - sl[0].start
+        if w > 3 * h and w > best_w:
+            best, best_w = i, w
+    mask = ndimage.binary_dilation(lab == best, iterations=2)
+    axe = crop.copy()
+    axe[..., 3] = np.where(mask, axe[..., 3], 0)
+    axe = pa.crop_alpha(axe, 0)
+    s = 312 / _stand(400)
+    im = Image.fromarray(axe).resize((round(axe.shape[1] * s), round(axe.shape[0] * s)), Image.LANCZOS)
+    im.save(OUT / "vila_carrasco_machado.png", optimize=True)
+    print("vila_carrasco_machado.png", im.size)
+
+
 SHEETS = {
     "partido": (PARTIDO, 192, "vila_partido_sheet"),        # 64 px no jogo: a altura do player
     "lanterneiro": (LANTERNEIRO, 168, "vila_lanterneiro_sheet", _warm_glow),  # 56 px, curvado
+    "carrasco": (CARRASCO, 312, "vila_carrasco_sheet"),     # 104 px no jogo (BODY_HEIGHT)
 }
 
 
@@ -296,5 +351,8 @@ if __name__ == "__main__":
     for key in sys.argv[1:] or list(SHEETS) + ["vfx"]:
         if key == "vfx":
             build_vfx()
+        elif key == "carrasco":
+            build(*SHEETS[key])
+            build_carrasco_axe()
         else:
             build(*SHEETS[key])
