@@ -608,9 +608,13 @@ Assets de fora (se precisar, por exemplo sons de cristal): só depois do seu ok,
 1. **Âncoras: duas** — a do K3 (do mapa) e a do K5, antes da queda do chefe. ✅
 2. **Garra só nas paredes lisas** (`L`) por enquanto. ✅ Mais tarde, uma **melhoria da Garra** em algum lugar do jogo
    passa a deixar escalar qualquer parede (fica anotado no backlog, a decidir onde).
-3. **Garra numa área antiga: eu escolho e faço.** ✅ Vai nas **Ruínas** (nenhum outro chat mexe nelas nesta rodada): uma
+3. **Garra numa área antiga: eu escolho e faço.** ✅ Feito (18/12): no Salão das Ruínas, uma torre desce do teto sobre a passagem
+   da sacada (col. 92–95); a face esquerda é lisa e leva a um nicho com um Fragmento de Memória. Vai nas **Ruínas** (nenhum outro chat mexe nelas nesta rodada): uma
    parede lisa com um nicho e uma recompensa, sem mudar a rota de ninguém. Mostro o lugar desenhado antes de construir.
-4. **Cristais que repetem vozes: eu escrevo** (4–6 frases, pelo guia de escrita) e mostro antes de entrar no jogo. ✅
+4. **Cristais que repetem vozes: eu escrevo** (4–6 frases, pelo guia de escrita) e mostro antes de entrar no jogo. ✅ Aprovadas
+   (18/12): K1 "Pode tirar. Essa eu não uso mais." · K2 "Ficou o lugar na mesa. Não lembro de quem." · K4 "Disseram que ia
+   ficar mais leve. Ficou. Só não sei mais o que eu carregava." · K5 "Esqueci o rosto. Lembro que eu sorria quando via." ·
+   K6 "Eu tinha um nome. Está numa destas pedras." · K8 "Não sangrou. Também não fechou."
 5. **Nara (explicada de novo):** o arco dela (roteiro 3.6) é assim: os cristais repetem a voz dela dizendo que é um peso;
    o desfecho é o jogador achar **outro cristal, escondido**, com a voz de alguém que contava com ela. A pergunta era só
    **onde fica esse cristal escondido**. Proposta: na **alcova alta do K3**, que só se alcança com a Garra (o jogador

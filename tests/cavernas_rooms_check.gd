@@ -97,6 +97,17 @@ func _check_traps() -> void:
 	var k7: Node = load(DIR + "cavernas_07_coracao.tscn").instantiate()
 	check(k7.has_node("Pilar4"), "K7: quatro pilares de cristal")
 	k7.free()
+	# A Garra numa área antiga (dev, 18/12): o Salão das Ruínas tem a parede lisa e o nicho com o Fragmento.
+	var salao: Node = load("res://scenes/world/ruinas/ruinas_04_salao.tscn").instantiate()
+	var lisa: Node = salao.get_node_or_null("TravaLisa")
+	check(lisa != null and (lisa.get("cells") as Array).size() == 6, "Salão (Ruínas): parede lisa na torre (col. 92, linhas -14 a -9)")
+	var frag: Node2D = salao.get_node_or_null("Items/FragmentoDeMemoria2")
+	check(frag != null and str(frag.get("memory_id")) == "", "Salão (Ruínas): Fragmento de Memória no nicho")
+	if frag != null:
+		var t: TileMapLayer = salao.get_node("Terrain")
+		var cell := t.local_to_map(t.to_local(frag.position + Vector2(0, 30)))
+		check(t.get_cell_source_id(cell) != -1 and cell.y == -14, "Salão (Ruínas): o Fragmento está no chão do nicho (linha -14, 9 acima da passagem)")
+	salao.free()
 	var k8: Node = load(DIR + "cavernas_08_descida.tscn").instantiate()
 	check(k8.has_node("TravaGelo"), "K8: o gelo fecha a Descida Fria")
 	k8.free()

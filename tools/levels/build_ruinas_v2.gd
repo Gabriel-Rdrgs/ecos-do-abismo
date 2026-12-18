@@ -118,6 +118,11 @@ func _run() -> void:
 	deco("deco_coluna_caida.png", cx(18), fy(6))
 	deco("deco_cristais.png", cx(92), fy(-4))
 	hang("deco_estandarte.png", cx(88), fy(-18))
+	# Garra numa área antiga (feat/cavernas, aprovado pelo dev 18/12): uma torre desce do teto sobre a
+	# passagem para a sacada (col. 92–95, até a linha -9); a face esquerda é lisa e quem tem a Garra sobe
+	# por ela até o nicho do alto, com um Fragmento de Memória ("r" no mapa). Sem a Garra, o nicho fica
+	# 9 linhas acima do chão da passagem; a passagem continua com 4 linhas de altura.
+	smooth_wall(92, -14, -9)
 	finish("ruinas_04_salao.tscn", 96, fy(-18), fy(12))
 
 	# 5. Ponte das Correntes (4 telas): o grande abismo. Dois caminhos:
@@ -239,3 +244,17 @@ func _run() -> void:
 	hang("deco_estandarte.png", cx(15), fy(-6))
 	finish("ruinas_09_visao.tscn", 24, fy(-6.5), fy(9))
 	quit()
+
+## Parede lisa (só a Garra sobe), feita para as Cavernas: os tiles continuam sólidos e um CavernasTileArt
+## ("lisa", grupo `parede_lisa`) desenha a pedra polida com riscos de garra por cima. Coluna `c`, linhas r0..r1.
+func smooth_wall(c: int, r0: int, r1: int) -> void:
+	var art := Node2D.new()
+	art.name = "TravaLisa"
+	art.set_script(load("res://scripts/world/cavernas_tile_art.gd"))
+	art.position = Vector2(0, 11)
+	own(art, room)
+	art.set("kind", "lisa")
+	var list: Array[Vector2i] = []
+	for r in range(r0, r1 + 1):
+		list.append(Vector2i(c, r))
+	art.set("cells", list)

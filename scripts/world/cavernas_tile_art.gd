@@ -8,6 +8,8 @@ class_name CavernasTileArt
 ##   "espelho" cristal que reflete (teto do Salão dos Espelhos): ciano claro com brilho
 ## O gerador põe um nó destes por tipo, com as células. Fica na mesma posição do Terrain (y = 11).
 ## Quando a arte do tileset das Cavernas chegar, este nó some e o tileset desenha tudo.
+## As paredes lisas ficam no grupo `parede_lisa` (a Garra do player pergunta `is_smooth(posição)`); servem
+## também fora das Cavernas (o nicho da Garra no Salão das Ruínas).
 
 @export var kind: String = "lisa"
 @export var cells: Array[Vector2i] = []
@@ -16,7 +18,14 @@ const T := 32.0
 
 func _ready() -> void:
 	z_index = 2
+	if kind == "lisa":
+		add_to_group(&"parede_lisa")
 	queue_redraw()
+
+## A célula sob este ponto (coordenadas do mundo) é uma das paredes deste nó?
+func is_smooth(world_pos: Vector2) -> bool:
+	var local := to_local(world_pos)
+	return cells.has(Vector2i(floori(local.x / T), floori(local.y / T)))
 
 func _draw() -> void:
 	var group := {}
