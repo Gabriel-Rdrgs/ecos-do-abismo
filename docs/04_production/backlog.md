@@ -285,7 +285,7 @@ Ver `docs/05_ai_handoffs/trabalho_paralelo.md`.
 - [x] Fundo das Cavernas com as 6 camadas de arte (C0, C1b, C1, C2, C3, C4): repetem na horizontal e somem em cima e embaixo nas salas altas
 - [x] Terreno (T1), plataformas e beiral (T3), ícones da Garra e do Fragmento II, visão quadros 1–3 com a arte do dev
 - [ ] Integrar as travas (T4), as decorações (D1–D6), o portão (D7) e o túmulo (D8–D10); gerar o T2 (mais variação no terreno) e o quadro 4 da visão (originais em `assets/source/cavernas/`)
-- [ ] Amostras de rocha soltas para o terreno (3: camadas, 4: parede; prompts em `docs/05_ai_handoffs/prompts_arte_cavernas_refazer.md`): trocar os recortes da T0 no `processar_terreno.py` quando chegarem
+- [x] Amostras de rocha soltas para o terreno (3: camadas, 4: parede; prompts em `docs/05_ai_handoffs/prompts_arte_cavernas_refazer.md`): trocar os recortes da T0 no `processar_terreno.py` quando chegarem
 - [ ] Mapa do mundo com as Cavernas (`AREAS` do `build_world_map.gd`) quando a S4 tiver a `porta_dir`
 - [x] Lâminas Gêmeas: o túmulo da aprendiz (lore aprovada), "Tomar", cerimônia, item e save
 - [ ] Lâminas Gêmeas como arma: `data/weapons/laminas_gemeas.tres`, tela "nova arma" e troca na Âncora (depois do merge da Vila)

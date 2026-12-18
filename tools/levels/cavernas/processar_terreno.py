@@ -41,8 +41,11 @@ SAMPLE_PX_PER_GAME = 2000 / 1536 * 4
 TEX_SCALE = 2 / SAMPLE_PX_PER_GAME
 FLOOR_BOX = (960, 1960)   # colunas da faixa de chão (sem a parede da esquerda)
 FLOOR_DEPTH = 130         # px da amostra abaixo da linha do chão que entram na faixa
-ROCK_BOX = (780, 740, 1960, 970)
-WALL_BOX = (30, 140, 430, 640)
+# Amostras soltas (2ª rodada, prompts 3 e 4 de prompts_arte_cavernas_refazer.md), 2000 x 2000: já repetem na
+# horizontal; na vertical, o corte (y0, y1) é onde a linha de cima mais se parece com a de baixo.
+# Escala: px da imagem por px do jogo (os blocos ficam do tamanho dos da amostra T0).
+ROCK_SRC, ROCK_ROWS, ROCK_PX_PER_GAME = "cavernas_rocha_camadas.jpg", (16, 1560), 8.0
+WALL_SRC, WALL_ROWS, WALL_PX_PER_GAME = "cavernas_rocha_parede.jpg", (24, 1992), 10.0
 
 
 def _sample() -> np.ndarray:
@@ -60,12 +63,6 @@ def _opaque(a: np.ndarray) -> np.ndarray:
     return np.dstack([a, np.full(a.shape[:2], 255.0)])
 
 
-def _mirror_tile(a: np.ndarray) -> np.ndarray:
-    """Repete sem costura nas duas direções espelhando (a imagem + o espelho)."""
-    a = np.concatenate([a, a[:, ::-1]], axis=1)
-    return np.concatenate([a, a[::-1]], axis=0)
-
-
 def textures() -> None:
     s = _sample()
     mag = (s[..., 0] > 180) & (s[..., 2] > 180) & (s[..., 1] < 110)
@@ -79,17 +76,21 @@ def textures() -> None:
         strip[:, i] = s[top:top + FLOOR_DEPTH, x]
     strip = _scaled(strip)
     _save_rgba(make_tileable(_opaque(strip).astype(np.uint8), round(strip.shape[1] * 0.2)), OUT / "cavernas_tex_chao.png")
-    # encosta em camadas: repete nas duas direções misturando as bordas (sem espelho: o espelho
-    # desenhava arcos simétricos); o shader ainda desloca cada fileira para a repetição não alinhar
-    x0, y0, x1, y1 = ROCK_BOX
-    rock = _scaled(s[y0:y1, x0:x1])
-    rock = make_tileable(_opaque(rock).astype(np.uint8), round(rock.shape[1] * 0.2))
-    rock = make_tileable(np.ascontiguousarray(rock.transpose(1, 0, 2)), round(rock.shape[0] * 0.3))
-    rock = rock.transpose(1, 0, 2).astype(np.float64)
-    _save_rgba(rock.astype(np.uint8), OUT / "cavernas_tex_rocha.png")
-    x0, y0, x1, y1 = WALL_BOX
-    wall = _mirror_tile(_scaled(s[y0:y1, x0:x1]))
-    _save_rgba(_opaque(wall).astype(np.uint8), OUT / "cavernas_tex_parede.png")
+    # estratos (miolo do chão) e rocha da parede: as amostras soltas, em 2 px por px do jogo; a emenda
+    # vertical ainda é misturada numa faixa curta. O shader desloca cada fileira para a repetição não alinhar.
+    _save_rgba(_loose_tile(ROCK_SRC, ROCK_ROWS, ROCK_PX_PER_GAME), OUT / "cavernas_tex_rocha.png")
+    _save_rgba(_loose_tile(WALL_SRC, WALL_ROWS, WALL_PX_PER_GAME), OUT / "cavernas_tex_parede.png")
+
+
+def _loose_tile(name: str, rows: tuple, px_per_game: float) -> np.ndarray:
+    img = Image.open(SRC / name).convert("RGB")
+    img = img.crop((0, rows[0], img.width, rows[1]))
+    k = 2.0 / px_per_game
+    img = img.resize((round(img.width * k), round(img.height * k)), Image.LANCZOS)
+    a = _opaque(np.asarray(img).astype(np.float64)).astype(np.uint8)
+    band = max(4, round(a.shape[0] * 0.06))
+    a = make_tileable(np.ascontiguousarray(a.transpose(1, 0, 2)), band).transpose(1, 0, 2)
+    return np.ascontiguousarray(a)
 
 
 def _mold_rock(name: str) -> np.ndarray:
