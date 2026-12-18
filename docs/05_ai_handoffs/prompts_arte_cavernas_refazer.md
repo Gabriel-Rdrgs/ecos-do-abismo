@@ -64,3 +64,41 @@ A GATE made of raw crystal that grew across a narrow rock passage: a vertical wa
 
 **Confira antes de salvar:** nada de rocha em cima ou embaixo; o cristal encosta nas duas bordas; a coluna ocupa a
 metade do meio de cada quadro (1 tile de largura em 2).
+
+---
+
+# 2ª rodada (18/12): amostras de rocha para o terreno
+
+O T1 e o portão já chegaram e estão no jogo. O terreno agora é pintado por um shader com recortes da amostra T0,
+mas a amostra é pequena demais para o miolo da rocha: a faixa de estratos tem só uns 50 px do jogo de altura (em chão
+grosso as fileiras aparecem como linhas repetidas) e a rocha da parede foi espelhada (fica simétrica). Por isso, **duas
+texturas soltas, que repetem sozinhas**. A 3 é a principal; a 4 melhora as paredes e o teto.
+
+Para as duas:
+- Anexe `assets/source/cavernas/cavernas_material_amostra.jpg` (a T0) como **referência de estilo e cor**, não de
+  composição: a imagem nova é só o material, sem cena.
+- **Quadrada, 2048 x 2048**, em PNG. Nada de magenta: a imagem é toda rocha, de borda a borda.
+- Antes de salvar, teste se repete: no editor, coloque duas cópias lado a lado e uma em cima da outra. A emenda não
+  pode aparecer (se aparecer pouco, tudo bem: eu misturo as bordas no processamento).
+- Se o gerador puser um "chão", um horizonte, uma luz forte de um lado ou bordas escurecidas (vinheta), peça de novo:
+  a luz tem que ser igual na imagem toda.
+
+## 3. Rocha em camadas (miolo do chão): `cavernas_rocha_camadas.png`
+
+```
+Seamless tileable texture, 2048x2048, square. A flat, straight-on side view of a cut cliff face of layered sedimentary rock, filling the ENTIRE image edge to edge: NO floor, NO sky, NO horizon, NO cave opening, NO scene, NO perspective, NO vignette. Hand-painted 2D game art in the exact style of the attached reference image: clean dark ink outlines, flat painted shading, slightly cel-shaded, the same brushwork and level of detail as the cliff below the floor in the reference.
+
+Horizontal rock strata of VARIED thickness (from thin 40 px seams to thick 300 px bands), slightly wavy and uneven, never perfectly straight or evenly spaced. The bands are broken into irregular blocks by vertical and diagonal cracks, with a few small pebbles and chipped edges. Palette: cold desaturated greys, faded black, muted mineral brown and dusty umber, like the reference; alternate grey and brown bands. A few thin glowing spectral teal veins (#3fd6c8, used sparingly, maybe 4 to 6 small veins in the whole image) running through the cracks. No large crystals, no gems, no moss, no plants, no bones, no text.
+
+Even, soft, frontal lighting across the whole image: no light source, no strong shadow on one side, no dark corners. Medium-dark overall value (the rock sits behind the bright player character and must not compete with it). The left edge must continue seamlessly into the right edge, and the top edge into the bottom edge.
+```
+
+## 4. Rocha da parede (paredes e teto): `cavernas_rocha_parede.png` (opcional)
+
+```
+Seamless tileable texture, 2048x2048, square. A flat, straight-on view of a natural cave wall made of large angular rock slabs and boulders packed together, filling the ENTIRE image edge to edge: NO floor, NO ceiling edge, NO cave opening, NO scene, NO perspective, NO vignette. Hand-painted 2D game art in the exact style of the attached reference image: clean dark ink outlines, flat painted shading, slightly cel-shaded, the same look as the rock wall on the left side of the reference.
+
+Irregular blocky rock plates of different sizes (from 120 px to 500 px), separated by dark cracks, with chipped edges and faint rust-brown stains. No symmetry, no repeating shapes. Palette: cold desaturated greys, faded black, muted mineral brown, like the reference. Only 3 or 4 SMALL clusters of glowing spectral teal crystals (#3fd6c8), each no bigger than 120 px, spread far apart. No large crystals, no moss, no plants, no bones, no text.
+
+Even, soft, frontal lighting across the whole image: no light source, no strong shadow on one side, no dark corners. Medium-dark overall value. The left edge must continue seamlessly into the right edge, and the top edge into the bottom edge.
+```
