@@ -32,12 +32,18 @@ class_name DoorDepth
 @export var front_region: Rect2 = Rect2()
 @export var front_tint: Color = Color.WHITE
 @export var front_offset: Vector2 = Vector2.ZERO
+## Quando não há `front_texture` própria (ex.: poterna ou arco de saída), desenha um batente de pedra
+## em código na frente do player (z_index = 2) no lado `near_side`.
+@export var procedural_front_jamb: bool = false
+@export var jamb_width: float = 20.0
+@export var jamb_color: Color = Color(0.24, 0.23, 0.23, 1.0)
 @export var shadow_tint: Color = Color(0.42, 0.41, 0.46, 1.0)
 @export var shadow_width: float = 128.0
 @export var active: bool = true
 
 var _back_sprite: Sprite2D = null
 var _front_sprite: Sprite2D = null
+var _front_jamb: Node2D = null
 var _area: Area2D = null
 var _tracked_player: Player = null
 
@@ -65,24 +71,49 @@ func _build_back() -> void:
 
 
 func _build_front() -> void:
-	if front_texture == null:
-		return
-	_front_sprite = Sprite2D.new()
-	_front_sprite.name = "BatenteFrente"
-	_front_sprite.texture = front_texture
-	_front_sprite.z_index = 2
-	_front_sprite.z_as_relative = false
-	_front_sprite.modulate = front_tint
-	var src_h := float(front_texture.get_height())
-	if front_region.size.x > 0.0 and front_region.size.y > 0.0:
-		_front_sprite.region_enabled = true
-		_front_sprite.region_rect = front_region
-		src_h = front_region.size.y
-	var s := front_height / maxf(src_h, 1.0)
-	_front_sprite.scale = Vector2(s, s)
-	_front_sprite.offset = Vector2(0.0, -src_h * 0.5)
-	_front_sprite.position = front_offset
-	add_child(_front_sprite)
+	if front_texture != null:
+		_front_sprite = Sprite2D.new()
+		_front_sprite.name = "BatenteFrente"
+		_front_sprite.texture = front_texture
+		_front_sprite.z_index = 2
+		_front_sprite.z_as_relative = false
+		_front_sprite.modulate = front_tint
+		var src_h := float(front_texture.get_height())
+		if front_region.size.x > 0.0 and front_region.size.y > 0.0:
+			_front_sprite.region_enabled = true
+			_front_sprite.region_rect = front_region
+			src_h = front_region.size.y
+		var s := front_height / maxf(src_h, 1.0)
+		_front_sprite.scale = Vector2(s, s)
+		_front_sprite.offset = Vector2(0.0, -src_h * 0.5)
+		_front_sprite.position = front_offset
+		add_child(_front_sprite)
+	elif procedural_front_jamb:
+		_front_jamb = Node2D.new()
+		_front_jamb.name = "BatenteFrentePedra"
+		_front_jamb.z_index = 2
+		_front_jamb.z_as_relative = false
+		_front_jamb.draw.connect(_draw_front_jamb)
+		add_child(_front_jamb)
+		_front_jamb.queue_redraw()
+
+
+func _draw_front_jamb() -> void:
+	var hw := opening_size.x * 0.5
+	var h := opening_size.y
+	var x0 := hw if near_side > 0 else -hw - jamb_width
+	var outline := Color(jamb_color.r * 0.42, jamb_color.g * 0.42, jamb_color.b * 0.44, jamb_color.a)
+	var hi := Color(minf(jamb_color.r * 1.28, 1.0), minf(jamb_color.g * 1.26, 1.0), minf(jamb_color.b * 1.22, 1.0), jamb_color.a)
+	_front_jamb.draw_rect(Rect2(x0, -h, jamb_width, h), jamb_color)
+	# Fio de luz na borda interna do batente (lado que olha para o vão)
+	var inner_x := x0 if near_side > 0 else x0 + jamb_width - 2.0
+	_front_jamb.draw_rect(Rect2(inner_x, -h, 2.0, h), hi)
+	# Juntas horizontais de blocos de pedra
+	var y := -24.0
+	while y > -h + 8.0:
+		_front_jamb.draw_line(Vector2(x0 + 1.0, y), Vector2(x0 + jamb_width - 1.0, y), outline, 1.5)
+		y -= 24.0
+	_front_jamb.draw_rect(Rect2(x0, -h, jamb_width, h), outline, false, 2.0)
 
 
 func _build_area() -> void:

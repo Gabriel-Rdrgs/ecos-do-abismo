@@ -82,6 +82,7 @@ func _run() -> void:
 	# a casa do Coletor, arrombada: a porta (no desenho, 45 px à esquerda do meio, na escala 1) leva ao porão
 	prop("casa_coletor", mx(8), fy(23), true, false, COLETOR_SIZE)
 	var door_x := mx(8) - 45.0 * COLETOR_SIZE
+	door_depth_simple("PortaDoColetorProfundidade", door_x, fy(23), Vector2(44.0, 72.0), 1, false, 10.0, Color(0.24, 0.21, 0.19, 1.0), 76.0)
 	passage("PortaDoColetor", door_x, fy(23), "vila_04_porao.tscn", "do_porao", "Entrar")
 	entry("da_rua", Vector2(door_x, py(23)), 1, 0.0)
 	dalia_door(96, 11)
@@ -94,6 +95,8 @@ func _run() -> void:
 	begin_room("Vila03Capela", "03_capela.txt")
 	door_right(72, 20, "vila_02_ruas.tscn")
 	door_left(8, "vila_05_ponte.tscn")
+	door_depth_simple("SaidaCapelaDirProfundidade", cx(72) - 24.0, fy(20), Vector2(60.0, 118.0), 1, true, 22.0, Color(0.24, 0.23, 0.24, 1.0) * back_tint(), 96.0)
+	door_depth_simple("SaidaCapelaEsqProfundidade", cx(0) + 24.0, fy(8), Vector2(60.0, 118.0), -1, true, 22.0, Color(0.24, 0.23, 0.24, 1.0) * back_tint(), 96.0)
 	prop("altar_capela", cx(40), fy(20))
 	prop("banco_capela", cx(48), fy(20))
 	prop("banco_virado", cx(56), fy(20))
@@ -115,7 +118,25 @@ func _run() -> void:
 	indoor("porao")
 	begin_room("Vila04Porao", "04_porao.txt")
 	# o patamar no alto do poço (col. 64–69, chão 5): a escada que sobe para a casa do Coletor (V2)
-	prop("porta_dalia", cx(67), fy(5), true)
+	var escada_tex: Texture2D = load(VILA_ART + "porta_dalia.png")
+	var escada_depth := Node2D.new()
+	escada_depth.name = "EscadaDoColetorProfundidade"
+	escada_depth.set_script(load("res://scripts/world/door_depth.gd"))
+	escada_depth.position = Vector2(cx(67), fy(5))
+	escada_depth.set("opening_size", Vector2(44.0, 74.0))
+	escada_depth.set("near_side", 1)
+	escada_depth.set("bevel_width", 12.0)
+	escada_depth.set("back_texture", escada_tex)
+	escada_depth.set("back_height", 85.5)
+	escada_depth.set("back_offset", Vector2(0.0, BACK_SINK + float(ART_FOOT.get("porta_dalia", 0.0))))
+	escada_depth.set("back_tint", back_tint())
+	escada_depth.set("front_texture", escada_tex)
+	escada_depth.set("front_region", Rect2(116.0, 0.0, 50.0, 171.0))
+	escada_depth.set("front_height", 85.5)
+	escada_depth.set("front_offset", Vector2(29.0, BACK_SINK + float(ART_FOOT.get("porta_dalia", 0.0))))
+	escada_depth.set("front_tint", back_tint().lerp(Color.WHITE, 0.22))
+	escada_depth.set("shadow_width", 82.0)
+	own(escada_depth, room.get_node("DecorBack"))
 	passage("EscadaDoColetor", cx(67), fy(5), "vila_02_ruas.tscn", "da_rua", "Subir")
 	entry("do_porao", Vector2(cx(66), py(5)), -1, 0.0)
 	carrasco_arena(50, 53, 6, 9, 28, 20)
@@ -215,7 +236,7 @@ func carrasco_arena(gate_c0: int, gate_c1: int, stone_c0: int, stone_c1: int, ke
 	var c: Vector2i = cells_of("C")[0]
 	var boss: Node = inst(CARRASCO, room, "Carrasco", Vector2(mx(c.x), fy(c.y + 1) - 1))
 	portcullis("PortaoDaArena", gate_c0, gate_c1, floor_row, boss, true, true)
-	portcullis("PortaoDaPedra", stone_c0, stone_c1, floor_row, boss, false, false)
+	portcullis("PortaoDaPedra", stone_c0, stone_c1, floor_row, boss, false, true)
 	var key: Node = inst("res://scenes/world/ability_pickup.tscn", room.get_node("Items"), "ChaveDoElevador",
 		Vector2(mx(key_c), fy(floor_row) - 40))
 	key.set("ability_id", &"chave_elevador")
@@ -231,13 +252,48 @@ func carrasco_arena(gate_c0: int, gate_c1: int, stone_c0: int, stone_c1: int, ke
 	drop.set("boss", boss)
 	drop.set("pickup", key)
 
+## Atalho para DoorDepth com batente de pedra em código (poterna, porta arrombada e arcos de saída da Capela).
+func door_depth_simple(node_name: String, x: float, floor_y: float, opening: Vector2, near_side: int, arch: bool, jamb_w: float, jamb_col: Color, shadow_w: float) -> Node2D:
+	var d := Node2D.new()
+	d.name = node_name
+	d.set_script(load("res://scripts/world/door_depth.gd"))
+	d.position = Vector2(x, floor_y)
+	d.set("opening_size", opening)
+	d.set("near_side", near_side)
+	d.set("arch_top", arch)
+	d.set("bevel_width", 16.0)
+	d.set("procedural_front_jamb", true)
+	d.set("jamb_width", jamb_w)
+	d.set("jamb_color", jamb_col)
+	d.set("shadow_width", shadow_w)
+	own(d, room.get_node("DecorBack"))
+	return d
+
 ## Muralha da V1: o portão pintado (VilaGate no lugar da PortaTrancada1: portão fechado na porta, o aberto no
 ## fundo), as ameias em cima da muralha (colunas w0..w1) e a face do adarve (a0..a1). Ameias e adarve ficam num nó
 ## próprio ("Muralha"): são a face da pedra do mapa, não decoração apoiada no chão.
 func city_wall(w0: int, w1: int, a0: int, a1: int, floor_row: int) -> void:
 	var x := (cx(w0) + cx(w1 + 1)) / 2.0
-	var open_art := prop("portao_aberto", x, fy(floor_row), true)
-	open_art.name = "PortaoAberto"
+	var gate_tex: Texture2D = load(VILA_ART + "portao_aberto.png")
+	var open_depth := Node2D.new()
+	open_depth.name = "PortaoAberto"
+	open_depth.set_script(load("res://scripts/world/door_depth.gd"))
+	open_depth.position = Vector2(x, fy(floor_row))
+	open_depth.set("opening_size", Vector2(70.0, 124.0))
+	open_depth.set("arch_top", true)
+	open_depth.set("near_side", 1)
+	open_depth.set("bevel_width", 18.0)
+	open_depth.set("back_texture", gate_tex)
+	open_depth.set("back_height", 162.5)
+	open_depth.set("back_offset", Vector2(0.0, BACK_SINK))
+	open_depth.set("back_tint", back_tint())
+	open_depth.set("front_texture", gate_tex)
+	open_depth.set("front_region", Rect2(263.0, 0.0, 121.0, 325.0))
+	open_depth.set("front_height", 162.5)
+	open_depth.set("front_offset", Vector2(65.75, BACK_SINK))
+	open_depth.set("front_tint", back_tint().lerp(Color.WHITE, 0.2))
+	open_depth.set("shadow_width", 136.0)
+	own(open_depth, room.get_node("DecorBack"))
 	var gate: Node = room.get_node("PortaTrancada1")
 	var side: int = gate.get("open_side")
 	gate.set_script(load("res://scripts/world/vila_gate.gd")) # troca o script: os exports voltam ao padrão
@@ -252,13 +308,15 @@ func city_wall(w0: int, w1: int, a0: int, a1: int, floor_row: int) -> void:
 	ameias.position = Vector2(x, fy(floor_row) - 32.0 * 9.0 + 4.0)
 	# a poterna (arco de 4 tiles livres) sob o adarve, atrás do player até chegar a arte pintada;
 	# nome "Sustentacao..." em DecorBack informa ao verificador estrutural que os pilares apoiam o adarve
+	var arch_x := (cx(a0) + cx(a1 + 1)) / 2.0
 	var arch := Node2D.new()
 	arch.name = "SustentacaoPoterna"
 	arch.set_script(load("res://scripts/world/vila_poterna_arch.gd"))
-	arch.position = Vector2((cx(a0) + cx(a1 + 1)) / 2.0, fy(floor_row))
+	arch.position = Vector2(arch_x, fy(floor_row))
 	arch.set("width", float(a1 - a0 + 1) * 32.0)
 	arch.set("height", 128.0)
 	own(arch, room.get_node("DecorBack"))
+	door_depth_simple("PoternaProfundidade", arch_x, fy(floor_row), Vector2(112.0, 118.0), 1, true, 18.0, Color(0.27, 0.26, 0.25, 1.0), 140.0)
 	# a face do adarve na frente da pedra da passarela (2 tiles de altura: linhas 6–7), sem cobrir o arco
 	var front := Node2D.new()
 	front.name = "Adarve"
@@ -267,7 +325,7 @@ func city_wall(w0: int, w1: int, a0: int, a1: int, floor_row: int) -> void:
 	adarve.region_enabled = true
 	adarve.region_rect = Rect2(0, 0, adarve.texture.get_width(), 128)
 	adarve.offset.y = 64.0
-	adarve.position = Vector2((cx(a0) + cx(a1 + 1)) / 2.0, fy(floor_row) - 32.0 * 6.0 - 4.0)
+	adarve.position = Vector2(arch_x, fy(floor_row) - 32.0 * 6.0 - 4.0)
 
 ## Sprite de uma peça da Vila (escala do jogo), com o pé no ponto do nó, dentro de `parent`.
 func _face_sprite(file: String, parent: Node) -> Sprite2D:

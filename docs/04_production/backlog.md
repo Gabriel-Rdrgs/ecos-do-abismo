@@ -282,6 +282,7 @@ Ver `docs/05_ai_handoffs/trabalho_paralelo.md`.
 
 - [x] Vila sem volta em 2 pontos (portão da V1 e guarita da V5) + vale da Ponte com névoa: poterna na V1, plinto one-way da torre, beirais esquerdos da guarita na V5, `KillZone.fire = false`, `vila_route_check` com ida e volta até a Torre do Sino (`feat/vila-dalia`)
 - [x] Arco da Dália, acabamento e mais inimigos na Vila: arco completo (`VilaDaliaDoor`, `VilaCaixa17`, `cavalinho_de_madeira`, `tests/vila_dalia_check.gd`), prompts P1c/P2b, lampiões/atmosfera viva e 9 novos inimigos + Mariposas (`feat/vila-dalia`)
+- [x] Equilíbrio das armas (`mercy_multiplier`, `enchant_flat_scale`, Machado calibrado), legibilidade do Carrasco (hitboxes encostadas na arte, rastros, brasas/faíscas orgânicas e corrente forjada em 3 tons) e portais com profundidade lateral 3D (`DoorDepth` em todos os portais da Vila) (`feat/vila-dalia`)
 
 ### Cavernas de Cristal (`feat/cavernas`)
 - [ ] Layout das Cavernas (aprovado pelo dev) e as salas
