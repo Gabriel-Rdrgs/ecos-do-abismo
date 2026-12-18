@@ -71,7 +71,7 @@ func _run() -> void:
 	for c in range(12, 20):
 		layer.set_cell(Vector2i(c, -51), 0, SOLID) # entulho na boca do Arquivo
 	light_shaft(cx(16), fy(-50), fy(6))
-	crystals([[24, 6, false], [8, 6, false], [3, -21, false], [29, -35, false]])
+	crystals([[24, 6, false], [8, 6, false], [3, -24, false], [29, -38, false]])
 	finish("cavernas_03_poco.tscn", 32, fy(-50.5), fy(9.5))
 
 	# K4. Laboratório: o cruzamento do braço de baixo. Nara num canto (lugar vazio, falas do chat A), o cristal

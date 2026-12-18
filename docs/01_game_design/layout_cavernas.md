@@ -86,7 +86,7 @@ Por sala, a regra "um de cada" vale **em cada sala com luta** (K1, K4, K5, K6), 
 | Regra | Como as Cavernas cumprem |
 |---|---|
 | Nada flutua | prateleiras e beirais presos nas paredes (K1, K2, K5); os beirais soltos (`-`) são vigas de mina, presas por escoras na arte; o corredor dos espelhos (K6) desce do teto; a bancada caída (K4) apoia no chão; os pilares da arena (K7) saem do chão |
-| Nada "recortado por um quadrado" | as pedras salientes do K3 saem da parede; os nichos (K1, K3) são cavados na rocha; o gelo do K8 é parte do chão |
+| Nada "recortado por um quadrado" | as vigas de descanso do K3 saem da parede; os nichos (K1, K3) são cavados na rocha; o gelo do K8 é parte do chão |
 | Máx. ~4 correntes por tela | as Cavernas **não usam correntes** (é mina, não ruína): vigas de madeira com escoras no lugar |
 | Quem cai sempre volta | não há abismo (`KillZone`). Cada queda de poço tem o **Sopro do Eco** de volta (K1↔K4, K4↔K6, K6↔K8) ou beirais; a **única** queda sem volta imediata é a do chefe (K5 → K7), que se abre na hora da luta e se sobe com a Garra |
 | Cura é rara | 2 Veios de Âmbar: fundo do K8 (beco) e o canto escuro do K5 (Lamparina). Proposta: um 3º na alcova do K3 (Garra) |
@@ -103,9 +103,10 @@ conferiu em 17/12 e os degraus foram corrigidos). Vão sem dash ≤ ~6,5 tiles; 
 Coordenadas: `fy(r) = 11 + 32r` (topo do chão da linha r), player em pé em `fy(r) − 28`, centro da coluna `32c + 16`.
 Poço com Sopro do Eco: o beiral de baixo fica **3 linhas** abaixo da boca (como no Santuário).
 
-**Garra** (ainda não existe no player; ver seção 6): agarrar a parede e escorregar devagar, pular da parede para o
+**Garra** (`PlayerClaw`, 18/12): agarrar a parede e escorregar devagar, pular da parede para o
 outro lado ou para cima. A subida "de Garra" usa **chaminés de 4 tiles** (pula-se de uma parede para a outra) e
-**paredes altas com pedras salientes** a cada ~12 linhas (descanso). Os lugares da Garra ficam **10 ou mais linhas**
+**paredes altas com vigas atravessáveis** (`-`) a cada ~12 linhas (descanso: passa-se por baixo subindo e para-se em cima;
+um bloco sólido grudado na parede lisa bloquearia a subida, porque o pulo da parede sobe ~3 linhas). Os lugares da Garra ficam **10 ou mais linhas**
 acima do ponto mais alto que se alcança sem ela.
 
 ## 5. As salas
@@ -244,7 +245,9 @@ Portas, poços, Sopro do Eco, letreiros, lápides e decoração ficam no código
 - **O que o jogador vê:** um poço vertical de cristal claro, com a Âncora no fundo e **páginas soltas caindo** devagar lá do
   alto, onde uma luz quente (dourada, de lamparina) aparece numa abertura. As paredes são lisas e brilham.
 - **Caminho:** entra embaixo (chão 6), descansa. Duas vigas (linhas 3 e 0) sobem um pouco; dali para cima, só com a
-  **Garra**: as duas paredes lisas, com pedras salientes (linhas −24 e −38) para descansar.
+  **Garra**: as duas paredes lisas, com vigas atravessáveis (linhas −24 e −38) para descansar. À direita, duas vigas
+  (linhas 0 e 3) levam do chão à parede; à esquerda, um degrau de pedra no chão (cols. 6–7) e uma viga no batente
+  da porta (linha 1, batente liso).
 - **Com a Garra:** uma **alcova** na parede esquerda (linha −27) com um Veio de Âmbar (ou o cristal da Nara: seção 8),
   e a **boca do Arquivo** no alto (col. 12–19), fechada por entulho até o Arquivo Silente existir.
 - **Saídas:** esquerda → K2; alto → Arquivo Silente, sala Q1 (Garra; **fechada** nesta rodada).
@@ -581,7 +584,7 @@ Portas, poços, Sopro do Eco, letreiros, lápides e decoração ficam no código
 | **Lugar de NPC** | `NpcSpot` (já existe) com `npc_id = "nara"` (K4) e `"elowen"` (K6), vazios. O chat A põe os NPCs | gerador |
 | **Inimigos e chefes** | Golem, Eco Retido, Prisma, Lapidário, Cristal Vivo, como **subclasses** de `EnemyBase` (não mexo nele; o ritmo "segurado" usa o que o chat B acrescentar, ou fica na subclasse) | `scripts/enemy/cavernas_*.gd` |
 | **Garra (lado do chefe)** | a cerimônia, a habilidade `"garra"` na lista de habilidades do save (`abilities`, como o Dash) e a dica | K7 |
-| **Garra (lado do player)** | agarrar, escorregar, pular da parede. **Só depois do merge do chat B** (`scripts/player/**`) | `scripts/player/` |
+| **Garra (lado do player)** | agarrar, escorregar, pular da parede (✅ 18/12, `scripts/player/player_claw.gd`, teste `garra_check`) | `scripts/player/` |
 | **Teste de rota** | `tests/cavernas_route_check.gd`: S4 → K1 → K4 → K5 (descansa) → K7 → vence o chefe (teste dá dano direto) → sobe com a Garra ao K5; e K1 → K2 → (a arena tranca; Lapidário vencido pelo teste) → K3 | `tests/` |
 | **Teste de salas** | todas abrem, as portas apontam para salas e entradas que existem, ninguém nasce dentro de parede | `tests/cavernas_rooms_check.gd` |
 

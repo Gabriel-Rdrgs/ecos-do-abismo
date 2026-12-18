@@ -99,6 +99,8 @@ const K2_BACK := [
 	["exit", "move_left", "cavernas_01_galeria.tscn"],
 ]
 const K3_REST := [
+	["walk", 5],
+	["hop", "move_right", 4, 6, 7, "degrau de pedra (dele se sobe à viga da Garra)"],
 	["walk", 14],
 	["rest"],
 ]
