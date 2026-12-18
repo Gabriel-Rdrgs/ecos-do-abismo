@@ -10,10 +10,8 @@
 **Status (18/12):**
 - ✅ R (folha de referência), A1 (ícone) e A3 (deitadas no túmulo) gerados e no jogo
   (`tools/levels/cavernas/processar_laminas.py`).
-- ✅ A2, LX1, LX2, LX4–LX8 e LM1–LM8 no jogo (18/12): folha `assets/sprites/player/ecovagante_laminas_sheet.png`
+- ✅ A2, LX1–LX8 e LM1–LM8 no jogo (18/12): folha `assets/sprites/player/ecovagante_laminas_sheet.png`
   montada por `tools/levels/cavernas/processar_laminas_player.py`.
-- ⬜ **LX3 (o pesado)**: falta. Até chegar, a linha do pesado usa os quadros do 1º corte. Quando chegar, salvar em
-  `assets/source/ecovagante_laminas_pesado_tira.jpg` e rodar o script de novo (ele usa a tira sozinho).
 
 **Lore que guia a arte:** as Lâminas eram de uma **aprendiz dos Oráculos** e são de cristal de verdade (teal-claro,
 translúcido). O Eco-Vagante **aprende a forma** delas: na mão do player, elas são **espectrais**, no mesmo teal
@@ -43,7 +41,7 @@ Salve em `assets/source/` (junto das tiras da espada e do machado) com o nome in
 | A3 | As lâminas deitadas no túmulo (✅) | túmulo da aprendiz (K2) |
 | LX1 | Corte com a lâmina da frente | `blades_attack` (golpes 1, 3 e 5) |
 | LX2 | Corte com a lâmina de trás | `blades_attack_2` (golpes 2 e 4) |
-| LX3 | Pesado: estocada dupla que avança (⬜ **falta**) | `attack_heavy` da folha das lâminas |
+| LX3 | Pesado: estocada dupla que avança (✅) | `attack_heavy` da folha das lâminas |
 | LX4 | Para cima: dois cortes cruzados | `attack_up` |
 | LX5 | Para baixo no ar + pogo (baixo e rápido) | `attack_down`, `pogo` |
 | LX6 | Parry (guarda em X, aparou ×2, errou ×2) | `parry` |

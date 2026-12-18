@@ -52,7 +52,7 @@ ROWS = [
     ("pogo", "baixo_pogo", 6, [3, 4, 5], 460, ("AIR",)),
     ("wake", None, 0, None, 0, ()),
     ("wake_end", None, 0, None, 0, ()),
-    ("attack_heavy", "pesado", 6, None, 450, ()) if HEAVY.exists()
+    ("attack_heavy", "pesado", 6, None, 283, ()) if HEAVY.exists()
     else ("attack_heavy", "golpe1", 4, [0, 0, 1, 1, 2, 3], 450, ()),
     ("mercy_oco", "misericordia_chao", 6, None, 295, ()),
     ("mercy_mariposa", "misericordia_voadores", 6, None, 295, ()),

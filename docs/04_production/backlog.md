@@ -302,7 +302,7 @@ Ver `docs/05_ai_handoffs/trabalho_paralelo.md`.
 - [x] Lâminas Gêmeas: o túmulo da aprendiz (lore aprovada), "Tomar", cerimônia, item e save
 - [x] Lâminas Gêmeas como arma: `data/weapons/laminas_gemeas.tres` (combo de 5, pesado que avança 2 tiles, dash que corta a recuperação, parry que quebra menos), tela "Nova arma" e troca na Âncora (teste `laminas_check`)
 - [x] Folha do Vagante com as Lâminas (LX1, LX2, LX4–LX8, LM1–LM8) e emblema (A2) no jogo
-- [ ] Tira do pesado das Lâminas (LX3): até chegar, o pesado usa os quadros do 1º corte
+- [x] Tira do pesado das Lâminas (LX3)
 - [x] Garra numa área antiga: torre lisa + nicho com Fragmento de Memória no Salão das Ruínas (dev aprovou em 18/12)
 - [ ] Depois (fora desta rodada): melhoria da Garra que deixa escalar qualquer parede (dev, 17/12; onde, a decidir)
 
