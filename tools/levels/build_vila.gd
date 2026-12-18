@@ -214,8 +214,8 @@ func carrasco_arena(gate_c0: int, gate_c1: int, stone_c0: int, stone_c1: int, ke
 		return
 	var c: Vector2i = cells_of("C")[0]
 	var boss: Node = inst(CARRASCO, room, "Carrasco", Vector2(mx(c.x), fy(c.y + 1) - 1))
-	portcullis("PortaoDaArena", gate_c0, gate_c1, floor_row, boss, true)
-	portcullis("PortaoDaPedra", stone_c0, stone_c1, floor_row, boss, false)
+	portcullis("PortaoDaArena", gate_c0, gate_c1, floor_row, boss, true, true)
+	portcullis("PortaoDaPedra", stone_c0, stone_c1, floor_row, boss, false, false)
 	var key: Node = inst("res://scenes/world/ability_pickup.tscn", room.get_node("Items"), "ChaveDoElevador",
 		Vector2(mx(key_c), fy(floor_row) - 40))
 	key.set("ability_id", &"chave_elevador")
@@ -324,20 +324,38 @@ func moth(c: int, row: int) -> void:
 
 ## Portão de grade sob a verga das colunas c0..c1 (o vão de 4 tiles até o chão floor_row): o VilaArenaGate (com
 ## a colisão e a grade fechada) e, no fundo, a moldura com a grade levantada (aparece quando ele abre).
-func portcullis(node_name: String, c0: int, c1: int, floor_row: int, boss: Node, starts_open: bool) -> void:
+func portcullis(node_name: String, c0: int, c1: int, floor_row: int, boss: Node, starts_open: bool, with_depth: bool = false) -> void:
 	var x := (cx(c0) + cx(c1 + 1)) / 2.0
-	var frame := prop("grade_aberta", x, fy(floor_row), true)
-	frame.name = node_name + "Moldura"
-	var s := 128.0 / frame.texture.get_height()
-	frame.scale = Vector2(s, s)
-	frame.offset = Vector2(0, -frame.texture.get_height() / 2.0)
-	frame.position = Vector2(x, fy(floor_row) + 2.0)
+	var open_node: Node2D
+	if with_depth:
+		var depth := Node2D.new()
+		depth.name = node_name + "Profundidade"
+		depth.set_script(load("res://scripts/world/door_depth.gd"))
+		depth.position = Vector2(x, fy(floor_row))
+		depth.set("opening_size", Vector2(96.0, 118.0))
+		depth.set("bevel_width", 13.0)
+		depth.set("front_texture", load(VILA_ART + "grade_aberta.png"))
+		depth.set("front_height", 128.0)
+		depth.set("front_offset", Vector2(0.0, 2.0))
+		depth.set("front_tint", back_tint().lerp(Color.WHITE, 0.22))
+		depth.set("shadow_width", 138.0)
+		room.add_child(depth)
+		own(depth, room)
+		open_node = depth
+	else:
+		var frame := prop("grade_aberta", x, fy(floor_row), true)
+		frame.name = node_name + "Moldura"
+		var s := 128.0 / frame.texture.get_height()
+		frame.scale = Vector2(s, s)
+		frame.offset = Vector2(0, -frame.texture.get_height() / 2.0)
+		frame.position = Vector2(x, fy(floor_row) + 2.0)
+		open_node = frame
 	var gate: Node = inst("res://scenes/world/boss_gate.tscn", room, node_name, Vector2(x, fy(floor_row) - 64))
 	gate.set_script(load("res://scripts/world/vila_arena_gate.gd"))
 	gate.set("boss", boss)
 	gate.set("starts_open", starts_open)
 	gate.set("closed_art", load(VILA_ART + "grade_fechada.png"))
-	gate.set("open_art", gate.get_path_to(frame))
+	gate.set("open_art", gate.get_path_to(open_node))
 	(gate as CanvasItem).modulate = back_tint()
 
 ## Fachada de casa com venezianas que fecham quando o player chega (VilaShutters), com o meio na coluna c e o pé
