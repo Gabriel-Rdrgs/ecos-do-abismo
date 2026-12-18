@@ -1,7 +1,9 @@
 [gd_resource type="Resource" script_class="WeaponData" format=3]
 
 [ext_resource type="Script" path="res://scripts/systems/weapon_data.gd" id="1_w"]
-[ext_resource type="Texture2D" path="res://assets/sprites/world/vila/machado_asper.png" id="2_icon"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/vila/machado_asper_icone.png" id="2_icon"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/vila/machado_asper_emblema.png" id="3_emblem"]
+[ext_resource type="Texture2D" path="res://assets/sprites/player/ecovagante_machado_sheet.png" id="4_sheet"]
 
 [resource]
 script = ExtResource("1_w")
@@ -10,6 +12,7 @@ display_name = "Machado de Ásper"
 description = "Lento e pesado. Dois golpes largos; o pesado afunda no chão e solta uma onda curta. Tira muito mais postura e abre parede rachada num golpe. No preparo, aguenta golpes leves sem recuar. Parry mais justo, que quebra mais postura. Escala com Força. Troca-se na Âncora, em Arma."
 lore = "O nome está no cabo, gasto de tanta mão. O Carrasco passava as noites de costas para a porta, olhando para ele."
 icon = ExtResource("2_icon")
+emblem = ExtResource("3_emblem")
 strength_scaling = 2.0
 dexterity_scaling = 0.5
 damage_multiplier = 1.8
@@ -36,4 +39,18 @@ pogo_velocity = -470.0
 parry_window = 0.1
 parry_posture_multiplier = 1.6
 slash_scale = 1.35
+sheet = ExtResource("4_sheet")
+sheet_rows = 20
 anim_attack = &"axe_attack"
+anim_attack_2 = &"axe_attack_2"
+anim_attack_up = &"axe_attack_up"
+anim_attack_down = &"axe_attack_down"
+light_frames = Array[int]([18, 19, 20, 21, 22])
+light_hit_index = 2
+light_frames_2 = Array[int]([114, 115, 116, 117, 118])
+light_hit_index_2 = 3
+up_frames = Array[int]([54, 55, 56, 57])
+up_hit_index = 2
+down_frames = Array[int]([60, 61, 62])
+down_hit_index = 1
+mercy_lift = false

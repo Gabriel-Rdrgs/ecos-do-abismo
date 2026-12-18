@@ -18,6 +18,8 @@ const DEFAULT_ID := &"espada_longa_cinzenta"
 @export_multiline var description: String = ""
 @export_multiline var lore: String = ""
 @export var icon: Texture2D
+## Arte grande da tela "NOVA ARMA" (o emblema). Vazio = usa `icon`.
+@export var emblem: Texture2D
 
 @export_group("Dano")
 ## Dano do golpe leve = (FOR × strength_scaling + DES × dexterity_scaling) × damage_multiplier.
@@ -81,17 +83,34 @@ const DEFAULT_ID := &"espada_longa_cinzenta"
 @export var parry_posture_multiplier: float = 1.0
 
 @export_group("Visual")
-## Folha do player com esta arma (caminho B: mesmas linhas da ecovagante_sheet). Vazio = a da cena.
+## Folha do player com esta arma (caminho B: mesmas linhas da ecovagante_sheet, mesma célula). Vazio = a da cena.
 @export var sheet: Texture2D
+## Quantas linhas a folha tem (a do Machado tem uma a mais, "attack_2"). Os números dos quadros não mudam.
+@export var sheet_rows: int = 19
 ## Tamanho do corte (VFX) do golpe.
 @export var slash_scale: float = 1.0
-## Arma com preparo no golpe leve e sem arte própria ainda: o PlayerVisuals monta `anim_attack` com os quadros
-## do golpe pesado da folha, nos tempos do leve (preparo, golpe, recuperação).
+## Nomes das animações. Para a espada são as animações da cena do player. Uma arma com quadros próprios
+## (abaixo) usa nomes só dela: o PlayerVisuals monta essas animações nos tempos da arma.
 @export var anim_attack: StringName = &"attack"
+## 2º golpe do combo (vazio = repete `anim_attack`).
+@export var anim_attack_2: StringName = &""
 @export var anim_attack_up: StringName = &"attack_up"
 @export var anim_attack_down: StringName = &"attack_down"
 @export var anim_attack_heavy: StringName = &"attack_heavy"
-
+## Quadros (números da folha) de cada golpe e qual deles (posição na lista) é o do impacto: os de antes
+## se espalham no preparo, o do impacto entra quando a lâmina sai e os de depois na recuperação.
+## Lista vazia = a animação já existe na cena (a espada).
+@export var light_frames: Array[int] = []
+@export var light_hit_index: int = 0
+@export var light_frames_2: Array[int] = []
+@export var light_hit_index_2: int = 0
+@export var up_frames: Array[int] = []
+@export var up_hit_index: int = 0
+@export var down_frames: Array[int] = []
+@export var down_hit_index: int = 0
+## A cena de misericórdia do Guardião tem um salto (MERCY_LIFT no PlayerVisuals) feito para a espada.
+## Falso = a arma ainda não tem a cena dela e usa a do chão, sem o salto.
+@export var mercy_lift: bool = true
 
 ## A arma de id `weapon_id` (data/weapons/<id>.tres), ou null se não existe.
 static func find(weapon_id: StringName) -> WeaponData:

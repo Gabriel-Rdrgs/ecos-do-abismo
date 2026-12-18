@@ -204,14 +204,21 @@ func _check_axe_play(p: Node2D) -> void:
 	check(bool(combat.get("is_light_windup")) and not area.monitoring, "machado: o golpe leve tem preparo")
 	check(absf(sta - float(p.get("current_stamina")) - 20.0) < 0.6, "machado: golpe leve gasta 20")
 	var anim: AnimationPlayer = p.get_node("AnimationPlayer")
-	check(anim.current_animation == "axe_attack", "machado: animação provisória (%s)" % anim.current_animation)
+	check(anim.current_animation == "axe_attack", "machado: animação do 1º golpe (%s)" % anim.current_animation)
+	var sprite: Sprite2D = p.get_node("Sprite2D")
+	check(sprite.texture.resource_path.ends_with("ecovagante_machado_sheet.png") and sprite.vframes == 20,
+		"machado: a folha do machado (20 linhas)")
 	# armadura: golpe leve no preparo tira vida mas não cancela nem empurra
 	var hp: int = p.get("current_hp")
 	(p.get_node("HurtBox") as Area2D).call("take_damage", 30, p.global_position + Vector2(40, 0))
 	await physics_frame
 	check(int(p.get("current_hp")) < hp, "armadura: o golpe leve tira vida")
 	check(bool(combat.get("is_light_windup")) and not bool(p.get("is_knocked_back")), "armadura: não cancela nem empurra")
-	await wait(0.2)
+	# espera a lâmina sair (por quadros: o hitstop da armadura pausa o preparo e o relógio do teste não)
+	var waited := 0
+	while not area.monitoring and waited < 60:
+		await process_frame
+		waited += 1
 	check(area.monitoring, "depois do preparo a lâmina sai")
 	await wait(1.4) # passa a janela do combo: o próximo recomeça
 	# combo: o 2º golpe logo depois tem a recuperação longa
@@ -220,6 +227,7 @@ func _check_axe_play(p: Node2D) -> void:
 	await wait(0.22 + 0.18 + 0.4)
 	await _press("attack")
 	check(int(combat.get("combo_index")) == 1, "2º golpe do combo")
+	check(anim.current_animation == "axe_attack_2", "2º golpe com a animação dele (%s)" % anim.current_animation)
 	await wait(0.25)
 	check(is_equal_approx((p.get_node("AttackCooldownTimer") as Timer).wait_time, 0.55), "o 2º golpe tem recuperação 0,55 s")
 	await wait(1.0)
@@ -261,6 +269,9 @@ func _check_v4() -> void:
 	var gm: Node = root.get_node("GameManager")
 	check(str(stone.call("verb")) == "Olhar", "pedra: \"Olhar\" com o Carrasco vivo")
 	weapons.call("from_dict", {}) # como quem chega aqui só com a espada
+	var sprite: Sprite2D = p.get_node("Sprite2D")
+	check(sprite.texture.resource_path.ends_with("ecovagante_sheet.png") and sprite.vframes == 19,
+		"de volta à espada: a folha da espada (19 linhas)")
 	var boss: Node = current_scene.get_node("Carrasco")
 	(boss.get_node("HurtBox") as Area2D).call("take_damage", 5000, Vector2.INF)
 	await wait(0.5)
@@ -277,6 +288,8 @@ func _check_v4() -> void:
 		if child is CanvasLayer and child.get_script() != null and str(child.get_script().resource_path).ends_with("ability_get_screen.gd"):
 			screen = child
 	check(screen != null and str((screen.get("_kicker") as Label).text) == "NOVA ARMA", "tela de \"NOVA ARMA\"")
+	check(screen != null and (screen.get("_emblem") as TextureRect).texture.resource_path.ends_with("machado_asper_emblema.png"),
+		"a tela mostra o emblema do machado")
 	var item: Resource = load("res://scripts/systems/item_catalog.gd").call("find", "machado_de_asper")
 	check(item != null and bool(root.get_node("Inventory").call("owns", "machado_de_asper")), "o machado aparece em Objetos")
 	if screen != null:

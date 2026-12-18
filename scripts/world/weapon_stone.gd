@@ -115,7 +115,8 @@ func _release() -> void:
 func _on_absorbed() -> void:
 	var weapon := WeaponData.find(weapon_id)
 	if weapon != null:
-		var screen := AbilityGetScreen.open(get_tree(), weapon.display_name, screen_text, weapon.icon, [], weapon.lore)
+		var screen := AbilityGetScreen.open(get_tree(), weapon.display_name, screen_text,
+			weapon.emblem if weapon.emblem != null else weapon.icon, [], weapon.lore)
 		screen._kicker.text = "NOVA ARMA"
 		screen.closed.connect(_on_screen_closed)
 	else:

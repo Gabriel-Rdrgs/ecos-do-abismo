@@ -81,6 +81,7 @@ var _base_scale: Vector2
 var _squash_tween: Tween
 ## A folha da cena (a da espada): volta a ela quando a arma não tem folha própria.
 var _base_texture: Texture2D
+var _base_vframes: int
 
 func _ready() -> void:
 	player.state_changed.connect(_on_state_changed)
@@ -120,18 +121,26 @@ func _ready() -> void:
 	_on_facing_changed(player.facing_direction)
 	_base_scale = sprite.scale
 	_base_texture = sprite.texture
+	_base_vframes = sprite.vframes
 	_on_weapon_changed((player.get_node("Weapons") as PlayerWeapons).current)
 
 ## Arma nova (só na Âncora): a folha dela (caminho B: as mesmas linhas) e as animações que dependem dos
 ## tempos dela (golpe pesado, guarda do parry).
 func _on_weapon_changed(weapon: WeaponData) -> void:
+	var frame := sprite.frame
 	sprite.texture = weapon.sheet if weapon.sheet != null else _base_texture
+	sprite.vframes = weapon.sheet_rows if weapon.sheet != null else _base_vframes
+	sprite.frame = frame
 	_build_heavy_animation(weapon.anim_attack_heavy, weapon.heavy_windup, weapon.heavy_active,
 		weapon.heavy_recovery)
 	_add_frames_animation(&"parry_guard", PARRY_GUARD_FRAMES, weapon.parry_window)
-	# arma com preparo no leve e sem folha própria (o Machado, por enquanto): o leve usa os quadros do pesado
-	if weapon.windup > 0.0 and weapon.anim_attack != &"attack":
-		_build_heavy_animation(weapon.anim_attack, weapon.windup, weapon.active_time, weapon.combo_end_recovery)
+	# golpes com quadros próprios (o Machado): montados nos tempos de preparo/golpe/recuperação da arma
+	var hit_1_recovery := weapon.recovery if weapon.combo_length > 1 else weapon.combo_end_recovery
+	_build_timed_animation(weapon.anim_attack, weapon.light_frames, weapon.light_hit_index, hit_1_recovery)
+	_build_timed_animation(weapon.anim_attack_2, weapon.light_frames_2, weapon.light_hit_index_2,
+		weapon.combo_end_recovery)
+	_build_timed_animation(weapon.anim_attack_up, weapon.up_frames, weapon.up_hit_index, weapon.recovery)
+	_build_timed_animation(weapon.anim_attack_down, weapon.down_frames, weapon.down_hit_index, weapon.recovery)
 
 func _on_state_changed(_previous: Player.State, current: Player.State) -> void:
 	if current == Player.State.DEAD:
@@ -148,6 +157,9 @@ func _on_state_changed(_previous: Player.State, current: Player.State) -> void:
 
 	if current == Player.State.DASH:
 		_spawn_dash_trail()
+
+func _weapon() -> WeaponData:
+	return (player.get_node("Weapons") as PlayerWeapons).current
 
 ## Toca uma animação de cena (ex.: "wake", "rest") até end_scripted(); o estado do player não a troca.
 ## `then` (opcional) entra na fila depois dela (ex.: "rest_loop" respirando).
@@ -185,6 +197,10 @@ func _animation_for(current: Player.State) -> StringName:
 			return weapon.anim_attack_up
 		if direction == Vector2i.DOWN and animation_player.has_animation(weapon.anim_attack_down):
 			return weapon.anim_attack_down
+		# combo: o 2º golpe (combo_index 1) tem animação própria, se a arma tiver
+		if int(player.get_node("Combat").combo_index) % 2 == 1 and weapon.anim_attack_2 != &"" \
+				and animation_player.has_animation(weapon.anim_attack_2):
+			return weapon.anim_attack_2
 		if animation_player.has_animation(weapon.anim_attack):
 			return weapon.anim_attack
 	return ANIMATION_BY_STATE[current]
@@ -229,6 +245,29 @@ func _build_heavy_animation(anim_name: StringName, windup: float, active: float,
 	if library.has_animation(anim_name):
 		library.remove_animation(anim_name)
 	library.add_animation(anim_name, heavy)
+
+## Golpe com quadros próprios da arma: os quadros antes de `hit` se espalham no preparo (windup), `hit`
+## entra quando a lâmina sai e os seguintes se espalham no golpe + 70% da recuperação (o último fica).
+## Sem quadros (a espada) não faz nada: a animação da cena continua valendo.
+func _build_timed_animation(anim_name: StringName, frames: Array[int], hit: int, recovery: float) -> void:
+	if frames.is_empty() or anim_name == &"":
+		return
+	var weapon := (player.get_node("Weapons") as PlayerWeapons).current
+	var anim := Animation.new()
+	anim.length = weapon.windup + weapon.active_time + recovery
+	var t := anim.add_track(Animation.TYPE_VALUE)
+	anim.track_set_path(t, NodePath("Sprite2D:frame"))
+	anim.value_track_set_update_mode(t, Animation.UPDATE_DISCRETE)
+	hit = clampi(hit, 0, frames.size() - 1)
+	var after := weapon.active_time + recovery * 0.7
+	for i in frames.size():
+		var time := weapon.windup * i / maxf(hit, 1) if i <= hit \
+			else weapon.windup + after * (i - hit) / maxf(frames.size() - hit, 1)
+		anim.track_insert_key(t, time, frames[i])
+	var library := animation_player.get_animation_library(&"")
+	if library.has_animation(anim_name):
+		library.remove_animation(anim_name)
+	library.add_animation(anim_name, anim)
 
 ## Animação curta passando pelos quadros `frames` em `length` s (o último fica até o fim).
 func _add_frames_animation(anim_name: StringName, frames: Array[int], length: float) -> void:
@@ -280,7 +319,7 @@ func _on_mercy_started(enemy: EnemyBase) -> void:
 		var time := enemy.mercy_impact_time * i / maxf(hit, 1) if i <= hit \
 			else enemy.mercy_impact_time + after * (i - hit) / maxf(frames.size() - 1 - hit, 1)
 		anim.track_insert_key(t, time, frames[i])
-		if MERCY_LIFT.has(enemy.mercy_kind):
+		if MERCY_LIFT.has(enemy.mercy_kind) and _weapon().mercy_lift:
 			if i == 0:
 				_add_lift_track(anim)
 			var lift: Vector2 = MERCY_LIFT[enemy.mercy_kind][i]
@@ -428,5 +467,9 @@ func _spawn_dash_trail() -> void:
 func _spawn_corpse() -> void:
 	var corpse := CORPSE_SCENE.instantiate() as Node2D
 	corpse.global_position = player.global_position
-	corpse.get_node("Sprite2D").flip_h = sprite.flip_h
+	var corpse_sprite := corpse.get_node("Sprite2D") as Sprite2D
+	corpse_sprite.flip_h = sprite.flip_h
+	# a morte da arma equipada (a folha do Machado tem a mesma linha de morte, com o machado)
+	corpse_sprite.texture = sprite.texture
+	corpse_sprite.vframes = sprite.vframes
 	player.get_tree().current_scene.add_child(corpse)

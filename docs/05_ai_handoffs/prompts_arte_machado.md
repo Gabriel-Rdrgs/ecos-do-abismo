@@ -1,11 +1,8 @@
 # Prompts de arte — Machado de Ásper (a arma do player)
 
-**Status (18/12):** o Machado já é jogável com arte **provisória**:
-- o player segura a espada de sempre; o golpe leve usa os quadros do golpe pesado (`axe_attack`) e o corte sai maior;
-- o ícone e a tela de "NOVA ARMA" usam o machado recortado da arte da pedra (`machado_asper.png`, com a lâmina cortada).
-
-Cada asset daqui substitui uma dessas peças. Gere quando puder; o agente de código integra (recorte do magenta, escala,
-linhas novas da folha). A pedra com o machado (P7b) e a pedra vazia já estão prontas (`prompts_arte_vila.md`).
+**Status (18/12): tudo gerado e integrado** (`tools/levels/vila/process_axe_art.py` → `ecovagante_machado_sheet.png`,
+`machado_asper_icone.png`, `machado_asper_emblema.png`). Falta só: a misericórdia do machado contra o **Guardião** (hoje usa
+a do chão; regra de 16/12: cada chefe ganha a sua junto com ele) e os sons do machado.
 
 **Caminho B (decisão do dev, 16/12; `planejamento_futuro.md` 3.4):**
 - linhas de **movimento** (parado, correr, pular, dash, magia, dano, cura, descanso): **editar** as tiras que já temos,
