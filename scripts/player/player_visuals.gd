@@ -98,6 +98,8 @@ func _ready() -> void:
 	combat.attack_started.connect(_on_attack_started)
 	combat.heavy_windup_started.connect(_on_heavy_windup_started)
 	combat.heavy_interrupted.connect(_on_heavy_interrupted)
+	combat.light_windup_started.connect(_on_light_windup_started)
+	combat.armor_held.connect(_on_armor_held)
 	(player.get_node("Weapons") as PlayerWeapons).weapon_changed.connect(_on_weapon_changed)
 	combat.pogo_bounced.connect(_on_pogo_bounced)
 	var mercy := player.get_node("Mercy") as PlayerMercy
@@ -127,6 +129,9 @@ func _on_weapon_changed(weapon: WeaponData) -> void:
 	_build_heavy_animation(weapon.anim_attack_heavy, weapon.heavy_windup, weapon.heavy_active,
 		weapon.heavy_recovery)
 	_add_frames_animation(&"parry_guard", PARRY_GUARD_FRAMES, weapon.parry_window)
+	# arma com preparo no leve e sem folha própria (o Machado, por enquanto): o leve usa os quadros do pesado
+	if weapon.windup > 0.0 and weapon.anim_attack != &"attack":
+		_build_heavy_animation(weapon.anim_attack, weapon.windup, weapon.active_time, weapon.combo_end_recovery)
 
 func _on_state_changed(_previous: Player.State, current: Player.State) -> void:
 	if current == Player.State.DEAD:
@@ -196,6 +201,15 @@ func _on_heavy_windup_started() -> void:
 
 func _on_heavy_interrupted() -> void:
 	sprite.self_modulate = Color(1, 1, 1)
+
+## Preparo do golpe leve (arma com preparo, o Machado): o corpo recolhe um pouco.
+func _on_light_windup_started() -> void:
+	_squash(Vector2(1.04, 0.97), 0.2)
+
+## A armadura do preparo aguentou: o corpo pisca em brasa e não sai do golpe.
+func _on_armor_held() -> void:
+	sprite.self_modulate = Color(1.6, 1.25, 0.9)
+	create_tween().tween_property(sprite, "self_modulate", Color(1, 1, 1), 0.2)
 
 ## "attack_heavy" = quadros do golpe leve com o primeiro (espada erguida) parado durante o preparo.
 ## Montada nos tempos da arma (refeita ao trocar de arma).
@@ -381,6 +395,8 @@ func _on_blink_timer_timeout() -> void:
 ## Para cima/baixo, o mesmo corte é girado 90°.
 func _spawn_slash(direction: Vector2i, heavy: bool = false) -> void:
 	var slash := SLASH_VFX.instantiate() as Sprite2D
+	var combat := player.get_node("Combat")
+	slash.scale *= (player.get_node("Weapons") as PlayerWeapons).current.slash_scale
 	if heavy:
 		slash.position = Vector2(HEAVY_SLASH_OFFSET.x * player.facing_direction, HEAVY_SLASH_OFFSET.y)
 		slash.flip_h = player.facing_direction > 0
@@ -397,6 +413,7 @@ func _spawn_slash(direction: Vector2i, heavy: bool = false) -> void:
 	else:
 		slash.position = Vector2(SLASH_OFFSET.x * player.facing_direction, SLASH_OFFSET.y)
 		slash.flip_h = player.facing_direction > 0
+		slash.flip_v = int(combat.combo_index) % 2 == 1 # o 2º golpe do combo volta pelo outro lado
 	player.add_child(slash)
 
 ## O rastro fica no mundo, onde o dash começou (atrás do player).

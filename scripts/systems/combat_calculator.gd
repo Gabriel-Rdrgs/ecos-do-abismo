@@ -37,6 +37,18 @@ static func calculate_posture_damage(heavy: bool, weapon: WeaponData = null) -> 
 static func calculate_parry_posture(max_posture: float, ratio: float) -> float:
 	return ceilf(max_posture * clampf(ratio, 0.0, 1.0))
 
+## Onda do pesado no chão (arma com heavy_ground_wave, o Machado): dano do pesado × wave_damage_ratio.
+static func calculate_wave_damage(stats: PlayerStats, weapon: WeaponData = null) -> int:
+	return maxi(int(calculate_heavy_damage(stats, weapon) * _weapon(weapon).wave_damage_ratio), 1)
+
+## Postura a mais que o parry tira com uma arma de parry "forte" (parry_posture_multiplier > 1, o Machado):
+## (multiplicador − 1) × o que o parry já tira. Espada (1): 0.
+static func calculate_parry_bonus_posture(max_posture: float, ratio: float, weapon: WeaponData = null) -> float:
+	var extra := _weapon(weapon).parry_posture_multiplier - 1.0
+	if extra <= 0.0:
+		return 0.0
+	return ceilf(calculate_parry_posture(max_posture, ratio) * extra)
+
 ## Golpe de misericórdia encaixado (cena com o inimigo atordoado): dano do pesado × MERCY_MULTIPLIER.
 static func calculate_mercy_damage(stats: PlayerStats, weapon: WeaponData = null) -> int:
 	return maxi(int(calculate_heavy_damage(stats, weapon) * MERCY_MULTIPLIER), 1)

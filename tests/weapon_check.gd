@@ -11,12 +11,19 @@ extends SceneTree
 ##   equipar muda stamina, alcance, janela de parry e o dano pelo CombatCalculator;
 ## - save: guarda a arma e as conhecidas; save antigo (sem "weapons") fica com a espada;
 ## - Âncora: o menu tem "Arma"; a tela lista as armas conhecidas e escolher uma equipa.
+## - Machado de Ásper (tabela 3.1/3.2 de planejamento_futuro.md): números; preparo de 0,22 s no golpe leve;
+##   combo de 2 (o 2º com recuperação longa); armadura no preparo (golpe leve não empurra nem cancela, golpe
+##   forte cancela); o pesado no chão solta a onda; parry que quebra mais postura; pogo mais alto;
+## - V4: a parede rachada abre num golpe do Machado; a pedra diz "Olhar" com o Carrasco vivo e "Puxar" depois;
+##   puxar ensina a arma (sem equipar), marca a história, mostra "NOVA ARMA"; na volta a pedra está vazia.
 ## Sem tipos do jogo (ver room_transition_check.gd).
 
 const TEST_LEVEL := "res://scenes/world/test_level.tscn"
 const SWORD := "res://data/weapons/espada_longa_cinzenta.tres"
 const TEMP_ID := "_teste_weapon_check"
 const TEMP := "res://data/weapons/_teste_weapon_check.tres"
+const AXE := &"machado_de_asper"
+const V4 := "res://scenes/world/vila/vila_04_porao.tscn"
 var fails := 0
 
 func check(cond: bool, msg: String) -> void:
@@ -42,6 +49,9 @@ func _run() -> void:
 	_check_save(p)
 	await _check_anchor_menu(p)
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(TEMP))
+	_check_axe_numbers()
+	await _check_axe_play(p)
+	await _check_v4()
 	print("FALHAS: %d" % fails)
 	quit(1 if fails > 0 else 0)
 
@@ -159,6 +169,128 @@ func _check_anchor_menu(p: Node2D) -> void:
 	menu.call("close")
 	await wait(0.6)
 	p.get_node("Weapons").call("equip", &"espada_longa_cinzenta")
+
+func _check_axe_numbers() -> void:
+	var axe: Resource = load("res://data/weapons/machado_de_asper.tres")
+	var sword: Resource = load(SWORD)
+	check(axe != null, "o Machado de Ásper existe como .tres")
+	check(is_equal_approx(axe.get("stamina_cost"), 20.0) and is_equal_approx(axe.get("windup"), 0.22)
+		and is_equal_approx(axe.get("combo_end_recovery"), 0.55) and int(axe.get("combo_length")) == 2,
+		"machado: 20 de stamina, preparo 0,22 s, combo de 2, recuperação 0,55 s")
+	var calc: Script = load("res://scripts/systems/combat_calculator.gd")
+	var stats: Resource = load("res://scripts/player/player_stats.gd").new()
+	stats.set("strength", 10)
+	stats.set("dexterity", 10)
+	var ratio := float(calc.call("calculate_physical_damage", stats, axe)) / float(calc.call("calculate_physical_damage", stats, sword))
+	check(absf(ratio - 1.8) < 0.05, "machado: 1,8× o dano da espada (FOR = DES; %.2f×)" % ratio)
+	stats.set("strength", 20)
+	var ratio_str := float(calc.call("calculate_physical_damage", stats, axe)) / float(calc.call("calculate_physical_damage", stats, sword))
+	check(ratio_str > ratio, "machado escala mais com Força (%.2f×)" % ratio_str)
+	check(is_equal_approx(calc.call("calculate_posture_damage", false, axe), 30.0), "machado: 2,5× a postura da espada (30)")
+	check(float(calc.call("calculate_parry_bonus_posture", 100.0, 0.34, axe)) > 0.0
+		and is_zero_approx(calc.call("calculate_parry_bonus_posture", 100.0, 0.34, sword)), "parry do machado tira postura a mais")
+	check(float(axe.get("pogo_velocity")) < float(sword.get("pogo_velocity")) and float(axe.get("parry_window")) < 0.12,
+		"machado: pogo mais alto, janela de parry menor")
+
+func _check_axe_play(p: Node2D) -> void:
+	var weapons: Node = p.get_node("Weapons")
+	var combat: Node = p.get_node("Combat")
+	var area: Area2D = p.get_node("AttackArea")
+	weapons.call("learn", AXE)
+	weapons.call("equip", AXE)
+	p.call("restore_vitals", 9999, 9999.0, 9999)
+	var sta: float = p.get("current_stamina")
+	await _press("attack")
+	check(bool(combat.get("is_light_windup")) and not area.monitoring, "machado: o golpe leve tem preparo")
+	check(absf(sta - float(p.get("current_stamina")) - 20.0) < 0.6, "machado: golpe leve gasta 20")
+	var anim: AnimationPlayer = p.get_node("AnimationPlayer")
+	check(anim.current_animation == "axe_attack", "machado: animação provisória (%s)" % anim.current_animation)
+	# armadura: golpe leve no preparo tira vida mas não cancela nem empurra
+	var hp: int = p.get("current_hp")
+	(p.get_node("HurtBox") as Area2D).call("take_damage", 30, p.global_position + Vector2(40, 0))
+	await physics_frame
+	check(int(p.get("current_hp")) < hp, "armadura: o golpe leve tira vida")
+	check(bool(combat.get("is_light_windup")) and not bool(p.get("is_knocked_back")), "armadura: não cancela nem empurra")
+	await wait(0.2)
+	check(area.monitoring, "depois do preparo a lâmina sai")
+	await wait(1.4) # passa a janela do combo: o próximo recomeça
+	# combo: o 2º golpe logo depois tem a recuperação longa
+	await _press("attack")
+	check(int(combat.get("combo_index")) == 0, "1º golpe do combo")
+	await wait(0.22 + 0.18 + 0.4)
+	await _press("attack")
+	check(int(combat.get("combo_index")) == 1, "2º golpe do combo")
+	await wait(0.25)
+	check(is_equal_approx((p.get_node("AttackCooldownTimer") as Timer).wait_time, 0.55), "o 2º golpe tem recuperação 0,55 s")
+	await wait(1.0)
+	# golpe forte (chefe) no preparo cancela
+	await wait(0.2) # passa a invulnerabilidade
+	await _press("attack")
+	(p.get_node("HurtBox") as Area2D).call("take_damage", 60, p.global_position + Vector2(40, 0))
+	await physics_frame
+	check(not bool(combat.get("is_light_windup")), "golpe forte no preparo cancela (armadura só aguenta golpe leve)")
+	await wait(1.2)
+	# pesado no chão: a onda
+	check(p.is_on_floor(), "no chão para o pesado")
+	await _press("heavy_attack")
+	await wait(0.5)
+	var wave := false
+	for child: Node in p.get_parent().get_children():
+		if child.get_script() != null and str(child.get_script().resource_path).ends_with("heavy_ground_wave.gd"):
+			wave = true
+	check(wave, "o pesado do machado no chão solta a onda")
+	await wait(1.0)
+
+func _check_v4() -> void:
+	root.get_node("GameManager").call("change_room", V4, &"do_porao", 0)
+	await wait(2.0)
+	var p: Node2D = current_scene.get_node("Player")
+	var weapons: Node = p.get_node("Weapons")
+	check(weapons.get("current").get("id") == AXE, "a arma passa de sala")
+	p.call("restore_vitals", 9999, 9999.0, 9999)
+	# parede rachada (col. 64, linhas 17–19): um golpe
+	var wall: Node = current_scene.get_node("ParedeRachada1")
+	p.global_position = Vector2(64 * 32 - 22, 11 + 32 * 20 - 28)
+	p.call("face", 1)
+	await wait(0.3)
+	await _press("attack")
+	await wait(0.6)
+	check(not is_instance_valid(wall) or bool(wall.get("_broken")), "machado: parede rachada abre num golpe")
+	# a pedra: Olhar com o Carrasco vivo
+	var stone: Node = current_scene.get_node("PedraDoMachado")
+	var gm: Node = root.get_node("GameManager")
+	check(str(stone.call("verb")) == "Olhar", "pedra: \"Olhar\" com o Carrasco vivo")
+	weapons.call("from_dict", {}) # como quem chega aqui só com a espada
+	var boss: Node = current_scene.get_node("Carrasco")
+	(boss.get_node("HurtBox") as Area2D).call("take_damage", 5000, Vector2.INF)
+	await wait(0.5)
+	check(str(stone.call("verb")) == "Puxar", "pedra: \"Puxar\" depois do Carrasco")
+	p.global_position = (stone as Node2D).global_position + Vector2(20, -28)
+	await wait(0.3)
+	stone.call("use")
+	await wait(2.5)
+	check(bool(weapons.call("knows", AXE)), "puxar: o eco aprende o machado")
+	check(weapons.get("current").get("id") == &"espada_longa_cinzenta", "puxar não equipa (a troca é na Âncora)")
+	check(bool(gm.call("has_flag", "machado_de_asper")), "puxar: marca machado_de_asper na história")
+	var screen: Node = null
+	for child: Node in current_scene.get_children():
+		if child is CanvasLayer and child.get_script() != null and str(child.get_script().resource_path).ends_with("ability_get_screen.gd"):
+			screen = child
+	check(screen != null and str((screen.get("_kicker") as Label).text) == "NOVA ARMA", "tela de \"NOVA ARMA\"")
+	var item: Resource = load("res://scripts/systems/item_catalog.gd").call("find", "machado_de_asper")
+	check(item != null and bool(root.get_node("Inventory").call("owns", "machado_de_asper")), "o machado aparece em Objetos")
+	if screen != null:
+		screen.call("close")
+	await wait(1.0)
+	var save: Dictionary = root.get_node("SaveManager").load_game()
+	var known: Array = ((save.get("player", {}) as Dictionary).get("weapons", {}) as Dictionary).get("known", [])
+	check(known.has("machado_de_asper"), "o save guarda o machado")
+	# na volta, a pedra está vazia
+	change_scene_to_file(V4)
+	await wait(1.2)
+	stone = current_scene.get_node("PedraDoMachado")
+	check(str(stone.call("verb")) == "Olhar" and (stone.get_node("Stone") as Sprite2D).texture.resource_path.ends_with("pedra_vazia.png"),
+		"na volta a pedra está vazia (só \"Olhar\")")
 
 func _press(action: String) -> void:
 	Input.action_press(action)

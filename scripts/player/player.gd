@@ -302,20 +302,24 @@ func _compute_state() -> State:
 		return State.RUN
 	return State.IDLE
 
-func take_damage(amount: int) -> void:
+## armored: a armadura do preparo da arma aguentou (PlayerDefense): perde a vida, mas o golpe continua e
+## ele não entra no estado de dano.
+func take_damage(amount: int, armored: bool = false) -> void:
 	if is_dead or rester.is_resting or transition.is_active:
 		return
 	current_hp = maxi(current_hp - amount, 0)
 	hp_changed.emit(current_hp, max_hp)
 	amber.interrupt() # apanhou antes da cura: perde a lasca
-	combat.interrupt_heavy() # apanhou no preparo do golpe pesado: ele não sai
+	if not armored:
+		combat.interrupt_heavy() # apanhou no preparo do golpe: ele não sai
 	parry.interrupt() # apanhou aparando (golpe que não dá para aparar, ou errou a janela)
 	if current_hp <= 0:
 		residual.clear()
 		_on_death()
 	else:
 		residual.on_damaged(amount)
-		hurt_timer.start()
+		if not armored:
+			hurt_timer.start()
 
 ## Vira para a direção dada (1 direita, -1 esquerda; 0 não muda).
 func face(direction: int) -> void:

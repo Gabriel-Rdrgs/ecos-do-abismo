@@ -32,10 +32,17 @@ const DEFAULT_ID := &"espada_longa_cinzenta"
 
 @export_group("Golpe leve")
 @export var stamina_cost: float = 12.0
+## Preparo (s) do golpe leve antes de a lâmina sair (espada: 0, sai na hora).
+@export var windup: float = 0.0
 ## Tempo (s) com a hitbox ligada.
 @export var active_time: float = 0.15
-## Recuperação (s) até poder atacar de novo.
+## Recuperação (s) até poder atacar de novo (entre os golpes do combo).
 @export var recovery: float = 0.30
+## Golpes leves seguidos que formam um combo (1 = sem combo). O último tem `combo_end_recovery`.
+@export var combo_length: int = 1
+@export var combo_end_recovery: float = 0.30
+## Depois da recuperação, o próximo aperto até este tempo (s) continua o combo; depois recomeça.
+@export var combo_window: float = 0.45
 ## Hitbox de lado = a da cena (AttackArea) × isto. Cima e baixo: tamanho próprio.
 @export var side_reach: Vector2 = Vector2.ONE
 @export var up_size: Vector2 = Vector2(48, 48)
@@ -52,15 +59,34 @@ const DEFAULT_ID := &"espada_longa_cinzenta"
 ## No chão, durante o preparo e o golpe, anda a esta fração da velocidade.
 @export var heavy_move_factor: float = 0.15
 
+@export_group("Extras")
+## Armadura no preparo (leve e pesado): golpe de até `armor_max_damage` tira vida, mas não empurra nem
+## cancela o golpe. Mais forte que isso (chefes), cancela como sempre.
+@export var windup_armor: bool = false
+@export var armor_max_damage: int = 45
+## Parede rachada abre num golpe só.
+@export var breaks_walls: bool = false
+## O pesado no chão afunda e solta uma onda curta à frente (HeavyGroundWave): dano = pesado × wave_damage_ratio.
+@export var heavy_ground_wave: bool = false
+@export var wave_damage_ratio: float = 0.5
+## Comprimento (px) da onda, a partir da ponta da hitbox do pesado.
+@export var wave_reach: float = 96.0
+
 @export_group("Pogo e parry")
 ## Velocidade do quique do golpe para baixo (negativa = para cima). 0 = esta arma não quica.
 @export var pogo_velocity: float = -400.0
 ## Janela de aparar (s) a partir do aperto.
 @export var parry_window: float = 0.12
+## Aparar com esta arma tira esta fração a mais da postura que o parry tiraria (1 = igual à espada).
+@export var parry_posture_multiplier: float = 1.0
 
 @export_group("Visual")
 ## Folha do player com esta arma (caminho B: mesmas linhas da ecovagante_sheet). Vazio = a da cena.
 @export var sheet: Texture2D
+## Tamanho do corte (VFX) do golpe.
+@export var slash_scale: float = 1.0
+## Arma com preparo no golpe leve e sem arte própria ainda: o PlayerVisuals monta `anim_attack` com os quadros
+## do golpe pesado da folha, nos tempos do leve (preparo, golpe, recuperação).
 @export var anim_attack: StringName = &"attack"
 @export var anim_attack_up: StringName = &"attack_up"
 @export var anim_attack_down: StringName = &"attack_down"

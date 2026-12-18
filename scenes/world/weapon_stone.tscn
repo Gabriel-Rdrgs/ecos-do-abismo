@@ -1,0 +1,36 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/world/weapon_stone.gd" id="1_stone"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/vila/pedra_machado.png" id="2_art"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/vila/machado_asper.png" id="3_axe"]
+[ext_resource type="PackedScene" path="res://scenes/world/world_prompt.tscn" id="4_prompt"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_zone"]
+size = Vector2(112, 64)
+
+[node name="WeaponStone" type="Area2D"]
+collision_layer = 0
+collision_mask = 1
+monitorable = false
+script = ExtResource("1_stone")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -32)
+shape = SubResource("RectangleShape2D_zone")
+
+[node name="Stone" type="Sprite2D" parent="."]
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_art")
+centered = false
+offset = Vector2(-100, -235)
+
+[node name="AxeVisual" type="Node2D" parent="."]
+visible = false
+position = Vector2(4, -92)
+
+[node name="Sprite2D" type="Sprite2D" parent="AxeVisual"]
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("3_axe")
+
+[node name="Prompt" parent="." instance=ExtResource("4_prompt")]
+position = Vector2(0, -150)

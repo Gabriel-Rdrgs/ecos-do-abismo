@@ -269,7 +269,8 @@ código do gerador, como no Santuário.
   começa de costas, olhando a pedra. Fases, golpes e números: `inimigos_vila.md` 3. Golpe de misericórdia: o de chefe
   (por enquanto o da espada, `mercy_guardiao`; o próprio vem com a arte).
 - **Vencido:** os dois portões abrem; a **Chave do Elevador** cai onde ele morreu (ItemGetSequence, "liga o elevador
-  da Fenda Leste"). A câmara da pedra fica aberta: a **pedra com o machado** (Tarefa 4: "Olhar" antes, "Puxar" depois).
+  da Fenda Leste"). A câmara da pedra fica aberta: a **pedra com o Machado de Ásper** (`WeaponStone`: "Olhar" com ele vivo, "Puxar" depois; a
+  cerimônia ensina a arma, que se equipa na Âncora; na volta, a pedra está vazia).
 - **Segredo (marca "S" do mapa):** a parede da direita da antessala é **rachada** (col. 64, `B`): atrás, um nicho com
   uma **Lasca de Âmbar** e uma estela (o livro do Coletor). O Machado quebra em 1 golpe; a espada em 3.
 - **Saída:** pelo poço, para cima: quatro beirais (col. 60–63, linhas 17, 14, 11, 8) até o patamar e a escada ("Subir") para a casa do Coletor.

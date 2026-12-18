@@ -276,7 +276,7 @@ Ver `docs/05_ai_handoffs/trabalho_paralelo.md`.
 - [x] Inimigos da Vila (Vagante Partido, Lanterneiro Oco) e o Carrasco; a Chave do Elevador cai dele
 - [ ] Arte da Vila (prompts prontos em `prompts_arte_vila.md`) (a música da Vila já entrou; o Carrasco luta sem música; a arte do Carrasco entrou, 21 animações)
 - [x] `WeaponData` (a espada vira dados, sem mudar o jogo) e troca de arma na Âncora ("Arma", abaixo de Memórias; `tests/weapon_check.gd`)
-- [ ] Machado: a pedra onde ele está cravado, item e integração; chave do elevador
+- [x] Machado de Ásper: a pedra (Olhar/Puxar, cerimônia, "NOVA ARMA"), o item, a arma jogável (combo de 2, preparo com armadura, pesado com onda, parry forte, pogo alto, parede em 1 golpe); chave do elevador. Arte do player com o machado: prompts em `prompts_arte_machado.md` (provisório até lá)
 
 ### Cavernas de Cristal (`feat/cavernas`)
 - [ ] Layout das Cavernas (aprovado pelo dev) e as salas

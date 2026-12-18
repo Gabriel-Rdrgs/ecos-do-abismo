@@ -8,6 +8,7 @@ terreno), sem mudar aquele arquivo. Saídas:
 - Fundos em camadas: assets/sprites/world/vila/parallax/*.png
   (cenas scenes/world/vila/vila_backdrop*.tscn e vila_foreground*.tscn)
 - Terreno (skin "vila"): assets/tilesets/vila/vila_*.png + scripts/world/vila_dual_pieces.gd
+- "machado": só o machado_asper.png (recorte da pedra_machado.png)
 """
 import sys
 from pathlib import Path
@@ -220,7 +221,23 @@ def build_pieces() -> None:
     print("chave_elevador.png 256 x 256")
 
 
+
+def build_axe_icon() -> None:
+    """Machado de Ásper sozinho (provisório até a arte própria, prompts_arte_machado.md): o pedaço de cima da
+    pedra_machado.png, acima da pedra (linha 110). Voa na cerimônia da pedra e é o ícone do item."""
+    im = np.array(Image.open(SPRITES / "pedra_machado.png").convert("RGBA"))
+    axe = im[:110, 40:175].copy()
+    # a borda de baixo some aos poucos (a lâmina "sai" da pedra)
+    fade = np.clip((110 - np.arange(110)) / 8.0, 0.0, 1.0)[:, None]
+    axe[..., 3] = (axe[..., 3] * fade).astype(np.uint8)
+    Image.fromarray(pa.crop_alpha(axe, 0)).save(SPRITES / "machado_asper.png", optimize=True)
+    print("machado_asper.png")
+
+
 if __name__ == "__main__":
+    if sys.argv[1:] == ["machado"]:
+        build_axe_icon()
+        sys.exit(0)
     if sys.argv[1:] == ["pecas"]:
         build_pieces()
         sys.exit(0)

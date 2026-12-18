@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="WeaponData" format=3]
+
+[ext_resource type="Script" path="res://scripts/systems/weapon_data.gd" id="1_w"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/vila/machado_asper.png" id="2_icon"]
+
+[resource]
+script = ExtResource("1_w")
+id = &"machado_de_asper"
+display_name = "Machado de Ásper"
+description = "Lento e pesado. Dois golpes largos; o pesado afunda no chão e solta uma onda curta. Tira muito mais postura e abre parede rachada num golpe. No preparo, aguenta golpes leves sem recuar. Parry mais justo, que quebra mais postura. Escala com Força. Troca-se na Âncora, em Arma."
+lore = "O nome está no cabo, gasto de tanta mão. O Carrasco passava as noites de costas para a porta, olhando para ele."
+icon = ExtResource("2_icon")
+strength_scaling = 2.0
+dexterity_scaling = 0.5
+damage_multiplier = 1.8
+posture = 30.0
+stamina_cost = 20.0
+windup = 0.22
+active_time = 0.18
+recovery = 0.35
+combo_length = 2
+combo_end_recovery = 0.55
+side_reach = Vector2(1.35, 1.3)
+up_size = Vector2(64, 60)
+down_size = Vector2(48, 56)
+heavy_stamina_cost = 30.0
+heavy_windup = 0.42
+heavy_active = 0.2
+heavy_recovery = 0.6
+heavy_reach = Vector2(1.7, 1.5)
+heavy_move_factor = 0.1
+windup_armor = true
+breaks_walls = true
+heavy_ground_wave = true
+pogo_velocity = -470.0
+parry_window = 0.1
+parry_posture_multiplier = 1.6
+slash_scale = 1.35
+anim_attack = &"axe_attack"
