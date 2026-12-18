@@ -601,14 +601,14 @@ func dalia_door(c: int, floor_row: int) -> void:
 	d.collision_layer = 0
 	d.collision_mask = 1
 	d.monitorable = false
-	d.z_index = -1 # atrás do player (a porta e a fresta de luz ficam na parede da casa)
 	own(d, room)
+	room.move_child(d, room.get_node("DecorBack").get_index() + 1) # na frente da fachada (DecorBack) e atrás do player
 	var art := Sprite2D.new()
 	art.name = "PortaArte"
 	art.texture = load(VILA_ART + "porta_dalia.png")
-	art.scale = Vector2(0.42, 0.42)
+	art.scale = Vector2(0.38, 0.38)
 	art.offset = Vector2(0, -art.texture.get_height() / 2.0)
-	art.position = Vector2(54.0, 4.0) # alinhada à porta direita da fachada, deixando a janela do meio livre
+	art.position = Vector2(54.0, 2.0) # alinhada à porta direita da fachada, encaixada sob o beiral
 	own(art, d)
 	d.set("door_offset_x", 54.0)
 	if ResourceLoader.exists(VILA_ART + "porta_dalia_aberta.png"):

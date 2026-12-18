@@ -135,15 +135,20 @@ func _refresh_visual() -> void:
 var _flicker: float = 0.0
 
 func _process(delta: float) -> void:
-	if is_resolved() and open_art == null:
+	if is_resolved():
 		_flicker += delta * 2.8
 		queue_redraw()
 
 func _draw() -> void:
-	if not is_resolved() or open_art != null:
+	if not is_resolved():
 		return
 	var ox := door_offset_x
 	var pulse := 1.0 + 0.14 * sin(_flicker)
+	if open_art != null:
+		# Halo quente discreto pulsando na fresta da arte pintada (porta_dalia_aberta.png)
+		var glow := Rect2(ox + 8.0, -56.0, 12.0, 52.0)
+		draw_rect(glow.grow(8.0), Color(WARM_GLOW.r, WARM_GLOW.g, WARM_GLOW.b, 0.14 * pulse))
+		return
 	# Fresta vertical de luz quente da porta entreaberta (provisório até chegar porta_dalia_aberta.png)
 	var slit := Rect2(ox + 11.0, -60.0, 5.0, 56.0)
 	draw_rect(slit.grow(9.0), Color(WARM_GLOW.r, WARM_GLOW.g, WARM_GLOW.b, WARM_GLOW.a * pulse))
