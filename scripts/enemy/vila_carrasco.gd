@@ -329,15 +329,18 @@ func _awaken() -> void:
 		target = GameManager.current_player()
 	_back_to_walk(0.6)
 	awakened.emit()
-	AudioManager.play_music(&"guardiao_1", 1.0) # provisório: a trilha do Carrasco vem com o ok do dev
+	# luta SEM música (decisão do dev, 18/12): a da área some e fica só o porão (correntes, machado)
+	AudioManager.play_music(&"", 2.5)
+	AudioManager.play(&"carrasco_chain", global_position)
 
 func _on_detection_body_entered(body: Node2D) -> void:
 	if body is Player and target == null:
 		target = body as Player
 		_awaken()
 
+## Saiu da sala no meio da luta (morreu, voltou à Âncora): a música da área volta.
 func _exit_tree() -> void:
-	if AudioManager.music_id() == &"guardiao_1":
+	if state != State.DORMANT and not is_dead:
 		AudioManager.resume_area_music()
 
 func _die() -> void:
