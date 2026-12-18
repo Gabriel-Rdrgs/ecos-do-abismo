@@ -202,16 +202,25 @@ func carrasco_arena(gate_c: int, stone_c: int, key_c: int, floor_row: int) -> vo
 
 ## Fachada de casa com venezianas que fecham quando o player chega (VilaShutters), com o meio na coluna c e o pé
 ## no chão da linha floor_row. Fica no DecorBack (atrás do player). keep_flag/keep_window: a janela que não fecha.
+## Peças ATRÁS do terreno (DecorBack: fachadas, casas, portas) afundam no chão: a beirada da rua cobre a base e
+## a casa fica atrás da calçada, não equilibrada em cima do muro (dev, 18/12: "as casas não estão no nível do
+## piso"). BACK_SINK vale para todas; ART_FOOT é o que cada arte tem ABAIXO da base da parede (tábuas, pedrinhas,
+## sombra), em px do jogo na escala 1 (medido: a última linha com >= 60% da largura opaca).
+const BACK_SINK := 8.0
+const ART_FOOT := {"casa_coletor": 15.5, "fachada_larga": 3.5, "fachada_estreita": 1.0, "porta_dalia": 0.5}
+
 func facade(c: int, floor_row: int, width_tiles := 6, windows := 3, keep_flag := "", keep_window := -1) -> void:
 	var f := Node2D.new()
 	f.name = "Fachada%d" % room.get_node("DecorBack").get_child_count()
 	f.set_script(load("res://scripts/world/vila_shutters.gd"))
-	f.position = Vector2(mx(c), fy(floor_row))
+	# arte P1: a casa estreita (dois andares) até 5 tiles; a larga (térrea) com 6
+	var kind := "larga" if width_tiles >= 6 else "estreita"
+	var art: Texture2D = load(VILA_ART + "fachada_%s_aberta.png" % kind)
+	var art_scale := width_tiles * 32.0 / (art.get_width() / 2.0)
+	f.position = Vector2(mx(c), fy(floor_row) + BACK_SINK + float(ART_FOOT["fachada_" + kind]) * art_scale)
 	own(f, room.get_node("DecorBack"))
 	f.set("width", width_tiles * 32.0)
 	f.set("windows", windows)
-	# arte P1: a casa estreita (dois andares) até 5 tiles; a larga (térrea) com 6
-	var kind := "larga" if width_tiles >= 6 else "estreita"
 	f.set("art_open", load(VILA_ART + "fachada_%s_aberta.png" % kind))
 	f.set("art_shut", load(VILA_ART + "fachada_%s_fechada.png" % kind))
 	if not keep_flag.is_empty():
@@ -228,6 +237,8 @@ func prop(file: String, x: float, y: float, back := false, flip := false, size :
 	s.offset = Vector2(0, -s.texture.get_height() / 2.0)
 	s.position = Vector2(x, y + 2)
 	s.scale = Vector2(-0.5 if flip else 0.5, 0.5) * size
+	if back: # afunda pelo desenho (offset), não pela posição: o pé do nó continua na linha do chão
+		s.offset.y += (BACK_SINK + float(ART_FOOT.get(file, 0.0)) * size - 2.0) / s.scale.y
 	own(s, parent)
 	return s
 
