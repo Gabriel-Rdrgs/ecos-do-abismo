@@ -1,8 +1,9 @@
-# Gera docs/05_ai_handoffs/prompts_arte_cavernas.md: um prompt por tira (o gerador de imagens faz uma tira por vez).
-# Uso (na raiz do projeto): python3 tools/levels/cavernas/gerar_prompts_arte.py docs/05_ai_handoffs/prompts_arte_cavernas.md
-# Para mudar um prompt, mude aqui e rode de novo: cada bloco repete o guia de estilo e a descrição do personagem.
-import sys
-OUT = sys.argv[1]
+# Gera os prompts de arte das Cavernas em três documentos (um prompt = uma imagem; o gerador faz uma tira por vez):
+#   docs/05_ai_handoffs/prompts_arte_cavernas_cenario.md   terreno (moldes novos de caverna), travas, fundo, decoração
+#   docs/05_ai_handoffs/prompts_arte_cavernas_inimigos.md  inimigos e chefes, uma tira por ação
+#   docs/05_ai_handoffs/prompts_arte_laminas.md            a arma (Lâminas Gêmeas)
+# Uso (na raiz do projeto): python3 tools/levels/cavernas/gerar_prompts_arte.py
+# Para mudar um prompt, mude aqui e rode de novo: cada bloco repete o guia de estilo e a descrição.
 
 STYLE = """STYLE GUIDE — "Ecos do Abismo", a 2D side-scrolling dark fantasy metroidvania.
 Mood: ruin, melancholy, mystery, corrupted spirituality. NOT clean medieval fantasy, NOT cartoonish, NOT anime.
@@ -130,126 +131,262 @@ def ref_prompt(c):
     return "\n".join([STYLE, "", c["desc"], "",
         c["ref"] + " " + c["scale"] + " " + c["ground"] + " Flat solid magenta (#FF00FF) background. No ground shadow, no text."])
 
-out = []
-w = out.append
-w("""# Prompts de arte: Cavernas de Cristal (inimigos, chefes, cenário, itens, visão)
+# ================================================================ montagem dos 3 documentos
+DOCS = "docs/05_ai_handoffs/"
 
-**Status:** a gerar. Hoje tudo nas Cavernas é **desenhado em código** (provisório, legível): os inimigos em
-`scripts/enemy/cavernas_*_visuals.gd`, o cenário em `scripts/world/cavernas_*.gd`, os ícones em
-`assets/sprites/world/cavernas/`. Cada arte que chegar substitui uma dessas peças.
+def block(w, title, file, how, prompt):
+    w(f"### {title}: `{file}`\n")
+    if how:
+        w(how + "\n")
+    w("```\n" + prompt + "\n```\n")
 
-**Um prompt = uma imagem.** O gerador faz uma tira por vez, então cada ação tem o seu prompt. Cada bloco já está
-**completo** (guia de estilo + descrição do personagem + quadros + regras): é só copiar o bloco inteiro e colar.
+COMMON_HOW = """**Um prompt = uma imagem.** O gerador faz uma imagem (ou tira) por vez. Cada bloco já está **completo**
+(guia de estilo + descrição + o que desenhar + regras de tamanho): copie o bloco inteiro e cole, sem montar nada.
 
-**Ordem para cada personagem:**
-1. gere primeiro a **referência** (uma imagem parada). É ela que fixa o visual;
-2. em cada tira, **anexe a referência** (e, a partir da 2ª tira, uma tira já aprovada, para manter a escala);
-3. salve em `assets/source/` com o nome indicado (`<personagem>_<ação>_tira.png`) e me avise: eu corto, monto a
-   folha e ligo no jogo. Pode mandar aos poucos: cada tira entra sozinha, e o que faltar continua provisório.
+**Se o gerador errar** o tamanho, o número de quadros ou a forma, gere de novo do zero numa conversa nova: pedir
+"conserta" na mesma conversa costuma mudar o desenho.
 
-**Se o gerador errar** o número de quadros ou a escala, gere de novo a mesma tira: não tente consertar pedindo
-"mais um quadro" na mesma conversa (ele costuma mudar o personagem).
+Salve em `assets/source/cavernas/` com o nome indicado e me avise: eu corto, monto e ligo no jogo. Pode mandar aos
+poucos: cada imagem entra sozinha, e o que faltar continua com o desenho provisório."""
 
-**Regras comuns (da art_bible):** teal = eco e golpe **aparável**; laranja = golpe **não aparável**; fundo magenta
-liso (#FF00FF); quadros de 512 × 512, sem espaço entre eles; pés sempre na mesma linha de chão; nada de efeito
-desenhado (faíscas, rastros, estrelas): o jogo desenha os efeitos.
+# ---------------------------------------------------------------- 1. cenário
+SCENE = """STYLE GUIDE — "Ecos do Abismo", a 2D side-scrolling dark fantasy metroidvania. Area: THE CRYSTAL CAVES, natural caves and old mines under the world, where an order of Oracles once cut memories out of people and turned them into crystal.
+Mood: fascination and unease: everything glows beautifully, and everything that glows was taken from someone. Ruin, melancholy, mystery. NOT clean medieval fantasy, NOT cartoonish, NOT anime.
+Rendering: stylized hand-painted 2D game art, soft cel-like shading, subtle texture, clean readable shapes, thin dark outline on the edges that touch the air. No photorealism, no 3D render look.
+Palette (base): cold greys, faded black, dark mineral brown, aged off-white. Accent: pale spectral TEAL in the crystals (the light of the area). Igneous orange only for danger. Gold only as worn metal fittings.
+Lighting: dim, cold; the light comes from the crystals (teal), from the lower parts of the image, never a sunlit look."""
 
-**Quantas imagens:** Golem 11, Eco Retido 8, Prisma 7, Lapidário 17, mão do Cristal Vivo 5, corpo e núcleo do Cristal
-Vivo 6, cenário 11, itens 2, visão 4. Prioridade: os três inimigos comuns > Lapidário > Cristal Vivo > cenário.
+CAVE_MATERIAL = """THE MATERIAL — NATURAL CAVE ROCK (not a building): no bricks, no blocks, no mortar lines, no carved or cut stone, no straight edges.
+- FLOORS (the top of a shape, where the character walks): packed dark earth and flat worn rock with small pebbles and a few thin teal crystal veins; a slightly lighter walking surface, kept FLAT.
+- WALLS (the sides of a shape): rough cold-grey rock in uneven natural layers (strata), cracks, mineral-brown stains, small crystal buds growing in the cracks.
+- CEILINGS (the bottom of a shape, with air below): darker rock with small drip stones (short stalactites) that stay INSIDE the grey area.
+- The INSIDE of big shapes: dark rock fading toward faded black, low detail."""
+
+MOLD_RULES = """TEMPLATE RULES: the FIRST attached image is a template: GREY = solid rock, MAGENTA = empty air. Paint the rock over EVERY grey area following its outline EXACTLY. The outline is already irregular on purpose: do NOT straighten it, do NOT add, remove or move rock, do NOT paint anything on the magenta. The result must have exactly the same size as the template and the magenta must stay flat solid magenta (#FF00FF) in exactly the same places. No grid lines, no text, no shadow or glow on the magenta."""
+
+def scene_doc() -> str:
+    out = []
+    w = out.append
+    w("""# Prompts de arte: Cavernas de Cristal — cenário (terreno, travas, fundo e decoração)
+
+**Status:** a gerar. Hoje o cenário das Cavernas é provisório (o tileset das Ruínas escurecido e peças desenhadas em
+código: `scripts/world/cavernas_*.gd`). Inimigos e chefes: `prompts_arte_cavernas_inimigos.md`. A arma:
+`prompts_arte_laminas.md`.
+
+""" + COMMON_HOW + """
+
+## Por que moldes novos
+Nas Ruínas e no Santuário o terreno é **construído**: blocos retos, juntas, quinas a 90 graus. Na caverna a rocha é
+**natural**: paredes e tetos tortos, saliências e gotejos. O jogo continua montando o chão com peças que se encaixam
+(o "dual grid" das Ruínas), então os moldes novos são **irregulares por dentro de cada peça e exatos nas bordas
+entre as peças**: qualquer peça encaixa com qualquer vizinha, sem costura. O **chão** quase não ondula (é onde o
+player pisa); paredes e teto ondulam bastante.
+
+Os moldes estão em `assets/source/moldes/cavernas/` (gerados por `tools/levels/cavernas/moldes_cavernas.py`). Os
+arquivos `_guia` (grade azul, faixa amarela onde se pisa) são **só para você entender**: não anexe na IA.
+
+## Ordem
+1. **C0, a amostra do material** (sem molde): fixa o visual da rocha. Todo o resto anexa ela.
+2. **C1** (todas as junções): sozinho já troca o terreno das 8 salas.
+3. C2, C3, C4 (variações, plataformas, travas), depois o fundo e a decoração.
+
+Confira antes de salvar cada terreno: o magenta continua no mesmo lugar (ponha lado a lado com o molde); os pisos
+(amarelo no guia) estão retos; nada de tijolo ou bloco cortado.
+
+---
+
+## 1. Terreno
+""")
+    block(w, "C0 Amostra do material (sem molde)", "cavernas_material_amostra.png", "Gere esta primeiro. Nada para anexar.",
+          SCENE + "\n\n" + CAVE_MATERIAL + "\n\nPaint a MATERIAL SAMPLE: a wide cross-section of a cave, 1536x768: a flat rock floor along the bottom third, a rough rock wall rising on the left, a low overhanging rock ceiling across the top with a few short stalactites, a few small pale teal crystals growing in the cracks. Pure side view, like a slice of the cave seen from the side. Everything that is not rock is flat solid magenta (#FF00FF). No characters, no text.")
+    block(w, "C1 Todas as junções (a principal)", "cavernas_terreno_01.png",
+          "Anexe, nesta ordem: 1) `assets/source/moldes/cavernas/molde_cavernas_terreno_01.png` 2) `cavernas_material_amostra.png`.",
+          SCENE + "\n\n" + CAVE_MATERIAL + "\n\n" + MOLD_RULES + "\nThe SECOND attached image is the approved material sample: use the same rock, colors and brushwork. Image size 1536x1024.")
+    block(w, "C2 Variações (chão, teto, paredes e miolo)", "cavernas_terreno_02.png",
+          "Anexe, nesta ordem: 1) `molde_cavernas_terreno_02.png` 2) `cavernas_material_amostra.png` 3) `cavernas_terreno_01.png` (já aprovado).",
+          SCENE + "\n\n" + CAVE_MATERIAL + "\n\n" + MOLD_RULES + "\nThe SECOND attached image is the material sample and the THIRD is an approved painted template: match them exactly in rock, colors and brushwork, but vary the details (different cracks, pebbles and crystal buds) so the repeated pieces do not look identical. Image size 1536x1024.")
+    block(w, "C3 Plataformas: saliência de rocha, viga da mina e prancha", "cavernas_plataformas_01.png",
+          "Anexe, nesta ordem: 1) `molde_cavernas_plataformas_01.png` 2) `cavernas_material_amostra.png`.",
+          SCENE + "\n\n" + CAVE_MATERIAL + "\n\n" + MOLD_RULES + """
+What each grey shape is:
+- the two tall shapes on the left and right edges: rough cave rock walls;
+- the shape coming out of the LEFT wall (upper left): a natural ROCK LEDGE growing out of the wall, flat on top, its underside tapering irregularly back into the wall;
+- the thin bar on the RIGHT (middle) with a diagonal under it: an old WOODEN MINE BEAM fixed into the right wall, flat on top, held by a diagonal wooden BRACE that goes down into the wall; dark weathered wood, rusty iron brackets and nails;
+- the thin bar at the bottom with two vertical posts: a wooden mine PLANK walkway on two wooden POSTS that go down to the ground; same old wood.
+The tops of the ledge, the beam and the plank are where the character walks: keep them flat. Image size 1536x1024.""")
+    block(w, "C4 Travas: parede lisa, cristal grosso, gelo negro e teto espelhado", "cavernas_travas_01.png",
+          "Anexe, nesta ordem: 1) `molde_cavernas_travas_01.png` 2) `cavernas_material_amostra.png`. Estas quatro são blocos que o jogador precisa **reconhecer de longe** (cada uma pede uma habilidade).",
+          SCENE + "\n\n" + MOLD_RULES + """
+Each grey rectangle is a special block that must look clearly DIFFERENT from the normal cave rock of the attached sample:
+- the tall narrow one on the left (1 x 4 tiles): a POLISHED SMOOTH WALL: smooth pale-grey stone, slightly shiny, with three deep diagonal CLAW scratches every tile (the sign that it can be climbed with claws). It repeats vertically: its top and bottom edges must match so it can be stacked;
+- the block in the middle (2 x 3 tiles): THICK CRYSTAL: a chunky, faceted, translucent pale teal crystal block with darker cracks inside, clearly breakable by a charge;
+- the flat one at the bottom right (4 x 1 tiles): BLACK ICE floor: blue-white ice over dark stone, matte, NO teal; its top is flat (the character walks on it);
+- the flat one at the top right (4 x 1 tiles): a MIRROR CEILING: strips of tarnished silver mirror set into dark rock, facing down, with faint reflections.
+The flat ones repeat horizontally: their left and right edges must match. Image size 1536x640.""")
+
+    w("## 2. Fundo (parallax)\n")
+    w("Três camadas, da mais longe para a mais perto. A camada de longe cobre a tela inteira; as outras têm magenta onde é vazio. As três repetem na horizontal (as bordas esquerda e direita se encaixam).\n")
+    for k, (f, t, d, how) in enumerate([
+        ("cavernas_fundo_longe.png", "Longe", "FAR layer: a deep cave darkness; huge faint silhouettes of crystal spires in dark teal far away; a soft teal haze low in the image. Full background (NO magenta).", "Gere esta primeiro."),
+        ("cavernas_fundo_meio.png", "Meio", "MIDDLE layer: dark rock pillars and old mine scaffolding (wooden beams, ladders), abandoned laboratory worktables, in cold grey, half lost in the dark. Flat solid magenta (#FF00FF) where it is empty.", "Anexe `cavernas_fundo_longe.png`."),
+        ("cavernas_fundo_perto.png", "Perto", "NEAR layer: dark rock stalactites hanging from the top edge and crystal clusters rising from the bottom edge, almost black, with pale teal edges. The middle of the image stays empty (flat solid magenta #FF00FF).", "Anexe `cavernas_fundo_longe.png` e `cavernas_fundo_meio.png`."),
+    ], 1):
+        block(w, f"F{k} {t}", f, how, SCENE + "\n\nParallax background layer, 1920x1080, painterly, seamless left and right edges (it repeats horizontally). " + d + " No characters, no text.")
+
+    w("## 3. Decoração\n")
+    w("Cada folha tem 4 peças lado a lado, em células de 512 × 512, apoiadas numa linha de chão 40 px acima da borda de baixo (o que pende do teto encosta na borda de cima). Visão lateral pura.\n")
+    DECO = " Each item in its own 512x512 cell, left to right, no gaps (total 2048x512), standing on a ground line 40 px above the bottom edge (hanging items touch the top edge instead). Pure side view, readable silhouettes. Flat solid magenta (#FF00FF) background. No shadow, no text."
+    for k, (f, t, d) in enumerate([
+        ("cavernas_deco_cristais.png", "Cristais", "4 crystal clusters of pale teal crystal growing out of dark rock: small (about 120 px tall), medium (220 px), large (360 px), and one HANGING from the ceiling, pointing down."),
+        ("cavernas_deco_mina.png", "Mina", "4 mine props: a small rusty ore CART on a short piece of rail, a wooden support FRAME (two posts and a beam across the top, about 380 px tall), a pile of broken crystal ore, an old LANTERN hanging from a hook (touching the top edge)."),
+        ("cavernas_deco_laboratorio.png", "Laboratório", "4 laboratory props of the Oracles: a toppled stone WORKBENCH, glass JARS with crystallized fog inside, a broken brass LENS on a tall stand, a VAT of dark stone with crystals growing around something you cannot quite see."),
+        ("cavernas_deco_criptas.png", "Criptas", "4 crypt props: an upright crystal COFFIN in a stone niche with a blurred human silhouette inside (no face), the same coffin CRACKED and empty, a small stone offering BOWL with dried flowers, a stone LECTERN with an open book turned to crystal."),
+    ], 1):
+        block(w, f"D{k} {t}", f, "", SCENE + "\n\n" + d + DECO)
+    block(w, "D5 Cristal que repete vozes", "cavernas_cristal_que_fala.png",
+          "2 quadros: calado e falando (o jogo troca quando o player chega perto e mostra a frase).",
+          SCENE + "\n\nA single \"ECHO CRYSTAL\": a slim cluster of three pale teal crystals, about 220 px tall, growing from a small mound of dark rock; inside the biggest crystal a faint blurred human shape, like a memory trapped in glass. Two frames side by side, each 512x512 (total 1024x512), standing on a ground line 40 px above the bottom edge, same position in both: Frame 1: QUIET: the crystal dim, the shape inside barely visible. Frame 2: SPEAKING: the crystal glowing bright teal from inside, the shape inside clearer, as if it were saying something. Flat solid magenta (#FF00FF) background. No text, no sound waves.")
+    block(w, "D6 Pilar de cristal (arena do Cristal Vivo)", "cavernas_pilar.png",
+          "3 quadros: inteiro, rachado (a mão bateu) e quebrado (só a base). O jogador se esconde atrás dele do feixe.",
+          SCENE + "\n\nA thick PILLAR of pale teal crystal growing from the floor, about 1.5 times as tall as a man (about 420 px) and 120 px wide, faceted, solid-looking. Three frames side by side, each 512x512 (total 1536x512), the base on a ground line 40 px above the bottom edge in all three: Frame 1: INTACT. Frame 2: CRACKED: big cracks, a few chips missing. Frame 3: BROKEN: only a jagged stump about 100 px tall and shards on the ground. Flat solid magenta (#FF00FF) background. No text.")
+    block(w, "D7 Portão de cristal (Mina)", "cavernas_portao_de_cristal.png",
+          "2 quadros: fechado e se desfazendo (quando o Lapidário cai). Serve também para a tranca da arena.",
+          SCENE + "\n\nA GATE made of raw crystal that grew across a narrow rock passage: a vertical wall of jagged pale teal crystal, 1 tile wide and 4 tiles tall (about 128 x 512 px), filling the opening from floor to ceiling. Two frames side by side, each 256x512 (total 512x512): Frame 1: CLOSED, solid. Frame 2: CRUMBLING: cracking apart into falling shards, half transparent. Flat solid magenta (#FF00FF) background. No text.")
+    TOMB = 'THE TOMB (keep identical in every image): the grave of a young apprentice in an abandoned crystal mine. A low rectangular stone coffin-box of worn grey stone, about 3 tiles long and knee-high, with a plain heavy lid. Simple, humble, cared for: no skulls, no ornaments. (The headstone is a separate image already in the game.)'
+    for k, (t, f, d, how) in enumerate([
+        ("Coberto de cristal (Lapidário vivo)", "tumulo_coberto.png", "The whole coffin is buried under a jagged mass of raw pale teal crystal that grew over it; its outline can only be guessed through the translucent crystal. The crystal mass is a bit larger than the coffin (about 420 px wide).", "Gere esta primeiro."),
+        ("Aberto (Lapidário vencido)", "tumulo_aberto.png", "The crystal has shattered away: a few broken teal shards on the ground around it. The lid is closed. Leave the top of the lid EMPTY (the blades are a separate image placed on top by the game).", "Anexe `tumulo_coberto.png`."),
+        ("Vazio (lâminas tomadas)", "tumulo_vazio.png", "No crystal. The heavy lid has slid off to the RIGHT and rests tilted, one end on the edge of the box and the other end on the ground, showing the dark empty inside of the box.", "Anexe `tumulo_aberto.png`."),
+    ], 8):
+        block(w, f"D{k} Túmulo da aprendiz: {t}", f, how, SCENE + "\n\n" + TOMB + "\n\n" + d + " Pure side view. The coffin is about 300 px wide; centered in a 512x256 image, standing on a ground line 20 px above the bottom edge. Flat solid magenta (#FF00FF) background. No characters, no shadow, no text.")
+
+    w("## 4. Ícones e a visão da área\n")
+    w("Os ícones provisórios estão em `assets/sprites/world/cavernas/`. A visão: cada quadro cobre a tela (sem magenta); os nomes são os que o jogo já procura em `assets/cutscenes/visao/`.\n")
+    block(w, "I1 Garra (medalhão da habilidade)", "garra_medalhao.png", "",
+          SCENE + "\n\nRound medallion icon for an ability, 512x512: \"THE CLAW\", three deep diagonal claw marks of spectral teal light carved into a polished dark stone disc, with a thin worn-gold rim. Readable at small size. Flat solid BLACK background. No text.")
+    block(w, "I2 Fragmento da Chama II", "fragmento_chama_2.png", "",
+          SCENE + "\n\nKey item icon, 512x512: \"FRAGMENT OF THE WHITE FLAME\", a jagged shard of pale teal crystal with a small WHITE-GOLD flame burning inside it, as if trapped. Soft glow, readable at small size. Flat solid BLACK background. No text.")
+    for k, (f, d) in enumerate([
+        ("visao_cavernas_1_bancadas.png", "An underground laboratory of Oracles in long robes, bent over stone workbenches, carefully drawing glowing threads of memory out of sleeping people and sealing them into small crystals. Quiet, clinical, sad."),
+        ("visao_cavernas_2_pedra.png", "Shelves upon shelves of small memory crystals, thousands of them, each with a faint scene trapped inside; a single Oracle's gloved hand placing one more on the shelf."),
+        ("visao_cavernas_3_crescendo.png", "The crystals have grown together into one huge living mass that fills the hall, swallowing the shelves and the benches; its teal core pulsing like a heart."),
+        ("visao_cavernas_4_o_que_nao_para.png", "One lone Oracle, alone in the dark at a bench, still cutting and storing memories, unable to stop, the crystal mass creeping over his shoulders."),
+    ], 1):
+        block(w, f"V{k} Visão, quadro {k}", f, "A partir do 2º, anexe o 1º (mesmo estilo)." if k > 1 else "",
+              SCENE + "\n\nPainterly cinematic frame, 1920x1080, soft focus at the edges, lit by spectral teal crystal light. " + d + " No text, no logos.")
+    return "\n".join(out)
+
+# ---------------------------------------------------------------- 2. inimigos
+def enemies_doc() -> str:
+    out = []
+    w = out.append
+    w("""# Prompts de arte: Cavernas de Cristal — inimigos e chefes (uma tira por ação)
+
+**Status:** a gerar. Hoje os inimigos são desenhados em código (`scripts/enemy/cavernas_*_visuals.gd`). Cenário:
+`prompts_arte_cavernas_cenario.md`. A arma: `prompts_arte_laminas.md`.
+
+""" + COMMON_HOW + """
+
+**Ordem para cada personagem:** primeiro a **referência** (uma imagem parada, que fixa o visual); em cada tira,
+**anexe a referência** e, a partir da 2ª, uma tira já aprovada do mesmo personagem (para manter a escala).
+
+**Regras comuns:** teal = golpe **aparável**; laranja = golpe **não aparável**; fundo magenta liso (#FF00FF); quadros
+de 512 × 512 sem espaço entre eles; pés sempre na mesma linha de chão; nada de efeito desenhado (faíscas, rastros,
+estrelas): o jogo desenha os efeitos. Prioridade: Golem, Eco Retido, Prisma > Lapidário > Cristal Vivo.
 
 ---
 """)
-sec = 1
-for c in CHARS:
-    w(f"## {sec}. {c['title']}\n")
-    if c.get("note"):
-        w(c["note"] + "\n")
-    w(f"### {sec}.0 Referência: `{c['key']}_referencia.png`\n")
-    w("Gere esta primeiro. Nada para anexar.\n")
-    w("```\n" + ref_prompt(c) + "\n```\n")
-    for j, s in enumerate(c["strips"], 1):
-        name, n, loop, what, frames = s
-        w(f"### {sec}.{j} {what.capitalize()}: `{c['key']}_{name}_tira.png`\n")
-        att = f"`{c['key']}_referencia.png`" + ("" if j == 1 else f" + uma tira já aprovada deste personagem")
-        w(f"{n} quadros, no jogo: **{loop}**. Anexe {att}.\n")
-        w("```\n" + strip_prompt(c, s) + "\n```\n")
-    sec += 1
+    sec = 1
+    for c in CHARS:
+        w(f"## {sec}. {c['title']}\n")
+        if c.get("note"):
+            w(c["note"] + "\n")
+        block(w, f"{sec}.0 Referência", f"{c['key']}_referencia.png", "Gere esta primeiro. Nada para anexar.", ref_prompt(c))
+        for j, s in enumerate(c["strips"], 1):
+            name, n, loop, what, frames = s
+            att = f"`{c['key']}_referencia.png`" + ("" if j == 1 else " + uma tira já aprovada deste personagem")
+            block(w, f"{sec}.{j} {what[0].upper() + what[1:]}", f"{c['key']}_{name}_tira.png",
+                  f"{n} quadros, no jogo: **{loop}**. Anexe {att}.", strip_prompt(c, s))
+        sec += 1
+    w(f"## {sec}. Cristal Vivo: corpo e núcleo\n")
+    w("O corpo é uma imagem grande e parada atrás da arena (o jogo faz ele pulsar e rachar). O núcleo vai por cima, no\nburaco do meio. O **reflexo do Vagante** não precisa de arte nova: o jogo usa a folha do Eco-Vagante com um brilho de\ncristal por cima.\n")
+    BODY = 'THE CHARACTER: "the Living Crystal", a colossal mass of pale teal crystal growing from the floor of a round underground crystal chamber. A fan of huge jagged crystal spires, the tallest in the middle. Dark veins of trapped memories inside the crystal. In the middle, a round SOCKET where a glowing core sits: leave the socket EMPTY and dark (the core is a separate image).'
+    for k, (f, d, t) in enumerate([
+        ("cristal_vivo_corpo.png", "The crystal mass intact, quiet, beautiful and cold.", "inteiro"),
+        ("cristal_vivo_corpo_rachado.png", "The same crystal mass, same shape and size, now CRACKED: long cracks across the spires with ORANGE light leaking through (second phase).", "fase 2"),
+        ("cristal_vivo_corpo_quebrado.png", "The same crystal mass, same shape and size, SHATTERED: spires broken in half, pieces on the ground, no light inside, only a faint teal haze.", "vencido"),
+    ], 1):
+        block(w, f"{sec}.{k} Corpo ({t})", f, "Gere esta primeiro." if k == 1 else "Anexe `cristal_vivo_corpo.png` (mesma forma e tamanho).",
+              STYLE + "\n\n" + BODY + "\n\n" + d + " Front view (the boss faces the player), centered, the base of the mass on the bottom edge. Image 1536x1024. Flat solid magenta (#FF00FF) background. No characters, no text.")
+    CORE = 'A round core of spectral TEAL light, like a heart of glass with faint memories swirling inside, about 200 px wide, centered.'
+    for k, (f, d, t) in enumerate([
+        ("cristal_vivo_nucleo_fechado.png", "CLOSED: the core is dim, covered by curved plates of crystal that close over it like an eyelid.", "fechado"),
+        ("cristal_vivo_nucleo_aberto.png", "OPEN: the plates pulled back, the core bright and exposed.", "aberto"),
+        ("cristal_vivo_nucleo_atordoado.png", "STUNNED: the plates open, the core flickering with a white-gold glow.", "atordoado"),
+    ], 4):
+        block(w, f"{sec}.{k} Núcleo ({t})", f, "Gere esta primeiro do núcleo." if k == 4 else "Anexe `cristal_vivo_nucleo_fechado.png` (mesmo tamanho).",
+              STYLE + "\n\n" + CORE + " " + d + " Image 512x512. Flat solid BLACK background (it will be added as light). No text.")
+    return "\n".join(out)
 
-# ---------------------------------------------------------------- imagens únicas
-def single(title, file, how, prompt):
-    w(f"### {title}: `{file}`\n")
-    if how: w(how + "\n")
-    w("```\n" + prompt + "\n```\n")
+# ---------------------------------------------------------------- 3. a arma
+WEAPON_STYLE = STYLE.replace("Accents: spectral teal for echoes and crystal light; igneous orange ONLY for attacks that cannot be parried.",
+                             "Accent: spectral teal (#3FE0D0-ish) for the crystal of the blades and the character's eyes and chest rune.")
+BLADES = 'THE WEAPON (keep identical in every image): "the TWIN BLADES", a PAIR of short crystal blades, one for each hand. Each blade is a slim, slightly curved shard of pale teal crystal about as long as a forearm (blade 2.5x the length of the grip), translucent at the edge and denser at the spine, with a short grip wrapped in dark-brown leather and a small, simple worn-gold guard. Made for an apprentice: light, precise, a little worn (small chips on the edges). Both blades are the same; one is a mirror of the other.'
+HERO = 'THE CHARACTER: the Eco-Vagante from the attached reference sheet (same hooded armored wanderer, same cloak, same proportions). In this strip he holds THE TWIN BLADES instead of his sword: one short crystal blade in each hand.'
+HERO_STRIPS = [
+    ("idle", 4, "laço", "parado em guarda", ["guard stance: knees bent, the front blade held forward at chest height, the back blade low and reversed along the forearm.", "the same, breathing: shoulders slightly lower.", "the same as frame 1.", "the same, the blades turning a little in the hands (loops with frame 1)."]),
+    ("combo_1", 3, "uma vez", "golpe 1: corte rápido com a lâmina da frente", ["a quick horizontal cut forward with the front blade, mid-swing.", "the cut ends, front arm extended.", "back to guard."]),
+    ("combo_2", 3, "uma vez", "golpe 2: corte com a lâmina de trás", ["the back blade swings forward across the body, mid-swing, the body turning.", "the cut ends, the back arm extended across.", "back to guard, now with the other blade in front."]),
+    ("combo_3", 3, "uma vez", "golpe 3: corte de baixo para cima", ["both knees bent, the front blade low.", "a rising diagonal cut, from the hip to above the head.", "recovery."]),
+    ("combo_4", 3, "uma vez", "golpe 4: estocada dupla", ["both blades pulled back to the hips.", "both blades thrust forward together, arms straight.", "recovery."]),
+    ("combo_5", 4, "uma vez (o fim do combo; o dash pode cancelar a partir do quadro 3)", "golpe 5: giro com as duas lâminas", ["he turns his back for an instant, both blades out wide.", "a full spin, both blades sweeping around at chest height.", "the spin ends facing forward, arms crossed in front.", "recovery to guard, a little off balance."]),
+    ("heavy", 5, "uma vez", "golpe pesado: avança ~2 tiles cortando", ["crouched low, both blades pulled back, weight on the back foot.", "he dashes forward low, blades leading (the body 80 px forward of the center).", "a crossing X cut at full reach (the body 140 px forward).", "the follow-through, blades low (140 px forward).", "recovery (140 px forward)."]),
+    ("parry", 3, "uma vez", "parry (janela curta)", ["both blades snap up crossed in front of the face.", "the blades turn outward, deflecting.", "back to guard."]),
+    ("pogo", 3, "uma vez (no ar)", "golpe para baixo no ar (pogo baixo e rápido)", ["in the air, knees up, both blades pointing straight DOWN under the feet.", "the blades stabbing down, the body compact.", "the bounce: the body rising, blades pulled back up."]),
+    ("up", 3, "uma vez", "golpe para cima", ["the front blade raised, looking up.", "a quick upward cut above the head.", "recovery."]),
+]
 
-w(f"## {sec}. Cristal Vivo: corpo e núcleo\n")
-w("O corpo é uma imagem grande e parada atrás da arena (o jogo faz ele pulsar e rachar aos poucos). O núcleo é colocado\npor cima, no buraco do meio. O **reflexo do Vagante** não precisa de arte nova: o jogo usa a folha do Eco-Vagante com\num brilho de cristal por cima.\n")
-BODY = 'THE CHARACTER: "the Living Crystal", a colossal mass of pale teal crystal growing from the floor of a round underground crystal chamber. A fan of huge jagged crystal spires, the tallest in the middle. Dark veins of trapped memories inside the crystal. In the middle, a round SOCKET where a glowing core sits: leave the socket EMPTY and dark (the core is a separate image).'
-for k, (f, d) in enumerate([
-    ("cristal_vivo_corpo.png", "The crystal mass intact, quiet, beautiful and cold."),
-    ("cristal_vivo_corpo_rachado.png", "The same crystal mass, same shape and size, now CRACKED: long cracks across the spires with ORANGE light leaking through (second phase)."),
-    ("cristal_vivo_corpo_quebrado.png", "The same crystal mass, same shape and size, SHATTERED: spires broken in half, pieces on the ground, no light inside, only a faint teal haze."),
-], 1):
-    how = "Gere esta primeiro." if k == 1 else "Anexe `cristal_vivo_corpo.png` (mesma forma e tamanho)."
-    single(f"{sec}.{k} Corpo ({['inteiro','fase 2','vencido'][k-1]})", f, how,
-        STYLE + "\n\n" + BODY + "\n\n" + d + " Front view (the boss faces the player), centered, the base of the mass on the bottom edge. Image 1536x1024. Flat solid magenta (#FF00FF) background. No characters, no text.")
-CORE = 'A round core of spectral TEAL light, like a heart of glass with faint memories swirling inside, about 200 px wide, centered.'
-for k, (f, d) in enumerate([
-    ("cristal_vivo_nucleo_fechado.png", "CLOSED: the core is dim, covered by curved plates of crystal that close over it like an eyelid."),
-    ("cristal_vivo_nucleo_aberto.png", "OPEN: the plates pulled back, the core bright and exposed."),
-    ("cristal_vivo_nucleo_atordoado.png", "STUNNED: the plates open, the core flickering with a white-gold glow."),
-], 4):
-    how = "Anexe `cristal_vivo_nucleo_fechado.png` (mesmo tamanho)." if k > 4 else "Gere esta primeiro do núcleo."
-    single(f"{sec}.{k} Núcleo ({['fechado','aberto','atordoado'][k-4]})", f, how,
-        CORE + " " + d + " Stylized hand-painted 2D game art, soft glow. Image 512x512. Flat solid BLACK background (it will be added as light). No text.")
-sec += 1
+def weapon_doc() -> str:
+    out = []
+    w = out.append
+    w("""# Prompts de arte: Lâminas Gêmeas (a arma)
 
-w(f"## {sec}. Cenário\n")
-w("Os tiles têm 32 × 32 px no jogo; peça grande (128 × 128 por tile) e eu reduzo. Uma folha por material.\n")
-TILE = "Tile sheet for a 2D side-scrolling dark fantasy game, stylized hand-painted, readable, seamless edges. Each tile 128x128 px, arranged in a grid with no gaps: top edge, left edge, right edge, inner fill, top-left corner, top-right corner, bottom edge, and a variation of the inner fill (8 tiles, 4 columns x 2 rows, total 512x256). Underground crystal caves inside ruined laboratories of an ancient order of Oracles. Palette: cold greys, faded black, dark mineral brown, pale teal crystal. Flat solid magenta (#FF00FF) background behind the tiles. No text."
-for k, (f, t, d) in enumerate([
-    ("cavernas_tiles_rocha.png", "Rocha", "MATERIAL: cave rock in cold grey and mineral brown with thin pale teal crystal veins."),
-    ("cavernas_tiles_lisa.png", "Parede lisa (Garra)", "MATERIAL: POLISHED WALL, smooth dark stone, slightly shiny, with three diagonal CLAW scratches every few tiles (it marks a wall that can be climbed). It must look clearly different from the normal rock."),
-    ("cavernas_tiles_cristal.png", "Cristal grosso (Investida)", "MATERIAL: THICK CRYSTAL, translucent pale teal blocks, chunky and faceted, clearly breakable by a charge."),
-    ("cavernas_tiles_gelo.png", "Gelo negro", "MATERIAL: BLACK ICE, blue-white ice over dark stone, matte, NO teal."),
-    ("cavernas_tiles_espelho.png", "Teto espelhado", "MATERIAL: MIRROR CEILING, strips of tarnished silver mirror set in dark stone, with faint reflections."),
-], 1):
-    single(f"{sec}.{k} {t}", f, "", TILE + "\n" + d)
-k = 6
-for f, t, d in [
-    ("cavernas_fundo_longe.png", "Fundo de longe", "FAR layer: deep cave darkness with huge faint silhouettes of crystal spires in dark teal. Full background, NO magenta."),
-    ("cavernas_fundo_meio.png", "Fundo do meio", "MIDDLE layer: dark stone pillars and abandoned laboratory scaffolding, worktables and wooden mine beams, in cold grey. Flat solid magenta (#FF00FF) where it is empty."),
-    ("cavernas_fundo_perto.png", "Fundo de perto", "NEAR layer: hanging crystal stalactites from the top edge and crystal clusters on the bottom edge, dark, with pale teal edges. Flat solid magenta (#FF00FF) where it is empty."),
-]:
-    single(f"{sec}.{k} {t}", f, "Anexe a camada já aprovada, para manter o estilo." if k > 6 else "",
-        "Parallax background layer for a 2D side-scrolling dark fantasy game, 1920x1080, painterly, dark, muted cold palette, seamless left and right edges (it repeats horizontally). Underground crystal caves inside ruined laboratories of an ancient order of Oracles.\n" + d + " No characters, no text.")
-    k += 1
-for f, t, d in [
-    ("cavernas_deco_cristais.png", "Cristais", "4 items: a small crystal cluster growing from the floor, a medium one, a large one, and a cluster hanging from the ceiling (pointing down)."),
-    ("cavernas_deco_laboratorio.png", "Laboratório", "4 items: a toppled stone workbench, glass jars with crystallized fog inside, a broken brass lens on a stand, a pile of crystal shards."),
-    ("cavernas_deco_criptas.png", "Criptas", "4 items: a crystal coffin standing upright in a stone niche with a blurred human silhouette inside (no face), the same coffin cracked, a stone lectern with an engraved rune, a small offering bowl with dried flowers."),
-]:
-    single(f"{sec}.{k} Decoração: {t}", f, "",
-        "Decoration sprites for a 2D side-scrolling dark fantasy game, stylized hand-painted, pure side view, readable silhouettes. Palette: cold greys, faded black, dark mineral brown, worn gold, pale teal crystal light. " + d + " Each item in its own 512x512 cell, left to right, no gaps (total 2048x512), resting on a ground line 40 px above the bottom edge (the hanging one touches the top edge). Flat solid magenta (#FF00FF) background. No text.")
-    k += 1
-sec += 1
+**Status:** a gerar. Hoje as lâminas são provisórias (duas linhas desenhadas em código sobre o túmulo e o ícone
+`assets/sprites/world/cavernas/icone_laminas_gemeas.png`). O túmulo onde elas ficam está no documento do cenário
+(`prompts_arte_cavernas_cenario.md`, D8–D10).
 
-w(f"## {sec}. Itens\n")
-w("Os provisórios estão em `assets/sprites/world/cavernas/` (desenhados por mim): a arte final só troca o arquivo.\n")
-single(f"{sec}.1 Garra (medalhão da habilidade)", "garra_medalhao.png", "",
-    "Round medallion icon for an ability in a dark fantasy game, 512x512: \"THE CLAW\", three deep diagonal claw marks of spectral teal light carved into a polished dark stone disc, with a thin worn-gold rim. Stylized hand-painted, readable at small size. Flat solid BLACK background. No text.")
-single(f"{sec}.2 Fragmento da Chama II", "fragmento_chama_2.png", "",
-    "Key item icon for a dark fantasy game, 512x512: \"FRAGMENT OF THE WHITE FLAME\", a jagged shard of pale teal crystal with a small WHITE-GOLD flame burning inside it, as if trapped. Soft glow, stylized hand-painted, readable at small size. Flat solid BLACK background. No text.")
-sec += 1
+""" + COMMON_HOW + """
 
-w(f"## {sec}. Visão das Cavernas (4 quadros): `assets/cutscenes/visao/visao_cavernas_*.png`\n")
-w("Mesmo jeito da visão das Ruínas: cada quadro é uma pintura que **cobre a tela** (sem magenta). Os nomes são os que\no jogo já procura; enquanto não existem, aparece o provisório. A partir do 2º, anexe o 1º para manter o estilo.\n")
-VIS = "Painterly cinematic frame for a dark fantasy game, 1920x1080, dark and melancholic, muted cold palette lit by spectral teal crystal light, soft focus at the edges. No text, no logos.\n"
-for k, (f, d) in enumerate([
-    ("visao_cavernas_1_bancadas.png", "An underground laboratory of Oracles in long robes, bent over stone workbenches, carefully drawing glowing threads of memory out of sleeping people and sealing them into small crystals. Quiet, clinical, sad."),
-    ("visao_cavernas_2_pedra.png", "Shelves upon shelves of small memory crystals, thousands of them, each with a faint scene trapped inside; a single Oracle's gloved hand placing one more on the shelf."),
-    ("visao_cavernas_3_crescendo.png", "The crystals have grown together into one huge living mass that fills the hall, swallowing the shelves and the benches; its teal core pulsing like a heart."),
-    ("visao_cavernas_4_o_que_nao_para.png", "One lone Oracle, alone in the dark at a bench, still cutting and storing memories, unable to stop, the crystal mass creeping over his shoulders."),
-], 1):
-    single(f"{sec}.{k} Quadro {k}", f, "", VIS + d)
+**Ordem:**
+1. **A1, a folha de referência da arma**: fixa o desenho das lâminas. Todo o resto anexa ela.
+2. A2 e A3 (ícone e as lâminas deitadas): podem ser gerados já.
+3. **Seção B (o Eco-Vagante com as lâminas): espere o merge da Vila.** O sistema de armas é do chat B; depois do
+   merge eu confirmo quais linhas da folha do player mudam com a arma (pode ser só o ataque) e aviso o que gerar.
 
-open(OUT, "w").write("\n".join(out))
+---
+
+## A. A arma
+""")
+    block(w, "A1 Folha de referência", "laminas_gemeas_referencia.png", "Gere esta primeiro. Nada para anexar.",
+          WEAPON_STYLE + "\n\n" + BLADES + "\n\nWeapon reference sheet, 1536x512, three views side by side with space between them: (1) ONE blade lying flat, pure side view, point to the RIGHT, about 400 px long; (2) the same blade seen from its edge (thin), same length; (3) the PAIR held together, crossed in an X. Flat solid magenta (#FF00FF) background. No hands, no characters, no text, no labels.")
+    block(w, "A2 Ícone (Inventário e tela de nova arma)", "laminas_gemeas_icone.png", "Anexe `laminas_gemeas_referencia.png`.",
+          WEAPON_STYLE + "\n\n" + BLADES + "\n\nWeapon icon, 512x512: the two blades crossed in an X, centered, filling about 80% of the image. Soft teal glow along the crystal edges. Readable at small size. Flat solid BLACK background. No text.")
+    block(w, "A3 As lâminas deitadas no túmulo", "laminas_gemeas_no_tumulo.png", "Anexe `laminas_gemeas_referencia.png`. Fica sobre a tampa do túmulo; é ela que sobe até o player na cerimônia.",
+          WEAPON_STYLE + "\n\n" + BLADES + "\n\nThe two blades lying crossed on a flat surface, seen from the side and slightly above, as if placed there with care. About 200 px wide, centered in a 512x256 image, resting on a ground line 60 px above the bottom edge. Flat solid magenta (#FF00FF) background. No surface drawn, no shadow, no text.")
+    w("---\n\n## B. O Eco-Vagante com as lâminas (depois do merge da Vila)\n")
+    w("Anexe sempre `assets/source/ecovagante_referencia_01.jpg`, `assets/source/ecovagante_attack_tira.jpg` (escala e traço)\ne `laminas_gemeas_referencia.png`; a partir da 2ª tira, também uma tira das lâminas já aprovada.\n")
+    for j, (name, n, loop, what, frames) in enumerate(HERO_STRIPS, 1):
+        lines = [WEAPON_STYLE, "", HERO, "", BLADES, "",
+                 f"Using the attached reference sheet, the attached strip (same character, same scale, same ground line) and the attached weapon reference, create a horizontal sprite strip of {n} frames, pure side view facing RIGHT:"]
+        for i, f in enumerate(frames, 1):
+            lines.append(f"Frame {i}: {f}")
+        lines.append(f"FRAME RULES: exactly {n} frames, each 512x512 (strip total {n * 512}x512), left to right, no gaps and no borders. "
+                     "Same scale as the attached strip: the standing character is about 400 px tall; his feet stand on the SAME ground line in every frame "
+                     "and his hips stay horizontally centered (except where a frame says he moves forward). No slash effect, motion trail or sparks "
+                     "(the game draws its own). Flat solid magenta (#FF00FF) background. No ground shadow, no text.")
+        block(w, f"B{j} {what[0].upper() + what[1:]}", f"ecovagante_laminas_{name}_tira.png", f"{n} quadros, no jogo: **{loop}**.", "\n".join(lines))
+    return "\n".join(out)
+
+for name, fn in (("prompts_arte_cavernas_cenario.md", scene_doc), ("prompts_arte_cavernas_inimigos.md", enemies_doc), ("prompts_arte_laminas.md", weapon_doc)):
+    open(DOCS + name, "w").write(fn())
+    print(DOCS + name)

@@ -588,7 +588,7 @@ Portas, poços, Sopro do Eco, letreiros, lápides e decoração ficam no código
 **Dá para construir tudo já, com o que existe** (geometria primeiro, arte depois): o terreno das Ruínas com a cor
 puxada para o azul-acinzentado; cristais com o `deco_cristais.png` das Ruínas e **cristais desenhados em código**
 (polígonos com brilho teal e `PointLight2D`); fundo das Ruínas escurecido. Inimigos e chefes com **placeholders legíveis**
-(formas e cores claras, como os primeiros do Oco). Prompts em inglês em `docs/05_ai_handoffs/prompts_arte_cavernas.md`.
+(formas e cores claras, como os primeiros do Oco). Prompts em inglês em `docs/05_ai_handoffs/prompts_arte_cavernas_cenario.md`, `prompts_arte_cavernas_inimigos.md` e `prompts_arte_laminas.md`.
 
 | # | Asset | Usado em | Prioridade |
 |---|---|---|---|
@@ -626,7 +626,7 @@ Assets de fora (se precisar, por exemplo sons de cristal): só depois do seu ok,
 7. **Visão da área — sugestão:** entra **agora**, curta (3–4 quadros), logo depois da cerimônia da Garra no K7, com o
    mesmo sistema da visão da sala 9 das Ruínas. Tema do GDD: Oráculos nas bancadas cristalizando memórias, o cristal
    crescendo, e um Oráculo que não consegue mais parar de guardar. Os quadros começam **provisórios** (fundo escuro e
-   legenda); os prompts das imagens vão em `prompts_arte_cavernas.md`; as legendas eu escrevo e te mostro. ❓
+   legenda); os prompts das imagens vão em `prompts_arte_cavernas_cenario.md`; as legendas eu escrevo e te mostro. ❓
 8. **Fragmento II — sugestão:** um **item-chave** `fragmento_chama_2` (o mesmo jeito da Chave do Elevador: lista
    `key_items` no save), que aparece no Inventário > Itens. Descrição funcional: "Um dos seis Fragmentos da Chama
    Branca. O Núcleo do Vazio só se abre com quatro." + uma linha de lore. O id entra numa linha nova no fim do `ORDER`

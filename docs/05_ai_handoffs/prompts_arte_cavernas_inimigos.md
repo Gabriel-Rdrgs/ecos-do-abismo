@@ -1,27 +1,23 @@
-# Prompts de arte: Cavernas de Cristal (inimigos, chefes, cenário, itens, visão)
+# Prompts de arte: Cavernas de Cristal — inimigos e chefes (uma tira por ação)
 
-**Status:** a gerar. Hoje tudo nas Cavernas é **desenhado em código** (provisório, legível): os inimigos em
-`scripts/enemy/cavernas_*_visuals.gd`, o cenário em `scripts/world/cavernas_*.gd`, os ícones em
-`assets/sprites/world/cavernas/`. Cada arte que chegar substitui uma dessas peças.
+**Status:** a gerar. Hoje os inimigos são desenhados em código (`scripts/enemy/cavernas_*_visuals.gd`). Cenário:
+`prompts_arte_cavernas_cenario.md`. A arma: `prompts_arte_laminas.md`.
 
-**Um prompt = uma imagem.** O gerador faz uma tira por vez, então cada ação tem o seu prompt. Cada bloco já está
-**completo** (guia de estilo + descrição do personagem + quadros + regras): é só copiar o bloco inteiro e colar.
+**Um prompt = uma imagem.** O gerador faz uma imagem (ou tira) por vez. Cada bloco já está **completo**
+(guia de estilo + descrição + o que desenhar + regras de tamanho): copie o bloco inteiro e cole, sem montar nada.
 
-**Ordem para cada personagem:**
-1. gere primeiro a **referência** (uma imagem parada). É ela que fixa o visual;
-2. em cada tira, **anexe a referência** (e, a partir da 2ª tira, uma tira já aprovada, para manter a escala);
-3. salve em `assets/source/` com o nome indicado (`<personagem>_<ação>_tira.png`) e me avise: eu corto, monto a
-   folha e ligo no jogo. Pode mandar aos poucos: cada tira entra sozinha, e o que faltar continua provisório.
+**Se o gerador errar** o tamanho, o número de quadros ou a forma, gere de novo do zero numa conversa nova: pedir
+"conserta" na mesma conversa costuma mudar o desenho.
 
-**Se o gerador errar** o número de quadros ou a escala, gere de novo a mesma tira: não tente consertar pedindo
-"mais um quadro" na mesma conversa (ele costuma mudar o personagem).
+Salve em `assets/source/cavernas/` com o nome indicado e me avise: eu corto, monto e ligo no jogo. Pode mandar aos
+poucos: cada imagem entra sozinha, e o que faltar continua com o desenho provisório.
 
-**Regras comuns (da art_bible):** teal = eco e golpe **aparável**; laranja = golpe **não aparável**; fundo magenta
-liso (#FF00FF); quadros de 512 × 512, sem espaço entre eles; pés sempre na mesma linha de chão; nada de efeito
-desenhado (faíscas, rastros, estrelas): o jogo desenha os efeitos.
+**Ordem para cada personagem:** primeiro a **referência** (uma imagem parada, que fixa o visual); em cada tira,
+**anexe a referência** e, a partir da 2ª, uma tira já aprovada do mesmo personagem (para manter a escala).
 
-**Quantas imagens:** Golem 11, Eco Retido 8, Prisma 7, Lapidário 17, mão do Cristal Vivo 5, corpo e núcleo do Cristal
-Vivo 6, cenário 11, itens 2, visão 4. Prioridade: os três inimigos comuns > Lapidário > Cristal Vivo > cenário.
+**Regras comuns:** teal = golpe **aparável**; laranja = golpe **não aparável**; fundo magenta liso (#FF00FF); quadros
+de 512 × 512 sem espaço entre eles; pés sempre na mesma linha de chão; nada de efeito desenhado (faíscas, rastros,
+estrelas): o jogo desenha os efeitos. Prioridade: Golem, Eco Retido, Prisma > Lapidário > Cristal Vivo.
 
 ---
 
@@ -744,7 +740,7 @@ Frame 3: the follow-through, body leaning forward.
 FRAME RULES: exactly 3 frames, each 512x512 (strip total 1536x512), left to right with no gaps and no borders. He is about 330 px tall standing. His feet stand on the SAME ground line in every frame, 40 px above the bottom edge, and his hips stay horizontally centered. Same scale in every frame. Flat solid magenta (#FF00FF) background. No ground shadow, no text, no frame numbers, no motion lines, no sparks or effects (the game draws its own).
 ```
 
-### 4.7 Aviso da estocada (não aparável): `lapidario_thrust_windup_tira.png`
+### 4.7 Aviso da estocada (NÃO aparável): `lapidario_thrust_windup_tira.png`
 
 2 quadros, no jogo: **uma vez, segura o quadro 2**. Anexe `lapidario_referencia.png` + uma tira já aprovada deste personagem.
 
@@ -830,7 +826,7 @@ Frame 3: the same X, the glow slightly stronger.
 FRAME RULES: exactly 3 frames, each 512x512 (strip total 1536x512), left to right with no gaps and no borders. He is about 330 px tall standing. His feet stand on the SAME ground line in every frame, 40 px above the bottom edge, and his hips stay horizontally centered. Same scale in every frame. Flat solid magenta (#FF00FF) background. No ground shadow, no text, no frame numbers, no motion lines, no sparks or effects (the game draws its own).
 ```
 
-### 4.11 O x solta: `lapidario_x_cut_tira.png`
+### 4.11 O X solta: `lapidario_x_cut_tira.png`
 
 3 quadros, no jogo: **uma vez**. Anexe `lapidario_referencia.png` + uma tira já aprovada deste personagem.
 
@@ -1070,9 +1066,9 @@ FRAME RULES: exactly 2 frames, each 512x512 (strip total 1024x512), left to righ
 
 ## 6. Cristal Vivo: corpo e núcleo
 
-O corpo é uma imagem grande e parada atrás da arena (o jogo faz ele pulsar e rachar aos poucos). O núcleo é colocado
-por cima, no buraco do meio. O **reflexo do Vagante** não precisa de arte nova: o jogo usa a folha do Eco-Vagante com
-um brilho de cristal por cima.
+O corpo é uma imagem grande e parada atrás da arena (o jogo faz ele pulsar e rachar). O núcleo vai por cima, no
+buraco do meio. O **reflexo do Vagante** não precisa de arte nova: o jogo usa a folha do Eco-Vagante com um brilho de
+cristal por cima.
 
 ### 6.1 Corpo (inteiro): `cristal_vivo_corpo.png`
 
@@ -1133,7 +1129,15 @@ The same crystal mass, same shape and size, SHATTERED: spires broken in half, pi
 Gere esta primeiro do núcleo.
 
 ```
-A round core of spectral TEAL light, like a heart of glass with faint memories swirling inside, about 200 px wide, centered. CLOSED: the core is dim, covered by curved plates of crystal that close over it like an eyelid. Stylized hand-painted 2D game art, soft glow. Image 512x512. Flat solid BLACK background (it will be added as light). No text.
+STYLE GUIDE — "Ecos do Abismo", a 2D side-scrolling dark fantasy metroidvania.
+Mood: ruin, melancholy, mystery, corrupted spirituality. NOT clean medieval fantasy, NOT cartoonish, NOT anime.
+Rendering: stylized hand-painted 2D game art, crisp readable silhouette, soft cel-like shading, subtle texture, clean edges suitable for a game sprite. No photorealism, no 3D render look.
+Palette (base): cold greys, faded black, aged off-white, worn gold, dark mineral brown.
+Accents: spectral teal for echoes and crystal light; igneous orange ONLY for attacks that cannot be parried.
+Lighting: neutral, even, from upper left.
+Readability over detail. The silhouette must read clearly at small size in pure side view.
+
+A round core of spectral TEAL light, like a heart of glass with faint memories swirling inside, about 200 px wide, centered. CLOSED: the core is dim, covered by curved plates of crystal that close over it like an eyelid. Image 512x512. Flat solid BLACK background (it will be added as light). No text.
 ```
 
 ### 6.5 Núcleo (aberto): `cristal_vivo_nucleo_aberto.png`
@@ -1141,7 +1145,15 @@ A round core of spectral TEAL light, like a heart of glass with faint memories s
 Anexe `cristal_vivo_nucleo_fechado.png` (mesmo tamanho).
 
 ```
-A round core of spectral TEAL light, like a heart of glass with faint memories swirling inside, about 200 px wide, centered. OPEN: the plates pulled back, the core bright and exposed. Stylized hand-painted 2D game art, soft glow. Image 512x512. Flat solid BLACK background (it will be added as light). No text.
+STYLE GUIDE — "Ecos do Abismo", a 2D side-scrolling dark fantasy metroidvania.
+Mood: ruin, melancholy, mystery, corrupted spirituality. NOT clean medieval fantasy, NOT cartoonish, NOT anime.
+Rendering: stylized hand-painted 2D game art, crisp readable silhouette, soft cel-like shading, subtle texture, clean edges suitable for a game sprite. No photorealism, no 3D render look.
+Palette (base): cold greys, faded black, aged off-white, worn gold, dark mineral brown.
+Accents: spectral teal for echoes and crystal light; igneous orange ONLY for attacks that cannot be parried.
+Lighting: neutral, even, from upper left.
+Readability over detail. The silhouette must read clearly at small size in pure side view.
+
+A round core of spectral TEAL light, like a heart of glass with faint memories swirling inside, about 200 px wide, centered. OPEN: the plates pulled back, the core bright and exposed. Image 512x512. Flat solid BLACK background (it will be added as light). No text.
 ```
 
 ### 6.6 Núcleo (atordoado): `cristal_vivo_nucleo_atordoado.png`
@@ -1149,136 +1161,13 @@ A round core of spectral TEAL light, like a heart of glass with faint memories s
 Anexe `cristal_vivo_nucleo_fechado.png` (mesmo tamanho).
 
 ```
-A round core of spectral TEAL light, like a heart of glass with faint memories swirling inside, about 200 px wide, centered. STUNNED: the plates open, the core flickering with a white-gold glow. Stylized hand-painted 2D game art, soft glow. Image 512x512. Flat solid BLACK background (it will be added as light). No text.
-```
+STYLE GUIDE — "Ecos do Abismo", a 2D side-scrolling dark fantasy metroidvania.
+Mood: ruin, melancholy, mystery, corrupted spirituality. NOT clean medieval fantasy, NOT cartoonish, NOT anime.
+Rendering: stylized hand-painted 2D game art, crisp readable silhouette, soft cel-like shading, subtle texture, clean edges suitable for a game sprite. No photorealism, no 3D render look.
+Palette (base): cold greys, faded black, aged off-white, worn gold, dark mineral brown.
+Accents: spectral teal for echoes and crystal light; igneous orange ONLY for attacks that cannot be parried.
+Lighting: neutral, even, from upper left.
+Readability over detail. The silhouette must read clearly at small size in pure side view.
 
-## 7. Cenário
-
-Os tiles têm 32 × 32 px no jogo; peça grande (128 × 128 por tile) e eu reduzo. Uma folha por material.
-
-### 7.1 Rocha: `cavernas_tiles_rocha.png`
-
-```
-Tile sheet for a 2D side-scrolling dark fantasy game, stylized hand-painted, readable, seamless edges. Each tile 128x128 px, arranged in a grid with no gaps: top edge, left edge, right edge, inner fill, top-left corner, top-right corner, bottom edge, and a variation of the inner fill (8 tiles, 4 columns x 2 rows, total 512x256). Underground crystal caves inside ruined laboratories of an ancient order of Oracles. Palette: cold greys, faded black, dark mineral brown, pale teal crystal. Flat solid magenta (#FF00FF) background behind the tiles. No text.
-MATERIAL: cave rock in cold grey and mineral brown with thin pale teal crystal veins.
-```
-
-### 7.2 Parede lisa (Garra): `cavernas_tiles_lisa.png`
-
-```
-Tile sheet for a 2D side-scrolling dark fantasy game, stylized hand-painted, readable, seamless edges. Each tile 128x128 px, arranged in a grid with no gaps: top edge, left edge, right edge, inner fill, top-left corner, top-right corner, bottom edge, and a variation of the inner fill (8 tiles, 4 columns x 2 rows, total 512x256). Underground crystal caves inside ruined laboratories of an ancient order of Oracles. Palette: cold greys, faded black, dark mineral brown, pale teal crystal. Flat solid magenta (#FF00FF) background behind the tiles. No text.
-MATERIAL: POLISHED WALL, smooth dark stone, slightly shiny, with three diagonal CLAW scratches every few tiles (it marks a wall that can be climbed). It must look clearly different from the normal rock.
-```
-
-### 7.3 Cristal grosso (Investida): `cavernas_tiles_cristal.png`
-
-```
-Tile sheet for a 2D side-scrolling dark fantasy game, stylized hand-painted, readable, seamless edges. Each tile 128x128 px, arranged in a grid with no gaps: top edge, left edge, right edge, inner fill, top-left corner, top-right corner, bottom edge, and a variation of the inner fill (8 tiles, 4 columns x 2 rows, total 512x256). Underground crystal caves inside ruined laboratories of an ancient order of Oracles. Palette: cold greys, faded black, dark mineral brown, pale teal crystal. Flat solid magenta (#FF00FF) background behind the tiles. No text.
-MATERIAL: THICK CRYSTAL, translucent pale teal blocks, chunky and faceted, clearly breakable by a charge.
-```
-
-### 7.4 Gelo negro: `cavernas_tiles_gelo.png`
-
-```
-Tile sheet for a 2D side-scrolling dark fantasy game, stylized hand-painted, readable, seamless edges. Each tile 128x128 px, arranged in a grid with no gaps: top edge, left edge, right edge, inner fill, top-left corner, top-right corner, bottom edge, and a variation of the inner fill (8 tiles, 4 columns x 2 rows, total 512x256). Underground crystal caves inside ruined laboratories of an ancient order of Oracles. Palette: cold greys, faded black, dark mineral brown, pale teal crystal. Flat solid magenta (#FF00FF) background behind the tiles. No text.
-MATERIAL: BLACK ICE, blue-white ice over dark stone, matte, NO teal.
-```
-
-### 7.5 Teto espelhado: `cavernas_tiles_espelho.png`
-
-```
-Tile sheet for a 2D side-scrolling dark fantasy game, stylized hand-painted, readable, seamless edges. Each tile 128x128 px, arranged in a grid with no gaps: top edge, left edge, right edge, inner fill, top-left corner, top-right corner, bottom edge, and a variation of the inner fill (8 tiles, 4 columns x 2 rows, total 512x256). Underground crystal caves inside ruined laboratories of an ancient order of Oracles. Palette: cold greys, faded black, dark mineral brown, pale teal crystal. Flat solid magenta (#FF00FF) background behind the tiles. No text.
-MATERIAL: MIRROR CEILING, strips of tarnished silver mirror set in dark stone, with faint reflections.
-```
-
-### 7.6 Fundo de longe: `cavernas_fundo_longe.png`
-
-```
-Parallax background layer for a 2D side-scrolling dark fantasy game, 1920x1080, painterly, dark, muted cold palette, seamless left and right edges (it repeats horizontally). Underground crystal caves inside ruined laboratories of an ancient order of Oracles.
-FAR layer: deep cave darkness with huge faint silhouettes of crystal spires in dark teal. Full background, NO magenta. No characters, no text.
-```
-
-### 7.7 Fundo do meio: `cavernas_fundo_meio.png`
-
-Anexe a camada já aprovada, para manter o estilo.
-
-```
-Parallax background layer for a 2D side-scrolling dark fantasy game, 1920x1080, painterly, dark, muted cold palette, seamless left and right edges (it repeats horizontally). Underground crystal caves inside ruined laboratories of an ancient order of Oracles.
-MIDDLE layer: dark stone pillars and abandoned laboratory scaffolding, worktables and wooden mine beams, in cold grey. Flat solid magenta (#FF00FF) where it is empty. No characters, no text.
-```
-
-### 7.8 Fundo de perto: `cavernas_fundo_perto.png`
-
-Anexe a camada já aprovada, para manter o estilo.
-
-```
-Parallax background layer for a 2D side-scrolling dark fantasy game, 1920x1080, painterly, dark, muted cold palette, seamless left and right edges (it repeats horizontally). Underground crystal caves inside ruined laboratories of an ancient order of Oracles.
-NEAR layer: hanging crystal stalactites from the top edge and crystal clusters on the bottom edge, dark, with pale teal edges. Flat solid magenta (#FF00FF) where it is empty. No characters, no text.
-```
-
-### 7.9 Decoração: Cristais: `cavernas_deco_cristais.png`
-
-```
-Decoration sprites for a 2D side-scrolling dark fantasy game, stylized hand-painted, pure side view, readable silhouettes. Palette: cold greys, faded black, dark mineral brown, worn gold, pale teal crystal light. 4 items: a small crystal cluster growing from the floor, a medium one, a large one, and a cluster hanging from the ceiling (pointing down). Each item in its own 512x512 cell, left to right, no gaps (total 2048x512), resting on a ground line 40 px above the bottom edge (the hanging one touches the top edge). Flat solid magenta (#FF00FF) background. No text.
-```
-
-### 7.10 Decoração: Laboratório: `cavernas_deco_laboratorio.png`
-
-```
-Decoration sprites for a 2D side-scrolling dark fantasy game, stylized hand-painted, pure side view, readable silhouettes. Palette: cold greys, faded black, dark mineral brown, worn gold, pale teal crystal light. 4 items: a toppled stone workbench, glass jars with crystallized fog inside, a broken brass lens on a stand, a pile of crystal shards. Each item in its own 512x512 cell, left to right, no gaps (total 2048x512), resting on a ground line 40 px above the bottom edge (the hanging one touches the top edge). Flat solid magenta (#FF00FF) background. No text.
-```
-
-### 7.11 Decoração: Criptas: `cavernas_deco_criptas.png`
-
-```
-Decoration sprites for a 2D side-scrolling dark fantasy game, stylized hand-painted, pure side view, readable silhouettes. Palette: cold greys, faded black, dark mineral brown, worn gold, pale teal crystal light. 4 items: a crystal coffin standing upright in a stone niche with a blurred human silhouette inside (no face), the same coffin cracked, a stone lectern with an engraved rune, a small offering bowl with dried flowers. Each item in its own 512x512 cell, left to right, no gaps (total 2048x512), resting on a ground line 40 px above the bottom edge (the hanging one touches the top edge). Flat solid magenta (#FF00FF) background. No text.
-```
-
-## 8. Itens
-
-Os provisórios estão em `assets/sprites/world/cavernas/` (desenhados por mim): a arte final só troca o arquivo.
-
-### 8.1 Garra (medalhão da habilidade): `garra_medalhao.png`
-
-```
-Round medallion icon for an ability in a dark fantasy game, 512x512: "THE CLAW", three deep diagonal claw marks of spectral teal light carved into a polished dark stone disc, with a thin worn-gold rim. Stylized hand-painted, readable at small size. Flat solid BLACK background. No text.
-```
-
-### 8.2 Fragmento da Chama II: `fragmento_chama_2.png`
-
-```
-Key item icon for a dark fantasy game, 512x512: "FRAGMENT OF THE WHITE FLAME", a jagged shard of pale teal crystal with a small WHITE-GOLD flame burning inside it, as if trapped. Soft glow, stylized hand-painted, readable at small size. Flat solid BLACK background. No text.
-```
-
-## 9. Visão das Cavernas (4 quadros): `assets/cutscenes/visao/visao_cavernas_*.png`
-
-Mesmo jeito da visão das Ruínas: cada quadro é uma pintura que **cobre a tela** (sem magenta). Os nomes são os que
-o jogo já procura; enquanto não existem, aparece o provisório. A partir do 2º, anexe o 1º para manter o estilo.
-
-### 9.1 Quadro 1: `visao_cavernas_1_bancadas.png`
-
-```
-Painterly cinematic frame for a dark fantasy game, 1920x1080, dark and melancholic, muted cold palette lit by spectral teal crystal light, soft focus at the edges. No text, no logos.
-An underground laboratory of Oracles in long robes, bent over stone workbenches, carefully drawing glowing threads of memory out of sleeping people and sealing them into small crystals. Quiet, clinical, sad.
-```
-
-### 9.2 Quadro 2: `visao_cavernas_2_pedra.png`
-
-```
-Painterly cinematic frame for a dark fantasy game, 1920x1080, dark and melancholic, muted cold palette lit by spectral teal crystal light, soft focus at the edges. No text, no logos.
-Shelves upon shelves of small memory crystals, thousands of them, each with a faint scene trapped inside; a single Oracle's gloved hand placing one more on the shelf.
-```
-
-### 9.3 Quadro 3: `visao_cavernas_3_crescendo.png`
-
-```
-Painterly cinematic frame for a dark fantasy game, 1920x1080, dark and melancholic, muted cold palette lit by spectral teal crystal light, soft focus at the edges. No text, no logos.
-The crystals have grown together into one huge living mass that fills the hall, swallowing the shelves and the benches; its teal core pulsing like a heart.
-```
-
-### 9.4 Quadro 4: `visao_cavernas_4_o_que_nao_para.png`
-
-```
-Painterly cinematic frame for a dark fantasy game, 1920x1080, dark and melancholic, muted cold palette lit by spectral teal crystal light, soft focus at the edges. No text, no logos.
-One lone Oracle, alone in the dark at a bench, still cutting and storing memories, unable to stop, the crystal mass creeping over his shoulders.
+A round core of spectral TEAL light, like a heart of glass with faint memories swirling inside, about 200 px wide, centered. STUNNED: the plates open, the core flickering with a white-gold glow. Image 512x512. Flat solid BLACK background (it will be added as light). No text.
 ```

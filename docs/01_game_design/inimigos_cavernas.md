@@ -187,7 +187,7 @@ sequência quebrada. Aparáveis (reflexo) e não aparáveis (mão, espinhos, fei
   gravam a flag; a Garra entra em `abilities` e vai no save.
 
 ## 7. O que isso pede de arte (prompts depois da aprovação)
-Em `docs/05_ai_handoffs/prompts_arte_cavernas.md`, em inglês, com a paleta da art_bible (teal = eco, laranja = não
+Em `docs/05_ai_handoffs/prompts_arte_cavernas_inimigos.md`, em inglês, com a paleta da art_bible (teal = eco, laranja = não
 aparável, fundo liso):
 - Golem: andar, virar, aviso, golpe, preso, apanhar, atordoado, morrer, sacudir.
 - Eco Retido: flutuar, aviso, corte, eco do corte (pode ser o mesmo quadro mais transparente), sumir/voltar, atordoado, morrer.

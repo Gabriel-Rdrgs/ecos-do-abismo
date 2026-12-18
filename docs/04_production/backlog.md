@@ -281,7 +281,7 @@ Ver `docs/05_ai_handoffs/trabalho_paralelo.md`.
 - [x] Inimigos das Cavernas, o Lapidário e o Cristal Vivo (Garra: lado do chefe, cerimônia e save)
 - [ ] Garra no player (agarrar parede lisa, escorregar, pular dela): depois do merge da Vila
 - [x] Frases dos cristais de eco (aprovadas pelo dev em 18/12)
-- [ ] Arte final das Cavernas (prompts em `docs/05_ai_handoffs/prompts_arte_cavernas.md`)
+- [ ] Arte final das Cavernas (prompts: `docs/05_ai_handoffs/prompts_arte_cavernas_cenario.md`, `prompts_arte_cavernas_inimigos.md` e `prompts_arte_laminas.md`; moldes em `assets/source/moldes/cavernas/`)
 - [ ] Mapa do mundo com as Cavernas (`AREAS` do `build_world_map.gd`) quando a S4 tiver a `porta_dir`
 - [x] Lâminas Gêmeas: o túmulo da aprendiz (lore aprovada), "Tomar", cerimônia, item e save
 - [ ] Lâminas Gêmeas como arma: `data/weapons/laminas_gemeas.tres`, tela "nova arma" e troca na Âncora (depois do merge da Vila)

@@ -2,7 +2,7 @@ extends Node2D
 class_name CavernasVisuals
 
 ## Base dos visuais PROVISÓRIOS dos inimigos das Cavernas (desenhados em código até a arte chegar;
-## prompts em docs/05_ai_handoffs/prompts_arte_cavernas.md). Escuta o sinal ai_state_changed do dono,
+## prompts em docs/05_ai_handoffs/prompts_arte_cavernas_inimigos.md). Escuta o sinal ai_state_changed do dono,
 ## guarda o estado e há quanto tempo ele começou, e redesenha. Desenhe sempre virado para a DIREITA:
 ## o EnemyBase espelha o nó Visual (scale.x) quando o inimigo vira.
 ## Cores da convenção: teal = aparável / eco; laranja = não aparável.
