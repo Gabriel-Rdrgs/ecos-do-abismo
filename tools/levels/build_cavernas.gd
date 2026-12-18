@@ -288,6 +288,9 @@ func tomb_spot() -> void:
 	if ResourceLoader.exists("res://scenes/world/twin_blades_tomb.tscn"):
 		var tomb := inst("res://scenes/world/twin_blades_tomb.tscn", room, "TumuloDasLaminas", pos)
 		tomb.set("defeated_flag", "lapidario_vencido")
+		var boss := room.get_node_or_null("Enemies/Lapidario")
+		if boss != null:
+			tomb.set("boss_path", tomb.get_path_to(boss))
 	else:
 		var m := Marker2D.new()
 		m.name = "LugarDoTumulo"

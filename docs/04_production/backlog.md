@@ -283,7 +283,8 @@ Ver `docs/05_ai_handoffs/trabalho_paralelo.md`.
 - [x] Frases dos cristais de eco (aprovadas pelo dev em 18/12)
 - [ ] Arte final das Cavernas (prompts em `docs/05_ai_handoffs/prompts_arte_cavernas.md`)
 - [ ] Mapa do mundo com as Cavernas (`AREAS` do `build_world_map.gd`) quando a S4 tiver a `porta_dir`
-- [ ] Lâminas Gêmeas: o túmulo, item e integração (depois do `WeaponData` da Vila)
+- [x] Lâminas Gêmeas: o túmulo da aprendiz (lore aprovada), "Tomar", cerimônia, item e save
+- [ ] Lâminas Gêmeas como arma: `data/weapons/laminas_gemeas.tres`, tela "nova arma" e troca na Âncora (depois do merge da Vila)
 - [x] Garra numa área antiga: torre lisa + nicho com Fragmento de Memória no Salão das Ruínas (dev aprovou em 18/12)
 - [ ] Depois (fora desta rodada): melhoria da Garra que deixa escalar qualquer parede (dev, 17/12; onde, a decidir)
 

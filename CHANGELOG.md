@@ -16,6 +16,7 @@
 - Testes novos: `cavernas_rooms_check`, `cavernas_enemies_check`, `cavernas_bosses_check`, `cavernas_route_check` (da porta do Santuário até a arena do Cristal Vivo, e de volta).
 - Prompts de arte em `docs/05_ai_handoffs/prompts_arte_cavernas.md`, um prompt por tira (o gerador faz uma tira por vez).
 - **Cristais que repetem vozes** (K1, K2, K4, K5, K6, K8): perto deles, um sussurro e uma frase curta, uma vez por visita.
+- **Túmulo das Lâminas Gêmeas** (Mina, K2): coberto de cristal até o Lapidário cair; depois, a lápide da aprendiz ("Ler") e as lâminas na laje ("Tomar", com cerimônia). Vão para o save e aparecem no Inventário; a troca de arma entra com o sistema de armas da Vila.
 - **Garra numa área antiga:** no Salão das Ruínas, uma torre desce do teto sobre a passagem da sacada; a face esquerda é lisa e leva a um nicho com um Fragmento de Memória (só com a Garra).
 
 

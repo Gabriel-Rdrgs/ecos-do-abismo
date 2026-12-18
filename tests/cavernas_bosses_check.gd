@@ -11,6 +11,9 @@ extends SceneTree
 ## - na metade da vida "lapida a sala": 3 pontos laranja no chão;
 ## - morto: grava "lapidario_vencido", abre a tranca e o portão de cristal, vai para o save; voltando à
 ##   sala ele não está mais lá e o portão continua aberto.
+## Túmulo das Lâminas Gêmeas (K2): coberto de cristal enquanto o Lapidário vive; vencido, o cristal se parte,
+## aparecem a lápide ("Ler") e as lâminas ("Tomar"); E toma, a cerimônia passa, a marca "laminas_gemeas" vai
+## para o save e, voltando à sala, o túmulo fica vazio (sem "Tomar") e a lápide continua.
 ## Cristal Vivo (K7, Coração Refletido):
 ## - acorda quando o jogador cai na arena; com o núcleo fechado a magia volta e o físico tira 0,5×;
 ## - parry no golpe segurado do reflexo: o reflexo estilhaça e o núcleo abre (2×);
@@ -105,6 +108,9 @@ func _check_lapidario() -> void:
 	check(int(l.get("ai_state")) == L_DORMANT, "Lapidário: dorme enquanto o jogador está no degrau da entrada")
 	check(not bool(lock.get("is_closed")), "Lapidário: a entrada da arena está aberta antes da luta")
 	check(bool(gate.get("is_closed")), "Lapidário: o portão de cristal (para o Poço) está fechado")
+	var tomb: Node2D = current_scene.get_node("TumuloDasLaminas")
+	check(bool(tomb.get("covered")) and not (tomb.get_node("Lapide") as Node2D).visible \
+		and not (tomb.get_node("Laminas") as Node2D).visible, "Túmulo: coberto de cristal enquanto o Lapidário vive")
 	# desce para a arena
 	_face(l, -300.0)
 	var woke: bool = await _until(func() -> bool: return int(l.get("ai_state")) != L_DORMANT, 1.0)
@@ -171,11 +177,42 @@ func _check_lapidario() -> void:
 	check(bool(gm.call("has_flag", "lapidario_vencido")), "Lapidário: a vitória vira marca da história")
 	check(not bool(lock.get("is_closed")), "Lapidário: vencido, a tranca da arena abre")
 	check(not bool(gate.get("is_closed")), "Lapidário: vencido, o portão de cristal abre")
+	await _check_tomb(tomb)
 	# voltando à sala
-	await wait(2.0)
 	await _enter("cavernas_02_mina.tscn", "porta_esq")
 	check(not current_scene.has_node("Enemies/Lapidario"), "Lapidário: voltando à sala, ele não está mais lá")
 	check(not bool(current_scene.get_node("PortaoDeCristal").get("is_closed")), "Lapidário: o portão continua aberto")
+	var t2: Node2D = current_scene.get_node("TumuloDasLaminas")
+	check(not bool(t2.get("covered")) and (t2.get_node("Lapide") as Node2D).visible, "Túmulo: voltando à sala, aberto e com a lápide")
+	check(not t2.has_node("Laminas") or not (t2.get_node("Laminas") as Node2D).visible, "Túmulo: voltando à sala, as lâminas não estão mais lá")
+
+## Lapidário vencido (player na sala): o cristal se parte; "Tomar" perto das lâminas; E toma (cerimônia,
+## marca e save).
+func _check_tomb(tomb: Node2D) -> void:
+	await wait(float(tomb.get("reveal_delay")) + 0.8)
+	var stone := tomb.get_node("Lapide") as Node2D
+	var blades := tomb.get_node("Laminas") as Node2D
+	check(not bool(tomb.get("covered")) and stone.visible and blades.visible, "Túmulo: com o Lapidário vencido, o cristal se parte (lápide e lâminas)")
+	p.global_position = Vector2(blades.global_position.x - 10.0, tomb.global_position.y - 28.0)
+	p.set("velocity", Vector2.ZERO)
+	await wait(0.4)
+	var prompt := blades.get_node("Prompt") as Node2D
+	check(prompt.visible and str(prompt.get_node("Text").get("text")) == "Tomar", "Túmulo: perto das lâminas aparece \"Tomar\"")
+	for pressed: bool in [true, false]: # evento de verdade: o túmulo escuta _unhandled_input
+		var ev := InputEventAction.new()
+		ev.action = "interact"
+		ev.pressed = pressed
+		Input.parse_input_event(ev)
+		await physics_frame
+	await _close_screens(3.0)
+	while paused:
+		await _tick_paused()
+	var gm := root.get_node("GameManager")
+	check(bool(gm.call("has_flag", "laminas_gemeas")), "Túmulo: E toma as Lâminas Gêmeas (marca da história)")
+	check(FileAccess.get_file_as_string(SAVE).contains("laminas_gemeas"), "Túmulo: as Lâminas vão no save")
+	check(not prompt.visible, "Túmulo: depois de tomar, sem \"Tomar\"")
+	# a lápide lê (LoreStone com o texto do túmulo)
+	check(str(stone.get("lore_id")) == "tumulo_laminas" and ResourceLoader.exists("res://data/lore/tumulo_laminas.tres"), "Túmulo: a lápide tem o texto da aprendiz")
 
 ## Player cheio, parado no chão da arena do Cristal Vivo em x.
 func _stand(x: float) -> void:

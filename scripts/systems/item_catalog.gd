@@ -16,6 +16,7 @@ const ORDER: Array[String] = [
 	# Recursos (fora da grade)
 	"eco", "fragmento_de_memoria",
 	"garra", "fragmento_chama_2", # Cavernas de Cristal (feat/cavernas): habilidade e item-chave
+	"laminas_gemeas", # Cavernas de Cristal (feat/cavernas): arma; vira WeaponData depois do merge da Vila
 ]
 
 static func find(item_id: String) -> ItemData:

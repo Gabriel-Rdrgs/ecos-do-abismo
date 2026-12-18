@@ -1,0 +1,54 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/world/twin_blades_tomb.gd" id="1_tomb"]
+[ext_resource type="PackedScene" path="res://scenes/world/lore_stone.tscn" id="2_stone"]
+[ext_resource type="PackedScene" path="res://scenes/world/world_prompt.tscn" id="3_prompt"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_blades"]
+size = Vector2(96, 64)
+
+[node name="TwinBladesTomb" type="Node2D"]
+script = ExtResource("1_tomb")
+
+[node name="Lapide" parent="." instance=ExtResource("2_stone")]
+position = Vector2(-60, 0)
+lore_id = "tumulo_laminas"
+
+[node name="Laminas" type="Area2D" parent="."]
+position = Vector2(44, -34)
+collision_layer = 0
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Laminas"]
+position = Vector2(0, 2)
+shape = SubResource("RectangleShape2D_blades")
+
+[node name="Visual" type="Node2D" parent="Laminas"]
+
+[node name="Brilho" type="Line2D" parent="Laminas/Visual"]
+points = PackedVector2Array(-26, 4, 26, -4)
+width = 9.0
+default_color = Color(0.45, 0.95, 0.9, 0.25)
+
+[node name="Lamina1" type="Line2D" parent="Laminas/Visual"]
+points = PackedVector2Array(-14, 6, 28, -6)
+width = 3.5
+default_color = Color(0.55, 0.95, 0.92, 1)
+
+[node name="Cabo1" type="Line2D" parent="Laminas/Visual"]
+points = PackedVector2Array(-28, 10, -14, 6)
+width = 5.0
+default_color = Color(0.3, 0.22, 0.16, 1)
+
+[node name="Lamina2" type="Line2D" parent="Laminas/Visual"]
+points = PackedVector2Array(14, 6, -28, -6)
+width = 3.5
+default_color = Color(0.55, 0.95, 0.92, 1)
+
+[node name="Cabo2" type="Line2D" parent="Laminas/Visual"]
+points = PackedVector2Array(28, 10, 14, 6)
+width = 5.0
+default_color = Color(0.3, 0.22, 0.16, 1)
+
+[node name="Prompt" parent="Laminas" instance=ExtResource("3_prompt")]
+position = Vector2(0, -44)
