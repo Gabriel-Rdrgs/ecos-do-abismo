@@ -1,41 +1,67 @@
 extends Node2D
 class_name DoorDepth
 
-## Profundidade de porta/portal em 2,5D (camada de trás + sombra no vão + batente na frente do player).
-## Coloque a origem na base central do vão (sobre o chão).
-## - Atrás do player (z_index = -2): vão escuro com chanfros internos de pedra (espessura da parede) e
-##   sombra na soleira.
-## - Na frente do player (z_index = 2, z_as_relative = false): `front_texture` (moldura/batente/arco
-##   frontal), para o personagem passar POR DENTRO do portal em vez de andar por cima dele.
+## Profundidade lateral 2,5D para portas, portões e passagens (sem mudar mecânica).
+## A origem fica na base central do vão (sobre o chão).
+## Ideia 3D lateral (`near_side` = +1 direita na frente / -1 esquerda na frente):
+## - Atrás do player (z_index = -2): vão escuro interno com espessura lateral em perspectiva 3/4
+##   (parede interna mais visível do lado distante `-near_side`), sombra na soleira e o batente
+##   DISTANTE (`back_texture`), por onde o personagem passa PELA FRENTE.
+## - Na frente do player (z_index = 2, z_as_relative = false): somente o batente PRÓXIMO
+##   (`front_texture` / `front_region`), por onde o personagem passa POR TRÁS.
 ## - Na passagem (`PassageArea`, layer 0 / mask 1): escurece suavemente `player.modulate` (sem mexer em
-##   `sprite.self_modulate`, preservando piscadas de dano/parry) conforme o centro do vão.
+##   `sprite.self_modulate`, preservando piscadas de dano/parry) enquanto cruza o vão sombreado.
 ## Reutilizável em qualquer área (Vila, Santuário, Ruínas).
 
-@export var opening_size: Vector2 = Vector2(96.0, 128.0)
+@export var opening_size: Vector2 = Vector2(92.0, 118.0)
+## Qual lado da moldura fica na frente do player: +1 = batente direito na frente (esquerdo atrás);
+## -1 = batente esquerdo na frente (direito atrás).
+@export_enum("Esquerda na frente:-1", "Direita na frente:1") var near_side: int = 1
 @export var arch_top: bool = false
 @export var recess_color: Color = Color(0.04, 0.04, 0.05, 0.90)
-@export var bevel_color: Color = Color(0.14, 0.13, 0.14, 0.88)
-@export var bevel_width: float = 12.0
+@export var bevel_color: Color = Color(0.16, 0.15, 0.16, 0.92)
+@export var bevel_width: float = 20.0
+## Textura completa ou parte distante (atrás do player, z_index = -2).
+@export var back_texture: Texture2D
+@export var back_height: float = 128.0
+@export var back_tint: Color = Color(0.84, 0.84, 0.88, 1.0)
+@export var back_offset: Vector2 = Vector2.ZERO
+## Batente próximo (na frente do player, z_index = 2). Use `front_region` para recortar só o pilar da frente.
 @export var front_texture: Texture2D
 @export var front_height: float = 128.0
 @export var front_region: Rect2 = Rect2()
 @export var front_tint: Color = Color.WHITE
 @export var front_offset: Vector2 = Vector2.ZERO
 @export var shadow_tint: Color = Color(0.42, 0.41, 0.46, 1.0)
-@export var shadow_width: float = 124.0
+@export var shadow_width: float = 128.0
 @export var active: bool = true
 
+var _back_sprite: Sprite2D = null
 var _front_sprite: Sprite2D = null
 var _area: Area2D = null
 var _tracked_player: Player = null
 
 
 func _ready() -> void:
-	z_index = -2
-	z_as_relative = false
+	_build_back()
 	_build_front()
 	_build_area()
 	queue_redraw()
+
+
+func _build_back() -> void:
+	if back_texture == null:
+		return
+	_back_sprite = Sprite2D.new()
+	_back_sprite.name = "MolduraAtras"
+	_back_sprite.texture = back_texture
+	_back_sprite.modulate = back_tint
+	var src_h := float(back_texture.get_height())
+	var s := back_height / maxf(src_h, 1.0)
+	_back_sprite.scale = Vector2(s, s)
+	_back_sprite.offset = Vector2(0.0, -src_h * 0.5)
+	_back_sprite.position = back_offset
+	add_child(_back_sprite)
 
 
 func _build_front() -> void:
@@ -108,8 +134,10 @@ func _process(_delta: float) -> void:
 	if not active or not visible:
 		_tracked_player.modulate = Color.WHITE
 		return
+	# Pico de sombra ligeiramente deslocado para o lado do batente próximo (onde o player entra na sombra).
+	var focus_x := global_position.x + float(near_side) * 10.0
 	var half := maxf(shadow_width * 0.5, 1.0)
-	var u := clampf(1.0 - absf(_tracked_player.global_position.x - global_position.x) / half, 0.0, 1.0)
+	var u := clampf(1.0 - absf(_tracked_player.global_position.x - focus_x) / half, 0.0, 1.0)
 	var t := u * u * (3.0 - 2.0 * u)
 	_tracked_player.modulate = Color.WHITE.lerp(shadow_tint, t)
 
@@ -117,7 +145,12 @@ func _process(_delta: float) -> void:
 func _draw() -> void:
 	var hw := opening_size.x * 0.5
 	var h := opening_size.y
-	var bw := minf(bevel_width, hw * 0.4)
+	# Perspectiva lateral 3/4: a espessura interna da parede aparece larga no batente distante (-near_side)
+	# e recolhida atrás do batente próximo (+near_side).
+	var far_bw := minf(bevel_width, hw * 0.55)
+	var near_bw := minf(bevel_width * 0.25, hw * 0.15)
+	var left_bw := far_bw if near_side > 0 else near_bw
+	var right_bw := near_bw if near_side > 0 else far_bw
 	# Vão escuro interno (atrás do personagem)
 	if arch_top:
 		var arch_r := hw
@@ -126,27 +159,29 @@ func _draw() -> void:
 		draw_circle(Vector2(0.0, -rect_h), arch_r, recess_color)
 	else:
 		draw_rect(Rect2(-hw, -h, opening_size.x, h), recess_color)
-	# Chanfros internos (espessura da pedra nas laterais e teto do vão)
+	# Chanfro lateral da parede interna (dá a espessura 3D da passagem)
 	var left_bevel := PackedVector2Array([
 		Vector2(-hw, 0.0),
-		Vector2(-hw + bw, -6.0),
-		Vector2(-hw + bw, -h + bw),
+		Vector2(-hw + left_bw, -7.0),
+		Vector2(-hw + left_bw, -h + 10.0),
 		Vector2(-hw, -h),
 	])
 	var right_bevel := PackedVector2Array([
 		Vector2(hw, 0.0),
-		Vector2(hw - bw, -6.0),
-		Vector2(hw - bw, -h + bw),
+		Vector2(hw - right_bw, -7.0),
+		Vector2(hw - right_bw, -h + 10.0),
 		Vector2(hw, -h),
 	])
 	var top_soffit := PackedVector2Array([
 		Vector2(-hw, -h),
 		Vector2(hw, -h),
-		Vector2(hw - bw, -h + bw),
-		Vector2(-hw + bw, -h + bw),
+		Vector2(hw - right_bw, -h + 10.0),
+		Vector2(-hw + left_bw, -h + 10.0),
 	])
-	draw_colored_polygon(left_bevel, bevel_color)
-	draw_colored_polygon(right_bevel, bevel_color)
-	draw_colored_polygon(top_soffit, Color(bevel_color.r * 0.65, bevel_color.g * 0.65, bevel_color.b * 0.65, bevel_color.a))
+	var far_col := bevel_color
+	var near_col := Color(bevel_color.r * 0.6, bevel_color.g * 0.6, bevel_color.b * 0.6, bevel_color.a)
+	draw_colored_polygon(left_bevel, far_col if near_side > 0 else near_col)
+	draw_colored_polygon(right_bevel, near_col if near_side > 0 else far_col)
+	draw_colored_polygon(top_soffit, Color(bevel_color.r * 0.55, bevel_color.g * 0.55, bevel_color.b * 0.55, bevel_color.a))
 	# Sombra suave projetada na soleira do chão
 	draw_rect(Rect2(-hw - 6.0, -4.0, opening_size.x + 12.0, 7.0), Color(0.03, 0.03, 0.04, 0.55))

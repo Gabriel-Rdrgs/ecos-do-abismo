@@ -328,19 +328,25 @@ func portcullis(node_name: String, c0: int, c1: int, floor_row: int, boss: Node,
 	var x := (cx(c0) + cx(c1 + 1)) / 2.0
 	var open_node: Node2D
 	if with_depth:
+		var tex: Texture2D = load(VILA_ART + "grade_aberta.png")
 		var depth := Node2D.new()
 		depth.name = node_name + "Profundidade"
 		depth.set_script(load("res://scripts/world/door_depth.gd"))
 		depth.position = Vector2(x, fy(floor_row))
-		depth.set("opening_size", Vector2(96.0, 118.0))
-		depth.set("bevel_width", 13.0)
-		depth.set("front_texture", load(VILA_ART + "grade_aberta.png"))
+		depth.set("opening_size", Vector2(92.0, 118.0))
+		depth.set("near_side", 1) # batente direito na frente (player passa por trás), esquerdo atrás (player passa pela frente)
+		depth.set("bevel_width", 20.0)
+		depth.set("back_texture", tex)
+		depth.set("back_height", 128.0)
+		depth.set("back_offset", Vector2(0.0, 2.0))
+		depth.set("back_tint", back_tint())
+		depth.set("front_texture", tex)
+		depth.set("front_region", Rect2(243.0, 0.0, 59.0, 256.0))
 		depth.set("front_height", 128.0)
-		depth.set("front_offset", Vector2(0.0, 2.0))
-		depth.set("front_tint", back_tint().lerp(Color.WHITE, 0.22))
-		depth.set("shadow_width", 138.0)
-		room.add_child(depth)
-		own(depth, room)
+		depth.set("front_offset", Vector2(60.75, 2.0))
+		depth.set("front_tint", back_tint().lerp(Color.WHITE, 0.25))
+		depth.set("shadow_width", 128.0)
+		own(depth, room.get_node("DecorBack"))
 		open_node = depth
 	else:
 		var frame := prop("grade_aberta", x, fy(floor_row), true)
