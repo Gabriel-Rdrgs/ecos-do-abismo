@@ -6,8 +6,8 @@ extends SceneTree
 ## Confere:
 ## - números: combo de 5, dano 0,55× da espada (FOR = DES), escala mais com Destreza, postura 0,35×,
 ##   preparo/recuperação 0,03/0,15 s, 7 de stamina, alcance curto, parry 0,14 s que quebra menos, pogo baixo;
-## - jogando: os 5 cortes seguidos (o 5º com a recuperação longa, o 6º recomeça); (as animações próprias
-##   alternando as mãos entram com a folha das Lâminas: até lá usam a arte da espada);
+## - jogando: a folha das Lâminas; os 5 cortes seguidos alternando as mãos (o 5º com a recuperação longa, o 6º
+##   recomeça); o emblema da tela "Nova arma";
 ## - o pesado avança ~2 tiles (a espada fica no lugar);
 ## - o dash na recuperação corta a espera (a espada não);
 ## - o parry quebra menos postura (o inimigo recupera 30% do que o parry tirou);
@@ -81,12 +81,19 @@ func _check_numbers() -> void:
 		and is_zero_approx(calc.call("calculate_parry_posture_refund", 100.0, 0.5, sword)),
 		"o parry quebra menos postura (devolve 30%: 15 de 50; a espada, 0)")
 	check(ResourceLoader.exists("res://data/items/laminas_gemeas.tres"), "o item aparece no Inventário (data/items)")
+	var emblem: Texture2D = blades.get("emblem")
+	check(emblem != null and emblem.resource_path.ends_with("laminas_gemeas_emblema.png"), "o emblema da tela \"Nova arma\" (A2)")
 
 func _check_combo(p: Node2D) -> void:
 	var combat: Node = p.get_node("Combat")
 	var cooldown: Timer = p.get_node("AttackCooldownTimer")
+	var anim: AnimationPlayer = p.get_node("AnimationPlayer")
+	var sprite: Sprite2D = p.get_node("Sprite2D")
+	check(sprite.texture.resource_path.ends_with("ecovagante_laminas_sheet.png") and sprite.vframes == 20,
+		"a folha das Lâminas (20 linhas)")
 	p.call("restore_vitals", 9999, 9999.0, 9999)
 	await wait(1.0)
+	var anims: Array[String] = []
 	for i in 5:
 		var sta: float = p.get("current_stamina")
 		await _press("attack")
@@ -94,9 +101,12 @@ func _check_combo(p: Node2D) -> void:
 			check(absf(sta - float(p.get("current_stamina")) - 7.0) < 0.6, "corte gasta 7")
 		check(int(combat.get("combo_index")) == i, "corte %d do combo" % (i + 1))
 		await wait(0.06) # passa o preparo
+		anims.append(anim.current_animation)
 		if i == 4:
 			check(is_equal_approx(cooldown.wait_time, 0.35), "o 5º corte tem a recuperação longa (0,35 s)")
 		await _until_ready(p)
+	check(anims == ["blades_attack", "blades_attack_2", "blades_attack", "blades_attack_2", "blades_attack"],
+		"os cortes alternam as mãos (%s)" % ", ".join(anims))
 	await _press("attack")
 	check(int(combat.get("combo_index")) == 0, "depois do 5º, o combo recomeça")
 	await wait(1.0)

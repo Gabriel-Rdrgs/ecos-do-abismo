@@ -2,6 +2,8 @@
 
 [ext_resource type="Script" path="res://scripts/systems/weapon_data.gd" id="1_w"]
 [ext_resource type="Texture2D" path="res://assets/sprites/world/cavernas/icone_laminas_gemeas.png" id="2_icon"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/cavernas/laminas_gemeas_emblema.png" id="3_emblem"]
+[ext_resource type="Texture2D" path="res://assets/sprites/player/ecovagante_laminas_sheet.png" id="4_sheet"]
 
 [resource]
 script = ExtResource("1_w")
@@ -10,6 +12,7 @@ display_name = "Lâminas Gêmeas"
 description = "Rápidas e leves. Até cinco cortes seguidos, alternando as mãos; o dash corta a recuperação do golpe. O pesado é uma estocada dupla que avança. Tiram pouca postura. Parry mais largo, que quebra menos. Pogo baixo e rápido. Escala com Destreza. Troca-se na Âncora, em Arma."
 lore = "Um par feito para mãos que ainda aprendiam. Cortam limpo. Ninguém ensinou a elas o que esquecer."
 icon = ExtResource("2_icon")
+emblem = ExtResource("3_emblem")
 strength_scaling = 0.5
 dexterity_scaling = 2.0
 damage_multiplier = 0.55
@@ -37,3 +40,17 @@ pogo_velocity = -330.0
 parry_window = 0.14
 parry_posture_multiplier = 0.7
 slash_scale = 0.8
+sheet = ExtResource("4_sheet")
+sheet_rows = 20
+anim_attack = &"blades_attack"
+anim_attack_2 = &"blades_attack_2"
+anim_attack_up = &"blades_attack_up"
+anim_attack_down = &"blades_attack_down"
+light_frames = Array[int]([18, 19, 20, 21])
+light_hit_index = 1
+light_frames_2 = Array[int]([114, 115, 116, 117])
+light_hit_index_2 = 1
+up_frames = Array[int]([54, 55, 56, 57])
+up_hit_index = 2
+down_frames = Array[int]([60, 61, 62])
+down_hit_index = 1

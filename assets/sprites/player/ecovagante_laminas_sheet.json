@@ -1,0 +1,88 @@
+{
+  "cell_w": 326,
+  "cell_h": 305,
+  "baseline_y": 290,
+  "columns": 6,
+  "rows": {
+    "idle": {
+      "row": 0,
+      "frames": 4
+    },
+    "run": {
+      "row": 1,
+      "frames": 6
+    },
+    "jump": {
+      "row": 2,
+      "frames": 4
+    },
+    "attack": {
+      "row": 3,
+      "frames": 4
+    },
+    "dash": {
+      "row": 4,
+      "frames": 3
+    },
+    "cast": {
+      "row": 5,
+      "frames": 4
+    },
+    "hurt_death": {
+      "row": 6,
+      "frames": 6
+    },
+    "heal": {
+      "row": 7,
+      "frames": 4
+    },
+    "rest": {
+      "row": 8,
+      "frames": 6
+    },
+    "attack_up": {
+      "row": 9,
+      "frames": 4
+    },
+    "attack_down": {
+      "row": 10,
+      "frames": 3
+    },
+    "pogo": {
+      "row": 11,
+      "frames": 3
+    },
+    "wake": {
+      "row": 12,
+      "frames": 6
+    },
+    "wake_end": {
+      "row": 13,
+      "frames": 2
+    },
+    "attack_heavy": {
+      "row": 14,
+      "frames": 6
+    },
+    "mercy_oco": {
+      "row": 15,
+      "frames": 6
+    },
+    "mercy_mariposa": {
+      "row": 16,
+      "frames": 6
+    },
+    "mercy_guardiao": {
+      "row": 17,
+      "frames": 6
+    },
+    "parry": {
+      "row": 18,
+      "frames": 5
+    },
+    "attack_2": {
+      "row": 19,
+      "frames": 4
+    }
+  }
+}
