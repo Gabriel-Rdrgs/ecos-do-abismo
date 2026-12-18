@@ -15,10 +15,10 @@ mande: cada imagem entra sozinha, e o que faltar continua com o desenho provisó
 | 1 | Inimigos comuns: Golem de Cristal, Eco Retido, Prisma Vigia (referência + tiras) | 11 + 8 + 7 |
 | 2 | Lapidário (mini-chefe da Mina) | 17 |
 | 3 | Cristal Vivo (chefe): a mão, o corpo e o núcleo | 5 + 6 |
-| 4 | Lâminas Gêmeas: referência, ícone e as lâminas no túmulo | 3 |
+| 4 | Lâminas Gêmeas: ✅ referência, ícone e túmulo; o resto (emblema, ataques, movimento) em `prompts_arte_laminas.md` | — |
 | 5 | V4, o último quadro da visão | 1 |
 | opcional | T2, variações do terreno (mais variedade no chão, teto e paredes) | 1 |
-| depois da Vila | O Eco-Vagante com as lâminas (B1–B10): espere eu avisar | — |
+| depois da Vila | O Eco-Vagante com as lâminas: `prompts_arte_laminas.md` (mesmo fluxo do machado) | — |
 
 ---
 
@@ -1195,61 +1195,8 @@ A round core of spectral TEAL light, like a heart of glass with faint memories s
 
 ## 2. Lâminas Gêmeas (a arma)
 
-Comece pela A1: as outras duas anexam ela.
-
-#### A1 Folha de referência: `laminas_gemeas_referencia.png`
-
-Gere esta primeiro. Nada para anexar.
-
-```
-STYLE GUIDE — "Ecos do Abismo", a 2D side-scrolling dark fantasy metroidvania.
-Mood: ruin, melancholy, mystery, corrupted spirituality. NOT clean medieval fantasy, NOT cartoonish, NOT anime.
-Rendering: stylized hand-painted 2D game art, crisp readable silhouette, soft cel-like shading, subtle texture, clean edges suitable for a game sprite. No photorealism, no 3D render look.
-Palette (base): cold greys, faded black, aged off-white, worn gold, dark mineral brown.
-Accent: spectral teal (#3FE0D0-ish) for the crystal of the blades and the character's eyes and chest rune.
-Lighting: neutral, even, from upper left.
-Readability over detail. The silhouette must read clearly at small size in pure side view.
-
-THE WEAPON (keep identical in every image): "the TWIN BLADES", a PAIR of short crystal blades, one for each hand. Each blade is a slim, slightly curved shard of pale teal crystal about as long as a forearm (blade 2.5x the length of the grip), translucent at the edge and denser at the spine, with a short grip wrapped in dark-brown leather and a small, simple worn-gold guard. Made for an apprentice: light, precise, a little worn (small chips on the edges). Both blades are the same; one is a mirror of the other.
-
-Weapon reference sheet, 1536x512, three views side by side with space between them: (1) ONE blade lying flat, pure side view, point to the RIGHT, about 400 px long; (2) the same blade seen from its edge (thin), same length; (3) the PAIR held together, crossed in an X. Flat solid magenta (#FF00FF) background. No hands, no characters, no text, no labels.
-```
-
-#### A2 Ícone (Inventário e tela de nova arma): `laminas_gemeas_icone.png`
-
-Anexe `laminas_gemeas_referencia.png`.
-
-```
-STYLE GUIDE — "Ecos do Abismo", a 2D side-scrolling dark fantasy metroidvania.
-Mood: ruin, melancholy, mystery, corrupted spirituality. NOT clean medieval fantasy, NOT cartoonish, NOT anime.
-Rendering: stylized hand-painted 2D game art, crisp readable silhouette, soft cel-like shading, subtle texture, clean edges suitable for a game sprite. No photorealism, no 3D render look.
-Palette (base): cold greys, faded black, aged off-white, worn gold, dark mineral brown.
-Accent: spectral teal (#3FE0D0-ish) for the crystal of the blades and the character's eyes and chest rune.
-Lighting: neutral, even, from upper left.
-Readability over detail. The silhouette must read clearly at small size in pure side view.
-
-THE WEAPON (keep identical in every image): "the TWIN BLADES", a PAIR of short crystal blades, one for each hand. Each blade is a slim, slightly curved shard of pale teal crystal about as long as a forearm (blade 2.5x the length of the grip), translucent at the edge and denser at the spine, with a short grip wrapped in dark-brown leather and a small, simple worn-gold guard. Made for an apprentice: light, precise, a little worn (small chips on the edges). Both blades are the same; one is a mirror of the other.
-
-Weapon icon, 512x512: the two blades crossed in an X, centered, filling about 80% of the image. Soft teal glow along the crystal edges. Readable at small size. Flat solid BLACK background. No text.
-```
-
-#### A3 As lâminas deitadas no túmulo: `laminas_gemeas_no_tumulo.png`
-
-Anexe `laminas_gemeas_referencia.png`. Fica sobre a tampa do túmulo; é ela que sobe até o player na cerimônia.
-
-```
-STYLE GUIDE — "Ecos do Abismo", a 2D side-scrolling dark fantasy metroidvania.
-Mood: ruin, melancholy, mystery, corrupted spirituality. NOT clean medieval fantasy, NOT cartoonish, NOT anime.
-Rendering: stylized hand-painted 2D game art, crisp readable silhouette, soft cel-like shading, subtle texture, clean edges suitable for a game sprite. No photorealism, no 3D render look.
-Palette (base): cold greys, faded black, aged off-white, worn gold, dark mineral brown.
-Accent: spectral teal (#3FE0D0-ish) for the crystal of the blades and the character's eyes and chest rune.
-Lighting: neutral, even, from upper left.
-Readability over detail. The silhouette must read clearly at small size in pure side view.
-
-THE WEAPON (keep identical in every image): "the TWIN BLADES", a PAIR of short crystal blades, one for each hand. Each blade is a slim, slightly curved shard of pale teal crystal about as long as a forearm (blade 2.5x the length of the grip), translucent at the edge and denser at the spine, with a short grip wrapped in dark-brown leather and a small, simple worn-gold guard. Made for an apprentice: light, precise, a little worn (small chips on the edges). Both blades are the same; one is a mirror of the other.
-
-The two blades lying crossed on a flat surface, seen from the side and slightly above, as if placed there with care. About 200 px wide, centered in a 512x256 image, resting on a ground line 60 px above the bottom edge. Flat solid magenta (#FF00FF) background. No surface drawn, no shadow, no text.
-```
+✅ Referência, ícone e lâminas no túmulo já no jogo. O resto (emblema A2, ataques LX1–LX8, movimento LM1–LM8)
+está em `docs/05_ai_handoffs/prompts_arte_laminas.md`, no mesmo fluxo do machado.
 
 ---
 

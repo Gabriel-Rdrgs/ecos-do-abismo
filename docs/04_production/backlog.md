@@ -286,7 +286,8 @@ Ver `docs/05_ai_handoffs/trabalho_paralelo.md`.
 - [x] Terreno (T1), plataformas e beiral (T3), ícones da Garra e do Fragmento II, visão quadros 1–3 com a arte do dev
 - [x] Golem, Eco Retido, Prisma Vigia e Lapidário com a arte das tiras (folhas + `CavernasSpriteVisuals`)
 - [x] Cristal Vivo (mão, corpo, núcleo), Lâminas no túmulo (A3), visão quadro 4 e Lapidário exposto com a arte do dev
-- [ ] Tira do corte do Eco Retido (2.3, `eco_retido_cut_tira.png`) e ícone das Lâminas (A2)
+- [ ] Tira do corte do Eco Retido (2.3, `eco_retido_cut_tira.png`)
+- [x] Ícone das Lâminas (A1) no jogo; prompts das Lâminas refeitos no fluxo do machado (`prompts_arte_laminas.md`: A2, LX1–LX8, LM1–LM8)
 - [ ] Integrar as travas (T4), as decorações (D1–D6), o portão (D7) e o túmulo (D8–D10); gerar o T2 (mais variação no terreno) e o quadro 4 da visão (originais em `assets/source/cavernas/`)
 - [x] Amostras de rocha soltas para o terreno (3: camadas, 4: parede; prompts em `docs/05_ai_handoffs/prompts_arte_cavernas_refazer.md`): trocar os recortes da T0 no `processar_terreno.py` quando chegarem
 - [ ] Mapa do mundo com as Cavernas (`AREAS` do `build_world_map.gd`) quando a S4 tiver a `porta_dir`

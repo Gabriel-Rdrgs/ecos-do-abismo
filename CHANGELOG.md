@@ -26,6 +26,7 @@
 - **Lapidário exposto** com a tira nova: curvado depois da estocada, costas à mostra e lâminas caídas (o prompt 4.9 foi reescrito).
 - **Cristal Vivo com a arte do dev:** corpo inteiro, rachado (fase 2) e quebrado (vencido); núcleo fechado, aberto e atordoado por cima do buraco do corpo; mão com as tiras de seguir, avisar (pontas laranja), bater e ficar presa. Recortes e escala em `tools/levels/cavernas/processar_cristal_vivo.py`, que escreve o encaixe em `scripts/enemy/cavernas_cristal_vivo_art.gd`.
 - **Lâminas Gêmeas no túmulo** com a arte A3 (`tools/levels/cavernas/processar_laminas.py`), no lugar dos traços; **visão das Cavernas com o quadro 4** ("Um de nós não soube mais parar").
+- **Ícone das Lâminas Gêmeas** com a arte do dev; **prompts das Lâminas refeitos no mesmo fluxo do Machado** (`docs/05_ai_handoffs/prompts_arte_laminas.md`): emblema da tela "NOVA ARMA", ataques gerados do zero (LX1–LX8; o combo de 5 alterna duas tiras, como o machado alterna `attack` e `attack_2`) e movimento editado das tiras da espada (LM1–LM8).
 
 
 ### Added
