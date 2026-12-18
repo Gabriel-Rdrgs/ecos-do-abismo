@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="LoreData" format=3]
+
+[ext_resource type="Script" path="res://scripts/systems/lore_data.gd" id="1_lore"]
+
+[resource]
+script = ExtResource("1_lore")
+id = "vila_carta_coletor"
+title = "Página Solta no Vento"
+text = "Fechei a grade atrás de mim. O homem do machado não sobe escada.
+Tentei cruzar a ponte com o resto das chaves.
+A pedra cedeu antes do meio. Voltei sem olhar para trás.
+Quem achar o porão: a caixa 17 não é minha."
+signature = "— última folha do livro"

@@ -68,6 +68,12 @@ for c0, c1 in ((276, 280), (186, 192), (122, 154), (65, 69)):   # vãos: pulo 5,
     v.fill(c0, c1, 9, 10, '.')
 for c in (125, 133, 141, 149):                # pilares sem tabuleiro (pula-se de topo em topo)
     v.fill(c, c + 2, 11, 18, '#')
+# rota aérea dinâmica acima dos pilares (estilo Crystal Peak: lajes suspensas por correntes)
+v.fill(131, 133, 6, 6, '='); v.fill(143, 145, 6, 6, '=')
+# verticalidade no trecho do Lanterneiro (pular frascos e cair por cima)
+v.fill(49, 53, 6, 6, '='); v.fill(57, 59, 7, 7, '=')
+# passarela suspensa perto da quebra (leva ao Veio de Âmbar: recompensa antes da Investida)
+v.fill(40, 42, 6, 6, '='); v.fill(33, 36, 4, 4, '='); v.fill(26, 30, 5, 5, '=')
 v.fill(226, 233, 2, 8, '#')                   # guarita no meio da ponte
 for r in (6, 3):
     v.fill(234, 236, r, r, '-')               # beirais na face direita (ida)

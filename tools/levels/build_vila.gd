@@ -101,6 +101,7 @@ func _run() -> void:
 	coletor_depth.set("shadow_width", 68.0)
 	own(coletor_depth, room.get_node("DecorBack"))
 	passage("PortaDoColetor", door_x, fy(23), "vila_04_porao.tscn", "do_porao", "Entrar")
+	lore_stone("vila_aviso_coletor", cx(12), fy(23)) # aviso rasgado do Conclave / bilhete do Coletor na porta
 	entry("da_rua", Vector2(door_x, py(23)), 1, 0.0)
 	dalia_door(96, 11)
 	door_voice("VozDaFamilia", 48, 17, "vila_familia") # na porta da casa da col. 48 (antes ficava no ar, na col. 58)
@@ -112,8 +113,8 @@ func _run() -> void:
 	begin_room("Vila03Capela", "03_capela.txt")
 	door_right(72, 20, "vila_02_ruas.tscn")
 	door_left(8, "vila_05_ponte.tscn")
-	door_depth_simple("SaidaCapelaDirProfundidade", cx(72) - 24.0, fy(20), Vector2(60.0, 118.0), 1, true, 22.0, Color(0.24, 0.23, 0.24, 1.0) * back_tint(), 96.0)
-	door_depth_simple("SaidaCapelaEsqProfundidade", cx(0) + 24.0, fy(8), Vector2(60.0, 118.0), -1, true, 22.0, Color(0.24, 0.23, 0.24, 1.0) * back_tint(), 96.0)
+	capela_arch("SaidaCapelaDirProfundidade", cx(72) + 8.0, fy(20), 1)
+	capela_arch("SaidaCapelaEsqProfundidade", cx(0) - 8.0, fy(8), -1)
 	prop("altar_capela", cx(40), fy(20))
 	prop("banco_capela", cx(48), fy(20))
 	prop("banco_virado", cx(56), fy(20))
@@ -181,6 +182,10 @@ func _run() -> void:
 	abyss(cx(-6), cx(318), fy(16))
 	room.get_node("KillZone").set("fire", false) # vale de névoa, sem Fogo do Abismo (18/12)
 	lore_stone("vila_estela_ponte", cx(31), fy(9))
+	lore_stone("vila_carta_coletor", cx(229), fy(2)) # última folha do Coletor, no topo da guarita no meio da ponte
+	inst("res://scenes/world/amber_vein.tscn", room.get_node("Items"), "VeioDeAmbarDaPonte", Vector2(mx(28), fy(5) - 20))
+	add_sway(hang_prop("correntes_ganchos", cx(14), fy(0)), 2.2, 1.1)
+	add_sway(hang_prop("correntes_ganchos", cx(20), fy(0)), 2.6, 0.95)
 	deco("deco_entulho.png", cx(27), fy(9)) # a beirada da quebra
 	deco("deco_entulho.png", cx(9), fy(9))
 	prop("lampiao_poste", cx(4), fy(9), true) # o lampião apagado do outro lado (arte da Vila)
@@ -268,6 +273,32 @@ func carrasco_arena(gate_c0: int, gate_c1: int, stone_c0: int, stone_c1: int, ke
 	own(drop, room)
 	drop.set("boss", boss)
 	drop.set("pickup", key)
+
+## Arco gótico pintado (arco_capela.png) com lateralidade 3D para as saídas da Capela da Lótus (V3).
+func capela_arch(node_name: String, x: float, floor_y: float, near_side: int) -> Node2D:
+	var tex: Texture2D = load(VILA_ART + "arco_capela.png")
+	var d := Node2D.new()
+	d.name = node_name
+	d.set_script(load("res://scripts/world/door_depth.gd"))
+	d.position = Vector2(x, floor_y)
+	d.set("opening_size", Vector2(54.0, 110.0))
+	d.set("arch_top", true)
+	d.set("near_side", near_side)
+	d.set("bevel_width", 12.0)
+	d.set("bevel_color", Color(0.08, 0.08, 0.09, 0.72))
+	d.set("back_texture", tex)
+	d.set("back_height", 130.0)
+	d.set("back_offset", Vector2(0.0, 2.0))
+	d.set("back_tint", back_tint())
+	d.set("front_texture", tex)
+	var reg := Rect2(174.0, 0.0, 66.0, 260.0) if near_side > 0 else Rect2(0.0, 0.0, 66.0, 260.0)
+	d.set("front_region", reg)
+	d.set("front_height", 130.0)
+	d.set("front_offset", Vector2(43.5 if near_side > 0 else -43.5, 2.0))
+	d.set("front_tint", back_tint().lerp(Color.WHITE, 0.22))
+	d.set("shadow_width", 104.0)
+	own(d, room.get_node("DecorBack"))
+	return d
 
 ## Atalho para DoorDepth com batente de pedra em código (poterna, porta arrombada e arcos de saída da Capela).
 func door_depth_simple(node_name: String, x: float, floor_y: float, opening: Vector2, near_side: int, arch: bool, jamb_w: float, jamb_col: Color, shadow_w: float) -> Node2D:
