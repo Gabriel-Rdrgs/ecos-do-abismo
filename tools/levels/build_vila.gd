@@ -12,7 +12,7 @@ extends "res://tools/levels/level_builder.gd"
 ## depois do merge); V1 ↔ V2 ↔ V3 ↔ V5 por portas; V2 ↔ V4 pela porta arrombada da casa do Coletor ("Entrar") e
 ## a escada no patamar do alto do poço do porão ("Subir") (VilaPassage; antes era um buraco na rua, dev 18/12). A V5 acaba na quebra da ponte (o outro lado só com a Investida).
 ## Arte: a da Vila (fundos, terreno e peças pintadas pelo dev, recortadas por tools/levels/vila/process_vila_art.py;
-## prompts em docs/05_ai_handoffs/prompts_arte_vila.md). Torre, portão, adarve e ponte ainda são o terreno + o desenho provisório.
+## prompts em docs/05_ai_handoffs/prompts_arte_vila.md). A ponte (guarita, pontas, pilares) ainda é o terreno + o desenho provisório.
 
 const SANTUARIO_TORRE := "res://scenes/world/santuario/santuario_05_torre.tscn"
 const PARTIDO := "res://scenes/enemy/vila_partido.tscn"
@@ -29,8 +29,9 @@ func _run() -> void:
 	deco_dir = "res://assets/sprites/world/santuario/" # provisório: o que não existe lá vem das Ruínas
 
 	# V1. Portões Fechados (4 x 1,3 telas): o player chega da Torre do Sino (direita). A muralha (col. 52–57)
-	#     fecha a rua (o arco do portão apoiado em dois pilares, col. 52 e 57); o portão (col. 55) só abre por dentro. Sobe-se pela torre de vigia (col. 63–66, beirais
-	#     na face direita), desce-se no adarve (col. 58–62), sobe-se na muralha e abre-se o portão por dentro (atalho).
+	#     fecha a rua: o portão pintado (só abre por dentro) com as ameias em cima. Sobe-se pela torre de vigia
+	#     (arte, col. 61–68: as tábuas da face direita e o piso da cabine), desce-se no adarve (col. 58–62), sobe-se
+	#     na muralha e abre-se o portão por dentro (atalho).
 	outdoor()
 	begin_room("Vila01Portoes", "01_portoes.txt")
 	door_right(96, 12, SANTUARIO_TORRE, "porta_esq")
@@ -42,13 +43,13 @@ func _run() -> void:
 	prop("deco_barril", cx(14) + 8, fy(12))
 	prop("deco_lenha", cx(44), fy(12))
 	prop("deco_oratorio", cx(48), fy(12)) # o oratório da Lótus antes do portão
-	pillar(cx(52) + 16, fy(12), fy(8)) # os dois pilares do arco do portão (a muralha não flutua)
-	pillar(cx(57) + 16, fy(12), fy(8))
+	city_wall(52, 57, 58, 62, 12)
+	watchtower(cx(61), 12)
 	facade(8, 12)
 	facade(22, 12, 4, 2)
 	facade(38, 12)
 	var gate: Node = room.get_node("PortaTrancada1")
-	door_voice("VozDoVigia", 71, 12, "vila_vigia", "vila_vigia_aberto", "", gate)
+	door_voice("VozDoVigia", 70, 12, "vila_vigia", "vila_vigia_aberto", "", gate)
 	finish("vila_01_portoes.tscn", 96, fy(-6), fy(15))
 
 	# V2. Ruas de Lótus (5 x 1,8 telas): três terraços descendo para oeste (A chão 11, B chão 17, C chão 23),
@@ -210,6 +211,77 @@ func carrasco_arena(gate_c0: int, gate_c1: int, stone_c0: int, stone_c1: int, ke
 	drop.set("boss", boss)
 	drop.set("pickup", key)
 
+## Muralha da V1: o portão pintado (VilaGate no lugar da PortaTrancada1: portão fechado na porta, o aberto no
+## fundo), as ameias em cima da muralha (colunas w0..w1) e a face do adarve (a0..a1). Ameias e adarve ficam num nó
+## próprio ("Muralha"): são a face da pedra do mapa, não decoração apoiada no chão.
+func city_wall(w0: int, w1: int, a0: int, a1: int, floor_row: int) -> void:
+	var x := (cx(w0) + cx(w1 + 1)) / 2.0
+	var open_art := prop("portao_aberto", x, fy(floor_row), true)
+	open_art.name = "PortaoAberto"
+	var gate: Node = room.get_node("PortaTrancada1")
+	var side: int = gate.get("open_side")
+	gate.set_script(load("res://scripts/world/vila_gate.gd")) # troca o script: os exports voltam ao padrão
+	gate.set("open_side", side)
+	gate.set("closed_art", load(VILA_ART + "portao_fechado.png"))
+	gate.set("art_offset_x", x - (gate as Node2D).position.x)
+	var wall := Node2D.new()
+	wall.name = "Muralha"
+	own(wall, room.get_node("DecorBack"))
+	# as ameias em cima da muralha (9 tiles), atrás da pedra: só aparece o que passa do topo
+	var ameias := _face_sprite("ameias", wall)
+	ameias.position = Vector2(x, fy(floor_row) - 32.0 * 9.0 + 4.0)
+	# a face do adarve na frente da pedra do mapa, com o topo no topo dele (6 tiles)
+	var front := Node2D.new()
+	front.name = "Adarve"
+	own(front, room.get_node("Decor"))
+	var adarve := _face_sprite("adarve", front)
+	adarve.offset.y = adarve.texture.get_height() / 2.0
+	adarve.position = Vector2((cx(a0) + cx(a1 + 1)) / 2.0, fy(floor_row) - 32.0 * 6.0 - 4.0)
+
+## Sprite de uma peça da Vila (escala do jogo), com o pé no ponto do nó, dentro de `parent`.
+func _face_sprite(file: String, parent: Node) -> Sprite2D:
+	var s := Sprite2D.new()
+	s.name = file.capitalize().replace(" ", "")
+	s.texture = load(VILA_ART + file + ".png")
+	s.scale = Vector2(0.5, 0.5)
+	s.offset = Vector2(0, -s.texture.get_height() / 2.0)
+	own(s, parent)
+	return s
+
+## Torre de vigia (arte torre_vigia, com o canto esquerdo em x e o pé no chão floor_row). A colisão sai das medidas
+## da arte (px da imagem, 2x o jogo): o plinto de pedra é sólido; as três tábuas da face direita e o piso da cabine
+## são de um lado só (sobe-se por baixo). Andaime e escada são só desenho.
+const TOWER_PLINTH := Rect2(0, 745, 415, 180)                 # x, topo, largura, altura (até o pé)
+const TOWER_PLANKS := [[330, 480, 713], [320, 462, 569], [315, 455, 405], [80, 452, 264]] # x0, x1, topo
+func watchtower(x: float, floor_row: int) -> void:
+	var art := prop("torre_vigia", x, fy(floor_row), true)
+	art.position.x = x + art.texture.get_width() / 4.0
+	var foot := fy(floor_row) + BACK_SINK + float(ART_FOOT.get("torre_vigia", 0.0)) # o pé da arte no jogo
+	var art_y := func(row: float) -> float: return foot - (art.texture.get_height() - 1 - row) / 2.0
+	var body := StaticBody2D.new()
+	body.name = "TorreDeVigia"
+	body.collision_layer = 16
+	body.collision_mask = 0
+	own(body, room)
+	var plinth := CollisionShape2D.new()
+	plinth.name = "Plinto"
+	var rect := RectangleShape2D.new()
+	var top: float = art_y.call(TOWER_PLINTH.position.y)
+	rect.size = Vector2(TOWER_PLINTH.size.x / 2.0, fy(floor_row) - top)
+	plinth.shape = rect
+	plinth.position = Vector2(x + rect.size.x / 2.0, top + rect.size.y / 2.0)
+	own(plinth, body)
+	for i in TOWER_PLANKS.size():
+		var p: Array = TOWER_PLANKS[i]
+		var plank := CollisionShape2D.new()
+		plank.name = "Tabua%d" % i
+		var r := RectangleShape2D.new()
+		r.size = Vector2((p[1] - p[0]) / 2.0, 8.0)
+		plank.shape = r
+		plank.one_way_collision = true
+		plank.position = Vector2(x + (p[0] + p[1]) / 4.0, art_y.call(p[2]) + 4.0)
+		own(plank, body)
+
 ## Portão de grade sob a verga das colunas c0..c1 (o vão de 4 tiles até o chão floor_row): o VilaArenaGate (com
 ## a colisão e a grade fechada) e, no fundo, a moldura com a grade levantada (aparece quando ele abre).
 func portcullis(node_name: String, c0: int, c1: int, floor_row: int, boss: Node, starts_open: bool) -> void:
@@ -235,7 +307,7 @@ func portcullis(node_name: String, c0: int, c1: int, floor_row: int, boss: Node,
 ## piso"). BACK_SINK vale para todas; ART_FOOT é o que cada arte tem ABAIXO da base da parede (tábuas, pedrinhas,
 ## sombra), em px do jogo na escala 1 (medido: a última linha com >= 60% da largura opaca).
 const BACK_SINK := 8.0
-const ART_FOOT := {"casa_coletor": 15.5, "fachada_larga": 3.5, "fachada_estreita": 1.0, "porta_dalia": 0.5}
+const ART_FOOT := {"torre_vigia": 0.5, "casa_coletor": 15.5, "fachada_larga": 3.5, "fachada_estreita": 1.0, "porta_dalia": 0.5}
 
 func facade(c: int, floor_row: int, width_tiles := 6, windows := 3, keep_flag := "", keep_window := -1) -> void:
 	var f := Node2D.new()

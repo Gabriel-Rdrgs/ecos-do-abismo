@@ -55,6 +55,9 @@ def foreground(name: str, root: str, piece: str, node: str, fog: float = 1.0, gu
     s = re.sub(r'\[ext_resource type="Texture2D" path="[^"]+santuario_frente_panos.png" id="8_cloth"\]\n', "", s)
     s = re.sub(r'\n\[node name="Panos" type="Sprite2D" parent="Front"\]\n(?:[^\n\[]+\n?)*', "\n", s)
     s = s.replace('[node name="Lanterna" type="Sprite2D" parent="Front"]', f'[node name="{node}" type="Sprite2D" parent="Front"]')
+    if not node: # sem peça pendurada (ao ar livre não há teto para prendê-la)
+        s = re.sub(r'\[ext_resource type="Texture2D" path="[^"]+" id="7_lamp"\]\n', "", s)
+        s = re.sub(r'\n\[node name="" type="Sprite2D" parent="Front"\]\n(?:[^\n\[]+\n?)*', "\n", s)
     # os rolos de névoa soltos (Wisps) também ficam bem mais fracos na Vila
     s = s.replace("color = Color(0.78, 0.82, 0.84, 0.3)", "color = Color(0.78, 0.82, 0.84, %.2f)" % (0.3 * fog))
     if gust:
@@ -78,7 +81,8 @@ backdrop("vila_backdrop.tscn", "VilaBackdrop",
          {"VeryFar": 680, "Far": 765, "Mid": 850, "Near": 850},
          {"VeryFar": "Color(0.92, 0.94, 0.97, 0.85)", "Far": "Color(0.9, 0.91, 0.93, 0.95)",
           "Mid": "Color(0.78, 0.79, 0.82, 1)", "Near": "Color(0.52, 0.53, 0.56, 1)"}, FOG_OUT)
-foreground("vila_foreground.tscn", "VilaForeground", "vila_frente_lanterna.png", "Lanterna", FOG_OUT, gust=True)
+# sem a lanterna da frente: ao ar livre ela pendia do céu, sem nada que a segurasse (revisão da V1, dev 18/12)
+foreground("vila_foreground.tscn", "VilaForeground", "vila_frente_lanterna.png", "", FOG_OUT, gust=True)
 
 # Capela (V3): de fora pelas janelas altas + a nave por dentro (a capela não repete emendada: 2000 px).
 backdrop("vila_capela_backdrop.tscn", "VilaCapelaBackdrop",

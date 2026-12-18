@@ -28,11 +28,12 @@ const ROOMS := ["vila_01_portoes.tscn", "vila_02_ruas.tscn", "vila_03_capela.tsc
 const V1 := [ # chegou da Torre do Sino pela direita: a muralha fecha a rua
 	["walk", 71],
 	["prompt", "VozDoVigia", "Escutar"],
-	["walk", 68],
-	["hop", "", 9, 67, 69, "torre de vigia: beiral 1"],
-	["hop", "", 6, 67, 69, "torre de vigia: beiral 2"],
-	["hop", "", 3, 67, 69, "torre de vigia: beiral 3"],
-	["hop", "move_left", 2, 63, 66, "topo da torre de vigia"],
+	["walk", 68], # encosta no plinto de pedra da torre
+	# as tábuas da torre de vigia (arte): o topo de cada uma em linhas quebradas (watchtower() do build_vila)
+	["hop", "move_left", 8.97, 66, 68, "torre de vigia: tábua 1"],
+	["hop", "", 6.72, 66, 68, "torre de vigia: tábua 2"],
+	["hop", "", 4.16, 66, 68, "torre de vigia: tábua 3"],
+	["hop", "move_left", 1.95, 62, 67, "piso da cabine da torre"],
 	["walk", 61],
 	["land", 6, 58, 62, "desce no adarve"],
 	["ledge", 58],

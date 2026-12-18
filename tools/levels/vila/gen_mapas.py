@@ -22,8 +22,8 @@ v.fill(0, 95, -6, 11, '.')
 v.fill(-6, -1, 8, 11, '.'); v.fill(96, 101, 8, 11, '.')    # portas
 v.fill(52, 57, 3, 11, '#'); v.fill(52, 57, 8, 11, '.'); v.put(55, 11, 'D')  # muralha + portão (os pilares do arco são decoração: pillar())
 v.fill(58, 62, 6, 11, '#')  # adarve entre a muralha e a torre (sem fosso: ninguém fica preso ali)
-v.fill(63, 66, 2, 11, '#')                                  # torre de vigia
-for r in (9, 6, 3): v.fill(67, 69, r, r, "-")
+# torre de vigia (col. 61–68): é a arte pintada; a colisão (plinto, tábuas e piso da cabine) sai das medidas dela
+# no build_vila.gd (watchtower()), não do mapa: as tábuas não caem em linhas inteiras
 v.put(26, 11, 'v'); v.put(90, 11, 'p')
 rooms['01_portoes'] = v
 # V2 Ruas de Lótus: 120 x 23 (linhas 0..22)
