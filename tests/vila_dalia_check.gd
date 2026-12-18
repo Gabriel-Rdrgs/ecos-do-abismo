@@ -98,8 +98,11 @@ func _run() -> void:
 	# 4. Etapa 3: Caixa 17 em V4 libera o Cavalinho de Madeira
 	await _go(V4)
 	box17 = current_scene.get_node("Caixa17")
+	var box17_spr: Sprite2D = box17.get_node_or_null(box17.get("box_sprite")) as Sprite2D
+	check(box17_spr != null and box17_spr.texture.resource_path.ends_with("caixa_17.png"), "etapa 3: antes de pegar, o cavalinho aparece em cima da caixa 17")
 	check(bool(box17.call("can_take")), "etapa 3: Caixa 17 libera Pegar depois da etapa 2")
 	check(bool(box17.call("take")), "etapa 3: take() pega o Cavalinho de Madeira")
+	check(box17_spr != null and box17_spr.texture.resource_path.ends_with("caixa_17_vazia.png"), "etapa 3: depois de pegar, o cavalinho some de cima da caixa 17")
 	check(bool(gm.call("has_flag", "dalia_cavalinho_pego")), "etapa 3: marca dalia_cavalinho_pego gravada")
 	check(bool(inv.call("owns", "cavalinho_de_madeira")), "etapa 3: Cavalinho de Madeira entrou no inventário")
 	check(not bool(box17.call("can_take")), "etapa 3: Caixa 17 não deixa pegar duas vezes")

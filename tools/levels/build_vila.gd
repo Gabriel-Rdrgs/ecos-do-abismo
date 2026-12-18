@@ -81,9 +81,25 @@ func _run() -> void:
 	var f_v2_b := facade(48, 17, 5, 2)
 	sway_ribbons(f_v2_b, 0.0, -96.0)
 	# a casa do Coletor, arrombada: a porta (no desenho, 45 px à esquerda do meio, na escala 1) leva ao porão
-	prop("casa_coletor", mx(8), fy(23), true, false, COLETOR_SIZE)
+	var coletor_spr := prop("casa_coletor", mx(8), fy(23), true, false, COLETOR_SIZE)
 	var door_x := mx(8) - 45.0 * COLETOR_SIZE
-	door_depth_simple("PortaDoColetorProfundidade", door_x, fy(23), Vector2(44.0, 72.0), 1, false, 10.0, Color(0.24, 0.21, 0.19, 1.0), 76.0)
+	var coletor_depth := Node2D.new()
+	coletor_depth.name = "PortaDoColetorProfundidade"
+	coletor_depth.set_script(load("res://scripts/world/door_depth.gd"))
+	coletor_depth.position = Vector2(door_x, fy(23))
+	coletor_depth.set("opening_size", Vector2(44.0, 72.0))
+	coletor_depth.set("near_side", 1)
+	coletor_depth.set("recess_color", Color(0.0, 0.0, 0.0, 0.0))
+	coletor_depth.set("bevel_color", Color(0.0, 0.0, 0.0, 0.0))
+	coletor_depth.set("front_texture", coletor_spr.texture)
+	coletor_depth.set("front_region", Rect2(132.0, 124.0, 14.0, 110.0))
+	coletor_depth.set("front_height", 110.0 * coletor_spr.scale.y)
+	var jamb_x := coletor_spr.position.x + (139.0 - 192.0) * coletor_spr.scale.x
+	var jamb_bottom_y := coletor_spr.position.y + (234.0 - 132.0 + coletor_spr.offset.y) * coletor_spr.scale.y
+	coletor_depth.set("front_offset", Vector2(jamb_x - door_x, jamb_bottom_y - fy(23)))
+	coletor_depth.set("front_tint", back_tint().lerp(Color.WHITE, 0.15))
+	coletor_depth.set("shadow_width", 68.0)
+	own(coletor_depth, room.get_node("DecorBack"))
 	passage("PortaDoColetor", door_x, fy(23), "vila_04_porao.tscn", "do_porao", "Entrar")
 	entry("da_rua", Vector2(door_x, py(23)), 1, 0.0)
 	dalia_door(96, 11)
@@ -147,8 +163,8 @@ func _run() -> void:
 	lore_stone("vila_livro_coletor", cx(68), fy(20))
 	light_shaft(cx(67), fy(1), fy(20)) # a luz da porta da casa, lá em cima
 	prop("caixas_numeradas", cx(56), fy(20))
-	prop("caixa_17", cx(58) + 8, fy(20)) # a caixa com o cavalinho
-	caixa_17(cx(58) + 8, fy(20))
+	var c17_spr := prop("caixa_17", cx(58) + 8, fy(20)) # a caixa com o cavalinho
+	caixa_17(cx(58) + 8, fy(20), c17_spr)
 	prop("caixas_numeradas", cx(46), fy(20), true, true)
 	prop("caixas_numeradas", cx(10), fy(20), true)
 	add_sway(hang_prop("correntes_ganchos", cx(20), fy(4)), 1.4, 0.9)
@@ -608,7 +624,7 @@ func dalia_door(c: int, floor_row: int) -> void:
 	p.z_index = 2
 
 ## Caixa 17 no Porão (V4, VilaCaixa17): libera "Pegar" (Cavalinho de Madeira) só depois do pedido da Dália.
-func caixa_17(x: float, floor_y: float) -> void:
+func caixa_17(x: float, floor_y: float, spr: Sprite2D = null) -> void:
 	var b := Area2D.new()
 	b.name = "Caixa17"
 	b.set_script(load("res://scripts/world/vila_caixa_17.gd"))
@@ -617,6 +633,8 @@ func caixa_17(x: float, floor_y: float) -> void:
 	b.collision_mask = 1
 	b.monitorable = false
 	own(b, room)
+	if spr != null:
+		b.set("box_sprite", b.get_path_to(spr))
 	var shape := CollisionShape2D.new()
 	shape.name = "CollisionShape2D"
 	var rect := RectangleShape2D.new()
