@@ -9,8 +9,8 @@ extends "res://tools/levels/level_builder.gd"
 ## ATENÇÃO: reescreve as cenas vila_01..05 do zero (ajustes feitos à mão no editor se perdem).
 ##
 ## Ligações: V1 (direita) ↔ Torre do Sino do Santuário (S5, entrada "porta_esq"; o lado do Santuário é aberto
-## depois do merge); V1 ↔ V2 ↔ V3 ↔ V5 por portas; V2 → V4 pela boca do porão (queda) e V4 → V2 pelo poço
-## (Sopro do Eco). A V5 acaba na quebra da ponte (o outro lado só com a Investida).
+## depois do merge); V1 ↔ V2 ↔ V3 ↔ V5 por portas; V2 ↔ V4 pela porta arrombada da casa do Coletor ("Entrar") e
+## a escada no patamar do alto do poço do porão ("Subir") (VilaPassage; antes era um buraco na rua, dev 18/12). A V5 acaba na quebra da ponte (o outro lado só com a Investida).
 ## Arte: a da Vila (fundos, terreno e peças pintadas pelo dev, recortadas por tools/levels/vila/process_vila_art.py;
 ## prompts em docs/05_ai_handoffs/prompts_arte_vila.md). Torre, portão, adarve e ponte ainda são o terreno + o desenho provisório.
 
@@ -53,12 +53,11 @@ func _run() -> void:
 
 	# V2. Ruas de Lótus (5 x 1,8 telas): três terraços descendo para oeste (A chão 11, B chão 17, C chão 23),
 	#     cada um com um beiral para voltar ao de cima. No telhado da casa do terraço B, o Lanterneiro. No C, a
-	#     Âncora e a boca do porão (col. 14–17: cai na V4). Sacada alta (Veio de Âmbar) só com Pulo Duplo.
+	#     Âncora e a casa do Coletor: pela porta arrombada ("Entrar") desce-se ao porão (V4). Sacada alta (Veio de Âmbar) só com Pulo Duplo.
 	outdoor()
 	begin_room("Vila02Ruas", "02_ruas.txt")
 	door_right(120, 11, "vila_01_portoes.tscn")
 	door_left(23, "vila_03_capela.tscn")
-	shaft_down(14, 17, 23, "vila_04_porao.tscn", "da_rua", "do_porao", 1)
 	prop("deco_carroca", cx(102), fy(11))
 	prop("deco_barril", cx(90), fy(11))
 	prop("deco_telhas", cx(54), fy(17))
@@ -67,8 +66,11 @@ func _run() -> void:
 	facade(96, 11, 6, 3, "carrasco_vencido", 1) # a casa da Dália: depois do Carrasco, uma janela fica acesa
 	facade(110, 11, 5, 2)
 	facade(48, 17, 5, 2)
-	prop("casa_coletor", mx(6), fy(23), true) # a casa do Coletor, arrombada, ao lado da boca do porão
-	cellar_mouth(14, 17, 23)
+	# a casa do Coletor, arrombada: a porta (no desenho, 45 px à esquerda do meio, na escala 1) leva ao porão
+	prop("casa_coletor", mx(8), fy(23), true, false, COLETOR_SIZE)
+	var door_x := mx(8) - 45.0 * COLETOR_SIZE
+	passage("PortaDoColetor", door_x, fy(23), "vila_04_porao.tscn", "do_porao", "Entrar")
+	entry("da_rua", Vector2(door_x, py(23)), 1, 0.0)
 	door_voice("VozDaDalia", 96, 11, "vila_dalia")
 	door_voice("VozDaFamilia", 48, 17, "vila_familia") # na porta da casa da col. 48 (antes ficava no ar, na col. 58)
 	finish("vila_02_ruas.tscn", 120, fy(0), fy(26))
@@ -90,27 +92,30 @@ func _run() -> void:
 	door_voice("VozDoConfessionario", 30, 20, "vila_confessionario")
 	finish("vila_03_capela.tscn", 72, fy(-1.5), fy(23.5))
 
-	# V4. Porão do Coletor (3 x 1,2 telas + poço): cai-se pelo poço (col. 60–63) na antessala. Arena (col. 8–49)
+	# V4. Porão do Coletor (3 x 1,2 telas + poço): chega-se pela escada da casa do Coletor no patamar do alto do
+	#     poço (col. 64–69, chão 5) e desce-se pelo poço (col. 60–63) até a antessala. Arena (col. 8–49)
 	#     atrás da verga da col. 50–53: o portão fecha quando o Carrasco acorda e abre quando ele cai. No fundo, a
 	#     câmara da pedra do machado (col. 0–5), atrás de outro portão. Parede rachada (col. 64): nicho com Âmbar
-	#     e o livro do Coletor. Volta-se pelo poço (beirais nas linhas 17, 14, 11, 8 e o Sopro do Eco).
+	#     e o livro do Coletor. Volta-se pelos beirais do poço (linhas 17, 14, 11, 8) até o patamar e a escada.
 	indoor("porao")
 	begin_room("Vila04Porao", "04_porao.txt")
-	shaft_up(60, 63, 3, "vila_02_ruas.tscn", "do_porao", "da_rua")
-	echo_draft(60, 63, fy(20), fy(-8))
+	# o patamar no alto do poço (col. 64–69, chão 5): a escada que sobe para a casa do Coletor (V2)
+	prop("porta_dalia", cx(67), fy(5), true)
+	passage("EscadaDoColetor", cx(67), fy(5), "vila_02_ruas.tscn", "da_rua", "Subir")
+	entry("do_porao", Vector2(cx(66), py(5)), -1, 0.0)
 	carrasco_arena(52, 7, 28, 20)
 	if ResourceLoader.exists(WEAPON_STONE):
 		inst(WEAPON_STONE, room, "PedraDoMachado", Vector2(mx(2), fy(20)))
 	inst("res://scenes/world/amber_vein.tscn", room.get_node("Items"), "VeioDeAmbarDoNicho", Vector2(mx(66), fy(20) - 20))
 	lore_stone("vila_livro_coletor", cx(68), fy(20))
-	light_shaft(cx(62), fy(-8), fy(20))
+	light_shaft(cx(67), fy(1), fy(20)) # a luz da porta da casa, lá em cima
 	prop("caixas_numeradas", cx(56), fy(20))
 	prop("caixa_17", cx(58) + 8, fy(20)) # a caixa com o cavalinho
 	prop("caixas_numeradas", cx(46), fy(20), true, true)
 	prop("caixas_numeradas", cx(10), fy(20), true)
 	hang_prop("correntes_ganchos", cx(20), fy(4))
 	hang_prop("correntes_ganchos", cx(38), fy(4))
-	finish("vila_04_porao.tscn", 72, fy(-2), fy(23))
+	finish("vila_04_porao.tscn", 72, fy(0), fy(23))
 
 	# V5. Ponte Partida (13 x 1 telas): da porta da torre da capela (direita) até a quebra (col. 10–23).
 	#     Vãos de 5, 7 (dash) e 5, a guarita, os topos de pilares e dois Lanterneiros. Embaixo, o vale: KillZone.
@@ -235,32 +240,30 @@ func hang_prop(file: String, x: float, y: float, size := 1.0) -> Sprite2D:
 	s.position = Vector2(x, y - 2.0)
 	return s
 
-## A boca do porão (V2): o buraco das colunas c0..c1 no chão f escurece para baixo (o porão) e a grade de ferro
-## fica levantada na beirada direita. Fica de propósito em cima do vão, então vai num nó próprio, fora da regra
-## "decoração apoiada no chão". (A arte antiga, a caixa de pedra com a escada vista de cima, não combinava com a
-## vista de lado; dev, 18/12.)
-func cellar_mouth(c0: int, c1: int, f: int) -> void:
-	var mouth := Node2D.new()
-	mouth.name = "BocaDoPorao"
-	own(mouth, room.get_node("DecorBack"))
-	var dark := Polygon2D.new()
-	dark.name = "Escuro"
-	var x0 := cx(c0)
-	var x1 := cx(c1 + 1)
-	var y0 := fy(f) - 2.0
-	var y1 := fy(f + 6)
-	dark.polygon = PackedVector2Array([Vector2(x0, y0), Vector2(x1, y0), Vector2(x1, y1), Vector2(x0, y1)])
-	var top := Color(0.07, 0.06, 0.05, 0.94)
-	var bottom := Color(0.0, 0.0, 0.0, 1.0)
-	dark.vertex_colors = PackedColorArray([top, top, bottom, bottom])
-	own(dark, mouth)
-	var grate := Sprite2D.new()
-	grate.name = "GradeLevantada"
-	grate.texture = load(VILA_ART + "boca_porao_grade.png")
-	grate.scale = Vector2(-0.5, 0.5) # virada: a dobradiça na beirada do buraco, a grade aberta para fora
-	grate.offset = Vector2(-grate.texture.get_width() / 2.0, -grate.texture.get_height() / 2.0) # com a escala -x, fica à direita do ponto
-	grate.position = Vector2(x1 - 2.0, fy(f) + 3.0)
-	own(grate, mouth)
+## Escala da casa do Coletor (a porta arrombada fica da altura do player).
+const COLETOR_SIZE := 1.3
+
+## Passagem com "interact" (VilaPassage), com o pé em (x, floor_y): fica em Exits (o teste confere o destino).
+func passage(node_name: String, x: float, floor_y: float, scene: String, target_entry: String, verb: String) -> void:
+	var v := Area2D.new()
+	v.name = node_name
+	v.set_script(load("res://scripts/world/vila_passage.gd"))
+	v.position = Vector2(x, floor_y)
+	v.collision_layer = 0
+	v.collision_mask = 1
+	v.monitorable = false
+	own(v, room.get_node("Exits"))
+	v.set("target_scene", scene_path(scene))
+	v.set("target_entry", StringName(target_entry))
+	v.set("verb", verb)
+	var shape := CollisionShape2D.new()
+	shape.name = "CollisionShape2D"
+	var rect := RectangleShape2D.new()
+	rect.size = Vector2(64.0, 64.0)
+	shape.shape = rect
+	shape.position = Vector2(0, -32)
+	own(shape, v)
+	inst("res://scenes/world/world_prompt.tscn", v, "Prompt", Vector2(0, -96))
 
 ## Voz atrás de uma porta (VilaDoorVoice): "Escutar" com o player perto (3 tiles para cada lado da coluna c).
 ## alt_dialog: a fala que vale com a marca alt_flag, ou quando o nó alt_gone (ex.: o portão) já não está na sala.

@@ -33,7 +33,6 @@ v.fill(84, 119, 11, 28, '#'); v.fill(40, 83, 17, 28, '#')
 v.fill(60, 67, 13, 16, '#'); v.fill(68, 69, 15, 16, '#')    # casa no terraço B + degrau
 v.fill(58, 59, 15, 16, '#')    # degrau do lado oeste: na volta (de C para A) a parede de 4 tiles não se pulava (dev, 18/12)
 v.fill(80, 83, 14, 14, '-'); v.fill(36, 39, 20, 20, '-')
-v.fill(14, 17, 23, 28, '.')                                 # boca do porão
 v.fill(120, 125, 7, 10, '.'); v.fill(-6, -1, 19, 22, '.')
 v.fill(114, 119, 5, 5, '-'); v.put(117, 4, 'a')             # sacada alta (Pulo Duplo)
 v.put(30, 22, 'k'); v.put(92, 10, 'v'); v.put(63, 12, 'l'); v.put(112, 10, 'p')
@@ -50,7 +49,8 @@ rooms['03_capela'] = v
 # V4 Porão do Coletor: 72 x 16 (linhas 4..19), chão 20
 v = G(72, -8, 25)
 v.fill(0, 63, 4, 19, '.')
-v.fill(60, 63, -8, 3, '.')                                  # poço para a V2
+v.fill(60, 63, 2, 3, '.')                                   # alto do poço (fechado: entra-se pela casa do Coletor)
+v.fill(64, 69, 1, 4, '.')                                   # patamar da escada para a casa do Coletor (chão 5)
 for r in (17, 14, 11, 8): v.fill(60, 63, r, r, '-')
 v.fill(50, 53, 4, 15, '#')                                  # verga do portão da arena
 v.fill(6, 7, 4, 15, '#')                                    # verga da câmara da pedra

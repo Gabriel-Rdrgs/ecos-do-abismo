@@ -194,12 +194,6 @@ def build_pieces() -> None:
     # P6 porão
     _sheet("vila_porao_folha.jpg", [("boca_porao", 4 * TILE, 0), ("caixas_numeradas", 0, 2.2 * TILE), ("caixa_17", 1.6 * TILE, 0),
                                     ("correntes_ganchos", 3 * TILE, 0), ("grade_fechada", 0, 4 * TILE), ("grade_aberta", 0, 4 * TILE)])
-    # a boca do porão no jogo: só a grade levantada (a "caixa" de pedra com a escada, vista de cima, não
-    # combinava com a vista de lado; dev, 18/12). A grade é a parte acima da linha do chão da boca_porao.
-    rgba, boxes = _objects("vila_porao_folha.jpg")
-    mouth = pa.crop_alpha(rgba[boxes[0]], 0)
-    ground = int(np.argmax((mouth[..., 3] > 40).mean(axis=1) > 0.9)) # 1ª linha quase toda opaca = o chão
-    _save(mouth[:ground - 2], "boca_porao_grade", 0, 1.6 * TILE)
     # P8 decoração: no chão (linha de cima e as duas de baixo à esquerda) e penduradas (lanterna, fitas)
     _sheet("vila_deco_folha.jpg", [("deco_barril", 0, 1.5 * TILE), ("deco_carroca", 3 * TILE, 0), ("deco_lenha", 2 * TILE, 0),
                                    ("deco_poco", 0, 3 * TILE), ("deco_oratorio", 0, 2.5 * TILE), ("deco_telhas", 2.2 * TILE, 0),

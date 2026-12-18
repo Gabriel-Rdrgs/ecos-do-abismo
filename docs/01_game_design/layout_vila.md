@@ -26,7 +26,7 @@ superfície, ao lado da Torre do Sino.
   [V5] Ponte Partida ◄── [V3] Capela da Lótus ◄────────── [V2] Ruas de Lótus ◄────────── [V1] Portões Fechados ◄── S5 Torre do Sino
   13 telas, desafios    torre do sino           A ─┐ (entra pelo alto)          muralha + portão (abre por dentro)
   vão de 14 (Investida)  Fragmento no topo         B ─┐ (Lanterneiro no telhado)
-                                                       C  Âncora ⚓ · boca do porão
+                                                       C  Âncora ⚓ · casa do Coletor
                                                           │
                                                     [V4] Porão do Coletor
                                                      antessala → arena do Carrasco → câmara da pedra (Machado)
@@ -41,11 +41,11 @@ superfície, ao lado da Torre do Sino.
    madeira, trincos, as luzes das janelas apagando). É o momento da área. Na rua larga, o **primeiro Vagante Partido**.
    Do lado de dentro, o portão **abre** ([E]): atalho de volta para a Torre.
 4. **V2**: entra pelo terraço alto; a rua desce em três terraços para o oeste. No do meio, um **Lanterneiro Oco**
-   no telhado de uma casa joga frascos de fogo. Embaixo: a **Âncora** na pracinha e, ao lado, a **boca do porão** do
+   no telhado de uma casa joga frascos de fogo. Embaixo: a **Âncora** na pracinha e, ao lado, a **casa do Coletor**, arrombada, do
    Coletor (grade aberta, escada quebrada). Acima da entrada, uma **sacada alta** com um brilho (Pulo Duplo).
 5. Escolhe: **V4** (desce pelo porão: o Carrasco) ou **V3** (a capela, a oeste, e depois a ponte).
 6. **V4**: antessala, portão da arena, **Carrasco**. Vencido: a **Chave do Elevador** (cerimônia) e, atrás dele, a
-   **pedra com o machado** (Tarefa 4). Volta pelo poço (Sopro do Eco).
+   **pedra com o machado** (Tarefa 4). Volta pelos beirais do poço e pela escada da casa.
 7. **V3 → V5**: a capela e a sua torre; do alto da torre sai-se para a **Ponte Partida**: uma travessia de 13 telas
    com pequenos desafios (vãos, guarita, pilares, Partido, Lanterneiros) até onde ela quebra; o outro lado (o caminho do
    Vale) fica longe demais até para o dash.
@@ -79,13 +79,13 @@ Total: 4 Partidos, 3 Lanterneiros, 1 Carrasco. Os moradores não lutam.
 |---|---|
 | Nada flutua | beirais presos na torre de vigia (V1), na parede da capela (V3) e na parede do porão (V4); a sacada alta presa na parede (V2); a câmara do sino apoiada na parede da torre (V3); a ponte em pilares (V5). Decoração com o pé no chão (`deco()`) |
 | Nada "recortado por um quadrado" | a casa do terraço B é uma casa (telhado + degrau de caixotes), não um bloco solto; as vergas da arena descem do teto |
-| Quem cai sempre volta | V2: cada terraço tem um beiral para subir ao de cima; a boca do porão cai na antessala da V4, que tem beirais e o poço de volta (com Sopro do Eco). V5: o vale embaixo da ponte é `KillZone` (85 de dano e volta ao último chão, como nas Ruínas). V1: quem pulou a muralha sai pelo portão (abre por dentro) |
+| Quem cai sempre volta | V2: cada terraço tem um beiral para subir ao de cima; a porta da casa do Coletor leva à escada no alto do poço da V4; o poço tem beirais de volta até a escada. V5: o vale embaixo da ponte é `KillZone` (85 de dano e volta ao último chão, como nas Ruínas). V1: quem pulou a muralha sai pelo portão (abre por dentro) |
 | Cura é rara | nenhum Veio de Âmbar na primeira visita; 1 na sacada alta da V2 (Pulo Duplo). A cura da área é a Âncora da V2 |
 | Itens importantes têm cerimônia | Chave do Elevador (ItemGetSequence ao vencer o Carrasco); o Machado (a pedra, Tarefa 4) |
 | Beco sem saída tem recompensa | V3 câmara do sino → Fragmento de Memória; V4 nicho atrás da parede rachada → Lasca de Âmbar + estela; V2 sacada alta (Pulo Duplo) → Veio de Âmbar |
 | Mostrar antes de alcançar | a **Ponte Partida** no fundo da V1 e o vão dela na V5 (Investida); a sacada alta da V2 (Pulo Duplo) |
 | Cada habilidade abre ≥ 3 lugares | a Investida abre aqui a Ponte (V5 → Vale); o Pulo Duplo, a sacada da V2 |
-| Toda área: ≥ 2 entradas e atalho até uma Âncora | entradas: Torre do Sino e (depois) a Ponte. Atalho: o portão da V1 abre por dentro. Âncora na V2, a 15 tiles da boca do porão (volta rápida ao chefe) |
+| Toda área: ≥ 2 entradas e atalho até uma Âncora | entradas: Torre do Sino e (depois) a Ponte. Atalho: o portão da V1 abre por dentro. Âncora na V2, a 20 tiles da porta da casa do Coletor (volta rápida ao chefe) |
 | Parry útil + outra mecânica melhor | Partido (parry) e Lanterneiro (dash/pogo) |
 
 ## 4. Medidas usadas
@@ -163,11 +163,11 @@ código do gerador, como no Santuário.
   - **B** (col. 40–83, chão 17): no meio, uma **casa** (col. 60–67, telhado na linha 13, degrau de caixotes nas col.
     68–69). O **Lanterneiro** está no telhado e joga frascos em quem chega pela direita (4 tiles acima do jogador). Ao
     chegar perto ele recua até a beira do telhado e, encurralado, bate com a lanterna.
-  - **C** (col. 0–39, chão 23): a pracinha da **Âncora** (col. 30) e, ao lado, a **boca do porão** (col. 14–17),
+  - **C** (col. 0–39, chão 23): a pracinha da **Âncora** (col. 30) e, ao lado, a **porta arrombada** ("Entrar", col. ~4) que desce ao porão,
     na frente da casa do Coletor (fachada grande, porta arrombada).
 - **Caminho:** de A para B e de B para C, desce-se pulando a beirada. Para voltar, um beiral em cada degrau (col.
   80–83 linha 14; col. 36–39 linha 20).
-- **Saídas:** direita (A) → V1; esquerda (C, chão 23) → V3; boca do porão → V4 (queda; volta pelo poço).
+- **Saídas:** direita (A) → V1; esquerda (C, chão 23) → V3; porta da casa do Coletor ↔ V4 (a escada no alto do poço). Sem buraco na rua (dev, 18/12: a boca do porão, um bloco por cima de um corte no chão, ficava feia; uma porta é o que a vista de lado mostra bem).
 - **Visível e inalcançável:** a sacada alta (Pulo Duplo).
 
 ```
@@ -193,20 +193,20 @@ código do gerador, como no Santuário.
 ######...............................................................l....................##########################################
 ######............................................................########................##########################################
 ######............................................................########............----##########################################
-######............................................................##########..............##########################################
-######............................................................##########..............##########################################
+######..........................................................############..............##########################################
+######..........................................................############..............##########################################
 ######........................................######################################################################################
 ######........................................######################################################################################
 ..............................................######################################################################################
 ..........................................----######################################################################################
 ..............................................######################################################################################
 ....................................k.........######################################################################################
-####################....############################################################################################################
-####################....############################################################################################################
-####################....############################################################################################################
-####################....############################################################################################################
-####################....############################################################################################################
-####################....############################################################################################################
+####################################################################################################################################
+####################################################################################################################################
+####################################################################################################################################
+####################################################################################################################################
+####################################################################################################################################
+####################################################################################################################################
 ```
 
 ### V3 — Capela da Lótus (3 × 1,5 telas)
@@ -259,7 +259,7 @@ código do gerador, como no Santuário.
 
 ### V4 — Porão do Coletor (3 × 1,2 telas + poço)
 - **Objetivo:** a luta com o Carrasco; a Chave do Elevador; a pedra do machado.
-- **O que o jogador vê:** cai pelo poço (col. 60–63) numa **antessala** de pedra úmida (col. 54–63), com correntes
+- **O que o jogador vê:** chega pela escada a um **patamar** no alto do poço (col. 64–69, chão 5), desce o poço (col. 60–63) até uma **antessala** de pedra úmida (col. 54–63), com correntes
   e ganchos na parede e **caixas com números de casas** empilhadas (o que o Coletor recolhia: seção 8). À esquerda, debaixo de
   uma verga, a passagem para a **arena** (col. 8–49, 16 tiles de altura, chão liso: espaço para a varredura, o
   agarrão e a corrente na horizontal). No fundo da arena, atrás de outra verga, a **câmara da pedra** (col. 0–5).
@@ -270,24 +270,24 @@ código do gerador, como no Santuário.
   da Fenda Leste"). A câmara da pedra fica aberta: a **pedra com o machado** (Tarefa 4: "Olhar" antes, "Puxar" depois).
 - **Segredo (marca "S" do mapa):** a parede da direita da antessala é **rachada** (col. 64, `B`): atrás, um nicho com
   uma **Lasca de Âmbar** e uma estela (o livro do Coletor). O Machado quebra em 1 golpe; a espada em 3.
-- **Saída:** pelo poço, para cima: quatro beirais embaixo dele (col. 60–63, linhas 17, 14, 11, 8) e o **Sopro do Eco**.
+- **Saída:** pelo poço, para cima: quatro beirais (col. 60–63, linhas 17, 14, 11, 8) até o patamar e a escada ("Subir") para a casa do Coletor.
 - **Visível e inalcançável:** —
 
 ```
 # coluna -6 linha -8
-##################################################################....##############
-##################################################################....##############
-##################################################################....##############
-##################################################################....##############
-##################################################################....##############
-##################################################################....##############
-##################################################################....##############
-##################################################################....##############
-##################################################################....##############
-##################################################################....##############
-##################################################################....##############
-##################################################################....##############
-######......##..........................................####..........##############
+####################################################################################
+####################################################################################
+####################################################################################
+####################################################################################
+####################################################################################
+####################################################################################
+####################################################################################
+####################################################################################
+####################################################################################
+######################################################################......########
+##################################################################..........########
+##################################################################..........########
+######......##..........................................####................########
 ######......##..........................................####..........##############
 ######......##..........................................####..........##############
 ######......##..........................................####..........##############
@@ -377,7 +377,7 @@ código do gerador, como no Santuário.
 | Carrasco | chefe (como o Guardião): barra, música, 2 fases, misericórdia, `immune_to_hazards` | `scenes/enemy/vila_carrasco.tscn`, `scripts/enemy/vila_carrasco*.gd` |
 | Chave do Elevador | o Carrasco entrega `chave_elevador` (o item-chave que o painel da S4 já pede) | já existe o painel; só dar o item |
 | Câmera da Ponte | zona que desloca a câmera para a esquerda perto da quebra | `scripts/world/vila_camera_peek.gd` |
-| Teste de rota | `tests/vila_route_check.gd`: da S5 (porta da Vila) → V1 (sobe a torre, pula a muralha, abre o portão) → V2 → V3 → V5 (até a quebra; o outro lado **não** se alcança) → V3 → V2 → Âncora → V4 (vence o Carrasco com o dano do teste) → chave no save → volta pelo poço; a sacada da V2 **não** se alcança sem Pulo Duplo; nada flutua; nenhuma sala sem saída | `tests/` |
+| Teste de rota | `tests/vila_route_check.gd`: da S5 (porta da Vila) → V1 (sobe a torre, pula a muralha, abre o portão) → V2 → V3 → V5 (até a quebra; o outro lado **não** se alcança) → V3 → V2 → Âncora → V4 (vence o Carrasco com o dano do teste) → chave no save → volta pelo poço e pela escada; a sacada da V2 **não** se alcança sem Pulo Duplo; nada flutua; nenhuma sala sem saída | `tests/` |
 
 
 ## 7. Assets

@@ -13,7 +13,7 @@ extends "res://tests/ruinas_critical_path_check.gd"
 ##   3. A sacada alta da V2 não se alcança sem Pulo Duplo.
 ##   4. Nada solto no ar (as regras do ruinas_v2_route_check) e todas as saídas levam a uma entrada que existe.
 ## Passos novos (além dos do teste das Ruínas):
-##   ["up", dir, cena]               pula (segurando dir) para dentro do poço do teto até a sala trocar
+##   ["use", nó, texto, cena]        anda até a passagem (VilaPassage), o aviso diz `texto`; usa; a sala troca
 ##   ["prompt", nó, texto]           o aviso do nó está visível e contém `texto`
 ##   ["miss", dir, r, c0, c1, nome]  um pulo para lá NÃO chega
 ##   ["ledge", c]                    anda até a beirada ESQUERDA da coluna c
@@ -63,12 +63,12 @@ const V2_DOWN := [ # chegou pela porta de cima à direita: três terraços até 
 	["prompt", "VozDaFamilia", "Escutar"],
 	["walk", 34],
 	["land", 23, 18, 39, "desce ao terraço C (a Âncora)"],
-	["exit", "move_left", "vila_04_porao.tscn"], # anda para a esquerda e cai pela boca do porão
+	["use", "Exits/PortaDoColetor", "Entrar", "vila_04_porao.tscn"], # a porta arrombada da casa do Coletor
 ]
-const V4 := [ # caiu pelo poço: antessala, arena, chefe, chave; volta pelo poço
-	["land", 8, 60, 63, "cai no beiral de cima do poço"],
-	["walk", 56],
-	["land", 20, 54, 59, "antessala"],
+const V4 := [ # chegou pela escada no patamar do alto do poço: desce, antessala, arena, chefe, chave; volta
+	["land", 5, 64, 69, "chega no patamar da escada"],
+	["walk", 56], # sai do patamar, passa pelo beiral de cima do poço e cai ao lado dos outros
+	["land", 20, 54, 59, "desce o poço até a antessala"],
 	["carrasco"],
 	["got", "ChaveDoElevador", "pega a Chave do Elevador"],
 	["walk", 61],
@@ -76,12 +76,11 @@ const V4 := [ # caiu pelo poço: antessala, arena, chefe, chave; volta pelo poç
 	["hop", "", 14, 60, 63, "poço: beiral 2"],
 	["hop", "", 11, 60, 63, "poço: beiral 3"],
 	["hop", "", 8, 60, 63, "poço: beiral 4"],
-	["up", "", "vila_02_ruas.tscn"],
+	["hop", "move_right", 5, 64, 69, "poço: patamar da escada"],
+	["use", "Exits/EscadaDoColetor", "Subir", "vila_02_ruas.tscn"],
 ]
-const V2_TO_V3 := [ # saiu do poço ao lado da boca do porão: pula a boca e vai à porta da capela
-	["land", 23, 18, 30, "sai do poço"],
-	["ledge", 18],
-	["hop", "move_left", 23, 0, 13, "pula a boca do porão"],
+const V2_TO_V3 := [ # saiu pela porta da casa do Coletor: vai à porta da capela (a rua não tem buraco)
+	["land", 23, 0, 12, "sai pela porta da casa do Coletor"],
 	["exit", "move_left", "vila_03_capela.tscn"],
 ]
 const V3 := [
@@ -202,9 +201,9 @@ func _route(label: String, steps: Array) -> bool:
 	_fails_at_start = fails
 	for s: Array in steps:
 		match s[0]:
-			"up":
-				var ok := await _jump_up(s[1], s[2])
-				check(ok, "%s: pula no poço do teto e sobe para %s (parou em %s)" % [label, s[2], p.global_position])
+			"use":
+				var ok := await _use(s[1], s[2], s[3])
+				check(ok, "%s: %s pela %s e chega em %s (parou em %s)" % [label, s[2], s[1].get_file(), s[3], p.global_position])
 			"prompt":
 				await _wait(0.2)
 				var node: Node = current_scene.get_node_or_null(s[1])
@@ -253,11 +252,17 @@ func _carrasco(label: String) -> void:
 	check(key.visible, "%s: a Chave do Elevador aparece" % label)
 	await _walk_to(key.global_position.x)
 
-func _jump_up(dir: String, scene: String) -> bool:
+func _use(path: String, verb: String, scene: String) -> bool:
+	var door: Node2D = current_scene.get_node_or_null(path)
+	if door == null:
+		return false
+	await _walk_to(door.global_position.x)
 	await _until_floor()
-	Input.action_press("jump")
-	if dir != "":
-		Input.action_press(dir)
+	await _wait(0.2)
+	var prompt: Node = door.get("prompt")
+	if not (prompt.visible and str(prompt.get_node("Text").text).contains(verb)):
+		return false
+	door.call("use")
 	var ok := false
 	for i in 240:
 		await _tick()
