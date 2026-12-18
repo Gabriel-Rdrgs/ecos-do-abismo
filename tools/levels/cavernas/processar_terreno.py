@@ -1,20 +1,20 @@
 """Terreno das Cavernas de Cristal a partir da arte do dev (assets/source/cavernas/).
 
-Saídas (skin "cavernas" do RuinTerrainArt):
-- assets/tilesets/cavernas/cavernas_dual.png + scripts/world/cavernas_dual_pieces.gd: as peças "dual grid" do T1
-  (e do T2, quando existir). A IA não segue o molde à risca, então:
-  * só entram as peças (células de 128 px) que batem com o molde em pelo menos MIN_MATCH;
-  * a forma de cada peça é a do MOLDE (não a da pintura): as bordas entre peças vizinhas encaixam sempre;
-    onde o molde é pedra e a pintura deixou magenta (contorno um pouco para dentro), a cor vem do pixel
-    pintado mais próximo.
-- cavernas_laje_esq/meio1/meio2/dir.png: a prancha da mina do T3 (sem os pontaletes, que ficariam soltos).
-- cavernas_beiral_viga.png + cavernas_beiral_suporte.png: a viga da mina presa na parede e a escora
-  embaixo dela (T3), espelhadas para a parede ficar à esquerda, como o RuinTerrainArt espera.
+Como o T0 (a amostra do material) é a referência do visual, o terreno é montado em duas partes:
+1. FORMA: as peças "dual grid" (assets/tilesets/cavernas/cavernas_dual.png + scripts/world/cavernas_dual_pieces.gd)
+   guardam só a forma de cada peça, tirada do MOLDE nas células em que a pintura do T1/T2 bateu com ele
+   (MIN_MATCH). Cada pixel da peça leva, nas cores: R = distância até o ar (até DCAP px do molde),
+   G e B = para que lado fica o ar (a "normal": para cima = chão, dos lados = parede, para baixo = teto).
+2. TEXTURA: o shader assets/shaders/cavernas_terrain.gdshader pinta cada peça com texturas da amostra T0,
+   alinhadas ao MUNDO (não à peça): por isso elas atravessam vários tiles sem repetir a cada 32 px:
+   - cavernas_tex_chao.png: a faixa de cima do chão (terra marrom, pedrinhas), alinhada pela linha do chão;
+   - cavernas_tex_rocha.png: a encosta em camadas (estratos e veios teal), o miolo de tudo;
+   - cavernas_tex_parede.png: a parede de pedra cinza da esquerda, nas faces de lado e no teto.
+Também saem a prancha e a viga com escora da mina (T3), como plataforma e beiral.
 
 Rodar da raiz do projeto: python3 tools/levels/cavernas/processar_terreno.py
 """
 import sys
-import tempfile
 from pathlib import Path
 
 import numpy as np
@@ -24,22 +24,72 @@ from scipy import ndimage
 ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT / "tools" / "art"))
 import terrain_templates as tt  # noqa: E402
-from process_art import (DUAL_CELL, DUAL_MOLD_SIZE, DUAL_TEX, _build_dual, _resized, _save_rgba,  # noqa: E402
-                         key_magenta)
+from process_art import DUAL_CELL, DUAL_MOLD_SIZE, DUAL_TEX, _resized, _save_rgba, key_magenta, make_tileable  # noqa: E402
 
 SRC = ROOT / "assets" / "source" / "cavernas"
 MOLDS = ROOT / "assets" / "source" / "moldes" / "cavernas"
 OUT = ROOT / "assets" / "tilesets" / "cavernas"
 PIECES_GD = ROOT / "scripts" / "world" / "cavernas_dual_pieces.gd"
-TMP = Path(tempfile.mkdtemp()) # pinturas limpas (fundo magenta), só para o corte
 MIN_MATCH = 0.85
-DEEP_FROM = 40.0 # px do molde: a partir daqui (longe do ar) a pedra começa a escurecer
-DEEP_RAMP = 22.0 # ... e chega à cor do miolo em DEEP_FROM + DEEP_RAMP (meia peça)
-PATCH_BOX = (1250, 744, 1506, 1000) # na amostra (2000 px de largura): a encosta em camadas, abaixo do chão
-PATCH_DIM = 0.85
-PATCH_CONTRAST = 0.45
+DCAP = 96.0          # px do molde (4 por px do jogo): distância máxima guardada na peça (24 px no jogo)
+MAX_VARIANTS = 24
 TERRAIN = [("cavernas_terreno_01.jpg", "molde_cavernas_terreno_01.png", tt.TERRAIN_01),
            ("cavernas_terreno_02.jpg", "molde_cavernas_terreno_02.png", tt.TERRAIN_02)]
+# Amostra T0 (coordenadas na imagem de 2000 px de largura). 1 px do jogo = 4 px do molde = 5,2 px da amostra:
+# as texturas saem em 2 px por px do jogo (TEX_SCALE), como o resto do terreno.
+SAMPLE_PX_PER_GAME = 2000 / 1536 * 4
+TEX_SCALE = 2 / SAMPLE_PX_PER_GAME
+FLOOR_BOX = (960, 1960)   # colunas da faixa de chão (sem a parede da esquerda)
+FLOOR_DEPTH = 130         # px da amostra abaixo da linha do chão que entram na faixa
+ROCK_BOX = (780, 740, 1960, 970)
+WALL_BOX = (30, 140, 430, 640)
+
+
+def _sample() -> np.ndarray:
+    img = Image.open(SRC / "cavernas_material_amostra.jpg").convert("RGB")
+    return np.asarray(img.resize((2000, round(img.height * 2000 / img.width)), Image.LANCZOS)).astype(np.float64)
+
+
+def _scaled(a: np.ndarray) -> np.ndarray:
+    h, w = a.shape[:2]
+    return np.asarray(Image.fromarray(np.clip(a, 0, 255).astype(np.uint8)).resize(
+        (max(1, round(w * TEX_SCALE)), max(1, round(h * TEX_SCALE))), Image.LANCZOS)).astype(np.float64)
+
+
+def _opaque(a: np.ndarray) -> np.ndarray:
+    return np.dstack([a, np.full(a.shape[:2], 255.0)])
+
+
+def _mirror_tile(a: np.ndarray) -> np.ndarray:
+    """Repete sem costura nas duas direções espelhando (a imagem + o espelho)."""
+    a = np.concatenate([a, a[:, ::-1]], axis=1)
+    return np.concatenate([a, a[::-1]], axis=0)
+
+
+def textures() -> None:
+    s = _sample()
+    mag = (s[..., 0] > 180) & (s[..., 2] > 180) & (s[..., 1] < 110)
+    # chão: cada coluna começa na sua linha do chão (último magenta + 5: pula a franja rosada do
+    # antisserrilhado), para a faixa ficar reta
+    x0, x1 = FLOOR_BOX
+    strip = np.zeros((FLOOR_DEPTH, x1 - x0, 3))
+    for i, x in enumerate(range(x0, x1)):
+        ys = np.where(mag[:900, x])[0]
+        top = int(ys.max()) + 5 if ys.size else 660
+        strip[:, i] = s[top:top + FLOOR_DEPTH, x]
+    strip = _scaled(strip)
+    _save_rgba(make_tileable(_opaque(strip).astype(np.uint8), round(strip.shape[1] * 0.2)), OUT / "cavernas_tex_chao.png")
+    # encosta em camadas: repete nas duas direções misturando as bordas (sem espelho: o espelho
+    # desenhava arcos simétricos); o shader ainda desloca cada fileira para a repetição não alinhar
+    x0, y0, x1, y1 = ROCK_BOX
+    rock = _scaled(s[y0:y1, x0:x1])
+    rock = make_tileable(_opaque(rock).astype(np.uint8), round(rock.shape[1] * 0.2))
+    rock = make_tileable(np.ascontiguousarray(rock.transpose(1, 0, 2)), round(rock.shape[0] * 0.3))
+    rock = rock.transpose(1, 0, 2).astype(np.float64)
+    _save_rgba(rock.astype(np.uint8), OUT / "cavernas_tex_rocha.png")
+    x0, y0, x1, y1 = WALL_BOX
+    wall = _mirror_tile(_scaled(s[y0:y1, x0:x1]))
+    _save_rgba(_opaque(wall).astype(np.uint8), OUT / "cavernas_tex_parede.png")
 
 
 def _mold_rock(name: str) -> np.ndarray:
@@ -47,77 +97,67 @@ def _mold_rock(name: str) -> np.ndarray:
     return ~((m[..., 0] > 180) & (m[..., 2] > 180) & (m[..., 1] < 110))
 
 
-def clean_terrain(src: str, mold: str, grid: str) -> Path | None:
-    """Pintura com a forma do molde nas peças boas e magenta no resto. Devolve o caminho (ou None)."""
-    if not (SRC / src).exists():
-        return None
-    rock = _mold_rock(mold)
-    painted = _resized(key_magenta(SRC / src), *DUAL_MOLD_SIZE)
-    paint_rock = painted[..., 3] > 128
-    # cor da pedra pintada mais próxima, para os pixels que o molde diz pedra e a pintura deixou vazio
-    _, (iy, ix) = ndimage.distance_transform_edt(~paint_rock, return_indices=True)
-    color = painted[iy, ix, :3]
-    out = np.zeros((*rock.shape, 3), np.uint8)
-    out[:] = (255, 0, 255)
-    g = tt.parse(grid)
-    c_ = DUAL_CELL
-    kept, dropped = 0, []
-    for r in range(DUAL_MOLD_SIZE[1] // c_):
-        for c in range(DUAL_MOLD_SIZE[0] // c_):
-            sl = (slice(r * c_, (r + 1) * c_), slice(c * c_, (c + 1) * c_))
-            if not rock[sl].any():
-                continue
-            match = float((rock[sl] == paint_rock[sl]).mean())
-            if match < MIN_MATCH:
-                dropped.append(f"({c},{r}) {tt.piece_mask(g, c, r)} {match:.2f}")
-                continue
-            kept += 1
-            out[sl][rock[sl]] = color[sl][rock[sl]]
-    out = _calm(out, rock)
-    print(f"{src}: {kept} peças boas; fora: {', '.join(dropped) or 'nenhuma'}")
-    path = TMP / src.replace(".jpg", ".png")
-    Image.fromarray(out).save(path)
-    return path
+def _piece_data(rock: np.ndarray) -> np.ndarray:
+    """Forma da peça (128 px) -> RGBA de dados: R distância ao ar (só o ar DENTRO da peça: no jogo as vizinhas
+    mudam), G/B a direção do ar; A a forma. Sem ar na peça: distância máxima."""
+    if rock.all():
+        dist = np.full(rock.shape, DCAP)
+        n = np.zeros((*rock.shape, 2))
+    else:
+        dist = np.minimum(ndimage.distance_transform_edt(rock), DCAP)
+        gy, gx = np.gradient(ndimage.gaussian_filter(dist, 2.0))
+        length = np.maximum(np.hypot(gx, gy), 1e-6)
+        n = np.dstack([-gx / length, -gy / length]) # aponta para o ar
+        n[dist >= DCAP - 1] = 0
+    rgba = np.dstack([dist / DCAP * 255, (n[..., 0] * 0.5 + 0.5) * 255, (n[..., 1] * 0.5 + 0.5) * 255,
+                      rock * 255.0])
+    return rgba
 
 
-def _calm(rgb: np.ndarray, rock: np.ndarray) -> np.ndarray:
-    """Repetida a cada tile, a pintura vira estampa: o teal dos cristais apaga (fica um veio fraco) e o miolo
-    (longe do ar) vira a rocha em camadas da amostra T0, repetida a cada tile e igual em todas as peças."""
-    f = rgb.astype(np.float64)
-    grey = f.mean(axis=2, keepdims=True)
-    teal = np.clip(((f[..., 1] + f[..., 2]) / 2 - f[..., 0] - 25) / 60, 0, 1)[..., None]
-    f = f * (1 - 0.75 * teal) + grey * 0.8 * (0.75 * teal)
-    dist = ndimage.distance_transform_edt(rock)
-    deep = np.clip((dist - DEEP_FROM) / DEEP_RAMP, 0, 1)[..., None]
-    # miolo: a mesma textura de rocha em todas as peças, alinhada à grade de 128 px (um tile). Como cada peça
-    # é exatamente um período da textura, as peças vizinhas emendam sem xadrez.
-    patch = _rock_patch()
-    h, w = rock.shape
-    tiled = np.tile(patch, (h // DUAL_CELL + 1, w // DUAL_CELL + 1, 1))[:h, :w]
-    f = f * (1 - deep) + tiled * deep
-    out = rgb.copy()
-    out[rock] = np.clip(f, 0, 255).astype(np.uint8)[rock]
-    return out
-
-
-def _rock_patch() -> np.ndarray:
-    """Um pedaço da parede de rocha em camadas da amostra (T0), repetível nas duas direções, em 128 x 128."""
-    img = Image.open(SRC / "cavernas_material_amostra.jpg").convert("RGB")
-    k = img.width / 2000
-    box = tuple(round(v * k) for v in PATCH_BOX)
-    a = np.asarray(img.crop(box).resize((DUAL_CELL, DUAL_CELL), Image.LANCZOS)).astype(np.float64)
-    grey = a.mean(axis=2, keepdims=True)
-    teal = np.clip(((a[..., 1] + a[..., 2]) / 2 - a[..., 0] - 25) / 60, 0, 1)[..., None]
-    a = a * (1 - teal) + grey * 0.8 * teal
-    # mistura com a cópia deslocada de meia peça: as bordas passam a emendar
-    n = DUAL_CELL
-    t = np.sin(np.linspace(0, np.pi, n)) ** 2
-    wgt = np.minimum.outer(t, t)[..., None]
-    rolled = np.roll(a, (n // 2, n // 2), axis=(0, 1))
-    a = a * wgt + rolled * (1 - wgt)
-    # contraste baixo: repetida a cada tile, uma rocha marcada vira estampa de escamas
-    mean = a.reshape(-1, 3).mean(axis=0)
-    return (mean + (a - mean) * PATCH_CONTRAST) * PATCH_DIM
+def pieces() -> None:
+    by_mask: dict[int, list] = {}
+    for src, mold, grid in TERRAIN:
+        if not (SRC / src).exists():
+            continue
+        rock = _mold_rock(mold)
+        painted = _resized(key_magenta(SRC / src), *DUAL_MOLD_SIZE)[..., 3] > 128
+        g = tt.parse(grid)
+        c_ = DUAL_CELL
+        kept, dropped = 0, []
+        rows, cols = DUAL_MOLD_SIZE[1] // c_, DUAL_MOLD_SIZE[0] // c_
+        for r in range(rows):
+            for c in range(cols):
+                sl = (slice(r * c_, (r + 1) * c_), slice(c * c_, (c + 1) * c_))
+                mask = int(tt.piece_mask(g, c, r), 2)
+                if mask == 0:
+                    continue
+                match = float((rock[sl] == painted[sl]).mean())
+                if match < MIN_MATCH:
+                    dropped.append(f"({c},{r}) {mask:04b} {match:.2f}")
+                    continue
+                kept += 1
+                above = int(tt.piece_mask(g, c, r - 1), 2) if r > 0 else -1
+                group = by_mask.setdefault(mask, [])
+                if len(group) < MAX_VARIANTS:
+                    data = _piece_data(rock[sl])
+                    group.append((above, _resized(data.astype(np.uint8), DUAL_TEX, DUAL_TEX)))
+        print(f"{src}: {kept} peças; fora: {', '.join(dropped) or 'nenhuma'}")
+    missing = [m for m in range(1, 16) if m not in by_mask]
+    assert not missing, f"faltam combinações {missing}"
+    atlas = np.zeros((16 * DUAL_TEX, MAX_VARIANTS * DUAL_TEX, 4), np.uint8)
+    meta = []
+    for mask, group in sorted(by_mask.items()):
+        for i, (above, img) in enumerate(group):
+            atlas[mask * DUAL_TEX:(mask + 1) * DUAL_TEX, i * DUAL_TEX:(i + 1) * DUAL_TEX] = img
+            meta.append(f"\tVector3i({mask}, {above}, {i}),")
+    _save_rgba(atlas, OUT / "cavernas_dual.png")
+    PIECES_GD.write_text(
+        "# GERADO por tools/levels/cavernas/processar_terreno.py: não edite à mão.\n"
+        "class_name CavernasDualPieces\n\n"
+        "## Peças do atlas assets/tilesets/cavernas/cavernas_dual.png: (combinação, combinação de cima no molde, coluna).\n"
+        "## O atlas guarda DADOS (distância e direção do ar), não cor: quem pinta é o shader cavernas_terrain.gdshader.\n"
+        f"const TEX_SIZE: int = {DUAL_TEX}\n"
+        "const PIECES: Array[Vector3i] = [\n" + "\n".join(meta) + "\n]\n")
 
 
 def platforms() -> None:
@@ -137,8 +177,8 @@ def platforms() -> None:
 
 def main() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
-    sources = [p for p in (clean_terrain(*t) for t in TERRAIN) if p is not None]
-    _build_dual(sources, OUT / "cavernas_dual.png", PIECES_GD, "CavernasDualPieces")
+    textures()
+    pieces()
     platforms()
 
 

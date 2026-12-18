@@ -136,6 +136,8 @@ func begin_room(node_name: String, map_file: String) -> void:
 	fog_front = 0.4 # caverna: pouca névoa na frente (a das Ruínas é de céu aberto)
 	fog_back = 0.6
 	room.set("ambience", &"cavernas")
+	# o atlas da skin "cavernas" guarda a forma; quem pinta é este material (texturas da amostra T0)
+	layer.get_node("Art").material = load("res://assets/tilesets/cavernas/cavernas_terreno_material.tres")
 	load_map(map_file)
 	for ch: String in SOLID_MARKS:
 		for c: Vector2i in cells_of(ch):

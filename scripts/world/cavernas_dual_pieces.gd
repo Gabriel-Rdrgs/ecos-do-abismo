@@ -1,16 +1,17 @@
-# GERADO por tools/art/process_art.py: não edite à mão.
+# GERADO por tools/levels/cavernas/processar_terreno.py: não edite à mão.
 class_name CavernasDualPieces
 
-## Peças do atlas assets/tilesets/cavernas/cavernas_dual.png: (combinação, combinação de cima na pintura, coluna).
-## A combinação também é a linha do atlas. Bits: cima-esq 8, cima-dir 4, baixo-esq 2, baixo-dir 1 (1 = pedra).
-## "De cima" = -1 quando a peça estava na primeira linha da pintura.
+## Peças do atlas assets/tilesets/cavernas/cavernas_dual.png: (combinação, combinação de cima no molde, coluna).
+## O atlas guarda DADOS (distância e direção do ar), não cor: quem pinta é o shader cavernas_terrain.gdshader.
 const TEX_SIZE: int = 64
 const PIECES: Array[Vector3i] = [
-	Vector3i(1, 0, 0),
+	Vector3i(1, -1, 0),
 	Vector3i(1, 0, 1),
-	Vector3i(1, 8, 2),
+	Vector3i(1, 0, 2),
 	Vector3i(1, 0, 3),
 	Vector3i(1, 8, 4),
+	Vector3i(1, 0, 5),
+	Vector3i(1, 8, 6),
 	Vector3i(2, -1, 0),
 	Vector3i(2, 0, 1),
 	Vector3i(2, 12, 2),
@@ -19,17 +20,20 @@ const PIECES: Array[Vector3i] = [
 	Vector3i(3, -1, 0),
 	Vector3i(3, -1, 1),
 	Vector3i(3, -1, 2),
-	Vector3i(3, 0, 3),
+	Vector3i(3, -1, 3),
 	Vector3i(3, 0, 4),
 	Vector3i(3, 0, 5),
+	Vector3i(3, 0, 6),
 	Vector3i(4, 5, 0),
 	Vector3i(4, 13, 1),
 	Vector3i(4, 9, 2),
 	Vector3i(5, 1, 0),
+	Vector3i(5, 1, 1),
 	Vector3i(6, 5, 0),
 	Vector3i(6, 1, 1),
 	Vector3i(6, 1, 2),
 	Vector3i(7, 1, 0),
+	Vector3i(7, 1, 1),
 	Vector3i(8, 10, 0),
 	Vector3i(8, 10, 1),
 	Vector3i(8, 6, 2),
@@ -38,6 +42,7 @@ const PIECES: Array[Vector3i] = [
 	Vector3i(10, 2, 0),
 	Vector3i(10, 2, 1),
 	Vector3i(11, 2, 0),
+	Vector3i(11, 2, 1),
 	Vector3i(12, 15, 0),
 	Vector3i(12, 15, 1),
 	Vector3i(12, 15, 2),
@@ -51,9 +56,4 @@ const PIECES: Array[Vector3i] = [
 	Vector3i(15, 15, 5),
 	Vector3i(15, 11, 6),
 	Vector3i(15, 7, 7),
-	Vector3i(15, 15, 8),
-	Vector3i(15, 11, 9),
-	Vector3i(15, 3, 10),
-	Vector3i(15, 7, 11),
-	Vector3i(15, 15, 12),
 ]
