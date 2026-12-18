@@ -1,0 +1,213 @@
+"""Folha do Vagante Partido (inimigo da Vila) a partir das tiras pintadas em assets/source/vila/.
+
+Uso (na raiz do repositório):
+    python3 tools/levels/vila/process_partido_art.py
+
+Saída: assets/sprites/enemy/vila_partido_sheet.png (+ .json com as medidas).
+As linhas seguem a MESMA ordem da folha do Oco (oco_sheet), porque o Partido herda a cena e o
+EnemyBasicVisuals dele (os números dos quadros são linha × 6 colunas). A linha extra 9 é o recuo
+(dash para trás), tocada pelo VilaPartidoVisuals.
+O aviso segurado (I4) não tem tira própria: o EnemyBasicVisuals para no último quadro do aviso e o
+EnemyBase faz o tremor. O segundo corte (I6) reaproveita aviso + golpe.
+"""
+from __future__ import annotations
+
+import json
+import sys
+from pathlib import Path
+
+import numpy as np
+from PIL import Image, ImageDraw
+from scipy import ndimage
+
+ROOT = Path(__file__).resolve().parents[3]
+sys.path.insert(0, str(ROOT / "tools" / "art"))
+import process_art as pa  # noqa: E402
+
+SRC = ROOT / "assets" / "source" / "vila"
+OUT = ROOT / "assets" / "sprites" / "enemy"
+STAND_PX = 192  # em pé na folha; o jogo desenha a 1/3 = 64 px, a altura do player
+COLUMNS = 6
+HALF_BLADE = 12.0  # meia largura da lâmina nas tiras (px), com o contorno
+
+
+def _band(a: tuple, b: tuple, half: float = 13.0, extra: float = 14.0) -> list:
+    """Faixa fina ao longo da lâmina (guarda → ponta, um pouco além da ponta): os pixels dela
+    ficam com o quadro da espada mesmo encostando no manto do vizinho."""
+    (x0, y0), (x1, y1) = a, b
+    d = np.array([x1 - x0, y1 - y0], dtype=float)
+    d /= np.linalg.norm(d)
+    n = np.array([-d[1], d[0]]) * half
+    p0 = np.array([x0, y0], dtype=float)
+    p1 = np.array([x1, y1], dtype=float) + d * extra
+    return [tuple(p0 + n), tuple(p1 + n), tuple(p1 - n), tuple(p0 - n)]
+
+
+def _blade(tip: tuple, length: float = 230.0) -> tuple:
+    """Marca para achar a lâmina pela ponta: build() mede o ângulo nos pixels claros da tira."""
+    return ("blade", tip, length)
+
+
+def _steel(rgba: np.ndarray, light: int = 140) -> np.ndarray:
+    """Pixels de aço: claros e quase sem cor (light = brilho mínimo)."""
+    rgb = rgba[..., :3].astype(int)
+    return (rgba[..., 3] > 150) & (rgb.mean(axis=2) > light) & (rgb.max(axis=2) - rgb.min(axis=2) < 50)
+
+
+def _fit_blade(rgba: np.ndarray, tip: tuple, length: float) -> list:
+    """Testa ângulos a partir da ponta e fica com a reta que passa por mais pixels claros (aço)."""
+    bright = _steel(rgba)
+    tx, ty = tip
+    best, best_a, best_o = -1, 0.0, 0.0
+    t = np.arange(10.0, length, 2.0)
+    for a in np.radians(np.arange(20.0, 55.0, 0.5)):  # a lâmina desce para a frente (direita)
+        for o in np.arange(-12.0, 12.5, 2.0):  # deslocamento perpendicular (a ponta marcada é aproximada)
+            xs = np.round(tx - np.cos(a) * t - np.sin(a) * o).astype(int)
+            ys = np.round(ty - np.sin(a) * t + np.cos(a) * o).astype(int)
+            ok = (xs >= 0) & (xs < rgba.shape[1]) & (ys >= 0) & (ys < rgba.shape[0])
+            score = bright[ys[ok], xs[ok]].sum()
+            if score > best:
+                best, best_a, best_o = score, a, o
+    sx, sy = -np.sin(best_a) * best_o, np.cos(best_a) * best_o
+    start = (tx - np.cos(best_a) * length + sx, ty - np.sin(best_a) * length + sy)
+    return (start, (tx + sx, ty + sy))  # linha do meio da lâmina: do cabo até a ponta
+
+
+# (linha, arquivo, quadros, altura em pé na tira, chão da tira (None = mais baixo da tira),
+#  âncora: "torso" = cada quadro centrado no tronco; ("tira", k) = o quadro k é centrado no tronco e os
+#  outros guardam o deslocamento que têm na tira (o corpo cai/avança dentro do quadro), espadas grudadas)
+ANIMS = [
+    ("walk", "partido_walk_tira.jpg", 6, 690, None, "torso", [
+        (0, _blade((426, 697))), (1, _blade((743, 686))), (2, _blade((1070, 692))),
+        (3, _blade((1408, 680))), (4, _blade((1756, 686)))]),
+    ("windup", "partido_windup_tira.jpg", 3, 740, None, "torso", []),
+    ("attack", "partido_attack_tira.jpg", 3, 740, None, ("tira", 0), [
+        (0, _blade((727, 682))), (1, _blade((1408, 692)))]),
+    ("recover", "partido_recover_tira.jpg", 2, 860, None, "torso", []),
+    ("hurt", "partido_hurt_tira.jpg", 2, 860, None, "torso", []),
+    ("death", "partido_death_tira.jpg", 5, 354, 360, ("tira", 0), []),
+    ("stun", "partido_atordoado_tira.jpg", 4, 434, None, "torso", []),
+    ("mercy_fall", "partido_misericordia_queda_tira.jpg", 5, 434, 471, ("tira", 0), []),
+    ("mercy_getup", "partido_misericordia_levanta_tira.jpg", 4, 434, 485, ("tira", 3), []),
+    ("backstep", "partido_backstep_tira.jpg", 3, 590, None, "torso", []),
+]
+
+
+def _poly_mask(poly: list, w: int, h: int) -> np.ndarray:
+    pm = Image.new("L", (w, h), 0)
+    ImageDraw.Draw(pm).polygon(poly, fill=255)
+    return np.asarray(pm) > 0
+
+
+def _give_blades(rgba: np.ndarray, parts: list, claims: list) -> list:
+    """A lâmina (faixa justa) vai inteira para o quadro dono da espada. No vizinho sai uma faixa um
+    pouco mais larga (leva a borda da lâmina junto); onde há manto dos dois lados da lâmina, o
+    pedaço escondido atrás dela é refeito misturando a cor de um lado com a do outro."""
+    h, w = rgba.shape[:2]
+    layers = []
+    for crop, x0, y0 in parts:
+        a = np.zeros((h, w), dtype=np.uint8)
+        a[y0:y0 + crop.shape[0], x0:x0 + crop.shape[1]] = crop[..., 3]
+        layers.append(a)
+    colors = [rgba[..., :3].copy() for _ in layers]
+    yy, xx = np.mgrid[0:h, 0:w]
+    for f, (p0, p1) in claims:
+        d = np.array(p1) - np.array(p0)
+        d /= np.linalg.norm(d)
+        nrm = np.array([-d[1], d[0]])
+        take = _poly_mask(_band(p0, p1, HALF_BLADE, 3.0), w, h) & (rgba[..., 3] > 0)
+        cut = _poly_mask(_band(p0, p1, HALF_BLADE + 4.0, 6.0), w, h)
+        # distância de cada pixel à linha da lâmina (com sinal, na direção normal)
+        t = (xx - p0[0]) * nrm[0] + (yy - p0[1]) * nrm[1]
+        reach = HALF_BLADE + 6.0
+        for g, a in enumerate(layers):
+            if g == f:
+                a[take] = rgba[..., 3][take]
+                continue
+            before = a > 200
+            a[cut] = 0
+            ys, xs = np.nonzero(cut)
+            if ys.size == 0:
+                continue
+            tt = t[ys, xs]
+            # lados: o mesmo ponto empurrado para fora da faixa, para cima e para baixo da lâmina
+            ax_ = np.clip(np.round(xs + nrm[0] * (reach - tt)).astype(int), 0, w - 1)
+            ay_ = np.clip(np.round(ys + nrm[1] * (reach - tt)).astype(int), 0, h - 1)
+            bx_ = np.clip(np.round(xs - nrm[0] * (reach + tt)).astype(int), 0, w - 1)
+            by_ = np.clip(np.round(ys - nrm[1] * (reach + tt)).astype(int), 0, h - 1)
+            both = before[ay_, ax_] & before[by_, bx_]
+            k = (tt[both] + reach) / (2 * reach)  # 0 = lado de baixo, 1 = de cima
+            ca = rgba[ay_[both], ax_[both], :3].astype(float)
+            cb = rgba[by_[both], bx_[both], :3].astype(float)
+            colors[g][ys[both], xs[both]] = np.clip(cb + (ca - cb) * k[:, None], 0, 255).astype(np.uint8)
+            a[ys[both], xs[both]] = 255
+    out = []
+    for g, a in enumerate(layers):
+        # pontinhas que passaram do corte (bico de bota, resto de lâmina): pedaços pequenos soltos
+        lab, num = ndimage.label(a > 40, structure=np.ones((3, 3)))
+        sizes = np.bincount(lab.ravel(), minlength=num + 1)
+        sizes[0] = 0
+        small = np.isin(lab, np.nonzero((sizes > 0) & (sizes < 1500))[0])
+        a[ndimage.binary_dilation(small, iterations=2)] = 0
+        fr = np.dstack([colors[g], a])
+        ys, xs = np.nonzero(a)
+        out.append((fr[ys.min():ys.max() + 1, xs.min():xs.max() + 1], int(xs.min()), int(ys.min())))
+    return out
+
+
+def _torso_x(crop: np.ndarray, x0: int, bottom: float, top: int, stand: float) -> float:
+    """x (na tira) do tronco: mediana dos pixels opacos na faixa do peito ao cinto."""
+    ys, xs = np.nonzero(crop[..., 3] > 40)
+    ys = ys + top
+    band = (ys > bottom - 0.85 * stand) & (ys < bottom - 0.5 * stand)
+    if not band.any():
+        band = ys >= 0
+    return float(np.median(xs[band])) + x0
+
+
+def build() -> None:
+    anims: dict[str, list] = {}
+    for name, file, n, stand, ground, anchor, claims in ANIMS:
+        rgba = pa._despill(pa.key_color(SRC / file, pa.TEAL))
+        claims = [(f, _fit_blade(rgba, c[1], c[2])) for f, c in claims]
+        parts = _give_blades(rgba, pa.split_frames_cut(rgba, n), claims)
+        s = STAND_PX / stand
+        floor = ground if ground is not None else max(y0 + c.shape[0] for c, _, y0 in parts)
+        cell = rgba.shape[1] / n
+        if anchor == "torso":
+            ax = [_torso_x(c, x0, floor, y0, stand) for c, x0, y0 in parts]
+        else:
+            k = anchor[1]
+            c, x0, y0 = parts[k]
+            base = _torso_x(c, x0, floor, y0, stand) - k * cell
+            ax = [base + i * cell for i in range(n)]
+        frames = []
+        for (crop, x0, y0), a in zip(parts, ax):
+            im = Image.fromarray(crop).resize(
+                (max(1, round(crop.shape[1] * s)), max(1, round(crop.shape[0] * s))), Image.LANCZOS)
+            # (quadro, x do tronco no quadro, altura do topo acima do chão), em px da folha
+            frames.append((np.asarray(im), (a - x0) * s, (floor - y0) * s))
+        anims[name] = frames
+    left = max(ax for v in anims.values() for _, ax, _ in v)
+    right = max(fr.shape[1] - ax for v in anims.values() for fr, ax, _ in v)
+    half = int(np.ceil(max(left, right))) + 4
+    cw = 2 * half
+    above = max(h for v in anims.values() for _, _, h in v)
+    below = max(fr.shape[0] - h for v in anims.values() for fr, _, h in v)
+    base = int(np.ceil(above)) + 4
+    ch = base + max(4, int(np.ceil(below)) + 4)
+    sheet = Image.new("RGBA", (cw * COLUMNS, ch * len(anims)), (0, 0, 0, 0))
+    meta = {"cell_w": cw, "cell_h": ch, "baseline_y": base, "columns": COLUMNS, "rows": {}}
+    for r, (name, frames) in enumerate(anims.items()):
+        for c, (fr, ax, h) in enumerate(frames):
+            sheet.alpha_composite(Image.fromarray(fr), (int(round(c * cw + half - ax)), int(round(base - h + r * ch))))
+        meta["rows"][name] = {"row": r, "frames": len(frames)}
+    OUT.mkdir(parents=True, exist_ok=True)
+    sheet.save(OUT / "vila_partido_sheet.png", optimize=True)
+    (OUT / "vila_partido_sheet.json").write_text(json.dumps(meta, indent=2))
+    print("folha do Partido:", sheet.size, meta["cell_w"], meta["cell_h"], "base", base,
+          "offset y do Sprite2D:", ch / 2 - base)
+
+
+if __name__ == "__main__":
+    build()

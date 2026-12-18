@@ -19,6 +19,9 @@ class_name VilaPartido
 @export var backstep_speed: float = 380.0
 @export var backstep_time: float = 0.28
 
+## Começou o recuo (o visual toca a animação do dash para trás).
+signal backstepped
+
 const TRAIL_TINT := Color(0.62, 0.64, 0.68, 0.55)
 
 var _second_cut_pending: bool = false
@@ -72,6 +75,7 @@ func _backstep(source_position: Vector2) -> void:
 	velocity.x = backstep_speed * away
 	is_knocked_back = true
 	knockback_timer.start(backstep_time)
+	backstepped.emit()
 	_spawn_trail()
 
 func _on_knockback_timeout() -> void:

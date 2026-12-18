@@ -13,7 +13,10 @@
 - **Inimigos novos:** o **Vagante Partido** (golpe segurado com tempo sorteado: espere a lâmina e apare; às vezes um segundo corte; recua depois de apanhar duas vezes) e o **Lanterneiro Oco** (joga frascos de óleo que não se aparam e deixam o chão em chamas; foge de perto).
 - **O Carrasco**, mini-chefe do porão: machado segurado, varredura rápida e baixa, agarrão se você ficar colado e, na metade da vida, o machado na corrente. Vencido, deixa a **Chave do Elevador** (liga o elevador da Fenda Leste) e abre a câmara da pedra.
 - **A Vila fecha as portas:** as janelas fecham em onda quando você chega; atrás de algumas portas dá para **Escutar** os moradores. Na quebra da Ponte a câmera mostra o outro lado.
-- Testes novos: `tests/vila_route_check.gd`, `tests/vila_carrasco_check.gd`, `tests/enemy_rhythm_check.gd`.
+- **Arte da Vila (dev):** fundos em camadas (fora, capela e porão), terreno próprio, fachadas que fecham em onda com a arte pintada, capela (altar, bancos, sino), porão (caixas, correntes), decoração das ruas e o ícone da Chave do Elevador. Recorte e montagem: `tools/levels/vila/process_vila_art.py` e `make_vila_backdrops.py`.
+- **Menos neblina e ventania:** a neblina da Vila ficou bem mais fraca; nas salas abertas, de 9 a 18 s, uma rajada levanta um véu de poeira, fios de areia e pó (`VilaWindGust`).
+- **Vagante Partido com arte própria:** folha `vila_partido_sheet.png` (andar, aviso, golpe, recuperar, dano, morte em cinzas, atordoado, misericórdia e o recuo com fumaça cinza), da altura do player. Gerada por `tools/levels/vila/process_partido_art.py`; o recuo toca pelo `VilaPartidoVisuals`.
+- Testes novos: `tests/vila_route_check.gd`, `tests/vila_carrasco_check.gd`, `tests/enemy_rhythm_check.gd`, `tests/vila_wind_check.gd`.
 
 #### Cavernas de Cristal (`feat/cavernas`)
 
