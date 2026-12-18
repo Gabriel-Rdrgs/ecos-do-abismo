@@ -4,7 +4,7 @@
 Lampadário, Gume de Eco, Leque de Eco, Dardo Errante e a agulha em voo (`agulha_em_voo.jpg` → `assets/vfx/vfx_agulha_cristal.png`, `SHOP_VFX`). As fontes ficam em `assets/source/icones_loja/<nome>.jpg`; `python3 tools/art/process_art.py loja`
 recorta o fundo, centra e grava os PNGs de 64 × 64 nos lugares abaixo.
 
-Provisórios sobrando: os três **objetos dos arcos** (seção no fim: Cinza do Incensário, Frasco de Cristal e Frasco com Água Parada), que hoje usam ícones da loja emprestados. Para um item novo: gere a imagem com fundo cinza-escuro liso, salve em `assets/source/icones_loja/` com o
+Nenhum ícone provisório sobrando (os objetos dos arcos foram entregues em 18/12). Para um item novo: gere a imagem com fundo cinza-escuro liso, salve em `assets/source/icones_loja/` com o
 nome do item, acrescente o nome em `SHOP_ICONS` (`process_art.py`; se havia provisório, tire a linha dele de
 `placeholder_icons.py`) e rode o comando acima.
 
@@ -99,7 +99,7 @@ Palette: spectral teal, off-white glow, faded black.
 Plain flat solid dark grey background (#2a2a2e) for easy cutout. Square 1:1.
 ```
 
-## Objetos dos arcos (pendentes)
+## Objetos dos arcos (entregues)
 Vão para `assets/ui/objetos/` (aba Objetos do inventário, junto com o mapa do Cálamo e o pergaminho). Já estão
 em `SHOP_ICONS`; o comando pula a imagem que ainda não existe. Mesmo estilo e fundo dos prompts acima.
 Depois de rodar o comando, troque o `icon` em `data/items/<nome>.tres` para `res://assets/ui/objetos/icone_<nome>.png`.
