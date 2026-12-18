@@ -35,7 +35,7 @@ v.fill(58, 59, 15, 16, '#')    # degrau do lado oeste: na volta (de C para A) a 
 v.fill(80, 83, 14, 14, '-'); v.fill(36, 39, 20, 20, '-')
 v.fill(120, 125, 7, 10, '.'); v.fill(-6, -1, 19, 22, '.')
 v.fill(114, 119, 5, 5, '-'); v.put(117, 4, 'a')             # sacada alta (Pulo Duplo)
-v.put(30, 22, 'k'); v.put(92, 10, 'v'); v.put(63, 12, 'l'); v.put(112, 10, 'p')
+v.put(30, 22, 'k'); v.put(92, 10, 'v'); v.put(47, 16, 'v'); v.put(63, 12, 'l'); v.put(112, 10, 'p')
 rooms['02_ruas'] = v
 # V3 Capela: 72 x 20 (linhas 0..19), chão da nave 20
 v = G(72, -6, 25)
@@ -74,7 +74,7 @@ for r in (6, 3):
     v.fill(223, 225, r, r, '-')               # beirais na face esquerda (volta)
 for c in (4, 30, 50, 80, 100, 160, 175, 205, 250, 262, 290):  # pilares da ponte
     if v.g[(c, 10)] == '#': v.fill(c, c + 1, 11, 18, '#')
-v.put(200, 8, 'v'); v.put(56, 8, 'l'); v.put(27, 8, 'l'); v.put(306, 8, 'p')
+v.put(255, 8, 'v'); v.put(200, 8, 'v'); v.put(96, 8, 'v'); v.put(56, 8, 'l'); v.put(27, 8, 'l'); v.put(306, 8, 'p')
 rooms['05_ponte'] = v
 for k, v in rooms.items():
     open(f'{OUT}/{k}.txt', 'w').write(v.text())

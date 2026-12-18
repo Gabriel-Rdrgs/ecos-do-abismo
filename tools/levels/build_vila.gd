@@ -18,6 +18,7 @@ const SANTUARIO_TORRE := "res://scenes/world/santuario/santuario_05_torre.tscn"
 const PARTIDO := "res://scenes/enemy/vila_partido.tscn"
 const LANTERNEIRO := "res://scenes/enemy/vila_lanterneiro.tscn"
 const CARRASCO := "res://scenes/enemy/vila_carrasco.tscn"
+const MOTH := "res://scenes/enemy/enemy_moth.tscn"
 const WEAPON_STONE := "res://scenes/world/weapon_stone.tscn"
 const VILA_ART := "res://assets/sprites/world/vila/"
 
@@ -47,6 +48,7 @@ func _run() -> void:
 	prop("deco_oratorio", cx(48), fy(12)) # o oratório da Lótus antes do portão
 	city_wall(52, 57, 58, 62, 12)
 	watchtower(cx(61), 12)
+	moth(12, 7) # atraída pelas janelas acesas da primeira casa
 	var f_v1_a := facade(8, 12)
 	wall_lantern(f_v1_a, -72.0, -76.0)
 	facade(22, 12, 4, 2)
@@ -71,6 +73,7 @@ func _run() -> void:
 	prop("deco_lenha", cx(42), fy(17), false, true)
 	prop("deco_oratorio", cx(26), fy(23))
 	prop("lampiao_poste", cx(22), fy(23), true)
+	moth(102, 6) # perto das janelas acesas do terraço A
 	facade(96, 11, 6, 3, "carrasco_vencido", 1) # a casa da Dália: depois do Carrasco, uma janela fica acesa
 	var f_v2_a := facade(110, 11, 5, 2)
 	wall_lantern(f_v2_a, -58.0, -76.0)
@@ -99,6 +102,8 @@ func _run() -> void:
 	hang_prop("sino_capela", cx(9) + 16, fy(0), 0.7) # na câmara do sino, em cima da torre
 	light_shaft(cx(40), fy(0), fy(20))
 	light_shaft(cx(28), fy(0), fy(20))
+	moth(36, 12) # sob os fachos de luz da nave
+	moth(11, 10) # guarda a subida vertical da torre do sino
 	door_voice("VozDoConfessionario", 30, 20, "vila_confessionario")
 	finish("vila_03_capela.tscn", 72, fy(-1.5), fy(23)) # fy(23): sem pisar no Porão no mapa (18/12)
 
@@ -144,6 +149,7 @@ func _run() -> void:
 	prop("lampiao_poste", cx(164), fy(9), true) # perto dos pilares centrais
 	prop("lampiao_poste", cx(294), fy(9), true) # cabeça da ponte
 	deco("deco_coluna_caida.png", cx(290), fy(9))
+	moth(137, 5) # voando alto sobre os 4 pilares centrais
 	camera_peek(22, 44, 9)
 	finish("vila_05_ponte.tscn", 312, fy(-1), fy(15))
 	quit()
@@ -307,6 +313,14 @@ func watchtower(x: float, floor_row: int) -> void:
 		plank.one_way_collision = true
 		plank.position = Vector2(x + (p[0] + p[1]) / 4.0, art_y.call(p[2]) + 4.0)
 		own(plank, body)
+	# Lanterneiro Oco em cima da cabine da torre de vigia (pedido do dev, 18/12)
+	_enemy(LANTERNEIRO, room.get_node("Enemies"), "LanterneiroTorre",
+		Vector2(mx(64), art_y.call(TOWER_PLANKS[3][2]) - 26.0))
+
+## Mariposa de Cinza (inimigo voador das Ruínas, scenes/enemy/enemy_moth.tscn) na coluna c, linha row.
+func moth(c: int, row: int) -> void:
+	var enemies := room.get_node("Enemies")
+	_enemy(MOTH, enemies, "Mariposa%d" % (enemies.get_child_count() + 1), Vector2(mx(c), fy(row)))
 
 ## Portão de grade sob a verga das colunas c0..c1 (o vão de 4 tiles até o chão floor_row): o VilaArenaGate (com
 ## a colisão e a grade fechada) e, no fundo, a moldura com a grade levantada (aparece quando ele abre).
