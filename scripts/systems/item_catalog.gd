@@ -15,6 +15,8 @@ const ORDER: Array[String] = [
 	"dash",
 	# Recursos (fora da grade)
 	"eco", "fragmento_de_memoria",
+	"chave_elevador", # Vila Cerrada (feat/vila): cai do Carrasco
+	"machado_de_asper", # Vila Cerrada (feat/vila): a pedra atrás do Carrasco
 ]
 
 static func find(item_id: String) -> ItemData:

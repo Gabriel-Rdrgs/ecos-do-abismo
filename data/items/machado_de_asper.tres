@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Script" path="res://scripts/systems/item_data.gd" id="1_item"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/vila/machado_asper_icone.png" id="2_icon"]
+
+[resource]
+script = ExtResource("1_item")
+id = "machado_de_asper"
+display_name = "Machado de Ásper"
+icon = ExtResource("2_icon")
+description = "Arma. Lenta e pesada: dois golpes largos, pesado que afunda no chão, quebra postura e parede rachada. Troca-se na Âncora, em Arma."
+lore = "O nome está no cabo, gasto de tanta mão. O Carrasco passava as noites de costas para a porta, olhando para ele."
+category = 1
+owned_flag = "machado_de_asper"

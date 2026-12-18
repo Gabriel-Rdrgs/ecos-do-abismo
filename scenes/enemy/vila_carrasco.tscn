@@ -1,0 +1,142 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/enemy/vila_carrasco.gd" id="1_boss"]
+[ext_resource type="Script" path="res://scripts/enemy/vila_carrasco_visuals.gd" id="2_visuals"]
+[ext_resource type="Script" uid="uid://b1va1nqipjkn0" path="res://scripts/systems/hurt_box.gd" id="3_hurt"]
+[ext_resource type="Script" path="res://scripts/ui/boss_health_bar.gd" id="4_bar"]
+[ext_resource type="Script" path="res://scripts/systems/posture_component.gd" id="5_posture"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_body"]
+size = Vector2(44, 100)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hurt"]
+size = Vector2(50, 104)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_detect"]
+size = Vector2(1700, 240)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_chop"]
+size = Vector2(70, 90)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_sweep"]
+size = Vector2(130, 26)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_grab"]
+size = Vector2(50, 70)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_chain"]
+size = Vector2(30, 30)
+
+[node name="VilaCarrasco" type="CharacterBody2D"]
+collision_layer = 0
+collision_mask = 16
+script = ExtResource("1_boss")
+max_hp = 600
+eco_reward = 300
+immune_to_hazards = true
+knockback_speed = 0.0
+fade_on_death = false
+parry_posture_ratio = 0.34
+mercy_kind = &"guardiao"
+mercy_distance = 56.0
+mercy_reach_y = 60.0
+mercy_impact_time = 0.5
+mercy_length = 1.4
+knockdown_time = 0.8
+getup_time = 1.1
+windup_min = 0.4
+windup_max = 1.2
+hold_tremor = 1.6
+
+[node name="Visual" type="Node2D" parent="."]
+script = ExtResource("2_visuals")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -50)
+shape = SubResource("RectangleShape2D_body")
+
+[node name="HurtBox" type="Area2D" parent="."]
+collision_layer = 8
+collision_mask = 2
+monitoring = false
+script = ExtResource("3_hurt")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HurtBox"]
+position = Vector2(0, -52)
+shape = SubResource("RectangleShape2D_hurt")
+
+[node name="DetectionArea" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 1
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DetectionArea"]
+position = Vector2(0, -80)
+shape = SubResource("RectangleShape2D_detect")
+
+[node name="ChopHitbox" type="Area2D" parent="."]
+collision_layer = 32
+collision_mask = 4
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ChopHitbox"]
+position = Vector2(62, -45)
+shape = SubResource("RectangleShape2D_chop")
+
+[node name="SweepHitbox" type="Area2D" parent="."]
+collision_layer = 32
+collision_mask = 4
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SweepHitbox"]
+position = Vector2(58, -13)
+shape = SubResource("RectangleShape2D_sweep")
+
+[node name="GrabHitbox" type="Area2D" parent="."]
+collision_layer = 32
+collision_mask = 4
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="GrabHitbox"]
+position = Vector2(42, -45)
+shape = SubResource("RectangleShape2D_grab")
+
+[node name="ChainHitbox" type="Area2D" parent="."]
+collision_layer = 32
+collision_mask = 4
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ChainHitbox"]
+position = Vector2(0, -34)
+shape = SubResource("RectangleShape2D_chain")
+
+[node name="WallRay" type="RayCast2D" parent="."]
+position = Vector2(0, -30)
+target_position = Vector2(36, 0)
+collision_mask = 16
+
+[node name="HitFlashTimer" type="Timer" parent="."]
+wait_time = 0.1
+one_shot = true
+
+[node name="KnockbackTimer" type="Timer" parent="."]
+wait_time = 0.15
+one_shot = true
+
+[node name="DeathTimer" type="Timer" parent="."]
+wait_time = 3.0
+one_shot = true
+
+[node name="StateTimer" type="Timer" parent="."]
+one_shot = true
+
+[node name="HealthBar" type="CanvasLayer" parent="."]
+script = ExtResource("4_bar")
+boss_name = "Carrasco"
+
+[node name="Posture" type="Node" parent="."]
+script = ExtResource("5_posture")
+max_posture = 100.0
+stun_time = 1.2
+regen_delay = 2.5
+regen_rate = 25.0

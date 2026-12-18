@@ -1,0 +1,92 @@
+{
+  "cell_w": 430,
+  "cell_h": 325,
+  "baseline_y": 320,
+  "columns": 6,
+  "rows": {
+    "idle": {
+      "row": 0,
+      "frames": 5
+    },
+    "walk": {
+      "row": 1,
+      "frames": 5
+    },
+    "turn": {
+      "row": 2,
+      "frames": 3
+    },
+    "chop_raise": {
+      "row": 3,
+      "frames": 4
+    },
+    "chop_hold": {
+      "row": 4,
+      "frames": 2
+    },
+    "chop": {
+      "row": 5,
+      "frames": 4
+    },
+    "pull": {
+      "row": 6,
+      "frames": 3
+    },
+    "sweep_windup": {
+      "row": 7,
+      "frames": 2
+    },
+    "sweep": {
+      "row": 8,
+      "frames": 4
+    },
+    "hurt": {
+      "row": 9,
+      "frames": 3
+    },
+    "grab": {
+      "row": 10,
+      "frames": 3
+    },
+    "grab_throw": {
+      "row": 11,
+      "frames": 4
+    },
+    "chain_windup": {
+      "row": 12,
+      "frames": 4
+    },
+    "chain_throw": {
+      "row": 13,
+      "frames": 3
+    },
+    "phase": {
+      "row": 14,
+      "frames": 5
+    },
+    "stun": {
+      "row": 15,
+      "frames": 4
+    },
+    "mercy_fall": {
+      "row": 16,
+      "frames": 5
+    },
+    "mercy_getup": {
+      "row": 17,
+      "frames": 4
+    },
+    "death": {
+      "row": 18,
+      "frames": 5
+    },
+    "ash": {
+      "row": 19,
+      "frames": 5
+    },
+    "chain_pull": {
+      "row": 20,
+      "frames": 4
+    }
+  }
+}

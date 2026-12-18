@@ -22,14 +22,11 @@ const SLASH_OFFSET := Vector2(30, -8)
 ## Cortes para cima e para baixo (centro das hitboxes em player_combat.gd).
 const SLASH_OFFSET_UP := Vector2(0, -46)
 const SLASH_OFFSET_DOWN := Vector2(0, 42)
-## Animações próprias dos golpes para cima/baixo. Enquanto a arte não existir,
-## o corpo usa a animação "attack" normal (só o corte gira).
-const ATTACK_UP_ANIMATION := &"attack_up"
-const ATTACK_DOWN_ANIMATION := &"attack_down"
+## Os nomes das animações de golpe vêm da arma (WeaponData.anim_*: "attack", "attack_up", "attack_down",
+## "attack_heavy"). Cima/baixo: enquanto a arte não existir, o corpo usa "attack" (só o corte gira).
 const POGO_ANIMATION := &"pogo"
 ## Golpe pesado: linha "attack_heavy" da folha (quadros 84–89). A animação é montada em código
-## (ver _build_heavy_animation) para seguir os tempos de preparo/golpe/recuperação do PlayerCombat.
-const HEAVY_ANIMATION := &"attack_heavy"
+## (ver _build_heavy_animation) para seguir os tempos de preparo/golpe/recuperação da arma.
 const HEAVY_FIRST_FRAME := 84
 ## O corte do golpe pesado: maior e mais à frente que o do leve.
 const HEAVY_SLASH_SCALE := 1.55
@@ -82,6 +79,9 @@ var _scripted: bool = false
 ## Escala original do sprite (o "amassar/esticar" volta para ela).
 var _base_scale: Vector2
 var _squash_tween: Tween
+## A folha da cena (a da espada): volta a ela quando a arma não tem folha própria.
+var _base_texture: Texture2D
+var _base_vframes: int
 
 func _ready() -> void:
 	player.state_changed.connect(_on_state_changed)
@@ -99,7 +99,9 @@ func _ready() -> void:
 	combat.attack_started.connect(_on_attack_started)
 	combat.heavy_windup_started.connect(_on_heavy_windup_started)
 	combat.heavy_interrupted.connect(_on_heavy_interrupted)
-	_build_heavy_animation(combat.heavy_windup, combat.heavy_active, combat.heavy_recovery)
+	combat.light_windup_started.connect(_on_light_windup_started)
+	combat.armor_held.connect(_on_armor_held)
+	(player.get_node("Weapons") as PlayerWeapons).weapon_changed.connect(_on_weapon_changed)
 	combat.pogo_bounced.connect(_on_pogo_bounced)
 	var mercy := player.get_node("Mercy") as PlayerMercy
 	mercy.started.connect(_on_mercy_started)
@@ -109,7 +111,6 @@ func _ready() -> void:
 	parry.succeeded.connect(_on_parry_succeeded)
 	parry.whiffed.connect(_on_parry_whiffed)
 	parry.finished.connect(_on_parry_finished)
-	_add_frames_animation(&"parry_guard", PARRY_GUARD_FRAMES, parry.window)
 	_add_frames_animation(&"parry_deflect", PARRY_DEFLECT_FRAMES, parry.deflect_time)
 	_add_frames_animation(&"parry_whiff", PARRY_WHIFF_FRAMES, parry.whiff_recovery)
 	var hazard := player.get_node("Hazard") as PlayerHazard
@@ -119,6 +120,27 @@ func _ready() -> void:
 	player.jumped.connect(_on_jumped)
 	_on_facing_changed(player.facing_direction)
 	_base_scale = sprite.scale
+	_base_texture = sprite.texture
+	_base_vframes = sprite.vframes
+	_on_weapon_changed((player.get_node("Weapons") as PlayerWeapons).current)
+
+## Arma nova (só na Âncora): a folha dela (caminho B: as mesmas linhas) e as animações que dependem dos
+## tempos dela (golpe pesado, guarda do parry).
+func _on_weapon_changed(weapon: WeaponData) -> void:
+	var frame := sprite.frame
+	sprite.texture = weapon.sheet if weapon.sheet != null else _base_texture
+	sprite.vframes = weapon.sheet_rows if weapon.sheet != null else _base_vframes
+	sprite.frame = frame
+	_build_heavy_animation(weapon.anim_attack_heavy, weapon.heavy_windup, weapon.heavy_active,
+		weapon.heavy_recovery)
+	_add_frames_animation(&"parry_guard", PARRY_GUARD_FRAMES, weapon.parry_window)
+	# golpes com quadros próprios (o Machado): montados nos tempos de preparo/golpe/recuperação da arma
+	var hit_1_recovery := weapon.recovery if weapon.combo_length > 1 else weapon.combo_end_recovery
+	_build_timed_animation(weapon.anim_attack, weapon.light_frames, weapon.light_hit_index, hit_1_recovery)
+	_build_timed_animation(weapon.anim_attack_2, weapon.light_frames_2, weapon.light_hit_index_2,
+		weapon.combo_end_recovery)
+	_build_timed_animation(weapon.anim_attack_up, weapon.up_frames, weapon.up_hit_index, weapon.recovery)
+	_build_timed_animation(weapon.anim_attack_down, weapon.down_frames, weapon.down_hit_index, weapon.recovery)
 
 func _on_state_changed(_previous: Player.State, current: Player.State) -> void:
 	if current == Player.State.DEAD:
@@ -135,6 +157,9 @@ func _on_state_changed(_previous: Player.State, current: Player.State) -> void:
 
 	if current == Player.State.DASH:
 		_spawn_dash_trail()
+
+func _weapon() -> WeaponData:
+	return (player.get_node("Weapons") as PlayerWeapons).current
 
 ## Toca uma animação de cena (ex.: "wake", "rest") até end_scripted(); o estado do player não a troca.
 ## `then` (opcional) entra na fila depois dela (ex.: "rest_loop" respirando).
@@ -161,16 +186,23 @@ func finish_scripted_animation() -> void:
 	if animation_player.current_animation != "":
 		animation_player.seek(animation_player.current_animation_length, true)
 
-## No golpe para cima/baixo usa a animação própria, se ela já existir.
+## No golpe usa as animações da arma (WeaponData.anim_*); cima/baixo só se a animação já existir.
 func _animation_for(current: Player.State) -> StringName:
 	if current == Player.State.ATTACK:
-		if bool(player.get_node("Combat").is_heavy) and animation_player.has_animation(HEAVY_ANIMATION):
-			return HEAVY_ANIMATION
+		var weapon := (player.get_node("Weapons") as PlayerWeapons).current
+		if bool(player.get_node("Combat").is_heavy) and animation_player.has_animation(weapon.anim_attack_heavy):
+			return weapon.anim_attack_heavy
 		var direction: Vector2i = player.get_node("Combat").attack_direction
-		if direction == Vector2i.UP and animation_player.has_animation(ATTACK_UP_ANIMATION):
-			return ATTACK_UP_ANIMATION
-		if direction == Vector2i.DOWN and animation_player.has_animation(ATTACK_DOWN_ANIMATION):
-			return ATTACK_DOWN_ANIMATION
+		if direction == Vector2i.UP and animation_player.has_animation(weapon.anim_attack_up):
+			return weapon.anim_attack_up
+		if direction == Vector2i.DOWN and animation_player.has_animation(weapon.anim_attack_down):
+			return weapon.anim_attack_down
+		# combo: o 2º golpe (combo_index 1) tem animação própria, se a arma tiver
+		if int(player.get_node("Combat").combo_index) % 2 == 1 and weapon.anim_attack_2 != &"" \
+				and animation_player.has_animation(weapon.anim_attack_2):
+			return weapon.anim_attack_2
+		if animation_player.has_animation(weapon.anim_attack):
+			return weapon.anim_attack
 	return ANIMATION_BY_STATE[current]
 
 func _on_attack_started(direction: Vector2i) -> void:
@@ -186,10 +218,18 @@ func _on_heavy_windup_started() -> void:
 func _on_heavy_interrupted() -> void:
 	sprite.self_modulate = Color(1, 1, 1)
 
+## Preparo do golpe leve (arma com preparo, o Machado): o corpo recolhe um pouco.
+func _on_light_windup_started() -> void:
+	_squash(Vector2(1.04, 0.97), 0.2)
+
+## A armadura do preparo aguentou: o corpo pisca em brasa e não sai do golpe.
+func _on_armor_held() -> void:
+	sprite.self_modulate = Color(1.6, 1.25, 0.9)
+	create_tween().tween_property(sprite, "self_modulate", Color(1, 1, 1), 0.2)
+
 ## "attack_heavy" = quadros do golpe leve com o primeiro (espada erguida) parado durante o preparo.
-func _build_heavy_animation(windup: float, active: float, recovery: float) -> void:
-	if animation_player.has_animation(HEAVY_ANIMATION):
-		return
+## Montada nos tempos da arma (refeita ao trocar de arma).
+func _build_heavy_animation(anim_name: StringName, windup: float, active: float, recovery: float) -> void:
 	var heavy := Animation.new()
 	heavy.length = windup + active + recovery
 	var t := heavy.add_track(Animation.TYPE_VALUE)
@@ -202,7 +242,32 @@ func _build_heavy_animation(windup: float, active: float, recovery: float) -> vo
 	for i in times.size():
 		heavy.track_insert_key(t, times[i], HEAVY_FIRST_FRAME + i)
 	var library := animation_player.get_animation_library(&"")
-	library.add_animation(HEAVY_ANIMATION, heavy)
+	if library.has_animation(anim_name):
+		library.remove_animation(anim_name)
+	library.add_animation(anim_name, heavy)
+
+## Golpe com quadros próprios da arma: os quadros antes de `hit` se espalham no preparo (windup), `hit`
+## entra quando a lâmina sai e os seguintes se espalham no golpe + 70% da recuperação (o último fica).
+## Sem quadros (a espada) não faz nada: a animação da cena continua valendo.
+func _build_timed_animation(anim_name: StringName, frames: Array[int], hit: int, recovery: float) -> void:
+	if frames.is_empty() or anim_name == &"":
+		return
+	var weapon := (player.get_node("Weapons") as PlayerWeapons).current
+	var anim := Animation.new()
+	anim.length = weapon.windup + weapon.active_time + recovery
+	var t := anim.add_track(Animation.TYPE_VALUE)
+	anim.track_set_path(t, NodePath("Sprite2D:frame"))
+	anim.value_track_set_update_mode(t, Animation.UPDATE_DISCRETE)
+	hit = clampi(hit, 0, frames.size() - 1)
+	var after := weapon.active_time + recovery * 0.7
+	for i in frames.size():
+		var time := weapon.windup * i / maxf(hit, 1) if i <= hit \
+			else weapon.windup + after * (i - hit) / maxf(frames.size() - hit, 1)
+		anim.track_insert_key(t, time, frames[i])
+	var library := animation_player.get_animation_library(&"")
+	if library.has_animation(anim_name):
+		library.remove_animation(anim_name)
+	library.add_animation(anim_name, anim)
 
 ## Animação curta passando pelos quadros `frames` em `length` s (o último fica até o fim).
 func _add_frames_animation(anim_name: StringName, frames: Array[int], length: float) -> void:
@@ -254,7 +319,7 @@ func _on_mercy_started(enemy: EnemyBase) -> void:
 		var time := enemy.mercy_impact_time * i / maxf(hit, 1) if i <= hit \
 			else enemy.mercy_impact_time + after * (i - hit) / maxf(frames.size() - 1 - hit, 1)
 		anim.track_insert_key(t, time, frames[i])
-		if MERCY_LIFT.has(enemy.mercy_kind):
+		if MERCY_LIFT.has(enemy.mercy_kind) and _weapon().mercy_lift:
 			if i == 0:
 				_add_lift_track(anim)
 			var lift: Vector2 = MERCY_LIFT[enemy.mercy_kind][i]
@@ -369,6 +434,8 @@ func _on_blink_timer_timeout() -> void:
 ## Para cima/baixo, o mesmo corte é girado 90°.
 func _spawn_slash(direction: Vector2i, heavy: bool = false) -> void:
 	var slash := SLASH_VFX.instantiate() as Sprite2D
+	var combat := player.get_node("Combat")
+	slash.scale *= (player.get_node("Weapons") as PlayerWeapons).current.slash_scale
 	if heavy:
 		slash.position = Vector2(HEAVY_SLASH_OFFSET.x * player.facing_direction, HEAVY_SLASH_OFFSET.y)
 		slash.flip_h = player.facing_direction > 0
@@ -385,6 +452,7 @@ func _spawn_slash(direction: Vector2i, heavy: bool = false) -> void:
 	else:
 		slash.position = Vector2(SLASH_OFFSET.x * player.facing_direction, SLASH_OFFSET.y)
 		slash.flip_h = player.facing_direction > 0
+		slash.flip_v = int(combat.combo_index) % 2 == 1 # o 2º golpe do combo volta pelo outro lado
 	player.add_child(slash)
 
 ## O rastro fica no mundo, onde o dash começou (atrás do player).
@@ -399,5 +467,9 @@ func _spawn_dash_trail() -> void:
 func _spawn_corpse() -> void:
 	var corpse := CORPSE_SCENE.instantiate() as Node2D
 	corpse.global_position = player.global_position
-	corpse.get_node("Sprite2D").flip_h = sprite.flip_h
+	var corpse_sprite := corpse.get_node("Sprite2D") as Sprite2D
+	corpse_sprite.flip_h = sprite.flip_h
+	# a morte da arma equipada (a folha do Machado tem a mesma linha de morte, com o machado)
+	corpse_sprite.texture = sprite.texture
+	corpse_sprite.vframes = sprite.vframes
 	player.get_tree().current_scene.add_child(corpse)

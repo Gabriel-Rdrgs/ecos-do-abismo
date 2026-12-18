@@ -93,11 +93,14 @@ func _build(title: String, description: String, art: Texture2D, actions: Array[S
 	_title.add_theme_color_override("font_outline_color", Color(0.05, 0.25, 0.25))
 	_title.add_theme_constant_override("outline_size", 6)
 	root.add_child(_title)
+	# os traços dourados saem dos lados do título (nome comprido: começam depois dele, sem riscar as letras)
+	var title_half := _title.get_theme_font(&"font").get_string_size(_title.text, HORIZONTAL_ALIGNMENT_LEFT, -1, 46).x / 2.0
+	var line_start := maxf(130.0, title_half + 18.0)
 	for side in [-1.0, 1.0]:
 		var line := ColorRect.new()
 		line.color = GOLD
 		line.size = Vector2(0, 2)
-		line.position = Vector2(CENTER.x + side * 130.0, _title.position.y + 34.0)
+		line.position = Vector2(CENTER.x + side * line_start, _title.position.y + 34.0)
 		line.set_meta("side", side)
 		root.add_child(line)
 		_lines.append(line)

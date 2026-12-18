@@ -1,0 +1,29 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/projectiles/vila_fogo.gd" id="1_fogo"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemy/vila_fogo_sheet.png" id="2_sheet"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fogo"]
+size = Vector2(60, 22)
+
+[node name="VilaFogo" type="Area2D"]
+collision_layer = 32
+collision_mask = 4
+monitorable = false
+script = ExtResource("1_fogo")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -11)
+shape = SubResource("RectangleShape2D_fogo")
+
+[node name="Flames" type="Sprite2D" parent="."]
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_sheet")
+offset = Vector2(0, -43.5)
+hframes = 6
+vframes = 2
+
+[node name="LifeTimer" type="Timer" parent="."]
+one_shot = true
+
+[node name="TickTimer" type="Timer" parent="."]
