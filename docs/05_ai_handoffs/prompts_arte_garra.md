@@ -9,7 +9,7 @@
 
 Uma tira por arma, **3 quadros**: 1 = agarrou (o tranco); 2–3 = escorregando (repetem em laço).
 
-**Proposta de visual (diga se quiser outro):** a Garra é a mesma dos riscos do medalhão. Quando ele agarra, a mão de
+**Visual (aprovado pelo dev, 18/12):** a Garra é a mesma dos riscos do medalhão. Quando ele agarra, a mão de
 trás ganha **três garras curtas de luz teal espectral** que se cravam na pedra. A outra mão segura a arma, baixa.
 
 **Regras (iguais às das outras tiras do player):**
