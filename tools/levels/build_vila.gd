@@ -69,7 +69,7 @@ func _run() -> void:
 
 	# V3. Capela da Lótus (3 x 1,5 telas): a nave (chão 20) e a torre da capela à esquerda, subida por quatro
 	#     beirais (col. 0–3). No alto, a câmara do sino (Fragmento de Memória) e a porta para a Ponte (V5).
-	indoor()
+	indoor("capela")
 	begin_room("Vila03Capela", "03_capela.txt")
 	door_right(72, 20, "vila_02_ruas.tscn")
 	door_left(8, "vila_05_ponte.tscn")
@@ -84,7 +84,7 @@ func _run() -> void:
 	#     atrás da verga da col. 50–53: o portão fecha quando o Carrasco acorda e abre quando ele cai. No fundo, a
 	#     câmara da pedra do machado (col. 0–5), atrás de outro portão. Parede rachada (col. 64): nicho com Âmbar
 	#     e o livro do Coletor. Volta-se pelo poço (beirais nas linhas 17, 14, 11, 8 e o Sopro do Eco).
-	indoor()
+	indoor("porao")
 	begin_room("Vila04Porao", "04_porao.txt")
 	shaft_up(60, 63, 3, "vila_02_ruas.tscn", "do_porao", "da_rua")
 	echo_draft(60, 63, fy(20), fy(-8))
@@ -114,17 +114,18 @@ func _run() -> void:
 	finish("vila_05_ponte.tscn", 312, fy(-1), fy(15))
 	quit()
 
-## Salas abertas (céu): o fundo do Santuário por enquanto.
+## Salas abertas (céu nublado, a Ponte Partida ao longe): arte C0–C5 dos prompts da Vila.
+## As cenas de fundo saem de tools/levels/vila/make_vila_backdrops.py; as texturas, de process_vila_art.py.
 func outdoor() -> void:
-	skin = "ruinas"
-	backdrop_scene = "res://scenes/world/santuario_backdrop.tscn"
-	foreground_scene = "res://scenes/world/ruin_foreground.tscn"
+	skin = "vila"
+	backdrop_scene = "res://scenes/world/vila/vila_backdrop.tscn"
+	foreground_scene = "res://scenes/world/vila/vila_foreground.tscn"
 
-## Salas fechadas (capela, porão): o fundo das Ruínas.
-func indoor() -> void:
-	skin = "ruinas"
-	backdrop_scene = "res://scenes/world/ruin_backdrop.tscn"
-	foreground_scene = "res://scenes/world/ruin_foreground.tscn"
+## Salas fechadas: "capela" (V3, CC4/CC5) ou "porao" (V4, CP0–CP5).
+func indoor(place: String) -> void:
+	skin = "vila"
+	backdrop_scene = "res://scenes/world/vila/vila_%s_backdrop.tscn" % place
+	foreground_scene = "res://scenes/world/vila/vila_%s_foreground.tscn" % place
 
 ## Começa a sala: lê o mapa, põe as letras padrão e as da Vila.
 func begin_room(node_name: String, map_file: String) -> void:

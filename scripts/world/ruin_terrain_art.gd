@@ -39,6 +39,11 @@ const SKINS: Dictionary = {
 		"pieces": "res://scripts/world/santuario_dual_pieces.gd",
 		"bracket": "beiral_suporte",
 	},
+	"vila": { # Vila Cerrada (feat/vila): tools/levels/vila/process_vila_art.py
+		"dir": "res://assets/tilesets/vila/vila_",
+		"pieces": "res://scripts/world/vila_dual_pieces.gd",
+		"bracket": "beiral_suporte",
+	},
 }
 
 ## Qual arte usar (chave de SKINS). As Ruínas são o padrão.
