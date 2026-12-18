@@ -372,3 +372,75 @@ não abre no Godot.
 No fim: o que mudou (em português, passos curtos), os testes que rodou e o resultado, como testar à mão (cena,
 teclas, o que deve acontecer) e o checklist de merge do trabalho_paralelo.md conferido item por item.
 ```
+
+
+## Chat B2, 2ª mensagem — o Carrasco justo e as portas com profundidade (18/12)
+
+Para mandar ao chat B2 (`feat/vila-dalia`) **depois** que ele terminar as tarefas 0 a 4 da primeira mensagem.
+Feedback do dev jogando a luta (vídeo de 18/12).
+
+```text
+# Contexto
+Terminadas as pendências, há dois problemas que o dev achou jogando a Vila. Leia de novo
+docs/01_game_design/inimigos_vila.md (o Carrasco), docs/01_game_design/combate_v2.md, scripts/enemy/vila_carrasco.gd
+e vila_carrasco_visuals.gd, e a seção "Feedback" e "Legibilidade" da art_bible. Mesma branch, mesmas regras de
+escopo da primeira mensagem.
+
+# Tarefa 5 — O Carrasco: todo golpe que acerta precisa ser VISTO acertando
+Problema (palavras do dev): "Não há nenhum sinalizador do trajeto do golpe, ou onda de choque, então simplesmente
+parece que ele nos acertou de longe. Isso dá a sensação de injustiça: você não vê nada te acertando, só o dano."
+No vídeo: o golpe de cima (chop), a varrida (sweep) e o agarrão (grab) tiram vida sem que nada visível chegue ao
+jogador. Só a corrente (o machado arremessado, com a linha pontilhada) se lê bem.
+1. Rastro do golpe: em cada golpe, um arco/rastro desenhado no caminho do machado (o "smear" dos jogos de ação),
+   no tom da art_bible (aço frio + laranja ígneo do Abismo), aparecendo no quadro ativo e sumindo rápido. A área
+   que machuca (hitbox) tem que ficar DENTRO do que esse rastro mostra: se o rastro não encostou, não pode doer.
+2. Golpe no chão: se o golpe de cima continua a acertar à frente do machado depois que ele bate no chão, isso vira
+   uma ONDA DE CHOQUE visível (rachadura/poeira/faísca correndo pelo chão, com o alcance exato dela). Se não deve
+   ir além do machado, tire o dano além do machado.
+3. Agarrão: a mão/corrente precisa ser vista indo até o jogador (hoje parece que ele puxa de longe).
+4. Aviso antes do golpe (o "telegraph"): confira que cada golpe tem pose de preparo legível + um sinal curto
+   (brilho no gume, som) e que os não aparáveis (agarrão, corrente) têm o sinal laranja de "não aparável" de
+   sempre. Nada de aviso só por som.
+5. Reduzir o alcance (pedido do dev): hoje chop_range 96, sweep_range 110, grab_distance 70, mais as hitboxes de
+   cada golpe. Meça na arte até onde o machado vai em cada golpe e proponha os números novos numa tabela (atual →
+   proposto, e o porquê), com as hitboxes encostando no desenho do machado. Me mostre ANTES de mudar. O dano, a
+   vida e os tempos de preparo ficam como estão (só alcance e hitbox).
+6. O arremesso pela corrente (pedido do dev: "essa sinalização do arremesso está muito feia"): hoje o aviso é um
+   círculo laranja chapado em volta dele e, no voo, uma linha de pontinhos até o machado. Troque por algo que
+   pareça parte do mundo, no estilo pintado. Me mostre 2 ou 3 opções em captura antes de escolher, por exemplo:
+   a) no preparo, ele gira o machado pela corrente ao lado do corpo (o arco do giro é o aviso) e o gume acende em
+      laranja; no voo, a corrente desenhada como corrente de verdade (elos, com peso e um leve balanço), com
+      faíscas onde ela raspa o chão;
+   b) no preparo, uma faixa estreita e translúcida na altura da corrente (onde ela vai passar), que se enche do pé
+      dele para a frente como calor no ar, e some quando o machado sai;
+   c) só pose e som (o machado puxado para trás, a corrente esticando e rangendo), sem desenho por cima, se a pose
+      for legível sozinha na arte.
+   O aviso continua dizendo "não aparável: pule ou passe por baixo" (o mesmo código de cor dos outros golpes não
+   aparáveis do jogo) e dura o mesmo tempo de hoje (chain_windup).
+7. Para conferir: uma captura por golpe com a hitbox desenhada por cima da arte (modo debug ou um script de
+   captura), antes e depois. Teste novo (ou no vila_carrasco_check): parado um pouco além do novo alcance, nenhum
+   golpe acerta; dentro dele, acerta. Rode também enemy_rhythm_check e weapon_check.
+
+# Tarefa 6 — Portas com profundidade (o jogador entra nelas, não passa por cima)
+Problema (palavras do dev): "esses portais têm que ter um aspecto meio 3D, com o personagem passando por dentro
+deles, não os atravessando assim." No vídeo, as portas de grade (moldura de pedra com grade) do Porão e as portas
+de saída ficam todas ATRÁS do jogador: ele anda por cima do desenho, como se a porta fosse um quadro na parede.
+1. Liste todas as portas e passagens da Vila (saídas de sala, portas da arena, a porta da casa do Coletor, o
+   portão da V1 e a poterna nova) e me mostre uma captura de cada uma. Confirme comigo quais são "esses portais".
+2. Proposta de profundidade, no estilo pintado do jogo: a moldura/umbral dividida em duas camadas (a parte de trás
+   e o vão escuro ATRÁS do jogador; o batente da frente, ou o arco, NA FRENTE dele), sombra/escuro dentro do vão,
+   e ao entrar o jogador escurece e some no escuro do vão (em vez de só sair pela borda da tela). Na chegada, o
+   contrário: sai do escuro. O passo automático de entrada/saída das portas (walk_in_time) continua.
+3. Faça primeiro UMA porta e me mostre (captura e um GIF curto, ou passos para eu ver no jogo). Só depois as outras.
+   Se precisar de arte nova (batente da frente separado), escreva o prompt em prompts_arte_vila.md e use um
+   recorte provisório da arte atual até lá.
+4. As portas do Santuário e das Ruínas são de outros chats: não mexa nelas. Se a solução for um nó/script
+   reutilizável (ex.: scripts/world/door_depth.gd), descreva no tech_design para usarmos depois nas outras áreas.
+
+# Critérios de aceite
+- Nenhum dano do Carrasco sem algo visível encostando no jogador; alcances reduzidos com o meu ok.
+- O aviso e o voo do arremesso trocados pela opção que eu escolher.
+- A porta escolhida aprovada por mim, depois as outras; nada de mudança de mecânica nas portas.
+- Testes da Vila e do combate passando; resumo no formato de sempre (o que mudou, testes, como testar à mão,
+  checklist de merge).
+```
