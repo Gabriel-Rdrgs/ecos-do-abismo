@@ -197,6 +197,8 @@ Portas, poços, Sopro do Eco, letreiros, lápides e decoração ficam no código
   abre o caminho do K3. O túmulo (`T`, col. 66) fica sobre o degrau da direita (chão 14), que se sobe por uma viga
   (col. 56–59). Cerimônia das Lâminas: Tarefa 3. O túmulo é da **aprendiz do Lapidário** (dev, 18/12, opção A): ela pediu
   que ele cortasse dela o próprio ofício; ele cortou e guardou as lâminas dela aqui (lápide `tumulo_laminas`).
+  Textos aprovados pelo dev (18/12): a lápide (`data/lore/tumulo_laminas.tres`) e a lore das Lâminas
+  (`data/items/laminas_gemeas.tres`).
 - **Saídas:** esquerda → K1; direita → K3 (depois do Lapidário).
 - **Visível e inalcançável:** o túmulo coberto e o portão, desde a entrada.
 
