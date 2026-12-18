@@ -37,6 +37,7 @@ func try_dash(input_direction: float) -> void:
     else:
         dash_direction = player.facing_direction
 
+    player.combat.on_dash_started() # Lâminas Gêmeas: o dash corta a recuperação do golpe
     player.velocity.x = dash_direction * player.dash_speed
     player.velocity.y = 0
     player.jump.end_jump()

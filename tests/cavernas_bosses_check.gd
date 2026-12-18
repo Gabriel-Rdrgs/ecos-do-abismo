@@ -12,7 +12,8 @@ extends SceneTree
 ## - morto: grava "lapidario_vencido", abre a tranca e o portão de cristal, vai para o save; voltando à
 ##   sala ele não está mais lá e o portão continua aberto.
 ## Túmulo das Lâminas Gêmeas (K2): coberto de cristal enquanto o Lapidário vive; vencido, o cristal se parte,
-## aparecem a lápide ("Ler") e as lâminas ("Tomar"); E toma, a cerimônia passa, a marca "laminas_gemeas" vai
+## aparecem a lápide ("Ler") e as lâminas ("Tomar"); E toma (aprende a arma sem equipar), a cerimônia e a tela
+## "Nova arma" passam, a marca "laminas_gemeas" vai
 ## para o save e, voltando à sala, o túmulo fica vazio (sem "Tomar") e a lápide continua.
 ## Cristal Vivo (K7, Coração Refletido):
 ## - acorda quando o jogador cai na arena; com o núcleo fechado a magia volta e o físico tira 0,5×;
@@ -210,6 +211,10 @@ func _check_tomb(tomb: Node2D) -> void:
 	var gm := root.get_node("GameManager")
 	check(bool(gm.call("has_flag", "laminas_gemeas")), "Túmulo: E toma as Lâminas Gêmeas (marca da história)")
 	check(FileAccess.get_file_as_string(SAVE).contains("laminas_gemeas"), "Túmulo: as Lâminas vão no save")
+	var weapons := p.get_node("Weapons")
+	check(bool(weapons.call("knows", &"laminas_gemeas")), "Túmulo: tomar ensina a arma (Lâminas Gêmeas)")
+	check(weapons.get("current").get("id") != &"laminas_gemeas", "Túmulo: tomar não equipa (a troca é na Âncora)")
+	check(bool(root.get_node("Inventory").call("owns", "laminas_gemeas")), "Túmulo: as Lâminas aparecem em Objetos")
 	check(not prompt.visible, "Túmulo: depois de tomar, sem \"Tomar\"")
 	# a lápide lê (LoreStone com o texto do túmulo)
 	check(str(stone.get("lore_id")) == "tumulo_laminas" and ResourceLoader.exists("res://data/lore/tumulo_laminas.tres"), "Túmulo: a lápide tem o texto da aprendiz")

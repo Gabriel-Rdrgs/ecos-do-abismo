@@ -74,6 +74,9 @@ var is_heavy_windup: bool = false
 var is_light_windup: bool = false
 ## Golpe do combo (0 = primeiro). O PlayerVisuals espelha o corte nos golpes ímpares.
 var combo_index: int = 0
+## O pesado está avançando (arma com heavy_lunge): o player.gd usa lunge_velocity() no lugar do andar.
+var is_lunging: bool = false
+var _lunge_from: float = 0.0
 ## Até quando (ms, Time.get_ticks_msec) o próximo golpe leve continua o combo.
 var _combo_until: int = 0
 var _windup_timer: Timer
@@ -196,6 +199,8 @@ func _on_windup_timeout() -> void:
     attack_duration_timer.start(heavy_active)
     attack_cooldown_timer.wait_time = heavy_recovery
     attack_started.emit(attack_direction)
+    is_lunging = weapon.heavy_lunge > 0.0
+    _lunge_from = player.global_position.x
     if weapon.heavy_ground_wave and player.is_on_floor():
         _spawn_ground_wave()
 
@@ -207,6 +212,7 @@ func interrupt_heavy() -> void:
     var was_heavy := is_heavy_windup
     is_heavy_windup = false
     is_light_windup = false
+    is_lunging = false
     player.is_attacking = false
     attack_cooldown_timer.wait_time = heavy_recovery if was_heavy else weapon.recovery
     attack_cooldown_timer.start()
@@ -230,6 +236,23 @@ func move_factor() -> float:
     if is_heavy and player.is_attacking and player.is_on_floor():
         return weapon.heavy_move_factor
     return 1.0
+
+## Velocidade do avanço do pesado: `heavy_lunge` px no tempo em que a lâmina está fora. Para quando já
+## andou `heavy_lunge` px (ou quando a recuperação acaba, se uma parede segurou).
+func lunge_velocity() -> float:
+    if absf(player.global_position.x - _lunge_from) >= weapon.heavy_lunge:
+        is_lunging = false
+        return 0.0
+    return player.facing_direction * weapon.heavy_lunge / maxf(weapon.heavy_active, 0.01)
+
+## O dash começou (PlayerDash avisa). Arma com `dash_cancels_recovery`: a recuperação do golpe acaba já,
+## e o próximo ataque começa um combo novo.
+func on_dash_started() -> void:
+    if not weapon.dash_cancels_recovery or attack_cooldown_timer.is_stopped():
+        return
+    attack_cooldown_timer.stop()
+    _on_attack_cooldown_timeout()
+    _combo_until = 0
 
 ## Cima vence baixo; baixo só vale no ar (no chão, S + ataque é um golpe normal).
 func _read_attack_direction() -> Vector2i:
@@ -267,6 +290,7 @@ func _on_attack_duration_timeout() -> void:
 func _on_attack_cooldown_timeout() -> void:
     player.can_attack = true
     is_heavy = false
+    is_lunging = false
     _combo_until = Time.get_ticks_msec() + int(weapon.combo_window * 1000.0)
     # Entre golpes a hitbox volta a ser a do lado (é a que o editor mostra).
     attack_direction = Vector2i(player.facing_direction, 0)

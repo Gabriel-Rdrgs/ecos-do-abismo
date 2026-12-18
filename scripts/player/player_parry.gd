@@ -92,7 +92,9 @@ func _try_deflect(attacker: Node2D) -> bool:
 	return true
 
 ## Arma de parry forte (WeaponData.parry_posture_multiplier > 1, o Machado): o atacante perde postura a mais.
-## O resto do parry (a postura de sempre, o recuo) o próprio inimigo aplica em EnemyBase.receive_parry.
+## Arma de parry fraco (< 1, as Lâminas Gêmeas): no fim do quadro, se a postura não quebrou, o atacante
+## recupera a diferença (quebra menos). O resto do parry (a postura de sempre, o recuo) o próprio inimigo
+## aplica em EnemyBase.receive_parry, logo depois desta função.
 func _strong_parry(attacker: Node2D) -> void:
 	var enemy := attacker as EnemyBase
 	if enemy == null or enemy.posture == null:
@@ -101,6 +103,16 @@ func _strong_parry(attacker: Node2D) -> void:
 		enemy.parry_posture_ratio, player.weapons.current)
 	if extra > 0.0:
 		enemy.posture.take(extra)
+	var refund := CombatCalculator.calculate_parry_posture_refund(enemy.posture.max_posture,
+		enemy.parry_posture_ratio, player.weapons.current)
+	if refund > 0.0:
+		_refund_posture.call_deferred(enemy.posture, refund)
+
+func _refund_posture(posture: PostureComponent, amount: float) -> void:
+	if not is_instance_valid(posture) or posture.is_stunned:
+		return
+	posture.current = minf(posture.current + amount, posture.max_posture)
+	posture.posture_changed.emit(posture.current, posture.max_posture)
 
 func _on_window_timeout() -> void:
 	is_guarding = false

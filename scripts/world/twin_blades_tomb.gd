@@ -9,9 +9,9 @@ class_name TwinBladesTomb
 ##   vazio    — `taken_flag`: a tampa fica afastada e a laje vazia.
 ## Se o Lapidário cai com o player na sala (`boss_path`, sinal `died`), o cristal se parte depois de
 ## `reveal_delay` s. "Tomar": marca `taken_flag` na história, salva (o nó Laminas vai para os coletados e
-## some ao voltar), cerimônia (ItemGetSequence: as lâminas sobem e entram no player, luz teal) e o letreiro
-## "Nova arma". Até o sistema de armas da Vila entrar, a arma ainda não muda: só a marca e o item no
-## Inventário (data/items/laminas_gemeas.tres, owned_flag = taken_flag); a troca será na Âncora.
+## some ao voltar), cerimônia (ItemGetSequence: as lâminas sobem e entram no player, luz teal) e a
+## tela de "Nova arma". O eco aprende a arma (PlayerWeapons.learn; data/weapons/laminas_gemeas.tres) e o
+## item aparece no Inventário (data/items/laminas_gemeas.tres, owned_flag = taken_flag); a troca é na Âncora.
 ## Origem no chão, no meio da laje. Visual provisório desenhado em código (prompts em
 ## docs/05_ai_handoffs/prompts_arte_laminas.md).
 ## Nós (na cena): Lapide (LoreStone), Laminas (Area2D, Mask 1) com Visual e Prompt (WorldPrompt).
@@ -27,8 +27,9 @@ const SLAB := Rect2(-8, -26, 104, 26) # a laje (x de -8 a 96 a partir da origem)
 @export var taken_flag: String = "laminas_gemeas"
 @export var boss_path: NodePath
 @export var reveal_delay: float = 1.6
-@export var banner_title: String = "Nova arma: Lâminas Gêmeas"
-@export var banner_subtitle: String = "Troque de arma numa Âncora de Eco"
+## A arma que o eco aprende ao tomar (data/weapons/<id>.tres) e o texto da tela de "Nova arma".
+@export var weapon_id: StringName = &"laminas_gemeas"
+@export_multiline var screen_text: String = "Rápidas e leves: até cinco cortes seguidos, e o dash corta a recuperação. Equipe na Âncora, em Arma."
 
 @onready var stone: Area2D = $Lapide
 ## Laminas some ao voltar para a sala depois de tomadas (fica nos coletados): por isso get_node_or_null.
@@ -52,6 +53,7 @@ func _ready() -> void:
 		blades.body_entered.connect(_on_body_entered)
 		blades.body_exited.connect(_on_body_exited)
 		prompt.hide()
+	_heal()
 	covered = not GameManager.has_flag(defeated_flag)
 	_apply_state()
 	if covered and not boss_path.is_empty():
@@ -118,8 +120,9 @@ func take(player: Player) -> void:
 		return
 	_player = null
 	prompt.hide()
+	player.weapons.learn(weapon_id) # o eco aprende a forma (não equipa: a troca é na Âncora)
 	GameManager.set_flag(taken_flag)
-	GameManager.register_collected(blades, player) # salva já com a marca
+	GameManager.register_collected(blades, player) # salva já com a marca e a arma
 	blades.set_deferred("monitoring", false)
 	var light := create_tween()
 	light.tween_method(_set_glow, 0.0, 1.0, 0.3)
@@ -130,8 +133,24 @@ func take(player: Player) -> void:
 	queue_redraw()
 	taken.emit()
 
+## As lâminas entraram no eco: a tela de "Nova arma" (a mesma do machado).
 func _on_absorbed() -> void:
-	get_tree().call_group("rest_menu", "show_banner", banner_title, banner_subtitle)
+	var weapon := WeaponData.find(weapon_id)
+	if weapon == null:
+		return
+	var screen := AbilityGetScreen.open(get_tree(), weapon.display_name, screen_text,
+		weapon.emblem if weapon.emblem != null else weapon.icon, [], weapon.lore)
+	screen._kicker.text = "NOVA ARMA"
+
+## Save com a marca mas sem a arma (ou o contrário): acerta os dois.
+func _heal() -> void:
+	var player := GameManager.current_player()
+	if player == null:
+		return
+	if is_taken() and not player.weapons.knows(weapon_id):
+		player.weapons.learn(weapon_id)
+	elif not is_taken() and player.weapons.knows(weapon_id):
+		GameManager.set_flag(taken_flag)
 
 func _draw() -> void:
 	# a base e a laje (a tampa fica afastada para a direita depois de tomar as lâminas)

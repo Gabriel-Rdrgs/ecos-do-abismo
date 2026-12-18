@@ -300,7 +300,8 @@ Ver `docs/05_ai_handoffs/trabalho_paralelo.md`.
 - [x] Amostras de rocha soltas para o terreno (3: camadas, 4: parede; prompts em `docs/05_ai_handoffs/prompts_arte_cavernas_refazer.md`): trocar os recortes da T0 no `processar_terreno.py` quando chegarem
 - [ ] Mapa do mundo com as Cavernas (`AREAS` do `build_world_map.gd`) quando a S4 tiver a `porta_dir`
 - [x] Lâminas Gêmeas: o túmulo da aprendiz (lore aprovada), "Tomar", cerimônia, item e save
-- [ ] Lâminas Gêmeas como arma: `data/weapons/laminas_gemeas.tres`, tela "nova arma" e troca na Âncora (depois do merge da Vila)
+- [x] Lâminas Gêmeas como arma: `data/weapons/laminas_gemeas.tres` (combo de 5, pesado que avança 2 tiles, dash que corta a recuperação, parry que quebra menos), tela "Nova arma" e troca na Âncora (teste `laminas_check`)
+- [ ] Folha do Vagante com as Lâminas (LX1–LX8, LM1–LM8) e emblema (A2): até chegarem, as Lâminas usam a arte da espada
 - [x] Garra numa área antiga: torre lisa + nicho com Fragmento de Memória no Salão das Ruínas (dev aprovou em 18/12)
 - [ ] Depois (fora desta rodada): melhoria da Garra que deixa escalar qualquer parede (dev, 17/12; onde, a decidir)
 

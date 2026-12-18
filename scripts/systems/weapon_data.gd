@@ -77,13 +77,18 @@ const DEFAULT_ID := &"espada_longa_cinzenta"
 @export var wave_damage_ratio: float = 0.5
 ## Comprimento (px) da onda, a partir da ponta da hitbox do pesado.
 @export var wave_reach: float = 96.0
+## O pesado avança esta distância (px) enquanto a lâmina está fora (as Lâminas Gêmeas: ~2 tiles). 0 = não avança.
+@export var heavy_lunge: float = 0.0
+## Dash na recuperação de um golpe zera a espera: dá para atacar logo depois do dash (Lâminas Gêmeas).
+@export var dash_cancels_recovery: bool = false
 
 @export_group("Pogo e parry")
 ## Velocidade do quique do golpe para baixo (negativa = para cima). 0 = esta arma não quica.
 @export var pogo_velocity: float = -400.0
 ## Janela de aparar (s) a partir do aperto.
 @export var parry_window: float = 0.12
-## Aparar com esta arma tira esta fração a mais da postura que o parry tiraria (1 = igual à espada).
+## Aparar com esta arma tira esta fração da postura que o parry tiraria (1 = igual à espada; Machado > 1;
+## Lâminas < 1: o inimigo recupera a diferença logo depois do parry).
 @export var parry_posture_multiplier: float = 1.0
 
 @export_group("Visual")

@@ -207,6 +207,8 @@ func _physics_process(delta: float) -> void:
 		if amber.is_healing:
 			velocity.x *= amber.heal_move_factor # curando: anda bem devagar
 		velocity.x *= combat.move_factor() # golpe pesado no chão: quase parado
+		if combat.is_lunging:
+			velocity.x = combat.lunge_velocity() # pesado das Lâminas Gêmeas: avança
 		if parry.is_active:
 			velocity.x = 0.0 # aparando: firme no lugar
 
