@@ -13,15 +13,14 @@ extends "res://tools/levels/level_builder.gd"
 ##   Y portão de cristal (abre com o Lapidário vencido)
 ##   g Golem de Cristal · f Eco Retido · c Prisma Vigia · b Lapidário · V Cristal Vivo
 ##   T túmulo das Lâminas · n Nara · w Elowen · C Cálamo (lugares vazios) · l lápide
-## Arte provisória: o terreno das Ruínas puxado para o azul (`TERRAIN_TINT`), as travas e os cristais
-## desenhados em código (CavernasTileArt, CavernasCrystalCluster). Trocar quando o tileset C1 chegar.
+## Arte: o terreno é a skin "cavernas" do RuinTerrainArt (peças do T1 do dev, `processar_terreno.py`); as travas e
+## os cristais ainda são desenhados em código (CavernasTileArt, CavernasCrystalCluster).
 ## Saídas para áreas que ainda não existem ficam fechadas: o alto do K3 (Arquivo Silente, entulho) e o fundo do
 ## K8 (Cidade Afundada, gelo). A porta da esquerda do K1 já aponta para a Fenda Leste (S4, entrada porta_dir):
 ## o lado de lá é do chat A (trabalho_paralelo.md).
 
 const SAN := "res://scenes/world/santuario/"
 const ENEMY := "res://scenes/enemy/"
-const TERRAIN_TINT := Color(0.72, 0.8, 0.92)
 const SOLID_MARKS := ["L", "X", "Z", "M"]
 const ART_KIND := {"L": "lisa", "X": "cristal", "Z": "gelo", "M": "espelho"}
 
@@ -31,6 +30,7 @@ func _run() -> void:
 	DirAccess.make_dir_recursive_absolute(out_dir)
 	backdrop_scene = "res://scenes/world/cavernas/cavernas_backdrop.tscn"
 	foreground_scene = "res://scenes/world/cavernas/cavernas_foreground.tscn"
+	skin = "cavernas"
 
 	# K1. Galeria Refratária: a porta da área. Do degrau alto da entrada se vê a galeria inteira: o Golem no
 	#     chão largo, o Prisma guardando a porta alta da Mina, a chaminé lisa com o Fragmento (Garra).
@@ -136,7 +136,6 @@ func begin_room(node_name: String, map_file: String) -> void:
 	fog_front = 0.4 # caverna: pouca névoa na frente (a das Ruínas é de céu aberto)
 	fog_back = 0.6
 	room.set("ambience", &"cavernas")
-	layer.get_node("Art").modulate = TERRAIN_TINT
 	load_map(map_file)
 	for ch: String in SOLID_MARKS:
 		for c: Vector2i in cells_of(ch):
