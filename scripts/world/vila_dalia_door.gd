@@ -128,13 +128,17 @@ func _on_body_exited(body: Node2D) -> void:
 
 func _refresh_visual() -> void:
 	var sprite := get_node_or_null("PortaArte") as Sprite2D
-	if sprite != null and is_resolved() and open_art != null:
-		sprite.texture = open_art
+	if sprite != null:
+		if is_resolved() and open_art != null:
+			sprite.texture = open_art
+			sprite.visible = true
+		else:
+			sprite.visible = false
 	if is_resolved() and get_node_or_null("LuzPortaAberta") == null:
 		var light := PointLight2D.new()
 		light.name = "LuzPortaAberta"
 		light.set_script(load("res://scripts/world/santuario_warm_light.gd"))
-		light.position = Vector2(door_offset_x + 12.0, -24.0)
+		light.position = Vector2(door_offset_x - 4.0, -28.0)
 		light.set("radius", 95.0)
 		light.set("base_energy", 0.34)
 		add_child(light)
@@ -148,14 +152,19 @@ func _process(delta: float) -> void:
 		queue_redraw()
 
 func _draw() -> void:
-	if not is_resolved():
-		return
 	var ox := door_offset_x
+	if not is_resolved():
+		# Uma única xícara na soleira da porta fechada (a segunda aparece no desfecho)
+		var cup := Rect2(ox - 13.0, -7.0, 6.0, 6.0)
+		draw_rect(cup, CUP_BODY)
+		draw_rect(Rect2(cup.position.x, cup.position.y, cup.size.x, 1.8), CUP_RIM)
+		draw_arc(Vector2(cup.end.x, cup.position.y + 3.0), 1.8, -PI / 2.0, PI / 2.0, 6, CUP_BODY, 1.2)
+		return
 	var pulse := 1.0 + 0.14 * sin(_flicker)
 	if open_art != null:
 		# Halo quente discreto pulsando na fresta da arte pintada (porta_dalia_aberta.png)
-		var glow := Rect2(ox + 8.0, -56.0, 12.0, 52.0)
-		draw_rect(glow.grow(8.0), Color(WARM_GLOW.r, WARM_GLOW.g, WARM_GLOW.b, 0.14 * pulse))
+		var glow := Rect2(ox - 12.0, -58.0, 18.0, 54.0)
+		draw_rect(glow.grow(6.0), Color(WARM_GLOW.r, WARM_GLOW.g, WARM_GLOW.b, 0.14 * pulse))
 		return
 	# Fresta vertical de luz quente da porta entreaberta (provisório até chegar porta_dalia_aberta.png)
 	var slit := Rect2(ox + 11.0, -60.0, 5.0, 56.0)
