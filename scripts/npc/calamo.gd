@@ -29,6 +29,7 @@ const FRAME_TIME := {
 	"falando": [0.35, 0.4, 0.6, 0.4],
 }
 @export var unlock_flag: String = "" ## marca gravada ao encontrar Cálamo numa área nova (libera o mapa dela na loja)
+@export var shop_id: String = "calamo" ## loja aberta por esta instância ("calamo_vila", "calamo_cavernas" ou "calamo" no Santuário)
 
 @onready var sprite: Sprite2D = $Sprite2D
 @onready var frame_timer: Timer = $FrameTimer
@@ -101,7 +102,7 @@ func _on_menu_chosen(option: StringName) -> void:
 			var talks := NpcTalks.find(TALKS_ID)
 			open_dialog(talks.next() if talks != null else "")
 		&"shop":
-			var shop := ShopData.find("calamo")
+			var shop := ShopData.find(shop_id)
 			if shop != null and not shop.visible_stock().is_empty():
 				var screen := ShopScreen.open(get_tree(), shop, _player as Player)
 				_box = screen

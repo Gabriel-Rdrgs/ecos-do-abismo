@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="ShopData" format=3]
+
+[ext_resource type="Script" path="res://scripts/systems/shop_data.gd" id="1_shop"]
+[ext_resource type="Script" path="res://scripts/systems/shop_item.gd" id="2_item"]
+
+[sub_resource type="Resource" id="Item_mapa_cavernas"]
+script = ExtResource("2_item")
+kind = 2
+item_id = "mapa_cavernas"
+price = 150
+required_flag = "calamo_cavernas_encontrado"
+
+[resource]
+script = ExtResource("1_shop")
+id = "calamo_cavernas"
+keeper_name = "Cálamo"
+stock = Array[ExtResource("2_item")]([SubResource("Item_mapa_cavernas")])
+greeting = "Rabiscar aqui embaixo com esse zumbido não foi fácil. Leve o mapa das galerias se ajudar."
+bought_line = "Tome cuidado com o que reflete lá embaixo. Eu parei antes do fundo."
+poor_line = "O grafite aqui não sai de graça. Volte quando juntar um pouco mais de Eco."

@@ -40,6 +40,7 @@ func _run() -> void:
 	area_title(78, 95, 12, "Vila Cerrada", "Portões Fechados")
 	var calamo_v1 := inst("res://scenes/npc/calamo.tscn", room, "Calamo", Vector2(mx(86), fy(12)))
 	calamo_v1.set("unlock_flag", "calamo_vila_encontrado")
+	calamo_v1.set("shop_id", "calamo_vila")
 	lore_stone("vila_edito", cx(76), fy(12)) # na rua, antes da torre de vigia
 	prop("deco_telhas", cx(84), fy(12))
 	lamp_post(80, 12)
