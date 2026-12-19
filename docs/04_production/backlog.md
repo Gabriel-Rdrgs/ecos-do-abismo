@@ -254,6 +254,7 @@ Itens organizados por prioridade e área. Cada item deve ser pequeno o suficient
 - [ ] Machado do Carrasco (Vila, com o mini-chefe Carrasco) e Lâminas Gêmeas (Cavernas, com o Lapidário): prompts de arte, integração
 - [ ] Magias que não são tiro (seção 4): uma por escola para começar
 - [ ] Relíquia Sede da Lâmina: golpe físico devolve mana (seção 5)
+- [ ] Decidir a proposta de NPCs que participam (`docs/01_game_design/npcs_interativos.md`, seção 4): Sineta do Chamado, Cássia, Teo, Brás, mestres das Técnicas, Marta
 
 ---
 
