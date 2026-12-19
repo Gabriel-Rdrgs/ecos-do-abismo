@@ -2,11 +2,11 @@ extends RefCounted
 class_name Leveling
 
 ## Subir de nível na Âncora de Eco (gasta Eco). Classe estática, como o CombatCalculator.
-## Custo em curva "Souls": cada nível custa 16% a mais que o anterior.
-##   nível 2: 200 · nível 3: 232 · nível 5: 312 · nível 10: 656 · nível 15: 1377 · nível 20: 2892
+## Custo em curva "Souls": cada nível custa 12% a mais que o anterior.
+##   nível 2: 135 · nível 3: 151 · nível 5: 190 · nível 10: 334 · nível 15: 589 · nível 20: 1038
 
-const BASE_COST: float = 200.0
-const GROWTH: float = 1.16
+const BASE_COST: float = 135.0
+const GROWTH: float = 1.12
 
 ## Ordem em que aparecem na tela.
 const STAT_KEYS: Array[String] = ["vigor", "stamina", "strength", "dexterity", "intelligence", "faith"]
