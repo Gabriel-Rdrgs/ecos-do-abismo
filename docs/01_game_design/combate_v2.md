@@ -83,8 +83,8 @@ Uma tecla nova: **L = golpe pesado** (J leve, K magia, L pesado ficam lado a lad
 |---|---|---|---|
 | Leve | J | início | o combo da arma |
 | Pesado | L | início (ou cedo, na Área 2) | 1 golpe lento, mais dano e postura, mais stamina |
-| Leve carregado | segurar J ~0,6 s | Técnica 1 (meio das Ruínas) | **estocada**: avança ~3 tiles com a lâmina; atravessa vãos curtos |
-| Pesado carregado | segurar L ~1 s | Técnica 2 (fim das Ruínas / bioma 2) | **impacto**: onda no chão que atordoa quem estiver perto; quebra piso rachado |
+| Leve carregado | segurar J ~0,6 s | Técnica 1 (Mestra Isolda, Fortaleza — ver `npcs_interativos.md` §1.4) | **estocada**: avança ~3 tiles com a lâmina; atravessa vãos curtos |
+| Pesado carregado | segurar L ~1 s | Técnica 2 (Gorm, Vale dos Colossos — ver `npcs_interativos.md` §1.4) | **impacto**: onda no chão que atordoa quem estiver perto; quebra piso rachado |
 
 **Dano do pesado (decisão do dev, 16/12):** proporcional ao leve — quem cai com 4 leves cai com 3 pesados
 (1,35× o leve). A vantagem do pesado é a postura (2,5×) e o golpe de misericórdia, não o dano: assim não

@@ -155,6 +155,7 @@
 - Roteiro (`docs/01_game_design/roteiro_cutscenes.md`) e prompts das imagens (`docs/05_ai_handoffs/prompts_arte_cutscenes.md`).
 
 ### Changed
+- Design: proposta de NPCs que participam aprovada (`docs/01_game_design/npcs_interativos.md`): Sineta do Chamado (um NPC fixo por chefe com relação), Cássia, Teo, Brás, mestres das Técnicas (Fortaleza e Vale), Marta, a Afinadora.
 - **O fogo e a névoa do abismo ficam atrás do terreno**: na Ponte da Vila, o Fogo do Abismo subia por cima do tabuleiro. Agora a boca do abismo (`AbyssHaze`) entra logo atrás do `Terrain`: só aparece no vão, em todas as salas. A `KillZone` ganhou `fire` (desligado = só a névoa escura, para vales).
 - **A Vila Cerrada está aberta** (18/12, depois do merge da Vila): no alto da Torre do Sino, o entulho do andar da Vila saiu e a porta da esquerda leva à Vila (V1, Portões), nos dois sentidos. O mapa do mundo ganhou as 5 salas da Vila (nome "Vila Cerrada", cor própria). A câmera da Capela (V3) desce meio tile a menos, para ela não pisar no Porão no mapa. Teste novo: `tests/vila_passage_check.gd`.
 - **Ícones de verdade para os objetos dos arcos**: a Cinza do Incensário (um pano de linho com a cinza, onde ainda brilha um nome), o Frasco de Cristal e o Frasco com Água Parada (a mesma ampola, agora com a água escura que não se mexe) trocam os ícones emprestados da loja. Ficam em `assets/ui/objetos/`.

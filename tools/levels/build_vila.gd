@@ -40,20 +40,31 @@ func _run() -> void:
 	area_title(78, 95, 12, "Vila Cerrada", "Portões Fechados")
 	lore_stone("vila_edito", cx(76), fy(12)) # na rua, antes da torre de vigia
 	prop("deco_telhas", cx(84), fy(12))
-	prop("lampiao_poste", cx(80), fy(12), true)
+	lamp_post(80, 12)
 	prop("deco_poco", cx(31), fy(12))
-	prop("lampiao_poste", cx(18), fy(12), true)
+	lamp_post(18, 12)
 	prop("deco_barril", cx(14) + 8, fy(12))
 	prop("deco_lenha", cx(44), fy(12))
 	prop("deco_oratorio", cx(48), fy(12)) # o oratório da Lótus antes do portão
 	city_wall(52, 57, 58, 62, 12)
 	watchtower(cx(61), 12)
+	room.get_node("DecorBack").move_child(room.get_node("DecorBack/SustentacaoPoterna"), -1)
 	moth(12, 7) # atraída pelas janelas acesas da primeira casa
-	var f_v1_a := facade(8, 12)
-	wall_lantern(f_v1_a, -72.0, -76.0)
-	facade(22, 12, 4, 2)
-	var f_v1_c := facade(38, 12)
-	sway_ribbons(f_v1_c, 0.0, -98.0)
+	var f_v1_a := facade(8, 12, 8.5, 3)
+	wall_lantern(f_v1_a, -102.0, -108.0)
+	chimney_smoke(f_v1_a, Vector2(52.0, -148.0))
+	var f_v1_b := facade(22, 12, 6.0, 2)
+	chimney_smoke(f_v1_b, Vector2(-32.0, -214.0))
+	var f_v1_c := facade(38, 12, 8.5, 3)
+	sway_ribbons(f_v1_c, 0.0, -138.0)
+	chimney_smoke(f_v1_c, Vector2(54.0, -148.0))
+	clothesline(cx(12), fy(12) - 118.0, cx(19), fy(12) - 134.0, 5, 1)
+	clothesline(cx(25), fy(12) - 132.0, cx(34), fy(12) - 116.0, 6, 3)
+	ambient_whisper(22, 12,
+		PackedStringArray(["Psiu… apaga o lampião.", "Tira as crianças da janela.", "É outro deles lá fora…"]),
+		PackedStringArray(["Ouviu? O sino não tocou hoje.", "Dizem que o porão calou."]), 226.0)
+	perched_birds(cx(7), fy(12) - 140.0, 3)
+	perched_birds(cx(55), fy(3), 2)
 	var gate: Node = room.get_node("PortaTrancada1")
 	door_voice("VozDoVigia", 70, 12, "vila_vigia", "vila_vigia_aberto", "", gate)
 	finish("vila_01_portoes.tscn", 96, fy(-6), fy(15))
@@ -67,26 +78,57 @@ func _run() -> void:
 	door_left(23, "vila_03_capela.tscn")
 	prop("deco_carroca", cx(102), fy(11))
 	prop("deco_barril", cx(90), fy(11))
-	prop("lampiao_poste", cx(88), fy(11), true)
+	lamp_post(88, 11)
 	prop("deco_telhas", cx(54), fy(17))
-	prop("lampiao_poste", cx(52), fy(17), true)
+	lamp_post(52, 17)
 	prop("deco_lenha", cx(42), fy(17), false, true)
 	prop("deco_oratorio", cx(26), fy(23))
-	prop("lampiao_poste", cx(22), fy(23), true)
+	lamp_post(22, 23)
 	moth(102, 6) # perto das janelas acesas do terraço A
-	facade(96, 11, 6, 3, "carrasco_vencido", 1) # a casa da Dália: depois do Carrasco, uma janela fica acesa
-	var f_v2_a := facade(110, 11, 5, 2)
-	wall_lantern(f_v2_a, -58.0, -76.0)
-	var f_v2_b := facade(48, 17, 5, 2)
-	sway_ribbons(f_v2_b, 0.0, -96.0)
+	var f_v2_dalia := facade(96, 11, 8.5, 3, "carrasco_vencido", 1) # a casa da Dália: depois do Carrasco, uma janela fica acesa
+	chimney_smoke(f_v2_dalia, Vector2(-54.0, -148.0))
+	var f_v2_a := facade(110, 11, 6.0, 2)
+	wall_lantern(f_v2_a, -70.0, -92.0)
+	chimney_smoke(f_v2_a, Vector2(32.0, -214.0))
+	var f_v2_b := facade(48, 17, 6.0, 2)
+	sway_ribbons(f_v2_b, 0.0, -116.0)
+	chimney_smoke(f_v2_b, Vector2(-32.0, -214.0))
+	clothesline(cx(100), fy(11) - 120.0, cx(107), fy(11) - 138.0, 5, 2)
+	clothesline(cx(51), fy(17) - 124.0, cx(60) + 4.0, fy(17) - 102.0, 5, 4)
+	ambient_whisper(110, 11,
+		PackedStringArray(["Tranca a tramela.", "Não olha pela fresta…", "Ainda tá na rua?"]),
+		PackedStringArray(["O machado parou…", "Será que acabou mesmo?"]), 226.0)
+	ambient_whisper(48, 17,
+		PackedStringArray(["Fica quieto, já vai passar…", "Fecha a cortina."]),
+		PackedStringArray(["Deixa uma fresta aberta.", "A rua tá mais quieta."]), 226.0)
+	perched_birds(cx(102), fy(11) - 34.0, 3)
+	perched_birds(cx(26), fy(23) - 48.0, 2)
+	rooftop_cat(cx(60) + 18.0, fy(13)) # gato de telhado na beirada oeste do telhado do terraço B
 	# a casa do Coletor, arrombada: a porta (no desenho, 45 px à esquerda do meio, na escala 1) leva ao porão
-	prop("casa_coletor", mx(8), fy(23), true, false, COLETOR_SIZE)
+	var coletor_spr := prop("casa_coletor", mx(8), fy(23), true, false, COLETOR_SIZE)
 	var door_x := mx(8) - 45.0 * COLETOR_SIZE
-	door_depth_simple("PortaDoColetorProfundidade", door_x, fy(23), Vector2(44.0, 72.0), 1, false, 10.0, Color(0.24, 0.21, 0.19, 1.0), 76.0)
+	var coletor_depth := Node2D.new()
+	coletor_depth.name = "PortaDoColetorProfundidade"
+	coletor_depth.set_script(load("res://scripts/world/door_depth.gd"))
+	coletor_depth.position = Vector2(door_x, fy(23))
+	coletor_depth.set("opening_size", Vector2(44.0, 72.0))
+	coletor_depth.set("near_side", 1)
+	coletor_depth.set("recess_color", Color(0.0, 0.0, 0.0, 0.0))
+	coletor_depth.set("bevel_color", Color(0.0, 0.0, 0.0, 0.0))
+	coletor_depth.set("front_texture", coletor_spr.texture)
+	coletor_depth.set("front_region", Rect2(132.0, 124.0, 14.0, 110.0))
+	coletor_depth.set("front_height", 110.0 * coletor_spr.scale.y)
+	var jamb_x := coletor_spr.position.x + (139.0 - 192.0) * coletor_spr.scale.x
+	var jamb_bottom_y := coletor_spr.position.y + (234.0 - 132.0 + coletor_spr.offset.y) * coletor_spr.scale.y
+	coletor_depth.set("front_offset", Vector2(jamb_x - door_x, jamb_bottom_y - fy(23)))
+	coletor_depth.set("front_tint", back_tint().lerp(Color.WHITE, 0.15))
+	coletor_depth.set("shadow_width", 68.0)
+	own(coletor_depth, room.get_node("DecorBack"))
 	passage("PortaDoColetor", door_x, fy(23), "vila_04_porao.tscn", "do_porao", "Entrar")
+	lore_stone("vila_aviso_coletor", cx(12), fy(23)) # aviso rasgado do Conclave / bilhete do Coletor na porta
 	entry("da_rua", Vector2(door_x, py(23)), 1, 0.0)
 	dalia_door(96, 11)
-	door_voice("VozDaFamilia", 48, 17, "vila_familia") # na porta da casa da col. 48 (antes ficava no ar, na col. 58)
+	door_voice("VozDaFamilia", 48, 17, "vila_familia", "vila_familia_depois", "carrasco_vencido")
 	finish("vila_02_ruas.tscn", 120, fy(0), fy(26))
 
 	# V3. Capela da Lótus (3 x 1,5 telas): a nave (chão 20) e a torre da capela à esquerda, subida por quatro
@@ -95,9 +137,10 @@ func _run() -> void:
 	begin_room("Vila03Capela", "03_capela.txt")
 	door_right(72, 20, "vila_02_ruas.tscn")
 	door_left(8, "vila_05_ponte.tscn")
-	door_depth_simple("SaidaCapelaDirProfundidade", cx(72) - 24.0, fy(20), Vector2(60.0, 118.0), 1, true, 22.0, Color(0.24, 0.23, 0.24, 1.0) * back_tint(), 96.0)
-	door_depth_simple("SaidaCapelaEsqProfundidade", cx(0) + 24.0, fy(8), Vector2(60.0, 118.0), -1, true, 22.0, Color(0.24, 0.23, 0.24, 1.0) * back_tint(), 96.0)
+	capela_arch("SaidaCapelaDirProfundidade", cx(72) + 4.0, fy(20), 1)
+	capela_arch("SaidaCapelaEsqProfundidade", cx(0) - 4.0, fy(8), -1)
 	prop("altar_capela", cx(40), fy(20))
+	warm_light(Vector2(cx(40), fy(20) - 52.0), 130.0, 0.34) # velas quentes no altar da Capela
 	prop("banco_capela", cx(48), fy(20))
 	prop("banco_virado", cx(56), fy(20))
 	prop("banco_capela", cx(64), fy(20))
@@ -107,7 +150,7 @@ func _run() -> void:
 	light_shaft(cx(28), fy(0), fy(20))
 	moth(36, 12) # sob os fachos de luz da nave
 	moth(11, 10) # guarda a subida vertical da torre do sino
-	door_voice("VozDoConfessionario", 30, 20, "vila_confessionario")
+	door_voice("VozDoConfessionario", 30, 20, "vila_confessionario", "vila_confessionario_depois", "carrasco_vencido")
 	finish("vila_03_capela.tscn", 72, fy(-1.5), fy(23)) # fy(23): sem pisar no Porão no mapa (18/12)
 
 	# V4. Porão do Coletor (3 x 1,2 telas + poço): chega-se pela escada da casa do Coletor no patamar do alto do
@@ -117,25 +160,28 @@ func _run() -> void:
 	#     e o livro do Coletor. Volta-se pelos beirais do poço (linhas 17, 14, 11, 8) até o patamar e a escada.
 	indoor("porao")
 	begin_room("Vila04Porao", "04_porao.txt")
-	# o patamar no alto do poço (col. 64–69, chão 5): a escada que sobe para a casa do Coletor (V2)
-	var escada_tex: Texture2D = load(VILA_ART + "porta_dalia.png")
+	# o patamar no alto do poço (col. 64–69, chão 5): escada encaixada atrás das bordas de pedra do nicho
+	var escada_tex: Texture2D = load(VILA_ART + "escada_porao.png")
 	var escada_depth := Node2D.new()
 	escada_depth.name = "EscadaDoColetorProfundidade"
 	escada_depth.set_script(load("res://scripts/world/door_depth.gd"))
 	escada_depth.position = Vector2(cx(67), fy(5))
-	escada_depth.set("opening_size", Vector2(44.0, 74.0))
+	escada_depth.set("opening_size", Vector2(100.0, 112.0))
 	escada_depth.set("near_side", 1)
-	escada_depth.set("bevel_width", 12.0)
+	escada_depth.set("recess_color", Color(0.0, 0.0, 0.0, 0.0))
+	escada_depth.set("bevel_color", Color(0.0, 0.0, 0.0, 0.0))
 	escada_depth.set("back_texture", escada_tex)
-	escada_depth.set("back_height", 85.5)
-	escada_depth.set("back_offset", Vector2(0.0, BACK_SINK + float(ART_FOOT.get("porta_dalia", 0.0))))
-	escada_depth.set("back_tint", back_tint())
+	escada_depth.set("back_height", 142.0) # ultrapassa ~7 px em cada borda, encaixando por trás da pedra do nicho
+	escada_depth.set("back_offset", Vector2(0.0, 6.0))
+	escada_depth.set("back_tint", Color(0.46, 0.41, 0.37, 1.0))
 	escada_depth.set("front_texture", escada_tex)
-	escada_depth.set("front_region", Rect2(116.0, 0.0, 50.0, 171.0))
-	escada_depth.set("front_height", 85.5)
-	escada_depth.set("front_offset", Vector2(29.0, BACK_SINK + float(ART_FOOT.get("porta_dalia", 0.0))))
-	escada_depth.set("front_tint", back_tint().lerp(Color.WHITE, 0.22))
-	escada_depth.set("shadow_width", 82.0)
+	# Recorta só o pilar de pedra direito (sem invadir o teto nem a parede de tijolos da col. 70)
+	escada_depth.set("front_region", Rect2(252.0, 24.0, 52.0, 224.0))
+	var escada_s := 142.0 / 256.0
+	escada_depth.set("front_height", 224.0 * escada_s)
+	escada_depth.set("front_offset", Vector2((278.0 - 192.0) * escada_s, 6.0 - (256.0 - 248.0) * escada_s))
+	escada_depth.set("front_tint", Color(0.52, 0.46, 0.41, 1.0))
+	escada_depth.set("shadow_width", 116.0)
 	own(escada_depth, room.get_node("DecorBack"))
 	passage("EscadaDoColetor", cx(67), fy(5), "vila_02_ruas.tscn", "da_rua", "Subir")
 	entry("do_porao", Vector2(cx(66), py(5)), -1, 0.0)
@@ -146,8 +192,8 @@ func _run() -> void:
 	lore_stone("vila_livro_coletor", cx(68), fy(20))
 	light_shaft(cx(67), fy(1), fy(20)) # a luz da porta da casa, lá em cima
 	prop("caixas_numeradas", cx(56), fy(20))
-	prop("caixa_17", cx(58) + 8, fy(20)) # a caixa com o cavalinho
-	caixa_17(cx(58) + 8, fy(20))
+	var c17_spr := prop("caixa_17", cx(58) + 8, fy(20)) # a caixa com o cavalinho
+	caixa_17(cx(58) + 8, fy(20), c17_spr)
 	prop("caixas_numeradas", cx(46), fy(20), true, true)
 	prop("caixas_numeradas", cx(10), fy(20), true)
 	add_sway(hang_prop("correntes_ganchos", cx(20), fy(4)), 1.4, 0.9)
@@ -164,13 +210,38 @@ func _run() -> void:
 	abyss(cx(-6), cx(318), fy(16))
 	room.get_node("KillZone").set("fire", false) # vale de névoa, sem Fogo do Abismo (18/12)
 	lore_stone("vila_estela_ponte", cx(31), fy(9))
-	deco("deco_entulho.png", cx(27), fy(9)) # a beirada da quebra
-	deco("deco_entulho.png", cx(9), fy(9))
-	prop("lampiao_poste", cx(4), fy(9), true) # o lampião apagado do outro lado (arte da Vila)
-	prop("lampiao_poste", cx(164), fy(9), true) # perto dos pilares centrais
-	prop("lampiao_poste", cx(294), fy(9), true) # cabeça da ponte
-	deco("deco_coluna_caida.png", cx(290), fy(9))
-	moth(137, 5) # voando alto sobre os 4 pilares centrais
+	lore_stone("vila_carta_coletor", cx(229), fy(2)) # última folha do Coletor, no topo da guarita no meio da ponte
+	inst("res://scenes/world/amber_vein.tscn", room.get_node("Items"), "VeioDeAmbarDaPonte", Vector2(mx(28), fy(5) - 20))
+	add_sway(hang_prop("correntes_ganchos", cx(14), fy(0)), 2.2, 1.1)
+	add_sway(hang_prop("correntes_ganchos", cx(20), fy(0)), 2.6, 0.95)
+	# Face pintada da guarita sobre o bloco de tijolos (col. 226–233, chão 9)
+	var guarita_wrap := Node2D.new()
+	guarita_wrap.name = "GuaritaFace"
+	own(guarita_wrap, room.get_node("Decor"))
+	var guarita := _face_sprite("guarita_ponte", guarita_wrap)
+	guarita.position = Vector2((cx(226) + cx(234)) * 0.5, fy(9) + 2.0)
+	prop("entulho_ponte", cx(27), fy(9)) # a beirada da quebra (arte própria da Vila)
+	prop("entulho_ponte", cx(9), fy(9), false, true)
+	lamp_post(4, 9, false) # o lampião apagado do outro lado
+	lamp_post(184, 9) # pouso firme entre o abismo dos sinos e os pilares alternados
+	lamp_post(294, 9) # cabeça da ponte
+	prop("entulho_ponte", cx(290), fy(9), false, true)
+	perched_birds(cx(285), fy(9), 3)
+	# Trecho 1: vão 281..273 com laje rachada que cede no meio (Investida cruza direto)
+	crumbling_slab(276, 9, 3)
+	# Trecho 2: corredor de espinhos (248..255, 8 tiles) — pogo + dash (ou Investida cancelada antes da guarita)
+	bridge_spikes(248, 9, 8)
+	# Trecho 4: abismo largo (191..213) — 2 sinos de pogo + laje que cede no meio (Investida cruza reto)
+	pogo_bell(209, 8)
+	crumbling_slab(201, 9, 3)
+	pogo_bell(196, 8)
+	# Trecho 5: pilares em alturas alternadas (110..179) — sino de pogo + laje que cede + Mariposa (Investida não serve)
+	pogo_bell(160, 8)
+	crumbling_slab(152, 9, 3)
+	moth(128, 5) # patrulhando entre os pilares altos e baixos
+	# Trecho 6: espinhos de rota dupla (87..92) + sino de pogo sobre o vão 71..77
+	bridge_spikes(87, 9, 6)
+	pogo_bell(74, 8)
 	camera_peek(22, 44, 9)
 	finish("vila_05_ponte.tscn", 312, fy(-1), fy(15))
 	quit()
@@ -252,22 +323,50 @@ func carrasco_arena(gate_c0: int, gate_c1: int, stone_c0: int, stone_c1: int, ke
 	drop.set("boss", boss)
 	drop.set("pickup", key)
 
-## Atalho para DoorDepth com batente de pedra em código (poterna, porta arrombada e arcos de saída da Capela).
-func door_depth_simple(node_name: String, x: float, floor_y: float, opening: Vector2, near_side: int, arch: bool, jamb_w: float, jamb_col: Color, shadow_w: float) -> Node2D:
+## Arco gótico pintado (arco_capela.png) com lateralidade 3D para as saídas da Capela da Lótus (V3).
+func capela_arch(node_name: String, x: float, floor_y: float, near_side: int) -> Node2D:
+	var tex: Texture2D = load(VILA_ART + "arco_capela.png")
 	var d := Node2D.new()
 	d.name = node_name
 	d.set_script(load("res://scripts/world/door_depth.gd"))
 	d.position = Vector2(x, floor_y)
-	d.set("opening_size", opening)
+	d.set("opening_size", Vector2(60.0, 122.0))
+	d.set("arch_top", true)
 	d.set("near_side", near_side)
-	d.set("arch_top", arch)
-	d.set("bevel_width", 16.0)
-	d.set("procedural_front_jamb", true)
-	d.set("jamb_width", jamb_w)
-	d.set("jamb_color", jamb_col)
-	d.set("shadow_width", shadow_w)
+	d.set("bevel_width", 12.0)
+	d.set("bevel_color", Color(0.07, 0.06, 0.06, 0.78))
+	var full_h := 148.0 # encaixa ~20 px por trás da verga de pedra de cima (sem fresta de céu)
+	var s := full_h / 260.0
+	d.set("back_texture", tex)
+	d.set("back_height", full_h)
+	d.set("back_offset", Vector2(0.0, 4.0))
+	d.set("back_tint", Color(0.56, 0.50, 0.44, 1.0)) # tom quente escuro igual aos tijolos da Capela
+	d.set("front_texture", tex)
+	# Recorta o pilar frontal abaixo da verga (y: 36..260) para não sobrepor a parede de tijolos de cima
+	var reg := Rect2(174.0, 36.0, 66.0, 224.0) if near_side > 0 else Rect2(0.0, 36.0, 66.0, 224.0)
+	d.set("front_region", reg)
+	d.set("front_height", 224.0 * s)
+	d.set("front_offset", Vector2((87.0 if near_side > 0 else -87.0) * s, 4.0))
+	d.set("front_tint", Color(0.64, 0.57, 0.50, 1.0))
+	d.set("shadow_width", 108.0)
 	own(d, room.get_node("DecorBack"))
 	return d
+
+## Luz quente pulsante (reaproveita SantuarioWarmLight sem alterar o Santuário).
+func warm_light(pos: Vector2, radius := 115.0, energy := 0.36) -> void:
+	var l := PointLight2D.new()
+	l.name = "LuzQuente%d" % room.get_node("DecorBack").get_child_count()
+	l.set_script(load("res://scripts/world/santuario_warm_light.gd"))
+	l.position = pos
+	l.set("radius", radius)
+	l.set("base_energy", energy)
+	own(l, room.get_node("DecorBack"))
+
+## Lampião da Vila (lampiao_poste.png) com luz quente opcional no vidro.
+func lamp_post(c: int, floor_row: int, lit := true) -> void:
+	prop("lampiao_poste", cx(c), fy(floor_row), true)
+	if lit:
+		warm_light(Vector2(cx(c) - 6.0, fy(floor_row) - 74.0), 120.0, 0.38)
 
 ## Muralha da V1: o portão pintado (VilaGate no lugar da PortaTrancada1: portão fechado na porta, o aberto no
 ## fundo), as ameias em cima da muralha (colunas w0..w1) e a face do adarve (a0..a1). Ameias e adarve ficam num nó
@@ -279,10 +378,11 @@ func city_wall(w0: int, w1: int, a0: int, a1: int, floor_row: int) -> void:
 	open_depth.name = "PortaoAberto"
 	open_depth.set_script(load("res://scripts/world/door_depth.gd"))
 	open_depth.position = Vector2(x, fy(floor_row))
-	open_depth.set("opening_size", Vector2(70.0, 124.0))
+	open_depth.set("opening_size", Vector2(68.0, 118.0))
 	open_depth.set("arch_top", true)
 	open_depth.set("near_side", 1)
-	open_depth.set("bevel_width", 18.0)
+	open_depth.set("bevel_width", 14.0)
+	open_depth.set("bevel_color", Color(0.08, 0.08, 0.09, 0.72))
 	open_depth.set("back_texture", gate_tex)
 	open_depth.set("back_height", 162.5)
 	open_depth.set("back_offset", Vector2(0.0, BACK_SINK))
@@ -306,17 +406,31 @@ func city_wall(w0: int, w1: int, a0: int, a1: int, floor_row: int) -> void:
 	# as ameias em cima da muralha (9 tiles), atrás da pedra: só aparece o que passa do topo
 	var ameias := _face_sprite("ameias", wall)
 	ameias.position = Vector2(x, fy(floor_row) - 32.0 * 9.0 + 4.0)
-	# a poterna (arco de 4 tiles livres) sob o adarve, atrás do player até chegar a arte pintada;
+	# a poterna (arco de 4 tiles livres) sob o adarve, com arte pintada (poterna.png) e lateralidade 3D;
 	# nome "Sustentacao..." em DecorBack informa ao verificador estrutural que os pilares apoiam o adarve
 	var arch_x := (cx(a0) + cx(a1 + 1)) / 2.0
-	var arch := Node2D.new()
-	arch.name = "SustentacaoPoterna"
-	arch.set_script(load("res://scripts/world/vila_poterna_arch.gd"))
-	arch.position = Vector2(arch_x, fy(floor_row))
-	arch.set("width", float(a1 - a0 + 1) * 32.0)
-	arch.set("height", 128.0)
-	own(arch, room.get_node("DecorBack"))
-	door_depth_simple("PoternaProfundidade", arch_x, fy(floor_row), Vector2(112.0, 118.0), 1, true, 18.0, Color(0.27, 0.26, 0.25, 1.0), 140.0)
+	var poterna_tex: Texture2D = load(VILA_ART + "poterna.png")
+	var poterna := Node2D.new()
+	poterna.name = "SustentacaoPoterna"
+	poterna.set_script(load("res://scripts/world/door_depth.gd"))
+	poterna.position = Vector2(arch_x, fy(floor_row))
+	poterna.set("height", 128.0)
+	poterna.set("opening_size", Vector2(86.0, 108.0))
+	poterna.set("arch_top", true)
+	poterna.set("near_side", 1)
+	poterna.set("bevel_width", 14.0)
+	poterna.set("bevel_color", Color(0.08, 0.08, 0.09, 0.72))
+	poterna.set("back_texture", poterna_tex)
+	poterna.set("back_height", 134.0)
+	poterna.set("back_offset", Vector2(0.0, 4.0))
+	poterna.set("back_tint", back_tint())
+	poterna.set("front_texture", poterna_tex)
+	poterna.set("front_region", Rect2(247.0, 0.0, 73.0, 268.0))
+	poterna.set("front_height", 134.0)
+	poterna.set("front_offset", Vector2(61.75, 4.0))
+	poterna.set("front_tint", back_tint().lerp(Color.WHITE, 0.2))
+	poterna.set("shadow_width", 138.0)
+	own(poterna, room.get_node("DecorBack"))
 	# a face do adarve na frente da pedra da passarela (2 tiles de altura: linhas 6–7), sem cobrir o arco
 	var front := Node2D.new()
 	front.name = "Adarve"
@@ -431,12 +545,12 @@ func portcullis(node_name: String, c0: int, c1: int, floor_row: int, boss: Node,
 const BACK_SINK := 8.0
 const ART_FOOT := {"torre_vigia": 0.5, "casa_coletor": 15.5, "fachada_larga": 3.5, "fachada_estreita": 1.0, "porta_dalia": 0.5}
 
-func facade(c: int, floor_row: int, width_tiles := 6, windows := 3, keep_flag := "", keep_window := -1) -> Node2D:
+func facade(c: int, floor_row: int, width_tiles := 8.5, windows := 3, keep_flag := "", keep_window := -1) -> Node2D:
 	var f := Node2D.new()
 	f.name = "Fachada%d" % room.get_node("DecorBack").get_child_count()
 	f.set_script(load("res://scripts/world/vila_shutters.gd"))
-	# arte P1: a casa estreita (dois andares) até 5 tiles; a larga (térrea) com 6
-	var kind := "larga" if width_tiles >= 6 else "estreita"
+	# arte P1: a casa estreita (dois andares, 6 tiles); a larga (térrea, 8.5 tiles) — portas normalizadas em ~70-72 px
+	var kind := "larga" if width_tiles >= 7.0 else "estreita"
 	var art: Texture2D = load(VILA_ART + "fachada_%s_aberta.png" % kind)
 	var art_scale := width_tiles * 32.0 / (art.get_width() / 2.0)
 	f.position = Vector2(mx(c), fy(floor_row) + BACK_SINK + float(ART_FOOT["fachada_" + kind]) * art_scale)
@@ -569,16 +683,17 @@ func dalia_door(c: int, floor_row: int) -> void:
 	d.collision_layer = 0
 	d.collision_mask = 1
 	d.monitorable = false
-	d.z_index = -1 # atrás do player (a porta e a fresta de luz ficam na parede da casa)
 	own(d, room)
+	room.move_child(d, room.get_node("DecorBack").get_index() + 1) # na frente da fachada (DecorBack) e atrás do player
 	var art := Sprite2D.new()
 	art.name = "PortaArte"
-	art.texture = load(VILA_ART + "porta_dalia.png")
-	art.scale = Vector2(0.42, 0.42)
+	art.texture = load(VILA_ART + "porta_dalia_aberta.png")
+	art.scale = Vector2(0.5, 0.5)
 	art.offset = Vector2(0, -art.texture.get_height() / 2.0)
-	art.position = Vector2(54.0, 4.0) # alinhada à porta direita da fachada, deixando a janela do meio livre
+	art.position = Vector2(77.0, 6.0) # encaixada exatamente no batente reto de madeira da fachada (8.5 tiles)
+	art.visible = false
 	own(art, d)
-	d.set("door_offset_x", 54.0)
+	d.set("door_offset_x", 77.0)
 	if ResourceLoader.exists(VILA_ART + "porta_dalia_aberta.png"):
 		d.set("open_art", load(VILA_ART + "porta_dalia_aberta.png"))
 	var shape := CollisionShape2D.new()
@@ -592,7 +707,7 @@ func dalia_door(c: int, floor_row: int) -> void:
 	p.z_index = 2
 
 ## Caixa 17 no Porão (V4, VilaCaixa17): libera "Pegar" (Cavalinho de Madeira) só depois do pedido da Dália.
-func caixa_17(x: float, floor_y: float) -> void:
+func caixa_17(x: float, floor_y: float, spr: Sprite2D = null) -> void:
 	var b := Area2D.new()
 	b.name = "Caixa17"
 	b.set_script(load("res://scripts/world/vila_caixa_17.gd"))
@@ -601,6 +716,8 @@ func caixa_17(x: float, floor_y: float) -> void:
 	b.collision_mask = 1
 	b.monitorable = false
 	own(b, room)
+	if spr != null:
+		b.set("box_sprite", b.get_path_to(spr))
 	var shape := CollisionShape2D.new()
 	shape.name = "CollisionShape2D"
 	var rect := RectangleShape2D.new()
@@ -627,7 +744,7 @@ func sway_ribbons(parent: Node2D, x: float, y: float) -> void:
 	own(s, parent)
 	add_sway(s, 3.0, 1.8)
 
-## Lanterna apagada presa na parede de uma fachada.
+## Lanterna presa na parede de uma fachada, com halo quente suave.
 func wall_lantern(parent: Node2D, x: float, y: float) -> void:
 	var s := Sprite2D.new()
 	s.name = "LanternaParede"
@@ -635,6 +752,13 @@ func wall_lantern(parent: Node2D, x: float, y: float) -> void:
 	s.scale = Vector2(0.42, 0.42)
 	s.position = Vector2(x, y)
 	own(s, parent)
+	var l := PointLight2D.new()
+	l.name = "LuzLanternaParede"
+	l.set_script(load("res://scripts/world/santuario_warm_light.gd"))
+	l.position = Vector2(x, y + 6.0)
+	l.set("radius", 85.0)
+	l.set("base_energy", 0.28)
+	own(l, parent)
 
 ## Gotas de umidade lentas caindo do teto do Porão (V4, só visual, 8 partículas).
 func porao_drips(c0: int, c1: int, top_y: float) -> void:
@@ -655,3 +779,80 @@ func porao_drips(c0: int, c1: int, top_y: float) -> void:
 	p.scale_amount_max = 2.6
 	p.color = Color(0.62, 0.72, 0.76, 0.35)
 	own(p, room.get_node("DecorBack"))
+
+## Fumaça de chaminé (VilaChimneySmoke) presa a uma fachada de casa habitada.
+func chimney_smoke(parent: Node2D, offset: Vector2) -> void:
+	var s := Node2D.new()
+	s.name = "FumacaChamine"
+	s.set_script(load("res://scripts/world/vila_chimney_smoke.gd"))
+	s.position = offset
+	own(s, parent)
+
+## Varal de roupas (VilaClothesline) estendido entre dois pontos no DecorBack.
+func clothesline(x1: float, y1: float, x2: float, y2: float, count := 5, seed_offset := 0) -> void:
+	var c := Node2D.new()
+	c.name = "Varal%d" % room.get_node("DecorBack").get_child_count()
+	c.set_script(load("res://scripts/world/vila_clothesline.gd"))
+	c.position = Vector2(x1, y1)
+	c.set("end_offset", Vector2(x2 - x1, y2 - y1))
+	c.set("cloth_count", count)
+	c.set("seed_offset", seed_offset)
+	own(c, room.get_node("DecorBack"))
+
+## Sussurro curto de ambiente (VilaAmbientWhisper) acima de uma casa fechada.
+func ambient_whisper(c: int, floor_row: int, lines_before: PackedStringArray, lines_after: PackedStringArray,
+		height_above := 112.0) -> void:
+	var w := Node2D.new()
+	w.name = "SussurroAmbiente%d" % room.get_child_count()
+	w.set_script(load("res://scripts/world/vila_ambient_whisper.gd"))
+	w.position = Vector2(mx(c), fy(floor_row) - height_above)
+	w.set("lines_before", lines_before)
+	w.set("lines_after", lines_after)
+	w.set("trigger_distance", maxf(140.0, height_above + 40.0))
+	own(w, room)
+
+## Pássaros empoleirados (VilaPerchedBirds) no DecorBack que levantam voo quando o jogador se aproxima.
+func perched_birds(x: float, y: float, count := 3) -> void:
+	var b := Node2D.new()
+	b.name = "Passaros%d" % room.get_node("DecorBack").get_child_count()
+	b.set_script(load("res://scripts/world/vila_perched_birds.gd"))
+	b.position = Vector2(x, y)
+	b.set("bird_count", count)
+	own(b, room.get_node("DecorBack"))
+
+## Gato de telhado (VilaRooftopCat) no DecorBack observando a rua abaixo.
+func rooftop_cat(x: float, y: float) -> void:
+	var cat := Node2D.new()
+	cat.name = "GatoDoTelhado"
+	cat.set_script(load("res://scripts/world/vila_rooftop_cat.gd"))
+	cat.position = Vector2(x, y)
+	own(cat, room.get_node("DecorBack"))
+
+## Laje rachada que cede ao pisar (VilaCrumblingSlab), canto superior esquerdo na coluna c, linha row.
+func crumbling_slab(c: int, row: int, width_tiles := 3) -> void:
+	var s := StaticBody2D.new()
+	s.name = "LajeQueCede%d" % room.get_child_count()
+	s.set_script(load("res://scripts/world/vila_crumbling_slab.gd"))
+	s.position = Vector2(cx(c), fy(row))
+	s.set("width_tiles", width_tiles)
+	own(s, room)
+
+## Sino/braseiro suspenso por corrente (VilaPogoBell) para encadear pogo + dash sobre abismos.
+func pogo_bell(c: int, row: int) -> void:
+	var b := Node2D.new()
+	b.name = "SinoPogo%d" % room.get_child_count()
+	b.set_script(load("res://scripts/world/vila_pogo_bell.gd"))
+	b.position = Vector2(mx(c), fy(row))
+	b.set("chain_height", fy(row) - fy(-1) + 16.0)
+	own(b, room)
+
+## Tira de espinhos (Spikes) apoiada no tabuleiro da ponte (dá para fazer pogo ou passar por cima).
+func bridge_spikes(c: int, floor_row: int, width_tiles := 6) -> void:
+	var sp := Node2D.new()
+	sp.name = "EspinhosPonte%d" % room.get_child_count()
+	sp.set_script(load("res://scripts/world/spikes.gd"))
+	sp.position = Vector2(cx(c), fy(floor_row))
+	sp.set("width_tiles", width_tiles)
+	own(sp, room)
+
+

@@ -75,7 +75,7 @@ Itens organizados por prioridade e área. Cada item deve ser pequeno o suficient
 - [x] (Arte) Tiras do golpe de misericórdia: 3 do player (Oco, Mariposa, Guardião) + "queda"/"levanta" de cada inimigo (`docs/05_ai_handoffs/prompts_arte_misericordia.md`)
 - [x] Parry estilo Souls (U / LB): janela 0,12 s, erro deixa vulnerável 0,5 s, custa 10 de stamina (metade volta ao acertar); Oco fica atordoado, Mariposa perde 60% da postura e é empurrada, Guardião perde 1/3 da postura e recua; investida/ascendente/onda não aparáveis (brilho laranja); dica na sala 2; `tests/parry_check.gd`
 - [x] (Arte) Tira do parry do Eco-Vagante (5 quadros: guarda, aparou ×2, errou ×2; linha 18 da folha) — `docs/05_ai_handoffs/prompts_arte_parry.md`
-- [ ] Técnicas (não ocupam espaço de Memória): leve carregado (estocada), pesado carregado (impacto)
+- [ ] Técnicas (não ocupam espaço de Memória): leve carregado (estocada), pesado carregado (impacto). Ensinadas por mestres mais adiante no jogo, com teste curto (`npcs_interativos.md` §1.4); + técnica combinada opcional
 - [ ] Ground Pound (no ar: S + K): habilidade de movimento, quebra piso selado e afunda placas
 - [ ] Machado do Carrasco e Lâminas Gêmeas (mais adiante, com a arte delas)
 
@@ -254,6 +254,13 @@ Itens organizados por prioridade e área. Cada item deve ser pequeno o suficient
 - [ ] Machado do Carrasco (Vila, com o mini-chefe Carrasco) e Lâminas Gêmeas (Cavernas, com o Lapidário): prompts de arte, integração
 - [ ] Magias que não são tiro (seção 4): uma por escola para começar
 - [ ] Relíquia Sede da Lâmina: golpe físico devolve mana (seção 5)
+- [ ] Marta, a Afinadora (`npcs_interativos.md` §1.5): encontro e quest nas Cavernas (Mina dos Lapidários), lugar no Santuário, afinação +1..+5 (`WeaponData` + `CombatCalculator`), item Lasca de Eco espalhado em lugares de backtracking
+- [x] Decidir a proposta de NPCs que participam (`docs/01_game_design/npcs_interativos.md`): aprovada em 19/12
+- [ ] Cássia: teste nas Cavernas (luta interrompida na metade, flag de encontro)
+- [ ] Fala da Dália que liga o porão do Carrasco ao filho (fase `carrasco_vencido`)
+- [ ] Brás: aparições cômicas e Preceitos (item de lore), nas áreas já prontas
+- [ ] Aliado roteirizado (Teo na Arquivista, Brás na Mãe-Mariposa): cena `ally`, AttackArea Layer 2/Mask 8, HurtBox Layer 4, cai e levanta
+- [ ] Sineta do Chamado: um NPC fixo (`ally_id`) por chefe com relação; Liriel no Senhor da Lótus, Cássia no Titã
 
 ---
 

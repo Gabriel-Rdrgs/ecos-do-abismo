@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="LoreData" format=3]
+
+[ext_resource type="Script" path="res://scripts/systems/lore_data.gd" id="1_lore"]
+
+[resource]
+script = ExtResource("1_lore")
+id = "vila_aviso_coletor"
+title = "Aviso na Porta Arrombada"
+text = "Ordem do Conclave: nenhum objeto dos Vagantes fica nas casas.
+Entregue ao Coletor antes do sino.
+
+(Riscado com carvão, noutra letra:)
+Não queimei. Está tudo no porão, com o número da porta."
+signature = "— rasgado na pressa"
