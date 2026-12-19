@@ -8,6 +8,8 @@ os quatro inimigos (menos a tira 2.3 do Eco Retido), o Cristal Vivo, as Lâminas
 quadros ou a forma, gere de novo numa conversa nova. Salve em `assets/source/cavernas/` com o nome indicado e me
 mande: cada imagem entra sozinha, e o que faltar continua com o desenho provisório.
 
+**Os prompts que ainda faltam estão juntos em `prompts_arte_cavernas_ultimos.md`.**
+
 ## Lista (marque conforme for gerando)
 
 | Prioridade | O quê | Quantas imagens |
