@@ -105,7 +105,7 @@ implementadas. A proposta é que elas sejam **ensinadas por gente**, não achada
 nas Cavernas); a técnica combinada **entra, opcional**; cada mestre ensina com um **teste curto na sala**, sem custo
 de Eco.
 
-| Técnica | Mestre | Onde (proposta) | O teste para aprender |
+| Técnica | Mestre | Onde ✅ | O teste para aprender |
 |---|---|---|---|
 | **Estocada** (segurar J) | **Mestra Isolda**, ex-instrutora de esgrima do Conclave, que largou a ordem quando mandaram queimar o primeiro livro | **Fortaleza da Lótus**, no pátio de treino abandonado (ou na Biblioteca Queimada, perto do atalho para o Santuário). Ela voltou ao lugar de onde fugiu, mas não entra na Fortaleza | atravessar 3 vãos curtos usando a Estocada, sem tocar no chão (ela ensina no caminho) |
 | **Impacto** (segurar L) | **Gorm, o Quebra-Pedra**, um entalhador da era dos Colossos que quebra pedra para achar os rostos deles | **Vale dos Colossos Caídos**, trabalhando no rosto de um Colosso deitado | quebrar 3 pisos rachados e atordoar um inimigo de pedra com o Impacto |
@@ -121,7 +121,7 @@ domina. As salas de teste entram junto com essas áreas.
   e quem guarda o silêncio também perde.
 - **Custo:** o teste, não Eco. Aprender não deve competir com subir de nível.
 
-### 1.5 O ferreiro — **Marta, a Afinadora**
+### 1.5 O ferreiro — **Marta, a Afinadora** ✅ (dev, 19/12)
 - **O problema de lore:** a espada do Vagante é **espectral** (planejamento_futuro §3.3: o eco "aprende a forma" da
   arma). Um ferreiro de metal não faz sentido.
 - **A solução:** Marta não forja, ela **afina** o eco da arma. É uma ex-Lapidária dos Oráculos (os que cortavam
@@ -193,7 +193,8 @@ Nenhuma layer nova: o aliado reusa as layers 2 e 4. Isso fica registrado no `tec
 4. ✅ **Brás** (dev, 19/12): figura cômica que, num momento sério, decide tornar verdade a própria lenda e ajuda
    contra um chefe. Falta decidir: **qual chefe** (proposta: a Mãe-Mariposa) e **o gatilho** da virada.
 5. ✅ **Mestres das Técnicas** (dev, 19/12): mais para a frente no jogo (proposta: Isolda na Fortaleza da Lótus,
-   Gorm no Vale dos Colossos), teste curto na sala, técnica combinada opcional. Falta confirmar os dois lugares.
-6. **Marta, a Afinadora**: a afinação +1..+5 com Lascas de Eco, no lugar de um ferreiro de metal?
+   Gorm no Vale dos Colossos), teste curto na sala, técnica combinada opcional. Lugares confirmados.
+6. ✅ **Marta, a Afinadora** (dev, 19/12): aprovada como está (+1..+5, Lascas de Eco + Eco, Lasca Pura no +5);
+   encontrada nas Cavernas (Mina dos Lapidários), depois sobe ao Santuário.
 7. **Relações chefe ↔ NPC** da tabela 1.6: alguma muda o que o dev já tem em mente para a Dália, a Elowen ou a Liriel?
 8. **Ordem** da seção 3.
