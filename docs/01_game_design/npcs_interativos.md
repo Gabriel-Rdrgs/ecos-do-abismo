@@ -18,10 +18,16 @@ O tema 5 do roteiro diz: *"o eco só atravessa o abismo porque alguém respondeu
 primeira luz."* Hoje o jogo diz isso só nas falas. A proposta é que ele também **se jogue**:
 
 - **Sineta do Chamado** (proposta). É um sino pequeno que fica na porta de alguns chefes, um eco do sino da Ilma.
-  Tocá-lo antes da luta **chama um NPC com quem o Vagante tem laço** para lutar junto. É opcional, não custa nada e
-  não tira recompensa. Pedir ajuda nunca é punido.
-- Só responde quem o jogador **ajudou antes**: a quest daquele NPC feita, ou um passo dela. O vínculo vai nos dois
-  sentidos (roteiro §0): ele ajudou, agora é ajudado.
+  Tocá-la antes da luta chama um aliado. É opcional, não custa nada e não tira recompensa. Pedir ajuda nunca é punido.
+- ✅ **Regra do dev (19/12): um NPC por chefe, e só onde existe relação.**
+  - A Sineta só existe nos chefes que **têm relação com um NPC**. Nos outros chefes não há sineta.
+  - Cada sineta chama **um único NPC, sempre o mesmo**: o que tem a ver com aquele chefe. O jogador não escolhe
+    quem vem. A ajuda faz parte da história daquela luta, não é um menu de invocações.
+  - Esse NPC só responde se o jogador **o ajudou antes**: a quest dele feita, ou um passo dela. O vínculo vai nos dois
+    sentidos (roteiro §0): ele ajudou, agora é ajudado. Sem esse laço, a sineta toca e ninguém vem; a luta segue
+    normal, sem punição.
+  - Quem entra na luta **por conta própria** (Teo na Arquivista, Brás na Mãe-Mariposa) não usa a sineta: é uma
+    decisão do personagem, roteirizada, e também é um NPC só por chefe.
 - Um aliado **não morre**. Quando a vida dele acaba, ele **cai e se levanta** depois de alguns segundos, mais
   devagar ("já levanto, já, já levanto"). É a metáfora do jogo: cair faz parte.
 - Isso alimenta os **finais** (laços × esquecimento, roteiro §5.1): cada aliado que respondeu ao chamado conta como laço.
@@ -130,7 +136,7 @@ Os chefes deixam de ser só monstros quando alguém os conhecia:
 | **Senhor da Lótus** (Fortaleza) | **Liriel** | o superior dela, que mandou queimar. Se o arco da Liriel está adiantado, ela **responde à Sineta** e, na fase 2, reza: ela não ataca, só cura o jogador uma vez (um rito de verdade, não um apagar) |
 | **Mãe-Mariposa** (Ninhal) | **Brás** | ele entra na luta por conta própria, sem a Sineta (1.3) |
 | **Titã das Chamas** (Abismo) | **Cássia** | aliada pela Sineta (1.1) |
-| **Eco Primordial** (Núcleo) | **todos os laços** | os aliados que responderam ao longo do jogo **aparecem como ecos** em um momento da fase final. Quanto mais laços, mais vozes. É a imagem do tema 5 |
+| **Eco Primordial** (Núcleo) | **todos os laços** | **sem sineta.** Ninguém luta junto. Os laços aparecem só como **vozes/ecos** num momento da fase final: quanto mais laços, mais vozes. É a imagem do tema 5 (❓ dev: mantém essa exceção, ou o chefe final fica sem nenhum NPC?) |
 
 ### 1.7 Outras categorias (menores, para o futuro)
 - **O Escrivão de Ecos** (bestiário): anota cada inimigo vencido. Com X abates, revela a fraqueza dele (parry, pogo,
@@ -150,7 +156,7 @@ Os chefes deixam de ser só monstros quando alguém os conhecia:
 | **Afinação de armas** | níveis +1..+5 | `WeaponData` ganha nível, `CombatCalculator` aplica o bônus, item Lasca de Eco, tela da Marta | médio |
 | **NPC em vários lugares** | o mesmo NPC muda de sala conforme o jogo | uma tabela "onde está X agora" lida pelo `NpcSpot` (já existe), fases no `NpcTalks` / `TalkPhase` (já existem) | pequeno |
 | **Aliado em combate** | NPC que luta junto | uma cena `ally` com IA simples. A AttackArea usa a **Layer 2 / Mask 8** (a mesma do ataque do player, então acerta a HurtBox do inimigo). A HurtBox usa a **Layer 4** (os ataques inimigos já acertam). Dano pelo `CombatCalculator`. Cai e levanta, não morre | grande |
-| **Sineta do Chamado** | chama o aliado | um objeto interativo na porta do chefe, que lê as flags de laço | pequeno (depois do aliado) |
+| **Sineta do Chamado** | chama o aliado | um objeto interativo na porta do chefe, com **um** NPC fixo no Inspector (`ally_id`) e a flag de laço que ele exige | pequeno (depois do aliado) |
 | **NPC-chefe que não morre** | Cássia | o chefe termina em "render-se" (flag), não em morte, e o NPC aparece em outro lugar | médio (usa o sistema de chefe atual) |
 
 Nenhuma layer nova: o aliado reusa as layers 2 e 4. Isso fica registrado no `tech_design.md` quando for feito.
@@ -171,7 +177,8 @@ Nenhuma layer nova: o aliado reusa as layers 2 e 4. Isso fica registrado no `tec
 
 ## 4. Decisões para o dev
 
-1. **Sineta do Chamado** (pedir ajuda antes do chefe): entra? Ela é o coração da proposta.
+1. **Sineta do Chamado**: ✅ regra (dev, 19/12): um NPC fixo por chefe, só nos chefes com relação. Falta aprovar a
+   sineta em si e a lista de chefes com sineta: **Senhor da Lótus → Liriel** e **Titã das Chamas → Cássia**.
 2. **Cássia** (rival, chefe e aliada): aprovada? O nome, as três lutas, as áreas (Vila ou Cavernas → Cidade → Abismo).
 3. **Teo** (o medroso que entra na luta da Arquivista): aprovado?
 4. ✅ **Brás** (dev, 19/12): figura cômica que, num momento sério, decide tornar verdade a própria lenda e ajuda
