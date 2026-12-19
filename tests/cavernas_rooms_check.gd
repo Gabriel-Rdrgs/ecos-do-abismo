@@ -3,7 +3,7 @@ extends SceneTree
 ## Teste das salas das Cavernas de Cristal (K1–K8), sem jogar: as cenas abrem, as portas e os poços apontam
 ## para salas e entradas que existem (e as duas pontas combinam), o player e as entradas não nascem dentro da
 ## pedra, nada flutua (as regras do ruinas_v2_route_check), as travas estão no lugar e os cristais que repetem
-## vozes (um por sala, frases diferentes) falam quando o player chega, uma vez só.
+## vozes (um por sala, frases diferentes) falam quando o player chega, uma vez só; os lugares de NPC ficam vazios.
 ## Como rodar (na raiz do projeto):
 ##     godot --headless --path . -s res://tests/cavernas_rooms_check.gd
 
@@ -41,6 +41,7 @@ func _run() -> void:
 				check(_entries_of(target).has(entry), "%s/%s: a entrada \"%s\" existe em %s" % [scene, x.name, entry, target.get_file()])
 		room.free()
 	_check_traps()
+	await _check_npc_spots()
 	await _check_echo_crystals()
 	var rules: Object = load("res://tests/ruinas_v2_route_check.gd").new()
 	for scene: String in ROOMS:
@@ -151,6 +152,25 @@ func _check_echo_crystals() -> void:
 	player.queue_free()
 	crystal.queue_free()
 	await _frames(2)
+
+## Os lugares de NPC das Cavernas ficam vazios até o arco de cada um chegar (o chat A põe os NPCs): o
+## NpcSpot cria o NPC de quem estiver na lista dele, então o id do lugar não pode ser o de um NPC do Santuário
+## (com "elowen", a Elowen da biblioteca aparecia no Salão dos Espelhos desde o começo).
+func _check_npc_spots() -> void:
+	var expected := {"cavernas_01_galeria.tscn": &"calamo", "cavernas_04_laboratorio.tscn": &"nara",
+		"cavernas_06_espelhos.tscn": &"elowen_espelhos"}
+	for scene: String in expected:
+		var room: Node = load(DIR + scene).instantiate()
+		root.add_child(room)
+		await _frames(2)
+		var spots := room.find_children("*", "NpcSpot", true, false)
+		check(spots.size() == 1 and spots[0].get("npc_id") == expected[scene],
+			"%s: um lugar de NPC (%s)" % [scene, expected[scene]])
+		for spot: Node in spots:
+			check(spot.get_child_count() == 0, "%s: o lugar %s está vazio (nenhum NPC aparece antes do arco)"
+				% [scene, spot.get("npc_id")])
+		room.queue_free()
+		await _frames(2)
 
 func _frames(n: int) -> void:
 	for i in n:

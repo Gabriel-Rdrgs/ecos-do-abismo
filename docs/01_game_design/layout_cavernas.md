@@ -581,7 +581,7 @@ Portas, poços, Sopro do Eco, letreiros, lápides e decoração ficam no código
 | **Cristal da Investida, escuro, gelo** | sólido com arte própria (`X`, `Z`); o escuro reaproveita a névoa que empurra das Ruínas, se existir, ou uma zona sólida invisível com névoa preta. Nenhum abre nesta rodada | `scripts/world/cavernas_*.gd` |
 | **Cristal que repete vozes** | `CavernasEchoCrystal`: quando o player chega perto, toca um sussurro e mostra **uma frase curta** (legenda, como as falas) uma vez por visita. 4–6 frases para a área, escritas depois (seção 8) | `scripts/world/cavernas_echo_crystal.gd` |
 | **Portão de cristal** | sólido; some (com som e lascas) quando a flag do Lapidário vencido estiver no save | `scripts/world/cavernas_crystal_gate.gd` |
-| **Lugar de NPC** | `NpcSpot` (já existe) com `npc_id = "nara"` (K4) e `"elowen"` (K6), vazios. O chat A põe os NPCs | gerador |
+| **Lugar de NPC** | `NpcSpot` (já existe) com `npc_id = "nara"` (K4) e `"elowen_espelhos"` (K6; não `"elowen"`, que o `NpcSpot` preenche com a Elowen da biblioteca), vazios. O chat A põe os NPCs | gerador |
 | **Inimigos e chefes** | Golem, Eco Retido, Prisma, Lapidário, Cristal Vivo, como **subclasses** de `EnemyBase` (não mexo nele; o ritmo "segurado" usa o que o chat B acrescentar, ou fica na subclasse) | `scripts/enemy/cavernas_*.gd` |
 | **Garra (lado do chefe)** | a cerimônia, a habilidade `"garra"` na lista de habilidades do save (`abilities`, como o Dash) e a dica | K7 |
 | **Garra (lado do player)** | agarrar, escorregar, pular da parede (✅ 18/12, `scripts/player/player_claw.gd`, teste `garra_check`) | `scripts/player/` |

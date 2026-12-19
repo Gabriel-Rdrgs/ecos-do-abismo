@@ -103,7 +103,8 @@ func _run() -> void:
 	shaft_up(20, 23, -3, "cavernas_04_laboratorio.tscn", "dos_espelhos", "do_laboratorio")
 	echo_draft(20, 23, fy(2), fy(-4))
 	shaft_down(64, 67, 14, "cavernas_08_descida.tscn", "dos_espelhos", "da_descida", -1)
-	npc_spot("LugarElowen", &"elowen", "espelho", 36, 14)
+	# id próprio: com "elowen" o NpcSpot punha a Elowen do Santuário aqui desde o começo; a etapa 4 usa este
+	npc_spot("LugarElowen", &"elowen_espelhos", "espelho", 36, 14)
 	echo_crystal("k6", 60, 14)
 	crystals([[6, 14, false], [30, 14, false], [70, 14, false], [10, 0, true]])
 	finish("cavernas_06_espelhos.tscn", 72, fy(-4), fy(18))

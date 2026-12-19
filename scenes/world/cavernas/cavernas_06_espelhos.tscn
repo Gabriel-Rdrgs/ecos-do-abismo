@@ -101,7 +101,7 @@ skin = "cavernas"
 [node name="LugarElowen" type="Node2D" parent="Decor" unique_id=1198515877]
 position = Vector2(1168, 459)
 script = ExtResource("9_b72kt")
-npc_id = &"elowen"
+npc_id = &"elowen_espelhos"
 kind = "espelho"
 
 [node name="CristalQueFala" type="Area2D" parent="Decor" unique_id=807974939]
