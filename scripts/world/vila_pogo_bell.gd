@@ -8,11 +8,12 @@ class_name VilaPogoBell
 @export var chain_height: float = 240.0
 @export var hit_size: Vector2 = Vector2(54.0, 48.0)
 
+const TEX_PATH := "res://assets/sprites/world/vila/sino_pogo_ponte.png"
 const IRON_DARK := Color(0.14, 0.13, 0.15)
-const IRON_MID := Color(0.28, 0.26, 0.29)
 const IRON_RIM := Color(0.44, 0.40, 0.36)
 const EMBER := Color(1.0, 0.66, 0.26)
 
+var _tex: Texture2D = null
 var _hurt_box: HurtBox
 var _swing_angle: float = 0.0
 var _swing_vel: float = 0.0
@@ -20,6 +21,8 @@ var _flash: float = 0.0
 var _time: float = 0.0
 
 func _ready() -> void:
+	if ResourceLoader.exists(TEX_PATH):
+		_tex = load(TEX_PATH)
 	_time = fmod(absf(global_position.x) * 0.023, TAU)
 	_hurt_box = HurtBox.new()
 	_hurt_box.name = "HurtBox"
@@ -53,39 +56,25 @@ func _process(delta: float) -> void:
 	queue_redraw()
 
 func _draw() -> void:
-	# Corrente vertical presa acima até o sino
 	var pivot := Vector2(0.0, -chain_height)
 	var bell_pos := pivot + Vector2(sin(_swing_angle), cos(_swing_angle)) * chain_height
 	var links := int(chain_height / 14.0)
 	for i in range(links):
 		var t0 := float(i) / float(maxi(links, 1))
 		var t1 := float(i + 1) / float(maxi(links, 1))
-		var p0 := pivot.lerp(bell_pos + Vector2(0.0, -18.0), t0)
-		var p1 := pivot.lerp(bell_pos + Vector2(0.0, -18.0), t1)
+		var p0 := pivot.lerp(bell_pos + Vector2(0.0, -20.0), t0)
+		var p1 := pivot.lerp(bell_pos + Vector2(0.0, -20.0), t1)
 		draw_line(p0, p1, IRON_DARK, 3.6, true)
 		if i % 2 == 0:
 			draw_line(p0, p1, IRON_RIM, 1.4, true)
 
 	# Halo quente suave indicando alvo de pogo interativo
-	var glow_a := 0.16 + 0.05 * sin(_time * 3.2) + 0.28 * _flash
-	draw_circle(bell_pos, 26.0 + 8.0 * _flash, Color(EMBER, glow_a))
+	var glow_a := 0.18 + 0.05 * sin(_time * 3.2) + 0.30 * _flash
+	draw_circle(bell_pos + Vector2(0.0, 4.0), 28.0 + 8.0 * _flash, Color(EMBER, glow_a))
 
-	# Corpo do sino/braseiro de ferro forjado
-	var bell_poly := PackedVector2Array([
-		bell_pos + Vector2(-9.0, -16.0),
-		bell_pos + Vector2(9.0, -16.0),
-		bell_pos + Vector2(16.0, 8.0),
-		bell_pos + Vector2(19.0, 14.0),
-		bell_pos + Vector2(-19.0, 14.0),
-		bell_pos + Vector2(-16.0, 8.0),
-	])
-	draw_colored_polygon(bell_poly, IRON_MID.lerp(EMBER, _flash * 0.35))
-	draw_polyline(PackedVector2Array([
-		bell_poly[0], bell_poly[1], bell_poly[2], bell_poly[3], bell_poly[4], bell_poly[5], bell_poly[0]
-	]), IRON_DARK, 2.2, true)
-	# Aro superior + núcleo em brasa (lê imediatamente no meio da névoa)
-	draw_circle(bell_pos + Vector2(0.0, -18.0), 4.5, IRON_RIM)
-	draw_rect(Rect2(bell_pos.x - 10.0, bell_pos.y - 4.0, 20.0, 8.0), Color(EMBER, 0.85 + 0.15 * _flash))
-	draw_rect(Rect2(bell_pos.x - 10.0, bell_pos.y - 4.0, 20.0, 8.0), IRON_DARK, false, 1.4)
-	# Badalo embaixo
-	draw_circle(bell_pos + Vector2(0.0, 16.0), 3.6, IRON_RIM)
+	if _tex != null:
+		var sz := _tex.get_size() * 0.52
+		var tint := Color.WHITE.lerp(Color(1.35, 1.15, 0.85), _flash)
+		draw_set_transform(bell_pos, -_swing_angle * 1.6, Vector2.ONE)
+		draw_texture_rect(_tex, Rect2(-sz * 0.5, sz), false, tint)
+		draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)

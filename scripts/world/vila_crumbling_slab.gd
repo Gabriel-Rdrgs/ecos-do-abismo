@@ -115,33 +115,23 @@ func _spawn_dust(strength: float) -> void:
 	dust.set("strength", strength)
 	parent.add_child(dust)
 
+const TEX_PATH := "res://assets/sprites/world/vila/laje_rachada.png"
+
+var _tex: Texture2D = null
+
 func _draw() -> void:
 	if _alpha <= 0.01:
 		return
+	if _tex == null and ResourceLoader.exists(TEX_PATH):
+		_tex = load(TEX_PATH)
 	var w := width_tiles * TILE
 	var o := _shake_offset + Vector2(0.0, _fall_y)
+	if _tex != null:
+		var h := w * _tex.get_height() / float(_tex.get_width())
+		var tint := Color(1.0, 1.0, 1.0, _alpha)
+		if _state == State.SHAKING:
+			tint = Color(1.12, 0.96, 0.84, _alpha)
+		draw_texture_rect(_tex, Rect2(o.x - 1.0, o.y - 1.0, w + 2.0, h), false, tint)
+		return
 	var stone := Color(0.53, 0.48, 0.42, _alpha)
-	var stone_top := Color(0.66, 0.60, 0.52, _alpha)
-	var stone_dark := Color(0.28, 0.25, 0.22, _alpha)
-	var outline := Color(0.10, 0.09, 0.08, _alpha * 0.95)
-	var crack := Color(0.12, 0.10, 0.09, _alpha * 0.9)
-	var warn := Color(0.96, 0.64, 0.26, _alpha * (0.65 if _state == State.SHAKING else 0.0))
-
-	# Blocos quebradiços da laje
-	var seg_w := w / float(width_tiles)
-	for i in width_tiles:
-		var r := Rect2(o.x + i * seg_w + 1.0, o.y, seg_w - 2.0, SLAB_H - (3.0 if i % 2 == 1 else 1.0))
-		draw_rect(r, stone)
-		draw_rect(Rect2(r.position.x, r.position.y, r.size.x, 4.0), stone_top)
-		draw_rect(Rect2(r.position.x, r.end.y - 4.0, r.size.x, 4.0), stone_dark)
-		draw_rect(r, outline, false, 1.5)
-		# Rachadura diagonal bem legível (sinaliza visualmente que cede ao pisar)
-		var cx := r.position.x + r.size.x * 0.48
-		var pts := PackedVector2Array([
-			Vector2(cx - 3.0, r.position.y + 1.0),
-			Vector2(cx + 2.0, r.position.y + 8.0),
-			Vector2(cx - 2.0, r.end.y - 2.0),
-		])
-		draw_polyline(pts, crack, 1.8, true)
-		if warn.a > 0.01:
-			draw_polyline(pts, warn, 1.1, true)
+	draw_rect(Rect2(o.x, o.y, w, SLAB_H), stone)

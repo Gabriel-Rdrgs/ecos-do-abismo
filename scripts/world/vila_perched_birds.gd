@@ -8,15 +8,20 @@ class_name VilaPerchedBirds
 @export var spread_x: float = 26.0
 @export var scare_distance: float = 128.0
 
-const BODY_COLOR := Color(0.16, 0.15, 0.17)
-const WING_COLOR := Color(0.24, 0.23, 0.26)
-const BEAK_COLOR := Color(0.68, 0.56, 0.34)
+const TEX_PERCHED := "res://assets/sprites/world/vila/passaro_vila.png"
+const TEX_FLYING := "res://assets/sprites/world/vila/passaro_vila_voo.png"
 
+var _tex_perched: Texture2D = null
+var _tex_flying: Texture2D = null
 var _birds: Array[Dictionary] = []
 var _scared: bool = false
 var _time: float = 0.0
 
 func _ready() -> void:
+	if ResourceLoader.exists(TEX_PERCHED):
+		_tex_perched = load(TEX_PERCHED)
+	if ResourceLoader.exists(TEX_FLYING):
+		_tex_flying = load(TEX_FLYING)
 	_birds.clear()
 	var n := clampi(bird_count, 1, 5)
 	for i in n:
@@ -62,7 +67,7 @@ func _process(delta: float) -> void:
 				if Vector2(b["pos"]).y < -150.0:
 					b["alpha"] = maxf(0.0, float(b["alpha"]) - delta * 1.3)
 		else:
-			# Pequenos movimentos de cabeça/pulinho parado
+			# Pequenos movimentos de pulinho parado
 			var cycle := fmod(_time + float(b["phase"]), 3.4)
 			b["hop_t"] = sin(cycle * PI / 0.22) * 3.0 if cycle < 0.22 else 0.0
 	if any_visible:
@@ -77,24 +82,16 @@ func _draw() -> void:
 			continue
 		var p: Vector2 = b["pos"] + Vector2(0.0, -float(b["hop_t"]))
 		var f: float = b["facing"]
-		var body_col := Color(BODY_COLOR, a)
-		var wing_col := Color(WING_COLOR, a)
-		var beak_col := Color(BEAK_COLOR, a)
+		var tex := _tex_flying if bool(b["flying"]) else _tex_perched
+		if tex == null:
+			continue
+		var sz := tex.get_size() * 0.48
 		if bool(b["flying"]):
-			var flap := sin(_time * 24.0 + float(b["phase"])) * 9.0
-			draw_circle(p, 4.4, body_col)
-			draw_line(p + Vector2(-1.0 * f, -1.0), p + Vector2(-9.0 * f, -3.5 + flap), wing_col, 2.6, true)
-			draw_line(p + Vector2(1.0 * f, -1.0), p + Vector2(8.0 * f, -4.5 - flap * 0.7), wing_col, 2.4, true)
+			var flap := 1.0 + 0.16 * sin(_time * 22.0 + float(b["phase"]))
+			var dw := sz.x * f
+			var dh := sz.y * flap
+			draw_texture_rect(tex, Rect2(p + Vector2(-dw * 0.5, -dh * 0.65), Vector2(dw, dh)), false, Color(1, 1, 1, a))
 		else:
-			# Pássaro empoleirado (corpo + cabeça + cauda + bico)
-			draw_colored_polygon(PackedVector2Array([
-				p + Vector2(-6.5 * f, -2.0),
-				p + Vector2(-2.5 * f, -7.8),
-				p + Vector2(5.0 * f, -6.5),
-				p + Vector2(3.2 * f, -1.2),
-			]), body_col)
-			draw_circle(p + Vector2(4.2 * f, -8.6), 3.3, body_col)
-			draw_line(p + Vector2(-5.5 * f, -3.2), p + Vector2(-11.0 * f, -0.5), wing_col, 2.2, true)
-			draw_line(p + Vector2(6.8 * f, -8.4), p + Vector2(9.8 * f, -7.6), beak_col, 1.6, true)
-			draw_line(p + Vector2(-0.8, -1.2), p + Vector2(-0.8, 0.6), body_col, 1.2)
-			draw_line(p + Vector2(2.0, -1.2), p + Vector2(2.0, 0.6), body_col, 1.2)
+			var dw := sz.x * f
+			var dh := sz.y
+			draw_texture_rect(tex, Rect2(p + Vector2(-dw * 0.5, -dh + 2.0), Vector2(dw, dh)), false, Color(1, 1, 1, a))
