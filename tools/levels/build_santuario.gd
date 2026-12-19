@@ -55,7 +55,7 @@ func _run() -> void:
 	#     (Elowen) e um 4º lugar em cima. Saídas: poço no chão (S1), porta de cima à esquerda (S3), porta de
 	#     baixo à direita (S4), poço no teto da base da torre (S5).
 	begin_room("Santuario02Praca", "02_praca.txt")
-	colossus(66, 12)
+	colossus(66, 12, "", Color(0.84, 0.83, 0.79), Color(0.84, 0.82, 0.77, 0.25))
 	shaft_down(52, 55, 24, "santuario_01_escada.tscn", "da_praca", "da_escada", 1)
 	shaft_up(116, 119, 1, "santuario_05_torre.tscn", "da_praca", "da_torre")
 	echo_draft(116, 119, fy(12), fy(-6))

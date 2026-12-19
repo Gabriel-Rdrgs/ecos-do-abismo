@@ -333,7 +333,7 @@ func deco(file: String, x: float, y: float, back := false) -> void:
 
 ## Colosso semienterrado (cena Colossus, 10 x 12 tiles; degraus à direita, costas lisas à esquerda) com o canto de cima à esquerda em (c0, top_row).
 ## Não entra no mapa ASCII: a colisão é da própria cena (deixe essas células vazias no mapa).
-func colossus(c0: int, top_row: int, variant := "") -> void:
+func colossus(c0: int, top_row: int, variant := "", tint := Color.WHITE, mist := Color(0.76, 0.79, 0.84, 0.22)) -> Node:
 	var parent := room.get_node("Colossi")
 	var col: Node = inst("res://scenes/world/colossus.tscn", parent, "Colosso%d" % (parent.get_child_count() + 1),
 		Vector2(cx(c0), fy(top_row)))
@@ -342,6 +342,21 @@ func colossus(c0: int, top_row: int, variant := "") -> void:
 		art = "res://assets/sprites/world/ruinas/colosso_enterrado.png"
 	if ResourceLoader.exists(art):
 		col.set("art", load(art))
+	col.set("tint", tint)
+	col.set("mist_color", mist)
+	# Entulho integrado nas duas pontas da base: esconde a transição reta do recorte do sprite
+	var floor_y := fy(top_row + 12)
+	deco("deco_entulho.png", cx(c0 + 10) - 8.0, floor_y)
+	var r_rubble := room.get_node("Decor").get_child(room.get_node("Decor").get_child_count() - 1) as CanvasItem
+	if r_rubble != null:
+		r_rubble.modulate = tint.lerp(Color.WHITE, 0.15)
+	deco("deco_entulho.png", cx(c0) + 12.0, floor_y)
+	var l_rubble := room.get_node("Decor").get_child(room.get_node("Decor").get_child_count() - 1) as Sprite2D
+	if l_rubble != null:
+		l_rubble.flip_h = true
+		l_rubble.scale = Vector2(0.42, 0.42)
+		l_rubble.modulate = tint.lerp(Color.WHITE, 0.1)
+	return col
 
 ## Decoração pendurada (estandarte): o topo fica em `ceiling_y` (a face de baixo do teto).
 func hang(file: String, x: float, ceiling_y: float) -> void:

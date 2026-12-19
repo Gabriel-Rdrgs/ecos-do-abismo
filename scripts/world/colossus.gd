@@ -44,6 +44,20 @@ const OUTLINE := Color(0.14, 0.14, 0.16)
 	set(value):
 		flip_h = value
 		queue_redraw()
+## Tonalidade da área (ex.: cinza-azulado frio nas Ruínas, arenito suave no Santuário).
+@export var tint: Color = Color.WHITE:
+	set(value):
+		tint = value
+		queue_redraw()
+## Névoa sutil na base para integrar a estátua gigante ao ar da sala.
+@export var mist_color: Color = Color(0.76, 0.79, 0.84, 0.22):
+	set(value):
+		mist_color = value
+		queue_redraw()
+@export var shadow_color: Color = Color(0.05, 0.06, 0.08, 0.50):
+	set(value):
+		shadow_color = value
+		queue_redraw()
 
 func _ready() -> void:
 	if Engine.is_editor_hint() or has_node("Body"):
@@ -114,10 +128,27 @@ static func top_row(col: int) -> int:
 func _draw() -> void:
 	var size := Vector2(WIDTH * TILE, HEIGHT * TILE)
 	if art != null:
-		var rect := Rect2(Vector2.ZERO, size)
+		# Sombra de contato larga no piso (ancora o peso da estátua gigante no chão)
+		for i in 3:
+			var pad := 16.0 - float(i) * 5.0
+			var h := 14.0 - float(i) * 3.5
+			var a := shadow_color.a * (0.28 + float(i) * 0.24)
+			draw_rect(Rect2(Vector2(-pad, size.y - h * 0.55), Vector2(size.x + pad * 2.0, h)),
+				Color(shadow_color.r, shadow_color.g, shadow_color.b, a))
+		# Afunda a base 6 px para dentro do piso de tijolos (sem cara de recorte pousado por cima)
+		var rect := Rect2(Vector2(0.0, 6.0), size)
 		if flip_h:
-			rect = Rect2(Vector2(size.x, 0), Vector2(-size.x, size.y))
-		draw_texture_rect(art, rect, false)
+			rect = Rect2(Vector2(size.x, 6.0), Vector2(-size.x, size.y))
+		draw_texture_rect(art, rect, false, tint)
+		# Vinheta sutil de névoa/poeira na base (integra a pedra ao ar da sala)
+		if mist_color.a > 0.01:
+			var bands := 6
+			var band_h := 14.0
+			for b in bands:
+				var frac := 1.0 - float(b) / float(bands)
+				var y := size.y + 4.0 - float(b + 1) * band_h
+				draw_rect(Rect2(Vector2(-8.0, y), Vector2(size.x + 16.0, band_h)),
+					Color(mist_color.r, mist_color.g, mist_color.b, mist_color.a * frac * frac))
 		return
 	_draw_placeholder()
 
