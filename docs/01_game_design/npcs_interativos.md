@@ -82,10 +82,10 @@ Dois papéis diferentes:
 - **A virada (decisão do dev, 19/12): Brás torna verdade o que diz.** Num momento sério do jogo, ele percebe que
   não dá para viver só da própria história contada. Deixa de contar a lenda e decide **ser** ela: entra numa luta de
   chefe para ajudar o Vagante.
-  - **O gatilho (proposta):** o jogador o encontra na porta do chefe, sozinho e sem plateia, depois de ouvir alguém
+  - **O gatilho ✅:** o jogador o encontra na porta do chefe, sozinho e sem plateia, depois de ouvir alguém
     rir dele (ou de o Vagante salvá-lo pela última vez). Pela primeira vez, ele não tem preceito nenhum para dizer.
     *"Todo mundo sabe que é mentira. Eu também sei. Então só sobra um jeito de ela ser verdade."*
-  - **O chefe (proposta): a Mãe-Mariposa (Ninhal de Cinza).** Brás passou o jogo cercado de Mariposas e se gabando de
+  - **O chefe ✅: a Mãe-Mariposa (Ninhal de Cinza).** Brás passou o jogo cercado de Mariposas e se gabando de
     ter vencido "a mãe de todas elas". Agora ele vai até ela de verdade. Ele não é chamado pela Sineta: **chega
     sozinho**, no meio da luta, porque foi decisão dele.
   - **Na luta:** ele é fraco e assustado, mas fiel ao jeito dele. Grita os preceitos como gritos de guerra e puxa a
@@ -189,9 +189,9 @@ Nenhuma layer nova: o aliado reusa as layers 2 e 4. Isso fica registrado no `tec
 1. **Sineta do Chamado**: ✅ regra (dev, 19/12): um NPC fixo por chefe, só nos chefes com relação. Falta aprovar a
    sineta em si e a lista de chefes com sineta: **Senhor da Lótus → Liriel** e **Titã das Chamas → Cássia**.
 2. **Cássia** (rival, chefe e aliada): aprovada? O nome, as três lutas, as áreas (Vila ou Cavernas → Cidade → Abismo).
-3. **Teo** (o medroso que entra na luta da Arquivista): aprovado?
+3. ✅ **Teo** (dev, 19/12): aprovado como está. É o primeiro aliado roteirizado a ser feito.
 4. ✅ **Brás** (dev, 19/12): figura cômica que, num momento sério, decide tornar verdade a própria lenda e ajuda
-   contra um chefe. Falta decidir: **qual chefe** (proposta: a Mãe-Mariposa) e **o gatilho** da virada.
+   contra um chefe. Chefe: **Mãe-Mariposa** ✅; gatilho: sozinho na porta do chefe, sem plateia ✅.
 5. ✅ **Mestres das Técnicas** (dev, 19/12): mais para a frente no jogo (proposta: Isolda na Fortaleza da Lótus,
    Gorm no Vale dos Colossos), teste curto na sala, técnica combinada opcional. Lugares confirmados.
 6. ✅ **Marta, a Afinadora** (dev, 19/12): aprovada como está (+1..+5, Lascas de Eco + Eco, Lasca Pura no +5);
