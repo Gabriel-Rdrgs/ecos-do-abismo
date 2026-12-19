@@ -169,7 +169,10 @@ func _draw_art() -> void:
 			var pulse := 0.11 + 0.04 * sin(_flicker)
 			draw_circle(Vector2(win_cx, win_cy), slice * 0.45, Color(LIGHT, pulse))
 	# Fresta fina de luz quente sob a porta fechada (sinal de vela/lareira acesa lá dentro)
-	_draw_under_door_light(width * 0.14, 24.0)
+	if windows >= 3:
+		_draw_under_door_light(width * 0.28, width * 0.14)
+	else:
+		_draw_under_door_light(-width * 0.17, width * 0.17)
 
 func _draw_under_door_light(door_cx: float, slit_w: float) -> void:
 	var pulse := 0.78 + 0.22 * sin(_flicker * 1.15)

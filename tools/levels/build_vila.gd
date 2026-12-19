@@ -50,20 +50,20 @@ func _run() -> void:
 	watchtower(cx(61), 12)
 	room.get_node("DecorBack").move_child(room.get_node("DecorBack/SustentacaoPoterna"), -1)
 	moth(12, 7) # atraída pelas janelas acesas da primeira casa
-	var f_v1_a := facade(8, 12)
-	wall_lantern(f_v1_a, -72.0, -76.0)
-	chimney_smoke(f_v1_a, Vector2(36.0, -104.0))
-	var f_v1_b := facade(22, 12, 4, 2)
-	chimney_smoke(f_v1_b, Vector2(-24.0, -142.0))
-	var f_v1_c := facade(38, 12)
-	sway_ribbons(f_v1_c, 0.0, -98.0)
-	chimney_smoke(f_v1_c, Vector2(38.0, -104.0))
-	clothesline(cx(11), fy(12) - 84.0, cx(20), fy(12) - 96.0, 5, 1)
-	clothesline(cx(24), fy(12) - 92.0, cx(35), fy(12) - 82.0, 6, 3)
+	var f_v1_a := facade(8, 12, 8.5, 3)
+	wall_lantern(f_v1_a, -102.0, -108.0)
+	chimney_smoke(f_v1_a, Vector2(52.0, -148.0))
+	var f_v1_b := facade(22, 12, 6.0, 2)
+	chimney_smoke(f_v1_b, Vector2(-32.0, -214.0))
+	var f_v1_c := facade(38, 12, 8.5, 3)
+	sway_ribbons(f_v1_c, 0.0, -138.0)
+	chimney_smoke(f_v1_c, Vector2(54.0, -148.0))
+	clothesline(cx(12), fy(12) - 118.0, cx(19), fy(12) - 134.0, 5, 1)
+	clothesline(cx(25), fy(12) - 132.0, cx(34), fy(12) - 116.0, 6, 3)
 	ambient_whisper(22, 12,
 		PackedStringArray(["Psiu… apaga o lampião.", "Tira as crianças da janela.", "É outro deles lá fora…"]),
-		PackedStringArray(["Ouviu? O sino não tocou hoje.", "Dizem que o porão calou."]), 156.0)
-	perched_birds(cx(7), fy(12) - 96.0, 3)
+		PackedStringArray(["Ouviu? O sino não tocou hoje.", "Dizem que o porão calou."]), 226.0)
+	perched_birds(cx(7), fy(12) - 140.0, 3)
 	perched_birds(cx(55), fy(3), 2)
 	var gate: Node = room.get_node("PortaTrancada1")
 	door_voice("VozDoVigia", 70, 12, "vila_vigia", "vila_vigia_aberto", "", gate)
@@ -85,22 +85,22 @@ func _run() -> void:
 	prop("deco_oratorio", cx(26), fy(23))
 	lamp_post(22, 23)
 	moth(102, 6) # perto das janelas acesas do terraço A
-	var f_v2_dalia := facade(96, 11, 6, 3, "carrasco_vencido", 1) # a casa da Dália: depois do Carrasco, uma janela fica acesa
-	chimney_smoke(f_v2_dalia, Vector2(-38.0, -104.0))
-	var f_v2_a := facade(110, 11, 5, 2)
-	wall_lantern(f_v2_a, -58.0, -76.0)
-	chimney_smoke(f_v2_a, Vector2(26.0, -178.0))
-	var f_v2_b := facade(48, 17, 5, 2)
-	sway_ribbons(f_v2_b, 0.0, -96.0)
-	chimney_smoke(f_v2_b, Vector2(-24.0, -178.0))
-	clothesline(cx(99), fy(11) - 86.0, cx(108), fy(11) - 102.0, 5, 2)
-	clothesline(cx(50) + 6.0, fy(17) - 96.0, cx(60) + 4.0, fy(17) - 86.0, 5, 4)
+	var f_v2_dalia := facade(96, 11, 8.5, 3, "carrasco_vencido", 1) # a casa da Dália: depois do Carrasco, uma janela fica acesa
+	chimney_smoke(f_v2_dalia, Vector2(-54.0, -148.0))
+	var f_v2_a := facade(110, 11, 6.0, 2)
+	wall_lantern(f_v2_a, -70.0, -92.0)
+	chimney_smoke(f_v2_a, Vector2(32.0, -214.0))
+	var f_v2_b := facade(48, 17, 6.0, 2)
+	sway_ribbons(f_v2_b, 0.0, -116.0)
+	chimney_smoke(f_v2_b, Vector2(-32.0, -214.0))
+	clothesline(cx(100), fy(11) - 120.0, cx(107), fy(11) - 138.0, 5, 2)
+	clothesline(cx(51), fy(17) - 124.0, cx(60) + 4.0, fy(17) - 102.0, 5, 4)
 	ambient_whisper(110, 11,
 		PackedStringArray(["Tranca a tramela.", "Não olha pela fresta…", "Ainda tá na rua?"]),
-		PackedStringArray(["O machado parou…", "Será que acabou mesmo?"]), 190.0)
+		PackedStringArray(["O machado parou…", "Será que acabou mesmo?"]), 226.0)
 	ambient_whisper(48, 17,
 		PackedStringArray(["Fica quieto, já vai passar…", "Fecha a cortina."]),
-		PackedStringArray(["Deixa uma fresta aberta.", "A rua tá mais quieta."]), 190.0)
+		PackedStringArray(["Deixa uma fresta aberta.", "A rua tá mais quieta."]), 226.0)
 	perched_birds(cx(102), fy(11) - 34.0, 3)
 	perched_birds(cx(26), fy(23) - 48.0, 2)
 	rooftop_cat(cx(60) + 18.0, fy(13)) # gato de telhado na beirada oeste do telhado do terraço B
@@ -531,12 +531,12 @@ func portcullis(node_name: String, c0: int, c1: int, floor_row: int, boss: Node,
 const BACK_SINK := 8.0
 const ART_FOOT := {"torre_vigia": 0.5, "casa_coletor": 15.5, "fachada_larga": 3.5, "fachada_estreita": 1.0, "porta_dalia": 0.5}
 
-func facade(c: int, floor_row: int, width_tiles := 6, windows := 3, keep_flag := "", keep_window := -1) -> Node2D:
+func facade(c: int, floor_row: int, width_tiles := 8.5, windows := 3, keep_flag := "", keep_window := -1) -> Node2D:
 	var f := Node2D.new()
 	f.name = "Fachada%d" % room.get_node("DecorBack").get_child_count()
 	f.set_script(load("res://scripts/world/vila_shutters.gd"))
-	# arte P1: a casa estreita (dois andares) até 5 tiles; a larga (térrea) com 6
-	var kind := "larga" if width_tiles >= 6 else "estreita"
+	# arte P1: a casa estreita (dois andares, 6 tiles); a larga (térrea, 8.5 tiles) — portas normalizadas em ~70-72 px
+	var kind := "larga" if width_tiles >= 7.0 else "estreita"
 	var art: Texture2D = load(VILA_ART + "fachada_%s_aberta.png" % kind)
 	var art_scale := width_tiles * 32.0 / (art.get_width() / 2.0)
 	f.position = Vector2(mx(c), fy(floor_row) + BACK_SINK + float(ART_FOOT["fachada_" + kind]) * art_scale)
@@ -674,11 +674,11 @@ func dalia_door(c: int, floor_row: int) -> void:
 	var art := Sprite2D.new()
 	art.name = "PortaArte"
 	art.texture = load(VILA_ART + "porta_dalia.png")
-	art.scale = Vector2(0.38, 0.38)
+	art.scale = Vector2(0.54, 0.54)
 	art.offset = Vector2(0, -art.texture.get_height() / 2.0)
-	art.position = Vector2(54.0, 2.0) # alinhada à porta direita da fachada, encaixada sob o beiral
+	art.position = Vector2(76.5, 2.0) # alinhada à porta direita da fachada normalizada (8.5 tiles)
 	own(art, d)
-	d.set("door_offset_x", 54.0)
+	d.set("door_offset_x", 76.5)
 	if ResourceLoader.exists(VILA_ART + "porta_dalia_aberta.png"):
 		d.set("open_art", load(VILA_ART + "porta_dalia_aberta.png"))
 	var shape := CollisionShape2D.new()
