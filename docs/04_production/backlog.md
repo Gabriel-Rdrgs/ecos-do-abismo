@@ -306,5 +306,7 @@ Ver `docs/05_ai_handoffs/trabalho_paralelo.md`.
 - [x] Tira do pesado das Lâminas (LX3)
 - [x] Garra numa área antiga: torre lisa + nicho com Fragmento de Memória no Salão das Ruínas (dev aprovou em 18/12)
 - [x] Arte da parede lisa da Garra (P1–P4; prompts em `docs/05_ai_handoffs/prompts_arte_parede_lisa.md`): no jogo, o terreno da sala com os riscos de garra recortados das lajes (aprovado pelo dev, 19/12). Cavernas e Salão das Ruínas ligados; Vila com a folha pronta; Santuário só a original (área do chat A)
+- [x] Lugares das quests (dev, 19/12): cristal da Nara na alcova do K3, 2º lugar do Cálamo no alto do K8 e a marca torta da Lira (`lira_marca_4`) no fundo; Elowen do Santuário não aparece mais na K6
+- [ ] Chat A: falas/fases da Nara (K4 + cristal do K3), Elowen etapa 4 (K6, id `elowen_espelhos`), Cálamo na K1 (id `calamo`; o `NpcSpot` conhece o Cálamo por `cartografo`) e no K8 (`calamo_descida`) com a reação à `lira_marca_4`
 - [ ] Depois (fora desta rodada): melhoria da Garra que deixa escalar qualquer parede (dev, 17/12; onde, a decidir)
 

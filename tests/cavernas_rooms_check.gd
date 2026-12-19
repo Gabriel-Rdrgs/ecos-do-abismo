@@ -42,6 +42,7 @@ func _run() -> void:
 		room.free()
 	_check_traps()
 	await _check_npc_spots()
+	_check_quest_places()
 	await _check_echo_crystals()
 	var rules: Object = load("res://tests/ruinas_v2_route_check.gd").new()
 	for scene: String in ROOMS:
@@ -158,7 +159,7 @@ func _check_echo_crystals() -> void:
 ## (com "elowen", a Elowen da biblioteca aparecia no Salão dos Espelhos desde o começo).
 func _check_npc_spots() -> void:
 	var expected := {"cavernas_01_galeria.tscn": &"calamo", "cavernas_04_laboratorio.tscn": &"nara",
-		"cavernas_06_espelhos.tscn": &"elowen_espelhos"}
+		"cavernas_06_espelhos.tscn": &"elowen_espelhos", "cavernas_08_descida.tscn": &"calamo_descida"}
 	for scene: String in expected:
 		var room: Node = load(DIR + scene).instantiate()
 		root.add_child(room)
@@ -171,6 +172,27 @@ func _check_npc_spots() -> void:
 				% [scene, spot.get("npc_id")])
 		room.queue_free()
 		await _frames(2)
+
+## Lugares das quests aprovados pelo dev (19/12): o cristal escondido da Nara na alcova alta do K3 (só com a
+## Garra) e, no K8, a marca torta da Lira (etapa 4 do Cálamo) no fundo, depois de onde ele para (no alto).
+func _check_quest_places() -> void:
+	var k3: Node = load(DIR + "cavernas_03_poco.tscn").instantiate()
+	var nara := k3.get_node_or_null("Decor/LugarCristalNara") as Node2D
+	var layer := k3.get_node("Terrain") as TileMapLayer
+	check(nara != null, "K3: lugar do cristal escondido da Nara")
+	if nara != null:
+		var cell := layer.local_to_map(layer.to_local(nara.position + Vector2(0, -8)))
+		check(layer.get_cell_source_id(cell) == -1 and layer.get_cell_source_id(cell + Vector2i.DOWN) != -1
+			and cell == Vector2i(-2, -27), "K3: o lugar da Nara fica no chão da alcova (%s)" % cell)
+	k3.free()
+	var k8: Node = load(DIR + "cavernas_08_descida.tscn").instantiate()
+	var mark := k8.get_node_or_null("Decor/MarcaDaLira")
+	check(mark != null and mark.get("flag_id") == "lira_marca_4", "K8: a marca torta da Lira (lira_marca_4)")
+	var spot := k8.get_node_or_null("Decor/LugarCalamoDescida") as Node2D
+	if mark != null and spot != null:
+		check((mark as Node2D).position.y > spot.position.y + 32 * 30,
+			"K8: a marca fica no fundo, bem abaixo do lugar do Cálamo (no alto)")
+	k8.free()
 
 func _frames(n: int) -> void:
 	for i in n:

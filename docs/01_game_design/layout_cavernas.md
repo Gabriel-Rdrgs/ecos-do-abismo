@@ -624,10 +624,13 @@ Assets de fora (se precisar, por exemplo sons de cristal): só depois do seu ok,
 5. **Nara (explicada de novo):** o arco dela (roteiro 3.6) é assim: os cristais repetem a voz dela dizendo que é um peso;
    o desfecho é o jogador achar **outro cristal, escondido**, com a voz de alguém que contava com ela. A pergunta era só
    **onde fica esse cristal escondido**. Proposta: na **alcova alta do K3**, que só se alcança com a Garra (o jogador
-   volta lá depois do chefe, e o arco anda junto com o jogo). Eu deixo o lugar marcado; a fala e a fase são do chat A. ❓
+   volta lá depois do chefe, e o arco anda junto com o jogo). Eu deixo o lugar marcado; a fala e a fase são do chat A. ✅ (dev, 19/12):
+   `Decor/LugarCristalNara` no K3 (`Marker2D`, grupo `lugar_quest`, chão da alcova, col. −2; o Veio de Âmbar continua na −4).
 6. **Cálamo: no começo da área** (K1, prateleira da entrada). ✅ O 2º lugar, onde ficar mais natural: proponho o **alto do
    K8**, na beira da Descida Fria (ele desenha a borda, não desce: combina com o arco), com a **marca torta da Lira**
-   (etapa 4) no fundo do K8, que o jogador decalca. ❓
+   (etapa 4) no fundo do K8, que o jogador decalca. ✅ (dev, 19/12): `Decor/LugarCalamoDescida` (`NpcSpot`, id `calamo_descida`,
+   vazio, col. 13 do patamar do alto) e `Decor/MarcaDaLira` (`LiraMark`, `lira_marca_4`, col. 22 do fundo, à direita do gelo,
+   flecha para o gelo). A marca existe desde o começo (regra das marcas); a reação do Cálamo e as falas são do chat A.
 7. **Visão da área — sugestão:** entra **agora**, curta (3–4 quadros), logo depois da cerimônia da Garra no K7, com o
    mesmo sistema da visão da sala 9 das Ruínas. Tema do GDD: Oráculos nas bancadas cristalizando memórias, o cristal
    crescendo, e um Oráculo que não consegue mais parar de guardar. Os quadros começam **provisórios** (fundo escuro e

@@ -64,14 +64,15 @@ func _run() -> void:
 	finish("cavernas_02_mina.tscn", 72, fy(-0.5), fy(21.5))
 
 	# K3. Poço Cristalino: a Âncora do braço de cima (atrás do portão do Lapidário). As paredes lisas sobem até
-	#     a boca do Arquivo Silente (fechada por entulho até ele existir); a alcova da esquerda tem um Veio de
-	#     Âmbar (lugar proposto para o cristal escondido da Nara: chat A decide).
+	#     a boca do Arquivo Silente (fechada por entulho até ele existir); a alcova da esquerda (só com a Garra)
+	#     tem um Veio de Âmbar e o lugar do cristal escondido da Nara (dev, 19/12; o cristal e a voz são do chat A).
 	begin_room("Cavernas03Poco", "03_poco.txt")
 	door_left(6, "cavernas_02_mina.tscn")
 	for c in range(12, 20):
 		layer.set_cell(Vector2i(c, -51), 0, SOLID) # entulho na boca do Arquivo
 	light_shaft(cx(16), fy(-50), fy(6))
 	crystals([[24, 6, false], [8, 6, false], [3, -24, false], [29, -38, false]])
+	quest_spot("LugarCristalNara", -2, -26) # col. −2 da alcova (a borda de dentro); o Âmbar fica na −4
 	finish("cavernas_03_poco.tscn", 32, fy(-50.5), fy(9.5))
 
 	# K4. Laboratório: o cruzamento do braço de baixo. Nara num canto (lugar vazio, falas do chat A), o cristal
@@ -120,11 +121,16 @@ func _run() -> void:
 
 	# K8. Descida Fria: patamares presos às paredes, alternando os lados (cada queda leva só ao patamar de
 	#     baixo). No fundo, o gelo (a Cidade, fechada), um Veio de Âmbar e uma lápide.
+	#     Cálamo, 2º lugar (dev, 19/12): no alto, na beira da descida, desenhando a borda sem descer (falas do
+	#     chat A). Logo depois de onde ele para, no fundo, a marca torta da Lira (etapa 4 do arco dele, roteiro
+	#     3.8: ela seguiu cansada); a flecha aponta para o gelo, por onde ela foi.
 	begin_room("Cavernas08Descida", "08_descida.txt")
 	shaft_up(2, 5, -1, "cavernas_06_espelhos.tscn", "da_descida", "dos_espelhos")
 	echo_draft(2, 5, fy(4), fy(-4))
 	lore_stone("estela_cavernas_descida", mx(6), fy(46))
 	echo_crystal("k8", 28, 31)
+	npc_spot("LugarCalamoDescida", &"calamo_descida", "borda", 13, 4)
+	lira_mark("lira_marca_4", mx(22), fy(47), 165.0, 40.0, 80.0)
 	crystals([[24, 13, false], [6, 22, false]], Color(0.65, 0.85, 1.0))
 	finish("cavernas_08_descida.tscn", 32, fy(-4), fy(49.5))
 	quit()
@@ -199,6 +205,15 @@ func npc_spot(node_name: String, npc_id: StringName, kind: String, c: int, floor
 	own(n, room.get_node("Decor"))
 	n.set("npc_id", npc_id)
 	n.set("kind", kind)
+
+## Lugar marcado para uma quest (sem nada visível): o chat A troca pelo objeto da quest. Origem no chão da linha
+## `floor_row`, no Decor, grupo `lugar_quest`.
+func quest_spot(node_name: String, c: int, floor_row: int) -> void:
+	var n := Marker2D.new()
+	n.name = node_name
+	n.position = Vector2(mx(c), fy(floor_row))
+	own(n, room.get_node("Decor"))
+	n.add_to_group(&"lugar_quest", true)
 
 ## Cristal que repete uma voz (CavernasEchoCrystal): a frase vem de data/dialog/cavernas_cristal_<id>.tres.
 ## Fica no Decor, com origem no chão da linha `floor_row`; os três sussurros provisórios se alternam.
