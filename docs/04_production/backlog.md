@@ -290,14 +290,15 @@ Ver `docs/05_ai_handoffs/trabalho_paralelo.md`.
 - [x] Garra no player (agarrar parede lisa, escorregar, pular dela): `PlayerClaw`, teste `garra_check` (as subidas da K1, K3, K7 e do Salão das Ruínas)
 - [x] Pose própria do Vagante agarrado na parede: tiras G1–G3 do dev (espada, machado, Lâminas), linha `cling` no fim das folhas (`processar_garra.py`), animações `cling`/`cling_loop`
 - [x] Frases dos cristais de eco (aprovadas pelo dev em 18/12)
-- [ ] Arte final das Cavernas (prompts: `docs/05_ai_handoffs/prompts_arte_cavernas_cenario.md`, `prompts_arte_cavernas_inimigos.md` e `prompts_arte_laminas.md`; moldes em `assets/source/moldes/cavernas/`)
+- [ ] Arte final das Cavernas — falta só o corte do Eco Retido (2.3) e os opcionais abaixo (prompts: `docs/05_ai_handoffs/prompts_arte_cavernas_cenario.md`, `prompts_arte_cavernas_inimigos.md` e `prompts_arte_laminas.md`; moldes em `assets/source/moldes/cavernas/`)
 - [x] Fundo das Cavernas com as 6 camadas de arte (C0, C1b, C1, C2, C3, C4): repetem na horizontal e somem em cima e embaixo nas salas altas
 - [x] Terreno (T1), plataformas e beiral (T3), ícones da Garra e do Fragmento II, visão quadros 1–3 com a arte do dev
 - [x] Golem, Eco Retido, Prisma Vigia e Lapidário com a arte das tiras (folhas + `CavernasSpriteVisuals`)
 - [x] Cristal Vivo (mão, corpo, núcleo), Lâminas no túmulo (A3), visão quadro 4 e Lapidário exposto com a arte do dev
 - [ ] Tira do corte do Eco Retido (2.3, `eco_retido_cut_tira.png`)
 - [x] Ícone das Lâminas (A1) no jogo; prompts das Lâminas refeitos no fluxo do machado (`prompts_arte_laminas.md`: A2, LX1–LX8, LM1–LM8)
-- [ ] Integrar as travas (T4), as decorações (D1–D6), o portão (D7) e o túmulo (D8–D10); gerar o T2 (mais variação no terreno) e o quadro 4 da visão (originais em `assets/source/cavernas/`)
+- [x] Integrar as travas (T4), as decorações (D1–D6), o portão (D7) e o túmulo (D8–D10) (`processar_cenario.py`; quadro 4 da visão já estava no jogo)
+- [ ] Opcional: T2 (mais variação no terreno) e uma arte própria para o bloco de gelo do K8 (hoje a faixa T4 repetida e espelhada)
 - [x] Amostras de rocha soltas para o terreno (3: camadas, 4: parede; prompts em `docs/05_ai_handoffs/prompts_arte_cavernas_refazer.md`): trocar os recortes da T0 no `processar_terreno.py` quando chegarem
 - [ ] Mapa do mundo com as Cavernas (`AREAS` do `build_world_map.gd`) quando a S4 tiver a `porta_dir`
 - [x] Lâminas Gêmeas: o túmulo da aprendiz (lore aprovada), "Tomar", cerimônia, item e save

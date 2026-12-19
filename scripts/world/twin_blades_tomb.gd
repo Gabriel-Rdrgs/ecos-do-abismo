@@ -12,8 +12,9 @@ class_name TwinBladesTomb
 ## some ao voltar), cerimônia (ItemGetSequence: as lâminas sobem e entram no player, luz teal) e a
 ## tela de "Nova arma". O eco aprende a arma (PlayerWeapons.learn; data/weapons/laminas_gemeas.tres) e o
 ## item aparece no Inventário (data/items/laminas_gemeas.tres, owned_flag = taken_flag); a troca é na Âncora.
-## Origem no chão, no meio da laje. Visual provisório desenhado em código (prompts em
-## docs/05_ai_handoffs/prompts_arte_laminas.md).
+## Origem no chão, na borda esquerda do caixão (que vai de x = -8 a 96). Arte (processar_cenario.py): coberto,
+## aberto (tampa fechada, as lâminas por cima) e vazio (tampa afastada); enquanto o cristal se parte, o coberto
+## treme e some por cima do aberto. Sem arte, o desenho antigo em código.
 ## Nós (na cena): Lapide (LoreStone), Laminas (Area2D, Mask 1) com Visual e Prompt (WorldPrompt).
 
 signal opened
@@ -23,6 +24,11 @@ const PICKUP_VFX: PackedScene = preload("res://scenes/vfx/vfx_eco_impact.tscn")
 const TEAL := Color(0.45, 0.95, 0.9)
 const SLAB := Rect2(-8, -26, 104, 26) # a laje (x de -8 a 96 a partir da origem)
 
+## Arte dos três estados: mesmo enquadramento, o caixão a ART_LEFT px da esquerda do PNG (metade do tamanho).
+@export var covered_art: Texture2D = preload("res://assets/sprites/world/cavernas/tumulo_coberto.png")
+@export var open_art: Texture2D = preload("res://assets/sprites/world/cavernas/tumulo_aberto.png")
+@export var empty_art: Texture2D = preload("res://assets/sprites/world/cavernas/tumulo_vazio.png")
+const ART_LEFT := 64.0
 @export var defeated_flag: String = "lapidario_vencido"
 @export var taken_flag: String = "laminas_gemeas"
 @export var boss_path: NodePath
@@ -153,6 +159,9 @@ func _heal() -> void:
 		GameManager.set_flag(taken_flag)
 
 func _draw() -> void:
+	if open_art != null:
+		_draw_art()
+		return
 	# a base e a laje (a tampa fica afastada para a direita depois de tomar as lâminas)
 	draw_rect(Rect2(-12, -10, 112, 10), Color(0.2, 0.19, 0.2))
 	draw_rect(SLAB, Color(0.42, 0.41, 0.44))
@@ -170,6 +179,22 @@ func _draw() -> void:
 		draw_circle(Vector2(44, -40), 30.0 * _glow + 10.0, Color(TEAL, 0.35 * _glow))
 	if covered or _crack > 0.0 and _crack < 1.0:
 		_draw_cover(_crack)
+
+func _draw_art() -> void:
+	var base := empty_art if is_taken() else open_art
+	_draw_state(base, Vector2.ZERO, 1.0)
+	if _glow > 0.0:
+		draw_circle(Vector2(44, -56), 70.0 * _glow + 20.0, Color(TEAL, 0.25 * _glow))
+		draw_circle(Vector2(44, -56), 30.0 * _glow + 10.0, Color(TEAL, 0.35 * _glow))
+	if covered and _crack <= 0.0:
+		_draw_state(covered_art, Vector2.ZERO, 1.0)
+	elif _crack > 0.0 and _crack < 1.0:
+		var shake := Vector2(sin(_crack * 90.0) * 3.0 * (1.0 - _crack), 0)
+		_draw_state(covered_art, shake, 1.0 - _crack)
+
+func _draw_state(art: Texture2D, offset: Vector2, alpha: float) -> void:
+	var size := art.get_size() * 0.5
+	draw_texture_rect(art, Rect2(Vector2(SLAB.position.x - ART_LEFT, -size.y) + offset, size), false, Color(1, 1, 1, alpha))
 
 ## Cristal bruto cobrindo a laje (e a lápide); `crack` > 0: rachando e se desfazendo.
 func _draw_cover(crack: float) -> void:

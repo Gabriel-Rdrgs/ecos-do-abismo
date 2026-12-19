@@ -31,6 +31,7 @@ func _run() -> void:
 	backdrop_scene = "res://scenes/world/cavernas/cavernas_backdrop.tscn"
 	foreground_scene = "res://scenes/world/cavernas/cavernas_foreground.tscn"
 	skin = "cavernas"
+	deco_dir = "res://assets/sprites/world/cavernas/" # decorações D1–D4 (processar_cenario.py)
 
 	# K1. Galeria Refratária: a porta da área. Do degrau alto da entrada se vê a galeria inteira: o Golem no
 	#     chão largo, o Prisma guardando a porta alta da Mina, a chaminé lisa com o Fragmento (Garra).
@@ -60,7 +61,13 @@ func _run() -> void:
 		lapidario.set("gate_path", lapidario.get_path_to(gate))
 	tomb_spot()
 	echo_crystal("k2", 24, 18)
-	crystals([[48, 18, false], [6, 9, false], [30, -1, true], [58, -1, true]])
+	crystals([[48, 18, false], [6, 9, false], [30, 0, true], [58, 0, true]])
+	# a mina abandonada: carrinho, escora (atrás), minério; lanternas apagadas do teto
+	deco("mina_carrinho.png", mx(14), fy(18))
+	deco("mina_escora.png", mx(40), fy(18), true)
+	deco("mina_minerio.png", mx(58), fy(18))
+	hang("mina_lanterna.png", mx(20), fy(0))
+	hang("mina_lanterna.png", mx(52), fy(0))
 	finish("cavernas_02_mina.tscn", 72, fy(-0.5), fy(21.5))
 
 	# K3. Poço Cristalino: a Âncora do braço de cima (atrás do portão do Lapidário). As paredes lisas sobem até
@@ -85,6 +92,11 @@ func _run() -> void:
 	npc_spot("LugarNara", &"nara", "cristais", 8, 20)
 	echo_crystal("k4", 76, 20)
 	crystals([[4, 20, false], [12, 20, false], [34, 20, false], [60, 12, true], [88, 12, true]])
+	# o laboratório: bancada caída, prateleira de frascos, a lente, a cuba
+	deco("lab_bancada.png", mx(18), fy(20))
+	deco("lab_frascos.png", mx(25), fy(20), true)
+	deco("lab_lente.png", mx(40), fy(20))
+	deco("lab_cuba.png", mx(92), fy(20))
 	finish("cavernas_04_laboratorio.tscn", 96, fy(2), fy(24))
 
 	# K5. Criptas Cristalinas: Âncora antes do chefe (dev, 17/12). Criptas empilhadas sobem à galeria alta;
@@ -96,6 +108,11 @@ func _run() -> void:
 	darkness()
 	echo_crystal("k5", 47, 18)
 	crystals([[56, 18, false], [16, 15, false], [40, 6, false], [50, 0, true]])
+	# as criptas: caixões de cristal (um partido), um vaso de flores secas e um atril (atrás: não é lápide)
+	deco("cripta_caixao.png", mx(62), fy(18))
+	deco("cripta_caixao_quebrado.png", mx(70), fy(18))
+	deco("cripta_vaso.png", mx(31), fy(12))
+	deco("cripta_atril.png", mx(9), fy(18), true)
 	finish("cavernas_05_criptas.tscn", 72, fy(-0.5), fy(22))
 
 	# K6. Salão dos Espelhos: o lugar da Elowen (etapa 4), diante do corredor de teto espelhado, e a descida

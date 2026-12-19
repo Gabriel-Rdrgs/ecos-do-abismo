@@ -3,12 +3,19 @@ class_name CavernasCrystalPillar
 
 ## Pilar de cristal baixo da arena do Cristal Vivo (Layer 16: cobertura contra o feixe, dá para subir).
 ## O chefe quebra (shatter) com a mão ou na troca de fase. Origem: o meio da base, no chão.
+## Arte (processar_cenario.py): inteiro e quebrado, esticados para o corpo do cristal ocupar `size` (a base de
+## pedras passa um pouco dos lados). Sem arte, o desenho em código.
 
 signal shattered
 
 const GROUP := &"cavernas_pillars"
 
 @export var size: Vector2 = Vector2(64, 96)
+@export var whole_art: Texture2D = preload("res://assets/sprites/world/cavernas/pilar_inteiro.png")
+@export var broken_art: Texture2D = preload("res://assets/sprites/world/cavernas/pilar_quebrado.png")
+
+const ART_BODY := 0.42 # fração da largura da arte que é o corpo do cristal (o resto, a base de pedras)
+const ART_SINK := 4.0
 
 var is_broken := false
 
@@ -35,6 +42,13 @@ func shatter() -> void:
 	queue_redraw()
 
 func _draw() -> void:
+	var art := broken_art if is_broken else whole_art
+	if art != null:
+		var tex := whole_art.get_size()
+		var scale := Vector2(size.x / (tex.x * ART_BODY), (size.y + ART_SINK) / tex.y)
+		var drawn := art.get_size() * scale
+		draw_texture_rect(art, Rect2(Vector2(-drawn.x / 2.0, -drawn.y + ART_SINK), drawn), false)
+		return
 	var w := size.x
 	var h := size.y
 	if is_broken:

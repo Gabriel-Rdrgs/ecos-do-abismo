@@ -1,7 +1,7 @@
 extends Node2D
 class_name CavernasTileArt
 
-## Arte das travas das Cavernas, por cima dos tiles sólidos (a parede lisa tem arte; as outras, desenho em código):
+## Arte das travas das Cavernas, por cima dos tiles sólidos:
 ##   "lisa"    parede lisa (só a Garra sobe): pedra polida clara com riscos de garra
 ##   "cristal" cristal grosso (só a Investida quebra): bloco teal translúcido com facetas
 ##   "gelo"    gelo (a saída para a Cidade Afundada, fechada): azul-branco, sem brilho teal
@@ -32,6 +32,14 @@ const SMOOTH_SHEEN_WIDTH := 10.0
 ## Fração de cada lado da laje que não é desenhada (a moldura chanfrada da arte): sem ela as lajes viram uma
 ## superfície contínua em vez de uma grade de azulejos.
 @export_range(0.0, 0.3) var smooth_inset: float = 0.12
+
+## Arte das outras travas (processar_cenario.py): o cristal grosso é um bloco só, esticado no retângulo das
+## células; gelo e espelho são faixas de 4 células, repetidas em cada linha. Vazio = desenho em código.
+@export var crystal_art: Texture2D = preload("res://assets/sprites/world/cavernas/trava_cristal.png")
+@export var ice_art: Texture2D = preload("res://assets/sprites/world/cavernas/trava_gelo.png")
+@export var mirror_art: Texture2D = preload("res://assets/sprites/world/cavernas/trava_espelho.png")
+const STRIP_CELLS := 4
+const STRIP_INNER := 0.45 # fração de cima da faixa (a borda) que as linhas de dentro do bloco não usam
 
 const T := 32.0
 
@@ -86,7 +94,44 @@ func is_smooth(world_pos: Vector2) -> bool:
 	var local := to_local(world_pos)
 	return cells.has(Vector2i(floori(local.x / T), floori(local.y / T)))
 
+## O retângulo (em px) que cobre todas as células.
+func _bounds() -> Rect2:
+	var lo := cells[0]
+	var hi := cells[0]
+	for c in cells:
+		lo = Vector2i(mini(lo.x, c.x), mini(lo.y, c.y))
+		hi = Vector2i(maxi(hi.x, c.x), maxi(hi.y, c.y))
+	return Rect2(Vector2(lo) * T, Vector2(hi - lo + Vector2i.ONE) * T)
+
+func _strip_art() -> Texture2D:
+	match kind:
+		"gelo": return ice_art
+		"espelho": return mirror_art
+	return null
+
 func _draw() -> void:
+	if cells.is_empty():
+		return
+	if kind == "cristal" and crystal_art != null:
+		draw_texture_rect(crystal_art, _bounds(), false)
+		return
+	var strip := _strip_art()
+	if strip != null:
+		var cw := strip.get_width() / float(STRIP_CELLS)
+		var sh := float(strip.get_height())
+		var top := _bounds().position.y / T
+		for c in cells:
+			# a faixa inteira na linha de cima do bloco; nas de baixo, só o miolo da faixa (sem a borda clara de cima)
+			var inner := c.y > top
+			var col := posmod(c.x, STRIP_CELLS)
+			var src := Rect2(col * cw, sh * STRIP_INNER, cw, sh * (1.0 - STRIP_INNER)) if inner else Rect2(col * cw, 0, cw, sh)
+			var r := Rect2(c.x * T, c.y * T, T, T)
+			# linhas de dentro alternam espelhadas na vertical: as emendas encontram a mesma cor (sem listras)
+			if inner and int(c.y - top) % 2 == 0:
+				draw_set_transform(Vector2(0, 2.0 * r.position.y + T), 0.0, Vector2(1, -1))
+			draw_texture_rect_region(strip, r, src)
+			draw_set_transform(Vector2.ZERO)
+		return
 	var group := {}
 	for c in cells:
 		group[c] = true

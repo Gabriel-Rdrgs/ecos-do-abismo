@@ -1,8 +1,8 @@
-# Cavernas de Cristal — o que falta gerar (18/12)
+# Cavernas de Cristal — o que falta gerar (atualizado 19/12)
 
 Só os prompts das imagens que **ainda não chegaram**, copiados dos três documentos de prompts (o texto é o mesmo).
-Já chegou e está no jogo (ou salvo): T0, T1, T3, T4, as 6 camadas do fundo, D1–D10, I1, I2, V1–V3 e as duas amostras
-de rocha.
+Já chegou e está no jogo: T0, T1, T3, T4, as 6 camadas do fundo, D1–D10, I1, I2, V1–V4, as duas amostras de rocha,
+os quatro inimigos (menos a tira 2.3 do Eco Retido), o Cristal Vivo, as Lâminas e a parede lisa (P1–P4).
 
 **Como usar:** um prompt = uma imagem. Copie o bloco inteiro e cole. Se o gerador errar o tamanho, o número de
 quadros ou a forma, gere de novo numa conversa nova. Salve em `assets/source/cavernas/` com o nome indicado e me
@@ -12,13 +12,14 @@ mande: cada imagem entra sozinha, e o que faltar continua com o desenho provisó
 
 | Prioridade | O quê | Quantas imagens |
 |---|---|---|
-| 1 | Inimigos comuns: Golem de Cristal, Eco Retido, Prisma Vigia (referência + tiras) | 11 + 8 + 7 |
-| 2 | Lapidário (mini-chefe da Mina) | 17 |
-| 3 | Cristal Vivo (chefe): a mão, o corpo e o núcleo | 5 + 6 |
-| 4 | Lâminas Gêmeas: ✅ referência, ícone e túmulo; o resto (emblema, ataques, movimento) em `prompts_arte_laminas.md` | — |
-| 5 | V4, o último quadro da visão | 1 |
+| ✅ | Inimigos comuns: Golem de Cristal, Eco Retido, Prisma Vigia (referência + tiras) | 11 + 8 + 7 |
+| 1 | **Falta:** Eco Retido 2.3, o corte (`eco_retido_cut_tira.png`); hoje o jogo mostra o vulto parado com o arco do corte desenhado em código | 1 |
+| ✅ | Lapidário (mini-chefe da Mina) | 17 |
+| ✅ | Cristal Vivo (chefe): a mão, o corpo e o núcleo | 5 + 6 |
+| ✅ | Lâminas Gêmeas (`prompts_arte_laminas.md`) | — |
+| ✅ | V4, o último quadro da visão | 1 |
 | opcional | T2, variações do terreno (mais variedade no chão, teto e paredes) | 1 |
-| depois da Vila | O Eco-Vagante com as lâminas: `prompts_arte_laminas.md` (mesmo fluxo do machado) | — |
+| opcional | Bloco de gelo do K8 (8 × 6 células): hoje é a faixa do T4 repetida e espelhada; um bloco próprio (como o cristal grosso) ficaria melhor | 1 |
 
 ---
 

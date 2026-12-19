@@ -27,7 +27,7 @@ shape = SubResource("RectangleShape2D_blades")
 [node name="Visual" type="Node2D" parent="Laminas"]
 
 [node name="Arte" type="Sprite2D" parent="Laminas/Visual"]
-position = Vector2(0, -2.5)
+position = Vector2(0, -14)
 scale = Vector2(0.5, 0.5)
 texture = ExtResource("4_blades")
 

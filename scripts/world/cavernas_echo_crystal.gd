@@ -5,7 +5,7 @@ class_name CavernasEchoCrystal
 ## toca um sussurro (bus "Ecos") e mostra UMA frase curta flutuando acima dele. Uma vez por visita à sala
 ## (sair e voltar à sala repete; ficar andando em volta não). Não vai no save: é ambiente, não item.
 ## A frase vem de um DialogData (data/dialog/cavernas_cristal_*.tres, 1ª linha).
-## Origem no chão. Monta os filhos sozinho (cristal desenhado, área, legenda). Layer 0 / Mask 1: só o player.
+## Origem no chão. Monta os filhos sozinho (cristal com a arte calado/falando, área, legenda). Layer 0 / Mask 1: só o player.
 
 signal spoke(text: String)
 
@@ -18,7 +18,10 @@ signal spoke(text: String)
 @export var hold_time: float = 3.5
 
 const CAPTION_COLOR := Color(0.78, 0.95, 0.93)
-const CAPTION_HEIGHT := 92.0 # px acima da origem
+const CAPTION_HEIGHT := 100.0 # px acima da origem
+## Arte (processar_cenario.py): calado e falando, mesmo enquadramento; o "falando" acende enquanto a frase está na tela.
+const SILENT_ART: Texture2D = preload("res://assets/sprites/world/cavernas/cristal_que_fala_calado.png")
+const TALK_ART: Texture2D = preload("res://assets/sprites/world/cavernas/cristal_que_fala_falando.png")
 const FADE_IN := 0.6
 const FADE_OUT := 1.2
 
@@ -42,7 +45,8 @@ func _ready() -> void:
 	cluster.width = 30.0
 	cluster.height = 64.0
 	cluster.seed_value = seed_value
-	cluster.color = Color(0.45, 0.9, 0.88)
+	cluster.texture = SILENT_ART
+	cluster.talk_texture = TALK_ART
 	add_child(cluster)
 	_build_caption()
 	_voice = AudioStreamPlayer2D.new()
@@ -97,6 +101,8 @@ func speak() -> void:
 	var glow := cluster.create_tween()
 	glow.tween_property(cluster, "modulate", Color(1.8, 1.8, 1.8), 0.25)
 	glow.tween_property(cluster, "modulate", Color.WHITE, 1.6)
+	var lit := cluster.create_tween()
+	lit.tween_property(cluster, "talk", 1.0, FADE_IN)
 	if _voice.stream != null:
 		_voice.play()
 	spoke.emit(caption.text)
@@ -105,3 +111,5 @@ func _on_hold_timeout() -> void:
 	var t := caption.create_tween()
 	t.tween_property(caption, "modulate:a", 0.0, FADE_OUT)
 	t.tween_callback(caption.hide)
+	var lit := cluster.create_tween()
+	lit.tween_property(cluster, "talk", 0.0, FADE_OUT)
