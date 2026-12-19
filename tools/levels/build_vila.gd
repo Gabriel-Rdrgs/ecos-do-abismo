@@ -113,8 +113,8 @@ func _run() -> void:
 	begin_room("Vila03Capela", "03_capela.txt")
 	door_right(72, 20, "vila_02_ruas.tscn")
 	door_left(8, "vila_05_ponte.tscn")
-	capela_arch("SaidaCapelaDirProfundidade", cx(72), fy(20), 1)
-	capela_arch("SaidaCapelaEsqProfundidade", cx(0), fy(8), -1)
+	capela_arch("SaidaCapelaDirProfundidade", cx(72) + 4.0, fy(20), 1)
+	capela_arch("SaidaCapelaEsqProfundidade", cx(0) - 4.0, fy(8), -1)
 	prop("altar_capela", cx(40), fy(20))
 	prop("banco_capela", cx(48), fy(20))
 	prop("banco_virado", cx(56), fy(20))
@@ -135,7 +135,7 @@ func _run() -> void:
 	#     e o livro do Coletor. Volta-se pelos beirais do poço (linhas 17, 14, 11, 8) até o patamar e a escada.
 	indoor("porao")
 	begin_room("Vila04Porao", "04_porao.txt")
-	# o patamar no alto do poço (col. 64–69, chão 5): a escada de madeira integrada de parede a parede no nicho
+	# o patamar no alto do poço (col. 64–69, chão 5): escada encaixada atrás das bordas de pedra do nicho
 	var escada_tex: Texture2D = load(VILA_ART + "escada_porao.png")
 	var escada_depth := Node2D.new()
 	escada_depth.name = "EscadaDoColetorProfundidade"
@@ -146,14 +146,16 @@ func _run() -> void:
 	escada_depth.set("recess_color", Color(0.0, 0.0, 0.0, 0.0))
 	escada_depth.set("bevel_color", Color(0.0, 0.0, 0.0, 0.0))
 	escada_depth.set("back_texture", escada_tex)
-	escada_depth.set("back_height", 132.0)
-	escada_depth.set("back_offset", Vector2(0.0, 2.0))
-	escada_depth.set("back_tint", back_tint())
+	escada_depth.set("back_height", 142.0) # ultrapassa ~7 px em cada borda, encaixando por trás da pedra do nicho
+	escada_depth.set("back_offset", Vector2(0.0, 6.0))
+	escada_depth.set("back_tint", Color(0.46, 0.41, 0.37, 1.0))
 	escada_depth.set("front_texture", escada_tex)
-	escada_depth.set("front_region", Rect2(252.0, 0.0, 132.0, 256.0))
-	escada_depth.set("front_height", 132.0)
-	escada_depth.set("front_offset", Vector2(64.97, 2.0))
-	escada_depth.set("front_tint", back_tint().lerp(Color.WHITE, 0.14))
+	# Recorta só o pilar de pedra direito (sem invadir o teto nem a parede de tijolos da col. 70)
+	escada_depth.set("front_region", Rect2(252.0, 24.0, 52.0, 224.0))
+	var escada_s := 142.0 / 256.0
+	escada_depth.set("front_height", 224.0 * escada_s)
+	escada_depth.set("front_offset", Vector2((278.0 - 192.0) * escada_s, 6.0 - (256.0 - 248.0) * escada_s))
+	escada_depth.set("front_tint", Color(0.52, 0.46, 0.41, 1.0))
 	escada_depth.set("shadow_width", 116.0)
 	own(escada_depth, room.get_node("DecorBack"))
 	passage("EscadaDoColetor", cx(67), fy(5), "vila_02_ruas.tscn", "da_rua", "Subir")
@@ -282,22 +284,25 @@ func capela_arch(node_name: String, x: float, floor_y: float, near_side: int) ->
 	d.name = node_name
 	d.set_script(load("res://scripts/world/door_depth.gd"))
 	d.position = Vector2(x, floor_y)
-	d.set("opening_size", Vector2(54.0, 110.0))
+	d.set("opening_size", Vector2(60.0, 122.0))
 	d.set("arch_top", true)
 	d.set("near_side", near_side)
 	d.set("bevel_width", 12.0)
-	d.set("bevel_color", Color(0.08, 0.08, 0.09, 0.72))
+	d.set("bevel_color", Color(0.07, 0.06, 0.06, 0.78))
+	var full_h := 148.0 # encaixa ~20 px por trás da verga de pedra de cima (sem fresta de céu)
+	var s := full_h / 260.0
 	d.set("back_texture", tex)
-	d.set("back_height", 130.0)
-	d.set("back_offset", Vector2(0.0, 2.0))
-	d.set("back_tint", terrain_tint)
+	d.set("back_height", full_h)
+	d.set("back_offset", Vector2(0.0, 4.0))
+	d.set("back_tint", Color(0.56, 0.50, 0.44, 1.0)) # tom quente escuro igual aos tijolos da Capela
 	d.set("front_texture", tex)
-	var reg := Rect2(174.0, 0.0, 66.0, 260.0) if near_side > 0 else Rect2(0.0, 0.0, 66.0, 260.0)
+	# Recorta o pilar frontal abaixo da verga (y: 36..260) para não sobrepor a parede de tijolos de cima
+	var reg := Rect2(174.0, 36.0, 66.0, 224.0) if near_side > 0 else Rect2(0.0, 36.0, 66.0, 224.0)
 	d.set("front_region", reg)
-	d.set("front_height", 130.0)
-	d.set("front_offset", Vector2(43.5 if near_side > 0 else -43.5, 2.0))
-	d.set("front_tint", terrain_tint.lerp(Color.WHITE, 0.12))
-	d.set("shadow_width", 104.0)
+	d.set("front_height", 224.0 * s)
+	d.set("front_offset", Vector2((87.0 if near_side > 0 else -87.0) * s, 4.0))
+	d.set("front_tint", Color(0.64, 0.57, 0.50, 1.0))
+	d.set("shadow_width", 108.0)
 	own(d, room.get_node("DecorBack"))
 	return d
 
