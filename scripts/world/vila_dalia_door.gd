@@ -130,6 +130,14 @@ func _refresh_visual() -> void:
 	var sprite := get_node_or_null("PortaArte") as Sprite2D
 	if sprite != null and is_resolved() and open_art != null:
 		sprite.texture = open_art
+	if is_resolved() and get_node_or_null("LuzPortaAberta") == null:
+		var light := PointLight2D.new()
+		light.name = "LuzPortaAberta"
+		light.set_script(load("res://scripts/world/santuario_warm_light.gd"))
+		light.position = Vector2(door_offset_x + 12.0, -24.0)
+		light.set("radius", 95.0)
+		light.set("base_energy", 0.34)
+		add_child(light)
 	queue_redraw()
 
 var _flicker: float = 0.0

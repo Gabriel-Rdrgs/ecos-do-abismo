@@ -40,9 +40,9 @@ func _run() -> void:
 	area_title(78, 95, 12, "Vila Cerrada", "Portões Fechados")
 	lore_stone("vila_edito", cx(76), fy(12)) # na rua, antes da torre de vigia
 	prop("deco_telhas", cx(84), fy(12))
-	prop("lampiao_poste", cx(80), fy(12), true)
+	lamp_post(80, 12)
 	prop("deco_poco", cx(31), fy(12))
-	prop("lampiao_poste", cx(18), fy(12), true)
+	lamp_post(18, 12)
 	prop("deco_barril", cx(14) + 8, fy(12))
 	prop("deco_lenha", cx(44), fy(12))
 	prop("deco_oratorio", cx(48), fy(12)) # o oratório da Lótus antes do portão
@@ -68,12 +68,12 @@ func _run() -> void:
 	door_left(23, "vila_03_capela.tscn")
 	prop("deco_carroca", cx(102), fy(11))
 	prop("deco_barril", cx(90), fy(11))
-	prop("lampiao_poste", cx(88), fy(11), true)
+	lamp_post(88, 11)
 	prop("deco_telhas", cx(54), fy(17))
-	prop("lampiao_poste", cx(52), fy(17), true)
+	lamp_post(52, 17)
 	prop("deco_lenha", cx(42), fy(17), false, true)
 	prop("deco_oratorio", cx(26), fy(23))
-	prop("lampiao_poste", cx(22), fy(23), true)
+	lamp_post(22, 23)
 	moth(102, 6) # perto das janelas acesas do terraço A
 	facade(96, 11, 6, 3, "carrasco_vencido", 1) # a casa da Dália: depois do Carrasco, uma janela fica acesa
 	var f_v2_a := facade(110, 11, 5, 2)
@@ -104,7 +104,7 @@ func _run() -> void:
 	lore_stone("vila_aviso_coletor", cx(12), fy(23)) # aviso rasgado do Conclave / bilhete do Coletor na porta
 	entry("da_rua", Vector2(door_x, py(23)), 1, 0.0)
 	dalia_door(96, 11)
-	door_voice("VozDaFamilia", 48, 17, "vila_familia") # na porta da casa da col. 48 (antes ficava no ar, na col. 58)
+	door_voice("VozDaFamilia", 48, 17, "vila_familia", "vila_familia_depois", "carrasco_vencido")
 	finish("vila_02_ruas.tscn", 120, fy(0), fy(26))
 
 	# V3. Capela da Lótus (3 x 1,5 telas): a nave (chão 20) e a torre da capela à esquerda, subida por quatro
@@ -116,6 +116,7 @@ func _run() -> void:
 	capela_arch("SaidaCapelaDirProfundidade", cx(72) + 4.0, fy(20), 1)
 	capela_arch("SaidaCapelaEsqProfundidade", cx(0) - 4.0, fy(8), -1)
 	prop("altar_capela", cx(40), fy(20))
+	warm_light(Vector2(cx(40), fy(20) - 52.0), 130.0, 0.34) # velas quentes no altar da Capela
 	prop("banco_capela", cx(48), fy(20))
 	prop("banco_virado", cx(56), fy(20))
 	prop("banco_capela", cx(64), fy(20))
@@ -125,7 +126,7 @@ func _run() -> void:
 	light_shaft(cx(28), fy(0), fy(20))
 	moth(36, 12) # sob os fachos de luz da nave
 	moth(11, 10) # guarda a subida vertical da torre do sino
-	door_voice("VozDoConfessionario", 30, 20, "vila_confessionario")
+	door_voice("VozDoConfessionario", 30, 20, "vila_confessionario", "vila_confessionario_depois", "carrasco_vencido")
 	finish("vila_03_capela.tscn", 72, fy(-1.5), fy(23)) # fy(23): sem pisar no Porão no mapa (18/12)
 
 	# V4. Porão do Coletor (3 x 1,2 telas + poço): chega-se pela escada da casa do Coletor no patamar do alto do
@@ -189,12 +190,18 @@ func _run() -> void:
 	inst("res://scenes/world/amber_vein.tscn", room.get_node("Items"), "VeioDeAmbarDaPonte", Vector2(mx(28), fy(5) - 20))
 	add_sway(hang_prop("correntes_ganchos", cx(14), fy(0)), 2.2, 1.1)
 	add_sway(hang_prop("correntes_ganchos", cx(20), fy(0)), 2.6, 0.95)
-	deco("deco_entulho.png", cx(27), fy(9)) # a beirada da quebra
-	deco("deco_entulho.png", cx(9), fy(9))
-	prop("lampiao_poste", cx(4), fy(9), true) # o lampião apagado do outro lado (arte da Vila)
-	prop("lampiao_poste", cx(164), fy(9), true) # perto dos pilares centrais
-	prop("lampiao_poste", cx(294), fy(9), true) # cabeça da ponte
-	deco("deco_coluna_caida.png", cx(290), fy(9))
+	# Face pintada da guarita sobre o bloco de tijolos (col. 226–233, chão 9)
+	var guarita_wrap := Node2D.new()
+	guarita_wrap.name = "GuaritaFace"
+	own(guarita_wrap, room.get_node("Decor"))
+	var guarita := _face_sprite("guarita_ponte", guarita_wrap)
+	guarita.position = Vector2((cx(226) + cx(234)) * 0.5, fy(9) + 2.0)
+	prop("entulho_ponte", cx(27), fy(9)) # a beirada da quebra (arte própria da Vila)
+	prop("entulho_ponte", cx(9), fy(9), false, true)
+	lamp_post(4, 9, false) # o lampião apagado do outro lado
+	lamp_post(164, 9) # perto dos pilares centrais
+	lamp_post(294, 9) # cabeça da ponte
+	prop("entulho_ponte", cx(290), fy(9), false, true)
 	moth(137, 5) # voando alto sobre os 4 pilares centrais
 	camera_peek(22, 44, 9)
 	finish("vila_05_ponte.tscn", 312, fy(-1), fy(15))
@@ -306,22 +313,21 @@ func capela_arch(node_name: String, x: float, floor_y: float, near_side: int) ->
 	own(d, room.get_node("DecorBack"))
 	return d
 
-## Atalho para DoorDepth com batente de pedra em código (poterna, porta arrombada e arcos de saída da Capela).
-func door_depth_simple(node_name: String, x: float, floor_y: float, opening: Vector2, near_side: int, arch: bool, jamb_w: float, jamb_col: Color, shadow_w: float) -> Node2D:
-	var d := Node2D.new()
-	d.name = node_name
-	d.set_script(load("res://scripts/world/door_depth.gd"))
-	d.position = Vector2(x, floor_y)
-	d.set("opening_size", opening)
-	d.set("near_side", near_side)
-	d.set("arch_top", arch)
-	d.set("bevel_width", 16.0)
-	d.set("procedural_front_jamb", true)
-	d.set("jamb_width", jamb_w)
-	d.set("jamb_color", jamb_col)
-	d.set("shadow_width", shadow_w)
-	own(d, room.get_node("DecorBack"))
-	return d
+## Luz quente pulsante (reaproveita SantuarioWarmLight sem alterar o Santuário).
+func warm_light(pos: Vector2, radius := 115.0, energy := 0.36) -> void:
+	var l := PointLight2D.new()
+	l.name = "LuzQuente%d" % room.get_node("DecorBack").get_child_count()
+	l.set_script(load("res://scripts/world/santuario_warm_light.gd"))
+	l.position = pos
+	l.set("radius", radius)
+	l.set("base_energy", energy)
+	own(l, room.get_node("DecorBack"))
+
+## Lampião da Vila (lampiao_poste.png) com luz quente opcional no vidro.
+func lamp_post(c: int, floor_row: int, lit := true) -> void:
+	prop("lampiao_poste", cx(c), fy(floor_row), true)
+	if lit:
+		warm_light(Vector2(cx(c) - 6.0, fy(floor_row) - 74.0), 120.0, 0.38)
 
 ## Muralha da V1: o portão pintado (VilaGate no lugar da PortaTrancada1: portão fechado na porta, o aberto no
 ## fundo), as ameias em cima da muralha (colunas w0..w1) e a face do adarve (a0..a1). Ameias e adarve ficam num nó
@@ -698,7 +704,7 @@ func sway_ribbons(parent: Node2D, x: float, y: float) -> void:
 	own(s, parent)
 	add_sway(s, 3.0, 1.8)
 
-## Lanterna apagada presa na parede de uma fachada.
+## Lanterna presa na parede de uma fachada, com halo quente suave.
 func wall_lantern(parent: Node2D, x: float, y: float) -> void:
 	var s := Sprite2D.new()
 	s.name = "LanternaParede"
@@ -706,6 +712,13 @@ func wall_lantern(parent: Node2D, x: float, y: float) -> void:
 	s.scale = Vector2(0.42, 0.42)
 	s.position = Vector2(x, y)
 	own(s, parent)
+	var l := PointLight2D.new()
+	l.name = "LuzLanternaParede"
+	l.set_script(load("res://scripts/world/santuario_warm_light.gd"))
+	l.position = Vector2(x, y + 6.0)
+	l.set("radius", 85.0)
+	l.set("base_energy", 0.28)
+	own(l, parent)
 
 ## Gotas de umidade lentas caindo do teto do Porão (V4, só visual, 8 partículas).
 func porao_drips(c0: int, c1: int, top_y: float) -> void:
