@@ -15,13 +15,13 @@ mande: cada imagem entra sozinha, e o que faltar continua com o desenho provisó
 | Prioridade | O quê | Quantas imagens |
 |---|---|---|
 | ✅ | Inimigos comuns: Golem de Cristal, Eco Retido, Prisma Vigia (referência + tiras) | 11 + 8 + 7 |
-| 1 | **Falta:** Eco Retido 2.3, o corte (`eco_retido_cut_tira.png`); hoje o jogo mostra o vulto parado com o arco do corte desenhado em código | 1 |
+| ✅ | Eco Retido 2.3, o corte (`eco_retido_cut_tira.png`); hoje o jogo mostra o vulto parado com o arco do corte desenhado em código | 1 |
 | ✅ | Lapidário (mini-chefe da Mina) | 17 |
 | ✅ | Cristal Vivo (chefe): a mão, o corpo e o núcleo | 5 + 6 |
 | ✅ | Lâminas Gêmeas (`prompts_arte_laminas.md`) | — |
 | ✅ | V4, o último quadro da visão | 1 |
-| opcional | T2, variações do terreno (mais variedade no chão, teto e paredes) | 1 |
-| opcional | Bloco de gelo do K8 (8 × 6 células): hoje é a faixa do T4 repetida e espelhada; um bloco próprio (como o cristal grosso) ficaria melhor | 1 |
+| ✅ | T2, variações do terreno (mais variedade no chão, teto e paredes) | 1 |
+| ✅ | Bloco de gelo do K8 (8 × 6 células): hoje é a faixa do T4 repetida e espelhada; um bloco próprio (como o cristal grosso) ficaria melhor | 1 |
 
 ---
 

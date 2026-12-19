@@ -17,6 +17,7 @@ from pathlib import Path
 
 import numpy as np
 from PIL import Image
+from scipy import ndimage
 
 ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT / "tools" / "art"))
@@ -31,7 +32,8 @@ INDEX_GD = ROOT / "scripts" / "enemy" / "cavernas_sheets.gd"
 ENEMIES = {
     "golem": (140, "ratio", [("idle", 2), ("walk", 4), ("turn", 3), ("windup", 2), ("slam", 2), ("stuck", 2),
                              ("shake", 3), ("hurt", 2), ("stun", 4), ("death", 4)]),
-    "eco_retido": (132, "ratio", [("float", 4), ("windup", 2), ("fade", 3), ("hurt", 2), ("stun", 4), ("death", 4)]),
+    "eco_retido": (132, "ratio", [("float", 4), ("windup", 2), ("fade", 3), ("hurt", 2), ("stun", 4), ("death", 4),
+                                  ("cut", 3)]),
     "prisma": (144, "first", [("idle", 2), ("charge", 4), ("fire", 2), ("pulse", 3), ("hurt", 2), ("break", 4)]),
     "lapidario": (176, "ratio", [("idle", 2), ("walk", 4), ("cut_windup", 2), ("cut_a", 3), ("cut_b", 3),
                                  ("cut_final", 3), ("thrust_windup", 2), ("thrust", 3), ("exposed", 2),
@@ -42,8 +44,21 @@ GROUND_MAX = {"death", "break"}
 REST = {"golem": "idle", "eco_retido": "float", "prisma": "idle", "lapidario": "idle"}
 
 
+# Tiras com lascas soltas que a IA deixou (não fazem parte do desenho): some com as partes menores que isto (px).
+DROP_LOOSE = {("eco_retido", "cut"): 3000}
+
+
 def _frames(eid: str, anim: str, n: int) -> tuple[list, int]:
-    rgba = key_color(SRC / f"{eid}_{anim}_tira.jpg", TEAL, MAGENTA, solid_core=True)
+    src = SRC / f"{eid}_{anim}_tira.jpg"
+    if not src.exists():
+        src = src.with_suffix(".png")
+    rgba = key_color(src, TEAL, MAGENTA, solid_core=True)
+    min_px = DROP_LOOSE.get((eid, anim), 0)
+    if min_px:
+        lab, num = ndimage.label(rgba[..., 3] > 40, structure=np.ones((3, 3)))
+        sizes = ndimage.sum(np.ones(lab.shape), lab, index=np.arange(1, num + 1))
+        small = np.isin(lab, np.nonzero(sizes < min_px)[0] + 1)
+        rgba[small | ((lab == 0) & (rgba[..., 3] > 0) & ~ndimage.binary_dilation(lab > 0, iterations=3)), 3] = 0
     return split_frames(rgba, n, keep_y=True), rgba.shape[0]
 
 

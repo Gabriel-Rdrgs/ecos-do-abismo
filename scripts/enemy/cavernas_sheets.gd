@@ -14,7 +14,7 @@ const DATA := {
 		"texture": "res://assets/sprites/enemy/cavernas_eco_retido_sheet.png",
 		"cell": Vector2(134, 143),
 		"base": 140,
-		"rows": {"float": [0, 4], "windup": [1, 2], "fade": [2, 3], "hurt": [3, 2], "stun": [4, 4], "death": [5, 4]},
+		"rows": {"float": [0, 4], "windup": [1, 2], "fade": [2, 3], "hurt": [3, 2], "stun": [4, 4], "death": [5, 4], "cut": [6, 3]},
 	},
 	"prisma": {
 		"texture": "res://assets/sprites/enemy/cavernas_prisma_sheet.png",

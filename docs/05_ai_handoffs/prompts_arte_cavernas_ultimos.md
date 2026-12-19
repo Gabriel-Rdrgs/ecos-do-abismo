@@ -1,4 +1,4 @@
-# Cavernas de Cristal — os últimos prompts (19/12)
+# Cavernas de Cristal — os últimos prompts (19/12) — ✅ os três chegaram e estão no jogo
 
 Tudo o que ainda falta gerar das Cavernas, num lugar só. **Um prompt = uma imagem.** Copie o bloco inteiro (o texto
 em inglês) e cole numa conversa nova do gerador, com os anexos pedidos. Se errar o tamanho, o número de quadros ou a

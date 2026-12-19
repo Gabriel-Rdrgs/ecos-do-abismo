@@ -37,6 +37,9 @@ const SMOOTH_SHEEN_WIDTH := 10.0
 ## células; gelo e espelho são faixas de 4 células, repetidas em cada linha. Vazio = desenho em código.
 @export var crystal_art: Texture2D = preload("res://assets/sprites/world/cavernas/trava_cristal.png")
 @export var ice_art: Texture2D = preload("res://assets/sprites/world/cavernas/trava_gelo.png")
+## Gelo em bloco (8 x 6 células, o do K8): uma peça só, esticada no retângulo, como o cristal grosso. Grupos de
+## gelo com uma linha só (chão) continuam com a faixa `ice_art`.
+@export var ice_block_art: Texture2D = preload("res://assets/sprites/world/cavernas/trava_gelo_bloco.png")
 @export var mirror_art: Texture2D = preload("res://assets/sprites/world/cavernas/trava_espelho.png")
 const STRIP_CELLS := 4
 const STRIP_INNER := 0.45 # fração de cima da faixa (a borda) que as linhas de dentro do bloco não usam
@@ -114,6 +117,9 @@ func _draw() -> void:
 		return
 	if kind == "cristal" and crystal_art != null:
 		draw_texture_rect(crystal_art, _bounds(), false)
+		return
+	if kind == "gelo" and ice_block_art != null and _bounds().size.y > T:
+		draw_texture_rect(ice_block_art, _bounds(), false)
 		return
 	var strip := _strip_art()
 	if strip != null:

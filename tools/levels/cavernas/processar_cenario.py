@@ -14,6 +14,7 @@ PNG é o chão.
   Túmulo (D8–D10): tumulo_coberto / tumulo_aberto / tumulo_vazio — enquadramento comum: o caixão tem
     TOMB_W px de jogo, a borda esquerda dele fica a TOMB_LEFT px da esquerda do PNG (em px de jogo) e a base é o chão
   Travas (T4): trava_cristal (bloco 2x3), trava_espelho e trava_gelo (faixas 4x1)
+  Bloco de gelo do K8 (cavernas_bloco_gelo.png, 8x6): trava_gelo_bloco
 
 Uso: python3 tools/levels/cavernas/processar_cenario.py
 """
@@ -152,6 +153,22 @@ def travas() -> None:
         _save(part, name, game_w / part.shape[1])
 
 
+def ice_block() -> None:
+    """Bloco de gelo do K8 (8 x 6 células), uma peça só. A rocha que a IA pôs nos lados (começa mais abaixo
+    que o topo do gelo) fica de fora: a largura é a das colunas que já têm gelo logo abaixo do topo."""
+    src = SRC / "cavernas_bloco_gelo.png"
+    if not src.exists():
+        return
+    rgba = key_color(src, TEAL, MAGENTA, solid_core=True)
+    a = rgba[..., 3] > 128
+    top = int(np.nonzero(a.any(axis=1))[0].min())
+    xs = np.nonzero(a[top + 12])[0]
+    ys = np.nonzero(a[:, xs.min():xs.max() + 1].any(axis=1))[0]
+    part = rgba[top + 4:ys.max() - 2, xs.min() + 12:xs.max() - 11].copy()  # sem a franja escura das bordas
+    part[..., 3] = 255
+    _save(part, "trava_gelo_bloco", 256 / part.shape[1])
+
+
 def main() -> None:
     decor_sheet("cavernas_deco_cristais.jpg", ["cristal_pequeno", "cristal_medio", "cristal_grande", "cristal_pendurado"], (3,))
     decor_sheet("cavernas_deco_mina.jpg", ["mina_carrinho", "mina_escora", "mina_minerio", "mina_lanterna"], (3,))
@@ -164,6 +181,7 @@ def main() -> None:
     # o vazio tem o mesmo enquadramento do aberto (a tampa caída atrapalharia achar as laterais do caixão)
     tomb("tumulo_vazio.jpg", "tumulo_vazio", tomb("tumulo_aberto.jpg", "tumulo_aberto"))
     travas()
+    ice_block()
 
 
 if __name__ == "__main__":

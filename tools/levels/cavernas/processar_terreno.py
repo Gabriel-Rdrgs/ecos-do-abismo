@@ -34,7 +34,7 @@ MIN_MATCH = 0.85
 DCAP = 96.0          # px do molde (4 por px do jogo): distância máxima guardada na peça (24 px no jogo)
 MAX_VARIANTS = 24
 TERRAIN = [("cavernas_terreno_01.jpg", "molde_cavernas_terreno_01.png", tt.TERRAIN_01),
-           ("cavernas_terreno_02.jpg", "molde_cavernas_terreno_02.png", tt.TERRAIN_02)]
+           ("cavernas_terreno_02.png", "molde_cavernas_terreno_02.png", tt.TERRAIN_02)]
 # Amostra T0 (coordenadas na imagem de 2000 px de largura). 1 px do jogo = 4 px do molde = 5,2 px da amostra:
 # as texturas saem em 2 px por px do jogo (TEX_SCALE), como o resto do terreno.
 SAMPLE_PX_PER_GAME = 2000 / 1536 * 4
