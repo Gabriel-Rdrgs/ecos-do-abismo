@@ -43,6 +43,7 @@
 [ext_resource type="PackedScene" path="res://scenes/ui/rest_menu.tscn" id="41_d0ry4"]
 [ext_resource type="Script" path="res://scripts/ui/rest_menu.gd" id="42_lu514"]
 [ext_resource type="Texture2D" path="res://assets/tilesets/ruinas/ruinas_parede_lisa.png" id="99_lisa"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/ruinas/ruinas_parede_lisa_riscos.png" id="98_riscos"]
 
 [sub_resource type="Resource" id="Resource_lvxji"]
 script = ExtResource("33_8l3j3")
@@ -361,6 +362,7 @@ script = ExtResource("30_yyt8f")
 cells = Array[Vector2i]([Vector2i(92, -14), Vector2i(92, -13), Vector2i(92, -12), Vector2i(92, -11), Vector2i(92, -10), Vector2i(92, -9)])
 smooth_sheet = ExtResource("99_lisa")
 smooth_tint = Color(0.6, 0.6, 0.63, 1)
+smooth_scratches = ExtResource("98_riscos")
 
 [node name="PlayerSpawn" type="Marker2D" parent="." unique_id=1919241861]
 position = Vector2(112, -209)

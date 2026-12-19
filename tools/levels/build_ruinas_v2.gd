@@ -256,6 +256,7 @@ func smooth_wall(c: int, r0: int, r1: int) -> void:
 	art.set("kind", "lisa")
 	art.set("smooth_sheet", load("res://assets/tilesets/ruinas/ruinas_parede_lisa.png")) # mármore do templo
 	art.set("smooth_tint", Color(0.6, 0.6, 0.63)) # perto da alvenaria do Salão
+	art.set("smooth_scratches", load("res://assets/tilesets/ruinas/ruinas_parede_lisa_riscos.png")) # só os riscos
 	var list: Array[Vector2i] = []
 	for r in range(r0, r1 + 1):
 		list.append(Vector2i(c, r))

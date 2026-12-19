@@ -16,7 +16,15 @@ class_name CavernasTileArt
 ## Parede lisa: folha com as 8 lajes da área, lado a lado (tools/levels/cavernas/processar_parede_lisa.py).
 ## Cada célula sorteia uma (sempre a mesma para a mesma célula). Vazio = desenho em código.
 @export var smooth_sheet: Texture2D = preload("res://assets/tilesets/cavernas/cavernas_parede_lisa.png")
-## Para a parede lisa casar com o terreno da sala: a cor multiplica as lajes (a arte vem clara demais) e
+## Riscos de garra (só eles, fundo transparente; mesma ordem das lajes). Com eles, a parede lisa é o próprio
+## terreno da sala com os riscos por cima, e as lajes não são desenhadas: assim ela é a mesma parede, arranhada.
+@export var smooth_scratches: Texture2D = preload("res://assets/tilesets/cavernas/cavernas_parede_lisa_riscos.png")
+## Força dos riscos (a cor multiplica o desenho deles).
+@export var smooth_scratch_tint: Color = Color(1, 1, 1, 1)
+## Brilho de pedra polida na face da parede lisa (a borda que dá para o ar): uma faixa clara que some para dentro.
+@export var smooth_sheen: Color = Color(0.85, 0.95, 1.0, 0.16)
+const SMOOTH_SHEEN_WIDTH := 10.0
+## Para a parede lisa (lajes) casar com o terreno da sala: a cor multiplica as lajes (a arte vem clara demais) e
 ## `smooth_alpha` < 1 deixa a pedra de baixo aparecer um pouco. `smooth_outline` = o contorno escuro do bloco.
 @export var smooth_tint: Color = Color(0.5, 0.54, 0.6) # rocha fria das Cavernas
 @export_range(0.0, 1.0) var smooth_alpha: float = 1.0
@@ -38,6 +46,19 @@ func _ready() -> void:
 const SMOOTH_SINK := 12.0
 const SMOOTH_SINK_COLOR := Color(0.02, 0.025, 0.035, 0.55)
 const SMOOTH_EDGE_COLOR := Color(0.05, 0.06, 0.07, 0.7)
+
+## Faixa de brilho nos lados da célula que dão para o ar (fora do grupo e sem terreno).
+func _draw_sheen(c: Vector2i, r: Rect2, group: Dictionary) -> void:
+	var terrain := get_parent().get_node_or_null("Terrain") as TileMapLayer
+	var clear := Color(smooth_sheen, 0.0)
+	for d: Vector2i in [Vector2i.LEFT, Vector2i.RIGHT]:
+		if group.has(c + d) or (terrain != null and terrain.get_cell_source_id(c + d) != -1):
+			continue
+		var x := r.position.x if d == Vector2i.LEFT else r.end.x
+		var inward := -float(d.x) * SMOOTH_SHEEN_WIDTH
+		draw_polygon(PackedVector2Array([Vector2(x, r.position.y), Vector2(x, r.end.y),
+				Vector2(x + inward, r.end.y), Vector2(x + inward, r.position.y)]),
+			PackedColorArray([smooth_sheen, smooth_sheen, clear, clear]))
 
 func _draw_smooth_edges(c: Vector2i, r: Rect2, group: Dictionary) -> void:
 	var terrain := get_parent().get_node_or_null("Terrain") as TileMapLayer
@@ -72,6 +93,13 @@ func _draw() -> void:
 	for c in cells:
 		var r := Rect2(c.x * T, c.y * T, T, T)
 		match kind:
+			"lisa" when smooth_scratches != null:
+				var n := maxi(smooth_scratches.get_width() / smooth_scratches.get_height(), 1)
+				var side := float(smooth_scratches.get_height())
+				var pick := absi(c.x * 7 + c.y * 13) % n
+				_draw_sheen(c, r, group)
+				draw_texture_rect_region(smooth_scratches, r, Rect2(pick * side, 0, side, side), smooth_scratch_tint)
+				continue
 			"lisa" when smooth_sheet != null:
 				var n := maxi(smooth_sheet.get_width() / smooth_sheet.get_height(), 1)
 				var side := float(smooth_sheet.get_height())
