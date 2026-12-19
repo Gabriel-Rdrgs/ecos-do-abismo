@@ -73,8 +73,22 @@ Dois papéis diferentes:
   Mariposas. O jogador salva; ele diz que "estava só descansando a estratégia".
 - **Os Preceitos de Brás:** a cada salvamento ele dita uma regra ("Preceito 4: quem olha para trás vê o próprio
   passado. Por isso eu ando de costas."). Vira um item de lore cômico no inventário.
-- **Desfecho (o único momento sério dele):** no Santuário, já tarde no jogo, ele admite baixinho que caiu muitas
-  vezes. *"Mas levantei todas. Isso não conta como invicto?"* E volta a ser ridículo na fala seguinte.
+- **A virada (decisão do dev, 19/12): Brás torna verdade o que diz.** Num momento sério do jogo, ele percebe que
+  não dá para viver só da própria história contada. Deixa de contar a lenda e decide **ser** ela: entra numa luta de
+  chefe para ajudar o Vagante.
+  - **O gatilho (proposta):** o jogador o encontra na porta do chefe, sozinho e sem plateia, depois de ouvir alguém
+    rir dele (ou de o Vagante salvá-lo pela última vez). Pela primeira vez, ele não tem preceito nenhum para dizer.
+    *"Todo mundo sabe que é mentira. Eu também sei. Então só sobra um jeito de ela ser verdade."*
+  - **O chefe (proposta): a Mãe-Mariposa (Ninhal de Cinza).** Brás passou o jogo cercado de Mariposas e se gabando de
+    ter vencido "a mãe de todas elas". Agora ele vai até ela de verdade. Ele não é chamado pela Sineta: **chega
+    sozinho**, no meio da luta, porque foi decisão dele.
+  - **Na luta:** ele é fraco e assustado, mas fiel ao jeito dele. Grita os preceitos como gritos de guerra e puxa a
+    atenção do chefe (o chefe às vezes mira nele, o que dá folga ao jogador). Ele **cai** durante a luta, e levanta.
+  - **O sentido:** "invicto" muda de significado. Não é quem nunca caiu, é quem levanta (o tema 6, continuar).
+    *"Caí três vezes. Levantei três. Pela conta nova, continuo invicto."*
+  - **Depois:** ele volta a ser engraçado, mas os preceitos novos já não são mentira. O último entra no inventário:
+    *"Preceito final: invicto é quem levanta. Esse eu testei."*
+  - **Cuidado de roteiro:** ele não morre nem some depois da luta.
 - **Por que vale a pena:** o jogo é pesado. Uma figura cômica dá respiro, e o desfecho dele ainda serve ao tema.
 
 ### 1.4 Os mestres das Técnicas — **Mestra Isolda** e **Gorm, o Quebra-Pedra**
@@ -114,6 +128,7 @@ Os chefes deixam de ser só monstros quando alguém os conhecia:
 | **Carrasco** (Vila, porão) | **Dália** | ele guardava o porão onde o filho dela foi levado. Depois da luta, um objeto do porão abre um passo do arco dela |
 | **Arquivista Afogada** (Cidade) | **Elowen** | foi a mestra da Elowen. Antes da luta, Elowen pede: "Se ela ainda lembrar de mim, diga que eu errei." Depois, a fala dela muda |
 | **Senhor da Lótus** (Fortaleza) | **Liriel** | o superior dela, que mandou queimar. Se o arco da Liriel está adiantado, ela **responde à Sineta** e, na fase 2, reza: ela não ataca, só cura o jogador uma vez (um rito de verdade, não um apagar) |
+| **Mãe-Mariposa** (Ninhal) | **Brás** | ele entra na luta por conta própria, sem a Sineta (1.3) |
 | **Titã das Chamas** (Abismo) | **Cássia** | aliada pela Sineta (1.1) |
 | **Eco Primordial** (Núcleo) | **todos os laços** | os aliados que responderam ao longo do jogo **aparecem como ecos** em um momento da fase final. Quanto mais laços, mais vozes. É a imagem do tema 5 |
 
@@ -147,7 +162,8 @@ Nenhuma layer nova: o aliado reusa as layers 2 e 4. Isso fica registrado no `tec
 1. **Mestres + Técnicas.** As Técnicas já estão aprovadas e são a próxima peça do combate. Os mestres dão rosto a elas.
 2. **Marta e a afinação.** Dá motivo de backtracking e uma economia que ainda falta (o Eco hoje serve para subir de
    nível e para as lojas).
-3. **Brás.** Barato: só falas e lugares, sem sistema novo.
+3. **Brás.** As aparições cômicas são baratas (só falas e lugares). A luta da Mãe-Mariposa reusa o aliado
+   roteirizado do Teo (item 4), então vem depois dele.
 4. **O aliado em combate, primeiro o Teo** na Arquivista (uma entrada roteirizada é mais simples que uma IA completa).
 5. **A Sineta e Cássia.** O sistema mais caro, e o mais marcante.
 
@@ -158,7 +174,8 @@ Nenhuma layer nova: o aliado reusa as layers 2 e 4. Isso fica registrado no `tec
 1. **Sineta do Chamado** (pedir ajuda antes do chefe): entra? Ela é o coração da proposta.
 2. **Cássia** (rival, chefe e aliada): aprovada? O nome, as três lutas, as áreas (Vila ou Cavernas → Cidade → Abismo).
 3. **Teo** (o medroso que entra na luta da Arquivista): aprovado?
-4. **Brás** (cômico): combina com o tom, ou o jogo deve ficar sério?
+4. ✅ **Brás** (dev, 19/12): figura cômica que, num momento sério, decide tornar verdade a própria lenda e ajuda
+   contra um chefe. Falta decidir: **qual chefe** (proposta: a Mãe-Mariposa) e **o gatilho** da virada.
 5. **Mestres das Técnicas**: Isolda na Vila e Gorm nas Cavernas? A técnica combinada como terceira, opcional?
 6. **Marta, a Afinadora**: a afinação +1..+5 com Lascas de Eco, no lugar de um ferreiro de metal?
 7. **Relações chefe ↔ NPC** da tabela 1.6: alguma muda o que o dev já tem em mente para a Dália, a Elowen ou a Liriel?
