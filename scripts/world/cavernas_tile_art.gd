@@ -16,6 +16,14 @@ class_name CavernasTileArt
 ## Parede lisa: folha com as 8 lajes da área, lado a lado (tools/levels/cavernas/processar_parede_lisa.py).
 ## Cada célula sorteia uma (sempre a mesma para a mesma célula). Vazio = desenho em código.
 @export var smooth_sheet: Texture2D = preload("res://assets/tilesets/cavernas/cavernas_parede_lisa.png")
+## Para a parede lisa casar com o terreno da sala: a cor multiplica as lajes (a arte vem clara demais) e
+## `smooth_alpha` < 1 deixa a pedra de baixo aparecer um pouco. `smooth_outline` = o contorno escuro do bloco.
+@export var smooth_tint: Color = Color(0.5, 0.54, 0.6) # rocha fria das Cavernas
+@export_range(0.0, 1.0) var smooth_alpha: float = 1.0
+@export var smooth_outline: bool = false
+## Fração de cada lado da laje que não é desenhada (a moldura chanfrada da arte): sem ela as lajes viram uma
+## superfície contínua em vez de uma grade de azulejos.
+@export_range(0.0, 0.3) var smooth_inset: float = 0.12
 
 const T := 32.0
 
@@ -24,6 +32,33 @@ func _ready() -> void:
 	if kind == "lisa":
 		add_to_group(&"parede_lisa")
 	queue_redraw()
+
+## Bordas da parede lisa (com arte): onde encosta na rocha, uma sombra que afunda a parede nela; onde dá para
+## o ar, um contorno fino como o do terreno. Assim ela parece parte da parede, não uma faixa colada por cima.
+const SMOOTH_SINK := 12.0
+const SMOOTH_SINK_COLOR := Color(0.02, 0.025, 0.035, 0.55)
+const SMOOTH_EDGE_COLOR := Color(0.05, 0.06, 0.07, 0.7)
+
+func _draw_smooth_edges(c: Vector2i, r: Rect2, group: Dictionary) -> void:
+	var terrain := get_parent().get_node_or_null("Terrain") as TileMapLayer
+	for d: Vector2i in [Vector2i.UP, Vector2i.DOWN, Vector2i.LEFT, Vector2i.RIGHT]:
+		if group.has(c + d):
+			continue
+		var rock := terrain != null and terrain.get_cell_source_id(c + d) != -1
+		var a: Vector2 # os dois cantos do lado `d` da célula
+		var b: Vector2
+		match d:
+			Vector2i.UP: a = r.position; b = Vector2(r.end.x, r.position.y)
+			Vector2i.DOWN: a = Vector2(r.position.x, r.end.y); b = r.end
+			Vector2i.LEFT: a = r.position; b = Vector2(r.position.x, r.end.y)
+			_: a = Vector2(r.end.x, r.position.y); b = r.end
+		if rock:
+			var inward := -Vector2(d) * SMOOTH_SINK
+			var clear := Color(SMOOTH_SINK_COLOR, 0.0)
+			draw_polygon(PackedVector2Array([a, b, b + inward, a + inward]),
+				PackedColorArray([SMOOTH_SINK_COLOR, SMOOTH_SINK_COLOR, clear, clear]))
+		else:
+			draw_line(a, b, SMOOTH_EDGE_COLOR, 1.5)
 
 ## A célula sob este ponto (coordenadas do mundo) é uma das paredes deste nó?
 func is_smooth(world_pos: Vector2) -> bool:
@@ -41,7 +76,10 @@ func _draw() -> void:
 				var n := maxi(smooth_sheet.get_width() / smooth_sheet.get_height(), 1)
 				var side := float(smooth_sheet.get_height())
 				var pick := absi(c.x * 7 + c.y * 13) % n
-				draw_texture_rect_region(smooth_sheet, r, Rect2(pick * side, 0, side, side))
+				var tint := Color(smooth_tint, smooth_alpha)
+				var cut := side * smooth_inset
+				draw_texture_rect_region(smooth_sheet, r,
+					Rect2(pick * side + cut, cut, side - 2.0 * cut, side - 2.0 * cut), tint)
 			"lisa":
 				draw_rect(r, Color(0.56, 0.6, 0.66))
 				draw_rect(r.grow(-3), Color(0.66, 0.7, 0.76))
@@ -59,6 +97,9 @@ func _draw() -> void:
 			"espelho":
 				draw_rect(r, Color(0.55, 0.85, 0.95))
 				draw_rect(Rect2(r.position + Vector2(0, 24), Vector2(T, 8)), Color(0.85, 0.98, 1.0))
+		if kind == "lisa" and smooth_sheet != null and not smooth_outline:
+			_draw_smooth_edges(c, r, group)
+			continue
 		# contorno só nas bordas que dão para fora do grupo (o bloco parece uma peça só)
 		var edge := Color(0.1, 0.12, 0.16, 0.9)
 		if not group.has(c + Vector2i.UP): draw_line(r.position, Vector2(r.end.x, r.position.y), edge, 2.0)

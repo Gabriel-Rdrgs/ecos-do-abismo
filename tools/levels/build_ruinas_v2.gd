@@ -246,7 +246,7 @@ func _run() -> void:
 	quit()
 
 ## Parede lisa (só a Garra sobe), feita para as Cavernas: os tiles continuam sólidos e um CavernasTileArt
-## ("lisa", grupo `parede_lisa`) desenha a pedra polida com riscos de garra por cima. Coluna `c`, linhas r0..r1.
+## ("lisa", grupo `parede_lisa`) desenha as lajes de mármore com riscos de garra por cima. Coluna `c`, linhas r0..r1.
 func smooth_wall(c: int, r0: int, r1: int) -> void:
 	var art := Node2D.new()
 	art.name = "TravaLisa"
@@ -254,6 +254,8 @@ func smooth_wall(c: int, r0: int, r1: int) -> void:
 	art.position = Vector2(0, 11)
 	own(art, room)
 	art.set("kind", "lisa")
+	art.set("smooth_sheet", load("res://assets/tilesets/ruinas/ruinas_parede_lisa.png")) # mármore do templo
+	art.set("smooth_tint", Color(0.6, 0.6, 0.63)) # perto da alvenaria do Salão
 	var list: Array[Vector2i] = []
 	for r in range(r0, r1 + 1):
 		list.append(Vector2i(c, r))

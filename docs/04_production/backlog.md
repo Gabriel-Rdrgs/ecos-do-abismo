@@ -305,6 +305,6 @@ Ver `docs/05_ai_handoffs/trabalho_paralelo.md`.
 - [x] Folha do Vagante com as Lâminas (LX1, LX2, LX4–LX8, LM1–LM8) e emblema (A2) no jogo
 - [x] Tira do pesado das Lâminas (LX3)
 - [x] Garra numa área antiga: torre lisa + nicho com Fragmento de Memória no Salão das Ruínas (dev aprovou em 18/12)
-- [ ] Arte da parede lisa da Garra (P1–P4: Cavernas, Ruínas, Santuário, Vila; molde de 8 lajes): prompts em `docs/05_ai_handoffs/prompts_arte_parede_lisa.md`; Cavernas (P1) no jogo; Vila (P4) pronta e guardada; Santuário (P3) só a original (área do chat A); falta ligar a das Ruínas no Salão (e guardar Santuário/Vila)
+- [ ] Arte da parede lisa da Garra (P1–P4: Cavernas, Ruínas, Santuário, Vila; molde de 8 lajes): prompts em `docs/05_ai_handoffs/prompts_arte_parede_lisa.md`; Cavernas (P1) no jogo; Vila (P4) pronta e guardada; Santuário (P3) só a original (área do chat A); Ruínas (P2) no Salão; tom/sombra ajustados para integrar ao terreno
 - [ ] Depois (fora desta rodada): melhoria da Garra que deixa escalar qualquer parede (dev, 17/12; onde, a decidir)
 
