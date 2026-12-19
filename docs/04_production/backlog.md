@@ -257,7 +257,7 @@ Itens organizados por prioridade e área. Cada item deve ser pequeno o suficient
 - [ ] Marta, a Afinadora (`npcs_interativos.md` §1.5): encontro e quest nas Cavernas (Mina dos Lapidários), lugar no Santuário, afinação +1..+5 (`WeaponData` + `CombatCalculator`), item Lasca de Eco espalhado em lugares de backtracking
 - [x] Decidir a proposta de NPCs que participam (`docs/01_game_design/npcs_interativos.md`): aprovada em 19/12
 - [ ] Cássia: teste nas Cavernas (luta interrompida na metade, flag de encontro)
-- [ ] Fala da Dália que liga o porão do Carrasco ao filho (fase `carrasco_vencido`)
+- [x] Fala da Dália que liga o porão do Carrasco ao filho (fase `carrasco_vencido`): já existe em `vila_dalia_pedido` ("O Coletor levou as coisas do meu menino")
 - [ ] Brás: aparições cômicas e Preceitos (item de lore), nas áreas já prontas
 - [ ] Aliado roteirizado (Teo na Arquivista, Brás na Mãe-Mariposa): cena `ally`, AttackArea Layer 2/Mask 8, HurtBox Layer 4, cai e levanta
 - [ ] Sineta do Chamado: um NPC fixo (`ally_id`) por chefe com relação; Liriel no Senhor da Lótus, Cássia no Titã
