@@ -52,9 +52,19 @@ func _run() -> void:
 	moth(12, 7) # atraída pelas janelas acesas da primeira casa
 	var f_v1_a := facade(8, 12)
 	wall_lantern(f_v1_a, -72.0, -76.0)
-	facade(22, 12, 4, 2)
+	chimney_smoke(f_v1_a, Vector2(36.0, -104.0))
+	var f_v1_b := facade(22, 12, 4, 2)
+	chimney_smoke(f_v1_b, Vector2(-24.0, -142.0))
 	var f_v1_c := facade(38, 12)
 	sway_ribbons(f_v1_c, 0.0, -98.0)
+	chimney_smoke(f_v1_c, Vector2(38.0, -104.0))
+	clothesline(cx(11), fy(12) - 84.0, cx(20), fy(12) - 96.0, 5, 1)
+	clothesline(cx(24), fy(12) - 92.0, cx(35), fy(12) - 82.0, 6, 3)
+	ambient_whisper(22, 12,
+		PackedStringArray(["Psiu… apaga o lampião.", "Tira as crianças da janela.", "É outro deles lá fora…"]),
+		PackedStringArray(["Ouviu? O sino não tocou hoje.", "Dizem que o porão calou."]), 156.0)
+	perched_birds(cx(7), fy(12) - 96.0, 3)
+	perched_birds(cx(55), fy(3), 2)
 	var gate: Node = room.get_node("PortaTrancada1")
 	door_voice("VozDoVigia", 70, 12, "vila_vigia", "vila_vigia_aberto", "", gate)
 	finish("vila_01_portoes.tscn", 96, fy(-6), fy(15))
@@ -75,11 +85,25 @@ func _run() -> void:
 	prop("deco_oratorio", cx(26), fy(23))
 	lamp_post(22, 23)
 	moth(102, 6) # perto das janelas acesas do terraço A
-	facade(96, 11, 6, 3, "carrasco_vencido", 1) # a casa da Dália: depois do Carrasco, uma janela fica acesa
+	var f_v2_dalia := facade(96, 11, 6, 3, "carrasco_vencido", 1) # a casa da Dália: depois do Carrasco, uma janela fica acesa
+	chimney_smoke(f_v2_dalia, Vector2(-38.0, -104.0))
 	var f_v2_a := facade(110, 11, 5, 2)
 	wall_lantern(f_v2_a, -58.0, -76.0)
+	chimney_smoke(f_v2_a, Vector2(26.0, -178.0))
 	var f_v2_b := facade(48, 17, 5, 2)
 	sway_ribbons(f_v2_b, 0.0, -96.0)
+	chimney_smoke(f_v2_b, Vector2(-24.0, -178.0))
+	clothesline(cx(99), fy(11) - 86.0, cx(108), fy(11) - 102.0, 5, 2)
+	clothesline(cx(50) + 6.0, fy(17) - 96.0, cx(60) + 4.0, fy(17) - 86.0, 5, 4)
+	ambient_whisper(110, 11,
+		PackedStringArray(["Tranca a tramela.", "Não olha pela fresta…", "Ainda tá na rua?"]),
+		PackedStringArray(["O machado parou…", "Será que acabou mesmo?"]), 190.0)
+	ambient_whisper(48, 17,
+		PackedStringArray(["Fica quieto, já vai passar…", "Fecha a cortina."]),
+		PackedStringArray(["Deixa uma fresta aberta.", "A rua tá mais quieta."]), 190.0)
+	perched_birds(cx(102), fy(11) - 34.0, 3)
+	perched_birds(cx(26), fy(23) - 48.0, 2)
+	rooftop_cat(cx(60) + 18.0, fy(13)) # gato de telhado na beirada oeste do telhado do terraço B
 	# a casa do Coletor, arrombada: a porta (no desenho, 45 px à esquerda do meio, na escala 1) leva ao porão
 	var coletor_spr := prop("casa_coletor", mx(8), fy(23), true, false, COLETOR_SIZE)
 	var door_x := mx(8) - 45.0 * COLETOR_SIZE
@@ -202,6 +226,7 @@ func _run() -> void:
 	lamp_post(164, 9) # perto dos pilares centrais
 	lamp_post(294, 9) # cabeça da ponte
 	prop("entulho_ponte", cx(290), fy(9), false, true)
+	perched_birds(cx(285), fy(9), 3)
 	moth(137, 5) # voando alto sobre os 4 pilares centrais
 	camera_peek(22, 44, 9)
 	finish("vila_05_ponte.tscn", 312, fy(-1), fy(15))
@@ -739,3 +764,52 @@ func porao_drips(c0: int, c1: int, top_y: float) -> void:
 	p.scale_amount_max = 2.6
 	p.color = Color(0.62, 0.72, 0.76, 0.35)
 	own(p, room.get_node("DecorBack"))
+
+## Fumaça de chaminé (VilaChimneySmoke) presa a uma fachada de casa habitada.
+func chimney_smoke(parent: Node2D, offset: Vector2) -> void:
+	var s := Node2D.new()
+	s.name = "FumacaChamine"
+	s.set_script(load("res://scripts/world/vila_chimney_smoke.gd"))
+	s.position = offset
+	own(s, parent)
+
+## Varal de roupas (VilaClothesline) estendido entre dois pontos no DecorBack.
+func clothesline(x1: float, y1: float, x2: float, y2: float, count := 5, seed_offset := 0) -> void:
+	var c := Node2D.new()
+	c.name = "Varal%d" % room.get_node("DecorBack").get_child_count()
+	c.set_script(load("res://scripts/world/vila_clothesline.gd"))
+	c.position = Vector2(x1, y1)
+	c.set("end_offset", Vector2(x2 - x1, y2 - y1))
+	c.set("cloth_count", count)
+	c.set("seed_offset", seed_offset)
+	own(c, room.get_node("DecorBack"))
+
+## Sussurro curto de ambiente (VilaAmbientWhisper) acima de uma casa fechada.
+func ambient_whisper(c: int, floor_row: int, lines_before: PackedStringArray, lines_after: PackedStringArray,
+		height_above := 112.0) -> void:
+	var w := Node2D.new()
+	w.name = "SussurroAmbiente%d" % room.get_child_count()
+	w.set_script(load("res://scripts/world/vila_ambient_whisper.gd"))
+	w.position = Vector2(mx(c), fy(floor_row) - height_above)
+	w.set("lines_before", lines_before)
+	w.set("lines_after", lines_after)
+	w.set("trigger_distance", maxf(140.0, height_above + 40.0))
+	own(w, room)
+
+## Pássaros empoleirados (VilaPerchedBirds) no DecorBack que levantam voo quando o jogador se aproxima.
+func perched_birds(x: float, y: float, count := 3) -> void:
+	var b := Node2D.new()
+	b.name = "Passaros%d" % room.get_node("DecorBack").get_child_count()
+	b.set_script(load("res://scripts/world/vila_perched_birds.gd"))
+	b.position = Vector2(x, y)
+	b.set("bird_count", count)
+	own(b, room.get_node("DecorBack"))
+
+## Gato de telhado (VilaRooftopCat) no DecorBack observando a rua abaixo.
+func rooftop_cat(x: float, y: float) -> void:
+	var cat := Node2D.new()
+	cat.name = "GatoDoTelhado"
+	cat.set_script(load("res://scripts/world/vila_rooftop_cat.gd"))
+	cat.position = Vector2(x, y)
+	own(cat, room.get_node("DecorBack"))
+
