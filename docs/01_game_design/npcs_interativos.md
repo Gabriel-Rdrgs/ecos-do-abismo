@@ -136,7 +136,7 @@ Os chefes deixam de ser só monstros quando alguém os conhecia:
 | **Senhor da Lótus** (Fortaleza) | **Liriel** | o superior dela, que mandou queimar. Se o arco da Liriel está adiantado, ela **responde à Sineta** e, na fase 2, reza: ela não ataca, só cura o jogador uma vez (um rito de verdade, não um apagar) |
 | **Mãe-Mariposa** (Ninhal) | **Brás** | ele entra na luta por conta própria, sem a Sineta (1.3) |
 | **Titã das Chamas** (Abismo) | **Cássia** | aliada pela Sineta (1.1) |
-| **Eco Primordial** (Núcleo) | **todos os laços** | **sem sineta.** Ninguém luta junto. Os laços aparecem só como **vozes/ecos** num momento da fase final: quanto mais laços, mais vozes. É a imagem do tema 5 (❓ dev: mantém essa exceção, ou o chefe final fica sem nenhum NPC?) |
+| **Eco Primordial** (Núcleo) | **todos os laços** | **sem sineta.** Ninguém luta junto. Os laços aparecem só como **vozes/ecos** num momento da fase final: quanto mais laços, mais vozes. É a imagem do tema 5 ✅ (dev, 19/12: mantém as vozes, a única exceção à regra de um NPC por chefe) |
 
 ### 1.7 Outras categorias (menores, para o futuro)
 - **O Escrivão de Ecos** (bestiário): anota cada inimigo vencido. Com X abates, revela a fraqueza dele (parry, pogo,
