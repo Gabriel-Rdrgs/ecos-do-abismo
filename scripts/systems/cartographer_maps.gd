@@ -36,6 +36,28 @@ const MAPS: Dictionary = {
 			{"scene": "res://scenes/world/santuario/santuario_05_torre.tscn", "at": Vector2(62, 30), "text": "O elevador ainda obedece.\nNão pergunte a quem."},
 		],
 	},
+	"vila": {
+		"flag": "mapa_vila",
+		# não desceu ao porão arrombado do Coletor (onde o Carrasco vigia)
+		"skip": ["res://scenes/world/vila/vila_04_porao.tscn"],
+		"notes": [
+			{"scene": "res://scenes/world/vila/vila_01_portoes.tscn", "at": Vector2(44, 2), "text": "As janelas fecham quando passo.\nMelhor que o silêncio das Ruínas."},
+			{"scene": "res://scenes/world/vila/vila_02_ruas.tscn", "at": Vector2(18, 28), "text": "Bateram na casa de baixo.\nNão desci para ver quem sobrou."},
+			{"scene": "res://scenes/world/vila/vila_03_capela.tscn", "at": Vector2(36, -6), "text": "O sino da capela não toca.\nMas alguém ainda reza atrás da grade."},
+			{"scene": "res://scenes/world/vila/vila_05_ponte.tscn", "at": Vector2(120, -4), "text": "A ponte cedeu no meio.\nSó os sinos de ferro ainda aguentam."},
+		],
+	},
+	"cavernas": {
+		"flag": "mapa_cavernas",
+		# não passou do Cristal Vivo nem desceu pelo gelo do K8
+		"skip": ["res://scenes/world/cavernas/cavernas_07_coracao.tscn", "res://scenes/world/cavernas/cavernas_08_descida.tscn"],
+		"notes": [
+			{"scene": "res://scenes/world/cavernas/cavernas_01_galeria.tscn", "at": Vector2(14, -4), "text": "Tudo aqui brilha bonito.\nE tudo que brilha foi tirado de alguém."},
+			{"scene": "res://scenes/world/cavernas/cavernas_02_mina.tscn", "at": Vector2(30, 26), "text": "Os picaretas ainda cantam.\nNão há mineiros."},
+			{"scene": "res://scenes/world/cavernas/cavernas_04_laboratorio.tscn", "at": Vector2(22, -4), "text": "Os assistentes repetem o corte.\nMesmo sem mesa."},
+			{"scene": "res://scenes/world/cavernas/cavernas_06_espelhos.tscn", "at": Vector2(18, 22), "text": "Não olhe tempo demais para o cristal.\nEle devolve o que você esqueceu."},
+		],
+	},
 }
 
 ## A sala aparece no mapa comprado (sem ter sido visitada)?

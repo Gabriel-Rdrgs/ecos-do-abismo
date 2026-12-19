@@ -31,6 +31,7 @@ func _process(delta: float) -> void:
 			if global_position.distance_to(player.global_position) <= flee_distance:
 				_fleeing = true
 				_flee_t = 0.0
+				AudioManager.play(&"jump", global_position, -6.0, &"SFXSeco")
 		queue_redraw()
 	else:
 		_flee_t += delta

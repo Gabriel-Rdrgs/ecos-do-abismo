@@ -399,3 +399,27 @@ func sealed_hatch(node_name: String, c0: int, c1: int, ceiling_row: int, floor_r
 	own(h, room)
 	h.set("width_tiles", c1 - c0 + 1)
 	h.set("floor_depth", fy(floor_row) - fy(ceiling_row))
+
+## Portas laterais do Santuário com lateralidade 3D (DoorDepth): o jogador entra no arco e escurece ao sair.
+func door_left(f: int, scene: String, target_entry := "porta_dir") -> void:
+	super.door_left(f, scene, target_entry)
+	_santuario_door_depth("ArcoEsquerda", -4.0, fy(f), -1)
+
+func door_right(w: int, f: int, scene: String, target_entry := "porta_esq") -> void:
+	super.door_right(w, f, scene, target_entry)
+	_santuario_door_depth("ArcoDireita", cx(w) + 4.0, fy(f), 1)
+
+func _santuario_door_depth(node_name: String, x: float, floor_y: float, near_side: int) -> void:
+	var d := Node2D.new()
+	d.name = node_name
+	d.set_script(load("res://scripts/world/door_depth.gd"))
+	d.position = Vector2(x, floor_y)
+	d.set("opening_size", Vector2(36.0, 128.0))
+	d.set("arch_top", true)
+	d.set("near_side", near_side)
+	d.set("bevel_width", 14.0)
+	d.set("recess_color", Color(0.05, 0.04, 0.07, 0.80))
+	d.set("bevel_color", Color(0.18, 0.16, 0.21, 0.88))
+	d.set("shadow_width", 64.0)
+	own(d, room.get_node("DecorBack"))
+

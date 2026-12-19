@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="ShopData" format=3]
+
+[ext_resource type="Script" path="res://scripts/systems/shop_data.gd" id="1_shop"]
+[ext_resource type="Script" path="res://scripts/systems/shop_item.gd" id="2_item"]
+
+[sub_resource type="Resource" id="Item_mapa_vila"]
+script = ExtResource("2_item")
+kind = 2
+item_id = "mapa_vila"
+price = 120
+required_flag = "calamo_vila_encontrado"
+
+[sub_resource type="Resource" id="Item_mapa_cavernas"]
+script = ExtResource("2_item")
+kind = 2
+item_id = "mapa_cavernas"
+price = 150
+required_flag = "calamo_cavernas_encontrado"
+
+[resource]
+script = ExtResource("1_shop")
+id = "calamo"
+keeper_name = "Cálamo"
+stock = Array[ExtResource("2_item")]([SubResource("Item_mapa_vila"), SubResource("Item_mapa_cavernas")])
+greeting = "Rascunhei até onde a perna deu. Se o papel ajudar, é seu por um pouco de Eco."
+bought_line = "Tome cuidado com as dobras. E com o que eu não desenhei."
+poor_line = "O papel está caro lá em cima. Volte quando juntar um pouco mais de Eco."

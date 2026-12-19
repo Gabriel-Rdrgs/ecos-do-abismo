@@ -18,6 +18,8 @@ const ORDER: Array[String] = [
 	"chave_elevador", # Vila Cerrada (feat/vila): cai do Carrasco
 	"machado_de_asper", # Vila Cerrada (feat/vila): a pedra atrás do Carrasco
 	"cavalinho_de_madeira", # Vila Cerrada (feat/vila-dalia): arco da Dália, caixa 17 do porão
+	"mapa_vila", # Vila Cerrada: vendido pelo Cálamo
+	"mapa_cavernas", # Cavernas de Cristal: vendido pelo Cálamo
 ]
 
 static func find(item_id: String) -> ItemData:

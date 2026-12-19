@@ -239,3 +239,48 @@ func _run() -> void:
 	hang("deco_estandarte.png", cx(15), fy(-6))
 	finish("ruinas_09_visao.tscn", 24, fy(-6.5), fy(9))
 	quit()
+
+## Portas laterais das Ruínas com lateralidade 3D (DoorDepth).
+func door_left(f: int, scene: String, target_entry := "porta_dir") -> void:
+	super.door_left(f, scene, target_entry)
+	_ruinas_door_depth("ArcoEsquerda", -4.0, fy(f), -1)
+
+func door_right(w: int, f: int, scene: String, target_entry := "porta_esq") -> void:
+	super.door_right(w, f, scene, target_entry)
+	_ruinas_door_depth("ArcoDireita", cx(w) + 4.0, fy(f), 1)
+
+func _ruinas_door_depth(node_name: String, x: float, floor_y: float, near_side: int) -> void:
+	var d := Node2D.new()
+	d.name = node_name
+	d.set_script(load("res://scripts/world/door_depth.gd"))
+	d.position = Vector2(x, floor_y)
+	d.set("opening_size", Vector2(36.0, 128.0))
+	d.set("arch_top", true)
+	d.set("near_side", near_side)
+	d.set("bevel_width", 14.0)
+	d.set("recess_color", Color(0.04, 0.04, 0.05, 0.84))
+	d.set("bevel_color", Color(0.14, 0.13, 0.16, 0.88))
+	d.set("shadow_width", 64.0)
+	own(d, room.get_node("DecorBack"))
+
+## Luz quente/cristalina sutil (SantuarioWarmLight) nos cristais e estelas das Ruínas.
+func deco(file: String, x: float, y: float, back := false) -> void:
+	super.deco(file, x, y, back)
+	if file == "deco_cristais.png":
+		_ruinas_light(Vector2(x, y - 22.0), Color(0.62, 0.84, 0.96), 0.26, 95.0, 0.10)
+
+func lore_stone(id: String, x: float, y: float) -> void:
+	super.lore_stone(id, x, y)
+	_ruinas_light(Vector2(x, y - 34.0), Color(1.0, 0.72, 0.42), 0.30, 105.0, 0.16)
+
+func _ruinas_light(pos: Vector2, col: Color, energy: float, radius: float, flicker: float) -> void:
+	var light := PointLight2D.new()
+	light.name = "LuzRuinas%d" % room.get_node("Decor").get_child_count()
+	light.set_script(load("res://scripts/world/santuario_warm_light.gd"))
+	light.position = pos
+	light.color = col
+	light.set("base_energy", energy)
+	light.set("radius", radius)
+	light.set("flicker", flicker)
+	own(light, room.get_node("Decor"))
+
