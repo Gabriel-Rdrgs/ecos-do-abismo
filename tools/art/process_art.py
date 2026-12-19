@@ -1618,7 +1618,7 @@ MAP_SRC = SRC / "mapa"
 MAP_MOLDS = SRC / "moldes"
 MAP_OUT = ROOT / "assets" / "ui" / "mapa"
 MAP_LAYOUT_GD = ROOT / "scripts" / "ui" / "map_art_layout.gd"
-MAP_AREAS = ["ruinas", "santuario"]
+MAP_AREAS = ["ruinas", "santuario", "vila", "cavernas"]
 MAP_ICONS = ["ancora_acesa", "ancora_apagada", "voce", "porta", "trancada", "elevador",
              "alcapao", "lapide", "destino", "nota", "segredo", "mercador"]
 
