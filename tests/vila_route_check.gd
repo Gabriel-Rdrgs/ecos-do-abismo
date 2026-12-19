@@ -100,29 +100,46 @@ const V3 := [
 	["hop", "move_left", 8, 0, 3, "volta ao beiral de cima"],
 	["exit", "move_left", "vila_05_ponte.tscn"],
 ]
-const V5 := [ # da porta da torre da capela (direita) até a quebra
-	["ledge", 281],
-	["hop", "move_left", 9, 234, 275, "vão de 5"],
+const V5 := [ # da porta da torre da capela (direita) até a quebra (6 trechos: lajes que cedem, espinhos, sinos de pogo, pilares alternados)
+	["ledge", 282],
+	["hop", "move_left", 9, 276, 279, "trecho 1: laje que cede"],
+	["hop", "move_left", 9, 256, 272, "trecho 1: cruza para o pouso do Vagante"],
+	["walk", 257],
+	["pogo_left", 252, true, 9, 234, 247, "trecho 2: pogo + dash sobre os espinhos (8 tiles)"],
 	["walk", 235],
-	["hop", "", 6, 234, 236, "guarita: beiral 1"],
-	["hop", "", 3, 234, 236, "guarita: beiral 2"],
-	["hop", "move_left", 2, 226, 234, "telhado da guarita"],
+	["hop", "", 6, 234, 236, "trecho 3: guarita beiral 1"],
+	["hop", "", 3, 234, 236, "trecho 3: guarita beiral 2"],
+	["hop", "move_left", 2, 226, 234, "trecho 3: telhado da guarita"],
 	["walk", 220],
-	["land", 9, 193, 225, "desce da guarita"],
-	["ledge", 193],
-	["dash_left", 9, 155, 185, "vão de 7 com pulo + dash"],
-	["ledge", 155],
-	["hop", "move_left", 11, 149, 151, "pilar 1"],
-	["ledge", 149],
-	["hop", "move_left", 11, 141, 143, "pilar 2"],
-	["ledge", 141],
-	["hop", "move_left", 11, 133, 135, "pilar 3"],
-	["ledge", 133],
-	["hop", "move_left", 11, 125, 127, "pilar 4"],
-	["ledge", 125],
-	["hop", "move_left", 9, 70, 121, "volta ao tabuleiro"],
-	["ledge", 70],
-	["hop", "move_left", 9, 24, 64, "vão de 5 (o do Lanterneiro)"],
+	["land", 9, 214, 225, "trecho 3: desce da guarita"],
+	["ledge", 214],
+	["pogo_left", 209, true, 9, 201, 204, "trecho 4: pogo no 1º sino até a laje que cede"],
+	["ledge", 201],
+	["pogo_left", 196, true, 9, 180, 190, "trecho 4: pogo no 2º sino até o pouso firme"],
+	["ledge", 180],
+	["hop", "move_left", 10, 174, 176, "trecho 5: pilar 1 (baixo)"],
+	["ledge", 174],
+	["dash_left", 8, 165, 168, "trecho 5: pilar 2 (alto)"],
+	["ledge", 165],
+	["pogo_left", 160, true, 9, 152, 154, "trecho 5: pogo no sino alto até a laje que cede"],
+	["ledge", 152],
+	["dash_left", 7, 143, 146, "trecho 5: pilar alto do Lanterneiro"],
+	["ledge", 143],
+	["hop", "move_left", 7, 136, 138, "trecho 5: laje suspensa após o Lanterneiro"],
+	["ledge", 136],
+	["hop", "move_left", 10, 131, 133, "trecho 5: pilar baixo após o Lanterneiro"],
+	["ledge", 131],
+	["dash_left", 8, 122, 124, "trecho 5: pilar alto da Mariposa"],
+	["ledge", 122],
+	["hop", "move_left", 10, 114, 116, "trecho 5: último pilar"],
+	["ledge", 114],
+	["hop", "move_left", 9, 93, 109, "trecho 5: volta ao tabuleiro"],
+	["walk", 94],
+	["hop", "move_left", 6, 89, 91, "trecho 6: laje aérea sobre os espinhos"],
+	["ledge", 89],
+	["hop", "move_left", 9, 78, 86, "trecho 6: desce após os espinhos"],
+	["ledge", 78],
+	["pogo_left", 74, false, 9, 24, 70, "trecho 6: pogo no sino sobre o vão de 7"],
 	["walk", 30],
 	["peek", "OlharLonge"],
 	["ledge", 24],
@@ -130,28 +147,45 @@ const V5 := [ # da porta da torre da capela (direita) até a quebra
 	["land", 9, 24, 63, "caiu no vale e voltou ao último chão"],
 ]
 const V5_BACK := [ # VOLTA da quebra da Ponte até a porta da Capela (V3)
-	["edge", 64],
-	["hop", "move_right", 9, 70, 121, "volta: vão de 5 (o do Lanterneiro)"],
-	["edge", 121],
-	["hop", "move_right", 11, 125, 127, "volta: pilar 4"],
-	["edge", 127],
-	["hop", "move_right", 11, 133, 135, "volta: pilar 3"],
-	["edge", 135],
-	["hop", "move_right", 11, 141, 143, "volta: pilar 2"],
-	["edge", 143],
-	["hop", "move_right", 11, 149, 151, "volta: pilar 1"],
-	["edge", 151],
-	["hop", "move_right", 9, 155, 185, "volta: sobe ao tabuleiro"],
-	["edge", 185],
-	["dash_right", 9, 193, 225, "volta: vão de 7 com pulo + dash"],
+	["edge", 70],
+	["pogo_right", 74, false, 9, 78, 86, "volta: pogo no sino sobre o vão de 7"],
+	["walk", 85],
+	["hop", "move_right", 6, 89, 91, "volta: laje aérea sobre os espinhos"],
+	["edge", 91],
+	["hop", "move_right", 9, 93, 109, "volta: desce após os espinhos"],
+	["edge", 109],
+	["hop", "move_right", 10, 114, 116, "volta: pilar 1"],
+	["edge", 116],
+	["dash_right", 8, 122, 124, "volta: pilar alto da Mariposa"],
+	["edge", 124],
+	["hop", "move_right", 10, 130, 133, "volta: pilar baixo"],
+	["edge", 133],
+	["hop", "move_right", 7, 136, 138, "volta: laje suspensa até o Lanterneiro"],
+	["edge", 138],
+	["hop", "move_right", 7, 143, 146, "volta: pilar alto do Lanterneiro"],
+	["walk", 146],
+	["hop", "move_right", 9, 152, 155, "volta: laje que cede"],
+	["edge", 154],
+	["pogo_right", 160, true, 8, 165, 168, "volta: pogo no sino alto até o pilar 2"],
+	["edge", 168],
+	["hop", "move_right", 10, 174, 176, "volta: pilar baixo"],
+	["edge", 176],
+	["hop", "move_right", 9, 180, 190, "volta: pouso firme"],
+	["edge", 190],
+	["pogo_right", 196, true, 9, 201, 204, "volta: pogo no sino até a laje que cede"],
+	["edge", 203],
+	["pogo_right", 209, true, 9, 214, 225, "volta: pogo no sino até o lado da guarita"],
 	["walk", 224],
 	["hop", "", 6, 223, 225, "volta: guarita beiral esquerdo 1"],
 	["hop", "", 3, 223, 225, "volta: guarita beiral esquerdo 2"],
 	["hop", "move_right", 2, 225, 233, "volta: telhado da guarita"],
 	["walk", 239],
-	["land", 9, 234, 275, "volta: desce da guarita"],
-	["edge", 275],
-	["hop", "move_right", 9, 281, 311, "volta: vão de 5"],
+	["land", 9, 234, 247, "volta: desce da guarita"],
+	["walk", 246],
+	["pogo_right", 252, true, 9, 256, 272, "volta: pogo + dash sobre os espinhos (8 tiles)"],
+	["edge", 272],
+	["hop", "move_right", 9, 276, 279, "volta: laje que cede"],
+	["hop", "move_right", 9, 282, 311, "volta: cabeça da ponte"],
 	["exit", "move_right", "vila_03_capela.tscn"],
 ]
 const V3_BACK := [ # VOLTA da torre da Capela (chão 8) até V2
@@ -277,6 +311,12 @@ func _route(label: String, steps: Array) -> bool:
 			"dash_right":
 				var pos := await _dash_jump_right()
 				check(_landed(pos, s[1], s[2], s[3]), "%s: %s (%s)" % [label, s[4], pos])
+			"pogo_left":
+				var pos := await _pogo_jump("move_left", s[1] * 32.0 + 16.0, s[3] * 32.0 - 24.0, bool(s[2]))
+				check(_landed(pos, s[3], s[4], s[5]), "%s: %s (%s)" % [label, s[6], pos])
+			"pogo_right":
+				var pos := await _pogo_jump("move_right", s[1] * 32.0 + 16.0, s[3] * 32.0 - 24.0, bool(s[2]))
+				check(_landed(pos, s[3], s[4], s[5]), "%s: %s (%s)" % [label, s[6], pos])
 			"carrasco":
 				await _carrasco(label)
 			"peek":
@@ -360,6 +400,49 @@ func _dash_jump_right() -> Vector2:
 	await _tick()
 	await _tick()
 	Input.action_release("dash")
+	var landing := await _until_floor()
+	_release_all()
+	return landing
+
+## Pula na direção `move_action`, faz um golpe para baixo (pogo) na descida sobre `target_x` e, se `dash_after`,
+## usa o dash recuperado pelo pogo no ápice do quique.
+func _pogo_jump(move_action: String, target_x: float, target_y: float, dash_after: bool) -> Vector2:
+	Input.action_press(move_action)
+	Input.action_press("jump")
+	var left_floor := false
+	var did_pogo := false
+	var did_dash := false
+	var passed_apex := false
+	var slash_cd := 0
+	for _i in 240:
+		await _tick()
+		if slash_cd > 0:
+			slash_cd -= 1
+		if not left_floor:
+			if not p.is_on_floor():
+				left_floor = true
+			continue
+		if not passed_apex and p.velocity.y >= 0.0:
+			passed_apex = true
+			Input.action_release("jump")
+		if not did_pogo and passed_apex and slash_cd == 0 and p.global_position.y >= target_y - 36.0 and absf(p.global_position.x - target_x) <= 44.0:
+			Input.action_press("move_down")
+			Input.action_press("attack")
+			await _tick()
+			await _tick()
+			Input.action_release("attack")
+			Input.action_release("move_down")
+			slash_cd = 6
+			if p.velocity.y < -150.0:
+				did_pogo = true
+		elif did_pogo and dash_after and not did_dash and p.velocity.y >= -60.0:
+			Input.action_press("dash")
+			await _tick()
+			await _tick()
+			Input.action_release("dash")
+			did_dash = true
+		if (did_pogo or passed_apex) and p.is_on_floor():
+			break
 	var landing := await _until_floor()
 	_release_all()
 	return landing

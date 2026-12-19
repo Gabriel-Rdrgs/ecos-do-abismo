@@ -223,11 +223,25 @@ func _run() -> void:
 	prop("entulho_ponte", cx(27), fy(9)) # a beirada da quebra (arte própria da Vila)
 	prop("entulho_ponte", cx(9), fy(9), false, true)
 	lamp_post(4, 9, false) # o lampião apagado do outro lado
-	lamp_post(164, 9) # perto dos pilares centrais
+	lamp_post(184, 9) # pouso firme entre o abismo dos sinos e os pilares alternados
 	lamp_post(294, 9) # cabeça da ponte
 	prop("entulho_ponte", cx(290), fy(9), false, true)
 	perched_birds(cx(285), fy(9), 3)
-	moth(137, 5) # voando alto sobre os 4 pilares centrais
+	# Trecho 1: vão 281..273 com laje rachada que cede no meio (Investida cruza direto)
+	crumbling_slab(276, 9, 3)
+	# Trecho 2: corredor de espinhos (248..255, 8 tiles) — pogo + dash (ou Investida cancelada antes da guarita)
+	bridge_spikes(248, 9, 8)
+	# Trecho 4: abismo largo (191..213) — 2 sinos de pogo + laje que cede no meio (Investida cruza reto)
+	pogo_bell(209, 8)
+	crumbling_slab(201, 9, 3)
+	pogo_bell(196, 8)
+	# Trecho 5: pilares em alturas alternadas (110..179) — sino de pogo + laje que cede + Mariposa (Investida não serve)
+	pogo_bell(160, 8)
+	crumbling_slab(152, 9, 3)
+	moth(128, 5) # patrulhando entre os pilares altos e baixos
+	# Trecho 6: espinhos de rota dupla (87..92) + sino de pogo sobre o vão 71..77
+	bridge_spikes(87, 9, 6)
+	pogo_bell(74, 8)
 	camera_peek(22, 44, 9)
 	finish("vila_05_ponte.tscn", 312, fy(-1), fy(15))
 	quit()
@@ -813,4 +827,32 @@ func rooftop_cat(x: float, y: float) -> void:
 	cat.set_script(load("res://scripts/world/vila_rooftop_cat.gd"))
 	cat.position = Vector2(x, y)
 	own(cat, room.get_node("DecorBack"))
+
+## Laje rachada que cede ao pisar (VilaCrumblingSlab), canto superior esquerdo na coluna c, linha row.
+func crumbling_slab(c: int, row: int, width_tiles := 3) -> void:
+	var s := StaticBody2D.new()
+	s.name = "LajeQueCede%d" % room.get_child_count()
+	s.set_script(load("res://scripts/world/vila_crumbling_slab.gd"))
+	s.position = Vector2(cx(c), fy(row))
+	s.set("width_tiles", width_tiles)
+	own(s, room)
+
+## Sino/braseiro suspenso por corrente (VilaPogoBell) para encadear pogo + dash sobre abismos.
+func pogo_bell(c: int, row: int) -> void:
+	var b := Node2D.new()
+	b.name = "SinoPogo%d" % room.get_child_count()
+	b.set_script(load("res://scripts/world/vila_pogo_bell.gd"))
+	b.position = Vector2(mx(c), fy(row))
+	b.set("chain_height", fy(row) - fy(-1) + 16.0)
+	own(b, room)
+
+## Tira de espinhos (Spikes) apoiada no tabuleiro da ponte (dá para fazer pogo ou passar por cima).
+func bridge_spikes(c: int, floor_row: int, width_tiles := 6) -> void:
+	var sp := Node2D.new()
+	sp.name = "EspinhosPonte%d" % room.get_child_count()
+	sp.set_script(load("res://scripts/world/spikes.gd"))
+	sp.position = Vector2(cx(c), fy(floor_row))
+	sp.set("width_tiles", width_tiles)
+	own(sp, room)
+
 
