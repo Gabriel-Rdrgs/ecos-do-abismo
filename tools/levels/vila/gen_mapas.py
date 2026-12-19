@@ -41,6 +41,8 @@ rooms['02_ruas'] = v
 v = G(72, -6, 25)
 v.fill(0, 71, 0, 19, '.')
 v.fill(18, 19, 0, 15, '#')                                  # parede da torre
+v.fill(70, 71, 0, 15, '#')                                  # parede acima da saída direita (embute o arco gótico)
+v.fill(0, 1, 0, 3, '#')                                     # parede acima da saída esquerda (embute o arco gótico)
 for r in (17, 14, 11, 8): v.fill(0, 3, r, r, '-')
 v.fill(6, 17, 5, 6, '#'); v.put(14, 4, 'r')                 # câmara do sino
 v.fill(-6, -1, 4, 7, '.'); v.fill(72, 77, 16, 19, '.')
