@@ -228,8 +228,8 @@ func _check_axe_play(p: Node2D) -> void:
 	var anim: AnimationPlayer = p.get_node("AnimationPlayer")
 	check(anim.current_animation == "axe_attack", "machado: animação do 1º golpe (%s)" % anim.current_animation)
 	var sprite: Sprite2D = p.get_node("Sprite2D")
-	check(sprite.texture.resource_path.ends_with("ecovagante_machado_sheet.png") and sprite.vframes == 20,
-		"machado: a folha do machado (20 linhas)")
+	check(sprite.texture.resource_path.ends_with("ecovagante_machado_sheet.png") and sprite.vframes == 21,
+		"machado: a folha do machado (21 linhas)")
 	# armadura: golpe leve no preparo tira vida mas não cancela nem empurra
 	var hp: int = p.get("current_hp")
 	(p.get_node("HurtBox") as Area2D).call("take_damage", 30, p.global_position + Vector2(40, 0))
@@ -292,8 +292,8 @@ func _check_v4() -> void:
 	check(str(stone.call("verb")) == "Olhar", "pedra: \"Olhar\" com o Carrasco vivo")
 	weapons.call("from_dict", {}) # como quem chega aqui só com a espada
 	var sprite: Sprite2D = p.get_node("Sprite2D")
-	check(sprite.texture.resource_path.ends_with("ecovagante_sheet.png") and sprite.vframes == 19,
-		"de volta à espada: a folha da espada (19 linhas)")
+	check(sprite.texture.resource_path.ends_with("ecovagante_sheet.png") and sprite.vframes == 20,
+		"de volta à espada: a folha da espada (20 linhas)")
 	var boss: Node = current_scene.get_node("Carrasco")
 	(boss.get_node("HurtBox") as Area2D).call("take_damage", 5000, Vector2.INF)
 	await wait(0.5)

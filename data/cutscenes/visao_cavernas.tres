@@ -1,0 +1,126 @@
+[gd_resource type="Resource" script_class="CutsceneData" format=3]
+
+[ext_resource type="Script" path="res://scripts/cutscene/cutscene_data.gd" id="1_data"]
+[ext_resource type="Script" path="res://scripts/cutscene/cutscene_shot.gd" id="2_shot"]
+[ext_resource type="Script" path="res://scripts/cutscene/cutscene_layer.gd" id="3_layer"]
+[ext_resource type="Texture2D" path="res://assets/textures/parallax/ceu.png" id="4_ceu"]
+[ext_resource type="Texture2D" path="res://assets/cutscenes/brilho_eco.tres" id="5_brilho"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/cavernas/fragmento_chama_2.png" id="6_cristal"]
+
+[sub_resource type="Resource" id="Resource_fundo1"]
+script = ExtResource("3_layer")
+image = "res://assets/cutscenes/visao/visao_cavernas_1_bancadas"
+placeholder = ExtResource("4_ceu")
+placeholder_tint = Color(0.32, 0.52, 0.58, 1)
+
+[sub_resource type="Resource" id="Resource_luz1"]
+script = ExtResource("3_layer")
+placeholder = ExtResource("5_brilho")
+additive = true
+scale_from = 0.2
+scale_to = 0.3
+pulse = 0.2
+pulse_speed_from = 0.5
+pulse_speed_to = 0.5
+
+[sub_resource type="Resource" id="Resource_shot1"]
+script = ExtResource("2_shot")
+layers = Array[ExtResource("3_layer")]([SubResource("Resource_fundo1"), SubResource("Resource_luz1")])
+duration = 6.0
+text = "Aqui guardávamos o que doía.
+Cortado com cuidado, para não sangrar."
+text_at = 1.2
+zoom_to = 1.05
+particles = &"motes_fall"
+transition = 2
+transition_time = 1.6
+sound = &"cine_whoosh"
+
+[sub_resource type="Resource" id="Resource_fundo2"]
+script = ExtResource("3_layer")
+image = "res://assets/cutscenes/visao/visao_cavernas_2_pedra"
+placeholder = ExtResource("4_ceu")
+placeholder_tint = Color(0.26, 0.44, 0.5, 1)
+
+[sub_resource type="Resource" id="Resource_cristal2"]
+script = ExtResource("3_layer")
+placeholder = ExtResource("6_cristal")
+placeholder_height = 0.45
+scale_from = 0.7
+scale_to = 1.0
+appear_at = 0.3
+fade_in = 1.2
+
+[sub_resource type="Resource" id="Resource_shot2"]
+script = ExtResource("2_shot")
+layers = Array[ExtResource("3_layer")]([SubResource("Resource_fundo2"), SubResource("Resource_cristal2")])
+duration = 5.5
+text = "Cada lembrança virava pedra.
+A pedra não esquece. Só pesa."
+text_at = 1.0
+particles = &"converge"
+transition = 0
+transition_time = 1.2
+
+[sub_resource type="Resource" id="Resource_fundo3"]
+script = ExtResource("3_layer")
+image = "res://assets/cutscenes/visao/visao_cavernas_3_crescendo"
+placeholder = ExtResource("4_ceu")
+placeholder_tint = Color(0.2, 0.36, 0.42, 1)
+
+[sub_resource type="Resource" id="Resource_cristal3"]
+script = ExtResource("3_layer")
+placeholder = ExtResource("6_cristal")
+placeholder_height = 0.6
+scale_from = 1.0
+scale_to = 1.7
+pulse = 0.15
+pulse_speed_from = 0.4
+pulse_speed_to = 1.2
+
+[sub_resource type="Resource" id="Resource_shot3"]
+script = ExtResource("2_shot")
+layers = Array[ExtResource("3_layer")]([SubResource("Resource_fundo3"), SubResource("Resource_cristal3")])
+duration = 5.5
+text = "Guardamos tanto que o cristal
+começou a lembrar por nós."
+text_at = 0.9
+zoom_to = 1.12
+particles = &"converge"
+transition = 0
+transition_time = 0.8
+shake = 2.0
+
+[sub_resource type="Resource" id="Resource_fundo4"]
+script = ExtResource("3_layer")
+image = "res://assets/cutscenes/visao/visao_cavernas_4_o_que_nao_para"
+placeholder = ExtResource("4_ceu")
+placeholder_tint = Color(0.14, 0.2, 0.24, 1)
+
+[sub_resource type="Resource" id="Resource_luz4"]
+script = ExtResource("3_layer")
+placeholder = ExtResource("5_brilho")
+additive = true
+scale_from = 0.35
+scale_to = 0.15
+pulse = 0.3
+pulse_speed_from = 1.0
+pulse_speed_to = 0.3
+
+[sub_resource type="Resource" id="Resource_shot4"]
+script = ExtResource("2_shot")
+layers = Array[ExtResource("3_layer")]([SubResource("Resource_fundo4"), SubResource("Resource_luz4")])
+duration = 6.0
+text = "Um de nós não soube mais parar.
+Ainda está guardando."
+text_centered = true
+text_at = 1.2
+particles = &"motes_fall"
+transition = 0
+transition_time = 1.6
+
+[resource]
+script = ExtResource("1_data")
+id = "visao_cavernas"
+shots = Array[ExtResource("2_shot")]([SubResource("Resource_shot1"), SubResource("Resource_shot2"), SubResource("Resource_shot3"), SubResource("Resource_shot4")])
+fade_out = 1.4

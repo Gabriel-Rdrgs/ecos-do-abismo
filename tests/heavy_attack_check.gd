@@ -52,7 +52,7 @@ func _run() -> void:
 	check(anim.current_animation == "attack_heavy", "animação do golpe pesado (%s)" % anim.current_animation)
 	var sprite: Sprite2D = p.get_node("Sprite2D")
 	check(sprite.frame >= 84 and sprite.frame <= 89, "usa os quadros da tira do golpe pesado (%d)" % sprite.frame)
-	check(sprite.vframes == 19, "folha do player com 19 linhas")
+	check(sprite.vframes == 20, "folha do player com 20 linhas")
 	# anda devagar no chão durante o golpe
 	var x0 := p.global_position.x
 	Input.action_press("move_right")

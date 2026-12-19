@@ -1,0 +1,89 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/enemy/cavernas_eco_retido.gd" id="1_4ak64"]
+[ext_resource type="Script" path="res://scripts/enemy/cavernas_eco_retido_visuals.gd" id="2_o8xum"]
+[ext_resource type="Script" path="res://scripts/systems/hurt_box.gd" id="3_ucn0q"]
+[ext_resource type="Script" path="res://scripts/systems/posture_component.gd" id="4_5b1uh"]
+[ext_resource type="Script" path="res://scripts/ui/posture_bar.gd" id="5_uu78g"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_r1oov"]
+size = Vector2(22, 48)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_duo3s"]
+size = Vector2(26, 54)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_nk3g7"]
+size = Vector2(380, 160)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jwuls"]
+size = Vector2(40, 36)
+
+[node name="CavernasEcoRetido" type="CharacterBody2D" unique_id=650887916]
+collision_layer = 0
+collision_mask = 16
+script = ExtResource("1_4ak64")
+fade_on_death = false
+max_hp = 85
+gravity = 0.0
+eco_reward = 60
+parry_posture_ratio = 0.5
+
+[node name="Visual" type="Node2D" parent="." unique_id=1102724161]
+script = ExtResource("2_o8xum")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2050021601]
+position = Vector2(0, -24)
+shape = SubResource("RectangleShape2D_r1oov")
+
+[node name="HurtBox" type="Area2D" parent="." unique_id=1897995713]
+collision_layer = 8
+collision_mask = 2
+monitoring = false
+script = ExtResource("3_ucn0q")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HurtBox" unique_id=524477766]
+position = Vector2(0, -27)
+shape = SubResource("RectangleShape2D_duo3s")
+
+[node name="HitFlashTimer" type="Timer" parent="." unique_id=317325174]
+wait_time = 0.1
+one_shot = true
+
+[node name="KnockbackTimer" type="Timer" parent="." unique_id=897885277]
+wait_time = 0.15
+one_shot = true
+
+[node name="DeathTimer" type="Timer" parent="." unique_id=1593528192]
+wait_time = 1.6
+one_shot = true
+
+[node name="StateTimer" type="Timer" parent="." unique_id=2083176822]
+one_shot = true
+
+[node name="DetectionArea" type="Area2D" parent="." unique_id=1571759855]
+collision_layer = 0
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DetectionArea" unique_id=1005806737]
+position = Vector2(0, -40)
+shape = SubResource("RectangleShape2D_nk3g7")
+
+[node name="AttackHitbox" type="Area2D" parent="." unique_id=2137273405]
+collision_layer = 32
+collision_mask = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AttackHitbox" unique_id=635773589]
+position = Vector2(30, -26)
+shape = SubResource("RectangleShape2D_jwuls")
+
+[node name="FadeTimer" type="Timer" parent="." unique_id=482237781]
+wait_time = 4.0
+one_shot = true
+
+[node name="Posture" type="Node" parent="." unique_id=1658040402]
+script = ExtResource("4_5b1uh")
+max_posture = 30.0
+
+[node name="PostureBar" type="Node2D" parent="." unique_id=1964911158]
+position = Vector2(0, -66)
+script = ExtResource("5_uu78g")

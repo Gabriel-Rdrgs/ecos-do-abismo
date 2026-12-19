@@ -1,0 +1,99 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/world/cavernas_backdrop.gd" id="1_bd"]
+[ext_resource type="Shader" path="res://assets/shaders/fog.gdshader" id="2_fog"]
+[ext_resource type="Texture2D" path="res://assets/textures/parallax/cavernas_parede.png" id="3_c0"]
+[ext_resource type="Texture2D" path="res://assets/textures/parallax/cavernas_vazio.png" id="4_c1b"]
+[ext_resource type="Texture2D" path="res://assets/textures/parallax/cavernas_cristais.png" id="5_c1"]
+[ext_resource type="Texture2D" path="res://assets/textures/parallax/cavernas_mina.png" id="6_c2"]
+[ext_resource type="Texture2D" path="res://assets/textures/parallax/cavernas_rochas.png" id="7_c3"]
+[ext_resource type="Texture2D" path="res://assets/vfx/ambiente/nevoa_densa.png" id="8_fogtex"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_fog"]
+shader = ExtResource("2_fog")
+shader_parameter/tint = Color(0.45, 0.66, 0.68, 1)
+shader_parameter/density = 0.45
+shader_parameter/drift = Vector2(0.004, 0)
+shader_parameter/fade_top = 0.0
+shader_parameter/fade_full = 0.6
+shader_parameter/cut_low = 0.05
+shader_parameter/cut_high = 0.9
+
+[node name="CavernasBackdrop" type="Node2D"]
+z_index = -100
+script = ExtResource("1_bd")
+
+[node name="Wall" type="CanvasLayer" parent="."]
+layer = -20
+
+[node name="C0Parede" type="TextureRect" parent="Wall"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("3_c0")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="VeryFar" type="Parallax2D" parent="."]
+scroll_scale = Vector2(0.06, 0.03)
+repeat_size = Vector2(765, 0)
+repeat_times = 3
+
+[node name="C1bVazio" type="Sprite2D" parent="VeryFar"]
+self_modulate = Color(0.6, 0.66, 0.72, 0.85)
+position = Vector2(0, -37)
+scale = Vector2(0.45, 0.45)
+texture = ExtResource("4_c1b")
+centered = false
+
+[node name="Far" type="Parallax2D" parent="."]
+scroll_scale = Vector2(0.14, 0.06)
+repeat_size = Vector2(850, 0)
+repeat_times = 3
+
+[node name="C1Cristais" type="Sprite2D" parent="Far"]
+self_modulate = Color(0.6, 0.68, 0.74, 0.95)
+position = Vector2(0, -65)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("5_c1")
+centered = false
+
+[node name="Mid" type="Parallax2D" parent="."]
+scroll_scale = Vector2(0.3, 0.12)
+repeat_size = Vector2(850, 0)
+repeat_times = 3
+
+[node name="C2Mina" type="Sprite2D" parent="Mid"]
+self_modulate = Color(0.42, 0.48, 0.54, 1)
+position = Vector2(0, -65)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("6_c2")
+centered = false
+
+[node name="FogBack" type="Parallax2D" parent="."]
+scroll_scale = Vector2(0.45, 0.1)
+repeat_size = Vector2(1024, 0)
+repeat_times = 3
+
+[node name="Fog" type="Sprite2D" parent="FogBack"]
+texture_repeat = 2
+material = SubResource("ShaderMaterial_fog")
+position = Vector2(0, 150)
+scale = Vector2(1, 0.75)
+texture = ExtResource("8_fogtex")
+centered = false
+
+[node name="Near" type="Parallax2D" parent="."]
+scroll_scale = Vector2(0.55, 0.2)
+repeat_size = Vector2(935, 0)
+repeat_times = 3
+
+[node name="C3Rochas" type="Sprite2D" parent="Near"]
+self_modulate = Color(0.34, 0.38, 0.43, 1)
+position = Vector2(0, -93)
+scale = Vector2(0.55, 0.55)
+texture = ExtResource("7_c3")
+centered = false

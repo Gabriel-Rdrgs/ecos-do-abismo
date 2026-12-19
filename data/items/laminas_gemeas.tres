@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Script" path="res://scripts/systems/item_data.gd" id="1_item"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/cavernas/icone_laminas_gemeas.png" id="2_icon"]
+
+[resource]
+script = ExtResource("1_item")
+id = "laminas_gemeas"
+display_name = "Lâminas Gêmeas"
+icon = ExtResource("2_icon")
+description = "Arma. Rápidas e leves: até cinco cortes seguidos, estocada dupla que avança, pouca postura. Troca-se na Âncora, em Arma."
+lore = "Um par feito para mãos que ainda aprendiam. Cortam limpo. Ninguém ensinou a elas o que esquecer."
+category = 1
+owned_flag = "laminas_gemeas"

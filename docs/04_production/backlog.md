@@ -292,7 +292,29 @@ Ver `docs/05_ai_handoffs/trabalho_paralelo.md`.
 - [x] Equilíbrio das armas (`mercy_multiplier`, `enchant_flat_scale`, Machado calibrado), legibilidade do Carrasco (hitboxes encostadas na arte, rastros, brasas/faíscas orgânicas e corrente forjada em 3 tons) e portais com profundidade lateral 3D (`DoorDepth` em todos os portais da Vila) (`feat/vila-dalia`)
 
 ### Cavernas de Cristal (`feat/cavernas`)
-- [ ] Layout das Cavernas (aprovado pelo dev) e as salas
-- [ ] Inimigos das Cavernas, o Lapidário e o Cristal Vivo (Garra)
-- [ ] Lâminas Gêmeas: o túmulo, item e integração (depois do `WeaponData` da Vila)
+- [x] Layout das Cavernas (aprovado pelo dev) e as salas
+- [x] Inimigos das Cavernas, o Lapidário e o Cristal Vivo (Garra: lado do chefe, cerimônia e save)
+- [x] Garra no player (agarrar parede lisa, escorregar, pular dela): `PlayerClaw`, teste `garra_check` (as subidas da K1, K3, K7 e do Salão das Ruínas)
+- [x] Pose própria do Vagante agarrado na parede: tiras G1–G3 do dev (espada, machado, Lâminas), linha `cling` no fim das folhas (`processar_garra.py`), animações `cling`/`cling_loop`
+- [x] Frases dos cristais de eco (aprovadas pelo dev em 18/12)
+- [x] Arte final das Cavernas (prompts: `docs/05_ai_handoffs/prompts_arte_cavernas_cenario.md`, `prompts_arte_cavernas_inimigos.md` e `prompts_arte_laminas.md`; moldes em `assets/source/moldes/cavernas/`)
+- [x] Fundo das Cavernas com as 6 camadas de arte (C0, C1b, C1, C2, C3, C4): repetem na horizontal e somem em cima e embaixo nas salas altas
+- [x] Terreno (T1), plataformas e beiral (T3), ícones da Garra e do Fragmento II, visão quadros 1–3 com a arte do dev
+- [x] Golem, Eco Retido, Prisma Vigia e Lapidário com a arte das tiras (folhas + `CavernasSpriteVisuals`)
+- [x] Cristal Vivo (mão, corpo, núcleo), Lâminas no túmulo (A3), visão quadro 4 e Lapidário exposto com a arte do dev
+- [x] Tira do corte do Eco Retido (2.3, `eco_retido_cut_tira.png`)
+- [x] Ícone das Lâminas (A1) no jogo; prompts das Lâminas refeitos no fluxo do machado (`prompts_arte_laminas.md`: A2, LX1–LX8, LM1–LM8)
+- [x] Integrar as travas (T4), as decorações (D1–D6), o portão (D7) e o túmulo (D8–D10) (`processar_cenario.py`; quadro 4 da visão já estava no jogo)
+- [x] T2 (mais variação no terreno: 75 peças a mais; o fundo do buraco veio um tile alto e essas peças ficaram de fora) e o bloco de gelo do K8 numa peça só
+- [x] Amostras de rocha soltas para o terreno (3: camadas, 4: parede; prompts em `docs/05_ai_handoffs/prompts_arte_cavernas_refazer.md`): trocar os recortes da T0 no `processar_terreno.py` quando chegarem
+- [ ] Mapa do mundo com as Cavernas (`AREAS` do `build_world_map.gd`) quando a S4 tiver a `porta_dir`
+- [x] Lâminas Gêmeas: o túmulo da aprendiz (lore aprovada), "Tomar", cerimônia, item e save
+- [x] Lâminas Gêmeas como arma: `data/weapons/laminas_gemeas.tres` (combo de 5, pesado que avança 2 tiles, dash que corta a recuperação, parry que quebra menos), tela "Nova arma" e troca na Âncora (teste `laminas_check`)
+- [x] Folha do Vagante com as Lâminas (LX1, LX2, LX4–LX8, LM1–LM8) e emblema (A2) no jogo
+- [x] Tira do pesado das Lâminas (LX3)
+- [x] Garra numa área antiga: torre lisa + nicho com Fragmento de Memória no Salão das Ruínas (dev aprovou em 18/12)
+- [x] Arte da parede lisa da Garra (P1–P4; prompts em `docs/05_ai_handoffs/prompts_arte_parede_lisa.md`): no jogo, o terreno da sala com os riscos de garra recortados das lajes (aprovado pelo dev, 19/12). Cavernas e Salão das Ruínas ligados; Vila com a folha pronta; Santuário só a original (área do chat A)
+- [x] Lugares das quests (dev, 19/12): cristal da Nara na alcova do K3, 2º lugar do Cálamo no alto do K8 e a marca torta da Lira (`lira_marca_4`) no fundo; Elowen do Santuário não aparece mais na K6
+- [ ] Chat A: falas/fases da Nara (K4 + cristal do K3), Elowen etapa 4 (K6, id `elowen_espelhos`), Cálamo na K1 (id `calamo`; o `NpcSpot` conhece o Cálamo por `cartografo`) e no K8 (`calamo_descida`) com a reação à `lira_marca_4`
+- [ ] Depois (fora desta rodada): melhoria da Garra que deixa escalar qualquer parede (dev, 17/12; onde, a decidir)
 

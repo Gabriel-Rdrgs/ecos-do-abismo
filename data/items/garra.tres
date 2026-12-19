@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Script" path="res://scripts/systems/item_data.gd" id="1_item"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/cavernas/habilidade_garra.png" id="2_icon"]
+
+[resource]
+script = ExtResource("1_item")
+id = "garra"
+display_name = "Garra"
+icon = ExtResource("2_icon")
+description = "Agarra as paredes lisas: escorrega devagar e pula delas, para o outro lado ou para cima."
+lore = "Quem guarda memória aprende a não soltar. Nem a pedra, nem o que dói."
+category = 3

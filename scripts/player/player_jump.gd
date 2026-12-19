@@ -62,6 +62,13 @@ func _cut() -> void:
 	player.velocity.y *= jump_cut_factor
 	_rising_from_jump = false
 
+## Outro pulo começou (o da parede, PlayerClaw): soltar o botão corta a subida como no pulo normal.
+func began_rising() -> void:
+	buffer_timer.stop()
+	coyote_timer.stop()
+	_rising_from_jump = true
+	_was_on_floor = false
+
 ## Outra coisa assumiu o movimento vertical (pogo, dash, dano): soltar o pulo não corta mais.
 func end_jump() -> void:
 	_rising_from_jump = false

@@ -77,20 +77,28 @@ const DEFAULT_ID := &"espada_longa_cinzenta"
 @export var wave_damage_ratio: float = 0.5
 ## Comprimento (px) da onda, a partir da ponta da hitbox do pesado.
 @export var wave_reach: float = 96.0
+## O pesado avança esta distância (px) enquanto a lâmina está fora (as Lâminas Gêmeas: ~2 tiles). 0 = não avança.
+@export var heavy_lunge: float = 0.0
+## Dash na recuperação de um golpe zera a espera: dá para atacar logo depois do dash (Lâminas Gêmeas).
+@export var dash_cancels_recovery: bool = false
 
 @export_group("Pogo e parry")
 ## Velocidade do quique do golpe para baixo (negativa = para cima). 0 = esta arma não quica.
 @export var pogo_velocity: float = -400.0
 ## Janela de aparar (s) a partir do aperto.
 @export var parry_window: float = 0.12
-## Aparar com esta arma tira esta fração a mais da postura que o parry tiraria (1 = igual à espada).
+## Aparar com esta arma tira esta fração da postura que o parry tiraria (1 = igual à espada; Machado > 1;
+## Lâminas < 1: o inimigo recupera a diferença logo depois do parry).
 @export var parry_posture_multiplier: float = 1.0
 
 @export_group("Visual")
 ## Folha do player com esta arma (caminho B: mesmas linhas da ecovagante_sheet, mesma célula). Vazio = a da cena.
 @export var sheet: Texture2D
-## Quantas linhas a folha tem (a do Machado tem uma a mais, "attack_2"). Os números dos quadros não mudam.
-@export var sheet_rows: int = 19
+## Quantas linhas a folha tem (a do Machado e a das Lâminas têm uma a mais, "attack_2"; a última de todas é a
+## "cling" da Garra). Os números dos quadros não mudam.
+@export var sheet_rows: int = 20
+## Garra: quadros da pose agarrada (linha "cling", no fim da folha): 1 = agarra, 2–3 = escorrega (laço).
+@export var cling_frames: Array[int] = [114, 115, 116]
 ## Tamanho do corte (VFX) do golpe.
 @export var slash_scale: float = 1.0
 ## Nomes das animações. Para a espada são as animações da cena do player. Uma arma com quadros próprios

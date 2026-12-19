@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Script" path="res://scripts/systems/item_data.gd" id="1_item"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/cavernas/fragmento_chama_2.png" id="2_icon"]
+
+[resource]
+script = ExtResource("1_item")
+id = "fragmento_chama_2"
+display_name = "Fragmento da Chama II"
+icon = ExtResource("2_icon")
+description = "Um dos seis Fragmentos da Chama Branca. O Núcleo do Vazio só se abre com quatro."
+lore = "Dentro do teal, uma luz branca que não é do cristal. Ela ainda lembra de ter sido inteira."
+category = 1
+owned_flag = "fragmento_chama_2"

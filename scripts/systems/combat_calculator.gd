@@ -49,6 +49,14 @@ static func calculate_parry_bonus_posture(max_posture: float, ratio: float, weap
 		return 0.0
 	return ceilf(calculate_parry_posture(max_posture, ratio) * extra)
 
+## Arma de parry "fraco" (parry_posture_multiplier < 1, as Lâminas Gêmeas): a postura que o inimigo recupera
+## logo depois do parry, (1 − multiplicador) × o que o parry tira. Espada (1) e Machado: 0.
+static func calculate_parry_posture_refund(max_posture: float, ratio: float, weapon: WeaponData = null) -> float:
+	var less := 1.0 - _weapon(weapon).parry_posture_multiplier
+	if less <= 0.0:
+		return 0.0
+	return floorf(calculate_parry_posture(max_posture, ratio) * less)
+
 ## Golpe de misericórdia encaixado (cena com o inimigo atordoado): dano do pesado × mercy_multiplier da arma.
 static func calculate_mercy_damage(stats: PlayerStats, weapon: WeaponData = null) -> int:
 	return maxi(int(calculate_heavy_damage(stats, weapon) * _weapon(weapon).mercy_multiplier), 1)

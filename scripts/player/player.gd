@@ -42,6 +42,8 @@ enum State { IDLE, RUN, JUMP, FALL, ATTACK, DASH, CAST, HURT, DEAD, HEAL, REST }
 ## Armas conhecidas e a equipada. Criado no _init (antes dos filhos ficarem prontos: o PlayerVisuals e o
 ## PlayerParry leem a arma no _ready deles).
 var weapons: PlayerWeapons
+## Garra: agarrar paredes lisas e pular delas (habilidade "garra"). Criada no _init, como as armas.
+var claw: PlayerClaw
 
 @onready var attack_area: Area2D = $AttackArea
 @onready var spell_spawn_point: Marker2D = $SpellSpawnPoint
@@ -115,6 +117,9 @@ func _init() -> void:
 	weapons = PlayerWeapons.new()
 	weapons.name = "Weapons"
 	add_child(weapons)
+	claw = PlayerClaw.new()
+	claw.name = "Claw"
+	add_child(claw)
 
 func _ready() -> void:
 	if stats == null:
@@ -162,6 +167,7 @@ func _ready() -> void:
 	belt.setup(self)
 	transition.setup(self)
 	jump.setup(self)
+	claw.setup(self)
 	hazard.setup(self)
 
 	defense.setup(
@@ -196,7 +202,8 @@ func _physics_process(delta: float) -> void:
 	elif transition.is_active:
 		direction = float(transition.walk_direction) # passando por uma porta: anda sozinho
 
-	if direction != 0 and not is_dashing and not combat.is_heavy and not parry.is_active:
+	if direction != 0 and not is_dashing and not combat.is_heavy and not parry.is_active \
+			and not claw.is_clinging and not claw.is_kicking():
 		var new_facing := int(sign(direction))
 		if new_facing != facing_direction:
 			facing_direction = new_facing
@@ -207,13 +214,18 @@ func _physics_process(delta: float) -> void:
 		if amber.is_healing:
 			velocity.x *= amber.heal_move_factor # curando: anda bem devagar
 		velocity.x *= combat.move_factor() # golpe pesado no chão: quase parado
+		if combat.is_lunging:
+			velocity.x = combat.lunge_velocity() # pesado das Lâminas Gêmeas: avança
+		if claw.is_kicking():
+			velocity.x = claw.kick_velocity() # pulo da parede: o empurrão manda um instante
 		if parry.is_active:
 			velocity.x = 0.0 # aparando: firme no lugar
 
 	# Curando com o âmbar: nenhuma outra ação até terminar (é o risco de se curar).
 	var busy := amber.is_healing or rester.is_resting or transition.is_active or hazard.is_returning \
 		or parry.is_active
-	jump.update(not busy)
+	var wall_jumped := claw.update(direction, not busy) # Garra: agarra, escorrega, pula da parede
+	jump.update(not busy and not wall_jumped)
 	if busy:
 		pass
 	elif Input.is_action_just_pressed("heal"):

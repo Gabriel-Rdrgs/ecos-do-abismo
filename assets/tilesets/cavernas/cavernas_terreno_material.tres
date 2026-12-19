@@ -1,0 +1,12 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://assets/shaders/cavernas_terrain.gdshader" id="1_sh"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/cavernas/cavernas_tex_chao.png" id="2_chao"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/cavernas/cavernas_tex_rocha.png" id="3_rocha"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/cavernas/cavernas_tex_parede.png" id="4_parede"]
+
+[resource]
+shader = ExtResource("1_sh")
+shader_parameter/tex_floor = ExtResource("2_chao")
+shader_parameter/tex_rock = ExtResource("3_rocha")
+shader_parameter/tex_wall = ExtResource("4_parede")
