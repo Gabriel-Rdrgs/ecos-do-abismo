@@ -43,6 +43,8 @@ func _run() -> void:
 	area_title(0, 12, 10, "Cavernas de Cristal", "Galeria Refratária")
 	lore_stone("estela_cavernas_galeria", mx(10), fy(10))
 	npc_spot("LugarCalamo", &"calamo", "borda", 16, 10)
+	var calamo_k1 := inst("res://scenes/npc/calamo.tscn", room, "Calamo", Vector2(mx(16), fy(10)))
+	calamo_k1.set("unlock_flag", "calamo_cavernas_encontrado")
 	echo_crystal("k1", 30, 22)
 	crystals([[58, 22, false], [86, 14, false], [36, 1, true], [70, 1, true], [2, -9, false]])
 	finish("cavernas_01_galeria.tscn", 96, fy(-12.5), fy(25.5))
