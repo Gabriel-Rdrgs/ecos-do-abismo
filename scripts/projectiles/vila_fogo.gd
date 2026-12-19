@@ -7,7 +7,7 @@ class_name VilaFogo
 ## Layer 32 (ataque inimigo) / Mask 4 (HurtBox do player). Visual: Sprite2D com a folha vila_fogo_sheet.png:
 ## linha 0 = o frasco quebrando (uma vez), linha 1 = as chamas (em laço); no fim elas apagam.
 
-@export var damage: int = 15
+@export var damage: int = 22
 @export var duration: float = 3.0
 @export var tick_time: float = 0.6
 

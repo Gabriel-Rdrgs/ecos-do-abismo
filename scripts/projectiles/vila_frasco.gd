@@ -15,7 +15,7 @@ const FLOOR_LIFT := 40.0
 ## Quadros por segundo do giro.
 const SPIN_FPS := 12.0
 
-@export var damage: int = 25
+@export var damage: int = 36
 @export var fall_gravity: float = 900.0
 ## Some sozinho depois disso (s), se não bateu em nada.
 @export var max_lifetime: float = 4.0

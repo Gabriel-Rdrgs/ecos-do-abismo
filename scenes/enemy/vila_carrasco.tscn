@@ -31,7 +31,7 @@ size = Vector2(30, 30)
 collision_layer = 0
 collision_mask = 16
 script = ExtResource("1_boss")
-max_hp = 600
+max_hp = 850
 eco_reward = 300
 immune_to_hazards = true
 knockback_speed = 0.0
@@ -136,7 +136,7 @@ boss_name = "Carrasco"
 
 [node name="Posture" type="Node" parent="."]
 script = ExtResource("5_posture")
-max_posture = 100.0
+max_posture = 125.0
 stun_time = 1.2
 regen_delay = 2.5
 regen_rate = 25.0

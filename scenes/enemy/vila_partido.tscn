@@ -7,12 +7,12 @@
 
 [node name="VilaPartido" instance=ExtResource("1_base")]
 script = ExtResource("2_partido")
-max_hp = 120
+max_hp = 200
 eco_reward = 60
 patrol_speed = 45.0
 chase_speed = 120.0
 attack_range = 44.0
-attack_damage = 45
+attack_damage = 55
 windup_min = 0.35
 windup_max = 1.0
 
@@ -25,4 +25,4 @@ offset = Vector2(0, -99)
 vframes = 12
 
 [node name="Posture" parent="."]
-max_posture = 45.0
+max_posture = 65.0

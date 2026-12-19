@@ -35,7 +35,7 @@ const HAND := Vector2(12, -40)
 @export var swing_windup: float = 0.45
 @export var swing_active: float = 0.15
 @export var swing_recover: float = 0.7
-@export var swing_damage: int = 28
+@export var swing_damage: int = 34
 
 @onready var detection_area: Area2D = $DetectionArea
 @onready var attack_hitbox: Area2D = $AttackHitbox

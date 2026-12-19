@@ -23,7 +23,7 @@ size = Vector2(64, 44)
 collision_layer = 0
 collision_mask = 16
 script = ExtResource("1_lant")
-max_hp = 70
+max_hp = 130
 eco_reward = 45
 parry_posture_ratio = 0.35
 
@@ -90,7 +90,7 @@ one_shot = true
 
 [node name="Posture" type="Node" parent="."]
 script = ExtResource("5_posture")
-max_posture = 30.0
+max_posture = 45.0
 stun_time = 1.5
 
 [node name="PostureBar" type="Node2D" parent="."]

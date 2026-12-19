@@ -53,7 +53,7 @@ const BODY_HEIGHT: float = 104.0
 @export var chop_active: float = 0.18
 ## Machado cravado no chão: a janela de castigo.
 @export var chop_stuck: float = 0.9
-@export var chop_damage: int = 55
+@export var chop_damage: int = 68
 
 @export_group("Varredura baixa")
 @export var sweep_range: float = 74.0
@@ -62,7 +62,7 @@ const BODY_HEIGHT: float = 104.0
 @export var sweep_windup: float = 0.15
 @export var sweep_active: float = 0.2
 @export var sweep_recover: float = 1.0
-@export var sweep_damage: int = 45
+@export var sweep_damage: int = 56
 
 @export_group("Agarrão")
 ## Colado assim (px, na horizontal) conta como "colado".
@@ -72,7 +72,7 @@ const BODY_HEIGHT: float = 104.0
 @export var grab_windup: float = 0.35
 @export var grab_active: float = 0.2
 @export var grab_recover: float = 0.8
-@export var grab_damage: int = 60
+@export var grab_damage: int = 75
 
 @export_group("Corrente (fase 2)")
 ## Longe assim (px), na fase 2, ele arremessa o machado.
@@ -81,7 +81,7 @@ const BODY_HEIGHT: float = 104.0
 @export var chain_windup: float = 0.6
 @export var chain_travel: float = 0.45
 @export var chain_recover: float = 0.6
-@export var chain_damage: int = 50
+@export var chain_damage: int = 62
 @export var chain_cooldown: float = 3.0
 ## Altura do machado na corrente (px acima do pé dele): o peito do player em pé.
 @export var chain_height: float = 34.0

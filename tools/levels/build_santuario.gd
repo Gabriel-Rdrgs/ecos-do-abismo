@@ -146,7 +146,7 @@ func _run() -> void:
 	deco("estatua_colosso.png", cx(48), fy(8), true)
 	hang("deco_estandarte.png", cx(20), fy(-2))
 	fireflies(Vector2(cx(80) + 16.0, fy(14) - 60.0), Vector2(150, 80), 6) # o fundo da Fenda, no escuro (vão: colunas 77–83)
-	_cavernas_portal("PortalDasCavernas", cx(96) - 24.0, fy(8), 1)
+	_cavernas_portal("PortalDasCavernas", cx(96) + 18.0, fy(8), 1)
 	finish("santuario_04_fenda.tscn", 96, fy(-2.5), fy(14.5))
 
 	# S5. Torre do Sino (2 x 5,2 telas): cinco lances até o andar da Vila (porta à esquerda: a Vila Cerrada).
@@ -440,30 +440,30 @@ func _cavernas_portal(node_name: String, x: float, floor_y: float, near_side: in
 	d.set("bevel_width", 12.0)
 	d.set("recess_color", Color(0.0, 0.0, 0.0, 0.0))
 	d.set("bevel_color", Color(0.0, 0.0, 0.0, 0.0))
-	var full_h := 152.0
+	var full_h := 148.0
 	var s := full_h / float(tex.get_height())
 	d.set("back_texture", tex)
 	d.set("back_height", full_h)
-	d.set("back_offset", Vector2(0.0, 4.0))
-	d.set("back_tint", Color(0.86, 0.88, 0.90, 1.0))
+	d.set("back_offset", Vector2(0.0, 6.0))
+	d.set("back_tint", Color(0.84, 0.80, 0.74, 1.0))
 	d.set("front_texture", tex)
 	var jamb_w := 62.0
 	var reg_x := float(tex.get_width()) - jamb_w if near_side > 0 else 0.0
 	var center_off_x := (reg_x + jamb_w * 0.5 - float(tex.get_width()) * 0.5) * s
 	d.set("front_region", Rect2(reg_x, 0.0, jamb_w, float(tex.get_height())))
 	d.set("front_height", full_h)
-	d.set("front_offset", Vector2(center_off_x, 4.0))
-	d.set("front_tint", Color(0.92, 0.94, 0.96, 1.0))
+	d.set("front_offset", Vector2(center_off_x, 6.0))
+	d.set("front_tint", Color(0.90, 0.86, 0.80, 1.0))
 	d.set("shadow_width", 96.0)
 	own(d, room.get_node("DecorBack"))
-	# Luz cristalina suave na entrada das Cavernas
+	# Luz cristalina suave emanando do túnel das Cavernas
 	var light := PointLight2D.new()
 	light.name = "LuzPortalCavernas"
 	light.set_script(load("res://scripts/world/santuario_warm_light.gd"))
-	light.position = Vector2(x, floor_y - 64.0)
-	light.color = Color(0.46, 0.88, 0.95)
-	light.set("base_energy", 0.34)
-	light.set("radius", 120.0)
+	light.position = Vector2(x - 16.0, floor_y - 60.0)
+	light.color = Color(0.46, 0.86, 0.94)
+	light.set("base_energy", 0.30)
+	light.set("radius", 115.0)
 	light.set("flicker", 0.08)
 	own(light, room.get_node("Decor"))
 
