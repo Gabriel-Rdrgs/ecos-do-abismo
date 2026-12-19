@@ -75,7 +75,7 @@ Itens organizados por prioridade e área. Cada item deve ser pequeno o suficient
 - [x] (Arte) Tiras do golpe de misericórdia: 3 do player (Oco, Mariposa, Guardião) + "queda"/"levanta" de cada inimigo (`docs/05_ai_handoffs/prompts_arte_misericordia.md`)
 - [x] Parry estilo Souls (U / LB): janela 0,12 s, erro deixa vulnerável 0,5 s, custa 10 de stamina (metade volta ao acertar); Oco fica atordoado, Mariposa perde 60% da postura e é empurrada, Guardião perde 1/3 da postura e recua; investida/ascendente/onda não aparáveis (brilho laranja); dica na sala 2; `tests/parry_check.gd`
 - [x] (Arte) Tira do parry do Eco-Vagante (5 quadros: guarda, aparou ×2, errou ×2; linha 18 da folha) — `docs/05_ai_handoffs/prompts_arte_parry.md`
-- [ ] Técnicas (não ocupam espaço de Memória): leve carregado (estocada), pesado carregado (impacto)
+- [ ] Técnicas (não ocupam espaço de Memória): leve carregado (estocada), pesado carregado (impacto). Ensinadas por mestres mais adiante no jogo, com teste curto (`npcs_interativos.md` §1.4); + técnica combinada opcional
 - [ ] Ground Pound (no ar: S + K): habilidade de movimento, quebra piso selado e afunda placas
 - [ ] Machado do Carrasco e Lâminas Gêmeas (mais adiante, com a arte delas)
 

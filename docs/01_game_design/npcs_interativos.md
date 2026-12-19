@@ -101,10 +101,18 @@ Dois papéis diferentes:
 As Técnicas (leve e pesado carregados) já estão aprovadas em `combate_v2.md` §4 e §6, mas ainda não estão
 implementadas. A proposta é que elas sejam **ensinadas por gente**, não achadas num baú.
 
-| Técnica | Mestre | Onde | O teste para aprender |
+✅ **Decisões do dev (19/12):** os dois mestres ficam **mais para a frente no jogo** (não nas Ruínas, nem na Vila ou
+nas Cavernas); a técnica combinada **entra, opcional**; cada mestre ensina com um **teste curto na sala**, sem custo
+de Eco.
+
+| Técnica | Mestre | Onde (proposta) | O teste para aprender |
 |---|---|---|---|
-| **Estocada** (segurar J) | **Mestra Isolda**, ex-instrutora de esgrima do Conclave, que largou a ordem quando mandaram queimar o primeiro livro | Vila Cerrada, numa casa fechada (abre depois do arco da Dália, ou com uma chave da vila) | atravessar 3 vãos curtos usando a Estocada, sem tocar no chão (ela ensina no caminho) |
-| **Impacto** (segurar L) | **Gorm, o Quebra-Pedra**, um entalhador da era dos Colossos que quebra pedra para achar os rostos deles | Cavernas de Cristal (ou o Vale, se ficar mais perto da ordem das Técnicas) | quebrar 3 pisos rachados e atordoar um Golem de Cristal com o Impacto |
+| **Estocada** (segurar J) | **Mestra Isolda**, ex-instrutora de esgrima do Conclave, que largou a ordem quando mandaram queimar o primeiro livro | **Fortaleza da Lótus**, no pátio de treino abandonado (ou na Biblioteca Queimada, perto do atalho para o Santuário). Ela voltou ao lugar de onde fugiu, mas não entra na Fortaleza | atravessar 3 vãos curtos usando a Estocada, sem tocar no chão (ela ensina no caminho) |
+| **Impacto** (segurar L) | **Gorm, o Quebra-Pedra**, um entalhador da era dos Colossos que quebra pedra para achar os rostos deles | **Vale dos Colossos Caídos**, trabalhando no rosto de um Colosso deitado | quebrar 3 pisos rachados e atordoar um inimigo de pedra com o Impacto |
+
+Consequência: as Técnicas chegam **depois** do Pulo Duplo (a Fortaleza pede o Pulo Duplo) e da Garra (o Vale pede a
+Garra). O meio do jogo é jogado com espada, pesado, pogo e parry; as Técnicas aprofundam um combate que o jogador já
+domina. As salas de teste entram junto com essas áreas.
 
 - **O laço entre os dois:** Isolda e Gorm se conheceram e **pararam de se falar** depois de uma briga que nenhum dos
   dois lembra direito. Cada um pede ao jogador para levar um recado ao outro, sem admitir que sente falta. Quando o
@@ -165,7 +173,8 @@ Nenhuma layer nova: o aliado reusa as layers 2 e 4. Isso fica registrado no `tec
 
 ## 3. Ordem sugerida (do mais barato ao mais caro)
 
-1. **Mestres + Técnicas.** As Técnicas já estão aprovadas e são a próxima peça do combate. Os mestres dão rosto a elas.
+1. **Técnicas + mestres.** O código das Técnicas (segurar J / L) pode ser feito e testado antes, numa sala de teste;
+   os mestres entram com a Fortaleza e o Vale.
 2. **Marta e a afinação.** Dá motivo de backtracking e uma economia que ainda falta (o Eco hoje serve para subir de
    nível e para as lojas).
 3. **Brás.** As aparições cômicas são baratas (só falas e lugares). A luta da Mãe-Mariposa reusa o aliado
@@ -183,7 +192,8 @@ Nenhuma layer nova: o aliado reusa as layers 2 e 4. Isso fica registrado no `tec
 3. **Teo** (o medroso que entra na luta da Arquivista): aprovado?
 4. ✅ **Brás** (dev, 19/12): figura cômica que, num momento sério, decide tornar verdade a própria lenda e ajuda
    contra um chefe. Falta decidir: **qual chefe** (proposta: a Mãe-Mariposa) e **o gatilho** da virada.
-5. **Mestres das Técnicas**: Isolda na Vila e Gorm nas Cavernas? A técnica combinada como terceira, opcional?
+5. ✅ **Mestres das Técnicas** (dev, 19/12): mais para a frente no jogo (proposta: Isolda na Fortaleza da Lótus,
+   Gorm no Vale dos Colossos), teste curto na sala, técnica combinada opcional. Falta confirmar os dois lugares.
 6. **Marta, a Afinadora**: a afinação +1..+5 com Lascas de Eco, no lugar de um ferreiro de metal?
 7. **Relações chefe ↔ NPC** da tabela 1.6: alguma muda o que o dev já tem em mente para a Dália, a Elowen ou a Liriel?
 8. **Ordem** da seção 3.
