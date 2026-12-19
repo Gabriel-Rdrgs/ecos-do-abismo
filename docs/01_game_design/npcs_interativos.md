@@ -1,4 +1,4 @@
-# NPCs que participam — PROPOSTA (aguarda aprovação do dev)
+# NPCs que participam — APROVADO (dev, 19/12)
 
 Pedido do dev (19/12): NPCs com interações mais fortes, que não sejam só passivos. Que **lutem junto**, tenham **relação
 com os chefes**, sejam **chefe e aliado** ao mesmo tempo, ensinem **técnicas** e **melhorem armas**.
@@ -38,12 +38,12 @@ Isso dá ao jogo algo próprio, que nasce do tema, em vez de copiar o recurso de
 
 ## 1. As categorias
 
-### 1.1 A rival que é chefe e aliada — **Cássia, a Que Voltou Antes**
+### 1.1 A rival que é chefe e aliada — **Cássia, a Que Voltou Antes** ✅ (dev, 19/12)
 - **Quem é:** uma Eco-Vagante que acordou muito antes do jogador e **lembra de tudo**. Decidiu que nenhum outro
   Vagante deve descer: quem desce se perde. Por isso ela barra o caminho. Faz tudo **sozinha** e acha que pedir ajuda
   é fraqueza. Tema: **guardar tudo** e não contar com ninguém, o oposto do que o jogo defende.
 - **O arco em três lutas:**
-  1. **Teste (Vila ou Cavernas):** ela bloqueia uma passagem e luta para "ver se você aguenta". Com metade da vida
+  1. **Teste (Cavernas ✅):** ela bloqueia uma passagem e luta para "ver se você aguenta". Com metade da vida
      ela para, embainha a lâmina e vai embora. Não é vitória nem derrota, só um aviso.
   2. **Duelo de verdade (Cidade Afundada):** uma luta completa, de chefe. Ela é a **duelista do jogo**: o parry é a
      melhor resposta (cumpre a regra de `planejamento_futuro.md` §2.1). No fim ela cai de joelhos. Não morre:
@@ -188,7 +188,7 @@ Nenhuma layer nova: o aliado reusa as layers 2 e 4. Isso fica registrado no `tec
 
 1. **Sineta do Chamado**: ✅ regra (dev, 19/12): um NPC fixo por chefe, só nos chefes com relação. Falta aprovar a
    sineta em si e a lista de chefes com sineta: **Senhor da Lótus → Liriel** e **Titã das Chamas → Cássia**.
-2. **Cássia** (rival, chefe e aliada): aprovada? O nome, as três lutas, as áreas (Vila ou Cavernas → Cidade → Abismo).
+2. ✅ **Cássia** (dev, 19/12): aprovada. Teste nas **Cavernas** → duelo na Cidade Afundada → aliada pela Sineta no Titã.
 3. ✅ **Teo** (dev, 19/12): aprovado como está. É o primeiro aliado roteirizado a ser feito.
 4. ✅ **Brás** (dev, 19/12): figura cômica que, num momento sério, decide tornar verdade a própria lenda e ajuda
    contra um chefe. Chefe: **Mãe-Mariposa** ✅; gatilho: sozinho na porta do chefe, sem plateia ✅.
@@ -196,5 +196,7 @@ Nenhuma layer nova: o aliado reusa as layers 2 e 4. Isso fica registrado no `tec
    Gorm no Vale dos Colossos), teste curto na sala, técnica combinada opcional. Lugares confirmados.
 6. ✅ **Marta, a Afinadora** (dev, 19/12): aprovada como está (+1..+5, Lascas de Eco + Eco, Lasca Pura no +5);
    encontrada nas Cavernas (Mina dos Lapidários), depois sobe ao Santuário.
-7. **Relações chefe ↔ NPC** da tabela 1.6: alguma muda o que o dev já tem em mente para a Dália, a Elowen ou a Liriel?
+7. ✅ **Relações chefe ↔ NPC** (dev, 19/12): as três aprovadas (Carrasco ↔ Dália, Arquivista ↔ Elowen, Senhor da
+   Lótus ↔ Liriel). Na Dália, a fase dela que pede `carrasco_vencido` já existe (`data/talks/dalia.tres`); falta
+   a fala ligar o porão ao filho.
 8. **Ordem** da seção 3.
