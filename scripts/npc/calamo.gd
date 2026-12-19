@@ -28,6 +28,8 @@ const FRAME_TIME := {
 	"susto": [0.16, 0.24, 0.4],
 	"falando": [0.35, 0.4, 0.6, 0.4],
 }
+@export var unlock_flag: String = "" ## marca gravada ao encontrar Cálamo numa área nova (libera o mapa dela na loja)
+
 @onready var sprite: Sprite2D = $Sprite2D
 @onready var frame_timer: Timer = $FrameTimer
 @onready var notice_area: Area2D = $NoticeArea
@@ -49,7 +51,7 @@ func _ready() -> void:
 	notice_area.body_entered.connect(_on_body_entered)
 	notice_area.body_exited.connect(_on_body_exited)
 	frame_timer.timeout.connect(_update_prompt)
-	if GameManager.has_flag(FLAG):
+	if GameManager.has_flag(FLAG) or not unlock_flag.is_empty():
 		play("falando", false)
 		_stop_at(0)
 	else:
@@ -74,6 +76,11 @@ func _unhandled_input(event: InputEvent) -> void:
 
 ## Falar (E / Y): antes dos mapas, o encontro; depois, o menu (também usado pelos testes).
 func talk() -> void:
+	if not unlock_flag.is_empty():
+		GameManager.set_flag(unlock_flag)
+		GameManager.set_flag(FLAG)
+		open_menu()
+		return
 	if GameManager.has_flag(FLAG_MAPS):
 		open_menu()
 	else:
@@ -94,7 +101,14 @@ func _on_menu_chosen(option: StringName) -> void:
 			var talks := NpcTalks.find(TALKS_ID)
 			open_dialog(talks.next() if talks != null else "")
 		&"shop":
-			open_dialog(NOTHING_TO_SELL)
+			var shop := ShopData.find("calamo")
+			if shop != null and not shop.visible_stock().is_empty():
+				var screen := ShopScreen.open(get_tree(), shop, _player as Player)
+				_box = screen
+				screen.closed.connect(_on_ui_closed)
+				_hold_while_open()
+			else:
+				open_dialog(NOTHING_TO_SELL)
 		_:
 			_on_ui_closed()
 
@@ -164,6 +178,8 @@ func _on_body_entered(body: Node2D) -> void:
 	if not body is Player:
 		return
 	_player = body
+	if not unlock_flag.is_empty():
+		GameManager.set_flag(unlock_flag)
 	if anim == "desenhando":
 		GameManager.set_flag(FLAG)
 		play("susto", false)

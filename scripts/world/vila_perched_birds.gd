@@ -43,6 +43,7 @@ func _process(delta: float) -> void:
 		var player := GameManager.current_player()
 		if player != null and global_position.distance_to(player.global_position) <= scare_distance:
 			_scared = true
+			AudioManager.play(&"swing", global_position, -10.0, &"SFXSeco")
 			var away_x := 1.0 if global_position.x >= player.global_position.x else -1.0
 			for b in _birds:
 				b["away_x"] = away_x

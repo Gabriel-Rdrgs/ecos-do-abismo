@@ -38,6 +38,8 @@ func _run() -> void:
 	door_right(96, 12, SANTUARIO_TORRE, "porta_esq")
 	door_left(12, "vila_02_ruas.tscn")
 	area_title(78, 95, 12, "Vila Cerrada", "Portões Fechados")
+	var calamo_v1 := inst("res://scenes/npc/calamo.tscn", room, "Calamo", Vector2(mx(86), fy(12)))
+	calamo_v1.set("unlock_flag", "calamo_vila_encontrado")
 	lore_stone("vila_edito", cx(76), fy(12)) # na rua, antes da torre de vigia
 	prop("deco_telhas", cx(84), fy(12))
 	lamp_post(80, 12)
@@ -242,6 +244,11 @@ func _run() -> void:
 	# Trecho 6: espinhos de rota dupla (87..92) + sino de pogo sobre o vão 71..77
 	bridge_spikes(87, 9, 6)
 	pogo_bell(74, 8)
+	var drizzle := Node2D.new()
+	drizzle.name = "Garoa"
+	drizzle.set_script(load("res://scripts/world/vila_drizzle.gd"))
+	drizzle.set("floor_y", fy(9))
+	own(drizzle, room)
 	camera_peek(22, 44, 9)
 	finish("vila_05_ponte.tscn", 312, fy(-1), fy(15))
 	quit()

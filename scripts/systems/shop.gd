@@ -19,6 +19,10 @@ static func block_reason(item: ShopItem, player: Player) -> String:
 	if item.is_consumable():
 		if player.belt.room_for(item.item_id) <= 0:
 			return FULL
+	elif item.is_map():
+		var flag := str(item.data().get("owned_flag"))
+		if not flag.is_empty() and GameManager.has_flag(flag):
+			return OWNED
 	elif player.memories.known.has(item.item_id):
 		return OWNED
 	if player.eco < item.price:
@@ -33,6 +37,11 @@ static func buy(item: ShopItem, player: Player) -> bool:
 	player.spend_eco(item.price)
 	if item.is_consumable():
 		player.belt.add(item.item_id, 1)
+	elif item.is_map():
+		var flag := str(item.data().get("owned_flag"))
+		if not flag.is_empty():
+			GameManager.set_flag(flag)
+			GameManager.save_progress()
 	else:
 		player.memories.learn(item.item_id)
 	return true

@@ -278,7 +278,8 @@ func _refresh() -> void:
 		var reason := Shop.block_reason(items[i], player)
 		var owned := reason == Shop.OWNED or reason == Shop.FULL
 		var price := rows[i].find_child("Price", true, false) as Label
-		price.text = ("Aprendida" if reason == Shop.OWNED else "Cheia") if owned else "%d" % items[i].price
+		var owned_label := "Adquirido" if items[i].is_map() else "Aprendida"
+		price.text = (owned_label if reason == Shop.OWNED else "Cheia") if owned else "%d" % items[i].price
 		price.add_theme_color_override("font_color", COLOR_DONE if owned else
 			(COLOR_ECO if player.eco >= items[i].price else COLOR_WARN))
 		(rows[i].find_child("Name", true, false) as Label).add_theme_color_override("font_color",
@@ -296,6 +297,9 @@ func _refresh() -> void:
 		var max_carry: int = data.get("max_carry")
 		meta.append("Consumível do cinto")
 		meta.append("você tem %d de %d" % [max_carry - player.belt.room_for(item.item_id), max_carry])
+	elif item.is_map():
+		meta.append("Mapa de área")
+		meta.append("aba Mapa no inventário")
 	else:
 		var memory := data as MemoryData
 		meta.append("%d de mana" % memory.mana_cost)
@@ -313,6 +317,8 @@ func _status_text(item: ShopItem, data: Resource) -> String:
 	_status.add_theme_color_override("font_color", COLOR_ECO)
 	if reason == Shop.OWNED:
 		_status.add_theme_color_override("font_color", COLOR_DONE)
+		if item.is_map():
+			return "Mapa adquirido. Abra o inventário (aba Mapa) para consultar."
 		return "Aprendida. Equipe numa Âncora de Eco (Memórias)."
 	if reason == Shop.FULL:
 		_status.add_theme_color_override("font_color", COLOR_DONE)
@@ -324,6 +330,8 @@ func _status_text(item: ShopItem, data: Resource) -> String:
 		return "Comprar por %d de Eco? Aperte de novo para confirmar." % item.price
 	if item.is_consumable():
 		return "%d de Eco cada. Cada aperto compra um." % item.price
+	if item.is_map():
+		return "%d de Eco." % item.price
 	var memory := data as MemoryData
 	if not memory.meets_requirements(player.stats):
 		_status.add_theme_color_override("font_color", COLOR_WARN)
