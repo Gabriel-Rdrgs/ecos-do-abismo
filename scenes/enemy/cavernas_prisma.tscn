@@ -18,64 +18,63 @@ size = Vector2(46, 86)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_3lodo"]
 size = Vector2(150, 56)
 
-[node name="CavernasPrisma" type="CharacterBody2D" unique_id=1514267080]
+[node name="CavernasPrisma" type="CharacterBody2D" unique_id=466468628]
 collision_layer = 0
 collision_mask = 16
 script = ExtResource("1_7ds30")
-fade_on_death = false
-max_hp = 60
+max_hp = 120
 knockback_speed = 0.0
 eco_reward = 50
 
-[node name="Visual" type="Node2D" parent="." unique_id=1592312907]
+[node name="Visual" type="Node2D" parent="." unique_id=64649999]
 script = ExtResource("2_c4581")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1821962036]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1298341568]
 position = Vector2(0, -30)
 shape = SubResource("RectangleShape2D_dq6bw")
 
-[node name="HurtBox" type="Area2D" parent="." unique_id=1501872003]
+[node name="HurtBox" type="Area2D" parent="." unique_id=1947350131]
 collision_layer = 8
 collision_mask = 2
 monitoring = false
 script = ExtResource("3_klnc0")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="HurtBox" unique_id=1655690042]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HurtBox" unique_id=1037260278]
 position = Vector2(0, -33)
 shape = SubResource("RectangleShape2D_06bts")
 
-[node name="HitFlashTimer" type="Timer" parent="." unique_id=574635842]
+[node name="HitFlashTimer" type="Timer" parent="." unique_id=1011827054]
 wait_time = 0.1
 one_shot = true
 
-[node name="KnockbackTimer" type="Timer" parent="." unique_id=265422838]
+[node name="KnockbackTimer" type="Timer" parent="." unique_id=176604069]
 wait_time = 0.15
 one_shot = true
 
-[node name="DeathTimer" type="Timer" parent="." unique_id=2067574777]
+[node name="DeathTimer" type="Timer" parent="." unique_id=1305808216]
 wait_time = 1.6
 one_shot = true
 
-[node name="StateTimer" type="Timer" parent="." unique_id=1956519395]
+[node name="StateTimer" type="Timer" parent="." unique_id=410703788]
 one_shot = true
 
-[node name="Mirror" type="Area2D" parent="." unique_id=545240315]
+[node name="Mirror" type="Area2D" parent="." unique_id=18648146]
 collision_layer = 0
 collision_mask = 2
 monitorable = false
 script = ExtResource("4_7lujb")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Mirror" unique_id=1910916688]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Mirror" unique_id=213442479]
 position = Vector2(0, -38)
 shape = SubResource("RectangleShape2D_qyel1")
 
-[node name="Beam" type="Node2D" parent="." unique_id=806323327]
+[node name="Beam" type="Node2D" parent="." unique_id=996994738]
 script = ExtResource("5_mjkll")
 
-[node name="PulseArea" type="Area2D" parent="." unique_id=369395123]
+[node name="PulseArea" type="Area2D" parent="." unique_id=1331244916]
 collision_layer = 32
 collision_mask = 4
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="PulseArea" unique_id=1455004129]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PulseArea" unique_id=1233063046]
 position = Vector2(0, -28)
 shape = SubResource("RectangleShape2D_3lodo")

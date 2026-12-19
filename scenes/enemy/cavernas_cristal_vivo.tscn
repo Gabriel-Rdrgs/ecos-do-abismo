@@ -28,100 +28,100 @@ size = Vector2(76, 40)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_povbr"]
 size = Vector2(76, 86)
 
-[node name="CavernasCristalVivo" type="CharacterBody2D" unique_id=1993336105]
+[node name="CavernasCristalVivo" type="CharacterBody2D" unique_id=534249289]
 collision_layer = 0
 collision_mask = 16
 script = ExtResource("1_oshdj")
-max_hp = 1500
+max_hp = 1800
 knockback_speed = 0.0
 eco_reward = 900
 mercy_reach_y = 120.0
 
-[node name="Visual" type="Node2D" parent="." unique_id=718523052]
+[node name="Visual" type="Node2D" parent="." unique_id=210666937]
 z_index = -1
 script = ExtResource("2_db4aw")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1689349165]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=403097174]
 position = Vector2(0, -10)
 shape = SubResource("RectangleShape2D_xq70k")
 
-[node name="HurtBox" type="Area2D" parent="." unique_id=726399373]
+[node name="HurtBox" type="Area2D" parent="." unique_id=1743272014]
 position = Vector2(0, -120)
 collision_layer = 8
 collision_mask = 2
 monitoring = false
 script = ExtResource("3_2cx0b")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="HurtBox" unique_id=1447184073]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HurtBox" unique_id=1401807138]
 shape = SubResource("RectangleShape2D_mgeba")
 
-[node name="HitFlashTimer" type="Timer" parent="." unique_id=123650911]
+[node name="HitFlashTimer" type="Timer" parent="." unique_id=1312936126]
 wait_time = 0.1
 one_shot = true
 
-[node name="KnockbackTimer" type="Timer" parent="." unique_id=1666386877]
+[node name="KnockbackTimer" type="Timer" parent="." unique_id=1884359280]
 wait_time = 0.15
 one_shot = true
 
-[node name="DeathTimer" type="Timer" parent="." unique_id=1465674554]
+[node name="DeathTimer" type="Timer" parent="." unique_id=1683958206]
 wait_time = 3.0
 one_shot = true
 
-[node name="StateTimer" type="Timer" parent="." unique_id=1019720193]
+[node name="StateTimer" type="Timer" parent="." unique_id=1666404104]
 one_shot = true
 
-[node name="DetectionArea" type="Area2D" parent="." unique_id=983965083]
+[node name="DetectionArea" type="Area2D" parent="." unique_id=1221696964]
 collision_layer = 0
 monitorable = false
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="DetectionArea" unique_id=1841298501]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DetectionArea" unique_id=1439736676]
 position = Vector2(0, -250)
 shape = SubResource("RectangleShape2D_t8mkv")
 
-[node name="Mirror" type="Area2D" parent="." unique_id=405709468]
+[node name="Mirror" type="Area2D" parent="." unique_id=1509625649]
 position = Vector2(0, -120)
 collision_layer = 0
 collision_mask = 2
 monitorable = false
 script = ExtResource("4_jcvts")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Mirror" unique_id=1089598082]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Mirror" unique_id=1905524465]
 shape = SubResource("RectangleShape2D_e6pp2")
 
-[node name="Beam" type="Node2D" parent="." unique_id=879265419]
+[node name="Beam" type="Node2D" parent="." unique_id=1289082918]
 script = ExtResource("5_gd43q")
 width = 14.0
 
-[node name="Mao" type="Node2D" parent="." unique_id=1230697867]
+[node name="Mao" type="Node2D" parent="." unique_id=1726362071]
 position = Vector2(150, -240)
 script = ExtResource("6_6vloa")
 
-[node name="Hitbox" type="Area2D" parent="Mao" unique_id=1357430827]
+[node name="Hitbox" type="Area2D" parent="Mao" unique_id=1852511398]
 collision_layer = 32
 collision_mask = 4
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Mao/Hitbox" unique_id=795604674]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Mao/Hitbox" unique_id=1920011586]
 position = Vector2(0, -20)
 shape = SubResource("RectangleShape2D_kyj1e")
 
-[node name="HurtBox" type="Area2D" parent="Mao" unique_id=696627930]
+[node name="HurtBox" type="Area2D" parent="Mao" unique_id=1550994894]
 collision_layer = 8
 collision_mask = 2
 monitoring = false
 script = ExtResource("3_2cx0b")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Mao/HurtBox" unique_id=68365031]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Mao/HurtBox" unique_id=1750143442]
 position = Vector2(0, -43)
 shape = SubResource("RectangleShape2D_povbr")
 
-[node name="Posture" type="Node" parent="." unique_id=968662845]
+[node name="Posture" type="Node" parent="." unique_id=1925234143]
 script = ExtResource("7_efwrx")
 max_posture = 180.0
 stun_time = 3.0
 
-[node name="HealthBar" type="CanvasLayer" parent="." unique_id=1732360869]
+[node name="HealthBar" type="CanvasLayer" parent="." unique_id=1085410900]
 script = ExtResource("8_vqwgn")
 boss_name = "Cristal Vivo"
 
-[node name="Music" type="Node" parent="." unique_id=569989248]
+[node name="Music" type="Node" parent="." unique_id=1718099787]
 script = ExtResource("9_fd3tj")

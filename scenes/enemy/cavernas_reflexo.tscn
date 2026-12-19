@@ -13,49 +13,49 @@ size = Vector2(24, 56)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_eyubq"]
 size = Vector2(44, 40)
 
-[node name="CavernasReflexo" type="CharacterBody2D" unique_id=1385403755]
+[node name="CavernasReflexo" type="CharacterBody2D" unique_id=1750141183]
 collision_layer = 0
 collision_mask = 16
 script = ExtResource("1_fcsf2")
-max_hp = 60
+max_hp = 110
 knockback_speed = 0.0
 
-[node name="Visual" type="Node2D" parent="." unique_id=740621457]
+[node name="Visual" type="Node2D" parent="." unique_id=1809708460]
 script = ExtResource("2_hu8db")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=575182250]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=775252767]
 position = Vector2(0, -25)
 shape = SubResource("RectangleShape2D_j883e")
 
-[node name="HurtBox" type="Area2D" parent="." unique_id=894033914]
+[node name="HurtBox" type="Area2D" parent="." unique_id=564285837]
 collision_layer = 8
 collision_mask = 2
 monitoring = false
 script = ExtResource("3_8bpx7")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="HurtBox" unique_id=120243734]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HurtBox" unique_id=401894368]
 position = Vector2(0, -28)
 shape = SubResource("RectangleShape2D_c0qvu")
 
-[node name="HitFlashTimer" type="Timer" parent="." unique_id=1555590708]
+[node name="HitFlashTimer" type="Timer" parent="." unique_id=1941197140]
 wait_time = 0.1
 one_shot = true
 
-[node name="KnockbackTimer" type="Timer" parent="." unique_id=1251816312]
+[node name="KnockbackTimer" type="Timer" parent="." unique_id=998731611]
 wait_time = 0.15
 one_shot = true
 
-[node name="DeathTimer" type="Timer" parent="." unique_id=681703273]
+[node name="DeathTimer" type="Timer" parent="." unique_id=808341234]
 wait_time = 1.6
 one_shot = true
 
-[node name="StateTimer" type="Timer" parent="." unique_id=1902264240]
+[node name="StateTimer" type="Timer" parent="." unique_id=456552984]
 one_shot = true
 
-[node name="AttackHitbox" type="Area2D" parent="." unique_id=325021865]
+[node name="AttackHitbox" type="Area2D" parent="." unique_id=599406808]
 collision_layer = 32
 collision_mask = 4
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="AttackHitbox" unique_id=674971779]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AttackHitbox" unique_id=855408047]
 position = Vector2(28, -28)
 shape = SubResource("RectangleShape2D_eyubq")

@@ -24,11 +24,11 @@ enum AiState { PATROL, CHASE, TURN, WINDUP, SLAM, STUCK, SHAKE_WINDUP, SHAKE }
 @export var windup_time: float = 0.12
 @export var slam_active_time: float = 0.1
 @export var stuck_time: float = 1.4
-@export var attack_damage: int = 70
+@export var attack_damage: int = 78
 @export var pogo_limit: int = 2
 @export var shake_windup: float = 0.4
 @export var shake_active_time: float = 0.12
-@export var shake_damage: int = 25
+@export var shake_damage: int = 36
 ## Abaixo disto (px acima dos pés) o golpe conta como vindo de cima (pogo).
 @export var pogo_height: float = 44.0
 

@@ -28,8 +28,8 @@ enum AiState { HOVER, CHASE, WINDUP, CUT, ECHO_WAIT, ECHO, RECOVER, FADE }
 @export var cut_active_time: float = 0.1
 @export var echo_delay: float = 0.45
 @export var recover_time: float = 0.5
-@export var attack_damage: int = 35
-@export var echo_damage: int = 35
+@export var attack_damage: int = 44
+@export var echo_damage: int = 44
 @export var fade_time: float = 0.6
 @export var fade_every: float = 4.0
 @export var reappear_distance: float = 64.0
@@ -53,6 +53,7 @@ var _home: Vector2
 
 func _ready() -> void:
 	super._ready()
+	affinity_physical = Damage.Affinity.RESISTANT
 	gravity = 0.0
 	_home = global_position
 	_attack_offset = attack_shape.position

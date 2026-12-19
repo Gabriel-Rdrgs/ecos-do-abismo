@@ -154,8 +154,10 @@ func _check_eco(p: Node2D) -> void:
 	hb.call("take_damage", 5, e.global_position + Vector2(-20, 0), 0.0, false)
 	await wait(0.1)
 	check(int(e.get("ai_state")) == E_FADE and not hb.monitorable, "Eco Retido: dois golpes seguidos e ele some")
+	var hp_faded: int = e.get("current_hp")
+	check(hp_faded < hp_e and hp_faded > hp_e - 10, "Eco Retido: resiste a dano físico (%d -> %d)" % [hp_e, hp_faded])
 	hb.call("take_damage", 5, e.global_position + Vector2(-20, 0), 0.0, false)
-	check(int(e.get("current_hp")) == hp_e - 10, "Eco Retido: sumido, não toma dano")
+	check(int(e.get("current_hp")) == hp_faded, "Eco Retido: sumido, não toma dano")
 	e.queue_free()
 	await wait(0.3)
 

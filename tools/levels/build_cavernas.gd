@@ -47,6 +47,7 @@ func _run() -> void:
 	calamo_k1.set("unlock_flag", "calamo_cavernas_encontrado")
 	echo_crystal("k1", 30, 22)
 	crystals([[58, 22, false], [86, 14, false], [36, 1, true], [70, 1, true], [2, -9, false]])
+	_entrance_portal("PortalDoSantuario", 24.0, fy(10), -1)
 	finish("cavernas_01_galeria.tscn", 96, fy(-12.5), fy(25.5))
 
 	# K2. Mina dos Lapidários: arena do Lapidário. A luta começa quando o Vagante desce; a porta da esquerda
@@ -377,3 +378,43 @@ func boss_reward() -> void:
 	reward.set("reward_paths", paths)
 	var after: Array[NodePath] = [NodePath("../Visao")]
 	reward.set("after_paths", after)
+
+## Portal pintado de pedra e cristal (arco_cavernas.png) na entrada da K1.
+func _entrance_portal(node_name: String, x: float, floor_y: float, near_side: int) -> void:
+	var tex: Texture2D = load("res://assets/sprites/world/cavernas/arco_cavernas.png")
+	var d := Node2D.new()
+	d.name = node_name
+	d.set_script(load("res://scripts/world/door_depth.gd"))
+	d.position = Vector2(x, floor_y)
+	d.set("opening_size", Vector2(68.0, 124.0))
+	d.set("arch_top", true)
+	d.set("near_side", near_side)
+	d.set("bevel_width", 12.0)
+	d.set("recess_color", Color(0.0, 0.0, 0.0, 0.0))
+	d.set("bevel_color", Color(0.0, 0.0, 0.0, 0.0))
+	var full_h := 152.0
+	var s := full_h / float(tex.get_height())
+	d.set("back_texture", tex)
+	d.set("back_height", full_h)
+	d.set("back_offset", Vector2(0.0, 4.0))
+	d.set("back_tint", Color(0.84, 0.88, 0.92, 1.0))
+	d.set("front_texture", tex)
+	var jamb_w := 62.0
+	var reg_x := float(tex.get_width()) - jamb_w if near_side > 0 else 0.0
+	var center_off_x := (reg_x + jamb_w * 0.5 - float(tex.get_width()) * 0.5) * s
+	d.set("front_region", Rect2(reg_x, 0.0, jamb_w, float(tex.get_height())))
+	d.set("front_height", full_h)
+	d.set("front_offset", Vector2(center_off_x, 4.0))
+	d.set("front_tint", Color(0.90, 0.94, 0.98, 1.0))
+	d.set("shadow_width", 96.0)
+	own(d, room.get_node("DecorBack"))
+	var light := PointLight2D.new()
+	light.name = "LuzPortalSantuario"
+	light.set_script(load("res://scripts/world/santuario_warm_light.gd"))
+	light.position = Vector2(x, floor_y - 64.0)
+	light.color = Color(0.46, 0.88, 0.95)
+	light.set("base_energy", 0.34)
+	light.set("radius", 120.0)
+	light.set("flicker", 0.08)
+	own(light, room.get_node("Decor"))
+

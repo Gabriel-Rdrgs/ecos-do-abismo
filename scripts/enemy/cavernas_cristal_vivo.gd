@@ -29,10 +29,10 @@ enum AiState { DORMANT, IDLE, HAND, REFLECTION, SPIKES, BEAM_CHARGE, PHASE_CHANG
 @export var idle_time_phase2: float = 0.8
 @export var core_open_time: float = 3.0
 @export var follow_time: float = 2.0
-@export var spike_damage: int = 40
+@export var spike_damage: int = 48
 @export var spike_warn: float = 0.8
 @export var spike_spacing: float = 96.0
-@export var beam_damage: int = 45
+@export var beam_damage: int = 55
 @export var beam_charge: float = 0.8
 @export var beam_charge_phase2: float = 0.6
 @export var phase_change_time: float = 1.4

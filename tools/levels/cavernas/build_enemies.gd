@@ -125,7 +125,7 @@ func _own(node: Node, root: Node) -> void:
 func _golem() -> void:
 	var r := _base("CavernasGolem", "res://scripts/enemy/cavernas_golem.gd",
 		"res://scripts/enemy/cavernas_golem_visuals.gd", Vector2(48, 50), Vector2(54, 56))
-	r.set("max_hp", 220)
+	r.set("max_hp", 320)
 	r.set("eco_reward", 90)
 	r.set("knockback_speed", 0.0)
 	_area(r, "DetectionArea", 0, 1, Vector2(420, 100), Vector2(0, -30))
@@ -133,7 +133,7 @@ func _golem() -> void:
 	_area(r, "ShakeHitbox", 32, 4, Vector2(80, 44), Vector2(0, -74))
 	_ray(r, "WallRay", Vector2(0, -16), Vector2(32, 0))
 	_ray(r, "LedgeRay", Vector2(28, -2), Vector2(0, 40))
-	_posture(r, 90.0, 1.6, -70.0)
+	_posture(r, 110.0, 1.6, -70.0)
 	r.set("parry_posture_ratio", 0.25)
 	_save(r, "cavernas_golem.tscn")
 
@@ -141,22 +141,22 @@ func _golem() -> void:
 func _eco_retido() -> void:
 	var r := _base("CavernasEcoRetido", "res://scripts/enemy/cavernas_eco_retido.gd",
 		"res://scripts/enemy/cavernas_eco_retido_visuals.gd", Vector2(22, 48), Vector2(26, 54))
-	r.set("max_hp", 85)
+	r.set("max_hp", 140)
 	r.set("eco_reward", 60)
 	r.set("gravity", 0.0)
 	r.set("mercy_kind", &"oco")
 	r.set("parry_posture_ratio", 0.5)
 	_area(r, "DetectionArea", 0, 1, Vector2(380, 160), Vector2(0, -40))
-	_area(r, "AttackHitbox", 32, 4, Vector2(40, 36), Vector2(30, -26))
+	_area(r, "AttackHitbox", 32, 4, Vector2(44, 38), Vector2(32, -26))
 	_timer(r, "FadeTimer", 4.0)
-	_posture(r, 30.0, 1.5, -66.0)
+	_posture(r, 45.0, 1.5, -66.0)
 	_save(r, "cavernas_eco_retido.tscn")
 
 ## Prisma: não anda; Mirror (devolve magia) um pouco maior que a HurtBox; feixe e pulso.
 func _prisma() -> void:
 	var r := _base("CavernasPrisma", "res://scripts/enemy/cavernas_prisma.gd",
 		"res://scripts/enemy/cavernas_prisma_visuals.gd", Vector2(24, 60), Vector2(26, 66))
-	r.set("max_hp", 60)
+	r.set("max_hp", 120)
 	r.set("eco_reward", 50)
 	r.set("knockback_speed", 0.0)
 	var mirror := _area(r, "Mirror", 0, 2, Vector2(46, 86), Vector2(0, -38))
@@ -175,16 +175,16 @@ func _prisma() -> void:
 func _lapidario() -> void:
 	var r := _base("CavernasLapidario", "res://scripts/enemy/cavernas_lapidario.gd",
 		"res://scripts/enemy/cavernas_lapidario_visuals.gd", Vector2(22, 70), Vector2(28, 80))
-	r.set("max_hp", 700)
+	r.set("max_hp", 920)
 	r.set("eco_reward", 450)
 	r.set("knockback_speed", 0.0)
 	r.set("fade_on_death", true)
 	_area(r, "DetectionArea", 0, 1, Vector2(1500, 300), Vector2(0, -150))
-	_area(r, "AttackHitbox", 32, 4, Vector2(60, 50), Vector2(36, -30))
+	_area(r, "AttackHitbox", 32, 4, Vector2(84, 56), Vector2(46, -32))
 	var p := Node.new()
 	p.name = "Posture"
 	p.set_script(POSTURE)
-	p.set("max_posture", 110.0)
+	p.set("max_posture", 130.0)
 	p.set("stun_time", 2.0)
 	r.add_child(p)
 	_boss_ui(r, "Lapidário", &"")
@@ -207,7 +207,7 @@ func _boss_ui(r: Node, boss_name: String, phase2: StringName) -> void:
 func _reflexo() -> void:
 	var r := _base("CavernasReflexo", "res://scripts/enemy/cavernas_reflexo.gd",
 		"res://scripts/enemy/cavernas_reflexo_visuals.gd", Vector2(20, 50), Vector2(24, 56))
-	r.set("max_hp", 60)
+	r.set("max_hp", 110)
 	r.set("eco_reward", 0)
 	r.set("knockback_speed", 0.0)
 	_area(r, "AttackHitbox", 32, 4, Vector2(44, 40), Vector2(28, -28))
@@ -218,7 +218,7 @@ func _reflexo() -> void:
 func _cristal_vivo() -> void:
 	var r := _base("CavernasCristalVivo", "res://scripts/enemy/cavernas_cristal_vivo.gd",
 		"res://scripts/enemy/cavernas_cristal_vivo_visuals.gd", Vector2(40, 20), Vector2(64, 64))
-	r.set("max_hp", 1500)
+	r.set("max_hp", 1800)
 	r.set("eco_reward", 900)
 	r.set("knockback_speed", 0.0)
 	r.set("fade_on_death", true)

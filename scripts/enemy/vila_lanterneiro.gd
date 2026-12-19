@@ -25,6 +25,7 @@ const HAND := Vector2(12, -40)
 @export var flee_speed: float = 55.0
 ## Distâncias horizontais (px). 32 px = 1 tile.
 @export var flee_distance: float = 128.0
+@export var melee_range: float = 56.0
 @export var throw_min: float = 128.0
 @export var throw_max: float = 288.0
 @export var keep_max: float = 256.0
@@ -34,7 +35,7 @@ const HAND := Vector2(12, -40)
 @export var swing_windup: float = 0.45
 @export var swing_active: float = 0.15
 @export var swing_recover: float = 0.7
-@export var swing_damage: int = 20
+@export var swing_damage: int = 28
 
 @onready var detection_area: Area2D = $DetectionArea
 @onready var attack_hitbox: Area2D = $AttackHitbox
@@ -70,7 +71,7 @@ func _ai_process(_delta: float) -> void:
 	set_facing(1 if dx > 0.0 else -1)
 	if dist < flee_distance:
 		var away := -facing_direction
-		if blocked(away):
+		if dist <= melee_range or blocked(away):
 			_start(AiState.SWING_WINDUP, swing_windup)
 		else:
 			velocity.x = flee_speed * away # recua de costas, olhando o player

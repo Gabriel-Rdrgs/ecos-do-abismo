@@ -127,7 +127,7 @@ func _run() -> void:
 	#     Cavernas (direita) leva à K1, Galeria. (O Pergaminho Selado saiu daqui para a Torre do Sino, dev 17/12.)
 	begin_room("Santuario04Fenda", "04_fenda.txt")
 	door_left(8, "santuario_02_praca.tscn")
-	var lift: Node = moving_platform("Elevador", 32, 8, 0.0, 96.0)
+	var lift: Node = moving_platform("Elevador", 32, 8, 0.0, 320.0)
 	elevator_console("PainelDoElevador", 29, 8, 28, 36, lift, 0, false,
 		&"chave_elevador", "Trancado: falta a Chave do Elevador")
 	sealed_hatch("Alcapao", 58, 61, -2, 8)
@@ -146,6 +146,7 @@ func _run() -> void:
 	deco("estatua_colosso.png", cx(48), fy(8), true)
 	hang("deco_estandarte.png", cx(20), fy(-2))
 	fireflies(Vector2(cx(80) + 16.0, fy(14) - 60.0), Vector2(150, 80), 6) # o fundo da Fenda, no escuro (vão: colunas 77–83)
+	_cavernas_portal("PortalDasCavernas", cx(96) - 24.0, fy(8), 1)
 	finish("santuario_04_fenda.tscn", 96, fy(-2.5), fy(14.5))
 
 	# S5. Torre do Sino (2 x 5,2 telas): cinco lances até o andar da Vila (porta à esquerda: a Vila Cerrada).
@@ -422,4 +423,48 @@ func _santuario_door_depth(node_name: String, x: float, floor_y: float, near_sid
 	d.set("bevel_color", Color(0.18, 0.16, 0.21, 0.88))
 	d.set("shadow_width", 64.0)
 	own(d, room.get_node("DecorBack"))
+
+## Portal pintado de pedra e cristal (arco_cavernas.png) na entrada das Cavernas (S4).
+func _cavernas_portal(node_name: String, x: float, floor_y: float, near_side: int) -> void:
+	var old_arch := room.get_node("DecorBack").get_node_or_null("ArcoDireita")
+	if old_arch != null:
+		old_arch.free()
+	var tex: Texture2D = load("res://assets/sprites/world/cavernas/arco_cavernas.png")
+	var d := Node2D.new()
+	d.name = node_name
+	d.set_script(load("res://scripts/world/door_depth.gd"))
+	d.position = Vector2(x, floor_y)
+	d.set("opening_size", Vector2(68.0, 124.0))
+	d.set("arch_top", true)
+	d.set("near_side", near_side)
+	d.set("bevel_width", 12.0)
+	d.set("recess_color", Color(0.0, 0.0, 0.0, 0.0))
+	d.set("bevel_color", Color(0.0, 0.0, 0.0, 0.0))
+	var full_h := 152.0
+	var s := full_h / float(tex.get_height())
+	d.set("back_texture", tex)
+	d.set("back_height", full_h)
+	d.set("back_offset", Vector2(0.0, 4.0))
+	d.set("back_tint", Color(0.86, 0.88, 0.90, 1.0))
+	d.set("front_texture", tex)
+	var jamb_w := 62.0
+	var reg_x := float(tex.get_width()) - jamb_w if near_side > 0 else 0.0
+	var center_off_x := (reg_x + jamb_w * 0.5 - float(tex.get_width()) * 0.5) * s
+	d.set("front_region", Rect2(reg_x, 0.0, jamb_w, float(tex.get_height())))
+	d.set("front_height", full_h)
+	d.set("front_offset", Vector2(center_off_x, 4.0))
+	d.set("front_tint", Color(0.92, 0.94, 0.96, 1.0))
+	d.set("shadow_width", 96.0)
+	own(d, room.get_node("DecorBack"))
+	# Luz cristalina suave na entrada das Cavernas
+	var light := PointLight2D.new()
+	light.name = "LuzPortalCavernas"
+	light.set_script(load("res://scripts/world/santuario_warm_light.gd"))
+	light.position = Vector2(x, floor_y - 64.0)
+	light.color = Color(0.46, 0.88, 0.95)
+	light.set("base_energy", 0.34)
+	light.set("radius", 120.0)
+	light.set("flicker", 0.08)
+	own(light, room.get_node("Decor"))
+
 
