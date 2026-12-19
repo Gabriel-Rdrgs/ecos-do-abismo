@@ -288,7 +288,7 @@ Ver `docs/05_ai_handoffs/trabalho_paralelo.md`.
 - [x] Layout das Cavernas (aprovado pelo dev) e as salas
 - [x] Inimigos das Cavernas, o Lapidário e o Cristal Vivo (Garra: lado do chefe, cerimônia e save)
 - [x] Garra no player (agarrar parede lisa, escorregar, pular dela): `PlayerClaw`, teste `garra_check` (as subidas da K1, K3, K7 e do Salão das Ruínas)
-- [ ] Pose própria do Vagante agarrado na parede (hoje usa a de queda): prompts G1–G3 em `docs/05_ai_handoffs/prompts_arte_garra.md` (espada, machado, Lâminas), a gerar
+- [x] Pose própria do Vagante agarrado na parede: tiras G1–G3 do dev (espada, machado, Lâminas), linha `cling` no fim das folhas (`processar_garra.py`), animações `cling`/`cling_loop`
 - [x] Frases dos cristais de eco (aprovadas pelo dev em 18/12)
 - [ ] Arte final das Cavernas (prompts: `docs/05_ai_handoffs/prompts_arte_cavernas_cenario.md`, `prompts_arte_cavernas_inimigos.md` e `prompts_arte_laminas.md`; moldes em `assets/source/moldes/cavernas/`)
 - [x] Fundo das Cavernas com as 6 camadas de arte (C0, C1b, C1, C2, C3, C4): repetem na horizontal e somem em cima e embaixo nas salas altas

@@ -133,3 +133,7 @@ def build_emblem() -> None:
 if __name__ == "__main__":
     build_sheet()
     build_emblem()
+    # a linha "cling" (Garra) vem de outro script: remonta-la para não sumir da folha
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    from processar_garra import build as build_cling  # noqa: E402
+    build_cling("ecovagante_laminas_sheet", "ecovagante_laminas_garra_tira.jpg")

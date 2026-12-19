@@ -78,10 +78,12 @@ Salvar: `assets/source/ecovagante_laminas_garra_tira.jpg`.
 ---
 
 ## Depois de gerar
+**Feito (19/12):** as três tiras estão em `assets/source/ecovagante_*garra_tira.jpg` e nas folhas.
+
 O agente de código:
-- acrescenta uma linha `cling` (3 quadros) **no fim** das três folhas (espada, machado, Lâminas), no mesmo número
-  de linha nas três, para os números dos quadros continuarem iguais entre elas (`process_art.py`,
-  `process_axe_art.py`, `processar_laminas_player.py`);
+- acrescenta uma linha `cling` (3 quadros) **no fim** das três folhas (espada, machado, Lâminas) com
+  `tools/levels/cavernas/processar_garra.py` (espada: linha 19, quadros 114–116; machado e Lâminas: linha 20,
+  quadros 120–122; cada arma diz os seus em `WeaponData.cling_frames`);
 - a animação `cling` (o 1º quadro uma vez, depois 2–3 em laço) entra quando `PlayerClaw.is_clinging` (sinal
   `clung`), no `PlayerVisuals`, com o sprite virado para fora da parede;
 - confere no jogo que as costas encostam na parede (a linha dos 120 px vira a borda do corpo de colisão).

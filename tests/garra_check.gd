@@ -6,6 +6,7 @@ extends SceneTree
 ## Confere:
 ## - sem a habilidade, encostar na parede lisa no ar não agarra;
 ## - com ela: agarra a parede lisa (de costas para ela) e escorrega devagar; parede comum não agarra;
+## - a pose agarrada toca ao agarrar (quadros da linha "cling") e sai ao largar;
 ## - soltar para o outro lado larga; pulo da parede gasta a stamina do pulo, sobe e afasta da parede;
 ## - subida de verdade: segurando para a parede e pulando sempre que agarra, sai da arena pelo alto
 ##   (16 linhas de parede lisa + a chaminé) e chega às Criptas (K5);
@@ -88,6 +89,10 @@ func _check_k7() -> void:
 	await wait(0.4)
 	check(bool(_claw().get("is_clinging")), "com a Garra: agarra a parede lisa")
 	check(int(p.get("facing_direction")) == -1, "agarrado, fica de costas para a parede")
+	var anim: AnimationPlayer = p.get_node("AnimationPlayer")
+	var sprite: Sprite2D = p.get_node("Sprite2D")
+	check(anim.current_animation == "cling_loop" and sprite.frame in [115, 116] and sprite.flip_h,
+		"pose agarrada: escorregando (%s, quadro %d), espelhada" % [anim.current_animation, sprite.frame])
 	var y0: float = p.global_position.y
 	await wait(0.5)
 	var vy: float = p.get("velocity").y
@@ -97,6 +102,7 @@ func _check_k7() -> void:
 	Input.action_press("move_left")
 	await wait(0.1)
 	check(not bool(_claw().get("is_clinging")), "segurar para o outro lado larga a parede")
+	check(anim.current_animation in ["jump", "fall"], "largou: volta à animação do ar (%s)" % anim.current_animation)
 	_release_all()
 	# parede comum (a da esquerda, col. -1) não agarra
 	await _put(Vector2(40.0, fy(8)))

@@ -24,6 +24,8 @@ const SMOOTH_GROUP: StringName = &"parede_lisa"
 @export var coyote_time: float = 0.1
 
 signal clung(wall_dir: int)
+## Largou a parede (soltou, pulou dela, caiu no chão, apanhou...).
+signal released
 signal wall_jumped(direction: int)
 
 var player: Player
@@ -95,10 +97,12 @@ func _release(coyote: bool) -> void:
 	is_clinging = false
 	if coyote:
 		_coyote_timer.start()
+	released.emit()
 
 func _wall_jump(from_dir: int) -> bool:
 	if player.current_stamina < player.jump_stamina_cost:
 		return false
+	var was_clinging := is_clinging
 	is_clinging = false
 	_coyote_timer.stop()
 	_kick_dir = -from_dir
@@ -108,6 +112,8 @@ func _wall_jump(from_dir: int) -> bool:
 	player.velocity.x = kick_velocity()
 	player.face(_kick_dir)
 	player.jump.began_rising()
+	if was_clinging:
+		released.emit()
 	wall_jumped.emit(_kick_dir)
 	return true
 

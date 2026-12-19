@@ -94,8 +94,11 @@ const DEFAULT_ID := &"espada_longa_cinzenta"
 @export_group("Visual")
 ## Folha do player com esta arma (caminho B: mesmas linhas da ecovagante_sheet, mesma célula). Vazio = a da cena.
 @export var sheet: Texture2D
-## Quantas linhas a folha tem (a do Machado tem uma a mais, "attack_2"). Os números dos quadros não mudam.
-@export var sheet_rows: int = 19
+## Quantas linhas a folha tem (a do Machado e a das Lâminas têm uma a mais, "attack_2"; a última de todas é a
+## "cling" da Garra). Os números dos quadros não mudam.
+@export var sheet_rows: int = 20
+## Garra: quadros da pose agarrada (linha "cling", no fim da folha): 1 = agarra, 2–3 = escorrega (laço).
+@export var cling_frames: Array[int] = [114, 115, 116]
 ## Tamanho do corte (VFX) do golpe.
 @export var slash_scale: float = 1.0
 ## Nomes das animações. Para a espada são as animações da cena do player. Uma arma com quadros próprios

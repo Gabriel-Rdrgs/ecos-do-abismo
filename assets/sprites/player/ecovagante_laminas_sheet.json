@@ -83,6 +83,10 @@
     "attack_2": {
       "row": 19,
       "frames": 4
+    },
+    "cling": {
+      "row": 20,
+      "frames": 3
     }
   }
 }

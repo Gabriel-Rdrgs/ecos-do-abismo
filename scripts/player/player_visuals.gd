@@ -53,6 +53,10 @@ const PARRY_WHIFF_FRAMES: Array[int] = [111, 112]
 ## Onde sai a faísca do parry (relativo ao player olhando para a direita): na lâmina, à frente.
 const PARRY_SPARK_OFFSET := Vector2(20, -16)
 
+## Garra: o quadro "agarrou" fica este tempo (s); depois os dois do escorregar se alternam, cada um este tempo.
+const CLING_GRAB_TIME := 0.12
+const CLING_SLIDE_TIME := 0.3
+
 ## Estado do player -> nome da animação no AnimationPlayer.
 const ANIMATION_BY_STATE: Dictionary = {
 	Player.State.IDLE: &"idle",
@@ -82,6 +86,8 @@ var _squash_tween: Tween
 ## A folha da cena (a da espada): volta a ela quando a arma não tem folha própria.
 var _base_texture: Texture2D
 var _base_vframes: int
+## A pose agarrada (Garra) está tocando como cena: soltar a parede a encerra.
+var _clinging: bool = false
 
 func _ready() -> void:
 	player.state_changed.connect(_on_state_changed)
@@ -116,6 +122,9 @@ func _ready() -> void:
 	var hazard := player.get_node("Hazard") as PlayerHazard
 	hazard.return_started.connect(_on_hazard_return_started)
 	hazard.return_finished.connect(_on_hazard_return_finished)
+	var claw := player.claw
+	claw.clung.connect(_on_clung)
+	claw.released.connect(_on_claw_released)
 	player.landed.connect(_on_landed)
 	player.jumped.connect(_on_jumped)
 	_on_facing_changed(player.facing_direction)
@@ -134,6 +143,7 @@ func _on_weapon_changed(weapon: WeaponData) -> void:
 	_build_heavy_animation(weapon.anim_attack_heavy, weapon.heavy_windup, weapon.heavy_active,
 		weapon.heavy_recovery)
 	_add_frames_animation(&"parry_guard", PARRY_GUARD_FRAMES, weapon.parry_window)
+	_build_cling_animations(weapon.cling_frames)
 	# golpes com quadros próprios (o Machado): montados nos tempos de preparo/golpe/recuperação da arma
 	var hit_1_recovery := weapon.recovery if weapon.combo_length > 1 else weapon.combo_end_recovery
 	_build_timed_animation(weapon.anim_attack, weapon.light_frames, weapon.light_hit_index, hit_1_recovery)
@@ -145,6 +155,7 @@ func _on_weapon_changed(weapon: WeaponData) -> void:
 func _on_state_changed(_previous: Player.State, current: Player.State) -> void:
 	if current == Player.State.DEAD:
 		_scripted = false
+		_clinging = false
 		_spawn_corpse()
 		return
 	if _scripted:
@@ -282,6 +293,29 @@ func _add_frames_animation(anim_name: StringName, frames: Array[int], length: fl
 	if library.has_animation(anim_name):
 		library.remove_animation(anim_name)
 	library.add_animation(anim_name, anim)
+
+## Garra: "cling" = o quadro de agarrar uma vez; "cling_loop" = os dois do escorregar em laço.
+func _build_cling_animations(frames: Array[int]) -> void:
+	if frames.size() < 3:
+		return
+	var grab: Array[int] = [frames[0]]
+	var slide: Array[int] = [frames[1], frames[2]]
+	_add_frames_animation(&"cling", grab, CLING_GRAB_TIME)
+	_add_frames_animation(&"cling_loop", slide, CLING_SLIDE_TIME * 2.0)
+	animation_player.get_animation(&"cling_loop").loop_mode = Animation.LOOP_LINEAR
+
+func _on_clung(_wall_dir: int) -> void:
+	if _scripted:
+		return
+	_clinging = true
+	play_scripted(&"cling", &"cling_loop")
+
+func _on_claw_released() -> void:
+	if not _clinging:
+		return
+	_clinging = false
+	if not player.is_dead:
+		end_scripted()
 
 ## Parry: guarda durante a janela; aparou = faísca, clarão e a espada varrendo; errou = desequilibrado.
 func _on_parry_started() -> void:
