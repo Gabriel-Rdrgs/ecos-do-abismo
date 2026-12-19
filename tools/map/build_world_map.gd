@@ -10,7 +10,8 @@ extends SceneTree
 ## em B) fica igual. Poço (borda de cima ou de baixo): o mesmo, na vertical.
 ## No fim confere: toda porta encaixa (erro em px) e nenhuma sala fica por cima de outra.
 
-const AREAS := ["res://scenes/world/ruinas/", "res://scenes/world/santuario/", "res://scenes/world/vila/"]
+const AREAS := ["res://scenes/world/ruinas/", "res://scenes/world/santuario/", "res://scenes/world/vila/",
+		"res://scenes/world/cavernas/"]
 const FIRST := "res://scenes/world/ruinas/ruinas_00_leito.tscn"
 const SOLID_ATLAS := Vector2i(0, 0)
 const PLATFORM_ATLAS := Vector2i(1, 0)

@@ -70,7 +70,7 @@ func _run() -> void:
 	deco("mina_minerio.png", mx(58), fy(18))
 	hang("mina_lanterna.png", mx(20), fy(0))
 	hang("mina_lanterna.png", mx(52), fy(0))
-	finish("cavernas_02_mina.tscn", 72, fy(-0.5), fy(21.5))
+	finish("cavernas_02_mina.tscn", 72, fy(-0.5), fy(20)) # fy(20): não invade a K5 no mapa do mundo
 
 	# K3. Poço Cristalino: a Âncora do braço de cima (atrás do portão do Lapidário). As paredes lisas sobem até
 	#     a boca do Arquivo Silente (fechada por entulho até ele existir); a alcova da esquerda (só com a Garra)

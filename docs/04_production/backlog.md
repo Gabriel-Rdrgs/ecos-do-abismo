@@ -238,7 +238,7 @@ Itens organizados por prioridade e área. Cada item deve ser pequeno o suficient
 - [x] Animação de saída da pausa e do inventário/mapa
 - [x] Ruínas com fundo de 6 camadas (C1b "muito longe": penhascos, o brilho do Abismo e a torre do Santuário)
 - [ ] Santuário S6: viagem do elevador da Fenda (animação) quando a Cidade Afundada e a Chave do Elevador existirem
-- [ ] Abrir as saídas fechadas do Santuário quando as áreas existirem (Pântano na S3, Cavernas na S4, Vila na S5)
+- [ ] Abrir as saídas fechadas do Santuário quando as áreas existirem (Pântano na S3). Cavernas na S4 ✅ (19/12), Vila na S5 ✅ (18/12)
 - [x] Inimigos da Vila Cerrada (dev, 16/12): Vagante Partido, Lanterneiro Oco e o Carrasco (`inimigos_vila.md`)
 - [ ] Vila Cerrada: layout sala a sala → salas
 - [ ] Vila: aprovar os números de `inimigos_vila.md` → prompts de arte (Partido, Lanterneiro, Carrasco) — **depois de terminar o Santuário** (dev, 16/12)
@@ -278,7 +278,7 @@ Ver `docs/05_ai_handoffs/trabalho_paralelo.md`.
 - [x] Polimento do Santuário (atmosfera, chama da Âncora, som, acabamento): chama nova da Âncora, vento e pássaros, pedra envelhecida, luzes quentes, vagalumes, estandartes ao vento
 - [x] Ícones de verdade da Cinza do Incensário e dos dois frascos (`assets/ui/objetos/`)
 - [x] Vila: passagem aberta no alto da Torre do Sino (S5) e mapa do mundo gerado de novo (18/12; `tests/vila_passage_check.gd`)
-- [ ] Depois do merge das Cavernas: abrir a saída da Fenda Leste (S4) e gerar de novo o mapa do mundo
+- [x] Depois do merge das Cavernas: abrir a saída da Fenda Leste (S4) e gerar de novo o mapa do mundo (19/12)
 
 ### Vila Cerrada (`feat/vila`)
 - [x] Layout da Vila (aprovado pelo dev) e as 5 salas
@@ -307,7 +307,7 @@ Ver `docs/05_ai_handoffs/trabalho_paralelo.md`.
 - [x] Integrar as travas (T4), as decorações (D1–D6), o portão (D7) e o túmulo (D8–D10) (`processar_cenario.py`; quadro 4 da visão já estava no jogo)
 - [x] T2 (mais variação no terreno: 75 peças a mais; o fundo do buraco veio um tile alto e essas peças ficaram de fora) e o bloco de gelo do K8 numa peça só
 - [x] Amostras de rocha soltas para o terreno (3: camadas, 4: parede; prompts em `docs/05_ai_handoffs/prompts_arte_cavernas_refazer.md`): trocar os recortes da T0 no `processar_terreno.py` quando chegarem
-- [ ] Mapa do mundo com as Cavernas (`AREAS` do `build_world_map.gd`) quando a S4 tiver a `porta_dir`
+- [x] Mapa do mundo com as Cavernas (`AREAS` do `build_world_map.gd`) quando a S4 tiver a `porta_dir` (19/12)
 - [x] Lâminas Gêmeas: o túmulo da aprendiz (lore aprovada), "Tomar", cerimônia, item e save
 - [x] Lâminas Gêmeas como arma: `data/weapons/laminas_gemeas.tres` (combo de 5, pesado que avança 2 tiles, dash que corta a recuperação, parry que quebra menos), tela "Nova arma" e troca na Âncora (teste `laminas_check`)
 - [x] Folha do Vagante com as Lâminas (LX1, LX2, LX4–LX8, LM1–LM8) e emblema (A2) no jogo

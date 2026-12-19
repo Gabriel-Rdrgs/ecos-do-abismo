@@ -124,7 +124,7 @@ func _run() -> void:
 	# S4. Fenda Leste (4 x 0,75 telas): o elevador parado (falta a chave da Vila), o alçapão selado no teto
 	#     (atalho da Fortaleza: só abre de cima) e a Fenda, um vão de 7 tiles (pulo + dash), com as beiradas
 	#     quebradas e vento subindo. No fundo da Fenda, uma lápide; um degrau leva de volta. A passagem das
-	#     Cavernas (direita) está fechada. (O Pergaminho Selado saiu daqui para a Torre do Sino, dev 17/12.)
+	#     Cavernas (direita) leva à K1, Galeria. (O Pergaminho Selado saiu daqui para a Torre do Sino, dev 17/12.)
 	begin_room("Santuario04Fenda", "04_fenda.txt")
 	door_left(8, "santuario_02_praca.tscn")
 	var lift: Node = moving_platform("Elevador", 32, 8, 0.0, 96.0)
@@ -138,7 +138,7 @@ func _run() -> void:
 	# 2ª marca da Lira (roteiro 3.8): na parede do fundo da Fenda, a flecha aponta para o leste (as Cavernas).
 	# O Cálamo "ouviu alguma coisa respirar" e voltou; ela desceu e seguiu.
 	lira_mark("lira_marca_2", cx(84) + 10, fy(14), 0.0, 56.0, 80.0) # zona estreita: a lápide fica ao lado
-	deco("deco_entulho.png", cx(93), fy(8)) # a passagem das Cavernas, desmoronada
+	door_right(96, 8, "res://scenes/world/cavernas/cavernas_01_galeria.tscn")
 	deco("deco_sino_caido.png", cx(89), fy(8)) # um sino que caiu da torre
 	bell_ring(_last_decor(), "chao", &"sino_caido", 2.0)
 	lampiao(cx(14), fy(8))
