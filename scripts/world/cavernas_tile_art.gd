@@ -1,7 +1,7 @@
 extends Node2D
 class_name CavernasTileArt
 
-## Arte provisória (desenhada em código) das travas das Cavernas, por cima dos tiles sólidos:
+## Arte das travas das Cavernas, por cima dos tiles sólidos (a parede lisa tem arte; as outras, desenho em código):
 ##   "lisa"    parede lisa (só a Garra sobe): pedra polida clara com riscos de garra
 ##   "cristal" cristal grosso (só a Investida quebra): bloco teal translúcido com facetas
 ##   "gelo"    gelo (a saída para a Cidade Afundada, fechada): azul-branco, sem brilho teal
@@ -13,6 +13,9 @@ class_name CavernasTileArt
 
 @export var kind: String = "lisa"
 @export var cells: Array[Vector2i] = []
+## Parede lisa: folha com as 8 lajes da área, lado a lado (tools/levels/cavernas/processar_parede_lisa.py).
+## Cada célula sorteia uma (sempre a mesma para a mesma célula). Vazio = desenho em código.
+@export var smooth_sheet: Texture2D = preload("res://assets/tilesets/cavernas/cavernas_parede_lisa.png")
 
 const T := 32.0
 
@@ -34,6 +37,11 @@ func _draw() -> void:
 	for c in cells:
 		var r := Rect2(c.x * T, c.y * T, T, T)
 		match kind:
+			"lisa" when smooth_sheet != null:
+				var n := maxi(smooth_sheet.get_width() / smooth_sheet.get_height(), 1)
+				var side := float(smooth_sheet.get_height())
+				var pick := absi(c.x * 7 + c.y * 13) % n
+				draw_texture_rect_region(smooth_sheet, r, Rect2(pick * side, 0, side, side))
 			"lisa":
 				draw_rect(r, Color(0.56, 0.6, 0.66))
 				draw_rect(r.grow(-3), Color(0.66, 0.7, 0.76))

@@ -1,6 +1,6 @@
 # Prompts de arte: parede lisa da Garra (Cavernas, Ruínas, Santuário, Vila)
 
-**Status:** a gerar (19/12). Hoje a parede lisa é desenhada em código (cinza-azulado com três riscos:
+**Status (19/12):** P1 Cavernas no jogo (`cavernas_parede_lisa_01.jpg`). Ruínas, Santuário e Vila: a gerar/confirmar. Hoje a parede lisa é desenhada em código (cinza-azulado com três riscos:
 `scripts/world/cavernas_tile_art.gd`). As Cavernas já têm uma versão gerada (coluna da esquerda do
 `assets/source/cavernas/cavernas_travas_01.jpg`, o T4), ainda não ligada; o prompt P1 abaixo só serve se você
 quiser refazê-la no formato novo (8 lajes em vez de 4).
