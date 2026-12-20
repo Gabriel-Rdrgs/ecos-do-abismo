@@ -48,6 +48,7 @@ func _run() -> void:
 	calamo_k1.set("shop_id", "calamo_cavernas")
 	echo_crystal("k1", 30, 22)
 	crystals([[58, 22, false], [86, 14, false], [36, 1, true], [70, 1, true], [6, -9, false]])
+	eco_deposit("DepositoEcoK1", mx(64), fy(22), "cristal_pequeno.png")
 	_entrance_portal("PortalDoSantuario", -56.0, fy(10), -1)
 	finish("cavernas_01_galeria.tscn", 96, fy(-12.5), fy(25.5))
 
@@ -106,11 +107,12 @@ func _run() -> void:
 	own(nara, room)
 	echo_crystal("k4", 76, 20)
 	crystals([[4, 20, false], [12, 20, false], [34, 20, false], [60, 12, true], [88, 12, true]])
-	# o laboratório: bancada caída, prateleira de frascos, a lente, a cuba
+	# o laboratório: bancada caída, prateleira de frascos (quebrável), a lente, a cuba
 	deco("lab_bancada.png", mx(18), fy(20))
-	deco("lab_frascos.png", mx(25), fy(20), true)
+	deco("lab_frascos.png", mx(25), fy(20))
 	deco("lab_lente.png", mx(40), fy(20))
 	deco("lab_cuba.png", mx(92), fy(20))
+	eco_deposit("DepositoEcoK4", mx(84), fy(20), "cristal_pequeno.png")
 	finish("cavernas_04_laboratorio.tscn", 96, fy(2), fy(24))
 
 	# K5. Criptas Cristalinas: Âncora antes do chefe (dev, 17/12). Criptas empilhadas sobem à galeria alta;
@@ -127,6 +129,7 @@ func _run() -> void:
 	deco("cripta_caixao_quebrado.png", mx(70), fy(18))
 	deco("cripta_vaso.png", mx(31), fy(12))
 	deco("cripta_atril.png", mx(9), fy(18), true)
+	eco_deposit("DepositoEcoK5", mx(22), fy(16), "cristal_pequeno.png")
 	finish("cavernas_05_criptas.tscn", 72, fy(-0.5), fy(22))
 
 	# K6. Salão dos Espelhos: o lugar da Elowen (etapa 4), diante do corredor de teto espelhado, e a descida

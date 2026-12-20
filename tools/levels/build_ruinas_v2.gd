@@ -83,6 +83,7 @@ func _run() -> void:
 	moths.position = Vector2(cx(59.5), fy(4) - 44.0)
 	moths.set("count", 3)
 	own(moths, room.get_node("Decor"))
+	eco_deposit("DepositoEcoS1", cx(56), fy(4))
 	finish("ruinas_01_despertar.tscn", 67, fy(-2.5), fy(11))
 
 	# 2. Escadaria Partida (2 x 3 telas): desce em zigue-zague; 1º Oco sozinho no patamar largo,
@@ -119,6 +120,7 @@ func _run() -> void:
 	if w_s2 != null:
 		w_s2.set("secret_rect", Rect2i(49, -7, 3, 3))
 	deco("deco_coluna_quebrada.png", cx(36), fy(4))
+	eco_deposit("DepositoEcoS2", cx(9), fy(4))
 	finish("ruinas_02_escadaria.tscn", 48, fy(-25), fy(12))
 
 	# 3. Âncora do Limiar (2 x 2 telas): a Âncora no santuário de baixo; logo depois, o fosso de espinhos
@@ -188,6 +190,7 @@ func _run() -> void:
 	deco("deco_coluna_caida.png", cx(18), fy(6))
 	deco("deco_cristais.png", cx(17), fy(6))
 	deco("deco_cristais.png", cx(35), fy(6))
+	eco_deposit("DepositoEcoS4", cx(22), fy(6))
 	deco("deco_cristais.png", cx(92), fy(-4))
 	var moths_s4 := Node2D.new()
 	moths_s4.name = "MariposasSaida"
@@ -283,6 +286,7 @@ func _run() -> void:
 	lore_stone("ruinas_poco_colosso", cx(30), fy(-30))
 	deco("deco_coluna_caida.png", cx(12), fy(-21))
 	deco("deco_entulho.png", cx(26), fy(-3))
+	eco_deposit("DepositoEcoS6", cx(10), fy(-3))
 	deco("deco_cristais.png", cx(9), fy(-12))
 	hang("deco_estandarte.png", cx(20), fy(-36))
 	hang("deco_estandarte.png", cx(40), fy(-36))

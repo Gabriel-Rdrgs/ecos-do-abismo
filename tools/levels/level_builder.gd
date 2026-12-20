@@ -316,6 +316,14 @@ const DECO_SINK := {"deco_entulho.png": 6.0, "deco_coluna_caida.png": 4.0, "deco
 func deco_texture(file: String) -> Texture2D:
 	return load(deco_dir + file) if ResourceLoader.exists(deco_dir + file) else load(DECO + file)
 
+const BREAKABLE_DECO: Dictionary = {
+	"deco_cristais.png": { "material": "crystal", "eco": 2 },
+	"deco_entulho.png": { "material": "stone", "eco": 1 },
+	"cripta_vaso.png": { "material": "pottery", "eco": 2 },
+	"lab_frascos.png": { "material": "glass", "eco": 1 },
+	"cristal_pequeno.png": { "material": "crystal", "eco": 2 },
+}
+
 func deco(file: String, x: float, y: float, back := false) -> void:
 	var s := Sprite2D.new()
 	var parent := room.get_node("DecorBack" if back else "Decor")
@@ -330,6 +338,36 @@ func deco(file: String, x: float, y: float, back := false) -> void:
 	else:
 		s.scale = Vector2(0.5, 0.5)
 	own(s, parent)
+	if not back and BREAKABLE_DECO.has(file):
+		var cfg: Dictionary = BREAKABLE_DECO[file]
+		var bp := Node.new()
+		bp.name = "Quebravel"
+		bp.set_script(load("res://scripts/world/breakable_prop.gd"))
+		bp.set("material_kind", cfg["material"])
+		bp.set("eco_drop", cfg["eco"])
+		own(bp, s)
+
+## Depósito de Eco minerável (estilo Geo Rock de Hollow Knight): 3 golpes, dá Eco a cada golpe
+## e fica salvo como coletado ao quebrar de vez.
+func eco_deposit(node_name: String, x: float, floor_y: float, tex_file: String = "deco_cristais.png") -> void:
+	var s := Sprite2D.new()
+	var parent := room.get_node("Decor")
+	s.name = node_name
+	s.texture = deco_texture(tex_file)
+	s.offset = Vector2(0, -s.texture.get_height() / 2.0)
+	s.position = Vector2(x, floor_y + 2.0)
+	s.scale = Vector2(0.58, 0.58)
+	s.modulate = Color(0.82, 1.08, 1.18, 1.0)
+	own(s, parent)
+	var bp := Node.new()
+	bp.name = "Deposito"
+	bp.set_script(load("res://scripts/world/breakable_prop.gd"))
+	bp.set("material_kind", "crystal")
+	bp.set("hits_to_break", 3)
+	bp.set("eco_per_hit", 4)
+	bp.set("eco_drop", 6)
+	bp.set("persistent_deposit", true)
+	own(bp, s)
 
 ## Colosso semienterrado (cena Colossus, 10 x 12 tiles; degraus à direita, costas lisas à esquerda) com o canto de cima à esquerda em (c0, top_row).
 ## Não entra no mapa ASCII: a colisão é da própria cena (deixe essas células vazias no mapa).
@@ -350,15 +388,24 @@ func colossus(c0: int, top_row: int, variant := "", tint := Color.WHITE, mist :=
 	var r_rubble := room.get_node("Decor").get_child(room.get_node("Decor").get_child_count() - 1) as CanvasItem
 	if r_rubble != null:
 		r_rubble.modulate = tint.lerp(Color.WHITE, 0.15)
+		var r_bp := r_rubble.get_node_or_null("Quebravel")
+		if r_bp != null:
+			r_rubble.remove_child(r_bp)
+			r_bp.free()
 	deco("deco_entulho.png", cx(c0) + 12.0, floor_y)
 	var l_rubble := room.get_node("Decor").get_child(room.get_node("Decor").get_child_count() - 1) as Sprite2D
 	if l_rubble != null:
 		l_rubble.flip_h = true
 		l_rubble.scale = Vector2(0.42, 0.42)
 		l_rubble.modulate = tint.lerp(Color.WHITE, 0.1)
+		var l_bp := l_rubble.get_node_or_null("Quebravel")
+		if l_bp != null:
+			l_rubble.remove_child(l_bp)
+			l_bp.free()
 	return col
 
-## Decoração pendurada (estandarte): o topo fica em `ceiling_y` (a face de baixo do teto).
+## Decoração pendurada (estandarte/lanterna): o topo fica em `ceiling_y` (a face de baixo do teto).
+## Reage automaticamente à passagem do jogador e a golpes de espada (ReactiveProp).
 func hang(file: String, x: float, ceiling_y: float) -> void:
 	var s := Sprite2D.new()
 	var parent := room.get_node("Decor")
@@ -368,6 +415,12 @@ func hang(file: String, x: float, ceiling_y: float) -> void:
 	s.offset = Vector2(0, s.texture.get_height() / 2.0)
 	s.position = Vector2(x, ceiling_y - 2.0)
 	own(s, parent)
+	var rp := Node.new()
+	rp.name = "Reativo"
+	rp.set_script(load("res://scripts/world/reactive_prop.gd"))
+	rp.set("kind", "banner")
+	rp.set("sound", &"sineta" if file.contains("lanterna") else &"swing")
+	own(rp, s)
 
 ## Coluna de sustentação (só visual, atrás do cenário) em pé no chão `floor_y`, até a face de baixo
 ## do piso de cima `top_y`: os andares largos ficam apoiados em vez de soltos no ar.

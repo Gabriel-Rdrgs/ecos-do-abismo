@@ -48,6 +48,7 @@ func _run() -> void:
 	lamp_post(18, 12)
 	prop("deco_barril", cx(14) + 8, fy(12))
 	prop("deco_lenha", cx(44), fy(12))
+	eco_deposit("DepositoEcoV1", cx(26), fy(12))
 	prop("deco_oratorio", cx(48), fy(12)) # o oratório da Lótus antes do portão
 	city_wall(52, 57, 58, 62, 12)
 	watchtower(cx(61), 12)
@@ -84,6 +85,7 @@ func _run() -> void:
 	lamp_post(88, 11)
 	prop("deco_telhas", cx(54), fy(17))
 	lamp_post(52, 17)
+	eco_deposit("DepositoEcoV2", cx(46), fy(17))
 	prop("deco_lenha", cx(42), fy(17), false, true)
 	prop("deco_oratorio", cx(26), fy(23))
 	lamp_post(22, 23)
@@ -146,6 +148,7 @@ func _run() -> void:
 	warm_light(Vector2(cx(40), fy(20) - 52.0), 130.0, 0.34) # velas quentes no altar da Capela
 	prop("banco_capela", cx(48), fy(20))
 	prop("banco_virado", cx(56), fy(20))
+	eco_deposit("DepositoEcoV3", cx(60), fy(20))
 	prop("banco_capela", cx(64), fy(20))
 	prop("confessionario", cx(30), fy(20), true) # a voz atrás da grade
 	hang_prop("sino_capela", cx(9) + 16, fy(0), 0.7) # na câmara do sino, em cima da torre
@@ -370,9 +373,15 @@ func warm_light(pos: Vector2, radius := 115.0, energy := 0.36) -> void:
 	l.set("base_energy", energy)
 	own(l, room.get_node("DecorBack"))
 
-## Lampião da Vila (lampiao_poste.png) com luz quente opcional no vidro.
+## Lampião da Vila (lampiao_poste.png) com luz quente opcional no vidro e reação a golpes.
 func lamp_post(c: int, floor_row: int, lit := true) -> void:
-	prop("lampiao_poste", cx(c), fy(floor_row), true)
+	var s := prop("lampiao_poste", cx(c), fy(floor_row), true)
+	var rp := Node.new()
+	rp.name = "Reativo"
+	rp.set_script(load("res://scripts/world/reactive_prop.gd"))
+	rp.set("kind", "lamp")
+	rp.set("sound", &"sineta")
+	own(rp, s)
 	if lit:
 		warm_light(Vector2(cx(c) - 6.0, fy(floor_row) - 74.0), 120.0, 0.38)
 
@@ -574,6 +583,13 @@ func facade(c: int, floor_row: int, width_tiles := 8.5, windows := 3, keep_flag 
 
 ## Peça pintada da Vila (assets/sprites/world/vila/, 2x o tamanho do jogo) com a base em (x, y).
 ## back = atrás do terreno (DecorBack); flip = espelhada; size = escala extra (1 = o tamanho do recorte).
+const BREAKABLE_VILA: Dictionary = {
+	"deco_barril": { "material": "wood", "eco": 2 },
+	"deco_lenha": { "material": "wood", "eco": 1 },
+	"deco_telhas": { "material": "pottery", "eco": 1 },
+	"banco_virado": { "material": "wood", "eco": 2 },
+}
+
 func prop(file: String, x: float, y: float, back := false, flip := false, size := 1.0) -> Sprite2D:
 	var s := Sprite2D.new()
 	var parent := room.get_node("DecorBack" if back else "Decor")
@@ -586,6 +602,14 @@ func prop(file: String, x: float, y: float, back := false, flip := false, size :
 		s.offset.y += (BACK_SINK + float(ART_FOOT.get(file, 0.0)) * size - 2.0) / s.scale.y
 		s.modulate = back_tint()
 	own(s, parent)
+	if not back and BREAKABLE_VILA.has(file):
+		var cfg: Dictionary = BREAKABLE_VILA[file]
+		var bp := Node.new()
+		bp.name = "Quebravel"
+		bp.set_script(load("res://scripts/world/breakable_prop.gd"))
+		bp.set("material_kind", cfg["material"])
+		bp.set("eco_drop", cfg["eco"])
+		own(bp, s)
 	return s
 
 ## Peça pendurada (sino, correntes, lanterna de parede): o topo em (x, y).
@@ -741,7 +765,7 @@ func add_sway(sprite: Sprite2D, max_angle_deg := 2.8, speed := 1.6) -> void:
 	sprite.set("max_angle_deg", max_angle_deg)
 	sprite.set("speed", speed)
 
-## Fitas de tecido presas numa fachada (com balanço ao vento).
+## Fitas de tecido presas numa fachada (com balanço ao vento e reação ao jogador/espada).
 func sway_ribbons(parent: Node2D, x: float, y: float) -> void:
 	var s := Sprite2D.new()
 	s.name = "FitasVento"
@@ -751,6 +775,12 @@ func sway_ribbons(parent: Node2D, x: float, y: float) -> void:
 	s.position = Vector2(x, y)
 	own(s, parent)
 	add_sway(s, 3.0, 1.8)
+	var rp := Node.new()
+	rp.name = "Reativo"
+	rp.set_script(load("res://scripts/world/reactive_prop.gd"))
+	rp.set("kind", "banner")
+	rp.set("strength", 0.22)
+	own(rp, s)
 
 ## Lanterna presa na parede de uma fachada, com halo quente suave.
 func wall_lantern(parent: Node2D, x: float, y: float) -> void:
