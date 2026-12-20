@@ -12,14 +12,23 @@ const STUN_FIRST_FRAME := 36
 ## Golpe de misericórdia: linha 7 = leva o golpe e cai de costas; linha 8 = levanta.
 const MERCY_FALL_FRAMES: Array[int] = [42, 43, 44, 45, 46]
 const MERCY_GETUP_FRAMES: Array[int] = [48, 49, 50, 51]
+const GLINT_TEX: Texture2D = preload("res://assets/sprites/enemy/lapidario_brilho_aviso.png")
 
 @onready var sprite: Sprite2D = $Sprite2D
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
 
 var _enemy: EnemyBasic
+var _glint: Sprite2D
+var _windup_t: float = 0.0
 
 func setup(enemy: EnemyBasic) -> void:
 	_enemy = enemy
+	_glint = Sprite2D.new()
+	_glint.name = "ParryGlint"
+	_glint.texture = GLINT_TEX
+	_glint.visible = false
+	_glint.z_index = 4
+	add_child(_glint)
 	enemy.ai_state_changed.connect(_on_ai_state_changed)
 	enemy.health_changed.connect(_on_health_changed)
 	enemy.died.connect(_on_died)
@@ -35,9 +44,24 @@ func setup(enemy: EnemyBasic) -> void:
 	enemy.got_up.connect(_on_stun_ended)
 	_on_ai_state_changed(enemy.ai_state)
 
-func _process(_delta: float) -> void:
+func _process(delta: float) -> void:
 	if _enemy == null or _enemy.is_dead:
+		if _glint != null:
+			_glint.visible = false
 		return
+	if _enemy.ai_state == EnemyBasic.AiState.WINDUP and not _enemy.is_stunned:
+		_windup_t += delta
+		var remain := _enemy.windup_time - _windup_t
+		if remain <= 0.16 and remain >= 0.0:
+			var k := 1.0 - (remain / 0.16)
+			_glint.visible = true
+			_glint.position = Vector2(12.0 * _enemy.facing_direction, -36.0)
+			_glint.scale = Vector2.ONE * (0.12 + 0.14 * sin(k * PI))
+			_glint.modulate = Color(0.76, 0.98, 1.0, 0.85 * sin(k * PI))
+		else:
+			_glint.visible = false
+	elif _glint != null:
+		_glint.visible = false
 	if animation_player.current_animation == "walk":
 		# parado na borda: congela no quadro atual em vez de "andar no lugar"
 		animation_player.speed_scale = clampf(absf(_enemy.velocity.x) / walk_reference_speed, 0.0, 2.2)
@@ -45,11 +69,13 @@ func _process(_delta: float) -> void:
 		animation_player.speed_scale = 1.0
 
 func _on_ai_state_changed(state: EnemyBasic.AiState) -> void:
+	if state == EnemyBasic.AiState.WINDUP:
+		_windup_t = 0.0
 	match state:
 		EnemyBasic.AiState.PATROL, EnemyBasic.AiState.CHASE:
 			animation_player.play("walk")
 		EnemyBasic.AiState.WINDUP:
-			animation_player.play("windup") # o aviso é só a pose de preparo, sem brilho
+			animation_player.play("windup")
 			AudioManager.play(&"oco_windup", _enemy.global_position) # o gemido também avisa
 		EnemyBasic.AiState.ATTACK:
 			animation_player.play("attack")

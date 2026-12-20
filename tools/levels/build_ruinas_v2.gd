@@ -94,12 +94,16 @@ func _run() -> void:
 	place_marks()
 	entry("queda", Vector2(mx(4) + 16, fy(-26)), 1, 0.0) # cai do Despertar pelo poço do teto
 	door_right(48, 4, "ruinas_03_limiar.tscn")
+	light_shaft(cx(4.5), fy(-27), fy(-20))
+	var s2_entry := room.get_node("DecorBack").get_node_or_null("FachoDeLuz1")
+	if s2_entry != null:
+		s2_entry.set("dust", 16)
 	hint(11, -20, ["attack"], "Atacar")
-	hint(22, -13, ["heavy_attack"], "Golpe pesado: lento e forte") # antes do 1º Oco (col. 34)
+	hint(22, -13, ["heavy_attack"], "Golpe pesado") # antes do 1º Oco (col. 34)
 	# postura: depois do 1º Oco, onde o player cai do patamar (col. 42-44); o 2º Oco (col. 18) serve de treino
-	hint(38, -4, ["heavy_attack"], "Inimigo dourado: golpe de misericórdia")
+	hint(36, -4, ["heavy_attack"], "Dourado: golpe pesado para executar")
 	# parry: no andar de baixo, antes do 3º Oco (col. 28): aparar também deixa o inimigo dourado
-	hint(20, 3, ["parry"], "Aparar: no instante do golpe")
+	hint(18, 3, ["parry"], "Aparar no instante do golpe")
 	pillar(cx(12), fy(-4), fy(-18))   # sob a sacada A
 	pillar(cx(19), fy(-4), fy(-11))   # sob o patamar B
 	pillar(cx(38), fy(-4), fy(-11))
@@ -110,7 +114,13 @@ func _run() -> void:
 	deco("deco_entulho.png", cx(8), fy(-20))
 	deco("deco_coluna_caida.png", cx(28), fy(-13))
 	hang("deco_estandarte.png", cx(40), fy(-24))
-	deco("deco_cristais.png", cx(44), fy(-4))
+	deco("deco_cristais.png", cx(46), fy(-4))
+	var moths_s2 := Node2D.new()
+	moths_s2.name = "MariposasSegredo"
+	moths_s2.set_script(load("res://scripts/world/moth_swarm.gd"))
+	moths_s2.position = Vector2(cx(46.5), fy(-4) - 42.0)
+	moths_s2.set("count", 2)
+	own(moths_s2, room.get_node("Decor"))
 	deco("deco_coluna_quebrada.png", cx(36), fy(4))
 	finish("ruinas_02_escadaria.tscn", 48, fy(-25), fy(12))
 

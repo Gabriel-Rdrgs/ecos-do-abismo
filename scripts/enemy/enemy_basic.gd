@@ -30,6 +30,7 @@ enum AiState { PATROL, CHASE, WINDUP, ATTACK, RECOVER }
 var ai_state: AiState = AiState.PATROL
 var target: Player = null
 
+var _state_time: float = 0.0
 var _attack_shape_offset: Vector2
 var _wall_ray_target: Vector2
 var _ledge_ray_offset: Vector2
@@ -48,7 +49,8 @@ func _ready() -> void:
 	state_timer.timeout.connect(_on_state_timer_timeout)
 	_on_facing_changed()
 
-func _ai_process(_delta: float) -> void:
+func _ai_process(delta: float) -> void:
+	_state_time += delta
 	match ai_state:
 		AiState.PATROL:
 			if target != null:
@@ -71,7 +73,14 @@ func _ai_process(_delta: float) -> void:
 			else:
 				velocity.x = chase_speed * facing_direction
 
-		AiState.WINDUP, AiState.ATTACK, AiState.RECOVER:
+		AiState.ATTACK:
+			# Pequeno avanço no início do golpe (sem cair da borda)
+			if _state_time < 0.08 and not _blocked_ahead():
+				velocity.x = facing_direction * 95.0
+			else:
+				velocity.x = 0.0
+
+		AiState.WINDUP, AiState.RECOVER:
 			velocity.x = 0.0
 
 ## Parede à frente ou falta de chão à frente.
@@ -82,6 +91,7 @@ func _set_ai_state(state: AiState) -> void:
 	if state == ai_state:
 		return
 	ai_state = state
+	_state_time = 0.0
 	ai_state_changed.emit(state)
 
 func _start_windup() -> void:
