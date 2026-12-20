@@ -140,7 +140,15 @@ func _process(delta: float) -> void:
 		return
 	if _shake_left > 0.0:
 		_shake_left -= delta
-		_pivot.position.x = randf_range(-1.5, 1.5) if _shake_left > 0.0 else 0.0
+		if _shake_left > 0.0:
+			var k := 1.0 - (_shake_left / maxf(tip_delay, 0.01))
+			var amp := 1.4 + 1.4 * k
+			_pivot.position.x = randf_range(-amp, amp)
+			var pulse := 0.5 + 0.5 * sin(k * PI * 6.0)
+			_pivot.modulate = Color.WHITE.lerp(Color(1.18, 0.88, 0.68), 0.35 + 0.45 * pulse * k)
+		else:
+			_pivot.position.x = 0.0
+			_pivot.modulate = Color.WHITE
 	if _tween != null and _tween.is_running():
 		queue_redraw() # a corrente acompanha a laje
 
