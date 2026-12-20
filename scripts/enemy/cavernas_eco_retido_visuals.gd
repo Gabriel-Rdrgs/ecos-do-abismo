@@ -10,6 +10,7 @@ class_name CavernasEcoRetidoVisuals
 const S := CavernasEcoRetido.AiState
 const GHOST_ALPHA := 0.88
 const RECOVER_FRAME_TIME := 0.18 # quanto o 3º quadro do corte (o braço voltando) fica no começo da recuperação
+const TEX_SLASH: Texture2D = preload("res://assets/sprites/enemy/eco_retido_rastro_corte.png")
 
 func _init() -> void:
 	sheet_id = "eco_retido"
@@ -50,12 +51,14 @@ func _draw_effects() -> void:
 			draw_frame("float", 0, Color(0.5, 1.4, 1.3, echo_alpha))
 		draw_offset = keep
 	if s == S.CUT:
-		_arc(1.0)
+		_arc(0.95, 0.0)
 	elif s == S.ECHO:
-		_arc(0.45)
+		_arc(0.55, 6.0)
 
-func _arc(alpha: float) -> void:
-	draw_arc(Vector2(18, -26) + draw_offset, 28.0, -1.3, 1.0, 12, Color(TEAL, alpha), 4.0)
+func _arc(alpha: float, dx: float = 0.0) -> void:
+	var center := Vector2(30.0 + dx, -26.0) + draw_offset
+	var sz := Vector2(64.0, 54.0)
+	draw_texture_rect(TEX_SLASH, Rect2(center - sz * 0.5, sz), false, Color(1.0, 1.0, 1.0, alpha))
 
 func can_flinch() -> bool:
 	return state in [S.HOVER, S.CHASE, S.RECOVER]

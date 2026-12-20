@@ -13,6 +13,7 @@ const TRAIL_DUR := 0.20
 const TEX_CUT: Texture2D = preload("res://assets/sprites/enemy/lapidario_rastro_corte.png")
 const TEX_X: Texture2D = preload("res://assets/sprites/enemy/lapidario_rastro_x.png")
 const TEX_THRUST: Texture2D = preload("res://assets/sprites/enemy/lapidario_rastro_estocada.png")
+const TEX_GLINT: Texture2D = preload("res://assets/sprites/enemy/lapidario_brilho_aviso.png")
 const TEAL_LIGHT := Color(0.76, 0.98, 1.0)
 const TEAL_CORE := Color(0.32, 0.88, 0.96)
 const ORANGE_LIGHT := Color(1.0, 0.82, 0.42)
@@ -126,10 +127,9 @@ func _draw_vfx(tex: Texture2D, center: Vector2, size: Vector2, col: Color) -> vo
 		return
 	draw_texture_rect(tex, Rect2(center - size * 0.5, size), false, col)
 
-func _draw_glint(pos: Vector2, r: float, bright: Color, core: Color, alpha: float) -> void:
-	draw_circle(pos, r * 0.42, Color(core, alpha * 0.35))
-	draw_line(pos + Vector2(-r, 0), pos + Vector2(r, 0), Color(bright, alpha), 2.0, true)
-	draw_line(pos + Vector2(0, -r), pos + Vector2(0, r), Color(bright, alpha), 2.0, true)
+func _draw_glint(pos: Vector2, r: float, bright: Color, _core: Color, alpha: float) -> void:
+	var sz := Vector2(r * 2.6, r * 2.6)
+	_draw_vfx(TEX_GLINT, pos, sz, Color(bright, alpha))
 
 func can_flinch() -> bool:
 	return state in [S.CHASE, S.RECOVER]

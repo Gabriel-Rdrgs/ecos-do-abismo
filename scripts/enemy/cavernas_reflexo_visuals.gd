@@ -6,6 +6,7 @@ class_name CavernasReflexoVisuals
 
 const S := CavernasReflexo.AiState
 const GLASS := Color(0.62, 0.9, 0.95, 0.55)
+const TEX_SLASH: Texture2D = preload("res://assets/sprites/enemy/eco_retido_rastro_corte.png")
 
 func _draw() -> void:
 	var r := enemy as CavernasReflexo
@@ -33,7 +34,9 @@ func _draw() -> void:
 	draw_line(hand, tip, OUTLINE, 5.0)
 	draw_line(hand, tip, TEAL if blink or state == S.CUT else CRYSTAL, 3.0)
 	if state == S.CUT:
-		draw_arc(Vector2(18, -30) + off, 26.0, -1.2, 1.0, 10, Color(TEAL, 0.8), 3.0)
+		var center := Vector2(30.0, -30.0) + off
+		var sz := Vector2(60.0, 50.0)
+		draw_texture_rect(TEX_SLASH, Rect2(center - sz * 0.5, sz), false, Color(1.0, 1.0, 1.0, 0.9))
 
 func _moved(pts: PackedVector2Array, off: Vector2) -> PackedVector2Array:
 	for i in pts.size():

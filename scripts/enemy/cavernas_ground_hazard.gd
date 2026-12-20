@@ -10,8 +10,8 @@ class_name CavernasGroundHazard
 
 signal struck
 
-const ORANGE := Color(1.0, 0.56, 0.2)
-const CRYSTAL := Color(0.62, 0.9, 0.92)
+const TEX_WARN: Texture2D = preload("res://assets/sprites/enemy/cavernas_aviso_chao.png")
+const TEX_SPIKES: Texture2D = preload("res://assets/sprites/enemy/cavernas_espinhos_cristal.png")
 
 var damage: int = 30
 var warn_time: float = 1.2
@@ -80,18 +80,22 @@ func _on_area_entered(area: Area2D) -> void:
 
 func _draw() -> void:
 	if not monitoring and _t < warn_time:
-		# aviso: mancha laranja no chão que pulsa mais rápido perto do golpe
+		# aviso pintado: fissura ígnea no chão + facho de calor que pulsa mais rápido perto do golpe
 		var k := clampf(_t / warn_time, 0.0, 1.0)
 		var pulse := 0.5 + 0.5 * sin(_t * (8.0 + 20.0 * k))
-		draw_rect(Rect2(-width / 2.0, -4, width, 4), Color(ORANGE, 0.35 + 0.5 * pulse))
-		if from_above:
-			draw_line(Vector2(0, -4), Vector2(0, -height * 2.0), Color(ORANGE, 0.12 + 0.2 * k), 2.0)
+		var warn_w := width * (1.15 + 0.15 * k)
+		var warn_h := height * (1.35 if from_above else 0.95)
+		var alpha := 0.48 + 0.45 * pulse * (0.4 + 0.6 * k)
+		draw_texture_rect(TEX_WARN, Rect2(-warn_w * 0.5, -warn_h + 6.0, warn_w, warn_h), false, Color(1.0, 1.0, 1.0, alpha))
 		return
-	# o golpe: cristais pontudos ocupando a área
-	for i in 3:
-		var x := -width / 2.0 + width * (i + 0.5) / 3.0
-		var tip := Vector2(x, -height) if not from_above else Vector2(x, 0)
-		var base_y := 0.0 if not from_above else -height
-		var pts := PackedVector2Array([Vector2(x - 7, base_y), tip, Vector2(x + 7, base_y)])
-		draw_colored_polygon(pts, CRYSTAL)
-		draw_polyline(PackedVector2Array([pts[0], pts[1], pts[2]]), ORANGE, 1.5)
+	# golpe pintado: feixe de cristais ocupando exatamente a área de impacto
+	var spike_w := width * 1.18
+	var spike_h := height * 1.12
+	if from_above:
+		# Lascas caindo do teto: inverte em Y dentro da área [-spike_h, +4] (pontas tocando o chão)
+		draw_set_transform(Vector2(0.0, -spike_h * 0.5 + 4.0), 0.0, Vector2(1.0, -1.0))
+		draw_texture_rect(TEX_SPIKES, Rect2(-spike_w * 0.5, -spike_h * 0.5, spike_w, spike_h), false, Color.WHITE)
+		draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
+	else:
+		# Espinhos subindo do chão (Cristal Vivo)
+		draw_texture_rect(TEX_SPIKES, Rect2(-spike_w * 0.5, -spike_h + 4.0, spike_w, spike_h), false, Color.WHITE)
