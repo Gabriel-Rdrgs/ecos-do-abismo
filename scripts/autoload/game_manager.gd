@@ -115,9 +115,13 @@ func save_progress() -> void:
 func new_game() -> void:
     _reset_state()
 
-## "Continuar": lê o save e troca para a fase salva. Devolve false se não houver save válido.
-func continue_game() -> bool:
-    var data := SaveManager.load_game()
+## "Continuar": lê o save do slot escolhido (ou do último slot válido) e troca para a fase salva.
+func continue_game(slot: int = -1) -> bool:
+    var target_slot := slot if slot >= 1 else SaveManager.best_continue_slot()
+    if target_slot < 1:
+        return false
+    SaveManager.set_slot(target_slot)
+    var data := SaveManager.load_game(target_slot)
     if data.is_empty():
         return false
     _reset_state()

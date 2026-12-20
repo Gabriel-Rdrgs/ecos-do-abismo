@@ -137,6 +137,20 @@ func _run() -> void:
 	# backtracking futuro (decisão do dev, 15/12): o atalho que vinha da sala 7 foi fechado, porque chegava
 	# a um lugar vazio. Quando houver o que encontrar ali (ex.: com o Dash), ligue de novo com side_door().
 	hint(13, 6, ["move_down", "attack"], "No ar: golpe para baixo. Quica nos espinhos!")
+	light_shaft(cx(8), fy(-6), fy(6))
+	var s3_anchor := room.get_node("DecorBack").get_node_or_null("FachoDeLuz1")
+	if s3_anchor != null:
+		s3_anchor.set("dust", 14)
+	var moths_s3 := Node2D.new()
+	moths_s3.name = "MariposasAncora"
+	moths_s3.set_script(load("res://scripts/world/moth_swarm.gd"))
+	moths_s3.position = Vector2(cx(8), fy(6) - 54.0)
+	moths_s3.set("count", 2)
+	own(moths_s3, room.get_node("Decor"))
+	light_shaft(cx(32), fy(-10), fy(6))
+	var s3_climb := room.get_node("DecorBack").get_node_or_null("FachoDeLuz2")
+	if s3_climb != null:
+		s3_climb.set("dust", 10)
 	deco("estatua_colosso.png", cx(22), fy(6), true)
 	hang("deco_estandarte.png", cx(14), fy(-7))
 	hang("deco_estandarte.png", cx(24), fy(-7))

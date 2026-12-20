@@ -1,14 +1,15 @@
 extends Node
 
-## Lê e grava o save em disco (JSON). Só faz entrada/saída de arquivo:
-## o QUE vai no save é decidido pelo GameManager (_build_save_data / _apply_pending_save).
+## Lê e grava saves em disco (JSON) com suporte a múltiplos slots (1..MAX_SLOTS).
+## Só faz entrada/saída de arquivo: o QUE vai no save é decidido pelo GameManager.
 ##
-## O arquivo fica em user://saves/save_01.json. No Windows, user:// é
-## %APPDATA%/Godot/app_userdata/Ecos do Abismo/ (no editor: Projeto > Abrir pasta de dados do usuário).
+## Os arquivos ficam em user://saves/save_01.json .. save_03.json (compatível com o save_01.json antigo).
+## No Windows, user:// é %APPDATA%/Godot/app_userdata/Ecos do Abismo/.
 
 const SAVE_DIR: String = "user://saves"
-const SAVE_PATH: String = "user://saves/save_01.json"
-const TEMP_PATH: String = "user://saves/save_01.tmp"
+const SAVE_PATH: String = "user://saves/save_01.json" # compatibilidade com testes antigos (slot 1)
+const MAX_SLOTS: int = 3
+const LAST_SLOT_PATH: String = "user://saves/last_slot.txt"
 ## Mude quando o formato do save mudar.
 ## 2: "eco" passou a ser o eco carregado (antes era a mana).
 ## 3: consumíveis e Âmbar de Colosso saíram do player para "inventory" (autoload Inventory).
@@ -16,34 +17,57 @@ const SAVE_VERSION: int = 3
 ## Saves a partir desta versão ainda abrem (o GameManager converte: ver _load_save_state).
 const OLDEST_LOADABLE_VERSION: int = 2
 
+## Slot ativo (1..MAX_SLOTS). Padrão 1 para compatibilidade total com save_01.json e testes.
+var current_slot: int = 1
+
+func _ready() -> void:
+	_load_last_slot()
+
+func set_slot(slot: int) -> void:
+	current_slot = clampi(slot, 1, MAX_SLOTS)
+	_save_last_slot()
+
+func save_path(slot: int = -1) -> String:
+	var s := current_slot if slot < 1 else clampi(slot, 1, MAX_SLOTS)
+	return "%s/save_%02d.json" % [SAVE_DIR, s]
+
+func _temp_path(slot: int) -> String:
+	var s := clampi(slot, 1, MAX_SLOTS)
+	return "%s/save_%02d.tmp" % [SAVE_DIR, s]
+
 ## Grava primeiro num arquivo temporário e só depois troca pelo definitivo:
 ## se o jogo fechar no meio da escrita, o save antigo continua inteiro.
-func save_game(data: Dictionary) -> bool:
+func save_game(data: Dictionary, slot: int = -1) -> bool:
+	var s := current_slot if slot < 1 else clampi(slot, 1, MAX_SLOTS)
 	DirAccess.make_dir_recursive_absolute(SAVE_DIR)
 	data["version"] = SAVE_VERSION
 	data["saved_at"] = int(Time.get_unix_time_from_system())
 
-	var file := FileAccess.open(TEMP_PATH, FileAccess.WRITE)
+	var tmp := _temp_path(s)
+	var dst := save_path(s)
+	var file := FileAccess.open(tmp, FileAccess.WRITE)
 	if file == null:
 		push_warning("[SaveManager] Não consegui gravar o save: %s" % error_string(FileAccess.get_open_error()))
 		return false
 	file.store_string(JSON.stringify(data, "\t"))
 	file.close()
 
-	var error := DirAccess.rename_absolute(TEMP_PATH, SAVE_PATH)
+	var error := DirAccess.rename_absolute(tmp, dst)
 	if error != OK:
 		push_warning("[SaveManager] Não consegui trocar o save: %s" % error_string(error))
 		return false
+	_save_last_slot()
 	return true
 
-## Devolve o save, ou {} se não houver save ou se ele estiver estragado.
-func load_game() -> Dictionary:
-	if not FileAccess.file_exists(SAVE_PATH):
+## Devolve o save do slot ativo (ou do `slot` pedido), ou {} se não houver save ou estiver estragado.
+func load_game(slot: int = -1) -> Dictionary:
+	var path := save_path(slot)
+	if not FileAccess.file_exists(path):
 		return {}
-	var text := FileAccess.get_file_as_string(SAVE_PATH)
+	var text := FileAccess.get_file_as_string(path)
 	var parsed: Variant = JSON.parse_string(text)
 	if not parsed is Dictionary:
-		push_warning("[SaveManager] Save corrompido, ignorando: %s" % SAVE_PATH)
+		push_warning("[SaveManager] Save corrompido, ignorando: %s" % path)
 		return {}
 	var data := parsed as Dictionary
 	var version := int(data.get("version", 0))
@@ -55,9 +79,77 @@ func load_game() -> Dictionary:
 		return {}
 	return data
 
-func has_save() -> bool:
-	return not load_game().is_empty()
+func has_save(slot: int = -1) -> bool:
+	if slot >= 1:
+		return not load_game(slot).is_empty()
+	if not load_game(current_slot).is_empty():
+		return true
+	return has_any_save()
 
-func delete_save() -> void:
-	if FileAccess.file_exists(SAVE_PATH):
-		DirAccess.remove_absolute(SAVE_PATH)
+func has_any_save() -> bool:
+	for s in range(1, MAX_SLOTS + 1):
+		if not load_game(s).is_empty():
+			return true
+	return false
+
+## Retorna o primeiro slot existente (preferindo current_slot se válido), ou 0 se nenhum existir.
+func best_continue_slot() -> int:
+	if not load_game(current_slot).is_empty():
+		return current_slot
+	for s in range(1, MAX_SLOTS + 1):
+		if not load_game(s).is_empty():
+			return s
+	return 0
+
+## Primeiro slot livre para Novo Jogo (ou 1 se todos estiverem ocupados).
+func first_empty_slot() -> int:
+	for s in range(1, MAX_SLOTS + 1):
+		if load_game(s).is_empty():
+			return s
+	return 1
+
+func delete_save(slot: int = -1) -> void:
+	var path := save_path(slot)
+	if FileAccess.file_exists(path):
+		DirAccess.remove_absolute(path)
+
+## Resumo leve de um slot para a tela de seleção (área, nível, eco, data).
+func slot_summary(slot: int) -> Dictionary:
+	var data := load_game(slot)
+	if data.is_empty():
+		return {"slot": slot, "exists": false}
+	var scene := str(data.get("scene", ""))
+	var area := LoadingScreen.area_label_for_scene(scene)
+	if area.is_empty():
+		area = "Ruínas Cinzentas"
+	var pdata: Dictionary = data.get("player", {}) if data.get("player") is Dictionary else {}
+	var eco := int(pdata.get("eco", 0))
+	var level := 1
+	if pdata.get("stats") is Dictionary:
+		var st: Dictionary = pdata["stats"]
+		var total_pts := int(st.get("vitality", 1)) + int(st.get("endurance", 1)) \
+			+ int(st.get("strength", 1)) + int(st.get("attunement", 1))
+		level = maxi(1, total_pts - 3)
+	var saved_at := int(data.get("saved_at", 0))
+	return {
+		"slot": slot,
+		"exists": true,
+		"area": area,
+		"level": level,
+		"eco": eco,
+		"saved_at": saved_at,
+	}
+
+func _save_last_slot() -> void:
+	DirAccess.make_dir_recursive_absolute(SAVE_DIR)
+	var f := FileAccess.open(LAST_SLOT_PATH, FileAccess.WRITE)
+	if f != null:
+		f.store_string(str(current_slot))
+		f.close()
+
+func _load_last_slot() -> void:
+	if not FileAccess.file_exists(LAST_SLOT_PATH):
+		return
+	var val := int(FileAccess.get_file_as_string(LAST_SLOT_PATH).strip_edges())
+	if val >= 1 and val <= MAX_SLOTS:
+		current_slot = val
