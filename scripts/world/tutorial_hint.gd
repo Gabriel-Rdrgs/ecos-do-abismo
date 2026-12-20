@@ -23,6 +23,8 @@ const TEXT_COLOR := Color(0.87, 0.84, 0.74, 1)
 @export var key_labels: PackedStringArray = []
 @export var text: String = ""
 @export var fade_time: float = 0.3
+## Se true, aguarda o fim da cena Awakening (Sala 00) antes de exibir a placa.
+@export var wait_for_awakening: bool = false
 
 @onready var zone: Area2D = $Zone
 @onready var sign_root: Node2D = $Sign
@@ -30,6 +32,8 @@ const TEXT_COLOR := Color(0.87, 0.84, 0.74, 1)
 var _tween: Tween
 var _row: HBoxContainer
 var _plate: NinePatchRect
+var _player_inside: bool = false
+var _awakening_done: bool = true
 
 func _ready() -> void:
 	_build_sign()
@@ -37,6 +41,20 @@ func _ready() -> void:
 	zone.body_entered.connect(_on_body_entered)
 	zone.body_exited.connect(_on_body_exited)
 	InputDevice.device_changed.connect(_on_device_changed)
+	if wait_for_awakening:
+		_connect_awakening.call_deferred()
+
+func _connect_awakening() -> void:
+	var parent := get_parent()
+	var wake: Node = parent.get_node_or_null("Despertar") if parent != null else null
+	if wake != null and wake.has_method("is_running") and wake.call("is_running"):
+		_awakening_done = false
+		wake.connect("finished", _on_awakening_finished, CONNECT_ONE_SHOT)
+
+func _on_awakening_finished() -> void:
+	_awakening_done = true
+	if _player_inside:
+		_fade_to(1.0)
 
 func _build_sign() -> void:
 	var row := HBoxContainer.new()
@@ -109,10 +127,13 @@ func _letter_key(letter: String) -> Control:
 
 func _on_body_entered(body: Node2D) -> void:
 	if body is Player:
-		_fade_to(1.0)
+		_player_inside = true
+		if _awakening_done:
+			_fade_to(1.0)
 
 func _on_body_exited(body: Node2D) -> void:
 	if body is Player:
+		_player_inside = false
 		_fade_to(0.0)
 
 func _fade_to(alpha: float) -> void:

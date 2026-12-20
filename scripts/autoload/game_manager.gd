@@ -10,7 +10,7 @@ const ECO_SHADOW_SCENE = preload("res://scenes/world/eco_shadow.tscn")
 const SCREEN_FADE_SCENE = preload("res://scenes/ui/screen_fade.tscn")
 
 ## Tempo entre a morte e o renascimento (segundos).
-const RESPAWN_DELAY: float = 1.5
+const RESPAWN_DELAY: float = 2.1
 ## Escurecer / clarear a tela ao trocar de sala (segundos).
 const ROOM_FADE_OUT_TIME: float = 0.3
 const ROOM_FADE_IN_TIME: float = 0.4
@@ -63,6 +63,8 @@ var _respawn_timer: Timer
 
 # --- Troca de sala ---
 var _screen_fade: ScreenFade
+var _death_screen: DeathScreen
+var _loading_screen: LoadingScreen
 var _exit_delay_timer: Timer
 ## true do começo do escurecimento até a próxima sala chamar begin_level().
 var _is_traveling: bool = false
@@ -83,6 +85,14 @@ func _ready() -> void:
     _screen_fade = SCREEN_FADE_SCENE.instantiate()
     add_child(_screen_fade)
     _screen_fade.faded_out.connect(_on_travel_faded_out)
+
+    _death_screen = DeathScreen.new()
+    _death_screen.name = "DeathScreen"
+    add_child(_death_screen)
+
+    _loading_screen = LoadingScreen.new()
+    _loading_screen.name = "LoadingScreen"
+    add_child(_loading_screen)
 
     _exit_delay_timer = Timer.new()
     _exit_delay_timer.one_shot = true
@@ -112,7 +122,9 @@ func continue_game() -> bool:
         return false
     _reset_state()
     _pending_save = data
-    get_tree().change_scene_to_file(str(data["scene"]))
+    var scene := str(data["scene"])
+    _loading_screen.show_loading(LoadingScreen.area_label_for_scene(scene), 0.0)
+    get_tree().change_scene_to_file(scene)
     return true
 
 ## Toda fase/sala chama isto no _ready (antes da câmera seguir o player):
@@ -147,6 +159,8 @@ func begin_level(level: Node, player: Player, default_spawn: Vector2) -> void:
     RiteOfRelief.on_room_entered(level.scene_file_path) # a área nova abre a oferta do rito da Liriel
     story_flags.erase(DESTINATION_PREFIX + level.scene_file_path) # chegou ao destino
     _is_traveling = false
+    _death_screen.clear()
+    _loading_screen.hide_loading(ROOM_FADE_IN_TIME)
     _screen_fade.fade_in(ROOM_FADE_IN_TIME)
 
 ## O player da sala atual (null se não houver sala ativa).
@@ -192,14 +206,23 @@ func on_player_death(player: Player) -> void:
     # Se morrer com 0 de eco, a sombra anterior (se existir) continua onde está,
     # com o valor dela intacto. Com o Rito do Alívio (RiteOfRelief), o Eco não cai e o rito cobra o preço.
     var relieved := RiteOfRelief.on_death()
+    var dropped_eco := false
     if player.eco > 0 and not relieved:
         lost_eco = player.eco
         eco_lost_position = player.last_grounded_position
         eco_lost_scene = _level.scene_file_path if is_instance_valid(_level) else ""
         has_lost_eco = true
+        dropped_eco = true
         eco_lost.emit(lost_eco, eco_lost_position)
         _spawn_eco_shadow()
         player._set_eco(0)
+
+    var death_sub := "As cinzas chamam de volta à Âncora."
+    if relieved:
+        death_sub = "O Rito do Alívio guardou seu Eco."
+    elif dropped_eco:
+        death_sub = "Seu Eco aguarda onde você caiu."
+    _death_screen.show_death(death_sub)
 
     if not has_respawn_point:
         push_warning("[GameManager] Nenhum respawn point definido — renascendo no último chão firme.")
@@ -281,6 +304,7 @@ func _on_respawn_timer_timeout() -> void:
         _travel(respawn_scene, Arrival.RESPAWN, _player_data(player, false))
         return
 
+    _death_screen.hide_death(0.45)
     player.respawn()
     player_respawned.emit(player)
 
@@ -301,6 +325,10 @@ func _travel(scene: String, arrival: Arrival, carried_player: Dictionary, delay_
         _start_travel_fade()
 
 func _start_travel_fade() -> void:
+    var from_area := LoadingScreen.area_label_for_scene(_level.scene_file_path) if is_instance_valid(_level) else ""
+    var to_area := LoadingScreen.area_label_for_scene(_travel_scene)
+    if _arrival == Arrival.RESPAWN or (not to_area.is_empty() and to_area != from_area):
+        _loading_screen.show_loading(to_area, ROOM_FADE_OUT_TIME)
     _screen_fade.fade_out(ROOM_FADE_OUT_TIME)
 
 func _on_travel_faded_out() -> void:
@@ -381,6 +409,8 @@ func _reset_state() -> void:
     _pending_entry = &""
     _carried_player = {}
     _screen_fade.clear()
+    _death_screen.clear()
+    _loading_screen.clear()
     Inventory.reset()
 
 # --- Save em disco -----------------------------------------------------------

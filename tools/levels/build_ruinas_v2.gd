@@ -25,9 +25,28 @@ func _run() -> void:
 	wake.position = spawn_point()
 	own(wake, room)
 	hint(17, 7, ["move_left", "move_right"], "Andar")
+	for h in room.get_children():
+		if h.get_script() != null and str(h.get_script().resource_path).ends_with("tutorial_hint.gd"):
+			h.set("wait_for_awakening", true)
+	# Parapeito baixo à esquerda (cols 7-8): barreira invisível na borda (col 6.5) impede queda no Abismo
+	var abyss_wall := StaticBody2D.new()
+	abyss_wall.name = "BarreiraAbismo"
+	abyss_wall.collision_layer = 16
+	abyss_wall.collision_mask = 0
+	abyss_wall.position = Vector2(cx(6.5), fy(3))
+	var wall_cs := CollisionShape2D.new()
+	var wall_rect := RectangleShape2D.new()
+	wall_rect.size = Vector2(32.0, 260.0)
+	wall_cs.shape = wall_rect
+	own(abyss_wall, room)
+	own(wall_cs, abyss_wall)
+	lore_stone("ruinas_leito_abismo", mx(9), fy(7))
 	light_shaft(cx(27.5), fy(-8), fy(7))
+	var shaft := room.get_node("DecorBack").get_node_or_null("FachoDeLuz1")
+	if shaft != null:
+		shaft.set("dust", 18)
 	deco("estatua_colosso.png", cx(31), fy(7), true)
-	deco("deco_cristais.png", cx(10), fy(7))
+	deco("deco_cristais.png", cx(11.5), fy(7))
 	deco("deco_rosto_colosso.png", cx(23), fy(7))
 	deco("deco_entulho.png", cx(35), fy(7))
 	deco("deco_coluna_quebrada.png", cx(38), fy(7))

@@ -5,7 +5,7 @@ class_name Awakening
 ## O Eco-Vagante se forma de um monte de cinza (animação "wake" do player):
 ##   tela preta e batidas de coração → a tela clareia sobre a cinza → ecos teal vêm de longe e entram
 ##   nela → clarão, o corpo se forma → caído, se apoia, fica de joelhos e respira → levanta →
-##   o controle volta e aparece o letreiro "Ruínas Cinzentas".
+##   o controle volta, a HUD entra suavemente e aparece o letreiro "Ruínas Cinzentas".
 ## Enquanto isso o player não anda nem leva dano (PlayerTransition.hold) e a HUD fica escondida.
 ## Atacar, pular ou interagir (depois de SKIP_AFTER s) apressa: vai direto ao fim.
 ## Só acontece uma vez: marca-se como "coletado" (sem salvar), e o GameManager o apaga ao voltar à sala.
@@ -20,8 +20,11 @@ const GATHER_AT := 0.9
 const FORM_AT := 3.2
 const WAKE_LENGTH := 8.0
 const SKIP_AFTER := 1.0
+const HUD_FADE_TIME := 0.65
+const ZOOM_FACTOR := 1.14
 const TEAL := Color(0.45, 0.95, 0.9)
 const GLOW: Texture2D = preload("res://assets/cutscenes/brilho_eco.tres")
+const THEME: Theme = preload("res://assets/ui/tema_padrao.tres")
 
 @export var area_name: String = "Ruínas Cinzentas"
 @export var place_name: String = "Leito de Cinzas"
@@ -29,11 +32,15 @@ const GLOW: Texture2D = preload("res://assets/cutscenes/brilho_eco.tres")
 var _player: Player
 var _visuals: PlayerVisuals
 var _hud: CanvasLayer
+var _camera: Camera2D
+var _base_zoom: Vector2 = Vector2(1.5, 1.5)
 var _black: ColorRect
+var _skip_label: Label
 var _overlay: CanvasLayer
 var _gather: CPUParticles2D
 var _glow: Sprite2D
 var _tween: Tween
+var _zoom_tween: Tween
 var _time: float = 0.0
 var _running: bool = false
 
@@ -55,6 +62,10 @@ func _start() -> void:
 	_hud = get_parent().get_node_or_null("HUD") as CanvasLayer
 	if _hud != null:
 		_hud.visible = false
+	_camera = get_viewport().get_camera_2d()
+	if _camera != null:
+		_base_zoom = _camera.zoom
+		_camera.zoom = _base_zoom * ZOOM_FACTOR
 	_build_effects()
 
 	_tween = create_tween()
@@ -62,6 +73,7 @@ func _start() -> void:
 	for beat: float in HEARTBEATS:
 		_tween.parallel().tween_callback(AudioManager.play.bind(&"cine_heartbeat")).set_delay(beat)
 	_tween.parallel().tween_callback(_begin_gather).set_delay(GATHER_AT)
+	_tween.parallel().tween_callback(_show_skip_hint).set_delay(SKIP_AFTER + 0.6)
 	_tween.parallel().tween_callback(_form).set_delay(FORM_AT)
 	_tween.parallel().tween_callback(_finish).set_delay(WAKE_LENGTH)
 
@@ -71,9 +83,25 @@ func _build_effects() -> void:
 	add_child(_overlay)
 	_black = ColorRect.new()
 	_black.color = Color.BLACK
-	_black.size = Vector2(1152, 648)
+	_black.set_anchors_preset(Control.PRESET_FULL_RECT)
 	_black.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_overlay.add_child(_black)
+
+	_skip_label = Label.new()
+	_skip_label.theme = THEME
+	_skip_label.text = "Pular"
+	_skip_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	_skip_label.vertical_alignment = VERTICAL_ALIGNMENT_BOTTOM
+	_skip_label.set_anchors_preset(Control.PRESET_BOTTOM_RIGHT)
+	_skip_label.offset_left = -180.0
+	_skip_label.offset_top = -46.0
+	_skip_label.offset_right = -24.0
+	_skip_label.offset_bottom = -18.0
+	_skip_label.add_theme_font_size_override("font_size", 14)
+	_skip_label.add_theme_color_override("font_color", Color(0.82, 0.80, 0.72, 0.55))
+	_skip_label.modulate.a = 0.0
+	_skip_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_overlay.add_child(_skip_label)
 
 	var add := CanvasItemMaterial.new()
 	add.blend_mode = CanvasItemMaterial.BLEND_MODE_ADD
@@ -108,6 +136,12 @@ func _build_effects() -> void:
 	_gather.color_ramp = ramp
 	add_child(_gather)
 
+func _show_skip_hint() -> void:
+	if _skip_label == null or not _running:
+		return
+	var t := create_tween()
+	t.tween_property(_skip_label, "modulate:a", 1.0, 0.8)
+
 func _process(delta: float) -> void:
 	if not _running:
 		return
@@ -130,7 +164,7 @@ func _begin_gather() -> void:
 	_gather.emitting = true
 	AudioManager.play(&"wake_gather", global_position)
 
-## Clarão: o corpo se forma de uma vez.
+## Clarão: o corpo se forma de uma vez e a câmera abre suavemente para o quadro normal.
 func _form() -> void:
 	_gather.emitting = false
 	AudioManager.play(&"wake_form", global_position)
@@ -139,6 +173,9 @@ func _form() -> void:
 	_glow.modulate = Color(TEAL, 1.0)
 	t.tween_property(_glow, "scale", Vector2.ONE * 0.5, 0.5).set_ease(Tween.EASE_OUT)
 	t.parallel().tween_property(_glow, "modulate:a", 0.0, 0.9)
+	if is_instance_valid(_camera):
+		_zoom_tween = create_tween()
+		_zoom_tween.tween_property(_camera, "zoom", _base_zoom, 2.2).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
 
 ## Pula para o fim (o jogador apertou um botão).
 func skip() -> void:
@@ -146,6 +183,10 @@ func skip() -> void:
 		return
 	if _tween != null:
 		_tween.kill()
+	if _zoom_tween != null:
+		_zoom_tween.kill()
+	if is_instance_valid(_camera):
+		_camera.zoom = _base_zoom
 	_black.color.a = 0.0
 	_gather.emitting = false
 	_glow.visible = false
@@ -156,10 +197,17 @@ func _finish() -> void:
 	if not _running:
 		return
 	_running = false
+	if is_instance_valid(_camera) and (_zoom_tween == null or not _zoom_tween.is_running()):
+		_camera.zoom = _base_zoom
 	_visuals.end_scripted()
 	_player.transition.release()
 	if _hud != null:
 		_hud.visible = true
+		var hud_root := _hud.get_node_or_null("Root") as Control
+		if hud_root != null:
+			hud_root.modulate.a = 0.0
+			var ht := _hud.create_tween()
+			ht.tween_property(hud_root, "modulate:a", 1.0, HUD_FADE_TIME).set_trans(Tween.TRANS_SINE)
 	AreaTitle.show_title(get_parent(), area_name, place_name)
 	finished.emit()
 	_overlay.queue_free()
