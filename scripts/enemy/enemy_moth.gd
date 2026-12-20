@@ -308,7 +308,7 @@ func _on_detection_body_entered(body: Node2D) -> void:
 ## A área de visão só serve para COMEÇAR a perseguição. Se o player entrou atrás de uma parede,
 ## enquanto flutua (ou volta para casa) ela confere de novo quem está dentro.
 func _physics_process(delta: float) -> void:
-	if target == null and not is_dead and (ai_state == AiState.HOVER or ai_state == AiState.RETURN):
+	if target == null and not is_dead and detection_area.monitoring and (ai_state == AiState.HOVER or ai_state == AiState.RETURN):
 		for body in detection_area.get_overlapping_bodies():
 			if body is Player:
 				_on_detection_body_entered(body)

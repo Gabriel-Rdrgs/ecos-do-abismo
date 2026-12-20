@@ -173,10 +173,31 @@ func _run() -> void:
 	door_left(-6, "ruinas_03_limiar.tscn")
 	door_right(96, -4, "ruinas_05_corredor.tscn")
 	hint(86, -4, ["heal"], "Curar com âmbar")
+	hint(34, 6, ["heal"], "Curar com âmbar") # também para quem caiu e lutou embaixo
+	light_shaft(cx(14), fy(-18), fy(-12))
+	var s4_frag := room.get_node("DecorBack").get_node_or_null("FachoDeLuz1")
+	if s4_frag != null:
+		s4_frag.set("dust", 10)
+	light_shaft(cx(30), fy(-18), fy(6))
+	var s4_c1 := room.get_node("DecorBack").get_node_or_null("FachoDeLuz2")
+	if s4_c1 != null:
+		s4_c1.set("dust", 14)
+	light_shaft(cx(57), fy(-18), fy(6))
+	var s4_c2 := room.get_node("DecorBack").get_node_or_null("FachoDeLuz3")
+	if s4_c2 != null:
+		s4_c2.set("dust", 14)
 	deco("estatua_colosso.png", cx(22), fy(6), true)
 	deco("estatua_colosso.png", cx(52), fy(6), true)
 	deco("deco_coluna_caida.png", cx(18), fy(6))
+	deco("deco_cristais.png", cx(17), fy(6))
+	deco("deco_cristais.png", cx(35), fy(6))
 	deco("deco_cristais.png", cx(92), fy(-4))
+	var moths_s4 := Node2D.new()
+	moths_s4.name = "MariposasSaida"
+	moths_s4.set_script(load("res://scripts/world/moth_swarm.gd"))
+	moths_s4.position = Vector2(cx(92), fy(-4) - 46.0)
+	moths_s4.set("count", 3)
+	own(moths_s4, room.get_node("Decor"))
 	hang("deco_estandarte.png", cx(88), fy(-18))
 	# Garra numa área antiga (feat/cavernas, aprovado pelo dev 18/12): uma torre desce do teto sobre a
 	# passagem para a sacada (col. 92–95, até a linha -9); a face esquerda é lisa e quem tem a Garra sobe
