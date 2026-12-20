@@ -60,14 +60,29 @@ func _run() -> void:
 	place_marks()
 	drop_exit(61, 66, 11, "ruinas_02_escadaria.tscn", "queda")
 	door_left(7, "ruinas_00_leito.tscn") # volta para o Leito de Cinzas (a dica "Andar" ficou lá)
-	hint(10, 7, ["jump"], "Pular") # antes do primeiro degrau (col. 14): o primeiro pulo obrigatório
+	hint(10, 7, ["jump"], "Pular (segure para pular mais alto)") # antes do primeiro degrau (col. 14)
+	light_shaft(cx(34), fy(-6), fy(2))
+	var s1_mid := room.get_node("DecorBack").get_node_or_null("FachoDeLuz1")
+	if s1_mid != null:
+		s1_mid.set("dust", 12)
+	light_shaft(cx(63.5), fy(-6), fy(11))
+	var s1_exit := room.get_node("DecorBack").get_node_or_null("FachoDeLuz2")
+	if s1_exit != null:
+		s1_exit.set("dust", 14)
+	lore_stone("ruinas_despertar_colossos", mx(33), fy(2))
 	deco("estatua_colosso.png", cx(22), fy(5), true)
 	deco("estatua_colosso.png", cx(56), fy(4), true)
 	deco("deco_entulho.png", cx(10), fy(7))
 	deco("deco_coluna_quebrada.png", cx(20), fy(5))
 	deco("deco_coluna_caida.png", cx(36), fy(2))
 	deco("deco_rosto_colosso.png", cx(45), fy(4))
-	deco("deco_cristais.png", cx(58), fy(4))
+	deco("deco_cristais.png", cx(59.5), fy(4))
+	var moths := Node2D.new()
+	moths.name = "MariposasSaida"
+	moths.set_script(load("res://scripts/world/moth_swarm.gd"))
+	moths.position = Vector2(cx(59.5), fy(4) - 44.0)
+	moths.set("count", 3)
+	own(moths, room.get_node("Decor"))
 	finish("ruinas_01_despertar.tscn", 67, fy(-2.5), fy(11))
 
 	# 2. Escadaria Partida (2 x 3 telas): desce em zigue-zague; 1º Oco sozinho no patamar largo,
