@@ -401,27 +401,42 @@ func sealed_hatch(node_name: String, c0: int, c1: int, ceiling_row: int, floor_r
 	h.set("width_tiles", c1 - c0 + 1)
 	h.set("floor_depth", fy(floor_row) - fy(ceiling_row))
 
-## Portas laterais do Santuário com lateralidade 3D (DoorDepth): o jogador entra no arco e escurece ao sair.
+## Portas laterais do Santuário com portal pintado (arco_santuario.png) e lateralidade 3D (DoorDepth).
 func door_left(f: int, scene: String, target_entry := "porta_dir") -> void:
 	super.door_left(f, scene, target_entry)
-	_santuario_door_depth("ArcoEsquerda", -4.0, fy(f), -1)
+	_santuario_door_depth("ArcoEsquerda", -16.0, fy(f), -1)
 
 func door_right(w: int, f: int, scene: String, target_entry := "porta_esq") -> void:
 	super.door_right(w, f, scene, target_entry)
-	_santuario_door_depth("ArcoDireita", cx(w) + 4.0, fy(f), 1)
+	_santuario_door_depth("ArcoDireita", cx(w) + 18.0, fy(f), 1)
 
 func _santuario_door_depth(node_name: String, x: float, floor_y: float, near_side: int) -> void:
+	var tex: Texture2D = load("res://assets/sprites/world/santuario/arco_santuario.png")
 	var d := Node2D.new()
 	d.name = node_name
 	d.set_script(load("res://scripts/world/door_depth.gd"))
 	d.position = Vector2(x, floor_y)
-	d.set("opening_size", Vector2(36.0, 128.0))
+	d.set("opening_size", Vector2(68.0, 124.0))
 	d.set("arch_top", true)
 	d.set("near_side", near_side)
-	d.set("bevel_width", 14.0)
-	d.set("recess_color", Color(0.05, 0.04, 0.07, 0.80))
-	d.set("bevel_color", Color(0.18, 0.16, 0.21, 0.88))
-	d.set("shadow_width", 64.0)
+	d.set("bevel_width", 12.0)
+	d.set("recess_color", Color(0.0, 0.0, 0.0, 0.0))
+	d.set("bevel_color", Color(0.0, 0.0, 0.0, 0.0))
+	var full_h := 148.0
+	var s := full_h / float(tex.get_height())
+	d.set("back_texture", tex)
+	d.set("back_height", full_h)
+	d.set("back_offset", Vector2(0.0, 6.0))
+	d.set("back_tint", Color(0.88, 0.85, 0.80, 1.0))
+	d.set("front_texture", tex)
+	var jamb_w := 62.0
+	var reg_x := float(tex.get_width()) - jamb_w if near_side > 0 else 0.0
+	var center_off_x := (reg_x + jamb_w * 0.5 - float(tex.get_width()) * 0.5) * s
+	d.set("front_region", Rect2(reg_x, 0.0, jamb_w, float(tex.get_height())))
+	d.set("front_height", full_h)
+	d.set("front_offset", Vector2(center_off_x, 6.0))
+	d.set("front_tint", Color(0.94, 0.91, 0.86, 1.0))
+	d.set("shadow_width", 96.0)
 	own(d, room.get_node("DecorBack"))
 
 ## Portal pintado de pedra e cristal (arco_cavernas.png) na entrada das Cavernas (S4).
