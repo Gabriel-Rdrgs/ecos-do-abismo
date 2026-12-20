@@ -48,7 +48,7 @@ func _run() -> void:
 	calamo_k1.set("shop_id", "calamo_cavernas")
 	echo_crystal("k1", 30, 22)
 	crystals([[58, 22, false], [86, 14, false], [36, 1, true], [70, 1, true], [2, -9, false]])
-	_entrance_portal("PortalDoSantuario", -16.0, fy(10), -1)
+	_entrance_portal("PortalDoSantuario", -38.0, fy(10), -1)
 	finish("cavernas_01_galeria.tscn", 96, fy(-12.5), fy(25.5))
 
 	# K2. Mina dos Lapidários: arena do Lapidário. A luta começa quando o Vagante desce; a porta da esquerda
@@ -387,27 +387,27 @@ func _entrance_portal(node_name: String, x: float, floor_y: float, near_side: in
 	d.name = node_name
 	d.set_script(load("res://scripts/world/door_depth.gd"))
 	d.position = Vector2(x, floor_y)
-	d.set("opening_size", Vector2(68.0, 124.0))
+	d.set("opening_size", Vector2(72.0, 124.0))
 	d.set("arch_top", true)
 	d.set("near_side", near_side)
-	d.set("bevel_width", 12.0)
-	d.set("recess_color", Color(0.0, 0.0, 0.0, 0.0))
+	d.set("bevel_width", 10.0)
+	d.set("recess_color", Color(0.02, 0.03, 0.04, 0.92))
 	d.set("bevel_color", Color(0.0, 0.0, 0.0, 0.0))
-	var full_h := 148.0
+	var full_h := 132.0
 	var s := full_h / float(tex.get_height())
 	d.set("back_texture", tex)
 	d.set("back_height", full_h)
-	d.set("back_offset", Vector2(0.0, 6.0))
+	d.set("back_offset", Vector2(0.0, 4.0))
 	d.set("back_tint", Color(0.56, 0.62, 0.68, 1.0))
 	d.set("front_texture", tex)
-	var jamb_w := 62.0
+	var jamb_w := 56.0
 	var reg_x := float(tex.get_width()) - jamb_w if near_side > 0 else 0.0
 	var center_off_x := (reg_x + jamb_w * 0.5 - float(tex.get_width()) * 0.5) * s
 	d.set("front_region", Rect2(reg_x, 0.0, jamb_w, float(tex.get_height())))
-	d.set("front_height", full_h)
-	d.set("front_offset", Vector2(center_off_x, 6.0))
+	d.set("front_height", 128.0)
+	d.set("front_offset", Vector2(center_off_x, 2.0))
 	d.set("front_tint", Color(0.66, 0.72, 0.78, 1.0))
-	d.set("shadow_width", 96.0)
+	d.set("shadow_width", 112.0)
 	own(d, room.get_node("DecorBack"))
 	var light := PointLight2D.new()
 	light.name = "LuzPortalSantuario"

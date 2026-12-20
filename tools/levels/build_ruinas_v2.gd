@@ -264,14 +264,14 @@ func smooth_wall(c: int, r0: int, r1: int) -> void:
 		list.append(Vector2i(c, r))
 	art.set("cells", list)
 
-## Portas laterais das Ruínas com portal pintado (arco_ruinas.png) e lateralidade 3D (DoorDepth).
+## Portas laterais das Ruínas com portal pintado (arco_ruinas.png) embutido rente à parede (128 px).
 func door_left(f: int, scene: String, target_entry := "porta_dir") -> void:
 	super.door_left(f, scene, target_entry)
-	_ruinas_door_depth("ArcoEsquerda", -16.0, fy(f), -1)
+	_ruinas_door_depth("ArcoEsquerda", -38.0, fy(f), -1)
 
 func door_right(w: int, f: int, scene: String, target_entry := "porta_esq") -> void:
 	super.door_right(w, f, scene, target_entry)
-	_ruinas_door_depth("ArcoDireita", cx(w) + 18.0, fy(f), 1)
+	_ruinas_door_depth("ArcoDireita", cx(w) + 38.0, fy(f), 1)
 
 func _ruinas_door_depth(node_name: String, x: float, floor_y: float, near_side: int) -> void:
 	var tex: Texture2D = load("res://assets/sprites/world/ruinas/arco_ruinas.png")
@@ -279,27 +279,27 @@ func _ruinas_door_depth(node_name: String, x: float, floor_y: float, near_side: 
 	d.name = node_name
 	d.set_script(load("res://scripts/world/door_depth.gd"))
 	d.position = Vector2(x, floor_y)
-	d.set("opening_size", Vector2(68.0, 124.0))
+	d.set("opening_size", Vector2(72.0, 124.0))
 	d.set("arch_top", true)
 	d.set("near_side", near_side)
-	d.set("bevel_width", 12.0)
-	d.set("recess_color", Color(0.0, 0.0, 0.0, 0.0))
+	d.set("bevel_width", 10.0)
+	d.set("recess_color", Color(0.02, 0.025, 0.035, 0.92))
 	d.set("bevel_color", Color(0.0, 0.0, 0.0, 0.0))
-	var full_h := 148.0
+	var full_h := 132.0 # encaixa sob a verga real da parede (128 px) sem vazar para o céu
 	var s := full_h / float(tex.get_height())
 	d.set("back_texture", tex)
 	d.set("back_height", full_h)
-	d.set("back_offset", Vector2(0.0, 6.0))
-	d.set("back_tint", Color(0.68, 0.72, 0.78, 1.0))
+	d.set("back_offset", Vector2(0.0, 4.0))
+	d.set("back_tint", Color(0.66, 0.70, 0.76, 1.0))
 	d.set("front_texture", tex)
-	var jamb_w := 62.0
+	var jamb_w := 56.0
 	var reg_x := float(tex.get_width()) - jamb_w if near_side > 0 else 0.0
 	var center_off_x := (reg_x + jamb_w * 0.5 - float(tex.get_width()) * 0.5) * s
 	d.set("front_region", Rect2(reg_x, 0.0, jamb_w, float(tex.get_height())))
-	d.set("front_height", full_h)
-	d.set("front_offset", Vector2(center_off_x, 6.0))
-	d.set("front_tint", Color(0.76, 0.80, 0.86, 1.0))
-	d.set("shadow_width", 96.0)
+	d.set("front_height", 128.0)
+	d.set("front_offset", Vector2(center_off_x, 2.0))
+	d.set("front_tint", Color(0.74, 0.78, 0.84, 1.0))
+	d.set("shadow_width", 112.0)
 	own(d, room.get_node("DecorBack"))
 
 ## Luz quente/cristalina sutil (SantuarioWarmLight) nos cristais e estelas das Ruínas.
