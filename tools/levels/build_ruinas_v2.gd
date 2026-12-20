@@ -115,12 +115,9 @@ func _run() -> void:
 	deco("deco_coluna_caida.png", cx(28), fy(-13))
 	hang("deco_estandarte.png", cx(40), fy(-24))
 	deco("deco_cristais.png", cx(46), fy(-4))
-	var moths_s2 := Node2D.new()
-	moths_s2.name = "MariposasSegredo"
-	moths_s2.set_script(load("res://scripts/world/moth_swarm.gd"))
-	moths_s2.position = Vector2(cx(46.5), fy(-4) - 42.0)
-	moths_s2.set("count", 2)
-	own(moths_s2, room.get_node("Decor"))
+	var w_s2 := room.get_node_or_null("ParedeRachada1")
+	if w_s2 != null:
+		w_s2.set("secret_rect", Rect2i(49, -7, 3, 3))
 	deco("deco_coluna_quebrada.png", cx(36), fy(4))
 	finish("ruinas_02_escadaria.tscn", 48, fy(-25), fy(12))
 
@@ -247,6 +244,9 @@ func _run() -> void:
 	moths_s5.set("count", 2)
 	own(moths_s5, room.get_node("Decor"))
 	memory("FolegoDoColosso", "folego_do_colosso", 76, -9)
+	var w_s5 := room.get_node_or_null("ParedeRachada1")
+	if w_s5 != null:
+		w_s5.set("secret_rect", Rect2i(69, -15, 24, 6))
 	deco("deco_cristais.png", cx(72), fy(-9))
 	deco("deco_entulho.png", cx(45), fy(-9))
 	hang("deco_estandarte.png", cx(10), fy(-8))
@@ -258,13 +258,21 @@ func _run() -> void:
 	#    do outro lado. Cair leva só ao andar de baixo. No topo, a Estátua do Colosso Veloz (só decoração:
 	#    o Dash passou para depois do chefe, na sala 9 — decisão do dev, 15/12: a luta sem dash é melhor).
 	#    Segredo: na parede direita do andar 2, a parede rachada esconde o nicho da Lança Cristalina
-	#    (a câmera vai até a coluna 49 para mostrar o nicho dentro da parede).
+	#    (coberto por SecretVeil até a parede quebrar).
 	begin("Ruinas06Poco")
 	load_map("06_poco.txt")
 	place_marks()
 	door_left(6, "ruinas_05_corredor.tscn")
 	door_right(44, -30, "ruinas_07_ancora_colosso.tscn")
 	memory("LancaCristalina", "lanca_cristalina", 47, -12)
+	var w_s6 := room.get_node_or_null("ParedeRachada1")
+	if w_s6 != null:
+		w_s6.set("secret_rect", Rect2i(45, -14, 4, 2))
+	light_shaft(cx(22), fy(-36), fy(6))
+	var s6_shaft := room.get_node("DecorBack").get_node_or_null("FachoDeLuz1")
+	if s6_shaft != null:
+		s6_shaft.set("dust", 14)
+	light_shaft(cx(36), fy(-36), fy(-30))
 	for x: float in [cx(8), cx(30)]:
 		pillar(x, fy(6), fy(-1))     # sob o andar 1
 		pillar(x + 64.0, fy(-12), fy(-19))  # sob o andar 3
@@ -272,12 +280,13 @@ func _run() -> void:
 	pillar(cx(32), fy(-21), fy(-28)) # sob o andar 4
 	deco("estatua_colosso.png", cx(14), fy(6), true)
 	deco("estatua_colosso.png", cx(34), fy(-30))
+	lore_stone("ruinas_poco_colosso", cx(30), fy(-30))
 	deco("deco_coluna_caida.png", cx(12), fy(-21))
 	deco("deco_entulho.png", cx(26), fy(-3))
 	deco("deco_cristais.png", cx(9), fy(-12))
 	hang("deco_estandarte.png", cx(20), fy(-36))
 	hang("deco_estandarte.png", cx(40), fy(-36))
-	finish("ruinas_06_galeria.tscn", 44, fy(-37), fy(9), cx(49)) # a câmera mostra o nicho dentro da parede
+	finish("ruinas_06_galeria.tscn", 44, fy(-37), fy(9), cx(49))
 
 	# 7. Âncora do Colosso (2,7 x 2 telas): a segunda Âncora e três fossos de espinhos no nível do chão, largos
 	#    demais para pular: passam com o golpe para baixo (pogo), cada um mais difícil — reto (revisão da sala 3),
