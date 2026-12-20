@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Script" path="res://scripts/systems/item_data.gd" id="1_item"]
+[ext_resource type="Texture2D" path="res://assets/ui/objetos/icone_frasco_de_cristal.png" id="2_icon"]
+
+[resource]
+script = ExtResource("1_item")
+id = "cristal_da_nara"
+display_name = "Cristal de Voz"
+icon = ExtResource("2_icon")
+description = "Uma lasca de cristal que guarda outra voz — alguém chamando por Nara. Encontrado no alto do poço."
+lore = "O cristal não escolhe o que repete. Só devolve o que foi dito perto dele. Alguém falou antes de ir embora."
+category = 1
+owned_flag = "nara_cristal_pego"
+gone_flag = "nara_desfecho"

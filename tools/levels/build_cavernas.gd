@@ -42,7 +42,7 @@ func _run() -> void:
 	shaft_down(44, 47, 22, "cavernas_04_laboratorio.tscn", "da_galeria", "do_laboratorio", 1)
 	area_title(0, 12, 10, "Cavernas de Cristal", "Galeria Refratária")
 	lore_stone("estela_cavernas_galeria", mx(10), fy(10))
-	npc_spot("LugarCalamo", &"calamo", "borda", 16, 10)
+	npc_spot("LugarCalamo", &"calamo", "borda", 16, 10, true)
 	var calamo_k1 := inst("res://scenes/npc/calamo.tscn", room, "Calamo", Vector2(mx(16), fy(10)))
 	calamo_k1.set("unlock_flag", "calamo_cavernas_encontrado")
 	calamo_k1.set("shop_id", "calamo_cavernas")
@@ -84,16 +84,26 @@ func _run() -> void:
 	light_shaft(cx(16), fy(-50), fy(6))
 	crystals([[24, 6, false], [8, 6, false], [3, -24, false], [29, -38, false]])
 	quest_spot("LugarCristalNara", -2, -26) # col. −2 da alcova (a borda de dentro); o Âmbar fica na −4
+	var nara_crystal := Area2D.new()
+	nara_crystal.name = "CristalNara"
+	nara_crystal.set_script(load("res://scripts/world/cavernas_nara_crystal.gd"))
+	nara_crystal.position = Vector2(mx(-2), fy(-26))
+	own(nara_crystal, room)
 	finish("cavernas_03_poco.tscn", 32, fy(-50.5), fy(9.5))
 
-	# K4. Laboratório: o cruzamento do braço de baixo. Nara num canto (lugar vazio, falas do chat A), o cristal
+	# K4. Laboratório: o cruzamento do braço de baixo. Nara num canto, o cristal
 	#     grosso da Investida na parede atrás dela (Fragmento de Memória do outro lado).
 	begin_room("Cavernas04Laboratorio", "04_laboratorio.txt")
 	shaft_up(44, 47, 9, "cavernas_01_galeria.tscn", "do_laboratorio", "da_galeria")
 	echo_draft(44, 47, fy(14), fy(2))
 	shaft_down(20, 23, 20, "cavernas_06_espelhos.tscn", "do_laboratorio", "dos_espelhos", 1)
 	door_right(96, 20, "cavernas_05_criptas.tscn")
-	npc_spot("LugarNara", &"nara", "cristais", 8, 20)
+	npc_spot("LugarNara", &"nara", "cristais", 8, 20, true)
+	var nara := Area2D.new()
+	nara.name = "Nara"
+	nara.set_script(load("res://scripts/world/cavernas_nara.gd"))
+	nara.position = Vector2(mx(8), fy(20))
+	own(nara, room)
 	echo_crystal("k4", 76, 20)
 	crystals([[4, 20, false], [12, 20, false], [34, 20, false], [60, 12, true], [88, 12, true]])
 	# o laboratório: bancada caída, prateleira de frascos, a lente, a cuba
@@ -150,7 +160,10 @@ func _run() -> void:
 	echo_draft(2, 5, fy(4), fy(-4))
 	lore_stone("estela_cavernas_descida", mx(6), fy(46))
 	echo_crystal("k8", 28, 31)
-	npc_spot("LugarCalamoDescida", &"calamo_descida", "borda", 13, 4)
+	npc_spot("LugarCalamoDescida", &"calamo_descida", "borda", 13, 4, true)
+	var calamo_k8 := inst("res://scenes/npc/calamo.tscn", room, "Calamo", Vector2(mx(13), fy(4)))
+	calamo_k8.set("unlock_flag", "calamo_cavernas_encontrado")
+	calamo_k8.set("shop_id", "calamo_cavernas")
 	lira_mark("lira_marca_4", mx(22), fy(47), 165.0, 40.0, 80.0)
 	crystals([[24, 13, false], [6, 22, false]], Color(0.65, 0.85, 1.0))
 	finish("cavernas_08_descida.tscn", 32, fy(-4), fy(49.5))
@@ -218,11 +231,12 @@ func area_title(c0: int, c1: int, floor_row: int, title: String, subtitle: Strin
 	own(shape, a)
 
 ## Lugar de NPC (NpcSpot), vazio, em pé no chão da linha floor_row. Quem põe o NPC é o chat A (os arcos).
-func npc_spot(node_name: String, npc_id: StringName, kind: String, c: int, floor_row: int) -> void:
+func npc_spot(node_name: String, npc_id: StringName, kind: String, c: int, floor_row: int, occupied: bool = false) -> void:
 	var n := Node2D.new()
 	n.name = node_name
 	n.set_script(load("res://scripts/world/npc_spot.gd"))
 	n.position = Vector2(mx(c), fy(floor_row))
+	n.visible = not occupied
 	own(n, room.get_node("Decor"))
 	n.set("npc_id", npc_id)
 	n.set("kind", kind)

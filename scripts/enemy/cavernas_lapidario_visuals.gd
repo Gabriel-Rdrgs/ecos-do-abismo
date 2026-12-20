@@ -9,7 +9,10 @@ class_name CavernasLapidarioVisuals
 const S := CavernasLapidario.AiState
 const CUT_ANIMS := ["cut_a", "cut_b", "cut_a", "cut_final"]
 
-const TRAIL_DUR := 0.19
+const TRAIL_DUR := 0.20
+const TEX_CUT: Texture2D = preload("res://assets/sprites/enemy/lapidario_rastro_corte.png")
+const TEX_X: Texture2D = preload("res://assets/sprites/enemy/lapidario_rastro_x.png")
+const TEX_THRUST: Texture2D = preload("res://assets/sprites/enemy/lapidario_rastro_estocada.png")
 const TEAL_LIGHT := Color(0.76, 0.98, 1.0)
 const TEAL_CORE := Color(0.32, 0.88, 0.96)
 const ORANGE_LIGHT := Color(1.0, 0.82, 0.42)
@@ -87,85 +90,46 @@ func _pick() -> Array:
 	return ["walk", loop("walk", time, 7.0)]
 
 func _draw_effects() -> void:
-	# Brilhos de aviso (telegraph) nas lâminas antes dos cortes
+	# Brilho sutil de aviso (telegraph) nas lâminas antes dos cortes
 	if state == S.CUT_WINDUP and _cut_t >= 0.12:
 		var pulse := 0.55 + 0.45 * sin(state_time * 24.0)
-		_draw_glint(Vector2(18.0, -48.0), 11.0 * pulse, TEAL_LIGHT, TEAL_CORE, 0.85)
+		_draw_glint(Vector2(18.0, -48.0), 10.0 * pulse, TEAL_LIGHT, TEAL_CORE, 0.8)
 	elif state == S.X_HOLD:
 		var pulse := 0.7 + 0.3 * sin(state_time * 32.0)
-		_draw_glint(Vector2(20.0, -42.0), 15.0 * pulse, TEAL_LIGHT, TEAL_CORE, 0.95)
+		_draw_glint(Vector2(20.0, -42.0), 13.0 * pulse, TEAL_LIGHT, TEAL_CORE, 0.9)
 	elif state == S.THRUST_WINDUP:
-		_draw_glint(Vector2(26.0, -34.0), 14.0, ORANGE_LIGHT, ORANGE_CORE, 0.95)
-		draw_line(Vector2(24.0, -34.0), Vector2(88.0, -34.0), Color(ORANGE_CORE, 0.42), 3.0, true)
+		_draw_glint(Vector2(26.0, -34.0), 13.0, ORANGE_LIGHT, ORANGE_CORE, 0.95)
 
-	# Rastro ativo / feixe de luz do golpe (alinhado com o alcance de 88 px da AttackHitbox)
+	# Rastro pintado do golpe (alinhado com o alcance de 88 px da AttackHitbox)
 	if state == S.THRUST:
-		_draw_thrust_streak(0.95)
+		_draw_vfx(TEX_THRUST, Vector2(36.0, -34.0), Vector2(124.0, 56.0), Color(1.0, 1.0, 1.0, 0.95))
 		return
 	if _trail_t < TRAIL_DUR:
-		var a := 1.0 - (_trail_t / TRAIL_DUR)
+		var p := _trail_t / TRAIL_DUR
+		var a := pow(1.0 - p, 1.35)
+		var punch := 0.92 + 0.14 * sin(minf(p * 3.0, 1.0) * PI * 0.5)
 		match _trail_kind:
 			"cut_a":
-				_draw_slash_arc(Vector2(18.0, -34.0), 68.0, -1.22, 0.85, a, 12.0, TEAL_CORE, TEAL_LIGHT)
+				_draw_vfx(TEX_CUT, Vector2(52.0, -34.0), Vector2(78.0, 96.0) * punch, Color(1.0, 1.0, 1.0, a))
 			"cut_b":
-				_draw_slash_arc(Vector2(18.0, -30.0), 68.0, 0.95, -1.10, a, 12.0, TEAL_CORE, TEAL_LIGHT)
+				_draw_vfx(TEX_CUT, Vector2(52.0, -32.0), Vector2(78.0, -96.0) * punch, Color(1.0, 1.0, 1.0, a))
 			"cut_final":
-				_draw_slash_arc(Vector2(16.0, -34.0), 72.0, -1.35, 1.05, a, 16.0, TEAL_CORE, TEAL_LIGHT)
-				_draw_slash_arc(Vector2(20.0, -32.0), 58.0, -1.15, 0.90, a * 0.85, 9.0, TEAL_LIGHT, Color.WHITE)
+				_draw_vfx(TEX_CUT, Vector2(56.0, -34.0), Vector2(92.0, 112.0) * punch, Color(1.0, 1.0, 1.0, a))
+				_draw_vfx(TEX_CUT, Vector2(48.0, -32.0), Vector2(76.0, -92.0) * punch, Color(0.85, 0.98, 1.0, a * 0.65))
 			"x_cut":
-				_draw_x_slash(a)
+				_draw_vfx(TEX_X, Vector2(52.0, -34.0), Vector2(92.0, 92.0) * punch, Color(1.0, 1.0, 1.0, a))
 			"thrust":
-				_draw_thrust_streak(a * 0.75)
+				_draw_vfx(TEX_THRUST, Vector2(36.0, -34.0), Vector2(124.0, 56.0), Color(1.0, 1.0, 1.0, a * 0.8))
+
+func _draw_vfx(tex: Texture2D, center: Vector2, size: Vector2, col: Color) -> void:
+	if tex == null:
+		return
+	draw_texture_rect(tex, Rect2(center - size * 0.5, size), false, col)
 
 func _draw_glint(pos: Vector2, r: float, bright: Color, core: Color, alpha: float) -> void:
-	draw_circle(pos, r * 0.45, Color(core, alpha * 0.4))
-	draw_line(pos + Vector2(-r, 0), pos + Vector2(r, 0), Color(bright, alpha), 2.2, true)
-	draw_line(pos + Vector2(0, -r), pos + Vector2(0, r), Color(bright, alpha), 2.2, true)
-	draw_line(pos + Vector2(-r * 0.55, -r * 0.55), pos + Vector2(r * 0.55, r * 0.55), Color(core, alpha * 0.85), 1.5, true)
-	draw_line(pos + Vector2(-r * 0.55, r * 0.55), pos + Vector2(r * 0.55, -r * 0.55), Color(core, alpha * 0.85), 1.5, true)
-
-func _draw_slash_arc(center: Vector2, radius: float, a0: float, a1: float, alpha: float, thickness: float, core: Color, bright: Color) -> void:
-	var steps := 14
-	var outer := PackedVector2Array()
-	var inner := PackedVector2Array()
-	for i in steps + 1:
-		var t := float(i) / float(steps)
-		var ang := lerpf(a0, a1, t)
-		var taper := sin(t * PI)
-		var dir := Vector2(cos(ang), sin(ang))
-		outer.append(center + dir * radius)
-		inner.append(center + dir * (radius - thickness * taper))
-	var poly := PackedVector2Array()
-	for p in outer:
-		poly.append(p)
-	for i in range(inner.size() - 1, -1, -1):
-		poly.append(inner[i])
-	draw_colored_polygon(poly, Color(core, alpha * 0.58))
-	draw_polyline(outer, Color(bright, alpha * 0.95), 2.6, true)
-
-func _draw_x_slash(alpha: float) -> void:
-	var p1a := Vector2(14.0, -60.0)
-	var p1b := Vector2(88.0, -6.0)
-	var p2a := Vector2(14.0, -6.0)
-	var p2b := Vector2(88.0, -60.0)
-	draw_line(p1a, p1b, Color(TEAL_CORE, alpha * 0.65), 12.0, true)
-	draw_line(p2a, p2b, Color(TEAL_CORE, alpha * 0.65), 12.0, true)
-	draw_line(p1a, p1b, Color(TEAL_LIGHT, alpha * 0.98), 4.0, true)
-	draw_line(p2a, p2b, Color(TEAL_LIGHT, alpha * 0.98), 4.0, true)
-	_draw_glint(Vector2(51.0, -33.0), 18.0 * alpha, Color.WHITE, TEAL_CORE, alpha)
-
-func _draw_thrust_streak(alpha: float) -> void:
-	var tip := Vector2(88.0, -34.0)
-	var tail := Vector2(-28.0, -34.0)
-	var poly := PackedVector2Array([
-		tail + Vector2(0, -10.0),
-		tip,
-		tail + Vector2(0, 10.0),
-	])
-	draw_colored_polygon(poly, Color(ORANGE_CORE, alpha * 0.52))
-	draw_line(tail + Vector2(12.0, 0), tip, Color(ORANGE_LIGHT, alpha * 0.95), 4.0, true)
-	draw_line(Vector2(18.0, -40.0), tip + Vector2(-4.0, -2.0), Color(ORANGE_CORE, alpha * 0.7), 2.0, true)
-	draw_line(Vector2(18.0, -28.0), tip + Vector2(-4.0, 2.0), Color(ORANGE_CORE, alpha * 0.7), 2.0, true)
+	draw_circle(pos, r * 0.42, Color(core, alpha * 0.35))
+	draw_line(pos + Vector2(-r, 0), pos + Vector2(r, 0), Color(bright, alpha), 2.0, true)
+	draw_line(pos + Vector2(0, -r), pos + Vector2(0, r), Color(bright, alpha), 2.0, true)
 
 func can_flinch() -> bool:
 	return state in [S.CHASE, S.RECOVER]
