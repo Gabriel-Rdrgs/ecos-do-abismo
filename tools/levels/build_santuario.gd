@@ -146,7 +146,7 @@ func _run() -> void:
 	deco("estatua_colosso.png", cx(48), fy(8), true)
 	hang("deco_estandarte.png", cx(20), fy(-2))
 	fireflies(Vector2(cx(80) + 16.0, fy(14) - 60.0), Vector2(150, 80), 6) # o fundo da Fenda, no escuro (vão: colunas 77–83)
-	_cavernas_portal("PortalDasCavernas", cx(96) + 38.0, fy(8), 1)
+	_cavernas_portal("PortalDasCavernas", cx(96) + 56.0, fy(8), 1)
 	finish("santuario_04_fenda.tscn", 96, fy(-2.5), fy(14.5))
 
 	# S5. Torre do Sino (2 x 5,2 telas): cinco lances até o andar da Vila (porta à esquerda: a Vila Cerrada).
@@ -401,14 +401,14 @@ func sealed_hatch(node_name: String, c0: int, c1: int, ceiling_row: int, floor_r
 	h.set("width_tiles", c1 - c0 + 1)
 	h.set("floor_depth", fy(floor_row) - fy(ceiling_row))
 
-## Portas laterais do Santuário com portal pintado (arco_santuario.png) embutido rente à parede (128 px).
+## Portas laterais do Santuário com portal pintado (arco_santuario.png) encostado rente à face da parede.
 func door_left(f: int, scene: String, target_entry := "porta_dir") -> void:
 	super.door_left(f, scene, target_entry)
-	_santuario_door_depth("ArcoEsquerda", -38.0, fy(f), -1)
+	_santuario_door_depth("ArcoEsquerda", -52.0, fy(f), -1)
 
 func door_right(w: int, f: int, scene: String, target_entry := "porta_esq") -> void:
 	super.door_right(w, f, scene, target_entry)
-	_santuario_door_depth("ArcoDireita", cx(w) + 38.0, fy(f), 1)
+	_santuario_door_depth("ArcoDireita", cx(w) + 52.0, fy(f), 1)
 
 func _santuario_door_depth(node_name: String, x: float, floor_y: float, near_side: int) -> void:
 	var tex: Texture2D = load("res://assets/sprites/world/santuario/arco_santuario.png")
@@ -416,18 +416,18 @@ func _santuario_door_depth(node_name: String, x: float, floor_y: float, near_sid
 	d.name = node_name
 	d.set_script(load("res://scripts/world/door_depth.gd"))
 	d.position = Vector2(x, floor_y)
-	d.set("opening_size", Vector2(72.0, 124.0))
+	d.set("opening_size", Vector2(72.0, 128.0))
 	d.set("arch_top", true)
 	d.set("near_side", near_side)
 	d.set("bevel_width", 10.0)
-	d.set("recess_color", Color(0.03, 0.03, 0.04, 0.92))
+	d.set("recess_color", Color(0.03, 0.03, 0.04, 0.94))
 	d.set("bevel_color", Color(0.0, 0.0, 0.0, 0.0))
-	var full_h := 132.0 # encaixa sob a verga real da parede (128 px) sem vazar para o céu
+	var full_h := 136.0 # encaixa 8 px por trás da verga de pedra da parede (sem fresta)
 	var s := full_h / float(tex.get_height())
 	d.set("back_texture", tex)
 	d.set("back_height", full_h)
 	d.set("back_offset", Vector2(0.0, 4.0))
-	d.set("back_tint", Color(0.84, 0.81, 0.76, 1.0))
+	d.set("back_tint", Color(0.98, 0.96, 0.92, 1.0))
 	d.set("front_texture", tex)
 	var jamb_w := 56.0
 	var reg_x := float(tex.get_width()) - jamb_w if near_side > 0 else 0.0
@@ -435,11 +435,11 @@ func _santuario_door_depth(node_name: String, x: float, floor_y: float, near_sid
 	d.set("front_region", Rect2(reg_x, 0.0, jamb_w, float(tex.get_height())))
 	d.set("front_height", 128.0)
 	d.set("front_offset", Vector2(center_off_x, 2.0))
-	d.set("front_tint", Color(0.90, 0.87, 0.82, 1.0))
-	d.set("shadow_width", 112.0)
+	d.set("front_tint", Color(1.0, 0.99, 0.96, 1.0))
+	d.set("shadow_width", 128.0)
 	own(d, room.get_node("DecorBack"))
 
-## Portal pintado de pedra e cristal (arco_cavernas.png) embutido rente à parede leste da S4.
+## Portal pintado de pedra e cristal (arco_cavernas.png) encostado rente à parede leste da S4.
 func _cavernas_portal(node_name: String, x: float, floor_y: float, near_side: int) -> void:
 	var old_arch := room.get_node("DecorBack").get_node_or_null("ArcoDireita")
 	if old_arch != null:
@@ -449,18 +449,18 @@ func _cavernas_portal(node_name: String, x: float, floor_y: float, near_side: in
 	d.name = node_name
 	d.set_script(load("res://scripts/world/door_depth.gd"))
 	d.position = Vector2(x, floor_y)
-	d.set("opening_size", Vector2(72.0, 124.0))
+	d.set("opening_size", Vector2(72.0, 128.0))
 	d.set("arch_top", true)
 	d.set("near_side", near_side)
 	d.set("bevel_width", 10.0)
-	d.set("recess_color", Color(0.02, 0.03, 0.04, 0.92))
+	d.set("recess_color", Color(0.02, 0.03, 0.04, 0.94))
 	d.set("bevel_color", Color(0.0, 0.0, 0.0, 0.0))
-	var full_h := 132.0
+	var full_h := 136.0
 	var s := full_h / float(tex.get_height())
 	d.set("back_texture", tex)
 	d.set("back_height", full_h)
 	d.set("back_offset", Vector2(0.0, 4.0))
-	d.set("back_tint", Color(0.84, 0.80, 0.74, 1.0))
+	d.set("back_tint", Color(0.96, 0.94, 0.90, 1.0))
 	d.set("front_texture", tex)
 	var jamb_w := 56.0
 	var reg_x := float(tex.get_width()) - jamb_w if near_side > 0 else 0.0
@@ -468,14 +468,14 @@ func _cavernas_portal(node_name: String, x: float, floor_y: float, near_side: in
 	d.set("front_region", Rect2(reg_x, 0.0, jamb_w, float(tex.get_height())))
 	d.set("front_height", 128.0)
 	d.set("front_offset", Vector2(center_off_x, 2.0))
-	d.set("front_tint", Color(0.90, 0.86, 0.80, 1.0))
-	d.set("shadow_width", 112.0)
+	d.set("front_tint", Color(1.0, 0.98, 0.94, 1.0))
+	d.set("shadow_width", 128.0)
 	own(d, room.get_node("DecorBack"))
 	# Luz cristalina suave emanando do túnel das Cavernas
 	var light := PointLight2D.new()
 	light.name = "LuzPortalCavernas"
 	light.set_script(load("res://scripts/world/santuario_warm_light.gd"))
-	light.position = Vector2(x - 28.0, floor_y - 56.0)
+	light.position = Vector2(x - 36.0, floor_y - 56.0)
 	light.color = Color(0.46, 0.86, 0.94)
 	light.set("base_energy", 0.30)
 	light.set("radius", 115.0)
