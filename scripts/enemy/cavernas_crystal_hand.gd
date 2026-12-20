@@ -140,7 +140,11 @@ func _draw() -> void:
 	var src := Rect2(Vector2(cell.x * frame, cell.y * CavernasCristalVivoArt.HAND_ROWS[row]), cell)
 	var dest := Rect2(-CavernasCristalVivoArt.HAND_TIP * 0.5, cell * 0.5)
 	draw_texture_rect_region(_sheet, dest, src)
-	if state == HandState.FOLLOW:
-		# sombra no chão: onde vai cair
-		var w := width / 2.0
-		draw_line(Vector2(-w, floor_y - global_position.y), Vector2(w, floor_y - global_position.y), Color(1, 0.56, 0.2, 0.35), 4.0)
+	if state == HandState.FOLLOW or state == HandState.WARN:
+		# aviso pintado no chão: onde a mão vai cair
+		var warn_tex: Texture2D = preload("res://assets/sprites/enemy/cavernas_aviso_chao.png")
+		var wy := floor_y - global_position.y
+		var ww := width * 1.15
+		var wh := 54.0 if state == HandState.FOLLOW else 86.0
+		var alpha := 0.42 if state == HandState.FOLLOW else 0.78
+		draw_texture_rect(warn_tex, Rect2(-ww * 0.5, wy - wh + 6.0, ww, wh), false, Color(1.0, 1.0, 1.0, alpha))

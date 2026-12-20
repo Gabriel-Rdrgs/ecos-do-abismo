@@ -9,6 +9,7 @@ class_name CavernasCristalVivoVisuals
 
 const S := CavernasCristalVivo.AiState
 const A := preload("res://scripts/enemy/cavernas_cristal_vivo_art.gd")
+const TEX_GLINT: Texture2D = preload("res://assets/sprites/enemy/lapidario_brilho_aviso.png")
 
 var _body: Dictionary = {}
 var _core: Dictionary = {}
@@ -47,9 +48,11 @@ func _draw() -> void:
 	elif boss.core_open:
 		core_name = "aberto"
 	if core_name != "fechado":
-		draw_circle(core, A.CORE_PX * 0.32 + pulse * 6.0, Color(glow, 0.22))
+		var g := A.CORE_PX * (1.25 + 0.18 * pulse)
+		draw_texture_rect(TEX_GLINT, Rect2(core - Vector2(g, g) * 0.5, Vector2(g, g)), false, Color(glow, 0.45))
 	var d := A.CORE_PX * (1.0 + (0.04 * pulse if core_name != "fechado" else 0.0))
 	draw_texture_rect(_core[core_name], Rect2(core - Vector2(d, d) * 0.5, Vector2(d, d)), false)
 	if state == S.BEAM_CHARGE:
 		var o := boss.beam_origin() - boss.global_position
-		draw_circle(o, 6.0 + pulse * 4.0, Color(ORANGE, 0.85))
+		var bs := 34.0 + pulse * 18.0
+		draw_texture_rect(TEX_GLINT, Rect2(o - Vector2(bs, bs) * 0.5, Vector2(bs, bs)), false, Color(1.0, 0.62, 0.22, 0.95))
