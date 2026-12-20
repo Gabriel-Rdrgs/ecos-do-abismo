@@ -47,7 +47,7 @@ func _run() -> void:
 	calamo_k1.set("unlock_flag", "calamo_cavernas_encontrado")
 	calamo_k1.set("shop_id", "calamo_cavernas")
 	echo_crystal("k1", 30, 22)
-	crystals([[58, 22, false], [86, 14, false], [36, 1, true], [70, 1, true], [2, -9, false]])
+	crystals([[58, 22, false], [86, 14, false], [36, 1, true], [70, 1, true], [6, -9, false]])
 	_entrance_portal("PortalDoSantuario", -56.0, fy(10), -1)
 	finish("cavernas_01_galeria.tscn", 96, fy(-12.5), fy(25.5))
 
@@ -121,7 +121,7 @@ func _run() -> void:
 	shaft_down(50, 53, 18, "cavernas_07_coracao.tscn", "das_criptas", "do_coracao", -1)
 	darkness()
 	echo_crystal("k5", 47, 18)
-	crystals([[56, 18, false], [16, 15, false], [40, 6, false], [50, 0, true]])
+	crystals([[56, 18, false], [16, 16, false], [40, 9, false], [50, 0, true]])
 	# as criptas: caixões de cristal (um partido), um vaso de flores secas e um atril (atrás: não é lápide)
 	deco("cripta_caixao.png", mx(62), fy(18))
 	deco("cripta_caixao_quebrado.png", mx(70), fy(18))
