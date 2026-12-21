@@ -26,6 +26,12 @@ const TRACKS: Array[Dictionary] = [
 		"cover": "res://assets/ui/extras/capas/letters_to_a_buried_king.png",
 	},
 	{
+		"title": "Where Giants Slept",
+		"where": "Ruínas (área)",
+		"file": "res://assets/audio/music/extras/ruinas.ogg",
+		"cover": "res://assets/ui/extras/capas/where_giants_slept.png",
+	},
+	{
 		"title": "A Well of Silent Glass",
 		"where": "Cavernas de Cristal",
 		"file": "res://assets/audio/music/extras/cavernas_poco_de_vidro.ogg",

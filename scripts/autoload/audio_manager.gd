@@ -69,7 +69,9 @@ const AMBIENCE: Dictionary = {
 ## As do Guardião são cortes de "Laments of the War" (fase 1: sem a orquestra; fase 2: orquestral),
 ## feitos em compassos inteiros de 6 s (ver docs/02_technical/tech_design.md, Áudio).
 const MUSIC: Dictionary = {
-	&"ruinas": { "file": "res://assets/audio/music/ruinas_lamentos.ogg", "volume": -19.0 },
+	# M12 (IA, dev) "Where Giants Slept" (troca "Ruinous Laments" desde 21/12): introdução 0–56,85 s uma vez; laço
+	# 59,85–129,6 s. Baixa: o vento e os sussurros vêm na frente.
+	&"ruinas": { "file": "res://assets/audio/music/ruinas_onde_gigantes_dormiam.ogg", "volume": -23.0, "loop_offset": 59.85 },
 	# M9 (IA, dev) "Iron Toll in the Twilight", 60 BPM: introdução 0–38 s uma vez; laço 41–102 s (tools/audio/build_music.py)
 	&"titulo": { "file": "res://assets/audio/music/titulo_sino_de_ferro.ogg", "volume": -14.0, "loop_offset": 41.0 },
 	# M10 (IA, dev) "Letters to a Buried King": música da visão das Ruínas, sem laço (acompanha os quadros e some)

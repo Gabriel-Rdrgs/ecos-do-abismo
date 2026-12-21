@@ -64,6 +64,10 @@ TRACKS: dict[str, dict] = {
     # 102 s é o mais parecido com o de 38 s (64 batidas depois), e o final que some (111 s em diante) fica nos Extras.
     "titulo_sino_de_ferro": {"src": "M9_titulo_Iron_Toll_in_the_Twilight.mp3", "end": 102.0, "loop": 38.0,
                              "xfade": 3.0, "mode": "head"},
+    # M12 Ruínas, ~65 BPM, textura sem picos: o trecho em 129,6 s é o mais parecido com o de 56,85 s (72,75 s depois).
+    # A introdução (0 → 56,85 s) toca uma vez; o final que some (146 s em diante) fica nos Extras.
+    "ruinas_onde_gigantes_dormiam": {"src": "M12_ruinas_Where_Giants_Slept.mp3", "end": 129.6, "loop": 56.85,
+                                     "xfade": 3.0, "mode": "head"},
     # M10 Visão das Ruínas (sem laço): terna até 31,5 s, explode em 32,0 s e fica forte até ~61 s. A cena tem ~47 s
     # e o grito ("...e gritou com todas as bocas") começa em 23,9 s: o corte começa em 7,5 s (pausa entre frases),
     # então a explosão cai em 24,5 s; depois baixa 8 dB até 40 s (os quadros de luto) e some até 48,5 s.
@@ -81,6 +85,7 @@ EXTRAS: dict[str, str] = {
     "vale": "M6_vale_beneath_withered_crowns.mp3",
     "titulo": "M9_titulo_Iron_Toll_in_the_Twilight.mp3",
     "visao_ruinas": "M10_visao_ruinas_Letters_to_a_Buried_King.mp3",
+    "ruinas": "M12_ruinas_Where_Giants_Slept.mp3",
 }
 
 
