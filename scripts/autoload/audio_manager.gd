@@ -140,7 +140,8 @@ const SOUNDS: Dictionary = {
 	&"anchor_rest": { "files": ["anchor_rest"], "volume": -5.0 },
 	# S1 (IA, dev): recorte de "The Glass Offering" (tools/audio/build_ia_sfx.py); antigo: "pickup" (fica no âmbar)
 	&"pickup": { "files": ["ia_pickup"], "volume": -1.0, "pitch": 0.03 },
-	&"item_get": { "files": ["item_get"], "volume": -3.0 },
+	# S2 (ElevenLabs, dev): livro fechando na catedral + cristal e cordas subindo (tools/audio/build_ia_sfx.py)
+	&"item_get": { "files": ["ia_item_get"], "volume": -1.0 },
 	&"ability_get": { "files": ["ability_get"], "volume": -1.0 },
 	&"amber_burn": { "files": ["amber_burn"], "volume": -3.0 },
 	&"amber_recharge": { "files": ["pickup"], "volume": -8.0, "pitch": 0.03 }, # lasca de âmbar voltou lutando (HUD)

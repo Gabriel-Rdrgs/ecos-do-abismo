@@ -270,7 +270,8 @@ Uma fase por sessão, nesta ordem. Fases 1 e 2: bateria completa antes do commit
 - [x] S1: inimigos e chefes da Vila e das Cavernas com sons próprios (gravações CC0), mortes próprias, teste no `audio_check`
 - [x] Prompts de efeitos reescritos para o ElevenLabs (21/12): S1–S9, C1–C13 (combate), G1–G8 (Guardião), U1–U4 (interface), V1–V6 (vozes)
 - [ ] S2: cerimônias (pegar item, nova habilidade, nova arma, âmbar, Âncora, Eco recuperado) — **esperando o dev gerar S1–S9**
-  - [x] S1 pegar item: recorte de "The Glass Offering" (`ia_pickup.wav`, `tools/audio/build_ia_sfx.py`) — **o dev aprova no jogo**
+  - [x] S1 pegar item: recorte de "The Glass Offering" (`ia_pickup.wav`, `tools/audio/build_ia_sfx.py`) — provisório; 1ª tentativa no ElevenLabs reprovada, prompt ajustado
+  - [x] S2 item importante: ElevenLabs, aprovado pelo dev (`ia_item_get.wav`)
 - [ ] S3: o Vagante e o combate (trocar os sintetizados por gravações) e o conjunto do Guardião
 - [ ] S4: músicas (Cavernas, Lapidário, Cristal Vivo, Carrasco, tema do Eco, Pântano, Vale) — **esperando o dev gerar M0–M6**
   - [x] Tela **Extras → Trilha sonora** no título (capa, título, onde toca, tempo; toca inteira e passa para a próxima) — `extras_check`

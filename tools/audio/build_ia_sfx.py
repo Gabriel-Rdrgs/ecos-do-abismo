@@ -4,11 +4,12 @@ O gerador de música devolve uma faixa longa, com uma base tocando o tempo todo;
 com filtro (tira o grave da base e do tambor) e um decaimento rápido para a base sumir junto.
 Saída: assets/audio/sfx/ia_<nome>.wav (mono 44,1 kHz, 16 bits). Imprime a força comparada ao som que substitui.
 
-Uso: python3 tools/audio/build_ia_sfx.py
+Uso: python3 tools/audio/build_ia_sfx.py [nome ...]   (sem nomes: refaz todos)
 """
 from __future__ import annotations
 
 import os
+import sys
 
 import numpy as np
 
@@ -16,30 +17,39 @@ import sfxlib as L
 
 SRC = os.path.join(L.ROOT, "assets", "source", "audio_ia", "efeitos")
 
-# nome: (original, início s, duração s, passa-altas Hz, meia-vida do decaimento s, som antigo para o pico)
-CUTS: dict[str, tuple[str, float, float, float, float, str]] = {
-    # S1: o único ataque com brilho de sino (8,08 s); o resto da faixa é tambor grave
-    "ia_pickup": ("S1_pickup_the_glass_offering.mp3", 8.075, 0.75, 350.0, 0.16, "pickup"),
+# Cada efeito: src (original), start/dur (s), hp (passa-altas Hz, 0 = sem), half_life (s do decaimento exponencial,
+# 0 = sem: o som já termina sozinho), fade (s de fade no fim), ref (som antigo, para comparar a força).
+CUTS: dict[str, dict] = {
+    # S1 provisório: o único ataque com brilho de sino (8,08 s) da faixa do Gemini; o resto é tambor grave
+    "ia_pickup": {"src": "S1_pickup_the_glass_offering.mp3", "start": 8.075, "dur": 0.75, "hp": 350.0,
+                  "half_life": 0.16, "fade": 0.05, "ref": "pickup"},
+    # S2 (ElevenLabs, aprovado pelo dev): som inteiro sem o silêncio do começo; a reverberação some até ~6,6 s
+    "ia_item_get": {"src": "S2_item_get_v1.wav", "start": 0.075, "dur": 6.5, "hp": 0.0, "half_life": 0.0,
+                    "fade": 1.2, "ref": "item_get"},
 }
 
 
 def cut(name: str) -> None:
-    src, start, dur, hp, half_life, ref = CUTS[name]
-    x = L.load(os.path.join(SRC, src))
-    y = x[int(start * L.SR):int((start + dur) * L.SR)].copy()
-    y = L.highpass(y, hp)
-    t = np.arange(len(y)) / L.SR
-    env = 0.5 ** (t / half_life)                 # decaimento exponencial
-    env[: int(0.003 * L.SR)] *= np.linspace(0, 1, int(0.003 * L.SR))  # 3 ms de entrada (sem clique)
-    fade = int(0.05 * L.SR)
-    env[-fade:] *= np.linspace(1, 0, fade)
+    c = CUTS[name]
+    x = L.load(os.path.join(SRC, c["src"]))
+    y = x[int(c["start"] * L.SR):int((c["start"] + c["dur"]) * L.SR)].copy()
+    if c["hp"] > 0.0:
+        y = L.highpass(y, c["hp"])
+    env = np.ones(len(y))
+    if c["half_life"] > 0.0:
+        env = 0.5 ** (np.arange(len(y)) / L.SR / c["half_life"])  # decaimento exponencial
+    attack = int(0.003 * L.SR)
+    env[:attack] *= np.linspace(0, 1, attack)  # 3 ms de entrada (sem clique)
+    fade = int(c["fade"] * L.SR)
+    env[-fade:] *= np.linspace(1, 0, fade) ** 2
     y *= env
     L.save(name, y)  # normaliza o pico em -1 dB; o volume no jogo fica no AudioManager.SOUNDS
-    new, old = L.load("sfx:" + name), L.load("sfx:" + ref)
-    rms = lambda a: 20 * np.log10(np.sqrt(np.mean(a[: int(0.3 * L.SR)] ** 2)) + 1e-12)
-    print(f"  força nos primeiros 0,3 s: novo {rms(new):.1f} dB, antigo ({ref}) {rms(old):.1f} dB")
+    new, old = L.load("sfx:" + name), L.load("sfx:" + c["ref"])
+    loud = lambda a: max(20 * np.log10(np.sqrt(np.mean(a[i:i + L.SR // 2] ** 2)) + 1e-12)
+                         for i in range(0, max(1, len(a) - L.SR // 2), L.SR // 10))
+    print(f"  meio segundo mais forte: novo {loud(new):.1f} dB, antigo ({c['ref']}) {loud(old):.1f} dB")
 
 
 if __name__ == "__main__":
-    for n in CUTS:
+    for n in (sys.argv[1:] or CUTS):
         cut(n)

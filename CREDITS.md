@@ -25,6 +25,7 @@ Músicas geradas pelo dev com IA (prompts em `docs/05_ai_handoffs/prompts_audio.
 
 Efeitos gerados pelo dev com IA (originais em `assets/source/audio_ia/efeitos/`):
 - **S1 pegar item** — recorte de "The Glass Offering" (21/12); ferramenta: _a anotar_. No jogo: `assets/audio/sfx/ia_pickup.wav`.
+- **S2 item importante** — ElevenLabs Sound Effects (21/12); plano: _a anotar_. No jogo: `assets/audio/sfx/ia_item_get.wav`.
 
 ## Criado por
 - Gabriel Rodrigues
