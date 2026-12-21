@@ -77,6 +77,9 @@ const MUSIC: Dictionary = {
 	&"visao_ruinas": { "file": "res://assets/audio/music/visao_ruinas.ogg", "volume": -6.0, "loop": false },
 	# M11 (IA, dev) "Beneath the Still Stone": visão das Cavernas, sem laço (a nota aguda final cai no último quadro)
 	&"visao_cavernas": { "file": "res://assets/audio/music/visao_cavernas.ogg", "volume": -6.0, "loop": false },
+	# M15 (IA, dev) "Kingdom of Stilled Stone": a abertura do jogo, sem laço (1,9 s de silêncio antes: a volta forte
+	# da música cai no clarão da Chama se partindo; no "Desperte." ela já quase sumiu)
+	&"abertura": { "file": "res://assets/audio/music/abertura_reino_de_pedra.ogg", "volume": -11.0, "loop": false },
 	# M13 (IA, dev) "Beneath the Stone Hearth", 60 BPM: introdução 0–36 s uma vez; laço 39–100 s (tools/audio/build_music.py)
 	&"santuario": { "file": "res://assets/audio/music/santuario_lareira_de_pedra.ogg", "volume": -18.0, "loop_offset": 39.0 },
 	# M14 (IA, dev) "Oath of the Stone Guard", 105 BPM: fase 1 = introdução grave uma vez + a parte que cresce em

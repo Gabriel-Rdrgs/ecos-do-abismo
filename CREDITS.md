@@ -28,6 +28,7 @@ Músicas geradas pelo dev com IA (prompts em `docs/05_ai_handoffs/prompts_audio.
 - **"Where Giants Slept"** (M12, 21/12) — música e capa geradas pelo dev; ferramenta: _a anotar_. No jogo: música das Ruínas (`ruinas_onde_gigantes_dormiam.ogg`) e Extras.
 - **"Beneath the Stone Hearth"** (M13, 21/12) — música e capa geradas pelo dev; ferramenta: _a anotar_. No jogo: música do Santuário das Almas (`santuario_lareira_de_pedra.ogg`) e Extras.
 - **"Oath of the Stone Guard"** (M14, 21/12) — música e capa geradas pelo dev; ferramenta: _a anotar_. No jogo: luta do Guardião, em duas fases (`guardiao_fase1.ogg`, `guardiao_fase2.ogg`) e Extras.
+- **"Kingdom of Stilled Stone"** (M15, 21/12) — música e capa geradas pelo dev; ferramenta: _a anotar_. No jogo: a abertura (`abertura_reino_de_pedra.ogg`) e Extras.
 
 Efeitos gerados pelo dev com IA (originais em `assets/source/audio_ia/efeitos/`):
 - **S1 pegar item** — ElevenLabs Sound Effects (21/12, 2ª tentativa); plano: _a anotar_. No jogo: `assets/audio/sfx/ia_pickup.wav`.

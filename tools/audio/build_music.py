@@ -25,7 +25,8 @@ OUT = os.path.join(ROOT, "assets", "audio", "music")
 
 # Cada faixa: src (mp3 original), start/end (corte, s no original; None = do começo / até o fim),
 # loop (s no original para onde o laço volta; None = sem laço), xfade (s de fusão), env (sem laço: pontos (s, dB)
-# de volume, para uma música de cena que acompanha os quadros) e mode:
+# de volume, para uma música de cena que acompanha os quadros), pad (sem laço: s de silêncio antes, para um momento da
+# música cair num quadro certo) e mode:
 #  "head": o fim recebe por cima o começo do laço (loop → loop+xfade); loop_offset = loop + xfade (texturas, M1);
 #  "pre":  o fim recebe por cima o que vem ANTES do laço (loop−xfade → loop); loop_offset = loop. Para cortes em
 #          cima do compasso (chefes): o laço recomeça exatamente no tempo forte, sem borrar o ataque.
@@ -84,6 +85,10 @@ TRACKS: dict[str, dict] = {
                        "xfade": 0.25, "mode": "pre"},
     "guardiao_fase2": {"src": "M14_guardiao_Oath_of_the_Stone_Guard.mp3", "start": 96.601, "end": 124.050,
                        "loop": 96.621, "xfade": 0.25, "mode": "pre"},
+    # M15 Abertura (sem laço), 121 s: suave, cresce duas vezes (65–72 s e 80–89 s) e some até ~116 s. A cena tem 123,4 s
+    # e a Chama se parte (o clarão) em 73,15 s: 1,9 s de silêncio antes fazem a volta forte da música (71,25 s, depois
+    # de um respiro) cair no clarão; o fim fica quase em silêncio antes do "Desperte." (119,8 s).
+    "abertura_reino_de_pedra": {"src": "M15_abertura_Kingdom_of_Stilled_Stone.mp3", "pad": 1.9},
     # M10 Visão das Ruínas (sem laço): terna até 31,5 s, explode em 32,0 s e fica forte até ~61 s. A cena tem ~47 s
     # e o grito ("...e gritou com todas as bocas") começa em 23,9 s: o corte começa em 7,5 s (pausa entre frases),
     # então a explosão cai em 24,5 s; depois baixa 8 dB até 40 s (os quadros de luto) e some até 48,5 s.
@@ -105,6 +110,7 @@ EXTRAS: dict[str, str] = {
     "visao_cavernas": "M11_visao_cavernas_Beneath_the_Still_Stone.mp3",
     "santuario": "M13_santuario_Beneath_the_Stone_Hearth.mp3",
     "guardiao": "M14_guardiao_Oath_of_the_Stone_Guard.mp3",
+    "abertura": "M15_abertura_Kingdom_of_Stilled_Stone.mp3",
 }
 
 
@@ -153,6 +159,8 @@ def main() -> None:
             y = x[int(start * SR):int(end * SR)].copy()
             if tr.get("env"):
                 y = apply_env(y, tr["env"])
+            if tr.get("pad"):
+                y = np.concatenate([np.zeros((int(float(tr["pad"]) * SR), 2)), y])
             print(f"{name}: {len(y) / SR:.2f} s, sem laço")
         save_ogg(y, os.path.join(OUT, name + ".ogg"))
     os.makedirs(os.path.join(OUT, "extras"), exist_ok=True)

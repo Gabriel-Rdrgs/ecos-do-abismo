@@ -20,6 +20,12 @@ const TRACKS: Array[Dictionary] = [
 		"cover": "res://assets/ui/extras/capas/iron_toll_in_the_twilight.png",
 	},
 	{
+		"title": "Kingdom of Stilled Stone",
+		"where": "Abertura (Houve um tempo em que nada se perdia…)",
+		"file": "res://assets/audio/music/extras/abertura.ogg",
+		"cover": "res://assets/ui/extras/capas/kingdom_of_stilled_stone.png",
+	},
+	{
 		"title": "Letters to a Buried King",
 		"where": "Visão das Ruínas (sala 9, ao pegar o Dash)",
 		"file": "res://assets/audio/music/extras/visao_ruinas.ogg",

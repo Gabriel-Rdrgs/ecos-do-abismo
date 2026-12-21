@@ -286,11 +286,12 @@ Uma fase por sessão, nesta ordem. Fases 1 e 2: bateria completa antes do commit
   - [ ] **Gerar de novo** G1 preparo, G2 golpe no ar e G4 carregar energia (vieram só com ronco grave; prompts novos)
 - [ ] S4: músicas (Cavernas, Lapidário, Cristal Vivo, Carrasco, tema do Eco, Pântano, Vale) — **esperando o dev gerar M0–M6**
   - [x] Tela **Extras → Trilha sonora** no título (capa, título, onde toca, tempo; toca inteira e passa para a próxima) — `extras_check`
-  - [ ] Pedido de 21/12, **esperando o dev gerar M9–M14** (prompts no `prompts_audio.md`): tela inicial, visão das Ruínas, visão das Cavernas e novas músicas das Ruínas, do Santuário e do Guardião; e M15, a abertura do jogo (suave e melancólica)
+  - [x] Pedido de 21/12, M9–M15 (todas geradas e no jogo) (prompts no `prompts_audio.md`): tela inicial, visão das Ruínas, visão das Cavernas e novas músicas das Ruínas, do Santuário e do Guardião; e M15, a abertura do jogo (suave e melancólica)
     - [x] M9 tela inicial: "Iron Toll in the Twilight" (60 BPM; introdução 0–38 s, laço 41–102 s), ambiente `titulo` (o vento das Ruínas + a música), nos Extras com capa
     - [x] M10 visão das Ruínas: "Letters to a Buried King" (sem laço; a explosão cai no quadro "...e gritou", depois baixa e some com a cena); a música da área volta no fim da visão
     - [x] M12 Ruínas: "Where Giants Slept" troca "Ruinous Laments" (introdução 0–56,85 s, laço de 72,75 s, baixa por baixo do vento)
     - [x] M11 visão das Cavernas: 2ª tentativa "Beneath the Still Stone" (a 1ª, só grave e bumbo, foi descartada); corte de 23 s com a nota aguda final no último quadro
+    - [x] M15 Abertura: "Kingdom of Stilled Stone" (sem laço; 1,9 s de silêncio antes: a volta forte cai no clarão da Chama se partindo, 73 s; quase silêncio no "Desperte.")
     - [x] M14 Guardião: "Oath of the Stone Guard" troca "Laments of the War" (105 BPM; fase 1 = introdução grave + laço da parte que cresce; fase 2 = a parte cheia em laço de 12 compassos, entra no tempo forte)
     - [x] M13 Santuário: "Beneath the Stone Hearth" troca "Cathedral in the forest" (60 BPM; introdução 0–36 s, laço 39–100 s, −18 dB por baixo do vento)
   - [x] M0 Tema do Eco: "Longing in the Nave" (nos Extras; **onde toca no jogo: decisão do dev**)

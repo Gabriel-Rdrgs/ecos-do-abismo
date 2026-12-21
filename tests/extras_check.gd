@@ -62,6 +62,9 @@ func _check_data() -> void:
 	var visc := load("res://data/cutscenes/visao_cavernas.tres") as CutsceneData
 	check(visc.music == &"visao_cavernas" and music.has(&"visao_cavernas") and not bool(music[&"visao_cavernas"].get("loop", true)),
 		"Visão das Cavernas: toca a M11, uma vez só (sem laço)")
+	var intro := load("res://data/cutscenes/intro.tres") as CutsceneData
+	check(intro.music == &"abertura" and music.has(&"abertura") and not bool(music[&"abertura"].get("loop", true)),
+		"Abertura: toca a música dela (Kingdom of Stilled Stone), uma vez só")
 	var cav := load(str(music[&"cavernas"]["file"])) as AudioStream
 	check(cav != null and float(music[&"cavernas"]["loop_offset"]) < cav.get_length() - 30.0,
 		"Cavernas: o laço volta para dentro do arquivo")
