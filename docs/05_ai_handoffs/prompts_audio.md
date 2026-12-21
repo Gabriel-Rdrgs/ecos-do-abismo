@@ -182,12 +182,18 @@ crackles and popping embers, a warm low resonant hum that rises for a moment and
 breathing. Close, warm, reverent, intimate. No explosion, no magic sparkle, no music.
 ```
 
-### S6. Descansar na Âncora — `S6_anchor_rest` · id `anchor_rest` · **3 s** · força 0,5
+### S6. Descansar na Âncora — `S6_anchor_rest` · id `anchor_rest` · **3 s** · força 0,75 (2ª tentativa)
+A 1ª tentativa (força 0,5) voltou com 25 s: fogo baixo, quase nada de pano, nenhuma expiração, e o coro só aos 12 s
+(hoje no jogo vai só esse coro). Desta vez: **duração 3 s marcada à mão** (se o arquivo vier mais longo, a duração
+ficou no automático), força 0,75, e o prompt diz a ordem com os tempos, com o ajoelhar e a expiração primeiro.
 ```
-A tired wanderer kneels to rest by a small sacred fire in silent ruins: worn cloth and light leather armor settling,
-one knee touching stone, a long slow exhale of relief, the fire breathing softly, and a very faint warm low hum like
-a distant wordless choir that fades out. Calm, safe, melancholic. No music, no words.
+Close-up, dry, intimate foley, in this exact order. 0.0 s: a short heavy rustle of worn cloth and leather armor as
+a tired traveler drops to one knee, with a soft muffled knock of the knee on stone. 0.4 s: one long, slow, audible
+human exhale of relief through the mouth, weary but calm. Under the exhale, a small fire swells gently with a few
+quiet crackles. 1.2 s: a very faint, warm, low wordless choir hum rises softly and fades out by 3 s. The exhale
+and the cloth are the loudest parts. No music, no words, no reverb tail, no background ambience.
 ```
+Se o coro sumir ou vier alto demais, gere de novo trocando "very faint" por "faint" ou por "barely audible".
 
 ### S7. Recuperar o Eco (a Sombra devolve) — `S7_eco_recover` · id `eco_recover` · **1,8 s** · força 0,5
 ```
