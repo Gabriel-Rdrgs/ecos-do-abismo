@@ -32,7 +32,16 @@ Tamanho: **a mesma escala do Eco-Vagante** (o jogo reduz). Quadros de 512×512, 
 | SB9 | Ícone da mana rachada (HUD) | o terço da barra de mana bloqueado enquanto a Sombra existe |
 
 ---
-
+### SB0. Style guide
+```
+STYLE GUIDE — "Ecos do Abismo", a 2D side-scrolling dark fantasy metroidvania.
+Mood: ruin, melancholy, mystery, corrupted spirituality. NOT clean medieval fantasy, NOT cartoonish, NOT anime.
+Rendering: stylized hand-painted 2D game art, crisp readable silhouette, soft cel-like shading, subtle texture, clean edges suitable for a game sprite. No photorealism, no 3D render look.
+Palette (base): faded black, ash greys, dark smoky blue-grey, a few aged off-white ash flecks.
+Accent: spectral teal (#3FE0D0-ish) ONLY for the two eye points inside the hood, the thin cracks in the body and the broken blade of light. No other glow, no orange, no gold.
+Lighting: neutral, even, from upper left. No dramatic background lighting.
+Readability over detail. The silhouette must read clearly at small size in pure side view.
+```
 ### SB1. Folha de referência (FAÇA PRIMEIRO)
 ```
 STYLE GUIDE — "Ecos do Abismo", a 2D side-scrolling dark fantasy metroidvania.
