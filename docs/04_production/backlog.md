@@ -268,6 +268,7 @@ Uma fase por sessão, nesta ordem. Fases 1 e 2: bateria completa antes do commit
 ## P0 — Repaginada do som (`docs/03_art_animation/audio_bible.md`, pedida pelo dev em 21/12, antes da Fase 3)
 - [x] Levantamento, bíblia de som e prompts de música (Gemini) e de efeitos (IA) — `docs/05_ai_handoffs/prompts_audio.md`
 - [x] S1: inimigos e chefes da Vila e das Cavernas com sons próprios (gravações CC0), mortes próprias, teste no `audio_check`
+- [x] Prompts de efeitos reescritos para o ElevenLabs (21/12): S1–S9, C1–C13 (combate), G1–G8 (Guardião), U1–U4 (interface), V1–V6 (vozes)
 - [ ] S2: cerimônias (pegar item, nova habilidade, nova arma, âmbar, Âncora, Eco recuperado) — **esperando o dev gerar S1–S9**
   - [x] S1 pegar item: recorte de "The Glass Offering" (`ia_pickup.wav`, `tools/audio/build_ia_sfx.py`) — **o dev aprova no jogo**
 - [ ] S3: o Vagante e o combate (trocar os sintetizados por gravações) e o conjunto do Guardião

@@ -6,7 +6,8 @@ a explicação em volta fica em português.
 ## Como usar
 1. **Músicas (M0–M8):** cole o prompt no Gemini (geração de música). Gere 2 ou 3 versões de cada e escolha a que mais
    combina com o jogo. Peça a versão **mais longa** que a ferramenta deixar (ideal: 1:30 a 2:30).
-2. **Efeitos (S1–S9, V1–V6):** cole numa IA de efeitos sonoros (a que você preferir). Gere 3–4 variações de cada.
+2. **Efeitos (S, C, G, U, V):** ElevenLabs Sound Effects. Antes de gerar, leia "Efeitos no ElevenLabs" logo abaixo
+   (duração, força do prompt, quantas variações, como nomear).
 3. **Antes de usar:** confira nos termos da ferramenta se o uso **comercial** é permitido (anote ferramenta e data).
 4. **Salve** em `assets/source/audio_ia/musica/` ou `assets/source/audio_ia/efeitos/` com o nome indicado
    (ex.: `M2_lapidario_v1.mp3`) e avise o agente: ele corta, faz o laço, normaliza o volume e liga no jogo.
@@ -88,104 +89,302 @@ fase contida, a explosão, tom e andamento fixos).
 
 ---
 
-## Efeitos (etapa S2: as cerimônias)
+## Efeitos no ElevenLabs (versão de 21/12)
 
-Todos: **mono, sem música, sem voz, fundo silencioso, começo imediato** (sem silêncio antes).
+O primeiro S1 veio do gerador de **música** do Gemini: uma faixa de 57 s com base tocando, de onde só deu para
+recortar um ataque. O ElevenLabs Sound Effects faz o som curto e isolado, por isso os prompts abaixo foram reescritos
+para ele.
 
-### S1. Pegar item comum no mapa — `S1_pickup` (0,6–0,8 s)
-```
-Short pickup sound for a dark fantasy game: a small piece of old stone or bone picked up, followed by a soft,
-warm, glassy chime that echoes twice and fades. Subtle, intimate, not a coin sound, not arcade. 0.7 seconds.
-```
+### Como gerar
+- **Duração:** não deixe no automático. Use a duração indicada em cada prompt. Ela já conta a cauda do som: o
+  ElevenLabs costuma encher o tempo que sobra.
+- **Força do prompt (Prompt Influence):** ~**0,6** de padrão. Suba para 0,7–0,8 se ele inventar coisa (música, voz,
+  outro objeto). Desça para 0,4–0,5 nos sons "mágicos" (Eco, Âncora, habilidade), se vierem sem graça.
+- **Laço:** deixe desligado (nenhum destes sons é em laço).
+- **Variações:** gere **4** de cada e guarde as **2 melhores**. Golpes, passos e vozes que se repetem muito podem ter
+  3, porque o jogo sorteia entre elas.
+- **Escolha** a que tiver **começo imediato** (sem silêncio antes), sem música e sem voz humana (fora as vozes V),
+  com fim limpo, e que soe como **matéria** do jogo.
+- **Salve** em `assets/source/audio_ia/efeitos/` com o nome do código + `_v1`, `_v2`… (ex.: `S1_pickup_v1.mp3`,
+  `C3_parry_v2.mp3`). Pode mandar no chat, um de cada vez ou em lote: o agente corta, normaliza, mede o volume contra
+  o som antigo e liga no jogo.
+- **Licença:** confira nos termos do seu plano do ElevenLabs se o uso **comercial** é permitido e me diga o plano e a
+  data (entra no CREDITS).
 
-### S2. Item importante (tela de item) — `S2_item_get` (1,5–2 s)
-```
-Item acquisition sting for a dark fantasy game: a deep soft impact like a heavy book closing in a cathedral,
-then a slow shimmering resonance of crystal and low strings rising and fading with long reverb. Solemn and mysterious,
-not triumphant, no fanfare. 2 seconds.
-```
+### O que faz um prompt bom (o padrão usado aqui)
+Cada prompt diz, nesta ordem:
+1. **o que acontece e de que é feito** (o material do jogo: pedra e cinza, eco/vidro, âmbar/fogo, ferro);
+2. **as camadas**, em ordem no tempo ("first… then… finally…");
+3. **o espaço** (seco e perto, salão de pedra, caverna, catedral);
+4. **o clima** (ruína, melancolia, espiritualidade corrompida);
+5. **o que não queremos** (sem música, sem moeda, sem bipe, sem fanfarra, sem voz).
 
-### S3. Nova habilidade — `S3_ability_get` (3–4 s)
-O momento mais importante: o Vagante lembra de algo que já foi.
-```
-Ability unlock sound for a dark fantasy game about a fragment of a soul remembering its past: a deep inhale of air,
-a low resonant boom, then a sacred wordless choir swell mixed with glass harmonics that blooms and slowly decays into
-an echo. Awe and melancholy, spiritual, not heroic fanfare. 3.5 seconds.
-```
+Palavras que o ElevenLabs entende bem: *one-shot, foley, close-mic, dry, short tail, long reverb tail, sub impact,
+low thump, whoosh, riser, stinger, transient, crackle, shimmer, ringing, glass harmonic, ember*. Ele entende pior
+nomes de notas e emoções abstratas: descreva o **som**, não o sentimento.
 
-### S4. Nova arma — `S4_weapon_get` (2–3 s)
-```
-New weapon acquired sound for a dark fantasy game: heavy metal blade slowly drawn from stone, a grinding scrape, then
-a low resonant ring of the blade that echoes with a soft spectral shimmer. Weighty, ancient, solemn. 2.5 seconds.
-```
+### A paleta do jogo (para conferir se a variação "é do Abismo")
+| Material | Soa como | Use em |
+|---|---|---|
+| Pedra e cinza | grave, seco, poeira caindo depois, salão de pedra | Ruínas, Ocos, Guardião, pancadas, quedas |
+| Eco (a alma) | tom de vidro suave que repete 2–3 vezes, cada vez mais baixo e abafado | o Vagante, magia, Âncora, Sombra, menus |
+| Âmbar e fogo | estalo quente, brasa, vidro grosso, calor | cura, Lascas, Âncora, Lanterneiro |
+| Ferro velho | lâmina gasta, corrente, armadura enferrujada | armas, Carrasco, Vagante Partido |
 
-### S5. Queimar Âmbar na Âncora — `S5_amber_burn` (2 s)
-```
-Sound of a chunk of glowing amber thrown into a sacred fire: whoosh of flame flaring up, crackling embers, a warm
-low hum rising and settling. Dark fantasy, warm and reverent. 2 seconds.
-```
+**Nunca:** moeda, "plim" de videogame, bipe eletrônico, sintetizador limpo, fanfarra, trompete heroico, risada,
+voz falando palavras.
 
-### S6. Descansar na Âncora — `S6_anchor_rest` (2–3 s)
-```
-Resting at a sacred bonfire in a dark fantasy game: soft cloth and armor settling as someone kneels, the fire
-breathing gently, a very soft low choir-like hum of relief fading out. Calm, safe. 2.5 seconds.
-```
+---
 
-### S7. Recuperar o Eco (a Sombra devolve) — `S7_eco_recover` (1,5 s)
-```
-A lost soul fragment returning to its owner: a reversed whisper rushing in, then a clear glassy tone that echoes
-three times, each echo softer. Ghostly, teal, relieving. 1.5 seconds.
-```
+## S. Cerimônias (etapa S2) — pegar, ganhar, descansar, curar
 
-### S8. Lasca de Âmbar voltou lutando — `S8_amber_recharge` (0,4 s)
+### S1. Pegar item comum no mapa — `S1_pickup` · id `pickup` · **0,8 s** · força 0,6
+Toca muito (veios de âmbar, objetos quebrados): tem que ser **pequeno e agradável**, nunca cansar.
 ```
-Very short subtle sound for a game UI: a small piece of warm amber glass clicking into place with a tiny ember
-crackle and a soft glow tone. Satisfying, quiet, not a coin, not a beep. 0.4 seconds.
-```
-
-### S9. Lascar a cura (a lasca se esfarela no peito) — `S9_heal` (0,8 s)
-```
-Healing sound for a dark fantasy game: amber crystal crumbling against a stone chest, a warm crackle, then a soft
-rising glow tone with gentle breath. Intimate and warm. 0.8 seconds.
+One-shot foley pickup: a small fragment of old bone or carved stone lifted off a dusty stone floor, a soft dry tick,
+then one gentle glassy chime with a faint warm amber glow that echoes once, quieter, and fades fast. Close-mic,
+intimate, short tail. Dark fantasy ruins. No coin, no arcade ping, no music, no voice.
 ```
 
-## Vozes dos chefes (gerar 4–6 variações de cada)
+### S2. Item importante (abre a tela do item) — `S2_item_get` · id `item_get` · **2,2 s** · força 0,6
+```
+Item acquisition stinger for a dark gothic fantasy game: a deep soft thump like a heavy leather book closing in an
+empty stone cathedral, then a slow shimmering swell of crystal glass harmonics over a low bowed string drone, rising
+gently and dissolving into a long cathedral reverb. Solemn, mysterious, reverent. No fanfare, no brass, no melody,
+no choir words, no coin.
+```
 
-### V1. Carrasco — `V1_carrasco_*`
+### S3. Nova habilidade (a visão, o momento mais importante) — `S3_ability_get` · id `ability_get` · **4 s** · força 0,5
+O Vagante **lembra** de algo que já foi. Deve arrepiar, mas triste, não heroico.
 ```
-Huge masked executioner, heavy breathing grunts and short effort roars through a metal mask, muffled and metallic,
-for attack wind-ups. Dark fantasy game. Each grunt 0.6 to 1.2 seconds, separate takes.
+Spiritual ability unlock: a sharp deep inhale of cold air, a heavy low sub boom that shakes dust from stone, then a
+wordless distant choir swell blended with glass harmonica tones that bloom outward and fall back as soft repeating
+echoes, each one quieter and more muffled. Vast ruined cathedral space. Awe mixed with grief, sacred and corrupted.
+No heroic fanfare, no drums, no lyrics.
 ```
-E a morte: `Huge executioner collapsing: a long exhausted groan through a metal mask, armor and chains falling to a
-stone floor. 3 seconds.`
 
-### V2. Lapidário — `V2_lapidario_*`
+### S4. Nova arma — `S4_weapon_get` · id novo `weapon_get` · **2,8 s** · força 0,6
+Hoje a pedra da arma toca o preparo do ataque forte + a parede quebrando: este som substitui os dois.
 ```
-Gaunt inhuman crystal-cutter creature: dry rasping hisses and clicks, like glass grinding inside a throat, for attack
-wind-ups. Unsettling, quiet, precise. Each 0.5 to 1 second, separate takes.
+An old heavy blade slowly pulled free from cracked stone: gritty grinding scrape of rusted steel against rock, small
+pebbles falling, then the freed blade rings with a long low metallic hum that wavers and carries a faint ghostly
+glass shimmer. Stone hall reverb. Ancient, weighty, solemn. No sword clang fight, no fanfare, no music.
+```
+
+### S5. Queimar Âmbar na Âncora (subir de nível) — `S5_amber_burn` · id `amber_burn` · **2,2 s** · força 0,6
+```
+A chunk of glowing amber resin dropped into a small sacred fire: a soft whoosh as the flame flares up, thick glassy
+crackles and popping embers, a warm low resonant hum that rises for a moment and settles back into gentle fire
+breathing. Close, warm, reverent, intimate. No explosion, no magic sparkle, no music.
+```
+
+### S6. Descansar na Âncora — `S6_anchor_rest` · id `anchor_rest` · **3 s** · força 0,5
+```
+A tired wanderer kneels to rest by a small sacred fire in silent ruins: worn cloth and light leather armor settling,
+one knee touching stone, a long slow exhale of relief, the fire breathing softly, and a very faint warm low hum like
+a distant wordless choir that fades out. Calm, safe, melancholic. No music, no words.
+```
+
+### S7. Recuperar o Eco (a Sombra devolve) — `S7_eco_recover` · id `eco_recover` · **1,8 s** · força 0,5
+```
+A lost fragment of soul rushing back into its owner: a reversed ghostly whisper sweeping in fast, a soft chest-deep
+thump on arrival, then a clear pure glass tone that echoes three times, each echo softer, darker and more distant.
+Cold teal spectral feeling, relief. Cave reverb. No voice words, no music, no electronic beep.
+```
+
+### S8. Lasca de Âmbar recarregada lutando (aviso da HUD) — `S8_amber_recharge` · id `amber_recharge` · **0,5 s** · força 0,7
+Toca no meio da luta: precisa se ouvir sem atrapalhar.
+```
+Tiny satisfying one-shot: a small piece of thick warm amber glass clicking firmly into a metal socket, a quick ember
+crackle and a short soft warm glow tone. Dry, close, very short tail. Subtle game feedback in a dark fantasy world.
+No coin, no beep, no chime melody.
+```
+
+### S9. Curar (a lasca se esfarela no peito) — `S9_heal` · id `heal` · **1 s** · força 0,6
+O jogador ouve isso o tempo todo: quente e curto.
+```
+A small amber crystal crushed in a gloved hand against a chest: brittle glassy crumble, a warm ember crackle, then a
+soft rising breathy warm tone like heat spreading through the body, ending quickly. Close-mic, intimate, dry.
+No magic sparkle, no choir, no music.
+```
+
+---
+
+## C. O Vagante e o combate (etapa S3) — hoje quase tudo sintetizado
+
+Estes tocam **centenas de vezes**: prefira as variações **secas, curtas e sem enfeite**. Guarde 2–3 de cada.
+
+### C1. Pulo — `C1_jump` · id `jump` · **0,4 s** · força 0,7
+```
+Light foley one-shot of a cloaked wanderer jumping: quick push of a worn leather boot off a dusty stone floor, short
+cloth flutter, tiny grit scatter. Dry, close, very short. No voice, no grunt, no whoosh effect.
+```
+
+### C2. Aterrissar — `C2_land` · id `land` (e `land_heavy`, numa variação mais pesada) · **0,5 s** · força 0,7
+```
+Foley one-shot: a light armored wanderer landing on old stone, soft boot thud, cloth settling, a little dust and grit.
+Dry, close, short tail. No voice, no metal clang.
+```
+Pesada: troque o começo por `a heavy fall landing hard on old stone, deep thud, gravel scattering,`.
+
+### C3. Esquiva (dash) — `C3_dash` · id `dash` · **0,45 s** · força 0,6
+```
+Fast dash whoosh of a ghostly wanderer: a sharp swish of heavy cloth and air, with a faint glassy teal shimmer in the
+tail like an afterimage. Short, dry, punchy. No sci-fi laser, no wind howl, no voice.
+```
+
+### C4. Aparar (parry) — `C4_parry` · id `parry` · **0,7 s** · força 0,7
+O som mais importante do combate: tem que **estalar** e dar prazer.
+```
+Perfect parry: a sharp bright clash of two old steel blades meeting edge to edge, a crisp transient with a short
+glassy ring that resonates and decays quickly, a tiny spark crackle. Stone hall, short reverb. Satisfying and clean.
+No sword fight sequence, no whoosh, no voice.
+```
+
+### C5. Golpe que não se apara (aviso laranja) — `C5_unparryable` · id `unparryable` · **0,8 s** · força 0,6
+```
+Danger warning sting for a dark fantasy combat: a low ominous rising rasp of hot iron and fire, an ember flare and a
+tense metallic shimmer that swells quickly then cuts. Threatening, orange heat. No alarm, no beep, no siren, no music.
+```
+
+### C6. Ataque forte: preparo, golpe e acerto — `C6_heavy_*` · ids `heavy_windup`, `heavy_swing`, `heavy_hit`
+- **Preparo** (0,7 s, força 0,6):
+```
+A heavy weapon slowly raised for a charged strike: leather grip creaking, low strained metallic hum building up,
+faint grit falling. Close, tense, short. No voice, no music.
+```
+- **Golpe** (0,6 s, força 0,7):
+```
+A heavy old blade swung with full force: deep thick whoosh of air and cloth, low and powerful. Dry, short. No impact,
+no voice.
+```
+- **Acerto** (0,8 s, força 0,7):
+```
+A heavy blade striking a body of stone and ash: deep crunchy impact, cracking stone, ash and dust bursting, short low
+thump underneath. Stone hall reverb, short tail. No metal clang, no voice.
+```
+
+### C7. Postura quebrada — `C7_posture_break` · id `posture_break` · **1 s** · força 0,6
+```
+An enemy's guard breaking: a sharp crack of stone and old armor splitting, a heavy stagger thud, then a short hollow
+ringing like a cracked bell fading. Stone hall reverb. Impactful and satisfying. No voice, no explosion, no music.
+```
+
+### C8. Golpe de misericórdia — `C8_mercy_strike` · id `mercy_strike` · **1,3 s** · força 0,6
+```
+A finishing blow on a kneeling foe in a dark fantasy game: a brief silent breath, then a deep heavy stab through
+stone and ash, a low sub boom and a soft ghostly echo tone that fades away like a soul released. Grim and solemn.
+No gore splatter, no voice, no music.
+```
+
+### C9. Magia: conjurar e acertar — `C9_cast`, `C9_spell_impact` · ids `cast`, `spell_impact`
+- **Conjurar** (0,6 s, força 0,5):
+```
+A wandering soul casts a spectral echo: a quick inhale-like rush of cold air, a bright glassy teal tone that blooms
+and launches forward with a soft whoosh. Ghostly, clean, short. No laser, no electronic zap, no voice.
+```
+- **Acertar** (0,6 s, força 0,6):
+```
+A spectral echo projectile hitting stone: a soft glassy burst, a cold teal shimmer scattering into small echoes,
+light dust. Short tail. No explosion, no laser, no electronic sound.
+```
+
+### C10. O Vagante morre — `C10_player_death` · id `player_death` · **2,5 s** · força 0,5
+```
+A ghostly wanderer collapsing and dissolving: a short pained breath, body and cloth falling onto stone, then the
+body crumbles into drifting ash with a fading glass tone that echoes and dies away into silence. Melancholic, empty
+stone hall. No scream, no music, no game-over jingle.
+```
+
+### C11. Volta ao chão seguro depois do espinho — `C11_hazard_return` · id `hazard_return` · **0,8 s** · força 0,6
+```
+A wandering soul pulled back to safe ground after touching spikes: a quick reversed whoosh, a soft ghostly glass
+shimmer reforming, light footfall on stone. Short, dry. No voice, no beep.
+```
+
+### C12. Parede falsa quebrando — `C12_wall_break` · id `wall_break` · **1,8 s** · força 0,7
+```
+A cracked old stone wall collapsing to reveal a hidden passage: sharp crack, heavy blocks breaking and tumbling,
+rubble and pebbles rolling, dust settling. Stone hall reverb. A small sense of discovery. No music, no voice.
+```
+
+### C13. Porta de pedra abrindo — `C13_door_open` · id `door_open` · **2,5 s** · força 0,7
+```
+A massive ancient stone door grinding open: deep heavy stone-on-stone scraping, a low rumble, iron mechanism clunk,
+dust falling. Echoing ruined hall. No music, no voice, no creaky wooden door.
+```
+
+---
+
+## G. O Guardião (chefe das Ruínas, etapa S3) — trocar o conjunto sintetizado
+
+Ele é **armadura de pedra viva com energia teal**. Os sons dele não devem lembrar os do Carrasco (ferro).
+
+| Código | id | Duração | Prompt |
+|---|---|---|---|
+| G1 | `guardiao_windup` | 0,9 s | `A giant guardian of living stone raising a huge stone weapon: grinding stone joints, a deep strained rumble and a faint rising teal energy hum. Huge, slow, threatening. No voice, no metal.` |
+| G2 | `guardiao_strike` | 0,6 s | `A colossal stone weapon swung through the air: a very deep heavy whoosh with grinding stone texture. Short. No impact, no voice.` |
+| G3 | `guardiao_impact` | 1,2 s | `A colossal stone weapon slamming into a stone floor: massive low boom, cracking floor tiles, rubble bursting, dust raining down. Huge stone hall reverb. No metal clang, no voice.` |
+| G4 | `guardiao_energy` | 1,0 s | `A stone guardian charging spectral energy: a rising teal glass hum with crackling stone shards trembling, building tension then cutting. No laser, no electronic zap.` |
+| G5 | `guardiao_wave` | 1,2 s | `A shockwave of spectral energy rolling along a stone floor: deep rumble sweeping past, glassy teal shimmer, stones rattling. No explosion, no voice.` |
+| G6 | `guardiao_phase` | 2,5 s | `A wounded giant of living stone breaking open into its second form: stone shell cracking apart, a deep groaning rumble, then a bright cold teal energy surge pouring out with an echoing glass roar. No music, no human voice.` |
+| G7 | `guardiao_sink` | 2,0 s | `A huge stone guardian sinking down into the floor: heavy grinding, stone settling, a long low rumble fading, dust pouring. No voice.` |
+| G8 | `guardiao_death` | 3,5 s | `A giant of living stone collapsing in death: a long cracking groan of stone, massive pieces falling and shattering on the floor, then the teal energy inside fades out as a soft echoing glass tone into silence. No music, no voice.` |
+
+Duração e força: a da tabela; força **0,6**.
+
+---
+
+## U. Interface (etapa S5)
+
+Discretos, secos, **do mundo** (pedra, papel velho, vidro do eco). Duração 0,2–0,5 s, força **0,7**, guarde 2.
+
+| Código | id | Prompt |
+|---|---|---|
+| U1 | `ui_move` | `Very short subtle UI tick: a tiny pebble tapped on old stone, soft and dry, almost inaudible tail. No beep, no click of plastic.` (0,2 s) |
+| U2 | `ui_confirm` | `Short UI confirm: a soft stone tap followed by a small clear glass tone with a quick faint echo. Gentle, dry. No beep, no chime melody.` (0,4 s) |
+| U3 | `ui_back` | `Short UI back sound: a soft muffled stone tap with a low dull tone, slightly downward. Dry, subtle. No beep, no whoosh.` (0,3 s) |
+| U4 | `ui_open` | `Opening an old journal menu: worn heavy parchment page turned, soft leather cover shifting. Close, dry, short. No music.` (0,5 s) |
+
+---
+
+## V. Vozes dos chefes e inimigos — gerar 4–6 de cada, guardar 3
+
+Sem palavras: só respiração, gemido, rosnado e o material do bicho. Força **0,6–0,7** (sobe se vier fala humana).
+
+### V1. Carrasco — `V1_carrasco_esforco_*` · 0,9 s
+```
+A huge masked executioner's short effort grunt before swinging a giant axe: deep strained breath and a heavy bull-like
+growl muffled and metallic through an iron mask, chain rattling softly. Single grunt. No words, no music.
+```
+Morte (3,5 s): `A huge executioner dying: a long exhausted groan through an iron mask that weakens, then heavy armor, a giant axe and chains collapsing onto a wet stone floor. Cellar reverb. No words, no music.`
+
+### V2. Lapidário — `V2_lapidario_*` · 0,8 s
+```
+A gaunt inhuman crystal-cutter creature preparing to strike: a dry rasping hiss with tiny clicks, like glass being
+ground inside a throat, and thin blades scraping against each other. Quiet, precise, unsettling. No words, no scream.
 ```
 
 ### V3. Cristal Vivo — `V3_cristal_vivo_*`
-```
-Colossal living crystal awakening: deep resonant groan of enormous glass under pressure, with a faint wordless choir
-inside it and crackling shards. 3 seconds.
-```
-Troca de fase: `The same colossal crystal cracking open, a high piercing glass scream fading into a deep choir. 3 seconds.`
+Despertar (3 s): `A colossal living crystal awakening deep underground: a huge resonant groan of glass under pressure, a faint wordless choir trapped inside, crackling shards and dripping water. Vast cave reverb. No words, no music.`
+Troca de fase (3 s): `A colossal living crystal splitting open: a sharp piercing glass shriek that breaks into a deep mournful choir drone, shards raining down. Vast cave reverb. No words, no music.`
 
-### V4. Eco Retido — `V4_eco_retido_*`
+### V4. Eco Retido — `V4_eco_retido_*` · 0,8 s
 ```
-A trapped ghostly echo of a swordsman: a short breathy whisper-shout of effort, heavily reverberated, slightly
-reversed tail. 0.8 seconds, separate takes.
+The trapped echo of a long-dead swordsman: a short breathy whispered battle exhale, heavily reverberated, with a
+reversed ghostly tail that repeats once, softer. Spectral, sad. No words, no scream.
 ```
 
-### V5. Golem de Cristal — `V5_golem_*`
+### V5. Golem de Cristal — `V5_golem_*` · 1,1 s
 ```
-Heavy golem of rock and crystal: grinding stone movement and a deep strained rumble for an attack wind-up. 1 second,
-separate takes.
+A heavy golem of rock and crystal preparing a slam: grinding stone joints, a deep strained rumble and crystal shards
+chiming as it moves. Massive, slow. No voice, no metal.
 ```
 
-### V6. Sombra do Eco (Fase 3) — `V6_sombra_*`
+### V6. Sombra do Eco (Fase 3) — `V6_sombra_*` · 0,8 s
+A Sombra é o **som do Vagante invertido e abafado**.
 ```
-A dark shadow version of a soul fragment: a muffled reversed breath and a low distorted whisper, as if heard
-underwater, for attack wind-ups. 0.8 seconds, separate takes.
+A dark shadow copy of a wandering soul preparing to strike: a muffled reversed breath and a low distorted whisper as
+if heard underwater, with a faint ash crackle. Ghostly, wrong, unsettling. No words, no scream, no music.
 ```
+Desfazer (2,5 s): `A shadow made of ash dissolving: soft crumbling ash, a reversed whisper fading, then a pure glass tone rising from it and echoing away. No words, no music.`
