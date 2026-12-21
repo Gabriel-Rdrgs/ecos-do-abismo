@@ -516,8 +516,8 @@ func _ruinas_light(pos: Vector2, col: Color, energy: float, radius: float, flick
 ## - Marcas de arena entalhadas na face do chão (ArenaFloorMarks): medalhão de runas no centro e riscos de lâmina.
 ## - Facho de luz pela fresta do teto e a glaive cravada no centro (LoreStone "ruinas_glaive_guardiao"): só depois
 ##   da vitória. O estandarte do meio cai na vitória.
-## - Sacada no alto da parede direita (linha -3, cols 33-39) com um Fragmento de Memória: só com o Pulo Duplo
-##   (do Pântano). Da laje da direita, o pulo simples chega à linha -1,3; a sacada pede a linha -3.
+## - Sacada no alto da parede direita (linha -5, cols 33-39) com um Fragmento de Memória: só com o Pulo Duplo
+##   (do Pântano). Subiu da linha -3 para a -5 (21/12): quicar (pogo) no Guardião chegava na -3.
 func guardiao_arena(boss: Node2D) -> void:
 	var gate: Node = inst("res://scenes/world/boss_gate.tscn", room, "GradeDaArena", Vector2(8, fy(4) - 64))
 	gate.set_script(load("res://scripts/world/vila_arena_gate.gd"))
@@ -544,7 +544,7 @@ func guardiao_arena(boss: Node2D) -> void:
 	art.set_script(load("res://scripts/world/guardiao_glaive.gd"))
 	own(art, glaive)
 	glaive.move_child(art, 0)
-	deco("deco_entulho.png", cx(34), fy(-3)) # a sacada quebrada (na beirada; o Fragmento fica à vista, na col. 37)
+	deco("deco_entulho.png", cx(34), fy(-5)) # a sacada quebrada (na beirada; o Fragmento fica à vista, na col. 37)
 	var arena := Node2D.new()
 	arena.name = "ArenaDoGuardiao"
 	arena.set_script(load("res://scripts/world/guardiao_arena.gd"))
