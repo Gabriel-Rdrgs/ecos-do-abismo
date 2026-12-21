@@ -23,6 +23,7 @@ Músicas geradas pelo dev com IA (prompts em `docs/05_ai_handoffs/prompts_audio.
 - **"Beneath the Dripping Bough"** (M5, 21/12) — música e capa geradas pelo dev; ferramenta: _a anotar_. No jogo: música do Pântano (`pantano_galho_que_goteja.ogg`, quando a área entrar) e Extras.
 - **"Beneath Withered Crowns"** (M6, 21/12) — música gerada pelo dev; ferramenta: _a anotar_. No jogo: música do Vale dos Colossos (`vale_coroas_murchas.ogg`, quando a área entrar) e Extras.
 - **"Iron Toll in the Twilight"** (M9, 21/12) — música e capa geradas pelo dev; ferramenta: _a anotar_. No jogo: tela inicial (`titulo_sino_de_ferro.ogg`) e Extras.
+- **"Letters to a Buried King"** (M10, 21/12) — música e capa geradas pelo dev; ferramenta: _a anotar_. No jogo: visão das Ruínas (`visao_ruinas.ogg`) e Extras.
 
 Efeitos gerados pelo dev com IA (originais em `assets/source/audio_ia/efeitos/`):
 - **S1 pegar item** — ElevenLabs Sound Effects (21/12, 2ª tentativa); plano: _a anotar_. No jogo: `assets/audio/sfx/ia_pickup.wav`.

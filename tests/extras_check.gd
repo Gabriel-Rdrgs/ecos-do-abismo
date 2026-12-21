@@ -56,6 +56,9 @@ func _check_data() -> void:
 	var music: Dictionary = am.get("MUSIC")
 	var amb: Dictionary = am.get("AMBIENCE")
 	check(amb[&"cavernas"]["music"] == &"cavernas", "Cavernas: tocam a música própria (M1)")
+	var vis := load("res://data/cutscenes/visao_ruinas.tres") as CutsceneData
+	check(vis.music == &"visao_ruinas" and music.has(&"visao_ruinas") and not bool(music[&"visao_ruinas"].get("loop", true)),
+		"Visão das Ruínas: toca a M10, uma vez só (sem laço)")
 	var cav := load(str(music[&"cavernas"]["file"])) as AudioStream
 	check(cav != null and float(music[&"cavernas"]["loop_offset"]) < cav.get_length() - 30.0,
 		"Cavernas: o laço volta para dentro do arquivo")

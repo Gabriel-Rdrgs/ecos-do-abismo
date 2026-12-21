@@ -64,7 +64,7 @@ const AMBIENCE: Dictionary = {
 		"music": &"cavernas",
 	},
 }
-## Músicas em laço: id -> { file (.ogg), volume (dB), loop_offset (s: para onde o laço volta) }.
+## Músicas em laço: id -> { file (.ogg), volume (dB), loop_offset (s: para onde o laço volta), loop (falso = uma vez) }.
 ## Origem e licença em CREDITS.md. A das Ruínas fica baixa: o vento e os sons vêm na frente.
 ## As do Guardião são cortes de "Laments of the War" (fase 1: sem a orquestra; fase 2: orquestral),
 ## feitos em compassos inteiros de 6 s (ver docs/02_technical/tech_design.md, Áudio).
@@ -72,6 +72,8 @@ const MUSIC: Dictionary = {
 	&"ruinas": { "file": "res://assets/audio/music/ruinas_lamentos.ogg", "volume": -19.0 },
 	# M9 (IA, dev) "Iron Toll in the Twilight", 60 BPM: introdução 0–38 s uma vez; laço 41–102 s (tools/audio/build_music.py)
 	&"titulo": { "file": "res://assets/audio/music/titulo_sino_de_ferro.ogg", "volume": -14.0, "loop_offset": 41.0 },
+	# M10 (IA, dev) "Letters to a Buried King": música da visão das Ruínas, sem laço (acompanha os quadros e some)
+	&"visao_ruinas": { "file": "res://assets/audio/music/visao_ruinas.ogg", "volume": -6.0, "loop": false },
 	&"santuario": { "file": "res://assets/audio/music/santuario_catedral.ogg", "volume": -15.0 },
 	&"guardiao_1": { "file": "res://assets/audio/music/guardiao_fase1.ogg", "volume": -4.0, "loop_offset": 11.98 },
 	&"guardiao_2": { "file": "res://assets/audio/music/guardiao_fase2.ogg", "volume": -4.0 },
@@ -444,7 +446,7 @@ func play_music(id: StringName, fade: float = 2.0) -> void:
 		push_warning("[AudioManager] música não encontrada: %s" % info["file"])
 		return
 	ogg = ogg.duplicate() as AudioStreamOggVorbis
-	ogg.loop = true
+	ogg.loop = bool(info.get("loop", true)) # música de cena (visão) toca uma vez e some
 	ogg.loop_offset = float(info.get("loop_offset", 0.0))
 	_music_active = 1 - _music_active
 	var next := _music[_music_active]

@@ -20,6 +20,12 @@ const TRACKS: Array[Dictionary] = [
 		"cover": "res://assets/ui/extras/capas/iron_toll_in_the_twilight.png",
 	},
 	{
+		"title": "Letters to a Buried King",
+		"where": "Visão das Ruínas (sala 9, ao pegar o Dash)",
+		"file": "res://assets/audio/music/extras/visao_ruinas.ogg",
+		"cover": "res://assets/ui/extras/capas/letters_to_a_buried_king.png",
+	},
+	{
 		"title": "A Well of Silent Glass",
 		"where": "Cavernas de Cristal",
 		"file": "res://assets/audio/music/extras/cavernas_poco_de_vidro.ogg",

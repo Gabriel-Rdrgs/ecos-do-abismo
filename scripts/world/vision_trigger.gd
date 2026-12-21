@@ -93,6 +93,8 @@ func _open_vision() -> void:
 ## A visão acabou e a tela está preta: o jogo volta a rodar por baixo.
 func _on_vision_black() -> void:
 	get_tree().paused = false
+	if cutscene.music != &"":
+		AudioManager.resume_area_music(3.0) # a música da visão acabou (ou foi pulada): volta a da área
 
 ## A tela clareou: ele se levanta.
 func _on_vision_closed() -> void:

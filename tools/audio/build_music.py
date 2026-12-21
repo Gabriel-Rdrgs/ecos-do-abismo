@@ -24,7 +24,8 @@ SRC = os.path.join(ROOT, "assets", "source", "audio_ia", "musica")
 OUT = os.path.join(ROOT, "assets", "audio", "music")
 
 # Cada faixa: src (mp3 original), start/end (corte, s no original; None = do começo / até o fim),
-# loop (s no original para onde o laço volta; None = sem laço, só Extras), xfade (s de fusão) e mode:
+# loop (s no original para onde o laço volta; None = sem laço), xfade (s de fusão), env (sem laço: pontos (s, dB)
+# de volume, para uma música de cena que acompanha os quadros) e mode:
 #  "head": o fim recebe por cima o começo do laço (loop → loop+xfade); loop_offset = loop + xfade (texturas, M1);
 #  "pre":  o fim recebe por cima o que vem ANTES do laço (loop−xfade → loop); loop_offset = loop. Para cortes em
 #          cima do compasso (chefes): o laço recomeça exatamente no tempo forte, sem borrar o ataque.
@@ -63,6 +64,11 @@ TRACKS: dict[str, dict] = {
     # 102 s é o mais parecido com o de 38 s (64 batidas depois), e o final que some (111 s em diante) fica nos Extras.
     "titulo_sino_de_ferro": {"src": "M9_titulo_Iron_Toll_in_the_Twilight.mp3", "end": 102.0, "loop": 38.0,
                              "xfade": 3.0, "mode": "head"},
+    # M10 Visão das Ruínas (sem laço): terna até 31,5 s, explode em 32,0 s e fica forte até ~61 s. A cena tem ~47 s
+    # e o grito ("...e gritou com todas as bocas") começa em 23,9 s: o corte começa em 7,5 s (pausa entre frases),
+    # então a explosão cai em 24,5 s; depois baixa 8 dB até 40 s (os quadros de luto) e some até 48,5 s.
+    "visao_ruinas": {"src": "M10_visao_ruinas_Letters_to_a_Buried_King.mp3", "start": 7.5, "end": 56.0,
+                     "env": [(0.0, 0.0), (30.0, 0.0), (40.0, -8.0), (48.5, -60.0)]},
 }
 
 # Versão inteira (como o dev ouviu ao gerar) para a tela Extras → Trilha sonora: assets/audio/music/extras/.
@@ -74,6 +80,7 @@ EXTRAS: dict[str, str] = {
     "pantano": "M5_pantano_beneath_the_dripping_bough.mp3",
     "vale": "M6_vale_beneath_withered_crowns.mp3",
     "titulo": "M9_titulo_Iron_Toll_in_the_Twilight.mp3",
+    "visao_ruinas": "M10_visao_ruinas_Letters_to_a_Buried_King.mp3",
 }
 
 
@@ -100,6 +107,13 @@ def make_loop(x: np.ndarray, start: float, loop: float, end: float, xfade: float
     return y, offset
 
 
+def apply_env(y: np.ndarray, env: list[tuple[float, float]]) -> np.ndarray:
+    """Volume ao longo do tempo: pontos (s no arquivo novo, dB), ligados em linha reta; o último em -60 dB = some."""
+    t = np.arange(len(y)) / SR
+    db = np.interp(t, [p[0] for p in env], [p[1] for p in env])
+    return y * (10 ** (db / 20.0))[:, None]
+
+
 def main() -> None:
     only = set(sys.argv[1:])
     for name, tr in TRACKS.items():
@@ -112,7 +126,9 @@ def main() -> None:
             y, offset = make_loop(x, start, float(tr["loop"]), end, float(tr["xfade"]), str(tr["mode"]))
             print(f"{name}: {len(y) / SR:.2f} s, loop_offset = {offset:.3f}")
         else:
-            y = x[int(start * SR):int(end * SR)]
+            y = x[int(start * SR):int(end * SR)].copy()
+            if tr.get("env"):
+                y = apply_env(y, tr["env"])
             print(f"{name}: {len(y) / SR:.2f} s, sem laço")
         save_ogg(y, os.path.join(OUT, name + ".ogg"))
     os.makedirs(os.path.join(OUT, "extras"), exist_ok=True)

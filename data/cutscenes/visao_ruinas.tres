@@ -222,3 +222,4 @@ script = ExtResource("1_51uoh")
 id = "visao_ruinas"
 shots = Array[ExtResource("2_2xirf")]([SubResource("Resource_ncvle"), SubResource("Resource_8powv"), SubResource("Resource_g3qc0"), SubResource("Resource_12otp"), SubResource("Resource_8q7fi"), SubResource("Resource_dljjq")])
 fade_out = 1.4
+music = &"visao_ruinas"
