@@ -279,7 +279,9 @@ Uma fase por sessão, nesta ordem. Fases 1 e 2: bateria completa antes do commit
   - [x] M4 Carrasco: "The Chainbound King" — fase 1 (marcha) e fase 2 (da entrada brutal), troca no meio-ciclo da bateria
   - [x] M5 Pântano: "Beneath the Dripping Bough" — pronta no `AudioManager` (`&"pantano"`) e nos Extras
   - [ ] **Ligar a M5 quando a área existir** (`feat/pantano`): no `AMBIENCE[&"pantano"]`, `"music": &"pantano"` (o `extras_check` confere)
-  - [ ] M6 Vale — esperando o dev
+  - [x] M6 Vale: "Beneath Withered Crowns" — pronta no `AudioManager` (`&"vale"`) e nos Extras
+  - [ ] **Ligar a M6 quando a área existir**: no `AMBIENCE[&"vale"]`, `"music": &"vale"` (o `extras_check` confere)
+  - [ ] Capa da M6: o vídeo veio só com uma animação de partículas; nos Extras está um quadro dela (provisória)
   - [ ] Capa da M2 com o título errado escrito pela IA ("In-ash of…"): trocar quando o dev refizer as capas
 - [ ] S5: interface e cutscenes
 

@@ -4,7 +4,7 @@ extends SceneTree
 ## Como rodar (na raiz do projeto):
 ##     godot --headless --path . -s res://tests/extras_check.gd
 ## Confere:
-## - a música das Cavernas (M1) ligada à área, com o laço dentro do arquivo; a do Pântano (M5) pronta (e ligada,
+## - a música das Cavernas (M1) ligada à área, com o laço dentro do arquivo; a do Pântano (M5) e a do Vale (M6) prontas (e ligadas,
 ##   quando a área existir);
 ## - o Lapidário, o Cristal Vivo e o Carrasco com as duas fases da M2, M3 e M4;
 ## - toda faixa de SoundtrackData tem título, onde toca, arquivo .ogg e capa quadrada que carregam;
@@ -64,6 +64,11 @@ func _check_data() -> void:
 		"Pântano: música pronta (M5), com o laço dentro do arquivo")
 	if amb.has(&"pantano"):
 		check(amb[&"pantano"]["music"] == &"pantano", "Pântano: a área toca a M5")
+	var vale := load(str(music[&"vale"]["file"])) as AudioStream
+	check(vale != null and float(music[&"vale"]["loop_offset"]) < vale.get_length() - 30.0,
+		"Vale: música pronta (M6), com o laço dentro do arquivo")
+	if amb.has(&"vale"):
+		check(amb[&"vale"]["music"] == &"vale", "Vale: a área toca a M6")
 	# Lapidário (M2) e Cristal Vivo (M3): duas fases próprias, ligadas na cena
 	for id: StringName in [&"lapidario_1", &"lapidario_2", &"cristal_vivo_1", &"cristal_vivo_2", &"carrasco_1", &"carrasco_2"]:
 		var st := load(str(music[id]["file"])) as AudioStream

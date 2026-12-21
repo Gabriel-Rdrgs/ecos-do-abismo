@@ -43,6 +43,12 @@ const TRACKS: Array[Dictionary] = [
 		"file": "res://assets/audio/music/extras/pantano.ogg",
 		"cover": "res://assets/ui/extras/capas/beneath_the_dripping_bough.png",
 	},
+	{
+		"title": "Beneath Withered Crowns",
+		"where": "O Vale dos Colossos",
+		"file": "res://assets/audio/music/extras/vale.ogg",
+		"cover": "res://assets/ui/extras/capas/beneath_withered_crowns.png", # provisória: o vídeo não tinha capa
+	},
 ]
 
 static func count() -> int:

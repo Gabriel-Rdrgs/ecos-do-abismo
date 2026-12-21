@@ -55,6 +55,10 @@ TRACKS: dict[str, dict] = {
     # 96 batidas depois dele. O final que some (101 s em diante) fica só nos Extras.
     "pantano_galho_que_goteja": {"src": "M5_pantano_beneath_the_dripping_bough.mp3", "end": 87.57, "loop": 0.3,
                                  "xfade": 3.0, "mode": "head"},
+    # M6 Vale, 72 BPM: a introdução (0 → 41 s) cresce uma vez; o laço 41,1 → 121,1 tem 96 batidas e as duas
+    # pontas com o mesmo ritmo e timbre. O final que some (132 s em diante) fica só nos Extras.
+    "vale_coroas_murchas": {"src": "M6_vale_beneath_withered_crowns.mp3", "end": 121.1, "loop": 41.1,
+                            "xfade": 3.0, "mode": "head"},
 }
 
 # Versão inteira (como o dev ouviu ao gerar) para a tela Extras → Trilha sonora: assets/audio/music/extras/.
@@ -64,6 +68,7 @@ EXTRAS: dict[str, str] = {
     "cristal_vivo": "M3_cristal_vivo_liturgy_of_the_pierced_light.mp3",
     "carrasco": "M4_carrasco_the_chainbound_king.mp3",
     "pantano": "M5_pantano_beneath_the_dripping_bough.mp3",
+    "vale": "M6_vale_beneath_withered_crowns.mp3",
 }
 
 
