@@ -349,14 +349,20 @@ func _check_reward() -> void:
 	check(got, "Garra: o player ganhou a habilidade")
 	check(FileAccess.get_file_as_string(SAVE).contains("\"garra\""), "Garra: vai no save")
 	var started := false
+	var vision_music := false
+	var audio: Node = root.get_node("AudioManager")
 	for i in 60 * 40:
 		await _tick_paused()
 		if is_instance_valid(visao) and bool(visao.call("has_started")):
 			started = true
+		if paused and audio.call("music_id") == &"visao_cavernas":
+			vision_music = true
 		if started and not paused and not bool(p.get("transition").get("is_active")):
 			break
 	check(started, "Visão das Cavernas: toca depois da cerimônia da Garra")
 	check(not paused and not bool(p.get("transition").get("is_active")), "Visão das Cavernas: no fim o controle volta")
+	check(vision_music, "Visão das Cavernas: toca a música dela (Beneath the Still Stone)")
+	check(audio.call("music_id") == &"cavernas", "Visão das Cavernas: no fim volta a música da área")
 	# voltando à sala
 	await _enter("cavernas_07_coracao.tscn", "do_coracao")
 	check(not current_scene.has_node("Enemies/CristalVivo"), "Cristal Vivo: voltando à sala, ele não está mais lá")
