@@ -55,8 +55,11 @@ def build(sheet_name: str, strip: str) -> None:
         row = meta["rows"]["cling"]["row"]
     else:
         row = max(r["row"] for r in meta["rows"].values()) + 1
-    sheet = Image.new("RGBA", (cw * COLUMNS, ch * (row + 1)), (0, 0, 0, 0))
+    # mantém as linhas que vêm depois da "cling" (ex.: mercy_carrasco na 21 da espada); só a linha dela é refeita
+    sheet = Image.new("RGBA", (cw * COLUMNS, ch * max(row + 1, old.height // ch)), (0, 0, 0, 0))
     sheet.alpha_composite(old.crop((0, 0, cw * COLUMNS, ch * row)), (0, 0))
+    if old.height // ch > row + 1:
+        sheet.alpha_composite(old.crop((0, ch * (row + 1), cw * COLUMNS, old.height)), (0, ch * (row + 1)))
 
     s = STAND_PX / STAND_H
     parts = split_frames(key_color(SRC / strip, TEAL, MAGENTA), 3, keep_y=True)

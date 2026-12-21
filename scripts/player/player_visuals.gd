@@ -34,17 +34,24 @@ const HEAVY_FIRST_FRAME := 84
 const HEAVY_SLASH_SCALE := 1.55
 const HEAVY_SLASH_OFFSET := Vector2(44, -10)
 ## Golpe de misericórdia: quadros de cada cena ("mercy_" + tipo do inimigo) e qual deles é o impacto
-## (a lâmina entra). Linhas mercy_oco (15), mercy_mariposa (16) e mercy_guardiao (17) da folha.
+## (a lâmina entra). Linhas mercy_oco (15), mercy_mariposa (16), mercy_guardiao (17) e, só na folha da espada,
+## mercy_carrasco (21; tools/levels/vila/processar_misericordia_carrasco.py).
 const MERCY_FRAMES: Dictionary = {
 	&"oco": [[90, 91, 92, 93, 94, 95], 3], # agarra, puxa, estoca, crava, chuta, guarda
 	&"mariposa": [[96, 97, 98, 99, 100, 101], 3], # agacha, salta e agarra, ergue, corta, pousa, guarda
 	&"guardiao": [[102, 103, 104, 105, 106, 107], 3], # corre, salta, no alto, crava, mortal, pousa
+	&"carrasco": [[126, 127, 128, 129, 130, 131], 3], # chega, sobe no joelho, agarra o capuz, crava, salta, guarda
 }
+## Cena de quem a folha da arma não tem (o machado e as Lâminas só têm as três primeiras).
+const MERCY_FALLBACK: Dictionary = { &"carrasco": &"guardiao" }
 ## Salto extra (px no jogo, por quadro: x = para a frente, y = para cima) somado ao desenho: o Guardião
 ## é alto e, só com o salto da tira, a lâmina entrava na coxa dele, longe do corpo; assim ela entra no
 ## peito, e o mortal para trás devolve o player ao lugar. Quem não está aqui fica parado.
 const MERCY_LIFT: Dictionary = {
 	&"guardiao": [Vector2(0, 0), Vector2(14, 18), Vector2(26, 32), Vector2(30, 34), Vector2(12, 20), Vector2(0, 0)],
+	# na tira do Carrasco o Vagante sobe menos (pisa no joelho dele): o salto extra repõe a diferença para a
+	# lâmina entrar na mesma altura que a cena do Guardião levava
+	&"carrasco": [Vector2(0, 0), Vector2(14, 19), Vector2(26, 39), Vector2(30, 39), Vector2(12, 27), Vector2(0, 0)],
 }
 
 ## Parry: linha 18 da folha (quadros 108–112, tira do dev). Guarda = 108; aparou = a lâmina varre
@@ -348,7 +355,10 @@ func _on_parry_finished() -> void:
 ## Golpe de misericórdia: monta a animação no tempo deste inimigo (quadros até o impacto espalhados
 ## até mercy_impact_time; os outros até 80% da cena; o último fica até o fim) e toca como cena.
 func _on_mercy_started(enemy: EnemyBase) -> void:
-	var spec: Array = MERCY_FRAMES.get(enemy.mercy_kind, MERCY_FRAMES[&"oco"])
+	var kind: StringName = enemy.mercy_kind if MERCY_FRAMES.has(enemy.mercy_kind) else &"oco"
+	if int((MERCY_FRAMES[kind][0] as Array).max()) >= sprite.hframes * sprite.vframes:
+		kind = MERCY_FALLBACK.get(kind, &"oco")
+	var spec: Array = MERCY_FRAMES[kind]
 	var frames: Array = spec[0]
 	var hit: int = spec[1]
 	var anim := Animation.new()
@@ -361,13 +371,13 @@ func _on_mercy_started(enemy: EnemyBase) -> void:
 		var time := enemy.mercy_impact_time * i / maxf(hit, 1) if i <= hit \
 			else enemy.mercy_impact_time + after * (i - hit) / maxf(frames.size() - 1 - hit, 1)
 		anim.track_insert_key(t, time, frames[i])
-		if MERCY_LIFT.has(enemy.mercy_kind) and _weapon().mercy_lift:
+		if MERCY_LIFT.has(kind) and _weapon().mercy_lift:
 			if i == 0:
 				_add_lift_track(anim)
-			var lift: Vector2 = MERCY_LIFT[enemy.mercy_kind][i]
+			var lift: Vector2 = MERCY_LIFT[kind][i]
 			anim.track_insert_key(anim.get_track_count() - 1, time,
 				_sprite_rest + Vector2(lift.x * player.facing_direction, -lift.y))
-	var anim_name := StringName("mercy_" + String(enemy.mercy_kind))
+	var anim_name := StringName("mercy_" + String(kind))
 	var library := animation_player.get_animation_library(&"")
 	if library.has_animation(anim_name):
 		library.remove_animation(anim_name)

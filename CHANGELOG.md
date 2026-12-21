@@ -2,6 +2,16 @@
 
 ## [Unreleased]
 
+### Arte — últimas tiras (21/12)
+- **O Guardião anda de verdade:** chegou a 2ª metade do andar (G3b). O andar tem agora 8 quadros (duas linhas da folha,
+  `walk` + `walk_b`); antes a 1ª metade repetia em laço, com a mesma perna sempre na frente.
+- **Misericórdia própria contra o Carrasco (M1):** com a espada, o Vagante sobe no joelho do gigante, agarra o capuz e
+  crava a lâmina (linha 21 da folha, quadros 126–131; `tools/levels/vila/processar_misericordia_carrasco.py`). O
+  Carrasco usa `mercy_kind = carrasco`; o machado e as Lâminas, que não têm essa cena, usam a do Guardião
+  (`PlayerVisuals.MERCY_FALLBACK`). A folha da espada tem 22 linhas (a 20 fica vazia de propósito).
+- **Sombra do Eco desfazendo-se (SB8):** tira guardada em `assets/source/sombra/` para a Fase 3.
+- `processar_garra.py` agora mantém as linhas que vêm depois da "cling".
+
 ### Som — Extras e trilha sonora (21/12)
 - **Tela "Extras" no título:** a Trilha sonora do jogo, com a capa de cada música, o título, onde ela toca e o tempo. Escolher toca do começo; apertar de novo pausa e continua; no fim passa para a próxima. Esc/B volta.
 - **Primeira música gerada pelo dev:** "Longing in the Nave" (M0, tema do Eco; catedral em ruínas, 53 s), com a capa tirada do vídeo. Por enquanto só nos Extras.

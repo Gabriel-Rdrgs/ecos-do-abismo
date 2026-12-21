@@ -292,7 +292,7 @@ func _check_v4() -> void:
 	check(str(stone.call("verb")) == "Olhar", "pedra: \"Olhar\" com o Carrasco vivo")
 	weapons.call("from_dict", {}) # como quem chega aqui só com a espada
 	var sprite: Sprite2D = p.get_node("Sprite2D")
-	check(sprite.texture.resource_path.ends_with("ecovagante_sheet.png") and sprite.vframes == 20,
+	check(sprite.texture.resource_path.ends_with("ecovagante_sheet.png") and sprite.vframes == 22,
 		"de volta à espada: a folha da espada (20 linhas)")
 	var boss: Node = current_scene.get_node("Carrasco")
 	(boss.get_node("HurtBox") as Area2D).call("take_damage", 5000, Vector2.INF)

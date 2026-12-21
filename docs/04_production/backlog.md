@@ -172,7 +172,7 @@ Itens organizados por prioridade e área. Cada item deve ser pequeno o suficient
 - [ ] Criar primeiro encontro guiado
 - Guardião das Sombras (chefe; golpes, fases e avisos em `docs/05_ai_handoffs/prompts_arte_guardiao.md`)
   - [x] Prompts de arte G1–G12 (cavaleiro com glaive; golpe largo, investida, corte ascendente anti-pogo, 2 fases, passo de sombra; 4–10 quadros por golpe)
-  - [x] Gerar as artes G1–G12 (desenvolvedor) — falta só a G3b (2ª metade do andar; o jogo usa a 1ª metade em laço)
+  - [x] Gerar as artes G1–G12 (desenvolvedor) — a G3b (2ª metade do andar) chegou em 21/12: o andar tem 8 quadros
   - [x] Recortar a folha e montar a cena do chefe com a IA (avisos longos, castigo largo, regra anti-pogo) — `scenes/enemy/boss_guardiao.tscn`, teste `tests/boss_guardiao_check.gd`
   - [x] 1ª rodada de ajuste (dev: "fácil demais"): mais vida, alcance maior, sorteio de golpes, golpe carregado com onda, investida dupla, passo de sombra que sai golpeando
   - [x] 2ª rodada: ~20% mais rápido (andar, avisos, recuperações, investida)
@@ -284,6 +284,8 @@ Uma fase por sessão, nesta ordem. Fases 1 e 2: bateria completa antes do commit
   - [x] 2ª tentativa de C8 misericórdia, C9 acertar a magia, C10 morte (5,7 s, com o silêncio do meio cortado) e C11 volta do espinho (o pé cai quando o Vagante reaparece): **combate completo**
   - [x] Guardião (21/12): G3 golpe no chão, G5 onda, G6 troca de fase, G7 afundar e G8 morte (`ia_guardiao_*.wav`)
   - [x] 2ª tentativa de G1 preparo (pedra rangendo) e G4 carregar energia (vidro subindo); o G2 golpe no ar veio grave de novo e foi montado com o golpe forte do Vagante (C6) uma quarta abaixo + o grave do G2: **conjunto do Guardião completo**
+  - [x] Últimas 3 tiras de `prompts_faltando.md` (21/12): andar do Guardião completo (G3b), misericórdia própria contra o
+    Carrasco (M1, só a espada; machado e Lâminas seguem com a do Guardião) e a Sombra desfazendo-se (SB8, guardada para a Fase 3)
   - [x] Vozes V1–V6 (21/12), por cima do preparo que já existia (`with`): Carrasco (esforço; a morte troca a gravação), Lapidário, Cristal Vivo (despertar e troca de fase), Eco Retido, Golem; a Sombra (V6, voz e desfazer) fica guardada em `sombra_voice`/`sombra_dissolve` até a Fase 3
 - [ ] S4: músicas (Cavernas, Lapidário, Cristal Vivo, Carrasco, tema do Eco, Pântano, Vale) — **esperando o dev gerar M0–M6**
   - [x] Tela **Extras → Trilha sonora** no título (capa, título, onde toca, tempo; toca inteira e passa para a próxima) — `extras_check`

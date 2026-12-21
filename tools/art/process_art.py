@@ -398,7 +398,7 @@ def build_oco_sheet() -> None:
 # Guardião das Sombras (chefe). Todas as tiras vieram no mesmo tamanho (2000 x 857) e na mesma escala:
 # o cavaleiro em pé mede GUARD_STAND_SRC px. Cada quadro é alinhado pelo pé (o ponto mais baixo do desenho).
 # (nome na folha, arquivo, quadros, âncora horizontal: "feet" = pernas, "head" = elmo/ombros)
-# Falta só G3b (2ª metade do andar): o jogo toca a 1ª metade do andar em laço.
+# O andar tem 8 quadros, em duas tiras (G3a, G3b) e duas linhas (a folha tem 5 colunas): walk + walk_b.
 GUARD_ANIMS = [
     ("idle", "guardiao_idle_tira.jpg", 5, "feet"),
     ("walk", "guardiao_andar_a_tira.jpg", 4, "feet"),
@@ -424,12 +424,13 @@ GUARD_ANIMS = [
     ("stagger", "guardiao_atordoado_tira.jpg", 4, "feet"),  # postura quebrada: 1-2 tranco, 3-4 em laço
     ("mercy_fall", "guardiao_misericordia_queda_tira.jpg", 5, "feet"),  # golpe de misericórdia: cai de joelhos
     ("mercy_getup", "guardiao_misericordia_levanta_tira.jpg", 4, "feet"),  # levanta e retoma a glaive
+    ("walk_b", "guardiao_andar_b_tira.jpg", 4, "feet"),  # 2ª metade do andar (G3b); linha nova no fim
 ]
 GUARD_STAND_SRC = 755   # altura do cavaleiro em pé nas tiras (idle)
 GUARD_STAND_PX = 192    # na folha (o jogo desenha a 0,5: 96 px = 3 tiles)
 GUARD_COLUMNS = 5
 # Tiras que vieram em outra escala (2000x500): altura do cavaleiro em pé nelas.
-GUARD_STAND_SRC_BY_ANIM = {"stagger": 435, "mercy_fall": 340, "mercy_getup": 445}
+GUARD_STAND_SRC_BY_ANIM = {"stagger": 435, "mercy_fall": 340, "mercy_getup": 445, "walk_b": 450}
 # Quadros que descem (px da folha) abaixo do apoio pelo pé: ajoelhado, quem encostava na linha era a
 # glaive deitada (mais baixa no desenho por causa da perspectiva) e os joelhos ficavam no ar.
 GUARD_DY_BY_ANIM = {"mercy_fall": [0, 0, 6, 24, 20], "mercy_getup": [21, 2, 0, 0]}

@@ -95,6 +95,10 @@
     "mercy_getup": {
       "row": 22,
       "frames": 4
+    },
+    "walk_b": {
+      "row": 23,
+      "frames": 4
     }
   }
 }

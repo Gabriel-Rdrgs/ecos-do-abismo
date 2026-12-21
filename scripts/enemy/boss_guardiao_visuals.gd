@@ -25,13 +25,14 @@ const ROWS: Dictionary = {
 	&"charge_stop": [9, 4], &"rise_windup": [10, 4], &"rise": [11, 4], &"backhand": [12, 4],
 	&"phase_down": [13, 5], &"phase_up": [14, 5], &"sink": [15, 5], &"emerge": [16, 5],
 	&"hurt": [17, 3], &"death_a": [18, 5], &"death_b": [19, 5], &"stagger": [20, 4],
-	&"mercy_fall": [21, 5], &"mercy_getup": [22, 4],
+	&"mercy_fall": [21, 5], &"mercy_getup": [22, 4], &"walk_b": [23, 4],
 }
-## Animações do jogo: [linha da folha, quadros usados, peso de cada quadro, em laço].
+## Animações do jogo: [linha da folha, quadros usados, peso de cada quadro, em laço, (opcional) mais quadros de
+## outra linha: [linha, quadros]]. O andar tem 8 quadros em duas linhas (a folha só tem 5 colunas).
 ## O peso diz quanto cada quadro fica na tela em relação aos outros.
 const ANIMS: Dictionary = {
 	&"idle": [&"idle", [0, 1, 2, 3, 4], [], true],
-	&"walk": [&"walk", [0, 1, 2, 3], [], true], # falta a 2ª metade do andar (G3b): 4 quadros em laço
+	&"walk": [&"walk", [0, 1, 2, 3], [], true, [&"walk_b", [0, 1, 2, 3]]], # 1ª metade (G3a) + 2ª (G3b)
 	&"turn": [&"turn", [0, 1, 2], [], false],
 	&"sweep_windup": [&"sweep_windup", [0, 1, 2, 3, 4], [], false],
 	&"sweep": [&"sweep", [0, 1, 2, 3], [1, 1.4, 1, 1], false],
@@ -115,16 +116,20 @@ static func build_frames() -> SpriteFrames:
 	frames.remove_animation(&"default")
 	for anim_name: StringName in ANIMS:
 		var spec: Array = ANIMS[anim_name]
-		var row: int = ROWS[spec[0]][0]
 		var weights: Array = spec[2]
 		frames.add_animation(anim_name)
 		frames.set_animation_loop(anim_name, spec[3])
 		frames.set_animation_speed(anim_name, LOOP_FPS.get(anim_name, 1.0))
-		var used: Array = spec[1]
-		for i: int in used.size():
+		var cells: Array = [] # [linha, coluna] de cada quadro, na ordem
+		for col: int in spec[1]:
+			cells.append([ROWS[spec[0]][0], col])
+		if spec.size() > 4:
+			for col: int in spec[4][1]:
+				cells.append([ROWS[spec[4][0]][0], col])
+		for i: int in cells.size():
 			var atlas := AtlasTexture.new()
 			atlas.atlas = SHEET
-			atlas.region = Rect2(used[i] * CELL.x, row * CELL.y, CELL.x, CELL.y)
+			atlas.region = Rect2(cells[i][1] * CELL.x, cells[i][0] * CELL.y, CELL.x, CELL.y)
 			frames.add_frame(anim_name, atlas, float(weights[i]) if i < weights.size() else 1.0)
 	return frames
 
