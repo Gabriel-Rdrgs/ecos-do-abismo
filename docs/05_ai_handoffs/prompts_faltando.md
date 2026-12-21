@@ -4,13 +4,14 @@ Só os prompts dos assets que **ainda não chegaram**, todos num lugar só (copi
 item chegar e entrar no jogo, o agente apaga ele daqui.
 
 **Já está no jogo:** as músicas M0–M6 e M9–M15, os efeitos S1–S9, C1–C13, G1–G8, U1–U4, V1–V6 e todas as imagens dos
-documentos de prompts. Falta só o que está abaixo: o golpe leve e o pogo, que ainda usam gravações antigas (o dev pediu
+documentos de prompts. Falta só o que está abaixo: o golpe leve, o pogo e a Mariposa, que ainda usam gravações antigas (o dev pediu
 para trocar, 21/12).
 
 | # | O quê | Ferramenta | Quantos arquivos |
 |---|---|---|---|
 | 1 | C14 Ataque leve (`swing`) | ElevenLabs | 3 |
 | 2 | C15 Pogo, preciso e fraco (`pogo`, `pogo_soft`) | ElevenLabs | 2 + 2 |
+| 3 | C16 Mariposa de Cinza: aviso, mergulho e morte | ElevenLabs | 2 + 2 + 2 |
 
 **Fica de fora daqui** (não é geração por IA ou ainda não tem prompt): M7 e M8 (chefes do Pântano e do Vale, quando
 eles existirem), os sussurros em latim gravados por você (`sussurros_latim.md`) e a capa da M2, que veio com o título
@@ -41,4 +42,20 @@ A sword tip striking down on a hard shell, then bouncing up: a crisp sharp tick 
 **Fraco** (quicou de raspão) · **0,45 s** · salvar `C15_pogo_soft_v1…`
 ```
 A sword tip glancing down off soft ground and bouncing up: a dull muffled tap, a soft short upward swish of cloth and air. Dry, close, quiet. No ring, no voice. 0.45 seconds.
+```
+
+### 3. Mariposa de Cinza (C16) · força **0,7** · gere 4 de cada, guarde 2
+Asas de pó e cinza, chiado seco: nada de pássaro, morcego ou inseto de verão.
+
+**Aviso do mergulho** · id `moth_windup` · **0,5 s** (o tempo exato do aviso no jogo) · salvar `C16_mariposa_aviso_v1…`
+```
+A large ash moth rearing up before a dive: dry dusty wings flaring with a papery rustle, a thin raspy hissing screech rising, ash puffing. Close, eerie. No bird, no bat squeak, no voice. 0.5 seconds.
+```
+**Mergulho** · id `moth_dive` · **0,5 s** · salvar `C16_mariposa_mergulho_v1…`
+```
+A large ash moth diving fast: a sharp papery wing whoosh passing by, dry dust trailing behind, quick swell then cut. Dry, close. No wind howl, no laser, no voice, no impact. 0.5 seconds.
+```
+**Morte** · id `moth_death` · **1,2 s** · salvar `C16_mariposa_morte_v1…`
+```
+A large ash moth struck down: a brittle papery crunch, a weak fading raspy hiss, wings crumbling into dry ash and dust drifting down. Quiet, melancholic. No squeal, no splat, no voice. 1.2 seconds.
 ```

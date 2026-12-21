@@ -430,7 +430,7 @@ GUARD_STAND_SRC = 755   # altura do cavaleiro em pé nas tiras (idle)
 GUARD_STAND_PX = 192    # na folha (o jogo desenha a 0,5: 96 px = 3 tiles)
 GUARD_COLUMNS = 5
 # Tiras que vieram em outra escala (2000x500): altura do cavaleiro em pé nelas.
-GUARD_STAND_SRC_BY_ANIM = {"stagger": 435, "mercy_fall": 340, "mercy_getup": 445, "walk_b": 450}
+GUARD_STAND_SRC_BY_ANIM = {"stagger": 435, "mercy_fall": 340, "mercy_getup": 445, "walk_b": 446}
 # Quadros que descem (px da folha) abaixo do apoio pelo pé: ajoelhado, quem encostava na linha era a
 # glaive deitada (mais baixa no desenho por causa da perspectiva) e os joelhos ficavam no ar.
 GUARD_DY_BY_ANIM = {"mercy_fall": [0, 0, 6, 24, 20], "mercy_getup": [21, 2, 0, 0]}

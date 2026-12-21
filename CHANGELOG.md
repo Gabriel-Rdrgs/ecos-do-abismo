@@ -16,7 +16,9 @@
 - As lápides do Leito de Cinzas e do Despertar não abriam: o texto delas tinha sido criado como diálogo
   (`data/dialog/`), e a lápide procura em `data/lore/`. Os dois textos viraram `LoreData` ("Estela do Leito" e "Estela
   dos Colossos"); o `lore_check` deixa de contar só 3 lápides.
-- Prompts C14 (ataque leve) e C15 (pogo) para trocar as gravações antigas (`prompts_faltando.md`).
+- Prompts C14 (ataque leve), C15 (pogo) e C16 (Mariposa: aviso, mergulho, morte) para trocar as gravações antigas
+  (`prompts_faltando.md`).
+- **Andar do Guardião, G3b refeita:** a 2ª metade agora segura a glaive na diagonal, como a 1ª (a emenda não pula mais).
 
 ### Som — Extras e trilha sonora (21/12)
 - **Tela "Extras" no título:** a Trilha sonora do jogo, com a capa de cada música, o título, onde ela toca e o tempo. Escolher toca do começo; apertar de novo pausa e continua; no fim passa para a próxima. Esc/B volta.

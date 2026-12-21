@@ -425,6 +425,21 @@ A sword tip striking down on a hard shell, then bouncing up: a crisp sharp tick 
 A sword tip glancing down off soft ground and bouncing up: a dull muffled tap, a soft short upward swish of cloth and air. Dry, close, quiet. No ring, no voice. 0.45 seconds.
 ```
 
+### C16. Mariposa de Cinza — `C16_mariposa_*` · ids `moth_windup`, `moth_dive`, `moth_death` · força 0,7
+Asas de pó e cinza, chiado seco: nada de pássaro, morcego ou inseto de verão. Gere 4 de cada e guarde 2.
+- **Aviso do mergulho** (**0,5 s**, o tempo exato do aviso no jogo):
+```
+A large ash moth rearing up before a dive: dry dusty wings flaring with a papery rustle, a thin raspy hissing screech rising, ash puffing. Close, eerie. No bird, no bat squeak, no voice. 0.5 seconds.
+```
+- **Mergulho** (**0,5 s**):
+```
+A large ash moth diving fast: a sharp papery wing whoosh passing by, dry dust trailing behind, quick swell then cut. Dry, close. No wind howl, no laser, no voice, no impact. 0.5 seconds.
+```
+- **Morte** (**1,2 s**):
+```
+A large ash moth struck down: a brittle papery crunch, a weak fading raspy hiss, wings crumbling into dry ash and dust drifting down. Quiet, melancholic. No squeal, no splat, no voice. 1.2 seconds.
+```
+
 ---
 
 ## G. O Guardião (chefe das Ruínas, etapa S3) — trocar o conjunto sintetizado
