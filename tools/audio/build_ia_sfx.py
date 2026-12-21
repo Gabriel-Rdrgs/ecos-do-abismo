@@ -18,7 +18,8 @@ import sfxlib as L
 SRC = os.path.join(L.ROOT, "assets", "source", "audio_ia", "efeitos")
 
 # Cada efeito: src (original), start/dur (s), hp (passa-altas Hz, 0 = sem), half_life (s do decaimento exponencial,
-# 0 = sem: o som já termina sozinho), fade (s de fade no fim), ref (som antigo, para comparar a força).
+# 0 = sem: o som já termina sozinho), fade (s de fade no fim), ref (som antigo, para comparar a força),
+# pad (opcional: s de silêncio antes, para o momento forte cair junto com a cena).
 CUTS: dict[str, dict] = {
     # S1 (ElevenLabs, 2ª tentativa): um sino redondo em ~300 Hz que toca e some; o arquivo tem 3 s de ressonância,
     # cortado em 0,95 s com fade natural (toca muito: tem que ser curto)
@@ -36,6 +37,10 @@ CUTS: dict[str, dict] = {
     # WeaponStone.TREMOR_TIME = 0,8 s para a batida cair junto com o machado saindo.
     "ia_weapon_get": {"src": "S4_weapon_get_v3.wav", "start": 5.965, "dur": 1.85, "hp": 0.0, "half_life": 0.0,
                       "fade": 0.5, "ref": "wall_break"},
+    # S5 (ElevenLabs, "_2"): 12 s; o sopro cresce de 0,1 a 0,38 s, o fogo pega em 0,38 s e ruge até ~1,1 s, depois
+    # brasa baixa. pad 0,2 s: o fogo pegando cai em 0,6 s, a ignição do AmberOffering (FLY_TIME).
+    "ia_amber_burn": {"src": "S5_amber_burn_v2.wav", "start": 0.0, "dur": 2.6, "hp": 0.0, "half_life": 0.0,
+                      "fade": 1.0, "ref": "amber_burn", "pad": 0.2},
 }
 
 
@@ -53,6 +58,7 @@ def cut(name: str) -> None:
     fade = int(c["fade"] * L.SR)
     env[-fade:] *= np.linspace(1, 0, fade) ** 2
     y *= env
+    y = np.concatenate([np.zeros(int(c.get("pad", 0.0) * L.SR)), y])
     L.save(name, y)  # normaliza o pico em -1 dB; o volume no jogo fica no AudioManager.SOUNDS
     new, old = L.load("sfx:" + name), L.load("sfx:" + c["ref"])
     loud = lambda a: max(20 * np.log10(np.sqrt(np.mean(a[i:i + L.SR // 2] ** 2)) + 1e-12)

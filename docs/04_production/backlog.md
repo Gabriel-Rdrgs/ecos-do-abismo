@@ -272,6 +272,7 @@ Uma fase por sessão, nesta ordem. Fases 1 e 2: bateria completa antes do commit
 - [ ] S2: cerimônias (pegar item, nova habilidade, nova arma, âmbar, Âncora, Eco recuperado) — **esperando o dev gerar S1–S9**
   - [x] S1 pegar item: recorte de "The Glass Offering" (`ia_pickup.wav`, `tools/audio/build_ia_sfx.py`) — trocado em 21/12 pela 2ª tentativa no ElevenLabs (prompt ajustado: sino redondo em ~300 Hz)
   - [x] S2 item importante: ElevenLabs, aprovado pelo dev (`ia_item_get.wav`)
+  - [x] S5 queimar âmbar: ElevenLabs "_2" (`ia_amber_burn.wav`): sopro no arco, o fogo pega na ignição (0,6 s) e assenta
   - [x] S4 nova arma: ElevenLabs "_3" (`ia_weapon_get.wav`): estalo, raspagem e a lâmina soltando em 0,8 s; a pedra treme 0,8 s
   - [x] S3 nova habilidade: ElevenLabs "un_3", aprovado (`ia_ability_get.wav`; some quando a tela fecha). O "un_2" ficou guardado (`audio_bible.md` 2.4)
 - [ ] S3: o Vagante e o combate (trocar os sintetizados por gravações) e o conjunto do Guardião

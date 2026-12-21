@@ -146,7 +146,8 @@ const SOUNDS: Dictionary = {
 	&"weapon_get": { "files": ["ia_weapon_get"], "volume": 4.0 },
 	# S3 (ElevenLabs, dev): inspiração, coro e vidro (12,4 s); a tela de habilidade baixa o som ao fechar
 	&"ability_get": { "files": ["ia_ability_get"], "volume": 0.0 },
-	&"amber_burn": { "files": ["amber_burn"], "volume": -3.0 },
+	# S5 (ElevenLabs, dev): o sopro no arco, o fogo pega em 0,6 s (a ignição do AmberOffering) e assenta
+	&"amber_burn": { "files": ["ia_amber_burn"], "volume": -3.0 },
 	&"amber_recharge": { "files": ["pickup"], "volume": -8.0, "pitch": 0.03 }, # lasca de âmbar voltou lutando (HUD)
 	&"wall_break": { "files": ["wall_break"], "volume": -2.0, "pitch": 0.04, "with": &"rubble" },
 	&"rubble": { "files": ["rec_rubble_1", "rec_rubble_2", "rec_rubble_3", "rec_rubble_4", "rec_rubble_5"], "volume": 0.0, "pitch": 0.05 },
