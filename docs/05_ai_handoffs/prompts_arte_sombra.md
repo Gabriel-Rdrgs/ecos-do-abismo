@@ -41,6 +41,10 @@ Palette (base): faded black, ash greys, dark smoky blue-grey, a few aged off-whi
 Accent: spectral teal (#3FE0D0-ish) ONLY for the two eye points inside the hood, the thin cracks in the body and the broken blade of light. No other glow, no orange, no gold.
 Lighting: neutral, even, from upper left. No dramatic background lighting.
 Readability over detail. The silhouette must read clearly at small size in pure side view.
+
+THE CHARACTER (keep identical in every image): "the Echo Shade", the lost echo of the attached hero (the Eco-Vagante). It has EXACTLY the hero's upper silhouette: the same deep hood, the same shoulder cape and the same posture, but its body is made of dark ash and cracked smoky black glass, with thin glowing teal fissures running through the chest and arms. The hood is EMPTY inside: pure darkness with two small teal eye points. It has NO legs: below the waist the cape becomes long, tattered ribbons of smoke-cloth that fade into drifting ash. It floats about 40 px above the ground, slightly hunched, as if carrying a weight. In its right hand it holds a BROKEN sword made of teal light: only the hilt and the lower half of the blade exist, the edge of the break is jagged. Small flakes of ash drift off its shoulders and the cape ends. It must read as "the hero, broken and hollow", NOT as a round black blob, NOT as a mask, NOT as a new creature.
+
+FRAME RULES: pure side view facing RIGHT. Every frame is 512x512, placed left to right with no gaps. Same character scale in EVERY frame (the same height as the hero in the attached reference: about 400 px from the bottom of the smoke-cloth to the top of the hood). The bottom of the smoke-cloth floats on the SAME line in every frame: 40 px above the bottom edge of the frame. The character stays horizontally centered. Everything stays fully inside the frame. Paint everything fully OPAQUE (the game adds the transparency). Flat solid magenta (#FF00FF) background. No ground shadow, no text, no frame borders, no motion lines, no slash effects.
 ```
 ### SB1. Folha de referência (FAÇA PRIMEIRO)
 ```
