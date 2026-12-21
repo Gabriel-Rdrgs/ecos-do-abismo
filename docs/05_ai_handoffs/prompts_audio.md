@@ -138,13 +138,17 @@ voz falando palavras.
 
 ## S. Cerimônias (etapa S2) — pegar, ganhar, descansar, curar
 
-### S1. Pegar item comum no mapa — `S1_pickup` · id `pickup` · **0,8 s** · força 0,6
+### S1. Pegar item comum no mapa — `S1_pickup` · id `pickup` · **0,8 s** · força **0,75**
 Toca muito (veios de âmbar, objetos quebrados): tem que ser **pequeno e agradável**, nunca cansar.
+**1ª tentativa (21/12):** com "foley pickup" no começo, o ElevenLabs fez 3 s de "mexer em coisas pequenas": 0,5 s de
+ruído antes, seis cliques de vidro bem agudos (9 kHz) espalhados em 1,5 s e nenhum sino tocando. Por isso o prompt
+agora começa pelo **sino** e proíbe vários cliques. A duração precisa ser ajustada **à mão** em 0,8 s.
 ```
-One-shot foley pickup: a small fragment of old bone or carved stone lifted off a dusty stone floor, a soft dry tick,
-then one gentle glassy chime with a faint warm amber glow that echoes once, quieter, and fades fast. Close-mic,
-intimate, short tail. Dark fantasy ruins. No coin, no arcade ping, no music, no voice.
+A single soft warm glass chime, like a small crystal bowl tapped once gently, mid-pitched and round, ringing for half
+a second and echoing once, quieter and darker. Right before it, one tiny dry tick of a bone fragment on stone. Starts
+instantly. Dark fantasy ruins, intimate, close. No rattling, no multiple clicks, no high tinkling, no coin, no music.
 ```
+Se ainda vier fino ou "tilintando": troque `mid-pitched and round` por `low and mellow` e suba a força para 0,85.
 
 ### S2. Item importante (abre a tela do item) — `S2_item_get` · id `item_get` · **2,2 s** · força 0,6
 ```
