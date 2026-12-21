@@ -283,10 +283,11 @@ Uma fase por sessão, nesta ordem. Fases 1 e 2: bateria completa antes do commit
   - [x] Lote C1–C13 do ElevenLabs (21/12): **entraram** pulo, aterrissar (e a pesada), esquiva, aparar, não aparável (2ª), ataque forte (preparo, golpe, acerto), postura quebrada, conjurar, parede falsa e porta de pedra (`ia_*.wav`, cortes em `build_ia_sfx.py`)
   - [x] 2ª tentativa de C8 misericórdia, C9 acertar a magia, C10 morte (5,7 s, com o silêncio do meio cortado) e C11 volta do espinho (o pé cai quando o Vagante reaparece): **combate completo**
   - [x] Guardião (21/12): G3 golpe no chão, G5 onda, G6 troca de fase, G7 afundar e G8 morte (`ia_guardiao_*.wav`)
-  - [ ] **Gerar de novo** G1 preparo, G2 golpe no ar e G4 carregar energia (vieram só com ronco grave; prompts novos)
+  - [x] 2ª tentativa de G1 preparo (pedra rangendo) e G4 carregar energia (vidro subindo); o G2 golpe no ar veio grave de novo e foi montado com o golpe forte do Vagante (C6) uma quarta abaixo + o grave do G2: **conjunto do Guardião completo**
+  - [x] Vozes V1–V6 (21/12), por cima do preparo que já existia (`with`): Carrasco (esforço; a morte troca a gravação), Lapidário, Cristal Vivo (despertar e troca de fase), Eco Retido, Golem; a Sombra (V6, voz e desfazer) fica guardada em `sombra_voice`/`sombra_dissolve` até a Fase 3
 - [ ] S4: músicas (Cavernas, Lapidário, Cristal Vivo, Carrasco, tema do Eco, Pântano, Vale) — **esperando o dev gerar M0–M6**
   - [x] Tela **Extras → Trilha sonora** no título (capa, título, onde toca, tempo; toca inteira e passa para a próxima) — `extras_check`
-  - [x] Pedido de 21/12, M9–M15 (todas geradas e no jogo). O que falta gerar (sons e imagens): `docs/05_ai_handoffs/prompts_faltando.md` (prompts no `prompts_audio.md`): tela inicial, visão das Ruínas, visão das Cavernas e novas músicas das Ruínas, do Santuário e do Guardião; e M15, a abertura do jogo (suave e melancólica)
+  - [x] Pedido de 21/12, M9–M15 (todas geradas e no jogo). O que falta gerar (sons e imagens): `docs/05_ai_handoffs/prompts_faltando.md`
     - [x] M9 tela inicial: "Iron Toll in the Twilight" (60 BPM; introdução 0–38 s, laço 41–102 s), ambiente `titulo` (o vento das Ruínas + a música), nos Extras com capa
     - [x] M10 visão das Ruínas: "Letters to a Buried King" (sem laço; a explosão cai no quadro "...e gritou", depois baixa e some com a cena); a música da área volta no fim da visão
     - [x] M12 Ruínas: "Where Giants Slept" troca "Ruinous Laments" (introdução 0–56,85 s, laço de 72,75 s, baixa por baixo do vento)
@@ -306,6 +307,7 @@ Uma fase por sessão, nesta ordem. Fases 1 e 2: bateria completa antes do commit
   - [ ] Capa da M6: o vídeo veio só com uma animação de partículas; nos Extras está um quadro dela (provisória)
   - [ ] Capa da M2 com o título errado escrito pela IA ("In-ash of…"): trocar quando o dev refizer as capas
 - [ ] S5: interface e cutscenes
+  - [x] U1–U4 do ElevenLabs (21/12): andar no menu (tique de pedra), confirmar (tom de vidro), abrir o diário (pergaminho); o voltar veio só uma pancada de 65 Hz e foi montado com o tique do U1 + o vidro do U2 uma quinta abaixo
 
 ---
 

@@ -135,6 +135,69 @@ CUTS: dict[str, dict] = {
     # G7 afundar: rangido de pedra; no jogo ele afunda em 0,6 s e fica 0,7 s escondido: fica 1,5 s.
     "ia_guardiao_sink": {"src": "G7_guardiao_v1.wav", "start": 0.04, "dur": 1.5, "hp": 0.0, "half_life": 0.0,
                          "fade": 0.6, "ref": "guardiao_sink"},
+    # G1 preparo (2ª tentativa): pedra rangendo e estalando nos médios, ápice em 0,42 s (o preparo dura 0,5–0,65 s).
+    "ia_guardiao_windup": {"src": "G1_guardiao_v2.wav", "start": 0.0, "dur": 0.69, "hp": 0.0, "half_life": 0.0,
+                           "fade": 0.15, "ref": "guardiao_windup"},
+    # G2 golpe no ar: a 2ª tentativa veio de novo só grave (62–130 Hz). Montado: o golpe forte do Vagante (C6, aprovado)
+    # uma quarta abaixo, para ficar enorme, com o grave do G2 por baixo dando peso.
+    "ia_guardiao_strike": {"src": "G2_guardiao_v2.wav", "hp": 0.0, "half_life": 0.0, "fade": 0.3, "ref": "guardiao_strike",
+                           "parts": [{"src": "C6_heavy_swing_v1.wav", "pitch": 0.75, "start": 0.41, "dur": 0.8, "at": 0.0,
+                                      "fade_in": 0.02},
+                                     {"start": 0.1, "dur": 0.5, "at": 0.0, "db": -8.0, "fade_out": 0.2}]},
+    # G4 carregar energia (2ª tentativa): tom de vidro (~200 Hz e harmônicos) com chiado e estalos subindo, 1 s.
+    "ia_guardiao_energy": {"src": "G4_guardiao_v2.wav", "start": 0.0, "dur": 1.0, "hp": 0.0, "half_life": 0.0,
+                           "fade": 0.2, "ref": "guardiao_energy"},
+    # --- Interface (U1–U4, ElevenLabs, 21/12). Todos com 0,5 s (o mínimo do gerador); o som útil é bem mais curto. ---
+    # U1 andar no menu: um tique seco de pedra em 0,06 s (quase só agudo).
+    "ia_ui_move": {"src": "U1_ui_move_v1.wav", "start": 0.05, "dur": 0.15, "hp": 0.0, "half_life": 0.0, "fade": 0.08,
+                   "ref": "ui_move"},
+    # U2 confirmar: um tom de vidro limpo (787 Hz) que some em 0,4 s.
+    "ia_ui_confirm": {"src": "U2_ui_confirm_v1.wav", "start": 0.0, "dur": 0.45, "hp": 0.0, "half_life": 0.0,
+                      "fade": 0.15, "ref": "ui_confirm"},
+    # U3 voltar: veio só uma pancada de 65 Hz (some em caixa de som pequena). Montado: o tique do U1 + o vidro do U2
+    # uma quinta abaixo (o "voltar" desce) + a pancada do U3 baixa por baixo.
+    "ia_ui_back": {"src": "U3_ui_back_v1.wav", "hp": 0.0, "half_life": 0.0, "fade": 0.12, "ref": "ui_back",
+                   "parts": [{"src": "U1_ui_move_v1.wav", "start": 0.05, "dur": 0.1, "at": 0.0, "db": -4.0},
+                             {"src": "U2_ui_confirm_v1.wav", "pitch": 0.667, "start": 0.0, "dur": 0.35, "at": 0.0,
+                              "fade_out": 0.2},
+                             {"start": 0.06, "dur": 0.2, "at": 0.0, "db": -10.0, "fade_out": 0.1}]},
+    # U4 abrir o diário: página de pergaminho virando, ápice em 0,34 s.
+    "ia_ui_open": {"src": "U4_ui_open_v1.wav", "start": 0.0, "dur": 0.49, "hp": 0.0, "half_life": 0.0, "fade": 0.1,
+                   "ref": "ui_open"},
+    # --- Vozes (V1–V6, ElevenLabs, 21/12). Entram por cima do preparo que já existe ("with" no AudioManager);
+    # o corte põe o ápice da voz perto do golpe. ---
+    # V1 esforço do Carrasco: grunhido que cresce até 0,58 s; começa em 0,3 (ápice em 0,28, preparos de 0,15–0,8 s).
+    "ia_carrasco_voice": {"src": "V1_carrasco_esforco_v1.wav", "hp": 0.0, "half_life": 0.0, "fade": 0.12,
+                          "ref": "rec_carrasco_windup_1",
+                          "parts": [{"start": 0.3, "dur": 0.55, "at": 0.0, "fade_in": 0.04}]},
+    # V1 morte do Carrasco: gemido pela máscara, armadura, machado e correntes caindo (3,5 s; troca a gravação antiga).
+    "ia_carrasco_death": {"src": "V1_carrasco_morte_v1.wav", "start": 0.0, "dur": 3.48, "hp": 0.0, "half_life": 0.0,
+                          "fade": 0.8, "ref": "rec_carrasco_death_1"},
+    # V2 Lapidário: chiado seco de vidro com estalos que sobe até 0,62 s; começa em 0,3 (ápice em 0,32).
+    "ia_lapidario_voice": {"src": "V2_lapidario_v1.wav", "hp": 0.0, "half_life": 0.0, "fade": 0.12,
+                           "ref": "rec_lapidario_windup_1",
+                           "parts": [{"start": 0.3, "dur": 0.5, "at": 0.0, "fade_in": 0.04}]},
+    # V3 Cristal Vivo despertando: gemido de vidro com coro preso dentro, cheio até 1 s e some até 2,5 s.
+    "ia_cristal_vivo_wake_voice": {"src": "V3_cristal_vivo_despertar_v1.wav", "start": 0.0, "dur": 2.6, "hp": 0.0,
+                                   "half_life": 0.0, "fade": 0.8, "ref": "rec_cristal_vivo_wake_1"},
+    # V3 troca de fase: grito agudo de vidro em 0,08 s que vira chiado de cacos até ~1,5 s.
+    "ia_cristal_vivo_phase_voice": {"src": "V3_cristal_vivo_fase_v1.wav", "start": 0.04, "dur": 1.6, "hp": 0.0,
+                                    "half_life": 0.0, "fade": 0.6, "ref": "rec_cristal_vivo_phase_1"},
+    # V4 Eco Retido: sopro sussurrado invertido que cresce até o fim (0,78 s). O preparo dura 0,4 s: ficam os últimos
+    # 0,43 s, e o ápice cai no corte.
+    "ia_eco_retido_voice": {"src": "V4_eco_retido_v1.wav", "hp": 0.0, "half_life": 0.0, "fade": 0.03,
+                            "ref": "rec_eco_retido_windup_1",
+                            "parts": [{"start": 0.38, "dur": 0.43, "at": 0.0, "fade_in": 0.08}]},
+    # V5 Golem: pedra rangendo e ronco com cacos tinindo, forte logo no começo (o preparo dele dura 0,12 s).
+    "ia_golem_voice": {"src": "V5_golem_v1.wav", "start": 0.0, "dur": 1.0, "hp": 0.0, "half_life": 0.0, "fade": 0.35,
+                       "ref": "rec_golem_windup_1"},
+    # V6 Sombra (Fase 3, ainda sem a luta): respiração invertida e abafada que cresce até o fim (0,78 s).
+    "ia_sombra_voice": {"src": "V6_sombra_v1.wav", "hp": 0.0, "half_life": 0.0, "fade": 0.03,
+                        "ref": "rec_eco_retido_windup_1",
+                        "parts": [{"start": 0.2, "dur": 0.61, "at": 0.0, "fade_in": 0.08}]},
+    # V6 Sombra se desfazendo: cinza e sussurro invertido que crescem até um tom de vidro em 1,65 s e somem até 2,3 s.
+    "ia_sombra_dissolve": {"src": "V6_sombra_desfazer_v1.wav", "start": 0.4, "dur": 2.05, "hp": 0.0, "half_life": 0.0,
+                           "fade": 0.5, "ref": "ia_eco_recover"},
     # G8 morte: desaba no máximo logo no começo e assenta até ~2 s; o arquivo inteiro (3,48 s).
     "ia_guardiao_death": {"src": "G8_guardiao_v1.wav", "start": 0.0, "dur": 3.45, "hp": 0.0, "half_life": 0.0,
                           "fade": 1.2, "ref": "guardiao_death"},

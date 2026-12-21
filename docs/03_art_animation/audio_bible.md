@@ -82,13 +82,13 @@ Decisões do dev (21/12):
 | `moth_dive` | rec_moth_dive_1, rec_moth_dive_2 | gravação CC0 | — |
 | `oco_windup` | rec_oco_windup_1, rec_oco_windup_2 | gravação CC0 | — |
 | `oco_attack` | rec_oco_attack_1, rec_oco_attack_2 | gravação CC0 | — |
-| `guardiao_windup` | guardiao_windup | sintetizado | carrasco_windup |
-| `guardiao_strike` | guardiao_strike | sintetizado | — |
+| `guardiao_windup` | ia_guardiao_windup | IA (ElevenLabs, G1) | — |
+| `guardiao_strike` | ia_guardiao_strike | IA (ElevenLabs: C6 uma quarta abaixo + G2) | — |
 | `guardiao_impact` | ia_guardiao_impact | IA (ElevenLabs, G3) | — |
 | `guardiao_phase` | ia_guardiao_phase | IA (ElevenLabs, G6) | — |
 | `guardiao_sink` | ia_guardiao_sink | IA (ElevenLabs, G7) | — |
 | `guardiao_death` | ia_guardiao_death | IA (ElevenLabs, G8) | — |
-| `guardiao_energy` | guardiao_energy | sintetizado | — |
+| `guardiao_energy` | ia_guardiao_energy | IA (ElevenLabs, G4) | — |
 | `guardiao_wave` | ia_guardiao_wave | IA (ElevenLabs, G5) | — |
 | `eco_recover` | ia_eco_recover | IA (ElevenLabs, S7) | — |
 | `hazard_return` | ia_hazard_return | IA (ElevenLabs, C11) | — |
@@ -98,17 +98,19 @@ Decisões do dev (21/12):
 | `cine_rumble` | cine_rumble | sintetizado | — |
 | `wake_gather` | wake_gather | sintetizado | — |
 | `wake_form` | wake_form | sintetizado | — |
-| `ui_move` | ui_move | sintetizado | — |
-| `ui_confirm` | ui_confirm | sintetizado | — |
-| `ui_back` | ui_back | sintetizado | — |
-| `ui_open` | ui_open | sintetizado | — |
+| `ui_move` | ia_ui_move | IA (ElevenLabs, U1) | — |
+| `ui_confirm` | ia_ui_confirm | IA (ElevenLabs, U2) | — |
+| `ui_back` | ia_ui_back | IA (ElevenLabs: U1 + U2 uma quinta abaixo + U3) | — |
+| `ui_open` | ia_ui_open | IA (ElevenLabs, U4) | — |
 | `vila_frasco` | rec_rock_hit_1, rec_rock_hit_2 | gravação CC0 | rock_tick |
 | `vila_lanterna_aviso` | moth_windup | sintetizado | — |
 | `vila_arremesso` | rec_swing_1, rec_swing_2 | gravação CC0 | swing |
-| `carrasco_windup` | guardiao_windup | sintetizado | guardiao_windup |
+| `carrasco_windup` | rec_carrasco_windup_1, _2 + ia_carrasco_voice (`carrasco_voice`) | gravação CC0 + IA (ElevenLabs, V1) | — |
 | `carrasco_impact` | rec_carrasco_impact_1, _2 | gravação CC0 | — |
 | `carrasco_chain` | rec_chain_1, rec_chain_2, rec_chain_3 | gravação CC0 | chain |
-| `carrasco_death` | rec_carrasco_death_1 | gravação CC0 | — |
+| `carrasco_death` | ia_carrasco_death | IA (ElevenLabs, V1) | — |
+| `lapidario_windup`, `eco_retido_windup`, `golem_windup`, `cristal_vivo_wake`, `cristal_vivo_phase` | as gravações + a voz por cima (`*_voice`) | gravação CC0 + IA (ElevenLabs, V2–V5) | — |
+| `sombra_voice`, `sombra_dissolve` | ia_sombra_voice, ia_sombra_dissolve | IA (ElevenLabs, V6) | (guardados para a Fase 3) |
 | `vila_rajada` | cine_whoosh | sintetizado | cine_whoosh |
 | `axe_swing` | axe_swing_1, axe_swing_2 | gravação CC0 | — |
 | `axe_heavy_swing` | axe_heavy_swing | gravação CC0 | — |
