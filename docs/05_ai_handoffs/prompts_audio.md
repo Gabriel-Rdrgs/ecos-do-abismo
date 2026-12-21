@@ -185,15 +185,12 @@ breathing. Close, warm, reverent, intimate. No explosion, no magic sparkle, no m
 ### S6. Descansar na Âncora — `S6_anchor_rest` · id `anchor_rest` · **3 s** · força 0,75 (2ª tentativa)
 A 1ª tentativa (força 0,5) voltou com 25 s: fogo baixo, quase nada de pano, nenhuma expiração, e o coro só aos 12 s
 (hoje no jogo vai só esse coro). Desta vez: **duração 3 s marcada à mão** (se o arquivo vier mais longo, a duração
-ficou no automático), força 0,75, e o prompt diz a ordem com os tempos, com o ajoelhar e a expiração primeiro.
+ficou no automático), força 0,75, e o prompt diz a ordem, com o ajoelhar e a expiração primeiro.
 ```
-Close-up, dry, intimate foley, in this exact order. 0.0 s: a short heavy rustle of worn cloth and leather armor as
-a tired traveler drops to one knee, with a soft muffled knock of the knee on stone. 0.4 s: one long, slow, audible
-human exhale of relief through the mouth, weary but calm. Under the exhale, a small fire swells gently with a few
-quiet crackles. 1.2 s: a very faint, warm, low wordless choir hum rises softly and fades out by 3 s. The exhale
-and the cloth are the loudest parts. No music, no words, no reverb tail, no background ambience.
+Foley in order: worn cloth and leather rustle as a weary traveler kneels on stone, then one long tired human exhale of relief, a small fire crackling softly, a faint low wordless choir hum fading out. No music, no words.
 ```
-Se o coro sumir ou vier alto demais, gere de novo trocando "very faint" por "faint" ou por "barely audible".
+O campo do ElevenLabs cortou o prompt longo (~240 caracteres): este tem 220.
+Se o coro sumir, troque "a faint low" por "a warm low"; se vier alto demais, por "a barely audible".
 
 ### S7. Recuperar o Eco (a Sombra devolve) — `S7_eco_recover` · id `eco_recover` · **1,8 s** · força 0,5
 ```
