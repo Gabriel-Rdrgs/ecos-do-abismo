@@ -196,6 +196,11 @@ func _run() -> void:
 		inst(WEAPON_STONE, room, "PedraDoMachado", Vector2(mx(2), fy(20)))
 	inst("res://scenes/world/amber_vein.tscn", room.get_node("Items"), "VeioDeAmbarDoNicho", Vector2(mx(66), fy(20) - 20))
 	lore_stone("vila_livro_coletor", cx(68), fy(20))
+	# Parede falsa no padrão das Ruínas (véu de tijolos): o nicho (col. 65–69, linhas 17–19) parece rocha maciça
+	# até a parede da col. 64 quebrar; só a costura sutil e a poeira da fresta denunciam.
+	var w_v4 := room.get_node_or_null("ParedeRachada1")
+	if w_v4 != null:
+		w_v4.set("secret_rect", Rect2i(65, 17, 5, 3))
 	light_shaft(cx(67), fy(1), fy(20)) # a luz da porta da casa, lá em cima
 	prop("caixas_numeradas", cx(56), fy(20))
 	var c17_spr := prop("caixa_17", cx(58) + 8, fy(20)) # a caixa com o cavalinho
