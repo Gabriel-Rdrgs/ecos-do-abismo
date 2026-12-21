@@ -70,7 +70,7 @@ Decisões do dev (21/12):
 | `item_get` | ia_item_get | IA (ElevenLabs, S2) | — |
 | `ability_get` | ia_ability_get | IA (ElevenLabs, S3) | — |
 | `amber_burn` | ia_amber_burn | IA (ElevenLabs, S5) | — |
-| `amber_recharge` | pickup | sintetizado | — (espera o S8) |
+| `amber_recharge` | ia_amber_recharge | IA (ElevenLabs: S5 + S1 montados) | — |
 | `wall_break` | wall_break | sintetizado | — |
 | `rubble` | rec_rubble_1, rec_rubble_2, rec_rubble_3, rec_rubble_4, rec_rubble_5 | gravação CC0 | — |
 | `chain` | rec_chain_1, rec_chain_2, rec_chain_3 | gravação CC0 | carrasco_chain |

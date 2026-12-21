@@ -277,7 +277,7 @@ Uma fase por sessão, nesta ordem. Fases 1 e 2: bateria completa antes do commit
   - [x] S3 nova habilidade: ElevenLabs "un_3", aprovado (`ia_ability_get.wav`; some quando a tela fecha). O "un_2" ficou guardado (`audio_bible.md` 2.4)
   - [x] S6 descansar na Âncora: ElevenLabs, 2ª tentativa com prompt curto (`ia_anchor_rest.wav`, 4,2 s): o joelho batendo na pedra, um suspiro e o coro que cresce junto com a chama (dois trechos do arquivo emendados)
   - [x] S7 recuperar o Eco: ElevenLabs "_1" (`ia_eco_recover.wav`, 2,9 s): fim do sopro, baque grave ao encostar na Sombra e tom de vidro sumindo
-  - [ ] S8 âmbar recarregado: a 1ª tentativa veio só com um bipe de 35 ms, não entrou. **Gerar de novo** (prompt novo no `prompts_audio.md`)
+  - [x] S8 âmbar recarregado: as gerações vieram como bipe; montado com o fogo pegando do S5 + o sino do S1 uma quinta acima (`ia_amber_recharge.wav`, 0,55 s)
   - [x] S9 curar: ElevenLabs "_2" (`ia_heal.wav`, 1 s): estalo e esfarelar da lasca, tocando por cima do tom quente antigo (o tom que sobe não veio)
 - [ ] S3: o Vagante e o combate (trocar os sintetizados por gravações) e o conjunto do Guardião
 - [ ] S4: músicas (Cavernas, Lapidário, Cristal Vivo, Carrasco, tema do Eco, Pântano, Vale) — **esperando o dev gerar M0–M6**

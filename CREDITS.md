@@ -32,6 +32,7 @@ Efeitos gerados pelo dev com IA (originais em `assets/source/audio_ia/efeitos/`)
 - **S6 descansar na Âncora** — ElevenLabs Sound Effects (21/12, 2ª tentativa); plano: _a anotar_. No jogo: `assets/audio/sfx/ia_anchor_rest.wav`.
 - **S7 recuperar o Eco** — ElevenLabs Sound Effects (21/12); plano: _a anotar_. No jogo: `assets/audio/sfx/ia_eco_recover.wav`.
 - **S9 curar** — ElevenLabs Sound Effects (21/12); plano: _a anotar_. No jogo: `assets/audio/sfx/ia_heal.wav` (por cima do `heal.wav` sintetizado).
+- **S8 âmbar recarregado** — montado de S5 e S1 (ElevenLabs, acima). No jogo: `assets/audio/sfx/ia_amber_recharge.wav`. Arquivo de tentativa sem uso: `S8_amber_recharge_v1.wav`.
 
 ## Criado por
 - Gabriel Rodrigues

@@ -203,6 +203,7 @@ A lost soul fragment rushing back to its owner: fast reversed ghostly whisper, a
 Toca no meio da luta: precisa se ouvir sem atrapalhar.
 A 1ª tentativa ("_2", força 0,7) voltou só com um tique de 35 ms em 2,4 kHz (um bipe, quase um tom puro) e ruído;
 sem estalo e sem o tom quente. Não entrou no jogo. 2ª tentativa: força **0,5**, duração **0,6 s**.
+**Resolvido sem gerar (21/12):** a 2ª tentativa também falhou; o som foi montado do S5 (fogo pegando) e do S1 (sino), em `build_ia_sfx.py`. O prompt fica só de registro.
 ```
 Glowing amber reigniting in a small iron holder: a crisp ember pop, a burst of soft fire crackle and a low warm glassy hum that fades fast. Close, dry, 0.5 s. No beep, no pure tone, no coin, no chime.
 ```

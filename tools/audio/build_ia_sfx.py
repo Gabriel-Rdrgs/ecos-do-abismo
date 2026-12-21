@@ -60,6 +60,14 @@ CUTS: dict[str, dict] = {
     # 1 s, com passa-baixas em 5 kHz para o esfarelar ficar menos chiado.
     "ia_heal": {"src": "S9_heal_v1.wav", "start": 0.0, "dur": 1.0, "hp": 0.0, "lp": 5000.0, "half_life": 0.0,
                 "fade": 0.5, "ref": "heal"},
+    # S8: as duas gerações vieram como bipe (35 ms em 2,4 kHz, sem brasa). Montado com o que já foi aprovado: o fogo
+    # pegando do S5 (estalo em 0,38 s e o crepitar) e, por baixo, o sino quente do S1 uma quinta acima (para não
+    # soar igual a pegar item), baixo e curto. Toca na HUD no meio da luta: 0,55 s, sem o grave do fogo (350 Hz).
+    "ia_amber_recharge": {"src": "S5_amber_burn_v2.wav", "hp": 350.0, "half_life": 0.0, "fade": 0.25,
+                          "ref": "pickup",
+                          "parts": [{"start": 0.37, "dur": 0.55, "at": 0.0, "fade_out": 0.3},
+                                    {"src": "S1_pickup_v2.wav", "pitch": 1.5, "start": 0.05, "dur": 0.5, "at": 0.01,
+                                     "db": -4.0, "fade_out": 0.35}]},
     "ia_eco_recover": {"src": "S7_eco_recover_v1.mp3", "start": 2.2, "dur": 2.9, "hp": 0.0, "half_life": 0.0,
                        "fade": 1.2, "ref": "eco_recover"},
 }
@@ -67,11 +75,13 @@ CUTS: dict[str, dict] = {
 
 def splice(x: np.ndarray, parts: list[dict]) -> np.ndarray:
     """Junta trechos do original: cada parte (start, dur) entra em "at" s da saída, com "fade_in"/"fade_out"
-    próprios (s); partes que se cruzam somam (o fogo de fundo é o mesmo nas duas, então a emenda some)."""
+    próprios (s); partes que se cruzam somam (o fogo de fundo é o mesmo nas duas, então a emenda some).
+    Uma parte pode vir de outro arquivo ("src", com "pitch" opcional: 1,5 = uma quinta acima) e com ganho ("db")."""
     total = max(p["at"] + p["dur"] for p in parts)
     y = np.zeros(int(total * L.SR) + 1)
     for p in parts:
-        seg = x[int(p["start"] * L.SR):int((p["start"] + p["dur"]) * L.SR)].copy()
+        src = x if "src" not in p else L.load(os.path.join(SRC, p["src"]), p.get("pitch", 1.0))
+        seg = src[int(p["start"] * L.SR):int((p["start"] + p["dur"]) * L.SR)].copy() * 10 ** (p.get("db", 0.0) / 20)
         fi, fo = int(p.get("fade_in", 0.0) * L.SR), int(p.get("fade_out", 0.0) * L.SR)
         if fi > 0:
             seg[:fi] *= np.linspace(0, 1, fi)
