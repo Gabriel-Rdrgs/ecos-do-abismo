@@ -243,10 +243,15 @@ O som mais importante do combate: tem que **estalar** e dar prazer.
 Perfect parry: a sharp bright clash of two old steel blades, a crisp transient with a short glassy ring decaying fast, a tiny spark crackle. Stone hall, short reverb. No whoosh, no voice.
 ```
 
-### C5. Golpe que não se apara (aviso laranja) — `C5_unparryable` · id `unparryable` · **0,8 s** · força 0,6
+### C5. Golpe que não se apara (aviso laranja) — `C5_unparryable` · id `unparryable` · **0,7 s** · força 0,7 (2ª tentativa)
+No jogo, o Guardião **pisca em laranja duas vezes em ~0,5 s** antes do golpe: o som acompanha as duas piscadas.
+A 1ª tentativa ("_1") veio como um **sino**: começa no máximo (e estourando), não sobe, e toca uma nota em ~430 Hz que
+some em 4 s. "Sting", "warning" e "ominous" puxam para música; por isso saíram. Desta vez: matéria (ferro em brasa),
+duas batidas rápidas, e proibido sino e nota longa.
 ```
-Danger warning sting: a low ominous rising rasp of hot iron and fire, an ember flare and a tense metallic shimmer that swells fast then cuts. Threatening. No alarm, no beep, no siren, no music.
+Two quick sharp hisses of red-hot iron flaring, like a glowing blade drawn from a forge, each with a fiery whoosh and ember crackle. Fast, bright, urgent. No bell, no ringing, no drone, no music.
 ```
+Se vier só uma batida, troque "Two quick sharp hisses" por "A double hiss, two fast bursts,".
 
 ### C6. Ataque forte: preparo, golpe e acerto — `C6_heavy_*` · ids `heavy_windup`, `heavy_swing`, `heavy_hit`
 - **Preparo** (0,7 s, força 0,6):
