@@ -239,6 +239,9 @@ Depois de qualquer final: a mensagem discreta de apoio (créditos, CVV).
 
 ### 4.1. Atributos
 
+> **Atualização 21/12:** o Vigor passa a render menos depois de 20; a vida cresce também com Fragmentos de Casca
+> (`diretrizes_hollow_knight.md`, seção 9).
+
 - **VIG** – Vida.
 - **STA** – Stamina.
 - **STR** – Força física.
@@ -432,6 +435,9 @@ Todas começam no nível 1, com 10 em cada atributo de base + redistribuição d
 
 ### 7.1. Morte
 
+> **Atualização 21/12:** a Sombra do Eco passa a **lutar** e, enquanto existe, a mana máxima cai 1/3. Regras em
+> `diretrizes_hollow_knight.md`, seção 6 (valem sobre o texto abaixo).
+
 - Ao morrer:
   - Jogador deixa um **Eco da Alma** no local.
   - Eco contém:
@@ -465,6 +471,9 @@ Duas opções (decidir na implementação):
 ---
 
 ### 7.4. Cura: Âmbar dos Colossos
+
+> **Atualização 21/12:** cura híbrida: cada lasca cura 30% da vida em 0,9 s e golpes acertados recarregam lascas gastas.
+> Regras em `diretrizes_hollow_knight.md`, seção 5 (valem sobre o texto abaixo).
 
 - **Conceito:** os Colossos choravam uma seiva que endurecia em âmbar e guardava memórias da era de harmonia com os Ecos. O Eco-Vagante esmaga uma **Lasca de Âmbar** contra a runa do peito e absorve essa memória: as rachaduras do corpo se fecham.
 - **Lascas de Âmbar** (cargas de cura): começam em 3; cada uma cura 150 HP depois de 0,7 s exposto (dano interrompe e a lasca se perde). Recarregam ao descansar numa Âncora de Eco.

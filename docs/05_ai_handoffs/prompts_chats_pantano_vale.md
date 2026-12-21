@@ -108,6 +108,15 @@ Pare e me mostre. Só construa depois do meu ok.
   guia_de_escrita.md.
 - Elowen, etapas 1–2: as fases e a StillWater, como o tech_design descreve.
 
+# Diretrizes novas (21/12) — leia antes do layout
+- Leia docs/01_game_design/diretrizes_hollow_knight.md (seções 0, 4, 7, 8, 9 e 11). Valem para esta área:
+  - dano dos inimigos e do chefe pela tabela de faixas (seção 4.3; esta área é a faixa F3);
+  - Âncora 1–2 salas antes do chefe, com atalho (seção 7);
+  - um perigo próprio da área (seção 8.2) e até 2 Fragmentos de Casca (seção 9; o item ainda não existe: deixe o
+    lugar marcado no layout);
+  - os checklists da seção 11 entram no documento de layout.
+- A cura, a Sombra do Eco e a fórmula de vida vão mudar em outra frente: não mexa nelas.
+
 # Testes
 - Teste de rota (como tests/cavernas_route_check.gd): da porta do Santuário até o Pulo Duplo.
 - tests/double_jump_check.gd: o Pulo Duplo, o save, e as alturas dos lugares que ele abre em outras áreas.
@@ -201,6 +210,15 @@ Pare e me mostre. Só construa depois do meu ok.
 - Gorm: cena do NPC (use o TalkingNpc como a Liriel), conversas por fase, o teste na sala, o recado.
 - Titã Remanescente: a visão e o bônus. Me mostre as falas dos dois ANTES de gravar, no tom do
   guia_de_escrita.md.
+
+# Diretrizes novas (21/12) — leia antes do layout
+- Leia docs/01_game_design/diretrizes_hollow_knight.md (seções 0, 4, 7, 8, 9 e 11). Valem para esta área:
+  - dano dos inimigos e do chefe pela tabela de faixas (seção 4.3; esta área é a faixa F3);
+  - Âncora 1–2 salas antes do chefe, com atalho (seção 7);
+  - um perigo próprio da área (seção 8.2) e até 2 Fragmentos de Casca (seção 9; o item ainda não existe: deixe o
+    lugar marcado no layout);
+  - os checklists da seção 11 entram no documento de layout.
+- A cura, a Sombra do Eco e a fórmula de vida vão mudar em outra frente: não mexa nelas.
 
 # Testes
 - Teste de rota (como tests/cavernas_route_check.gd): da porta do Pântano até a Investida.

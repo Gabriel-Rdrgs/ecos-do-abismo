@@ -14,6 +14,19 @@ O desenvolvedor é **júnior**: explique o que mudou e por quê, em português, 
 4. `docs/03_art_animation/art_bible.md` e `animation_bible.md` — apenas para tarefas visuais
 5. `docs/05_ai_handoffs/workflow.md` — fluxo entre áreas
 
+## Diretrizes "Hollow Knight" (dev, 21/12) — valem para TODO trabalho de design, área, sala, inimigo e chefe
+Leia `docs/01_game_design/diretrizes_hollow_knight.md` (seção 0 no mínimo) antes de criar ou mudar conteúdo jogável.
+Resumo do que é obrigatório:
+- **Dano não se inventa:** o dano de todo inimigo sai da tabela de faixas (seção 4.3): meta de **golpes para morrer**
+  (Área 1: comum 7, chefe 5–6; fim do jogo: comum 4–5, chefe 4). Todo golpe tem aviso (visual + som).
+- **Cura híbrida:** Lascas de Âmbar curam 30% em 0,9 s e se recarregam com dano causado (seção 5).
+- **Morte:** a Sombra do Eco luta; enquanto existe, mana máxima −1/3 (seção 6; arte em `prompts_arte_sombra.md`).
+- **Âncora nunca na porta do chefe:** 1–2 salas antes, corrida de 20–40 s, atalho na 1ª passagem (seção 7).
+- **Perigos em toda área** (espinhos e afins, dano de um golpe comum da faixa, volta ao chão seguro) (seção 8).
+- **Vida cresce explorando:** Vigor com retorno menor + Fragmentos de Casca (seção 9).
+- **Checklists** de sala, inimigo, chefe e área (seção 11) entram no documento de layout de cada área.
+- Pegamos **princípios** do HK, nunca nomes, artes, músicas, salas ou chefes dele.
+
 ## Regras de trabalho
 - **Uma tarefa do backlog por sessão.** Escolha o menor incremento jogável.
 - Prioridade: jogabilidade testável > legibilidade > feedback > beleza > sofisticação.
@@ -51,7 +64,8 @@ O desenvolvedor é **júnior**: explique o que mudou e por quê, em português, 
 Regras: Player → Layer 1/Mask 16. Chão/paredes → Layer 16/Mask 0. AttackArea → Layer 2/Mask 8. HurtBox do inimigo → Layer 8/Mask 2 (o corpo do inimigo fica fora da Layer 8). HurtBox do player → Layer 4/Mask 32. Ataque inimigo → Layer 32/Mask 4.
 
 ## Fórmulas de atributos
-- HP = 100 + VIG * 20
+- HP = 100 + VIG * 20 (hoje). Decidido em 21/12, a implementar (Fase 6 das diretrizes HK): HP = 100 + 20×min(VIG,20)
+  + 10×clamp(VIG−20,0,15) + 4×max(VIG−35,0) + 40×(Fragmentos de Casca completos)
 - STA_MAX = 50 + STA * 10
 - MANA_MAX = 20 + (INT + FTH) * 4 (mana = magia; só enche ao descansar/renascer; o **Eco** é o recurso ganho dos inimigos e perdido na morte)
 
