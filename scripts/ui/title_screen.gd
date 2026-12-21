@@ -55,7 +55,7 @@ func _ready() -> void:
 	credits_button.pressed.connect(_fade_out_then.bind(_open_credits))
 	quit_button.pressed.connect(_on_quit_pressed)
 	(continue_button if continue_button.visible else new_game_button).grab_focus()
-	AudioManager.play_ambience(&"ruinas", 3.0) # o vento das Ruínas já sopra no título
+	AudioManager.play_ambience(&"titulo", 3.0) # o vento das Ruínas já sopra no título, com a música dele (M9)
 
 	_build_slots_panel()
 

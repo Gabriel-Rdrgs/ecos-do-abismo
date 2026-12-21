@@ -101,6 +101,12 @@ func _check_title() -> void:
 	await process_frame
 	await process_frame
 	check(shown == 6, "Título: 6 botões no menu (%d)" % shown)
+	var am: Node = root.get_node("AudioManager")
+	check(am.call("music_id") == &"titulo" and am.call("ambience_id") == &"titulo",
+		"Título: toca a música própria (M9) com o vento das Ruínas")
+	var amb: Dictionary = am.get("AMBIENCE")
+	check(amb[&"titulo"]["loop"] == amb[&"ruinas"]["loop"] and amb[&"titulo"]["bed"] == amb[&"ruinas"]["bed"],
+		"Título: o vento é o mesmo das Ruínas (continua sem emenda ao começar o jogo)")
 	check(menu.get_global_rect().end.y <= 648.0, "Título: o menu cabe na tela (fim em %.0f)" % menu.get_global_rect().end.y)
 	var button: Button = current_scene.get_node_or_null("Menu/ExtrasButton")
 	check(button != null, "Título: tem o botão Extras")

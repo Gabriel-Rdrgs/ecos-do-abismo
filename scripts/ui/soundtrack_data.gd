@@ -14,6 +14,12 @@ const TRACKS: Array[Dictionary] = [
 		"cover": "res://assets/ui/extras/capas/longing_in_the_nave.png",
 	},
 	{
+		"title": "Iron Toll in the Twilight",
+		"where": "Tela inicial",
+		"file": "res://assets/audio/music/extras/titulo.ogg",
+		"cover": "res://assets/ui/extras/capas/iron_toll_in_the_twilight.png",
+	},
+	{
 		"title": "A Well of Silent Glass",
 		"where": "Cavernas de Cristal",
 		"file": "res://assets/audio/music/extras/cavernas_poco_de_vidro.ogg",
