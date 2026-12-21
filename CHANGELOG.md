@@ -12,6 +12,12 @@
 - **Sombra do Eco desfazendo-se (SB8):** tira guardada em `assets/source/sombra/` para a Fase 3.
 - `processar_garra.py` agora mantém as linhas que vêm depois da "cling".
 
+### Testes — falhas antigas corrigidas (21/12)
+- `posture_check`: o Guardião agora começa ajoelhado e, ao acordar, levanta do joelho (PHASE_UP, `wake_time`), quando
+  ignora golpes; o teste golpeava nesse meio-tempo. Agora espera ele ficar de pé.
+- `cavernas_bosses_check`: a vida do Lapidário (920) e do Cristal Vivo (1800) subiu com as faixas de dano e o dano fixo
+  do teste não passava da metade. Agora o teste põe o chefe logo acima da metade e dá um golpe pequeno.
+
 ### Correção — lápides das salas 0 e 1 (21/12)
 - As lápides do Leito de Cinzas e do Despertar não abriam: o texto delas tinha sido criado como diálogo
   (`data/dialog/`), e a lápide procura em `data/lore/`. Os dois textos viraram `LoreData` ("Estela do Leito" e "Estela

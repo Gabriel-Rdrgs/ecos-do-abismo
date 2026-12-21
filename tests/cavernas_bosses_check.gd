@@ -159,7 +159,9 @@ func _check_lapidario() -> void:
 	# metade da vida: lapida a sala
 	p.global_position.x = l.global_position.x - 300.0
 	var hb: Area2D = l.get_node("HurtBox")
-	hb.call("take_damage", 400, l.global_position + Vector2(-30, -30), 0.0, false)
+	# a vida muda com o ajuste das faixas: põe logo acima da metade e um golpe pequeno passa dela
+	l.set("current_hp", int(l.get("max_hp")) / 2 + 5)
+	hb.call("take_damage", 40, l.global_position + Vector2(-30, -30), 0.0, false)
 	check(bool(l.get("in_phase2")), "Lapidário: passa da metade da vida")
 	await wait(0.1)
 	l.call("start_carve")
@@ -307,7 +309,8 @@ func _check_cristal_vivo() -> void:
 	(b.get_node("StateTimer") as Timer).start(999.0)
 	# fase 2
 	_stand(bx - 400.0)
-	hb.call("take_damage", 1500, (hb as Node2D).global_position + Vector2(-30, 0), 0.0, false)
+	b.set("current_hp", int(b.get("max_hp")) / 2 + 5) # logo acima da metade (a vida muda com as faixas)
+	hb.call("take_damage", 100, (hb as Node2D).global_position + Vector2(-30, 0), 0.0, false)
 	await wait(0.2)
 	check(bool(b.get("in_phase2")), "Cristal Vivo: passa da metade da vida (fase 2)")
 	var whole := 0

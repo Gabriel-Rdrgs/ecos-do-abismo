@@ -170,7 +170,10 @@ func _check_boss(p: Node2D) -> void:
 	var hb: Area2D = b.get_node("HurtBox")
 	var bar: Node = b.get_node("HealthBar")
 	check(is_equal_approx(post.get("max_posture"), 160.0), "chefe tem muita postura (160)")
-	hb.call("take_damage", 1, Vector2.INF, 30.0, true) # acorda e tira 30
+	# ele começa ajoelhado e, ao acordar, levanta do joelho (PHASE_UP, wake_time): nesse tempo ignora golpes
+	b.call("_awaken")
+	await wait(float(b.get("wake_time")) + 0.2)
+	hb.call("take_damage", 1, Vector2.INF, 30.0, true) # tira 30
 	await wait(0.2)
 	check(is_equal_approx(bar.call("posture_ratio"), 130.0 / 160.0), "faixa de postura do chefe mostra 130/160 (%.2f)" % bar.call("posture_ratio"))
 	hb.call("take_damage", 1, Vector2.INF, 200.0, false)
@@ -276,6 +279,8 @@ func _check_mercy_boss(p: Node2D) -> void:
 	b.global_position = p.global_position + Vector2(70 * int(p.get("facing_direction")), -10)
 	await wait(0.4)
 	b.call("_awaken")
+	await wait(float(b.get("wake_time")) + 0.2) # levanta do joelho (ignora golpes nesse tempo)
+	b.global_position = p.global_position + Vector2(70 * int(p.get("facing_direction")), -10)
 	b.set("current_hp", int(b.get("max_hp")) / 2 + 20)
 	(b.get_node("HurtBox") as Area2D).call("take_damage", 1, Vector2.INF, 500.0, false)
 	await physics_frame
