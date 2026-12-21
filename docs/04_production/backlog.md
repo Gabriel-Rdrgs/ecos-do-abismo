@@ -147,7 +147,7 @@ Itens organizados por prioridade e área. Cada item deve ser pequeno o suficient
 - [x] Lore: lápides de runa com "E Ler" (7 textos em `data/lore/`), lore nas memórias e no Dash
 - [ ] Revisar os textos de lore (rascunhos) — dev
 - [x] Inventário no menu de pausa, com a lore dos itens, habilidades e memórias
-- [x] Lápides: só 3 nas Ruínas (salas 5, 7 e 9); textos tirados em `docs/01_game_design/lore_reserva.md`
+- [x] Lápides: 3 no caminho das Ruínas (salas 5, 7 e 9) + 1 secreta no nicho da parede falsa da sala 7 (aviso sobre o Guardião; dev, 21/12); textos tirados em `docs/01_game_design/lore_reserva.md`
 - [x] Inimigos morrem no abismo e nos espinhos (chefe imune) — `tests/hazard_kill_check.gd`
 - [x] Sala 5: aviso das chamas (Estela da Borda) na entrada
 - [x] Controle: Start = pausa, Select = inventário (tela própria; o mapa vai entrar aqui), botões para todas as ações
