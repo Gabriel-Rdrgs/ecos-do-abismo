@@ -41,6 +41,12 @@ const K5_TO_K7 := [
 	["hop", "move_right", 12, 28, 35, "cripta 3"],
 	["walk", 40],
 	["land", 18, 36, 49, "desce das criptas por baixo da galeria alta"],
+	# quem desce ao chão da direita sem querer o chefe volta pela cripta empilhada (dev, 21/12)
+	["walk", 41],
+	["hop", "move_left", 15, 36, 38, "volta: cripta empilhada"],
+	["hop", "move_left", 12, 28, 35, "volta: cripta 3"],
+	["walk", 40],
+	["land", 18, 36, 49, "desce de novo"],
 	["exit", "move_right", "cavernas_07_coracao.tscn"],
 ]
 const K7_ARRIVE := [

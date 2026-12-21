@@ -117,7 +117,8 @@ func _run() -> void:
 
 	# K5. Criptas Cristalinas: Âncora antes do chefe (dev, 17/12). Criptas empilhadas sobem à galeria alta;
 	#     na ponta dela, o escuro (Lamparina) com um Veio de Âmbar. O buraco do chão é a queda para o chefe:
-	#     paredes lisas, só se volta com a Garra.
+	#     paredes lisas, só se volta com a Garra. Uma cripta empilhada (cols 36-38, topo na linha 15) encostada
+	#     na cripta 3 deixa quem desceu ao chão da direita voltar (dev, 21/12: antes só restava o poço do chefe).
 	begin_room("Cavernas05Criptas", "05_criptas.txt")
 	door_left(18, "cavernas_04_laboratorio.tscn")
 	shaft_down(50, 53, 18, "cavernas_07_coracao.tscn", "das_criptas", "do_coracao", -1)
@@ -129,7 +130,7 @@ func _run() -> void:
 	deco("cripta_caixao_quebrado.png", mx(70), fy(18))
 	deco("cripta_vaso.png", mx(31), fy(12))
 	deco("cripta_atril.png", mx(9), fy(18), true)
-	eco_deposit("DepositoEcoK5", mx(22), fy(16), "cristal_pequeno.png")
+	eco_deposit("DepositoEcoK5", mx(22), fy(14), "cristal_pequeno.png") # em cima da cripta 2
 	finish("cavernas_05_criptas.tscn", 72, fy(-0.5), fy(22))
 
 	# K6. Salão dos Espelhos: o lugar da Elowen (etapa 4), diante do corredor de teto espelhado, e a descida
