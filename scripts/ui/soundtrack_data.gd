@@ -25,6 +25,12 @@ const TRACKS: Array[Dictionary] = [
 		"file": "res://assets/audio/music/extras/lapidario.ogg",
 		"cover": "res://assets/ui/extras/capas/clash_of_clockwork_steel.png",
 	},
+	{
+		"title": "Liturgy of the Pierced Light",
+		"where": "O Cristal Vivo (chefe das Cavernas)",
+		"file": "res://assets/audio/music/extras/cristal_vivo.ogg",
+		"cover": "res://assets/ui/extras/capas/liturgy_of_the_pierced_light.png",
+	},
 ]
 
 static func count() -> int:

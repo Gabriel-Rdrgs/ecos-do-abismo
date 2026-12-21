@@ -38,12 +38,19 @@ TRACKS: dict[str, dict] = {
                         "xfade": 0.25, "mode": "pre"},
     "lapidario_fase2": {"src": "M2_lapidario_clash_of_clockwork_steel.mp3", "start": 36.725, "end": 116.73,
                         "loop": 36.745, "xfade": 0.25, "mode": "pre"},
+    # M3 Cristal Vivo, 120 BPM (compasso 2,0 s, tempo forte em 0,07 + 2k). Fase 1: a parte sombria e a respiração
+    # (laço 2,07 → 62,07: 30 compassos). Fase 2: da explosão (62,07) ao fim da parte intensa (128,07: 33 compassos).
+    "cristal_vivo_fase1": {"src": "M3_cristal_vivo_liturgy_of_the_pierced_light.mp3", "end": 62.07, "loop": 2.07,
+                           "xfade": 0.25, "mode": "pre"},
+    "cristal_vivo_fase2": {"src": "M3_cristal_vivo_liturgy_of_the_pierced_light.mp3", "start": 62.05,
+                           "end": 128.07, "loop": 62.07, "xfade": 0.25, "mode": "pre"},
 }
 
 # Versão inteira (como o dev ouviu ao gerar) para a tela Extras → Trilha sonora: assets/audio/music/extras/.
 EXTRAS: dict[str, str] = {
     "cavernas_poco_de_vidro": "M1_cavernas_a_well_of_silent_glass.mp3",
     "lapidario": "M2_lapidario_clash_of_clockwork_steel.mp3",
+    "cristal_vivo": "M3_cristal_vivo_liturgy_of_the_pierced_light.mp3",
 }
 
 

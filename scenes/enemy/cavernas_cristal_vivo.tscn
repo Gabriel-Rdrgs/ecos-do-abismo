@@ -128,3 +128,8 @@ boss_name = "Cristal Vivo"
 
 [node name="Music" type="Node" parent="." unique_id=1718099787]
 script = ExtResource("9_fd3tj")
+phase1 = &"cristal_vivo_1"
+phase2 = &"cristal_vivo_2"
+bar_seconds = 2.0
+bar_offset = 0.07
+phase2_fade = 0.08

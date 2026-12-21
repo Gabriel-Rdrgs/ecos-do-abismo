@@ -3,7 +3,8 @@ class_name CavernasBossMusic
 
 ## Trilha dos chefes das Cavernas (Lapidário, Cristal Vivo). Filho do chefe; só escuta os sinais dele:
 ## awakened → fase 1; phase_changed (se existir) → fase 2 no próximo compasso; died → some devagar e
-## volta a música da área. Lapidário: M2 (lapidario_1/2); Cristal Vivo ainda usa as do Guardião (até a M3).
+## volta a música da área. Lapidário: M2 (lapidario_1/2); Cristal Vivo: M3 (cristal_vivo_1/2).
+## Os padrões (guardiao_1/2) só valem para um chefe novo que ainda não tem música.
 ## (O BossMusic das Ruínas é preso ao BossGuardiao; este serve a qualquer EnemyBase com `awakened`.)
 
 @export var phase1: StringName = &"guardiao_1"

@@ -73,6 +73,10 @@ const MUSIC: Dictionary = {
 	# explosão ao fim do clímax, em laço (cortes em compassos inteiros, tools/audio/build_music.py)
 	&"lapidario_1": { "file": "res://assets/audio/music/lapidario_fase1.ogg", "volume": -4.0, "loop_offset": 13.41 },
 	&"lapidario_2": { "file": "res://assets/audio/music/lapidario_fase2.ogg", "volume": -4.0, "loop_offset": 0.02 },
+	# M3 (IA, dev) "Liturgy of the Pierced Light", 120 BPM: fase 1 = a parte sombria e a respiração em laço;
+	# fase 2 = da explosão ao fim da parte intensa, em laço (sem o final calmo)
+	&"cristal_vivo_1": { "file": "res://assets/audio/music/cristal_vivo_fase1.ogg", "volume": -5.0, "loop_offset": 2.07 },
+	&"cristal_vivo_2": { "file": "res://assets/audio/music/cristal_vivo_fase2.ogg", "volume": -5.0, "loop_offset": 0.02 },
 }
 ## Canais simultâneos. Se todos estiverem ocupados, o som mais antigo é cortado.
 const WORLD_VOICES := 24
