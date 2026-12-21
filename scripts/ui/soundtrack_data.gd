@@ -37,6 +37,12 @@ const TRACKS: Array[Dictionary] = [
 		"file": "res://assets/audio/music/extras/carrasco.ogg",
 		"cover": "res://assets/ui/extras/capas/the_chainbound_king.png",
 	},
+	{
+		"title": "Beneath the Dripping Bough",
+		"where": "O Pântano",
+		"file": "res://assets/audio/music/extras/pantano.ogg",
+		"cover": "res://assets/ui/extras/capas/beneath_the_dripping_bough.png",
+	},
 ]
 
 static func count() -> int:

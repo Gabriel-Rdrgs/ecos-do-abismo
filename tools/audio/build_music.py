@@ -51,6 +51,10 @@ TRACKS: dict[str, dict] = {
                        "xfade": 0.25, "mode": "pre"},
     "carrasco_fase2": {"src": "M4_carrasco_the_chainbound_king.mp3", "start": 54.80, "end": 93.67,
                        "loop": 54.82, "xfade": 0.25, "mode": "pre"},
+    # M5 Pântano, 66 BPM: sem introdução; o trecho em 87,57 s tem o mesmo ritmo e timbre do começo (0,3 s) e fica
+    # 96 batidas depois dele. O final que some (101 s em diante) fica só nos Extras.
+    "pantano_galho_que_goteja": {"src": "M5_pantano_beneath_the_dripping_bough.mp3", "end": 87.57, "loop": 0.3,
+                                 "xfade": 3.0, "mode": "head"},
 }
 
 # Versão inteira (como o dev ouviu ao gerar) para a tela Extras → Trilha sonora: assets/audio/music/extras/.
@@ -59,6 +63,7 @@ EXTRAS: dict[str, str] = {
     "lapidario": "M2_lapidario_clash_of_clockwork_steel.mp3",
     "cristal_vivo": "M3_cristal_vivo_liturgy_of_the_pierced_light.mp3",
     "carrasco": "M4_carrasco_the_chainbound_king.mp3",
+    "pantano": "M5_pantano_beneath_the_dripping_bough.mp3",
 }
 
 

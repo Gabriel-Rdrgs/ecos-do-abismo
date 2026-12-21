@@ -81,6 +81,9 @@ const MUSIC: Dictionary = {
 	# brutal em diante, em laço. As correntes do Carrasco continuam por cima, como som do jogo.
 	&"carrasco_1": { "file": "res://assets/audio/music/carrasco_fase1.ogg", "volume": -5.0, "loop_offset": 27.38 },
 	&"carrasco_2": { "file": "res://assets/audio/music/carrasco_fase2.ogg", "volume": -5.0, "loop_offset": 0.02 },
+	# M5 (IA, dev) "Beneath the Dripping Bough": música do Pântano, pronta antes da área (feat/pantano).
+	# Quem criar o AMBIENCE &"pantano" usa "music": &"pantano". Laço 3,3–87,57 s (96 batidas a 66 BPM).
+	&"pantano": { "file": "res://assets/audio/music/pantano_galho_que_goteja.ogg", "volume": -21.0, "loop_offset": 3.3 },
 }
 ## Canais simultâneos. Se todos estiverem ocupados, o som mais antigo é cortado.
 const WORLD_VOICES := 24

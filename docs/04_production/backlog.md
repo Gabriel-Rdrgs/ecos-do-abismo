@@ -277,7 +277,9 @@ Uma fase por sessão, nesta ordem. Fases 1 e 2: bateria completa antes do commit
   - [x] M2 Lapidário: "Clash of Clockwork Steel" — fase 1 (tensão em laço) e fase 2 (da explosão ao clímax), troca no tempo forte
   - [x] M3 Cristal Vivo: "Liturgy of the Pierced Light" — fase 1 (parte sombria + respiração) e fase 2 (da explosão), troca no tempo forte
   - [x] M4 Carrasco: "The Chainbound King" — fase 1 (marcha) e fase 2 (da entrada brutal), troca no meio-ciclo da bateria
-  - [ ] M5–M6 (Pântano, Vale) — esperando o dev
+  - [x] M5 Pântano: "Beneath the Dripping Bough" — pronta no `AudioManager` (`&"pantano"`) e nos Extras
+  - [ ] **Ligar a M5 quando a área existir** (`feat/pantano`): no `AMBIENCE[&"pantano"]`, `"music": &"pantano"` (o `extras_check` confere)
+  - [ ] M6 Vale — esperando o dev
   - [ ] Capa da M2 com o título errado escrito pela IA ("In-ash of…"): trocar quando o dev refizer as capas
 - [ ] S5: interface e cutscenes
 

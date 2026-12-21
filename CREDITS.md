@@ -20,6 +20,7 @@ Músicas geradas pelo dev com IA (prompts em `docs/05_ai_handoffs/prompts_audio.
 - **"Clash of Clockwork Steel"** (M2, 21/12) — música e capa geradas pelo dev; ferramenta: _a anotar_. No jogo: luta do Lapidário (`lapidario_fase1.ogg` e `lapidario_fase2.ogg`) e Extras.
 - **"Liturgy of the Pierced Light"** (M3, 21/12) — música e capa geradas pelo dev; ferramenta: _a anotar_. No jogo: luta do Cristal Vivo (`cristal_vivo_fase1.ogg` e `cristal_vivo_fase2.ogg`) e Extras.
 - **"The Chainbound King"** (M4, 21/12) — música e capa geradas pelo dev; ferramenta: _a anotar_. No jogo: luta do Carrasco (`carrasco_fase1.ogg` e `carrasco_fase2.ogg`) e Extras.
+- **"Beneath the Dripping Bough"** (M5, 21/12) — música e capa geradas pelo dev; ferramenta: _a anotar_. No jogo: música do Pântano (`pantano_galho_que_goteja.ogg`, quando a área entrar) e Extras.
 
 ## Criado por
 - Gabriel Rodrigues
