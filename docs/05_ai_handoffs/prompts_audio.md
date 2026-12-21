@@ -323,14 +323,18 @@ Ele é **armadura de pedra viva com energia teal**. Os sons dele não devem lemb
 
 | Código | id | Duração | Prompt |
 |---|---|---|---|
-| G1 | `guardiao_windup` | 0,9 s | `A giant guardian of living stone raising a huge stone weapon: grinding stone joints, a deep strained rumble and a faint rising teal energy hum. Huge, slow, threatening. No voice, no metal.` |
-| G2 | `guardiao_strike` | 0,6 s | `A colossal stone weapon swung through the air: a very deep heavy whoosh with grinding stone texture. Short. No impact, no voice.` |
+| G1 | `guardiao_windup` | 0,7 s (2ª) | `A huge stone arm lifting a heavy weapon: loud grinding and cracking of stone joints, pebbles falling, a creak building tension. Close, crunchy, mid-range. No sub-bass drone, no hum, no voice.` |
+| G2 | `guardiao_strike` | 0,6 s (2ª) | `A giant stone blade swung fast: a heavy whoosh of air with a gritty stone rasp, quick swell then cut. No tone, no hum, no drone, no impact, no voice.` |
 | G3 | `guardiao_impact` | 1,2 s | `A colossal stone weapon slamming into a stone floor: massive low boom, cracking floor tiles, rubble bursting, dust raining down. Huge stone hall reverb. No metal clang, no voice.` |
-| G4 | `guardiao_energy` | 1,0 s | `A stone guardian charging spectral energy: a rising teal glass hum with crackling stone shards trembling, building tension then cutting. No laser, no electronic zap.` |
+| G4 | `guardiao_energy` | 1,0 s (2ª) | `Spectral energy charging inside a stone statue: a bright glassy hum rising in pitch, crackling sparks and trembling stone shards, then a sudden cut. No laser, no zap, no sub-bass.` |
 | G5 | `guardiao_wave` | 1,2 s | `A shockwave of spectral energy rolling along a stone floor: deep rumble sweeping past, glassy teal shimmer, stones rattling. No explosion, no voice.` |
 | G6 | `guardiao_phase` | 2,5 s | `A wounded giant of living stone breaking into its second form: stone shell cracking apart, a deep groaning rumble, then a cold energy surge with an echoing glass roar. No music, no voice.` |
 | G7 | `guardiao_sink` | 2,0 s | `A huge stone guardian sinking down into the floor: heavy grinding, stone settling, a long low rumble fading, dust pouring. No voice.` |
 | G8 | `guardiao_death` | 3,5 s | `A giant of living stone collapsing in death: a long cracking groan, massive pieces falling and shattering, then a soft echoing glass tone fading into silence. No music, no voice.` |
+
+**2ª tentativa de G1, G2 e G4** (21/12): a 1ª veio só com ronco ou tom grave abaixo de 200 Hz ("deep rumble",
+"deep heavy whoosh" e "teal energy hum" puxaram para o grave). Os prompts novos pedem o detalhe médio e agudo
+(pedra rangendo, ar, vidro subindo) e proíbem o grave contínuo. Força **0,7**.
 
 Duração e força: a da tabela; força **0,6**.
 

@@ -84,12 +84,12 @@ Decisões do dev (21/12):
 | `oco_attack` | rec_oco_attack_1, rec_oco_attack_2 | gravação CC0 | — |
 | `guardiao_windup` | guardiao_windup | sintetizado | carrasco_windup |
 | `guardiao_strike` | guardiao_strike | sintetizado | — |
-| `guardiao_impact` | guardiao_impact | sintetizado | carrasco_impact |
-| `guardiao_phase` | guardiao_phase | sintetizado | — |
-| `guardiao_sink` | guardiao_sink | sintetizado | — |
-| `guardiao_death` | guardiao_death | sintetizado | carrasco_death |
+| `guardiao_impact` | ia_guardiao_impact | IA (ElevenLabs, G3) | — |
+| `guardiao_phase` | ia_guardiao_phase | IA (ElevenLabs, G6) | — |
+| `guardiao_sink` | ia_guardiao_sink | IA (ElevenLabs, G7) | — |
+| `guardiao_death` | ia_guardiao_death | IA (ElevenLabs, G8) | — |
 | `guardiao_energy` | guardiao_energy | sintetizado | — |
-| `guardiao_wave` | guardiao_wave | sintetizado | — |
+| `guardiao_wave` | ia_guardiao_wave | IA (ElevenLabs, G5) | — |
 | `eco_recover` | ia_eco_recover | IA (ElevenLabs, S7) | — |
 | `hazard_return` | ia_hazard_return | IA (ElevenLabs, C11) | — |
 | `cine_whoosh` | cine_whoosh | sintetizado | vila_rajada |
@@ -106,9 +106,9 @@ Decisões do dev (21/12):
 | `vila_lanterna_aviso` | moth_windup | sintetizado | — |
 | `vila_arremesso` | rec_swing_1, rec_swing_2 | gravação CC0 | swing |
 | `carrasco_windup` | guardiao_windup | sintetizado | guardiao_windup |
-| `carrasco_impact` | guardiao_impact | sintetizado | guardiao_impact |
+| `carrasco_impact` | rec_carrasco_impact_1, _2 | gravação CC0 | — |
 | `carrasco_chain` | rec_chain_1, rec_chain_2, rec_chain_3 | gravação CC0 | chain |
-| `carrasco_death` | guardiao_death | sintetizado | guardiao_death |
+| `carrasco_death` | rec_carrasco_death_1 | gravação CC0 | — |
 | `vila_rajada` | cine_whoosh | sintetizado | cine_whoosh |
 | `axe_swing` | axe_swing_1, axe_swing_2 | gravação CC0 | — |
 | `axe_heavy_swing` | axe_heavy_swing | gravação CC0 | — |

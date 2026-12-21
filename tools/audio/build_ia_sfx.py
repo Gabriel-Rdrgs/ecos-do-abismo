@@ -122,6 +122,22 @@ CUTS: dict[str, dict] = {
                          "ref": "hazard_return",
                          "parts": [{"start": 0.75, "dur": 0.45, "at": 0.0, "fade_in": 0.05, "fade_out": 0.08},
                                    {"start": 1.46, "dur": 0.5, "at": 0.35}]},
+    # --- Guardião (G1–G8, ElevenLabs, 21/12). G1, G2 e G4 vieram só com ronco grave: esperam uma 2ª tentativa. ---
+    # G3 golpe no chão: estrondo em 0,30 s (metade grave, metade médio), some até ~2 s.
+    "ia_guardiao_impact": {"src": "G3_guardiao_v1.wav", "start": 0.28, "dur": 1.7, "hp": 0.0, "half_life": 0.0,
+                           "fade": 0.8, "ref": "guardiao_impact"},
+    # G5 onda de choque: ronco com pedras chacoalhando desde o começo, até ~1,4 s.
+    "ia_guardiao_wave": {"src": "G5_guardiao_v1.wav", "start": 0.0, "dur": 1.6, "hp": 0.0, "half_life": 0.0,
+                         "fade": 0.5, "ref": "guardiao_wave"},
+    # G6 troca de fase: rugido grave e tonal (casca rachando, ~270 Hz) de 0,12 a 1,6 s.
+    "ia_guardiao_phase": {"src": "G6_guardiao_v1.wav", "start": 0.1, "dur": 2.3, "hp": 0.0, "half_life": 0.0,
+                          "fade": 0.9, "ref": "guardiao_phase"},
+    # G7 afundar: rangido de pedra; no jogo ele afunda em 0,6 s e fica 0,7 s escondido: fica 1,5 s.
+    "ia_guardiao_sink": {"src": "G7_guardiao_v1.wav", "start": 0.04, "dur": 1.5, "hp": 0.0, "half_life": 0.0,
+                         "fade": 0.6, "ref": "guardiao_sink"},
+    # G8 morte: desaba no máximo logo no começo e assenta até ~2 s; o arquivo inteiro (3,48 s).
+    "ia_guardiao_death": {"src": "G8_guardiao_v1.wav", "start": 0.0, "dur": 3.45, "hp": 0.0, "half_life": 0.0,
+                          "fade": 1.2, "ref": "guardiao_death"},
     # C12 parede falsa: 8 s de desabamento; o estalo forte é 1,4 s. Fica 1,36–4,76 s (o entulho já vem junto).
     "ia_wall_break": {"src": "C12_wall_break_v1.wav", "start": 1.36, "dur": 3.4, "hp": 0.0, "half_life": 0.0, "fade": 1.2,
                      "ref": "wall_break"},

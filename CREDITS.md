@@ -34,6 +34,7 @@ Efeitos gerados pelo dev com IA (originais em `assets/source/audio_ia/efeitos/`)
 - **S9 curar** — ElevenLabs Sound Effects (21/12); plano: _a anotar_. No jogo: `assets/audio/sfx/ia_heal.wav` (por cima do `heal.wav` sintetizado).
 - **S8 âmbar recarregado** — montado de S5 e S1 (ElevenLabs, acima). No jogo: `assets/audio/sfx/ia_amber_recharge.wav`. Arquivo de tentativa sem uso: `S8_amber_recharge_v1.wav`.
 - **C1–C7, C9 (conjurar), C12, C13 combate** — ElevenLabs Sound Effects (21/12); plano: _a anotar_. No jogo: `ia_jump`, `ia_land`, `ia_land_heavy`, `ia_dash`, `ia_parry`, `ia_unparryable`, `ia_heavy_windup`, `ia_heavy_swing`, `ia_heavy_hit`, `ia_posture_break`, `ia_cast`, `ia_wall_break`, `ia_door_open` (`assets/audio/sfx/`). Também (2ª tentativa): `ia_mercy_strike`, `ia_spell_impact`, `ia_player_death`, `ia_hazard_return`. Tentativas sem uso: C5 v1, C8 v1, C9 acertar v1, C10 v1, C11 v1.
+- **G3, G5–G8 Guardião** — ElevenLabs Sound Effects (21/12); plano: _a anotar_. No jogo: `ia_guardiao_impact`, `ia_guardiao_wave`, `ia_guardiao_phase`, `ia_guardiao_sink`, `ia_guardiao_death`. Sem uso (a gerar de novo): G1, G2, G4.
 
 ## Criado por
 - Gabriel Rodrigues
