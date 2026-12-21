@@ -172,6 +172,18 @@ func _run() -> void:
 	var bell_tex: Texture2D = load("res://assets/sprites/world/santuario/sino.png")
 	var bell_w := 168.0 * bell_tex.get_width() / bell_tex.get_height()
 	bell_ring(bell, "pendurado", &"sino_grande", 0.05, 1.3, Rect2(-bell_w / 2.0, 60.0, bell_w, 108.0))
+	# Desafio do Sino (ideia do dev, 20/12): a 1ª badalada acorda 3 ondas de ecos na câmara; Eco no fim, uma vez só.
+	var challenge := Node2D.new()
+	challenge.name = "DesafioDoSino"
+	challenge.set_script(load("res://scripts/world/bell_challenge.gd"))
+	own(challenge, room)
+	challenge.set("bell_path", challenge.get_path_to(bell.get_node("BellRing")))
+	var ground: Array[Vector2] = [Vector2(cx(8) + 16, fy(-59) - 26), Vector2(cx(14) + 16, fy(-59) - 26),
+		Vector2(cx(30) + 16, fy(-59) - 26)]
+	var air: Array[Vector2] = [Vector2(cx(9), fy(-64)), Vector2(cx(31), fy(-64)), Vector2(cx(26), fy(-65))]
+	challenge.set("ground_points", ground)
+	challenge.set("air_points", air)
+	challenge.set("reward_point", Vector2(cx(20), fy(-61)))
 	var white_gold := Node2D.new() # luz do Portão Branco (Fortaleza), vista de baixo
 	white_gold.name = "LuzDoPortaoBranco"
 	white_gold.set_script(load("res://scripts/world/light_shaft.gd"))
