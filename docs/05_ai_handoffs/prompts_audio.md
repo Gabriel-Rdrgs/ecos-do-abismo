@@ -114,14 +114,20 @@ Then it collapses into a slow, grieving solo cello playing D, F, E, low A, the l
 No lyrics.
 ```
 
-### M11. Visão das Cavernas — `M11_visao_cavernas`
-Os mineiros contam que guardavam a dor no cristal, até um deles não saber mais parar. Uns 30 s, fria e pesada; termina
-ameaçadora (anuncia o Cristal Vivo, por isso em Lá menor, o tom da luta dele).
+### M11. Visão das Cavernas — `M11_visao_cavernas` (2ª tentativa)
+Os mineiros contam que guardavam a dor no cristal, até um deles não saber mais parar. A cena tem 4 quadros (~28 s):
+"Aqui guardávamos o que doía" · "Cada lembrança virava pedra" · "o cristal começou a lembrar por nós" · "Um de nós
+não soube mais parar. Ainda está guardando." Em Lá menor (o tom da luta do Cristal Vivo, que a visão anuncia).
+
+A **1ª tentativa** ("Beneath The Glass Floor", em `musica/descartadas/`) ficou ruim: 85–94% da energia abaixo de
+200 Hz, nada acima de 2,5 kHz (o vidro não veio) e um bumbo a cada 2 s do começo ao fim, sem crescer. "Deep, heavy
+drone" e "heartbeat drum" engoliram o resto. Agora a melodia aguda de vidro vem na frente, e grave e tambor estão proibidos.
 ```
-Cinematic music for a cold, haunting vision in a dark fantasy game, about 30 seconds, not looping. Miners remember
-sealing their pain inside living crystal. Glass harmonica and bowed crystal glasses over a deep, heavy drone, slow
-muffled heartbeat drum, a distant wordless choir trapped as if inside glass. It grows heavier and colder, never loud,
-and ends on a low, unresolved, ominous held tone, as if something below is still listening. A minor. No lyrics.
+Cinematic music for a sad, haunting memory scene in a dark fantasy game, about 40 seconds, not looping. Miners
+remember hiding their pain inside living crystal. A fragile lead melody on glass harmonica and celesta, over soft
+high violins and a solo viola, with sparse plucked harp like dripping water. Gentle and sorrowful at first, then
+slowly colder and more tense as the harmony darkens. It ends on one high glass note that fades with a faint
+dissonant shimmer, unresolved. A minor, about 70 BPM. No drums, no heavy bass, no drone, no lyrics.
 ```
 
 ### M12. Ruínas (área, troca "Ruinous Laments") — `M12_ruinas`
