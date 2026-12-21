@@ -135,7 +135,8 @@ const SOUNDS: Dictionary = {
 	&"spell_impact": { "files": ["spell_impact"], "volume": -6.0, "pitch": 0.06, "gap": 0.05 },
 	&"pogo": { "files": ["rec_pogo_1", "rec_pogo_2"], "volume": -1.0, "pitch": 0.03 },
 	&"pogo_soft": { "files": ["rec_pogo_soft_1", "rec_pogo_soft_2"], "volume": -3.5, "pitch": 0.03 },
-	&"heal": { "files": ["heal"], "volume": -4.0 },
+	&"heal": { "files": ["heal"], "volume": -6.0, "with": &"heal_crunch" }, # tom quente antigo + o S9 por cima
+	&"heal_crunch": { "files": ["ia_heal"], "volume": 0.0 }, # S9 (IA): a lasca estala e esfarela
 	&"anchor_light": { "files": ["anchor_light"], "volume": -2.0 },
 	&"anchor_rest": { "files": ["ia_anchor_rest"], "volume": -2.0 },
 	# S1 (ElevenLabs, dev): sino de vidro quente (tools/audio/build_ia_sfx.py); antigo: "pickup" (fica no âmbar)

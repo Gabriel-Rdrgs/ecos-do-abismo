@@ -19,6 +19,7 @@
 - **Som de nova habilidade (S3) novo, do ElevenLabs:** inspiração lenta, coro sem palavras e vidro que sobem e somem (12,4 s). Ao fechar a tela da habilidade, o som desce em 2,5 s (`AudioManager.fade_sound`), para o ápice não tocar alto por cima do jogo. A outra versão que o dev gostou (com um baque grave enorme) ficou guardada para um momento grande (`audio_bible.md`, seção 2.4).
 - **Som de descansar na Âncora (S6), do ElevenLabs (2ª tentativa):** o joelho batendo na pedra, um suspiro cansado e um coro sem palavras que cresce enquanto a chama incha e some no fogo baixo (4,2 s). A 1ª tentativa só tinha o coro.
 - **Som de recuperar o Eco (S7), do ElevenLabs:** ao encostar na Sombra, o fim de um sopro de vidro, um baque grave no peito e um tom de vidro frio sumindo (2,9 s).
+- **Som de curar (S9), do ElevenLabs:** a lasca de âmbar estala e se esfarela (1 s), por cima do tom quente que já existia (um pouco mais baixo). O arquivo novo não trouxe o tom quente.
 - **Extras tocam a música inteira** (`assets/audio/music/extras/`), como o dev ouviu ao gerar; o jogo usa os cortes em laço.
 - O menu do título ficou mais baixo (6 botões com save) para caber na tela; os botões de lista com placa compacta voltam à placa compacta ao perder o foco.
 

@@ -201,8 +201,10 @@ A lost soul fragment rushing back to its owner: fast reversed ghostly whisper, a
 
 ### S8. Lasca de Âmbar recarregada lutando (aviso da HUD) — `S8_amber_recharge` · id `amber_recharge` · **0,5 s** · força 0,7
 Toca no meio da luta: precisa se ouvir sem atrapalhar.
+A 1ª tentativa ("_2", força 0,7) voltou só com um tique de 35 ms em 2,4 kHz (um bipe, quase um tom puro) e ruído;
+sem estalo e sem o tom quente. Não entrou no jogo. 2ª tentativa: força **0,5**, duração **0,6 s**.
 ```
-Tiny one-shot: a small piece of warm amber glass clicking firmly into a metal socket, a quick ember crackle, a short soft warm glow tone. Dry, close, very short. No coin, no beep, no melody.
+Glowing amber reigniting in a small iron holder: a crisp ember pop, a burst of soft fire crackle and a low warm glassy hum that fades fast. Close, dry, 0.5 s. No beep, no pure tone, no coin, no chime.
 ```
 
 ### S9. Curar (a lasca se esfarela no peito) — `S9_heal` · id `heal` · **1 s** · força 0,6

@@ -63,7 +63,7 @@ Decisões do dev (21/12):
 | `spell_impact` | spell_impact | sintetizado | — |
 | `pogo` | rec_pogo_1, rec_pogo_2 | gravação CC0 | — |
 | `pogo_soft` | rec_pogo_soft_1, rec_pogo_soft_2 | gravação CC0 | — |
-| `heal` | heal | sintetizado | — |
+| `heal` | heal + ia_heal (`heal_crunch`) | sintetizado + IA (ElevenLabs, S9) | — |
 | `anchor_light` | anchor_light | sintetizado | — |
 | `anchor_rest` | ia_anchor_rest | IA (ElevenLabs, S6) | — |
 | `pickup` | ia_pickup | IA (ElevenLabs, S1) | — |

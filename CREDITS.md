@@ -31,6 +31,7 @@ Efeitos gerados pelo dev com IA (originais em `assets/source/audio_ia/efeitos/`)
 - **S3 nova habilidade** — ElevenLabs Sound Effects (21/12); plano: _a anotar_. No jogo: `assets/audio/sfx/ia_ability_get.wav`. Guardado sem uso: `reserva/S3_ability_get_v2_reserva.wav`.
 - **S6 descansar na Âncora** — ElevenLabs Sound Effects (21/12, 2ª tentativa); plano: _a anotar_. No jogo: `assets/audio/sfx/ia_anchor_rest.wav`.
 - **S7 recuperar o Eco** — ElevenLabs Sound Effects (21/12); plano: _a anotar_. No jogo: `assets/audio/sfx/ia_eco_recover.wav`.
+- **S9 curar** — ElevenLabs Sound Effects (21/12); plano: _a anotar_. No jogo: `assets/audio/sfx/ia_heal.wav` (por cima do `heal.wav` sintetizado).
 
 ## Criado por
 - Gabriel Rodrigues

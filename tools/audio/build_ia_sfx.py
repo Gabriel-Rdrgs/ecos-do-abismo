@@ -20,6 +20,7 @@ SRC = os.path.join(L.ROOT, "assets", "source", "audio_ia", "efeitos")
 # Cada efeito: src (original), start/dur (s), hp (passa-altas Hz, 0 = sem), half_life (s do decaimento exponencial,
 # 0 = sem: o som já termina sozinho), fade (s de fade no fim), ref (som antigo, para comparar a força),
 # pad (opcional: s de silêncio antes, para o momento forte cair junto com a cena).
+# lp (opcional): passa-baixas em Hz, para tirar o brilho de cima.
 # Com "parts" (lista de {start, dur, at, fade_in, fade_out}) no lugar de start/dur, junta trechos do original (splice).
 CUTS: dict[str, dict] = {
     # S1 (ElevenLabs, 2ª tentativa): um sino redondo em ~300 Hz que toca e some; o arquivo tem 3 s de ressonância,
@@ -54,6 +55,11 @@ CUTS: dict[str, dict] = {
     # S7 (ElevenLabs, "_1"): 6 s. Um sopro de vidro sobe de 0,15 a 2,45 s, em 2,5 s o baque grave (a chegada) e
     # depois um tom de vidro (~850–950 Hz) que some até ~5 s. O jogo toca ao encostar na Sombra: o corte começa
     # 0,3 s antes do baque, só com o fim do sopro.
+    # S9 (ElevenLabs, "_2"): 4 s. Estalo de cristal (0–0,05 s), baque grave curto (0,1 s) e um esfarelar agudo
+    # (4–5 kHz) até 3,7 s; o tom quente que sobe não veio. O jogo toca na hora da cura (fim dos 0,9 s de uso): fica
+    # 1 s, com passa-baixas em 5 kHz para o esfarelar ficar menos chiado.
+    "ia_heal": {"src": "S9_heal_v1.wav", "start": 0.0, "dur": 1.0, "hp": 0.0, "lp": 5000.0, "half_life": 0.0,
+                "fade": 0.5, "ref": "heal"},
     "ia_eco_recover": {"src": "S7_eco_recover_v1.mp3", "start": 2.2, "dur": 2.9, "hp": 0.0, "half_life": 0.0,
                        "fade": 1.2, "ref": "eco_recover"},
 }
@@ -85,6 +91,8 @@ def cut(name: str) -> None:
         y = x[int(c["start"] * L.SR):int((c["start"] + c["dur"]) * L.SR)].copy()
     if c["hp"] > 0.0:
         y = L.highpass(y, c["hp"])
+    if c.get("lp", 0.0) > 0.0:
+        y = L.lowpass(y, c["lp"])
     env = np.ones(len(y))
     if c["half_life"] > 0.0:
         env = 0.5 ** (np.arange(len(y)) / L.SR / c["half_life"])  # decaimento exponencial
