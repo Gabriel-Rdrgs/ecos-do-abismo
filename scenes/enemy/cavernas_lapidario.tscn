@@ -89,4 +89,8 @@ boss_name = "Lapidário"
 
 [node name="Music" type="Node" parent="." unique_id=1253566403]
 script = ExtResource("6_fsoag")
-phase2 = &""
+phase1 = &"lapidario_1"
+phase2 = &"lapidario_2"
+bar_seconds = 1.6664
+bar_offset = 13.41
+phase2_fade = 0.08

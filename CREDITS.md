@@ -17,6 +17,7 @@ Músicas geradas pelo dev com IA (prompts em `docs/05_ai_handoffs/prompts_audio.
 **Antes de lançar:** o dev confere nos termos da ferramenta se o uso comercial é permitido e anota aqui a ferramenta e a data.
 - **"Longing in the Nave"** (M0, 21/12) — música e capa geradas pelo dev; ferramenta: _a anotar_. No jogo: Extras → Trilha sonora (`assets/audio/music/longing_in_the_nave.ogg`, capa `assets/ui/extras/capas/longing_in_the_nave.png`).
 - **"A Well of Silent Glass"** (M1, 21/12) — música e capa geradas pelo dev; ferramenta: _a anotar_. No jogo: música das Cavernas de Cristal (`assets/audio/music/cavernas_poco_de_vidro.ogg`, laço feito por `tools/audio/build_music.py`) e Extras.
+- **"Clash of Clockwork Steel"** (M2, 21/12) — música e capa geradas pelo dev; ferramenta: _a anotar_. No jogo: luta do Lapidário (`lapidario_fase1.ogg` e `lapidario_fase2.ogg`) e Extras.
 
 ## Criado por
 - Gabriel Rodrigues

@@ -3,13 +3,17 @@ class_name CavernasBossMusic
 
 ## Trilha dos chefes das Cavernas (Lapidário, Cristal Vivo). Filho do chefe; só escuta os sinais dele:
 ## awakened → fase 1; phase_changed (se existir) → fase 2 no próximo compasso; died → some devagar e
-## volta a música da área. Reaproveita as faixas do Guardião até as Cavernas terem as suas.
+## volta a música da área. Lapidário: M2 (lapidario_1/2); Cristal Vivo ainda usa as do Guardião (até a M3).
 ## (O BossMusic das Ruínas é preso ao BossGuardiao; este serve a qualquer EnemyBase com `awakened`.)
 
 @export var phase1: StringName = &"guardiao_1"
 ## Vazio = o chefe não troca de música na fase 2 (mini-chefe).
 @export var phase2: StringName = &"guardiao_2"
 @export var bar_seconds: float = 6.0
+## Onde cai o primeiro tempo forte do compasso no arquivo da fase 1 (s): a fase 2 entra num tempo forte.
+@export var bar_offset: float = 0.0
+## Fade de entrada da fase 2 (curto quando ela começa num ataque, como a explosão do Lapidário).
+@export var phase2_fade: float = 0.3
 @export var death_fade: float = 4.0
 @export var silence_after_death: float = 6.0
 
@@ -23,7 +27,7 @@ func _ready() -> void:
 	boss.died.connect(_on_died)
 	_bar_timer = Timer.new()
 	_bar_timer.one_shot = true
-	_bar_timer.timeout.connect(func() -> void: AudioManager.play_music(phase2, 0.3))
+	_bar_timer.timeout.connect(func() -> void: AudioManager.play_music(phase2, phase2_fade))
 	add_child(_bar_timer)
 
 func _exit_tree() -> void:
@@ -36,7 +40,7 @@ func _on_awakened() -> void:
 func _on_phase_changed() -> void:
 	if phase2 == &"" or not _bar_timer.is_stopped():
 		return
-	var wait := bar_seconds - fmod(AudioManager.music_position(), bar_seconds)
+	var wait := bar_seconds - fposmod(AudioManager.music_position() - bar_offset, bar_seconds)
 	_bar_timer.start(maxf(wait, 0.05))
 
 func _on_died() -> void:

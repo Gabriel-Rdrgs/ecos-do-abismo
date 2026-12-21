@@ -8,12 +8,13 @@ Para cada faixa: lê o mp3 original, corta e, se for música de área/chefe, faz
 Pontos escolhidos por semelhança do espectro entre o fim e o começo do laço (ver CHANGELOG 21/12).
 Saída: assets/audio/music/<nome>.ogg (Vorbis q6). Imprime o loop_offset para pôr no AudioManager.MUSIC.
 
-Uso: python3 tools/audio/build_music.py
+Uso: python3 tools/audio/build_music.py [nome ...]   (sem nomes: refaz todas)
 """
 from __future__ import annotations
 
 import os
 import subprocess
+import sys
 
 import numpy as np
 
@@ -22,10 +23,27 @@ ROOT = os.path.join(os.path.dirname(__file__), "..", "..")
 SRC = os.path.join(ROOT, "assets", "source", "audio_ia", "musica")
 OUT = os.path.join(ROOT, "assets", "audio", "music")
 
-# nome de saída: (original, loop_start s, end s, xfade s) — loop_start None = sem laço (só Extras)
-TRACKS: dict[str, tuple[str, float | None, float | None, float]] = {
-    "longing_in_the_nave": ("M0_tema_eco_longing_in_the_nave.mp3", None, None, 0.0),
-    "cavernas_poco_de_vidro": ("M1_cavernas_a_well_of_silent_glass.mp3", 27.0, 110.5, 5.0),
+# Cada faixa: src (mp3 original), start/end (corte, s no original; None = do começo / até o fim),
+# loop (s no original para onde o laço volta; None = sem laço, só Extras), xfade (s de fusão) e mode:
+#  "head": o fim recebe por cima o começo do laço (loop → loop+xfade); loop_offset = loop + xfade (texturas, M1);
+#  "pre":  o fim recebe por cima o que vem ANTES do laço (loop−xfade → loop); loop_offset = loop. Para cortes em
+#          cima do compasso (chefes): o laço recomeça exatamente no tempo forte, sem borrar o ataque.
+TRACKS: dict[str, dict] = {
+    "longing_in_the_nave": {"src": "M0_tema_eco_longing_in_the_nave.mp3"},
+    "cavernas_poco_de_vidro": {"src": "M1_cavernas_a_well_of_silent_glass.mp3", "loop": 27.0, "end": 110.5,
+                               "xfade": 5.0, "mode": "head"},
+    # M2 Lapidário, 144 BPM (compasso 1,6664 s). Fase 1: introdução + a tensão (13,41 → 36,745: 14 compassos).
+    # Fase 2: da explosão (36,745) até o fim do clímax (116,73: 48 compassos depois), volta para a explosão.
+    "lapidario_fase1": {"src": "M2_lapidario_clash_of_clockwork_steel.mp3", "end": 36.745, "loop": 13.41,
+                        "xfade": 0.25, "mode": "pre"},
+    "lapidario_fase2": {"src": "M2_lapidario_clash_of_clockwork_steel.mp3", "start": 36.725, "end": 116.73,
+                        "loop": 36.745, "xfade": 0.25, "mode": "pre"},
+}
+
+# Versão inteira (como o dev ouviu ao gerar) para a tela Extras → Trilha sonora: assets/audio/music/extras/.
+EXTRAS: dict[str, str] = {
+    "cavernas_poco_de_vidro": "M1_cavernas_a_well_of_silent_glass.mp3",
+    "lapidario": "M2_lapidario_clash_of_clockwork_steel.mp3",
 }
 
 
@@ -41,23 +59,38 @@ def save_ogg(x: np.ndarray, path: str) -> None:
                     "-c:a", "libvorbis", "-q:a", "6", path], input=raw, check=True)
 
 
-def make_loop(x: np.ndarray, loop_start: float, end: float, xfade: float) -> np.ndarray:
-    s, e, c = int(loop_start * SR), int(end * SR), int(xfade * SR)
-    y = x[:e].copy()
+def make_loop(x: np.ndarray, start: float, loop: float, end: float, xfade: float, mode: str) -> tuple[np.ndarray, float]:
+    """Corta x[start:end] com o laço pronto; devolve (áudio, loop_offset no arquivo novo)."""
+    a, s, e, c = int(start * SR), int(loop * SR), int(end * SR), int(xfade * SR)
+    y = x[a:e].copy()
     t = np.linspace(0.0, np.pi / 2.0, c)[:, None]
-    y[e - c:e] = x[e - c:e] * np.cos(t) + x[s:s + c] * np.sin(t)
-    return y
+    head = x[s:s + c] if mode == "head" else x[s - c:s]
+    y[len(y) - c:] = y[len(y) - c:] * np.cos(t) + head * np.sin(t)
+    offset = (loop + xfade if mode == "head" else loop) - start
+    return y, offset
 
 
 def main() -> None:
-    for name, (src, loop_start, end, xfade) in TRACKS.items():
-        x = load(os.path.join(SRC, src))
-        if loop_start is not None and end is not None:
-            x = make_loop(x, loop_start, end, xfade)
-            print(f"{name}: {len(x) / SR:.2f} s, loop_offset = {loop_start + xfade:.2f}")
+    only = set(sys.argv[1:])
+    for name, tr in TRACKS.items():
+        if only and name not in only:
+            continue
+        x = load(os.path.join(SRC, tr["src"]))
+        start = float(tr.get("start") or 0.0)
+        end = float(tr.get("end") or len(x) / SR)
+        if tr.get("loop") is not None:
+            y, offset = make_loop(x, start, float(tr["loop"]), end, float(tr["xfade"]), str(tr["mode"]))
+            print(f"{name}: {len(y) / SR:.2f} s, loop_offset = {offset:.3f}")
         else:
-            print(f"{name}: {len(x) / SR:.2f} s, sem laço")
-        save_ogg(x, os.path.join(OUT, name + ".ogg"))
+            y = x[int(start * SR):int(end * SR)]
+            print(f"{name}: {len(y) / SR:.2f} s, sem laço")
+        save_ogg(y, os.path.join(OUT, name + ".ogg"))
+    os.makedirs(os.path.join(OUT, "extras"), exist_ok=True)
+    for name, src in EXTRAS.items():
+        if only and name not in only:
+            continue
+        save_ogg(load(os.path.join(SRC, src)), os.path.join(OUT, "extras", name + ".ogg"))
+        print(f"extras/{name}.ogg: inteira")
 
 
 if __name__ == "__main__":

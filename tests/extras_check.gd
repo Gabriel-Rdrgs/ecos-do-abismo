@@ -5,6 +5,7 @@ extends SceneTree
 ##     godot --headless --path . -s res://tests/extras_check.gd
 ## Confere:
 ## - a música das Cavernas (M1) ligada à área, com o laço dentro do arquivo;
+## - o Lapidário com as duas fases da M2;
 ## - toda faixa de SoundtrackData tem título, onde toca, arquivo .ogg e capa quadrada que carregam;
 ## - título: o botão "Extras" existe e abre a tela; o menu cabe na tela com 6 botões;
 ## - Extras: mostra a capa e o título da 1ª faixa; escolher toca; apertar de novo pausa e continua;
@@ -57,6 +58,15 @@ func _check_data() -> void:
 	var cav := load(str(music[&"cavernas"]["file"])) as AudioStream
 	check(cav != null and float(music[&"cavernas"]["loop_offset"]) < cav.get_length() - 30.0,
 		"Cavernas: o laço volta para dentro do arquivo")
+	# Lapidário (M2): duas fases próprias, ligadas na cena
+	for id: StringName in [&"lapidario_1", &"lapidario_2"]:
+		var st := load(str(music[id]["file"])) as AudioStream
+		check(st != null and float(music[id]["loop_offset"]) < st.get_length() - 10.0, "Lapidário: %s com laço" % id)
+	var lap: Node = load("res://scenes/enemy/cavernas_lapidario.tscn").instantiate()
+	var lm: Node = lap.get_node("Music")
+	check(lm.get("phase1") == &"lapidario_1" and lm.get("phase2") == &"lapidario_2",
+		"Lapidário: a cena usa as duas fases da M2")
+	lap.free()
 
 func _check_title() -> void:
 	change_scene_to_file(TITLE)

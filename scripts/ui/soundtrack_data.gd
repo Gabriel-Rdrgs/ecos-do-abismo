@@ -3,6 +3,7 @@ class_name SoundtrackData
 
 ## Faixas da tela "Extras → Trilha sonora" (`extras_screen.gd`), na ordem da lista.
 ## Cada faixa: título, onde toca no jogo, arquivo .ogg (tocado inteiro, sem laço) e capa (quadrada).
+## As músicas de área e de chefe usam a versão inteira de `assets/audio/music/extras/` (o jogo toca cortes em laço).
 ## Para trocar uma capa: salve outro PNG quadrado em `assets/ui/extras/capas/` e mude o caminho aqui.
 ## Originais das faixas geradas por IA (mp3 + vídeo com a capa): `assets/source/audio_ia/musica/`.
 const TRACKS: Array[Dictionary] = [
@@ -15,8 +16,14 @@ const TRACKS: Array[Dictionary] = [
 	{
 		"title": "A Well of Silent Glass",
 		"where": "Cavernas de Cristal",
-		"file": "res://assets/audio/music/cavernas_poco_de_vidro.ogg",
+		"file": "res://assets/audio/music/extras/cavernas_poco_de_vidro.ogg",
 		"cover": "res://assets/ui/extras/capas/a_well_of_silent_glass.png",
+	},
+	{
+		"title": "Clash of Clockwork Steel",
+		"where": "O Lapidário (chefe das Cavernas)",
+		"file": "res://assets/audio/music/extras/lapidario.ogg",
+		"cover": "res://assets/ui/extras/capas/clash_of_clockwork_steel.png",
 	},
 ]
 

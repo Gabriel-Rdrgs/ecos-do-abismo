@@ -69,6 +69,10 @@ const MUSIC: Dictionary = {
 	&"vila": { "file": "res://assets/audio/music/vila_bardo.ogg", "volume": -18.0 },
 	# M1 (IA, dev): a introdução (0–27 s) toca uma vez; o laço é 32–110,5 s (tools/audio/build_music.py)
 	&"cavernas": { "file": "res://assets/audio/music/cavernas_poco_de_vidro.ogg", "volume": -18.0, "loop_offset": 32.0 },
+	# M2 (IA, dev) "Clash of Clockwork Steel", 144 BPM: fase 1 = introdução + a tensão em laço; fase 2 = da
+	# explosão ao fim do clímax, em laço (cortes em compassos inteiros, tools/audio/build_music.py)
+	&"lapidario_1": { "file": "res://assets/audio/music/lapidario_fase1.ogg", "volume": -4.0, "loop_offset": 13.41 },
+	&"lapidario_2": { "file": "res://assets/audio/music/lapidario_fase2.ogg", "volume": -4.0, "loop_offset": 0.02 },
 }
 ## Canais simultâneos. Se todos estiverem ocupados, o som mais antigo é cortado.
 const WORLD_VOICES := 24
