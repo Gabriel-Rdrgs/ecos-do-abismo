@@ -271,6 +271,8 @@ Uma fase por sessão, nesta ordem. Fases 1 e 2: bateria completa antes do commit
 - [ ] S2: cerimônias (pegar item, nova habilidade, nova arma, âmbar, Âncora, Eco recuperado) — **esperando o dev gerar S1–S9**
 - [ ] S3: o Vagante e o combate (trocar os sintetizados por gravações) e o conjunto do Guardião
 - [ ] S4: músicas (Cavernas, Lapidário, Cristal Vivo, Carrasco, tema do Eco, Pântano, Vale) — **esperando o dev gerar M0–M6**
+  - [x] Tela **Extras → Trilha sonora** no título (capa, título, onde toca, tempo; toca inteira e passa para a próxima) — `extras_check`
+  - [x] Faixa 1: "Longing in the Nave" (nos Extras; **onde toca no jogo: decisão do dev**)
 - [ ] S5: interface e cutscenes
 
 ---

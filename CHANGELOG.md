@@ -2,6 +2,11 @@
 
 ## [Unreleased]
 
+### Som — Extras e trilha sonora (21/12)
+- **Tela "Extras" no título:** a Trilha sonora do jogo, com a capa de cada música, o título, onde ela toca e o tempo. Escolher toca do começo; apertar de novo pausa e continua; no fim passa para a próxima. Esc/B volta.
+- **Primeira música gerada pelo dev:** "Longing in the Nave" (catedral em ruínas, 53 s), com a capa tirada do vídeo. Por enquanto só nos Extras.
+- O menu do título ficou mais baixo (6 botões com save) para caber na tela; os botões de lista com placa compacta voltam à placa compacta ao perder o foco.
+
 ### Frentes em paralelo (17/12): cada branch escreve só na sua seção
 #### Santuário (`feat/santuario-polish`)
 - **A chama da Âncora principal refeita**: o foguinho pequeno da Praça virou um fogo feito no código (shader com ruído: base dourada, corpo teal do eco, miolo claro, duas camadas que não se repetem), com halo que pulsa, brasas subindo, uma luz que treme no cenário e o crepitar do fogo baixinho por perto. Aparece, some e cresce no descanso como antes. **Som do Santuário**: um vento aberto por baixo do vento de sempre e pássaros bem longe no céu da Praça (sons CC0, ver CREDITS.md).

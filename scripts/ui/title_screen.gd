@@ -2,7 +2,7 @@ extends Control
 class_name TitleScreen
 
 ## Tela de título: logotipo, "Continuar" (último slot), "Selecionar Save" (3 slots), "Novo jogo",
-## "Créditos" e "Sair". Funciona com mouse, teclado e controle.
+## "Extras" (trilha sonora com capas), "Créditos" e "Sair". Funciona com mouse, teclado e controle.
 ## Nós: Menu/ContinueButton, Menu/NewGameButton, Menu/CreditsButton, Menu/QuitButton, Fade.
 
 const THEME: Theme = preload("res://assets/ui/tema_padrao.tres")
@@ -11,10 +11,12 @@ const GOLD := Color(0.78, 0.66, 0.40)
 const TEXT_LIGHT := Color(0.90, 0.87, 0.78)
 const TEXT_MUTED := Color(0.68, 0.65, 0.58)
 const DANGER := Color(0.84, 0.28, 0.24)
+const MENU_BUTTON_MARGIN := 7.0
 
 ## Primeira cena ao apertar "Novo jogo": a intro, que leva à sala 0.
 @export_file("*.tscn") var first_scene: String = "res://scenes/cutscenes/intro.tscn"
 @export_file("*.tscn") var credits_scene: String = "res://scenes/ui/credits_screen.tscn"
+@export_file("*.tscn") var extras_scene: String = "res://scenes/ui/extras_screen.tscn"
 @export var fade_in_time: float = 0.8
 @export var fade_out_time: float = 0.5
 
@@ -26,6 +28,7 @@ const DANGER := Color(0.84, 0.28, 0.24)
 @onready var fade: ColorRect = $Fade
 
 var _slots_button: Button
+var _extras_button: Button
 var _slots_overlay: Control
 var _slots_list: VBoxContainer
 var _pending_delete_slot: int = 0
@@ -36,12 +39,19 @@ func _ready() -> void:
 	_slots_button.text = "Selecionar Save"
 	menu_box.add_child(_slots_button)
 	menu_box.move_child(_slots_button, new_game_button.get_index())
+	_extras_button = Button.new()
+	_extras_button.name = "ExtrasButton"
+	_extras_button.text = "Extras"
+	menu_box.add_child(_extras_button)
+	menu_box.move_child(_extras_button, credits_button.get_index())
 
+	_compact_menu()
 	_refresh_menu_visibility()
 	MenuButtons.setup(_buttons())
 	continue_button.pressed.connect(_fade_out_then.bind(_continue_last_slot))
 	_slots_button.pressed.connect(_open_slots_panel)
 	new_game_button.pressed.connect(_on_new_game_pressed)
+	_extras_button.pressed.connect(_fade_out_then.bind(_open_extras))
 	credits_button.pressed.connect(_fade_out_then.bind(_open_credits))
 	quit_button.pressed.connect(_on_quit_pressed)
 	(continue_button if continue_button.visible else new_game_button).grab_focus()
@@ -63,8 +73,19 @@ func _refresh_menu_visibility() -> void:
 	continue_button.visible = any_save
 	_slots_button.visible = any_save
 
+## Com save, o menu tem 6 botões: a placa do tema (72 px de altura) não caberia na tela.
+## Mesma placa com menos margem em cima e embaixo.
+func _compact_menu() -> void:
+	for button: Button in _buttons():
+		for state: String in ["normal", "hover", "pressed", "hover_pressed", "disabled"]:
+			var style := button.get_theme_stylebox(state).duplicate() as StyleBox
+			style.content_margin_top = MENU_BUTTON_MARGIN
+			style.content_margin_bottom = MENU_BUTTON_MARGIN
+			button.add_theme_stylebox_override(state, style)
+		button.custom_minimum_size.y = 0.0
+
 func _buttons() -> Array[Button]:
-	return [continue_button, _slots_button, new_game_button, credits_button, quit_button]
+	return [continue_button, _slots_button, new_game_button, _extras_button, credits_button, quit_button]
 
 ## Trava os botões, escurece a tela e só então troca de cena.
 func _fade_out_then(action: Callable) -> void:
@@ -95,6 +116,9 @@ func _start_new_game_in_slot(slot: int) -> void:
 func _continue_slot(slot: int) -> void:
 	if not GameManager.continue_game(slot):
 		_start_new_game_in_slot(slot)
+
+func _open_extras() -> void:
+	get_tree().change_scene_to_file(extras_scene)
 
 func _open_credits() -> void:
 	get_tree().change_scene_to_file(credits_scene)

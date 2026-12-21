@@ -14,11 +14,17 @@ static func setup(buttons: Array[Button]) -> void:
 		button.pressed.connect(AudioManager.play.bind(&"ui_confirm"))
 
 static func _highlight(button: Button) -> void:
+	# guarda a placa "normal" própria do botão (se tiver) para devolver ao perder o foco
+	if button.has_theme_stylebox_override("normal") and not button.has_meta(&"menu_normal"):
+		button.set_meta(&"menu_normal", button.get_theme_stylebox("normal"))
 	button.add_theme_stylebox_override("normal", button.get_theme_stylebox("hover"))
 	AudioManager.play(&"ui_move")
 
 static func _unhighlight(button: Button) -> void:
-	button.remove_theme_stylebox_override("normal")
+	if button.has_meta(&"menu_normal"):
+		button.add_theme_stylebox_override("normal", button.get_meta(&"menu_normal") as StyleBox)
+	else:
+		button.remove_theme_stylebox_override("normal")
 
 ## A placa do tema tem margem interna grande (feita para botões de 58 px). Linhas de lista
 ## (atributos, memórias) são mais baixas: cópia do estilo `state` de Button com margem menor.

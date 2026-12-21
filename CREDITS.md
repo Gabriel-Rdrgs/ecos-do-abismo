@@ -12,6 +12,11 @@ Escolhidas pelo dev (16/12) para um chefe melancólico ou uma área que incomode
 
 > No jogo: tela de créditos (`scripts/ui/credits_data.gd`, botão "Créditos" do título e fim do level 1). Ao mudar esta lista, mude lá também.
 
+## Gerado por IA
+Músicas geradas pelo dev com IA (prompts em `docs/05_ai_handoffs/prompts_audio.md`). Originais em `assets/source/audio_ia/musica/`.
+**Antes de lançar:** o dev confere nos termos da ferramenta se o uso comercial é permitido e anota aqui a ferramenta e a data.
+- **"Longing in the Nave"** (21/12) — música e capa geradas pelo dev; ferramenta: _a anotar_. No jogo: Extras → Trilha sonora (`assets/audio/music/longing_in_the_nave.ogg`, capa `assets/ui/extras/capas/longing_in_the_nave.png`).
+
 ## Criado por
 - Gabriel Rodrigues
 

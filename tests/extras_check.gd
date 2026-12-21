@@ -1,0 +1,111 @@
+extends SceneTree
+
+## Teste automático da tela "Extras → Trilha sonora".
+## Como rodar (na raiz do projeto):
+##     godot --headless --path . -s res://tests/extras_check.gd
+## Confere:
+## - toda faixa de SoundtrackData tem título, onde toca, arquivo .ogg e capa quadrada que carregam;
+## - título: o botão "Extras" existe e abre a tela; o menu cabe na tela com 6 botões;
+## - Extras: mostra a capa e o título da 1ª faixa; escolher toca; apertar de novo pausa e continua;
+## - ao acabar a faixa passa para a próxima (ou recomeça, se só há uma);
+## - Esc volta ao título.
+## Sem tipos do jogo (ver room_transition_check.gd).
+
+const TITLE := "res://scenes/ui/title_screen.tscn"
+const EXTRAS := "res://scenes/ui/extras_screen.tscn"
+var fails := 0
+
+func check(cond: bool, msg: String) -> void:
+	print(("OK   " if cond else "FAIL ") + msg)
+	if not cond:
+		fails += 1
+
+func wait(sec: float) -> void:
+	await create_timer(sec, true).timeout
+
+func _initialize() -> void:
+	_run.call_deferred()
+
+func _run() -> void:
+	_check_data()
+	await _check_title()
+	await _check_player()
+	print("FALHAS: %d" % fails)
+	quit(fails)
+
+func _scene_path() -> String:
+	return current_scene.scene_file_path if current_scene != null else ""
+
+func _check_data() -> void:
+	var tracks: Array = load("res://scripts/ui/soundtrack_data.gd").get_script_constant_map()["TRACKS"]
+	check(tracks.size() >= 1, "Trilha: há faixas (%d)" % tracks.size())
+	for t: Dictionary in tracks:
+		var title := str(t.get("title", ""))
+		check(title != "" and str(t.get("where", "")) != "", "Trilha: '%s' tem título e onde toca" % title)
+		var stream := load(str(t.get("file", ""))) as AudioStreamOggVorbis
+		check(stream != null and stream.get_length() > 10.0, "Trilha: '%s' tem o .ogg" % title)
+		var cover := load(str(t.get("cover", ""))) as Texture2D
+		check(cover != null and cover.get_width() == cover.get_height() and cover.get_width() >= 256,
+			"Trilha: '%s' tem capa quadrada" % title)
+
+func _check_title() -> void:
+	change_scene_to_file(TITLE)
+	await wait(1.0)
+	var menu: Control = current_scene.get_node("Menu")
+	var shown := 0
+	for b: Node in menu.get_children():
+		if b is Button:
+			b.visible = true # como se houvesse save: Continuar e Selecionar Save aparecem
+			shown += 1
+	await process_frame
+	await process_frame
+	check(shown == 6, "Título: 6 botões no menu (%d)" % shown)
+	check(menu.get_global_rect().end.y <= 648.0, "Título: o menu cabe na tela (fim em %.0f)" % menu.get_global_rect().end.y)
+	var button: Button = current_scene.get_node_or_null("Menu/ExtrasButton")
+	check(button != null, "Título: tem o botão Extras")
+	if button == null:
+		return
+	button.pressed.emit()
+	await wait(1.2)
+	check(_scene_path() == EXTRAS, "Título: Extras abre a tela (%s)" % _scene_path())
+
+func _check_player() -> void:
+	if _scene_path() != EXTRAS:
+		change_scene_to_file(EXTRAS)
+		await wait(0.6)
+	var ex := current_scene
+	var cover: TextureRect = null
+	for c: Node in ex.get_children():
+		if c is TextureRect and (c as TextureRect).size.x == 360.0:
+			cover = c
+	check(cover != null and cover.texture != null, "Extras: mostra a capa da 1ª faixa")
+	check(int(ex.call("current_track")) == 0 and not bool(ex.call("is_playing")), "Extras: abre parada na 1ª faixa")
+	ex.call("select_track", 0)
+	await wait(1.0)
+	check(bool(ex.call("is_playing")), "Extras: escolher a faixa toca")
+	var player: AudioStreamPlayer = null
+	for c: Node in ex.get_children():
+		if c is AudioStreamPlayer:
+			player = c
+	check(player != null and player.bus == &"Music", "Extras: toca no barramento Music")
+	ex.call("select_track", 0)
+	await wait(0.2)
+	check(not bool(ex.call("is_playing")), "Extras: apertar de novo pausa")
+	ex.call("select_track", 0)
+	await wait(0.2)
+	check(bool(ex.call("is_playing")), "Extras: e de novo continua")
+	var count: int = load("res://scripts/ui/soundtrack_data.gd").get_script_constant_map()["TRACKS"].size()
+	player.finished.emit()
+	await wait(0.3)
+	check(int(ex.call("current_track")) == 1 % count and bool(ex.call("is_playing")),
+		"Extras: no fim passa para a próxima faixa (%d)" % int(ex.call("current_track")))
+	var ev := InputEventAction.new()
+	ev.action = &"ui_cancel"
+	ev.pressed = true
+	Input.parse_input_event(ev)
+	await process_frame
+	ev = ev.duplicate()
+	ev.pressed = false
+	Input.parse_input_event(ev)
+	await wait(1.2)
+	check(_scene_path() == TITLE, "Extras: Esc volta ao título")

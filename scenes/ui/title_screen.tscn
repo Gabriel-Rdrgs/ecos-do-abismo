@@ -76,11 +76,11 @@ anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
 offset_left = -150.0
-offset_top = 262.0
+offset_top = 240.0
 offset_right = 150.0
-offset_bottom = 548.0
+offset_bottom = 632.0
 grow_horizontal = 2
-theme_override_constants/separation = 18
+theme_override_constants/separation = 10
 
 [node name="ContinueButton" type="Button" parent="Menu"]
 visible = false
