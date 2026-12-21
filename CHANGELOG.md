@@ -4,7 +4,8 @@
 
 ### Som — Extras e trilha sonora (21/12)
 - **Tela "Extras" no título:** a Trilha sonora do jogo, com a capa de cada música, o título, onde ela toca e o tempo. Escolher toca do começo; apertar de novo pausa e continua; no fim passa para a próxima. Esc/B volta.
-- **Primeira música gerada pelo dev:** "Longing in the Nave" (catedral em ruínas, 53 s), com a capa tirada do vídeo. Por enquanto só nos Extras.
+- **Primeira música gerada pelo dev:** "Longing in the Nave" (M0, tema do Eco; catedral em ruínas, 53 s), com a capa tirada do vídeo. Por enquanto só nos Extras.
+- **As Cavernas de Cristal ganharam música própria:** "A Well of Silent Glass" (M1). A introdução calma toca uma vez ao entrar; depois um laço de 78 s com 5 s de fusão na emenda (`tools/audio/build_music.py`). Antes as Cavernas usavam a música das Ruínas. Nos Extras, as músicas de área somem nos últimos 4 s.
 - O menu do título ficou mais baixo (6 botões com save) para caber na tela; os botões de lista com placa compacta voltam à placa compacta ao perder o foco.
 
 ### Frentes em paralelo (17/12): cada branch escreve só na sua seção

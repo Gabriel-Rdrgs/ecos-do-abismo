@@ -4,6 +4,7 @@ extends SceneTree
 ## Como rodar (na raiz do projeto):
 ##     godot --headless --path . -s res://tests/extras_check.gd
 ## Confere:
+## - a música das Cavernas (M1) ligada à área, com o laço dentro do arquivo;
 ## - toda faixa de SoundtrackData tem título, onde toca, arquivo .ogg e capa quadrada que carregam;
 ## - título: o botão "Extras" existe e abre a tela; o menu cabe na tela com 6 botões;
 ## - Extras: mostra a capa e o título da 1ª faixa; escolher toca; apertar de novo pausa e continua;
@@ -47,6 +48,15 @@ func _check_data() -> void:
 		var cover := load(str(t.get("cover", ""))) as Texture2D
 		check(cover != null and cover.get_width() == cover.get_height() and cover.get_width() >= 256,
 			"Trilha: '%s' tem capa quadrada" % title)
+
+	# músicas de área geradas pelo dev: ligadas à área e com o laço dentro do arquivo
+	var am: Node = root.get_node("AudioManager")
+	var music: Dictionary = am.get("MUSIC")
+	var amb: Dictionary = am.get("AMBIENCE")
+	check(amb[&"cavernas"]["music"] == &"cavernas", "Cavernas: tocam a música própria (M1)")
+	var cav := load(str(music[&"cavernas"]["file"])) as AudioStream
+	check(cav != null and float(music[&"cavernas"]["loop_offset"]) < cav.get_length() - 30.0,
+		"Cavernas: o laço volta para dentro do arquivo")
 
 func _check_title() -> void:
 	change_scene_to_file(TITLE)

@@ -8,9 +8,15 @@ class_name SoundtrackData
 const TRACKS: Array[Dictionary] = [
 	{
 		"title": "Longing in the Nave",
-		"where": "Ainda fora das áreas: só nos Extras",
+		"where": "Tema do Eco (ainda só nos Extras)",
 		"file": "res://assets/audio/music/longing_in_the_nave.ogg",
 		"cover": "res://assets/ui/extras/capas/longing_in_the_nave.png",
+	},
+	{
+		"title": "A Well of Silent Glass",
+		"where": "Cavernas de Cristal",
+		"file": "res://assets/audio/music/cavernas_poco_de_vidro.ogg",
+		"cover": "res://assets/ui/extras/capas/a_well_of_silent_glass.png",
 	},
 ]
 

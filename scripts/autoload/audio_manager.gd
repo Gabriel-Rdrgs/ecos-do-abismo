@@ -50,11 +50,11 @@ const AMBIENCE: Dictionary = {
 		"music": &"vila",
 	},
 	## Cavernas de Cristal (feat/cavernas): o vento baixo, as gotas da masmorra e os sussurros (os cristais
-	## repetem vozes); provisório até a área ter som e música próprios (usa a música das Ruínas).
+	## repetem vozes). Música própria (M1, gerada pelo dev): "A Well of Silent Glass".
 	&"cavernas": {
 		"loop": "amb_ruinas", "whispers": "res://assets/audio/ambience/sussurros",
 		"bed": "res://assets/audio/ambience/masmorra_loop.ogg", "bed_volume": 4.0,
-		"music": &"ruinas",
+		"music": &"cavernas",
 	},
 }
 ## Músicas em laço: id -> { file (.ogg), volume (dB), loop_offset (s: para onde o laço volta) }.
@@ -67,6 +67,8 @@ const MUSIC: Dictionary = {
 	&"guardiao_1": { "file": "res://assets/audio/music/guardiao_fase1.ogg", "volume": -4.0, "loop_offset": 11.98 },
 	&"guardiao_2": { "file": "res://assets/audio/music/guardiao_fase2.ogg", "volume": -4.0 },
 	&"vila": { "file": "res://assets/audio/music/vila_bardo.ogg", "volume": -18.0 },
+	# M1 (IA, dev): a introdução (0–27 s) toca uma vez; o laço é 32–110,5 s (tools/audio/build_music.py)
+	&"cavernas": { "file": "res://assets/audio/music/cavernas_poco_de_vidro.ogg", "volume": -18.0, "loop_offset": 32.0 },
 }
 ## Canais simultâneos. Se todos estiverem ocupados, o som mais antigo é cortado.
 const WORLD_VOICES := 24

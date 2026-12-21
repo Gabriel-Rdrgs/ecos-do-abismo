@@ -4,7 +4,8 @@ class_name ExtrasScreen
 ## Tela "Extras" (botão do título): por enquanto, a Trilha sonora.
 ## À esquerda a lista de faixas (`SoundtrackData`); à direita a capa, o título, onde toca e o tempo.
 ## Escolher uma faixa toca do começo; apertar de novo a que toca pausa/continua.
-## A faixa toca inteira, sem laço, e ao acabar passa para a próxima.
+## A faixa toca inteira, sem laço (as de área: introdução + uma volta do laço, com o fim sumindo),
+## e ao acabar passa para a próxima.
 ## Esc / B (ui_cancel) ou o botão "Voltar" voltam ao título.
 
 @export_file("*.tscn") var title_scene: String = "res://scenes/ui/title_screen.tscn"
@@ -20,6 +21,8 @@ const COVER_SIZE := 360.0
 const FADE_TIME := 0.5
 const MUSIC_DB := -6.0
 const PLAYING_MARK := "♪  "
+## As músicas de área são arquivos de laço (acabam no meio do som): nos últimos segundos o volume desce.
+const END_FADE := 4.0
 
 var _player: AudioStreamPlayer
 var _track_buttons: Array[Button] = []
@@ -68,6 +71,8 @@ func _process(_delta: float) -> void:
 	if is_playing():
 		_last_pos = _player.get_playback_position()
 	var pos := _last_pos
+	if not _leaving:
+		_player.volume_db = MUSIC_DB + linear_to_db(clampf((length - pos) / END_FADE, 0.001, 1.0))
 	_progress.max_value = maxf(length, 0.01)
 	_progress.value = pos
 	_time.text = "%s / %s" % [_clock(pos), _clock(length)]
