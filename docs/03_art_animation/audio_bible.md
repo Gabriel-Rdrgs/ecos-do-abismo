@@ -22,6 +22,8 @@ Decisões do dev (21/12):
   Guardião; o Vagante Partido usa o golpe do Oco; o Lanterneiro usa o aviso da Mariposa; o Prisma e o Reflexo usam os
   sons de afinidade; o Eco Retido não tem som nenhum; todo inimigo (menos a Mariposa) morre com o som do Oco.
 - **Música:** Cavernas tocam a música das Ruínas; Lapidário e Cristal Vivo tocam a do Guardião; o Carrasco não tem.
+  **Resolvido em 21/12 (S4):** Cavernas (M1), Lapidário (M2), Cristal Vivo (M3) e Carrasco (M4) com músicas próprias,
+  chefes em duas fases; tema do Eco (M0) por enquanto só nos Extras. Cortes e laços: `tools/audio/build_music.py`.
 
 ### 1.1 Tabela dos sons (o que cada id toca hoje)
 | id | arquivos | origem | o mesmo arquivo serve também a |

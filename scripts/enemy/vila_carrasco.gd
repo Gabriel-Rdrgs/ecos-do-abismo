@@ -19,7 +19,7 @@ const DEFEATED_FLAG := "carrasco_vencido"
 ## Começa de costas (olhando a pedra do machado); acorda quando o player entra na arena ou bate nele.
 ## A IA só decide estados e liga/desliga as hitboxes; o visual (VilaCarrascoVisuals) escuta state_changed.
 ## Nós extras: DetectionArea, ChopHitbox, SweepHitbox, GrabHitbox, ChainHitbox, WallRay, StateTimer,
-## HealthBar (BossHealthBar).
+## HealthBar (BossHealthBar), Music (CavernasBossMusic: M4 em duas fases; a fase 2 entra com `phase_changed`).
 
 signal state_changed(state: State)
 signal awakened
@@ -348,8 +348,7 @@ func _awaken() -> void:
 	_back_to_walk(0.6)
 	awakened.emit()
 	AudioManager.play(&"carrasco_wake", global_position)
-	# luta SEM música (decisão do dev, 18/12): a da área some e fica só o porão (correntes, machado)
-	AudioManager.play_music(&"", 2.5)
+	# a música da luta (M4, decisão do dev 21/12) fica no nó Music (CavernasBossMusic), que escuta `awakened`
 	AudioManager.play(&"carrasco_chain", global_position)
 
 func _on_detection_body_entered(body: Node2D) -> void:
@@ -357,15 +356,9 @@ func _on_detection_body_entered(body: Node2D) -> void:
 		target = body as Player
 		_awaken()
 
-## Saiu da sala no meio da luta (morreu, voltou à Âncora): a música da área volta.
-func _exit_tree() -> void:
-	if state != State.DORMANT and not is_dead:
-		AudioManager.resume_area_music()
-
 func _die() -> void:
 	super._die()
-	AudioManager.play(&"carrasco_death", global_position)
-	AudioManager.fade_to_area_music(4.0, 4.0)
+	AudioManager.play(&"carrasco_death", global_position) # a música some pelo nó Music (died)
 	GameFeel.shake(8.0, 0.5)
 
 func _on_died() -> void:

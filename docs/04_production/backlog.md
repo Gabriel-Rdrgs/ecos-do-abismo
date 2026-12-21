@@ -276,7 +276,8 @@ Uma fase por sessão, nesta ordem. Fases 1 e 2: bateria completa antes do commit
   - [x] M1 Cavernas: "A Well of Silent Glass" — música das Cavernas de Cristal (intro uma vez + laço 32–110,5 s)
   - [x] M2 Lapidário: "Clash of Clockwork Steel" — fase 1 (tensão em laço) e fase 2 (da explosão ao clímax), troca no tempo forte
   - [x] M3 Cristal Vivo: "Liturgy of the Pierced Light" — fase 1 (parte sombria + respiração) e fase 2 (da explosão), troca no tempo forte
-  - [ ] M4–M6 (Carrasco, Pântano, Vale) — esperando o dev
+  - [x] M4 Carrasco: "The Chainbound King" — fase 1 (marcha) e fase 2 (da entrada brutal), troca no meio-ciclo da bateria
+  - [ ] M5–M6 (Pântano, Vale) — esperando o dev
   - [ ] Capa da M2 com o título errado escrito pela IA ("In-ash of…"): trocar quando o dev refizer as capas
 - [ ] S5: interface e cutscenes
 
@@ -319,7 +320,7 @@ Ver `docs/05_ai_handoffs/trabalho_paralelo.md`.
 ### Vila Cerrada (`feat/vila`)
 - [x] Layout da Vila (aprovado pelo dev) e as 5 salas
 - [x] Inimigos da Vila (Vagante Partido, Lanterneiro Oco) e o Carrasco; a Chave do Elevador cai dele
-- [ ] Arte da Vila (prompts prontos em `prompts_arte_vila.md`) (a música da Vila já entrou; o Carrasco luta sem música; a arte do Carrasco entrou, 21 animações)
+- [ ] Arte da Vila (prompts prontos em `prompts_arte_vila.md`) (a música da Vila já entrou; o Carrasco ganhou música própria em 21/12, M4; a arte do Carrasco entrou, 21 animações)
 - [x] `WeaponData` (a espada vira dados, sem mudar o jogo) e troca de arma na Âncora ("Arma", abaixo de Memórias; `tests/weapon_check.gd`)
 - [x] Machado de Ásper: a pedra (Olhar/Puxar, cerimônia, "NOVA ARMA"), o item, a arma jogável (combo de 2, preparo com armadura, pesado com onda, parry forte, pogo alto, parede em 1 golpe); chave do elevador. Arte do player com o machado integrada (folha de 20 linhas, ícone, emblema, misericórdia contra inimigo grande) e os sons do machado
 

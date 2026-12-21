@@ -77,6 +77,10 @@ const MUSIC: Dictionary = {
 	# fase 2 = da explosão ao fim da parte intensa, em laço (sem o final calmo)
 	&"cristal_vivo_1": { "file": "res://assets/audio/music/cristal_vivo_fase1.ogg", "volume": -5.0, "loop_offset": 2.07 },
 	&"cristal_vivo_2": { "file": "res://assets/audio/music/cristal_vivo_fase2.ogg", "volume": -5.0, "loop_offset": 0.02 },
+	# M4 (IA, dev) "The Chainbound King": fase 1 = a marcha lenta e a marcha em laço; fase 2 = da entrada
+	# brutal em diante, em laço. As correntes do Carrasco continuam por cima, como som do jogo.
+	&"carrasco_1": { "file": "res://assets/audio/music/carrasco_fase1.ogg", "volume": -5.0, "loop_offset": 27.38 },
+	&"carrasco_2": { "file": "res://assets/audio/music/carrasco_fase2.ogg", "volume": -5.0, "loop_offset": 0.02 },
 }
 ## Canais simultâneos. Se todos estiverem ocupados, o som mais antigo é cortado.
 const WORLD_VOICES := 24

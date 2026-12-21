@@ -44,6 +44,13 @@ TRACKS: dict[str, dict] = {
                            "xfade": 0.25, "mode": "pre"},
     "cristal_vivo_fase2": {"src": "M3_cristal_vivo_liturgy_of_the_pierced_light.mp3", "start": 62.05,
                            "end": 128.07, "loop": 62.07, "xfade": 0.25, "mode": "pre"},
+    # M4 Carrasco: a bateria repete um padrão de ~4,57 s (o tempo não é tão regular). Pontos achados pelo ritmo
+    # (onsets) parecido antes do corte. Fase 1: marcha lenta + marcha (laço 27,38 → 54,82: 6 ciclos).
+    # Fase 2: da entrada brutal (54,82) a 93,67 (passa pela pausa de 82 s), volta para a entrada.
+    "carrasco_fase1": {"src": "M4_carrasco_the_chainbound_king.mp3", "end": 54.82, "loop": 27.38,
+                       "xfade": 0.25, "mode": "pre"},
+    "carrasco_fase2": {"src": "M4_carrasco_the_chainbound_king.mp3", "start": 54.80, "end": 93.67,
+                       "loop": 54.82, "xfade": 0.25, "mode": "pre"},
 }
 
 # Versão inteira (como o dev ouviu ao gerar) para a tela Extras → Trilha sonora: assets/audio/music/extras/.
@@ -51,6 +58,7 @@ EXTRAS: dict[str, str] = {
     "cavernas_poco_de_vidro": "M1_cavernas_a_well_of_silent_glass.mp3",
     "lapidario": "M2_lapidario_clash_of_clockwork_steel.mp3",
     "cristal_vivo": "M3_cristal_vivo_liturgy_of_the_pierced_light.mp3",
+    "carrasco": "M4_carrasco_the_chainbound_king.mp3",
 }
 
 

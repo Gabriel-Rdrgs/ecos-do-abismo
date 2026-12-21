@@ -5,6 +5,7 @@
 [ext_resource type="Script" uid="uid://b1va1nqipjkn0" path="res://scripts/systems/hurt_box.gd" id="3_hurt"]
 [ext_resource type="Script" path="res://scripts/ui/boss_health_bar.gd" id="4_bar"]
 [ext_resource type="Script" path="res://scripts/systems/posture_component.gd" id="5_posture"]
+[ext_resource type="Script" path="res://scripts/enemy/cavernas_boss_music.gd" id="6_music"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_body"]
 size = Vector2(44, 100)
@@ -143,3 +144,12 @@ max_posture = 125.0
 stun_time = 1.2
 regen_delay = 2.5
 regen_rate = 25.0
+
+[node name="Music" type="Node" parent="."]
+script = ExtResource("6_music")
+phase1 = &"carrasco_1"
+phase2 = &"carrasco_2"
+bar_seconds = 2.285
+bar_offset = 2.265
+phase2_fade = 0.08
+silence_after_death = 4.0

@@ -31,6 +31,12 @@ const TRACKS: Array[Dictionary] = [
 		"file": "res://assets/audio/music/extras/cristal_vivo.ogg",
 		"cover": "res://assets/ui/extras/capas/liturgy_of_the_pierced_light.png",
 	},
+	{
+		"title": "The Chainbound King",
+		"where": "O Carrasco (Porão do Coletor, Vila Cerrada)",
+		"file": "res://assets/audio/music/extras/carrasco.ogg",
+		"cover": "res://assets/ui/extras/capas/the_chainbound_king.png",
+	},
 ]
 
 static func count() -> int:

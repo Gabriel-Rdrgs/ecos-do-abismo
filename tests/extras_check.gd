@@ -5,7 +5,7 @@ extends SceneTree
 ##     godot --headless --path . -s res://tests/extras_check.gd
 ## Confere:
 ## - a música das Cavernas (M1) ligada à área, com o laço dentro do arquivo;
-## - o Lapidário e o Cristal Vivo com as duas fases da M2 e da M3;
+## - o Lapidário, o Cristal Vivo e o Carrasco com as duas fases da M2, M3 e M4;
 ## - toda faixa de SoundtrackData tem título, onde toca, arquivo .ogg e capa quadrada que carregam;
 ## - título: o botão "Extras" existe e abre a tela; o menu cabe na tela com 6 botões;
 ## - Extras: mostra a capa e o título da 1ª faixa; escolher toca; apertar de novo pausa e continua;
@@ -59,7 +59,7 @@ func _check_data() -> void:
 	check(cav != null and float(music[&"cavernas"]["loop_offset"]) < cav.get_length() - 30.0,
 		"Cavernas: o laço volta para dentro do arquivo")
 	# Lapidário (M2) e Cristal Vivo (M3): duas fases próprias, ligadas na cena
-	for id: StringName in [&"lapidario_1", &"lapidario_2", &"cristal_vivo_1", &"cristal_vivo_2"]:
+	for id: StringName in [&"lapidario_1", &"lapidario_2", &"cristal_vivo_1", &"cristal_vivo_2", &"carrasco_1", &"carrasco_2"]:
 		var st := load(str(music[id]["file"])) as AudioStream
 		check(st != null and float(music[id]["loop_offset"]) < st.get_length() - 10.0, "Chefes: %s com laço" % id)
 	var lap: Node = load("res://scenes/enemy/cavernas_lapidario.tscn").instantiate()
@@ -72,6 +72,11 @@ func _check_data() -> void:
 	check(cm.get("phase1") == &"cristal_vivo_1" and cm.get("phase2") == &"cristal_vivo_2",
 		"Cristal Vivo: a cena usa as duas fases da M3")
 	cv.free()
+	var ca: Node = load("res://scenes/enemy/vila_carrasco.tscn").instantiate()
+	var cam: Node = ca.get_node_or_null("Music")
+	check(cam != null and cam.get("phase1") == &"carrasco_1" and cam.get("phase2") == &"carrasco_2",
+		"Carrasco: a cena usa as duas fases da M4")
+	ca.free()
 
 func _check_title() -> void:
 	change_scene_to_file(TITLE)
