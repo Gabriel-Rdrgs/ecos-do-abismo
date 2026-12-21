@@ -135,7 +135,7 @@ cinza, pano, fogo) ou **eco** (a alma: ressonância, reverberação longa, um to
 | Área | Paleta de som | Música (o clima) |
 |---|---|---|
 | Ruínas | vento, pó, pedra, gotas | lamento lento, cordas graves ("Where Giants Slept", M12; antes "Ruinous Laments") |
-| Santuário | sinos, vento alto, pássaros longe, fogo da Âncora | catedral calma, abrigo (já existe) |
+| Santuário | sinos, vento alto, pássaros longe, fogo da Âncora | abrigo calmo, harpa e coro baixo ("Beneath the Stone Hearth", M13; antes "Cathedral in the forest") |
 | Vila Cerrada | madeira rangendo, janelas batendo, fogo, ventania | folk melancólico (já existe: "The Bard's Tale") |
 | Cavernas de Cristal | gotas, vidro ressoando, cristal estalando, eco longo | **nova:** harmônica de vidro, sinos de cristal, drone grave |
 | Pântano | borbulhas, lama, insetos, água parada | **nova:** palhetas graves, drone úmido, percussão de madeira molhada |

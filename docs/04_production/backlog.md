@@ -291,6 +291,7 @@ Uma fase por sessão, nesta ordem. Fases 1 e 2: bateria completa antes do commit
     - [x] M10 visão das Ruínas: "Letters to a Buried King" (sem laço; a explosão cai no quadro "...e gritou", depois baixa e some com a cena); a música da área volta no fim da visão
     - [x] M12 Ruínas: "Where Giants Slept" troca "Ruinous Laments" (introdução 0–56,85 s, laço de 72,75 s, baixa por baixo do vento)
     - [x] M11 visão das Cavernas: 2ª tentativa "Beneath the Still Stone" (a 1ª, só grave e bumbo, foi descartada); corte de 23 s com a nota aguda final no último quadro
+    - [x] M13 Santuário: "Beneath the Stone Hearth" troca "Cathedral in the forest" (60 BPM; introdução 0–36 s, laço 39–100 s, −18 dB por baixo do vento)
   - [x] M0 Tema do Eco: "Longing in the Nave" (nos Extras; **onde toca no jogo: decisão do dev**)
   - [x] M1 Cavernas: "A Well of Silent Glass" — música das Cavernas de Cristal (intro uma vez + laço 32–110,5 s)
   - [x] M2 Lapidário: "Clash of Clockwork Steel" — fase 1 (tensão em laço) e fase 2 (da explosão ao clímax), troca no tempo forte

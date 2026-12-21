@@ -73,6 +73,10 @@ TRACKS: dict[str, dict] = {
     # A introdução (0 → 56,85 s) toca uma vez; o final que some (146 s em diante) fica nos Extras.
     "ruinas_onde_gigantes_dormiam": {"src": "M12_ruinas_Where_Giants_Slept.mp3", "end": 129.6, "loop": 56.85,
                                      "xfade": 3.0, "mode": "head"},
+    # M13 Santuário, 60 BPM, harpa e cordas sem picos: o trecho em 100 s é o mais parecido com o de 36 s (64 batidas
+    # depois). A introdução (0 → 36 s) toca uma vez; a parte cheia (112–142 s) e o final que some ficam nos Extras.
+    "santuario_lareira_de_pedra": {"src": "M13_santuario_Beneath_the_Stone_Hearth.mp3", "end": 100.0, "loop": 36.0,
+                                   "xfade": 3.0, "mode": "head"},
     # M10 Visão das Ruínas (sem laço): terna até 31,5 s, explode em 32,0 s e fica forte até ~61 s. A cena tem ~47 s
     # e o grito ("...e gritou com todas as bocas") começa em 23,9 s: o corte começa em 7,5 s (pausa entre frases),
     # então a explosão cai em 24,5 s; depois baixa 8 dB até 40 s (os quadros de luto) e some até 48,5 s.
@@ -92,6 +96,7 @@ EXTRAS: dict[str, str] = {
     "visao_ruinas": "M10_visao_ruinas_Letters_to_a_Buried_King.mp3",
     "ruinas": "M12_ruinas_Where_Giants_Slept.mp3",
     "visao_cavernas": "M11_visao_cavernas_Beneath_the_Still_Stone.mp3",
+    "santuario": "M13_santuario_Beneath_the_Stone_Hearth.mp3",
 }
 
 

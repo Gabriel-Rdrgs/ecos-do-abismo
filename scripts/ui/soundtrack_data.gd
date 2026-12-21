@@ -38,6 +38,12 @@ const TRACKS: Array[Dictionary] = [
 		"cover": "res://assets/ui/extras/capas/where_giants_slept.png",
 	},
 	{
+		"title": "Beneath the Stone Hearth",
+		"where": "Santuário das Almas (área)",
+		"file": "res://assets/audio/music/extras/santuario.ogg",
+		"cover": "res://assets/ui/extras/capas/beneath_the_stone_hearth.png",
+	},
+	{
 		"title": "A Well of Silent Glass",
 		"where": "Cavernas de Cristal",
 		"file": "res://assets/audio/music/extras/cavernas_poco_de_vidro.ogg",

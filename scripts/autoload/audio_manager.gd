@@ -78,7 +78,8 @@ const MUSIC: Dictionary = {
 	&"visao_ruinas": { "file": "res://assets/audio/music/visao_ruinas.ogg", "volume": -6.0, "loop": false },
 	# M11 (IA, dev) "Beneath the Still Stone": visão das Cavernas, sem laço (a nota aguda final cai no último quadro)
 	&"visao_cavernas": { "file": "res://assets/audio/music/visao_cavernas.ogg", "volume": -6.0, "loop": false },
-	&"santuario": { "file": "res://assets/audio/music/santuario_catedral.ogg", "volume": -15.0 },
+	# M13 (IA, dev) "Beneath the Stone Hearth", 60 BPM: introdução 0–36 s uma vez; laço 39–100 s (tools/audio/build_music.py)
+	&"santuario": { "file": "res://assets/audio/music/santuario_lareira_de_pedra.ogg", "volume": -18.0, "loop_offset": 39.0 },
 	&"guardiao_1": { "file": "res://assets/audio/music/guardiao_fase1.ogg", "volume": -4.0, "loop_offset": 11.98 },
 	&"guardiao_2": { "file": "res://assets/audio/music/guardiao_fase2.ogg", "volume": -4.0 },
 	&"vila": { "file": "res://assets/audio/music/vila_bardo.ogg", "volume": -18.0 },
