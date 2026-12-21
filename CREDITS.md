@@ -23,6 +23,9 @@ Músicas geradas pelo dev com IA (prompts em `docs/05_ai_handoffs/prompts_audio.
 - **"Beneath the Dripping Bough"** (M5, 21/12) — música e capa geradas pelo dev; ferramenta: _a anotar_. No jogo: música do Pântano (`pantano_galho_que_goteja.ogg`, quando a área entrar) e Extras.
 - **"Beneath Withered Crowns"** (M6, 21/12) — música gerada pelo dev; ferramenta: _a anotar_. No jogo: música do Vale dos Colossos (`vale_coroas_murchas.ogg`, quando a área entrar) e Extras.
 
+Efeitos gerados pelo dev com IA (originais em `assets/source/audio_ia/efeitos/`):
+- **S1 pegar item** — recorte de "The Glass Offering" (21/12); ferramenta: _a anotar_. No jogo: `assets/audio/sfx/ia_pickup.wav`.
+
 ## Criado por
 - Gabriel Rodrigues
 

@@ -269,6 +269,7 @@ Uma fase por sessão, nesta ordem. Fases 1 e 2: bateria completa antes do commit
 - [x] Levantamento, bíblia de som e prompts de música (Gemini) e de efeitos (IA) — `docs/05_ai_handoffs/prompts_audio.md`
 - [x] S1: inimigos e chefes da Vila e das Cavernas com sons próprios (gravações CC0), mortes próprias, teste no `audio_check`
 - [ ] S2: cerimônias (pegar item, nova habilidade, nova arma, âmbar, Âncora, Eco recuperado) — **esperando o dev gerar S1–S9**
+  - [x] S1 pegar item: recorte de "The Glass Offering" (`ia_pickup.wav`, `tools/audio/build_ia_sfx.py`) — **o dev aprova no jogo**
 - [ ] S3: o Vagante e o combate (trocar os sintetizados por gravações) e o conjunto do Guardião
 - [ ] S4: músicas (Cavernas, Lapidário, Cristal Vivo, Carrasco, tema do Eco, Pântano, Vale) — **esperando o dev gerar M0–M6**
   - [x] Tela **Extras → Trilha sonora** no título (capa, título, onde toca, tempo; toca inteira e passa para a próxima) — `extras_check`

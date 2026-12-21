@@ -11,6 +11,7 @@
 - **O Carrasco ganhou música (muda a decisão de 18/12):** "The Chainbound King" (M4). Ao acordar, a marcha lenta e a marcha (laço de 27 s); na metade da vida, quando ele solta a corrente, entra a parte brutal (laço de 39 s, com a pausa seca antes da última investida). As correntes continuam por cima. Ele agora usa o mesmo nó de música dos chefes das Cavernas.
 - **Música do Pântano pronta:** "Beneath the Dripping Bough" (M5, 66 BPM). Laço de 84 s, emendado onde o ritmo e o timbre repetem os do começo (96 batidas depois), com 3 s de fusão. A área ainda não está na master: o id `pantano` já existe no `AudioManager` e a música já toca nos Extras.
 - **Música do Vale pronta:** "Beneath Withered Crowns" (M6, 72 BPM). A introdução cresce uma vez (0–41 s); depois um laço de 77 s cujas pontas ficam a 96 batidas uma da outra, com 3 s de fusão. O id `vale` já existe no `AudioManager`; a área ainda não está no repositório. Nos Extras, com capa provisória (o vídeo não tinha capa).
+- **Som de pegar item (S1) gerado pelo dev:** o gerador devolveu uma faixa de 57 s; recortado o único ataque com brilho de sino (8,08 s), sem o grave do tambor e com decaimento de 0,75 s (`tools/audio/build_ia_sfx.py`). O som antigo continua só na recarga da lasca de âmbar.
 - **Extras tocam a música inteira** (`assets/audio/music/extras/`), como o dev ouviu ao gerar; o jogo usa os cortes em laço.
 - O menu do título ficou mais baixo (6 botões com save) para caber na tela; os botões de lista com placa compacta voltam à placa compacta ao perder o foco.
 

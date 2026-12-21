@@ -138,7 +138,8 @@ const SOUNDS: Dictionary = {
 	&"heal": { "files": ["heal"], "volume": -4.0 },
 	&"anchor_light": { "files": ["anchor_light"], "volume": -2.0 },
 	&"anchor_rest": { "files": ["anchor_rest"], "volume": -5.0 },
-	&"pickup": { "files": ["pickup"], "volume": -5.0, "pitch": 0.02 },
+	# S1 (IA, dev): recorte de "The Glass Offering" (tools/audio/build_ia_sfx.py); antigo: "pickup" (fica no âmbar)
+	&"pickup": { "files": ["ia_pickup"], "volume": -1.0, "pitch": 0.03 },
 	&"item_get": { "files": ["item_get"], "volume": -3.0 },
 	&"ability_get": { "files": ["ability_get"], "volume": -1.0 },
 	&"amber_burn": { "files": ["amber_burn"], "volume": -3.0 },
