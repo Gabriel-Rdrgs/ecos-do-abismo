@@ -34,7 +34,7 @@ Decisões do dev (21/12):
 | `heavy_swing` | ia_heavy_swing | IA (ElevenLabs, C6) | — |
 | `heavy_hit` | ia_heavy_hit | IA (ElevenLabs, C6) | — |
 | `posture_break` | ia_posture_break | IA (ElevenLabs, C7) | — |
-| `mercy_strike` | mercy_strike | sintetizado | — |
+| `mercy_strike` | ia_mercy_strike | IA (ElevenLabs, C8) | — |
 | `parry` | ia_parry | IA (ElevenLabs, C4) | — |
 | `unparryable` | ia_unparryable | IA (ElevenLabs, C5) | — |
 | `sineta` | sineta_1, sineta_2, sineta_3 | sintetizado | — |
@@ -53,14 +53,14 @@ Decisões do dev (21/12):
 | `enemy_death` | rec_oco_death_1, rec_oco_death_2 | gravação CC0 | — |
 | `moth_death` | rec_moth_death_1, rec_moth_death_2 | gravação CC0 | — |
 | `player_hurt` | rec_player_hurt_1, rec_player_hurt_2 | gravação CC0 | — |
-| `player_death` | player_death | sintetizado | — |
+| `player_death` | ia_player_death | IA (ElevenLabs, C10) | — |
 | `step` | rec_step_1, rec_step_2, rec_step_3, rec_step_4, rec_step_5, rec_step_6 | gravação CC0 | — |
 | `jump` | ia_jump | IA (ElevenLabs, C1) | — |
 | `land` | ia_land | IA (ElevenLabs, C2) | — |
 | `land_heavy` | ia_land_heavy | IA (ElevenLabs, C2) | — |
 | `dash` | ia_dash | IA (ElevenLabs, C3) | — |
 | `cast` | ia_cast | IA (ElevenLabs, C9) | — |
-| `spell_impact` | spell_impact | sintetizado | — |
+| `spell_impact` | ia_spell_impact | IA (ElevenLabs, C9) | — |
 | `pogo` | rec_pogo_1, rec_pogo_2 | gravação CC0 | — |
 | `pogo_soft` | rec_pogo_soft_1, rec_pogo_soft_2 | gravação CC0 | — |
 | `heal` | heal + ia_heal (`heal_crunch`) | sintetizado + IA (ElevenLabs, S9) | — |
@@ -91,7 +91,7 @@ Decisões do dev (21/12):
 | `guardiao_energy` | guardiao_energy | sintetizado | — |
 | `guardiao_wave` | guardiao_wave | sintetizado | — |
 | `eco_recover` | ia_eco_recover | IA (ElevenLabs, S7) | — |
-| `hazard_return` | hazard_return | sintetizado | — |
+| `hazard_return` | ia_hazard_return | IA (ElevenLabs, C11) | — |
 | `cine_whoosh` | cine_whoosh | sintetizado | vila_rajada |
 | `cine_heartbeat` | cine_heartbeat | sintetizado | — |
 | `cine_flash` | cine_flash | sintetizado | — |

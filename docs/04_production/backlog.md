@@ -281,7 +281,7 @@ Uma fase por sessão, nesta ordem. Fases 1 e 2: bateria completa antes do commit
   - [x] S9 curar: ElevenLabs "_2" (`ia_heal.wav`, 1 s): estalo e esfarelar da lasca, tocando por cima do tom quente antigo (o tom que sobe não veio)
 - [ ] S3: o Vagante e o combate (trocar os sintetizados por gravações) e o conjunto do Guardião
   - [x] Lote C1–C13 do ElevenLabs (21/12): **entraram** pulo, aterrissar (e a pesada), esquiva, aparar, não aparável (2ª), ataque forte (preparo, golpe, acerto), postura quebrada, conjurar, parede falsa e porta de pedra (`ia_*.wav`, cortes em `build_ia_sfx.py`)
-  - [ ] **Gerar de novo** (prompts novos no `prompts_audio.md`): C8 misericórdia (só grave), C9 acertar a magia (só chiado), C10 morte (só um tom), C11 volta do espinho (tons puros, lento)
+  - [x] 2ª tentativa de C8 misericórdia, C9 acertar a magia, C10 morte (5,7 s, com o silêncio do meio cortado) e C11 volta do espinho (o pé cai quando o Vagante reaparece): **combate completo**
 - [ ] S4: músicas (Cavernas, Lapidário, Cristal Vivo, Carrasco, tema do Eco, Pântano, Vale) — **esperando o dev gerar M0–M6**
   - [x] Tela **Extras → Trilha sonora** no título (capa, título, onde toca, tempo; toca inteira e passa para a próxima) — `extras_check`
   - [x] M0 Tema do Eco: "Longing in the Nave" (nos Extras; **onde toca no jogo: decisão do dev**)

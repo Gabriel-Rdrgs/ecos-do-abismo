@@ -103,6 +103,25 @@ CUTS: dict[str, dict] = {
     # C9 conjurar: tom de vidro (550–1250 Hz) que floresce devagar até 1,14 s; o corte começa já perto do ápice.
     "ia_cast": {"src": "C9_cast_v1.wav", "start": 0.7, "dur": 1.1, "hp": 0.0, "half_life": 0.0, "fade": 0.6,
                "ref": "cast"},
+    # --- 2ª tentativa de C8, C9 (acertar), C10, C11 (prompts novos, 21/12) ---
+    # C8 misericórdia: estocada metálica aguda em 0,1 s, baque em 0,2 s, estalo de pedra e oco até ~1,2 s.
+    "ia_mercy_strike": {"src": "C8_mercy_strike_v2.wav", "start": 0.06, "dur": 1.6, "hp": 0.0, "half_life": 0.0,
+                        "fade": 0.7, "ref": "mercy_strike"},
+    # C9 acertar a magia: baque em 0,02 s e cacos de vidro (agudos); outro baque em 0,64 s fica de fora (um só).
+    "ia_spell_impact": {"src": "C9_spell_impact_v2.wav", "start": 0.0, "dur": 0.55, "hp": 0.0, "half_life": 0.0,
+                        "fade": 0.25, "ref": "spell_impact"},
+    # C10 morte: suspiro com voz (0,12 s), corpo no chão (1,1–2,1 s), baque (2,28 s); o silêncio de 2,7–3,65 s sai,
+    # e entram metal e cinza se esfarelando (3,7–6,6 s). 5,7 s.
+    "ia_player_death": {"src": "C10_player_death_v2.wav", "hp": 0.0, "half_life": 0.0, "fade": 1.0,
+                        "ref": "player_death",
+                        "parts": [{"start": 0.08, "dur": 2.67, "at": 0.0, "fade_out": 0.2},
+                                  {"start": 3.65, "dur": 2.95, "at": 2.75, "fade_in": 0.02}]},
+    # C11 volta do espinho: sopro que sobe até 1,15 s, silêncio, pé no chão em 1,48 s. No jogo o Vagante some por
+    # 0,35 s (PlayerHazard.return_time): fica o fim do sopro (0,45 s) e o pé cai em 0,35 s, quando ele reaparece.
+    "ia_hazard_return": {"src": "C11_hazard_return_v2.wav", "hp": 0.0, "half_life": 0.0, "fade": 0.3,
+                         "ref": "hazard_return",
+                         "parts": [{"start": 0.75, "dur": 0.45, "at": 0.0, "fade_in": 0.05, "fade_out": 0.08},
+                                   {"start": 1.46, "dur": 0.5, "at": 0.35}]},
     # C12 parede falsa: 8 s de desabamento; o estalo forte é 1,4 s. Fica 1,36–4,76 s (o entulho já vem junto).
     "ia_wall_break": {"src": "C12_wall_break_v1.wav", "start": 1.36, "dur": 3.4, "hp": 0.0, "half_life": 0.0, "fade": 1.2,
                      "ref": "wall_break"},
