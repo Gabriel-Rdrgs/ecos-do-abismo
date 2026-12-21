@@ -297,7 +297,9 @@ func _run() -> void:
 	#    subindo 2 tiles até o bloco alto, e saindo de uma laje que vira. Sem Dash (ele vem depois do chefe).
 	#    O único Veio de Âmbar do nível fica logo depois do 1º vão (volta fácil à Âncora para queimá-lo).
 	#    (O nicho no teto, que guardava o Fôlego do Colosso, foi fechado: o Fôlego está na sala 5.)
-	#    (O poço do último patamar e a passagem para a sala 3 foram fechados: reservados ao backtracking futuro.)
+	#    (O poço do último patamar e a passagem para a sala 3 foram fechados: reservados ao backtracking futuro;
+	#    o poço tem agora o piso selado com runas, que só a Queda do Colosso vai abrir.)
+	#    Combate: uma Mariposa sobre o fosso 2 e o Oco do bloco alto longe da beirada (col. 39).
 	begin("Ruinas07AncoraColosso")
 	load_map("07_colosso.txt")
 	place_marks()
@@ -311,6 +313,18 @@ func _run() -> void:
 	deco("deco_coluna_quebrada.png", cx(42), fy(-2))
 	hang("deco_estandarte.png", cx(30), fy(-12))
 	hang("deco_estandarte.png", cx(58), fy(-12))
+	# Marco: o rosto de um colosso meio enterrado no bloco alto, entre os fossos 2 e 3 (fundo).
+	buried_deco("deco_rosto_colosso.png", cx(37.9), fy(-2), 0.55, 0.62)
+	# Segredo (estilo Hollow Knight): a beirada alta à esquerda (cols 3-5, sobe-se do degrau de pedra)
+	# encosta numa parede falsa; atrás, um nicho com o aviso sobre o Guardião. Sem luz nem brilho:
+	# só a costura sutil da BreakableWall. A lápide entra sem a luz quente do lore_stone() (vazaria no véu).
+	var w_s7 := room.get_node_or_null("ParedeRachada1")
+	if w_s7 != null:
+		w_s7.set("secret_rect", Rect2i(-1, -8, 3, 2))
+	var lore_s7: Node = inst("res://scenes/world/lore_stone.tscn", room.get_node("Decor"), "Lapide_ruinas_guardiao_aviso",
+		Vector2(mx(0), fy(-6)))
+	lore_s7.set("lore_id", "ruinas_guardiao_aviso")
+	colosso_antechamber()
 	finish("ruinas_07_ancora_colosso.tscn", 64, fy(-12.5), fy(9))
 
 	# 8. Arena do Guardião: chão largo, duas lajes fixas para fugir da investida. A porta da direita
@@ -357,6 +371,65 @@ func _run() -> void:
 	hang("deco_estandarte.png", cx(15), fy(-6))
 	finish("ruinas_09_visao.tscn", 24, fy(-6.5), fy(9))
 	quit()
+
+## Antessala do chefe (sala 7, cols 58-64, chão na linha -1): luz fria, cinza caindo, entulho e armas
+## quebradas, o piso selado com runas sobre o poço antigo (cols 60-63; backtracking com a Queda do Colosso)
+## e um tremor leve na entrada, uma vez por visita.
+func colosso_antechamber() -> void:
+	var floor_y := fy(-1)
+	_ruinas_light(Vector2(cx(61), floor_y - 72.0), Color(0.52, 0.64, 0.86), 0.34, 160.0, 0.05)
+	var ash := CPUParticles2D.new()
+	ash.name = "CinzaAntessala"
+	ash.position = Vector2(cx(61), fy(-9))
+	ash.amount = 16
+	ash.lifetime = 7.0
+	ash.preprocess = 7.0
+	ash.emission_shape = CPUParticles2D.EMISSION_SHAPE_RECTANGLE
+	ash.emission_rect_extents = Vector2(120.0, 8.0)
+	ash.direction = Vector2(0.15, 1.0)
+	ash.spread = 18.0
+	ash.gravity = Vector2(4.0, 10.0)
+	ash.initial_velocity_min = 8.0
+	ash.initial_velocity_max = 18.0
+	ash.scale_amount_min = 1.2
+	ash.scale_amount_max = 2.4
+	var grad := Gradient.new()
+	grad.offsets = PackedFloat32Array([0.0, 0.15, 0.85, 1.0])
+	grad.colors = PackedColorArray([Color(0.7, 0.7, 0.72, 0.0), Color(0.7, 0.7, 0.72, 0.5),
+		Color(0.55, 0.55, 0.58, 0.4), Color(0.55, 0.55, 0.58, 0.0)])
+	ash.color_ramp = grad
+	own(ash, room.get_node("Decor"))
+	deco("deco_entulho.png", cx(59), floor_y)
+	var weapons := Node2D.new()
+	weapons.name = "ArmasQuebradas"
+	weapons.set_script(load("res://scripts/world/broken_weapons.gd"))
+	weapons.position = Vector2(cx(62), floor_y)
+	own(weapons, room.get_node("Decor"))
+	var seal := Area2D.new()
+	seal.name = "PisoSelado"
+	seal.set_script(load("res://scripts/world/sealed_floor.gd"))
+	seal.position = Vector2(cx(62), floor_y)
+	own(seal, room)
+	var tremor := Area2D.new()
+	tremor.name = "TremorAntessala"
+	tremor.set_script(load("res://scripts/world/tremor_zone.gd"))
+	tremor.position = Vector2(cx(58.5), floor_y)
+	own(tremor, room)
+
+## Decoração meio enterrada (fundo): mostra só a parte de cima da textura (`visible_frac`), com a base no chão.
+func buried_deco(file: String, x: float, floor_y: float, scale: float, visible_frac: float) -> void:
+	var s := Sprite2D.new()
+	var parent := room.get_node("DecorBack")
+	s.name = file.get_basename().to_pascal_case() + str(parent.get_child_count())
+	s.texture = deco_texture(file)
+	var h := s.texture.get_height() * visible_frac
+	s.region_enabled = true
+	s.region_rect = Rect2(0, 0, s.texture.get_width(), h)
+	s.offset = Vector2(0, -h / 2.0)
+	s.position = Vector2(x, floor_y + 2.0)
+	s.scale = Vector2(scale, scale)
+	s.modulate = Color(0.74, 0.8, 0.85, 0.85)
+	own(s, parent)
 
 ## Parede lisa (só a Garra sobe), feita para as Cavernas: os tiles continuam sólidos e um CavernasTileArt
 ## ("lisa", grupo `parede_lisa`) desenha as lajes de mármore com riscos de garra por cima. Coluna `c`, linhas r0..r1.

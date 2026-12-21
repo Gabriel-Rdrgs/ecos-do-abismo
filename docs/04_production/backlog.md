@@ -156,6 +156,7 @@ Itens organizados por prioridade e área. Cada item deve ser pequeno o suficient
 - [x] Dash depois do chefe (sala 9); Lança Cristalina no nicho secreto da sala 6; sala 7 com fossos de pogo no lugar dos vãos de dash
 - [x] Chefe: corte ascendente em quem fica parado na laje da arena
 - [x] Fechar o atalho 7→3 (chegava a uma sacada vazia); +3 inimigos em áreas vazias (salas 2, 6 e 7)
+- [x] Sala 7 (21/12): piso selado com runas no antigo poço (só abre com a Queda do Colosso, no futuro), antessala do chefe (luz fria, cinza, armas quebradas, tremor), Mariposa sobre o fosso 2, Oco do bloco alto longe da beirada, parede falsa com o aviso sobre o Guardião (4ª lápide, secreta) e o rosto do colosso enterrado
 - [ ] Backtracking: usar a sacada da sala 3 (atrás da porta trancada) e o antigo poço da sala 7 para algo que se alcança com o Dash (dev, 17/12: a sala 7 continua fechada; nada de reabrir salas prontas sem um plano)
 - [x] Tela de créditos no jogo (obrigatória para as músicas CC-BY; lista em `CREDITS.md`): botão no título + fim do level 1 (passagem à direita da sala 9)
 - Tileset
@@ -183,7 +184,7 @@ Itens organizados por prioridade e área. Cada item deve ser pequeno o suficient
 - [x] Escopo e áreas novas: as 14 áreas entram (dev, 16/12)
 - [ ] Desenvolvedor decide (seção 10 do documento): habilidades, fragmentos, chefes, mapa no jogo
 - [ ] Passar o mapa aprovado para o GDD (3.x, 8.x, 9)
-- [ ] Teasers nas Ruínas: nicho visível e inalcançável na sala 4 (Investida) e piso selado na sala 7 (Queda)
+- [ ] Teasers nas Ruínas: nicho visível e inalcançável na sala 4 (Investida) e piso selado na sala 7 (Queda) — o piso da sala 7 já existe (`SealedFloor`, 21/12); falta a sala 4
 - [x] Como o mapa aparece no jogo (dev, 16/12): rascunho automático + Cartógrafo + marco de destino da visão (`mapa_no_jogo.md`)
 - [x] Posição das salas no mundo: montada sozinha pelas portas (`tools/map/build_world_map.gd`), em vez de acertar o `mapa_mundo.json` à mão
 - [x] Tela de mapa no jogo (aba do inventário, Select) com o rascunho automático das salas visitadas (`MapPanel`, `data/world_map.tres`)
