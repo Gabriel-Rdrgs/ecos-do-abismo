@@ -260,6 +260,8 @@ Uma fase por sessão, nesta ordem. Fases 1 e 2: bateria completa antes do commit
 - [ ] Fase 5: corridas até os chefes (Ruínas, Vila, Cavernas; mudar Âncoras e criar atalhos com o dev)
 - [ ] Fase 6: vida nova (fórmula com retorno menor, Fragmentos de Casca: item, cerimônia, save, HUD, primeiros lugares)
 - [ ] Fase 7: propostas de Registro de Ecos, Ecos Presos e viagem rápida (cada uma aprovada antes)
+- [ ] Build mágica (seção 13): Sede da Lâmina primeiro (já aprovada em 16/12), depois a família (Sede Voraz, Coração de Eco, Prece Breve, Fôlego Arcano, Eco Transbordante, Âmbar Arcano, Voz Firme), uma de cada vez com o dev
+- [ ] Revisar as áreas prontas com os pilares 1.16–1.25 (fronteiras entre áreas, fechadura que mostra a chave, "se travar aqui...", Âncora escondida por área)
 
 ---
 

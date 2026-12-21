@@ -27,6 +27,10 @@
      faixa** e devolvem o jogador ao **último chão seguro**; aparecem em **toda área**, não só na Vila.
    - **A vida cresce mais explorando do que subindo de nível** (seção 9): o Vigor rende menos depois de 20, e os
      **Fragmentos de Casca** (nome provisório) escondidos no mundo dão vida extra.
+   - **Build mágica de verdade** (seção 13): a **Sede da Lâmina** (Memória) devolve mana a cada golpe corpo a corpo,
+     e uma família de Memórias de apoio fortalece quem joga de magia.
+   - **O jogador nunca fica travado num só desafio** (seção 1.18): sempre há outro lugar para ir, ficar mais forte e
+     voltar.
    - **Toda sala, inimigo, chefe e área nova passa pelos checklists da seção 11** antes de ser dada como pronta.
 4. **O plano de implementação** está na seção 12 e no `backlog.md` (seção "P0 — Pacote Hollow Knight"). Uma fase por
    sessão; cada fase diz quais testes mudar.
@@ -103,7 +107,9 @@ Os pilares estão em ordem de impacto para o nosso jogo agora.
   ("mais dano, menos vida"). Também se pode **sobrecarregar** (passar do limite de espaços e levar dano dobrado).
 - **Nós hoje:** as Memórias têm espaços de 1 a 3 e se trocam na Âncora. É o mesmo princípio.
 - **Regra:** toda Memória nova tem um **custo ou uma troca** clara (não só "+10%"). Pelo menos uma por área muda o
-  **jeito de jogar** (ex.: o dash deixa um rastro que corta). Ideia para o dev decidir depois: **sobrecarga** (passar
+  **jeito de jogar** (ex.: o dash deixa um rastro que corta). As Memórias se organizam em **famílias que montam builds**
+  (magia, cura, parry, golpe pesado, exploração), e cada família tem 4–6 peças espalhadas pelo mundo. A família da
+  magia está na seção 13. Ideia para o dev decidir depois: **sobrecarga** (passar
   1 espaço do limite = levar ×1,5 de dano).
 
 ### 1.8 Chefes como provas de habilidade
@@ -172,6 +178,115 @@ Os pilares estão em ordem de impacto para o nosso jogo agora.
 - **Nós hoje:** o Eco compra níveis e itens; a Marta afina armas com Lascas de Eco.
 - **Regra:** o preço de uma melhoria grande equivale a **~2 áreas de Eco**. As melhorias de arma pedem um material raro
   (Lascas de Eco), que só existe **em lugares escondidos ou difíceis**, nunca à venda sem limite.
+
+### 1.16 Controle total do personagem
+- **HK:** a Team Cherry diz que se inspirou em Mega Man e Mega Man X: o cavaleiro **não acelera nem desacelera** na
+  horizontal (anda na velocidade cheia no primeiro quadro e para no primeiro quadro), e **soltar o pulo corta a subida**
+  na hora. A meta deles: "o jogador se sentir no controle total do personagem o tempo todo".
+- **Por que funciona:** quando o jogador erra, sabe que errou ele, não o personagem "escorregando". Isso é a base da
+  dificuldade justa (1.1).
+- **Nós hoje:** já temos o corte do pulo ao soltar, buffer de pulo e tempo de coiote (`jump_feel_check.gd`).
+- **Regra:**
+  - nenhum movimento do jogador ganha aceleração ou inércia sem um motivo de jogo (gelo, vento, lodo) e um aviso visual
+    dessa regra;
+  - **toda ação pode ser cancelada pelo dash** em algum ponto (definido por arma), para o jogador escapar de um erro
+    com outra decisão;
+  - animações do jogador nunca atrasam o comando para "ficar bonito": o primeiro quadro que importa sai no primeiro
+    quadro do comando.
+
+### 1.17 Um mundo que faz sentido e que se anuncia
+- **HK:** os diretores dizem que o maior esforço do mapa foi fazer cada lugar **fazer sentido** dentro do mundo (de
+  onde vem a água, por que há uma cidade ali). Antes de uma área nova, o jogo coloca **salas de fronteira** com pedaços
+  dela: folhas verdes antes da área verde, cristais antes da mina de cristal. As "fechaduras" do mundo **dizem qual é a
+  chave** (flores azuis em volta de uma porta pedem a habilidade azul). Mesmo no começo, que parece linear, quase
+  sempre há **mais de um caminho**.
+- **Por que funciona:** o jogador forma um mapa na cabeça, faz planos ("volto aqui quando tiver...") e se sente
+  esperto ao acertar.
+- **Regra:**
+  - cada área tem uma razão de existir no mundo escrita no documento de layout (quem viveu ali, o que aconteceu);
+  - **salas de fronteira:** as 1–2 salas antes de uma área nova já mostram o material, a luz ou os inimigos dela;
+  - **fechadura que mostra a chave:** toda trava de habilidade tem um sinal visual da habilidade que abre (marcas de
+    garra na parede lisa, rachaduras teal no cristal da Investida, névoa que se mexe perto da Lamparina);
+  - do Santuário em diante, sempre há **pelo menos dois** destinos possíveis.
+
+### 1.18 Liberdade: travado num chefe, vá para outro lugar
+- **HK / Silksong:** a Team Cherry aceita que o jogador fique horas num desafio, desde que ele não fique **barrado**:
+  o jogador sempre pode explorar outra parte, aprender, ficar mais forte (ou contornar o desafio) e voltar.
+- **Por que funciona:** a frustração vira plano. A dificuldade alta fica aceitável porque não é uma parede única.
+- **Regra:**
+  - fora dos chefes obrigatórios do começo (Guardião), **todo chefe tem pelo menos uma alternativa** ao alcance:
+    outra área para explorar, um Fragmento de Casca, uma Memória ou uma melhoria da Marta por perto;
+  - o documento de cada área lista **"se o jogador travar aqui, ele pode..."**;
+  - a dificuldade é amaciada **pela exploração** (mais vida, mais lascas, Memórias), nunca por um "modo fácil" que
+    some com o desafio.
+
+### 1.19 Confiar no jogador
+- **Team Cherry:** "o mundo real em geral subestima os jogadores"; basta guiar um pouco. Eles chegaram a criar uma
+  área inicial mais suave na sequência para "respeitar o jogador sem tratá-lo como bebê".
+- **Regra:** a primeira área ensina com calma (já é o nosso caso). Depois dela: **sem setas, sem marcador de objetivo,
+  sem NPC explicando o óbvio**. A visão de cada área aponta o próximo destino uma vez, e o resto é com o jogador.
+
+### 1.20 Ataques legíveis: a mesma animação, sempre a mesma velocidade
+- **Análises do HK** citam os chefes mais difíceis como justos porque **toda animação tem velocidade constante** e uma
+  janela clara de esquiva: o desafio é executar, nunca adivinhar. O contrário (perigo sem aviso consistente) é o
+  exemplo clássico de luta injusta.
+- **Regra:**
+  - **um aviso = uma resposta.** Se um ataque tem variação de tempo (a finta do nosso `planejamento_futuro.md`), a
+    variação tem um **aviso próprio** (outra pose, outro som), nunca a mesma animação com outro tempo;
+  - **laranja = não pode aparar** (pular, esquivar ou sair). Já é a nossa convenção (`parry_spark.gd`, o brilho
+    `UNPARRYABLE_TINT` do Guardião); vale para todo inimigo novo, e nenhum golpe que pode ser aparado usa laranja;
+  - nenhum ataque nasce fora da tela sem som de aviso antes.
+
+### 1.21 Chefes que reagem e chefes que tomam a iniciativa
+- **HK × Silksong:** segundo a Team Cherry, os chefes do HK escolhiam o ataque **reagindo à posição do jogador**
+  (perto, longe, acima). Na sequência eles passaram a ser **proativos** (atacam por conta própria, empurrando o ritmo).
+- **Regra:** os chefes do começo (Ruínas, Vila, Cavernas) são **reativos**: o jogador aprende que a posição dele
+  "chama" ataques (o Guardião já é assim: perto, longe, em cima da laje). Do meio do jogo em diante, pelo menos metade
+  dos chefes tem **pressão proativa** (encadeia ataques, persegue, muda a arena), para exigir mais do jogador.
+
+### 1.22 Escala, silhueta e arte que contam a história
+- **HK:** esqueletos e carcaças gigantes no cenário contam a história de uma era sem uma linha de texto. Cada área tem
+  uma paleta e uma silhueta própria, e o jogador sabe onde está só pela cor.
+- **Nós:** os Colossos caídos (Vale), o Guardião ajoelhado, as estátuas.
+- **Regra:** cada área tem **um elemento gigante** no fundo que conta o passado dela e **uma paleta própria** dentro da
+  art bible. As áreas vizinhas não podem ter a mesma cor dominante.
+
+### 1.23 Música: poucos instrumentos, temas que voltam
+- **HK:** o pedido da Team Cherry ao compositor foi uma trilha **clássica, melancólica e com poucos instrumentos**. O
+  tema principal volta em várias áreas, mudando altura, ritmo e andamento: o jogador sente que tudo está ligado, mesmo
+  sem perceber. A música acompanha a história e cada área tem identidade própria.
+- **Regra (música e som):**
+  - o jogo tem **2 temas principais** (proposta: o do Eco-Vagante e o do Abismo) que reaparecem nas músicas das áreas e
+    dos chefes, com outros instrumentos e outro andamento;
+  - poucas camadas por música; **silêncio** em segredos e em salas de lore;
+  - a música do chefe só entra quando a luta começa e para na hora da morte dele (o Guardião já é assim);
+  - ao escolher músicas de fora (licença livre), preferir as que combinam entre si em instrumentos, em vez de
+    juntar estilos diferentes.
+
+### 1.24 Escutar o mundo
+- **HK:** uma ferramenta deixa ouvir os pensamentos de inimigos, NPCs e cadáveres: lore escondida que só aparece para
+  quem procura.
+- **Nós:** os cristais que repetem vozes nas Cavernas e as lápides.
+- **Ideia para o dev decidir:** uma habilidade de **"Escuta"** (nome provisório) ganha cedo: perto de certos inimigos,
+  estátuas e restos, o jogador ouve uma frase do eco que ficou ali. Isso espalha a lore sem telas de texto e dá uma
+  segunda leitura para as áreas antigas.
+
+### 1.25 Recompensas que se encaixam: tudo puxa para explorar mais
+- **HK:** quase toda recompensa melhora a exploração ou a luta, e as coleções se ligam: o dinheiro compra o mapa, o
+  mapa mostra onde explorar, explorar dá amuletos, os amuletos facilitam explorar.
+- **Regra:** cada recompensa escondida entra numa destas categorias: **vida** (Fragmento de Casca), **cura** (Veio de
+  Âmbar), **build** (Memória, Fragmento de Memória), **arma** (Lasca de Eco para a Marta), **mundo** (atalho, Âncora
+  escondida, mapa), **história** (lore, NPC). Eco solto é a recompensa **mais fraca** e não pode ser o prêmio de um
+  desafio difícil.
+- **Âncoras escondidas:** pelo menos uma Âncora por área fica num lugar fora do caminho. Quem acha encurta corridas.
+  É um prêmio de exploração que ajuda na dificuldade.
+
+### 1.26 Fim de jogo e desafios para quem quer mais
+- **HK:** depois do fim, o jogo oferece versões mais duras dos chefes, desafios de plataforma extremos, um modo de
+  morte permanente e finais extras.
+- **Regra / ideias aprovadas para planejar mais tarde:** "Ecos dos Chefes" (revanches no Santuário, 1.8), a Trilha dos
+  Penitentes (1.10), finais múltiplos (já no GDD) e um **modo opcional de vida única** liberado depois do primeiro
+  final. Nada disso entra antes do jogo principal estar completo.
 
 ---
 
@@ -480,3 +595,67 @@ estão no `backlog.md`.
 - Os testes que travam números antigos (ex.: um teste que espera "cura de 150") **mudam junto**, com o motivo no
   CHANGELOG. **Nunca** desligue um teste para passar.
 - Depois de cada fase, o dev joga a área afetada e diz se ficou difícil demais ou de menos. Esta tabela é atualizada.
+
+---
+
+## 13. Build mágica: Memórias de apoio à magia (pedido do dev, 21/12)
+
+### 13.1 Por quê
+A mana só enche ao descansar (decisão anterior). Sem uma ponte, quem joga de magia fica sem mana na primeira luta longa,
+e a build mágica morre. No HK, a magia gasta Alma, e a Alma vem dos golpes de espada; vários amuletos fortalecem esse
+ciclo (mais Alma por golpe, magia mais barata, magia mais forte). A **Sede da Lâmina** (já aprovada em 16/12,
+`planejamento_futuro.md`, seção 5) é a nossa versão e vira o centro de uma família.
+
+### 13.2 A família (nomes provisórios, números iniciais; o dev aprova cada peça antes de entrar)
+| Memória | Espaços | Efeito | Troca / custo | Onde (proposta) |
+|---|---|---|---|---|
+| **Sede da Lâmina** (aprovada) | 2 | cada golpe corpo a corpo que acerta **devolve mana**: leve 4, pesado 8, misericórdia 15 (não conta boneco de treino nem a Sombra) | ocupa 2 espaços cedo no jogo | Ruínas ou Santuário, em caminho opcional (é a porta de entrada da build) |
+| **Sede Voraz** | 3 | versão maior: leve 7, pesado 14, misericórdia 25. **Substitui** a Sede da Lâmina (não somam) | caro em espaços; achada tarde | prêmio de chefe opcional ou de elite (F3) |
+| **Coração de Eco** | 3 | magias **+30% de dano** e **projéteis 25% maiores** | golpes corpo a corpo **−10% de dano** | área F2/F3, atrás de desafio de plataforma |
+| **Prece Breve** | 2 | magias custam **25% menos mana** | — (o custo é o espaço) | loja (cara) |
+| **Fôlego Arcano** | 1 | conjurar **não gasta stamina** | — | Cavernas ou Pântano |
+| **Eco Transbordante** | 2 | com a **mana cheia**, cada golpe leve solta uma pequena onda de eco à frente (alcance curto, 35% do dano do golpe) | a onda some quando a mana não está cheia (pede escolher entre gastar e guardar) | Vale ou Fortaleza |
+| **Promessa do Parry** (já listada) | 1 | parry certo devolve **10 de mana** | — | já planejada |
+| **Âmbar Arcano** | 2 | ao usar uma Lasca de Âmbar, recupera também **20 de mana** | — | Santuário (Elowen?) |
+| **Voz Firme** | 1 | durante a conjuração, um golpe recebido **não interrompe** a magia (mas o dano entra) | — | Cidade Afundada |
+
+### 13.3 Regras da família
+1. **A Sede da Lâmina é a única forma de ganhar mana fora do descanso**, junto com as suas irmãs (Sede Voraz, Promessa
+   do Parry, Âmbar Arcano). Nenhuma outra peça do jogo devolve mana sem passar pela tabela acima.
+2. Com a **Sombra do Eco** viva, a mana máxima continua em 2/3: a Sede enche só até esse limite.
+3. A mana ganha pela Sede **conta** para a carga da cura (seção 5)? **Não:** a carga da cura vem do dano causado; a
+   Sede é outra conta. As duas sobem juntas quando o jogador bate, e isso é de propósito (premia a agressividade).
+4. **Balanço:** com a espada, a Sede da Lâmina devolve ~1 Dardo de Eco a cada 6 golpes (decisão de 16/12). Uma build
+   mágica completa (Sede + Coração de Eco + Prece Breve = 7 espaços) deve conjurar **1 magia a cada 3–4 golpes**. Mais
+   que isso quebra o jogo; menos que isso não vale a pena.
+5. Cada arma muda a Sede de jeito diferente: as Lâminas Gêmeas batem muito (enchem rápido, com números por golpe
+   menores: leve 2), o machado bate pouco (leve 6). Ajustar na hora de implementar, pelo mesmo princípio da cura: o
+   **tempo** de luta para encher deve ser parecido nas três armas.
+
+### 13.4 Outras famílias (para planejar depois, uma proposta por vez)
+- **Cura:** Coração de Âmbar (já existe), Luz Reconfortante (rito), uma que acelera a cura, uma que deixa andar normal
+  curando.
+- **Parry e postura:** Promessa do Parry, Lâmina Paciente, uma que alarga a janela do parry em troca de dano.
+- **Exploração:** Olhar Faminto (já existe), uma que mostra a posição no mapa, uma que mostra segredos próximos (som).
+- **Risco:** uma que dá muito dano com a vida cheia (some ao levar golpe), uma que dá dano com a vida baixa.
+
+---
+
+## 14. Referências usadas (para quem quiser se aprofundar)
+- [Mark Brown, "The World Design of Hollow Knight" (Boss Keys), legenda](https://amara.org/subtitles/1YBjcP2T6VPf/en/1/download/The%20World%20Design%20of%20Hollow%20Knight%20%20Boss%20Keys.en.txt)
+- [PC Gamer: How to design a great Metroidvania map (com a Team Cherry)](https://pcgamer.com/how-to-design-a-great-metroidvania-map)
+- [Game Informer: The making of Hollow Knight (movimento inspirado em Mega Man)](https://www.gameinformer.com/2018/10/16/the-making-of-hollow-knight)
+- [GameDev.net: Hollow Knight Design Critique](https://www.gamedev.net/articles/game-design/game-design-and-theory/hollow-knight-design-critique-r4996/)
+- [The Brilliant Level Design of Hollow Knight (Game Analysis 01)](https://sites.utulsa.edu/csg/?p=23)
+- [Metroidvania Analysis (HSLU, travas e chaves)](https://blog.hslu.ch/games/files/2021/11/Metroidvania_Analysis.pdf)
+- [GamesRadar: Silksong reworked how bosses pick attacks (reativos × proativos)](https://www.gamesradar.com/games/platformer/compared-to-hollow-knight-silksong-reworked-how-the-bosses-pick-their-attacks-and-suddenly-i-realize-why-i-got-crushed-so-often)
+- [Nintendo Life: Team Cherry explica a dificuldade de Silksong](https://www.nintendolife.com/news/2025/09/team-cherry-explains-hollow-knight-silksongs-steep-difficulty)
+- [GamesRadar: a Team Cherry confia nos jogadores](https://www.gamesradar.com/games/action/hollow-knight-silksong-devs-believe-the-real-world-generally-underestimates-players-but-team-cherry-trusts-fans-to-engage-and-figure-the-metroidvania-out-you-can-guide-them-a-little-bit-and-thats-enough)
+- [GamesRadar: Silksong ganhou uma área inicial mais suave](https://www.gamesradar.com/games/action/silksongs-first-area-was-only-added-after-team-cherry-realized-it-needed-a-softer-intro-were-trying-to-be-kind-of-respectful-to-the-player-were-not-trying-to-baby-them)
+- [Choost Games: What makes a good boss fight (ataques legíveis)](https://choostgames.com/blog/what-makes-a-good-boss-fight/)
+- [GMTK: What's the point of hard games, anyway?](https://gmtk.substack.com/p/whats-the-point-of-hard-games-anyway)
+- [Tampere PlayLab: leitmotif na trilha do Hollow Knight](https://blogs.tuni.fi/playlab/game-related-media/when-the-music-shapes-half-of-your-experience-leitmotif-in-hollow-knights-soundtrack/)
+- [Music of Hollow Knight (Wikipedia: pedido de trilha clássica e melancólica)](https://en.wikipedia.org/wiki/Music_of_Hollow_Knight)
+- [Medium: The Art of Hollow Knight (escala que conta história)](https://medium.com/3d-environmental-art/the-art-of-hollow-knight-f4c05dda3882)
+- [Rogue Ranker: Hollow Knight Charms Guide (amuletos de magia: núcleo e apoio)](https://rogueranker.com/hollow-knight-charms/)
+
