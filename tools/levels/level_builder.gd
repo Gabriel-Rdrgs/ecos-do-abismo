@@ -302,7 +302,7 @@ func hint(c: int, floor_row: int, actions: Array, text: String) -> void:
 ## Decoração em pé no chão (y = topo do chão). back = atrás do cenário, menor e apagada na névoa.
 ## Lápide de runa azul com lore (LoreStone): "E  Ler" abre o texto de data/lore/<lore_id>.tres.
 ## Poucas por nível (decisão do dev, 15/12): nas Ruínas, 2 no caminho (sala 5 na entrada, sala 7) e 1 depois do chefe
-## (sala 9). A runa azul quer dizer "dá para ler": não use a estela como decoração solta.
+## (sala 9), mais 1 secreta atrás da parede falsa da sala 7 (dev, 21/12). A runa azul quer dizer "dá para ler": não use a estela como decoração solta.
 func lore_stone(lore_id: String, x: float, y: float) -> void:
 	var lore: Node = inst("res://scenes/world/lore_stone.tscn", room.get_node("Decor"), "Lapide_" + lore_id, Vector2(x, y))
 	lore.set("lore_id", lore_id)

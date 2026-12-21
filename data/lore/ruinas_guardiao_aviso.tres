@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="LoreData" format=3]
+
+[ext_resource type="Script" path="res://scripts/systems/lore_data.gd" id="1_lore"]
+
+[resource]
+script = ExtResource("1_lore")
+id = "ruinas_guardiao_aviso"
+title = "Aviso Riscado na Parede"
+text = "Ele não dorme. Só espera.
+Serve a uma porta que ninguém mais atravessa,
+e todo eco que chega, ele confunde com o fim.
+
+Não fuja para longe: de longe ele avança.
+Pule a lâmina. Bata quando ela cravar no chão.
+
+Nós aprendemos tarde. Escrevemos aqui dentro
+para que a pedra guardasse o que nós não guardamos."
+signature = "— riscado às pressas, do lado de dentro"
