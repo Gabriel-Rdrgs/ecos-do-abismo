@@ -137,7 +137,7 @@ const SOUNDS: Dictionary = {
 	&"pogo_soft": { "files": ["rec_pogo_soft_1", "rec_pogo_soft_2"], "volume": -3.5, "pitch": 0.03 },
 	&"heal": { "files": ["heal"], "volume": -4.0 },
 	&"anchor_light": { "files": ["anchor_light"], "volume": -2.0 },
-	&"anchor_rest": { "files": ["ia_anchor_rest"], "volume": -8.0 },
+	&"anchor_rest": { "files": ["ia_anchor_rest"], "volume": -2.0 },
 	# S1 (ElevenLabs, dev): sino de vidro quente (tools/audio/build_ia_sfx.py); antigo: "pickup" (fica no âmbar)
 	&"pickup": { "files": ["ia_pickup"], "volume": 1.0, "pitch": 0.03 },
 	# S2 (ElevenLabs, dev): livro fechando na catedral + cristal e cordas subindo (tools/audio/build_ia_sfx.py)
@@ -167,7 +167,7 @@ const SOUNDS: Dictionary = {
 	&"guardiao_death": { "files": ["guardiao_death"], "volume": -1.0 },
 	&"guardiao_energy": { "files": ["guardiao_energy"], "volume": -3.0 },
 	&"guardiao_wave": { "files": ["guardiao_wave"], "volume": -3.0, "pitch": 0.04 },
-	&"eco_recover": { "files": ["eco_recover"], "volume": -3.0 },
+	&"eco_recover": { "files": ["ia_eco_recover"], "volume": 2.5 },
 	&"hazard_return": { "files": ["hazard_return"], "volume": -5.0 },
 	# cutscenes (intro, visão) e despertar: bus UI, para não abafar quando o jogo está pausado
 	&"cine_whoosh": { "files": ["cine_whoosh"], "volume": -8.0, "bus": &"UI" },

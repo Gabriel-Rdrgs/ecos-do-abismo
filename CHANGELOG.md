@@ -17,7 +17,8 @@
 - **Som de queimar âmbar na Âncora (S5), do ElevenLabs:** um sopro que cresce enquanto o âmbar voa, o fogo pegando com estalos de brasa no instante da ignição e a chama assentando (2,8 s).
 - **Som de nova arma (S4), do ElevenLabs:** puxar o machado da pedra agora tem som próprio: um estalo no "Puxar", a lâmina raspando na pedra e, quando ela sai, uma batida metálica e o anel da lâmina sumindo (1,85 s). Antes eram o preparo do ataque forte e a parede quebrando. A pedra treme 0,8 s (era 0,7) para a batida cair junto com o machado saindo.
 - **Som de nova habilidade (S3) novo, do ElevenLabs:** inspiração lenta, coro sem palavras e vidro que sobem e somem (12,4 s). Ao fechar a tela da habilidade, o som desce em 2,5 s (`AudioManager.fade_sound`), para o ápice não tocar alto por cima do jogo. A outra versão que o dev gostou (com um baque grave enorme) ficou guardada para um momento grande (`audio_bible.md`, seção 2.4).
-- **Som de descansar na Âncora (S6), do ElevenLabs:** fogo baixo e um coro sem palavras que incha junto com a chama e some (2,95 s). O arquivo tinha 25 s; ficou só o trecho do coro.
+- **Som de descansar na Âncora (S6), do ElevenLabs (2ª tentativa):** o joelho batendo na pedra, um suspiro cansado e um coro sem palavras que cresce enquanto a chama incha e some no fogo baixo (4,2 s). A 1ª tentativa só tinha o coro.
+- **Som de recuperar o Eco (S7), do ElevenLabs:** ao encostar na Sombra, o fim de um sopro de vidro, um baque grave no peito e um tom de vidro frio sumindo (2,9 s).
 - **Extras tocam a música inteira** (`assets/audio/music/extras/`), como o dev ouviu ao gerar; o jogo usa os cortes em laço.
 - O menu do título ficou mais baixo (6 botões com save) para caber na tela; os botões de lista com placa compacta voltam à placa compacta ao perder o foco.
 

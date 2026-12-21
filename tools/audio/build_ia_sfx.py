@@ -20,6 +20,7 @@ SRC = os.path.join(L.ROOT, "assets", "source", "audio_ia", "efeitos")
 # Cada efeito: src (original), start/dur (s), hp (passa-altas Hz, 0 = sem), half_life (s do decaimento exponencial,
 # 0 = sem: o som já termina sozinho), fade (s de fade no fim), ref (som antigo, para comparar a força),
 # pad (opcional: s de silêncio antes, para o momento forte cair junto com a cena).
+# Com "parts" (lista de {start, dur, at, fade_in, fade_out}) no lugar de start/dur, junta trechos do original (splice).
 CUTS: dict[str, dict] = {
     # S1 (ElevenLabs, 2ª tentativa): um sino redondo em ~300 Hz que toca e some; o arquivo tem 3 s de ressonância,
     # cortado em 0,95 s com fade natural (toca muito: tem que ser curto)
@@ -41,18 +42,47 @@ CUTS: dict[str, dict] = {
     # brasa baixa. pad 0,2 s: o fogo pegando cai em 0,6 s, a ignição do AmberOffering (FLY_TIME).
     "ia_amber_burn": {"src": "S5_amber_burn_v2.wav", "start": 0.0, "dur": 2.6, "hp": 0.0, "half_life": 0.0,
                       "fade": 1.0, "ref": "amber_burn", "pad": 0.2},
-    # S6 (ElevenLabs, "_1"): 25 s de fogo baixo com roçar de pano espalhado; dois inchaços de coro (9,4–10,9 s, fraco,
+    # S6 (ElevenLabs, 1ª tentativa, "_1", fora do jogo desde a 2ª): 25 s de fogo baixo com roçar de pano espalhado; dois inchaços de coro (9,4–10,9 s, fraco,
     # e 12,1–14,2 s, o "alívio", o mais forte do arquivo). Fica só o segundo: o coro nasce junto com a chama que
     # incha no descanso (Checkpoint._play_flare) e some no fogo baixo.
-    "ia_anchor_rest": {"src": "S6_anchor_rest_v1.wav", "start": 11.95, "dur": 2.95, "hp": 0.0, "half_life": 0.0,
-                       "fade": 1.0, "ref": "anchor_rest"},
+    # 2ª tentativa (prompt curto): 15 s. 0–4,7 s foley (pano, batidas do joelho em 1,2 / 1,7 / 3,0 s, um suspiro com
+    # voz em 3,6–4,0 s), meio segundo de silêncio digital e o coro em 5,65–7,4 s; depois só fogo. Ficam o joelho
+    # (3,0 s) e o suspiro, e o coro entra logo em seguida, por cima do fim do suspiro.
+    "ia_anchor_rest": {"src": "S6_anchor_rest_v2.wav", "hp": 0.0, "half_life": 0.0, "fade": 1.2, "ref": "anchor_rest",
+                       "parts": [{"start": 2.8, "dur": 1.95, "at": 0.0, "fade_out": 0.3},
+                                 {"start": 5.55, "dur": 3.05, "at": 1.15}]},
+    # S7 (ElevenLabs, "_1"): 6 s. Um sopro de vidro sobe de 0,15 a 2,45 s, em 2,5 s o baque grave (a chegada) e
+    # depois um tom de vidro (~850–950 Hz) que some até ~5 s. O jogo toca ao encostar na Sombra: o corte começa
+    # 0,3 s antes do baque, só com o fim do sopro.
+    "ia_eco_recover": {"src": "S7_eco_recover_v1.mp3", "start": 2.2, "dur": 2.9, "hp": 0.0, "half_life": 0.0,
+                       "fade": 1.2, "ref": "eco_recover"},
 }
+
+
+def splice(x: np.ndarray, parts: list[dict]) -> np.ndarray:
+    """Junta trechos do original: cada parte (start, dur) entra em "at" s da saída, com "fade_in"/"fade_out"
+    próprios (s); partes que se cruzam somam (o fogo de fundo é o mesmo nas duas, então a emenda some)."""
+    total = max(p["at"] + p["dur"] for p in parts)
+    y = np.zeros(int(total * L.SR) + 1)
+    for p in parts:
+        seg = x[int(p["start"] * L.SR):int((p["start"] + p["dur"]) * L.SR)].copy()
+        fi, fo = int(p.get("fade_in", 0.0) * L.SR), int(p.get("fade_out", 0.0) * L.SR)
+        if fi > 0:
+            seg[:fi] *= np.linspace(0, 1, fi)
+        if fo > 0:
+            seg[-fo:] *= np.linspace(1, 0, fo)
+        at = int(p["at"] * L.SR)
+        y[at:at + len(seg)] += seg
+    return y
 
 
 def cut(name: str) -> None:
     c = CUTS[name]
     x = L.load(os.path.join(SRC, c["src"]))
-    y = x[int(c["start"] * L.SR):int((c["start"] + c["dur"]) * L.SR)].copy()
+    if "parts" in c:
+        y = splice(x, c["parts"])
+    else:
+        y = x[int(c["start"] * L.SR):int((c["start"] + c["dur"]) * L.SR)].copy()
     if c["hp"] > 0.0:
         y = L.highpass(y, c["hp"])
     env = np.ones(len(y))

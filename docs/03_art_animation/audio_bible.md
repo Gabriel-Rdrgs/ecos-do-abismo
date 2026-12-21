@@ -89,7 +89,7 @@ Decisões do dev (21/12):
 | `guardiao_death` | guardiao_death | sintetizado | carrasco_death |
 | `guardiao_energy` | guardiao_energy | sintetizado | — |
 | `guardiao_wave` | guardiao_wave | sintetizado | — |
-| `eco_recover` | eco_recover | sintetizado | — |
+| `eco_recover` | ia_eco_recover | IA (ElevenLabs, S7) | — |
 | `hazard_return` | hazard_return | sintetizado | — |
 | `cine_whoosh` | cine_whoosh | sintetizado | vila_rajada |
 | `cine_heartbeat` | cine_heartbeat | sintetizado | — |
