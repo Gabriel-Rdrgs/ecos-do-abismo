@@ -32,7 +32,8 @@ Resumo do que é obrigatório:
 ## Som e música
 Leia `docs/03_art_animation/audio_bible.md` antes de criar ou trocar qualquer som ou música: cada inimigo e chefe
 com **sons próprios** (ids com o prefixo dele), todo golpe com som de aviso, morte própria, chefe com música em duas
-fases. Prompts de geração por IA em `docs/05_ai_handoffs/prompts_audio.md`.
+fases. Prompts de geração por IA em `docs/05_ai_handoffs/prompts_audio.md`. Antes de criar som para um momento
+grande (chefe vencido, Colosso, cutscene), veja os **sons guardados** (`audio_bible.md`, seção 2.4) e sugira ao dev.
 
 ## Regras de trabalho
 - **Uma tarefa do backlog por sessão.** Escolha o menor incremento jogável.

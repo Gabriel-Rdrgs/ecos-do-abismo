@@ -26,6 +26,10 @@ CUTS: dict[str, dict] = {
     # S2 (ElevenLabs, aprovado pelo dev): som inteiro sem o silêncio do começo; a reverberação some até ~6,6 s
     "ia_item_get": {"src": "S2_item_get_v1.wav", "start": 0.075, "dur": 6.5, "hp": 0.0, "half_life": 0.0,
                     "fade": 1.2, "ref": "item_get"},
+    # S3 (ElevenLabs, "un_3", aprovado pelo dev): inspiração lenta (0–2 s), coro e vidro subindo (ápice 5–8 s);
+    # a cauda depois de 12,5 s já é quase silêncio. Ao fechar a tela, AbilityGetScreen baixa o som (fade_sound).
+    "ia_ability_get": {"src": "S3_ability_get_v3.wav", "start": 0.1, "dur": 12.4, "hp": 0.0, "half_life": 0.0,
+                       "fade": 2.5, "ref": "ability_get"},
 }
 
 

@@ -166,6 +166,17 @@ cinza, pano, fogo) ou **eco** (a alma: ressonância, reverberação longa, um to
 
 ---
 
+### 2.4 Sons guardados (reserva) — sugerir quando o momento chegar
+Sons gerados e aprovados pelo dev que **ainda não têm lugar**. Quem for criar um momento como os descritos abaixo
+deve **sugerir este som ao dev antes** de gerar outro. Originais em `assets/source/audio_ia/efeitos/reserva/`.
+
+| Arquivo | Como soa | Momentos sugeridos (em ordem) |
+|---|---|---|
+| `S3_ability_get_v2_reserva.wav` (ElevenLabs, 21/12; irmão do S3 escolhido) | 15 s: inspiração curta (0,1–0,9 s), um **baque sub-grave enorme** em 1,0 s (no talo, só abaixo de 150 Hz) com ronco até 3 s, depois coro e vidro que crescem e somem até ~13 s | 1) **o golpe final num chefe principal** (a alma se liberta: baque no golpe, coro na queda); 2) **o despertar de um Colosso** ou a primeira vista do Vale dos Colossos (escala enorme); 3) um selo ou porta antiga que muda uma área inteira (atalho grande, Abismo se abrindo); 4) cutscene final ou de abertura |
+
+Ao usar: cortar com `tools/audio/build_ia_sfx.py` (o baque é forte: medir o volume contra o momento) e tirar a linha
+daqui.
+
 ## 3. Música
 
 - Cada área tem um tema; cada chefe tem trilha própria em **duas fases** (mesmo tom e andamento, a fase 2 mais cheia),

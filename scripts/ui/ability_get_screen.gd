@@ -250,6 +250,7 @@ func _unhandled_input(event: InputEvent) -> void:
 func close() -> void:
 	_closing = true
 	AudioManager.play(&"ui_confirm")
+	AudioManager.fade_sound(&"ability_get", 2.5) # o coro some junto com a visão, sem seguir alto no jogo
 	var t := create_tween()
 	t.set_parallel()
 	for node: CanvasItem in [_emblem, _kicker, _title, _desc, _keys, _lore, _prompt, _motes]:

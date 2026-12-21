@@ -142,7 +142,8 @@ const SOUNDS: Dictionary = {
 	&"pickup": { "files": ["ia_pickup"], "volume": -1.0, "pitch": 0.03 },
 	# S2 (ElevenLabs, dev): livro fechando na catedral + cristal e cordas subindo (tools/audio/build_ia_sfx.py)
 	&"item_get": { "files": ["ia_item_get"], "volume": -1.0 },
-	&"ability_get": { "files": ["ability_get"], "volume": -1.0 },
+	# S3 (ElevenLabs, dev): inspiração, coro e vidro (12,4 s); a tela de habilidade baixa o som ao fechar
+	&"ability_get": { "files": ["ia_ability_get"], "volume": 0.0 },
 	&"amber_burn": { "files": ["amber_burn"], "volume": -3.0 },
 	&"amber_recharge": { "files": ["pickup"], "volume": -8.0, "pitch": 0.03 }, # lasca de âmbar voltou lutando (HUD)
 	&"wall_break": { "files": ["wall_break"], "volume": -2.0, "pitch": 0.04, "with": &"rubble" },
@@ -329,6 +330,16 @@ func play(id: StringName, at: Vector2 = Vector2.INF, volume_offset: float = 0.0,
 	var extra: StringName = info.get("with", &"")
 	if extra != &"":
 		play(extra, at, volume_offset, bus)
+
+## Baixa até o silêncio, em `time` s, os sons de interface (sem posição) de `id` que ainda tocam, e para.
+## Para sons longos que acompanham uma tela (ex.: a nova habilidade) e não devem seguir alto depois dela.
+func fade_sound(id: StringName, time: float) -> void:
+	var list: Array = _streams.get(id, [])
+	for p: AudioStreamPlayer in _ui_players:
+		if p.playing and list.has(p.stream):
+			var t := create_tween()
+			t.tween_property(p, "volume_db", -60.0, time).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN)
+			t.tween_callback(p.stop)
 
 func _start(p: Node, stream: AudioStream, volume: float, pitch: float) -> void:
 	p.set(&"stream", stream)

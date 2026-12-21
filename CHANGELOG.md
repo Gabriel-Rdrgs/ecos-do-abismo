@@ -13,6 +13,7 @@
 - **Música do Vale pronta:** "Beneath Withered Crowns" (M6, 72 BPM). A introdução cresce uma vez (0–41 s); depois um laço de 77 s cujas pontas ficam a 96 batidas uma da outra, com 3 s de fusão. O id `vale` já existe no `AudioManager`; a área ainda não está no repositório. Nos Extras, com capa provisória (o vídeo não tinha capa).
 - **Som de pegar item (S1) gerado pelo dev:** o gerador devolveu uma faixa de 57 s; recortado o único ataque com brilho de sino (8,08 s), sem o grave do tambor e com decaimento de 0,75 s (`tools/audio/build_ia_sfx.py`). O som antigo continua só na recarga da lasca de âmbar.
 - **Som de item importante (S2) novo, gerado pelo dev no ElevenLabs e aprovado:** um baque fundo de livro fechando numa catedral e cristal com cordas graves subindo e sumindo na reverberação (6,5 s). Toca na tela de item e no desafio dos sinos.
+- **Som de nova habilidade (S3) novo, do ElevenLabs:** inspiração lenta, coro sem palavras e vidro que sobem e somem (12,4 s). Ao fechar a tela da habilidade, o som desce em 2,5 s (`AudioManager.fade_sound`), para o ápice não tocar alto por cima do jogo. A outra versão que o dev gostou (com um baque grave enorme) ficou guardada para um momento grande (`audio_bible.md`, seção 2.4).
 - **Extras tocam a música inteira** (`assets/audio/music/extras/`), como o dev ouviu ao gerar; o jogo usa os cortes em laço.
 - O menu do título ficou mais baixo (6 botões com save) para caber na tela; os botões de lista com placa compacta voltam à placa compacta ao perder o foco.
 
