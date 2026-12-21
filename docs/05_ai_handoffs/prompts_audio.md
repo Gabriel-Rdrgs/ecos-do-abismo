@@ -3,6 +3,8 @@
 Regras de som e etapas: `docs/03_art_animation/audio_bible.md`. Prompts em **inglês** (os geradores respondem melhor);
 a explicação em volta fica em português.
 
+> **Só o que falta gerar** (sons e imagens), num lugar só: `docs/05_ai_handoffs/prompts_faltando.md`.
+
 ## Como usar
 1. **Músicas (M0–M15):** cole o prompt no Gemini (geração de música). Gere 2 ou 3 versões de cada e escolha a que mais
    combina com o jogo. Peça a versão **mais longa** que a ferramenta deixar (ideal: 1:30 a 2:30).

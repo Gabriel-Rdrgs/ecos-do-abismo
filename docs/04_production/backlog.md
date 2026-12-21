@@ -286,7 +286,7 @@ Uma fase por sessão, nesta ordem. Fases 1 e 2: bateria completa antes do commit
   - [ ] **Gerar de novo** G1 preparo, G2 golpe no ar e G4 carregar energia (vieram só com ronco grave; prompts novos)
 - [ ] S4: músicas (Cavernas, Lapidário, Cristal Vivo, Carrasco, tema do Eco, Pântano, Vale) — **esperando o dev gerar M0–M6**
   - [x] Tela **Extras → Trilha sonora** no título (capa, título, onde toca, tempo; toca inteira e passa para a próxima) — `extras_check`
-  - [x] Pedido de 21/12, M9–M15 (todas geradas e no jogo) (prompts no `prompts_audio.md`): tela inicial, visão das Ruínas, visão das Cavernas e novas músicas das Ruínas, do Santuário e do Guardião; e M15, a abertura do jogo (suave e melancólica)
+  - [x] Pedido de 21/12, M9–M15 (todas geradas e no jogo). O que falta gerar (sons e imagens): `docs/05_ai_handoffs/prompts_faltando.md` (prompts no `prompts_audio.md`): tela inicial, visão das Ruínas, visão das Cavernas e novas músicas das Ruínas, do Santuário e do Guardião; e M15, a abertura do jogo (suave e melancólica)
     - [x] M9 tela inicial: "Iron Toll in the Twilight" (60 BPM; introdução 0–38 s, laço 41–102 s), ambiente `titulo` (o vento das Ruínas + a música), nos Extras com capa
     - [x] M10 visão das Ruínas: "Letters to a Buried King" (sem laço; a explosão cai no quadro "...e gritou", depois baixa e some com a cena); a música da área volta no fim da visão
     - [x] M12 Ruínas: "Where Giants Slept" troca "Ruinous Laments" (introdução 0–56,85 s, laço de 72,75 s, baixa por baixo do vento)
