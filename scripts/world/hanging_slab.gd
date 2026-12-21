@@ -249,6 +249,7 @@ func _start_tip() -> void:
 	_tween.tween_property(_pivot, "rotation", deg_to_rad(tip_angle_degrees) * side, tip_time) \
 		.set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
 	_tween.tween_interval(reset_time)
+	_tween.tween_callback(AudioManager.play.bind(&"slab_return", global_position)) # corrente e pedra assentando
 	_tween.tween_property(_pivot, "rotation", 0.0, 0.6).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 	_tween.tween_callback(_set_solid.bind(true))
 	_tween.tween_callback(func() -> void: _tipping = false)

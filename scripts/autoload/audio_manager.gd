@@ -116,7 +116,7 @@ const MAX_DISTANCE := 1100.0
 
 ## id -> { files, volume (dB), pitch (variação ±), gap (s entre repetições) }
 const SOUNDS: Dictionary = {
-	&"swing": { "files": ["rec_swing_1", "rec_swing_2", "rec_swing_3"], "volume": -5.0, "pitch": 0.06 },
+	&"swing": { "files": ["ia_swing_1", "ia_swing_2", "ia_swing_3"], "volume": 4.0, "pitch": 0.05 }, # C14 (IA)
 	&"hit": { "files": ["rec_hit_1", "rec_hit_2", "rec_hit_3"], "volume": -2.0, "pitch": 0.07, "gap": 0.04 },
 	&"heavy_windup": { "files": ["ia_heavy_windup"], "volume": -11.0, "pitch": 0.04 },
 	&"heavy_swing": { "files": ["ia_heavy_swing"], "volume": -5.0, "pitch": 0.05 },
@@ -143,7 +143,7 @@ const SOUNDS: Dictionary = {
 	&"hit_stone": { "files": ["hit_stone"], "volume": -5.0, "pitch": 0.08, "gap": 0.05, "with": &"rock_tick" },
 	&"rock_tick": { "files": ["rec_rock_hit_1", "rec_rock_hit_2"], "volume": -8.0, "pitch": 0.08 },
 	&"enemy_death": { "files": ["rec_oco_death_1", "rec_oco_death_2"], "volume": -3.0, "pitch": 0.05 },
-	&"moth_death": { "files": ["rec_moth_death_1", "rec_moth_death_2"], "volume": -4.0, "pitch": 0.06 },
+	&"moth_death": { "files": ["ia_moth_death"], "volume": 3.0, "pitch": 0.06 }, # C16 (IA)
 	&"player_hurt": { "files": ["rec_player_hurt_1", "rec_player_hurt_2"], "volume": 0.0, "pitch": 0.03 },
 	&"player_death": { "files": ["ia_player_death"], "volume": 3.0 },
 	&"step": { "files": ["rec_step_1", "rec_step_2", "rec_step_3", "rec_step_4", "rec_step_5", "rec_step_6"], "volume": -16.0, "pitch": 0.08 },
@@ -153,8 +153,8 @@ const SOUNDS: Dictionary = {
 	&"dash": { "files": ["ia_dash"], "volume": -5.0, "pitch": 0.05 },
 	&"cast": { "files": ["ia_cast"], "volume": -5.5, "pitch": 0.04 },
 	&"spell_impact": { "files": ["ia_spell_impact"], "volume": -3.0, "pitch": 0.06, "gap": 0.05 },
-	&"pogo": { "files": ["rec_pogo_1", "rec_pogo_2"], "volume": -1.0, "pitch": 0.03 },
-	&"pogo_soft": { "files": ["rec_pogo_soft_1", "rec_pogo_soft_2"], "volume": -3.5, "pitch": 0.03 },
+	&"pogo": { "files": ["ia_pogo"], "volume": 3.0, "pitch": 0.04 }, # C15 (IA)
+	&"pogo_soft": { "files": ["ia_pogo_soft"], "volume": -6.5, "pitch": 0.04 },
 	&"heal": { "files": ["heal"], "volume": -6.0, "with": &"heal_crunch" }, # tom quente antigo + o S9 por cima
 	&"heal_crunch": { "files": ["ia_heal"], "volume": 0.0 }, # S9 (IA): a lasca estala e esfarela
 	&"anchor_light": { "files": ["anchor_light"], "volume": -2.0 },
@@ -174,11 +174,12 @@ const SOUNDS: Dictionary = {
 	&"crystal_break": { "files": ["wall_break"], "volume": -2.0, "pitch": 0.04, "with": &"rubble" }, # cristal pequeno (BreakableProp)
 	&"rubble": { "files": ["rec_rubble_1", "rec_rubble_2", "rec_rubble_3", "rec_rubble_4", "rec_rubble_5"], "volume": 0.0, "pitch": 0.05 },
 	&"chain": { "files": ["rec_chain_1", "rec_chain_2", "rec_chain_3"], "volume": -12.0, "pitch": 0.08, "gap": 0.1 },
-	&"slab_creak": { "files": ["slab_creak"], "volume": -6.0, "pitch": 0.06 },
-	&"slab_tip": { "files": ["rec_slab_tip_1", "rec_slab_tip_2"], "volume": -4.0, "pitch": 0.06 },
+	&"slab_creak": { "files": ["ia_slab_creak"], "volume": 1.0, "pitch": 0.06 }, # C17 (IA)
+	&"slab_tip": { "files": ["ia_slab_tip"], "volume": -7.0, "pitch": 0.06 },
+	&"slab_return": { "files": ["ia_slab_return"], "volume": -8.0, "pitch": 0.06 }, # a laje volta ao lugar
 	&"door_open": { "files": ["ia_door_open"], "volume": -3.0 },
-	&"moth_windup": { "files": ["rec_moth_windup_1", "rec_moth_windup_2"], "volume": -1.0, "pitch": 0.08 },
-	&"moth_dive": { "files": ["rec_moth_dive_1", "rec_moth_dive_2"], "volume": -9.0, "pitch": 0.08 },
+	&"moth_windup": { "files": ["ia_moth_windup"], "volume": -1.5, "pitch": 0.08 }, # C16 (IA)
+	&"moth_dive": { "files": ["ia_moth_dive"], "volume": -7.5, "pitch": 0.08 },
 	&"oco_windup": { "files": ["rec_oco_windup_1", "rec_oco_windup_2"], "volume": -9.5, "pitch": 0.08 },
 	&"oco_attack": { "files": ["rec_oco_attack_1", "rec_oco_attack_2"], "volume": -8.0, "pitch": 0.08 },
 	&"guardiao_windup": { "files": ["ia_guardiao_windup"], "volume": 4.5, "pitch": 0.04 },

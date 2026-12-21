@@ -16,8 +16,10 @@
 - As lápides do Leito de Cinzas e do Despertar não abriam: o texto delas tinha sido criado como diálogo
   (`data/dialog/`), e a lápide procura em `data/lore/`. Os dois textos viraram `LoreData` ("Estela do Leito" e "Estela
   dos Colossos"); o `lore_check` deixa de contar só 3 lápides.
-- Prompts C14 (ataque leve), C15 (pogo), C16 (Mariposa: aviso, mergulho, morte) e C17 (laje que vira: aviso, virar e
-  voltar, este um som novo) para trocar as gravações antigas
+- **Sons novos do ElevenLabs (C14–C17):** golpe leve (3 alturas do mesmo som), pogo preciso e fraco, Mariposa (aviso,
+  mergulho e morte) e laje que vira (aviso, virar e, som novo, `slab_return` quando ela volta ao lugar). Volume igualado
+  ao dos antigos; o golpe leve e a morte da Mariposa ganharam menos do que a regra pedia, para não estourar. O
+  `audio_check` aceita som gravado ou de IA (nunca sintetizado) nos sons do player e da Mariposa
   (`prompts_faltando.md`).
 - **Andar do Guardião, G3b refeita:** a 2ª metade agora segura a glaive na diagonal, como a 1ª (a emenda não pula mais).
 

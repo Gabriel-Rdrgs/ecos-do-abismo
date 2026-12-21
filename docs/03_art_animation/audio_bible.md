@@ -28,7 +28,7 @@ Decisões do dev (21/12):
 ### 1.1 Tabela dos sons (o que cada id toca hoje)
 | id | arquivos | origem | o mesmo arquivo serve também a |
 |---|---|---|---|
-| `swing` | rec_swing_1, rec_swing_2, rec_swing_3 | gravação CC0 | vila_arremesso |
+| `swing` | ia_swing_1, ia_swing_2, ia_swing_3 (C14 em 3 alturas) | IA (ElevenLabs, C14) | — |
 | `hit` | rec_hit_1, rec_hit_2, rec_hit_3 | gravação CC0 | — |
 | `heavy_windup` | ia_heavy_windup | IA (ElevenLabs, C6) | — |
 | `heavy_swing` | ia_heavy_swing | IA (ElevenLabs, C6) | — |
@@ -51,7 +51,7 @@ Decisões do dev (21/12):
 | `hit_stone` | hit_stone | sintetizado | — |
 | `rock_tick` | rec_rock_hit_1, rec_rock_hit_2 | gravação CC0 | vila_frasco |
 | `enemy_death` | rec_oco_death_1, rec_oco_death_2 | gravação CC0 | — |
-| `moth_death` | rec_moth_death_1, rec_moth_death_2 | gravação CC0 | — |
+| `moth_death` | ia_moth_death | IA (ElevenLabs, C16) | — |
 | `player_hurt` | rec_player_hurt_1, rec_player_hurt_2 | gravação CC0 | — |
 | `player_death` | ia_player_death | IA (ElevenLabs, C10) | — |
 | `step` | rec_step_1, rec_step_2, rec_step_3, rec_step_4, rec_step_5, rec_step_6 | gravação CC0 | — |
@@ -61,8 +61,8 @@ Decisões do dev (21/12):
 | `dash` | ia_dash | IA (ElevenLabs, C3) | — |
 | `cast` | ia_cast | IA (ElevenLabs, C9) | — |
 | `spell_impact` | ia_spell_impact | IA (ElevenLabs, C9) | — |
-| `pogo` | rec_pogo_1, rec_pogo_2 | gravação CC0 | — |
-| `pogo_soft` | rec_pogo_soft_1, rec_pogo_soft_2 | gravação CC0 | — |
+| `pogo` | ia_pogo | IA (ElevenLabs, C15) | — |
+| `pogo_soft` | ia_pogo_soft | IA (ElevenLabs, C15) | — |
 | `heal` | heal + ia_heal (`heal_crunch`) | sintetizado + IA (ElevenLabs, S9) | — |
 | `anchor_light` | anchor_light | sintetizado | — |
 | `anchor_rest` | ia_anchor_rest | IA (ElevenLabs, S6) | — |
@@ -75,11 +75,12 @@ Decisões do dev (21/12):
 | `crystal_break` | wall_break + rec_rubble | sintetizado + gravação CC0 | (o antigo `wall_break`, para cristal pequeno) |
 | `rubble` | rec_rubble_1, rec_rubble_2, rec_rubble_3, rec_rubble_4, rec_rubble_5 | gravação CC0 | — |
 | `chain` | rec_chain_1, rec_chain_2, rec_chain_3 | gravação CC0 | carrasco_chain |
-| `slab_creak` | slab_creak | sintetizado | — |
-| `slab_tip` | rec_slab_tip_1, rec_slab_tip_2 | gravação CC0 | — |
+| `slab_creak` | ia_slab_creak | IA (ElevenLabs, C17) | — |
+| `slab_tip` | ia_slab_tip | IA (ElevenLabs, C17) | — |
+| `slab_return` | ia_slab_return (a laje volta ao lugar) | IA (ElevenLabs, C17) | — |
 | `door_open` | ia_door_open | IA (ElevenLabs, C13) | — |
-| `moth_windup` | rec_moth_windup_1, rec_moth_windup_2 | gravação CC0 | — |
-| `moth_dive` | rec_moth_dive_1, rec_moth_dive_2 | gravação CC0 | — |
+| `moth_windup` | ia_moth_windup | IA (ElevenLabs, C16) | — |
+| `moth_dive` | ia_moth_dive | IA (ElevenLabs, C16) | — |
 | `oco_windup` | rec_oco_windup_1, rec_oco_windup_2 | gravação CC0 | — |
 | `oco_attack` | rec_oco_attack_1, rec_oco_attack_2 | gravação CC0 | — |
 | `guardiao_windup` | ia_guardiao_windup | IA (ElevenLabs, G1) | — |

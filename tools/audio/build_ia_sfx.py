@@ -209,6 +209,37 @@ CUTS: dict[str, dict] = {
                     "ref": "door_open"},
     "ia_eco_recover": {"src": "S7_eco_recover_v1.mp3", "start": 2.2, "dur": 2.9, "hp": 0.0, "half_life": 0.0,
                        "fade": 1.2, "ref": "eco_recover"},
+    # C14 (ElevenLabs, 21/12): golpe leve, 0,49 s, começa no máximo e some em ~0,25 s. Veio 1 só: as 3 variações
+    # (o jogo sorteia) são o mesmo som em 3 alturas (0,94 / 1 / 1,06), além do pitch aleatório do AudioManager.
+    "ia_swing_1": {"src": "C14_swing_v1.wav", "hp": 0.0, "half_life": 0.0, "fade": 0.15, "ref": "rec_swing_1",
+                   "parts": [{"start": 0.0, "dur": 0.45, "at": 0.0}]},
+    "ia_swing_2": {"src": "C14_swing_v1.wav", "hp": 0.0, "half_life": 0.0, "fade": 0.15, "ref": "rec_swing_1",
+                   "parts": [{"src": "C14_swing_v1.wav", "pitch": 0.94, "start": 0.0, "dur": 0.45, "at": 0.0}]},
+    "ia_swing_3": {"src": "C14_swing_v1.wav", "hp": 0.0, "half_life": 0.0, "fade": 0.15, "ref": "rec_swing_1",
+                   "parts": [{"src": "C14_swing_v1.wav", "pitch": 1.06, "start": 0.0, "dur": 0.42, "at": 0.0}]},
+    # C15 (ElevenLabs): pogo preciso (estalo agudo no começo, some em 0,2 s) e fraco (baque grave em 0,05 s)
+    "ia_pogo": {"src": "C15_pogo_v1.wav", "start": 0.0, "dur": 0.45, "hp": 0.0, "half_life": 0.0, "fade": 0.15,
+                "ref": "rec_pogo_1"},
+    "ia_pogo_soft": {"src": "C15_pogo_soft_v1.wav", "start": 0.04, "dur": 0.42, "hp": 0.0, "half_life": 0.0,
+                     "fade": 0.15, "ref": "rec_pogo_soft_1"},
+    # C16 (ElevenLabs): Mariposa. Aviso: o chiado sobe até 0,2 s e some em 0,45 s (o aviso do jogo dura 0,5 s).
+    # Mergulho: sopro de asa com o máximo em 0,15 s. Morte: 1,2 s de farfalhar e esfarelar, começa em 0,15 s.
+    "ia_moth_windup": {"src": "C16_mariposa_aviso_v1.wav", "start": 0.03, "dur": 0.46, "hp": 0.0, "half_life": 0.0,
+                       "fade": 0.12, "ref": "rec_moth_windup_1"},
+    "ia_moth_dive": {"src": "C16_mariposa_mergulho_v1.wav", "start": 0.04, "dur": 0.45, "hp": 0.0, "half_life": 0.0,
+                     "fade": 0.15, "ref": "rec_moth_dive_1"},
+    "ia_moth_death": {"src": "C16_mariposa_morte_v1.wav", "start": 0.1, "dur": 1.1, "hp": 0.0, "half_life": 0.0,
+                      "fade": 0.3, "ref": "rec_moth_death_1"},
+    # C17 (ElevenLabs): laje que vira. Um tinido de corrente fino (~10 kHz) atravessa os três: passa-baixas em 8 kHz.
+    # Aviso: 0,6 s, o rangido cresce até 0,3 s (cobre o tremor de 0,55 s). Virar: o máximo em 0,3 s; o corte começa
+    # em 0,1 s para a batida cair perto do fim da virada (0,22 s). Voltar: o baque de assentar está em 0,39 s; pad 0,1
+    # s para cair perto do fim da volta (0,6 s, com o balanço do TRANS_BACK).
+    "ia_slab_creak": {"src": "C17_laje_aviso_v1.wav", "start": 0.0, "dur": 0.6, "hp": 0.0, "lp": 8000.0,
+                      "half_life": 0.0, "fade": 0.12, "ref": "slab_creak"},
+    "ia_slab_tip": {"src": "C17_laje_vira_v1.wav", "start": 0.1, "dur": 0.9, "hp": 0.0, "lp": 8000.0,
+                    "half_life": 0.0, "fade": 0.35, "ref": "rec_slab_tip_1"},
+    "ia_slab_return": {"src": "C17_laje_volta_v1.wav", "start": 0.05, "dur": 0.95, "hp": 0.0, "lp": 8000.0,
+                       "half_life": 0.0, "fade": 0.35, "ref": "rec_slab_tip_1", "pad": 0.1},
 }
 
 

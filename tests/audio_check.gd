@@ -158,7 +158,7 @@ func _run() -> void:
 	await wait(0.6)
 	_press("attack")
 	await wait(0.05)
-	check(_count("rec_swing_") >= 1, "golpe toca o corte (%s)" % [_playing()])
+	check(_count("ia_swing_") >= 1, "golpe toca o corte (%s)" % [_playing()])
 
 	# camada: cristal quebrando = estrondo sintetizado + entulho gravado, juntos
 	_stop_all()
@@ -249,7 +249,8 @@ func _check_mix() -> void:
 	for id: StringName in [&"swing", &"hit", &"player_hurt", &"pogo", &"pogo_soft", &"enemy_death", &"moth_death",
 			&"oco_windup", &"oco_attack", &"moth_windup", &"moth_dive"]:
 		var files: Array = audio.get("SOUNDS")[id]["files"]
-		check(str(files[0]).begins_with("rec_"), "%s usa som gravado (%s)" % [id, files[0]])
+		check(str(files[0]).begins_with("rec_") or str(files[0]).begins_with("ia_"),
+			"%s usa som gravado ou gerado por IA, não sintetizado (%s)" % [id, files[0]])
 	# árvore de buses
 	check(_parent_bus(&"Efeitos") == &"Jogo" and _parent_bus(&"SFX") == &"Efeitos"
 		and _parent_bus(&"SFXSeco") == &"Efeitos" and _parent_bus(&"Ambience") == &"Jogo"
