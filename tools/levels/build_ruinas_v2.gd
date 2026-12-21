@@ -350,28 +350,54 @@ func _run() -> void:
 	guardiao_arena(boss)
 	finish("ruinas_08_arena.tscn", 40, fy(-10.5), fy(9))
 
-	# 9. Câmara da Visão: a Estátua do Colosso Veloz dá o Dash no pedestal (recompensa do chefe);
-	#    logo na entrada, a visão (VisionTrigger: a memória do Colosso, fim da fatia).
-	#    A Lança Cristalina foi para o nicho secreto da sala 6.
-	#    Saída: um poço no teto, à direita (col. 19-22), com dois beirais na parede; sobe para a Escada do
-	#    Peregrino (Santuário). A passagem da direita, que levava ao "Fim da demonstração", fechou (dev, 16/12).
+	# 9. Câmara da Visão: o Altar do Colosso Veloz dá o Dash (recompensa do chefe).
+	#    Polimento (21/12, dev): o pedestal virou um altar com degrau (cols 8-12, topo na linha 0); pegar o Dash
+	#    abre a tela de "Nova habilidade" e, ao fechar, a visão toca (a memória do Colosso; antes tocava na
+	#    entrada). Depois, os olhos da estátua acendem e um eco do Colosso faz o pulo + dash até o beiral da
+	#    direita: a subida para o poço (Escada do Peregrino, Santuário) pede o dash no ar (vão de 7 até o
+	#    beiral da linha 0; do chão ele fica alto demais). Segredo: o beiral alto da esquerda (linha -2,
+	#    cols 0-4), a 5 tiles do altar e 2 linhas acima (o pulo sozinho não chega), encosta numa parede falsa; atrás, riscos de quem treinava o dash (lore; as Ruínas têm um Veio de Âmbar só, na sala 7).
+	#    A Lança Cristalina foi para o nicho secreto da sala 6. A passagem da direita, que levava ao
+	#    "Fim da demonstração", fechou (dev, 16/12).
 	begin("Ruinas09Visao")
 	load_map("09_visao.txt")
 	place_marks()
 	door_left(4, "ruinas_08_arena.tscn")
-	inst("res://scenes/world/ability_pickup.tscn", room.get_node("Items"), "DashColossoVeloz", Vector2(mx(15), fy(2) - 40))
-	vision_trigger(6, 9, 4, "res://data/cutscenes/visao_ruinas.tres",
+	var dash_item: Node = inst("res://scenes/world/ability_pickup.tscn", room.get_node("Items"), "DashColossoVeloz",
+		Vector2(mx(11), fy(0) - 40))
+	vision_trigger(10, 12, 0, "res://data/cutscenes/visao_ruinas.tres",
 		"res://scenes/world/santuario/santuario_02_praca.tscn") # a visão mostra a Praça do Santuário
+	var vision: Node = room.get_node("Visao")
+	vision.set("starts_on_touch", false)
 	shaft_up(19, 22, -7, "res://scenes/world/santuario/santuario_01_escada.tscn", "da_visao", "da_escada")
-	echo_draft(19, 22, fy(4), fy(-12))
+	echo_draft(19, 22, fy(-3), fy(-12))
 	light_shaft(cx(20.5), fy(-7), fy(4))
-	deco("estatua_colosso.png", cx(19), fy(4), true)
+	deco("estatua_colosso.png", cx(16.5), fy(4), true)
 	lore_stone("estela_escolha", cx(5), fy(4))
-	# 1ª marca da Lira (roteiro 3.8, dev 17/12): na face da pedra do pedestal, a flecha aponta para o poço de luz.
+	# 1ª marca da Lira (roteiro 3.8, dev 17/12): na face do altar, a flecha aponta para o poço de luz.
 	# Ela passou do Guardião, de quem o Cálamo correu (o mapa dele acaba antes da arena).
-	lira_mark("lira_marca_1", cx(15) + 16, fy(4), -62.0, 30.0)
-	hang("deco_estandarte.png", cx(10), fy(-6))
-	hang("deco_estandarte.png", cx(15), fy(-6))
+	lira_mark("lira_marca_1", cx(11) + 16, fy(4), -50.0, 30.0)
+	hang("deco_estandarte.png", cx(6), fy(-6))
+	hang("deco_estandarte.png", cx(14), fy(-6))
+	var w_s9 := room.get_node_or_null("ParedeRachada1")
+	if w_s9 != null:
+		w_s9.set("secret_rect", Rect2i(-4, -4, 3, 2))
+	var lore_s9: Node = inst("res://scenes/world/lore_stone.tscn", room.get_node("Decor"), "Lapide_ruinas_corrida_colosso",
+		Vector2(mx(-3), fy(-2)))
+	lore_s9.set("lore_id", "ruinas_corrida_colosso")
+	var altar := Node2D.new()
+	altar.name = "AltarDoColosso"
+	altar.set_script(load("res://scripts/world/colosso_altar.gd"))
+	altar.position = Vector2(cx(10), fy(0))
+	altar.z_index = 5
+	own(altar, room.get_node("Decor"))
+	altar.set("pickup_path", altar.get_path_to(dash_item))
+	altar.set("vision_path", altar.get_path_to(vision))
+	altar.set("eye_position", Vector2(cx(16.5), fy(4) - 202) - altar.position)
+	altar.set("ghost_texture", deco_texture("estatua_colosso.png"))
+	var o: Vector2 = altar.position
+	altar.set("ghost_path", PackedVector2Array([Vector2(cx(12.6), fy(0)) - o, Vector2(cx(14), fy(0) - 100) - o,
+		Vector2(cx(19.5), fy(0) - 100) - o, Vector2(cx(21.5), fy(0)) - o]))
 	finish("ruinas_09_visao.tscn", 24, fy(-6.5), fy(9))
 	quit()
 

@@ -158,6 +158,7 @@ Itens organizados por prioridade e área. Cada item deve ser pequeno o suficient
 - [x] Fechar o atalho 7→3 (chegava a uma sacada vazia); +3 inimigos em áreas vazias (salas 2, 6 e 7)
 - [x] Sala 7 (21/12): piso selado com runas no antigo poço (só abre com a Queda do Colosso, no futuro), antessala do chefe (luz fria, cinza, armas quebradas, tremor), Mariposa sobre o fosso 2, Oco do bloco alto longe da beirada, parede falsa com o aviso sobre o Guardião (4ª lápide, secreta) e o rosto do colosso enterrado
 - [x] Sala 8 (21/12): Guardião ajoelhado como uma estátua (acorda a 300 px), grade na porta da esquerda durante a luta, arena que reage (medalhão e riscos no chão, lajes tremendo na investida, céu, cinza e olhos teal na fase 2), glaive cravada e lida depois da vitória, sacada com Fragmento de Memória para o Pulo Duplo
+- [x] Sala 9 (21/12): altar do Colosso Veloz (runas que acendem), visão depois de pegar o Dash, eco do Colosso mostrando o pulo + dash, subida ao poço que pede o dash, segredo no alto à esquerda (parede falsa com véu, lápide)
 - [ ] Backtracking: usar a sacada da sala 3 (atrás da porta trancada) e o antigo poço da sala 7 para algo que se alcança com o Dash (dev, 17/12: a sala 7 continua fechada; nada de reabrir salas prontas sem um plano)
 - [x] Tela de créditos no jogo (obrigatória para as músicas CC-BY; lista em `CREDITS.md`): botão no título + fim do level 1 (passagem à direita da sala 9)
 - Tileset

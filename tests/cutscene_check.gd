@@ -205,13 +205,19 @@ func _check_vision() -> void:
 	var p: Node = current_scene.get_node("Player")
 	var area: Node = current_scene.get_node_or_null("Visao")
 	check(area != null, "Sala 9: tem a área da visão")
-	Input.action_press("move_right")
-	for i in 240:
+	# entrar não basta: a visão toca quando a tela do Dash (pego no altar) fecha
+	await wait(1.0)
+	check(area != null and not bool(area.call("has_started")), "Sala 9: entrar na sala não toca a visão")
+	var item: Node2D = current_scene.get_node("Items/DashColossoVeloz")
+	p.global_position = item.global_position
+	for i in 900:
 		await physics_frame
 		if area != null and bool(area.call("has_started")):
 			break
-	Input.action_release("move_right")
-	check(area != null and bool(area.call("has_started")), "Sala 9: a visão começa ao entrar na sala")
+		for n: Node in current_scene.get_children():
+			if n.get_class() == "CanvasLayer" and n.has_signal("closed") and n.has_method("close") and i > 200:
+				n.call("close")
+	check(area != null and bool(area.call("has_started")), "Sala 9: a visão começa quando a tela do Dash fecha")
 	check(bool(p.get("transition").get("is_active")), "Sala 9: o player para (se ajoelha) para a visão")
 	await wait(2.4)
 	check(paused, "Sala 9: durante a visão o jogo fica pausado")

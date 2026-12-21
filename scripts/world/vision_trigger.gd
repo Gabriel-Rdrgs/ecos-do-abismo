@@ -17,6 +17,9 @@ signal vision_finished
 ## Tempo ajoelhado antes do clarão (s).
 @export var kneel_time: float = 1.1
 @export var white_time: float = 0.9
+## Falso: tocar a área não faz nada; quem dispara é outro nó, com play() (ex.: o altar da sala 9,
+## depois que o player pega o Dash).
+@export var starts_on_touch: bool = true
 
 const STAND_TIME := 0.4
 
@@ -43,7 +46,11 @@ func _make_timer(time: float, callback: Callable) -> Timer:
 	return t
 
 func _on_body_entered(body: Node2D) -> void:
-	var player := body as Player
+	if starts_on_touch:
+		play(body as Player)
+
+## Começa a visão (uma vez só).
+func play(player: Player) -> void:
 	if _started or player == null or player.is_dead or cutscene == null:
 		return
 	_started = true
