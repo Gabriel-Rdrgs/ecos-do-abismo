@@ -255,7 +255,7 @@ Uma fase por sessão, nesta ordem. Fases 1 e 2: bateria completa antes do commit
 - [x] Prompts de arte da Sombra do Eco (`docs/05_ai_handoffs/prompts_arte_sombra.md`) — dev gera a arte
 - [x] Fase 1: dano por faixa (`tier`/`threat`, `CombatCalculator.enemy_damage`, tabela 4.4 em todos os inimigos, `difficulty_check.gd`) — 21/12; valores na seção 4.6 das diretrizes
 - [x] Fase 2: cura híbrida (30%, 0,9 s, carga por dano causado, HUD da carga) — 21/12
-- [ ] Fase 3: Sombra do Eco que luta (`EcoShade`, mana máxima −1/3, HUD rachada; arte provisória até chegar a do dev)
+- [x] Fase 3: Sombra do Eco que luta (`EcoShade`, mana máxima −1/3, HUD rachada; com a arte do dev, SB2–SB9) — 21/12; `eco_shade_check.gd`
 - [ ] Fase 4: perigos (dano dos espinhos por faixa, `HazardRespawn`, cristal que cai, cristais cortantes; espalhar nas áreas prontas com o dev)
 - [ ] Fase 5: corridas até os chefes (Ruínas, Vila, Cavernas; mudar Âncoras e criar atalhos com o dev)
 - [ ] Fase 6: vida nova (fórmula com retorno menor, Fragmentos de Casca: item, cerimônia, save, HUD, primeiros lugares)

@@ -38,3 +38,19 @@ static func hits_to_die(tier: Tier, threat: Threat) -> float:
 ## Dano-alvo de um golpe com peso 1,0 nesta faixa e classe.
 static func base_damage(tier: Tier, threat: Threat) -> float:
 	return float(EXPECTED_HP[tier]) / hits_to_die(tier, threat)
+
+## Faixa da área de uma sala, pela pasta da cena (scenes/world/<área>/...). Usada por quem nasce em
+## qualquer sala (a Sombra do Eco). Áreas sem pasta conhecida (sala de teste) ficam na F1.
+const AREA_TIERS: Dictionary = {
+	"ruinas": Tier.F1,
+	"santuario": Tier.F2, "vila": Tier.F2, "cavernas": Tier.F2,
+	"pantano": Tier.F3, "vale": Tier.F3, "fortaleza": Tier.F3, "cidade": Tier.F3,
+	"abismo": Tier.F4,
+}
+
+static func tier_of_scene(scene_path: String) -> Tier:
+	var parts := scene_path.split("/")
+	for i: int in range(parts.size() - 1, -1, -1):
+		if AREA_TIERS.has(parts[i]):
+			return AREA_TIERS[parts[i]]
+	return Tier.F1

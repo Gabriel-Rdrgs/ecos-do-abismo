@@ -20,6 +20,7 @@ const AMBER_ICON_SPENT: Texture2D = preload("res://assets/ui/hud/icone_ambar_gas
 @onready var crystal_glow: TextureRect = $Root/Medallion/CrystalGlow
 @onready var eco_label: Label = $Root/EcoRow/EcoLabel
 ## Máximo de lascas da última vez (-1 = ainda não recebeu): para saber quando ele sobe.
+var _player: Player
 var _amber_max: int = -1
 @onready var amber_icon: TextureRect = $Root/AmberRow/AmberIcon
 @onready var amber_label: Label = $Root/AmberRow/AmberLabel
@@ -76,6 +77,7 @@ func _use_lining_numbers(label: Label) -> void:
 	label.add_theme_font_override("font", font)
 
 func connect_to_player(player: Player) -> void:
+	_player = player
 	player.memories.active_spell_changed.connect(_on_active_spell_changed.bind(player))
 	_on_active_spell_changed(player.memories.active_spell(), player)
 	player.hp_changed.connect(_on_hp_changed)
@@ -112,8 +114,11 @@ func _on_hp_changed(current: int, maximum: int) -> void:
 func _on_stamina_changed(current: float, maximum: float) -> void:
 	stamina_bar.set_values(current, maximum)
 
+## Com a Sombra do Eco viva a mana máxima é 2/3: a barra fica no tamanho cheio, com o último terço rachado.
 func _on_mana_changed(current: int, maximum: int) -> void:
-	mana_bar.set_values(current, maximum)
+	var full := _player.full_max_mana() if is_instance_valid(_player) else maximum
+	mana_bar.set_values(current, full)
+	mana_bar.set_locked(full - maximum)
 
 func _on_residual_recovered(_amount: int) -> void:
 	hp_bar.flash()

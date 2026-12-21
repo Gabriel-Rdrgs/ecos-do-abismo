@@ -17,6 +17,8 @@ signal facing_changed(direction: int)
 signal landed(fall_speed: float)
 ## Saiu do chão pulando (para a poeira e o "esticar" do pulo).
 signal jumped
+## A Sombra do Eco existe (ou deixou de existir): a mana máxima fica em 2/3 (diretrizes HK, seção 6).
+signal mana_cap_changed(capped: bool)
 
 ## Estados do player. Calculados a cada frame em _compute_state(), em ordem de prioridade.
 enum State { IDLE, RUN, JUMP, FALL, ATTACK, DASH, CAST, HURT, DEAD, HEAL, REST }
@@ -82,6 +84,8 @@ var claw: PlayerClaw
 var max_hp: int
 var max_stamina: float
 var max_mana: int
+## Com a Sombra do Eco viva, a mana máxima é 2/3 da cheia (arredondada para baixo; a parte travada é a HUD rachada).
+var mana_capped: bool = false
 
 var current_hp: int
 var current_stamina: float
@@ -130,7 +134,7 @@ func _ready() -> void:
 
 	max_hp = stats.get_max_hp()
 	max_stamina = float(stats.get_max_stamina())
-	max_mana = stats.get_max_mana()
+	max_mana = _capped_max_mana()
 
 	current_hp = max_hp
 	current_stamina = max_stamina
@@ -350,7 +354,7 @@ func can_rest() -> bool:
 func apply_stats() -> void:
 	max_hp = stats.get_max_hp()
 	max_stamina = float(stats.get_max_stamina())
-	max_mana = stats.get_max_mana()
+	max_mana = _capped_max_mana()
 	current_hp = max_hp
 	hp_changed.emit(current_hp, max_hp)
 	residual.clear()
@@ -443,6 +447,24 @@ func _on_death() -> void:
 func _set_stamina(value: float) -> void:
 	current_stamina = clampf(value, 0.0, max_stamina)
 	stamina_changed.emit(current_stamina, max_stamina)
+
+## Mana máxima pelos atributos, sem a trava da Sombra (a HUD desenha a barra neste tamanho).
+func full_max_mana() -> int:
+	return stats.get_max_mana()
+
+func _capped_max_mana() -> int:
+	var full := stats.get_max_mana()
+	return full * 2 / 3 if mana_capped else full
+
+## Liga/desliga a trava. Travando, a mana atual que passar do novo máximo se perde; destravando, a mana
+## atual não enche (só o máximo volta).
+func set_mana_capped(capped: bool) -> void:
+	if capped == mana_capped:
+		return
+	mana_capped = capped
+	max_mana = _capped_max_mana()
+	_set_mana(current_mana)
+	mana_cap_changed.emit(capped)
 
 func _set_mana(value: int) -> void:
 	current_mana = clampi(value, 0, max_mana)

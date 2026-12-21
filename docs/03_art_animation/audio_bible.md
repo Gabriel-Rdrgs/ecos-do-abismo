@@ -111,7 +111,9 @@ Decisões do dev (21/12):
 | `carrasco_chain` | rec_chain_1, rec_chain_2, rec_chain_3 | gravação CC0 | chain |
 | `carrasco_death` | ia_carrasco_death | IA (ElevenLabs, V1) | — |
 | `lapidario_windup`, `eco_retido_windup`, `golem_windup`, `cristal_vivo_wake`, `cristal_vivo_phase` | as gravações + a voz por cima (`*_voice`) | gravação CC0 + IA (ElevenLabs, V2–V5) | — |
-| `sombra_voice`, `sombra_dissolve` | ia_sombra_voice, ia_sombra_dissolve | IA (ElevenLabs, V6) | (guardados para a Fase 3) |
+| `sombra_voice`, `sombra_dissolve` | ia_sombra_voice, ia_sombra_dissolve | IA (ElevenLabs, V6) | despertar e morte da Sombra do Eco |
+| `sombra_windup` | ia_sombra_voice (mais baixo) | IA (ElevenLabs, V6) | aviso dos dois golpes da Sombra |
+| `sombra_swing`, `sombra_lunge` | ia_heavy_swing, ia_dash | IA (ElevenLabs, C6/C3) | de propósito: os golpes dela são o eco dos do próprio Vagante |
 | `vila_rajada` | cine_whoosh | sintetizado | cine_whoosh |
 | `axe_swing` | axe_swing_1, axe_swing_2 | gravação CC0 | — |
 | `axe_heavy_swing` | axe_heavy_swing | gravação CC0 | — |

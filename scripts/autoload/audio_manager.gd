@@ -194,6 +194,11 @@ const SOUNDS: Dictionary = {
 	# Sombra do Eco (Fase 3 das diretrizes HK, ainda sem a luta): voz do preparo e o desfazer (V6, ElevenLabs)
 	&"sombra_voice": { "files": ["ia_sombra_voice"], "volume": -4.0, "pitch": 0.05 },
 	&"sombra_dissolve": { "files": ["ia_sombra_dissolve"], "volume": -1.5 },
+	# Sombra do Eco: o aviso de cada golpe é a voz dela (V6); os golpes são o eco dos do próprio Vagante
+	# (o corte pesado e o dash dele, mais baixos), de propósito: ela é o que ele perdeu.
+	&"sombra_windup": { "files": ["ia_sombra_voice"], "volume": -7.0, "pitch": 0.08 },
+	&"sombra_swing": { "files": ["ia_heavy_swing"], "volume": -8.0, "pitch": 0.05 },
+	&"sombra_lunge": { "files": ["ia_dash"], "volume": -6.0, "pitch": 0.05 },
 	&"hazard_return": { "files": ["ia_hazard_return"], "volume": 2.5 },
 	# cutscenes (intro, visão) e despertar: bus UI, para não abafar quando o jogo está pausado
 	&"cine_whoosh": { "files": ["cine_whoosh"], "volume": -8.0, "bus": &"UI" },

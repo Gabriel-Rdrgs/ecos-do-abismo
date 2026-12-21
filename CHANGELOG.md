@@ -12,6 +12,18 @@
 - **Sombra do Eco desfazendo-se (SB8):** tira guardada em `assets/source/sombra/` para a Fase 3.
 - `processar_garra.py` agora mantém as linhas que vêm depois da "cling".
 
+### Diretrizes HK, Fase 3 — a Sombra do Eco luta (21/12)
+- **Morrer deixa a Sombra do Eco** no último chão seguro, com todo o Eco (mesmo 0; com o Rito do Alívio ela nasce
+  vazia). Ela dorme até você chegar a ~250 px, desperta e luta: **Corte de Cinza** (aviso de 0,7 s, a lâmina acende) e
+  **Avanço** (aviso de 0,5 s, atravessa você). Atravessa paredes, mas não sai de ~300 px de onde nasceu.
+- **Vida de 4 golpes leves** da arma equipada (3 pesados); dano de 50% de um inimigo comum da área. O parry desfaz o
+  golpe e a atordoa 0,8 s. Vencida, ela se desfaz em cinza e devolve o Eco.
+- **Enquanto ela existe, a mana máxima fica em 2/3**: a barra continua do tamanho cheio, com o último terço em vidro
+  rachado (arte SB9). Vencida, o máximo volta (a mana atual não enche). Descansar não tira a Sombra; morrer de novo
+  troca a Sombra (o Eco da antiga se perde).
+- Arte do dev (SB2–SB8) numa folha só: `tools/art/processar_sombra.py`. O quadrado provisório (`eco_shadow`) saiu.
+- `room_transition_check` volta a passar (esperava 2,3 s pela volta à Âncora; com a tela de carregamento leva ~2,4 s).
+
 ### Testes — falhas antigas corrigidas (21/12)
 - `posture_check`: o Guardião agora começa ajoelhado e, ao acordar, levanta do joelho (PHASE_UP, `wake_time`), quando
   ignora golpes; o teste golpeava nesse meio-tempo. Agora espera ele ficar de pé.

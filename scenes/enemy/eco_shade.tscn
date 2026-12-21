@@ -1,0 +1,81 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/enemy/eco_shade.gd" id="1_shade"]
+[ext_resource type="Script" uid="uid://b1va1nqipjkn0" path="res://scripts/systems/hurt_box.gd" id="2_hurt"]
+[ext_resource type="Script" path="res://scripts/enemy/eco_shade_visuals.gd" id="3_visuals"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_body"]
+radius = 10.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hurt"]
+size = Vector2(26, 50)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_slash"]
+size = Vector2(52, 46)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_lunge"]
+size = Vector2(36, 44)
+
+[node name="EcoShade" type="CharacterBody2D"]
+collision_layer = 0
+collision_mask = 0
+motion_mode = 1
+script = ExtResource("1_shade")
+max_hp = 60
+knockback_speed = 70.0
+fade_on_death = false
+death_sound = &"sombra_dissolve"
+
+[node name="Visual" type="Node2D" parent="."]
+script = ExtResource("3_visuals")
+
+[node name="Sprite" type="AnimatedSprite2D" parent="Visual"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -24)
+shape = SubResource("CircleShape2D_body")
+
+[node name="HurtBox" type="Area2D" parent="."]
+collision_layer = 8
+collision_mask = 2
+monitoring = false
+script = ExtResource("2_hurt")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HurtBox"]
+position = Vector2(0, -30)
+shape = SubResource("RectangleShape2D_hurt")
+
+[node name="SlashHitbox" type="Area2D" parent="."]
+collision_layer = 32
+collision_mask = 4
+monitorable = false
+monitoring = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SlashHitbox"]
+position = Vector2(30, -28)
+shape = SubResource("RectangleShape2D_slash")
+
+[node name="LungeHitbox" type="Area2D" parent="."]
+collision_layer = 32
+collision_mask = 4
+monitorable = false
+monitoring = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LungeHitbox"]
+position = Vector2(10, -28)
+shape = SubResource("RectangleShape2D_lunge")
+
+[node name="HitFlashTimer" type="Timer" parent="."]
+wait_time = 0.1
+one_shot = true
+
+[node name="KnockbackTimer" type="Timer" parent="."]
+wait_time = 0.12
+one_shot = true
+
+[node name="DeathTimer" type="Timer" parent="."]
+wait_time = 1.4
+one_shot = true
+
+[node name="StateTimer" type="Timer" parent="."]
+one_shot = true
