@@ -88,12 +88,16 @@ Tudo no **tom do jogo (Ré menor)**, com o tema do Eco (**Ré – Fá – Mi –
 conversarem entre si. As visões **não** são em laço: têm começo, ápice e fim, como a cena (o agente encaixa os
 tempos nos quadros). Peça sempre a versão mais longa.
 
+**Filtro do Gemini (21/12):** ele recusa música com tema religioso, até por um detalhe ("church bell" travou o M9).
+Nos prompts M9–M15 não entram *church, cathedral, sacred, sanctuary, holy, soul, prayer, hymn, liturgy*: use *iron
+bell, ruined stone halls, ancient, shelter, eternal flame, wanderer*. Coro sem palavras ("wordless choir") passa.
+
 ### M9. Tela inicial — `M9_titulo`
 Toca por cima do vento das Ruínas, que já sopra no título. Calma, chama o jogador para dentro.
 ```
-Main menu theme for a dark fantasy metroidvania about a wandering fragment of a soul in a ruined world. A lone solo
-cello plays a slow four-note phrase, D, F, E, low A, answered by a distant broken church bell and a soft glass
-harmonica. Under it, a warm low string drone and faint wordless female voice far away. Melancholic, quiet, inviting,
+Main menu theme for a dark fantasy metroidvania about a wandering echo of a forgotten person in a ruined world.
+A lone solo cello plays a slow four-note phrase, D, F, E, low A, answered by a distant cracked iron bell and a soft
+glass harmonica. Under it, a warm low string drone and faint wordless female voice far away. Melancholic, quiet, inviting,
 like standing at the edge of an abyss at dusk. D minor, about 60 BPM. No drums, no lyrics. Seamless loop, no ending,
 no big crescendo. Around 2 minutes.
 ```
@@ -123,18 +127,18 @@ and ends on a low, unresolved, ominous held tone, as if something below is still
 ### M12. Ruínas (área, troca "Ruinous Laments") — `M12_ruinas`
 A primeira área: catedral quebrada, ossos de Colossos, vento. Toca **baixa** por baixo do vento e dos sussurros.
 ```
-Ambient exploration music for the ruins of a fallen cathedral built on the bones of stone giants, in a dark fantasy
+Ambient exploration music for vast ruined stone halls built on the bones of fallen stone giants, in a dark fantasy
 metroidvania. Sparse and wide: a soft broken pipe organ drone, slow low cello phrases, a distant cracked bell now and
 then, faint wind-like string harmonics. Hidden very softly inside, a four-note phrase: D, F, E, low A. Lonely,
-ancient, sacred but decayed, never scary. D minor, about 66 BPM. No drums, no vocals, no lyrics. Seamless loop, no
+ancient, majestic but decayed, never scary. D minor, about 66 BPM. No drums, no vocals, no lyrics. Seamless loop, no
 ending, steady texture. Around 2 minutes 30 seconds.
 ```
 
 ### M13. Santuário das Almas (o hub, troca "Cathedral in the forest") — `M13_santuario`
 O lugar seguro: a Âncora principal aos pés de um Colosso sentado, a Torre do Sino, os NPCs. Abrigo, mas triste.
 ```
-Ambient music for a quiet sanctuary of lost souls in a dark fantasy metroidvania, the safe hub of the game. A giant
-stone colossus sits asleep over a small sacred flame. Gentle harp and lute arpeggios, a soft wordless choir humming
+Ambient music for a quiet shelter for lost wanderers in a dark fantasy metroidvania, the safe hub of the game. A giant
+stone colossus sits asleep over a small eternal flame. Gentle harp and lute arpeggios, a soft wordless choir humming
 low, warm sustained strings, a far bell tower ringing once in a while. The four-note phrase D, F, E, low A appears on
 the harp, softened. Shelter, rest, warmth with old sadness. D dorian, about 60 BPM. No drums, no lyrics. Seamless
 loop, no ending. Around 2 minutes 30 seconds.
@@ -144,8 +148,7 @@ loop, no ending. Around 2 minutes 30 seconds.
 O primeiro chefe: um gigante de pedra viva com uma glaive, que guarda a passagem por dever. Na metade da vida a casca
 racha e sai a energia teal. Como os outros chefes: **uma faixa que cresce** (fase 1 contida, fase 2 cheia).
 ```
-Boss battle music for a dark fantasy game. The boss is a giant guardian of living stone with a huge glaive, a loyal
-sentinel of a ruined cathedral, solemn rather than evil. First part: heavy and grave, slow war drums, low brass,
+Boss battle music for a dark fantasy game. The boss is a giant guardian of living stone with a huge glaive, a loyal sentinel of ancient ruined halls, solemn rather than evil. First part: heavy and grave, slow war drums, low brass,
 deep male choir without words, stone-like percussion. Second part: its stone shell cracks and spectral light pours
 out: driving strings, pounding drums, the choir rising, a horn playing D, F, E, low A, tragic and grand. D minor,
 100 BPM, same key and tempo in both parts so it can be cut into two loopable parts. No lyrics. About 2 minutes 30
