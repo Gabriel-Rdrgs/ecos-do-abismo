@@ -76,6 +76,8 @@ const MUSIC: Dictionary = {
 	&"titulo": { "file": "res://assets/audio/music/titulo_sino_de_ferro.ogg", "volume": -14.0, "loop_offset": 41.0 },
 	# M10 (IA, dev) "Letters to a Buried King": música da visão das Ruínas, sem laço (acompanha os quadros e some)
 	&"visao_ruinas": { "file": "res://assets/audio/music/visao_ruinas.ogg", "volume": -6.0, "loop": false },
+	# M11 (IA, dev) "Beneath the Still Stone": visão das Cavernas, sem laço (a nota aguda final cai no último quadro)
+	&"visao_cavernas": { "file": "res://assets/audio/music/visao_cavernas.ogg", "volume": -6.0, "loop": false },
 	&"santuario": { "file": "res://assets/audio/music/santuario_catedral.ogg", "volume": -15.0 },
 	&"guardiao_1": { "file": "res://assets/audio/music/guardiao_fase1.ogg", "volume": -4.0, "loop_offset": 11.98 },
 	&"guardiao_2": { "file": "res://assets/audio/music/guardiao_fase2.ogg", "volume": -4.0 },

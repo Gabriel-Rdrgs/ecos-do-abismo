@@ -124,3 +124,4 @@ script = ExtResource("1_data")
 id = "visao_cavernas"
 shots = Array[ExtResource("2_shot")]([SubResource("Resource_shot1"), SubResource("Resource_shot2"), SubResource("Resource_shot3"), SubResource("Resource_shot4")])
 fade_out = 1.4
+music = &"visao_cavernas"
