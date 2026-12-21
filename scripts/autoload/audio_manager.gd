@@ -66,8 +66,7 @@ const AMBIENCE: Dictionary = {
 }
 ## Músicas em laço: id -> { file (.ogg), volume (dB), loop_offset (s: para onde o laço volta), loop (falso = uma vez) }.
 ## Origem e licença em CREDITS.md. A das Ruínas fica baixa: o vento e os sons vêm na frente.
-## As do Guardião são cortes de "Laments of the War" (fase 1: sem a orquestra; fase 2: orquestral),
-## feitos em compassos inteiros de 6 s (ver docs/02_technical/tech_design.md, Áudio).
+## As de chefe são cortadas em compassos inteiros, em duas fases (ver docs/02_technical/tech_design.md, Áudio).
 const MUSIC: Dictionary = {
 	# M12 (IA, dev) "Where Giants Slept" (troca "Ruinous Laments" desde 21/12): introdução 0–56,85 s uma vez; laço
 	# 59,85–129,6 s. Baixa: o vento e os sussurros vêm na frente.
@@ -80,8 +79,10 @@ const MUSIC: Dictionary = {
 	&"visao_cavernas": { "file": "res://assets/audio/music/visao_cavernas.ogg", "volume": -6.0, "loop": false },
 	# M13 (IA, dev) "Beneath the Stone Hearth", 60 BPM: introdução 0–36 s uma vez; laço 39–100 s (tools/audio/build_music.py)
 	&"santuario": { "file": "res://assets/audio/music/santuario_lareira_de_pedra.ogg", "volume": -18.0, "loop_offset": 39.0 },
-	&"guardiao_1": { "file": "res://assets/audio/music/guardiao_fase1.ogg", "volume": -4.0, "loop_offset": 11.98 },
-	&"guardiao_2": { "file": "res://assets/audio/music/guardiao_fase2.ogg", "volume": -4.0 },
+	# M14 (IA, dev) "Oath of the Stone Guard", 105 BPM: fase 1 = introdução grave uma vez + a parte que cresce em
+	# laço (48,62–85,19 s); fase 2 = da entrada da parte cheia, laço de 12 compassos (tools/audio/build_music.py)
+	&"guardiao_1": { "file": "res://assets/audio/music/guardiao_fase1.ogg", "volume": -4.0, "loop_offset": 48.621 },
+	&"guardiao_2": { "file": "res://assets/audio/music/guardiao_fase2.ogg", "volume": -4.0, "loop_offset": 0.02 },
 	&"vila": { "file": "res://assets/audio/music/vila_bardo.ogg", "volume": -18.0 },
 	# M1 (IA, dev): a introdução (0–27 s) toca uma vez; o laço é 32–110,5 s (tools/audio/build_music.py)
 	&"cavernas": { "file": "res://assets/audio/music/cavernas_poco_de_vidro.ogg", "volume": -18.0, "loop_offset": 32.0 },

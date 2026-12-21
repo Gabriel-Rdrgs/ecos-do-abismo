@@ -36,8 +36,8 @@ Os sons de combate (`assets/audio/sfx/rec_swing_*`, `rec_hit_*`, `rec_pogo_*`, `
 ## Músicas guardadas (`musica/`)
 | Arquivo | Origem | Autor | Licença |
 |---|---|---|---|
-| `ruinous_laments_el-corleo.ogg`, `ruinous_laments_sem_percussao_el-corleo.ogg` | https://opengameart.org/content/ruinous-laments | el-corleo | CC-BY 3.0 — **em uso** (Ruínas) |
-| `laments_of_the_war_cethiel.ogg` | https://opengameart.org/content/laments-of-the-war | Cethiel | CC0 — **em uso** (Guardião) |
+| `ruinous_laments_el-corleo.ogg`, `ruinous_laments_sem_percussao_el-corleo.ogg` | https://opengameart.org/content/ruinous-laments | el-corleo | CC-BY 3.0 — foi a música das Ruínas até 21/12 (trocada pela M12) |
+| `laments_of_the_war_cethiel.ogg` | https://opengameart.org/content/laments-of-the-war | Cethiel | CC0 — foi a música do Guardião até 21/12 (trocada pela M14) |
 | `elegy_dm_yubatake.ogg` | https://opengameart.org/content/elegy-dm | Yubatake | CC-BY 4.0 |
 | `lament_for_a_warriors_soul_randommind.ogg` | https://opengameart.org/content/fantasy-lament-for-a-warriors-soul | RandomMind | CC0 |
 | `echoes_of_the_past_isaiah658.ogg` | https://opengameart.org/content/echoes-of-the-past | isaiah658 | CC0 |

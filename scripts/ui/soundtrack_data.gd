@@ -50,6 +50,12 @@ const TRACKS: Array[Dictionary] = [
 		"cover": "res://assets/ui/extras/capas/a_well_of_silent_glass.png",
 	},
 	{
+		"title": "Oath of the Stone Guard",
+		"where": "O Guardião (chefe das Ruínas)",
+		"file": "res://assets/audio/music/extras/guardiao.ogg",
+		"cover": "res://assets/ui/extras/capas/oath_of_the_stone_guard.png",
+	},
+	{
 		"title": "Clash of Clockwork Steel",
 		"where": "O Lapidário (chefe das Cavernas)",
 		"file": "res://assets/audio/music/extras/lapidario.ogg",

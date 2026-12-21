@@ -3,7 +3,7 @@
 ## Música
 - **"Ruinous Laments"** — el-corleo (OpenGameArt), licença **CC-BY 3.0** (crédito obrigatório). https://opengameart.org/content/ruinous-laments — versão sem percussão, cortada em laço (`assets/audio/music/ruinas_lamentos.ogg`): foi a música das Ruínas até 21/12; hoje fora do jogo (o arquivo continua no repositório).
 - **"Cathedral in the forest (ambient loop)"** — congusbongus (OpenGameArt), CC0. https://opengameart.org/content/cathedral-in-the-forest-ambient-loop — cortada em laço (`assets/audio/music/santuario_catedral.ogg`): foi a música do Santuário até 21/12; hoje fora do jogo (o arquivo continua no repositório).
-- **"Laments of the War"** — Cethiel (OpenGameArt), CC0. https://opengameart.org/content/laments-of-the-war — cortada em duas partes para a luta do Guardião (`assets/audio/music/guardiao_fase1.ogg` e `guardiao_fase2.ogg`).
+- **"Laments of the War"** — Cethiel (OpenGameArt), CC0. https://opengameart.org/content/laments-of-the-war — foi a música da luta do Guardião até 21/12 (trocada pela M14); hoje fora do jogo (o original continua em `assets/source/terceiros/musica/`).
 
 ### Guardadas para o futuro (ainda fora do jogo)
 Escolhidas pelo dev (16/12) para um chefe melancólico ou uma área que incomode o jogador. Ficam em `assets/source/musica_futura/` (pasta que o Godot ignora).
@@ -27,6 +27,7 @@ Músicas geradas pelo dev com IA (prompts em `docs/05_ai_handoffs/prompts_audio.
 - **"Beneath the Still Stone"** (M11, 21/12) — música e capa geradas pelo dev; ferramenta: _a anotar_. No jogo: visão das Cavernas (`visao_cavernas.ogg`) e Extras. Descartada: a 1ª tentativa ("Beneath The Glass Floor", em `musica/descartadas/`).
 - **"Where Giants Slept"** (M12, 21/12) — música e capa geradas pelo dev; ferramenta: _a anotar_. No jogo: música das Ruínas (`ruinas_onde_gigantes_dormiam.ogg`) e Extras.
 - **"Beneath the Stone Hearth"** (M13, 21/12) — música e capa geradas pelo dev; ferramenta: _a anotar_. No jogo: música do Santuário das Almas (`santuario_lareira_de_pedra.ogg`) e Extras.
+- **"Oath of the Stone Guard"** (M14, 21/12) — música e capa geradas pelo dev; ferramenta: _a anotar_. No jogo: luta do Guardião, em duas fases (`guardiao_fase1.ogg`, `guardiao_fase2.ogg`) e Extras.
 
 Efeitos gerados pelo dev com IA (originais em `assets/source/audio_ia/efeitos/`):
 - **S1 pegar item** — ElevenLabs Sound Effects (21/12, 2ª tentativa); plano: _a anotar_. No jogo: `assets/audio/sfx/ia_pickup.wav`.

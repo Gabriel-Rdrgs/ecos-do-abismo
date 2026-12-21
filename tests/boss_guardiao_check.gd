@@ -383,7 +383,7 @@ func _check_phase_change() -> void:
 	check(int(b.get("state")) == S.PHASE_DOWN, "Com 50%: ajoelha (troca de fase)")
 	var audio: Node = root.get_node("AudioManager")
 	check(audio.call("music_id") == &"guardiao_1", "Ajoelhando: a fase 1 continua até o fim do compasso")
-	_watch_phase2_music(6.0 - fmod(float(audio.call("music_position")), 6.0)) # roda em paralelo
+	_watch_phase2_music(2.2857 - fposmod(float(audio.call("music_position")) - 0.621, 2.2857)) # roda em paralelo
 	check(_boxes_on().is_empty(), "Troca de fase: nenhuma hitbox ligada")
 	hurt.call("take_damage", 50, Vector2.INF)
 	await physics_frame
@@ -448,11 +448,11 @@ func _watch_phase2_music(bar_wait: float) -> void:
 	while audio.call("music_id") != &"guardiao_2" and Time.get_ticks_msec() / 1000.0 - t0 < 7.0:
 		await process_frame
 	var elapsed := Time.get_ticks_msec() / 1000.0 - t0
-	# na virada exata do compasso (esperado ~6 s, entrou em ~0 s, ou o contrário) também vale
+	# na virada exata do compasso (esperado ~2,29 s, entrou em ~0 s, ou o contrário) também vale
 	var diff := absf(elapsed - bar_wait)
-	diff = minf(diff, absf(diff - 6.0))
+	diff = minf(diff, absf(diff - 2.2857))
 	check(audio.call("music_id") == &"guardiao_2" and diff < 0.3,
-		"Fase 2 (orquestral) entra no próximo compasso (%.2f s; esperado %.2f s)" % [elapsed, bar_wait])
+		"Fase 2 (a parte cheia) entra no próximo compasso (%.2f s; esperado %.2f s)" % [elapsed, bar_wait])
 
 func _check_death() -> void:
 	var gate_before := current_scene.has_node("BossGate")

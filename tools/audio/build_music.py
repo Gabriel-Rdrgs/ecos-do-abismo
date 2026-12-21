@@ -77,6 +77,13 @@ TRACKS: dict[str, dict] = {
     # depois). A introdução (0 → 36 s) toca uma vez; a parte cheia (112–142 s) e o final que some ficam nos Extras.
     "santuario_lareira_de_pedra": {"src": "M13_santuario_Beneath_the_Stone_Hearth.mp3", "end": 100.0, "loop": 36.0,
                                    "xfade": 3.0, "mode": "head"},
+    # M14 Guardião, 105 BPM (compasso 2,2857 s, tempo forte em 0,621 + 2,2857k). Fase 1: a introdução grave (0 → 48,62)
+    # uma vez, depois a parte que cresce em laço (48,62 → 85,19: 16 compassos). Fase 2: da entrada da parte cheia
+    # (96,62, depois da pausa) a 124,05 (12 compassos: a frase recomeça igual), volta para a entrada.
+    "guardiao_fase1": {"src": "M14_guardiao_Oath_of_the_Stone_Guard.mp3", "end": 85.193, "loop": 48.621,
+                       "xfade": 0.25, "mode": "pre"},
+    "guardiao_fase2": {"src": "M14_guardiao_Oath_of_the_Stone_Guard.mp3", "start": 96.601, "end": 124.050,
+                       "loop": 96.621, "xfade": 0.25, "mode": "pre"},
     # M10 Visão das Ruínas (sem laço): terna até 31,5 s, explode em 32,0 s e fica forte até ~61 s. A cena tem ~47 s
     # e o grito ("...e gritou com todas as bocas") começa em 23,9 s: o corte começa em 7,5 s (pausa entre frases),
     # então a explosão cai em 24,5 s; depois baixa 8 dB até 40 s (os quadros de luto) e some até 48,5 s.
@@ -97,6 +104,7 @@ EXTRAS: dict[str, str] = {
     "ruinas": "M12_ruinas_Where_Giants_Slept.mp3",
     "visao_cavernas": "M11_visao_cavernas_Beneath_the_Still_Stone.mp3",
     "santuario": "M13_santuario_Beneath_the_Stone_Hearth.mp3",
+    "guardiao": "M14_guardiao_Oath_of_the_Stone_Guard.mp3",
 }
 
 
