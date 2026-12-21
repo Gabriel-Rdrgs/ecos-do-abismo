@@ -87,6 +87,7 @@ func awaken(player: Player) -> void:
 	target = player
 	_start(AiState.IDLE, 1.2)
 	awakened.emit()
+	AudioManager.play(&"cristal_vivo_wake", global_position)
 
 func _ai_process(_delta: float) -> void:
 	velocity = Vector2.ZERO
@@ -151,7 +152,7 @@ func open_core() -> void:
 		return
 	_set_core(true)
 	_core_timer.start(core_open_time)
-	AudioManager.play(&"posture_break", core_position())
+	AudioManager.play(&"cristal_vivo_core", core_position())
 
 func _attack(s: AiState) -> void:
 	_last_attack = s
@@ -194,7 +195,7 @@ func _on_state_timer_timeout() -> void:
 			_choose_attack()
 		AiState.BEAM_CHARGE:
 			beam.fire(beam_origin(), _beam_dir, beam_damage)
-			AudioManager.play(&"guardiao_energy", core_position())
+			AudioManager.play(&"cristal_vivo_beam", core_position())
 			_rest()
 		AiState.SPIKES, AiState.REFLECTION:
 			_rest()
@@ -272,7 +273,7 @@ func _enter_phase2() -> void:
 	hurt_box.set_deferred("monitorable", false)
 	_start(AiState.PHASE_CHANGE, phase_change_time)
 	phase_changed.emit()
-	AudioManager.play(&"guardiao_phase", global_position)
+	AudioManager.play(&"cristal_vivo_phase", global_position)
 	GameFeel.shake(8.0, 0.5)
 
 func _ignores_hits() -> bool:

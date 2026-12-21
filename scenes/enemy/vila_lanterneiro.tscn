@@ -25,6 +25,7 @@ collision_mask = 16
 script = ExtResource("1_lant")
 tier = 1
 threat = 1
+death_sound = &"lanterneiro_death"
 max_hp = 130
 eco_reward = 45
 parry_posture_ratio = 0.35

@@ -20,6 +20,9 @@ const GLINT_TEX: Texture2D = preload("res://assets/sprites/enemy/lapidario_brilh
 var _enemy: EnemyBasic
 var _glint: Sprite2D
 var _windup_t: float = 0.0
+## Sons do aviso e do golpe (o Vagante Partido troca pelos dele).
+var windup_sound: StringName = &"oco_windup"
+var attack_sound: StringName = &"oco_attack"
 
 func setup(enemy: EnemyBasic) -> void:
 	_enemy = enemy
@@ -76,10 +79,10 @@ func _on_ai_state_changed(state: EnemyBasic.AiState) -> void:
 			animation_player.play("walk")
 		EnemyBasic.AiState.WINDUP:
 			animation_player.play("windup")
-			AudioManager.play(&"oco_windup", _enemy.global_position) # o gemido também avisa
+			AudioManager.play(windup_sound, _enemy.global_position) # o gemido também avisa
 		EnemyBasic.AiState.ATTACK:
 			animation_player.play("attack")
-			AudioManager.play(&"oco_attack", _enemy.global_position)
+			AudioManager.play(attack_sound, _enemy.global_position)
 		EnemyBasic.AiState.RECOVER:
 			animation_player.play("recover")
 

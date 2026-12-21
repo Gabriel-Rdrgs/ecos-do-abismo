@@ -9,6 +9,7 @@
 script = ExtResource("2_partido")
 tier = 1
 threat = 1
+death_sound = &"partido_death"
 max_hp = 200
 eco_reward = 60
 patrol_speed = 45.0

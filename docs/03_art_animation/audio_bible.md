@@ -1,0 +1,197 @@
+# Bíblia de Som — Ecos do Abismo
+
+Criada em 21/12 a pedido do dev ("repaginada total nos efeitos e músicas"). Vale para **todo** som e música novo, em
+qualquer chat. Os prompts de geração por IA ficam em `docs/05_ai_handoffs/prompts_audio.md`.
+
+Decisões do dev (21/12):
+- **Fonte dos efeitos: mista.** Gravações CC0/CC-BY do OpenGameArt, editadas e combinadas pelo agente; o que não
+  existir pronto (cerimônias, vozes de chefe) o dev gera numa IA de efeitos a partir dos prompts e manda os arquivos.
+- **Músicas novas pelo Gemini:** Cavernas (área), Lapidário, Cristal Vivo, **Carrasco** (muda a decisão de 18/12: ele
+  passa a ter trilha), o **tema do Eco** (leitmotiv) e as áreas novas Pântano e Vale.
+- **Aprovação direto no jogo:** o agente troca, o dev joga e reprova o que não gostar.
+
+---
+
+## 1. Por que mexer (o levantamento de 21/12)
+
+- **62 dos 84 sons são sintetizados por código** (`tools/audio/gen_sfx*.py`): eram placeholders e soam "eletrônicos",
+  fora do clima de ruína. Entre eles os que o dev mais estranha: pegar item (`pickup`, `item_get`), nova habilidade
+  (`ability_get`) e nova arma (usa o `ability_get`).
+- **Inimigos e chefes usam sons de outros:** o Carrasco usa o preparo, o impacto e a morte do Guardião; o Lapidário e a
+  Mão do Cristal Vivo usam o preparo e o impacto do Guardião; o Cristal Vivo usa a energia e a troca de fase do
+  Guardião; o Vagante Partido usa o golpe do Oco; o Lanterneiro usa o aviso da Mariposa; o Prisma e o Reflexo usam os
+  sons de afinidade; o Eco Retido não tem som nenhum; todo inimigo (menos a Mariposa) morre com o som do Oco.
+- **Música:** Cavernas tocam a música das Ruínas; Lapidário e Cristal Vivo tocam a do Guardião; o Carrasco não tem.
+
+### 1.1 Tabela dos sons (o que cada id toca hoje)
+| id | arquivos | origem | o mesmo arquivo serve também a |
+|---|---|---|---|
+| `swing` | rec_swing_1, rec_swing_2, rec_swing_3 | gravação CC0 | vila_arremesso |
+| `hit` | rec_hit_1, rec_hit_2, rec_hit_3 | gravação CC0 | — |
+| `heavy_windup` | heavy_windup | sintetizado | — |
+| `heavy_swing` | heavy_swing | sintetizado | — |
+| `heavy_hit` | heavy_hit | sintetizado | — |
+| `posture_break` | posture_break | sintetizado | — |
+| `mercy_strike` | mercy_strike | sintetizado | — |
+| `parry` | parry | sintetizado | — |
+| `unparryable` | unparryable | sintetizado | — |
+| `sineta` | sineta_1, sineta_2, sineta_3 | sintetizado | — |
+| `sino_caido` | sino_caido | sintetizado | — |
+| `sino_grande` | sino_grande | sintetizado | — |
+| `rito_cura` | rito_cura | sintetizado | — |
+| `rito_lamina` | rito_lamina | sintetizado | — |
+| `loja_compra` | loja_compra | sintetizado | — |
+| `agulha_arremesso` | agulha_arremesso | sintetizado | — |
+| `sebo_lamina` | sebo_lamina | sintetizado | — |
+| `afinidade_fraco` | afinidade_fraco | sintetizado | — |
+| `afinidade_resistido` | afinidade_resistido | sintetizado | — |
+| `afinidade_imune` | afinidade_imune | sintetizado | — |
+| `hit_stone` | hit_stone | sintetizado | — |
+| `rock_tick` | rec_rock_hit_1, rec_rock_hit_2 | gravação CC0 | vila_frasco |
+| `enemy_death` | rec_oco_death_1, rec_oco_death_2 | gravação CC0 | — |
+| `moth_death` | rec_moth_death_1, rec_moth_death_2 | gravação CC0 | — |
+| `player_hurt` | rec_player_hurt_1, rec_player_hurt_2 | gravação CC0 | — |
+| `player_death` | player_death | sintetizado | — |
+| `step` | rec_step_1, rec_step_2, rec_step_3, rec_step_4, rec_step_5, rec_step_6 | gravação CC0 | — |
+| `jump` | jump | sintetizado | — |
+| `land` | land | sintetizado | — |
+| `land_heavy` | land_heavy | sintetizado | — |
+| `dash` | dash | sintetizado | — |
+| `cast` | cast | sintetizado | — |
+| `spell_impact` | spell_impact | sintetizado | — |
+| `pogo` | rec_pogo_1, rec_pogo_2 | gravação CC0 | — |
+| `pogo_soft` | rec_pogo_soft_1, rec_pogo_soft_2 | gravação CC0 | — |
+| `heal` | heal | sintetizado | — |
+| `anchor_light` | anchor_light | sintetizado | — |
+| `anchor_rest` | anchor_rest | sintetizado | — |
+| `pickup` | pickup | sintetizado | amber_recharge |
+| `item_get` | item_get | sintetizado | — |
+| `ability_get` | ability_get | sintetizado | — |
+| `amber_burn` | amber_burn | sintetizado | — |
+| `amber_recharge` | pickup | sintetizado | pickup |
+| `wall_break` | wall_break | sintetizado | — |
+| `rubble` | rec_rubble_1, rec_rubble_2, rec_rubble_3, rec_rubble_4, rec_rubble_5 | gravação CC0 | — |
+| `chain` | rec_chain_1, rec_chain_2, rec_chain_3 | gravação CC0 | carrasco_chain |
+| `slab_creak` | slab_creak | sintetizado | — |
+| `slab_tip` | rec_slab_tip_1, rec_slab_tip_2 | gravação CC0 | — |
+| `door_open` | door_open | sintetizado | — |
+| `moth_windup` | rec_moth_windup_1, rec_moth_windup_2 | gravação CC0 | — |
+| `moth_dive` | rec_moth_dive_1, rec_moth_dive_2 | gravação CC0 | — |
+| `oco_windup` | rec_oco_windup_1, rec_oco_windup_2 | gravação CC0 | — |
+| `oco_attack` | rec_oco_attack_1, rec_oco_attack_2 | gravação CC0 | — |
+| `guardiao_windup` | guardiao_windup | sintetizado | carrasco_windup |
+| `guardiao_strike` | guardiao_strike | sintetizado | — |
+| `guardiao_impact` | guardiao_impact | sintetizado | carrasco_impact |
+| `guardiao_phase` | guardiao_phase | sintetizado | — |
+| `guardiao_sink` | guardiao_sink | sintetizado | — |
+| `guardiao_death` | guardiao_death | sintetizado | carrasco_death |
+| `guardiao_energy` | guardiao_energy | sintetizado | — |
+| `guardiao_wave` | guardiao_wave | sintetizado | — |
+| `eco_recover` | eco_recover | sintetizado | — |
+| `hazard_return` | hazard_return | sintetizado | — |
+| `cine_whoosh` | cine_whoosh | sintetizado | vila_rajada |
+| `cine_heartbeat` | cine_heartbeat | sintetizado | — |
+| `cine_flash` | cine_flash | sintetizado | — |
+| `cine_rumble` | cine_rumble | sintetizado | — |
+| `wake_gather` | wake_gather | sintetizado | — |
+| `wake_form` | wake_form | sintetizado | — |
+| `ui_move` | ui_move | sintetizado | — |
+| `ui_confirm` | ui_confirm | sintetizado | — |
+| `ui_back` | ui_back | sintetizado | — |
+| `ui_open` | ui_open | sintetizado | — |
+| `vila_frasco` | rec_rock_hit_1, rec_rock_hit_2 | gravação CC0 | rock_tick |
+| `vila_lanterna_aviso` | moth_windup | sintetizado | — |
+| `vila_arremesso` | rec_swing_1, rec_swing_2 | gravação CC0 | swing |
+| `carrasco_windup` | guardiao_windup | sintetizado | guardiao_windup |
+| `carrasco_impact` | guardiao_impact | sintetizado | guardiao_impact |
+| `carrasco_chain` | rec_chain_1, rec_chain_2, rec_chain_3 | gravação CC0 | chain |
+| `carrasco_death` | guardiao_death | sintetizado | guardiao_death |
+| `vila_rajada` | cine_whoosh | sintetizado | cine_whoosh |
+| `axe_swing` | axe_swing_1, axe_swing_2 | gravação CC0 | — |
+| `axe_heavy_swing` | axe_heavy_swing | gravação CC0 | — |
+| `axe_hit` | axe_hit_1, axe_hit_2 | gravação CC0 | — |
+| `axe_heavy_hit` | axe_heavy_hit | gravação CC0 | — |
+
+
+---
+
+## 2. A identidade sonora
+
+**Regra de ouro:** o som conta o mundo. Ruína, melancolia, espiritualidade corrompida (art bible). Nada de "videogame
+genérico": sem bipes, sem moedas, sem fanfarra de vitória. Cada som deve parecer **matéria** (pedra, ferro, cristal,
+cinza, pano, fogo) ou **eco** (a alma: ressonância, reverberação longa, um tom teal que se repete).
+
+### 2.1 Os três materiais do jogo
+| Material | Onde | Como soa | Fontes |
+|---|---|---|---|
+| **Pedra e cinza** | Ruínas, corpo dos Ocos, Guardião | grave, seco, com poeira caindo depois; reverberação de salão | gravações de pedra (75 CC0 breaking), passos em pedra |
+| **Eco (a alma)** | o Vagante, a magia, a Âncora, a Sombra | um tom limpo que repete 2–3 vezes, cada vez mais baixo e abafado; teal = agudo de vidro suave | sinos e taças editados, com eco longo (bus "Ecos") |
+| **Âmbar e fogo** | cura, Lascas, Lanterneiro, Vila | estalo quente, chiado de brasa, vidro grosso | fogo, vidro, estalos de madeira |
+
+### 2.2 Identidade por área
+| Área | Paleta de som | Música (o clima) |
+|---|---|---|
+| Ruínas | vento, pó, pedra, gotas | lamento lento, cordas graves (já existe: "Ruinous Laments") |
+| Santuário | sinos, vento alto, pássaros longe, fogo da Âncora | catedral calma, abrigo (já existe) |
+| Vila Cerrada | madeira rangendo, janelas batendo, fogo, ventania | folk melancólico (já existe: "The Bard's Tale") |
+| Cavernas de Cristal | gotas, vidro ressoando, cristal estalando, eco longo | **nova:** harmônica de vidro, sinos de cristal, drone grave |
+| Pântano | borbulhas, lama, insetos, água parada | **nova:** palhetas graves, drone úmido, percussão de madeira molhada |
+| Vale dos Colossos | vento enorme, pedra gigante, corrente de ar | **nova:** trompas distantes, tambores lentos, vastidão |
+
+### 2.3 Identidade por inimigo e chefe (cada um com a sua voz)
+| Quem | Material | Sons próprios (mínimo) |
+|---|---|---|
+| Oco | pedra e cinza, voz rouca | preparo, golpe, morte (já tem gravações) |
+| Mariposa de Cinza | asas de pó, chiado | aviso, mergulho, morte (já tem) |
+| Vagante Partido | ferro velho, respiração presa | preparo **segurado** (tremor de lâmina), golpe, recuo, morte |
+| Lanterneiro | vidro, óleo, fogo | acender o frasco, arremesso, vidro quebrando, golpe de lanterna, morte (lanterna apagando) |
+| Carrasco | ferro pesado, corrente, respiração de touro | preparo do machado, impacto, varredura, agarrão, corrente arrastando, despertar, morte |
+| Guardião | armadura de pedra viva, energia teal | já tem conjunto próprio (sintetizado: trocar por gravações na etapa S3) |
+| Eco Retido | eco da alma presa, voz que repete | aparecer, preparo, corte, **o eco do corte** (o mesmo som, atrasado e abafado), sumir |
+| Prisma Vigia | cristal afinado | carga do feixe (tom subindo), disparo, pulso, "tinido" quando resiste |
+| Golem de Cristal | rocha + cristal, peso | passos pesados, preparo, pancada, preso no chão, tremor, morte (desmoronando) |
+| Reflexo | vidro com a voz do Vagante | aparecer, golpe, estilhaçar no parry |
+| Lapidário | lâminas afiadas, precisão, metal em cristal | preparo de cada corte, cortes (agudos), estocada, X, estilhaço, exposto, morte |
+| Cristal Vivo | ressonância enorme, coral dentro do vidro | despertar, mão (aviso, batida, presa), espinhos subindo, feixe, núcleo abrindo, troca de fase, morte |
+| Sombra do Eco (Fase 3) | o som do Vagante invertido, abafado | despertar, corte de cinza, avanço, levar golpe, desfazer devolvendo o Eco |
+
+**Regras para inimigo novo** (entram no checklist da seção 11 das diretrizes HK):
+1. Todo inimigo tem **ids próprios** com o prefixo dele (`golem_slam`, nunca `guardiao_impact`).
+2. Todo golpe tem **som de aviso** no começo do preparo (o "todo golpe tem aviso visual + som" das diretrizes).
+3. Golpe que não se apara: o som `unparryable` por cima do aviso (já existe).
+4. Morte própria (`death_sound` na cena). Nada de morrer com o som do Oco.
+5. Chefe: música própria com duas partes no mesmo tom e andamento (fase 1 e fase 2), som de despertar e de troca de fase.
+
+---
+
+## 3. Música
+
+- Cada área tem um tema; cada chefe tem trilha própria em **duas fases** (mesmo tom e andamento, a fase 2 mais cheia),
+  como a do Guardião (`BossMusic` / `CavernasBossMusic` trocam no fim do compasso).
+- **Tema do Eco (leitmotiv):** uma frase curta de 4–5 notas que pertence ao Vagante. Ela volta, escondida, nas
+  músicas: na Âncora, nas visões, no fim de cada chefe, na música do Pântano e do Vale. Como o HK faz com os temas
+  que voltam (diretrizes, pilar 1.23). O motivo proposto está no `prompts_audio.md` (M0).
+- Volume: a música fica **por baixo** do ambiente nas áreas (−15 a −19 dB, como hoje); nos chefes vem para a frente.
+- Laço: o agente corta no compasso, faz a emenda e registra `loop_offset` no `AudioManager.MUSIC`.
+
+---
+
+## 4. Etapas da repaginada (uma por vez, com o dev aprovando no jogo)
+
+| Etapa | O quê | Fonte |
+|---|---|---|
+| **S1** | Inimigos e chefes com **ids próprios**; os das Cavernas e da Vila ganham sons de verdade; mortes próprias | gravações CC0 |
+| **S2** | Cerimônias: pegar item, nova habilidade, nova arma, queimar âmbar, Âncora, recuperar o Eco, lasca voltou | IA (prompts S-1 a S-9) + gravações |
+| **S3** | O Vagante e o combate: espada, golpe pesado, parry, dash, pulo, pouso, magia, cura (trocar os sintetizados) | gravações CC0 |
+| **S4** | Música: Cavernas, Lapidário, Cristal Vivo, Carrasco, tema do Eco, Pântano, Vale | Gemini (prompts M0–M8) |
+| **S5** | Interface e cutscenes (menus, mapa, inventário, visões) | gravações + IA |
+
+Cada etapa: o agente troca, roda `audio_check`, registra a origem em `CREDITS.md` e em
+`assets/source/terceiros/LEIAME.md`, e diz ao dev **onde ir no jogo para ouvir** cada som novo.
+
+## 5. Licenças
+- Só **CC0, CC-BY 3.0/4.0 ou OGA-BY** (crédito em `CREDITS.md` e em `scripts/ui/credits_data.gd` quando for BY).
+- Som ou música **gerado por IA**: antes de usar, o dev confere nos termos da ferramenta se o uso comercial é
+  permitido e anota a ferramenta e a data em `CREDITS.md` (seção "Gerado por IA").
+- Original de cada arquivo em `assets/source/terceiros/sons/<pacote>/` (pasta ignorada pelo Godot) e os gerados
+  pelo dev em `assets/source/audio_ia/`.

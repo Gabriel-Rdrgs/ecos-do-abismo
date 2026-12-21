@@ -51,6 +51,7 @@ var _attack_shape_offset: Vector2
 
 func _ready() -> void:
 	super._ready()
+	state_sounds = { AiState.SWING: &"lanterneiro_swing" }
 	_attack_shape_offset = attack_shape.position
 	attack_hitbox.monitoring = false
 	detection_area.body_entered.connect(_on_detection_body_entered)
@@ -108,6 +109,7 @@ func _set_ai_state(state: AiState) -> void:
 		return
 	ai_state = state
 	ai_state_changed.emit(state)
+	play_state_sound(state)
 
 func _on_state_timer_timeout() -> void:
 	match ai_state:

@@ -347,6 +347,7 @@ func _awaken() -> void:
 		target = GameManager.current_player()
 	_back_to_walk(0.6)
 	awakened.emit()
+	AudioManager.play(&"carrasco_wake", global_position)
 	# luta SEM música (decisão do dev, 18/12): a da área some e fica só o porão (correntes, machado)
 	AudioManager.play_music(&"", 2.5)
 	AudioManager.play(&"carrasco_chain", global_position)

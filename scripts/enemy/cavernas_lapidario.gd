@@ -70,6 +70,7 @@ var _attack_offset: Vector2
 
 func _ready() -> void:
 	super._ready()
+	state_sounds = { AiState.CUT_WINDUP: &"lapidario_windup", AiState.THRUST_WINDUP: &"lapidario_windup", AiState.CUT: &"lapidario_cut", AiState.X_CUT: &"lapidario_cut", AiState.THRUST: &"lapidario_thrust" }
 	if GameManager.has_flag(DEFEATED_FLAG):
 		queue_free() # já vencido (o save também o apaga da sala)
 		return
@@ -92,6 +93,7 @@ func awaken(player: Player) -> void:
 		lock.call("close")
 	_set_state(AiState.CHASE)
 	awakened.emit()
+	AudioManager.play(&"lapidario_windup", global_position)
 
 func _on_detection_body_entered(body: Node2D) -> void:
 	if body is Player:
@@ -143,7 +145,7 @@ func start_thrust() -> void:
 func start_x() -> void:
 	_attacks_since_carve += 1
 	_start(AiState.X_HOLD, rng.randf_range(x_hold_min, x_hold_max))
-	AudioManager.play(&"guardiao_windup", global_position)
+	AudioManager.play(&"lapidario_windup", global_position)
 
 ## Lapidar a sala: três pontos no chão em volta do jogador (um em cima dele).
 func start_carve() -> void:
@@ -160,6 +162,7 @@ func _set_state(state: AiState) -> void:
 		return
 	ai_state = state
 	ai_state_changed.emit(state)
+	play_state_sound(state)
 
 func _start(state: AiState, time: float) -> void:
 	velocity.x = 0.0

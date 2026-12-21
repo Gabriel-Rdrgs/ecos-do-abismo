@@ -59,7 +59,7 @@ func _process(delta: float) -> void:
 func _strike() -> void:
 	monitoring = true
 	struck.emit()
-	AudioManager.play(&"hit_stone", global_position)
+	AudioManager.play(&"cristal_spike", global_position)
 	var done := Timer.new()
 	done.one_shot = true
 	done.timeout.connect(_finish)

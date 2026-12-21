@@ -222,6 +222,30 @@ func _check_mix() -> void:
 		"morte: Mariposa e Oco com sons diferentes")
 	moth.free()
 	oco.free()
+	# bíblia de som (21/12): cada inimigo e chefe com sons próprios, nenhum morre com o som do Oco
+	var sounds: Dictionary = audio.get("SOUNDS")
+	var deaths := {}
+	for scene in ["vila_partido", "vila_lanterneiro", "cavernas_eco_retido", "cavernas_prisma", "cavernas_golem",
+			"cavernas_reflexo", "cavernas_lapidario", "cavernas_cristal_vivo", "vila_carrasco", "boss_guardiao"]:
+		var e: Node = (load("res://scenes/enemy/%s.tscn" % scene) as PackedScene).instantiate()
+		var d: StringName = e.get("death_sound")
+		check(d != &"enemy_death" and (d == &"" or sounds.has(d)), "%s: morte própria (%s)" % [scene, d])
+		if d != &"":
+			check(not deaths.has(d), "%s: som de morte não repete o de outro inimigo" % scene)
+			deaths[d] = true
+		e.free()
+	# ids de inimigo (prefixo = dono) nunca usam o arquivo de outro dono
+	var owner_of := {}
+	for id: StringName in sounds:
+		var prefix := String(id).split("_")[0]
+		if not prefix in ["partido", "lanterneiro", "carrasco", "eco", "prisma", "golem", "reflexo", "lapidario",
+				"cristal", "mao", "guardiao", "oco", "moth"]:
+			continue
+		for f: String in sounds[id]["files"]:
+			if owner_of.has(f) and owner_of[f] != prefix:
+				check(false, "%s reaproveita o arquivo %s de %s" % [id, f, owner_of[f]])
+			owner_of[f] = prefix
+	check(true, "ids de inimigo conferidos (%d arquivos)" % owner_of.size())
 	for id: StringName in [&"swing", &"hit", &"player_hurt", &"pogo", &"pogo_soft", &"enemy_death", &"moth_death",
 			&"oco_windup", &"oco_attack", &"moth_windup", &"moth_dive"]:
 		var files: Array = audio.get("SOUNDS")[id]["files"]

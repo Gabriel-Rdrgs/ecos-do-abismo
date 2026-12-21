@@ -29,6 +29,11 @@ Resumo do que é obrigatório:
 - **Checklists** de sala, inimigo, chefe e área (seção 11) entram no documento de layout de cada área.
 - Pegamos **princípios** do HK, nunca nomes, artes, músicas, salas ou chefes dele.
 
+## Som e música
+Leia `docs/03_art_animation/audio_bible.md` antes de criar ou trocar qualquer som ou música: cada inimigo e chefe
+com **sons próprios** (ids com o prefixo dele), todo golpe com som de aviso, morte própria, chefe com música em duas
+fases. Prompts de geração por IA em `docs/05_ai_handoffs/prompts_audio.md`.
+
 ## Regras de trabalho
 - **Uma tarefa do backlog por sessão.** Escolha o menor incremento jogável.
 - Prioridade: jogabilidade testável > legibilidade > feedback > beleza > sofisticação.

@@ -42,6 +42,9 @@ const IMMUNE_SPARK := Color(0.55, 0.55, 0.58, 0.85)
 @export var fade_on_death: bool = true
 ## Som da morte (id do AudioManager): cada inimigo pode ter o seu.
 @export var death_sound: StringName = &"enemy_death"
+## Som ao entrar em cada estado da IA (estado -> id do AudioManager). Cada inimigo preenche o seu
+## (bíblia de som: ids próprios, nunca os de outro inimigo). Quem chama: _set_state de cada filho.
+var state_sounds: Dictionary = {}
 ## Abismo e espinhos matam na hora (decisão de 15/12). O chefe liga isto: a arena é dele.
 @export var immune_to_hazards: bool = false
 ## Faixa da área e papel deste inimigo (diretrizes HK, seção 4). O dano dele sai da tabela:
@@ -449,3 +452,9 @@ func stop_hold_tremor() -> void:
 	_hold_tween.kill()
 	_hold_tween = null
 	visual.position.x = _hold_origin_x
+
+## Toca o som do estado (se houver um em `state_sounds`).
+func play_state_sound(state: int) -> void:
+	var id: StringName = state_sounds.get(state, &"")
+	if id != &"":
+		AudioManager.play(id, global_position)

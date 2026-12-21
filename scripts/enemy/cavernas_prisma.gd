@@ -43,6 +43,7 @@ var _near_time: float = 0.0
 
 func _ready() -> void:
 	super._ready()
+	state_sounds = { AiState.CHARGE: &"prisma_charge", AiState.PULSE_WINDUP: &"prisma_charge", AiState.PULSE: &"prisma_pulse" }
 	affinity_magic = Damage.Affinity.IMMUNE
 	pulse_area.monitoring = false
 	pulse_area.area_entered.connect(func(a: Area2D) -> void: strike(a, pulse_damage, false))
@@ -91,6 +92,7 @@ func _set_state(state: AiState) -> void:
 		return
 	ai_state = state
 	ai_state_changed.emit(state)
+	play_state_sound(state)
 
 func _start(state: AiState, time: float) -> void:
 	_set_state(state)
@@ -101,7 +103,7 @@ func _on_state_timer_timeout() -> void:
 		AiState.CHARGE:
 			beam.fire(lens_position(), aim, beam_damage)
 			beam_fired.emit()
-			AudioManager.play(&"afinidade_resistido", global_position)
+			AudioManager.play(&"prisma_beam", global_position)
 			_start(AiState.COOLDOWN, cooldown_time)
 		AiState.COOLDOWN:
 			_set_state(AiState.IDLE)

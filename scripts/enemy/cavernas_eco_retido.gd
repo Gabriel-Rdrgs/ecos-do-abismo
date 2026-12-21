@@ -53,6 +53,7 @@ var _home: Vector2
 
 func _ready() -> void:
 	super._ready()
+	state_sounds = { AiState.WINDUP: &"eco_retido_windup", AiState.CUT: &"eco_retido_cut", AiState.ECHO: &"eco_retido_echo" }
 	affinity_physical = Damage.Affinity.RESISTANT
 	gravity = 0.0
 	_home = global_position
@@ -102,6 +103,7 @@ func _set_state(state: AiState) -> void:
 		return
 	ai_state = state
 	ai_state_changed.emit(state)
+	play_state_sound(state)
 
 func _start(state: AiState, time: float) -> void:
 	velocity = Vector2.ZERO

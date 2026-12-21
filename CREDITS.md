@@ -31,6 +31,7 @@ Originais e links em `assets/source/terceiros/LEIAME.md`.
 - "Smoke Vapor Particles" — Fupi (OpenGameArt). No jogo: `assets/vfx/ambiente/nevoa_rolo.png`.
 - "Particle Pack" — Kenney (kenney.nl).
 - Sons no jogo (`assets/audio/sfx/rec_*.wav`, `assets/audio/ambience/masmorra_loop.ogg`): "Loopable Dungeon Ambience" — JaggedStone; "Fantozzi's Footsteps" — Fantozzi / qubodup; "75 CC0 breaking/falling/hit sfx", "80 CC0 RPG SFX" e "80 CC0 creature SFX" (1 e 2) — rubberduck; "Swishes Sound Pack" — artisticdude; "37 hits/punches" — qubodup (de Independent.nu); "20 Sword Sound Effects" e "10 Impact/Shield Blocks" — StarNinjas (OpenGameArt). Todos CC0.
+- Sons dos inimigos e chefes da Vila e das Cavernas (21/12, `assets/audio/sfx/rec_<inimigo>_*.wav`): os pacotes acima e mais "7 Ghast Sounds" — StarNinjas; "CC0 Deep Monster Roar", "Big scary troll sounds", "Magic Spell SFX" e "Fantasy Sound Effects (Tinysized SFX)" (OpenGameArt); "150 Combat Sound Effects" (coletânea CC0 com sons de Kenney, lentikula, CoMiGo e outros; fontes em `assets/source/terceiros/sons/oga_150_combat/LICENSES.txt`). Todos CC0.
 - Sons candidatos ainda não usados: Ogrebane, qubodup (gotas).
 
 ## Assets novos por frente de trabalho (branches em paralelo, 17/12)

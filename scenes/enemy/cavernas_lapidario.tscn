@@ -25,6 +25,7 @@ collision_mask = 16
 script = ExtResource("1_5buet")
 tier = 1
 threat = 3
+death_sound = &"lapidario_death"
 max_hp = 920
 knockback_speed = 0.0
 eco_reward = 450

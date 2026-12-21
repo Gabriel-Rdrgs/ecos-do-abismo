@@ -76,7 +76,7 @@ func _on_timer() -> void:
 		HandState.FOLLOW:
 			_go(HandState.WARN)
 			_timer.start(warn_time)
-			AudioManager.play(&"guardiao_windup", global_position)
+			AudioManager.play(&"mao_warn", global_position)
 		HandState.WARN:
 			hitbox.monitoring = true
 			_go(HandState.SLAM)
@@ -105,7 +105,7 @@ func _physics_process(delta: float) -> void:
 func _land() -> void:
 	hitbox.set_deferred("monitoring", false)
 	GameFeel.shake(6.0, 0.25)
-	AudioManager.play(&"guardiao_impact", global_position)
+	AudioManager.play(&"mao_slam", global_position)
 	for pillar: Node in get_tree().get_nodes_in_group(CavernasCrystalPillar.GROUP):
 		var p := pillar as CavernasCrystalPillar
 		if p != null and absf(p.global_position.x - global_position.x) < (p.size.x + width) / 2.0:

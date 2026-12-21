@@ -15,17 +15,23 @@ nada daqui. O que vai para o jogo é copiado (e adaptado) para `assets/` (ex.: `
 | `sons/oga_dripping_water/` (convertido para .ogg) | https://opengameart.org/content/dripping-water-loop | qubodup |
 | `sons/oga_dark_ambiences/` (convertido para .ogg) | https://opengameart.org/content/dark-ambiences | Ogrebane |
 | `sons/oga_swords/` | https://opengameart.org/content/20-sword-sound-effects-attacks-and-clashes | StarNinjas |
-| `sons/oga_breaking_falling/` (seleção: pedra, impacto, metal) | https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx | rubberduck |
+| `sons/oga_breaking_falling/` (o pacote inteiro desde 21/12: pedra, metal, vidro, madeira) | https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx | rubberduck |
 | `sons/oga_80_rpg_sfx/` | https://opengameart.org/content/80-cc0-rpg-sfx | rubberduck |
 | `sons/oga_swishes/` (seleção) | https://opengameart.org/content/swishes-sound-pack | artisticdude |
 | `sons/oga_hits_punches/` (seleção) | https://opengameart.org/content/37-hitspunches | qubodup (Independent.nu) |
-| `sons/oga_creature_sfx/` (seleção dos 2 pacotes) | https://opengameart.org/content/80-cc0-creature-sfx e https://opengameart.org/content/80-cc0-creture-sfx-2 | rubberduck |
+| `sons/oga_creature_sfx/` (os 2 pacotes inteiros desde 21/12) | https://opengameart.org/content/80-cc0-creature-sfx e https://opengameart.org/content/80-cc0-creture-sfx-2 | rubberduck |
 | `sons/oga_impacts_cardboard/` (seleção) | https://opengameart.org/content/10-impactshield-blocks | StarNinjas |
 | `sons/oga_wind_whoosh_loop/` | https://opengameart.org/content/wind-whoosh-loop | SketchMan3 |
 | `sons/oga_fireplace_loop/` (convertido para .ogg) | https://opengameart.org/content/fireplace-sound-loop | PagDev |
 | `sons/oga_ambient_birds/` | https://opengameart.org/content/ambient-bird-sounds | isaiah658 |
+| `sons/oga_ghast/` | https://opengameart.org/content/7-ghast-sounds | StarNinjas |
+| `sons/oga_deep_roar/` | https://opengameart.org/content/cc0-deep-monster-roar | (página do OpenGameArt, CC0) |
+| `sons/oga_troll/` | https://opengameart.org/content/big-scary-troll-sounds | (página do OpenGameArt, CC0) |
+| `sons/oga_magic_spell/` | https://opengameart.org/content/magic-spell-sfx | (página do OpenGameArt, CC0) |
+| `sons/oga_tinysized/` (seleção) | https://opengameart.org/content/fantasy-sound-effects-tinysized-sfx | Tinysized (OpenGameArt, CC0; `readme.txt` junto) |
+| `sons/oga_150_combat/` (seleção) | https://opengameart.org/content/150-combat-sound-effects | coletânea CC0 (Kenney, lentikula, CoMiGo...; fontes em `LICENSES.txt`) |
 
-Os sons de combate (`assets/audio/sfx/rec_swing_*`, `rec_hit_*`, `rec_pogo_*`, `rec_player_hurt_*`, `rec_oco_*`, `rec_moth_*`) são montados destes originais por `tools/audio/build_rec_combat.py`.
+Os sons de combate (`assets/audio/sfx/rec_swing_*`, `rec_hit_*`, `rec_pogo_*`, `rec_player_hurt_*`, `rec_oco_*`, `rec_moth_*`) são montados destes originais por `tools/audio/build_rec_combat.py`. Os sons próprios de cada inimigo e chefe da Vila e das Cavernas (`rec_partido_*`, `rec_lanterneiro_*`, `rec_carrasco_*`, `rec_eco_retido_*`, `rec_prisma_*`, `rec_golem_*`, `rec_reflexo_*`, `rec_lapidario_*`, `rec_cristal_*`, `rec_mao_*`) saem de `tools/audio/build_rec_enemies.py` (21/12; funções comuns em `tools/audio/sfxlib.py`).
 
 ## Músicas guardadas (`musica/`)
 | Arquivo | Origem | Autor | Licença |
