@@ -31,6 +31,11 @@ CUTS: dict[str, dict] = {
     # a cauda depois de 12,5 s já é quase silêncio. Ao fechar a tela, AbilityGetScreen baixa o som (fade_sound).
     "ia_ability_get": {"src": "S3_ability_get_v3.wav", "start": 0.1, "dur": 12.4, "hp": 0.0, "half_life": 0.0,
                        "fade": 2.5, "ref": "ability_get"},
+    # S4 (ElevenLabs, "_3"): o arquivo tem 8 s de raspagem com toques; o trecho 5,965–7,8 começa num estalo (o
+    # "Puxar"), raspa e, em 0,80 s, vem a batida mais forte (o machado sai) e o anel da lâmina (~880 Hz) sumindo.
+    # WeaponStone.TREMOR_TIME = 0,8 s para a batida cair junto com o machado saindo.
+    "ia_weapon_get": {"src": "S4_weapon_get_v3.wav", "start": 5.965, "dur": 1.85, "hp": 0.0, "half_life": 0.0,
+                      "fade": 0.5, "ref": "wall_break"},
 }
 
 

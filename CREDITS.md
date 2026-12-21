@@ -26,6 +26,7 @@ Músicas geradas pelo dev com IA (prompts em `docs/05_ai_handoffs/prompts_audio.
 Efeitos gerados pelo dev com IA (originais em `assets/source/audio_ia/efeitos/`):
 - **S1 pegar item** — ElevenLabs Sound Effects (21/12, 2ª tentativa); plano: _a anotar_. No jogo: `assets/audio/sfx/ia_pickup.wav`.
 - **S2 item importante** — ElevenLabs Sound Effects (21/12); plano: _a anotar_. No jogo: `assets/audio/sfx/ia_item_get.wav`.
+- **S4 nova arma** — ElevenLabs Sound Effects (21/12); plano: _a anotar_. No jogo: `assets/audio/sfx/ia_weapon_get.wav`.
 - **S3 nova habilidade** — ElevenLabs Sound Effects (21/12); plano: _a anotar_. No jogo: `assets/audio/sfx/ia_ability_get.wav`. Guardado sem uso: `reserva/S3_ability_get_v2_reserva.wav`.
 
 ## Criado por

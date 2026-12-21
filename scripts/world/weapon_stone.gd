@@ -15,8 +15,8 @@ const PICKUP_VFX: PackedScene = preload("res://scenes/vfx/vfx_eco_impact.tscn")
 const ART_FULL: Texture2D = preload("res://assets/sprites/world/vila/pedra_machado.png")
 const ART_EMPTY: Texture2D = preload("res://assets/sprites/world/vila/pedra_vazia.png")
 const TEAL := Color(0.45, 0.95, 0.9)
-## Quanto tempo a pedra treme antes de o machado sair.
-const TREMOR_TIME := 0.7
+## Quanto tempo a pedra treme antes de o machado sair (o som `weapon_get` tem a batida forte em 0,8 s).
+const TREMOR_TIME := 0.8
 ## A base da arte afunda um pouco no chão (px da imagem: o tufo de mato embaixo).
 const SINK := 6.0
 
@@ -90,7 +90,7 @@ func pull() -> void:
 		return
 	_pulling = true
 	prompt.hide()
-	AudioManager.play(&"heavy_windup", global_position)
+	AudioManager.play(&"weapon_get", global_position) # estalo, raspagem e, em 0,8 s, a lâmina solta e o anel
 	GameFeel.shake(3.0, TREMOR_TIME)
 	var tween := create_tween()
 	for i in 7:
@@ -103,8 +103,7 @@ func _release() -> void:
 	_player.weapons.learn(weapon_id)
 	GameManager.set_flag(taken_flag)
 	GameManager.save_progress()
-	AudioManager.play(&"wall_break", global_position)
-	GameFeel.shake(8.0, 0.35)
+	GameFeel.shake(8.0, 0.35) # o som da saída já está no weapon_get (tocado no pull)
 	_set_art(ART_EMPTY)
 	axe_visual.show()
 	var seq := ItemGetSequence.play(self, axe_visual, _player, TEAL, PICKUP_VFX)

@@ -142,6 +142,8 @@ const SOUNDS: Dictionary = {
 	&"pickup": { "files": ["ia_pickup"], "volume": 1.0, "pitch": 0.03 },
 	# S2 (ElevenLabs, dev): livro fechando na catedral + cristal e cordas subindo (tools/audio/build_ia_sfx.py)
 	&"item_get": { "files": ["ia_item_get"], "volume": -1.0 },
+	# S4 (ElevenLabs, dev): arma presa na pedra puxada (WeaponStone): estalo, raspagem, a lâmina solta em 0,8 s e o anel
+	&"weapon_get": { "files": ["ia_weapon_get"], "volume": 4.0 },
 	# S3 (ElevenLabs, dev): inspiração, coro e vidro (12,4 s); a tela de habilidade baixa o som ao fechar
 	&"ability_get": { "files": ["ia_ability_get"], "volume": 0.0 },
 	&"amber_burn": { "files": ["amber_burn"], "volume": -3.0 },
