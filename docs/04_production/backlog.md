@@ -286,7 +286,7 @@ Uma fase por sessão, nesta ordem. Fases 1 e 2: bateria completa antes do commit
   - [ ] **Gerar de novo** G1 preparo, G2 golpe no ar e G4 carregar energia (vieram só com ronco grave; prompts novos)
 - [ ] S4: músicas (Cavernas, Lapidário, Cristal Vivo, Carrasco, tema do Eco, Pântano, Vale) — **esperando o dev gerar M0–M6**
   - [x] Tela **Extras → Trilha sonora** no título (capa, título, onde toca, tempo; toca inteira e passa para a próxima) — `extras_check`
-  - [ ] Pedido de 21/12, **esperando o dev gerar M9–M14** (prompts no `prompts_audio.md`): tela inicial, visão das Ruínas, visão das Cavernas e novas músicas das Ruínas, do Santuário e do Guardião
+  - [ ] Pedido de 21/12, **esperando o dev gerar M9–M14** (prompts no `prompts_audio.md`): tela inicial, visão das Ruínas, visão das Cavernas e novas músicas das Ruínas, do Santuário e do Guardião; e M15, a abertura do jogo (suave e melancólica)
   - [x] M0 Tema do Eco: "Longing in the Nave" (nos Extras; **onde toca no jogo: decisão do dev**)
   - [x] M1 Cavernas: "A Well of Silent Glass" — música das Cavernas de Cristal (intro uma vez + laço 32–110,5 s)
   - [x] M2 Lapidário: "Clash of Clockwork Steel" — fase 1 (tensão em laço) e fase 2 (da explosão ao clímax), troca no tempo forte

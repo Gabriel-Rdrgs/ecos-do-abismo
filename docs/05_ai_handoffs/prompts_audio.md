@@ -4,7 +4,7 @@ Regras de som e etapas: `docs/03_art_animation/audio_bible.md`. Prompts em **ing
 a explicação em volta fica em português.
 
 ## Como usar
-1. **Músicas (M0–M14):** cole o prompt no Gemini (geração de música). Gere 2 ou 3 versões de cada e escolha a que mais
+1. **Músicas (M0–M15):** cole o prompt no Gemini (geração de música). Gere 2 ou 3 versões de cada e escolha a que mais
    combina com o jogo. Peça a versão **mais longa** que a ferramenta deixar (ideal: 1:30 a 2:30).
 2. **Efeitos (S, C, G, U, V):** ElevenLabs Sound Effects. Antes de gerar, leia "Efeitos no ElevenLabs" logo abaixo
    (duração, força do prompt, quantas variações, como nomear).
@@ -150,6 +150,20 @@ deep male choir without words, stone-like percussion. Second part: its stone she
 out: driving strings, pounding drums, the choir rising, a horn playing D, F, E, low A, tragic and grand. D minor,
 100 BPM, same key and tempo in both parts so it can be cut into two loopable parts. No lyrics. About 2 minutes 30
 seconds.
+```
+
+### M15. Abertura do jogo (cena "Houve um tempo em que nada se perdia…") — `M15_abertura`
+Pedido do dev (21/12): **bem suave e melancólica**. A cena tem 11 quadros e dura **~2 min** lendo no ritmo normal.
+Marcos (tempo aproximado): 0 s a era em que nada se perdia · 13 s os Colossos choram os ecos · 26 s o coração que
+lembra · 38 s os Oráculos · 55 s a Grande Chama Branca · **71 s a Chama se parte** · 84 s nada morre por inteiro ·
+96 s os Eco-Vagantes · 106 s "Você é um deles" · 116 s "O Abismo, não" · 121 s "Desperte". A música não explode:
+só uma rachadura discreta quando a Chama se parte e, no fim, quase silêncio antes do "Desperte". Não é em laço.
+```
+Opening cinematic music for a dark fantasy game, very soft and melancholic, about 2 minutes, not looping. A quiet
+lullaby for a lost world: felt piano and celesta, warm low strings, a distant wordless female voice. A gentle,
+sad melody built on D, F, E, low A. It slowly darkens, colder strings, a far glass harmonica. Near 1:10 a soft
+fracture: a low swell and one cracked bell, then sparser and emptier. The last 20 seconds thin out to a single
+held cello note and near silence. D minor, about 58 BPM. No drums, no lyrics, no big crescendo.
 ```
 
 ### M7 e M8. Chefes do Pântano e do Vale
