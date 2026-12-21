@@ -4,7 +4,7 @@ Regras de som e etapas: `docs/03_art_animation/audio_bible.md`. Prompts em **ing
 a explicação em volta fica em português.
 
 ## Como usar
-1. **Músicas (M0–M8):** cole o prompt no Gemini (geração de música). Gere 2 ou 3 versões de cada e escolha a que mais
+1. **Músicas (M0–M14):** cole o prompt no Gemini (geração de música). Gere 2 ou 3 versões de cada e escolha a que mais
    combina com o jogo. Peça a versão **mais longa** que a ferramenta deixar (ideal: 1:30 a 2:30).
 2. **Efeitos (S, C, G, U, V):** ElevenLabs Sound Effects. Antes de gerar, leia "Efeitos no ElevenLabs" logo abaixo
    (duração, força do prompt, quantas variações, como nomear).
@@ -81,6 +81,75 @@ Ambient music for a vast valley of giant fallen stone colossi in a dark fantasy 
 deep drums like footsteps of giants far away, wide wind-like string pads, a solo cello carrying a four-note phrase:
 D, F, E, low A. Awe, loneliness, enormous scale, ancient sorrow. No vocals, no lyrics. D minor, about 72 BPM.
 Seamless loop, no ending. Around 2 minutes 30 seconds.
+```
+
+### Pedido de 21/12: tela inicial, visões e as três músicas antigas (M9–M14)
+Tudo no **tom do jogo (Ré menor)**, com o tema do Eco (**Ré – Fá – Mi – Lá grave**) escondido, para as músicas
+conversarem entre si. As visões **não** são em laço: têm começo, ápice e fim, como a cena (o agente encaixa os
+tempos nos quadros). Peça sempre a versão mais longa.
+
+### M9. Tela inicial — `M9_titulo`
+Toca por cima do vento das Ruínas, que já sopra no título. Calma, chama o jogador para dentro.
+```
+Main menu theme for a dark fantasy metroidvania about a wandering fragment of a soul in a ruined world. A lone solo
+cello plays a slow four-note phrase, D, F, E, low A, answered by a distant broken church bell and a soft glass
+harmonica. Under it, a warm low string drone and faint wordless female voice far away. Melancholic, quiet, inviting,
+like standing at the edge of an abyss at dusk. D minor, about 60 BPM. No drums, no lyrics. Seamless loop, no ending,
+no big crescendo. Around 2 minutes.
+```
+
+### M10. Visão das Ruínas (a primeira visão, sala 9) — `M10_visao_ruinas`
+Os Colossos contam como criaram o coração que lembrava de tudo, e como ele gritou. Uns 40 s: começa terno, cresce,
+explode no grito (por volta de 20–25 s) e desaba em luto.
+```
+Cinematic music for a sorrowful vision in a dark fantasy game, about 45 seconds, not looping. Ancient stone giants
+remember the day they made a heart that remembered everything. It begins tender and warm: soft low choir humming,
+harp, slow strings, like many voices breathing as one. It slowly swells, then around 22 seconds erupts into a
+painful choir cry with crashing timpani and dissonant brass, as if a newborn heart screamed with every voice it knew.
+Then it collapses into a slow, grieving solo cello playing D, F, E, low A, the last note left unresolved. D minor.
+No lyrics.
+```
+
+### M11. Visão das Cavernas — `M11_visao_cavernas`
+Os mineiros contam que guardavam a dor no cristal, até um deles não saber mais parar. Uns 30 s, fria e pesada; termina
+ameaçadora (anuncia o Cristal Vivo, por isso em Lá menor, o tom da luta dele).
+```
+Cinematic music for a cold, haunting vision in a dark fantasy game, about 30 seconds, not looping. Miners remember
+sealing their pain inside living crystal. Glass harmonica and bowed crystal glasses over a deep, heavy drone, slow
+muffled heartbeat drum, a distant wordless choir trapped as if inside glass. It grows heavier and colder, never loud,
+and ends on a low, unresolved, ominous held tone, as if something below is still listening. A minor. No lyrics.
+```
+
+### M12. Ruínas (área, troca "Ruinous Laments") — `M12_ruinas`
+A primeira área: catedral quebrada, ossos de Colossos, vento. Toca **baixa** por baixo do vento e dos sussurros.
+```
+Ambient exploration music for the ruins of a fallen cathedral built on the bones of stone giants, in a dark fantasy
+metroidvania. Sparse and wide: a soft broken pipe organ drone, slow low cello phrases, a distant cracked bell now and
+then, faint wind-like string harmonics. Hidden very softly inside, a four-note phrase: D, F, E, low A. Lonely,
+ancient, sacred but decayed, never scary. D minor, about 66 BPM. No drums, no vocals, no lyrics. Seamless loop, no
+ending, steady texture. Around 2 minutes 30 seconds.
+```
+
+### M13. Santuário das Almas (o hub, troca "Cathedral in the forest") — `M13_santuario`
+O lugar seguro: a Âncora principal aos pés de um Colosso sentado, a Torre do Sino, os NPCs. Abrigo, mas triste.
+```
+Ambient music for a quiet sanctuary of lost souls in a dark fantasy metroidvania, the safe hub of the game. A giant
+stone colossus sits asleep over a small sacred flame. Gentle harp and lute arpeggios, a soft wordless choir humming
+low, warm sustained strings, a far bell tower ringing once in a while. The four-note phrase D, F, E, low A appears on
+the harp, softened. Shelter, rest, warmth with old sadness. D dorian, about 60 BPM. No drums, no lyrics. Seamless
+loop, no ending. Around 2 minutes 30 seconds.
+```
+
+### M14. Guardião (chefe das Ruínas, troca "Laments of the War") — `M14_guardiao`
+O primeiro chefe: um gigante de pedra viva com uma glaive, que guarda a passagem por dever. Na metade da vida a casca
+racha e sai a energia teal. Como os outros chefes: **uma faixa que cresce** (fase 1 contida, fase 2 cheia).
+```
+Boss battle music for a dark fantasy game. The boss is a giant guardian of living stone with a huge glaive, a loyal
+sentinel of a ruined cathedral, solemn rather than evil. First part: heavy and grave, slow war drums, low brass,
+deep male choir without words, stone-like percussion. Second part: its stone shell cracks and spectral light pours
+out: driving strings, pounding drums, the choir rising, a horn playing D, F, E, low A, tragic and grand. D minor,
+100 BPM, same key and tempo in both parts so it can be cut into two loopable parts. No lyrics. About 2 minutes 30
+seconds.
 ```
 
 ### M7 e M8. Chefes do Pântano e do Vale
