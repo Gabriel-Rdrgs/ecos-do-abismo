@@ -27,7 +27,7 @@ const MATERIAL_HIT_SFX: Dictionary = {
 
 const MATERIAL_BREAK_SFX: Dictionary = {
 	"stone": &"hit_stone",
-	"crystal": &"wall_break",
+	"crystal": &"crystal_break",
 	"wood": &"axe_heavy_hit",
 	"pottery": &"vila_frasco",
 	"glass": &"vila_frasco",

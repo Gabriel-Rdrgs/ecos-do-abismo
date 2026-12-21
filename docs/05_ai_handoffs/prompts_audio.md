@@ -276,8 +276,9 @@ An enemy's guard breaking: sharp crack of stone and old armor splitting, a heavy
 ```
 
 ### C8. Golpe de misericórdia — `C8_mercy_strike` · id `mercy_strike` · **1,3 s** · força 0,6
+**2ª tentativa** (a 1ª veio só com grave abaixo de 200 Hz, um zumbido de 4 s que some em caixa pequena; "sub boom" e "deep" saíram). Força 0,7.
 ```
-Finishing blow on a kneeling foe: a brief silent breath, a deep heavy stab through stone and ash, a low sub boom, a soft ghostly tone fading like a soul released. Grim. No gore, no voice, no music.
+A blade driven hard through stone armor: a sharp metallic stab, a crunch of cracking stone, then a short hollow ghostly whoosh fading upward. Punchy, mid and high. No sub-bass drone, no music.
 ```
 
 ### C9. Magia: conjurar e acertar — `C9_cast`, `C9_spell_impact` · ids `cast`, `spell_impact`
@@ -286,20 +287,21 @@ Finishing blow on a kneeling foe: a brief silent breath, a deep heavy stab throu
 A wandering soul casts a spectral echo: a quick rush of cold air, a bright glassy tone that blooms and launches forward with a soft whoosh. Ghostly, clean, short. No laser, no zap, no voice.
 ```
 - **Acertar** (0,6 s, força 0,6):
+**2ª tentativa do acertar** (a 1ª veio só com chiado acima de 6 kHz). Força 0,7.
 ```
-A spectral echo projectile hitting stone: a soft glassy burst, a cold teal shimmer scattering into small echoes,
-light dust. Short tail. No explosion, no laser, no electronic sound.
+A small spectral orb hitting a stone wall: a soft glassy thump, a quick burst of tiny chiming glass shards, a short fading shimmer. Punchy, close. No hiss, no static, no laser, no explosion.
 ```
 
 ### C10. O Vagante morre — `C10_player_death` · id `player_death` · **2,5 s** · força 0,5
+**2ª tentativa** (a 1ª veio só com um tom de vidro contínuo de 4 s; o tom saiu do prompt; se fizer falta, somo uma camada de vidro no jogo). Força 0,7.
 ```
-A ghostly wanderer collapsing: a short pained breath, body and cloth falling onto stone, then crumbling into drifting ash with a fading glass tone. Melancholic stone hall. No scream, no music, no jingle.
+A tired wanderer falls dead: a short pained gasp, knees and body hitting stone with cloth and light armor, then dry ash crumbling and scattering. Empty stone hall. No tone, no choir, no music, no scream.
 ```
 
 ### C11. Volta ao chão seguro depois do espinho — `C11_hazard_return` · id `hazard_return` · **0,8 s** · força 0,6
+**2ª tentativa** (a 1ª veio com dois tons puros subindo devagar por 3 s; no jogo a volta leva 0,35 s). Duração **0,5 s**, força 0,7.
 ```
-A wandering soul pulled back to safe ground after touching spikes: a quick reversed whoosh, a soft ghostly glass
-shimmer reforming, light footfall on stone. Short, dry. No voice, no beep.
+A spirit snapped back to safe ground: a fast reversed whoosh, a quick cloth flutter and a light boot landing on stone. Very short, dry. No tone, no hum, no music, no beep.
 ```
 
 ### C12. Parede falsa quebrando — `C12_wall_break` · id `wall_break` · **1,8 s** · força 0,7

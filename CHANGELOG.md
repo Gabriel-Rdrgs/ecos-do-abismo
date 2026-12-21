@@ -21,6 +21,7 @@
 - **Som de recuperar o Eco (S7), do ElevenLabs:** ao encostar na Sombra, o fim de um sopro de vidro, um baque grave no peito e um tom de vidro frio sumindo (2,9 s).
 - **Som de curar (S9), do ElevenLabs:** a lasca de âmbar estala e se esfarela (1 s), por cima do tom quente que já existia (um pouco mais baixo). O arquivo novo não trouxe o tom quente.
 - **Som da lasca de âmbar recarregada (S8):** o ElevenLabs só devolveu bipes; o som foi montado com pedaços já aprovados: o estalo e o crepitar do fogo pegando (S5) e o sino quente de pegar item (S1) uma quinta acima, curto (0,55 s). Deixou de usar o som de pegar item antigo.
+- **Sons de combate novos, do ElevenLabs (C1–C13):** pulo, aterrissar (e a aterrissagem pesada, mais grave), esquiva, aparar, aviso do golpe que não se apara, preparo/golpe/acerto do ataque forte, postura quebrada, conjurar, parede falsa desabando e porta de pedra. Cada um cortado para o momento forte cair na hora da ação e com o volume igualado ao som antigo. A parede falsa agora traz o próprio entulho; os cristais pequenos que quebram (`BreakableProp`) ganharam o id `crystal_break`, com o estrondo antigo. Misericórdia, acerto da magia, morte e volta do espinho não serviram e esperam uma 2ª geração.
 - **Extras tocam a música inteira** (`assets/audio/music/extras/`), como o dev ouviu ao gerar; o jogo usa os cortes em laço.
 - O menu do título ficou mais baixo (6 botões com save) para caber na tela; os botões de lista com placa compacta voltam à placa compacta ao perder o foco.
 

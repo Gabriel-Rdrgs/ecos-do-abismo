@@ -160,12 +160,12 @@ func _run() -> void:
 	await wait(0.05)
 	check(_count("rec_swing_") >= 1, "golpe toca o corte (%s)" % [_playing()])
 
-	# camada: parede rachada = estrondo sintetizado + entulho gravado, juntos
+	# camada: cristal quebrando = estrondo sintetizado + entulho gravado, juntos
 	_stop_all()
-	audio.call("play", &"wall_break", p.global_position)
+	audio.call("play", &"crystal_break", p.global_position)
 	await process_frame
 	check(_count("wall_break") == 1 and _count("rec_rubble_") == 1,
-		"parede quebrando toca o estrondo e o entulho juntos (%s)" % [_playing()])
+		"cristal quebrando toca o estrondo e o entulho juntos (%s)" % [_playing()])
 
 	# sussurros dos ecos
 	var whispers: Node = audio.call("whispers")
@@ -201,7 +201,7 @@ func _run() -> void:
 		var bus := &""
 		for i in 90:
 			await physics_frame
-			bus = _bus_of("land")
+			bus = _bus_of("ia_land")
 			if bus != &"":
 				break
 		check(bus == &"SFXSeco", "pouso na laje: mesmo som, bus seco (%s)" % bus)

@@ -68,6 +68,47 @@ CUTS: dict[str, dict] = {
                           "parts": [{"start": 0.37, "dur": 0.55, "at": 0.0, "fade_out": 0.3},
                                     {"src": "S1_pickup_v2.wav", "pitch": 1.5, "start": 0.05, "dur": 0.5, "at": 0.01,
                                      "db": -4.0, "fade_out": 0.35}]},
+    # --- Combate (C1–C13, ElevenLabs, 21/12; lote do dev). O momento forte vai para o começo: a ação já aconteceu. ---
+    # C1 pulo: 0,14–0,46 s é o pé saindo e o pano; o baque forte em 0,8 s é uma aterrissagem e fica de fora.
+    "ia_jump": {"src": "C1_jump_v1.wav", "start": 0.14, "dur": 0.32, "hp": 0.0, "half_life": 0.0, "fade": 0.12,
+               "ref": "jump"},
+    # C2 aterrissar: batida em 0,40 s (91% abaixo de 200 Hz); a versão pesada é a mesma, mais grave e mais longa.
+    "ia_land": {"src": "C2_land_v1.wav", "start": 0.385, "dur": 0.55, "hp": 0.0, "half_life": 0.0, "fade": 0.3,
+               "ref": "land"},
+    "ia_land_heavy": {"src": "C2_land_v1.wav", "hp": 0.0, "half_life": 0.0, "fade": 0.4, "ref": "land_heavy",
+                      "parts": [{"src": "C2_land_v1.wav", "pitch": 0.85, "start": 0.45, "dur": 0.9, "at": 0.0}]},
+    # C3 esquiva: o sopro de pano começa em 0,04 s e o ápice é 0,28 s; o corte começa em 0,1 (ápice em 0,18).
+    "ia_dash": {"src": "C3_dash_v1.wav", "start": 0.1, "dur": 0.6, "hp": 0.0, "half_life": 0.0, "fade": 0.35,
+               "ref": "dash"},
+    # C4 aparar: lâminas se batendo em 0,08 s, anel agudo (2,5–6 kHz) até ~0,7 s.
+    "ia_parry": {"src": "C4_parry_v1.wav", "start": 0.07, "dur": 0.85, "hp": 0.0, "half_life": 0.0, "fade": 0.45,
+                "ref": "parry"},
+    # C5 (2ª tentativa, "Não aparável"): chiado de ferro em brasa em 0,12–0,3 s e um resto longo; fica o estouro,
+    # junto com as duas piscadas laranja (~0,5 s).
+    "ia_unparryable": {"src": "C5_unparryable_v2.wav", "start": 0.11, "dur": 0.75, "hp": 0.0, "half_life": 0.0, "fade": 0.35,
+                      "ref": "unparryable"},
+    # C6 preparo: rangido e zumbido que crescem até 1,32 s (lento demais para 0,16–0,42 s de preparo): fica a subida
+    # final, 0,95–1,45 s.
+    "ia_heavy_windup": {"src": "C6_heavy_windup_v1.wav", "start": 0.95, "dur": 0.5, "hp": 0.0, "half_life": 0.0, "fade": 0.12,
+                       "ref": "heavy_windup"},
+    # C6 golpe: sopro pesado de 0,32 a ~1 s.
+    "ia_heavy_swing": {"src": "C6_heavy_swing_v1.wav", "start": 0.31, "dur": 0.7, "hp": 0.0, "half_life": 0.0, "fade": 0.35,
+                      "ref": "heavy_swing"},
+    # C6 acerto: batida grave em 0,10 s com estrondo até ~1,4 s.
+    "ia_heavy_hit": {"src": "C6_heavy_hit_v1.wav", "start": 0.09, "dur": 1.25, "hp": 0.0, "half_life": 0.0, "fade": 0.6,
+                    "ref": "heavy_hit"},
+    # C7 postura quebrada: estalo em 0,04 s e o anel oco que some até ~2 s.
+    "ia_posture_break": {"src": "C7_posture_break_v1.wav", "start": 0.03, "dur": 1.7, "hp": 0.0, "half_life": 0.0, "fade": 0.8,
+                        "ref": "posture_break"},
+    # C9 conjurar: tom de vidro (550–1250 Hz) que floresce devagar até 1,14 s; o corte começa já perto do ápice.
+    "ia_cast": {"src": "C9_cast_v1.wav", "start": 0.7, "dur": 1.1, "hp": 0.0, "half_life": 0.0, "fade": 0.6,
+               "ref": "cast"},
+    # C12 parede falsa: 8 s de desabamento; o estalo forte é 1,4 s. Fica 1,36–4,76 s (o entulho já vem junto).
+    "ia_wall_break": {"src": "C12_wall_break_v1.wav", "start": 1.36, "dur": 3.4, "hp": 0.0, "half_life": 0.0, "fade": 1.2,
+                     "ref": "wall_break"},
+    # C13 porta de pedra: raspagem forte de 0,3 a 3,6 s; fica 2,8 s.
+    "ia_door_open": {"src": "C13_door_open_v1.wav", "start": 0.2, "dur": 2.8, "hp": 0.0, "half_life": 0.0, "fade": 1.0,
+                    "ref": "door_open"},
     "ia_eco_recover": {"src": "S7_eco_recover_v1.mp3", "start": 2.2, "dur": 2.9, "hp": 0.0, "half_life": 0.0,
                        "fade": 1.2, "ref": "eco_recover"},
 }

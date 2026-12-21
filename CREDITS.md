@@ -33,6 +33,7 @@ Efeitos gerados pelo dev com IA (originais em `assets/source/audio_ia/efeitos/`)
 - **S7 recuperar o Eco** — ElevenLabs Sound Effects (21/12); plano: _a anotar_. No jogo: `assets/audio/sfx/ia_eco_recover.wav`.
 - **S9 curar** — ElevenLabs Sound Effects (21/12); plano: _a anotar_. No jogo: `assets/audio/sfx/ia_heal.wav` (por cima do `heal.wav` sintetizado).
 - **S8 âmbar recarregado** — montado de S5 e S1 (ElevenLabs, acima). No jogo: `assets/audio/sfx/ia_amber_recharge.wav`. Arquivo de tentativa sem uso: `S8_amber_recharge_v1.wav`.
+- **C1–C7, C9 (conjurar), C12, C13 combate** — ElevenLabs Sound Effects (21/12); plano: _a anotar_. No jogo: `ia_jump`, `ia_land`, `ia_land_heavy`, `ia_dash`, `ia_parry`, `ia_unparryable`, `ia_heavy_windup`, `ia_heavy_swing`, `ia_heavy_hit`, `ia_posture_break`, `ia_cast`, `ia_wall_break`, `ia_door_open` (`assets/audio/sfx/`). Sem uso (a gerar de novo): C5 v1, C8, C9 acertar, C10, C11.
 
 ## Criado por
 - Gabriel Rodrigues

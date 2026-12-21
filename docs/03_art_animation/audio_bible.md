@@ -30,13 +30,13 @@ Decisões do dev (21/12):
 |---|---|---|---|
 | `swing` | rec_swing_1, rec_swing_2, rec_swing_3 | gravação CC0 | vila_arremesso |
 | `hit` | rec_hit_1, rec_hit_2, rec_hit_3 | gravação CC0 | — |
-| `heavy_windup` | heavy_windup | sintetizado | — |
-| `heavy_swing` | heavy_swing | sintetizado | — |
-| `heavy_hit` | heavy_hit | sintetizado | — |
-| `posture_break` | posture_break | sintetizado | — |
+| `heavy_windup` | ia_heavy_windup | IA (ElevenLabs, C6) | — |
+| `heavy_swing` | ia_heavy_swing | IA (ElevenLabs, C6) | — |
+| `heavy_hit` | ia_heavy_hit | IA (ElevenLabs, C6) | — |
+| `posture_break` | ia_posture_break | IA (ElevenLabs, C7) | — |
 | `mercy_strike` | mercy_strike | sintetizado | — |
-| `parry` | parry | sintetizado | — |
-| `unparryable` | unparryable | sintetizado | — |
+| `parry` | ia_parry | IA (ElevenLabs, C4) | — |
+| `unparryable` | ia_unparryable | IA (ElevenLabs, C5) | — |
 | `sineta` | sineta_1, sineta_2, sineta_3 | sintetizado | — |
 | `sino_caido` | sino_caido | sintetizado | — |
 | `sino_grande` | sino_grande | sintetizado | — |
@@ -55,11 +55,11 @@ Decisões do dev (21/12):
 | `player_hurt` | rec_player_hurt_1, rec_player_hurt_2 | gravação CC0 | — |
 | `player_death` | player_death | sintetizado | — |
 | `step` | rec_step_1, rec_step_2, rec_step_3, rec_step_4, rec_step_5, rec_step_6 | gravação CC0 | — |
-| `jump` | jump | sintetizado | — |
-| `land` | land | sintetizado | — |
-| `land_heavy` | land_heavy | sintetizado | — |
-| `dash` | dash | sintetizado | — |
-| `cast` | cast | sintetizado | — |
+| `jump` | ia_jump | IA (ElevenLabs, C1) | — |
+| `land` | ia_land | IA (ElevenLabs, C2) | — |
+| `land_heavy` | ia_land_heavy | IA (ElevenLabs, C2) | — |
+| `dash` | ia_dash | IA (ElevenLabs, C3) | — |
+| `cast` | ia_cast | IA (ElevenLabs, C9) | — |
 | `spell_impact` | spell_impact | sintetizado | — |
 | `pogo` | rec_pogo_1, rec_pogo_2 | gravação CC0 | — |
 | `pogo_soft` | rec_pogo_soft_1, rec_pogo_soft_2 | gravação CC0 | — |
@@ -71,12 +71,13 @@ Decisões do dev (21/12):
 | `ability_get` | ia_ability_get | IA (ElevenLabs, S3) | — |
 | `amber_burn` | ia_amber_burn | IA (ElevenLabs, S5) | — |
 | `amber_recharge` | ia_amber_recharge | IA (ElevenLabs: S5 + S1 montados) | — |
-| `wall_break` | wall_break | sintetizado | — |
+| `wall_break` | ia_wall_break | IA (ElevenLabs, C12) | — |
+| `crystal_break` | wall_break + rec_rubble | sintetizado + gravação CC0 | (o antigo `wall_break`, para cristal pequeno) |
 | `rubble` | rec_rubble_1, rec_rubble_2, rec_rubble_3, rec_rubble_4, rec_rubble_5 | gravação CC0 | — |
 | `chain` | rec_chain_1, rec_chain_2, rec_chain_3 | gravação CC0 | carrasco_chain |
 | `slab_creak` | slab_creak | sintetizado | — |
 | `slab_tip` | rec_slab_tip_1, rec_slab_tip_2 | gravação CC0 | — |
-| `door_open` | door_open | sintetizado | — |
+| `door_open` | ia_door_open | IA (ElevenLabs, C13) | — |
 | `moth_windup` | rec_moth_windup_1, rec_moth_windup_2 | gravação CC0 | — |
 | `moth_dive` | rec_moth_dive_1, rec_moth_dive_2 | gravação CC0 | — |
 | `oco_windup` | rec_oco_windup_1, rec_oco_windup_2 | gravação CC0 | — |
