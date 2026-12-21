@@ -2,7 +2,7 @@ extends Area2D
 class_name VilaFrasco
 
 ## Frasco de óleo do Lanterneiro Oco (Vila Cerrada). Voa em arco (com gravidade) e quebra no que tocar:
-## no player (25 de dano) ou no cenário. Onde quebra, o chão pega fogo (VilaFogo, se houver chão logo abaixo).
+## no player (dano do Lanterneiro: flask_damage) ou no cenário. Onde quebra, o chão pega fogo (VilaFogo, se houver chão logo abaixo).
 ## É LARANJA: não dá para aparar (HurtBox.take_damage direto, sem try_parry).
 ## Layer 32 (ataque inimigo) / Mask 4 + 16 (HurtBox do player e cenário). Visual: Sprite2D girando
 ## (vila_frasco_voo.png, 4 quadros); a quebra e as chamas são do VilaFogo.
@@ -15,7 +15,7 @@ const FLOOR_LIFT := 40.0
 ## Quadros por segundo do giro.
 const SPIN_FPS := 12.0
 
-@export var damage: int = 36
+@export var damage: int = 61
 @export var fall_gravity: float = 900.0
 ## Some sozinho depois disso (s), se não bateu em nada.
 @export var max_lifetime: float = 4.0

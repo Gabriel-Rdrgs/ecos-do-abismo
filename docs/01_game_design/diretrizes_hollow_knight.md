@@ -358,7 +358,7 @@ Vida = fórmula da seção 9 (`100 + Vigor com retorno menor + 40 por Fragmento 
   são mais difíceis de evitar.
 
 ### 4.4 Auditoria do que já existe (dano atual × alvo)
-Valores lidos do código em 21/12. **Ajustar na Fase 1 do plano (seção 12).**
+Valores lidos do código em 21/12. **Feito na Fase 1 (21/12):** os valores aplicados estão na tabela 4.6.
 
 | Inimigo | Área (faixa) | Classe | Dano hoje | Alvo | Mudança |
 |---|---|---|---|---|---|
@@ -378,12 +378,38 @@ A vida dos inimigos e o dano do jogador **não mudam** nesta etapa: o tempo para
 morre com 4 golpes de espada; o Guardião, com ~35). O que muda é o que o jogador **aguenta**.
 
 ### 4.5 Como manter isso no código (para os agentes)
-- Cada inimigo declara a **faixa** e a **classe** dele (exports novos `tier` e `threat_class`, na Fase 1). O dano é
+- Cada inimigo declara a **faixa** e a **classe** dele (exports novos `tier` e `threat`, na Fase 1). O dano é
   calculado por uma função estática nova do `CombatCalculator` (`enemy_damage(tier, class, weight)`), com `weight`
   para o golpe (1,0 normal; 0,8 varredura; 1,2 o golpe mais forte do chefe).
 - Um teste novo, `tests/difficulty_check.gd`, abre cada cena de inimigo, lê os danos e confere: **golpes para morrer
   com a vida esperada da faixa = meta ± 1**. Quem criar inimigo novo roda esse teste.
-- Valores fixos no código (`attack_damage = 40`) somem aos poucos; enquanto não sumirem, o teste trava os números.
+- Valores fixos no código (`attack_damage = 49`) somem aos poucos; enquanto não sumirem, o teste trava os números.
+- O mesmo inimigo em outra faixa muda `tier` e o dano **na instância** da sala (ex.: as mariposas da Vila: `tier = F2`,
+  `attack_damage = 58`, posto pelo `build_vila.gd`).
+
+### 4.6 Valores aplicados na Fase 1 (21/12)
+Pesos: 1,0 golpe normal; 0,8 varredura ou de longe; até 1,2 o golpe mais forte de um chefe; 0,5–0,7 golpes de apoio
+(tremor, pulso, estilhaço, cortes de um combo). O teste aceita de 50% a 125% do dano-alvo em cada golpe.
+
+| Inimigo | Faixa / classe | Alvo | Golpes (dano) |
+|---|---|---|---|
+| Oco | F1 comum | 49 | golpe 49 |
+| Mariposa (Ruínas) | F1 fraco | 38 | mergulho 38 |
+| Mariposa (Vila) | F2 fraco | 58 | mergulho 58 (na instância) |
+| Guardião | F1 chefe | 62 | varredura 70, revés 60, onda 55, investida 65, subida 60 (sem mudança) |
+| Vagante Partido | F2 comum | 77 | golpe 77 |
+| Lanterneiro | F2 comum | 77 | lanterna 77, frasco 61 (o fogo no chão segue 22 por toque: dano contínuo, fora da tabela) |
+| Carrasco | F2 chefe | 92 | machado 101, varredura 83, agarrão 110, corrente 83 |
+| Eco Retido | F2 comum | 77 | corte 77, eco 61 |
+| Prisma Vigia | F2 comum | 77 | feixe 61 (varredura), pulso 46 |
+| Golem | F2 forte | 92 | golpe 92, tremor 55 |
+| Reflexo | F2 comum | 77 | golpe 77 |
+| Lapidário | F2 chefe | 92 | cortes 64/64/64/92, estocada 92, X 110, estilhaço 55 |
+| Cristal Vivo | F2 chefe | 92 | espinhos 74, feixe 74 (varredura), mão 92 |
+
+Os espinhos (85) mudam na Fase 4. **Atenção até a Fase 6:** a vida esperada da F2 (460) conta com a fórmula nova e o
+primeiro Fragmento de Casca; até lá, quem chega à Vila e às Cavernas com Vigor baixo sente essas áreas mais duras que a
+meta.
 
 ---
 
@@ -581,7 +607,7 @@ estão no `backlog.md`.
 
 | Fase | O quê | Arquivos principais | Testes |
 |---|---|---|---|
-| **1. Dano por faixa** | exports `tier`/`threat_class`; `CombatCalculator.enemy_damage()`; aplicar a tabela 4.4 em todos os inimigos atuais | `combat_calculator.gd`, `enemy_base.gd`, scripts dos inimigos | novo `difficulty_check.gd`; rodar os testes de cada inimigo |
+| **1. Dano por faixa** ✅ (21/12) | exports `tier`/`threat`; `CombatCalculator.enemy_damage()`; aplicar a tabela 4.4 em todos os inimigos atuais | `combat_calculator.gd`, `enemy_base.gd`, scripts dos inimigos | novo `difficulty_check.gd`; rodar os testes de cada inimigo |
 | **2. Cura híbrida** | 30% da vida, 0,9 s, carga por dano, HUD da carga | `player_amber.gd`, `hud.gd` | `belt_check.gd` (usa a cura) + novo `amber_charge_check.gd` |
 | **3. Sombra do Eco que luta** | inimigo novo `EcoShade` (substitui o `eco_shadow.gd`), mana máxima −1/3, HUD rachada | `scripts/world/eco_shadow.gd` → `scripts/enemy/eco_shade.gd`, `game_manager.gd`, `hud.gd` | `room_transition_check.gd` (usa o Eco perdido) + novo `eco_shade_check.gd` (despertar, golpes, devolve Eco e mana, morrer duas vezes) |
 | **4. Perigos** | dano dos espinhos por faixa (`tier`), `HazardRespawn`, `FallingCrystal` (cristal que cai), cristais cortantes; espalhar perigos em todas as áreas prontas (com o dev) | `scripts/world/spikes.gd`, `falling_crystal.gd`, builders | `spikes_check.gd`, `hazard_kill_check.gd`, novo caso do cristal que cai |

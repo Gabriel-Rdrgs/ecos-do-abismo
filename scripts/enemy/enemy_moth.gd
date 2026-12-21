@@ -68,7 +68,7 @@ enum AiState { HOVER, WINDUP, DIVE, RECOVER, RETURN, CHASE }
 @export var dive_time: float = 0.5
 @export var recover_time: float = 0.35
 @export var return_speed: float = 110.0
-@export var attack_damage: int = 30
+@export var attack_damage: int = 38
 ## Gravidade da queda ao morrer.
 @export var death_gravity: float = 700.0
 

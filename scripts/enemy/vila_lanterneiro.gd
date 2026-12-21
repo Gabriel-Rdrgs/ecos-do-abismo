@@ -35,7 +35,9 @@ const HAND := Vector2(12, -40)
 @export var swing_windup: float = 0.45
 @export var swing_active: float = 0.15
 @export var swing_recover: float = 0.7
-@export var swing_damage: int = 34
+@export var swing_damage: int = 77
+## Dano do frasco (laranja, não se apara): 80% do golpe, como ataque de longe.
+@export var flask_damage: int = 61
 
 @onready var detection_area: Area2D = $DetectionArea
 @onready var attack_hitbox: Area2D = $AttackHitbox
@@ -131,6 +133,7 @@ func throw_flask() -> VilaFrasco:
 		aim = target.global_position + Vector2(0, 20)
 	var flight := clampf(absf(aim.x - from.x) / 300.0, 0.55, 1.1)
 	var flask := FLASK_SCENE.instantiate() as VilaFrasco
+	flask.damage = flask_damage
 	flask.fall_gravity = FLASK_GRAVITY
 	flask.velocity = VilaFrasco.launch_velocity(from, aim, flight, FLASK_GRAVITY)
 	flask.global_position = from

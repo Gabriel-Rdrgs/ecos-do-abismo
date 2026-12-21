@@ -456,6 +456,8 @@ parry_posture_ratio = 0.35
 
 [node name="Mariposa4" type="CharacterBody2D" parent="Enemies" unique_id=298627532 instance=ExtResource("47_00yxv")]
 position = Vector2(3280, 203)
+tier = 1
+attack_damage = 58
 collision_layer = 0
 collision_mask = 16
 motion_mode = 1

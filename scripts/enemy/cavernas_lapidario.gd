@@ -31,19 +31,19 @@ enum AiState { DORMANT, CHASE, CUT_WINDUP, CUT, RECOVER, THRUST_BACK, THRUST_WIN
 @export var thrust_max_range: float = 240.0
 ## Tempo antes de cada corte da lapidação: o primeiro aviso, rápido, rápido, PAUSA.
 @export var cut_windups: Array[float] = [0.35, 0.2, 0.2, 0.6]
-@export var cut_damages: Array[int] = [36, 36, 36, 52]
+@export var cut_damages: Array[int] = [64, 64, 64, 92]
 @export var cut_active_time: float = 0.08
 @export var recover_time: float = 0.7
 @export var thrust_back_time: float = 0.2
 @export var thrust_windup: float = 0.15
 @export var thrust_distance: float = 160.0
 @export var thrust_speed: float = 640.0
-@export var thrust_damage: int = 58
+@export var thrust_damage: int = 92
 @export var exposed_time: float = 0.8
 @export var x_hold_min: float = 0.4
 @export var x_hold_max: float = 1.1
-@export var x_damage: int = 68
-@export var shard_damage: int = 38
+@export var x_damage: int = 110
+@export var shard_damage: int = 55
 @export var shard_warn: float = 1.2
 @export var shard_spacing: float = 88.0
 @export var hits_to_backstep: int = 3

@@ -20,7 +20,7 @@ enum AiState { APPEAR, WALK, WINDUP, CUT, RECOVER }
 @export var hold_max: float = 1.0
 @export var cut_active_time: float = 0.1
 @export var recover_time: float = 0.9
-@export var damage: int = 45
+@export var damage: int = 77
 @export var appear_time: float = 0.5
 
 @onready var attack_hitbox: Area2D = $AttackHitbox

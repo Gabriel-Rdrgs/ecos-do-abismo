@@ -165,3 +165,10 @@ static func calculate_hazard_damage(base_damage: int) -> int:
 ## a redução entra aqui.
 static func calculate_enemy_damage(base_damage: int) -> int:
 	return maxi(base_damage, 1)
+
+## Dano-alvo de um golpe inimigo pela tabela de faixas (diretrizes HK, seção 4): vida esperada da
+## faixa / golpes para morrer da classe, vezes o peso do golpe (1,0 normal; 0,8 varredura; até
+## 1,25 o golpe mais forte de um chefe; 0,5 golpes de apoio). Use para escolher os números dos
+## inimigos; o teste tests/difficulty_check.gd confere que cada inimigo está dentro da faixa.
+static func enemy_damage(tier: DifficultyTiers.Tier, threat: DifficultyTiers.Threat, weight: float = 1.0) -> int:
+	return maxi(roundi(DifficultyTiers.base_damage(tier, threat) * weight), 1)

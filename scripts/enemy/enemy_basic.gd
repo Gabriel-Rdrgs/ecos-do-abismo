@@ -18,7 +18,7 @@ enum AiState { PATROL, CHASE, WINDUP, ATTACK, RECOVER }
 @export var windup_time: float = 0.45
 @export var attack_active_time: float = 0.15
 @export var recover_time: float = 0.6
-@export var attack_damage: int = 40
+@export var attack_damage: int = 49
 
 @onready var detection_area: Area2D = $DetectionArea
 @onready var attack_hitbox: Area2D = $AttackHitbox

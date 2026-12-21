@@ -253,7 +253,7 @@ Itens organizados por prioridade e área. Cada item deve ser pequeno o suficient
 Uma fase por sessão, nesta ordem. Fases 1 e 2: bateria completa antes do commit.
 - [x] Diretrizes escritas e ligadas ao CLAUDE.md, ao protocolo e aos prompts dos chats (21/12)
 - [x] Prompts de arte da Sombra do Eco (`docs/05_ai_handoffs/prompts_arte_sombra.md`) — dev gera a arte
-- [ ] Fase 1: dano por faixa (`tier`/`threat_class`, `CombatCalculator.enemy_damage`, tabela 4.4 em todos os inimigos, `difficulty_check.gd`)
+- [x] Fase 1: dano por faixa (`tier`/`threat`, `CombatCalculator.enemy_damage`, tabela 4.4 em todos os inimigos, `difficulty_check.gd`) — 21/12; valores na seção 4.6 das diretrizes
 - [ ] Fase 2: cura híbrida (30%, 0,9 s, carga por dano causado, HUD da carga)
 - [ ] Fase 3: Sombra do Eco que luta (`EcoShade`, mana máxima −1/3, HUD rachada; arte provisória até chegar a do dev)
 - [ ] Fase 4: perigos (dano dos espinhos por faixa, `HazardRespawn`, cristal que cai, cristais cortantes; espalhar nas áreas prontas com o dev)

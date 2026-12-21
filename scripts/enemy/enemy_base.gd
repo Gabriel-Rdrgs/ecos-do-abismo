@@ -44,6 +44,10 @@ const IMMUNE_SPARK := Color(0.55, 0.55, 0.58, 0.85)
 @export var death_sound: StringName = &"enemy_death"
 ## Abismo e espinhos matam na hora (decisão de 15/12). O chefe liga isto: a arena é dele.
 @export var immune_to_hazards: bool = false
+## Faixa da área e papel deste inimigo (diretrizes HK, seção 4). O dano dele sai da tabela:
+## CombatCalculator.enemy_damage(tier, threat, peso). tests/difficulty_check.gd confere.
+@export var tier: DifficultyTiers.Tier = DifficultyTiers.Tier.F1
+@export var threat: DifficultyTiers.Threat = DifficultyTiers.Threat.COMMON
 
 @export_group("Parry")
 ## Fração da postura máxima que um parry tira (1 = quebra na hora; o chefe usa ~1/3).

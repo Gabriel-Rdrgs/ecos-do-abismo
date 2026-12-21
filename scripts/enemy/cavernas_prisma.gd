@@ -21,11 +21,11 @@ enum AiState { IDLE, CHARGE, COOLDOWN, PULSE_WINDUP, PULSE }
 @export var charge_time: float = 0.8
 @export var aim_lock_time: float = 0.2
 @export var cooldown_time: float = 2.2
-@export var beam_damage: int = 42
+@export var beam_damage: int = 61
 @export var pulse_range: float = 64.0
 @export var pulse_after: float = 1.0
 @export var pulse_windup: float = 0.3
-@export var pulse_damage: int = 26
+@export var pulse_damage: int = 46
 ## Altura da lente acima da base (px): de onde sai o feixe.
 @export var lens_height: float = 40.0
 @export var light_multiplier: float = 0.5

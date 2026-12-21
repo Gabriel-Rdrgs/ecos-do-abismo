@@ -19,6 +19,8 @@ const PARTIDO := "res://scenes/enemy/vila_partido.tscn"
 const LANTERNEIRO := "res://scenes/enemy/vila_lanterneiro.tscn"
 const CARRASCO := "res://scenes/enemy/vila_carrasco.tscn"
 const MOTH := "res://scenes/enemy/enemy_moth.tscn"
+## Dano da mariposa na Vila: fraco da F2 (460 / 8 golpes).
+const VILA_MOTH_DAMAGE := 58
 const WEAPON_STONE := "res://scenes/world/weapon_stone.tscn"
 const VILA_ART := "res://assets/sprites/world/vila/"
 
@@ -512,9 +514,15 @@ func watchtower(x: float, floor_row: int) -> void:
 		Vector2(mx(64), art_y.call(TOWER_PLANKS[3][2]) - 26.0))
 
 ## Mariposa de Cinza (inimigo voador das Ruínas, scenes/enemy/enemy_moth.tscn) na coluna c, linha row.
+## Na Vila (faixa F2) ela dá o dano de inimigo fraco da F2 (diretrizes HK, seção 4).
 func moth(c: int, row: int) -> void:
 	var enemies := room.get_node("Enemies")
-	_enemy(MOTH, enemies, "Mariposa%d" % (enemies.get_child_count() + 1), Vector2(mx(c), fy(row)))
+	var node_name := "Mariposa%d" % (enemies.get_child_count() + 1)
+	_enemy(MOTH, enemies, node_name, Vector2(mx(c), fy(row)))
+	var m := enemies.get_node_or_null(node_name)
+	if m != null:
+		m.set("tier", DifficultyTiers.Tier.F2)
+		m.set("attack_damage", VILA_MOTH_DAMAGE)
 
 ## Portão de grade sob a verga das colunas c0..c1 (o vão de 4 tiles até o chão floor_row): o VilaArenaGate (com
 ## a colisão e a grade fechada) e, no fundo, a moldura com a grade levantada (aparece quando ele abre).

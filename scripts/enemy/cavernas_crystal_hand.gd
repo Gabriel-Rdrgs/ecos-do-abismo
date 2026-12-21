@@ -20,7 +20,7 @@ enum HandState { REST, FOLLOW, WARN, SLAM, STUCK, RETURN }
 @export var stuck_time: float = 1.2
 @export var chain_stuck: float = 0.25
 @export var return_speed: float = 420.0
-@export var damage: int = 70
+@export var damage: int = 92
 @export var width: float = 72.0
 
 @onready var hitbox: Area2D = $Hitbox
