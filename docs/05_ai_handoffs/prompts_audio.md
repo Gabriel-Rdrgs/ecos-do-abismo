@@ -409,6 +409,22 @@ A massive ancient stone door grinding open: deep heavy stone-on-stone scraping, 
 dust falling. Echoing ruined hall. No music, no voice, no creaky wooden door.
 ```
 
+### C14. Ataque leve — `C14_swing` · id `swing` · **0,35 s** · força 0,7
+O som mais repetido do jogo: curto, leve e que não cansa. Gere 6 e guarde **3** (o jogo sorteia entre elas).
+```
+A light old sword swung fast by a ghostly wanderer: short crisp swish of air, a faint glassy shimmer at the tip. Dry, close, quick. No impact, no metal ring, no voice. 0.35 seconds.
+```
+
+### C15. Pogo (golpe para baixo que quica) — `C15_pogo`, `C15_pogo_soft` · ids `pogo`, `pogo_soft` · força 0,7
+- **Preciso** (acertou em cheio: inimigo, espinho; **0,5 s**; guarde 2):
+```
+A sword tip striking down on a hard shell, then bouncing up: a crisp sharp tick of steel on stone, a short springy upward whoosh, tiny glass shimmer. Dry, close. No voice, no ring. 0.5 seconds.
+```
+- **Fraco** (quicou de raspão; **0,45 s**; guarde 2):
+```
+A sword tip glancing down off soft ground and bouncing up: a dull muffled tap, a soft short upward swish of cloth and air. Dry, close, quiet. No ring, no voice. 0.45 seconds.
+```
+
 ---
 
 ## G. O Guardião (chefe das Ruínas, etapa S3) — trocar o conjunto sintetizado

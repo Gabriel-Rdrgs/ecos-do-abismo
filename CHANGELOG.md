@@ -12,6 +12,12 @@
 - **Sombra do Eco desfazendo-se (SB8):** tira guardada em `assets/source/sombra/` para a Fase 3.
 - `processar_garra.py` agora mantém as linhas que vêm depois da "cling".
 
+### Correção — lápides das salas 0 e 1 (21/12)
+- As lápides do Leito de Cinzas e do Despertar não abriam: o texto delas tinha sido criado como diálogo
+  (`data/dialog/`), e a lápide procura em `data/lore/`. Os dois textos viraram `LoreData` ("Estela do Leito" e "Estela
+  dos Colossos"); o `lore_check` deixa de contar só 3 lápides.
+- Prompts C14 (ataque leve) e C15 (pogo) para trocar as gravações antigas (`prompts_faltando.md`).
+
 ### Som — Extras e trilha sonora (21/12)
 - **Tela "Extras" no título:** a Trilha sonora do jogo, com a capa de cada música, o título, onde ela toca e o tempo. Escolher toca do começo; apertar de novo pausa e continua; no fim passa para a próxima. Esc/B volta.
 - **Primeira música gerada pelo dev:** "Longing in the Nave" (M0, tema do Eco; catedral em ruínas, 53 s), com a capa tirada do vídeo. Por enquanto só nos Extras.

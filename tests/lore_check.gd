@@ -4,7 +4,7 @@ extends SceneTree
 ## Como rodar (na raiz do projeto):
 ##     godot --headless --path . -s res://tests/lore_check.gd
 ## Confere:
-## - as 3 lápides das Ruínas (salas 5, 7 e 9) têm texto (data/lore/<id>.tres com título e texto), sem repetir;
+## - toda lápide das Ruínas tem texto (data/lore/<id>.tres com título e texto), sem repetir;
 ## - perto da lápide aparece "Ler"; E abre a tela de leitura: o jogo pausa e o som abafa;
 ##   Esc com a tela aberta não abre o menu de pausa nem fecha antes do tempo; E fecha e tudo volta;
 ## - toda memória (magia/relíquia) tem lore; a tela de Memórias tem o campo dela;
@@ -78,7 +78,7 @@ func _check_texts() -> void:
 	var unique := {}
 	for i in ids:
 		unique[i] = true
-	check(ids.size() == 3, "3 lápides com lore nas Ruínas (%d)" % ids.size())
+	check(ids.size() >= 3, "lápides com lore nas Ruínas (%d)" % ids.size())
 	check(missing.is_empty(), "toda lápide tem título e texto %s" % [missing])
 	check(unique.size() == ids.size(), "nenhum texto repetido")
 	# sala 5: o aviso das chamas fica na entrada, antes do 1º buraco (coluna 10 = x 320)

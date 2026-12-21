@@ -286,6 +286,7 @@ Uma fase por sessão, nesta ordem. Fases 1 e 2: bateria completa antes do commit
   - [x] 2ª tentativa de G1 preparo (pedra rangendo) e G4 carregar energia (vidro subindo); o G2 golpe no ar veio grave de novo e foi montado com o golpe forte do Vagante (C6) uma quarta abaixo + o grave do G2: **conjunto do Guardião completo**
   - [x] Últimas 3 tiras de `prompts_faltando.md` (21/12): andar do Guardião completo (G3b), misericórdia própria contra o
     Carrasco (M1, só a espada; machado e Lâminas seguem com a do Guardião) e a Sombra desfazendo-se (SB8, guardada para a Fase 3)
+  - [ ] C14 ataque leve e C15 pogo pelo ElevenLabs (dev pediu para trocar, 21/12; prompts em `prompts_faltando.md`)
   - [x] Vozes V1–V6 (21/12), por cima do preparo que já existia (`with`): Carrasco (esforço; a morte troca a gravação), Lapidário, Cristal Vivo (despertar e troca de fase), Eco Retido, Golem; a Sombra (V6, voz e desfazer) fica guardada em `sombra_voice`/`sombra_dissolve` até a Fase 3
 - [ ] S4: músicas (Cavernas, Lapidário, Cristal Vivo, Carrasco, tema do Eco, Pântano, Vale) — **esperando o dev gerar M0–M6**
   - [x] Tela **Extras → Trilha sonora** no título (capa, título, onde toca, tempo; toca inteira e passa para a próxima) — `extras_check`
