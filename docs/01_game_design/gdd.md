@@ -476,7 +476,7 @@ Duas opções (decidir na implementação):
 > Regras em `diretrizes_hollow_knight.md`, seção 5 (valem sobre o texto abaixo).
 
 - **Conceito:** os Colossos choravam uma seiva que endurecia em âmbar e guardava memórias da era de harmonia com os Ecos. O Eco-Vagante esmaga uma **Lasca de Âmbar** contra a runa do peito e absorve essa memória: as rachaduras do corpo se fecham.
-- **Lascas de Âmbar** (cargas de cura): começam em 3; cada uma cura 150 HP depois de 0,7 s exposto (dano interrompe e a lasca se perde). Recarregam ao descansar numa Âncora de Eco.
+- **Lascas de Âmbar** (cargas de cura): começam em 3; cada uma cura 30% da vida máxima depois de 0,9 s exposto (dano interrompe e a lasca se perde). Recarregam todas ao descansar numa Âncora de Eco e, lutando, uma de cada vez: o dano causado a inimigos enche a próxima (15 golpes leves de espada = 1 lasca; magia conta metade). Detalhes: `diretrizes_hollow_knight.md`, seção 5.
 - **Veio de Âmbar** (upgrade, raro: um por nível): encontrado em restos de colossos; dá um **Âmbar de Colosso** (fica na bolsa, coletado uma vez só). Só ao **queimá-lo numa Âncora de Eco** (opção do menu da Âncora) ele vira +1 lasca para sempre: a memória do colosso é oferecida à chama.
 - Cor da cura: **âmbar quente**, distinta do teal (Eco), do azul (mana) e do vermelho (vida).
 - Arte: `docs/05_ai_handoffs/arquivo/prompts_arte_ambar.md`.

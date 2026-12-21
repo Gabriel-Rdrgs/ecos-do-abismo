@@ -122,6 +122,7 @@ const SOUNDS: Dictionary = {
 	&"item_get": { "files": ["item_get"], "volume": -3.0 },
 	&"ability_get": { "files": ["ability_get"], "volume": -1.0 },
 	&"amber_burn": { "files": ["amber_burn"], "volume": -3.0 },
+	&"amber_recharge": { "files": ["pickup"], "volume": -8.0, "pitch": 0.03 }, # lasca de âmbar voltou lutando (HUD)
 	&"wall_break": { "files": ["wall_break"], "volume": -2.0, "pitch": 0.04, "with": &"rubble" },
 	&"rubble": { "files": ["rec_rubble_1", "rec_rubble_2", "rec_rubble_3", "rec_rubble_4", "rec_rubble_5"], "volume": 0.0, "pitch": 0.05 },
 	&"chain": { "files": ["rec_chain_1", "rec_chain_2", "rec_chain_3"], "volume": -12.0, "pitch": 0.08, "gap": 0.1 },

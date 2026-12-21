@@ -16,6 +16,8 @@ const LAND_MIN_SPEED := 200.0
 const LAND_HARD_SPEED := 640.0
 ## Onde a luz da cura aparece: na runa do peito (relativo ao centro do corpo).
 const HEAL_VFX_OFFSET := Vector2(4, -12)
+## Ponto da animação "heal" em que o âmbar encosta no peito (quadro 44): é quando a cura entra.
+const HEAL_PRESS_TIME := 0.45
 
 ## Onde o corte aparece, relativo ao player olhando para a direita (mesma altura da hitbox).
 const SLASH_OFFSET := Vector2(30, -8)
@@ -160,7 +162,13 @@ func _on_state_changed(_previous: Player.State, current: Player.State) -> void:
 		return
 	if _scripted:
 		return
-	animation_player.play(_animation_for(current))
+	if current == Player.State.HEAL:
+		# a animação aperta o âmbar no peito em HEAL_PRESS_TIME; a cura leva use_time (0,9 s):
+		# até o aperto ela anda mais devagar, depois volta ao normal (_on_heal_applied)
+		var amber := player.get_node("Amber") as PlayerAmber
+		animation_player.play(&"heal", -1, HEAL_PRESS_TIME / maxf(amber.use_time, 0.05))
+	else:
+		animation_player.play(_animation_for(current))
 	if current == Player.State.REST:
 		# ajoelha uma vez e fica respirando; respira até com o menu da Âncora aberto (jogo pausado)
 		animation_player.queue(&"rest_loop")
@@ -415,6 +423,10 @@ func _on_residual_recovered(_amount: int) -> void:
 
 ## A lasca se esfarelou: veias de luz âmbar se abrem na runa do peito.
 func _on_heal_applied(_healed: int) -> void:
+	if animation_player.current_animation == &"heal" and not _scripted:
+		var at := animation_player.current_animation_position
+		animation_player.play(&"heal", -1, 1.0)
+		animation_player.seek(at, true)
 	var vfx := HEAL_VFX.instantiate() as Node2D
 	vfx.position = Vector2(HEAL_VFX_OFFSET.x * player.facing_direction, HEAL_VFX_OFFSET.y)
 	player.add_child(vfx) # acompanha o player

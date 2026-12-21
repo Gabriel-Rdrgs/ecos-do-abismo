@@ -320,6 +320,11 @@ func _on_attack_area_area_entered(area: Area2D) -> void:
     # (só criatura conta: bater em parede rachada ou espinhos não cura)
     if _is_enemy_target(area) and not immune:
         (player as Player).residual.on_hit_dealt(damage)
+        if PlayerAmber.is_charge_target(area): # Lascas de Âmbar: bater enche a próxima
+            var dealt := 0
+            for amount: int in parts.values():
+                dealt += amount
+            (player as Player).amber.add_charge(dealt)
         GameFeel.hitstop(heavy_hit_stop_time if is_heavy else hit_stop_time)
         GameFeel.shake(heavy_shake if is_heavy else hit_shake, 0.18 if is_heavy else 0.12)
     else:

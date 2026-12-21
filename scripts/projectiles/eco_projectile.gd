@@ -34,6 +34,8 @@ var direction: int = 1
 ## Inclinação ao sair, em graus (o leque usa -12, 0, 12). Negativo = para cima.
 var angle: float = 0.0
 var caster_stats: PlayerStats
+## Saiu dano numa HurtBox (o PlayerMagic escuta: magia enche a lasca de âmbar pela metade).
+signal damage_dealt(amount: int, target: Area2D)
 ## Direção do voo (calculada no _ready a partir de direction e angle; o homing gira ela).
 var heading: Vector2 = Vector2.RIGHT
 
@@ -97,6 +99,7 @@ func _on_area_entered(area: Area2D) -> void:
 		caster_stats, base_damage, intelligence_scaling, faith_scaling
 	)
 	(area as HurtBox).take_damage(final_damage, global_position, 0.0, false, damage_type)
+	damage_dealt.emit(final_damage, area)
 	if pierce:
 		_spawn_impact_vfx() # atravessa: só a faísca
 	else:

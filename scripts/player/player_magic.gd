@@ -51,6 +51,7 @@ func try_cast_spell() -> void:
     for i in count:
         var projectile := first if i == 0 else spell.spell_scene.instantiate() as EcoProjectile
         projectile.caster_stats = player.stats
+        projectile.damage_dealt.connect(_on_spell_damage_dealt)
         projectile.direction = player.facing_direction
         if count > 1:
             projectile.angle = lerpf(-spell.spread_degrees / 2.0, spell.spread_degrees / 2.0, float(i) / (count - 1))
@@ -58,6 +59,11 @@ func try_cast_spell() -> void:
         player.get_tree().current_scene.add_child(projectile)
 
     spell_cooldown_timer.start()
+
+## Magia acertou: se foi num inimigo, enche a lasca de âmbar (só uma parte do dano conta).
+func _on_spell_damage_dealt(amount: int, target: Area2D) -> void:
+    if is_instance_valid(player) and PlayerAmber.is_charge_target(target):
+        player.amber.add_magic_charge(amount)
 
 ## Rito / encantamento: o efeito é no próprio player (PlayerBuffs), sem projétil.
 func _cast_on_self(spell: MemoryData) -> void:

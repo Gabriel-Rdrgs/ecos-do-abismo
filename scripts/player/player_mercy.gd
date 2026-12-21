@@ -78,6 +78,7 @@ func _on_impact() -> void:
 	var damage := CombatCalculator.calculate_mercy_damage(player.stats, player.weapons.current)
 	target.receive_mercy(damage)
 	player.residual.on_hit_dealt(damage)
+	player.amber.add_charge(damage) # o golpe de misericórdia conta inteiro
 	impact.emit(target)
 
 func _on_end() -> void:

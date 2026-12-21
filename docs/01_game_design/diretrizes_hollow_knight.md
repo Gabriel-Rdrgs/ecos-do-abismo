@@ -608,7 +608,7 @@ estão no `backlog.md`.
 | Fase | O quê | Arquivos principais | Testes |
 |---|---|---|---|
 | **1. Dano por faixa** ✅ (21/12) | exports `tier`/`threat`; `CombatCalculator.enemy_damage()`; aplicar a tabela 4.4 em todos os inimigos atuais | `combat_calculator.gd`, `enemy_base.gd`, scripts dos inimigos | novo `difficulty_check.gd`; rodar os testes de cada inimigo |
-| **2. Cura híbrida** | 30% da vida, 0,9 s, carga por dano, HUD da carga | `player_amber.gd`, `hud.gd` | `belt_check.gd` (usa a cura) + novo `amber_charge_check.gd` |
+| **2. Cura híbrida** ✅ (21/12) | 30% da vida, 0,9 s, carga por dano, HUD da carga | `player_amber.gd`, `hud.gd` | `belt_check.gd` (usa a cura) + novo `amber_charge_check.gd` |
 | **3. Sombra do Eco que luta** | inimigo novo `EcoShade` (substitui o `eco_shadow.gd`), mana máxima −1/3, HUD rachada | `scripts/world/eco_shadow.gd` → `scripts/enemy/eco_shade.gd`, `game_manager.gd`, `hud.gd` | `room_transition_check.gd` (usa o Eco perdido) + novo `eco_shade_check.gd` (despertar, golpes, devolve Eco e mana, morrer duas vezes) |
 | **4. Perigos** | dano dos espinhos por faixa (`tier`), `HazardRespawn`, `FallingCrystal` (cristal que cai), cristais cortantes; espalhar perigos em todas as áreas prontas (com o dev) | `scripts/world/spikes.gd`, `falling_crystal.gd`, builders | `spikes_check.gd`, `hazard_kill_check.gd`, novo caso do cristal que cai |
 | **5. Corridas até os chefes** | rever Âncoras das Ruínas, Vila e Cavernas (com o dev); atalhos | builders das áreas | testes de rota das áreas |

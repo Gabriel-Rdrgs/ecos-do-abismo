@@ -36,6 +36,9 @@ var _raw_label: Label
 ## o ícone da tecla de trocar (F / direcional).
 var _belt: PlayerBelt
 var _switch_prompt: ActionPrompt
+## Carga da próxima lasca gasta (recarga lutando), ao lado do ícone do âmbar.
+var _charge_gauge: AmberChargeGauge
+var _amber: PlayerAmber
 
 func _ready() -> void:
 	_use_lining_numbers(eco_label)
@@ -47,6 +50,10 @@ func _ready() -> void:
 	_raw_label.visible = false
 	amber_label.get_parent().add_child(_raw_label)
 	_use_lining_numbers(_raw_label)
+	_charge_gauge = AmberChargeGauge.new()
+	_charge_gauge.name = "AmberChargeGauge"
+	amber_icon.get_parent().add_child(_charge_gauge)
+	amber_icon.get_parent().move_child(_charge_gauge, amber_icon.get_index() + 1)
 	_switch_prompt = ActionPrompt.new()
 	_switch_prompt.name = "BeltSwitchPrompt"
 	_switch_prompt.actions = [&"switch_item"]
@@ -77,6 +84,9 @@ func connect_to_player(player: Player) -> void:
 	player.eco_changed.connect(_on_eco_changed)
 	player.amber.shards_changed.connect(_on_shards_changed)
 	player.amber.raw_changed.connect(_on_raw_changed)
+	_amber = player.amber
+	player.amber.charge_changed.connect(_on_charge_changed)
+	player.amber.shard_recharged.connect(_on_shard_recharged)
 	_belt = player.belt
 	_belt.changed.connect(_on_belt_changed)
 	player.residual.residual_changed.connect(hp_bar.set_residual)
@@ -113,12 +123,31 @@ func _on_residual_recovered(_amount: int) -> void:
 func _on_shards_changed(current: int, maximum: int) -> void:
 	if _belt != null and _belt.selected() != PlayerBelt.AMBER:
 		_amber_max = maximum # mostrando um consumível: só guarda o máximo
+		_charge_gauge.set_charge(0.0, false)
 		return
+	_charge_gauge.set_charge(_amber.charge_ratio() if _amber != null else 0.0, current < maximum)
 	amber_label.text = str(current)
 	amber_icon.texture = AMBER_ICON if current > 0 else AMBER_ICON_SPENT
 	if _amber_max >= 0 and maximum > _amber_max:
 		_pulse_amber()
 	_amber_max = maximum
+
+## Bater encheu um pouco a próxima lasca.
+func _on_charge_changed(ratio: float) -> void:
+	var on_amber := _belt == null or _belt.selected() == PlayerBelt.AMBER
+	_charge_gauge.set_charge(ratio, on_amber and _amber.current_shards < _amber.max_shards)
+
+## Uma lasca voltou lutando: o tubo pisca, o ícone dá um pulinho e toca o som (mesmo mostrando um consumível).
+func _on_shard_recharged() -> void:
+	_charge_gauge.flash()
+	AudioManager.play(&"amber_recharge")
+	if _belt == null or _belt.selected() == PlayerBelt.AMBER:
+		amber_icon.pivot_offset = amber_icon.size / 2.0
+		var tween := create_tween()
+		tween.tween_property(amber_icon, "scale", Vector2.ONE * 1.35, 0.1).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+		tween.parallel().tween_property(amber_icon, "modulate", Color(1.7, 1.35, 0.8), 0.1)
+		tween.tween_property(amber_icon, "scale", Vector2.ONE, 0.2)
+		tween.parallel().tween_property(amber_icon, "modulate", Color.WHITE, 0.2)
 
 ## Pegou (ou queimou) Âmbar de Colosso: "+N" ao lado das lascas; ao pegar, dá um pulinho.
 ## Trocou o item do cinto (ou a quantidade mudou).
