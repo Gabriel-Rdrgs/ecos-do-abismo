@@ -25,8 +25,9 @@ errado escrito pela IA ("In-ash of…"), para trocar quando você refizer as cap
 ## Sons no ElevenLabs (Sound Effects)
 
 **Como gerar** (resumo de `prompts_audio.md`):
-- **Duração:** a indicada em cada prompt (não deixe no automático).
-- **Força do prompt (Prompt Influence):** a indicada; suba para 0,8 se ele inventar música, voz ou outro objeto.
+- **Duração:** cada prompt diz a dele duas vezes: na linha **Duração** acima do bloco (ponha esse número no campo
+  *Duration* do ElevenLabs; não deixe no automático) e no fim do próprio texto (ex.: "0.7 seconds.").
+- **Força do prompt (Prompt Influence):** a da linha **Força**; suba 0,1 se ele inventar música, voz ou outro objeto.
 - **Laço** desligado. Gere **4** de cada e guarde as **2 melhores** (vozes: guarde **3**).
 - Escolha a que começa na hora (sem silêncio antes), sem música, com fim limpo.
 - **Salve** em `assets/source/audio_ia/efeitos/` com o código + `_v1`, `_v2`… (ex.: `G1_guardiao_v2.mp3`) e mande no
@@ -37,90 +38,106 @@ errado escrito pela IA ("In-ash of…"), para trocar quando você refizer as cap
 A 1ª veio só com ronco grave abaixo de 200 Hz. Estes pedem o detalhe médio e agudo e proíbem o grave contínuo.
 Força **0,7**. Ele é **armadura de pedra viva com energia teal**: nada de ferro (isso é do Carrasco).
 
-**G1. Preparo do golpe** · id `guardiao_windup` · **0,7 s** · salvar `G1_guardiao_v2…`
+**G1. Preparo do golpe** · id `guardiao_windup` · salvar `G1_guardiao_v2…`
+Duração **0,7 s** · Força **0,7** · gere 4, guarde 2
 ```
-A huge stone arm lifting a heavy weapon: loud grinding and cracking of stone joints, pebbles falling, a creak building tension. Close, crunchy, mid-range. No sub-bass drone, no hum, no voice.
-```
-
-**G2. Golpe no ar** · id `guardiao_strike` · **0,6 s** · salvar `G2_guardiao_v2…`
-```
-A giant stone blade swung fast: a heavy whoosh of air with a gritty stone rasp, quick swell then cut. No tone, no hum, no drone, no impact, no voice.
+A huge stone arm lifting a heavy weapon: loud grinding and cracking of stone joints, pebbles falling, a creak building tension. Close, crunchy, mid-range. No sub-bass drone, no hum, no voice. 0.7 seconds.
 ```
 
-**G4. Carregar energia** · id `guardiao_energy` · **1,0 s** · salvar `G4_guardiao_v2…`
+**G2. Golpe no ar** · id `guardiao_strike` · salvar `G2_guardiao_v2…`
+Duração **0,6 s** · Força **0,7** · gere 4, guarde 2
 ```
-Spectral energy charging inside a stone statue: a bright glassy hum rising in pitch, crackling sparks and trembling stone shards, then a sudden cut. No laser, no zap, no sub-bass.
+A giant stone blade swung fast: a heavy whoosh of air with a gritty stone rasp, quick swell then cut. No tone, no hum, no drone, no impact, no voice. 0.6 seconds.
+```
+
+**G4. Carregar energia** · id `guardiao_energy` · salvar `G4_guardiao_v2…`
+Duração **1,0 s** · Força **0,7** · gere 4, guarde 2
+```
+Spectral energy charging inside a stone statue: a bright glassy hum rising in pitch, crackling sparks and trembling stone shards, then a sudden cut. No laser, no zap, no sub-bass. 1 second.
 ```
 
 ### 2. Interface (U1–U4)
 Discretos, secos, **do mundo** (pedra, papel velho, vidro do eco). Força **0,7**. Guarde 2 de cada.
 
-**U1. Andar no menu** · id `ui_move` · **0,2 s** · salvar `U1_ui_move_v1…`
+**U1. Andar no menu** · id `ui_move` · salvar `U1_ui_move_v1…`
+Duração **0,2 s** · Força **0,7** · gere 4, guarde 2
 ```
-Very short subtle UI tick: a tiny pebble tapped on old stone, soft and dry, almost inaudible tail. No beep, no click of plastic.
-```
-
-**U2. Confirmar** · id `ui_confirm` · **0,4 s** · salvar `U2_ui_confirm_v1…`
-```
-Short UI confirm: a soft stone tap followed by a small clear glass tone with a quick faint echo. Gentle, dry. No beep, no chime melody.
+Very short subtle UI tick: a tiny pebble tapped on old stone, soft and dry, almost inaudible tail. No beep, no click of plastic. 0.2 seconds.
 ```
 
-**U3. Voltar** · id `ui_back` · **0,3 s** · salvar `U3_ui_back_v1…`
+**U2. Confirmar** · id `ui_confirm` · salvar `U2_ui_confirm_v1…`
+Duração **0,4 s** · Força **0,7** · gere 4, guarde 2
 ```
-Short UI back sound: a soft muffled stone tap with a low dull tone, slightly downward. Dry, subtle. No beep, no whoosh.
+Short UI confirm: a soft stone tap followed by a small clear glass tone with a quick faint echo. Gentle, dry. No beep, no chime melody. 0.4 seconds.
 ```
 
-**U4. Abrir o diário (inventário/pausa)** · id `ui_open` · **0,5 s** · salvar `U4_ui_open_v1…`
+**U3. Voltar** · id `ui_back` · salvar `U3_ui_back_v1…`
+Duração **0,3 s** · Força **0,7** · gere 4, guarde 2
 ```
-Opening an old journal menu: worn heavy parchment page turned, soft leather cover shifting. Close, dry, short. No music.
+Short UI back sound: a soft muffled stone tap with a low dull tone, slightly downward. Dry, subtle. No beep, no whoosh. 0.3 seconds.
+```
+
+**U4. Abrir o diário (inventário/pausa)** · id `ui_open` · salvar `U4_ui_open_v1…`
+Duração **0,5 s** · Força **0,7** · gere 4, guarde 2
+```
+Opening an old journal menu: worn heavy parchment page turned, soft leather cover shifting. Close, dry, short. No music. 0.5 seconds.
 ```
 
 ### 3. Vozes dos chefes e inimigos (V1–V6)
 Sem palavras: só respiração, gemido, rosnado e o material do bicho. Força **0,6–0,7** (suba se vier fala humana).
 Gere **4–6** de cada e guarde **3**: o jogo sorteia entre elas. Cada bloco é um prompt (alguns têm dois: o golpe e a morte, por exemplo).
 
-#### V1. Carrasco — `V1_carrasco_esforco_*` · 0,9 s
+#### V1. Carrasco — `V1_carrasco_esforco_*`
+Duração **0,9 s** · Força **0,6** · gere 4–6, guarde 3
 ```
-A huge masked executioner's short effort grunt before an axe swing: deep strained breath, a heavy bull-like growl muffled through an iron mask, chains rattling. Single grunt. No words, no music.
+A huge masked executioner's short effort grunt before an axe swing: deep strained breath, a heavy bull-like growl muffled through an iron mask, chains rattling. Single grunt. No words, no music. 0.9 seconds.
 ```
-**Morte** · 3,5 s
+**Morte**
+Duração **3,5 s** · Força **0,6** · gere 4–6, guarde 3
 ```
-A huge executioner dying: a long exhausted groan through an iron mask that weakens, then heavy armor, a giant axe and chains collapsing onto a wet stone floor. Cellar reverb. No words, no music.
+A huge executioner dying: a long exhausted groan through an iron mask that weakens, then heavy armor, a giant axe and chains collapsing onto a wet stone floor. Cellar reverb. No words, no music. 3.5 seconds.
 ```
 
-#### V2. Lapidário — `V2_lapidario_*` · 0,8 s
+#### V2. Lapidário — `V2_lapidario_*`
+Duração **0,8 s** · Força **0,6** · gere 4–6, guarde 3
 ```
-A gaunt inhuman crystal-cutter preparing to strike: a dry rasping hiss with tiny clicks, like glass ground inside a throat, thin blades scraping. Quiet, precise, unsettling. No words, no scream.
+A gaunt inhuman crystal-cutter preparing to strike: a dry rasping hiss with tiny clicks, like glass ground inside a throat, thin blades scraping. Quiet, precise, unsettling. No words, no scream. 0.8 seconds.
 ```
 
 #### V3. Cristal Vivo — `V3_cristal_vivo_*`
-**Despertar** · 3 s
+**Despertar**
+Duração **3,0 s** · Força **0,6** · gere 4–6, guarde 3
 ```
-A colossal living crystal awakening underground: a huge resonant groan of glass under pressure, a faint wordless choir trapped inside, crackling shards, dripping water. Vast cave reverb. No words, no music.
+A colossal living crystal awakening underground: a huge resonant groan of glass under pressure, a faint wordless choir inside, crackling shards. Vast cave reverb. No words, no music. 3 seconds.
 ```
-**Troca de fase** · 3 s
+**Troca de fase**
+Duração **3,0 s** · Força **0,6** · gere 4–6, guarde 3
 ```
-A colossal living crystal splitting open: a sharp piercing glass shriek that breaks into a deep mournful choir drone, shards raining down. Vast cave reverb. No words, no music.
-```
-
-#### V4. Eco Retido — `V4_eco_retido_*` · 0,8 s
-```
-The trapped echo of a long-dead swordsman: a short breathy whispered battle exhale, heavily reverberated, with a reversed ghostly tail that repeats once, softer. Spectral, sad. No words, no scream.
+A colossal living crystal splitting open: a sharp piercing glass shriek that breaks into a deep mournful choir drone, shards raining down. Vast cave reverb. No words, no music. 3 seconds.
 ```
 
-#### V5. Golem de Cristal — `V5_golem_*` · 1,1 s
+#### V4. Eco Retido — `V4_eco_retido_*`
+Duração **0,8 s** · Força **0,6** · gere 4–6, guarde 3
 ```
-A heavy golem of rock and crystal preparing a slam: grinding stone joints, a deep strained rumble and crystal shards chiming as it moves. Massive, slow. No voice, no metal.
+The trapped echo of a long-dead swordsman: a short breathy whispered battle exhale, heavily reverberated, with a reversed ghostly tail that repeats once, softer. Spectral, sad. No words, no scream. 0.8 seconds.
 ```
 
-#### V6. Sombra do Eco (Fase 3) — `V6_sombra_*` · 0,8 s
+#### V5. Golem de Cristal — `V5_golem_*`
+Duração **1,1 s** · Força **0,6** · gere 4–6, guarde 3
+```
+A heavy golem of rock and crystal preparing a slam: grinding stone joints, a deep strained rumble and crystal shards chiming as it moves. Massive, slow. No voice, no metal. 1.1 seconds.
+```
+
+#### V6. Sombra do Eco (Fase 3) — `V6_sombra_*`
 A Sombra é o **som do Vagante invertido e abafado**.
+Duração **0,8 s** · Força **0,6** · gere 4–6, guarde 3
 ```
-A dark shadow copy of a wandering soul preparing to strike: a muffled reversed breath, a low distorted whisper as if underwater, faint ash crackle. Ghostly, wrong. No words, no scream, no music.
+A dark shadow copy of a wandering soul preparing to strike: a muffled reversed breath, a low distorted whisper as if underwater, faint ash crackle. Ghostly, wrong. No words, no scream, no music. 0.8 seconds.
 ```
-**Desfazer** · 2,5 s
+**Desfazer**
+Duração **2,5 s** · Força **0,6** · gere 4–6, guarde 3
 ```
-A shadow made of ash dissolving: soft crumbling ash, a reversed whisper fading, then a pure glass tone rising from it and echoing away. No words, no music.
+A shadow made of ash dissolving: soft crumbling ash, a reversed whisper fading, then a pure glass tone rising from it and echoing away. No words, no music. 2.5 seconds.
 ```
 
 ---
