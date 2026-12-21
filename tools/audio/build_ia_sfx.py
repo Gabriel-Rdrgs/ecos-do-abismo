@@ -20,9 +20,10 @@ SRC = os.path.join(L.ROOT, "assets", "source", "audio_ia", "efeitos")
 # Cada efeito: src (original), start/dur (s), hp (passa-altas Hz, 0 = sem), half_life (s do decaimento exponencial,
 # 0 = sem: o som já termina sozinho), fade (s de fade no fim), ref (som antigo, para comparar a força).
 CUTS: dict[str, dict] = {
-    # S1 provisório: o único ataque com brilho de sino (8,08 s) da faixa do Gemini; o resto é tambor grave
-    "ia_pickup": {"src": "S1_pickup_the_glass_offering.mp3", "start": 8.075, "dur": 0.75, "hp": 350.0,
-                  "half_life": 0.16, "fade": 0.05, "ref": "pickup"},
+    # S1 (ElevenLabs, 2ª tentativa): um sino redondo em ~300 Hz que toca e some; o arquivo tem 3 s de ressonância,
+    # cortado em 0,95 s com fade natural (toca muito: tem que ser curto)
+    "ia_pickup": {"src": "S1_pickup_v2.wav", "start": 0.08, "dur": 0.95, "hp": 0.0, "half_life": 0.0,
+                  "fade": 0.4, "ref": "pickup"},
     # S2 (ElevenLabs, aprovado pelo dev): som inteiro sem o silêncio do começo; a reverberação some até ~6,6 s
     "ia_item_get": {"src": "S2_item_get_v1.wav", "start": 0.075, "dur": 6.5, "hp": 0.0, "half_life": 0.0,
                     "fade": 1.2, "ref": "item_get"},

@@ -138,8 +138,8 @@ const SOUNDS: Dictionary = {
 	&"heal": { "files": ["heal"], "volume": -4.0 },
 	&"anchor_light": { "files": ["anchor_light"], "volume": -2.0 },
 	&"anchor_rest": { "files": ["anchor_rest"], "volume": -5.0 },
-	# S1 (IA, dev): recorte de "The Glass Offering" (tools/audio/build_ia_sfx.py); antigo: "pickup" (fica no âmbar)
-	&"pickup": { "files": ["ia_pickup"], "volume": -1.0, "pitch": 0.03 },
+	# S1 (ElevenLabs, dev): sino de vidro quente (tools/audio/build_ia_sfx.py); antigo: "pickup" (fica no âmbar)
+	&"pickup": { "files": ["ia_pickup"], "volume": 1.0, "pitch": 0.03 },
 	# S2 (ElevenLabs, dev): livro fechando na catedral + cristal e cordas subindo (tools/audio/build_ia_sfx.py)
 	&"item_get": { "files": ["ia_item_get"], "volume": -1.0 },
 	# S3 (ElevenLabs, dev): inspiração, coro e vidro (12,4 s); a tela de habilidade baixa o som ao fechar

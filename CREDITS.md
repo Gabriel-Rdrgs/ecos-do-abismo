@@ -24,7 +24,7 @@ Músicas geradas pelo dev com IA (prompts em `docs/05_ai_handoffs/prompts_audio.
 - **"Beneath Withered Crowns"** (M6, 21/12) — música gerada pelo dev; ferramenta: _a anotar_. No jogo: música do Vale dos Colossos (`vale_coroas_murchas.ogg`, quando a área entrar) e Extras.
 
 Efeitos gerados pelo dev com IA (originais em `assets/source/audio_ia/efeitos/`):
-- **S1 pegar item** — recorte de "The Glass Offering" (21/12); ferramenta: _a anotar_. No jogo: `assets/audio/sfx/ia_pickup.wav`.
+- **S1 pegar item** — ElevenLabs Sound Effects (21/12, 2ª tentativa); plano: _a anotar_. No jogo: `assets/audio/sfx/ia_pickup.wav`.
 - **S2 item importante** — ElevenLabs Sound Effects (21/12); plano: _a anotar_. No jogo: `assets/audio/sfx/ia_item_get.wav`.
 - **S3 nova habilidade** — ElevenLabs Sound Effects (21/12); plano: _a anotar_. No jogo: `assets/audio/sfx/ia_ability_get.wav`. Guardado sem uso: `reserva/S3_ability_get_v2_reserva.wav`.
 
