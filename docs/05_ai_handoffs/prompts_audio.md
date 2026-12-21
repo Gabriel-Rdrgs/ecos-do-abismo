@@ -440,6 +440,21 @@ A large ash moth diving fast: a sharp papery wing whoosh passing by, dry dust tr
 A large ash moth struck down: a brittle papery crunch, a weak fading raspy hiss, wings crumbling into dry ash and dust drifting down. Quiet, melancholic. No squeal, no splat, no voice. 1.2 seconds.
 ```
 
+### C17. Laje que vira — `C17_laje_*` · ids `slab_creak`, `slab_tip`, `slab_return` (novo) · força 0,7
+Laje de pedra pendurada por **uma** corrente: ao pousar, treme por 0,55 s (aviso), vira em 0,22 s e derruba quem está em cima; 2,2 s depois volta ao lugar em 0,6 s. Pedra e ferro velho, nada de madeira. Gere 4 de cada e guarde 2.
+- **Aviso** (**0,6 s**, cobre o tremor):
+```
+A heavy stone slab hanging by one rusty chain starts to give way: the chain creaks and rattles under strain, stone grinding, grit trickling down. Tense, close. No music, no voice. 0.6 seconds.
+```
+- **Virar** (**0,9 s**):
+```
+A hanging stone slab suddenly tipping over: a loud chain clank snapping taut, heavy stone swinging and scraping, dust and pebbles falling. Stone hall reverb. No crash, no explosion, no voice. 0.9 seconds.
+```
+- **Voltar ao lugar** (**1,0 s**; hoje a volta não tem som):
+```
+A heavy stone slab swinging back level on its chain: slow rusty chain rattle, a low stone groan, a soft dull thud as it settles, a little dust. Stone hall reverb. No music, no voice. 1.0 seconds.
+```
+
 ---
 
 ## G. O Guardião (chefe das Ruínas, etapa S3) — trocar o conjunto sintetizado

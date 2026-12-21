@@ -4,7 +4,7 @@ Só os prompts dos assets que **ainda não chegaram**, todos num lugar só (copi
 item chegar e entrar no jogo, o agente apaga ele daqui.
 
 **Já está no jogo:** as músicas M0–M6 e M9–M15, os efeitos S1–S9, C1–C13, G1–G8, U1–U4, V1–V6 e todas as imagens dos
-documentos de prompts. Falta só o que está abaixo: o golpe leve, o pogo e a Mariposa, que ainda usam gravações antigas (o dev pediu
+documentos de prompts. Falta só o que está abaixo: o golpe leve, o pogo, a Mariposa e a laje que vira, que ainda usam gravações antigas (o dev pediu
 para trocar, 21/12).
 
 | # | O quê | Ferramenta | Quantos arquivos |
@@ -12,6 +12,7 @@ para trocar, 21/12).
 | 1 | C14 Ataque leve (`swing`) | ElevenLabs | 3 |
 | 2 | C15 Pogo, preciso e fraco (`pogo`, `pogo_soft`) | ElevenLabs | 2 + 2 |
 | 3 | C16 Mariposa de Cinza: aviso, mergulho e morte | ElevenLabs | 2 + 2 + 2 |
+| 4 | C17 Laje que vira: aviso, virar e voltar | ElevenLabs | 2 + 2 + 2 |
 
 **Fica de fora daqui** (não é geração por IA ou ainda não tem prompt): M7 e M8 (chefes do Pântano e do Vale, quando
 eles existirem), os sussurros em latim gravados por você (`sussurros_latim.md`) e a capa da M2, que veio com o título
@@ -58,4 +59,20 @@ A large ash moth diving fast: a sharp papery wing whoosh passing by, dry dust tr
 **Morte** · id `moth_death` · **1,2 s** · salvar `C16_mariposa_morte_v1…`
 ```
 A large ash moth struck down: a brittle papery crunch, a weak fading raspy hiss, wings crumbling into dry ash and dust drifting down. Quiet, melancholic. No squeal, no splat, no voice. 1.2 seconds.
+```
+
+### 4. Laje que vira (C17) · força **0,7** · gere 4 de cada, guarde 2
+Laje de pedra pendurada por **uma** corrente: ao pousar, treme por 0,55 s (aviso), vira em 0,22 s e derruba quem está em cima; 2,2 s depois volta ao lugar em 0,6 s. Pedra e ferro velho, nada de madeira.
+
+**Aviso** · id `slab_creak` · **0,6 s** (cobre o tremor) · salvar `C17_laje_aviso_v1…`
+```
+A heavy stone slab hanging by one rusty chain starts to give way: the chain creaks and rattles under strain, stone grinding, grit trickling down. Tense, close. No music, no voice. 0.6 seconds.
+```
+**Virar** · id `slab_tip` · **0,9 s** · salvar `C17_laje_vira_v1…`
+```
+A hanging stone slab suddenly tipping over: a loud chain clank snapping taut, heavy stone swinging and scraping, dust and pebbles falling. Stone hall reverb. No crash, no explosion, no voice. 0.9 seconds.
+```
+**Voltar ao lugar** · id novo `slab_return` · **1,0 s** (hoje a volta não tem som) · salvar `C17_laje_volta_v1…`
+```
+A heavy stone slab swinging back level on its chain: slow rusty chain rattle, a low stone groan, a soft dull thud as it settles, a little dust. Stone hall reverb. No music, no voice. 1.0 seconds.
 ```

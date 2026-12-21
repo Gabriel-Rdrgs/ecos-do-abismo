@@ -16,7 +16,8 @@
 - As lápides do Leito de Cinzas e do Despertar não abriam: o texto delas tinha sido criado como diálogo
   (`data/dialog/`), e a lápide procura em `data/lore/`. Os dois textos viraram `LoreData` ("Estela do Leito" e "Estela
   dos Colossos"); o `lore_check` deixa de contar só 3 lápides.
-- Prompts C14 (ataque leve), C15 (pogo) e C16 (Mariposa: aviso, mergulho, morte) para trocar as gravações antigas
+- Prompts C14 (ataque leve), C15 (pogo), C16 (Mariposa: aviso, mergulho, morte) e C17 (laje que vira: aviso, virar e
+  voltar, este um som novo) para trocar as gravações antigas
   (`prompts_faltando.md`).
 - **Andar do Guardião, G3b refeita:** a 2ª metade agora segura a glaive na diagonal, como a 1ª (a emenda não pula mais).
 
