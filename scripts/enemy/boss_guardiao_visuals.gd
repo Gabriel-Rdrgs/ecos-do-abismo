@@ -95,6 +95,11 @@ const ARC_TIME: float = 0.3
 var _arc_tween: Tween
 
 var _boss: BossGuardiao
+## Dormindo (sala 8): ajoelhado no último quadro do phase_down, cor de pedra, poeira caindo.
+const STONE_TINT := Color(0.6, 0.63, 0.68)
+const WAKE_FLASH := Color(0.75, 1.4, 1.35)
+var _dormant: bool = false
+var _dormant_dust: CPUParticles2D
 var _hurt_playing: bool = false
 
 func _ready() -> void:
@@ -171,7 +176,7 @@ func _on_state_changed(state: BossGuardiao.State) -> void:
 		_warn_unparryable()
 	match state:
 		BossGuardiao.State.DORMANT:
-			_play_loop(&"idle")
+			_show_dormant()
 		BossGuardiao.State.WALK:
 			_hurt_playing = false
 			_play_loop(&"idle")
@@ -224,7 +229,10 @@ func _on_state_changed(state: BossGuardiao.State) -> void:
 		BossGuardiao.State.PHASE_DOWN:
 			play_timed(&"phase_down", b.phase_down_time)
 		BossGuardiao.State.PHASE_UP:
-			play_timed(&"phase_up", b.phase_up_time)
+			if _dormant:
+				_wake_up(b.wake_time)
+			else:
+				play_timed(&"phase_up", b.phase_up_time)
 		BossGuardiao.State.STAGGER:
 			# postura quebrada: o tranco (0,35 s) e depois apoiado na glaive, em laço
 			play_timed(&"stagger", 0.35)
@@ -322,3 +330,46 @@ func _on_animation_finished() -> void:
 func _on_died() -> void:
 	modulate = Color(1, 1, 1, 1)
 	play_timed(&"death_a", DEATH_A_TIME)
+
+## Ajoelhado como uma estátua: o último quadro do phase_down, parado, na cor de pedra, com poeira caindo.
+func _show_dormant() -> void:
+	_dormant = true
+	sprite.play(&"phase_down")
+	sprite.frame = sprite.sprite_frames.get_frame_count(&"phase_down") - 1
+	sprite.pause()
+	sprite.self_modulate = STONE_TINT
+	if _dormant_dust == null:
+		_dormant_dust = CPUParticles2D.new()
+		_dormant_dust.name = "PoeiraDormente"
+		_dormant_dust.position = Vector2(0, -110)
+		_dormant_dust.emission_shape = CPUParticles2D.EMISSION_SHAPE_RECTANGLE
+		_dormant_dust.emission_rect_extents = Vector2(34, 10)
+		_dormant_dust.amount = 6
+		_dormant_dust.lifetime = 2.4
+		_dormant_dust.preprocess = 2.0
+		_dormant_dust.direction = Vector2(0, 1)
+		_dormant_dust.spread = 15.0
+		_dormant_dust.gravity = Vector2(0, 30)
+		_dormant_dust.initial_velocity_min = 4.0
+		_dormant_dust.initial_velocity_max = 10.0
+		_dormant_dust.scale_amount_min = 1.5
+		_dormant_dust.scale_amount_max = 2.5
+		var grad := Gradient.new()
+		grad.offsets = PackedFloat32Array([0.0, 0.2, 1.0])
+		grad.colors = PackedColorArray([Color(0.7, 0.7, 0.68, 0.0), Color(0.7, 0.7, 0.68, 0.45), Color(0.6, 0.6, 0.58, 0.0)])
+		_dormant_dust.color_ramp = grad
+		add_child(_dormant_dust)
+	_dormant_dust.emitting = true
+
+## Acorda: levanta do joelho (phase_up), a pedra vira armadura com um clarão teal, a poeira cai de uma vez.
+func _wake_up(seconds: float) -> void:
+	_dormant = false
+	play_timed(&"phase_up", seconds)
+	if _dormant_dust != null:
+		_dormant_dust.emitting = false
+	smoke.restart()
+	smoke.emitting = true
+	var tween := create_tween()
+	tween.tween_property(sprite, "self_modulate", WAKE_FLASH, seconds * 0.35)
+	tween.tween_property(sprite, "self_modulate", Color(1, 1, 1), seconds * 0.5)
+	tween.tween_callback(func() -> void: smoke.emitting = _boss != null and _boss.phase == 2)

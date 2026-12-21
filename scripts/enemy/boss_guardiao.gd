@@ -150,6 +150,11 @@ const WAVE_SCENE: PackedScene = preload("res://scenes/projectiles/guardiao_wave.
 @export_group("Fase 2")
 @export var phase_down_time: float = 1.3
 @export var phase_up_time: float = 1.1
+## Ao acordar (sala 8): começa ajoelhado como uma estátua e levanta neste tempo (invulnerável, sem golpe).
+@export var wake_time: float = 1.4
+## Acorda quando o player chega a esta distância (px, na horizontal). A DetectionArea (maior) só o nota antes:
+## assim dá para vê-lo ajoelhado na tela antes de ele levantar. 0 = acorda ao entrar na DetectionArea.
+@export var wake_distance: float = 300.0
 
 ## Altura do corpo (px): o topo da cabeça fica em global_position.y - BODY_HEIGHT.
 const BODY_HEIGHT: float = 92.0
@@ -204,6 +209,9 @@ func _ai_process(delta: float) -> void:
 	match state:
 		State.DORMANT:
 			velocity.x = 0.0
+			if target != null and is_instance_valid(target) and wake_distance > 0.0 \
+					and absf(target.global_position.x - global_position.x) <= wake_distance:
+				_awaken()
 		State.WALK:
 			_walk(delta)
 		State.CHARGE:
@@ -561,13 +569,17 @@ func _awaken() -> void:
 		target = GameManager.current_player()
 	if target != null and not target.combat.pogo_bounced.is_connected(_on_player_pogo):
 		target.combat.pogo_bounced.connect(_on_player_pogo)
-	_back_to_walk(0.4)
+	# levanta do joelho (a mesma animação da troca de fase); o timeout do PHASE_UP volta a andar
+	_start(State.PHASE_UP, wake_time)
+	AudioManager.play(&"guardiao_phase", global_position)
+	GameFeel.shake(4.0, 0.4)
 	awakened.emit()
 
 func _on_detection_body_entered(body: Node2D) -> void:
 	if body is Player and target == null:
 		target = body as Player
-		_awaken()
+		if wake_distance <= 0.0:
+			_awaken()
 
 func _on_hitbox_area_entered(area: Area2D, _box: Area2D) -> void:
 	strike(area, _damage_of(_box), is_parryable())

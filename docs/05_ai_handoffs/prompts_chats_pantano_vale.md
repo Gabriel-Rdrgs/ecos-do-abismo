@@ -80,7 +80,8 @@ Crie e use `feat/pantano`, saindo da master atualizada. Push só nela.
   faltam as fases `pedido` e `frasco_guardado` em data/talks/elowen.tres e a StillWater (scripts/world/
   still_water.gd) na fonte da academia, que grava `agua_parada`. Siga exatamente o que o tech_design descreve.
 - Com o Pulo Duplo, outros lugares já prontos passam a abrir (o nicho do teto da S3, o beiral do Portão Branco
-  na Torre, a Cripta do Limiar nas Ruínas). NÃO mexa nessas salas: só confira, num teste, que o Pulo Duplo
+  na Torre, a Cripta do Limiar nas Ruínas, a sacada
+  com o Fragmento de Memória no alto da arena do Guardião, sala 8: da laje da direita até a linha -3). NÃO mexa nessas salas: só confira, num teste, que o Pulo Duplo
   alcança a altura que elas pedem, e me diga onde não alcança.
 
 # Tarefa 1 — Layout e inimigos (para eu aprovar ANTES de construir)

@@ -5,7 +5,8 @@ extends SceneTree
 ##     godot --headless --path . -s res://tests/boss_guardiao_check.gd
 ## Confere:
 ## - a folha guardiao_sheet (json) bate com as medidas do BossGuardiaoVisuals;
-## - na arena, dorme olhando para a entrada, sem barra de vida; acorda quando o player chega;
+## - na arena, dorme ajoelhado olhando para a entrada, sem barra de vida; nota o player a 330 px mas só acorda
+##   perto (wake_distance 300: levanta no PHASE_UP) e a grade da porta esquerda fecha;
 ## - perto: aviso do golpe largo (sem hitbox) -> golpe (hitbox ligada, machuca, arco do corte) -> lâmina cravada;
 ## - alcance: andar para trás durante o aviso NÃO escapa do golpe largo (ele chega e avança no golpe);
 ## - perto, sorteia golpe largo, golpe carregado e investida (todos saem; nunca o mesmo 3 vezes seguidas);
@@ -145,9 +146,15 @@ func _check_dormant_and_wake() -> void:
 	check(absf(b.global_position.y - FLOOR_Y) < 2.0, "Pés no chão da arena (y=%.0f)" % b.global_position.y)
 	var audio: Node = root.get_node("AudioManager")
 	check(audio.call("music_id") == &"ruinas", "Antes da luta: música das Ruínas (%s)" % audio.call("music_id"))
+	var gate: Node = current_scene.get_node_or_null("GradeDaArena")
+	check(gate != null and bool(gate.call("is_open")), "Grade da porta esquerda aberta antes da luta")
 	_put_player(b.global_position.x - 330.0)
 	await wait(0.3)
-	check(int(b.get("state")) != S.DORMANT, "Acorda quando o player entra na arena")
+	check(int(b.get("state")) == S.DORMANT, "A 330 px ele já notou, mas continua ajoelhado (dá para vê-lo)")
+	_put_player(b.global_position.x - 250.0)
+	await wait(0.3)
+	check(int(b.get("state")) == S.PHASE_UP, "A 250 px acorda: levanta do joelho (PHASE_UP)")
+	check(gate != null and not bool(gate.call("is_open")), "Ao acordar, a grade fecha a porta da esquerda")
 	check(audio.call("music_id") == &"guardiao_1", "Ao acordar: música do chefe, fase 1")
 	check(bar.visible, "Barra de vida aparece ao acordar")
 

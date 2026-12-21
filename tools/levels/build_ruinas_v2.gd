@@ -340,11 +340,14 @@ func _run() -> void:
 	boss.set("start_facing", -1) # olhando para a entrada
 	var gate: Node = inst("res://scenes/world/boss_gate.tscn", room, "BossGate", Vector2(cx(40) + 16, fy(4) - 64))
 	gate.set("boss", boss)
-	deco("estatua_colosso.png", cx(6), fy(4), true)
-	deco("estatua_colosso.png", cx(34), fy(4), true)
+	# Polimento (21/12): o Guardião dorme ajoelhado entre as duas estátuas (ele parece a terceira) e acorda quando
+	# o player chega perto; uma grade fecha a porta da esquerda durante a luta (VilaArenaGate, a mesma do Carrasco).
+	deco("estatua_colosso.png", cx(19), fy(4), true)
+	deco("estatua_colosso.png", cx(33), fy(4), true)
 	hang("deco_estandarte.png", cx(4), fy(-10))
 	hang("deco_estandarte.png", cx(20), fy(-10))
 	hang("deco_estandarte.png", cx(36), fy(-10))
+	guardiao_arena(boss)
 	finish("ruinas_08_arena.tscn", 40, fy(-10.5), fy(9))
 
 	# 9. Câmara da Visão: a Estátua do Colosso Veloz dá o Dash no pedestal (recompensa do chefe);
@@ -507,3 +510,55 @@ func _ruinas_light(pos: Vector2, col: Color, energy: float, radius: float, flick
 	light.set("flicker", flicker)
 	own(light, room.get_node("Decor"))
 
+
+## Sala 8 (polimento, 21/12): a arena que reage à luta (GuardiaoArena) e o que fica depois dela.
+## - Grade na porta da esquerda: aberta até o Guardião acordar, fecha na luta, abre na vitória (VilaArenaGate).
+## - Marcas de arena entalhadas na face do chão (ArenaFloorMarks): medalhão de runas no centro e riscos de lâmina.
+## - Facho de luz pela fresta do teto e a glaive cravada no centro (LoreStone "ruinas_glaive_guardiao"): só depois
+##   da vitória. O estandarte do meio cai na vitória.
+## - Sacada no alto da parede direita (linha -3, cols 33-39) com um Fragmento de Memória: só com o Pulo Duplo
+##   (do Pântano). Da laje da direita, o pulo simples chega à linha -1,3; a sacada pede a linha -3.
+func guardiao_arena(boss: Node2D) -> void:
+	var gate: Node = inst("res://scenes/world/boss_gate.tscn", room, "GradeDaArena", Vector2(8, fy(4) - 64))
+	gate.set_script(load("res://scripts/world/vila_arena_gate.gd"))
+	gate.set("boss", boss)
+	gate.set("starts_open", true)
+	gate.set("closed_art", load("res://assets/sprites/world/vila/grade_fechada.png"))
+	(gate as CanvasItem).modulate = Color(0.78, 0.8, 0.86)
+	var marks := Node2D.new()
+	marks.name = "MarcasDaArena"
+	marks.set_script(load("res://scripts/world/arena_floor_marks.gd"))
+	marks.position = Vector2(cx(20), fy(4))
+	marks.z_index = 5
+	own(marks, room.get_node("Decor"))
+	light_shaft(cx(21), fy(-11), fy(4))
+	var back := room.get_node("DecorBack")
+	var shaft: Node = back.get_child(back.get_child_count() - 1)
+	var glaive: Node = inst("res://scenes/world/lore_stone.tscn", room.get_node("Decor"), "GlaiveDoGuardiao",
+		Vector2(cx(20), fy(4)))
+	glaive.set("lore_id", "ruinas_glaive_guardiao")
+	(glaive.get_node("Sprite2D") as CanvasItem).visible = false
+	(glaive.get_node("Rune") as CanvasItem).visible = false
+	var art := Node2D.new()
+	art.name = "Arte"
+	art.set_script(load("res://scripts/world/guardiao_glaive.gd"))
+	own(art, glaive)
+	glaive.move_child(art, 0)
+	deco("deco_entulho.png", cx(34), fy(-3)) # a sacada quebrada (na beirada; o Fragmento fica à vista, na col. 37)
+	var arena := Node2D.new()
+	arena.name = "ArenaDoGuardiao"
+	arena.set_script(load("res://scripts/world/guardiao_arena.gd"))
+	own(arena, room)
+	arena.set("boss_path", arena.get_path_to(boss))
+	var slabs: Array[NodePath] = []
+	for slab: Node in room.get_node("Slabs").get_children():
+		slabs.append(arena.get_path_to(slab))
+	arena.set("slab_paths", slabs)
+	arena.set("backdrop_path", arena.get_path_to(room.get_node("Backdrop")))
+	arena.set("banner_path", arena.get_path_to(room.get_node("Decor/PenduradoDecoEstandarte1")))
+	arena.set("shaft_path", arena.get_path_to(shaft))
+	arena.set("glaive_path", arena.get_path_to(glaive))
+	var eyes: Array[Vector2] = [Vector2(cx(19), fy(4) - 202), Vector2(cx(33), fy(4) - 202)]
+	arena.set("eye_positions", eyes)
+	arena.set("arena_rect", Rect2(0, fy(-10), cx(40), fy(4) - fy(-10)))
+	arena.set("glaive_spot", Vector2(cx(20), fy(4)))
