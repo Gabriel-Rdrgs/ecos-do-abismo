@@ -137,7 +137,7 @@ const SOUNDS: Dictionary = {
 	&"pogo_soft": { "files": ["rec_pogo_soft_1", "rec_pogo_soft_2"], "volume": -3.5, "pitch": 0.03 },
 	&"heal": { "files": ["heal"], "volume": -4.0 },
 	&"anchor_light": { "files": ["anchor_light"], "volume": -2.0 },
-	&"anchor_rest": { "files": ["anchor_rest"], "volume": -5.0 },
+	&"anchor_rest": { "files": ["ia_anchor_rest"], "volume": -8.0 },
 	# S1 (ElevenLabs, dev): sino de vidro quente (tools/audio/build_ia_sfx.py); antigo: "pickup" (fica no âmbar)
 	&"pickup": { "files": ["ia_pickup"], "volume": 1.0, "pitch": 0.03 },
 	# S2 (ElevenLabs, dev): livro fechando na catedral + cristal e cordas subindo (tools/audio/build_ia_sfx.py)

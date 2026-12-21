@@ -29,6 +29,7 @@ Efeitos gerados pelo dev com IA (originais em `assets/source/audio_ia/efeitos/`)
 - **S5 queimar âmbar** — ElevenLabs Sound Effects (21/12); plano: _a anotar_. No jogo: `assets/audio/sfx/ia_amber_burn.wav`.
 - **S4 nova arma** — ElevenLabs Sound Effects (21/12); plano: _a anotar_. No jogo: `assets/audio/sfx/ia_weapon_get.wav`.
 - **S3 nova habilidade** — ElevenLabs Sound Effects (21/12); plano: _a anotar_. No jogo: `assets/audio/sfx/ia_ability_get.wav`. Guardado sem uso: `reserva/S3_ability_get_v2_reserva.wav`.
+- **S6 descansar na Âncora** — ElevenLabs Sound Effects (21/12); plano: _a anotar_. No jogo: `assets/audio/sfx/ia_anchor_rest.wav`.
 
 ## Criado por
 - Gabriel Rodrigues

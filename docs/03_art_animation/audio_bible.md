@@ -65,12 +65,12 @@ Decisões do dev (21/12):
 | `pogo_soft` | rec_pogo_soft_1, rec_pogo_soft_2 | gravação CC0 | — |
 | `heal` | heal | sintetizado | — |
 | `anchor_light` | anchor_light | sintetizado | — |
-| `anchor_rest` | anchor_rest | sintetizado | — |
-| `pickup` | pickup | sintetizado | amber_recharge |
-| `item_get` | item_get | sintetizado | — |
-| `ability_get` | ability_get | sintetizado | — |
-| `amber_burn` | amber_burn | sintetizado | — |
-| `amber_recharge` | pickup | sintetizado | pickup |
+| `anchor_rest` | ia_anchor_rest | IA (ElevenLabs, S6) | — |
+| `pickup` | ia_pickup | IA (ElevenLabs, S1) | — |
+| `item_get` | ia_item_get | IA (ElevenLabs, S2) | — |
+| `ability_get` | ia_ability_get | IA (ElevenLabs, S3) | — |
+| `amber_burn` | ia_amber_burn | IA (ElevenLabs, S5) | — |
+| `amber_recharge` | pickup | sintetizado | — (espera o S8) |
 | `wall_break` | wall_break | sintetizado | — |
 | `rubble` | rec_rubble_1, rec_rubble_2, rec_rubble_3, rec_rubble_4, rec_rubble_5 | gravação CC0 | — |
 | `chain` | rec_chain_1, rec_chain_2, rec_chain_3 | gravação CC0 | carrasco_chain |

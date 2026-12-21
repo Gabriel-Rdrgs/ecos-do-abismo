@@ -41,6 +41,11 @@ CUTS: dict[str, dict] = {
     # brasa baixa. pad 0,2 s: o fogo pegando cai em 0,6 s, a ignição do AmberOffering (FLY_TIME).
     "ia_amber_burn": {"src": "S5_amber_burn_v2.wav", "start": 0.0, "dur": 2.6, "hp": 0.0, "half_life": 0.0,
                       "fade": 1.0, "ref": "amber_burn", "pad": 0.2},
+    # S6 (ElevenLabs, "_1"): 25 s de fogo baixo com roçar de pano espalhado; dois inchaços de coro (9,4–10,9 s, fraco,
+    # e 12,1–14,2 s, o "alívio", o mais forte do arquivo). Fica só o segundo: o coro nasce junto com a chama que
+    # incha no descanso (Checkpoint._play_flare) e some no fogo baixo.
+    "ia_anchor_rest": {"src": "S6_anchor_rest_v1.wav", "start": 11.95, "dur": 2.95, "hp": 0.0, "half_life": 0.0,
+                       "fade": 1.0, "ref": "anchor_rest"},
 }
 
 
