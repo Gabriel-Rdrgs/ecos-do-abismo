@@ -16,9 +16,9 @@ Um só desenho com 4 quadros lado a lado. Ele é **vivo**: pano e pele, sem bril
 ```
 
 ## C20. A batida na parede (ElevenLabs) — `C20_batida` · id `batida` · **0,5 s** · força 0,7
-Uma batida só (o jogo toca três). Gere 4 e me mande as melhores.
+Uma batida só (o jogo toca três). Marque a duração **0,5 s** à mão. Gere 4 e me mande as melhores.
 ```
-A single knock of a bare fist on a thick stone wall, heard from the other side: dull, close, human, a little hollow, with a very short stone room tail. One knock only. No voice, no music, no wood.
+A single knock of a bare fist on a thick stone wall, heard from the other side: dull, close, human, a little hollow, very short stone tail. Starts instantly. One knock only. No voice, no music, no wood. 0.5 seconds.
 ```
 
 ## E5. Ícone (loja da Liriel e inventário) — `ultimo_eco_icone.png`

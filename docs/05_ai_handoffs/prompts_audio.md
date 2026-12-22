@@ -192,6 +192,8 @@ para ele.
 ### Como gerar
 - **Duração:** não deixe no automático. Use a duração indicada em cada prompt. Ela já conta a cauda do som: o
   ElevenLabs costuma encher o tempo que sobra.
+- **Duração também dentro do prompt (dev, 22/12):** todo prompt de som novo **termina com a duração em inglês**
+  (`0.5 seconds.`), além de trazê-la no título. Conta no limite de ~210 caracteres.
 - **Força do prompt (Prompt Influence):** ~**0,6** de padrão. Suba para 0,7–0,8 se ele inventar coisa (música, voz,
   outro objeto). Desça para 0,4–0,5 nos sons "mágicos" (Eco, Âncora, habilidade), se vierem sem graça.
 - **Tamanho do prompt:** o campo cortou um prompt de ~240 caracteres (S6, 21/12). Todos os prompts daqui
