@@ -56,6 +56,9 @@ const EXTENSIONS: PackedStringArray = [".png", ".jpg", ".jpeg", ".webp"]
 ## O deslize começa em `slide_at` s e dura `slide_time` s (0 = o quadro inteiro).
 @export var slide_at: float = 0.0
 @export var slide_time: float = 0.0
+## Vídeo (.ogv, feito por tools/cutscene/convert_video.sh) no lugar da imagem parada: começa em `appear_at` e para no
+## último quadro. `placeholder` continua sendo a pintura de onde ele nasceu (dá a forma da peça).
+@export var video: VideoStream
 @export_group("")
 ## Cor da camada (a arte final e a substituta). Alfa < 1 deixa a camada transparente.
 @export var color: Color = Color.WHITE

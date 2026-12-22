@@ -292,7 +292,11 @@ func _spawn(shot: CutsceneShot) -> Dictionary:
 			if layer_data.placeholder_height > 0.0:
 				base = SCREEN.y * layer_data.placeholder_height / size.y
 		node.add_child(sprite)
-		layers.append({"data": layer_data, "sprite": sprite, "base": base, "offset": offset, "tint": tint, "phase": 0.0})
+		var video: VideoStreamPlayer = null
+		if layer_data.video != null:
+			video = _video(layer_data.video)
+			sprite.add_child(video)
+		layers.append({"data": layer_data, "sprite": sprite, "video": video, "base": base, "offset": offset, "tint": tint, "phase": 0.0})
 	if shot.fog.a > 0.0:
 		node.add_child(_fog(shot.fog))
 	if shot.particles != &"":
@@ -301,6 +305,37 @@ func _spawn(shot: CutsceneShot) -> Dictionary:
 			node.add_child(p)
 	return {"shot": shot, "node": node, "t": 0.0, "layers": layers, "flashed": false, "cues": _cue_list(shot),
 		"total": _shot_length(shot)}
+
+## Tocador escondido: só empresta a imagem ao Sprite2D da camada. O som do vídeo não entra (os sons são os do jogo).
+func _video(stream: VideoStream) -> VideoStreamPlayer:
+	var video := VideoStreamPlayer.new()
+	video.stream = stream
+	video.volume_db = -80.0
+	video.self_modulate.a = 0.0
+	return video
+
+## Põe o quadro atual do vídeo na camada, na mesma altura da pintura. No fim, fica o último quadro.
+func _play_video(layer: Dictionary, t: float) -> void:
+	var video: VideoStreamPlayer = layer["video"]
+	var d: CutsceneLayer = layer["data"]
+	if t < d.appear_at or layer.has("video_done"):
+		return
+	if not layer.has("video_on"):
+		layer["video_on"] = true
+		video.play()
+		return
+	var frame := video.get_video_texture()
+	if not video.is_playing():
+		layer["video_done"] = true
+		if frame != null and frame.get_image() != null: # parado, o tocador solta a imagem: guarda uma cópia
+			(layer["sprite"] as Sprite2D).texture = ImageTexture.create_from_image(frame.get_image())
+		return
+	if frame == null or frame.get_height() <= 0:
+		return
+	var sprite: Sprite2D = layer["sprite"]
+	if sprite.texture != frame:
+		layer["base"] = float(layer["base"]) * sprite.texture.get_height() / float(frame.get_height())
+		sprite.texture = frame
 
 ## Quanto o quadro dura: o tempo pedido ou o necessário para escrever e ler o texto.
 func _shot_length(shot: CutsceneShot) -> float:
@@ -525,6 +560,8 @@ func _animate(entry: Dictionary, delta: float) -> void:
 	var pan := shot.pan_from.lerp(shot.pan_to, ease_k)
 	for layer: Dictionary in entry["layers"]:
 		var d: CutsceneLayer = layer["data"]
+		if layer["video"] != null:
+			_play_video(layer, t)
 		var sprite: Sprite2D = layer["sprite"]
 		var own_scale := lerpf(d.scale_from, d.scale_to, ease_k)
 		var layer_zoom := 1.0 + (zoom - 1.0) * d.depth

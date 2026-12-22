@@ -33,7 +33,7 @@ dirigido por `direct_abertura.gd`). A intro do jogo continua a mesma até o dev 
 | 10 | *O mundo esqueceu quase tudo. / O Abismo, não.* | | última batida → sala 0 |
 
 ## 2. Arte que ainda melhora o teste
-Só três gestos, em `docs/05_ai_handoffs/prompts_arte_cutscenes_v2.md`, parte A: o Colosso que **fecha os olhos** (A1), a **mão que se
+**Primeiro, vídeo por IA** a partir das nossas pinturas (parte V dos prompts). Se não convencer, três gestos em imagens, em `docs/05_ai_handoffs/prompts_arte_cutscenes_v2.md`, parte A: o Colosso que **fecha os olhos** (A1), a **mão que se
 fecha na cinza** (A2) e, se o dev quiser o Conclave na abertura, a **tampa de lótus** (A3).
 
 O que sai da intro (Oráculos, Conclave) não se perde: já está nas estelas, nas visões e nos NPCs.

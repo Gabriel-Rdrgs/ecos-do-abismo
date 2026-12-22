@@ -51,7 +51,25 @@ def silhouette(path: Path, rim: tuple) -> None:
     save(path.stem.replace("visao_v2_", "vulto_").replace("visao_v5_", "vulto_"), np.clip(rgb, 0, 255), al)
 
 
+def video_stills() -> None:
+    """Quadros de partida para o gerador de vídeo: os mesmos closes, em Full HD e mais claros (o gerador se perde no
+    escuro; o jogo escurece depois)."""
+    out = Path("assets/source/cutscenes/video")
+    out.mkdir(parents=True, exist_ok=True)
+    for name, src, cx, cy, width in (
+        ("v1_palma", I / "intro_03_eco_perfeito.png", 850, 1010, 1000),
+        ("v2_rosto", I / "intro_02_colossos.png", 900, 330, 760),
+        ("v3_estatua", I / "intro_07_presente.png", 640, 440, 900),
+        ("v4_vagante", I / "intro_08_vagantes.png", 620, 715, 1150),
+    ):
+        im = Image.open(src).convert("RGB")
+        h = width * 9 / 16
+        im = im.crop((round(cx - width / 2), round(cy - h / 2), round(cx + width / 2), round(cy + h / 2)))
+        im.resize((1920, 1080), Image.LANCZOS).save(out / f"{name}.jpg", quality=95)
+
+
 def main() -> None:
+    video_stills()
     OUT.mkdir(parents=True, exist_ok=True)
     cold, teal = (0.55, 0.68, 0.92), (0.5, 1.05, 1.0)
     # 1. a palma: o coração da pintura some no escuro; a luz que pousa acende a mão

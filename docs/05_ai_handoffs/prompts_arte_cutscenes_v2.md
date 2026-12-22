@@ -4,8 +4,50 @@ As pinturas de hoje ficam. O que falta é **alguma coisa acontecer dentro delas*
 move por cima (ou por baixo) da pintura. Sem elas as cutscenes funcionam; cada uma que chegar melhora um momento.
 Contexto: `docs/01_game_design/proposta_cutscenes.md`.
 
-> **Mudança de rumo (22/12):** a abertura agora segue `proposta_abertura_sem_texto.md`. **Gere só a parte A.** As imagens F1–F10,
+> **Mudança de rumo (22/12):** a abertura agora segue `proposta_abertura_sem_texto.md`. **Comece pela parte V (vídeo); a parte A é o plano B.** As imagens F1–F10,
 > abaixo, ficam suspensas até o dev decidir.
+
+## Parte V: os mesmos gestos, com gerador de vídeo (tente esta primeiro)
+O gerador anima **a partir da nossa pintura**. Se der certo, a parte A (imagens passo a passo) não é necessária.
+
+**Como fazer, no Google Flow** (o site de vídeo do Google, com a mesma conta do Gemini):
+1. Escolha criar vídeo a partir de imagem e envie a imagem de partida como **primeiro quadro**.
+2. Formato 16:9, a melhor qualidade que o plano permitir, 8 segundos (6 também serve).
+3. No menu da foto do perfil, veja se dá para desligar **"Visible watermarking"**. Marca visível não serve para o jogo.
+4. Gere 2 a 4 versões e mande todas. Baixe o arquivo original (mp4), sem regravar a tela.
+
+O Kling faz o mesmo, mas a versão grátis traz marca d'água e não permite uso comercial.
+O que descartar: rosto que muda, traço que vira foto, câmera que anda, objeto novo na cena. O som do vídeo não é usado.
+As imagens de partida são claras de propósito; o jogo escurece depois.
+
+| # | Imagem de partida (`assets/source/cutscenes/video/`) | Entregue como |
+|---|---|---|
+| V2 ⭐ | `v2_rosto.jpg` | `v2_rosto.mp4` |
+| V3 | `v3_estatua.jpg` | `v3_estatua.mp4` |
+| V4 | `v4_vagante.jpg` | `v4_vagante.mp4` |
+| V1 | `v1_palma.jpg` | `v1_palma.mp4` |
+
+**V2, o Colosso fecha os olhos (8 segundos):**
+```
+Animate this 2D painting. Locked camera, no zoom, no cuts. The old stone giant slowly breathes in; his shoulders rise slightly. Then, very slowly, his eyelids close and his head bows a little, heavy with grief. A faint dust of stone falls from the crack in his shoulder. Nothing else moves. The mallet stays still. Keep the exact hand-painted 2D look, the dark outlines, the colors and his face unchanged. Slow, solemn, minimal movement. No new objects, no text, no speech. 8 seconds.
+```
+
+**V3, a estátua sob a cinza (8 segundos):**
+```
+Animate this 2D painting. Locked camera, no zoom, no cuts. The hooded figure is a stone statue and does NOT move at all: body, hands and sword perfectly still. Only the air is alive: grey ash drifts down slowly, thin mist passes behind him, the torn banner on the left sways gently, and a trickle of dust runs down from the broken shoulder. Keep the exact hand-painted 2D look, the dark outlines and the colors unchanged. No face appears inside the hood. No new objects, no text. 8 seconds.
+```
+
+**V4, o Vagante no vento (8 segundos):**
+```
+Animate this 2D painting. Locked camera, no zoom, no cuts. The standing hooded wanderer stays in place while his torn cloak and robe ripple slowly in the wind, trailing to the left. The teal rune on his chest glows and dims like a slow heartbeat. Near the end he raises his head slightly toward the horizon. The figures on the ground barely move. Mist drifts low over the rock. No face appears inside the hood. Keep the exact hand-painted 2D look, the dark outlines and the colors unchanged. No new objects, no text. 8 seconds.
+```
+
+**V1, a mão recolhe a luz (8 segundos):**
+```
+Animate this 2D painting. Locked camera, no zoom, no cuts. The giant stone hand very slowly curls its fingers inward, gently, as if cradling something fragile. Tiny flakes of stone fall from the cracks in the skin as it moves. The glowing sphere in the corner only pulses softly. The hand keeps exactly five fingers and its shape. Keep the exact hand-painted 2D look, the dark outlines and the colors unchanged. No new objects, no text. 8 seconds.
+```
+
+---
 
 ## Parte A: os três gestos da abertura
 São **edições** da mesma pintura, para o jogo dissolver uma na outra. Se a pose ou o enquadramento mudar entre elas, o truque aparece:
