@@ -159,7 +159,8 @@ func _on_weapon_changed(weapon: WeaponData) -> void:
 	_build_timed_animation(weapon.anim_attack_2, weapon.light_frames_2, weapon.light_hit_index_2,
 		weapon.combo_end_recovery)
 	_build_timed_animation(weapon.anim_attack_up, weapon.up_frames, weapon.up_hit_index, weapon.recovery)
-	_build_timed_animation(weapon.anim_attack_down, weapon.down_frames, weapon.down_hit_index, weapon.recovery)
+	_build_timed_animation(weapon.anim_attack_down, weapon.down_frames, weapon.down_hit_index, weapon.recovery,
+			weapon.windup_for(Vector2i.DOWN))
 
 func _on_state_changed(_previous: Player.State, current: Player.State) -> void:
 	if current == Player.State.DEAD:
@@ -275,20 +276,22 @@ func _build_heavy_animation(anim_name: StringName, windup: float, active: float,
 ## Golpe com quadros próprios da arma: os quadros antes de `hit` se espalham no preparo (windup), `hit`
 ## entra quando a lâmina sai e os seguintes se espalham no golpe + 70% da recuperação (o último fica).
 ## Sem quadros (a espada) não faz nada: a animação da cena continua valendo.
-func _build_timed_animation(anim_name: StringName, frames: Array[int], hit: int, recovery: float) -> void:
+func _build_timed_animation(anim_name: StringName, frames: Array[int], hit: int, recovery: float,
+		down_windup: float = -1.0) -> void:
 	if frames.is_empty() or anim_name == &"":
 		return
 	var weapon := (player.get_node("Weapons") as PlayerWeapons).current
+	var windup := down_windup if down_windup >= 0.0 else weapon.windup
 	var anim := Animation.new()
-	anim.length = weapon.windup + weapon.active_time + recovery
+	anim.length = windup + weapon.active_time + recovery
 	var t := anim.add_track(Animation.TYPE_VALUE)
 	anim.track_set_path(t, NodePath("Sprite2D:frame"))
 	anim.value_track_set_update_mode(t, Animation.UPDATE_DISCRETE)
 	hit = clampi(hit, 0, frames.size() - 1)
 	var after := weapon.active_time + recovery * 0.7
 	for i in frames.size():
-		var time := weapon.windup * i / maxf(hit, 1) if i <= hit \
-			else weapon.windup + after * (i - hit) / maxf(frames.size() - hit, 1)
+		var time := windup * i / maxf(hit, 1) if i <= hit \
+			else windup + after * (i - hit) / maxf(frames.size() - hit, 1)
 		anim.track_insert_key(t, time, frames[i])
 	var library := animation_player.get_animation_library(&"")
 	if library.has_animation(anim_name):

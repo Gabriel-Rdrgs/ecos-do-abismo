@@ -272,6 +272,10 @@ Uma fase por sessão, nesta ordem. Fases 1 e 2: bateria completa antes do commit
 - [x] Build mágica: Âmbar Arcano (22/12), 700 de Eco na Elowen
 - [x] Build mágica: Prece Breve (22/12), 900 de Eco na Liriel
 - [x] Cálamo dentro das áreas (22/12): Capela (V3) e Descida Fria (K8), folhas no chão, vai embora no descanso, bilhete, mapa à venda no Santuário
+- [x] Pogo do Machado (22/12): golpe para baixo com preparo de 0,06 s; todo desafio de pogo passa com as três armas (`weapon_pogo_check.gd`)
+- [ ] Elite por área (diretrizes 1.9): uma versão maior e mais rara de um inimigo, guardando um prêmio. Nenhuma existe; proposta para Vila e Cavernas
+- [ ] Testar o recuo de lado ao acertar golpes no ar (ideia da 1.13)
+- [ ] Temas musicais que voltam (1.23): tema do Eco-Vagante e tema do Abismo nas músicas das áreas
 - [ ] Dev: revisar os 4 bilhetes do Cálamo (`data/dialog/bilhete_*.tres`)
 - [x] Build mágica, o resto da família (22/12): Fôlego Arcano (K8), Coração de Eco (K6), Promessa do Parry (Cálamo da Vila); Sede Voraz e Eco Transbordante prontas, sem lugar ainda
 - [ ] Dar lugar à Sede Voraz (elite ou chefe opcional, F3) e ao Eco Transbordante (Vale ou Fortaleza)

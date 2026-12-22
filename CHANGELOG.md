@@ -12,6 +12,11 @@
 - **Sombra do Eco desfazendo-se (SB8):** tira guardada em `assets/source/sombra/` para a Fase 3.
 - `processar_garra.py` agora mantém as linhas que vêm depois da "cling".
 
+### Pogo com o Machado (22/12)
+- **O golpe para baixo do Machado sai em 0,06 s** (era 0,22 s, o preparo dos outros golpes dele, que não mudam). Antes, no
+  fosso da sala 3, era preciso apertar 0,29 s antes de encostar; a espada aceita de 0,05 a 0,26 s. Agora ele aceita de 0,11 a 0,35 s.
+- `WeaponData.down_windup` e o teste `weapon_pogo_check.gd`: os 11 desafios de pogo do jogo passam com as três armas.
+
 ### O Cálamo anda pelo mundo (22/12)
 - **Dentro das áreas, não na entrada:** na Vila, ao pé da torre do sino da Capela (V3); nas Cavernas, só no alto da Descida
   Fria (K8). Folhas de papel no chão levam até ele (V2, V3, K4, K6).

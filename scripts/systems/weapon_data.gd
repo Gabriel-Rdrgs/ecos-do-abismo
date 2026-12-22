@@ -47,6 +47,9 @@ const DEFAULT_ID := &"espada_longa_cinzenta"
 @export var stamina_cost: float = 12.0
 ## Preparo (s) do golpe leve antes de a lâmina sair (espada: 0, sai na hora).
 @export var windup: float = 0.0
+## Preparo (s) do golpe para BAIXO (pogo). Negativo = igual a `windup`. Arma lenta precisa de um menor: o tempo de
+## apertar o pogo tem que ser quase o mesmo com todas (dev, 22/12; tests/weapon_pogo_check.gd).
+@export var down_windup: float = -1.0
 ## Tempo (s) com a hitbox ligada.
 @export var active_time: float = 0.15
 ## Recuperação (s) até poder atacar de novo (entre os golpes do combo).
@@ -135,6 +138,10 @@ const DEFAULT_ID := &"espada_longa_cinzenta"
 ## A cena de misericórdia do Guardião tem um salto (MERCY_LIFT no PlayerVisuals) feito para a espada.
 ## Falso = a arma ainda não tem a cena dela e usa a do chão, sem o salto.
 @export var mercy_lift: bool = true
+
+## Preparo (s) do golpe leve naquela direção.
+func windup_for(direction: Vector2i) -> float:
+	return down_windup if direction == Vector2i.DOWN and down_windup >= 0.0 else windup
 
 ## A arma de id `weapon_id` (data/weapons/<id>.tres), ou null se não existe.
 static func find(weapon_id: StringName) -> WeaponData:

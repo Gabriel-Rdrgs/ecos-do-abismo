@@ -155,9 +155,10 @@ func try_attack() -> void:
     combo_index = combo_index + 1 if continues else 0
     update_attack_area_direction()
 
-    if weapon.windup > 0.0:
+    var windup := weapon.windup_for(attack_direction)
+    if windup > 0.0:
         is_light_windup = true
-        _windup_timer.start(weapon.windup)
+        _windup_timer.start(windup)
         light_windup_started.emit()
         return
     _release_light()

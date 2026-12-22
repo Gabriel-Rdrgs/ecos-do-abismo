@@ -142,6 +142,8 @@ Os pilares estão em ordem de impacto para o nosso jogo agora.
   na hora.
 - **Nós hoje:** os **espinhos já existem** (`scripts/world/spikes.gd`: tiram 85 fixos, devolvem ao último chão seguro,
   aceitam pogo, matam com pouca vida), mas só aparecem na ponte da Vila. Os desafios das outras áreas são só vãos.
+- **Regra (dev, 22/12):** todo desafio de pogo passa com **qualquer arma** (senão o jogador trava): ponha o desafio novo na
+  lista `CASES` de `tests/weapon_pogo_check.gd`.
 - **Regra:** seção 8. A **Trilha dos Penitentes** (`mapa_mundo.md`) é o nosso "desafio mais difícil" de plataforma.
 
 ### 1.11 Movimento como progressão
