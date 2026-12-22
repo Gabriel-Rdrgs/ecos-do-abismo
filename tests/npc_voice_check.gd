@@ -48,6 +48,9 @@ func _run() -> void:
 	check(good, "curta puxa som curto, longa puxa longo, sem repetir")
 	check(int(voice.call("pick", "Oi.", 1, 0)) == 0, "com um som só, repete")
 
+	for name: String in ["liriel", "elowen", "calamo", "nara", "dalia", "vigia", "morador", "vagante_perdido"]:
+		var sounds: Array = voice.call("clips", name)
+		check(sounds.size() == 6 and (sounds[0] as AudioStream).get_length() < 1.0 and (sounds[5] as AudioStream).get_length() < 4.5, "%s: seis murmúrios" % name)
 	var clips: Dictionary = voice.get("_clips")
 	clips["liriel"] = [_clip(0.6), _clip(0.8), _clip(1.4), _clip(1.8)]
 	clips["elowen"] = []

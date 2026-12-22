@@ -1,9 +1,9 @@
 """Arte dos Últimos Ecos, das tiras do dev (E1-E4): 4 quadros (parado, respirando, percebe, de pé virando luz).
 
-Entradas: assets/source/ultimos_ecos/ultimo_eco_<nome>_tira.jpg (fundo magenta).
+Entradas: assets/source/ultimos_ecos/ultimo_eco_<nome>_tira.jpg e ultimo_eco_icone.jpg (fundo magenta).
 Saídas: assets/sprites/world/ultimos_ecos/<nome>.png, 4 quadros lado a lado, 3x do jogo (Sprite2D com escala 0,333);
         o chão fica GROUND_PAD px acima da borda de baixo, igual em todos os quadros.
-        assets/ui/icone_ultimo_eco.png (64x64): o quadro 2 da tira "ajoelhado", até o ícone próprio (E5) chegar.
+        assets/ui/icone_ultimo_eco.png (64x64): o ícone próprio (E5).
 Uso: python3 tools/art/build_last_echoes.py
 """
 from pathlib import Path
@@ -71,5 +71,6 @@ def build_icon(cell: Image.Image) -> None:
 
 if __name__ == "__main__":
     OUT.mkdir(parents=True, exist_ok=True)
-    built = {name: build(name) for name in NAMES}
-    build_icon(built["ajoelhado"][1])
+    for name in NAMES:
+        build(name)
+    build_icon(key_magenta(SRC / "ultimo_eco_icone.jpg"))

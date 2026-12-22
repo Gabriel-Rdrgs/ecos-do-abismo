@@ -19,9 +19,24 @@ OUT = os.path.join(L.ROOT, "assets", "audio", "voz")
 RMS_DB = -18.0
 
 # voz: src e as falas (começo, fim, em s); lp (opcional): passa-baixas em Hz, para quem fala atrás de uma porta.
+# Folga de 40 ms em volta de cada fala: o trim acerta o começo.
 VOICES: dict[str, dict] = {
     "liriel": {"src": "VN1_liriel.mp3", "lines": [(0.0, 0.95), (1.2, 2.75), (3.0, 4.4), (4.62, 8.55), (8.7, 12.65),
                                                   (12.83, 17.0)]},
+    "elowen": {"src": "VN2_elowen.mp3", "lines": [(0.06, 1.55), (1.70, 2.6), (2.72, 3.85), (3.99, 6.75), (6.90, 10.95),
+                                                  (11.06, 14.6)]},
+    "calamo": {"src": "VN3_calamo.mp3", "lines": [(0.0, 2.25), (2.38, 3.3), (3.43, 5.15), (5.26, 7.75), (7.82, 11.35),
+                                                  (11.43, 15.2)]},
+    "nara": {"src": "VN4_nara.mp3", "lines": [(0.0, 0.95), (1.06, 2.5), (2.64, 3.5), (3.65, 6.65), (6.75, 10.0),
+                                              (10.09, 14.4)]},
+    "dalia": {"src": "VN5_dalia.mp3", "lp": 1800.0, "lines": [(0.0, 1.85), (2.02, 2.9), (3.04, 4.45), (4.59, 7.2),
+                                                              (7.31, 10.7), (10.79, 14.6)]},
+    "vigia": {"src": "VN6_vigia.mp3", "lp": 2200.0, "lines": [(0.06, 1.08), (1.11, 2.72), (2.79, 4.98), (5.08, 7.87),
+                                                              (7.94, 11.55), (11.58, 15.9)]},
+    "morador": {"src": "VN7_morador.mp3", "lp": 2600.0, "lines": [(0.0, 0.8), (0.84, 2.0), (2.06, 3.15), (3.19, 5.95),
+                                                                  (6.03, 8.98), (9.03, 12.6)]},
+    "vagante_perdido": {"src": "VN8_vagante_perdido.mp3", "lines": [(0.05, 2.0), (2.15, 3.1), (3.33, 4.9), (5.08, 8.2),
+                                                                    (8.44, 11.6), (11.79, 15.6)]},
 }
 
 

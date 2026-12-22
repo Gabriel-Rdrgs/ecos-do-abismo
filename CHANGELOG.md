@@ -12,6 +12,11 @@
 - **Sombra do Eco desfazendo-se (SB8):** tira guardada em `assets/source/sombra/` para a Fase 3.
 - `processar_garra.py` agora mantém as linhas que vêm depois da "cling".
 
+### Vozes de todos os NPCs e ícone do Último Eco (22/12)
+- Elowen, Cálamo, Nara, Dália, Vigia, moradores da Vila e os Vagantes das Três Batidas agora murmuram, seis sons cada.
+  Dália, Vigia e moradores soam **abafados**, porque falam atrás de portas.
+- Ícone próprio do Último Eco (loja da Liriel e inventário): a figura ajoelhada dentro de uma chama.
+
 ### Vestígios: objetivos, e a voz da Liriel (22/12)
 - A aba "Quem Eles Foram" agora se chama **Vestígios**, e cada inimigo tem um **objetivo** (vencer 30 Ocos, aparar 15
   golpes do Partido...). Cumprido, abre uma segunda lembrança e uma segunda dica. A contagem vai para o save.

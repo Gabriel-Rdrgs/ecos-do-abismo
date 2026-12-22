@@ -263,7 +263,7 @@ Uma fase por sessão, nesta ordem. Fases 1 e 2: bateria completa antes do commit
 - [x] Fase 7D, parte 1: **Três Batidas** (aprovada 22/12): 4 Vagantes perdidos (Ruínas, Vila, Criptas, Poço), casas 4, 9, 12 e 21, presentes, resgatados na Praça (`lost_vagantes_check.gd`) — 22/12
 - [x] Fase 7D: arte definitiva (B1, B2), som da batida (C20) e textos aprovados pelo dev — 22/12
 - [ ] Fase 7D: os outros 8, um ou dois por área nova; o 12º é o filho da Dália (casa 17) e, com ele, a Vila abre o portão
-- [ ] Vozes dos NPCs: Liriel pronta (22/12); faltam Elowen, Cálamo, Nara, Dália, Vigia, moradores e Vagantes (VN2–VN8)
+- [x] Vozes dos NPCs: as 8 no jogo (22/12). Dev: ouvir e dizer se alguma está alta, longa ou abafada demais
 - [x] Fase 7A: Quem Eles Foram, agora **Vestígios**, com objetivos (22/12) — 12 lembranças, aba no inventário e 3 comentários da Elowen
 - [ ] Fase 7C: O Chamado do Sino (aprovado 22/12) — depois do Pântano, com a arte da Ilma
 - [ ] Build mágica (seção 13): Sede da Lâmina primeiro (já aprovada em 16/12), depois a família (Sede Voraz, Coração de Eco, Prece Breve, Fôlego Arcano, Eco Transbordante, Âmbar Arcano, Voz Firme), uma de cada vez com o dev

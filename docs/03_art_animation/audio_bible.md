@@ -177,10 +177,11 @@ cinza, pano, fogo) ou **eco** (a alma: ressonância, reverberação longa, um to
 ### 2.5 Vozes dos NPCs (dev, 22/12)
 Não é dublagem: a cada fala, um **murmúrio curto numa língua inventada**, com o timbre do NPC. Regras:
 1. Cada NPC tem **voz própria** (arquivos `assets/audio/voz/<voz>_<n>.wav`, uns 6), cortada por `tools/audio/build_npc_voices.py` de **uma só geração** para
-   ser sempre a mesma pessoa. NPC novo: um prompt VN em `prompts_faltando.md` e uma linha em `NpcVoice.VOICES`.
+   ser sempre a mesma pessoa. NPC novo: uma voz no Voice Design (modelo: `prompts_faltando.md` no commit 40ccab0) e uma linha em `NpcVoice.VOICES`.
 2. Fala curta usa os murmúrios curtos; longa, os longos; nunca o mesmo duas vezes seguidas. "..." é silêncio.
 3. Avisos do jogo (`> `) não têm voz. Os cristais das Cavernas mantêm o som deles.
 4. Nunca palavra reconhecível, em nenhuma língua.
+5. Quem fala atrás de uma porta (Vila) soa abafado: `lp` em `build_npc_voices.py`.
 
 ### 2.4 Sons guardados (reserva) — sugerir quando o momento chegar
 Sons gerados e aprovados pelo dev que **ainda não têm lugar**. Quem for criar um momento como os descritos abaixo
