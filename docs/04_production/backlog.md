@@ -259,7 +259,7 @@ Uma fase por sessão, nesta ordem. Fases 1 e 2: bateria completa antes do commit
 - [x] Fase 4: perigos (~~dano dos espinhos por faixa, `HazardRespawn`~~ feito 22/12; ~~cristal que cai, cristais cortantes~~ feito 22/12, com a arte e os sons do dev; ~~Cavernas~~ feito 22/12; Santuário fica **sem perigos**, só o desafio do sino (dev, 22/12); a Vila fica com os da Ponte)
 - [x] Fase 5: corridas até os chefes (Âncoras novas nas Ruínas, Vila e Cavernas; ponte-atalho `DropBridge` na sala 7) — 22/12; `boss_run_check.gd`
 - [x] Fase 6: vida nova (fórmula com retorno menor; Últimos Ecos: item, cerimônia, save, inventário, loja e os 4 primeiros lugares) — 22/12; `vitality_check.gd`. Arte (E1–E4) e sons (C19) do dev no jogo; falta só o ícone próprio (E5)
-- [ ] Fase 7: propostas de Registro de Ecos, Ecos Presos e viagem rápida (cada uma aprovada antes)
+- [ ] Fase 7: propostas escritas em `docs/01_game_design/proposta_fase7.md` (22/12), **esperando o dev aprovar**: Quem Eles Foram, As Velas da Liriel, O Chamado do Sino
 - [ ] Build mágica (seção 13): Sede da Lâmina primeiro (já aprovada em 16/12), depois a família (Sede Voraz, Coração de Eco, Prece Breve, Fôlego Arcano, Eco Transbordante, Âmbar Arcano, Voz Firme), uma de cada vez com o dev
 - [ ] Revisar as áreas prontas com os pilares 1.16–1.25 (fronteiras entre áreas, fechadura que mostra a chave, "se travar aqui...", Âncora escondida por área)
 
