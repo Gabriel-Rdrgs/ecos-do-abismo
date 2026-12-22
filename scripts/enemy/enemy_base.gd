@@ -56,6 +56,8 @@ var state_sounds: Dictionary = {}
 ## Fração da postura máxima que um parry tira (1 = quebra na hora; o chefe usa ~1/3).
 @export_range(0.0, 1.0) var parry_posture_ratio: float = 1.0
 @export_group("Golpe de misericórdia")
+## Quem ele foi (id em FallenMemories; vazio = não entra na aba "Quem Eles Foram").
+@export var memory_id: String = ""
 ## Qual cena o player toca ("mercy_" + tipo) e qual reação este inimigo toca.
 @export var mercy_kind: StringName = &"oco"
 ## Distância do player até o inimigo durante a cena (o inimigo é posto lá).
@@ -373,6 +375,7 @@ func _on_mercy_survived() -> bool:
 ## Golpe de misericórdia: o golpe mais pesado do jogo (congela mais, treme mais, faísca dupla).
 func _mercy_feedback() -> void:
 	mercy_struck.emit()
+	FallenMemories.on_mercy(memory_id)
 	AudioManager.play(&"mercy_strike", global_position)
 	GameFeel.hitstop(0.18)
 	GameFeel.shake(9.0, 0.35)
@@ -390,6 +393,7 @@ func _die() -> void:
 		visual.modulate = Color(1, 1, 1, 0.4)
 	_on_died()
 	died.emit()
+	FallenMemories.on_defeated(memory_id)
 	AudioManager.play(death_sound, global_position)
 	GameFeel.hitstop(0.08) # o golpe final pesa um pouco mais
 	GameFeel.shake(4.0, 0.18)

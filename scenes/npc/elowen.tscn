@@ -12,7 +12,7 @@ radius = 100.0
 script = ExtResource("1_npc")
 npc_id = "elowen"
 shop_id = "elowen"
-reaction_flags = PackedStringArray("pergaminho_dardo_errante", "agua_parada")
+reaction_flags = PackedStringArray("pergaminho_dardo_errante", "agua_parada", "lembrancas_ruinas", "lembrancas_vila", "lembrancas_cavernas")
 face_left = true
 idle_times = Array[float]([0.9, 0.7, 1.2, 0.8])
 [node name="Livros" type="Sprite2D" parent="."]

@@ -2,7 +2,8 @@ extends Control
 class_name InventoryPanel
 
 ## Uma aba de itens do inventário (tela InventoryScreen; docs/02_technical/inventario.md, seção 2.4).
-## A tela diz qual aba mostrar em open(player, tab): Consumíveis, Memórias, Objetos ou Habilidades.
+## A tela diz qual aba mostrar em open(player, tab): Consumíveis, Memórias, Objetos, Habilidades
+## ou Quem Eles Foram (os inimigos vencidos: FallenMemories).
 ## À esquerda, uma grade de ícones (5 colunas, com a quantidade no canto); à direita, o selecionado:
 ## ícone, nome, tipo · quantidade, o que faz (descrição), o que é (lore, entre aspas) e uma linha de estado.
 ## Textos: data/items/*.tres e data/consumables/*.tres (ItemCatalog) e data/memories/*.tres (MemoryCatalog).
@@ -21,6 +22,7 @@ const TAB_CONSUMABLES := 0
 const TAB_MEMORIES := 1
 const TAB_OBJECTS := 2
 const TAB_ABILITIES := 3
+const TAB_FALLEN := 4
 
 const COLOR_TEXT := Color(0.86, 0.82, 0.7)
 const COLOR_SECTION := Color(0.55, 0.95, 0.9)
@@ -42,6 +44,7 @@ const EMPTY_TEXT := {
 	TAB_MEMORIES: "Nenhuma memória ainda.",
 	TAB_OBJECTS: "Nada guardado ainda.",
 	TAB_ABILITIES: "Nenhuma habilidade ainda.",
+	TAB_FALLEN: "Ninguém ainda.",
 }
 
 var tab: int = TAB_CONSUMABLES
@@ -358,6 +361,10 @@ func _collect() -> Array[Dictionary]:
 				# painel do elevador, mas aparece em Objetos)
 				if item != null and item.category == ItemData.Category.ABILITY:
 					list.append(_entry(item, "", "Habilidade"))
+		TAB_FALLEN:
+			for id: String in FallenMemories.ALL:
+				if FallenMemories.is_met(id):
+					list.append(_fallen_entry(id))
 	return list
 
 func _entry(item: ItemData, badge: String, kind: String) -> Dictionary:
@@ -385,6 +392,16 @@ func _memory_entry(data: MemoryData) -> Dictionary:
 	return {"id": data.id, "title": data.display_name, "icon": data.icon, "badge": "",
 		"kind": kind + (" · equipada" if equipped else ""), "desc": data.description, "lore": data.lore,
 		"status": "As memórias se trocam numa Âncora.", "marked": equipped, "dim": false}
+
+## Quem o inimigo foi: antes da lembrança, só a figura, o nome e a área.
+func _fallen_entry(id: String) -> Dictionary:
+	var info: Dictionary = FallenMemories.ALL[id]
+	var heard := FallenMemories.is_heard(id)
+	return {"id": id, "title": info["name"], "icon": FallenMemories.portrait(id), "badge": "",
+		"kind": FallenMemories.area_name(id), "desc": info["tip"] if heard else "",
+		"lore": info["words"] if heard else "",
+		"status": "" if heard else "Quebre a postura dele e dê o golpe de misericórdia para ouvir quem ele foi.",
+		"marked": heard, "dim": false}
 
 func _add_cell(entry: Dictionary) -> void:
 	var button := Button.new()

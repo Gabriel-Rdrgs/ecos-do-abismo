@@ -10,18 +10,26 @@ Não é dublagem: a cada fala, o NPC solta **um murmúrio curto numa língua inv
 Trocado em 22/12: o plano era usar o Sound Effects, mas o **Voice Design** é melhor. Ele cria a voz do personagem e a
 **guarda**: dá para gerar mais falas depois, sempre com a mesma pessoa. (Sem duração no prompt: aqui quem manda é o texto.)
 
-**Como fazer, por NPC:**
-1. No ElevenLabs, abra **Voices → My Voices → Add a new voice → Voice Design**.
-2. No campo da **descrição** (prompt), cole o bloco 1. No campo do **texto de amostra**, cole o bloco 2.
-3. Gere: saem **três vozes**. Ouça e escolha. Nenhuma boa? Gere de novo.
-4. **Salve** a escolhida com o nome do código (ex.: `VN1_liriel`).
-5. Abra o **Text to Speech**, escolha essa voz, cole o **mesmo texto** (bloco 2), gere e **baixe**.
-6. Mande no chat. Eu corto as seis frases e coloco no jogo.
+**Parte 1: criar a voz (uma vez por NPC)**
+1. Entre em elevenlabs.io e, no menu da esquerda, clique em **Voices**.
+2. Clique no botão de criar voz (**Add a new voice** ou **Create Voice**; o nome muda conforme a versão do site) e
+   escolha **Voice Design**. Não é *Clone*: clonar pede uma gravação de alguém.
+3. Há duas caixas. Na **descrição da voz** (Prompt), cole o bloco 1. No **texto de amostra** (Preview text), cole o
+   bloco 2. Se o texto estiver em automático (*Auto-generate*), desligue para poder colar.
+4. Clique em **Generate**. Saem **três versões**; ouça as três. Nenhuma boa? Gere de novo.
+5. Escolha uma, dê o nome do código (ex.: `VN1_liriel`) e **salve**.
+
+**Parte 2: gravar as falas**
+6. No menu da esquerda, abra **Text to Speech**.
+7. No seletor de voz, escolha a que você salvou (em *My Voices*).
+8. Cole o **mesmo bloco 2**, gere e clique no ícone de **baixar**.
+9. Mande o arquivo no chat. Eu corto as seis falas e coloco no jogo.
 
 - **Boa:** pausa clara entre as linhas, nenhuma palavra reconhecível, a emoção certa.
 - **Pausas curtas demais:** ponha uma linha com `...` entre as frases.
-- **Animada ou "de locutor" demais:** baixe a *Stability* e gere outra vez.
-- **Antes de vender o jogo:** o uso comercial depende do plano pago. Confira na página de preços e me diga o plano.
+- **"De locutor" demais:** baixe a *Stability* e gere outra vez.
+- **Plano (conferir em elevenlabs.io/pricing):** segundo sites de terceiros, o grátis guarda só **3 vozes** e **não permite
+  uso comercial**; o Starter guarda 10 (cabem as 8). Dá para testar no grátis e gerar as finais no pago.
 - **Ordem:** Liriel primeiro, para testar no jogo; depois Elowen e Cálamo.
 
 ### VN1. Irmã Liriel — `VN1_liriel`

@@ -32,6 +32,7 @@ size = Vector2(30, 30)
 collision_layer = 0
 collision_mask = 16
 script = ExtResource("1_boss")
+memory_id = "carrasco"
 tier = 1
 threat = 3
 death_sound = &""

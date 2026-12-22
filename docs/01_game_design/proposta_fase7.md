@@ -26,7 +26,7 @@ Régua usada (dev, 22/12): se a ideia só existe porque o Hollow Knight tem, ela
 - **Cuidado:** a frase é de quem a pessoa foi, nunca da morte como alívio (`guia_de_escrita.md`).
 - **Código:** marca por inimigo no save, sinal da misericórdia (`mercy_struck`), dados em `data/`, aba no `inventory_panel.gd`.
 
-### As 12 frases (22/12, **para o dev aprovar**)
+### As 12 frases (**aprovadas** 22/12, feitas)
 Cada uma diz quem a pessoa era, por um gesto ou um ofício. Nenhuma fala da morte como alívio.
 
 | Inimigo | Frase |
@@ -45,6 +45,7 @@ Cada uma diz quem a pessoa era, por um gesto ou um ofício. Nenhuma fala da mort
 | Cristal Vivo (chefe) | "Somos muitos aqui. Cada um lembra um pedaço da mesma canção." |
 
 **Exceção:** o Prisma Vigia e o Reflexo não têm postura, então não recebem misericórdia. A frase deles aparece na 1ª vitória.
+Os **chefes** também falam ao cair, e não no meio da luta: eles não voltam, e a frase se perderia para quem não desse a misericórdia.
 
 ## B. As Velas da Liriel
 **O problema da ideia original:** almas presas para soltar, com prêmio de um NPC, são as larvas do HK. E agora repetem os

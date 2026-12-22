@@ -12,6 +12,13 @@
 - **Sombra do Eco desfazendo-se (SB8):** tira guardada em `assets/source/sombra/` para a Fase 3.
 - `processar_garra.py` agora mantém as linhas que vêm depois da "cling".
 
+### Fase 7A — Quem Eles Foram (22/12)
+- **O golpe de misericórdia revela a última lembrança do inimigo**, embaixo na tela, uma vez para cada um. Chefes, Prisma
+  Vigia e Reflexo falam ao cair.
+- Aba nova no inventário, **Quem Eles Foram**: vencer mostra figura, nome e área; ouvir a lembrança abre a frase e uma dica de luta.
+- A Elowen comenta quando as lembranças de uma área estão completas (Ruínas, Vila, Cavernas).
+- Frases longas na tela agora quebram em duas linhas (vale também para os Últimos Ecos e as Três Batidas).
+
 ### Arte das Três Batidas e vozes dos NPCs (22/12)
 - Três Batidas com a arte e o som do dev: o Vagante batendo, percebendo e de pé; quatro figuras diferentes descansando na
   Praça; cinco batidas gravadas que se revezam.

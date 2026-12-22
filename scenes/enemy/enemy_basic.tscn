@@ -181,6 +181,7 @@ _data = {
 collision_layer = 0
 collision_mask = 16
 script = ExtResource("1_basic")
+memory_id = "oco"
 tier = 0
 threat = 1
 fade_on_death = false

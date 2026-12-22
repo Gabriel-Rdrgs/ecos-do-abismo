@@ -23,6 +23,7 @@ size = Vector2(84, 56)
 collision_layer = 0
 collision_mask = 16
 script = ExtResource("1_5buet")
+memory_id = "lapidario"
 tier = 1
 threat = 3
 death_sound = &"lapidario_death"

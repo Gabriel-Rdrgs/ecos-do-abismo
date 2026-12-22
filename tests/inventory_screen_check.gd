@@ -4,7 +4,7 @@ extends SceneTree
 ## Como rodar (na raiz do projeto):
 ##     godot --headless --path . -s res://tests/inventory_screen_check.gd
 ## Confere:
-## - 5 abas; F avança, R volta, RB/LB no controle; o direcional do controle não troca de aba;
+## - 6 abas; F avança, R volta, RB/LB no controle; o direcional do controle não troca de aba;
 ## - aba Consumíveis: a Lasca de Âmbar primeiro (mesmo fora do cinto), depois os consumíveis que tem;
 ## - confirmar tira do cinto / põe no 1º espaço vazio; cinto cheio: escolhe o espaço com ← / →
 ##   (confirmar troca, Esc cancela sem fechar a tela);
@@ -21,7 +21,7 @@ const LAMP := "sebo_de_lampadario"
 const TAB_MEMORIES := 1
 const TAB_OBJECTS := 2
 const TAB_ABILITIES := 3
-const TAB_MAP := 4
+const TAB_MAP := 5
 var fails := 0
 
 func check(cond: bool, msg: String) -> void:

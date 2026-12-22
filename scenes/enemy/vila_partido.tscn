@@ -7,6 +7,7 @@
 
 [node name="VilaPartido" instance=ExtResource("1_base")]
 script = ExtResource("2_partido")
+memory_id = "partido"
 tier = 1
 threat = 1
 death_sound = &"partido_death"

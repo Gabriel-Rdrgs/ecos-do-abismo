@@ -25,6 +25,7 @@ size = Vector2(80, 44)
 collision_layer = 0
 collision_mask = 16
 script = ExtResource("1_u0ttg")
+memory_id = "golem"
 tier = 1
 threat = 2
 death_sound = &"golem_death"

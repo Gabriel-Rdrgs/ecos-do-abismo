@@ -10,16 +10,22 @@ const HOLD: float = 5.0
 const COLOR_WORDS := Color(0.86, 0.98, 0.95)
 const COLOR_WHO := Color(0.5, 0.85, 0.8)
 
+var delay: float = 0.0 # espera antes de aparecer (s)
 var words: Label
 var who: Label
 
 static func show_for(player: Player, echo_id: String) -> LastEchoWords:
 	return show_text(player, LastEchoes.words(echo_id), LastEchoes.who(echo_id))
 
-## A mesma tela para outra voz (os Vagantes das Três Batidas).
-static func show_text(player: Player, text: String, speaker: String) -> LastEchoWords:
+## A mesma tela para outra voz (Três Batidas, Quem Eles Foram). Uma frase por vez: a nova tira a anterior.
+static func show_text(player: Player, text: String, speaker: String, wait: float = 0.0) -> LastEchoWords:
+	var old := player.get_node_or_null("LastEchoWords")
+	if old != null:
+		player.remove_child(old)
+		old.queue_free()
 	var screen := LastEchoWords.new()
 	screen.name = "LastEchoWords"
+	screen.delay = wait
 	screen._build(text, speaker)
 	player.add_child(screen)
 	return screen
@@ -27,6 +33,12 @@ static func show_text(player: Player, text: String, speaker: String) -> LastEcho
 func _build(text: String, speaker: String) -> void:
 	layer = 5
 	words = _line("\"%s\"" % text, 30, COLOR_WORDS, -150.0)
+	# frase longa quebra em duas linhas e cresce para cima, sem encostar nas bordas
+	words.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	words.vertical_alignment = VERTICAL_ALIGNMENT_BOTTOM
+	words.offset_left = 90.0
+	words.offset_right = -90.0
+	words.offset_top = -200.0
 	who = _line("— " + speaker, 22, COLOR_WHO, -106.0)
 
 func _line(text: String, size: int, color: Color, top: float) -> Label:
@@ -48,6 +60,8 @@ func _line(text: String, size: int, color: Color, top: float) -> Label:
 
 func _ready() -> void:
 	var tween := create_tween()
+	if delay > 0.0:
+		tween.tween_interval(delay)
 	tween.tween_property(words, "modulate:a", 1.0, FADE)
 	tween.tween_property(who, "modulate:a", 1.0, FADE)
 	tween.tween_interval(HOLD)
