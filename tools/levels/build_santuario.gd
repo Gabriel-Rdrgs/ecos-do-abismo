@@ -167,6 +167,9 @@ func _run() -> void:
 	deco("estatua_colosso.png", cx(48), fy(8), true)
 	hang("deco_estandarte.png", cx(20), fy(-2))
 	fireflies(Vector2(cx(80) + 16.0, fy(14) - 60.0), Vector2(150, 80), 6) # o fundo da Fenda, no escuro (vão: colunas 77–83)
+	# Fronteira (diretrizes HK, 1.17; dev, 22/12): os cristais das Cavernas já nascem deste lado, mais perto da porta mais altos.
+	for c: Array in [[78, 14, "cristal_pequeno"], [87, 8, "cristal_pequeno"], [91, 8, "cristal_medio"], [94, 8, "cristal_grande"]]:
+		_cavernas_crystal(cx(c[0]) + 16.0, fy(c[1]), c[2])
 	_cavernas_portal("PortalDasCavernas", cx(96) + 56.0, fy(8), 1)
 	finish("santuario_04_fenda.tscn", 96, fy(-2.5), fy(14.5))
 
@@ -229,6 +232,10 @@ func _run() -> void:
 	hang("deco_estandarte.png", cx(10), fy(-48)) # sob o andar da Vila
 	hang("deco_sineta.png", cx(16), fy(-48))
 	bell_ring(_last_decor(), "pendurado", &"sineta", 0.4)
+	# Fronteira (diretrizes HK, 1.17; dev, 22/12): perto da porta da Vila, as coisas de quem fugiu para lá e parou aqui.
+	_vila_prop("deco_carroca", cx(6), fy(-49))
+	_vila_prop("deco_barril", cx(8) + 16.0, fy(-49))
+	_vila_prop("deco_lenha", cx(3), fy(-49))
 	finish("santuario_05_torre.tscn", 48, fy(-66.5), fy(8))
 	quit()
 
@@ -471,6 +478,25 @@ func _santuario_door_depth(node_name: String, x: float, floor_y: float, near_sid
 	d.set("front_tint", Color(1.0, 0.99, 0.96, 1.0))
 	d.set("shadow_width", 128.0)
 	own(d, room.get_node("DecorBack"))
+
+## Cristal das Cavernas (CavernasCrystalCluster) nas salas da fronteira, atrás do player.
+func _cavernas_crystal(x: float, floor_y: float, art: String) -> void:
+	var n := Node2D.new()
+	n.name = "CristalDaFronteira%d" % (room.find_children("CristalDaFronteira*", "", true, false).size() + 1)
+	n.set_script(load("res://scripts/world/cavernas_crystal_cluster.gd"))
+	n.position = Vector2(x, floor_y)
+	own(n, room.get_node("DecorBack"))
+	n.set("texture", load("res://assets/sprites/world/cavernas/%s.png" % art))
+
+## Objeto de cenário da Vila (arte no dobro do tamanho), em pé no chão, atrás do player.
+func _vila_prop(art: String, x: float, floor_y: float) -> void:
+	var s := Sprite2D.new()
+	s.name = "Vila" + art.to_pascal_case()
+	s.texture = load("res://assets/sprites/world/vila/%s.png" % art)
+	s.offset = Vector2(0, -s.texture.get_height() / 2.0)
+	s.position = Vector2(x, floor_y + 2.0)
+	s.scale = Vector2(0.5, 0.5)
+	own(s, room.get_node("DecorBack"))
 
 ## Portal pintado de pedra e cristal (arco_cavernas.png) encostado rente à parede leste da S4.
 func _cavernas_portal(node_name: String, x: float, floor_y: float, near_side: int) -> void:

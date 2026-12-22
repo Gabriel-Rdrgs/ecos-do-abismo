@@ -12,6 +12,11 @@
 - **Sombra do Eco desfazendo-se (SB8):** tira guardada em `assets/source/sombra/` para a Fase 3.
 - `processar_garra.py` agora mantém as linhas que vêm depois da "cling".
 
+### Revisão das áreas prontas (22/12)
+- **Fronteiras:** na Fenda Leste (S4) nascem cristais que crescem até a porta das Cavernas; na Torre do Sino (S5), perto da
+  porta da Vila, a carroça, o barril e a lenha de quem fugiu. O jogador percebe a área nova antes de entrar.
+- `docs/01_game_design/revisao_areas_prontas.md`: o que cumpre, o que mudou, o que fazer com o Pântano e "se travar aqui, ele pode...".
+
 ### Build mágica — o resto da família (22/12)
 - **Fôlego Arcano** (1 espaço): conjurar não gasta stamina. Cavernas, Descida Fria (K8), atrás de uma parede rachada.
 - **Coração de Eco** (3 espaços): magias +30% de dano e projéteis 25% maiores; golpes de arma −10%. Cavernas, Salão dos
