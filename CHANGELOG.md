@@ -12,6 +12,11 @@
 - **Sombra do Eco desfazendo-se (SB8):** tira guardada em `assets/source/sombra/` para a Fase 3.
 - `processar_garra.py` agora mantém as linhas que vêm depois da "cling".
 
+### Correção — preso à direita do altar, na Câmara da Visão (22/12)
+- Sala 9 das Ruínas: o altar do Dash tem 4 blocos de altura e o pulo sobe ~3,5. À esquerda há um degrau, mas quem caía
+  à direita não tinha por onde sair, nem com o Dash. Agora há um degrau de 1 bloco de largura desse lado. É estreito
+  de propósito: a saída (o beiral da direita) continua pedindo o Dash. Teste: `ruinas_v2_route_check` (sala 9).
+
 ### Diretrizes HK, Fase 4b — perigos das Cavernas (22/12)
 - **Cristais cortantes** (`scenes/world/cutting_crystals.tscn`): os espinhos das Cavernas, em vermelho-alaranjado
   (cor de perigo, diferente dos cristais teal do cenário). Mesma regra: dano da faixa, volta ao chão seguro, pogo.

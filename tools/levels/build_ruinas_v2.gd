@@ -357,6 +357,8 @@ func _run() -> void:
 	#    direita: a subida para o poço (Escada do Peregrino, Santuário) pede o dash no ar (vão de 7 até o
 	#    beiral da linha 0; do chão ele fica alto demais). Segredo: o beiral alto da esquerda (linha -2,
 	#    cols 0-4), a 5 tiles do altar e 2 linhas acima (o pulo sozinho não chega), encosta numa parede falsa; atrás, riscos de quem treinava o dash (lore; as Ruínas têm um Veio de Âmbar só, na sala 7).
+	#    Degrau da direita (22/12): o altar tem 4 tiles e o pulo sobe ~3,5; sem ele, quem caía desse lado ficava
+	#    preso. Tem 1 tile de largura (col 13) de propósito: mais largo, o beiral sairia sem o Dash.
 	#    A Lança Cristalina foi para o nicho secreto da sala 6. A passagem da direita, que levava ao
 	#    "Fim da demonstração", fechou (dev, 16/12).
 	begin("Ruinas09Visao")
