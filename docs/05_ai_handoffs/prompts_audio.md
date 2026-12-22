@@ -613,6 +613,91 @@ Seamless loop of cold wind crossing a ruined battlefield of giant statues: long 
 
 ---
 
+## AB. A abertura sem texto (22/12)
+Feitos sob medida para cada plano de `proposta_abertura_sem_texto.md`. **O coração fica como está** (o dev aprovou). Estes substituem
+Q1, Q3, Q4, Q6 e Q10 a Q13 **na abertura**; os outros Q esperam a decisão sobre a intro antiga. Gere 2 a 4 de cada; comece pelos ⭐.
+AB10 e AB11 são laços (marque *loop*).
+
+### AB1 ⭐. `AB1_abertura_luz_pousa` · **5 s** · força 0,5
+Onde: plano 2: a luz cai e pousa na palma (toca aos 3,6 s).
+```
+A tiny living light falling slowly through a vast dark abyss and landing softly on a palm of stone: a faint glassy shimmer drifting down, almost nothing, then after three and a half seconds one small warm crystalline touch with a long deep cavern echo. Intimate, sacred, lonely. No music, no melody, no voice. 5 seconds.
+```
+
+### AB2. `AB2_abertura_mao_fecha` · **4 s** · força 0,6
+Onde: plano 2: os dedos de pedra se fecham.
+```
+A colossal stone hand closing its fingers very slowly and gently: deep low granite grinding, tiny dry cracks, a little dust and grit trickling down. Enormous but tender, close and quiet. No impact, no music, no voice. 4 seconds.
+```
+
+### AB3 ⭐. `AB3_abertura_colosso_suspiro` · **6 s** · força 0,5
+Onde: plano 3: o Colosso ergue o olhar e fecha os olhos.
+```
+An ancient giant made of stone taking one slow deep breath and letting it go in grief: air moving through a cavernous chest, faint rock creaking, the exhale trembling and fading into silence. One breath only, very low, not a monster, not a growl. No words, no music. 6 seconds.
+```
+
+### AB4. `AB4_abertura_vozes_coracao` · **7 s** · força 0,5
+Onde: plano 4: todos dão a sua luz ao coração.
+```
+Hundreds of soft human whispers flowing inward toward one point in the dark: men, women and children breathing half-forgotten words, unintelligible, slowly gathering closer and denser, warm at first and uneasy at the end. No understandable words, no melody, no music. 7 seconds.
+```
+
+### AB5 ⭐. `AB5_abertura_rachadura` · **1 s** · força 0,7
+Onde: plano 5: a rachadura cresce (gere 4 diferentes).
+```
+A single deep crack splitting through a huge block of crystal under pressure: sharp dry snap, a low stone thud beneath it, small glass splinters settling. Dangerous, heavy, close. One crack only. No music, no voice. 1 second.
+```
+
+### AB6. `AB6_abertura_suga` · **2 s** · força 0,6
+Onde: plano 5: tudo é sugado antes do silêncio.
+```
+All the air and sound of an immense cavern being sucked into one point: reversed low wind rising fast, glass trembling, a growing sub rumble, then cut abruptly to total silence. No impact at the end, no music, no voice. 2 seconds.
+```
+
+### AB7 ⭐. `AB7_abertura_olho_abre` · **1,5 s** · força 0,6
+Onde: plano 6: o olho se abre no silêncio.
+```
+A gigantic eye opening suddenly in total silence: a wet heavy eyelid peeling apart mixed with thin crystal scraping, then one very low sub pulse that dies at once. Close, wrong, frightening. No scream, no music, no voice. 1.5 seconds.
+```
+
+### AB8 ⭐. `AB8_abertura_grito` · **6 s** · força 0,4
+Onde: plano 7: o grito.
+```
+A being made of thousands of memories screaming with every mouth it remembers: a huge dissonant wail of men, women and children together, breaking into shattering crystal and collapsing stone, then a long empty reverb. Terrifying and heartbreaking, not a monster roar. No words, no music. 6 seconds.
+```
+
+### AB9. `AB9_abertura_colossos_caem` · **5 s** · força 0,6
+Onde: plano 7: os Colossos caem.
+```
+Several stone giants falling to their knees far away in the dark, one after another: three enormous muffled ground-shaking impacts at uneven intervals, rubble sliding, dust settling into silence. No voices, no music. 5 seconds.
+```
+
+### AB10. `AB10_abertura_vento_estatua` · **15 s** · força 0,5
+Onde: plano 8: só a cinza e o estandarte (laço).
+```
+Seamless loop of a cold low wind crossing an empty ruined battlefield: long soft gusts, fine ash brushing over stone, a torn heavy cloth banner moving now and then. Desolate, still, very quiet. No birds, no voices, no melody, no sudden sounds. 15 seconds.
+```
+
+### AB11. `AB11_abertura_fundo_abismo` · **15 s** · força 0,5
+Onde: planos 2 a 5 e 9: o ar do Abismo (laço).
+```
+Seamless loop of the air inside a bottomless stone abyss: a very low hollow drone breathing slowly in and out, distant water drops far below, faint trembling rock. Dark, wide, calm. No melody, no voices, no sudden sounds. 15 seconds.
+```
+
+### AB12. `AB12_abertura_brasa_reacende` · **3 s** · força 0,5
+Onde: plano 9: a brasa quase apaga e volta (acende aos 1,5 s).
+```
+A tiny ember almost dying in the dark, then catching again: a weak fading crackle, one and a half seconds of near silence, then a soft low breath of flame returning with a faint glassy glow. Fragile, hopeful, small. No whoosh, no music, no voice. 3 seconds.
+```
+
+### AB13. `AB13_abertura_capa_vento` · **8 s** · força 0,5
+Onde: plano 10: a capa do Vagante ao vento.
+```
+A heavy torn cloak moving in a cold night wind on an open plain, heard from close by: slow cloth folds flapping softly, loose threads, long low gusts in the distance. Lonely and steady. No footsteps, no birds, no music, no voice. 8 seconds.
+```
+
+---
+
 ## EV. Última Vigília (elite da Vila, 22/12)
 Ferro velho, cinza e fogo. Os demais (passo, apanhar) usam os do Vagante Partido.
 
