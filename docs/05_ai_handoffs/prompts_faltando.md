@@ -1,7 +1,6 @@
 # O que falta gerar (22/12/2026)
 
-**Pendentes:** as **vozes dos NPCs** (VN1–VN8, abaixo). **Opcional, o E5:** o ícone dos Últimos Ecos; hoje é a figura
-ajoelhada (E1) reduzida, e funciona (salve em `assets/source/ultimos_ecos/`).
+**Nada pendente.** O próximo pedido de arte ou som entra aqui.
 
 ---
 
