@@ -40,6 +40,10 @@ grande (chefe vencido, Colosso, cutscene), veja os **sons guardados** (`audio_bi
 - Prioridade: jogabilidade testável > legibilidade > feedback > beleza > sofisticação.
 - Nunca redefina a visão macro do jogo sozinho. Decisões de design vão para o desenvolvedor.
 - Faça commits pequenos, com mensagem clara. Não faça commit de código que não abre no Godot.
+- **Branches (dev, 22/12):** trabalhe e faça commit **direto na `master`** (`git pull` antes, `git push` depois). Só
+  existem dois branches: `master` e `feat/pantano` (só o trabalho do Pântano). Não crie outros sem o dev pedir; se a
+  ferramenta abrir a sessão num branch próprio, leve o trabalho para a `master` e avise o dev do branch que sobrou.
+  Nunca use force-push na `master`.
 - Ao concluir: marque o item no `backlog.md`, registre no `CHANGELOG.md` e atualize `tech_design.md` se a estrutura mudou.
 - Não mexa em arquivos `.uid` e `.import` manualmente.
 - Se algo for ambíguo, pergunte antes de implementar.
