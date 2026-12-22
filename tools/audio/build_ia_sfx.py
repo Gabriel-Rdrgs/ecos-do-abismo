@@ -249,6 +249,16 @@ CUTS: dict[str, dict] = {
                         "fade": 0.08, "ref": "rec_reflexo_appear_1"},
     "ia_cristal_shatter": {"src": "C18_cristal_quebra_v1.wav", "start": 0.0, "dur": 0.98, "hp": 0.0, "half_life": 0.0,
                            "fade": 0.25, "ref": "rec_reflexo_shatter_1"},
+    # C19 (ElevenLabs, 22/12): Últimos Ecos. Presença: laço de 4 s; a respiração some em ~2,6 s e volta, então o laço
+    # começa nesse silêncio e a emenda do arquivo (fim com começo) fica no meio, cruzada em 60 ms. Levantar: pano e
+    # suspiro de 0,05 a 0,65 s. Entrar em você: chega forte em 0 s, a batida do coração em 0,3 s, a ressonância some.
+    "ia_eco_presenca": {"src": "C19_eco_presenca_v1.wav", "hp": 0.0, "half_life": 0.0, "fade": 0.02, "ref": "eco_recover",
+                        "parts": [{"start": 2.6, "dur": 1.4, "at": 0.0, "fade_out": 0.06},
+                                  {"start": 0.0, "dur": 2.6, "at": 1.34, "fade_in": 0.06}]},
+    "ia_eco_levanta": {"src": "C19_eco_levanta_v1.wav", "start": 0.04, "dur": 0.72, "hp": 0.0, "half_life": 0.0,
+                       "fade": 0.12, "ref": "item_get"},
+    "ia_eco_absorve": {"src": "C19_eco_absorve_v1.wav", "start": 0.0, "dur": 1.98, "hp": 0.0, "half_life": 0.0,
+                       "fade": 0.5, "ref": "eco_recover"},
 }
 
 

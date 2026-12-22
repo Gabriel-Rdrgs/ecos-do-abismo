@@ -1,7 +1,7 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://scripts/world/last_echo_pickup.gd" id="1_pick"]
-[ext_resource type="Texture2D" path="res://assets/sprites/player/ecovagante_sheet.png" id="2_tex"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/ultimos_ecos/ajoelhado.png" id="2_tex"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_pick"]
 radius = 16.0
@@ -20,14 +20,21 @@ shape = SubResource("CircleShape2D_pick")
 
 [node name="Visual" type="Node2D" parent="."]
 
-[node name="Sprite2D" type="Sprite2D" parent="Visual"]
+[node name="Figure" type="Sprite2D" parent="Visual"]
 position = Vector2(0, 23)
 scale = Vector2(0.333, 0.333)
 texture = ExtResource("2_tex")
-offset = Vector2(0, -137.5)
-hframes = 6
-vframes = 22
-frame = 52
+offset = Vector2(0, -102)
+hframes = 4
+
+[node name="Over" type="Sprite2D" parent="Visual"]
+modulate = Color(1, 1, 1, 0)
+position = Vector2(0, 23)
+scale = Vector2(0.333, 0.333)
+texture = ExtResource("2_tex")
+offset = Vector2(0, -102)
+hframes = 4
+frame = 1
 
 [node name="Glow" type="CPUParticles2D" parent="Visual"]
 position = Vector2(0, 6)
@@ -43,3 +50,9 @@ initial_velocity_max = 12.0
 scale_amount_min = 1.5
 scale_amount_max = 2.5
 color_ramp = SubResource("Gradient_glow")
+
+[node name="Presence" type="AudioStreamPlayer2D" parent="."]
+volume_db = -14.0
+max_distance = 420.0
+attenuation = 1.6
+bus = &"Ecos"

@@ -12,6 +12,13 @@
 - **Sombra do Eco desfazendo-se (SB8):** tira guardada em `assets/source/sombra/` para a Fase 3.
 - `processar_garra.py` agora mantém as linhas que vêm depois da "cling".
 
+### Últimos Ecos com a arte e os sons do dev (22/12)
+- **Figuras próprias** (E1–E4, `tools/art/build_last_echoes.py`): na Vila ele está de testa na parede do fundo e se vira;
+  nas Ruínas, sentado, aponta o caminho; nas Cavernas, oferece a corda. A figura ajoelhada fica para as próximas áreas
+  e virou o ícone, até o E5 chegar.
+- **Sons** (C19): a presença dele se ouve de perto (ajuda a achar o nicho), o suspiro ao se levantar e a batida do
+  coração quando a luz entra em você. As quatro frases foram aprovadas pelo dev.
+
 ### Diretrizes HK, Fase 6 — vida nova e Últimos Ecos (22/12)
 - **Fórmula da vida:** o Vigor rende +20 até 20, +10 de 21 a 35 e +4 depois (`PlayerStats.vigor_hp`). Com o Vigor
   inicial (12) a vida continua 340. Saves com Vigor acima de 20 perdem um pouco de vida.
@@ -21,7 +28,7 @@
   o dev achou parecido demais com o Hollow Knight; o total de vida é o mesmo. Quem salvou com estilhaços não os leva.
 - **Os 4 primeiros lugares** (aprovados pelo dev): Ruínas sala 1, nicho no alto da parede (Garra); Santuário, com a
   Liriel, por 800 de Eco para as velas; Vila V1, dentro da muralha (parede rachada); Cavernas K6, prateleira alta (pulo + dash).
-- A sala 1 das Ruínas ganhou 8 linhas de céu em cima. Arte e sons são provisórios (pedidos em `prompts_faltando.md`).
+- A sala 1 das Ruínas ganhou 8 linhas de céu em cima. 
 - Teste novo: `tests/vitality_check.gd`.
 
 ### Diretrizes HK, Fase 5 — corridas da Âncora até os chefes (22/12)

@@ -49,6 +49,11 @@ func _catalog() -> void:
 	var all: Dictionary = (load("res://scripts/systems/last_echoes.gd") as GDScript).get("ALL")
 	for id: String in all:
 		check(str(all[id]["who"]) != "" and str(all[id]["words"]).length() in range(20, 121), "%s: tem nome e uma frase curta" % id)
+		check(all[id].has("sheet") == (id != "santuario_liriel"), "%s: figura própria (a da Liriel não fica no mundo)" % id)
+	var lib: GDScript = load("res://scripts/systems/last_echoes.gd")
+	for id: String in all.keys() + ["area_nova"]:
+		var tex: Texture2D = lib.call("sheet", id)
+		check(tex != null and tex.get_size() == Vector2(672, 216), "%s: a tira tem 4 quadros de 168x216" % id)
 
 func _ids(n: int) -> Array[String]:
 	var ids: Array[String] = []
@@ -111,6 +116,9 @@ func _vila() -> void:
 	for i in 5:
 		await _tap("attack")
 		await _wait(0.5)
+	var echo := current_scene.get_node("Items/UltimoEco1")
+	var presence := echo.get_node("Presence") as AudioStreamPlayer2D
+	check(presence.playing and (presence.stream as AudioStreamWAV).loop_mode == AudioStreamWAV.LOOP_FORWARD, "V1: a presença dele se ouve, em laço")
 	check(await _grab("move_left", 1.5), "V1: quebrada a parede, o Último Eco está na muralha")
 	await _wait(2.0)
 	check(not paused, "V1: depois da cerimônia o jogo volta")

@@ -115,6 +115,7 @@ Decisões do dev (21/12):
 | `sombra_windup` | ia_sombra_voice (mais baixo) | IA (ElevenLabs, V6) | aviso dos dois golpes da Sombra |
 | `sombra_swing`, `sombra_lunge` | ia_heavy_swing, ia_dash | IA (ElevenLabs, C6/C3) | de propósito: os golpes dela são o eco dos do próprio Vagante |
 | `queda_cristal_warn`, `queda_cristal_fall`, `queda_cristal_shatter` | ia_cristal_warn, ia_cristal_fall, ia_cristal_shatter | IA (ElevenLabs, C18) | cristal que cai (Cavernas) |
+| `ultimo_eco_levanta`, `ultimo_eco_absorve`; a presença é um laço no `LastEchoPickup` | ia_eco_levanta, ia_eco_absorve, ia_eco_presenca | IA (ElevenLabs, C19) | Últimos Ecos |
 | `vila_rajada` | cine_whoosh | sintetizado | cine_whoosh |
 | `axe_swing` | axe_swing_1, axe_swing_2 | gravação CC0 | — |
 | `axe_heavy_swing` | axe_heavy_swing | gravação CC0 | — |

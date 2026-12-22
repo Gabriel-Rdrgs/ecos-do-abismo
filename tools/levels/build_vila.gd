@@ -57,7 +57,7 @@ func _run() -> void:
 	# Último Eco (Fase 6, dev 22/12): nicho dentro da muralha; a parede rachada dá para o adarve
 	room.get_node("ParedeRachada1").set("secret_rect", Rect2i(54, 4, 3, 2))
 	niche_back(54, 4, 4, 2)
-	last_echo("vila_muralha", 1)
+	last_echo("vila_muralha", -1) # de testa na parede do fundo, de costas para quem quebra a rachada
 	room.get_node("DecorBack").move_child(room.get_node("DecorBack/SustentacaoPoterna"), -1)
 	moth(12, 7) # atraída pelas janelas acesas da primeira casa
 	var f_v1_a := facade(8, 12, 8.5, 3)

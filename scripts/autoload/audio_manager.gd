@@ -190,6 +190,10 @@ const SOUNDS: Dictionary = {
 	&"guardiao_death": { "files": ["ia_guardiao_death"], "volume": 1.0 },
 	&"guardiao_energy": { "files": ["ia_guardiao_energy"], "volume": 1.5 },
 	&"guardiao_wave": { "files": ["ia_guardiao_wave"], "volume": -2.0, "pitch": 0.04 },
+	# Últimos Ecos (C19, ElevenLabs): ele se levanta (suspiro e pano) e entra em você (batida do coração e vidro).
+	# A presença (ia_eco_presenca) é um laço no próprio LastEchoPickup.
+	&"ultimo_eco_levanta": { "files": ["ia_eco_levanta"], "volume": 0.0 },
+	&"ultimo_eco_absorve": { "files": ["ia_eco_absorve"], "volume": 0.0 },
 	&"eco_recover": { "files": ["ia_eco_recover"], "volume": 2.5 },
 	# Sombra do Eco (Fase 3 das diretrizes HK, ainda sem a luta): voz do preparo e o desfazer (V6, ElevenLabs)
 	&"sombra_voice": { "files": ["ia_sombra_voice"], "volume": -4.0, "pitch": 0.05 },
