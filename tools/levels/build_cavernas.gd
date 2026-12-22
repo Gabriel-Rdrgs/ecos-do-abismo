@@ -93,7 +93,8 @@ func _run() -> void:
 	own(nara_crystal, room)
 	finish("cavernas_03_poco.tscn", 32, fy(-50.5), fy(9.5))
 
-	# K4. Laboratório: o cruzamento do braço de baixo. Nara num canto, o cristal
+	# K4. Laboratório: o cruzamento do braço de baixo, com a Âncora (dev, 22/12) que serve aos dois chefes.
+	#     Nara num canto, o cristal
 	#     grosso da Investida na parede atrás dela (Fragmento de Memória do outro lado).
 	begin_room("Cavernas04Laboratorio", "04_laboratorio.txt")
 	shaft_up(44, 47, 9, "cavernas_01_galeria.tscn", "do_laboratorio", "da_galeria")
@@ -118,7 +119,7 @@ func _run() -> void:
 	eco_deposit("DepositoEcoK4", mx(84), fy(20), "cristal_pequeno.png")
 	finish("cavernas_04_laboratorio.tscn", 96, fy(2), fy(24))
 
-	# K5. Criptas Cristalinas: Âncora antes do chefe (dev, 17/12). Criptas empilhadas sobem à galeria alta;
+	# K5. Criptas Cristalinas (a Âncora daqui foi para a K4 em 22/12: a corrida até o chefe era de 10 s). Criptas empilhadas sobem à galeria alta;
 	#     na ponta dela, o escuro (Lamparina) com um Veio de Âmbar. O buraco do chão é a queda para o chefe:
 	#     paredes lisas, só se volta com a Garra. Uma cripta empilhada (cols 36-38, topo na linha 15) encostada
 	#     na cripta 3 deixa quem desceu ao chão da direita voltar (dev, 21/12: antes só restava o poço do chefe).

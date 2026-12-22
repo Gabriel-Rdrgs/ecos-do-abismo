@@ -1,0 +1,180 @@
+extends "res://tests/vila_route_check.gd"
+
+## Corridas da Âncora até os chefes (diretrizes HK, seção 7; Fase 5). Como rodar (na raiz do projeto):
+##     godot --headless --path . -s res://tests/boss_run_check.gd
+## Um robô sai da Âncora de verdade de cada área e corre até a arena com teclas simuladas. O tempo conta só os
+## quadros em que ele anda (sem as pausas do robô nem as telas de carregamento). Uma pessoa leva ~1,3x isso:
+## 15 a 31 s do robô = 20 a 40 s jogando.
+## Ruínas: na 1ª corrida passa pelos três fossos e solta a ponte da sala 7 (DropBridge); na 2ª, usa a ponte.
+## Os inimigos saem das salas (é o caminho, não a luta).
+
+const RUI := "res://scenes/world/ruinas/"
+const CAV := "res://scenes/world/cavernas/"
+const MIN_TIME := 13.0 # com o atalho a corrida pode ficar um pouco abaixo (15-20 s jogando)
+const MAX_TIME := 31.0
+const FLAG := "ponte_ancora_colosso"
+
+const TO_ROOM_7 := [
+	["exit", "move_right", "ruinas_07_ancora_colosso.tscn"],
+]
+const PITS := [
+	["walk", 12],
+	["pogo", 15.5, 0, 21, 29, "fosso 1"],
+	["walk", 28],
+	["pogo", 31.5, -2, 36, 44, "fosso 2, sem a ponte"],
+	["walk", 44],
+	["hop", "move_right", -1, 46, 47, "laje que vira"],
+	["edge", 47],
+	["pogo", 50.5, -1, 55, 59, "fosso 3, sem a ponte"],
+]
+const BRIDGE := [
+	["walk", 12],
+	["pogo", 15.5, 0, 21, 29, "fosso 1"],
+	["walk", 34],
+	["hop", "move_right", -2, 36, 44, "da ponte 1 ao bloco alto"],
+	["walk", 50],
+	["land", -1, 45, 54, "em cima da ponte 2"],
+	["walk", 58],
+]
+const TO_ARENA := [["exit", "move_right", "ruinas_08_arena.tscn"]]
+const VILA_RUN := [
+	["walk", 71],
+	["hop", "move_left", 15, 68, 69, "degrau da casa"],
+	["hop", "move_left", 13, 60, 67, "telhado"],
+	["walk", 57],
+	["land", 17, 40, 59, "desce do telhado"],
+	["walk", 34],
+	["land", 23, 18, 39, "terraço C"],
+	["use", "Exits/PortaDoColetor", "Entrar", "vila_04_porao.tscn"],
+	["land", 5, 64, 69, "patamar da escada"],
+	["walk", 56],
+	["land", 20, 54, 59, "antessala"],
+	["walk", 48],
+]
+const CRISTAL_RUN := [
+	["walk", 57],
+	["hop", "move_right", 19, 58, 61, "degrau da bancada"],
+	["hop", "move_right", 17, 62, 71, "bancada"],
+	["walk", 76],
+	["exit", "move_right", "cavernas_05_criptas.tscn"],
+	["walk", 10],
+	["hop", "move_right", 16, 12, 19, "cripta 1"],
+	["walk", 18],
+	["hop", "move_right", 14, 20, 27, "cripta 2"],
+	["walk", 26],
+	["hop", "move_right", 12, 28, 35, "cripta 3"],
+	["walk", 40],
+	["land", 18, 36, 49, "desce das criptas"],
+	["exit", "move_right", "cavernas_07_coracao.tscn"],
+	["land", 16, 40, 55, "arena do Cristal Vivo"],
+]
+const LAPIDARIO_RUN := [
+	["walk", 42],
+	["hop", "move_right", 17, 44, 47, "viga baixa do poço"],
+	["hop", "", 14, 44, 47, "viga alta do poço"],
+	["up", "", "cavernas_01_galeria.tscn"],
+	["land", 22, 24, 60, "sai do poço na Galeria"],
+	["cross"],
+	["walk", 70],
+	["hop", "move_right", 19, 72, 75, "viga 1"],
+	["hop", "", 16, 72, 75, "viga 2"],
+	["hop", "move_right", 14, 76, 95, "prateleira da Mina"],
+	["exit", "move_right", "cavernas_02_mina.tscn"],
+	["walk", 20],
+	["land", 18, 13, 55, "arena do Lapidário"],
+]
+
+var _moving := 0
+var _timing := false
+var _last := Vector2.INF
+
+func _run() -> void:
+	var had_save := FileAccess.file_exists(SAVE)
+	if had_save:
+		DirAccess.copy_absolute(SAVE, BACKUP)
+	await _ruinas()
+	await _timed("Vila: Âncora -> Carrasco", VILA + "vila_02_ruas.tscn", VILA_RUN)
+	await _timed("Cavernas: Âncora -> Cristal Vivo", CAV + "cavernas_04_laboratorio.tscn", CRISTAL_RUN)
+	await _timed("Cavernas: Âncora -> Lapidário", CAV + "cavernas_04_laboratorio.tscn", LAPIDARIO_RUN)
+	root.get_node("SaveManager").delete_save()
+	if had_save:
+		DirAccess.rename_absolute(BACKUP, SAVE)
+	print("FALHAS: %d" % fails)
+	quit(fails)
+
+func _ruinas() -> void:
+	var gm := root.get_node("GameManager")
+	gm.new_game()
+	await _at_anchor(RUI + "ruinas_06_galeria.tscn", false)
+	if not await _route("Ruínas, 1ª corrida", TO_ROOM_7):
+		return
+	var bridge: Node = current_scene.get_node("PonteDoAtalho")
+	var slab: Node2D = current_scene.get_node("Slabs/Ponte1")
+	check(not bool(bridge.get("is_down")) and slab.position.y < fy(-6), "a ponte começa no alto, à vista (y %.0f)" % slab.position.y)
+	if not await _route("Ruínas, 1ª corrida", R7_A + PITS + [["walk", 55]]):
+		return
+	await _wait(0.2)
+	check(bridge.get_node("Prompt").visible, "perto da corrente aparece \"Soltar a ponte\"")
+	await _tap("interact")
+	await _wait(1.6)
+	check(bool(bridge.get("is_down")) and absf(slab.position.y - fy(0)) < 1.0, "[E] solta: a ponte desce até o lugar")
+	check(not current_scene.has_node("Slabs/Laje1"), "a laje que virava some")
+	check(gm.has_flag(FLAG) and JSON.stringify(root.get_node("SaveManager").call("load_game")).contains(FLAG), "a ponte solta vai para o save")
+	await _route("Ruínas, 1ª corrida", TO_ARENA)
+	await _timed("Ruínas: Âncora -> Guardião, com a ponte", RUI + "ruinas_06_galeria.tscn", TO_ROOM_7 + R7_A + BRIDGE + TO_ARENA, false)
+
+## Abre a sala e põe o player na Âncora dela.
+func _at_anchor(scene: String, with_dash: bool) -> void:
+	change_scene_to_file(scene)
+	await _wait(0.1)
+	await _settle_room()
+	if with_dash:
+		p.get("abilities").call("unlock", &"dash")
+	p.global_position = (current_scene.get_node("Checkpoint") as Node2D).global_position + Vector2(0, -28)
+	p.velocity = Vector2.ZERO
+	await _wait(0.4)
+
+func _timed(label: String, scene: String, steps: Array, with_dash := true) -> void:
+	await _at_anchor(scene, with_dash)
+	_moving = 0
+	_last = Vector2.INF
+	_timing = true
+	var ok := await _route(label, steps)
+	_timing = false
+	var t := _moving / 60.0
+	check(ok and t >= MIN_TIME and t <= MAX_TIME, "%s: %.1f s em movimento (~%.0f s jogando)" % [label, t, t * 1.3])
+
+func _tick() -> void:
+	await super._tick()
+	if not _timing or paused or not is_instance_valid(p) or not p.is_inside_tree() or bool(p.get("transition").get("is_active")):
+		return
+	if _last != Vector2.INF and p.global_position.distance_to(_last) > 0.3:
+		_moving += 1
+	_last = p.global_position
+
+## Passos a mais: ["up", dir, cena] sobe pelo poço do teto; ["cross"] pula o poço da K1 se saiu do lado esquerdo.
+func _route(label: String, steps: Array) -> bool:
+	for s: Array in steps:
+		match s[0]:
+			"up":
+				await _until_floor()
+				Input.action_press("jump")
+				var ok := false
+				for i in 240:
+					await _tick()
+					if current_scene != null and current_scene.scene_file_path.ends_with(s[2]):
+						ok = true
+						break
+				_release_all()
+				check(ok, "%s: sobe pelo poço até %s" % [label, s[2]])
+				if not ok:
+					return false
+				await _settle_room()
+			"cross":
+				if p.global_position.x < 44 * 32.0 and not await super._route(label,
+						[["edge", 43], ["hop", "move_right", 22, 48, 60, "pula o poço da K1"]]):
+					return false
+			_:
+				if not await super._route(label, [s]):
+					return false
+	return true

@@ -81,7 +81,7 @@ m.box(-5, -3, 16, 19); m.put(-4, 19, 'r')                         # alcova atrá
 m.box(-2, -1, 16, 19, 'X')                                          # cristal (Investida)
 m.box(62, 71, 17, 19, '#'); m.box(58, 61, 19, 19, '#'); m.box(72, 75, 19, 19, '#')   # bancada caída (degraus dos dois lados)
 m.put(8, 19, 'n'); m.put(30, 19, 'g'); m.put(84, 19, 'f'); m.put(66, 16, 'c')
-m.put(45, 19, 'p')
+m.put(45, 19, 'p'); m.put(54, 19, 'k')   # a Âncora (22/12): serve ao Cristal Vivo e ao Lapidário
 maps['04_laboratorio'] = m
 
 # K5 Criptas Cristalinas: 72 x 24
@@ -93,7 +93,7 @@ for r in range(18, 24): m.put(49, r, 'L'); m.put(54, r, 'L')
 m.box(12, 19, 16, 17, '#'); m.box(20, 27, 14, 17, '#'); m.box(28, 35, 12, 17, '#')  # criptas empilhadas (degraus de 2)
 m.plat(36, 71, 9)                                                   # galeria alta (vazada, presa na parede direita)
 m.box(58, 71, 4, 8, 'E'); m.put(70, 8, 'a')                         # canto escuro (Lamparina)
-m.put(6, 17, 'k'); m.put(42, 17, 'f'); m.put(44, 8, 'f'); m.put(66, 17, 'c')
+m.put(42, 17, 'f'); m.put(44, 8, 'f'); m.put(66, 17, 'c')
 m.put(3, 17, 'p')
 maps['05_criptas'] = m
 

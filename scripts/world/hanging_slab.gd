@@ -102,6 +102,19 @@ func _rebuild() -> void:
 	sensor_shape2.position = Vector2(0, -6.0)
 	queue_redraw()
 
+## Desce (dy > 0) ou sobe a laje inteira; as correntes continuam presas no mesmo ponto do teto (DropBridge).
+func shift(dy: float) -> void:
+	_body.sync_to_physics = false # com ele ligado, mover um nó acima do corpo não chega à física
+	position.y += dy
+	for i in _chain_tops.size():
+		_chain_tops[i] -= dy
+	queue_redraw()
+
+## Assentou no lugar: poeira e o balanço de quem recebe um peso.
+func settle() -> void:
+	_spawn_dust(1.2)
+	_dip(1.5)
+
 ## Prende as correntes no teto de verdade (primeiro bloco do Mundo acima da laje).
 func _find_ceiling() -> void:
 	var space := get_world_2d().direct_space_state

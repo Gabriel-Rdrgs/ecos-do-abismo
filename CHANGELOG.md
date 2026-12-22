@@ -12,6 +12,18 @@
 - **Sombra do Eco desfazendo-se (SB8):** tira guardada em `assets/source/sombra/` para a Fase 3.
 - `processar_garra.py` agora mantém as linhas que vêm depois da "cling".
 
+### Diretrizes HK, Fase 5 — corridas da Âncora até os chefes (22/12)
+- **Medido com um robô** (só o tempo andando; uma pessoa leva ~1,3x): Guardião 11 s, Carrasco 8 s, Cristal Vivo 10 s,
+  Lapidário 73 s na 1ª visita. A meta é 20 a 40 s jogando. Mudanças aprovadas pelo dev:
+  - **Ruínas:** a Âncora saiu da sala 7 e foi para o topo do Poço da Galeria (sala 6). 17,5 s com o atalho.
+  - **Atalho novo, a ponte que se solta** (`DropBridge`): na sala 7, duas lajes pendem no alto. Depois do 3º fosso,
+    [E] solta a corrente e elas descem sobre os fossos 2 e 3, para sempre. O 1º fosso continua pedindo o pogo.
+  - **Vila:** a Âncora subiu para o terraço do meio das Ruas de Lótus. 17,3 s até o Carrasco.
+  - **Cavernas:** a Âncora das Criptas (K5) foi para o Laboratório (K4) e serve aos dois chefes: 19,2 s até o Cristal
+    Vivo e 16,6 s até o Lapidário.
+- O bilhete do Cálamo sobre descansar antes do Guardião acompanhou a Âncora no mapa. Mapa do mundo refeito.
+- Teste novo: `tests/boss_run_check.gd` (falha se uma corrida sair da meta).
+
 ### Diretrizes HK, Fase 4c — os perigos entram nas Cavernas, com a arte e os sons do dev (22/12)
 - **Arte definitiva** (P1, P2) dos cristais cortantes e do cristal que cai, e **sons próprios** (C18: aviso, queda,
   quebra). Saíram os provisórios.

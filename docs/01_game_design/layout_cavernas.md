@@ -47,7 +47,7 @@ ao Cristal Vivo. O K6 e o K8 saem do braço de baixo para o sul (Elowen e a Desc
    As duas são naturais; o mapa não diz qual. O K2 tem o mini-chefe (o jogador pode deixá-lo para depois).
 4. **K4**: o Laboratório, baixo e comprido. **Nara** sentada num canto, entre cristais que repetem a voz dela. O primeiro
    **Eco Retido** (o duelista). Um cristal grosso no fundo da parede esquerda, com um brilho atrás (Investida).
-5. **K5**: a Âncora das Criptas (proposta), e a queda para o chefe, com luz subindo de baixo.
+5. **K5**: as criptas, e a queda para o chefe, com luz subindo de baixo.
 6. **K7**: o Cristal Vivo. Vencido: a **Garra**. Sobe-se de volta pela própria queda (paredes lisas).
 7. Com a Garra: a chaminé do K1 (Fragmento de Memória), o alto do K3 (até a boca do Arquivo, fechada) e a alcova do K3.
 
@@ -367,7 +367,7 @@ Portas, poços, Sopro do Eco, letreiros, lápides e decoração ficam no código
 #...XX................................................##................c...................................
 #...XX............................................----##............##########..............................
 #...XX..............................................................##########..............................
-#.r.XX........n.....................g..............p............##################........f.................
+#.r.XX........n.....................g..............p........k...##################........f.................
 ##########################....##############################################################################
 ##########################....##############################################################################
 ##########################....##############################################################################
@@ -416,7 +416,7 @@ Portas, poços, Sopro do Eco, letreiros, lápides e decoração ficam no código
 ..........................################....................................######
 ..........................################....................................######
 ..................########################....................................######
-.........p..k.....########################......f.......................c.....######
+.........p........########################......f.......................c.....######
 #######################################################L....L#######################
 #######################################################L....L#######################
 #######################################################L....L#######################
@@ -474,7 +474,7 @@ Portas, poços, Sopro do Eco, letreiros, lápides e decoração ficam no código
 - **Vencido:** o cristal se parte; o núcleo cai no chão e vira o **Fragmento II** (luz da Chama, branca, dentro do teal)
   e a **Garra** (cerimônia com `ItemGetSequence`, como o Dash). As **paredes lisas da queda** se acendem de leve: a dica
   de que agora dá para subir. Placa de dica: "Agarre a parede e pule dela" com `ActionPrompt`.
-- **Saídas:** alto → K5 (pela queda, com a Garra). A Âncora do K5 fica logo em cima: a volta é curta.
+- **Saídas:** alto → K5 (pela queda, com a Garra). A Âncora fica na K4 (22/12): a volta leva ~25 s.
 - **Visível e inalcançável:** —.
 
 ```
@@ -623,7 +623,7 @@ Assets de fora (se precisar, por exemplo sons de cristal): só depois do seu ok,
 
 ## 8. Respostas do desenvolvedor (17/12) e o que falta
 
-1. **Âncoras: duas** — a do K3 (do mapa) e a do K5, antes da queda do chefe. ✅
+1. **Âncoras: duas** — a do K3 (do mapa) e a do K4 (era na K5; mudou em 22/12 para servir ao Cristal Vivo e ao Lapidário). ✅
 2. **Garra só nas paredes lisas** (`L`) por enquanto. ✅ Mais tarde, uma **melhoria da Garra** em algum lugar do jogo
    passa a deixar escalar qualquer parede (fica anotado no backlog, a decidir onde).
 3. **Garra numa área antiga: eu escolho e faço.** ✅ Feito (18/12): no Salão das Ruínas, uma torre desce do teto sobre a passagem

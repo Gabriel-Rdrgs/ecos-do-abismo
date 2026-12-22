@@ -485,14 +485,16 @@ escurecida, com transparência.
 3. Na primeira passagem, o jogador **abre um atalho**: porta de um lado só, alavanca, ponte que desce, elevador. O
    atalho deixa a corrida em **~15–20 s**.
 4. A porta da arena mostra que é um chefe (grade, névoa, estátuas, etc.), para o jogador não entrar sem querer.
-5. **Revisão das áreas prontas (Fase 3):**
-   - **Ruínas:** a Âncora da sala 7 fica no começo da sala, longe da arena, com o piso selado no meio. Medir a corrida.
-     Se ficar curta demais (< 15 s), a Âncora passa para a sala 6 e a sala 7 ganha uma porta de um lado só como
-     atalho.
-   - **Cavernas:** a Âncora da K5 fica ao lado da queda para o chefe. Proposta: a Âncora vai para a K4 (Laboratório) e
-     a K5 ganha um atalho (uma viga que desce) depois da primeira passagem.
-   - **Vila:** medir a corrida até o Carrasco e decidir com o dev.
-   - As mudanças de layout passam pelo dev antes (`AskUserQuestion`), como no polimento sala a sala.
+5. **Áreas prontas (Fase 5, feita em 22/12, aprovada pelo dev).** Tempo do robô, só andando (uma pessoa: ~1,3x):
+
+   | Chefe | Antes | Agora | O que mudou |
+   |---|---|---|---|
+   | Guardião | 11 s | 17,5 s | Âncora no topo da sala 6; na sala 7, a ponte que se solta cobre os fossos 2 e 3 |
+   | Carrasco | 8 s | 17,3 s | Âncora no terraço do meio da V2 |
+   | Cristal Vivo | 10 s | 19,2 s | Âncora da K5 foi para a K4 |
+   | Lapidário | 73 s | 16,6 s | a mesma Âncora da K4 |
+
+   O `tests/boss_run_check.gd` mede de novo e falha fora de 13–31 s. Chefe novo: acrescente a corrida dele lá.
 
 ---
 
@@ -611,8 +613,8 @@ estão no `backlog.md`.
 | **1. Dano por faixa** ✅ (21/12) | exports `tier`/`threat`; `CombatCalculator.enemy_damage()`; aplicar a tabela 4.4 em todos os inimigos atuais | `combat_calculator.gd`, `enemy_base.gd`, scripts dos inimigos | novo `difficulty_check.gd`; rodar os testes de cada inimigo |
 | **2. Cura híbrida** ✅ (21/12) | 30% da vida, 0,9 s, carga por dano, HUD da carga | `player_amber.gd`, `hud.gd` | `belt_check.gd` (usa a cura) + novo `amber_charge_check.gd` |
 | **3. Sombra do Eco que luta** | inimigo novo `EcoShade` (substitui o `eco_shadow.gd`), mana máxima −1/3, HUD rachada | `scripts/world/eco_shadow.gd` → `scripts/enemy/eco_shade.gd`, `game_manager.gd`, `hud.gd` | `room_transition_check.gd` (usa o Eco perdido) + novo `eco_shade_check.gd` (despertar, golpes, devolve Eco e mana, morrer duas vezes) |
-| **4. Perigos** | dano dos espinhos por faixa (`tier`), `HazardRespawn`, `FallingCrystal` (cristal que cai), cristais cortantes; espalhar perigos nas áreas prontas, menos no Santuário (com o dev) | `scripts/world/spikes.gd`, `falling_crystal.gd`, builders | `spikes_check.gd`, `hazard_kill_check.gd`, novo caso do cristal que cai |
-| **5. Corridas até os chefes** | rever Âncoras das Ruínas, Vila e Cavernas (com o dev); atalhos | builders das áreas | testes de rota das áreas |
+| **4. Perigos** ✅ (22/12) | dano dos espinhos por faixa (`tier`), `HazardRespawn`, `FallingCrystal` (cristal que cai), cristais cortantes; espalhar perigos nas áreas prontas, menos no Santuário (com o dev) | `scripts/world/spikes.gd`, `falling_crystal.gd`, builders | `spikes_check.gd`, `hazard_kill_check.gd`, novo caso do cristal que cai |
+| **5. Corridas até os chefes** ✅ (22/12) | rever Âncoras das Ruínas, Vila e Cavernas (com o dev); atalhos | builders das áreas | testes de rota das áreas |
 | **6. Vida nova** | fórmula com retorno menor; Fragmentos de Casca (item, cerimônia, save, HUD); espalhar os primeiros | `player_stats.gd`, item novo, builders | novo `vitality_check.gd` (fórmula) + testes de rota das áreas |
 | **7. Coleções e extras** | Registro de Ecos, Ecos Presos, viagem rápida (cada um com proposta própria antes) | — | — |
 

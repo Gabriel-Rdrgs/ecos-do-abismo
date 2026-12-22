@@ -76,8 +76,8 @@ func _run() -> void:
 	finish("vila_01_portoes.tscn", 96, fy(-6), fy(15))
 
 	# V2. Ruas de Lótus (5 x 1,8 telas): três terraços descendo para oeste (A chão 11, B chão 17, C chão 23),
-	#     cada um com um beiral para voltar ao de cima. No telhado da casa do terraço B, o Lanterneiro. No C, a
-	#     Âncora e a casa do Coletor: pela porta arrombada ("Entrar") desce-se ao porão (V4). Sacada alta (Veio de Âmbar) só com Pulo Duplo.
+	#     cada um com um beiral para voltar ao de cima. No telhado da casa do terraço B, o Lanterneiro. A Âncora fica no B (22/12:
+	#     no C, a corrida até o Carrasco era de 8 s). No C, a casa do Coletor: pela porta arrombada ("Entrar") desce-se ao porão (V4). Sacada alta (Veio de Âmbar) só com Pulo Duplo.
 	outdoor()
 	begin_room("Vila02Ruas", "02_ruas.txt")
 	door_right(120, 11, "vila_01_portoes.tscn")

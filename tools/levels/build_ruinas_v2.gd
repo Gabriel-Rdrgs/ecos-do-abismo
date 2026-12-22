@@ -299,6 +299,8 @@ func _run() -> void:
 	#    (O nicho no teto, que guardava o Fôlego do Colosso, foi fechado: o Fôlego está na sala 5.)
 	#    (O poço do último patamar e a passagem para a sala 3 foram fechados: reservados ao backtracking futuro;
 	#    o poço tem agora o piso selado com runas, que só a Queda do Colosso vai abrir.)
+	#    Corrida até o Guardião (HK, Fase 5, dev 22/12): a Âncora foi para o topo da sala 6. Atalho: depois do 3º fosso,
+	#    [E] solta uma ponte de lajes sobre os fossos 2 e 3 (DropBridge); até lá elas pendem no alto, à vista.
 	#    Combate: uma Mariposa sobre o fosso 2 e o Oco do bloco alto longe da beirada (col. 39).
 	begin("Ruinas07AncoraColosso")
 	load_map("07_colosso.txt")
@@ -324,6 +326,7 @@ func _run() -> void:
 	var lore_s7: Node = inst("res://scenes/world/lore_stone.tscn", room.get_node("Decor"), "Lapide_ruinas_guardiao_aviso",
 		Vector2(mx(0), fy(-6)))
 	lore_s7.set("lore_id", "ruinas_guardiao_aviso")
+	drop_bridge("ponte_ancora_colosso", 55, -1, [[30, 0, 6], [45, -1, 10]], [46, -1])
 	colosso_antechamber()
 	finish("ruinas_07_ancora_colosso.tscn", 64, fy(-12.5), fy(9))
 
@@ -590,3 +593,24 @@ func guardiao_arena(boss: Node2D) -> void:
 	arena.set("eye_positions", eyes)
 	arena.set("arena_rect", Rect2(0, fy(-10), cx(40), fy(4) - fy(-10)))
 	arena.set("glaive_spot", Vector2(cx(20), fy(4)))
+
+## Ponte que se solta (DropBridge): corrente no chão da coluna c, linha `floor_row`. `spans`: [coluna, linha, largura]
+## de cada laje, já no lugar final. `old`: [coluna, linha] da laje que gira e que a ponte substitui.
+func drop_bridge(flag: String, c: int, floor_row: int, spans: Array, old: Array) -> void:
+	var parent := room.get_node("Slabs")
+	var old_slab: Node2D = null
+	for s: Node2D in parent.get_children():
+		if absf(s.position.y - fy(old[1])) < 1.0 and s.position.x > cx(old[0]) and s.position.x < cx(old[0] + 3):
+			old_slab = s
+	var bridge: Node = inst("res://scenes/world/drop_bridge.tscn", room, "PonteDoAtalho", Vector2(mx(c), fy(floor_row)))
+	var paths: Array[NodePath] = []
+	for i in spans.size():
+		var e: Array = spans[i]
+		var slab: Node = inst("res://scenes/world/hanging_slab.tscn", parent, "Ponte%d" % (i + 1),
+			Vector2(cx(e[0]) + 16.0 * int(e[2]), fy(e[1])))
+		slab.set("chain_count", 2)
+		slab.set("width_tiles", e[2])
+		paths.append(bridge.get_path_to(slab))
+	bridge.set("flag_id", flag)
+	bridge.set("slabs", paths)
+	bridge.set("replaced", bridge.get_path_to(old_slab))

@@ -19,7 +19,7 @@ const MAPS: Dictionary = {
 			{"scene": "res://scenes/world/ruinas/ruinas_03_limiar.tscn", "at": Vector2(14, 29), "text": "Lira acendia esta âncora toda noite.\nAinda está morna."},
 			{"scene": "res://scenes/world/ruinas/ruinas_04_salao.tscn", "at": Vector2(40, 35), "text": "Os colossos não dormem. Fingem."},
 			{"scene": "res://scenes/world/ruinas/ruinas_05_corredor.tscn", "at": Vector2(30, 31), "text": "As correntes rangem antes da laje cair.\nEscute."},
-			{"scene": "res://scenes/world/ruinas/ruinas_07_ancora_colosso.tscn", "at": Vector2(4, -14), "text": "Descanse antes do Guardião.\nEu não descansei. Por isso corri."},
+			{"scene": "res://scenes/world/ruinas/ruinas_06_galeria.tscn", "at": Vector2(14, -40), "text": "Descanse antes do Guardião.\nEu não descansei. Por isso corri."},
 			# as marcas da Lira (roteiro 3.8): aparecem depois que o Cálamo fala da marca
 			{"scene": "res://scenes/world/ruinas/ruinas_09_visao.tscn", "at": Vector2(12, 4), "text": "Ela passou daqui.\nEu não.", "requires": "calamo_marca_1"},
 		],
