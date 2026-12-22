@@ -108,6 +108,21 @@ func _run() -> void:
 	hang("deco_estandarte.png", cx(116), fy(14))
 	fireflies(Vector2(cx(24), fy(24) - 70.0), Vector2(420, 110), 8) # sob os arcos dos terraços
 	fireflies(Vector2(cx(98), fy(24) - 70.0), Vector2(420, 110), 8)
+	# Três Batidas (Fase 7D): quem já foi achado descansa aqui (cena, coluna, linha do chão, quadro, virado p/ esquerda)
+	for r: Array in [["ruinas_ponte", 76, 24, 1, true], ["vila_porao", 79, 24, 0, false],
+			["cavernas_criptas", 91, 24, 1, false], ["cavernas_poco", 31, 24, 1, true]]:
+		var rescued := Sprite2D.new()
+		rescued.name = "Resgatado_" + str(r[0])
+		rescued.set_script(load("res://scripts/world/rescued_vagante.gd"))
+		rescued.texture = load("res://assets/sprites/world/vagante_perdido.png")
+		rescued.hframes = 3
+		rescued.frame = r[3]
+		rescued.flip_h = r[4]
+		rescued.offset = Vector2(0, -102)
+		rescued.scale = Vector2(0.333, 0.333)
+		rescued.position = Vector2(cx(r[1]), fy(r[2]))
+		own(rescued, room.get_node("Decor"))
+		rescued.set("lost_id", r[0])
 	finish("santuario_02_praca.tscn", 120, fy(0), fy(27))
 
 	# S3. Passagem Oeste (4 x 0,8 telas): colunata que desce para o oeste, rumo ao Pântano. Poça funda no

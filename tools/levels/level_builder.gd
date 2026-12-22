@@ -571,6 +571,37 @@ func finish(file: String, w: int, limit_top: float, limit_bottom: float, limit_r
 func scene_path(scene: String) -> String:
 	return scene if scene.begins_with("res://") else out_dir + scene
 
+## Três Batidas (KnockingWall): cava `hidden` na pedra, fecha com a parede `door` (as duas em tiles, já sólidas no
+## mapa) e põe o Vagante perdido lá dentro. side = lado da sala: -1 esquerda da parede, 1 direita.
+func knocking_wall(id: String, door: Rect2i, hidden: Rect2i, side: int) -> void:
+	for y in range(hidden.position.y, hidden.end.y):
+		for x in range(hidden.position.x, hidden.end.x):
+			layer.erase_cell(Vector2i(x, y))
+	niche_back(hidden.position.x, hidden.position.y, hidden.size.x, hidden.size.y)
+	var wall: Node = inst("res://scenes/world/breakable_wall.tscn", room, "ParedeDasBatidas", Vector2.ZERO)
+	wall.set("terrain", layer)
+	wall.set("cells", door)
+	wall.set("secret_rect", hidden)
+	var knock := Area2D.new()
+	knock.name = "TresBatidas"
+	knock.set_script(load("res://scripts/world/knocking_wall.gd"))
+	knock.position = Vector2(mx(door.position.x), fy(door.end.y))
+	knock.collision_layer = 0
+	knock.collision_mask = 1
+	knock.monitorable = false
+	own(knock, room)
+	knock.set("lost_id", id)
+	knock.set("room_side", side)
+	knock.set("wall_path", knock.get_path_to(wall))
+	var shape := CollisionShape2D.new()
+	shape.name = "CollisionShape2D"
+	var rect := RectangleShape2D.new()
+	rect.size = Vector2(72, 80)
+	shape.shape = rect
+	shape.position = Vector2(side * 50.0, -40.0)
+	own(shape, knock)
+	inst("res://scenes/world/world_prompt.tscn", knock, "Prompt", Vector2(side * 50.0, -92.0))
+
 ## Fundo de um nicho cavado numa parede com céu atrás (sem ele, a parede fica vazada): a mesma alvenaria da área,
 ## escurecida e sem colisão. Canto de cima à esquerda na célula (c, r), tamanho em tiles. Entra uma célula para
 ## dentro da pedra em volta, para não aparecer a borda do desenho.
@@ -592,6 +623,7 @@ func niche_back(c: int, r: int, w: int, h: int) -> void:
 	art.set_script(load("res://scripts/world/ruin_terrain_art.gd"))
 	if skin != "ruinas":
 		art.set("skin", skin)
+	art.material = layer.get_node("Art").material # nas Cavernas é o material que dá a cor da rocha
 	own(art, back)
 
 ## Diz quem é o Último Eco da sala (letra `h` no mapa) e para que lado ele olha.

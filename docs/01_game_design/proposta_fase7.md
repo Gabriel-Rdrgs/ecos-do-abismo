@@ -1,7 +1,8 @@
 # Fase 7 — propostas para o dev decidir (22/12/2026)
 
 Status (dev, 22/12): **A, B e C aprovadas.** B está no jogo. A espera as 12 frases. C espera o Pântano e a arte da Ilma.
-**Nova: D, a quest de resgate** (o dev quer uma parecida com a das larvas, com a nossa história): **esperando aprovação**.
+**D, a quest de resgate: aprovada**, com os 4 primeiros no jogo. Decisões do dev (22/12): os 4 lugares abaixo, prêmios
+variados e o **filho da Dália (casa 17) como o 12º**.
 Régua usada (dev, 22/12): se a ideia só existe porque o Hollow Knight tem, ela sai ou ganha outra forma.
 
 | | Proposta | Tamanho | Quando |
@@ -67,13 +68,21 @@ que bateram e não entraram?
 - **O Santuário** ganha gente: eles se sentam, conversam baixo, ouvem o sino.
 - **Fim:** com todos achados, a Vila, que trancava as portas, **abre o portão**. É a única porta do jogo que se abre por dentro.
 - **Tema:** o eco só atravessa o abismo porque alguém respondeu do outro lado (roteiro, tema 5).
-- **Quantos:** 12, um ou dois por área. Já dá para pôr 4: Ruínas, Vila e Cavernas (2).
+- **Quantos:** 12, um ou dois por área. No jogo:
+
+| Lugar | Casa | Presente |
+|---|---|---|
+| Ruínas, sala 5: parede no fim esquerdo da galeria de cima | 4 | 300 de Eco |
+| Vila, Ruas de Lótus: porão murado embaixo do terraço do meio | 9 | 2 sebos de lampadário e 1 consagrado |
+| Cavernas, Criptas: parede que o Prisma guarda | 12 | 600 de Eco |
+| Cavernas, Poço: prateleira alta da direita (Garra) | 21 | Fragmento de Memória |
+
 - **Cuidado:** o reencontro nunca é cura. Alguns moradores só deixam a luz acesa; a porta demora.
 - **Pede:** 2 ou 3 figuras de Vagante e o som das batidas (prompts depois da aprovação). As fachadas da Vila já existem.
-- **Decisões do dev:** se um deles é o **filho da Dália** (casa 17). Em 17/12 a escolha foi "não agora"; aqui seria o último.
+- **O último** é o filho da Dália (casa 17). Nada muda no arco dela até lá.
 
 ## Ordem sugerida
 1. ~~**B**~~ feita (22/12).
-2. **D**, se aprovada: 4 resgates nas áreas prontas.
+2. ~~**D**, 4 resgates nas áreas prontas~~ feito (22/12); os outros vêm com as áreas novas.
 3. **A**, com as 12 frases aprovadas antes.
 4. **C** espera o Pântano e a arte da Ilma.

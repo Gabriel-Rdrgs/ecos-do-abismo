@@ -82,6 +82,13 @@ func _read_room(scene: String) -> Dictionary:
 		var atlas := terrain.get_cell_atlas_coords(cell)
 		var i := (cell.y - used.position.y) * used.size.x + (cell.x - used.position.x)
 		cells[i] = WorldMapData.PLATFORM if atlas == PLATFORM_ATLAS else WorldMapData.SOLID
+	# o nicho das Três Batidas (KnockingWall) fica como pedra: o mapa não entrega onde ele está
+	var knocking := room.get_node_or_null("ParedeDasBatidas")
+	if knocking != null:
+		var hidden: Rect2i = knocking.get("secret_rect")
+		for y in range(hidden.position.y, hidden.end.y):
+			for x in range(hidden.position.x, hidden.end.x):
+				cells[(y - used.position.y) * used.size.x + (x - used.position.x)] = WorldMapData.SOLID
 	var exits: Array[Dictionary] = []
 	for e: Node in room.get_node("Exits").get_children():
 		var target := str(e.get("target_scene")) if e.get("target_scene") != null else ""

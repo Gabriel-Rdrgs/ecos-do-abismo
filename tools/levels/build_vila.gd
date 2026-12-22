@@ -60,12 +60,12 @@ func _run() -> void:
 	last_echo("vila_muralha", -1) # de testa na parede do fundo, de costas para quem quebra a rachada
 	room.get_node("DecorBack").move_child(room.get_node("DecorBack/SustentacaoPoterna"), -1)
 	moth(12, 7) # atraída pelas janelas acesas da primeira casa
-	var f_v1_a := facade(8, 12, 8.5, 3)
+	var f_v1_a := facade(8, 12, 8.5, 3, "batida_ruinas_ponte", 1)
 	wall_lantern(f_v1_a, -102.0, -108.0)
 	chimney_smoke(f_v1_a, Vector2(52.0, -148.0))
-	var f_v1_b := facade(22, 12, 6.0, 2)
+	var f_v1_b := facade(22, 12, 6.0, 2, "batida_vila_porao", 1)
 	chimney_smoke(f_v1_b, Vector2(-32.0, -214.0))
-	var f_v1_c := facade(38, 12, 8.5, 3)
+	var f_v1_c := facade(38, 12, 8.5, 3, "batida_cavernas_criptas", 1)
 	sway_ribbons(f_v1_c, 0.0, -138.0)
 	chimney_smoke(f_v1_c, Vector2(54.0, -148.0))
 	clothesline(cx(12), fy(12) - 118.0, cx(19), fy(12) - 134.0, 5, 1)
@@ -77,6 +77,10 @@ func _run() -> void:
 	perched_birds(cx(55), fy(3), 2)
 	var gate: Node = room.get_node("PortaTrancada1")
 	door_voice("VozDoVigia", 70, 12, "vila_vigia", "vila_vigia_aberto", "", gate)
+	# Três Batidas (Fase 7D): as casas de quem foi achado
+	vagante_house("ruinas_ponte", 8, 12, true)
+	vagante_house("vila_porao", 22, 12, false)
+	vagante_house("cavernas_criptas", 38, 12, true)
 	finish("vila_01_portoes.tscn", 96, fy(-6), fy(15))
 
 	# V2. Ruas de Lótus (5 x 1,8 telas): três terraços descendo para oeste (A chão 11, B chão 17, C chão 23),
@@ -98,7 +102,7 @@ func _run() -> void:
 	moth(102, 6) # perto das janelas acesas do terraço A
 	var f_v2_dalia := facade(96, 11, 8.5, 3, "carrasco_vencido", 1) # a casa da Dália: depois do Carrasco, uma janela fica acesa
 	chimney_smoke(f_v2_dalia, Vector2(-54.0, -148.0))
-	var f_v2_a := facade(110, 11, 6.0, 2)
+	var f_v2_a := facade(110, 11, 6.0, 2, "batida_cavernas_poco", 1)
 	wall_lantern(f_v2_a, -70.0, -92.0)
 	chimney_smoke(f_v2_a, Vector2(32.0, -214.0))
 	var f_v2_b := facade(48, 17, 6.0, 2)
@@ -140,6 +144,9 @@ func _run() -> void:
 	entry("da_rua", Vector2(door_x, py(23)), 1, 0.0)
 	dalia_door(96, 11)
 	door_voice("VozDaFamilia", 48, 17, "vila_familia", "vila_familia_depois", "carrasco_vencido")
+	# Três Batidas (Fase 7D): a casa 21 e o porão murado embaixo do terraço B
+	vagante_house("cavernas_poco", 110, 11, false)
+	knocking_wall("vila_porao", Rect2i(40, 20, 1, 3), Rect2i(41, 20, 4, 3), -1)
 	finish("vila_02_ruas.tscn", 120, fy(0), fy(26))
 
 	# V3. Capela da Lótus (3 x 1,5 telas): a nave (chão 20) e a torre da capela à esquerda, subida por quatro
@@ -662,6 +669,27 @@ func passage(node_name: String, x: float, floor_y: float, scene: String, target_
 	shape.position = Vector2(0, -32)
 	own(shape, v)
 	inst("res://scenes/world/world_prompt.tscn", v, "Prompt", Vector2(0, -96))
+
+## Casa de um Vagante das Três Batidas (VaganteHouse): número e presente na porta da fachada da coluna c.
+func vagante_house(id: String, c: int, floor_row: int, wide: bool) -> void:
+	var h := Area2D.new()
+	h.name = "CasaDe_" + id
+	h.set_script(load("res://scripts/world/vagante_house.gd"))
+	h.position = Vector2(mx(c) + (77.0 if wide else -33.0), fy(floor_row))
+	h.collision_layer = 0
+	h.collision_mask = 1
+	h.monitorable = false
+	own(h, room)
+	room.move_child(h, room.get_node("DecorBack").get_index() + 1) # na frente da fachada, atrás do player
+	h.set("lost_id", id)
+	var shape := CollisionShape2D.new()
+	shape.name = "CollisionShape2D"
+	var rect := RectangleShape2D.new()
+	rect.size = Vector2(80.0, 72.0)
+	shape.shape = rect
+	shape.position = Vector2(0, -36)
+	own(shape, h)
+	inst("res://scenes/world/world_prompt.tscn", h, "Prompt", Vector2(0, -88))
 
 ## Voz atrás de uma porta (VilaDoorVoice): "Escutar" com o player perto (3 tiles para cada lado da coluna c).
 ## alt_dialog: a fala que vale com a marca alt_flag, ou quando o nó alt_gone (ex.: o portão) já não está na sala.

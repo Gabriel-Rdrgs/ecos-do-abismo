@@ -12,6 +12,13 @@
 - **Sombra do Eco desfazendo-se (SB8):** tira guardada em `assets/source/sombra/` para a Fase 3.
 - `processar_garra.py` agora mantém as linhas que vêm depois da "cling".
 
+### Fase 7D — Três Batidas, a quest de resgate (22/12)
+- Quatro **Vagantes perdidos** batem atrás de paredes (Ruínas, Vila, Criptas e Poço das Cavernas). O som e a poeira guiam;
+  de perto, "Bater" responde, ele abre por dentro, diz uma frase e vai para o Santuário. Golpes não abrem essas paredes.
+- Na Vila, as casas 4, 9, 12 e 21 têm número; a de quem foi achado fica com **uma janela acesa e um presente na porta**.
+- Na Praça do Santuário aparecem os que já chegaram. Arte e som provisórios (prompts B1, B2 e C20 em `prompts_faltando.md`).
+- Nichos escondidos nas Cavernas usam o material da rocha (antes sairiam rosa).
+
 ### Fase 7B — As Velas da Liriel (22/12)
 - Ao lado do altar da Liriel, na Praça, há um degrau com 16 velas apagadas. **Cada Último Eco que você traz acende uma**,
   ao chegar perto. Parado diante de uma vela acesa, a frase daquele Vagante aparece. Fica no save (`vela_<eco>`).

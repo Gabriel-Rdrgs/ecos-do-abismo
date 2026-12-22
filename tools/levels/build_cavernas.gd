@@ -91,7 +91,10 @@ func _run() -> void:
 	nara_crystal.set_script(load("res://scripts/world/cavernas_nara_crystal.gd"))
 	nara_crystal.position = Vector2(mx(-2), fy(-26))
 	own(nara_crystal, room)
-	finish("cavernas_03_poco.tscn", 32, fy(-50.5), fy(9.5))
+	# Três Batidas (Fase 7D): na parede da prateleira alta (linha -38, só com a Garra). A câmera mostra mais rocha à
+	# direita para o nicho caber na tela
+	knocking_wall("cavernas_poco", Rect2i(32, -41, 1, 3), Rect2i(33, -41, 3, 3), -1)
+	finish("cavernas_03_poco.tscn", 32, fy(-50.5), fy(9.5), cx(37))
 
 	# K4. Laboratório: o cruzamento do braço de baixo, com a Âncora (dev, 22/12) que serve aos dois chefes.
 	#     Nara num canto, o cristal
@@ -137,6 +140,8 @@ func _run() -> void:
 	deco("cripta_vaso.png", mx(31), fy(12))
 	deco("cripta_atril.png", mx(9), fy(18), true)
 	eco_deposit("DepositoEcoK5", mx(22), fy(14), "cristal_pequeno.png") # em cima da cripta 2
+	# Três Batidas (Fase 7D): dentro da parede grossa que o Prisma guarda (cols. 68-71)
+	knocking_wall("cavernas_criptas", Rect2i(68, 15, 1, 3), Rect2i(69, 15, 3, 3), -1)
 	finish("cavernas_05_criptas.tscn", 72, fy(-0.5), fy(22))
 
 	# K6. Salão dos Espelhos: o lugar da Elowen (etapa 4), diante do corredor de teto espelhado, e a descida

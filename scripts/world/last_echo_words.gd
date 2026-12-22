@@ -14,16 +14,20 @@ var words: Label
 var who: Label
 
 static func show_for(player: Player, echo_id: String) -> LastEchoWords:
+	return show_text(player, LastEchoes.words(echo_id), LastEchoes.who(echo_id))
+
+## A mesma tela para outra voz (os Vagantes das Três Batidas).
+static func show_text(player: Player, text: String, speaker: String) -> LastEchoWords:
 	var screen := LastEchoWords.new()
 	screen.name = "LastEchoWords"
-	screen._build(echo_id)
+	screen._build(text, speaker)
 	player.add_child(screen)
 	return screen
 
-func _build(echo_id: String) -> void:
+func _build(text: String, speaker: String) -> void:
 	layer = 5
-	words = _line("\"%s\"" % LastEchoes.words(echo_id), 30, COLOR_WORDS, -150.0)
-	who = _line("— " + LastEchoes.who(echo_id), 22, COLOR_WHO, -106.0)
+	words = _line("\"%s\"" % text, 30, COLOR_WORDS, -150.0)
+	who = _line("— " + speaker, 22, COLOR_WHO, -106.0)
 
 func _line(text: String, size: int, color: Color, top: float) -> Label:
 	var label := Label.new()

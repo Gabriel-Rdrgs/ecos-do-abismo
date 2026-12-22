@@ -259,6 +259,8 @@ func _run() -> void:
 	deco("deco_entulho.png", cx(45), fy(-9))
 	hang("deco_estandarte.png", cx(10), fy(-8))
 	hang("deco_estandarte.png", cx(66), fy(-8))
+	# Três Batidas (Fase 7D): atrás da parede do fim esquerdo da galeria de cima
+	knocking_wall("ruinas_ponte", Rect2i(34, -12, 1, 3), Rect2i(30, -12, 4, 3), 1)
 	finish("ruinas_05_corredor.tscn", 96, fy(-16), fy(9))
 
 	# 6. Poço da Galeria (1,8 x 3,6 telas): sobe em quatro andares; cada um se atravessa (laje fixa sobre

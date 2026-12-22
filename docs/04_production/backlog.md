@@ -260,7 +260,9 @@ Uma fase por sessão, nesta ordem. Fases 1 e 2: bateria completa antes do commit
 - [x] Fase 5: corridas até os chefes (Âncoras novas nas Ruínas, Vila e Cavernas; ponte-atalho `DropBridge` na sala 7) — 22/12; `boss_run_check.gd`
 - [x] Fase 6: vida nova (fórmula com retorno menor; Últimos Ecos: item, cerimônia, save, inventário, loja e os 4 primeiros lugares) — 22/12; `vitality_check.gd`. Arte (E1–E4) e sons (C19) do dev no jogo; falta só o ícone próprio (E5)
 - [x] Fase 7B: As Velas da Liriel (`EchoCandles` na Praça, uma vela por Último Eco; `echo_candles_check.gd`) — 22/12
-- [ ] Fase 7D: **Três Batidas**, a quest de resgate (`proposta_fase7.md`, seção D) — **esperando o dev aprovar**
+- [x] Fase 7D, parte 1: **Três Batidas** (aprovada 22/12): 4 Vagantes perdidos (Ruínas, Vila, Criptas, Poço), casas 4, 9, 12 e 21, presentes, resgatados na Praça (`lost_vagantes_check.gd`) — 22/12
+- [ ] Fase 7D: arte definitiva (B1, B2) e som (C20): `prompts_faltando.md`
+- [ ] Fase 7D: os outros 8, um ou dois por área nova; o 12º é o filho da Dália (casa 17) e, com ele, a Vila abre o portão
 - [ ] Fase 7A: Quem Eles Foram (aprovada 22/12) — antes, o dev aprova as 12 frases
 - [ ] Fase 7C: O Chamado do Sino (aprovado 22/12) — depois do Pântano, com a arte da Ilma
 - [ ] Build mágica (seção 13): Sede da Lâmina primeiro (já aprovada em 16/12), depois a família (Sede Voraz, Coração de Eco, Prece Breve, Fôlego Arcano, Eco Transbordante, Âmbar Arcano, Voz Firme), uma de cada vez com o dev

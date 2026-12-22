@@ -140,6 +140,7 @@ func _setup_secret_veil() -> void:
 	veil.tile_origin = to_local(terrain.to_global(Vector2.ZERO))
 	veil.z_as_relative = false
 	veil.z_index = 10
+	veil.material = art.material # nas Cavernas é o material que dá a cor da rocha
 	veil.modulate = Color(0.88, 0.89, 0.92, 1.0)
 	add_child(veil)
 	veil.queue_redraw()
@@ -178,6 +179,17 @@ func _on_hurt(_amount: int, source_position: Vector2) -> void:
 		GameFeel.hitstop(0.03)
 		GameFeel.shake(1.8, 0.09)
 		_show_damage_frame(mini(_hits, 2), WallDebris.SHEET_TINT, true)
+
+## Os golpes não quebram esta parede: só open_from() (as Três Batidas, KnockingWall).
+func lock_hits() -> void:
+	hurt_box.set_deferred("monitorable", false)
+
+## Quebra por dentro: `source` (global) é o lado de onde vem a força; os blocos voam para o outro.
+func open_from(source: Vector2) -> void:
+	if _broken:
+		return
+	_last_hit_from = source
+	_break()
 
 func _break() -> void:
 	var player := GameManager.current_player()
