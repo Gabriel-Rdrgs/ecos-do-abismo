@@ -16,8 +16,9 @@
 > **22/12 (Fase 6):** Último Eco na V1: nicho dentro da muralha (cols. 54–56, chão 6), atrás de uma parede
 > rachada na altura do adarve (col. 57).
 >
-> **22/12 (diretrizes HK, Fase 5):** a Âncora da V2 subiu do terraço C para o B (col. 78, chão 17): a corrida até o
-> Carrasco era de 8 s. Vale sobre o que está escrito abaixo.
+> **22/12 (diretrizes HK, seção 7):** a Âncora da Vila fica na **V1** (col. 16, chão 12, entre as casas), uma sala antes
+> da V2, que tem a porta do porão. A corrida até o Carrasco dá ~36 s jogando. O Partido do terraço B da V2 foi para a V1
+> (agora cols. 28 e 42), para a corrida ter só 2 inimigos na V2. Vale sobre o que está escrito abaixo.
 
 ## 1. O que a Vila é
 

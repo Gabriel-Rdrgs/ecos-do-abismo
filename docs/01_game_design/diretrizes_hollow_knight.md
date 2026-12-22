@@ -488,11 +488,12 @@ escurecida, com transparência.
    | Chefe | Antes | Agora | O que mudou |
    |---|---|---|---|
    | Guardião | 11 s | 17,5 s | Âncora no topo da sala 6; na sala 7, a ponte que se solta cobre os fossos 2 e 3 |
-   | Carrasco | 8 s | 17,3 s | Âncora no terraço do meio da V2 |
+   | Carrasco | 8 s | 27,5 s | Âncora na rua da V1 (o dev corrigiu em 22/12: na V2 ela ainda era vizinha da porta) |
    | Cristal Vivo | 10 s | 19,2 s | Âncora da K5 foi para a K4 |
    | Lapidário | 73 s | 16,6 s | a mesma Âncora da K4 |
 
    O `tests/boss_run_check.gd` mede de novo e falha fora de 13–31 s. Chefe novo: acrescente a corrida dele lá.
+   Ele também falha se uma sala com Âncora tiver porta para a arena (regra 1).
 
 ---
 

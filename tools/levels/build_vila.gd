@@ -34,7 +34,7 @@ func _run() -> void:
 	# V1. Portões Fechados (4 x 1,3 telas): o player chega da Torre do Sino (direita). A muralha (col. 52–57)
 	#     fecha a rua: o portão pintado (só abre por dentro) com as ameias em cima. Sobe-se pela torre de vigia
 	#     (arte, col. 61–68: as tábuas da face direita e o piso da cabine), desce-se no adarve (col. 58–62), sobe-se
-	#     na muralha e abre-se o portão por dentro (atalho).
+	#     na muralha e abre-se o portão por dentro (atalho). A Âncora da Vila fica na rua, entre as casas (col. 16).
 	outdoor()
 	begin_room("Vila01Portoes", "01_portoes.txt")
 	door_right(96, 12, SANTUARIO_TORRE, "porta_esq")
@@ -84,8 +84,8 @@ func _run() -> void:
 	finish("vila_01_portoes.tscn", 96, fy(-6), fy(15))
 
 	# V2. Ruas de Lótus (5 x 1,8 telas): três terraços descendo para oeste (A chão 11, B chão 17, C chão 23),
-	#     cada um com um beiral para voltar ao de cima. No telhado da casa do terraço B, o Lanterneiro. A Âncora fica no B (22/12:
-	#     no C, a corrida até o Carrasco era de 8 s). No C, a casa do Coletor: pela porta arrombada ("Entrar") desce-se ao porão (V4). Sacada alta (Veio de Âmbar) só com Pulo Duplo.
+	#     cada um com um beiral para voltar ao de cima. No telhado da casa do terraço B, o Lanterneiro. A Âncora fica na V1
+	#     (22/12: nunca na sala da porta do chefe). No C, a casa do Coletor: pela porta arrombada ("Entrar") desce-se ao porão (V4). Sacada alta (Veio de Âmbar) só com Pulo Duplo.
 	outdoor()
 	begin_room("Vila02Ruas", "02_ruas.txt")
 	door_right(120, 11, "vila_01_portoes.tscn")
@@ -146,7 +146,8 @@ func _run() -> void:
 	door_voice("VozDaFamilia", 48, 17, "vila_familia", "vila_familia_depois", "carrasco_vencido")
 	# Três Batidas (Fase 7D): a casa 21 e o porão murado embaixo do terraço B
 	vagante_house("cavernas_poco", 110, 11, false)
-	knocking_wall("vila_porao", Rect2i(40, 20, 1, 3), Rect2i(41, 20, 4, 3), -1)
+	# a parede tem 2 tiles: a linha 20 fica de pé, senão o beiral das cols. 36–39 flutuava
+	knocking_wall("vila_porao", Rect2i(40, 21, 1, 2), Rect2i(41, 20, 4, 3), -1)
 	finish("vila_02_ruas.tscn", 120, fy(0), fy(26))
 
 	# V3. Capela da Lótus (3 x 1,5 telas): a nave (chão 20) e a torre da capela à esquerda, subida por quatro

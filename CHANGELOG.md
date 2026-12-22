@@ -12,6 +12,14 @@
 - **Sombra do Eco desfazendo-se (SB8):** tira guardada em `assets/source/sombra/` para a Fase 3.
 - `processar_garra.py` agora mantém as linhas que vêm depois da "cling".
 
+### Vila — Âncora do Carrasco e beirais soltos (22/12, apontados pelo dev)
+- **Âncora:** saiu das Ruas de Lótus (V2), que é a sala da porta do porão, e foi para a rua dos Portões (V1), entre as
+  casas. A corrida até o Carrasco passou de ~22 para ~36 s jogando. Um dos Partidos da V2 foi para a V1.
+- **Beirais:** na V2 (Três Batidas) e no porão (V4), o beiral se apoiava no tile de cima da parede quebrável e ficava no ar
+  depois dela cair. A parede agora tem 2 tiles e a pedra de cima fica.
+- Testes: `breakable_walls_check.gd` (novo: nenhuma parede do jogo deixa beiral solto) e, no `boss_run_check.gd`, nenhuma
+  Âncora em sala com porta para uma arena.
+
 ### Build mágica — Prece Breve (22/12)
 - Relíquia nova, 2 espaços, 900 de Eco na loja da Liriel: **todas as magias custam 25% menos mana** (o Dardo, 18 em vez de
   24). A Âncora e a loja mostram o custo já com o desconto. Ícone provisório (I2 em `prompts_faltando.md`).

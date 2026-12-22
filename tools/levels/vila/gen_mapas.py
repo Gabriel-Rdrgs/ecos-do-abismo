@@ -24,7 +24,7 @@ v.fill(52, 57, 3, 11, '#'); v.fill(52, 57, 8, 11, '.'); v.put(55, 11, 'D')  # mu
 v.fill(58, 62, 6, 7, '#')   # adarve sobre a poterna (linhas 8–11 livres: passagem de volta do portão)
 # torre de vigia (col. 61–68): é a arte pintada; a colisão (plinto, tábuas e piso da cabine) sai das medidas dela
 # no build_vila.gd (watchtower()), não do mapa: as tábuas não caem em linhas inteiras
-v.put(26, 11, 'v'); v.put(90, 11, 'p')
+v.put(16, 11, 'k'); v.put(28, 11, 'v'); v.put(42, 11, 'v'); v.put(90, 11, 'p')
 rooms['01_portoes'] = v
 # V2 Ruas de Lótus: 120 x 23 (linhas 0..22)
 v = G(120, -6, 28)
@@ -35,7 +35,7 @@ v.fill(58, 59, 15, 16, '#')    # degrau do lado oeste: na volta (de C para A) a 
 v.fill(80, 83, 14, 14, '-'); v.fill(36, 39, 20, 20, '-')
 v.fill(120, 125, 7, 10, '.'); v.fill(-6, -1, 19, 22, '.')
 v.fill(114, 119, 5, 5, '-'); v.put(117, 4, 'a')             # sacada alta (Pulo Duplo)
-v.put(78, 16, 'k'); v.put(92, 10, 'v'); v.put(47, 16, 'v'); v.put(63, 12, 'l'); v.put(112, 10, 'p')
+v.put(92, 10, 'v'); v.put(63, 12, 'l'); v.put(112, 10, 'p')
 rooms['02_ruas'] = v
 # V3 Capela: 72 x 20 (linhas 0..19), chão da nave 20
 v = G(72, -6, 25)
@@ -56,7 +56,7 @@ v.fill(64, 69, 1, 4, '.')                                   # patamar da escada 
 for r in (17, 14, 11, 8): v.fill(60, 63, r, r, '-')
 v.fill(50, 53, 4, 15, '#')                                  # verga do portão da arena
 v.fill(6, 9, 4, 15, '#')                                    # verga da câmara da pedra (4 de largura: a grade)
-v.fill(64, 64, 17, 19, 'B'); v.fill(65, 69, 17, 19, '.')    # parede rachada + nicho
+v.fill(64, 64, 17, 17, '#'); v.fill(64, 64, 18, 19, 'B'); v.fill(65, 69, 17, 19, '.')    # parede rachada + nicho
 v.put(16, 19, 'C'); v.put(57, 19, 'p')
 rooms['04_porao'] = v
 # V5 Ponte Partida: 312 x 13 (13 telas), tabuleiro na linha 9; da direita (V3) para a esquerda (a quebra).

@@ -12,6 +12,9 @@ const RUI := "res://scenes/world/ruinas/"
 const CAV := "res://scenes/world/cavernas/"
 const MIN_TIME := 13.0 # com o atalho a corrida pode ficar um pouco abaixo (15-20 s jogando)
 const MAX_TIME := 31.0
+const ARENAS := ["ruinas_08_arena.tscn", "vila_04_porao.tscn", "cavernas_07_coracao.tscn", "cavernas_02_mina.tscn"]
+## Só se chega nela com o chefe já vencido (o portão de cristal da K2 se desfaz): não serve à luta.
+const AFTER_BOSS := ["cavernas_03_poco.tscn"]
 const FLAG := "ponte_ancora_colosso"
 
 const TO_ROOM_7 := [
@@ -38,6 +41,9 @@ const BRIDGE := [
 ]
 const TO_ARENA := [["exit", "move_right", "ruinas_08_arena.tscn"]]
 const VILA_RUN := [
+	["exit", "move_left", "vila_02_ruas.tscn"],
+	["walk", 75],
+	["land", 17, 68, 83, "desce ao terraço B"],
 	["walk", 71],
 	["hop", "move_left", 15, 68, 69, "degrau da casa"],
 	["hop", "move_left", 13, 60, 67, "telhado"],
@@ -92,8 +98,9 @@ func _run() -> void:
 	var had_save := FileAccess.file_exists(SAVE)
 	if had_save:
 		DirAccess.copy_absolute(SAVE, BACKUP)
+	_anchors_away_from_arenas()
 	await _ruinas()
-	await _timed("Vila: Âncora -> Carrasco", VILA + "vila_02_ruas.tscn", VILA_RUN)
+	await _timed("Vila: Âncora -> Carrasco", VILA + "vila_01_portoes.tscn", VILA_RUN)
 	await _timed("Cavernas: Âncora -> Cristal Vivo", CAV + "cavernas_04_laboratorio.tscn", CRISTAL_RUN)
 	await _timed("Cavernas: Âncora -> Lapidário", CAV + "cavernas_04_laboratorio.tscn", LAPIDARIO_RUN)
 	root.get_node("SaveManager").delete_save()
@@ -101,6 +108,22 @@ func _run() -> void:
 		DirAccess.rename_absolute(BACKUP, SAVE)
 	print("FALHAS: %d" % fails)
 	quit(fails)
+
+## Regra 1 da seção 7: nenhuma sala com Âncora tem porta para a arena de um chefe.
+func _anchors_away_from_arenas() -> void:
+	for arena: String in ARENAS:
+		var bad: Array[String] = []
+		for dir: String in [RUI, VILA, CAV]:
+			for file: String in DirAccess.get_files_at(dir):
+				if not file.ends_with(".tscn") or AFTER_BOSS.has(file):
+					continue
+				var room: Node = (load(dir + file) as PackedScene).instantiate()
+				if room.has_node("Checkpoint") and room.has_node("Exits"):
+					for e: Node in room.get_node("Exits").get_children():
+						if str(e.get("target_scene")).ends_with(arena):
+							bad.append(file)
+				room.free()
+		check(bad.is_empty(), "nenhuma Âncora na sala vizinha de %s %s" % [arena, bad])
 
 func _ruinas() -> void:
 	var gm := root.get_node("GameManager")
