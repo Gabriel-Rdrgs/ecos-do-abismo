@@ -76,7 +76,7 @@ const MUSIC: Dictionary = {
 	# M10 (IA, dev) "Letters to a Buried King": música da visão das Ruínas, sem laço (acompanha os quadros e some)
 	&"visao_ruinas": { "file": "res://assets/audio/music/visao_ruinas.ogg", "volume": -6.0, "loop": false },
 	# M11 (IA, dev) "Beneath the Still Stone": visão das Cavernas, sem laço (a nota aguda final cai no último quadro)
-	&"visao_cavernas": { "file": "res://assets/audio/music/visao_cavernas.ogg", "volume": -6.0, "loop": false },
+	&"visao_cavernas": { "file": "res://assets/audio/music/visao_cavernas.ogg", "volume": -8.5, "loop": false },
 	# M15 (IA, dev) "Kingdom of Stilled Stone": a abertura do jogo, sem laço (1,9 s de silêncio antes: a volta forte
 	# da música cai no clarão da Chama se partindo; no "Desperte." ela já quase sumiu)
 	&"abertura": { "file": "res://assets/audio/music/abertura_reino_de_pedra.ogg", "volume": -11.0, "loop": false },

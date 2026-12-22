@@ -269,8 +269,9 @@ Uma fase por sessão, nesta ordem. Fases 1 e 2: bateria completa antes do commit
 - [x] Build mágica: Sede da Lâmina (22/12), no Salão dos Espelhos (K6). Dev: calibrar a mana jogando
 - [x] Descansar é seguro: Prisma do Laboratório e inimigos dos Portões longe da Âncora — 22/12; `anchor_safe_check.gd`
 - [x] Vila: Âncora do Carrasco na V1 e beirais que flutuavam depois de quebrar a parede (V2, V4) — 22/12; `breakable_walls_check.gd`
+- [x] Build mágica: Âmbar Arcano (22/12), 700 de Eco na Elowen
 - [x] Build mágica: Prece Breve (22/12), 900 de Eco na Liriel
-- [ ] Build mágica (seção 13), o resto da família (Sede Voraz, Coração de Eco, Fôlego Arcano, Eco Transbordante, Âmbar Arcano, Voz Firme), uma de cada vez com o dev
+- [ ] Build mágica (seção 13), o resto da família (Sede Voraz, Coração de Eco, Fôlego Arcano, Eco Transbordante, Voz Firme), uma de cada vez com o dev
 - [ ] Revisar as áreas prontas com os pilares 1.16–1.25 (fronteiras entre áreas, fechadura que mostra a chave, "se travar aqui...", Âncora escondida por área)
 
 ---
@@ -308,8 +309,8 @@ Uma fase por sessão, nesta ordem. Fases 1 e 2: bateria completa antes do commit
     - [x] M15 Abertura: "Kingdom of Stilled Stone" (sem laço; 1,9 s de silêncio antes: a volta forte cai no clarão da Chama se partindo, 73 s; quase silêncio no "Desperte.")
     - [x] M14 Guardião: "Oath of the Stone Guard" troca "Laments of the War" (105 BPM; fase 1 = introdução grave + laço da parte que cresce; fase 2 = a parte cheia em laço de 12 compassos, entra no tempo forte)
     - [x] M13 Santuário: "Beneath the Stone Hearth" troca "Cathedral in the forest" (60 BPM; introdução 0–36 s, laço 39–100 s, −18 dB por baixo do vento)
-  - [x] M0 Tema do Eco: "Longing in the Nave" (nos Extras e, desde 22/12, na visão das Cavernas, provisório)
-  - [ ] M11 visão das Cavernas, 3ª tentativa: música própria, sombria (dev, 22/12); prompt em `prompts_faltando.md`
+  - [x] M0 Tema do Eco: "Longing in the Nave" (nos Extras; **onde toca no jogo: decisão do dev**)
+  - [x] M11 visão das Cavernas, 3ª tentativa: "When Stone Meets Glass", sombria (22/12)
   - [x] M1 Cavernas: "A Well of Silent Glass" — música das Cavernas de Cristal (intro uma vez + laço 32–110,5 s)
   - [x] M2 Lapidário: "Clash of Clockwork Steel" — fase 1 (tensão em laço) e fase 2 (da explosão ao clímax), troca no tempo forte
   - [x] M3 Cristal Vivo: "Liturgy of the Pierced Light" — fase 1 (parte sombria + respiração) e fase 2 (da explosão), troca no tempo forte

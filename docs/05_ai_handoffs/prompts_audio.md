@@ -119,7 +119,7 @@ No lyrics.
 ### M11. Visão das Cavernas — `M11_visao_cavernas_v3` (3ª tentativa, 22/12)
 Toca depois do Cristal Vivo, ao pegar a Garra. Sombria e melancólica (dev). A cena tem 4 quadros (~23 s): "Aqui guardávamos
 o que doía" · "Cada lembrança virava pedra" · "o cristal começou a lembrar por nós" · "Um de nós não soube mais parar.
-Ainda está guardando." Enquanto ela não chega, toca o Tema do Eco (M0).
+Ainda está guardando." **Chegou e está no jogo** ("When Stone Meets Glass", Lá menor).
 
 O que deu errado antes: a **1ª** ("Beneath The Glass Floor") era só grave e bumbo; a **2ª** ("Beneath the Still Stone") veio em
 Mi bemol **maior**, aguda e alegre, porque pedia celesta, harpa e violinos altos. Agora o violoncelo grave manda, e o que

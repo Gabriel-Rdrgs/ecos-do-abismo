@@ -481,7 +481,11 @@ func set_mana_capped(capped: bool) -> void:
 ## Mana por um golpe que acertou um inimigo (`base` é da arma): só com a Sede da Lâmina ou uma irmã dela
 ## equipada. Respeita a mana máxima de agora (2/3 com a Sombra do Eco viva).
 func gain_melee_mana(base: int) -> void:
-	var amount := mini(roundi(base * memories.strongest(&"melee_mana")), max_mana - current_mana)
+	gain_mana(roundi(base * memories.strongest(&"melee_mana")))
+
+## Devolve mana (Sede da Lâmina, Âmbar Arcano) até a máxima de agora, com o brilho na HUD.
+func gain_mana(value: int) -> void:
+	var amount := mini(value, max_mana - current_mana)
 	if amount <= 0 or is_dead:
 		return
 	_set_mana(current_mana + amount)

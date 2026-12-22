@@ -657,7 +657,7 @@ ciclo (mais Alma por golpe, magia mais barata, magia mais forte). A **Sede da L�
 | **Fôlego Arcano** | 1 | conjurar **não gasta stamina** | — | Cavernas ou Pântano |
 | **Eco Transbordante** | 2 | com a **mana cheia**, cada golpe leve solta uma pequena onda de eco à frente (alcance curto, 35% do dano do golpe) | a onda some quando a mana não está cheia (pede escolher entre gastar e guardar) | Vale ou Fortaleza |
 | **Promessa do Parry** (já listada) | 1 | parry certo devolve **10 de mana** | — | já planejada |
-| **Âmbar Arcano** | 2 | ao usar uma Lasca de Âmbar, recupera também **20 de mana** | — | Santuário (Elowen?) |
+| **Âmbar Arcano** | 2 | ao usar uma Lasca de Âmbar, recupera também **20 de mana** (só se a cura acontecer) | — | **Elowen, 700 de Eco** (feita 22/12) |
 | **Voz Firme** | 1 | durante a conjuração, um golpe recebido **não interrompe** a magia (mas o dano entra) | — | Cidade Afundada |
 
 ### 13.3 Regras da família

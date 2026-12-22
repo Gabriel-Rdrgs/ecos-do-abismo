@@ -13,6 +13,7 @@ class_name PlayerAmber
 ## perfeito dá `parry_charge_hits` golpe; o golpe de misericórdia conta inteiro. Quem chama:
 ## PlayerCombat (golpe e onda), PlayerMercy, PlayerParry (via player.gd) e PlayerMagic (projéteis).
 ## A carga atravessa as salas (GameManager, "amber_charge") e zera ao descansar, renascer ou encher.
+## Com o Âmbar Arcano (Memória), a cura devolve também mana; interrompida, não devolve nada.
 ## Recarregam ao descansar e ao renascer. O Veio de Âmbar dá um "Âmbar de Colosso" (carregado,
 ## `raw`); só ao queimá-lo numa Âncora de Eco (menu da Âncora) ele vira +1 lasca máxima.
 ## O Âmbar de Colosso fica na bolsa (autoload Inventory); `raw` e `raw_changed` só repassam.
@@ -204,6 +205,7 @@ func _on_parry_succeeded(_attacker: Node2D) -> void:
 func _on_use_timer_timeout() -> void:
 	_healed = true
 	heal_applied.emit(player.heal(roundi(heal_amount() * player.memories.modifier(&"amber_heal"))))
+	player.gain_mana(roundi(player.memories.strongest(&"amber_mana"))) # Âmbar Arcano
 	recover_timer.start()
 
 func _on_recover_timer_timeout() -> void:

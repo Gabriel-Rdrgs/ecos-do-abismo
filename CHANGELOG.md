@@ -12,9 +12,14 @@
 - **Sombra do Eco desfazendo-se (SB8):** tira guardada em `assets/source/sombra/` para a Fase 3.
 - `processar_garra.py` agora mantém as linhas que vêm depois da "cling".
 
+### Build mágica — Âmbar Arcano (22/12)
+- Relíquia nova, 2 espaços, 700 de Eco na loja da Elowen: **cada Lasca que cura devolve também 20 de mana**. Cura
+  interrompida não devolve. Ícone provisório (I3 em `prompts_faltando.md`).
+- Ícones definitivos (dev) da Sede da Lâmina e da Prece Breve.
+
 ### Música da visão das Cavernas (22/12)
-- A música depois do Cristal Vivo era alegre demais (veio em tom maior). Agora toca o **Tema do Eco** ("Longing in the
-  Nave"): violoncelo e vidro em Lá menor, que some em "Ainda está guardando". A antiga fica só nos Extras.
+- A música depois do Cristal Vivo era alegre demais (veio em tom maior). Agora toca **"When Stone Meets Glass"** (dev), em
+  Lá menor: aperta quando o cristal cresce e se desfaz em "Ainda está guardando". Nos Extras, inteira e com a capa.
 
 ### Âncoras seguras (22/12, apontado pelo dev)
 - **Laboratório (K4):** o Prisma atirava em quem levantava da Âncora. Foi para o degrau de trás da bancada (col. 74): ela

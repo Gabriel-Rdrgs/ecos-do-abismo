@@ -26,7 +26,7 @@ OUT = os.path.join(ROOT, "assets", "audio", "music")
 # Cada faixa: src (mp3 original), start/end (corte, s no original; None = do começo / até o fim),
 # loop (s no original para onde o laço volta; None = sem laço), xfade (s de fusão), env (sem laço: pontos (s, dB)
 # de volume, para uma música de cena que acompanha os quadros), pad (sem laço: s de silêncio antes, para um momento da
-# música cair num quadro certo) e mode:
+# música cair num quadro certo), cut (sem laço: tira o trecho do meio, com fusão de xfade) e mode:
 #  "head": o fim recebe por cima o começo do laço (loop → loop+xfade); loop_offset = loop + xfade (texturas, M1);
 #  "pre":  o fim recebe por cima o que vem ANTES do laço (loop−xfade → loop); loop_offset = loop. Para cortes em
 #          cima do compasso (chefes): o laço recomeça exatamente no tempo forte, sem borrar o ataque.
@@ -65,10 +65,11 @@ TRACKS: dict[str, dict] = {
     # 102 s é o mais parecido com o de 38 s (64 batidas depois), e o final que some (111 s em diante) fica nos Extras.
     "titulo_sino_de_ferro": {"src": "M9_titulo_Iron_Toll_in_the_Twilight.mp3", "end": 102.0, "loop": 38.0,
                              "xfade": 3.0, "mode": "head"},
-    # Visão das Cavernas (sem laço): o Tema do Eco (M0, violoncelo e vidro, Lá menor, o tom da luta do Cristal Vivo). A M11
-    # saiu em 22/12 (dev: alegre demais; ela veio em Mi bemol maior). Começa na pausa entre frases (31,4 s); o último lamento
-    # some (47–50 s) no quadro "Um de nós não soube mais parar. / Ainda está guardando." (17–23 s da cena).
-    "visao_cavernas": {"src": "M0_tema_eco_longing_in_the_nave.mp3", "start": 31.4, "pad": 1.2},
+    # M11 Visão das Cavernas (3ª tentativa, sem laço), 60 s em Lá menor. A cena tem ~23 s: começa num respiro (22,0 s), cresce
+    # até o auge no quadro em que o cristal cresce (11-17 s da cena) e pula de 38,8 para 52,8 s (a frase se repete quase igual
+    # 14 s depois), para o final que se desfaz cair em "Ainda está guardando." (17-23 s).
+    "visao_cavernas": {"src": "M11_visao_cavernas_v3_When_Stone_Meets_Glass.mp3", "start": 22.0, "end": 58.4,
+                       "cut": (38.8, 52.8), "xfade": 0.5, "env": [(0.0, -12.0), (0.6, 0.0), (21.4, 0.0), (22.4, -60.0)]},
     # M12 Ruínas, ~65 BPM, textura sem picos: o trecho em 129,6 s é o mais parecido com o de 56,85 s (72,75 s depois).
     # A introdução (0 → 56,85 s) toca uma vez; o final que some (146 s em diante) fica nos Extras.
     "ruinas_onde_gigantes_dormiam": {"src": "M12_ruinas_Where_Giants_Slept.mp3", "end": 129.6, "loop": 56.85,
@@ -106,7 +107,8 @@ EXTRAS: dict[str, str] = {
     "titulo": "M9_titulo_Iron_Toll_in_the_Twilight.mp3",
     "visao_ruinas": "M10_visao_ruinas_Letters_to_a_Buried_King.mp3",
     "ruinas": "M12_ruinas_Where_Giants_Slept.mp3",
-    "visao_cavernas": "M11_visao_cavernas_Beneath_the_Still_Stone.mp3",
+    "visao_cavernas": "M11_visao_cavernas_Beneath_the_Still_Stone.mp3",  # a 2ª tentativa: só nos Extras
+    "when_stone_meets_glass": "M11_visao_cavernas_v3_When_Stone_Meets_Glass.mp3",
     "santuario": "M13_santuario_Beneath_the_Stone_Hearth.mp3",
     "guardiao": "M14_guardiao_Oath_of_the_Stone_Guard.mp3",
     "abertura": "M15_abertura_Kingdom_of_Stilled_Stone.mp3",
@@ -136,6 +138,14 @@ def make_loop(x: np.ndarray, start: float, loop: float, end: float, xfade: float
     return y, offset
 
 
+def cut_middle(x: np.ndarray, start: float, end: float, cut: tuple[float, float], xfade: float) -> np.ndarray:
+    """x[start:end] sem o trecho cut[0] → cut[1], com fusão de `xfade` s (as duas pontas têm que soar parecidas)."""
+    a, b, c = int(cut[0] * SR), int(cut[1] * SR), int(xfade * SR)
+    t = np.linspace(0.0, 1.0, c)[:, None]
+    seam = x[a:a + c] * (1.0 - t) + x[b:b + c] * t
+    return np.concatenate([x[int(start * SR):a], seam, x[b + c:int(end * SR)]])
+
+
 def apply_env(y: np.ndarray, env: list[tuple[float, float]]) -> np.ndarray:
     """Volume ao longo do tempo: pontos (s no arquivo novo, dB), ligados em linha reta; o último em -60 dB = some."""
     t = np.arange(len(y)) / SR
@@ -156,6 +166,8 @@ def main() -> None:
             print(f"{name}: {len(y) / SR:.2f} s, loop_offset = {offset:.3f}")
         else:
             y = x[int(start * SR):int(end * SR)].copy()
+            if tr.get("cut"):
+                y = cut_middle(x, start, end, tr["cut"], float(tr["xfade"]))
             if tr.get("env"):
                 y = apply_env(y, tr["env"])
             if tr.get("pad"):

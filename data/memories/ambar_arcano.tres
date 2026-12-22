@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="MemoryData" format=3]
+
+[ext_resource type="Script" path="res://scripts/systems/memory_data.gd" id="1_mem"]
+[ext_resource type="Texture2D" path="res://assets/ui/memorias/icone_ambar_arcano.png" id="3_icon"]
+
+[resource]
+script = ExtResource("1_mem")
+id = "ambar_arcano"
+display_name = "Âmbar Arcano"
+kind = 1
+icon = ExtResource("3_icon")
+slot_cost = 2
+description = "Relíquia. Cada Lasca de Âmbar que cura você devolve também 20 de mana."
+lore = "O âmbar fecha a ferida. Elowen anotou na margem: e o que saiu por ela, para onde foi?"
+effect = &"amber_mana"
+effect_value = 20.0

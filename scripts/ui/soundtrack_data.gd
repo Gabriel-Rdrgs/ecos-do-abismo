@@ -9,7 +9,7 @@ class_name SoundtrackData
 const TRACKS: Array[Dictionary] = [
 	{
 		"title": "Longing in the Nave",
-		"where": "Tema do Eco · Visão das Cavernas (depois do Cristal Vivo)",
+		"where": "Tema do Eco (ainda só nos Extras)",
 		"file": "res://assets/audio/music/longing_in_the_nave.ogg",
 		"cover": "res://assets/ui/extras/capas/longing_in_the_nave.png",
 	},
@@ -30,6 +30,12 @@ const TRACKS: Array[Dictionary] = [
 		"where": "Visão das Ruínas (sala 9, ao pegar o Dash)",
 		"file": "res://assets/audio/music/extras/visao_ruinas.ogg",
 		"cover": "res://assets/ui/extras/capas/letters_to_a_buried_king.png",
+	},
+	{
+		"title": "When Stone Meets Glass",
+		"where": "Visão das Cavernas (depois do Cristal Vivo)",
+		"file": "res://assets/audio/music/extras/when_stone_meets_glass.ogg",
+		"cover": "res://assets/ui/extras/capas/when_stone_meets_glass.png",
 	},
 	{
 		"title": "Beneath the Still Stone",
