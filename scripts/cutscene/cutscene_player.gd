@@ -529,7 +529,12 @@ func _animate(entry: Dictionary, delta: float) -> void:
 		var own_scale := lerpf(d.scale_from, d.scale_to, ease_k)
 		var layer_zoom := 1.0 + (zoom - 1.0) * d.depth
 		sprite.scale = Vector2.ONE * float(layer["base"]) * own_scale * layer_zoom
-		sprite.position = (Vector2(layer["offset"]) + pan * d.depth + d.slide_from.lerp(d.slide_to, k if d.slide_linear else ease_k) * SCREEN) * layer_zoom
+		var slide_k := k if d.slide_linear else ease_k
+		if d.slide_time > 0.0:
+			slide_k = clampf((t - d.slide_at) / d.slide_time, 0.0, 1.0)
+			if not d.slide_linear:
+				slide_k = slide_k * slide_k * (3.0 - 2.0 * slide_k)
+		sprite.position = (Vector2(layer["offset"]) + pan * d.depth + d.slide_from.lerp(d.slide_to, slide_k) * SCREEN) * layer_zoom
 		var painting := sprite.material as ShaderMaterial
 		if painting != null:
 			# a câmera anda de lado (e um pouco sozinha, como na mão); o que está perto acompanha mais

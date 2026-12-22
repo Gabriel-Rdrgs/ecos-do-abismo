@@ -53,6 +53,9 @@ const EXTENSIONS: PackedStringArray = [".png", ".jpg", ".jpeg", ".webp"]
 @export var flip: bool = false
 ## O deslize anda em velocidade constante (quem caminha não acelera nem freia).
 @export var slide_linear: bool = false
+## O deslize começa em `slide_at` s e dura `slide_time` s (0 = o quadro inteiro).
+@export var slide_at: float = 0.0
+@export var slide_time: float = 0.0
 @export_group("")
 ## Cor da camada (a arte final e a substituta). Alfa < 1 deixa a camada transparente.
 @export var color: Color = Color.WHITE

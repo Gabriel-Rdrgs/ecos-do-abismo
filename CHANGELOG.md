@@ -12,6 +12,10 @@
 - **Sombra do Eco desfazendo-se (SB8):** tira guardada em `assets/source/sombra/` para a Fase 3.
 - `processar_garra.py` agora mantém as linhas que vêm depois da "cling".
 
+### Teste da abertura sem texto (22/12)
+- `data/cutscenes/abertura_teste.tres`: a história em 10 planos escuros, com duas frases. **A intro do jogo não mudou.**
+- `CutsceneLayer` ganhou deslize com hora marcada (`slide_at`, `slide_time`).
+
 ### Última Vigília e a primeira cena animada (22/12)
 - **Elite da Vila, na Ponte Partida:** a Última Vigília, com a arte e os 8 sons do dev. Fica de costas até você chegar; corte segurado,
   lanterna que faz o fogo correr pelo chão, e a lâmina acesa na metade da vida. Vencida, não volta, e deixa o **Olhar Faminto**.

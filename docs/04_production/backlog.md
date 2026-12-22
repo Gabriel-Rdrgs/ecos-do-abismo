@@ -280,7 +280,8 @@ Uma fase por sessão, nesta ordem. Fases 1 e 2: bateria completa antes do commit
 - [ ] Volta até a Vigília depois de morrer: medir jogando (278 tiles de ponte; meta 20–40 s); se passar, atalho na guarita
 - [ ] Elite das Cavernas: Golem Espelhado (K6), quando a arte EG chegar
 - [x] Cutscenes: primeira cena animada, intro quadro 8 (22/12), modelo para as outras
-- [ ] Dev: aprovar `proposta_abertura_sem_texto.md` (não gerar F1–F10 antes disso)
+- [x] Teste da abertura sem texto com a arte que já temos (`abertura_teste.tres`, 22/12)
+- [ ] Dev: aprovar `proposta_abertura_sem_texto.md` e gerar A1–A2 (F1–F10 suspensas)
 - [ ] Cutscenes, parte 2: dev gera F1–F10 (arte) e Q1–Q13 (sons); o agente integra
 - [ ] Cutscenes, parte 3: cenas dentro da sala (Guardião, visão, Carrasco, Cristal Vivo, chegada às áreas); **espera a aprovação do dev**
 - [ ] Testar o recuo de lado ao acertar golpes no ar (ideia da 1.13)

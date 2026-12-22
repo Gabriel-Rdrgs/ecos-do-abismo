@@ -3,42 +3,47 @@
 > Pedido do dev, depois de ver a primeira cena animada (a rua da Vila): "não é exatamente o que eu quero; podemos animar de
 > outra perspectiva. Quase sem textos, elas entregam muito da história." **Espera a aprovação do dev. Nada disto está no jogo.**
 
-## 1. O que muda
-| Hoje | Proposta |
+## 0. O que o vídeo de referência mostra (dev, 22/12: 8 min com todas as cutscenes)
+| Observado e medido | O que fazemos |
 |---|---|
-| 11 quadros explicam cinco eras | **uma história só**: guardaram demais num coração, ele se partiu, e você é um pedaço |
-| Duas frases por quadro | **uma frase no começo, uma no fim**; no meio, nenhuma |
-| Vista de lado, de longe, como no jogo | **planos de cinema**: rosto, mão, olho, silhueta contra a luz, o minúsculo diante do imenso |
-| A câmera passeia pela pintura | a câmera quase parada; **quem se mexe é o personagem**, num gesto só por plano |
-| Todo quadro dura parecido | planos lentos, depois três cortes rápidos, depois o silêncio |
+| A maioria dos planos é **uma pintura parada com uma coisa viva**: brilho nos olhos, capa, corrente. Em quase todos os segundos da abertura, menos de 15% da tela muda | escolher **a** coisa viva de cada plano |
+| Muito escuro: brilho médio de 4 a 10 (de 255) nos primeiros 15 s; o clarão pesa por contraste | pintura em versão **escura**, com a luz por cima |
+| Closes antes de mostrar o todo: corrente, peito, olhos | recorte fechado das pinturas; o conjunto só depois |
+| Preto entre os planos, 0,5 a 1 s | transição sempre pelo preto |
+| O som sobe sem parar por 17 s (de −66 a −15 dB), e depois some de todo | batidas crescendo → **silêncio** → olho → grito |
+| Quase nenhuma animação longa: a mais complexa, a capa, tem poucas poses em laço | poucas poses por gesto |
 
-O que sai da intro (Oráculos, Conclave, Lótus) não se perde: já está nas estelas, nas visões e nos NPCs. Descobrir vale mais que ouvir.
+Pegamos o **modo de contar**, nunca os planos, as figuras ou os símbolos de lá.
 
-## 2. Os planos
-| # | O que se vê | O gesto (animado) | Som |
+## 1. O teste: pronto para o dev ver
+`data/cutscenes/abertura_teste.tres`, 69 s, montado **só com recortes das nossas pinturas** (`tools/cutscene/build_abertura.py`,
+dirigido por `direct_abertura.gd`). A intro do jogo continua a mesma até o dev aprovar.
+
+| # | O que se vê | O que vive | Som |
 |---|---|---|---|
-| 1 | Preto. Uma luz teal minúscula cai, sozinha | a luz cai e **pousa numa palma de pedra** maior que a tela | só o vento; um toque leve |
-| 2 | Rosto do Colosso, de perto, no escuro, iluminado de baixo pela luz | **os olhos se fecham devagar** | pedra que range |
-| 3 | De costas, silhueta: ele leva a luz a um coração enorme, já cheio de milhares delas | a mão **solta** a luz; o coração bate uma vez | a primeira batida |
-| 4 | O coração de perto, cheio demais; uma rachadura fina | bate mais rápido; a rachadura **cresce a cada batida** | batidas aceleram e **param** |
-| 5 | Corte seco: um olho se abre dentro do coração e olha para você | **abre** | silêncio total |
-| 6 | O grito: clarão, os Colossos em silhueta contra a luz | eles **caem**, um a um | o grito, depois só um zumbido |
-| 7 | Muito longe: mãos de lótus fecham uma tampa branca sobre o buraco aceso | a tampa **fecha**; a luz some; frestas ficam | pedra pesada; escuro |
-| 8 | Preto. Por uma fresta sobe uma única luz teal | sobe, hesita, quase apaga, **volta a acender** | o coração, bem baixo |
-| 9 | De perto: cinza no chão. A luz entra nela | **uma mão se fecha na cinza** | corte para a sala 0, onde ele já se levanta |
+| 1 | *Houve um tempo em que nada se perdia.* | | nada |
+| 2 | uma palma de pedra no escuro | a luz cai, pousa e revela a mão | vento, um toque |
+| 3 | o rosto do Colosso | a luz sobe por ele e vai embora | vozes, longe |
+| 4 | silhuetas em volta do coração | o coração bate, todos dão a sua luz | primeira batida |
+| 5 | o coração, de perto | a rachadura cresce a cada batida, cada vez mais rápido | batidas → **silêncio** |
+| 6 | preto | **um olho se abre** | quase nada |
+| 7 | o clarão | os Colossos caem contra a luz | o grito |
+| 8 | um deles, já estátua | só a cinza caindo | vento |
+| 9 | o fundo do Abismo | uma brasa sobe, quase apaga, volta a acender | o coração, baixo |
+| 10 | *O mundo esqueceu quase tudo. / O Abismo, não.* | | última batida → sala 0 |
 
-Frase do começo (sobre o preto, antes do plano 1): *Houve um tempo em que nada se perdia.*
-Frase do fim (depois do plano 9): *O mundo esqueceu quase tudo. O Abismo, não.*
-As duas já existem e já foram aprovadas. O plano 9 emenda no despertar da sala 0, sem corte para menu nem letreiro.
+## 2. Arte que ainda melhora o teste
+Só três gestos, em `docs/05_ai_handoffs/prompts_arte_cutscenes_v2.md`, parte A: o Colosso que **fecha os olhos** (A1), a **mão que se
+fecha na cinza** (A2) e, se o dev quiser o Conclave na abertura, a **tampa de lótus** (A3).
+
+O que sai da intro (Oráculos, Conclave) não se perde: já está nas estelas, nas visões e nos NPCs.
 
 ## 3. Como se faz
-- Cada plano = 1 cenário vazio + 1 tira de **6 a 8 poses do mesmo gesto**, grande na tela (não o boneco do jogo).
-- O programa mistura uma pose na outra, move luz, poeira e câmera, e casa tudo com a música. O suporte a tiras já está pronto.
-- **Limite honesto:** o gerador de imagem não mantém um desenho idêntico em dezenas de quadros. Por isso, gestos lentos, luz forte
-  e silhueta: escondem a troca e pesam mais. Movimento solto e longo, só desenhando à mão ou com vídeo gerado por IA.
-- **Ordem:** fazer primeiro só os planos 1 e 2 (a palma e o rosto). Se convencerem, o resto segue o mesmo molde.
+- `CutsceneLayer`: peça, luz somada, pulso, `appear_at`/`vanish_at`, deslize com hora marcada (`slide_at`/`slide_time`).
+- Para mudar tempo, som ou luz: `tools/cutscene/direct_abertura.gd`, uma função por plano.
 - As visões das Ruínas e das Cavernas passam pela mesma regra depois.
 
 ## 4. O que o dev decide
-1. Contar só essa história na abertura, e deixar Oráculos e Conclave para o jogo?
-2. A cena da Vila (intro, quadro 8): sai da abertura quando esta entrar?
+1. Trocar a intro atual por esta?
+2. A cena da Vila (intro, quadro 8) sai junto?
+3. Música: o teste não tem. Manter só os sons, ou pedir uma peça que cresça com as batidas e pare no olho?

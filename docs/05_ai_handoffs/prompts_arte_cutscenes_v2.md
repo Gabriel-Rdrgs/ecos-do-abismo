@@ -4,6 +4,51 @@ As pinturas de hoje ficam. O que falta é **alguma coisa acontecer dentro delas*
 move por cima (ou por baixo) da pintura. Sem elas as cutscenes funcionam; cada uma que chegar melhora um momento.
 Contexto: `docs/01_game_design/proposta_cutscenes.md`.
 
+> **Mudança de rumo (22/12):** a abertura agora segue `proposta_abertura_sem_texto.md`. **Gere só a parte A.** As imagens F1–F10,
+> abaixo, ficam suspensas até o dev decidir.
+
+## Parte A: os três gestos da abertura
+São **edições** da mesma pintura, para o jogo dissolver uma na outra. Se a pose ou o enquadramento mudar entre elas, o truque aparece:
+peça sempre a partir da imagem anterior. Entregue em `assets/source/cutscenes/`.
+
+### A1. O Colosso fecha os olhos: `abertura_rosto_1.png`, `_2.png`, `_3.png`
+Anexe `assets/cutscenes/intro/intro_02_colossos.png`.
+```
+Using the kneeling bearded stone giant in the foreground of the attached painting, paint an extreme close-up of his face in three-quarter view, same face, same beard, same gold-trimmed collar, same painting style. The face fills most of the frame. Almost complete darkness, muted cold greys; the only light is a soft teal glow coming from below, as if he held a tiny light in his palm out of frame. His eyes are open, looking down at the light, with deep tenderness and sorrow. Fine cracks run through the stone skin. 16:9, 2688x1512. No text, no border.
+```
+Depois, anexando a imagem que saiu:
+```
+Edit the attached image. Keep EVERYTHING pixel-aligned and identical: same framing, same face, same light, same cracks. Change ONLY the eyelids: they are now half closed.
+```
+E mais uma vez, anexando a segunda:
+```
+Edit the attached image. Keep EVERYTHING pixel-aligned and identical: same framing, same face, same light, same cracks. Change ONLY the eyelids: they are now fully closed, and a single thin line of teal light runs down from the closed eye along a crack in the stone.
+```
+
+### A2. A mão que se fecha na cinza: `abertura_mao_1.png`, `_2.png`, `_3.png`
+Anexe `assets/sprites/player/ecovagante_sheet.png` (só para a manopla e as cores).
+```
+Extreme close-up, side view at ground level: an open armored hand lying lifeless, palm down, half buried in a bed of fine grey ash. Dark worn grey plate gauntlet with torn dark cloth at the wrist, faint teal cracks of light between the plates, matching the attached character. Almost complete darkness, muted cold greys, a few specks of ash in the air. Painterly 2D style, dark outlines, melancholic. Empty dark space on the upper half. 16:9, 2688x1512. No text, no border.
+```
+Depois, anexando a imagem que saiu:
+```
+Edit the attached image. Keep EVERYTHING pixel-aligned and identical: same framing, same hand position, same ash, same darkness. Change ONLY the fingers and the glow: the fingertips now dig slightly into the ash, and the teal light between the plates is a little brighter.
+```
+E mais uma vez, anexando a segunda:
+```
+Edit the attached image. Keep EVERYTHING pixel-aligned and identical: same framing, same wrist position, same darkness. Change ONLY the fingers and the glow: the hand is now closed into a tight fist gripping the ash, ash spilling between the fingers, the teal light between the plates bright.
+```
+
+### A3. A tampa de lótus (só se o Conclave entrar na abertura): `abertura_tampa.png`
+Anexe `assets/cutscenes/intro/intro_05_chama_branca.png` (só pelo símbolo do chão).
+```
+Top-down view of a colossal round white-and-gold stone lid carved with a lotus flower, matching the lotus seal on the floor of the attached painting, isolated, perfectly centered, seen exactly from above. A few hairline cracks. Muted, worn, melancholic painterly 2D style with dark outlines. Flat solid magenta (#FF00FF) background. 2048x2048. No text, no shadow, no border.
+```
+
+---
+
+## Parte F (suspensa): cenas animadas da intro antiga
+
 **Como funciona uma cena animada (22/12):** igual aos inimigos. O **cenário** vem vazio, sem ninguém, e cada **personagem**
 vem numa tira de quadros em fundo magenta. O jogo junta: anda a câmera, toca os quadros, troca peças no tempo do som.
 A primeira já está pronta só com arte que o jogo tinha: intro, quadro 8, o Vagante atravessando a Vila enquanto as casas se
