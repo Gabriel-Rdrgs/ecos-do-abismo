@@ -65,11 +65,10 @@ TRACKS: dict[str, dict] = {
     # 102 s é o mais parecido com o de 38 s (64 batidas depois), e o final que some (111 s em diante) fica nos Extras.
     "titulo_sino_de_ferro": {"src": "M9_titulo_Iron_Toll_in_the_Twilight.mp3", "end": 102.0, "loop": 38.0,
                              "xfade": 3.0, "mode": "head"},
-    # M11 Visão das Cavernas (2ª tentativa, sem laço), 60 s: cordas e vidro que escurecem e terminam numa nota aguda
-    # sozinha (55–58 s). A cena tem só ~24 s; o corte começa numa pausa (35,5 s) e a nota final cai no último quadro
-    # ("Um de nós não soube mais parar. / Ainda está guardando.", 18–24 s da cena).
-    "visao_cavernas": {"src": "M11_visao_cavernas_Beneath_the_Still_Stone.mp3", "start": 35.5, "end": 58.6,
-                       "env": [(0.0, 0.0), (22.0, 0.0), (23.1, -60.0)]},
+    # Visão das Cavernas (sem laço): o Tema do Eco (M0, violoncelo e vidro, Lá menor, o tom da luta do Cristal Vivo). A M11
+    # saiu em 22/12 (dev: alegre demais; ela veio em Mi bemol maior). Começa na pausa entre frases (31,4 s); o último lamento
+    # some (47–50 s) no quadro "Um de nós não soube mais parar. / Ainda está guardando." (17–23 s da cena).
+    "visao_cavernas": {"src": "M0_tema_eco_longing_in_the_nave.mp3", "start": 31.4, "pad": 1.2},
     # M12 Ruínas, ~65 BPM, textura sem picos: o trecho em 129,6 s é o mais parecido com o de 56,85 s (72,75 s depois).
     # A introdução (0 → 56,85 s) toca uma vez; o final que some (146 s em diante) fica nos Extras.
     "ruinas_onde_gigantes_dormiam": {"src": "M12_ruinas_Where_Giants_Slept.mp3", "end": 129.6, "loop": 56.85,

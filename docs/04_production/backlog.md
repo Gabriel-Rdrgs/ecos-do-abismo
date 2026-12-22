@@ -308,7 +308,7 @@ Uma fase por sessão, nesta ordem. Fases 1 e 2: bateria completa antes do commit
     - [x] M15 Abertura: "Kingdom of Stilled Stone" (sem laço; 1,9 s de silêncio antes: a volta forte cai no clarão da Chama se partindo, 73 s; quase silêncio no "Desperte.")
     - [x] M14 Guardião: "Oath of the Stone Guard" troca "Laments of the War" (105 BPM; fase 1 = introdução grave + laço da parte que cresce; fase 2 = a parte cheia em laço de 12 compassos, entra no tempo forte)
     - [x] M13 Santuário: "Beneath the Stone Hearth" troca "Cathedral in the forest" (60 BPM; introdução 0–36 s, laço 39–100 s, −18 dB por baixo do vento)
-  - [x] M0 Tema do Eco: "Longing in the Nave" (nos Extras; **onde toca no jogo: decisão do dev**)
+  - [x] M0 Tema do Eco: "Longing in the Nave" (nos Extras e, desde 22/12, na visão das Cavernas no lugar da M11, que era alegre demais; **dev: confirmar ouvindo**)
   - [x] M1 Cavernas: "A Well of Silent Glass" — música das Cavernas de Cristal (intro uma vez + laço 32–110,5 s)
   - [x] M2 Lapidário: "Clash of Clockwork Steel" — fase 1 (tensão em laço) e fase 2 (da explosão ao clímax), troca no tempo forte
   - [x] M3 Cristal Vivo: "Liturgy of the Pierced Light" — fase 1 (parte sombria + respiração) e fase 2 (da explosão), troca no tempo forte

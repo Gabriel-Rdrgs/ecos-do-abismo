@@ -61,7 +61,7 @@ func _check_data() -> void:
 		"Visão das Ruínas: toca a M10, uma vez só (sem laço)")
 	var visc := load("res://data/cutscenes/visao_cavernas.tres") as CutsceneData
 	check(visc.music == &"visao_cavernas" and music.has(&"visao_cavernas") and not bool(music[&"visao_cavernas"].get("loop", true)),
-		"Visão das Cavernas: toca a M11, uma vez só (sem laço)")
+		"Visão das Cavernas: toca o Tema do Eco, uma vez só (sem laço)")
 	var intro := load("res://data/cutscenes/intro.tres") as CutsceneData
 	check(intro.music == &"abertura" and music.has(&"abertura") and not bool(music[&"abertura"].get("loop", true)),
 		"Abertura: toca a música dela (Kingdom of Stilled Stone), uma vez só")

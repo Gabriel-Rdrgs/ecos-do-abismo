@@ -9,7 +9,7 @@ class_name SoundtrackData
 const TRACKS: Array[Dictionary] = [
 	{
 		"title": "Longing in the Nave",
-		"where": "Tema do Eco (ainda só nos Extras)",
+		"where": "Tema do Eco · Visão das Cavernas (depois do Cristal Vivo)",
 		"file": "res://assets/audio/music/longing_in_the_nave.ogg",
 		"cover": "res://assets/ui/extras/capas/longing_in_the_nave.png",
 	},
@@ -33,7 +33,7 @@ const TRACKS: Array[Dictionary] = [
 	},
 	{
 		"title": "Beneath the Still Stone",
-		"where": "Visão das Cavernas (Coração das Cavernas)",
+		"where": "Estudo para a Visão das Cavernas (só aqui nos Extras)",
 		"file": "res://assets/audio/music/extras/visao_cavernas.ogg",
 		"cover": "res://assets/ui/extras/capas/beneath_the_still_stone.png",
 	},

@@ -117,6 +117,9 @@ No lyrics.
 ```
 
 ### M11. Visão das Cavernas — `M11_visao_cavernas` (2ª tentativa)
+> **Fora do jogo desde 22/12** (dev: "alegrinha demais"). A IA entregou Mi bemol **maior**, sem grave. No lugar toca o Tema
+> do Eco (M0). Ao pedir uma música triste, meça o tom do resultado: o gerador nem sempre obedece "A minor".
+
 Os mineiros contam que guardavam a dor no cristal, até um deles não saber mais parar. A cena tem 4 quadros (~28 s):
 "Aqui guardávamos o que doía" · "Cada lembrança virava pedra" · "o cristal começou a lembrar por nós" · "Um de nós
 não soube mais parar. Ainda está guardando." Em Lá menor (o tom da luta do Cristal Vivo, que a visão anuncia).

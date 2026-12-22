@@ -12,6 +12,10 @@
 - **Sombra do Eco desfazendo-se (SB8):** tira guardada em `assets/source/sombra/` para a Fase 3.
 - `processar_garra.py` agora mantém as linhas que vêm depois da "cling".
 
+### Música da visão das Cavernas (22/12)
+- A música depois do Cristal Vivo era alegre demais (veio em tom maior). Agora toca o **Tema do Eco** ("Longing in the
+  Nave"): violoncelo e vidro em Lá menor, que some em "Ainda está guardando". A antiga fica só nos Extras.
+
 ### Âncoras seguras (22/12, apontado pelo dev)
 - **Laboratório (K4):** o Prisma atirava em quem levantava da Âncora. Foi para o degrau de trás da bancada (col. 74): ela
   serve de cobertura, e ele só vê quem já subiu e passou do meio.

@@ -364,7 +364,7 @@ func _check_reward() -> void:
 			break
 	check(started, "Visão das Cavernas: toca depois da cerimônia da Garra")
 	check(not paused and not bool(p.get("transition").get("is_active")), "Visão das Cavernas: no fim o controle volta")
-	check(vision_music, "Visão das Cavernas: toca a música dela (Beneath the Still Stone)")
+	check(vision_music, "Visão das Cavernas: toca a música dela (o Tema do Eco)")
 	check(audio.call("music_id") == &"cavernas", "Visão das Cavernas: no fim volta a música da área")
 	# voltando à sala
 	await _enter("cavernas_07_coracao.tscn", "do_coracao")
