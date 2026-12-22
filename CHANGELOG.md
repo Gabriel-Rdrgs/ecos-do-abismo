@@ -12,6 +12,11 @@
 - **Sombra do Eco desfazendo-se (SB8):** tira guardada em `assets/source/sombra/` para a Fase 3.
 - `processar_garra.py` agora mantém as linhas que vêm depois da "cling".
 
+### Visão das Ruínas refeita: a corrida do Veloz (22/12)
+- `data/cutscenes/visao_ruinas.tres` é outra: 7 planos quase sem texto, com os vídeos R1–R4 e os sons AR1–AR5 do dev, sem música.
+  Direção em `tools/cutscene/direct_visao_ruinas.gd`; tratamento dos vídeos em `tools/cutscene/grade_veloz.py`.
+- `VisionTrigger`: visão sem música cala o ambiente da sala e o devolve no fim (a cena tem silêncios).
+
 ### Abertura sem texto (22/12)
 - **A intro do jogo é outra** (`data/cutscenes/intro.tres`): a história em 10 planos escuros, duas frases e o "Desperte.", sem música.
 - **O despertar da sala 0 sai do escuro:** só a brasa no preto, depois a cinza, e a luz do corpo se formando revela o cenário, com o

@@ -57,8 +57,7 @@ func _check_data() -> void:
 	var amb: Dictionary = am.get("AMBIENCE")
 	check(amb[&"cavernas"]["music"] == &"cavernas", "Cavernas: tocam a música própria (M1)")
 	var vis := load("res://data/cutscenes/visao_ruinas.tres") as CutsceneData
-	check(vis.music == &"visao_ruinas" and music.has(&"visao_ruinas") and not bool(music[&"visao_ruinas"].get("loop", true)),
-		"Visão das Ruínas: toca a M10, uma vez só (sem laço)")
+	check(vis.music == &"", "Visão das Ruínas: sem música, só os sons dela (a M10 ficou guardada)")
 	var visc := load("res://data/cutscenes/visao_cavernas.tres") as CutsceneData
 	check(visc.music == &"visao_cavernas" and music.has(&"visao_cavernas") and not bool(music[&"visao_cavernas"].get("loop", true)),
 		"Visão das Cavernas: toca a M11, uma vez só (sem laço)")

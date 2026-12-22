@@ -23,8 +23,15 @@ CUTS = {
 LOOPS = {"abertura_vento": ("AB10", -30), "abertura_abismo": ("AB11", -28)}
 
 
-def read(name: str) -> np.ndarray:
-    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", str(SRC / f"{name}_abertura_v1.wav"), "-ac", "2", "-ar", str(SR), "-f", "s16le", "-"],
+# visão das Ruínas, "a corrida do Veloz" (AR1 a AR5): ia_visao_<nome>
+VISAO = {
+    "passo": ("AR1", 0.05, 0.9, -13, 0.3), "desaba": ("AR2", 0.0, 5.4, -19, 1.2), "folego": ("AR3", 0.1, 5.2, -23, 1.2),
+    "vira_pedra": ("AR4", 0.1, 3.8, -24, 0.4), "pega_luz": ("AR5", 0.1, 2.7, -29, 0.8),
+}
+
+
+def read(name: str, of: str = "abertura") -> np.ndarray:
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", str(SRC / f"{name}_{of}_v1.wav"), "-ac", "2", "-ar", str(SR), "-f", "s16le", "-"],
                          capture_output=True, check=True).stdout
     return np.frombuffer(raw, "<i2").reshape(-1, 2).astype(float) / 32768
 
@@ -44,13 +51,14 @@ def save(path: Path, x: np.ndarray) -> None:
         f.writeframes((np.clip(x, -1, 1) * 32767).astype("<i2").tobytes())
 
 
-for name, (src, start, dur, target, fade) in CUTS.items():
-    x = read(src)[round(start * SR):round((start + dur) * SR)].copy()
+for name, (src, start, dur, target, fade) in [*CUTS.items(), *VISAO.items()]:
+    of = "visao" if src.startswith("AR") else "abertura"
+    x = read(src, of)[round(start * SR):round((start + dur) * SR)].copy()
     n, m = round(fade * SR), round(0.008 * SR)
     x[-n:] *= np.linspace(1, 0, n)[:, None] ** 1.5
     if start > 0:
         x[:m] *= np.linspace(0, 1, m)[:, None]
-    save(SFX / f"ia_abertura_{name}.wav", level(x, target))
+    save(SFX / f"ia_{of}_{name}.wav", level(x, target))
 for name, (src, target) in LOOPS.items():
     x = read(src)
     n = 2 * SR
@@ -60,3 +68,15 @@ for name, (src, target) in LOOPS.items():
     save(tmp, level(x, target))
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(tmp), "-c:a", "libvorbis", "-q:a", "5", str(AMB / f"{name}.ogg")], check=True)
     tmp.unlink()
+
+# o desabamento de trás para a frente: cresce sem parar e corta no pico (o vale caindo, até o silêncio)
+x = read("AR2", "visao")[:round(4.55 * SR)][::-1].copy()
+x[:SR // 2] *= np.linspace(0, 1, SR // 2)[:, None]
+x[-SR // 50:] *= np.linspace(1, 0, SR // 50)[:, None]
+save(SFX / "ia_visao_desaba_cresce.wav", level(x, -11))
+# o grito da abertura, ouvido de longe e de costas: só o grave
+f = np.fft.rfftfreq(round(5.8 * SR), 1 / SR)
+x = read("AB8")[:round(5.8 * SR)]
+x = np.fft.irfft(np.fft.rfft(x, axis=0) / np.sqrt(1 + (f / 420) ** 6)[:, None], n=len(x), axis=0)
+x[-SR:] *= np.linspace(1, 0, SR)[:, None]
+save(SFX / "ia_visao_grito_longe.wav", level(x, -18))

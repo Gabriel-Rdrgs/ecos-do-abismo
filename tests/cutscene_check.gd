@@ -81,7 +81,9 @@ func _check_data() -> void:
 					bad_art.append(image)
 				if layer.call("final_texture") == null and layer.get("placeholder") == null:
 					bad_art.append(image + " (sem substituta)")
-		if id == "intro": # contada quase sem palavras: uma frase no começo, uma no fim e o "Desperte."
+		if id == "visao_ruinas": # quase sem palavras: só as falas do fim
+			check(texts == 2, "visao_ruinas: só 2 quadros com texto (%d)" % texts)
+		elif id == "intro": # contada quase sem palavras: uma frase no começo, uma no fim e o "Desperte."
 			check(texts == 3 and str(shots[-1].get("text")) == "Desperte.", "intro: só 3 quadros com texto, e o último é \"Desperte.\" (%d)" % texts)
 		else:
 			check(texts == shots.size(), "%s: todo quadro tem texto (%d de %d)" % [id, texts, shots.size()])

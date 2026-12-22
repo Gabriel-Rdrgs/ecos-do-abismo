@@ -191,6 +191,7 @@ deve **sugerir este som ao dev antes** de gerar outro. Originais em `assets/sour
 |---|---|---|
 | `S3_ability_get_v2_reserva.wav` (ElevenLabs, 21/12; irmão do S3 escolhido) | 15 s: inspiração curta (0,1–0,9 s), um **baque sub-grave enorme** em 1,0 s (no talo, só abaixo de 150 Hz) com ronco até 3 s, depois coro e vidro que crescem e somem até ~13 s | 1) **o golpe final num chefe principal** (a alma se liberta: baque no golpe, coro na queda); 2) **o despertar de um Colosso** ou a primeira vista do Vale dos Colossos (escala enorme); 3) um selo ou porta antiga que muda uma área inteira (atalho grande, Abismo se abrindo); 4) cutscene final ou de abertura |
 | Música M15 "Kingdom of Stilled Stone" (id `abertura` no `AudioManager.MUSIC`, 2 min, sem laço; era da intro antiga) | sombria e lenta, com uma volta forte e um fim quase em silêncio | 1. créditos ou final do jogo; 2. uma visão longa sobre os Colossos |
+| Música M10 (id `visao_ruinas` no `AudioManager.MUSIC`, uns 48 s, sem laço; era da visão antiga das Ruínas) | começa terna, cresce, explode e desaba em luto | 1. uma visão sobre a criação do coração; 2. a morte de um Colosso |
 
 Ao usar: cortar com `tools/audio/build_ia_sfx.py` (o baque é forte: medir o volume contra o momento) e tirar a linha
 daqui.

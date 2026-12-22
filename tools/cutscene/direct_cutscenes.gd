@@ -17,26 +17,6 @@ const TEAL_GLOW: Texture2D = preload("res://assets/cutscenes/brilho_eco.tres")
 ## clean = tira as artes provisórias que sobraram por cima da pintura final (camadas sem `image`), glow [[quente?, deslocamento (fração da tela), altura (fração), alfa, pulso, velocidade]].
 ## Centro de cada casa que se fecha, na faixa da rua (saída de build_rua.py).
 const RUA_HOUSES: Array[float] = [-0.5013, -0.1176, 0.2322, 0.6159]
-var visao_ruinas: Array[Dictionary] = [
-	{"dur": 6.35, "lines": [1.4], "amb": [&"vento", -3.0], "fog": Color(0.95, 0.95, 0.88, 0.3), "cues": [[0.8, &"cine_coro", -2.0, {}]]},
-	{"dur": 9.89, "lines": [0.8, 4.6], "amb": [&"vento", -3.0],
-		"cues": [[0.6, &"cine_eco", 0.0, {"times": 5, "every": 0.75}], [4.4, &"wake_gather", 0.0, {}],
-			[7.6, &"wake_form", -6.0, {"punch": 0.015}]]},
-	{"dur": 7.71, "lines": [0.6, 4.5], "amb": [&"abismo", 0.0],
-		"cues": [[1.6, &"cine_heartbeat", 0.0, {"punch": 0.008}], [2.0, &"cine_vozes", 0.0, {}],
-			[2.9, &"cine_heartbeat", 0.0, {"punch": 0.01}], [3.9, &"cine_heartbeat", 0.0, {"punch": 0.012}],
-			[4.7, &"cine_heartbeat", 0.0, {"punch": 0.014}], [5.35, &"cine_heartbeat", 0.0, {"punch": 0.016}],
-			[6.1, &"cine_suga", 2.0, {"hush": true}]]},
-	{"dur": 5.0, "lines": [1.4], "fog": Color(0.8, 0.4, 0.22, 0.25),
-		"cues": [[0.35, &"cine_grito", -4.0, {"punch": 0.09}], [0.5, &"wall_break", -3.0, {}],
-			[1.3, &"rubble", -6.0, {"times": 5, "every": 0.55, "shake": 4.0}]]},
-	{"dur": 11.81, "lines": [1.4, 5.6], "tint": [Color(0.85, 0.6, 0.5), Color(0.5, 0.48, 0.52)],
-		"color": {1: Color(0.42, 0.36, 0.38)}, "slide": {2: Vector2(0.0, 0.07)}, "amb": [&"vento", 0.0], "fog": Color(0.45, 0.42, 0.42, 0.55),
-		"cues": [[1.0, &"cine_queda", 0.0, {"shake": 8.0, "punch": 0.02}], [2.9, &"cine_queda", -5.0, {"shake": 4.0}],
-			[4.4, &"cine_queda", -10.0, {"shake": 2.0}], [6.4, &"rubble", -14.0, {"hush": true}]]},
-	{"dur": 6.0, "lines": [1.0, 3.1], "clean": true, "glow": [[false, Vector2(0.27, 0.0), 0.06, 0.9, 0.25, 0.7]],
-		"cues": [[0.6, &"cine_eco", 2.0, {}], [3.1, &"cine_vozes", -12.0, {}]]},
-]
 var visao_cavernas: Array[Dictionary] = [
 	{"dur": 6.73, "lines": [1.0, 3.3], "clean": true, "glow": [[false, Vector2(0.205, 0.18), 0.32, 0.5, 0.25, 0.6]], "amb": [&"abismo", 2.0], "fog": Color(0.25, 0.5, 0.5, 0.35),
 		"cues": [[1.6, &"lapidario_cut", -9.0, {"times": 2, "every": 1.1}], [3.2, &"cine_arranca", 0.0, {"punch": 0.008}]]},
@@ -52,7 +32,6 @@ var visao_cavernas: Array[Dictionary] = [
 ]
 
 func _initialize() -> void:
-	_direct("visao_ruinas", visao_ruinas)
 	_direct("visao_cavernas", visao_cavernas)
 	quit()
 

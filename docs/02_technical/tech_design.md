@@ -399,6 +399,7 @@ res://
 ### Cutscenes (intro e visão) e despertar
 Roteiro e texto: `docs/01_game_design/roteiro_cutscenes.md`; prompts das artes: `docs/05_ai_handoffs/prompts_arte_cutscenes.md` (intro e despertar) e `prompts_arte_visao.md` (visão).
 - **A intro** é gravada por `tools/cutscene/direct_abertura.gd` (rodar de novo sobrescreve o `.tres`). `EMBER_SPOT` = ponto da tela em que a brasa acende na sala 0: se o spawn ou a câmera dela mudarem, acerte lá. Cutscene sem `music` silencia a música e o vento do título (`CutsceneScene`).
+- **A visão das Ruínas** é gravada por `tools/cutscene/direct_visao_ruinas.gd`, com vídeos de `tools/cutscene/grade_veloz.py` (`assets/cutscenes/visao/video/`). As pisadas (`_pes`) estão marcadas nos tempos do vídeo: mudou a velocidade dele, acerte lá.
 - **Fluxo do nível 1:** título → "Novo jogo" (`first_scene` = `scenes/cutscenes/intro.tscn`) → intro → sala 0 (`ruinas_00_leito.tscn`, despertar) → salas 1–8 → sala 9: visão ao entrar → Dash → poço do teto → Santuário das Almas (S1).
 - **Dados** (`scripts/cutscene/`, recursos editáveis no Inspector, arquivos em `data/cutscenes/<id>.tres`):
   - `CutsceneData`: `shots`, `fade_out`, `music` (vazio = não mexe).

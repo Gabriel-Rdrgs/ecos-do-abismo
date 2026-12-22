@@ -24,13 +24,12 @@ Dash é o eco que ele salvou.
 | 4 | longe, minúsculo, um risco de luz na planície que desaba | o risco corre; o escuro vem atrás | tudo cresce → **silêncio** |
 | 5 | a mão se abre no escuro | o eco fica na palma; os dedos viram pedra | a última respiração |
 | 6 | a mesma mão, séculos depois: pó, uma teia, a luz ainda acesa | **uma mão pequena, de luva, entra e pega a luz** | o coração do Vagante |
-| 7 | a palma de pedra, vazia | *Lembre-se de nós, Eco. / Mas nunca lembre de tudo.* | uma batida → a sala volta |
+| 7 | a palma de pedra, vazia; depois o preto | *Somos a pedra onde você pisa, / o pó que você respira.* e, no preto, *Lembre-se de nós, Eco. / Mas nunca lembre de tudo.* | vento → uma batida → a sala volta |
 
 O plano 5 repete de propósito a palma da abertura: lá a mão se fecha para guardar; aqui ela se abre para dar.
 
 ## 4. O que sai e para onde vai
-Das falas atuais ficam só as duas últimas. "Somos a pedra onde você pisa" é boa demais para perder: vira uma inscrição na estátua da
-sala 9 (a confirmar).
+Das falas antigas ficam só as duas últimas, no fim da visão. A música M10 saiu e ficou guardada (`audio_bible.md`, 2.4).
 
 ## 5. Arte e som
 - **Vídeos novos:** R1 a R4 (planos 1, 2, 3 e 6), em `docs/05_ai_handoffs/prompts_arte_cutscenes_v2.md`, parte R; R1 e R2 pedem antes uma imagem. Planos 4, 5 e 7: com o que já temos.
@@ -39,5 +38,7 @@ sala 9 (a confirmar).
 
 ## 6. Decisões
 1. ✅ A história é a corrida do Veloz.
-2. Em aberto: "Somos a pedra onde você pisa" vira inscrição na sala 9? E a mão de pedra que já sai do chão ao lado do altar pode ser a do
-   plano 7: seria aberta e virada para cima, com a palma vazia (precisa de arte).
+2. ✅ "Somos a pedra onde você pisa, o pó que você respira" fecha a visão, sobre a palma vazia (dev, 22/12). Não vira inscrição.
+3. Em aberto: a mão de pedra que já sai do chão ao lado do altar pode ser a do plano 7, aberta e virada para cima (precisa de arte).
+
+**Feita em 22/12:** `tools/cutscene/direct_visao_ruinas.gd` (direção), `grade_veloz.py` (vídeos), `tools/audio/build_abertura.py` (sons).

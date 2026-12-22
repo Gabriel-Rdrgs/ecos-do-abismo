@@ -26,6 +26,8 @@ const STAND_TIME := 0.4
 var _player: Player
 var _visuals: PlayerVisuals
 var _started: bool = false
+## Visão sem música: o ambiente da sala se cala e volta depois (a cena tem silêncios).
+var _muted_ambience: StringName = &""
 var _white: ColorRect
 var _overlay: CanvasLayer
 var _kneel_timer: Timer
@@ -82,6 +84,9 @@ func _flash_white() -> void:
 
 func _open_vision() -> void:
 	get_tree().paused = true
+	if cutscene.music == &"":
+		_muted_ambience = AudioManager.ambience_id()
+		AudioManager.play_ambience(&"", 0.8)
 	var player := CutscenePlayer.open(get_tree().current_scene, cutscene, true)
 	player.finished.connect(_on_vision_black)
 	player.closed.connect(_on_vision_closed)
@@ -95,6 +100,8 @@ func _on_vision_black() -> void:
 	get_tree().paused = false
 	if cutscene.music != &"":
 		AudioManager.resume_area_music(3.0) # a música da visão acabou (ou foi pulada): volta a da área
+	elif _muted_ambience != &"":
+		AudioManager.play_ambience(_muted_ambience, 3.0)
 
 ## A tela clareou: ele se levanta.
 func _on_vision_closed() -> void:
