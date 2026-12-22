@@ -9,6 +9,8 @@ extends SceneTree
 ## tempo de aperto que serve para todas (trocar de arma não obriga a reaprender o pogo). Só uma arma: acrescente `-- machado_de_asper`.
 ## Sem tipos do jogo (ver room_transition_check.gd).
 
+## Rápido (~1 min): uma arma por processo, com `--fixed-fps 60` (varia até 0,03 s do tempo real). A folga comum às três
+## armas só sai rodando todas juntas.
 const WEAPONS := ["espada_longa_cinzenta", "laminas_gemeas", "machado_de_asper"]
 const LEADS := [0.02, 0.05, 0.08, 0.11, 0.14, 0.17, 0.2, 0.23, 0.26, 0.29, 0.32, 0.35]
 const STEP := 0.03

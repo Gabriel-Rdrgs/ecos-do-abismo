@@ -1,5 +1,6 @@
 # Cutscenes com peso (22/12)
 
+> **Direção nova (22/12), à espera de aprovação:** `proposta_abertura_sem_texto.md` (planos de cinema, quase sem texto).
 > Pedido do dev: "nossas cutscenes são desinteressantes: lore contada com imagens de fundo e uma música, sem sequer efeitos
 > sonoros". A **parte 1 está no jogo**. A parte 2 espera imagens e sons. A **parte 3 espera a aprovação do dev**.
 
