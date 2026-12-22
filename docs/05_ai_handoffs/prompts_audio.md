@@ -116,23 +116,26 @@ Then it collapses into a slow, grieving solo cello playing D, F, E, low A, the l
 No lyrics.
 ```
 
-### M11. Visão das Cavernas — `M11_visao_cavernas` (2ª tentativa)
-> **Fora do jogo desde 22/12** (dev: "alegrinha demais"). A IA entregou Mi bemol **maior**, sem grave. No lugar toca o Tema
-> do Eco (M0). Ao pedir uma música triste, meça o tom do resultado: o gerador nem sempre obedece "A minor".
+### M11. Visão das Cavernas — `M11_visao_cavernas_v3` (3ª tentativa, 22/12)
+Toca depois do Cristal Vivo, ao pegar a Garra. Sombria e melancólica (dev). A cena tem 4 quadros (~23 s): "Aqui guardávamos
+o que doía" · "Cada lembrança virava pedra" · "o cristal começou a lembrar por nós" · "Um de nós não soube mais parar.
+Ainda está guardando." Enquanto ela não chega, toca o Tema do Eco (M0).
 
-Os mineiros contam que guardavam a dor no cristal, até um deles não saber mais parar. A cena tem 4 quadros (~28 s):
-"Aqui guardávamos o que doía" · "Cada lembrança virava pedra" · "o cristal começou a lembrar por nós" · "Um de nós
-não soube mais parar. Ainda está guardando." Em Lá menor (o tom da luta do Cristal Vivo, que a visão anuncia).
-
-A **1ª tentativa** ("Beneath The Glass Floor", em `musica/descartadas/`) ficou ruim: 85–94% da energia abaixo de
-200 Hz, nada acima de 2,5 kHz (o vidro não veio) e um bumbo a cada 2 s do começo ao fim, sem crescer. "Deep, heavy
-drone" e "heartbeat drum" engoliram o resto. Agora a melodia aguda de vidro vem na frente, e grave e tambor estão proibidos.
+O que deu errado antes: a **1ª** ("Beneath The Glass Floor") era só grave e bumbo; a **2ª** ("Beneath the Still Stone") veio em
+Mi bemol **maior**, aguda e alegre, porque pedia celesta, harpa e violinos altos. Agora o violoncelo grave manda, e o que
+puxava para o doce está proibido. Ao receber, medir o tom: o gerador nem sempre obedece "minor".
 ```
-Cinematic music for a sad, haunting memory scene in a dark fantasy game, about 40 seconds, not looping. Miners
-remember hiding their pain inside living crystal. A fragile lead melody on glass harmonica and celesta, over soft
-high violins and a solo viola, with sparse plucked harp like dripping water. Gentle and sorrowful at first, then
-slowly colder and more tense as the harmony darkens. It ends on one high glass note that fades with a faint
-dissonant shimmer, unresolved. A minor, about 70 BPM. No drums, no heavy bass, no drone, no lyrics.
+Dark, mournful cinematic music for a memory scene in a dark fantasy game: a slow funeral lament, not looping. Long ago,
+people cut the pain out of their hearts and sealed it inside crystal, until the crystal began to remember for them.
+A solo cello in its low register plays a broken, weeping melody, very slow, with long silences between the phrases.
+Under it, a small group of low male voices hums without words, like monks mourning underground, and muted violas hold
+cold, close, dissonant chords. Now and then a single cracked glass bowl rings, dull and distant, never pretty.
+It begins almost empty and lonely. Halfway, the voices and violas slowly swell and press in, suffocating, like stone
+growing over the singers. Then everything falls away and the cello is left alone, repeating the same two falling notes,
+weaker each time, unable to stop, until it breaks off unresolved.
+A natural minor, only minor and diminished chords, no major chords, no hopeful or uplifting turn, never sweet.
+About 50 BPM, free and heavy. No celesta, no music box, no harp, no bright high strings, no drums, no lyrics.
+40 seconds.
 ```
 
 ### M12. Ruínas (área, troca "Ruinous Laments") — `M12_ruinas`

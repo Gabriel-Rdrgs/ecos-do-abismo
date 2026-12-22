@@ -1,6 +1,6 @@
 # O que falta gerar (22/12/2026)
 
-**Pendentes:** I1 e I2, os ícones da Sede da Lâmina e da Prece Breve (hoje há provisórios desenhados em código, e funcionam).
+**Pendentes:** M11, a música da visão das Cavernas (hoje toca o Tema do Eco no lugar), e I1 e I2, os ícones da Sede da Lâmina e da Prece Breve (hoje há provisórios desenhados em código, e funcionam).
 
 ### I1. Ícone da Sede da Lâmina — `sede_da_lamina.jpg`
 ```
@@ -10,6 +10,22 @@ Game inventory icon, hand-painted dark fantasy style. A worn steel longsword bla
 ### I2. Ícone da Prece Breve — `prece_breve.jpg`
 ```
 Game inventory icon, hand-painted dark fantasy style. A very short loop of old wooden and tarnished brass prayer beads, only eight beads, with a tiny candle flame burning where the pendant should be, soft white-gold light touching the nearest beads. Worn, humble, sacred, melancholic. Single centered object, clean readable silhouette at 64x64 pixels, no cross, no frame, no text, no hands. Palette: faded gold, mineral brown, off-white warm glow, cold grey shadows. Plain flat solid dark grey background (#2a2a2e) for easy cutout. Square 1:1.
+```
+
+### M11. Música da visão das Cavernas (Gemini) — `M11_visao_cavernas_v3.mp3`
+Gere 2 ou 3 versões. Salve em `assets/source/audio_ia/musica/`.
+```
+Dark, mournful cinematic music for a memory scene in a dark fantasy game: a slow funeral lament, not looping. Long ago,
+people cut the pain out of their hearts and sealed it inside crystal, until the crystal began to remember for them.
+A solo cello in its low register plays a broken, weeping melody, very slow, with long silences between the phrases.
+Under it, a small group of low male voices hums without words, like monks mourning underground, and muted violas hold
+cold, close, dissonant chords. Now and then a single cracked glass bowl rings, dull and distant, never pretty.
+It begins almost empty and lonely. Halfway, the voices and violas slowly swell and press in, suffocating, like stone
+growing over the singers. Then everything falls away and the cello is left alone, repeating the same two falling notes,
+weaker each time, unable to stop, until it breaks off unresolved.
+A natural minor, only minor and diminished chords, no major chords, no hopeful or uplifting turn, never sweet.
+About 50 BPM, free and heavy. No celesta, no music box, no harp, no bright high strings, no drums, no lyrics.
+40 seconds.
 ```
 
 ---
