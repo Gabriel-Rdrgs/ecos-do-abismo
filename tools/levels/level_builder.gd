@@ -140,6 +140,9 @@ func place_marks() -> void:
 	for i in cells_of("r").size():
 		var c: Vector2i = cells_of("r")[i]
 		inst("res://scenes/world/memory_pickup.tscn", items, "FragmentoDeMemoria%d" % (i + 1), Vector2(mx(c.x), fy(c.y + 1) - 23))
+	for i in cells_of("h").size():
+		var c: Vector2i = cells_of("h")[i]
+		inst("res://scenes/world/shell_shard_pickup.tscn", items, "EstilhacoDeCasca%d" % (i + 1), Vector2(mx(c.x), fy(c.y + 1) - 23))
 	for c: Vector2i in cells_of("k"):
 		inst("res://scenes/world/checkpoint.tscn", room, "Checkpoint", Vector2(mx(c.x), fy(c.y + 1)))
 	for i in cells_of("D").size():
@@ -567,3 +570,26 @@ func finish(file: String, w: int, limit_top: float, limit_bottom: float, limit_r
 ## Caminho da cena de destino: nome solto = sala desta área (`out_dir`); "res://..." = outra área.
 func scene_path(scene: String) -> String:
 	return scene if scene.begins_with("res://") else out_dir + scene
+
+## Fundo de um nicho cavado numa parede com céu atrás (sem ele, a parede fica vazada): a mesma alvenaria da área,
+## escurecida e sem colisão. Canto de cima à esquerda na célula (c, r), tamanho em tiles. Entra uma célula para
+## dentro da pedra em volta, para não aparecer a borda do desenho.
+func niche_back(c: int, r: int, w: int, h: int) -> void:
+	var back := TileMapLayer.new()
+	back.name = "FundoDoNicho"
+	back.tile_set = layer.tile_set
+	back.position = layer.position
+	back.collision_enabled = false
+	back.modulate = Color(0.3, 0.3, 0.34)
+	own(back, room.get_node("DecorBack"))
+	for y in range(r - 1, r + h + 1):
+		for x in range(c - 1, c + w + 1):
+			var inside := x >= c and x < c + w and y >= r and y < r + h
+			if inside or layer.get_cell_source_id(Vector2i(x, y)) != -1:
+				back.set_cell(Vector2i(x, y), 0, SOLID)
+	var art := Node2D.new()
+	art.name = "Art"
+	art.set_script(load("res://scripts/world/ruin_terrain_art.gd"))
+	if skin != "ruinas":
+		art.set("skin", skin)
+	own(art, back)

@@ -13,6 +13,9 @@
 > Base: `mapa_mundo.md` (seção 4, salas V1–V5 do `mapa_mundo.json`), `inimigos_vila.md`, `planejamento_futuro.md`
 > (2.4 e 3), `roteiro_subtexto.md` (3.6, Dália). Mesmo formato do `layout_santuario.md`.
 
+> **22/12 (Fase 6):** Estilhaço de Casca na V1: nicho dentro da muralha (cols. 54–56, chão 6), atrás de uma parede
+> rachada na altura do adarve (col. 57).
+>
 > **22/12 (diretrizes HK, Fase 5):** a Âncora da V2 subiu do terraço C para o B (col. 78, chão 17): a corrida até o
 > Carrasco era de 8 s. Vale sobre o que está escrito abaixo.
 

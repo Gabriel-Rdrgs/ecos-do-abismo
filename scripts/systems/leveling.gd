@@ -19,7 +19,7 @@ const STAT_NAMES: Dictionary = {
 	"faith": "Fé",
 }
 const STAT_HINTS: Dictionary = {
-	"vigor": "Aumenta a vida máxima.",
+	"vigor": "Aumenta a vida máxima (rende menos depois de 20).",
 	"stamina": "Aumenta a stamina máxima.",
 	"strength": "Aumenta o dano da espada.",
 	"dexterity": "Aumenta o dano da espada (menos que a Força).",

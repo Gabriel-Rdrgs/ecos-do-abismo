@@ -344,6 +344,11 @@ func _collect() -> Array[Dictionary]:
 				var fragment := ItemCatalog.find("fragmento_de_memoria")
 				var n: int = _player.memories.extra_slots
 				list.append(_entry(fragment, "×%d" % n, "Recurso · ×%d" % n))
+			var shards: int = _player.stats.shell_shards
+			if shards > 0:
+				var per := PlayerStats.SHARDS_PER_SHELL
+				list.append(_entry(ItemCatalog.find("estilhaco_de_casca"), "×%d" % shards,
+					"Vida · cascas inteiras: %d · próxima: %d de %d" % [shards / per, shards % per, per]))
 		TAB_ABILITIES:
 			for id in _player.abilities.to_list():
 				var item := ItemCatalog.find(id)

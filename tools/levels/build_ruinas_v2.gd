@@ -61,11 +61,15 @@ func _run() -> void:
 	drop_exit(61, 66, 11, "ruinas_02_escadaria.tscn", "queda")
 	door_left(7, "ruinas_00_leito.tscn") # volta para o Leito de Cinzas (a dica "Andar" ficou lá)
 	hint(10, 7, ["jump"], "Pular (segure para pular mais alto)") # antes do primeiro degrau (col. 14)
-	light_shaft(cx(34), fy(-6), fy(2))
+	light_shaft(cx(34), fy(-14), fy(2))
 	var s1_mid := room.get_node("DecorBack").get_node_or_null("FachoDeLuz1")
 	if s1_mid != null:
 		s1_mid.set("dust", 12)
-	light_shaft(cx(63.5), fy(-6), fy(11))
+	light_shaft(cx(63.5), fy(-14), fy(11))
+	# Estilhaço de Casca (Fase 6, dev 22/12): nicho no alto da parede da direita; a parede lisa só a Garra sobe.
+	# O mapa ganhou 8 linhas de céu em cima e a câmera mostra o fundo do nicho.
+	smooth_wall(67, -10, 9)
+	niche_back(67, -12, 4, 2)
 	var s1_exit := room.get_node("DecorBack").get_node_or_null("FachoDeLuz2")
 	if s1_exit != null:
 		s1_exit.set("dust", 14)
@@ -84,7 +88,7 @@ func _run() -> void:
 	moths.set("count", 3)
 	own(moths, room.get_node("Decor"))
 	eco_deposit("DepositoEcoS1", cx(56), fy(4))
-	finish("ruinas_01_despertar.tscn", 67, fy(-2.5), fy(11))
+	finish("ruinas_01_despertar.tscn", 67, fy(-14), fy(11), cx(71) + 16.0)
 
 	# 2. Escadaria Partida (2 x 3 telas): desce em zigue-zague; 1º Oco sozinho no patamar largo,
 	#    buracos levam ao andar de baixo (não matam), parede rachada com um Fragmento de Memória.

@@ -278,7 +278,7 @@ func _refresh() -> void:
 		var reason := Shop.block_reason(items[i], player)
 		var owned := reason == Shop.OWNED or reason == Shop.FULL
 		var price := rows[i].find_child("Price", true, false) as Label
-		var owned_label := "Adquirido" if items[i].is_map() else "Aprendida"
+		var owned_label := "Adquirido" if items[i].is_map() or items[i].is_shell_shard() else "Aprendida"
 		price.text = (owned_label if reason == Shop.OWNED else "Cheia") if owned else "%d" % items[i].price
 		price.add_theme_color_override("font_color", COLOR_DONE if owned else
 			(COLOR_ECO if player.eco >= items[i].price else COLOR_WARN))
@@ -300,6 +300,9 @@ func _refresh() -> void:
 	elif item.is_map():
 		meta.append("Mapa de área")
 		meta.append("aba Mapa no inventário")
+	elif item.is_shell_shard():
+		meta.append("Vida")
+		meta.append("você tem %d" % player.stats.shell_shards)
 	else:
 		var memory := data as MemoryData
 		meta.append("%d de mana" % memory.mana_cost)
@@ -319,6 +322,10 @@ func _status_text(item: ShopItem, data: Resource) -> String:
 		_status.add_theme_color_override("font_color", COLOR_DONE)
 		if item.is_map():
 			return "Mapa adquirido. Abra o inventário (aba Mapa) para consultar."
+		if item.is_shell_shard():
+			var have := player.stats.shell_shards % PlayerStats.SHARDS_PER_SHELL
+			return "Adquirido. A casca se fechou: +%d de vida máxima." % PlayerStats.HP_PER_SHELL if have == 0 \
+				else "Adquirido. %d de %d para fechar uma casca." % [have, PlayerStats.SHARDS_PER_SHELL]
 		return "Aprendida. Equipe numa Âncora de Eco (Memórias)."
 	if reason == Shop.FULL:
 		_status.add_theme_color_override("font_color", COLOR_DONE)
@@ -330,7 +337,7 @@ func _status_text(item: ShopItem, data: Resource) -> String:
 		return "Comprar por %d de Eco? Aperte de novo para confirmar." % item.price
 	if item.is_consumable():
 		return "%d de Eco cada. Cada aperto compra um." % item.price
-	if item.is_map():
+	if item.is_map() or item.is_shell_shard():
 		return "%d de Eco." % item.price
 	var memory := data as MemoryData
 	if not memory.meets_requirements(player.stats):

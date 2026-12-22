@@ -103,7 +103,7 @@ func _run() -> void:
 const CAV := "res://scenes/world/cavernas/"
 ## Sala -> [quantos cristais que caem, quantos trechos de cortantes].
 const ROOMS := {"cavernas_01_galeria": [1, 0], "cavernas_04_laboratorio": [2, 0], "cavernas_05_criptas": [1, 1],
-	"cavernas_06_espelhos": [0, 1]}
+	"cavernas_06_espelhos": [0, 2]}
 
 func _check_rooms() -> void:
 	for room_name: String in ROOMS:
@@ -126,6 +126,9 @@ func _check_rooms() -> void:
 			await _drop_on_golem(falling[0])
 		for e: Node in current_scene.get_node("Enemies").get_children():
 			e.queue_free()
+		for item: Node in current_scene.get_node("Items").get_children():
+			item.queue_free() # pegar um item pausa o jogo e estraga a corrida do robô
+		await physics_frame
 		for c: Node2D in cutting:
 			var w := float(c.get("width_tiles")) * 32.0
 			await _jump_over(c, c.global_position.x - 60.0, "move_right", c.global_position.x + w, room_name)

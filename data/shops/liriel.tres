@@ -19,11 +19,18 @@ kind = 1
 item_id = "sebo_consagrado"
 price = 150
 
+[sub_resource type="Resource" id="Item_casca"]
+script = ExtResource("2_item")
+kind = 3
+item_id = "estilhaco_de_casca"
+price = 800
+sold_flag = "estilhaco_liriel"
+
 [resource]
 script = ExtResource("1_shop")
 id = "liriel"
 keeper_name = "Irmã Liriel"
-stock = Array[ExtResource("2_item")]([SubResource("Item_luz"), SubResource("Item_lamina"), SubResource("Item_sebo")])
+stock = Array[ExtResource("2_item")]([SubResource("Item_luz"), SubResource("Item_lamina"), SubResource("Item_sebo"), SubResource("Item_casca")])
 greeting = "Os ritos não se vendem, Vagante. Mas o Eco que você traz mantém as velas acesas. Escolha."
 bought_line = "Diga a prece devagar. Ela lembra o resto por você."
 poor_line = "Ainda não. Volte quando o Abismo lhe tiver devolvido um pouco mais."

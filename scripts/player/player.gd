@@ -361,6 +361,17 @@ func apply_stats() -> void:
 	_set_stamina(max_stamina)
 	_set_mana(max_mana)
 
+## Ganhou um Estilhaço de Casca (achado ou comprado). Devolve true se fechou uma casca: a vida máxima sobe e enche.
+func add_shell_shard() -> bool:
+	stats.shell_shards += 1
+	if stats.shell_shards % PlayerStats.SHARDS_PER_SHELL != 0:
+		return false
+	max_hp = stats.get_max_hp()
+	current_hp = max_hp
+	hp_changed.emit(current_hp, max_hp)
+	residual.clear()
+	return true
+
 ## Põe vida, stamina e mana nos valores dados (ao chegar de outra sala, o player é
 ## uma instância nova: o GameManager devolve os valores que ele tinha na sala anterior).
 func restore_vitals(hp: int, stamina: float, mana: int) -> void:

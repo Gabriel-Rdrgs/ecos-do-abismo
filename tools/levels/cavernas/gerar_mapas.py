@@ -105,6 +105,7 @@ m.box(24, 25, 0, 11, '#')       # coluna pendurada do teto
 for r in (11, 8, 5, 2): m.plat(20, 23, r)
 m.box(40, 55, 0, 9, '#'); m.box(40, 55, 9, 9, 'M')                  # corredor dos espelhos (teto de cristal que reflete)
 m.box(64, 67, 14, 19)          # descida para K8
+m.box(0, 13, 5, 6, '#'); m.put(1, 4, 'h')   # prateleira do Estilhaço de Casca (Fase 6): pulo + dash da viga da linha 5
 m.put(36, 13, 'w'); m.put(48, 13, 'c'); m.put(10, 13, 'g'); m.put(60, 13, 'c')
 m.put(30, 13, 'p')
 maps['06_espelhos'] = m

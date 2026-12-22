@@ -12,6 +12,17 @@
 - **Sombra do Eco desfazendo-se (SB8):** tira guardada em `assets/source/sombra/` para a Fase 3.
 - `processar_garra.py` agora mantém as linhas que vêm depois da "cling".
 
+### Diretrizes HK, Fase 6 — vida nova e Estilhaços de Casca (22/12)
+- **Fórmula da vida:** o Vigor rende +20 até 20, +10 de 21 a 35 e +4 depois (`PlayerStats.vigor_hp`). Com o Vigor
+  inicial (12) a vida continua 340. Saves com Vigor acima de 20 perdem um pouco de vida.
+- **Estilhaço de Casca** (nome escolhido pelo dev; era "Fragmento de Casca"): 4 fecham uma casca, **+40 de vida
+  máxima**, e a vida enche. Cerimônia com os quatro pedaços em volta do player; a do quarto é maior. Aparece em Objetos
+  no inventário e vai no save junto com os atributos (`stats.shell_shards`).
+- **Os 4 primeiros lugares** (aprovados pelo dev): Ruínas sala 1, nicho no alto da parede (Garra); Santuário, à venda com
+  a Liriel por 800; Vila V1, dentro da muralha (parede rachada); Cavernas K6, prateleira alta (pulo + dash).
+- A sala 1 das Ruínas ganhou 8 linhas de céu em cima. Ícone do item é provisório (pedido em `prompts_faltando.md`).
+- Teste novo: `tests/vitality_check.gd`.
+
 ### Diretrizes HK, Fase 5 — corridas da Âncora até os chefes (22/12)
 - **Medido com um robô** (só o tempo andando; uma pessoa leva ~1,3x): Guardião 11 s, Carrasco 8 s, Cristal Vivo 10 s,
   Lapidário 73 s na 1ª visita. A meta é 20 a 40 s jogando. Mudanças aprovadas pelo dev:

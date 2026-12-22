@@ -14,7 +14,7 @@ const ORDER: Array[String] = [
 	# Habilidades
 	"dash",
 	# Recursos (fora da grade)
-	"eco", "fragmento_de_memoria",
+	"eco", "fragmento_de_memoria", "estilhaco_de_casca",
 	"chave_elevador", # Vila Cerrada (feat/vila): cai do Carrasco
 	"machado_de_asper", # Vila Cerrada (feat/vila): a pedra atrás do Carrasco
 	"cavalinho_de_madeira", # Vila Cerrada (feat/vila-dalia): arco da Dália, caixa 17 do porão
