@@ -1,6 +1,6 @@
 # Proposta: a visão das Ruínas, refeita (22/12)
 
-> Pedido do dev: "refazer visão das Ruínas", no estilo da abertura nova. **✅ História aprovada pelo dev (22/12).** Falta a arte; ainda não está no jogo.
+> Pedido do dev: "refazer visão das Ruínas", no estilo da abertura nova. **✅ História aprovada pelo dev (22/12).** **✅ Feita e no jogo (22/12).**
 
 ## 1. O problema
 A abertura nova já mostra a luz, o coração, o grito e a queda dos quatro Colossos. A visão atual conta a mesma coisa, com as mesmas
