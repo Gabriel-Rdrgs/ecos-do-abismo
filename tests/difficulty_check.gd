@@ -73,6 +73,23 @@ func _initialize() -> void:
 				"%s/%s: mariposa da Vila na F2 (dano %d)" % [file, state.get_node_name(i), dmg])
 	check(moths >= 5, "achou as mariposas da Vila (%d)" % moths)
 
+	# 4) nenhuma sala guarda um dano antigo do Vagante Partido por cima do da cena dele (aconteceu até 22/12)
+	var husks := 0
+	for file in DirAccess.get_files_at(VILA_ROOMS):
+		if file.get_extension() != "tscn":
+			continue
+		var room := (load(VILA_ROOMS + file) as PackedScene).instantiate()
+		if not room.has_node("Enemies"): # as cenas de fundo e de frente ficam na mesma pasta
+			room.free()
+			continue
+		for e: Node in room.get_node("Enemies").get_children():
+			if e.scene_file_path.ends_with("vila_partido.tscn"):
+				husks += 1
+				var dmg: int = e.get("attack_damage")
+				check(dmg == calc.call("enemy_damage", F2, 1, 1.0), "%s/%s: dano da tabela (%d)" % [file, e.name, dmg])
+		room.free()
+	check(husks >= 7, "achou os Vagantes Partidos da Vila (%d)" % husks)
+
 	print("FALHAS: %d" % fails)
 	quit(fails)
 

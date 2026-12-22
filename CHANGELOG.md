@@ -23,6 +23,8 @@
     Vivo e 16,6 s até o Lapidário.
 - O bilhete do Cálamo sobre descansar antes do Guardião acompanhou a Âncora no mapa. Mapa do mundo refeito.
 - Teste novo: `tests/boss_run_check.gd` (falha se uma corrida sair da meta).
+- **Corrigido:** os sete Vagantes Partidos das salas da Vila ainda batiam 55 (valor antigo salvo dentro das salas); agora
+  batem 77, o da tabela aprovada (F2 comum). O `difficulty_check.gd` passou a conferir isso.
 
 ### Diretrizes HK, Fase 4c — os perigos entram nas Cavernas, com a arte e os sons do dev (22/12)
 - **Arte definitiva** (P1, P2) dos cristais cortantes e do cristal que cai, e **sons próprios** (C18: aviso, queda,
