@@ -9,7 +9,7 @@ extends SceneTree
 
 const SCENES := {
 	"oco": "enemy_basic", "mariposa": "enemy_moth", "guardiao": "boss_guardiao",
-	"partido": "vila_partido", "lanterneiro": "vila_lanterneiro", "carrasco": "vila_carrasco",
+	"partido": "vila_partido", "lanterneiro": "vila_lanterneiro", "carrasco": "vila_carrasco", "vigilia": "vila_vigilia",
 	"golem": "cavernas_golem", "eco_retido": "cavernas_eco_retido", "prisma": "cavernas_prisma",
 	"reflexo": "cavernas_reflexo", "lapidario": "cavernas_lapidario", "cristal_vivo": "cavernas_cristal_vivo",
 }

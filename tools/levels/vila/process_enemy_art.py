@@ -223,7 +223,30 @@ def build_carrasco_axe() -> None:
     print("vila_carrasco_machado.png", im.size)
 
 
+# Última Vigília (elite, EV2–EV19 dos prompts): em todas as tiras ele ocupa ~86% da altura do quadro em pé. O fundo é
+# magenta e o acento é o laranja da lanterna (por isso a chave EMBER em vez de TEAL).
+VIGILIA = [
+    ("costas", "vigilia_costas_tira.jpg", 2, 855, None, "torso", []),
+    ("vira", "vigilia_vira_tira.jpg", 3, 573, None, "torso", []),
+    ("walk", "vigilia_walk_tira.jpg", 6, 286, None, "torso", []),
+    ("windup", "vigilia_windup_tira.jpg", 3, 573, None, "torso", []),
+    ("hold", "vigilia_hold_tira.jpg", 2, 860, None, "torso", []),
+    ("attack", "vigilia_attack_tira.jpg", 3, 573, None, "torso", []),
+    ("recover", "vigilia_recover_tira.jpg", 2, 860, None, "torso", []),
+    ("lanterna_aviso", "vigilia_lanterna_aviso_tira.jpg", 3, 560, None, "torso", []),
+    ("lanterna", "vigilia_lanterna_tira.jpg", 3, 573, None, "torso", []),
+    ("acende", "vigilia_acende_tira.jpg", 4, 425, None, "torso", []),
+    ("fogo_walk", "vigilia_fogo_walk_tira.jpg", 6, 286, None, "torso", []),
+    ("fogo_windup", "vigilia_fogo_windup_tira.jpg", 3, 573, None, "torso", []),
+    ("fogo_attack", "vigilia_fogo_attack_tira.jpg", 3, 573, None, "torso", []),
+    ("hurt", "vigilia_hurt_tira.jpg", 2, 860, None, "torso", []),
+    ("stun", "vigilia_atordoado_tira.jpg", 4, 425, None, "torso", []),
+    ("mercy_fall", "vigilia_misericordia_queda_tira.jpg", 5, 405, 640, ("tira", 0), []),
+    ("death", "vigilia_morte_tira.jpg", 5, 415, 368, ("tira", 0), []),
+]
+
 SHEETS = {
+    "vigilia": (VIGILIA, 246, "vila_vigilia_sheet", _warm_glow, pa.EMBER),  # 82 px: uma cabeça acima do Partido
     "partido": (PARTIDO, 192, "vila_partido_sheet"),        # 64 px no jogo: a altura do player
     "lanterneiro": (LANTERNEIRO, 168, "vila_lanterneiro_sheet", _warm_glow),  # 56 px, curvado
     "carrasco": (CARRASCO, 312, "vila_carrasco_sheet"),     # 104 px no jogo (BODY_HEIGHT)
@@ -302,10 +325,10 @@ def _torso_x(crop: np.ndarray, x0: int, bottom: float, top: int, stand: float) -
     return float(np.median(xs[band])) + x0
 
 
-def build(rows: list, stand_px: int, out_name: str, fix=None) -> None:
+def build(rows: list, stand_px: int, out_name: str, fix=None, accent=pa.TEAL) -> None:
     anims: dict[str, list] = {}
     for name, file, n, stand, ground, anchor, claims in rows:
-        rgba = pa.key_color(SRC / file, pa.TEAL)
+        rgba = pa.key_color(SRC / file, accent)
         rgba = fix(rgba) if fix is not None else pa._despill(rgba)
         claims = [(f, _fit_blade(rgba, c[1], c[2])) for f, c in claims]
         parts = _give_blades(rgba, pa.split_frames_cut(rgba, n), claims)

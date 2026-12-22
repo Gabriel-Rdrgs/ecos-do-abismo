@@ -275,14 +275,19 @@ func _spawn(shot: CutsceneShot) -> Dictionary:
 			var mat := CanvasItemMaterial.new()
 			mat.blend_mode = CanvasItemMaterial.BLEND_MODE_ADD
 			sprite.material = mat
-		elif is_final:
+		elif is_final and not layer_data.piece:
 			sprite.material = _painting_material(layer_data.image.get_file())
-		var size := tex.get_size()
+		sprite.hframes = layer_data.hframes
+		sprite.vframes = layer_data.vframes
+		sprite.flip_h = layer_data.flip
+		sprite.frame = layer_data.frame_at(0.0)
+		var size := tex.get_size() / Vector2(layer_data.hframes, layer_data.vframes)
 		var base := maxf(SCREEN.x / size.x, SCREEN.y / size.y) * COVER_MARGIN
 		var offset := Vector2.ZERO
 		var tint := layer_data.color
 		if not is_final:
 			tint *= layer_data.placeholder_tint
+		if not is_final or layer_data.piece:
 			offset = layer_data.placeholder_offset * SCREEN
 			if layer_data.placeholder_height > 0.0:
 				base = SCREEN.y * layer_data.placeholder_height / size.y
@@ -524,7 +529,7 @@ func _animate(entry: Dictionary, delta: float) -> void:
 		var own_scale := lerpf(d.scale_from, d.scale_to, ease_k)
 		var layer_zoom := 1.0 + (zoom - 1.0) * d.depth
 		sprite.scale = Vector2.ONE * float(layer["base"]) * own_scale * layer_zoom
-		sprite.position = (Vector2(layer["offset"]) + pan * d.depth + d.slide_from.lerp(d.slide_to, ease_k) * SCREEN) * layer_zoom
+		sprite.position = (Vector2(layer["offset"]) + pan * d.depth + d.slide_from.lerp(d.slide_to, k if d.slide_linear else ease_k) * SCREEN) * layer_zoom
 		var painting := sprite.material as ShaderMaterial
 		if painting != null:
 			# a câmera anda de lado (e um pouco sozinha, como na mão); o que está perto acompanha mais
@@ -537,6 +542,10 @@ func _animate(entry: Dictionary, delta: float) -> void:
 			alpha = 0.0
 		elif d.fade_in > 0.0:
 			alpha = clampf((t - d.appear_at) / d.fade_in, 0.0, 1.0)
+		if d.vanish_at >= 0.0 and t > d.vanish_at:
+			alpha *= clampf(1.0 - (t - d.vanish_at) / maxf(d.fade_out, 0.001), 0.0, 1.0)
+		if not d.frames.is_empty():
+			sprite.frame = d.frame_at(t)
 		var bright := 1.0
 		if d.pulse > 0.0:
 			layer["phase"] = float(layer["phase"]) + delta * lerpf(d.pulse_speed_from, d.pulse_speed_to, k) * TAU

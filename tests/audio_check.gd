@@ -226,7 +226,7 @@ func _check_mix() -> void:
 	var sounds: Dictionary = audio.get("SOUNDS")
 	var deaths := {}
 	for scene in ["vila_partido", "vila_lanterneiro", "cavernas_eco_retido", "cavernas_prisma", "cavernas_golem",
-			"cavernas_reflexo", "cavernas_lapidario", "cavernas_cristal_vivo", "vila_carrasco", "boss_guardiao"]:
+			"cavernas_reflexo", "cavernas_lapidario", "cavernas_cristal_vivo", "vila_carrasco", "vila_vigilia", "boss_guardiao"]:
 		var e: Node = (load("res://scenes/enemy/%s.tscn" % scene) as PackedScene).instantiate()
 		var d: StringName = e.get("death_sound")
 		check(d != &"enemy_death" and (d == &"" or sounds.has(d)), "%s: morte própria (%s)" % [scene, d])
@@ -239,7 +239,7 @@ func _check_mix() -> void:
 	for id: StringName in sounds:
 		var prefix := String(id).split("_")[0]
 		if not prefix in ["partido", "lanterneiro", "carrasco", "eco", "prisma", "golem", "reflexo", "lapidario",
-				"cristal", "mao", "guardiao", "oco", "moth"]:
+				"cristal", "mao", "guardiao", "oco", "moth", "vigilia"]:
 			continue
 		for f: String in sounds[id]["files"]:
 			if owner_of.has(f) and owner_of[f] != prefix:

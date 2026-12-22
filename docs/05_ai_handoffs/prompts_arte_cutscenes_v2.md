@@ -4,8 +4,21 @@ As pinturas de hoje ficam. O que falta é **alguma coisa acontecer dentro delas*
 move por cima (ou por baixo) da pintura. Sem elas as cutscenes funcionam; cada uma que chegar melhora um momento.
 Contexto: `docs/01_game_design/proposta_cutscenes.md`.
 
+**Como funciona uma cena animada (22/12):** igual aos inimigos. O **cenário** vem vazio, sem ninguém, e cada **personagem**
+vem numa tira de quadros em fundo magenta. O jogo junta: anda a câmera, toca os quadros, troca peças no tempo do som.
+A primeira já está pronta só com arte que o jogo tinha: intro, quadro 8, o Vagante atravessando a Vila enquanto as casas se
+fecham. As outras precisam dos pares abaixo.
+
+| Cena | Cenário vazio | Quem se mexe | O que acontece |
+|---|---|---|---|
+| Intro 2, os Colossos cavam | F7 | F4 | o martelo desce junto com cada batida que já soa |
+| Intro 4, os Oráculos | F9 | F10 | a mão puxa o fio de lembrança até ele se soltar |
+| Intro 6, a Chama se parte | F1 | (a pintura de hoje) | a catedral inteira, o silêncio, o clarão |
+| Visão das Ruínas, os Colossos caem | (já temos) | F2, F3 | o Coração abre os olhos; o gigante cai de joelhos |
+| Visão das Cavernas, o Lapidário | F8 | F6 | ele não para de cortar |
+
 **Como usar:** um prompt = uma imagem. **Anexe a pintura indicada** e peça na mesma conversa se der. Salve em
-`assets/source/cutscenes/` com o nome indicado e me mande. ⭐ = comece por estas três.
+`assets/source/cutscenes/` com o nome indicado e me mande. ⭐ = comece por estas quatro.
 
 | Feito | Código | O que se mexe | Quadro |
 |---|---|---|---|
@@ -13,8 +26,12 @@ Contexto: `docs/01_game_design/proposta_cutscenes.md`.
 | ☐ | F2 ⭐ | O Colosso caindo de joelhos (4 quadros) | visão das Ruínas 5 |
 | ☐ | F3 ⭐ | O Eco Perfeito abre os olhos (4 quadros) | visão das Ruínas 3 |
 | ☐ | F4 | O braço do Colosso batendo o cinzel (3 quadros) | intro 2 |
-| ☐ | F5 | O Vagante andando (6 quadros) | intro 8 |
+| ✔ | F5 | O Vagante andando: **não precisa mais**, a cena usa o Vagante Partido e a Vila do jogo | intro 8 |
 | ☐ | F6 | A mão do Lapidário trabalhando (3 quadros) | visão das Cavernas 4 |
+| ☐ | F7 ⭐ | Cenário vazio dos Colossos (par do F4) | intro 2 |
+| ☐ | F8 | Cenário vazio do Lapidário (par do F6) | visão das Cavernas 4 |
+| ☐ | F9 | Cenário vazio dos Oráculos (par do F10) | intro 4 |
+| ☐ | F10 | O Oráculo puxa a lembrança (4 quadros) | intro 4 |
 
 ---
 
@@ -60,13 +77,6 @@ Frame 3: the hammer striking the head of the chisel, body leaning into the blow,
 The body, the knees and the chisel hand stay in EXACTLY the same place in the three frames; only the hammer arm, the shoulder and the head move. Do not paint the rock or the stairs. Exactly 3 frames, each 1024x1024 (strip total 3072x1024), left to right with no gaps and no borders, nothing crossing the edge of a frame. Flat solid magenta (#FF00FF) background. No text.
 ```
 
-### F5. O Vagante atravessa a cena: `cut_vagante_anda_tira.png`
-Anexe `assets/cutscenes/intro/intro_08_vagantes.png`.
-```
-Using the attached painting, isolate ONLY the standing hooded wanderer on the left (torn cloak, teal rune on the chest), same painting style. Create a horizontal strip of 6 frames: a slow, tired walk cycle to the RIGHT, side view, leaning into the wind, head low, the torn cloak dragging behind and moving with the wind. Frames: contact right leg, weight down, passing, contact left leg, weight down, passing (loops with frame 1).
-Exactly 6 frames, each 512x512 (strip total 3072x512), left to right with no gaps and no borders. The figure is about 400 px tall, feet on the SAME ground line 40 px above the bottom edge, centered, same scale. Flat solid magenta (#FF00FF) background. No ground shadow, no text.
-```
-
 ### F6. A mão que não para: `cut_lapidario_mao_tira.png`
 Anexe `assets/cutscenes/visao/visao_cavernas_4_o_que_nao_para.jpg`.
 ```
@@ -75,4 +85,33 @@ Frame 1: exactly as in the painting, the tool touching the crystal.
 Frame 2: the tool pulled back a few centimeters, the head slightly tilted.
 Frame 3: the tool pressing the crystal again, the head lower, the crystals on his back a little larger and brighter.
 Only the hand with the tool, the head and the crystals on the back change; the rest stays in EXACTLY the same place. Exactly 3 frames, each 1024x1024 (strip total 3072x1024), left to right with no gaps and no borders, nothing crossing the edge of a frame except the waist, cut flat at the bottom. Flat solid magenta (#FF00FF) background. No text.
+```
+
+### F7. Cenário dos Colossos, vazio ⭐: `cut_colossos_cenario.png`
+Anexe `assets/cutscenes/intro/intro_02_colossos.png`.
+```
+Edit the attached painting. Keep EXACTLY the same composition, camera, cliffs, stairs, light, mist, the two distant giants and the painting style, pixel-aligned with the original, but REMOVE the large kneeling bearded giant in the foreground on the left, together with his mantle, hammer and chisel. Paint the rock wall, the ledge and the carved stone steps that were hidden behind him, continuing naturally. Nobody in the foreground. Same size and aspect ratio as the original (16:9). No text, no border.
+```
+
+### F8. Oficina do Lapidário, vazia: `cut_lapidario_cenario.png`
+Anexe `assets/cutscenes/visao/visao_cavernas_4_o_que_nao_para.jpg`.
+```
+Edit the attached painting. Keep EXACTLY the same composition, camera, cave, wooden beams, crystals, table, tools and painting style, pixel-aligned with the original, but REMOVE the hooded crystal-cutter and the glowing crystal in his hands. Paint what was hidden behind him: the back of the cave workshop and the full empty edge of the table. The room is empty, the tools still on the table, a faint teal glow left where he worked. Same size and aspect ratio as the original (16:9). No text, no border.
+```
+
+### F9. Sala dos Oráculos, vazia: `cut_oraculos_cenario.png`
+Anexe `assets/cutscenes/intro/intro_04_oraculos.png`.
+```
+Edit the attached painting. Keep EXACTLY the same composition, camera, stairs, shelves, crystals, blue light and painting style, pixel-aligned with the original. Keep the stone table with the sleeping person and the two standing robed figures on the right, but REMOVE the masked oracle who leans over the sleeper on the left, and the thread of light. Paint the background that was hidden behind that figure. Same size and aspect ratio as the original (16:9). No text, no border.
+```
+
+### F10. O Oráculo puxa a lembrança: `cut_oraculo_fio_tira.png`
+Anexe `assets/cutscenes/intro/intro_04_oraculos.png`.
+```
+Using the attached painting, isolate ONLY the masked robed oracle who leans over the sleeper on the left (no table, no sleeper, no background), same angle, same proportions and same painting style. Create a horizontal strip of 4 frames of the oracle drawing a memory out of the sleeper's head:
+Frame 1: leaning forward, both hands low, two fingers pinching the start of a thin pale-blue thread of light.
+Frame 2: the hands rising, the thread stretching upward from below the frame.
+Frame 3: arms high, the thread long and taut, the mask tilted as if listening.
+Frame 4: the thread snapped, its loose end curling around the raised hand, the other hand calmly lowered.
+The feet and the hem of the robe stay in EXACTLY the same place in the four frames. Exactly 4 frames, each 768x1024 (strip total 3072x1024), left to right with no gaps and no borders, same scale, nothing crossing the edge of a frame. Flat solid magenta (#FF00FF) background. No text.
 ```

@@ -20,12 +20,14 @@ volume = -2.0
 script = ExtResource("3_ssi3g")
 placeholder = ExtResource("4_w0agx")
 placeholder_tint = Color(1, 1, 0.95, 1)
+frames = PackedInt32Array()
 
 [sub_resource type="Resource" id="Resource_betjb"]
 script = ExtResource("3_ssi3g")
 image = "res://assets/cutscenes/visao/visao_v1_vale"
 placeholder = ExtResource("5_hrt4u")
 placeholder_tint = Color(1.12, 1.1, 1, 1)
+frames = PackedInt32Array()
 
 [sub_resource type="Resource" id="Resource_idwic"]
 script = ExtResource("3_ssi3g")
@@ -35,6 +37,7 @@ placeholder_tint = Color(0.92, 0.92, 0.88, 1)
 placeholder_height = 0.95
 placeholder_offset = Vector2(-0.3, 0.12)
 depth = 1.3
+frames = PackedInt32Array()
 
 [sub_resource type="Resource" id="Resource_ncvle"]
 script = ExtResource("2_2xirf")
@@ -76,12 +79,14 @@ punch = 0.015
 script = ExtResource("3_ssi3g")
 placeholder = ExtResource("4_w0agx")
 placeholder_tint = Color(1, 1, 0.95, 1)
+frames = PackedInt32Array()
 
 [sub_resource type="Resource" id="Resource_qmuxy"]
 script = ExtResource("3_ssi3g")
 image = "res://assets/cutscenes/visao/visao_v1_vale"
 placeholder = ExtResource("5_hrt4u")
 placeholder_tint = Color(1.12, 1.1, 1, 1)
+frames = PackedInt32Array()
 
 [sub_resource type="Resource" id="Resource_2vtt1"]
 script = ExtResource("3_ssi3g")
@@ -91,6 +96,7 @@ placeholder_tint = Color(0.92, 0.92, 0.88, 1)
 placeholder_height = 0.95
 placeholder_offset = Vector2(-0.3, 0.12)
 depth = 1.3
+frames = PackedInt32Array()
 
 [sub_resource type="Resource" id="Resource_g8sey"]
 script = ExtResource("3_ssi3g")
@@ -100,6 +106,7 @@ scale_from = 0.25
 scale_to = 0.62
 appear_at = 0.4
 fade_in = 1.5
+frames = PackedInt32Array()
 pulse = 0.15
 pulse_speed_from = 0.4
 pulse_speed_to = 0.9
@@ -165,12 +172,14 @@ hush = true
 script = ExtResource("3_ssi3g")
 placeholder = ExtResource("4_w0agx")
 placeholder_tint = Color(1, 1, 0.95, 1)
+frames = PackedInt32Array()
 
 [sub_resource type="Resource" id="Resource_ukscn"]
 script = ExtResource("3_ssi3g")
 image = "res://assets/cutscenes/visao/visao_v1_vale"
 placeholder = ExtResource("5_hrt4u")
 placeholder_tint = Color(1.12, 1.1, 1, 1)
+frames = PackedInt32Array()
 
 [sub_resource type="Resource" id="Resource_cd58i"]
 script = ExtResource("3_ssi3g")
@@ -180,6 +189,7 @@ placeholder_tint = Color(0.92, 0.92, 0.88, 1)
 placeholder_height = 0.95
 placeholder_offset = Vector2(-0.3, 0.12)
 depth = 1.3
+frames = PackedInt32Array()
 
 [sub_resource type="Resource" id="Resource_1s1rx"]
 script = ExtResource("3_ssi3g")
@@ -187,6 +197,7 @@ image = "res://assets/cutscenes/visao/visao_v3_eco_perfeito"
 placeholder = ExtResource("7_jvipw")
 scale_from = 0.62
 scale_to = 0.78
+frames = PackedInt32Array()
 pulse = 0.3
 pulse_speed_from = 1.0
 pulse_speed_to = 4.5
@@ -234,12 +245,14 @@ shake = 4.0
 script = ExtResource("3_ssi3g")
 placeholder = ExtResource("4_w0agx")
 placeholder_tint = Color(0.8, 0.4, 0.25, 1)
+frames = PackedInt32Array()
 
 [sub_resource type="Resource" id="Resource_pwrio"]
 script = ExtResource("3_ssi3g")
 image = "res://assets/cutscenes/visao/visao_v1_vale"
 placeholder = ExtResource("5_hrt4u")
 placeholder_tint = Color(1, 0.62, 0.42, 1)
+frames = PackedInt32Array()
 
 [sub_resource type="Resource" id="Resource_mnroq"]
 script = ExtResource("3_ssi3g")
@@ -248,6 +261,7 @@ placeholder = ExtResource("7_jvipw")
 additive = true
 scale_from = 1.2
 scale_to = 1.8
+frames = PackedInt32Array()
 color = Color(1, 0.6, 0.35, 0.6)
 
 [sub_resource type="Resource" id="Resource_12otp"]
@@ -302,12 +316,14 @@ hush = true
 script = ExtResource("3_ssi3g")
 placeholder = ExtResource("4_w0agx")
 placeholder_tint = Color(0.25, 0.22, 0.24, 1)
+frames = PackedInt32Array()
 
 [sub_resource type="Resource" id="Resource_j8vnp"]
 script = ExtResource("3_ssi3g")
 image = "res://assets/cutscenes/visao/visao_v1_vale"
 placeholder = ExtResource("5_hrt4u")
 placeholder_tint = Color(0.32, 0.28, 0.3, 1)
+frames = PackedInt32Array()
 color = Color(0.42, 0.36, 0.38, 1)
 
 [sub_resource type="Resource" id="Resource_0x31p"]
@@ -319,6 +335,7 @@ placeholder_height = 1.05
 placeholder_offset = Vector2(0.24, 0.1)
 depth = 1.3
 slide_to = Vector2(0, 0.07)
+frames = PackedInt32Array()
 
 [sub_resource type="Resource" id="Resource_8q7fi"]
 script = ExtResource("2_2xirf")
@@ -358,6 +375,7 @@ placeholder = ExtResource("7_jvipw")
 placeholder_height = 0.06
 placeholder_offset = Vector2(0.27, 0)
 additive = true
+frames = PackedInt32Array()
 color = Color(1, 1, 1, 0.9)
 pulse = 0.25
 pulse_speed_from = 0.7

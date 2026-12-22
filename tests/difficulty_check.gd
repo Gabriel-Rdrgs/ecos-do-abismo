@@ -20,6 +20,7 @@ const ENEMIES: Array[String] = [
 	"res://scenes/enemy/vila_partido.tscn",
 	"res://scenes/enemy/vila_lanterneiro.tscn",
 	"res://scenes/enemy/vila_carrasco.tscn",
+	"res://scenes/enemy/vila_vigilia.tscn",
 	"res://scenes/enemy/cavernas_eco_retido.tscn",
 	"res://scenes/enemy/cavernas_prisma.tscn",
 	"res://scenes/enemy/cavernas_golem.tscn",

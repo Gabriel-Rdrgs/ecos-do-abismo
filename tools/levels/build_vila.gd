@@ -16,6 +16,7 @@ extends "res://tools/levels/level_builder.gd"
 
 const SANTUARIO_TORRE := "res://scenes/world/santuario/santuario_05_torre.tscn"
 const PARTIDO := "res://scenes/enemy/vila_partido.tscn"
+const VIGILIA := "res://scenes/enemy/vila_vigilia.tscn"
 const LANTERNEIRO := "res://scenes/enemy/vila_lanterneiro.tscn"
 const CARRASCO := "res://scenes/enemy/vila_carrasco.tscn"
 const MOTH := "res://scenes/enemy/enemy_moth.tscn"
@@ -239,13 +240,14 @@ func _run() -> void:
 	finish("vila_04_porao.tscn", 72, fy(0), fy(23))
 
 	# V5. Ponte Partida (13 x 1 telas): da porta da torre da capela (direita) até a quebra (col. 10–23).
-	#     Vãos de 5, 7 (dash) e 5, a guarita, os topos de pilares e dois Lanterneiros. Embaixo, o vale: KillZone.
+	#     Vãos de 5, 7 (dash) e 5, a guarita, os topos de pilares, dois Lanterneiros e a Última Vigília (elite, col. 34). Embaixo, o vale: KillZone.
 	#     O outro lado (col. 0–9) só se vê: a estrada do Vale espera a Investida.
 	outdoor()
 	begin_room("Vila05Ponte", "05_ponte.txt")
 	door_right(312, 9, "vila_03_capela.tscn")
 	abyss(cx(-6), cx(318), fy(16))
 	room.get_node("KillZone").set("fire", false) # vale de névoa, sem Fogo do Abismo (18/12)
+	vigilia(34, 30, 9)
 	lore_stone("vila_estela_ponte", cx(31), fy(9))
 	lore_stone("vila_carta_coletor", cx(229), fy(2)) # última folha do Coletor, no topo da guarita no meio da ponte
 	inst("res://scenes/world/amber_vein.tscn", room.get_node("Items"), "VeioDeAmbarDaPonte", Vector2(mx(28), fy(5) - 20))
@@ -336,6 +338,20 @@ func _enemy(path: String, parent: Node, node_name: String, pos: Vector2) -> void
 		print("  (sem ", path.get_file(), " ainda: ", node_name, " pulado)")
 		return
 	inst(path, parent, node_name, pos)
+
+## Última Vigília (elite): de costas na coluna `c`, olhando a quebra. Vencida, deixa a Memória Olhar Faminto onde
+## caiu (VilaBossDrop, depois de a lanterna apagar); quem sair sem pegar a encontra na coluna `prize_c`.
+func vigilia(c: int, prize_c: int, floor_row: int) -> void:
+	var elite: Node = inst(VIGILIA, room.get_node("Enemies"), "UltimaVigilia", Vector2(mx(c), fy(floor_row) - 38))
+	memory("OlharFaminto", "olhar_faminto", prize_c, floor_row)
+	var drop := Node.new()
+	drop.name = "PremioDaVigilia"
+	drop.set_script(load("res://scripts/world/vila_boss_drop.gd"))
+	own(drop, room)
+	drop.set("boss", elite)
+	drop.set("pickup", room.get_node("Items/OlharFaminto"))
+	drop.set("owned_flag", "olhar_faminto")
+	drop.set("appear_delay", 4.6)
 
 ## Arena do Carrasco: o chefe (na letra C do mapa, fora do nó Enemies: chefe não renasce), o portão da arena
 ## (sob a verga das colunas gate_c0..gate_c1; começa aberto e fecha quando ele acorda), o portão da câmara da

@@ -275,7 +275,12 @@ Uma fase por sessão, nesta ordem. Fases 1 e 2: bateria completa antes do commit
 - [x] Pogo do Machado (22/12): golpe para baixo com preparo de 0,06 s; todo desafio de pogo passa com as três armas (`weapon_pogo_check.gd`)
 - [ ] Elite por área (diretrizes 1.9): uma versão maior e mais rara de um inimigo, guardando um prêmio. Proposta escrita em `docs/01_game_design/proposta_elites.md` (22/12): Última Vigília (Vila, V5) e Golem Espelhado (Cavernas, K6). **Aprovadas pelo dev (22/12).** Prompts em `prompts_arte_elites.md`; falta gerar a arte e programar
 - [x] Cutscenes, parte 1 (22/12): sons, silêncio, texto por linha, profundidade e impacto na intro e nas duas visões (`proposta_cutscenes.md`)
-- [ ] Cutscenes, parte 2: dev gera F1–F6 (arte) e Q1–Q13 (sons); o agente integra
+- [x] Elite da Vila: Última Vigília na V5 (22/12); prêmio Olhar Faminto; `vila_vigilia_check.gd`
+- [ ] Dev: jogar a Última Vigília (dano, ritmo) e revisar as 2 lembranças dela nos Vestígios
+- [ ] Volta até a Vigília depois de morrer: medir jogando (278 tiles de ponte; meta 20–40 s); se passar, atalho na guarita
+- [ ] Elite das Cavernas: Golem Espelhado (K6), quando a arte EG chegar
+- [x] Cutscenes: primeira cena animada, intro quadro 8 (22/12), modelo para as outras
+- [ ] Cutscenes, parte 2: dev gera F1–F10 (arte) e Q1–Q13 (sons); o agente integra
 - [ ] Cutscenes, parte 3: cenas dentro da sala (Guardião, visão, Carrasco, Cristal Vivo, chegada às áreas); **espera a aprovação do dev**
 - [ ] Testar o recuo de lado ao acertar golpes no ar (ideia da 1.13)
 - [ ] Temas musicais que voltam (1.23): tema do Eco-Vagante e tema do Abismo nas músicas das áreas

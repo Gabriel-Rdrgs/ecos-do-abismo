@@ -61,6 +61,14 @@ const ALL: Dictionary = {
 		"words2": "Disseram que era só por uma noite. Nunca me pediram as chaves de volta.",
 		"tip2": "O machado por cima e a varredura podem ser aparados. O agarrão e a corrente, não.",
 	},
+	"vigilia": {
+		"name": "Última Vigília", "area": "vila", "defeated": "vigilia_vencida",
+		"words": "Combinamos apagar a lanterna quando o último voltasse. Ou contei errado, ou falta um.",
+		"tip": "Quando a lanterna bater no chão, esteja do outro lado dele: o fogo só corre para a frente.",
+		"goal": {"kind": "hear", "ids": ["carrasco"], "text": "Ouça a lembrança do Carrasco."},
+		"words2": "Da ponte dava para ver a minha janela. Uma noite, achei que era a névoa.",
+		"tip2": "Na metade da vida ele para e acende a lâmina. É a melhor hora de bater.",
+	},
 	"golem": {
 		"name": "Golem de Cristal", "area": "cavernas",
 		"words": "Carreguei pedra a vida inteira. Um dia não soube onde eu acabava e ela começava.",

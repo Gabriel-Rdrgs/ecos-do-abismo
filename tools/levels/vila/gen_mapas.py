@@ -95,7 +95,7 @@ for r in (6, 3):
     v.fill(223, 225, r, r, '-')               # beirais na face esquerda (volta)
 for c in (4, 30, 50, 80, 102, 184, 220, 240, 264, 290):  # pilares estruturais da ponte
     if v.g[(c, 10)] == '#': v.fill(c, c + 1, 11, 18, '#')
-v.put(267, 8, 'v'); v.put(218, 8, 'v'); v.put(145, 6, 'l'); v.put(100, 8, 'v'); v.put(55, 8, 'l'); v.put(27, 8, 'l'); v.put(306, 8, 'p')
+v.put(267, 8, 'v'); v.put(218, 8, 'v'); v.put(145, 6, 'l'); v.put(100, 8, 'v'); v.put(55, 8, 'l'); v.put(306, 8, 'p')
 rooms['05_ponte'] = v
 for k, v in rooms.items():
     open(f'{OUT}/{k}.txt', 'w').write(v.text())

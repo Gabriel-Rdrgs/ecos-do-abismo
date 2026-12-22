@@ -21,8 +21,11 @@
 - **Visão das Cavernas:** saíram três artes provisórias coladas sobre as pinturas finais (uma tapava o rosto do Lapidário).
 - O texto e as músicas são os mesmos, e os tempos de cada quadro também: a música continua casada com os clarões.
 
-## 3. Parte 2: imagens e sons próprios
-- Seis imagens que fazem algo **se mexer** nos quadros principais: `docs/05_ai_handoffs/prompts_arte_cutscenes_v2.md`.
+## 3. Parte 2: cenas animadas (pedido do dev, 22/12)
+- O formato é o dos inimigos: **cenário vazio + personagem em tira de quadros**, com a câmera andando.
+- **Pronta, como modelo:** intro, quadro 8. A pintura dá lugar à rua da Vila: um Vagante passa e as casas se fecham uma a uma.
+  Usa só arte que o jogo já tinha.
+- Imagens que faltam para as outras, que fazem algo **se mexer** nos quadros principais: `docs/05_ai_handoffs/prompts_arte_cutscenes_v2.md`.
 - Treze sons gravados no lugar dos sintetizados: `docs/05_ai_handoffs/prompts_audio.md`, seção Q.
 
 ## 4. Parte 3: cenas dentro do jogo (proposta)

@@ -1,8 +1,8 @@
 # O que falta gerar (22/12/2026)
 
 **Pendente, em arquivos próprios:**
-- Elites: `prompts_arte_elites.md` (imagens EV1–EV20 e EG1–EG15) e `prompts_audio.md`, seções EV e EG.
-- Cutscenes: `prompts_arte_cutscenes_v2.md` (F1–F6) e `prompts_audio.md`, seção Q (Q1–Q13).
+- Elites: `prompts_arte_elites.md` (imagens EG1–EG15, Golem Espelhado) e `prompts_audio.md`, seção EG. A Vigília (EV) chegou inteira.
+- Cutscenes: `prompts_arte_cutscenes_v2.md` (F1–F10, menos F5) e `prompts_audio.md`, seção Q (Q1–Q13).
 
 **Pendente, aqui:** I4 a I8, os ícones das relíquias novas (hoje há provisórios desenhados em código, e funcionam).
 

@@ -1,6 +1,6 @@
 # Elites por área: proposta (22/12)
 
-> **Estado: aprovadas pelo dev em 22/12**, com arte e sons próprios (`prompts_arte_elites.md`; `prompts_audio.md`, EV e EG). Ainda não está no jogo. Nomes e números são ponto de partida.
+> **Estado: aprovadas pelo dev em 22/12**, com arte e sons próprios. **A Última Vigília está no jogo (22/12)**; falta o Golem Espelhado (EG). Nomes e números são ponto de partida.
 > Base: `diretrizes_hollow_knight.md` 1.9 (uma elite por área, guardando um prêmio), 4.3 (dano) e 11.2 (checklist).
 
 ## 1. O que é uma elite aqui
@@ -24,7 +24,7 @@ com mais vida: tem pelo menos um golpe que só ele tem.
 mão e a lanterna dos Lanterneiros na outra, e está de costas, olhando a ponte quebrada.
 
 **Onde:** V5 (Ponte Partida), no último trecho antes da quebra (col. 24–63, 40 tiles planos). Entra **no lugar do 2º
-Lanterneiro** (col. 27). Hoje esse fim de caminho tem só a estela e o Veio de Âmbar.
+Lanterneiro** (col. 27). Ficou na col. 34, para ser visto antes da luta. Antes, esse fim de caminho tem só a estela e o Veio de Âmbar.
 
 **O que ensina:** o golpe segurado e o fogo ao mesmo tempo, os dois que a Vila mostrou separados.
 

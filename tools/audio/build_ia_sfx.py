@@ -270,6 +270,23 @@ CUTS: dict[str, dict] = {
                     "ref": "hit_stone"},
     "ia_batida_5": {"src": "C20_batida_v2_quatro.wav", "start": 1.699, "dur": 0.3, "hp": 0.0, "half_life": 0.0, "fade": 0.08,
                     "ref": "hit_stone"},
+    # --- Última Vigília (EV1–EV8, ElevenLabs, 22/12; lote do dev) ---
+    "ia_vigilia_windup": {"src": "EV1_vigilia_windup_v1.wav", "start": 0.04, "dur": 0.7, "hp": 0.0, "half_life": 0.0, "fade": 0.25,
+                     "ref": "rec_partido_windup_1"},
+    "ia_vigilia_attack": {"src": "EV2_vigilia_attack_v1.wav", "start": 0.05, "dur": 0.45, "hp": 0.0, "half_life": 0.0, "fade": 0.15,
+                     "ref": "rec_partido_attack_1"},
+    "ia_vigilia_lanterna_warn": {"src": "EV3_vigilia_lanterna_warn_v1.wav", "start": 0.1, "dur": 0.75, "hp": 0.0, "half_life": 0.0, "fade": 0.2,
+                     "ref": "rec_lanterneiro_windup_1"},
+    "ia_vigilia_lanterna_slam": {"src": "EV4_vigilia_lanterna_slam_v1.wav", "start": 0.0, "dur": 1.3, "hp": 0.0, "half_life": 0.0, "fade": 0.4,
+                     "ref": "rec_lanterneiro_flask_1"},
+    "ia_vigilia_acende": {"src": "EV5_vigilia_acende_v1.wav", "start": 0.2, "dur": 1.35, "hp": 0.0, "half_life": 0.0, "fade": 0.3,
+                     "ref": "rec_lanterneiro_flask_1"},
+    "ia_vigilia_fogo_corte": {"src": "EV6_vigilia_fogo_corte_v1.wav", "start": 0.0, "dur": 0.65, "hp": 0.0, "half_life": 0.0, "fade": 0.2,
+                     "ref": "rec_partido_attack_1"},
+    "ia_vigilia_voz": {"src": "EV7_vigilia_voz_v1.wav", "start": 0.05, "dur": 0.7, "hp": 0.0, "half_life": 0.0, "fade": 0.2,
+                     "ref": "rec_partido_windup_1"},
+    "ia_vigilia_death": {"src": "EV8_vigilia_death_v1.wav", "start": 0.06, "dur": 3.9, "hp": 0.0, "half_life": 0.0, "fade": 0.8,
+                     "ref": "rec_partido_death_1"},
 }
 
 

@@ -1,0 +1,76 @@
+{
+  "cell_w": 292,
+  "cell_h": 290,
+  "baseline_y": 266,
+  "columns": 6,
+  "rows": {
+    "costas": {
+      "row": 0,
+      "frames": 2
+    },
+    "vira": {
+      "row": 1,
+      "frames": 3
+    },
+    "walk": {
+      "row": 2,
+      "frames": 6
+    },
+    "windup": {
+      "row": 3,
+      "frames": 3
+    },
+    "hold": {
+      "row": 4,
+      "frames": 2
+    },
+    "attack": {
+      "row": 5,
+      "frames": 3
+    },
+    "recover": {
+      "row": 6,
+      "frames": 2
+    },
+    "lanterna_aviso": {
+      "row": 7,
+      "frames": 3
+    },
+    "lanterna": {
+      "row": 8,
+      "frames": 3
+    },
+    "acende": {
+      "row": 9,
+      "frames": 4
+    },
+    "fogo_walk": {
+      "row": 10,
+      "frames": 6
+    },
+    "fogo_windup": {
+      "row": 11,
+      "frames": 3
+    },
+    "fogo_attack": {
+      "row": 12,
+      "frames": 3
+    },
+    "hurt": {
+      "row": 13,
+      "frames": 2
+    },
+    "stun": {
+      "row": 14,
+      "frames": 4
+    },
+    "mercy_fall": {
+      "row": 15,
+      "frames": 5
+    },
+    "death": {
+      "row": 16,
+      "frames": 5
+    }
+  }
+}

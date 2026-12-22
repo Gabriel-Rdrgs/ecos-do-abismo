@@ -13,8 +13,17 @@
 [ext_resource type="Texture2D" path="res://assets/cutscenes/brilho_quente.tres" id="10_04lma"]
 [ext_resource type="Texture2D" path="res://assets/textures/ruinas_fundo_longe_01.png" id="10_6qy8i"]
 [ext_resource type="Texture2D" path="res://assets/sprites/world/ruinas/colosso_enterrado_b.png" id="11_olyc1"]
+[ext_resource type="Texture2D" path="res://assets/cutscenes/cenas/rua_ceu.png" id="14_3o7ur"]
+[ext_resource type="Texture2D" path="res://assets/cutscenes/cenas/rua_longe.png" id="15_bticw"]
+[ext_resource type="Texture2D" path="res://assets/cutscenes/cenas/rua_casas.png" id="16_oi6bq"]
+[ext_resource type="Texture2D" path="res://assets/cutscenes/cenas/rua_casa_0_fechada.png" id="17_r0luw"]
+[ext_resource type="Texture2D" path="res://assets/cutscenes/cenas/rua_casa_1_fechada.png" id="18_te3ae"]
+[ext_resource type="Texture2D" path="res://assets/cutscenes/cenas/rua_casa_2_fechada.png" id="19_pb12b"]
+[ext_resource type="Texture2D" path="res://assets/cutscenes/cenas/rua_casa_3_fechada.png" id="20_rpl5v"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemy/vila_partido_sheet.png" id="21_tiau1"]
+[ext_resource type="Texture2D" path="res://assets/cutscenes/cenas/rua_frente.png" id="22_5n6h7"]
 
-[sub_resource type="Resource" id="Resource_venpa"]
+[sub_resource type="Resource" id="Resource_8pql2"]
 script = ExtResource("3_bexfo")
 at = 2.4
 sound = &"cine_eco"
@@ -26,6 +35,7 @@ script = ExtResource("3_venpa")
 image = "res://assets/cutscenes/intro/intro_01_ecos"
 placeholder = ExtResource("4_bexfo")
 placeholder_tint = Color(0.2, 0.3, 0.36, 1)
+frames = PackedInt32Array()
 
 [sub_resource type="Resource" id="Resource_bticw"]
 script = ExtResource("2_hxfjs")
@@ -44,10 +54,10 @@ transition = 0
 transition_time = 3.0
 ambience = &"abismo"
 ambience_volume = 2.0
-cues = Array[ExtResource("3_bexfo")]([SubResource("Resource_venpa")])
+cues = Array[ExtResource("3_bexfo")]([SubResource("Resource_8pql2")])
 sound = &"cine_whoosh"
 
-[sub_resource type="Resource" id="Resource_bexfo"]
+[sub_resource type="Resource" id="Resource_2h2n4"]
 script = ExtResource("3_bexfo")
 at = 1.7
 sound = &"cine_cinzel"
@@ -56,7 +66,7 @@ every = 2.0
 shake = 2.0
 punch = 0.006
 
-[sub_resource type="Resource" id="Resource_04lma"]
+[sub_resource type="Resource" id="Resource_y6rnh"]
 script = ExtResource("3_bexfo")
 at = 3.9
 sound = &"rubble"
@@ -68,12 +78,14 @@ every = 4.0
 script = ExtResource("3_venpa")
 placeholder = ExtResource("4_bexfo")
 placeholder_tint = Color(0.75, 0.72, 0.62, 1)
+frames = PackedInt32Array()
 
 [sub_resource type="Resource" id="Resource_r0luw"]
 script = ExtResource("3_venpa")
 image = "res://assets/cutscenes/intro/intro_02_colossos"
 placeholder = ExtResource("5_04lma")
 placeholder_tint = Color(0.95, 0.88, 0.7, 1)
+frames = PackedInt32Array()
 
 [sub_resource type="Resource" id="Resource_te3ae"]
 script = ExtResource("2_hxfjs")
@@ -90,10 +102,10 @@ fog = Color(0.7, 0.68, 0.6, 0.35)
 particles = &"motes_rise"
 transition_time = 1.8
 ambience = &"vento"
-cues = Array[ExtResource("3_bexfo")]([SubResource("Resource_bexfo"), SubResource("Resource_04lma")])
+cues = Array[ExtResource("3_bexfo")]([SubResource("Resource_2h2n4"), SubResource("Resource_y6rnh")])
 sound = &"cine_whoosh"
 
-[sub_resource type="Resource" id="Resource_gaqa6"]
+[sub_resource type="Resource" id="Resource_rvohq"]
 script = ExtResource("3_bexfo")
 at = 0.7
 sound = &"cine_heartbeat"
@@ -101,18 +113,18 @@ volume = -3.0
 times = 2
 every = 1.2
 
-[sub_resource type="Resource" id="Resource_im6o3"]
+[sub_resource type="Resource" id="Resource_dr6ii"]
 script = ExtResource("3_bexfo")
 at = 1.7
 sound = &"cine_suga"
 volume = -4.0
 
-[sub_resource type="Resource" id="Resource_jr2sa"]
+[sub_resource type="Resource" id="Resource_m0r1y"]
 script = ExtResource("3_bexfo")
 at = 3.4
 sound = &"cine_vozes"
 
-[sub_resource type="Resource" id="Resource_p4h5q"]
+[sub_resource type="Resource" id="Resource_npoym"]
 script = ExtResource("3_bexfo")
 at = 7.6
 sound = &"cine_queda"
@@ -120,7 +132,7 @@ shake = 7.0
 punch = 0.02
 hush = true
 
-[sub_resource type="Resource" id="Resource_6qy8i"]
+[sub_resource type="Resource" id="Resource_ka6da"]
 script = ExtResource("3_bexfo")
 at = 9.0
 sound = &"cine_queda"
@@ -134,6 +146,7 @@ placeholder = ExtResource("6_gaqa6")
 placeholder_tint = Color(0.7, 0.8, 0.82, 1)
 placeholder_height = 1.05
 placeholder_offset = Vector2(0, 0.05)
+frames = PackedInt32Array()
 
 [sub_resource type="Resource" id="Resource_rpl5v"]
 script = ExtResource("3_venpa")
@@ -141,6 +154,7 @@ placeholder = ExtResource("7_im6o3")
 additive = true
 scale_from = 0.45
 scale_to = 0.75
+frames = PackedInt32Array()
 color = Color(1, 1, 1, 0.55)
 pulse = 0.25
 pulse_speed_from = 0.4
@@ -163,16 +177,16 @@ flash_at = 3.23
 flash_color = Color(1, 0.85, 0.7, 1)
 shake = 6.0
 ambience = &"abismo"
-cues = Array[ExtResource("3_bexfo")]([SubResource("Resource_gaqa6"), SubResource("Resource_im6o3"), SubResource("Resource_jr2sa"), SubResource("Resource_p4h5q"), SubResource("Resource_6qy8i")])
+cues = Array[ExtResource("3_bexfo")]([SubResource("Resource_rvohq"), SubResource("Resource_dr6ii"), SubResource("Resource_m0r1y"), SubResource("Resource_npoym"), SubResource("Resource_ka6da")])
 flash_sound = &"cine_rumble"
 
-[sub_resource type="Resource" id="Resource_olyc1"]
+[sub_resource type="Resource" id="Resource_cwlhi"]
 script = ExtResource("3_bexfo")
 at = 0.4
 sound = &"cine_whoosh"
 volume = -4.0
 
-[sub_resource type="Resource" id="Resource_8pql2"]
+[sub_resource type="Resource" id="Resource_okagj"]
 script = ExtResource("3_bexfo")
 at = 3.6
 sound = &"cine_arranca"
@@ -180,7 +194,7 @@ times = 3
 every = 3.1
 punch = 0.006
 
-[sub_resource type="Resource" id="Resource_2h2n4"]
+[sub_resource type="Resource" id="Resource_bg7qs"]
 script = ExtResource("3_bexfo")
 at = 12.6
 sound = &"queda_cristal_shatter"
@@ -191,12 +205,14 @@ hush = true
 script = ExtResource("3_venpa")
 placeholder = ExtResource("4_bexfo")
 placeholder_tint = Color(0.25, 0.3, 0.5, 1)
+frames = PackedInt32Array()
 
 [sub_resource type="Resource" id="Resource_pi7pg"]
 script = ExtResource("3_venpa")
 image = "res://assets/cutscenes/intro/intro_04_oraculos"
 placeholder = ExtResource("8_jr2sa")
 placeholder_tint = Color(0.5, 0.6, 0.85, 1)
+frames = PackedInt32Array()
 
 [sub_resource type="Resource" id="Resource_685st"]
 script = ExtResource("2_hxfjs")
@@ -216,33 +232,33 @@ transition_time = 2.0
 tint_from = Color(0.85, 0.9, 1.05, 1)
 tint_to = Color(0.85, 0.9, 1.05, 1)
 ambience = &"abismo"
-cues = Array[ExtResource("3_bexfo")]([SubResource("Resource_olyc1"), SubResource("Resource_8pql2"), SubResource("Resource_2h2n4")])
+cues = Array[ExtResource("3_bexfo")]([SubResource("Resource_cwlhi"), SubResource("Resource_okagj"), SubResource("Resource_bg7qs")])
 
-[sub_resource type="Resource" id="Resource_y6rnh"]
+[sub_resource type="Resource" id="Resource_6r0mh"]
 script = ExtResource("3_bexfo")
 at = 0.5
 sound = &"sino_grande"
 volume = -9.0
 
-[sub_resource type="Resource" id="Resource_rvohq"]
+[sub_resource type="Resource" id="Resource_v37in"]
 script = ExtResource("3_bexfo")
 at = 1.2
 sound = &"cine_coro"
 
-[sub_resource type="Resource" id="Resource_dr6ii"]
+[sub_resource type="Resource" id="Resource_sm7gh"]
 script = ExtResource("3_bexfo")
 at = 7.4
 sound = &"amber_burn"
 volume = -5.0
 
-[sub_resource type="Resource" id="Resource_m0r1y"]
+[sub_resource type="Resource" id="Resource_66bir"]
 script = ExtResource("3_bexfo")
 at = 10.6
 sound = &"door_open"
 volume = -5.0
 shake = 2.5
 
-[sub_resource type="Resource" id="Resource_npoym"]
+[sub_resource type="Resource" id="Resource_xyy3q"]
 script = ExtResource("3_bexfo")
 at = 13.0
 sound = &"cine_portas"
@@ -253,20 +269,23 @@ punch = 0.012
 script = ExtResource("3_venpa")
 placeholder = ExtResource("4_bexfo")
 placeholder_tint = Color(1.1, 1.05, 0.9, 1)
+frames = PackedInt32Array()
 
 [sub_resource type="Resource" id="Resource_fyfgf"]
 script = ExtResource("3_venpa")
 image = "res://assets/cutscenes/intro/intro_05_chama_branca"
 placeholder = ExtResource("5_04lma")
 placeholder_tint = Color(1.25, 1.2, 1.05, 1)
+frames = PackedInt32Array()
 
-[sub_resource type="Resource" id="Resource_ka6da"]
+[sub_resource type="Resource" id="Resource_ubyhb"]
 resource_name = "luz"
 script = ExtResource("3_venpa")
 placeholder = ExtResource("10_04lma")
 placeholder_height = 0.85
 placeholder_offset = Vector2(0, -0.05)
 additive = true
+frames = PackedInt32Array()
 color = Color(1, 1, 1, 0.42)
 pulse = 0.16
 pulse_speed_from = 2.3
@@ -274,7 +293,7 @@ pulse_speed_to = 2.3
 
 [sub_resource type="Resource" id="Resource_ckwpb"]
 script = ExtResource("2_hxfjs")
-layers = Array[ExtResource("3_venpa")]([SubResource("Resource_p1yfs"), SubResource("Resource_fyfgf"), SubResource("Resource_ka6da")])
+layers = Array[ExtResource("3_venpa")]([SubResource("Resource_p1yfs"), SubResource("Resource_fyfgf"), SubResource("Resource_ubyhb")])
 duration = 15.67
 text = "Então o Conclave da Lótus Branca ergueu a Grande Chama Branca.
 O que ela julgava impuro virava cinza. Selaram o Abismo, e o mundo aprendeu a lembrar só o que lhe era permitido."
@@ -289,22 +308,22 @@ particles = &"sparks"
 transition_time = 1.8
 ambience = &"fogo"
 ambience_volume = 3.0
-cues = Array[ExtResource("3_bexfo")]([SubResource("Resource_y6rnh"), SubResource("Resource_rvohq"), SubResource("Resource_dr6ii"), SubResource("Resource_m0r1y"), SubResource("Resource_npoym")])
+cues = Array[ExtResource("3_bexfo")]([SubResource("Resource_6r0mh"), SubResource("Resource_v37in"), SubResource("Resource_sm7gh"), SubResource("Resource_66bir"), SubResource("Resource_xyy3q")])
 sound = &"cine_whoosh"
 
-[sub_resource type="Resource" id="Resource_cwlhi"]
+[sub_resource type="Resource" id="Resource_4imla"]
 script = ExtResource("3_bexfo")
 at = 1.7
 sound = &"cine_suga"
 
-[sub_resource type="Resource" id="Resource_okagj"]
+[sub_resource type="Resource" id="Resource_wfbes"]
 script = ExtResource("3_bexfo")
 at = 3.38
 sound = &"wall_break"
 volume = -2.0
 punch = 0.07
 
-[sub_resource type="Resource" id="Resource_bg7qs"]
+[sub_resource type="Resource" id="Resource_dcc8p"]
 script = ExtResource("3_bexfo")
 at = 6.4
 sound = &"cine_impacto"
@@ -314,11 +333,12 @@ every = 0.95
 shake = 3.5
 punch = 0.008
 
-[sub_resource type="Resource" id="Resource_6r0mh"]
+[sub_resource type="Resource" id="Resource_3egjl"]
 resource_name = "antes"
 script = ExtResource("3_venpa")
 image = "res://assets/cutscenes/intro/intro_05_chama_branca"
 placeholder = ExtResource("4_bexfo")
+frames = PackedInt32Array()
 pulse = 0.14
 pulse_speed_from = 0.8
 pulse_speed_to = 14.0
@@ -328,6 +348,7 @@ script = ExtResource("3_venpa")
 placeholder = ExtResource("4_bexfo")
 placeholder_tint = Color(0.7, 0.35, 0.22, 1)
 appear_at = 3.35
+frames = PackedInt32Array()
 
 [sub_resource type="Resource" id="Resource_u1i1a"]
 script = ExtResource("3_venpa")
@@ -335,10 +356,11 @@ image = "res://assets/cutscenes/intro/intro_06_estilhacamento"
 placeholder = ExtResource("9_p4h5q")
 placeholder_tint = Color(1, 0.78, 0.6, 1)
 appear_at = 3.35
+frames = PackedInt32Array()
 
 [sub_resource type="Resource" id="Resource_m271i"]
 script = ExtResource("2_hxfjs")
-layers = Array[ExtResource("3_venpa")]([SubResource("Resource_6r0mh"), SubResource("Resource_rwhf0"), SubResource("Resource_u1i1a")])
+layers = Array[ExtResource("3_venpa")]([SubResource("Resource_3egjl"), SubResource("Resource_rwhf0"), SubResource("Resource_u1i1a")])
 duration = 13.24
 text = "Mas quiseram mais. Quiseram reescrever o próprio mundo.
 No meio do rito, a Chama se partiu: seis fragmentos, seis feridas acesas na carne da terra."
@@ -353,22 +375,22 @@ tint_to = Color(1.1, 0.65, 0.45, 1)
 flash_at = 3.35
 shake = 14.0
 ambience = &"fogo"
-cues = Array[ExtResource("3_bexfo")]([SubResource("Resource_cwlhi"), SubResource("Resource_okagj"), SubResource("Resource_bg7qs")])
+cues = Array[ExtResource("3_bexfo")]([SubResource("Resource_4imla"), SubResource("Resource_wfbes"), SubResource("Resource_dcc8p")])
 flash_sound = &"cine_flash"
 
-[sub_resource type="Resource" id="Resource_v37in"]
+[sub_resource type="Resource" id="Resource_q820q"]
 script = ExtResource("3_bexfo")
 at = 1.0
 sound = &"sino_caido"
 volume = -13.0
 
-[sub_resource type="Resource" id="Resource_sm7gh"]
+[sub_resource type="Resource" id="Resource_u1vkd"]
 script = ExtResource("3_bexfo")
 at = 3.2
 sound = &"rubble"
 volume = -12.0
 
-[sub_resource type="Resource" id="Resource_66bir"]
+[sub_resource type="Resource" id="Resource_qy0fp"]
 script = ExtResource("3_bexfo")
 at = 6.0
 sound = &"cine_eco"
@@ -376,7 +398,7 @@ volume = -2.0
 times = 3
 every = 1.5
 
-[sub_resource type="Resource" id="Resource_xyy3q"]
+[sub_resource type="Resource" id="Resource_c8nsl"]
 script = ExtResource("3_bexfo")
 at = 7.0
 sound = &"cine_vozes"
@@ -387,6 +409,7 @@ script = ExtResource("3_venpa")
 image = "res://assets/cutscenes/intro/intro_07_presente"
 placeholder = ExtResource("10_6qy8i")
 placeholder_tint = Color(0.72, 0.75, 0.8, 1)
+frames = PackedInt32Array()
 
 [sub_resource type="Resource" id="Resource_8yeqr"]
 script = ExtResource("2_hxfjs")
@@ -406,25 +429,25 @@ transition = 0
 transition_time = 2.4
 ambience = &"vento"
 ambience_volume = 2.0
-cues = Array[ExtResource("3_bexfo")]([SubResource("Resource_v37in"), SubResource("Resource_sm7gh"), SubResource("Resource_66bir"), SubResource("Resource_xyy3q")])
+cues = Array[ExtResource("3_bexfo")]([SubResource("Resource_q820q"), SubResource("Resource_u1vkd"), SubResource("Resource_qy0fp"), SubResource("Resource_c8nsl")])
 
-[sub_resource type="Resource" id="Resource_ubyhb"]
+[sub_resource type="Resource" id="Resource_xu4ky"]
 script = ExtResource("3_bexfo")
-at = 0.6
+at = 4.45
 sound = &"step"
-times = 5
-every = 0.8
+times = 11
+every = 0.45
 
-[sub_resource type="Resource" id="Resource_4imla"]
+[sub_resource type="Resource" id="Resource_6s034"]
 script = ExtResource("3_bexfo")
-at = 5.2
+at = 5.5
 sound = &"cine_portas"
 volume = -8.0
-times = 3
+times = 4
 every = 0.75
 shake = 1.5
 
-[sub_resource type="Resource" id="Resource_wfbes"]
+[sub_resource type="Resource" id="Resource_46374"]
 script = ExtResource("3_bexfo")
 at = 7.0
 sound = &"cine_vozes"
@@ -434,6 +457,7 @@ volume = -7.0
 script = ExtResource("3_venpa")
 placeholder = ExtResource("4_bexfo")
 placeholder_tint = Color(0.2, 0.22, 0.26, 1)
+frames = PackedInt32Array()
 
 [sub_resource type="Resource" id="Resource_hg6vv"]
 script = ExtResource("3_venpa")
@@ -442,52 +466,173 @@ placeholder = ExtResource("11_olyc1")
 placeholder_tint = Color(0.5, 0.56, 0.62, 1)
 placeholder_height = 1.0
 placeholder_offset = Vector2(0.18, 0.06)
+frames = PackedInt32Array()
 
-[sub_resource type="Resource" id="Resource_dcc8p"]
+[sub_resource type="Resource" id="Resource_ibk66"]
 resource_name = "luz"
 script = ExtResource("3_venpa")
 placeholder = ExtResource("10_04lma")
 placeholder_height = 0.6
 placeholder_offset = Vector2(0.14, 0.24)
 additive = true
+frames = PackedInt32Array()
 color = Color(1, 1, 1, 0.4)
 pulse = 0.2
 pulse_speed_from = 0.7
 pulse_speed_to = 0.7
 
+[sub_resource type="Resource" id="Resource_d4qf1"]
+resource_name = "cena"
+script = ExtResource("3_venpa")
+placeholder = ExtResource("14_3o7ur")
+placeholder_height = 1.08
+slide_to = Vector2(-0.02, 0)
+appear_at = 4.3
+fade_in = 0.5
+piece = true
+frames = PackedInt32Array()
+slide_linear = true
+
+[sub_resource type="Resource" id="Resource_4qgan"]
+resource_name = "cena"
+script = ExtResource("3_venpa")
+placeholder = ExtResource("15_bticw")
+placeholder_height = 1.0
+placeholder_offset = Vector2(0.1, 0)
+slide_to = Vector2(-0.187, 0)
+appear_at = 4.3
+fade_in = 0.5
+piece = true
+frames = PackedInt32Array()
+slide_linear = true
+
+[sub_resource type="Resource" id="Resource_wgm73"]
+resource_name = "cena"
+script = ExtResource("3_venpa")
+placeholder = ExtResource("16_oi6bq")
+placeholder_height = 1.0
+placeholder_offset = Vector2(0.42, 0)
+slide_to = Vector2(-0.85, 0)
+appear_at = 4.3
+fade_in = 0.5
+piece = true
+frames = PackedInt32Array()
+slide_linear = true
+
+[sub_resource type="Resource" id="Resource_3jod1"]
+resource_name = "cena"
+script = ExtResource("3_venpa")
+placeholder = ExtResource("17_r0luw")
+placeholder_height = 1.0
+placeholder_offset = Vector2(-0.0813, 0)
+slide_to = Vector2(-0.85, 0)
+appear_at = 5.5
+fade_in = 0.08
+piece = true
+frames = PackedInt32Array()
+slide_linear = true
+
+[sub_resource type="Resource" id="Resource_w718t"]
+resource_name = "cena"
+script = ExtResource("3_venpa")
+placeholder = ExtResource("18_te3ae")
+placeholder_height = 1.0
+placeholder_offset = Vector2(0.3024, 0)
+slide_to = Vector2(-0.85, 0)
+appear_at = 6.25
+fade_in = 0.08
+piece = true
+frames = PackedInt32Array()
+slide_linear = true
+
+[sub_resource type="Resource" id="Resource_rwyqq"]
+resource_name = "cena"
+script = ExtResource("3_venpa")
+placeholder = ExtResource("19_pb12b")
+placeholder_height = 1.0
+placeholder_offset = Vector2(0.6522, 0)
+slide_to = Vector2(-0.85, 0)
+appear_at = 7.0
+fade_in = 0.08
+piece = true
+frames = PackedInt32Array()
+slide_linear = true
+
+[sub_resource type="Resource" id="Resource_fw5r7"]
+resource_name = "cena"
+script = ExtResource("3_venpa")
+placeholder = ExtResource("20_rpl5v")
+placeholder_height = 1.0
+placeholder_offset = Vector2(1.0359, 0)
+slide_to = Vector2(-0.85, 0)
+appear_at = 7.75
+fade_in = 0.08
+piece = true
+frames = PackedInt32Array()
+slide_linear = true
+
+[sub_resource type="Resource" id="Resource_t365r"]
+resource_name = "cena"
+script = ExtResource("3_venpa")
+placeholder = ExtResource("21_tiau1")
+placeholder_height = 0.37
+placeholder_offset = Vector2(-0.12, 0.131)
+appear_at = 4.3
+fade_in = 0.5
+piece = true
+hframes = 6
+vframes = 12
+frames = PackedInt32Array(0, 1, 2, 3, 4, 5)
+fps = 6.67
+slide_linear = true
+color = Color(0.85, 0.9, 1, 1)
+
+[sub_resource type="Resource" id="Resource_p2qwy"]
+resource_name = "cena"
+script = ExtResource("3_venpa")
+placeholder = ExtResource("22_5n6h7")
+placeholder_height = 1.1
+placeholder_offset = Vector2(2.75, 0)
+slide_to = Vector2(-3.57, 0)
+appear_at = 4.3
+fade_in = 0.5
+piece = true
+frames = PackedInt32Array()
+slide_linear = true
+
 [sub_resource type="Resource" id="Resource_rjrrk"]
 script = ExtResource("2_hxfjs")
-layers = Array[ExtResource("3_venpa")]([SubResource("Resource_uyf0x"), SubResource("Resource_hg6vv"), SubResource("Resource_dcc8p")])
+layers = Array[ExtResource("3_venpa")]([SubResource("Resource_uyf0x"), SubResource("Resource_hg6vv"), SubResource("Resource_ibk66"), SubResource("Resource_d4qf1"), SubResource("Resource_4qgan"), SubResource("Resource_wgm73"), SubResource("Resource_3jod1"), SubResource("Resource_w718t"), SubResource("Resource_rwyqq"), SubResource("Resource_fw5r7"), SubResource("Resource_t365r"), SubResource("Resource_p2qwy")])
 duration = 9.8
 text = "Os vivos as chamam de Eco-Vagantes.
 Fecham as portas quando elas passam, e rezam para não serem lembrados."
 text_at = 1.2
-line_times = PackedFloat32Array(1.2, 4.6)
+line_times = PackedFloat32Array(1.2, 5)
 zoom_to = 1.1
 fog = Color(0.55, 0.55, 0.6, 0.4)
 particles = &"embers"
 transition_time = 1.6
 ambience = &"vento"
-cues = Array[ExtResource("3_bexfo")]([SubResource("Resource_ubyhb"), SubResource("Resource_4imla"), SubResource("Resource_wfbes")])
+cues = Array[ExtResource("3_bexfo")]([SubResource("Resource_xu4ky"), SubResource("Resource_6s034"), SubResource("Resource_46374")])
 
-[sub_resource type="Resource" id="Resource_3egjl"]
+[sub_resource type="Resource" id="Resource_k7heh"]
 script = ExtResource("3_bexfo")
 at = 0.8
 sound = &"cine_eco"
 
-[sub_resource type="Resource" id="Resource_q820q"]
+[sub_resource type="Resource" id="Resource_w2mnb"]
 script = ExtResource("3_bexfo")
 at = 5.6
 sound = &"cine_heartbeat"
 volume = -9.0
 
-[sub_resource type="Resource" id="Resource_u1vkd"]
+[sub_resource type="Resource" id="Resource_1cek5"]
 script = ExtResource("3_bexfo")
 at = 7.4
 sound = &"cine_heartbeat"
 volume = -5.0
 
-[sub_resource type="Resource" id="Resource_qy0fp"]
+[sub_resource type="Resource" id="Resource_xi0vi"]
 script = ExtResource("3_bexfo")
 at = 8.9
 sound = &"cine_heartbeat"
@@ -499,6 +644,7 @@ script = ExtResource("3_venpa")
 image = "res://assets/cutscenes/intro/intro_09_voce"
 placeholder = ExtResource("4_bexfo")
 placeholder_tint = Color(0.1, 0.13, 0.15, 1)
+frames = PackedInt32Array()
 
 [sub_resource type="Resource" id="Resource_gmn7t"]
 script = ExtResource("3_venpa")
@@ -506,6 +652,7 @@ placeholder = ExtResource("7_im6o3")
 additive = true
 scale_from = 0.12
 scale_to = 0.16
+frames = PackedInt32Array()
 color = Color(1, 1, 1, 0.8)
 pulse = 0.2
 pulse_speed_from = 0.6
@@ -526,9 +673,9 @@ fog = Color(0.2, 0.35, 0.38, 0.3)
 particles = &"motes_rise"
 transition = 0
 transition_time = 2.0
-cues = Array[ExtResource("3_bexfo")]([SubResource("Resource_3egjl"), SubResource("Resource_q820q"), SubResource("Resource_u1vkd"), SubResource("Resource_qy0fp")])
+cues = Array[ExtResource("3_bexfo")]([SubResource("Resource_k7heh"), SubResource("Resource_w2mnb"), SubResource("Resource_1cek5"), SubResource("Resource_xi0vi")])
 
-[sub_resource type="Resource" id="Resource_c8nsl"]
+[sub_resource type="Resource" id="Resource_xatvb"]
 script = ExtResource("3_bexfo")
 at = 2.6
 sound = &"cine_queda"
@@ -546,9 +693,9 @@ line_times = PackedFloat32Array(0.9, 2.6)
 particles = &"converge"
 transition = 0
 transition_time = 1.6
-cues = Array[ExtResource("3_bexfo")]([SubResource("Resource_c8nsl")])
+cues = Array[ExtResource("3_bexfo")]([SubResource("Resource_xatvb")])
 
-[sub_resource type="Resource" id="Resource_xu4ky"]
+[sub_resource type="Resource" id="Resource_de4vh"]
 script = ExtResource("3_bexfo")
 at = 1.9
 sound = &"cine_heartbeat"
@@ -561,6 +708,7 @@ placeholder = ExtResource("7_im6o3")
 additive = true
 scale_from = 0.2
 scale_to = 0.32
+frames = PackedInt32Array()
 color = Color(1, 1, 1, 0.7)
 pulse = 0.35
 pulse_speed_from = 1.1
@@ -577,7 +725,7 @@ line_times = PackedFloat32Array(0.7)
 zoom_to = 1.0
 transition = 0
 transition_time = 1.0
-cues = Array[ExtResource("3_bexfo")]([SubResource("Resource_xu4ky")])
+cues = Array[ExtResource("3_bexfo")]([SubResource("Resource_de4vh")])
 sound = &"cine_heartbeat"
 
 [resource]

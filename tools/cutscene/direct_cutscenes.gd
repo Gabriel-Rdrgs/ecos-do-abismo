@@ -13,7 +13,10 @@ const TEAL_GLOW: Texture2D = preload("res://assets/cutscenes/brilho_eco.tres")
 ## Por quadro: dur, lines (s), amb [chave, dB], fog, cues [[instante, som, dB, {times, every, shake, punch, hush}]],
 ## tint [começo, fim], slide {índice da camada: deslize final}, color {índice da camada: cor},
 ## before = [pintura, instante]: ela aparece primeiro e a do quadro só surge naquele instante (no clarão),
+## scene = função que devolve as camadas de uma cena animada, que toma o lugar da pintura no meio do quadro (_rua),
 ## clean = tira as artes provisórias que sobraram por cima da pintura final (camadas sem `image`), glow [[quente?, deslocamento (fração da tela), altura (fração), alfa, pulso, velocidade]].
+## Centro de cada casa que se fecha, na faixa da rua (saída de build_rua.py).
+const RUA_HOUSES: Array[float] = [-0.5013, -0.1176, 0.2322, 0.6159]
 var intro: Array[Dictionary] = [
 	{"dur": 13.4, "lines": [2.0, 5.2], "amb": [&"abismo", 2.0], "fog": Color(0.25, 0.45, 0.48, 0.4),
 		"cues": [[2.4, &"cine_eco", 0.0, {"times": 5, "every": 2.1}]]},
@@ -37,10 +40,10 @@ var intro: Array[Dictionary] = [
 	{"dur": 11.48, "lines": [1.6, 5.3], "amb": [&"vento", 2.0], "fog": Color(0.6, 0.63, 0.68, 0.45),
 		"cues": [[1.0, &"sino_caido", -13.0, {}], [3.2, &"rubble", -12.0, {}], [6.0, &"cine_eco", -2.0, {"times": 3, "every": 1.5}],
 			[7.0, &"cine_vozes", -8.0, {}]]},
-	{"dur": 9.8, "lines": [1.2, 4.6], "amb": [&"vento", 0.0], "fog": Color(0.55, 0.55, 0.6, 0.4),
+	{"dur": 9.8, "lines": [1.2, 5.0], "scene": "_rua", "amb": [&"vento", 0.0], "fog": Color(0.55, 0.55, 0.6, 0.4),
 		"glow": [[true, Vector2(0.14, 0.24), 0.6, 0.4, 0.2, 0.7]],
-		"cues": [[0.6, &"step", 0.0, {"times": 5, "every": 0.8}],
-			[5.2, &"cine_portas", -8.0, {"times": 3, "every": 0.75, "shake": 1.5}], [7.0, &"cine_vozes", -7.0, {}]]},
+		"cues": [[4.45, &"step", 0.0, {"times": 11, "every": 0.45}],
+			[5.5, &"cine_portas", -8.0, {"times": 4, "every": 0.75, "shake": 1.5}], [7.0, &"cine_vozes", -7.0, {}]]},
 	{"dur": 9.97, "lines": [1.2, 3.7], "fog": Color(0.2, 0.35, 0.38, 0.3),
 		"cues": [[0.8, &"cine_eco", 0.0, {}], [5.6, &"cine_heartbeat", -9.0, {}], [7.4, &"cine_heartbeat", -5.0, {}],
 			[8.9, &"cine_heartbeat", -2.0, {"punch": 0.01}]]},
@@ -113,7 +116,7 @@ func _direct(id: String, plan: Array[Dictionary]) -> void:
 		shot.cues = cues
 		var layers: Array[CutsceneLayer] = []
 		for l: CutsceneLayer in shot.layers:
-			var mine := l.resource_name == "luz" or l.resource_name == "antes" # postas por este script
+			var mine := l.resource_name in ["luz", "antes", "cena"] # postas por este script
 			if not mine and not (p.get("clean", false) and l.image.is_empty()):
 				layers.append(l)
 		if p.has("before"):
@@ -146,5 +149,47 @@ func _direct(id: String, plan: Array[Dictionary]) -> void:
 			glow.pulse_speed_from = g[5]
 			glow.pulse_speed_to = g[5]
 			layers.append(glow)
+		if p.has("scene"):
+			layers.append_array(call(p["scene"]))
 		shot.layers = layers
 	print(id, ": ", error_string(ResourceSaver.save(data)))
+
+# ---------------------------------------------------------------- cenas animadas: cenário em camadas + personagens
+## Uma peça da cena: centro em `at` (fração da tela), altura em fração da tela; surge em `start`.
+func _piece(path: String, at: Vector2, height: float, start: float, slide := Vector2.ZERO, fade := 0.5) -> CutsceneLayer:
+	var l := CutsceneLayer.new()
+	l.resource_name = "cena"
+	l.piece = true
+	l.placeholder = load(path)
+	l.placeholder_offset = at
+	l.placeholder_height = height
+	l.appear_at = start
+	l.fade_in = fade
+	l.slide_to = slide
+	l.slide_linear = true
+	return l
+
+## "Fecham as portas quando elas passam": um Vagante atravessa a rua da Vila ao anoitecer e as casas se fecham uma a
+## uma diante dele. Cenário: tools/cutscene/build_rua.py; as casas fechadas ficam por cima das abertas.
+func _rua() -> Array[CutsceneLayer]:
+	const DIR_RUA := "res://assets/cutscenes/cenas/rua_"
+	const START := 4.3
+	const FOLLOW := Vector2(-0.85, 0.0) # quanto a rua anda para trás no quadro inteiro (o passo do Vagante)
+	var out: Array[CutsceneLayer] = []
+	out.append(_piece(DIR_RUA + "ceu.png", Vector2.ZERO, 1.08, START, Vector2(-0.02, 0.0)))
+	out.append(_piece(DIR_RUA + "longe.png", Vector2(0.1, 0.0), 1.0, START, FOLLOW * 0.22))
+	out.append(_piece(DIR_RUA + "casas.png", Vector2(0.42, 0.0), 1.0, START, FOLLOW))
+	var i := 0
+	for x: float in RUA_HOUSES:
+		var shut := _piece(DIR_RUA + "casa_%d_fechada.png" % i, Vector2(0.42 + x, 0.0), 1.0, 5.5 + 0.75 * i, FOLLOW, 0.08)
+		out.append(shut)
+		i += 1
+	var walker := _piece("res://assets/sprites/enemy/vila_partido_sheet.png", Vector2(-0.12, 0.131), 0.37, START)
+	walker.hframes = 6
+	walker.vframes = 12
+	walker.frames = PackedInt32Array([0, 1, 2, 3, 4, 5])
+	walker.fps = 6.67
+	walker.color = Color(0.85, 0.9, 1.0)
+	out.append(walker)
+	out.append(_piece(DIR_RUA + "frente.png", Vector2(2.75, 0.0), 1.1, START, FOLLOW * 4.2))
+	return out

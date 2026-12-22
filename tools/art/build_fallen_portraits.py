@@ -13,6 +13,7 @@ PORTRAITS = {
     "mariposa": ("mariposa_sheet", (214, 244), 0, 0, 1.0),
     "partido": ("vila_partido_sheet", (286, 238), 0, 0, 0.6),
     "lanterneiro": ("vila_lanterneiro_sheet", (262, 196), 0, 0, 0.8),
+    "vigilia": ("vila_vigilia_sheet", (292, 290), 2, 1, 0.62),
     "golem": ("cavernas_golem_sheet", (204, 162), 0, 0, 1.0),
     "eco_retido": ("cavernas_eco_retido_sheet", (134, 143), 0, 0, 0.75),
     "prisma": ("cavernas_prisma_sheet", (102, 154), 0, 0, 1.0),

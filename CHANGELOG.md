@@ -12,6 +12,13 @@
 - **Sombra do Eco desfazendo-se (SB8):** tira guardada em `assets/source/sombra/` para a Fase 3.
 - `processar_garra.py` agora mantém as linhas que vêm depois da "cling".
 
+### Última Vigília e a primeira cena animada (22/12)
+- **Elite da Vila, na Ponte Partida:** a Última Vigília, com a arte e os 8 sons do dev. Fica de costas até você chegar; corte segurado,
+  lanterna que faz o fogo correr pelo chão, e a lâmina acesa na metade da vida. Vencida, não volta, e deixa o **Olhar Faminto**.
+  Entrou no lugar de um Lanterneiro. Página nova nos Vestígios. Teste: `vila_vigilia_check.gd`.
+- **Intro, quadro 8, agora é animado:** um Vagante atravessa a Vila e as casas se fecham à passagem dele. As cutscenes aceitam
+  personagens em folha de quadros e cenários em camadas.
+
 ### Cutscenes com som, ritmo e profundidade (22/12)
 - **Todo quadro soa:** a intro e as duas visões ganharam sons no instante do que acontece (cinzel, lembrança arrancada, oração,
   portas batendo, coração acelerando, grito) e um fundo próprio de cada lugar. Os sons novos são sintetizados, provisórios.
