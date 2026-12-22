@@ -12,8 +12,10 @@
 - **Sombra do Eco desfazendo-se (SB8):** tira guardada em `assets/source/sombra/` para a Fase 3.
 - `processar_garra.py` agora mantém as linhas que vêm depois da "cling".
 
-### Teste da abertura sem texto (22/12)
-- `data/cutscenes/abertura_teste.tres`: a história em 10 planos escuros, com duas frases. **A intro do jogo não mudou.**
+### Abertura sem texto (22/12)
+- **A intro do jogo é outra** (`data/cutscenes/intro.tres`): a história em 10 planos escuros, duas frases e o "Desperte.", sem música.
+- **O despertar da sala 0 sai do escuro:** só a brasa no preto, depois a cinza, e a luz do corpo se formando revela o cenário, com o
+  fundo por último. A brasa do "Desperte." termina no mesmo ponto da tela em que acende na sala. O despertar ficou 2,4 s mais longo.
 - `CutsceneLayer` ganhou deslize com hora marcada (`slide_at`, `slide_time`) e aceita vídeo gerado por IA (`video`).
 - Seis vídeos do dev na abertura (palma, rosto, ritual, queda, estátua, Vagante), tratados por `tools/cutscene/grade_videos.py`;
   as silhuetas saíram. Sons próprios gravados pelo dev (AB1–AB13), preparados por `tools/audio/build_abertura.py`.

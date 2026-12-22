@@ -17,39 +17,6 @@ const TEAL_GLOW: Texture2D = preload("res://assets/cutscenes/brilho_eco.tres")
 ## clean = tira as artes provisórias que sobraram por cima da pintura final (camadas sem `image`), glow [[quente?, deslocamento (fração da tela), altura (fração), alfa, pulso, velocidade]].
 ## Centro de cada casa que se fecha, na faixa da rua (saída de build_rua.py).
 const RUA_HOUSES: Array[float] = [-0.5013, -0.1176, 0.2322, 0.6159]
-var intro: Array[Dictionary] = [
-	{"dur": 13.4, "lines": [2.0, 5.2], "amb": [&"abismo", 2.0], "fog": Color(0.25, 0.45, 0.48, 0.4),
-		"cues": [[2.4, &"cine_eco", 0.0, {"times": 5, "every": 2.1}]]},
-	{"dur": 12.57, "lines": [1.4, 6.0], "amb": [&"vento", 0.0], "fog": Color(0.7, 0.68, 0.6, 0.35),
-		"cues": [[1.7, &"cine_cinzel", 0.0, {"times": 5, "every": 2.0, "shake": 2.0, "punch": 0.006}],
-			[3.9, &"rubble", -14.0, {"times": 2, "every": 4.0}]]},
-	{"dur": 11.23, "lines": [0.8, 6.0], "amb": [&"abismo", 0.0],
-		"cues": [[0.7, &"cine_heartbeat", -3.0, {"times": 2, "every": 1.2}], [1.7, &"cine_suga", -4.0, {}],
-			[3.4, &"cine_vozes", 0.0, {}], [7.6, &"cine_queda", 0.0, {"shake": 7.0, "punch": 0.02, "hush": true}],
-			[9.0, &"cine_queda", -7.0, {"shake": 3.0}]]},
-	{"dur": 16.93, "lines": [1.4, 7.0], "amb": [&"abismo", 0.0], "fog": Color(0.45, 0.55, 0.75, 0.3),
-		"cues": [[0.4, &"cine_whoosh", -4.0, {}], [3.6, &"cine_arranca", 0.0, {"times": 3, "every": 3.1, "punch": 0.006}],
-			[12.6, &"queda_cristal_shatter", -14.0, {"hush": true}]]},
-	{"dur": 15.67, "lines": [1.4, 6.6], "amb": [&"fogo", 3.0], "fog": Color(0.9, 0.85, 0.7, 0.18),
-		"glow": [[true, Vector2(0.0, -0.05), 0.85, 0.42, 0.16, 2.3]],
-		"cues": [[0.5, &"sino_grande", -9.0, {}], [1.2, &"cine_coro", 0.0, {}], [7.4, &"amber_burn", -5.0, {}],
-			[10.6, &"door_open", -5.0, {"shake": 2.5}], [13.0, &"cine_portas", 0.0, {"shake": 5.0, "punch": 0.012}]]},
-	{"dur": 13.24, "lines": [0.6, 5.4], "before": ["res://assets/cutscenes/intro/intro_05_chama_branca", 3.35], "fog": Color(0.75, 0.42, 0.25, 0.25), "amb": [&"fogo", 0.0],
-		"cues": [[1.7, &"cine_suga", 0.0, {}], [3.38, &"wall_break", -2.0, {"punch": 0.07}],
-			[6.4, &"cine_impacto", -2.0, {"times": 6, "every": 0.95, "shake": 3.5, "punch": 0.008}]]},
-	{"dur": 11.48, "lines": [1.6, 5.3], "amb": [&"vento", 2.0], "fog": Color(0.6, 0.63, 0.68, 0.45),
-		"cues": [[1.0, &"sino_caido", -13.0, {}], [3.2, &"rubble", -12.0, {}], [6.0, &"cine_eco", -2.0, {"times": 3, "every": 1.5}],
-			[7.0, &"cine_vozes", -8.0, {}]]},
-	{"dur": 9.8, "lines": [1.2, 5.0], "scene": "_rua", "amb": [&"vento", 0.0], "fog": Color(0.55, 0.55, 0.6, 0.4),
-		"glow": [[true, Vector2(0.14, 0.24), 0.6, 0.4, 0.2, 0.7]],
-		"cues": [[4.45, &"step", 0.0, {"times": 11, "every": 0.45}],
-			[5.5, &"cine_portas", -8.0, {"times": 4, "every": 0.75, "shake": 1.5}], [7.0, &"cine_vozes", -7.0, {}]]},
-	{"dur": 9.97, "lines": [1.2, 3.7], "fog": Color(0.2, 0.35, 0.38, 0.3),
-		"cues": [[0.8, &"cine_eco", 0.0, {}], [5.6, &"cine_heartbeat", -9.0, {}], [7.4, &"cine_heartbeat", -5.0, {}],
-			[8.9, &"cine_heartbeat", -2.0, {"punch": 0.01}]]},
-	{"dur": 5.5, "lines": [0.9, 2.6], "cues": [[2.6, &"cine_queda", -4.0, {"shake": 3.0}]]},
-	{"dur": 3.6, "lines": [0.7], "cues": [[1.9, &"cine_heartbeat", 1.0, {"punch": 0.03}]]},
-]
 var visao_ruinas: Array[Dictionary] = [
 	{"dur": 6.35, "lines": [1.4], "amb": [&"vento", -3.0], "fog": Color(0.95, 0.95, 0.88, 0.3), "cues": [[0.8, &"cine_coro", -2.0, {}]]},
 	{"dur": 9.89, "lines": [0.8, 4.6], "amb": [&"vento", -3.0],
@@ -85,7 +52,6 @@ var visao_cavernas: Array[Dictionary] = [
 ]
 
 func _initialize() -> void:
-	_direct("intro", intro)
 	_direct("visao_ruinas", visao_ruinas)
 	_direct("visao_cavernas", visao_cavernas)
 	quit()

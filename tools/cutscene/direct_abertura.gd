@@ -1,21 +1,23 @@
 extends SceneTree
 
-## Direção do TESTE da abertura sem texto (docs/01_game_design/proposta_abertura_sem_texto.md): uma pintura escura
+## Direção da abertura sem texto (a intro do jogo) (docs/01_game_design/proposta_abertura_sem_texto.md): uma pintura escura
 ## por plano, uma única coisa viva nela, preto entre os planos, som que cresce até o silêncio.
-## Imagens: tools/cutscene/build_abertura.py. Grava data/cutscenes/abertura_teste.tres (o jogo ainda usa a intro).
+## Imagens: tools/cutscene/build_abertura.py. Grava data/cutscenes/intro.tres.
 ## Uso (na raiz): godot --headless --path . -s res://tools/cutscene/direct_abertura.gd
 
 const DIR := "res://assets/cutscenes/abertura/"
 const GLOW: Texture2D = preload("res://assets/cutscenes/brilho_eco.tres")
 const WARM: Texture2D = preload("res://assets/cutscenes/brilho_quente.tres")
+## Onde a brasa do despertar acende na sala 0, a partir do centro da tela (fração dela).
+const EMBER_SPOT := Vector2(-0.083, 0.22)
 const FULL := 1.08 # altura das pinturas: sobra uma beira para a câmera andar
 
 func _initialize() -> void:
 	var data := CutsceneData.new()
-	data.id = "abertura_teste"
-	data.fade_out = 1.6
-	data.shots = [_frase_inicial(), _palma(), _rosto(), _contraluz(), _coracao(), _olho(), _grito(), _estatua(), _brasa(), _vagante(), _frase_final()]
-	print("abertura_teste: ", error_string(ResourceSaver.save(data, "res://data/cutscenes/abertura_teste.tres")))
+	data.id = "intro"
+	data.fade_out = 1.2
+	data.shots = [_frase_inicial(), _palma(), _rosto(), _contraluz(), _coracao(), _olho(), _grito(), _estatua(), _brasa(), _vagante(), _frase_final(), _desperte()]
+	print("intro: ", error_string(ResourceSaver.save(data, "res://data/cutscenes/intro.tres")))
 	quit()
 
 func _shot(dur: float, layers: Array, cues: Array, fade := 1.6) -> CutsceneShot:
@@ -161,3 +163,16 @@ func _vagante() -> CutsceneShot:
 
 func _frase_final() -> CutsceneShot:
 	return _say(_shot(6.5, [], [[5.6, &"cine_heartbeat", 0.0]]), "O mundo esqueceu quase tudo.\nO Abismo, não.", [0.8, 2.8])
+
+## A brasa bate atrás da palavra e depois desce até o ponto da tela em que o Eco-Vagante acorda na sala 0
+## (scripts/world/awakening.gd começa no preto, com ela ali).
+func _desperte() -> CutsceneShot:
+	var s := _say(_shot(5.0, [
+		_l(GLOW, {"additive": true, "placeholder_height": 1.0, "vanish_at": 2.7, "fade_out": 0.9, "pulse": 0.35,
+			"color": Color(1, 1, 1, 0.42), "pulse_speed_from": 0.75, "pulse_speed_to": 0.75}),
+		_l(GLOW, {"additive": true, "placeholder_height": 0.2, "appear_at": 2.5, "fade_in": 0.6, "slide_from": Vector2.ZERO, "slide_to": EMBER_SPOT,
+			"slide_at": 2.9, "slide_time": 1.9}),
+	], [[0.0, &"cine_heartbeat", 0.0], [1.4, &"cine_heartbeat", 1.0, {"punch": 0.03}], [2.8, &"cine_heartbeat", 0.0], [4.2, &"cine_heartbeat", -3.0]], 1.0),
+		"Desperte.", [0.7])
+	s.zoom_to = 1.0
+	return s

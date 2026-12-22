@@ -9,6 +9,9 @@ class_name CutsceneScene
 var player: CutscenePlayer
 
 func _ready() -> void:
+	if cutscene != null and cutscene.music == &"":
+		AudioManager.play_music(&"", 1.5) # abertura sem música: a do título não pode continuar por baixo
+		AudioManager.play_ambience(&"", 1.5) # nem o vento: a abertura tem silêncios
 	player = CutscenePlayer.open(self, cutscene)
 	player.finished.connect(_on_finished)
 

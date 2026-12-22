@@ -81,9 +81,12 @@ func _check_data() -> void:
 					bad_art.append(image)
 				if layer.call("final_texture") == null and layer.get("placeholder") == null:
 					bad_art.append(image + " (sem substituta)")
-		check(texts == shots.size(), "%s: todo quadro tem texto (%d de %d)" % [id, texts, shots.size()])
+		if id == "intro": # contada quase sem palavras: uma frase no começo, uma no fim e o "Desperte."
+			check(texts == 3 and str(shots[-1].get("text")) == "Desperte.", "intro: só 3 quadros com texto, e o último é \"Desperte.\" (%d)" % texts)
+		else:
+			check(texts == shots.size(), "%s: todo quadro tem texto (%d de %d)" % [id, texts, shots.size()])
 		check(bad_art.is_empty(), "%s: artes em assets/cutscenes/ e com substituta %s" % [id, bad_art])
-		check(silent == 0, "%s: todo quadro tem som próprio (%d sem)" % [id, silent])
+		check(silent <= (3 if id == "intro" else 0), "%s: todo quadro tem som próprio (%d sem)" % [id, silent])
 		check(bad_time.is_empty(), "%s: os sons cabem no tempo do quadro %s" % [id, bad_time])
 		check(bad_sound.is_empty(), "%s: os sons existem no AudioManager %s" % [id, bad_sound])
 
@@ -99,7 +102,7 @@ func _check_player() -> void:
 	await wait(0.3)
 	check(int(cs.call("shot_index")) == 0, "Cutscene: começa no 1º quadro")
 	# J no meio da frase só completa o texto; o próximo J passa de quadro
-	await wait(2.3)
+	await wait(0.8) # a frase curta da abertura fica inteira aos 1,7 s
 	cs.call("advance")
 	await wait(0.1)
 	check(int(cs.call("shot_index")) == 0 and bool(cs.call("text_complete")),
@@ -160,7 +163,7 @@ func _check_awakening() -> void:
 	await wait(0.6)
 	Input.action_release("move_right")
 	check(absf(p.global_position.x - x0) < 1.0, "Sala 0: andar não faz nada enquanto ele acorda")
-	await wait(8.0)
+	await wait(10.4)
 	check(not bool(p.get("transition").get("is_active")), "Sala 0: no fim o controle volta")
 	check((room.get_node("HUD") as CanvasLayer).visible, "Sala 0: no fim a HUD volta")
 	var titled := false
