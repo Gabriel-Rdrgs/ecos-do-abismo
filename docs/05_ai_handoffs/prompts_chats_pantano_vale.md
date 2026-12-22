@@ -112,7 +112,7 @@ Pare e me mostre. Só construa depois do meu ok.
 - Leia docs/01_game_design/diretrizes_hollow_knight.md (seções 0, 4, 7, 8, 9 e 11). Valem para esta área:
   - dano dos inimigos e do chefe pela tabela de faixas (seção 4.3; esta área é a faixa F3);
   - Âncora 1–2 salas antes do chefe, com atalho (seção 7);
-  - um perigo próprio da área (seção 8.2) e até 2 Estilhaços de Casca (seção 9; letra `h` no mapa, já existe: deixe o
+  - um perigo próprio da área (seção 8.2) e até 2 Últimos Ecos (seção 9; letra `h` no mapa, já existe: deixe o
     lugar marcado no layout);
   - os checklists da seção 11 entram no documento de layout.
 - A cura, a Sombra do Eco e a fórmula de vida vão mudar em outra frente: não mexa nelas.
@@ -215,7 +215,7 @@ Pare e me mostre. Só construa depois do meu ok.
 - Leia docs/01_game_design/diretrizes_hollow_knight.md (seções 0, 4, 7, 8, 9 e 11). Valem para esta área:
   - dano dos inimigos e do chefe pela tabela de faixas (seção 4.3; esta área é a faixa F3);
   - Âncora 1–2 salas antes do chefe, com atalho (seção 7);
-  - um perigo próprio da área (seção 8.2) e até 2 Estilhaços de Casca (seção 9; letra `h` no mapa, já existe: deixe o
+  - um perigo próprio da área (seção 8.2) e até 2 Últimos Ecos (seção 9; letra `h` no mapa, já existe: deixe o
     lugar marcado no layout);
   - os checklists da seção 11 entram no documento de layout.
 - A cura, a Sombra do Eco e a fórmula de vida vão mudar em outra frente: não mexa nelas.

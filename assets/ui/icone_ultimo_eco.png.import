@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dkf4vcqgkk84k"
-path="res://.godot/imported/icone_estilhaco_de_casca.png-2cad1e1cd1aa1fc8cb370c858e7477cc.ctex"
+uid="uid://dcswd74oco7iv"
+path="res://.godot/imported/icone_ultimo_eco.png-922a8f33a3b8e1cbaa1acc49c26ae84c.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/ui/icone_estilhaco_de_casca.png"
-dest_files=["res://.godot/imported/icone_estilhaco_de_casca.png-2cad1e1cd1aa1fc8cb370c858e7477cc.ctex"]
+source_file="res://assets/ui/icone_ultimo_eco.png"
+dest_files=["res://.godot/imported/icone_ultimo_eco.png-922a8f33a3b8e1cbaa1acc49c26ae84c.ctex"]
 
 [params]
 

@@ -239,7 +239,7 @@ Depois de qualquer final: a mensagem discreta de apoio (créditos, CVV).
 
 ### 4.1. Atributos
 
-> **Atualização 21/12:** o Vigor passa a render menos depois de 20; a vida cresce também com Estilhaços de Casca
+> **Atualização 21/12:** o Vigor passa a render menos depois de 20; a vida cresce também com Últimos Ecos
 > (`diretrizes_hollow_knight.md`, seção 9).
 
 - **VIG** – Vida.
@@ -251,7 +251,7 @@ Depois de qualquer final: a mensagem discreta de apoio (créditos, CVV).
 
 Fórmulas iniciais:
 
-- HP máximo: `HP = 100 + 20×min(VIG,20) + 10×clamp(VIG−20,0,15) + 4×max(VIG−35,0) + 40×(cascas completas; 4 Estilhaços de Casca = 1)`
+- HP máximo: `HP = 100 + 20×min(VIG,20) + 10×clamp(VIG−20,0,15) + 4×max(VIG−35,0) + 10×(Últimos Ecos)`
 - Stamina máxima: `STA_MAX = 50 + STA * 10`
 - Mana máxima: `MANA_MAX = 20 + (INT + FTH) * 4` (a mana é só para magia e só enche ao descansar ou renascer; o Eco é outro recurso, ver seção 7). O Vagante Cinzento começa com 96: quatro Dardos de Eco. Cada ponto de INT ou FTH dá +4.
 

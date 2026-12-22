@@ -149,9 +149,10 @@ func _run() -> void:
 	npc_spot("LugarElowen", &"elowen_espelhos", "espelho", 36, 14)
 	echo_crystal("k6", 60, 14)
 	cutting_crystals(56, 14, 2) # logo depois do teto espelhado: embaixo dele o pulo bate no teto e não passa
-	# Estilhaço de Casca (Fase 6, dev 22/12): prateleira na parede esquerda; pulo + dash da viga da linha 5
+	# Último Eco (Fase 6, dev 22/12): prateleira na parede esquerda; pulo + dash da viga da linha 5
 	# até a ponta livre e um pulo por cima dos cristais cortantes. Quem erra cai no chão do Golem e sobe de novo.
 	cutting_crystals(4, 5, 2)
+	last_echo("cavernas_espelhos", 1)
 	crystals([[6, 14, false], [30, 14, false], [70, 14, false], [10, 0, true]])
 	finish("cavernas_06_espelhos.tscn", 72, fy(-4), fy(18))
 

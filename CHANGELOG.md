@@ -12,15 +12,16 @@
 - **Sombra do Eco desfazendo-se (SB8):** tira guardada em `assets/source/sombra/` para a Fase 3.
 - `processar_garra.py` agora mantém as linhas que vêm depois da "cling".
 
-### Diretrizes HK, Fase 6 — vida nova e Estilhaços de Casca (22/12)
+### Diretrizes HK, Fase 6 — vida nova e Últimos Ecos (22/12)
 - **Fórmula da vida:** o Vigor rende +20 até 20, +10 de 21 a 35 e +4 depois (`PlayerStats.vigor_hp`). Com o Vigor
   inicial (12) a vida continua 340. Saves com Vigor acima de 20 perdem um pouco de vida.
-- **Estilhaço de Casca** (nome escolhido pelo dev; era "Fragmento de Casca"): 4 fecham uma casca, **+40 de vida
-  máxima**, e a vida enche. Cerimônia com os quatro pedaços em volta do player; a do quarto é maior. Aparece em Objetos
-  no inventário e vai no save junto com os atributos (`stats.shell_shards`).
-- **Os 4 primeiros lugares** (aprovados pelo dev): Ruínas sala 1, nicho no alto da parede (Garra); Santuário, à venda com
-  a Liriel por 800; Vila V1, dentro da muralha (parede rachada); Cavernas K6, prateleira alta (pulo + dash).
-- A sala 1 das Ruínas ganhou 8 linhas de céu em cima. Ícone do item é provisório (pedido em `prompts_faltando.md`).
+- **Último Eco:** o que ficou de um Vagante que parou no caminho, um vulto teal ajoelhado. Ao tocar, ele se levanta,
+  vira luz e entra em você: **+10 de vida máxima** e uma frase dele, sem pausar o jogo. Cada um tem o próprio espaço em
+  Objetos, no inventário, e vai no save (`stats.last_echoes`). Substitui o "Estilhaço de Casca" (4 pedaços = +40), que
+  o dev achou parecido demais com o Hollow Knight; o total de vida é o mesmo. Quem salvou com estilhaços não os leva.
+- **Os 4 primeiros lugares** (aprovados pelo dev): Ruínas sala 1, nicho no alto da parede (Garra); Santuário, com a
+  Liriel, por 800 de Eco para as velas; Vila V1, dentro da muralha (parede rachada); Cavernas K6, prateleira alta (pulo + dash).
+- A sala 1 das Ruínas ganhou 8 linhas de céu em cima. Arte e sons são provisórios (pedidos em `prompts_faltando.md`).
 - Teste novo: `tests/vitality_check.gd`.
 
 ### Diretrizes HK, Fase 5 — corridas da Âncora até os chefes (22/12)

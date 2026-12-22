@@ -26,7 +26,7 @@
    - **Perigos de verdade** (seção 8): espinhos, cristais cortantes, cristais que caem. Tiram **um golpe comum da
      faixa** e devolvem o jogador ao **último chão seguro**; aparecem em **toda área**, não só na Vila.
    - **A vida cresce mais explorando do que subindo de nível** (seção 9): o Vigor rende menos depois de 20, e os
-     **Estilhaços de Casca** escondidos no mundo dão vida extra.
+     **Últimos Ecos** escondidos no mundo dão vida extra.
    - **Build mágica de verdade** (seção 13): a **Sede da Lâmina** (Memória) devolve mana a cada golpe corpo a corpo,
      e uma família de Memórias de apoio fortalece quem joga de magia.
    - **O jogador nunca fica travado num só desafio** (seção 1.18): sempre há outro lugar para ir, ficar mais forte e
@@ -91,7 +91,7 @@ Os pilares estão em ordem de impacto para o nosso jogo agora.
 - **Por que funciona:** a curiosidade é recompensada sempre, e o jogador aprende a desconfiar de toda parede.
 - **Nós hoje:** já é regra nossa (`mapa_mundo.md`, seção 1): beco tem recompensa, mostrar antes de alcançar, paredes
   falsas com o véu de tijolos (`secret_rect`).
-- **Regra:** continua. O que muda: os **Estilhaços de Casca** (seção 9) viram a recompensa principal de exploração,
+- **Regra:** continua. O que muda: os **Últimos Ecos** (seção 9) viram a recompensa principal de exploração,
   porque **vida extra é o melhor prêmio que existe** num jogo difícil.
 
 ### 1.6 O mapa é conquistado
@@ -146,7 +146,7 @@ Os pilares estão em ordem de impacto para o nosso jogo agora.
 - **HK:** cada habilidade de movimento muda o mundo inteiro: abre caminhos em áreas antigas e muda as lutas.
 - **Nós hoje:** já é o nosso modelo (Dash, Garra, Pulo Duplo, Investida, Dash Aéreo...).
 - **Regra:** toda habilidade nova abre **pelo menos 3 lugares** em áreas já visitadas, e **um deles** é uma recompensa
-  grande (Estilhaço de Casca, Memória ou arma).
+  grande (Último Eco, Memória ou arma).
 
 ### 1.12 O mundo conta a história sem falar
 - **HK:** quase não há cutscenes. A história está em placas, inscrições, cadáveres, NPCs que aparecem e somem, e no
@@ -215,7 +215,7 @@ Os pilares estão em ordem de impacto para o nosso jogo agora.
 - **Por que funciona:** a frustração vira plano. A dificuldade alta fica aceitável porque não é uma parede única.
 - **Regra:**
   - fora dos chefes obrigatórios do começo (Guardião), **todo chefe tem pelo menos uma alternativa** ao alcance:
-    outra área para explorar, um Estilhaço de Casca, uma Memória ou uma melhoria da Marta por perto;
+    outra área para explorar, um Último Eco, uma Memória ou uma melhoria da Marta por perto;
   - o documento de cada área lista **"se o jogador travar aqui, ele pode..."**;
   - a dificuldade é amaciada **pela exploração** (mais vida, mais lascas, Memórias), nunca por um "modo fácil" que
     some com o desafio.
@@ -274,7 +274,7 @@ Os pilares estão em ordem de impacto para o nosso jogo agora.
 ### 1.25 Recompensas que se encaixam: tudo puxa para explorar mais
 - **HK:** quase toda recompensa melhora a exploração ou a luta, e as coleções se ligam: o dinheiro compra o mapa, o
   mapa mostra onde explorar, explorar dá amuletos, os amuletos facilitam explorar.
-- **Regra:** cada recompensa escondida entra numa destas categorias: **vida** (Estilhaço de Casca), **cura** (Veio de
+- **Regra:** cada recompensa escondida entra numa destas categorias: **vida** (Último Eco), **cura** (Veio de
   Âmbar), **build** (Memória, Fragmento de Memória), **arma** (Lasca de Eco para a Marta), **mundo** (atalho, Âncora
   escondida, mapa), **história** (lore, NPC). Eco solto é a recompensa **mais fraca** e não pode ser o prêmio de um
   desafio difícil.
@@ -330,15 +330,15 @@ dano do inimigo = vida esperada do jogador naquela faixa ÷ golpes para morrer
 A **vida esperada** é a de um jogador que explorou de forma normal (sem farmar e sem pular tudo).
 
 ### 4.2 As faixas do jogo
-| Faixa | Áreas | Vigor esperado | Cascas completas esperadas | Vida esperada |
+| Faixa | Áreas | Vigor esperado | Últimos Ecos esperados | Vida esperada |
 |---|---|---|---|---|
 | **F1** | Ruínas Cinzentas | 12 | 0 | **340** |
-| **F2** | Santuário, Vila Cerrada, Cavernas de Cristal | 16 | 1 | **460** |
-| **F3** | Pântano, Vale dos Colossos, Fortaleza, Cidade Afundada | 22 | 2 | **600** |
-| **F4** | Abismo Ígneo e as áreas finais | 28 | 4 | **740** |
+| **F2** | Santuário, Vila Cerrada, Cavernas de Cristal | 16 | 4 | **460** |
+| **F3** | Pântano, Vale dos Colossos, Fortaleza, Cidade Afundada | 22 | 8 | **600** |
+| **F4** | Abismo Ígneo e as áreas finais | 28 | 16 | **740** |
 | **Opcional** | conteúdo opcional difícil (Trilha dos Penitentes, revanches) | — | — | usa a vida da F4 |
 
-Vida = fórmula da seção 9 (`100 + Vigor com retorno menor + 40 por casca completa`).
+Vida = fórmula da seção 9 (`100 + Vigor com retorno menor + 10 por Último Eco`).
 
 ### 4.3 Metas de golpes e dano-alvo
 | Faixa | Golpes: inimigo fraco | Golpes: comum | Golpes: forte/elite | Golpes: chefe | Dano fraco | Dano comum | Dano forte | Dano chefe |
@@ -407,7 +407,7 @@ Pesos: 1,0 golpe normal; 0,8 varredura ou de longe; até 1,2 o golpe mais forte 
 | Lapidário | F2 chefe | 92 | cortes 64/64/64/92, estocada 92, X 110, estilhaço 55 |
 | Cristal Vivo | F2 chefe | 92 | espinhos 74, feixe 74 (varredura), mão 92 |
 
-A vida esperada da F2 (460) conta com a fórmula nova e a primeira casca completa (seção 9), no jogo desde 22/12.
+A vida esperada da F2 (460) conta com a fórmula nova e os 4 primeiros Últimos Ecos (seção 9), no jogo desde 22/12.
 
 ---
 
@@ -527,7 +527,7 @@ escurecida, com transparência.
 
 ---
 
-## 9. Vida: Vigor com retorno menor e Estilhaços de Casca
+## 9. Vida: Vigor com retorno menor e Últimos Ecos
 
 ### 9.1 Fórmula nova da vida
 ```
@@ -535,23 +535,26 @@ HP = 100
    + 20 × min(VIG, 20)              (até 20 de Vigor: +20 por ponto, como hoje)
    + 10 × clamp(VIG − 20, 0, 15)    (de 21 a 35: +10 por ponto)
    +  4 × max(VIG − 35, 0)          (acima de 35: +4 por ponto)
-   + 40 × cascas_completas          (cada 4 Estilhaços de Casca = 1 completo)
+   + 10 × últimos_ecos
 ```
 - Com o Vigor inicial (12), a vida continua **340**. Ninguém perde nada.
 - **Por quê:** no HK, a vida cresce **só** explorando (fragmentos de máscara). Nós mantemos os níveis (é Souls), mas
-  depois de 20 de Vigor vale mais procurar estilhaços do que farmar Eco.
+  depois de 20 de Vigor vale mais procurar Últimos Ecos do que farmar Eco.
 
-### 9.2 Estilhaços de Casca (nome escolhido pelo dev em 22/12)
-- **4 estilhaços = +40 de vida.** **16 no jogo** (+160 no total), escondidos em: becos com desafio, segredos atrás de
+### 9.2 Últimos Ecos (dev, 22/12)
+- **O que são:** o eco de um Vagante que parou no caminho. Substituem os "Estilhaços de Casca" (4 pedaços = +40),
+  parecidos demais com o Hollow Knight. **O lugar conta como ele parou ali**, e a frase dele completa (duas frases,
+  até 120 caracteres, `guia_de_escrita.md`).
+- **Cada um: +10 de vida, na hora.** **16 no jogo** (+160 no total), escondidos em: becos com desafio, segredos atrás de
   paredes falsas, prêmio de elite, recompensa de NPC, lojas (1 ou 2, caros).
 - No máximo **2 por área**, e **pelo menos 1 depende** de uma habilidade ganha depois (para incentivar a volta).
-- Cerimônia própria (pegar um item importante tem cerimônia; o quarto estilhaço tem uma maior).
+- Ao tocar, ele se levanta e vira luz; a frase aparece sem pausar o jogo.
 - **Lugares feitos (22/12, 4 de 16):**
 
   | Área | Onde | O que pede |
   |---|---|---|
   | Ruínas | sala 1, nicho no alto da parede da direita (linha −10) | Garra (volta depois) |
-  | Santuário | loja da Liriel | 800 de Eco |
+  | Santuário | a Liriel guarda um | 800 de Eco para as velas |
   | Vila | V1, dentro da muralha, na altura do adarve | achar a parede rachada |
   | Cavernas | K6, prateleira da parede esquerda (linha 5) | pulo + dash e pular os cristais cortantes |
 - **Não confundir** com o Fragmento de Memória (que dá espaço de Memória) nem com os Fragmentos da Chama (história).
@@ -602,7 +605,7 @@ HP = 100
 ### 11.4 Área nova
 - [ ] 4–6 inimigos novos, um anuncia o chefe, uma elite.
 - [ ] Uma regra própria da área (seção 10.5) e um perigo próprio (seção 8.2).
-- [ ] Até 2 Estilhaços de Casca (1 depende de habilidade futura), Fragmento de Memória se o mapa do mundo pedir.
+- [ ] Até 2 Últimos Ecos (1 depende de habilidade futura), Fragmento de Memória se o mapa do mundo pedir.
 - [ ] Cálamo escondido na área (mapa não é de graça).
 - [ ] Uma visão, várias pistas pequenas, NPCs que reaparecem.
 - [ ] Pelo menos 3 lugares que se abrem com habilidades futuras.
@@ -621,7 +624,7 @@ estão no `backlog.md`.
 | **3. Sombra do Eco que luta** | inimigo novo `EcoShade` (substitui o `eco_shadow.gd`), mana máxima −1/3, HUD rachada | `scripts/world/eco_shadow.gd` → `scripts/enemy/eco_shade.gd`, `game_manager.gd`, `hud.gd` | `room_transition_check.gd` (usa o Eco perdido) + novo `eco_shade_check.gd` (despertar, golpes, devolve Eco e mana, morrer duas vezes) |
 | **4. Perigos** ✅ (22/12) | dano dos espinhos por faixa (`tier`), `HazardRespawn`, `FallingCrystal` (cristal que cai), cristais cortantes; espalhar perigos nas áreas prontas, menos no Santuário (com o dev) | `scripts/world/spikes.gd`, `falling_crystal.gd`, builders | `spikes_check.gd`, `hazard_kill_check.gd`, novo caso do cristal que cai |
 | **5. Corridas até os chefes** ✅ (22/12) | rever Âncoras das Ruínas, Vila e Cavernas (com o dev); atalhos | builders das áreas | testes de rota das áreas |
-| **6. Vida nova** ✅ (22/12) | fórmula com retorno menor; Estilhaços de Casca (item, cerimônia, save, HUD); espalhar os primeiros | `player_stats.gd`, item novo, builders | novo `vitality_check.gd` (fórmula) + testes de rota das áreas |
+| **6. Vida nova** ✅ (22/12) | fórmula com retorno menor; Últimos Ecos (item, cerimônia, save, HUD); espalhar os primeiros | `player_stats.gd`, item novo, builders | novo `vitality_check.gd` (fórmula) + testes de rota das áreas |
 | **7. Coleções e extras** | Registro de Ecos, Ecos Presos, viagem rápida (cada um com proposta própria antes) | — | — |
 
 **Importante para quem implementar:**

@@ -9,14 +9,14 @@ class_name PlayerStats
 @export var faith: int = 9
 ## Começa em 1 (Vagante Cinzento, GDD 4.2); cada ponto comprado na Âncora de Eco soma 1.
 @export var level: int = 1
-## Estilhaços de Casca achados (diretrizes HK, 9.2): cada SHARDS_PER_SHELL fecham uma casca.
-@export var shell_shards: int = 0
+## Últimos Ecos absorvidos (ids de LastEchoes; diretrizes HK, 9.2). Troque a lista, não a altere no lugar: a
+## cópia dos atributos pode dividir a mesma lista com o original.
+@export var last_echoes: Array[String] = []
 
-const SHARDS_PER_SHELL: int = 4
-const HP_PER_SHELL: int = 40
+const HP_PER_ECHO: int = 10
 
 func get_max_hp() -> int:
-	return 100 + vigor_hp(vigor) + (shell_shards / SHARDS_PER_SHELL) * HP_PER_SHELL
+	return 100 + vigor_hp(vigor) + last_echoes.size() * HP_PER_ECHO
 
 ## Vida que o Vigor dá, com retorno menor: +20 por ponto até 20, +10 de 21 a 35, +4 acima.
 static func vigor_hp(value: int) -> int:
@@ -33,10 +33,15 @@ func to_dict() -> Dictionary:
 	return {
 		"level": level, "vigor": vigor, "stamina": stamina, "strength": strength,
 		"dexterity": dexterity, "intelligence": intelligence, "faith": faith,
-		"shell_shards": shell_shards,
+		"last_echoes": last_echoes.duplicate(),
 	}
 
 func from_dict(data: Dictionary) -> void:
 	for key: String in to_dict():
-		if data.has(key):
+		if data.has(key) and key != "last_echoes":
 			set(key, int(data[key]))
+	var ids: Array[String] = []
+	if data.get("last_echoes") is Array:
+		for id: Variant in data["last_echoes"]:
+			ids.append(str(id))
+	last_echoes = ids

@@ -54,9 +54,10 @@ func _run() -> void:
 	prop("deco_oratorio", cx(48), fy(12)) # o oratório da Lótus antes do portão
 	city_wall(52, 57, 58, 62, 12)
 	watchtower(cx(61), 12)
-	# Estilhaço de Casca (Fase 6, dev 22/12): nicho dentro da muralha; a parede rachada dá para o adarve
+	# Último Eco (Fase 6, dev 22/12): nicho dentro da muralha; a parede rachada dá para o adarve
 	room.get_node("ParedeRachada1").set("secret_rect", Rect2i(54, 4, 3, 2))
 	niche_back(54, 4, 4, 2)
+	last_echo("vila_muralha", 1)
 	room.get_node("DecorBack").move_child(room.get_node("DecorBack/SustentacaoPoterna"), -1)
 	moth(12, 7) # atraída pelas janelas acesas da primeira casa
 	var f_v1_a := facade(8, 12, 8.5, 3)

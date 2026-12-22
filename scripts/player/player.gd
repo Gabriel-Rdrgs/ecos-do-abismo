@@ -361,16 +361,13 @@ func apply_stats() -> void:
 	_set_stamina(max_stamina)
 	_set_mana(max_mana)
 
-## Ganhou um Estilhaço de Casca (achado ou comprado). Devolve true se fechou uma casca: a vida máxima sobe e enche.
-func add_shell_shard() -> bool:
-	stats.shell_shards += 1
-	if stats.shell_shards % PlayerStats.SHARDS_PER_SHELL != 0:
-		return false
+## Absorveu um Último Eco (achado ou recebido): a vida máxima e a atual sobem. O mesmo eco não conta duas vezes.
+func add_last_echo(echo_id: String) -> void:
+	if stats.last_echoes.has(echo_id):
+		return
+	stats.last_echoes = stats.last_echoes + ([echo_id] as Array[String])
 	max_hp = stats.get_max_hp()
-	current_hp = max_hp
-	hp_changed.emit(current_hp, max_hp)
-	residual.clear()
-	return true
+	heal(PlayerStats.HP_PER_ECHO)
 
 ## Põe vida, stamina e mana nos valores dados (ao chegar de outra sala, o player é
 ## uma instância nova: o GameManager devolve os valores que ele tinha na sala anterior).

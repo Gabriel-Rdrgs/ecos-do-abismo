@@ -344,11 +344,13 @@ func _collect() -> Array[Dictionary]:
 				var fragment := ItemCatalog.find("fragmento_de_memoria")
 				var n: int = _player.memories.extra_slots
 				list.append(_entry(fragment, "×%d" % n, "Recurso · ×%d" % n))
-			var shards: int = _player.stats.shell_shards
-			if shards > 0:
-				var per := PlayerStats.SHARDS_PER_SHELL
-				list.append(_entry(ItemCatalog.find("estilhaco_de_casca"), "×%d" % shards,
-					"Vida · cascas inteiras: %d · próxima: %d de %d" % [shards / per, shards % per, per]))
+			# um espaço para cada Último Eco: quem ele foi e a frase dele
+			for echo_id in _player.stats.last_echoes:
+				var entry := _entry(ItemCatalog.find("ultimo_eco"), "", "Último Eco · +%d de vida" % PlayerStats.HP_PER_ECHO)
+				entry["id"] = "ultimo_eco:" + echo_id
+				entry["title"] = LastEchoes.who(echo_id)
+				entry["lore"] = LastEchoes.words(echo_id)
+				list.append(entry)
 		TAB_ABILITIES:
 			for id in _player.abilities.to_list():
 				var item := ItemCatalog.find(id)

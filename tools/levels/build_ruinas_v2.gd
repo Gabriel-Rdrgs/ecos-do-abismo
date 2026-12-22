@@ -66,10 +66,11 @@ func _run() -> void:
 	if s1_mid != null:
 		s1_mid.set("dust", 12)
 	light_shaft(cx(63.5), fy(-14), fy(11))
-	# Estilhaço de Casca (Fase 6, dev 22/12): nicho no alto da parede da direita; a parede lisa só a Garra sobe.
+	# Último Eco (Fase 6, dev 22/12): nicho no alto da parede da direita; a parede lisa só a Garra sobe.
 	# O mapa ganhou 8 linhas de céu em cima e a câmera mostra o fundo do nicho.
 	smooth_wall(67, -10, 9)
 	niche_back(67, -12, 4, 2)
+	last_echo("ruinas_despertar", -1) # olha para o caminho
 	var s1_exit := room.get_node("DecorBack").get_node_or_null("FachoDeLuz2")
 	if s1_exit != null:
 		s1_exit.set("dust", 14)

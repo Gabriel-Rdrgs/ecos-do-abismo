@@ -142,7 +142,7 @@ func place_marks() -> void:
 		inst("res://scenes/world/memory_pickup.tscn", items, "FragmentoDeMemoria%d" % (i + 1), Vector2(mx(c.x), fy(c.y + 1) - 23))
 	for i in cells_of("h").size():
 		var c: Vector2i = cells_of("h")[i]
-		inst("res://scenes/world/shell_shard_pickup.tscn", items, "EstilhacoDeCasca%d" % (i + 1), Vector2(mx(c.x), fy(c.y + 1) - 23))
+		inst("res://scenes/world/last_echo_pickup.tscn", items, "UltimoEco%d" % (i + 1), Vector2(mx(c.x), fy(c.y + 1) - 23))
 	for c: Vector2i in cells_of("k"):
 		inst("res://scenes/world/checkpoint.tscn", room, "Checkpoint", Vector2(mx(c.x), fy(c.y + 1)))
 	for i in cells_of("D").size():
@@ -593,3 +593,9 @@ func niche_back(c: int, r: int, w: int, h: int) -> void:
 	if skin != "ruinas":
 		art.set("skin", skin)
 	own(art, back)
+
+## Diz quem é o Último Eco da sala (letra `h` no mapa) e para que lado ele olha.
+func last_echo(echo_id: String, facing: int) -> void:
+	var echo := room.get_node("Items/UltimoEco1")
+	echo.set("echo_id", echo_id)
+	echo.set("facing", facing)

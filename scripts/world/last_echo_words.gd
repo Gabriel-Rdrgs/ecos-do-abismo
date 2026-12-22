@@ -1,0 +1,52 @@
+extends CanvasLayer
+class_name LastEchoWords
+
+## A frase de um Último Eco, embaixo na tela, por alguns segundos, sem pausar. Também fica no inventário (Objetos).
+## Uso: LastEchoWords.show_for(player, echo_id). Troca de sala leva a frase embora com o player.
+
+const THEME: Theme = preload("res://assets/ui/tema_padrao.tres")
+const FADE: float = 0.7
+const HOLD: float = 5.0
+const COLOR_WORDS := Color(0.86, 0.98, 0.95)
+const COLOR_WHO := Color(0.5, 0.85, 0.8)
+
+var words: Label
+var who: Label
+
+static func show_for(player: Player, echo_id: String) -> LastEchoWords:
+	var screen := LastEchoWords.new()
+	screen.name = "LastEchoWords"
+	screen._build(echo_id)
+	player.add_child(screen)
+	return screen
+
+func _build(echo_id: String) -> void:
+	layer = 5
+	words = _line("\"%s\"" % LastEchoes.words(echo_id), 30, COLOR_WORDS, -150.0)
+	who = _line("— " + LastEchoes.who(echo_id), 22, COLOR_WHO, -106.0)
+
+func _line(text: String, size: int, color: Color, top: float) -> Label:
+	var label := Label.new()
+	label.theme = THEME
+	label.text = text
+	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	label.add_theme_font_size_override("font_size", size)
+	label.add_theme_color_override("font_color", color)
+	label.add_theme_color_override("font_outline_color", Color(0.03, 0.04, 0.05, 0.9))
+	label.add_theme_constant_override("outline_size", 8)
+	label.set_anchors_preset(Control.PRESET_BOTTOM_WIDE)
+	label.offset_top = top
+	label.offset_bottom = top + 40.0
+	label.modulate.a = 0.0
+	label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(label)
+	return label
+
+func _ready() -> void:
+	var tween := create_tween()
+	tween.tween_property(words, "modulate:a", 1.0, FADE)
+	tween.tween_property(who, "modulate:a", 1.0, FADE)
+	tween.tween_interval(HOLD)
+	tween.tween_property(words, "modulate:a", 0.0, FADE)
+	tween.parallel().tween_property(who, "modulate:a", 0.0, FADE)
+	tween.tween_callback(queue_free)

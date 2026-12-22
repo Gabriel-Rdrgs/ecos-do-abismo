@@ -72,7 +72,7 @@ func _check_shop(p: Node2D, gm: Node) -> void:
 	var items: Array = shop.get("items")
 	check(items.size() == 4 and items[0].item_id == "luz_reconfortante" and items[0].price == 350
 		and items[1].item_id == "lamina_sagrada" and items[1].price == 500
-		and items[2].item_id == "sebo_consagrado" and items[2].price == 150, "à venda: Luz 350, Lâmina 500, Sebo 150 (e o Estilhaço)")
+		and items[2].item_id == "sebo_consagrado" and items[2].price == 150, "à venda: Luz 350, Lâmina 500, Sebo 150 (e o Último Eco)")
 
 	p.call("_set_eco", 300)
 	shop.call("press", 0)

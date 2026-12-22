@@ -23,7 +23,7 @@ Resumo do que é obrigatório:
 - **Morte:** a Sombra do Eco luta; enquanto existe, mana máxima −1/3 (seção 6; arte em `prompts_arte_sombra.md`).
 - **Âncora nunca na porta do chefe:** 1–2 salas antes, corrida de 20–40 s, atalho na 1ª passagem (seção 7).
 - **Perigos em toda área, menos no Santuário das Almas** (lá só o desafio do sino; dev, 22/12) (espinhos e afins, dano de um golpe comum da faixa, volta ao chão seguro) (seção 8).
-- **Vida cresce explorando:** Vigor com retorno menor + Estilhaços de Casca (seção 9).
+- **Vida cresce explorando:** Vigor com retorno menor + Últimos Ecos (Vagantes que pararam no caminho; +10 cada; seção 9).
 - **Build mágica:** a Sede da Lâmina e a família dela (seção 13) são a única forma de ganhar mana fora do descanso.
 - **Liberdade:** travado num chefe, o jogador sempre tem outro lugar para ir e ficar mais forte (seção 1.18).
 - **Checklists** de sala, inimigo, chefe e área (seção 11) entram no documento de layout de cada área.
@@ -72,7 +72,7 @@ grande (chefe vencido, Colosso, cutscene), veja os **sons guardados** (`audio_bi
 Regras: Player → Layer 1/Mask 16. Chão/paredes → Layer 16/Mask 0. AttackArea → Layer 2/Mask 8. HurtBox do inimigo → Layer 8/Mask 2 (o corpo do inimigo fica fora da Layer 8). HurtBox do player → Layer 4/Mask 32. Ataque inimigo → Layer 32/Mask 4.
 
 ## Fórmulas de atributos
-- HP = 100 + 20×min(VIG,20) + 10×clamp(VIG−20,0,15) + 4×max(VIG−35,0) + 40×(cascas completas; 4 Estilhaços de Casca = 1)
+- HP = 100 + 20×min(VIG,20) + 10×clamp(VIG−20,0,15) + 4×max(VIG−35,0) + 10×(Últimos Ecos)
 - STA_MAX = 50 + STA * 10
 - MANA_MAX = 20 + (INT + FTH) * 4 (mana = magia; só enche ao descansar/renascer, exceto pela família da Sede da Lâmina; o **Eco** é o recurso ganho dos inimigos e perdido na morte)
 

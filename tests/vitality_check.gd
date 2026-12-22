@@ -3,11 +3,11 @@ extends "res://tests/vila_route_check.gd"
 ## Vida nova (diretrizes HK, seção 9; Fase 6). Como rodar (na raiz do projeto):
 ##     godot --headless --path . -s res://tests/vitality_check.gd
 ## Confere:
-## - fórmula: Vigor rende +20 até 20, +10 até 35, +4 depois; cada 4 Estilhaços de Casca = +40;
-## - loja da Liriel: o estilhaço custa 800, vende uma vez só e a marca vai para o save;
+## - fórmula: Vigor rende +20 até 20, +10 até 35, +4 depois; cada Último Eco = +10;
+## - loja da Liriel: o Último Eco custa 800 e é entregue uma vez só;
 ## - os lugares, com teclas simuladas: Vila V1 (parede rachada na muralha), Cavernas K6 (só com dash; sem ele não
 ##   alcança) e Ruínas sala 1 (só com a Garra; o pulo + dash não alcança o nicho);
-## - o quarto fecha a casca: vida máxima +40, cheia, e tudo volta igual do save.
+## - os quatro somam +40, cada um mostra a frase dele, e tudo volta igual do save.
 
 const STATS := "res://scripts/player/player_stats.gd"
 
@@ -16,6 +16,7 @@ func _run() -> void:
 	if had_save:
 		DirAccess.copy_absolute(SAVE, BACKUP)
 	_formula()
+	_catalog()
 	root.get_node("GameManager").new_game()
 	await _shop()
 	await _vila()
@@ -34,34 +35,44 @@ func _formula() -> void:
 		stats.set("vigor", pair[0])
 		check(stats.call("get_max_hp") == pair[1], "Vigor %d: %d de vida (%d)" % [pair[0], pair[1], stats.call("get_max_hp")])
 	stats.set("vigor", 12)
-	for pair: Array in [[3, 340], [4, 380], [7, 380], [16, 500]]:
-		stats.set("shell_shards", pair[0])
-		check(stats.call("get_max_hp") == pair[1], "%d estilhaços: %d de vida" % pair)
+	for pair: Array in [[1, 350], [4, 380], [16, 500]]:
+		stats.set("last_echoes", _ids(pair[0]))
+		check(stats.call("get_max_hp") == pair[1], "%d Últimos Ecos: %d de vida" % pair)
 	# a vida esperada de cada faixa (seção 4.2) sai da mesma conta
 	var tiers: Array = [[12, 0, 340], [16, 4, 460], [22, 8, 600], [28, 16, 740]]
 	for t: Array in tiers:
 		stats.set("vigor", t[0])
-		stats.set("shell_shards", t[1])
-		check(stats.call("get_max_hp") == t[2], "faixa com Vigor %d e %d estilhaços: %d" % t)
+		stats.set("last_echoes", _ids(t[1]))
+		check(stats.call("get_max_hp") == t[2], "faixa com Vigor %d e %d Últimos Ecos: %d" % t)
 
-func _shards() -> int:
-	return int(p.get("stats").get("shell_shards"))
+func _catalog() -> void:
+	var all: Dictionary = (load("res://scripts/systems/last_echoes.gd") as GDScript).get("ALL")
+	for id: String in all:
+		check(str(all[id]["who"]) != "" and str(all[id]["words"]).length() in range(20, 121), "%s: tem nome e uma frase curta" % id)
+
+func _ids(n: int) -> Array[String]:
+	var ids: Array[String] = []
+	for i in n:
+		ids.append("eco_%d" % i)
+	return ids
+
+func _echo_count() -> int:
+	return (p.get("stats").get("last_echoes") as Array).size()
 
 func _shop() -> void:
 	await _open("res://scenes/world/santuario/santuario_02_praca.tscn")
-	var gm := root.get_node("GameManager")
 	var shop: GDScript = load("res://scripts/systems/shop.gd")
 	var item: Resource = null
 	for it: Resource in load("res://data/shops/liriel.tres").get("stock"):
-		if it.get("item_id") == "estilhaco_de_casca":
+		if it.get("item_id") == "ultimo_eco":
 			item = it
-	check(item != null and int(item.get("price")) == 800, "Liriel vende o estilhaço por 800")
+	check(item != null and int(item.get("price")) == 800, "Liriel vende o Último Eco por 800")
 	p.call("_set_eco", 799)
-	check(not bool(shop.call("buy", item, p)) and _shards() == 0, "com 799 de Eco não compra")
+	check(not bool(shop.call("buy", item, p)) and _echo_count() == 0, "com 799 de Eco não compra")
 	p.call("_set_eco", 1700)
-	check(bool(shop.call("buy", item, p)) and _shards() == 1 and int(p.get("eco")) == 900, "compra: 1 estilhaço, sobram 900")
-	check(not bool(shop.call("buy", item, p)) and _shards() == 1 and int(p.get("eco")) == 900, "vende uma vez só")
-	check(gm.has_flag("estilhaco_liriel") and int(p.get("max_hp")) == 340, "1 de 4: a vida ainda é 340")
+	check(bool(shop.call("buy", item, p)) and _echo_count() == 1 and int(p.get("eco")) == 900, "recebe: 1 eco, sobram 900")
+	check(not bool(shop.call("buy", item, p)) and _echo_count() == 1 and int(p.get("eco")) == 900, "entrega uma vez só")
+	check(int(p.get("max_hp")) == 350, "o eco da Liriel: vida máxima 350")
 	# a tela da loja mostra o item sem erro
 	var screen: Node = (load("res://scripts/ui/shop_screen.gd") as GDScript).new()
 	check(screen != null, "a tela da loja carrega")
@@ -82,16 +93,16 @@ func _put(c: float, floor_row: float) -> void:
 	p.velocity = Vector2.ZERO
 	await _wait(0.7) # a recarga do dash também
 
-## Segura a direção até pegar o estilhaço da sala (ou acabar o tempo).
+## Segura a direção até pegar o Último Eco da sala (ou acabar o tempo).
 func _grab(action: String, sec: float) -> bool:
-	var before := _shards()
+	var before := _echo_count()
 	Input.action_press(action)
 	for i in int(sec * 60.0):
 		await _tick()
-		if _shards() > before:
+		if _echo_count() > before:
 			break
 	_release_all()
-	return _shards() == before + 1
+	return _echo_count() == before + 1
 
 func _vila() -> void:
 	await _open(VILA + "vila_01_portoes.tscn")
@@ -100,10 +111,10 @@ func _vila() -> void:
 	for i in 5:
 		await _tap("attack")
 		await _wait(0.5)
-	check(await _grab("move_left", 1.5), "V1: quebrada a parede, o estilhaço está na muralha")
+	check(await _grab("move_left", 1.5), "V1: quebrada a parede, o Último Eco está na muralha")
 	await _wait(2.0)
 	check(not paused, "V1: depois da cerimônia o jogo volta")
-	check(_shards() == 2, "2 de 4")
+	check(_echo_count() == 2, "dois ecos")
 
 func _espelhos() -> void:
 	await _open("res://scenes/world/cavernas/cavernas_06_espelhos.tscn")
@@ -126,12 +137,12 @@ func _espelhos() -> void:
 	for i in 20:
 		await _tick()
 	Input.action_release("jump")
-	check(await _grab("move_left", 1.5) and int(p.get("current_hp")) == hp, "K6: pula os cristais cortantes e pega o estilhaço")
+	check(await _grab("move_left", 1.5) and int(p.get("current_hp")) == hp + 10, "K6: pula os cristais sem se cortar e pega o Último Eco (vida atual +10)")
 	await _wait(2.0)
 
 func _despertar() -> void:
 	await _open("res://scenes/world/ruinas/ruinas_01_despertar.tscn")
-	check(int(p.get("max_hp")) == 340 and _shards() == 3, "3 de 4: a vida ainda é 340")
+	check(int(p.get("max_hp")) == 370 and _echo_count() == 3, "três ecos: vida máxima 370")
 	var top := INF
 	p.get("abilities").call("unlock", &"dash")
 	await _put(60, 4)
@@ -159,7 +170,7 @@ func _despertar() -> void:
 		await _tick()
 		if not is_instance_valid(p) or not p.is_inside_tree():
 			break
-		if _shards() == 4:
+		if _echo_count() == 4:
 			got = true
 			break
 		if bool(p.get("claw").get("is_clinging")) and float(p.get("current_stamina")) >= float(p.get("jump_stamina_cost")):
@@ -168,27 +179,29 @@ func _despertar() -> void:
 				await _tick()
 			Input.action_release("jump")
 	_release_all()
-	check(got, "sala 1: com a Garra sobe a parede lisa e pega o estilhaço do nicho")
+	check(got, "sala 1: com a Garra sobe a parede lisa e pega o Último Eco do nicho")
 	if not got:
 		return
-	check(int(p.get("max_hp")) == 380 and int(p.get("current_hp")) == 380, "4 de 4: vida máxima 380 e cheia (%d/%d)" % [p.get("current_hp"), p.get("max_hp")])
-	await _wait(0.2)
-	for i in 120:
+	check(int(p.get("max_hp")) == 380 and int(p.get("current_hp")) == 110, "quatro ecos: vida máxima 380, e a atual sobe 10 (%d/%d)" % [p.get("current_hp"), p.get("max_hp")])
+	check(not paused, "o jogo não pausa")
+	for i in 150:
 		await _tick()
-		if p.has_node("ShellShardCeremony"):
+		if p.has_node("LastEchoWords"):
 			break
-	check(p.has_node("ShellShardCeremony"), "a cerimônia dos quatro pedaços aparece")
-	await _wait(1.0)
-	check(str(current_scene.get_node("RestMenu").get("banner_text").text) == "Casca Inteira", "letreiro: Casca Inteira")
-	await _wait(2.5)
-	check(not p.has_node("ShellShardCeremony"), "a cerimônia some sozinha")
+	check(p.has_node("LastEchoWords"), "a frase do Vagante aparece")
+	if not p.has_node("LastEchoWords"):
+		return
+	check(str(p.get_node("LastEchoWords").get("words").text).contains("Daqui se vê o caminho inteiro"), "e é a dele")
+	check(str(current_scene.get_node("RestMenu").get("banner_text").text) == "Último Eco", "letreiro: Último Eco")
+	await _wait(8.0)
+	check(not p.has_node("LastEchoWords"), "a frase some sozinha")
 
 func _save_roundtrip() -> void:
 	var data: Dictionary = root.get_node("SaveManager").call("load_game")
 	var stats: Resource = (load(STATS) as GDScript).new()
 	stats.call("from_dict", data["player"]["stats"])
-	check(stats.get("shell_shards") == 4 and stats.call("get_max_hp") == 380, "o save guarda os 4 estilhaços (380 de vida)")
-	var taken := (data["collected_items"] as Array).filter(func(k: Variant) -> bool: return str(k).contains("EstilhacoDeCasca"))
+	check((stats.get("last_echoes") as Array).size() == 4 and stats.call("get_max_hp") == 380, "o save guarda os 4 ecos (380 de vida)")
+	var taken := (data["collected_items"] as Array).filter(func(k: Variant) -> bool: return str(k).contains("UltimoEco"))
 	check(taken.size() == 3, "e os três lugares já pegos (%s)" % [taken])
-	stats.call("from_dict", {"vigor": 12, "shell_shards": 0})
-	check(stats.call("get_max_hp") == 340, "save antigo, sem estilhaços: 340")
+	stats.call("from_dict", {"vigor": 12})
+	check(stats.call("get_max_hp") == 340, "save antigo, sem Últimos Ecos: 340")

@@ -4,7 +4,7 @@ class_name Shop
 ## Regras de compra (classe estática, como o CombatCalculator). A tela (ShopScreen) só mostra.
 ## - Memória: gasta o Eco e passa a ser conhecida (equipa na Âncora). Compra sem ter o atributo
 ##   (como nos Souls): o requisito vale para equipar. Uma vez só.
-## - Estilhaço de Casca: uma vez só por loja (`sold_flag`); conta na hora e salva.
+## - Último Eco: uma vez só (`echo_id`); conta na hora e salva.
 ## - Consumível: um por compra, para o cinto (PlayerBelt), até o máximo que dá para carregar.
 
 const OK := ""
@@ -24,8 +24,8 @@ static func block_reason(item: ShopItem, player: Player) -> String:
 		var flag := str(item.data().get("owned_flag"))
 		if not flag.is_empty() and GameManager.has_flag(flag):
 			return OWNED
-	elif item.is_shell_shard():
-		if GameManager.has_flag(item.sold_flag):
+	elif item.is_last_echo():
+		if player.stats.last_echoes.has(item.echo_id):
 			return OWNED
 	elif player.memories.known.has(item.item_id):
 		return OWNED
@@ -46,9 +46,8 @@ static func buy(item: ShopItem, player: Player) -> bool:
 		if not flag.is_empty():
 			GameManager.set_flag(flag)
 			GameManager.save_progress()
-	elif item.is_shell_shard():
-		player.add_shell_shard()
-		GameManager.set_flag(item.sold_flag)
+	elif item.is_last_echo():
+		player.add_last_echo(item.echo_id)
 		GameManager.save_progress()
 	else:
 		player.memories.learn(item.item_id)

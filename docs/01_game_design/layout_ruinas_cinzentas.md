@@ -4,7 +4,7 @@
 > A **versão 2** logo abaixo foi **aprovada** (com a Mariposa de Cinza como inimigo novo e a ordem de construção proposta). **Áreas 1–9 construídas** (mapas em `tools/levels/ruinas_v2/`, gerador `tools/levels/build_ruinas_v2.gd`); falta jogar e ajustar.
 > O tileset também será refeito (`docs/05_ai_handoffs/prompts_arte_tileset_v2.md`): peças pintadas já com as junções.
 
-> **22/12 (Fase 6):** Estilhaço de Casca na sala 1: nicho no alto da parede da direita (linha −10), com parede lisa
+> **22/12 (Fase 6):** Último Eco na sala 1: nicho no alto da parede da direita (linha −10), com parede lisa
 > (Garra). A sala ganhou 8 linhas de céu em cima.
 >
 > **22/12 (diretrizes HK, Fase 5):** a Âncora da sala 7 foi para o topo da sala 6. Na sala 7 entrou a ponte que se
