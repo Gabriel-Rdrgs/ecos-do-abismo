@@ -87,16 +87,23 @@ def lit_figure(im: Image.Image, cx: float, cy: float, light: tuple, body: float)
 def ritual_stills(out: Path) -> None:
     """V5 e V6: os Colossos em volta do coração, em profundidade (um lado perto, o outro mais longe) e sem espelhar um lado no outro."""
     w, h, hx, hy = 1920, 1080, 1010, 400
-    figs = Image.open(V / "visao_v2_colossos.png").convert("RGBA")
-    pair = figs.crop((0, 0, 1344, 1512)) # as duas figuras se sobrepõem na pintura: vão sempre juntas
+    # as duas figuras se sobrepõem na pintura: vão sempre juntas. As de pé e as caídas têm a mesma pose de partida
+    alive = Image.open(V / "visao_v2_colossos.png").convert("RGBA").crop((0, 0, 1344, 1512))
+    ruined = Image.open(V / "visao_v5_colossos_caidos.png").convert("RGBA").crop((0, 0, 1344, 1512))
+    box = alive.getbbox()
     vale = Image.open(V / "visao_v1_vale.png").convert("RGB").resize((w, h), Image.LANCZOS)
     y, x = np.mgrid[0:h, 0:w]
     far = np.sqrt((x - hx) ** 2 + ((y - hy) * 1.15) ** 2)
-    for name, light, sky, burst in (("v5_ritual", (120, 255, 240), (0.40, 0.62, 0.70), False), ("v6_queda", (255, 225, 180), (0.62, 0.52, 0.42), True)):
+    for name, light, sky, burst in (("v5_ritual", (120, 255, 240), (0.40, 0.62, 0.70), False), ("v6_queda", (255, 225, 180), (0.62, 0.52, 0.42), True),
+                                    ("v6_queda_fim", (255, 170, 110), (0.42, 0.38, 0.36), False)):
+        end = name.endswith("_fim")
+        pair = ruined if end else alive
         a = np.asarray(vale).astype(float) * np.array(sky) * (0.35 + 0.9 * np.exp(-(far / 620) ** 2))[..., None]
-        a += np.array(light) * (np.exp(-(far / (250 if burst else 210)) ** 2) * (0.8 if burst else 0.75))[..., None]
+        a += np.array(light) * (np.exp(-(far / (250 if burst else 210)) ** 2) * (0.8 if burst else 0.3 if end else 0.75))[..., None]
         bg = Image.fromarray(np.clip(a, 0, 255).astype(np.uint8)).convert("RGBA")
-        if burst:
+        if end: # só uma brasa onde estava o coração
+            pass
+        elif burst:
             crack = Image.open(V / "visao_v4_ruptura.png").convert("RGB").resize((2700, 1519), Image.LANCZOS)
             crack = np.asarray(crack.crop((1350 - hx, 759 - hy, 1350 - hx + w, 759 - hy + h))).astype(float)
             bg = Image.fromarray(np.clip(np.asarray(bg)[..., :3] + crack * 0.7, 0, 255).astype(np.uint8)).convert("RGBA")
@@ -105,11 +112,13 @@ def ritual_stills(out: Path) -> None:
             bg.alpha_composite(heart, (hx - 215, hy - 183))
         # (figura, espelhada, altura em px, meio, topo, quanto do corpo se vê)
         for fig, flip, tall_px, mid, top, body in ((pair, True, 870, 1590, 285, 0.34), (pair, False, 1090, 330, 95, 0.22)):
-            f = fig.crop(fig.getbbox())
-            f = f.transpose(Image.FLIP_LEFT_RIGHT) if flip else f
-            f = f.resize((round(f.width * tall_px / f.height), tall_px), Image.LANCZOS)
-            left = mid - f.width // 2
-            bg.alpha_composite(lit_figure(f, hx - left, hy - top, light, body), (max(left, 0), top), (max(-left, 0), 0))
+            k = tall_px / (box[3] - box[1])
+            f = fig.transpose(Image.FLIP_LEFT_RIGHT) if flip else fig
+            x0 = f.width - box[2] if flip else box[0]
+            f = f.resize((round(f.width * k), round(f.height * k)), Image.LANCZOS)
+            left = round(mid - (box[2] - box[0]) * k / 2 - x0 * k)
+            top = round(top - box[1] * k)
+            bg.alpha_composite(lit_figure(f, hx - left, hy - top, light, body), (max(left, 0), max(top, 0)), (max(-left, 0), max(-top, 0)))
         # névoa baixa que assenta as figuras no chão
         a = np.asarray(bg.convert("RGB")).astype(float)
         mist = np.clip((y - 760) / 320, 0, 1)[..., None] * 0.62

@@ -27,7 +27,7 @@ As imagens de partida são claras de propósito; o jogo escurece depois.
 | V4 | `v4_vagante.jpg` | `v4_vagante.mp4` |
 | V1 | `v1_palma.jpg` | `v1_palma.mp4` |
 | V5 ⭐ (novo) | `v5_ritual.jpg` | `v5_ritual.mp4` |
-| V6 ⭐ (novo) | `v6_queda.jpg` | `v6_queda.mp4` |
+| V6 ⭐ (novo) | `v6_queda.jpg` (primeiro) e `v6_queda_fim.jpg` (último) | `v6_queda.mp4` |
 
 **V2, o Colosso fecha os olhos (8 segundos):**
 ```
@@ -54,9 +54,9 @@ Animate this 2D painting. Locked camera, no zoom, no cuts. The giant stone hand 
 Animate this 2D painting. Locked camera, no zoom, no cuts. Four stone giants stand around a floating crystal heart in the night. Very slowly, each giant raises the open hand a little higher toward the heart, and a thin stream of soft teal light leaves each palm and flows into it. The heart pulses gently, like a slow heartbeat, a little brighter each time. Robes move faintly, low mist drifts through the valley. Their bodies stay in place and their stone faces stay calm and sad. Keep the exact hand-painted 2D look, the dark outlines, the colors, the faces and the number of giants unchanged. Slow, solemn, ceremonial. No new objects, no text, no speech. 8 seconds.
 ```
 
-**V6, os Colossos caem (8 segundos):**
+**V6, os Colossos se desfazem (8 segundos), com primeiro e último quadro:** `v6_queda.jpg` → `v6_queda_fim.jpg` (ideia do dev).
 ```
-Animate this 2D painting. Locked camera, no zoom, no cuts. The light in the center has just burst. The four stone giants recoil from it, raising their arms to shield their faces. Cracks spread quickly across their stone bodies. Then their strength leaves them: one after another, heavily and slowly, they collapse to their knees, heads bowed, arms falling, dust rising around them. The central light fades little by little until it is almost dark. They do not explode and do not disappear. Keep the exact hand-painted 2D look, the dark outlines, the faces and the number of giants unchanged. Heavy, tragic, slow. No new objects, no blood, no text, no speech. 8 seconds.
+Animate this 2D painting from the first frame to the last frame as one continuous shot. Locked camera, no zoom, no cuts, no dissolve. The blinding light in the center holds for a moment, then slowly dies down and the glowing cracks in the sky fade away. As the light leaves, the four stone giants break: their hands crack and crumble into falling stone and dust, orange fissures spread across their bodies, their hoods slide forward and deep shadow swallows their faces. The two smaller giants sink down under their own weight. Dust rises around their feet, and at the end everything is still. Keep the exact hand-painted 2D look, the dark outlines and the same four giants in the same places. Heavy, tragic, slow. No explosion, no new objects, no blood, no text, no speech. 8 seconds.
 ```
 
 ---
