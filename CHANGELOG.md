@@ -15,7 +15,8 @@
 ### Teste da abertura sem texto (22/12)
 - `data/cutscenes/abertura_teste.tres`: a história em 10 planos escuros, com duas frases. **A intro do jogo não mudou.**
 - `CutsceneLayer` ganhou deslize com hora marcada (`slide_at`, `slide_time`) e aceita vídeo gerado por IA (`video`).
-- Quatro vídeos do dev na abertura (palma, rosto, estátua, Vagante), tratados por `tools/cutscene/grade_videos.py`.
+- Seis vídeos do dev na abertura (palma, rosto, ritual, queda, estátua, Vagante), tratados por `tools/cutscene/grade_videos.py`;
+  as silhuetas saíram. Sons próprios gravados pelo dev (AB1–AB13), preparados por `tools/audio/build_abertura.py`.
 
 ### Última Vigília e a primeira cena animada (22/12)
 - **Elite da Vila, na Ponte Partida:** a Última Vigília, com a arte e os 8 sons do dev. Fica de costas até você chegar; corte segurado,

@@ -1,5 +1,5 @@
 """Trata os vídeos gerados por IA da abertura para que pareçam pintura animada à mão, e grava os .ogv do jogo.
-Uso (na raiz): python3 tools/cutscene/grade_videos.py [v1_palma v2_rosto v3_estatua v4_vagante v5_ritual]
+Uso (na raiz): python3 tools/cutscene/grade_videos.py [v1_palma v2_rosto v3_estatua v4_vagante v5_ritual v6_queda]
 Entrada: assets/source/cutscenes/video/*.mp4   Saída: assets/cutscenes/abertura/video/*.ogv
 
 O que denuncia a IA e o que se faz:
@@ -115,7 +115,29 @@ def v5_ritual(clip, t):
     return out + hot * (0.6 + 0.5 * beat) * (0.3 + 0.7 * glow) + paint(p, TEAL, 0.5, 1.7, 0.4) * glow * (0.25 + 0.6 * beat)
 
 
-SHOTS = {"v1_palma": (v1_palma, 9.0), "v2_rosto": (v2_rosto, 8.0), "v3_estatua": (v3_estatua, 6.7), "v4_vagante": (v4_vagante, 8.2), "v5_ritual": (v5_ritual, 8.2)}
+def v6_queda(clip, t):
+    # o clarão morre e apaga tudo (esconde o salto do gerador em 2,0 s); no escuro sobram as mãos em brasa, que se partem
+    if t < 2.0:
+        p = pose(clip, t * 0.75, 1)
+        burst = (1 - ramp(t, 0.5, 1.95)) ** 1.3
+        near = np.clip(spot(672, 240, 60 + 1700 * burst, 60 + 1400 * burst, 2.2) * (1 + 3 * burst), 0, 1) # encolhe até um ponto, sem ficar cinza
+        return paint(p, (1.0, 0.95, 0.86), 1.2, 1.35, 0.75) * near
+    src = t + 0.35
+    p = pose(clip, src, 1)
+    ember = np.clip(p[..., 0] - 1.45 * p[..., 1] - 0.04, 0, 1)[..., None] * np.array([4.6, 1.9, 0.6], np.float32)
+    wake = ramp(t, 2.2, 3.0)
+    dusk = 1 - 0.75 * ramp(t, 5.4, 7.5) # o resto de luz no horizonte também morre
+    sky = 1 - 0.62 * spot(672, 250, 560, 360, 0.6) # o miolo do céu mais baixo que a borda das figuras
+    # os rostos viram capuz: enquanto trocam, a sombra os cobre
+    big, small = ramp(src, 3.3, 3.6) * (1 - ramp(src, 4.3, 5.0)), ramp(src, 4.2, 4.5) * (1 - ramp(src, 5.3, 6.0))
+    veil = np.ones((H, W, 1), np.float32)
+    for cx, cy, r, k in ((140, 120, 105, big), (1112, 238, 95, big), (372, 338, 78, small), (930, 398, 70, small)):
+        veil = veil * (1 - (0.86 if r > 90 else 0.7) * k * np.clip(spot(cx, cy, r, r * 1.25, 1.0) * 1.8, 0, 1))
+    return paint(p, (0.98, 0.84, 0.76), 1.25, 1.35, 0.4) * wake * dusk * sky * veil + ember * ramp(t, 2.0, 2.4) * (1 - 0.5 * ramp(t, 5, 7))
+
+
+SHOTS = {"v1_palma": (v1_palma, 9.0), "v2_rosto": (v2_rosto, 8.0), "v3_estatua": (v3_estatua, 6.7), "v4_vagante": (v4_vagante, 8.2), "v5_ritual": (v5_ritual, 8.2),
+         "v6_queda": (v6_queda, 7.6)}
 
 
 def render(name: str) -> str:

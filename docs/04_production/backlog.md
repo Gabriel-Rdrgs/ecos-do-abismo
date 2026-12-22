@@ -281,9 +281,9 @@ Uma fase por sessão, nesta ordem. Fases 1 e 2: bateria completa antes do commit
 - [ ] Elite das Cavernas: Golem Espelhado (K6), quando a arte EG chegar
 - [x] Cutscenes: primeira cena animada, intro quadro 8 (22/12), modelo para as outras
 - [x] Teste da abertura sem texto com a arte que já temos (`abertura_teste.tres`, 22/12)
-- [ ] Dev: gerar os vídeos V5 e V6 (trocam as silhuetas; imagens de partida prontas)
-- [ ] Dev: gerar os sons da abertura (AB1–AB13, `prompts_audio.md`); o coração fica como está
-- [ ] Dev: ver a abertura com os 4 vídeos tratados e decidir se troca a intro (F1–F10 suspensas)
+- [x] Vídeos V5 (ritual) e V6 (queda) do dev, tratados, no lugar das silhuetas (22/12)
+- [x] Sons da abertura gravados pelo dev (AB1–AB13; `tools/audio/build_abertura.py`); o coração ficou como estava (22/12)
+- [ ] Dev: ver a abertura com os 6 vídeos e os sons novos e decidir se troca a intro (F1–F10 suspensas)
 - [ ] Cutscenes, parte 2: dev gera F1–F10 (arte) e Q1–Q13 (sons); o agente integra
 - [ ] Cutscenes, parte 3: cenas dentro da sala (Guardião, visão, Carrasco, Cristal Vivo, chegada às áreas); **espera a aprovação do dev**
 - [ ] Testar o recuo de lado ao acertar golpes no ar (ideia da 1.13)

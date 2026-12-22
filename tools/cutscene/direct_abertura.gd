@@ -118,15 +118,8 @@ func _olho() -> CutsceneShot:
 
 ## O grito: a luz engole tudo e os Colossos caem contra ela.
 func _grito() -> CutsceneShot:
-	var s := _shot(6.0, [
-		_l(WARM, {"additive": true, "placeholder_height": 2.6, "color": Color(1, 1, 1, 1.0), "vanish_at": 1.6, "fade_out": 3.6}),
-		_l(GLOW, {"additive": true, "placeholder_height": 2.2, "vanish_at": 0.8, "fade_out": 2.6}),
-		_l("ruptura.jpg", {"additive": true, "scale_from": 1.0, "scale_to": 1.5, "vanish_at": 1.0, "fade_out": 3.2}),
-		_l("vulto_colossos.png", {"placeholder_height": 1.1, "slide_from": Vector2(0, 0.02), "vanish_at": 1.5, "fade_out": 0.7}),
-		_l("vulto_colossos_caidos.png", {"placeholder_height": 1.1, "appear_at": 1.4, "fade_in": 0.7, "slide_from": Vector2(0, 0.02),
-			"slide_to": Vector2(0, 0.3), "slide_at": 2.0, "slide_time": 3.2}),
-	], [[0.05, &"abertura_grito", 0.0, {"shake": 14.0, "punch": 0.06}], [1.9, &"abertura_queda", 0.0], [2.2, &"", 0.0, {"shake": 6.0}],
-		[4.0, &"", 0.0, {"shake": 4.0}]], 0.25)
+	var s := _shot(7.4, [_film("v6_queda")], [[0.05, &"abertura_grito", 0.0, {"shake": 14.0, "punch": 0.06}],
+		[2.7, &"abertura_queda", 0.0], [2.9, &"", 0.0, {"shake": 5.0}], [4.6, &"", 0.0, {"shake": 4.0}]], 0.25)
 	s.transition = CutsceneShot.Transition.WHITE
 	s.flash_at = 0.05
 	s.shake = 14.0

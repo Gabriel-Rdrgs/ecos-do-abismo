@@ -2,7 +2,7 @@
 
 **Pendente, em arquivos próprios:**
 - Elites: `prompts_arte_elites.md` (imagens EG1–EG15, Golem Espelhado) e `prompts_audio.md`, seção EG. A Vigília (EV) chegou inteira.
-- Cutscenes: `prompts_arte_cutscenes_v2.md` (V1–V4 chegaram; F1–F10 suspensas) e `prompts_audio.md`, seção **AB** (abertura nova, AB1–AB13; os Q esperam).
+- Cutscenes: `prompts_arte_cutscenes_v2.md` (V1–V6 chegaram; F1–F10 suspensas) e `prompts_audio.md`, seção Q (Q1–Q13, só se a intro antiga ficar; os AB chegaram).
 
 **Pendente, aqui:** I4 a I8, os ícones das relíquias novas (hoje há provisórios desenhados em código, e funcionam).
 
