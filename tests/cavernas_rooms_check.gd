@@ -76,7 +76,7 @@ func _check_inside_free(room: Node, scene: String) -> void:
 func _check_traps() -> void:
 	var k1: Node = load(DIR + "cavernas_01_galeria.tscn").instantiate()
 	check(k1.has_node("TravaLisa"), "K1: a chaminé tem parede lisa (Garra)")
-	check(k1.has_node("Decor/LugarCalamo"), "K1: lugar do Cálamo no começo da área")
+	check(not k1.has_node("Calamo"), "K1: o Cálamo não fica na entrada da área")
 	k1.free()
 	var k2: Node = load(DIR + "cavernas_02_mina.tscn").instantiate()
 	check(k2.has_node("PortaoDeCristal") and k2.has_node("TrancaDaArena"), "K2: portão de cristal e a tranca da arena")
@@ -159,7 +159,7 @@ func _check_echo_crystals() -> void:
 ## NpcSpot cria o NPC de quem estiver na lista dele, então o id do lugar não pode ser o de um NPC do Santuário
 ## (com "elowen", a Elowen da biblioteca aparecia no Salão dos Espelhos desde o começo).
 func _check_npc_spots() -> void:
-	var expected := {"cavernas_01_galeria.tscn": &"calamo", "cavernas_04_laboratorio.tscn": &"nara",
+	var expected := {"cavernas_04_laboratorio.tscn": &"nara",
 		"cavernas_06_espelhos.tscn": &"elowen_espelhos", "cavernas_08_descida.tscn": &"calamo_descida"}
 	for scene: String in expected:
 		var room: Node = load(DIR + scene).instantiate()

@@ -40,9 +40,6 @@ func _run() -> void:
 	door_right(96, 12, SANTUARIO_TORRE, "porta_esq")
 	door_left(12, "vila_02_ruas.tscn")
 	area_title(78, 95, 12, "Vila Cerrada", "Portões Fechados")
-	var calamo_v1 := inst("res://scenes/npc/calamo.tscn", room, "Calamo", Vector2(mx(86), fy(12)))
-	calamo_v1.set("unlock_flag", "calamo_vila_encontrado")
-	calamo_v1.set("shop_id", "calamo_vila")
 	lore_stone("vila_edito", cx(76), fy(12)) # na rua, antes da torre de vigia
 	prop("deco_telhas", cx(84), fy(12))
 	lamp_post(80, 12)
@@ -92,6 +89,7 @@ func _run() -> void:
 	begin_room("Vila02Ruas", "02_ruas.txt")
 	door_right(120, 11, "vila_01_portoes.tscn")
 	door_left(23, "vila_03_capela.tscn")
+	calamo_paper("vila", 1, 23) # o rastro do Cálamo, até a porta da Capela
 	prop("deco_carroca", cx(102), fy(11))
 	prop("deco_barril", cx(90), fy(11))
 	lamp_post(88, 11)
@@ -167,6 +165,12 @@ func _run() -> void:
 	eco_deposit("DepositoEcoV3", cx(60), fy(20))
 	prop("banco_capela", cx(64), fy(20))
 	prop("confessionario", cx(30), fy(20), true) # a voz atrás da grade
+	# Cálamo (dev, 22/12: dentro da área, não na entrada): ao pé da torre do sino, no fundo da Capela
+	var calamo := inst("res://scenes/npc/calamo.tscn", room, "Calamo", Vector2(mx(13), fy(20)))
+	calamo.set("area", "vila")
+	calamo.set("unlock_flag", "calamo_vila_encontrado")
+	calamo.set("shop_id", "calamo_vila")
+	calamo_paper("vila", 67, 20)
 	hang_prop("sino_capela", cx(9) + 16, fy(0), 0.7) # na câmara do sino, em cima da torre
 	light_shaft(cx(40), fy(0), fy(20))
 	light_shaft(cx(28), fy(0), fy(20))

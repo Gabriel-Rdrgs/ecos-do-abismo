@@ -100,7 +100,9 @@ Os pilares estão em ordem de impacto para o nosso jogo agora.
 - **Nós hoje:** já temos o Cálamo (mapa comprado), o rascunho automático e a marca de destino da visão
   (`mapa_no_jogo.md`). Está alinhado.
 - **Regra:** nenhuma área nova entrega o mapa de graça (o Santuário é a exceção). O Cálamo é achado **dentro** da área,
-  não na entrada.
+  nunca na 1ª sala, e as folhas dele no chão levam até lá. Ele é um só: ou está na área, ou na banca. Num descanso, com o
+  mapa comprado ou a área já adiantada (chefe vencido ou muitas salas), ele volta ao Santuário, deixa um **bilhete** e vende
+  lá, mais caro, o mapa que ficou para trás (dev, 22/12; `mapa_no_jogo.md`, 3.2).
 
 ### 1.7 Build por amuletos (nossas Memórias)
 - **HK:** cerca de 40 amuletos, cada um ocupa espaços (os entalhes), e só se troca no banco. Há sinergias e trocas

@@ -10,11 +10,25 @@ item_id = "mapa_cavernas"
 price = 150
 required_flag = "calamo_cavernas_encontrado"
 
+[sub_resource type="Resource" id="Item_mapa_vila"]
+script = ExtResource("2_item")
+kind = 2
+item_id = "mapa_vila"
+price = 170
+required_flag = "calamo_vila_saiu"
+
+[sub_resource type="Resource" id="Item_promessa"]
+script = ExtResource("2_item")
+item_id = "promessa_do_parry"
+price = 400
+required_flag = "calamo_vila_saiu"
+shop_lore = "Achei no chão, entre dois mortos que não se feriram. Desenhei o lugar. Isto não coube no desenho."
+
 [resource]
 script = ExtResource("1_shop")
 id = "calamo_cavernas"
 keeper_name = "Cálamo"
-stock = Array[ExtResource("2_item")]([SubResource("Item_mapa_cavernas")])
+stock = Array[ExtResource("2_item")]([SubResource("Item_mapa_cavernas"), SubResource("Item_mapa_vila"), SubResource("Item_promessa")])
 greeting = "Rabiscar aqui embaixo com esse zumbido não foi fácil. Leve o mapa das galerias se ajudar."
 bought_line = "Tome cuidado com o que reflete lá embaixo. Eu parei antes do fundo."
 poor_line = "O grafite aqui não sai de graça. Volte quando juntar um pouco mais de Eco."

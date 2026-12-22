@@ -40,11 +40,16 @@ espírito do Cornifer do Hollow Knight, com profundidade própria. **Nome e hist
   honesto nos negócios. Assobia uma melodia própria quando desenha.
 
 ### 3.2 Como aparece no jogo
-- **No Santuário:** a banca do Mercado (S2) é a casa dele. 1º encontro: entrega de graça o mapa do Santuário e o das
-  Ruínas e ensina a tela de mapa. Depois vende o mapa de cada área que ele já "começou".
-- **Nas áreas (como o Cornifer):** perto da entrada de cada área nova, sentado num canto seguro, desenhando. Dá para
-  achá-lo **pelo assobio** e por folhas de papel caídas no chão. Ali vende o mapa daquela área **mais barato** que no
-  Santuário (prêmio por explorar).
+- **1º encontro:** na banca do Mercado (S2). Entrega de graça o mapa do Santuário e o das Ruínas e ensina a tela de mapa.
+- **Nas áreas (dev, 22/12):** quando o jogador entra numa área nova, ele deixa a banca (fica um bilhete) e vai para um
+  lugar **de dentro** da área, nunca a 1ª sala, perto de um lugar aonde ele não teve coragem de ir. **Folhas de papel no
+  chão** levam até ele. Ali vende o mapa ~30% mais barato. Hoje: Vila = Capela (V3), ao pé da torre do sino, com folhas
+  na V2 e na porta da V3; Cavernas = alto da Descida Fria (K8), com folhas na K4 e na K6.
+- **Ele vai embora** quando o jogador descansa numa Âncora e (a) já comprou o mapa da área, ou (b) já avançou muito: chefe
+  da área vencido, 4 salas da Vila ou 6 das Cavernas. Entrar em outra área também o tira da anterior. No lugar dele fica
+  um **bilhete** ("Ler"); ele volta para a banca, conversa, e vende o mapa que ficou para trás (e a Promessa do Parry).
+- **Área nova:** pôr uma linha em `CalamoRoute.AREAS`, o Cálamo com `area`, as folhas (`calamo_paper`), o bilhete
+  `bilhete_<área>` e o `bilhete_banca_<área>`, e o mapa nas lojas.
 - **Os mapas são inacabados de verdade:** onde ele teve medo, o desenho para e há uma **anotação na margem**
   ("aqui ouvi alguma coisa respirar. voltei."). Essas notas são **dicas de segredos** nos lugares onde ele não foi.
   ✅ **Feito (dev, 16/12):** 10 anotações nos mapas das Ruínas e do Santuário (textos em `scripts/systems/cartographer_maps.gd`):
@@ -65,6 +70,7 @@ Ruínas: a arena do Guardião e a sala da visão (ele não passou do Guardião).
 
 ### 3.5 Preços (ponto de partida)
 150–300 Eco no Santuário, mais caro nas áreas mais fundas; ~30% mais barato quando comprado com ele dentro da área.
+Hoje: Vila 120 na área / 170 no Santuário; Cavernas 150 / 215.
 
 ## 4. Tela (feita em 16/12: o rascunho)
 - Select / Tab abre o inventário; o mapa é a **aba "Mapa"** (troca com F, ← / → ou LB / RB).

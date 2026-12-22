@@ -145,9 +145,8 @@ Portas, poços, Sopro do Eco, letreiros, lápides e decoração ficam no código
   - **poço no chão** (col. 44–47) → K4, com Sopro do Eco para voltar;
   - **porta alta da direita** (chão 14) → K2: sobe por dois beirais (col. 68–74) **sob os feixes do Prisma** (col. 88).
 - **Lápide:** na prateleira da entrada (col. 10), o que eram as Cavernas (texto depois, pelo guia de escrita).
-- **Cálamo (dev, 17/12):** aparece aqui, **no começo da área**, na prateleira da entrada (col. 16), desenhando a galeria
-  lá de cima, sem descer (`NpcSpot` com `npc_id = "calamo"`). As falas são do chat A. Mais adiante ele volta num 2º lugar
-  (proposta: o alto do K8, olhando a Descida Fria; seção 8).
+- **Cálamo:** não fica mais aqui (dev, 22/12: nunca na entrada da área). O lugar dele é o alto do K8, com folhas de papel
+  no chão da K4 (col. 29) e da K6 (col. 62) que levam até lá.
 - **Saídas:** esquerda → S4 (porta `door_left`, entrada `porta_dir` lá, pelo contrato); direita → K2; poço → K4.
 - **Visível e inalcançável:** a **chaminé lisa** (col. 0–3, sobe 12 linhas do teto) e, no alto, o nicho com um
   **Fragmento de Memória** (col. 8). Só com a **Garra**.
@@ -640,7 +639,7 @@ Assets de fora (se precisar, por exemplo sons de cristal): só depois do seu ok,
    **onde fica esse cristal escondido**. Proposta: na **alcova alta do K3**, que só se alcança com a Garra (o jogador
    volta lá depois do chefe, e o arco anda junto com o jogo). Eu deixo o lugar marcado; a fala e a fase são do chat A. ✅ (dev, 19/12):
    `Decor/LugarCristalNara` no K3 (`Marker2D`, grupo `lugar_quest`, chão da alcova, col. −2; o Veio de Âmbar continua na −4).
-6. **Cálamo: no começo da área** (K1, prateleira da entrada). ✅ O 2º lugar, onde ficar mais natural: proponho o **alto do
+6. **Cálamo:** ~~no começo da área (K1)~~ só no K8 (dev, 22/12). O lugar: **alto do
    K8**, na beira da Descida Fria (ele desenha a borda, não desce: combina com o arco), com a **marca torta da Lira**
    (etapa 4) no fundo do K8, que o jogador decalca. ✅ (dev, 19/12): `Decor/LugarCalamoDescida` (`NpcSpot`, id `calamo_descida`,
    vazio, col. 13 do patamar do alto) e `Decor/MarcaDaLira` (`LiraMark`, `lira_marca_4`, col. 22 do fundo, à direita do gelo,

@@ -271,6 +271,8 @@ Uma fase por sessão, nesta ordem. Fases 1 e 2: bateria completa antes do commit
 - [x] Vila: Âncora do Carrasco na V1 e beirais que flutuavam depois de quebrar a parede (V2, V4) — 22/12; `breakable_walls_check.gd`
 - [x] Build mágica: Âmbar Arcano (22/12), 700 de Eco na Elowen
 - [x] Build mágica: Prece Breve (22/12), 900 de Eco na Liriel
+- [x] Cálamo dentro das áreas (22/12): Capela (V3) e Descida Fria (K8), folhas no chão, vai embora no descanso, bilhete, mapa à venda no Santuário
+- [ ] Dev: revisar os 4 bilhetes do Cálamo (`data/dialog/bilhete_*.tres`)
 - [x] Build mágica, o resto da família (22/12): Fôlego Arcano (K8), Coração de Eco (K6), Promessa do Parry (Cálamo da Vila); Sede Voraz e Eco Transbordante prontas, sem lugar ainda
 - [ ] Dar lugar à Sede Voraz (elite ou chefe opcional, F3) e ao Eco Transbordante (Vale ou Fortaleza)
 - [ ] Dev: Voz Firme não tem efeito hoje (as magias saem na hora): escolher outro efeito ou deixar para depois
@@ -400,6 +402,6 @@ Ver `docs/05_ai_handoffs/trabalho_paralelo.md`.
 - [x] Garra numa área antiga: torre lisa + nicho com Fragmento de Memória no Salão das Ruínas (dev aprovou em 18/12)
 - [x] Arte da parede lisa da Garra (P1–P4; prompts em `docs/05_ai_handoffs/prompts_arte_parede_lisa.md`): no jogo, o terreno da sala com os riscos de garra recortados das lajes (aprovado pelo dev, 19/12). Cavernas e Salão das Ruínas ligados; Vila com a folha pronta; Santuário só a original (área do chat A)
 - [x] Lugares das quests (dev, 19/12): cristal da Nara na alcova do K3, 2º lugar do Cálamo no alto do K8 e a marca torta da Lira (`lira_marca_4`) no fundo; Elowen do Santuário não aparece mais na K6
-- [ ] Chat A: falas/fases da Nara (K4 + cristal do K3), Elowen etapa 4 (K6, id `elowen_espelhos`), Cálamo na K1 (id `calamo`; o `NpcSpot` conhece o Cálamo por `cartografo`) e no K8 (`calamo_descida`) com a reação à `lira_marca_4`
+- [ ] Chat A: falas/fases da Nara (K4 + cristal do K3), Elowen etapa 4 (K6, id `elowen_espelhos`), Cálamo no K8 (`calamo_descida`) com a reação à `lira_marca_4`
 - [ ] Depois (fora desta rodada): melhoria da Garra que deixa escalar qualquer parede (dev, 17/12; onde, a decidir)
 

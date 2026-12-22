@@ -35,8 +35,8 @@ Fala dela ao vender: "A Chama não se vende. Mas o óleo que a mantém acesa, si
   Ele libera o Dardo Errante.
 
 ## 5. Cálamo — mapas
-- Hoje ele não tem nada para vender (já deu o Santuário e as Ruínas). Quando a Vila existir: **Mapa da Vila, 200 Eco**
-  no Santuário (140 Eco se comprado com ele dentro da Vila).
+- **Mapa da Vila** 170 (120 com ele na Vila), **Mapa das Cavernas** 215 (150 nas Cavernas) e **Promessa do Parry** 400:
+  só aparecem no Santuário depois que ele volta da área (dev, 22/12; `mapa_no_jogo.md`, 3.2).
 - Até lá, se você pedir para comprar: "Ainda não comecei nenhum outro. Volte quando eu tiver criado coragem." *(feito em 17/12: menu Conversar / Comprar / Sair)*
 
 ## 6. O que vai precisar de arte (prompts em inglês depois da aprovação)

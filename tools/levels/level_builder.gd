@@ -511,6 +511,16 @@ func memory(node_name: String, id: String, c: int, floor_row: int) -> void:
 	var m := inst("res://scenes/world/memory_pickup.tscn", room.get_node("Items"), node_name, Vector2(mx(c), fy(floor_row) - 23))
 	m.set("memory_id", id)
 
+## Folhas do Cálamo caídas (CalamoPaper): o rastro até ele, só enquanto ele está na área.
+func calamo_paper(area: String, c: int, floor_row: int) -> void:
+	var n := Node2D.new()
+	n.name = "FolhasDoCalamo%d" % c
+	n.set_script(load("res://scripts/npc/calamo_paper.gd"))
+	n.position = Vector2(mx(c), fy(floor_row))
+	own(n, room.get_node("Decor"))
+	n.set("area", area)
+	n.set("seed_value", c + floor_row)
+
 ## Pergaminho no chão (ScrollPickup): marca `flag` na história ao ser pego.
 func scroll(node_name: String, flag: String, c: int, floor_row: int) -> void:
 	var s := inst("res://scenes/world/scroll_pickup.tscn", room.get_node("Items"), node_name, Vector2(mx(c), fy(floor_row) - 16))

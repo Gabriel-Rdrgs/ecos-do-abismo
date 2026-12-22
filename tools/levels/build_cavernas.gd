@@ -35,17 +35,12 @@ func _run() -> void:
 
 	# K1. Galeria Refratária: a porta da área. Do degrau alto da entrada se vê a galeria inteira: o Golem no
 	#     chão largo, o Prisma guardando a porta alta da Mina, a chaminé lisa com o Fragmento (Garra).
-	#     O Cálamo fica no degrau da entrada (dev, 17/12), desenhando a galeria lá de cima.
 	begin_room("Cavernas01Galeria", "01_galeria.txt")
 	door_left(10, SAN + "santuario_04_fenda.tscn")
 	door_right(96, 14, "cavernas_02_mina.tscn")
 	shaft_down(44, 47, 22, "cavernas_04_laboratorio.tscn", "da_galeria", "do_laboratorio", 1)
 	area_title(0, 12, 10, "Cavernas de Cristal", "Galeria Refratária")
 	lore_stone("estela_cavernas_galeria", mx(10), fy(10))
-	npc_spot("LugarCalamo", &"calamo", "borda", 16, 10, true)
-	var calamo_k1 := inst("res://scenes/npc/calamo.tscn", room, "Calamo", Vector2(mx(16), fy(10)))
-	calamo_k1.set("unlock_flag", "calamo_cavernas_encontrado")
-	calamo_k1.set("shop_id", "calamo_cavernas")
 	echo_crystal("k1", 30, 22)
 	falling_crystal(7, 1) # o 1º da área, no degrau da entrada: sem inimigo nem queda por perto (HK, 10.1)
 	crystals([[58, 22, false], [86, 14, false], [36, 1, true], [70, 1, true], [6, -9, false]])
@@ -104,6 +99,7 @@ func _run() -> void:
 	echo_draft(44, 47, fy(14), fy(2))
 	shaft_down(20, 23, 20, "cavernas_06_espelhos.tscn", "do_laboratorio", "dos_espelhos", 1)
 	door_right(96, 20, "cavernas_05_criptas.tscn")
+	calamo_paper("cavernas", 29, 20) # o rastro do Cálamo: K4 -> K6 -> K8
 	npc_spot("LugarNara", &"nara", "cristais", 8, 20, true)
 	var nara := Area2D.new()
 	nara.name = "Nara"
@@ -153,6 +149,7 @@ func _run() -> void:
 	# id próprio: com "elowen" o NpcSpot punha a Elowen do Santuário aqui desde o começo; a etapa 4 usa este
 	npc_spot("LugarElowen", &"elowen_espelhos", "espelho", 36, 14)
 	echo_crystal("k6", 60, 14)
+	calamo_paper("cavernas", 62, 14)
 	cutting_crystals(56, 14, 2) # logo depois do teto espelhado: embaixo dele o pulo bate no teto e não passa
 	# Último Eco (Fase 6, dev 22/12): prateleira na parede esquerda; pulo + dash da viga da linha 5
 	# até a ponta livre e um pulo por cima dos cristais cortantes. Quem erra cai no chão do Golem e sobe de novo.
@@ -181,7 +178,7 @@ func _run() -> void:
 
 	# K8. Descida Fria: patamares presos às paredes, alternando os lados (cada queda leva só ao patamar de
 	#     baixo). No fundo, o gelo (a Cidade, fechada), um Veio de Âmbar e uma lápide.
-	#     Cálamo, 2º lugar (dev, 19/12): no alto, na beira da descida, desenhando a borda sem descer (falas do
+	#     Cálamo, o lugar dele nas Cavernas (dev, 22/12: dentro da área, não na entrada): no alto, na beira da descida, desenhando a borda sem descer (falas do
 	#     chat A). Logo depois de onde ele para, no fundo, a marca torta da Lira (etapa 4 do arco dele, roteiro
 	#     3.8: ela seguiu cansada); a flecha aponta para o gelo, por onde ela foi.
 	begin_room("Cavernas08Descida", "08_descida.txt")
@@ -191,6 +188,7 @@ func _run() -> void:
 	echo_crystal("k8", 28, 31)
 	npc_spot("LugarCalamoDescida", &"calamo_descida", "borda", 13, 4, true)
 	var calamo_k8 := inst("res://scenes/npc/calamo.tscn", room, "Calamo", Vector2(mx(13), fy(4)))
+	calamo_k8.set("area", "cavernas")
 	calamo_k8.set("unlock_flag", "calamo_cavernas_encontrado")
 	calamo_k8.set("shop_id", "calamo_cavernas")
 	lira_mark("lira_marca_4", mx(22), fy(47), 165.0, 40.0, 80.0)

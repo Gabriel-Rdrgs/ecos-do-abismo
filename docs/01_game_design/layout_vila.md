@@ -219,6 +219,8 @@ código do gerador, como no Santuário.
 ```
 
 ### V3 — Capela da Lótus (3 × 1,5 telas)
+- **Cálamo (dev, 22/12):** no fundo da nave, ao pé da torre do sino (col. 13). Folhas dele no chão da V2 (col. 1) e na
+  porta da Capela (col. 67). Vende o mapa da Vila e a Promessa do Parry; depois deixa um bilhete e volta ao Santuário.
 - **Objetivo:** um lugar calmo depois da rua (sem Lanterneiro), o caminho para a Ponte e um prêmio no alto.
 - **O que o jogador vê:** a nave da capela (col. 20–71), alta, com o altar apagado e bancos virados; um
   confessionário com uma voz (seção 9). Nada aqui mexe no arco da Liriel.

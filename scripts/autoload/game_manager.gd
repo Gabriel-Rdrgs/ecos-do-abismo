@@ -166,6 +166,7 @@ func begin_level(level: Node, player: Player, default_spawn: Vector2) -> void:
     _apply_room_state(level)
     if not level.scene_file_path.is_empty() and not visited_rooms.has(level.scene_file_path):
         visited_rooms.append(level.scene_file_path)
+    CalamoRoute.on_room_entered() # o Cálamo vai para a área nova
     RiteOfRelief.on_room_entered(level.scene_file_path) # a área nova abre a oferta do rito da Liriel
     story_flags.erase(DESTINATION_PREFIX + level.scene_file_path) # chegou ao destino
     _is_traveling = false
@@ -208,6 +209,7 @@ func rest_at(player: Player, spawn_position: Vector2, checkpoint: Node = null) -
     for room: String in visited_rooms:
         if not mapped_rooms.has(room):
             mapped_rooms.append(room)
+    CalamoRoute.on_rest() # mapa comprado ou área adiantada: o Cálamo volta para o Santuário
     player.rest()
     player_rested.emit(player)
     _save(player)

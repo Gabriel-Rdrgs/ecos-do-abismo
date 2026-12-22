@@ -12,6 +12,14 @@
 - **Sombra do Eco desfazendo-se (SB8):** tira guardada em `assets/source/sombra/` para a Fase 3.
 - `processar_garra.py` agora mantém as linhas que vêm depois da "cling".
 
+### O Cálamo anda pelo mundo (22/12)
+- **Dentro das áreas, não na entrada:** na Vila, ao pé da torre do sino da Capela (V3); nas Cavernas, só no alto da Descida
+  Fria (K8). Folhas de papel no chão levam até ele (V2, V3, K4, K6).
+- **Vai embora:** ao descansar com o mapa comprado, ou depois de avançar muito (chefe vencido, 4 salas da Vila, 6 das
+  Cavernas), ou ao entrar em outra área. No lugar fica um bilhete; ele volta para a banca e vende o mapa que ficou para trás.
+- Enquanto ele está numa área, a banca do Santuário tem só um bilhete.
+- Mapas mais caros no Santuário: Vila 170 (120 na área), Cavernas 215 (150). A Promessa do Parry também vai para a banca.
+
 ### Revisão das áreas prontas (22/12)
 - **Fronteiras:** na Fenda Leste (S4) nascem cristais que crescem até a porta das Cavernas; na Torre do Sino (S5), perto da
   porta da Vila, a carroça, o barril e a lenha de quem fugiu. O jogador percebe a área nova antes de entrar.
