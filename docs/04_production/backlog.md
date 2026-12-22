@@ -262,7 +262,6 @@ Uma fase por sessão, nesta ordem. Fases 1 e 2: bateria completa antes do commit
 - [x] Fase 7B: As Velas da Liriel (`EchoCandles` na Praça, uma vela por Último Eco; `echo_candles_check.gd`) — 22/12
 - [x] Fase 7D, parte 1: **Três Batidas** (aprovada 22/12): 4 Vagantes perdidos (Ruínas, Vila, Criptas, Poço), casas 4, 9, 12 e 21, presentes, resgatados na Praça (`lost_vagantes_check.gd`) — 22/12
 - [x] Fase 7D: arte definitiva (B1, B2), som da batida (C20) e textos aprovados pelo dev — 22/12
-- [ ] Vozes dos NPCs: o encaixe está pronto (`NpcVoice`, `npc_voice_check.gd`); faltam os 8 arquivos do dev (VN1–VN8 em `prompts_faltando.md`)
 - [ ] Fase 7D: os outros 8, um ou dois por área nova; o 12º é o filho da Dália (casa 17) e, com ele, a Vila abre o portão
 - [ ] Vozes dos NPCs: Liriel pronta (22/12); faltam Elowen, Cálamo, Nara, Dália, Vigia, moradores e Vagantes (VN2–VN8)
 - [x] Fase 7A: Quem Eles Foram, agora **Vestígios**, com objetivos (22/12) — 12 lembranças, aba no inventário e 3 comentários da Elowen
