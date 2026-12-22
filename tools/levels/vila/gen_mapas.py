@@ -25,6 +25,7 @@ v.fill(58, 62, 6, 7, '#')   # adarve sobre a poterna (linhas 8–11 livres: pass
 # torre de vigia (col. 61–68): é a arte pintada; a colisão (plinto, tábuas e piso da cabine) sai das medidas dela
 # no build_vila.gd (watchtower()), não do mapa: as tábuas não caem em linhas inteiras
 v.put(16, 11, 'k'); v.put(36, 11, 'v'); v.put(48, 11, 'v'); v.put(90, 11, 'p')
+v.fill(54, 56, 4, 5, '.'); v.fill(57, 57, 4, 5, 'B'); v.put(54, 5, 'h')   # Último Eco dentro da muralha
 rooms['01_portoes'] = v
 # V2 Ruas de Lótus: 120 x 23 (linhas 0..22)
 v = G(120, -6, 28)
@@ -46,6 +47,8 @@ v.fill(0, 1, 0, 3, '#')                                     # parede acima da sa
 for r in (17, 14, 11, 8): v.fill(0, 3, r, r, '-')
 v.fill(6, 17, 5, 6, '#'); v.put(14, 4, 'r')                 # câmara do sino
 v.fill(-6, -1, 4, 7, '.'); v.fill(72, 77, 16, 19, '.')
+# refúgio da irmã (dev, 22/12): Âncora escondida no teto grosso da nave; a parede rachada é o fundo da câmara do sino
+v.fill(20, 69, 0, 5, '#'); v.fill(19, 25, 1, 4, '.'); v.fill(18, 18, 2, 4, 'B'); v.put(23, 4, 'k')
 v.put(46, 19, 'v'); v.put(66, 19, 'p')
 rooms['03_capela'] = v
 # V4 Porão do Coletor: 72 x 16 (linhas 4..19), chão 20

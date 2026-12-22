@@ -172,10 +172,16 @@ func _run() -> void:
 	calamo.set("shop_id", "calamo_vila")
 	calamo_paper("vila", 67, 20)
 	hang_prop("sino_capela", cx(9) + 16, fy(0), 0.7) # na câmara do sino, em cima da torre
-	light_shaft(cx(40), fy(0), fy(20))
-	light_shaft(cx(28), fy(0), fy(20))
+	light_shaft(cx(40), fy(6), fy(20)) # do teto da nave
+	light_shaft(cx(28), fy(6), fy(20))
 	moth(36, 12) # sob os fachos de luz da nave
 	moth(11, 10) # guarda a subida vertical da torre do sino
+	# Âncora escondida (dev, 22/12): o refúgio da irmã que "subiu para a torre e levou as velas" (a voz do confessionário)
+	room.get_node("ParedeRachada1").set("secret_rect", Rect2i(19, 1, 7, 4))
+	niche_back(19, 1, 7, 4)
+	lit_candles(mx(21), fy(5))
+	lit_candles(mx(25) - 4.0, fy(5))
+	warm_light(Vector2(cx(23), fy(5) - 40.0), 110.0, 0.3)
 	door_voice("VozDoConfessionario", 30, 20, "vila_confessionario", "vila_confessionario_depois", "carrasco_vencido")
 	finish("vila_03_capela.tscn", 72, fy(-1.5), fy(23)) # fy(23): sem pisar no Porão no mapa (18/12)
 
@@ -397,6 +403,26 @@ func warm_light(pos: Vector2, radius := 115.0, energy := 0.36) -> void:
 	l.set("radius", radius)
 	l.set("base_energy", energy)
 	own(l, room.get_node("DecorBack"))
+
+## Velas acesas no chão (a arte e os pavios das velas do Santuário).
+const CANDLE_WICKS := [Vector2(25, 3), Vector2(15.5, 13), Vector2(37.5, 14.5), Vector2(32, 24), Vector2(23.5, 35), Vector2(49, 33)]
+func lit_candles(x: float, floor_y: float) -> void:
+	var s := Sprite2D.new()
+	s.name = "Velas%d" % int(x)
+	s.texture = load("res://assets/sprites/world/santuario/deco_velas.png")
+	s.offset = Vector2(0, -30)
+	s.scale = Vector2(0.5, 0.5)
+	s.position = Vector2(x, floor_y + 1.0)
+	own(s, room.get_node("Decor"))
+	var flames := Node2D.new()
+	flames.name = "Chamas"
+	flames.set_script(load("res://scripts/world/candle_flames.gd"))
+	own(flames, s)
+	var points := PackedVector2Array()
+	for w: Vector2 in CANDLE_WICKS:
+		points.append(w - Vector2(33, 60))
+	flames.set("points", points)
+	flames.set("glow_radius", 18.0)
 
 ## Lampião da Vila (lampiao_poste.png) com luz quente opcional no vidro e reação a golpes.
 func lamp_post(c: int, floor_row: int, lit := true) -> void:

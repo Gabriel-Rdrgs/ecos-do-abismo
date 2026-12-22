@@ -26,7 +26,7 @@ class_name BreakableWall
 @onready var free_timer: Timer = $FreeTimer
 
 const VEIL_FADE_TIME := 0.55
-const SUBTLE_SEAM_TINT := Color(1.2, 1.2, 1.18, 0.62)
+const SUBTLE_SEAM_TINT := Color(1.05, 1.0, 0.92, 0.42) ## × a cor da pedra da sala (dev, 22/12: a faixa cinza entregava)
 
 class _BrickVeil extends Node2D:
 	var dual_tex: Texture2D
@@ -85,7 +85,18 @@ func _ready() -> void:
 func _setup_subtle_seam() -> void:
 	if _broken or not _rect.has_area():
 		return
-	_show_damage_frame(0, SUBTLE_SEAM_TINT)
+	_show_damage_frame(0, SUBTLE_SEAM_TINT * _stone_tint())
+
+func _terrain_art() -> RuinTerrainArt:
+	for child: Node in terrain.get_children():
+		if child is RuinTerrainArt:
+			return child as RuinTerrainArt
+	return null
+
+## A cor da pedra desta sala (nas salas fechadas ela é mais escura).
+func _stone_tint() -> Color:
+	var art := _terrain_art()
+	return terrain.modulate * (art.modulate if art != null else Color.WHITE)
 
 ## Filete mínimo e esporádico de poeira caindo da fresta da parede.
 func _setup_ambient_dust() -> void:
@@ -122,11 +133,7 @@ func _setup_ambient_dust() -> void:
 func _setup_secret_veil() -> void:
 	if _broken or not secret_rect.has_area():
 		return
-	var art: RuinTerrainArt = null
-	for child: Node in terrain.get_children():
-		if child is RuinTerrainArt:
-			art = child as RuinTerrainArt
-			break
+	var art := _terrain_art()
 	if art == null or art.get("_dual_tex") == null:
 		return
 	var veil := _BrickVeil.new()
@@ -141,10 +148,32 @@ func _setup_secret_veil() -> void:
 	veil.z_as_relative = false
 	veil.z_index = 10
 	veil.material = art.material # nas Cavernas é o material que dá a cor da rocha
-	veil.modulate = Color(0.88, 0.89, 0.92, 1.0)
+	veil.modulate = _stone_tint() # a mesma cor da pedra da sala: mais claro, o segredo aparecia (dev, 22/12)
 	add_child(veil)
 	veil.queue_redraw()
 	_veil = veil
+	# a sombra do miolo da pedra passa também por cima do véu, e o desenho em volta não mostra a borda do vão
+	art.hidden_rects.append(secret_rect)
+	art.queue_redraw()
+	var shade := Node2D.new()
+	shade.name = "Shade"
+	shade.position = veil.tile_origin
+	shade.material = art.shade_material()
+	var tile := float(RuinTerrainArt.TILE)
+	var area := Rect2(Vector2(secret_rect.position) * tile, Vector2(secret_rect.size) * tile).grow(tile * 0.5)
+	shade.draw.connect(func() -> void: shade.draw_rect(area, Color.WHITE))
+	veil.add_child(shade)
+	_set_secret_lights.call_deferred(false)
+
+## As luzes dentro do vão ficam apagadas até a parede abrir (senão clareiam a pedra em volta).
+func _set_secret_lights(on: bool) -> void:
+	if not is_inside_tree() or (not on and _broken):
+		return
+	var tile := float(RuinTerrainArt.TILE)
+	var area := Rect2(Vector2(secret_rect.position) * tile, Vector2(secret_rect.size) * tile)
+	for light: Node in get_parent().find_children("*", "PointLight2D", true, false):
+		if area.has_point(terrain.to_local((light as Node2D).global_position)):
+			(light as PointLight2D).enabled = on
 
 ## Mostra um quadro da folha (0 = fissura sutil, 1 = rachada, 2 = partindo) por cima dos tiles da parede.
 func _show_damage_frame(index: int, tint: Color = WallDebris.SHEET_TINT, flash: bool = false) -> void:
@@ -238,5 +267,9 @@ func apply_collected() -> void:
 		for y: int in range(cells.position.y, cells.end.y):
 			for x: int in range(cells.position.x, cells.end.x):
 				terrain.erase_cell(Vector2i(x, y))
+		var art := _terrain_art()
+		if art != null and art.hidden_rects.has(secret_rect):
+			art.hidden_rects.erase(secret_rect)
+			_set_secret_lights(true)
 		RuinTerrainArt.refresh_for(terrain) # sem isto a colisão some, mas o desenho da parede fica
 

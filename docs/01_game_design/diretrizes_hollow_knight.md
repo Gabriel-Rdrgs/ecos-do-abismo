@@ -284,6 +284,8 @@ Os pilares estão em ordem de impacto para o nosso jogo agora.
   desafio difícil.
 - **Âncoras escondidas:** pelo menos uma Âncora por área fica num lugar fora do caminho. Quem acha encurta corridas.
   É um prêmio de exploração que ajuda na dificuldade.
+- **Segredo não se anuncia (dev, 22/12):** nada de bloco solto ou beirada que só leva à parede falsa. O vão fica dentro de uma
+  massa de pedra que já tem motivo para existir, e a pista é uma mancha gasta na pedra, um fio de poeira ou uma fala.
 
 ### 1.26 Fim de jogo e desafios para quem quer mais
 - **HK:** depois do fim, o jogo oferece versões mais duras dos chefes, desafios de plataforma extremos, um modo de

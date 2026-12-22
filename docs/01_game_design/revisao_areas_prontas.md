@@ -35,7 +35,7 @@
 | Cavernas | ✅ a do Poço (K3) fica fora do caminho, atrás do Lapidário |
 | Santuário | não se aplica: área segura, sem corrida |
 | Ruínas | dispensada: é a área que ensina, e já tem 2 Âncoras no caminho |
-| **Vila** | ❓ não tem. Proposta: na Capela (V3), atrás de uma parede rachada. Serve à Ponte e, depois, ao Vale; não encurta a corrida do Carrasco (a porta dele fica na V2, e a Âncora da V1 continua a mais usada) |
+| **Vila** | ✅ (22/12) na Capela (V3), no teto da nave: a parede do fundo da câmara do sino, ao lado do Fragmento, é falsa. É o refúgio da irmã que "subiu para a torre e levou as velas" (a voz do confessionário é a pista). Serve à Ponte e, depois, ao Vale; também encurta a corrida do Carrasco |
 
 ## 5. Os outros pilares
 - **1.16 Controle:** ✅ sem inércia; pulo cortado ao soltar (`jump_feel_check`). A lama do Pântano precisa de aviso visual.

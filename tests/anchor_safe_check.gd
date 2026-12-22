@@ -50,6 +50,10 @@ func _stay(path: String, side: float) -> void:
 	root.get_node("GameManager").call("new_game")
 	change_scene_to_file(path)
 	await create_timer(0.4).timeout
+	for wall: Node in current_scene.get_children(): # Âncora escondida: testa com a parede já aberta
+		if wall.name.begins_with("ParedeRachada"):
+			wall.call("apply_collected")
+	await create_timer(0.2).timeout
 	var p: Node2D = current_scene.get_node("Player")
 	p.global_position = (current_scene.get_node("Checkpoint") as Node2D).global_position + Vector2(side, -28)
 	p.set("velocity", Vector2.ZERO)

@@ -74,6 +74,10 @@ static var _index: Dictionary = {}
 var _by_mask: Dictionary = {}
 var _by_pair: Dictionary = {}
 
+## Vãos secretos ainda fechados (BreakableWall.secret_rect): a arte e a sombra os tratam como pedra maciça, para o
+## desenho em volta não entregar o esconderijo.
+var hidden_rects: Array[Rect2i] = []
+
 var _layer: TileMapLayer
 var _shade: Node2D
 var _shade_rect: Rect2
@@ -146,7 +150,12 @@ func _draw() -> void:
 	_update_shade()
 
 func _is_solid(cell: Vector2i) -> bool:
-	return _layer.get_cell_atlas_coords(cell) == SOLID
+	if _layer.get_cell_atlas_coords(cell) == SOLID:
+		return true
+	for rect: Rect2i in hidden_rects:
+		if rect.has_point(cell):
+			return true
+	return false
 
 func _is_platform(cell: Vector2i) -> bool:
 	return _layer.get_cell_atlas_coords(cell) == PLATFORM
@@ -256,6 +265,8 @@ func _update_shade() -> void:
 	for cell: Vector2i in _layer.get_used_cells():
 		if _is_solid(cell):
 			image.set_pixelv(cell - used.position, Color.RED)
+	for rect: Rect2i in hidden_rects:
+		image.fill_rect(Rect2i(rect.position - used.position, rect.size), Color.RED)
 	var material := _shade.material as ShaderMaterial
 	material.set_shader_parameter("mask", ImageTexture.create_from_image(image))
 	material.set_shader_parameter("mask_origin", Vector2(used.position))
@@ -263,6 +274,10 @@ func _update_shade() -> void:
 	material.set_shader_parameter("tile", float(TILE))
 	_shade_rect = Rect2(Vector2(used.position * TILE), Vector2(used.size * TILE))
 	_shade.queue_redraw()
+
+## O material da sombra, para o véu do segredo escurecer igual à pedra em volta.
+func shade_material() -> Material:
+	return _shade.material
 
 func _on_shade_draw() -> void:
 	_shade.draw_rect(_shade_rect, Color.WHITE)

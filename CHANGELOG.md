@@ -12,6 +12,13 @@
 - **Sombra do Eco desfazendo-se (SB8):** tira guardada em `assets/source/sombra/` para a Fase 3.
 - `processar_garra.py` agora mantém as linhas que vêm depois da "cling".
 
+### Âncora escondida da Vila (22/12)
+- Na **Capela da Lótus**, o fundo da câmara do sino é uma parede falsa: atrás dela, o refúgio da irmã que "subiu para a torre e
+  levou as velas", com uma Âncora. Serve à Ponte Partida e encurta a corrida até o Carrasco.
+- **Paredes falsas mais discretas, em todas as áreas:** o vão secreto tem agora a cor e a sombra da pedra em volta (antes
+  aparecia como um retângulo mais claro, muito visível no Porão e na Capela), a rachadura é mais fraca e as luzes de dentro só acendem ao abrir.
+- O mapa não mostra mais o vão das paredes falsas.
+
 ### Pogo com o Machado (22/12)
 - **O golpe para baixo do Machado sai em 0,06 s** (era 0,22 s, o preparo dos outros golpes dele, que não mudam). Antes, no
   fosso da sala 3, era preciso apertar 0,29 s antes de encostar; a espada aceita de 0,05 a 0,26 s. Agora ele aceita de 0,11 a 0,35 s.
