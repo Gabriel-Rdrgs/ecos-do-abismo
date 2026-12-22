@@ -343,7 +343,7 @@ Portas, poços, Sopro do Eco, letreiros, lápides e decoração ficam no código
   das bancadas **repetem frases** quando o jogador passa (seção 6). Na esquerda, num canto, **Nara**, sentada entre
   cristais que repetem a voz dela.
 - **Caminho:** cai do poço do K1 (col. 44–47) no meio da sala; beirais na col. 40–43 (linhas 17 e 14) levam de volta ao
-  poço (Sopro do Eco). Para a **esquerda**, o Golem (col. 30) e a Nara (col. 8); para a **direita**, uma bancada caída (col. 58–71) com um **Prisma** em cima e um **Eco Retido** (col. 84) perto da
+  poço (Sopro do Eco). Para a **esquerda**, o Golem (col. 30) e a Nara (col. 8); para a **direita**, uma bancada caída (col. 58–71) que é cobertura contra o **Prisma** no degrau de trás (col. 74; 22/12: em cima dela ele atirava em quem levantava da Âncora) e um **Eco Retido** (col. 84) perto da
   porta do K5. No chão, à esquerda, o **poço para o K6** (col. 20–23).
 - **Saídas:** poço de cima → K1; direita → K5; poço do chão → K6.
 - **Visível e inalcançável:** na parede da esquerda, atrás da Nara, um **cristal grosso** (`X`, col. −2 a −1) com um

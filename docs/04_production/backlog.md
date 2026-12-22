@@ -267,6 +267,7 @@ Uma fase por sessão, nesta ordem. Fases 1 e 2: bateria completa antes do commit
 - [x] Fase 7A: Quem Eles Foram, agora **Vestígios**, com objetivos (22/12) — 12 lembranças, aba no inventário e 3 comentários da Elowen
 - [ ] Fase 7C: O Chamado do Sino (aprovado 22/12) — depois do Pântano, com a arte da Ilma
 - [x] Build mágica: Sede da Lâmina (22/12), no Salão dos Espelhos (K6). Dev: calibrar a mana jogando
+- [x] Descansar é seguro: Prisma do Laboratório e inimigos dos Portões longe da Âncora — 22/12; `anchor_safe_check.gd`
 - [x] Vila: Âncora do Carrasco na V1 e beirais que flutuavam depois de quebrar a parede (V2, V4) — 22/12; `breakable_walls_check.gd`
 - [x] Build mágica: Prece Breve (22/12), 900 de Eco na Liriel
 - [ ] Build mágica (seção 13), o resto da família (Sede Voraz, Coração de Eco, Fôlego Arcano, Eco Transbordante, Âmbar Arcano, Voz Firme), uma de cada vez com o dev

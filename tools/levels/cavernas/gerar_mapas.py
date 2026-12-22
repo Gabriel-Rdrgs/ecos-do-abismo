@@ -80,7 +80,7 @@ m.box(20, 23, 20, 26)          # poço para K6
 m.box(-5, -3, 16, 19); m.put(-4, 19, 'r')                         # alcova atrás do cristal
 m.box(-2, -1, 16, 19, 'X')                                          # cristal (Investida)
 m.box(62, 71, 17, 19, '#'); m.box(58, 61, 19, 19, '#'); m.box(72, 75, 19, 19, '#')   # bancada caída (degraus dos dois lados)
-m.put(8, 19, 'n'); m.put(30, 19, 'g'); m.put(84, 19, 'f'); m.put(66, 16, 'c')
+m.put(8, 19, 'n'); m.put(30, 19, 'g'); m.put(84, 19, 'f'); m.put(74, 18, 'c')
 m.put(45, 19, 'p'); m.put(54, 19, 'k')   # a Âncora (22/12): serve ao Cristal Vivo e ao Lapidário
 maps['04_laboratorio'] = m
 

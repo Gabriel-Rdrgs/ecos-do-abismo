@@ -12,6 +12,13 @@
 - **Sombra do Eco desfazendo-se (SB8):** tira guardada em `assets/source/sombra/` para a Fase 3.
 - `processar_garra.py` agora mantém as linhas que vêm depois da "cling".
 
+### Âncoras seguras (22/12, apontado pelo dev)
+- **Laboratório (K4):** o Prisma atirava em quem levantava da Âncora. Foi para o degrau de trás da bancada (col. 74): ela
+  serve de cobertura, e ele só vê quem já subiu e passou do meio.
+- **Portões da Vila (V1):** a Mariposa e os dois Partidos também alcançavam a Âncora nova; ficaram perto do portão, e os Partidos têm limite de
+  patrulha (`patrol_range`, novo no `EnemyBasic`; antes andavam a rua inteira).
+- Teste novo `anchor_safe_check.gd`: em toda sala com Âncora, 40 s de jogo parado de cada lado, e ninguém ataca.
+
 ### Vila — Âncora do Carrasco e beirais soltos (22/12, apontados pelo dev)
 - **Âncora:** saiu das Ruas de Lótus (V2), que é a sala da porta do porão, e foi para a rua dos Portões (V1), entre as
   casas. A corrida até o Carrasco passou de ~22 para ~36 s jogando. Um dos Partidos da V2 foi para a V1.

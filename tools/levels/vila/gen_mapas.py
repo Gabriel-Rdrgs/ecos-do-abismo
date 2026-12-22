@@ -24,7 +24,7 @@ v.fill(52, 57, 3, 11, '#'); v.fill(52, 57, 8, 11, '.'); v.put(55, 11, 'D')  # mu
 v.fill(58, 62, 6, 7, '#')   # adarve sobre a poterna (linhas 8–11 livres: passagem de volta do portão)
 # torre de vigia (col. 61–68): é a arte pintada; a colisão (plinto, tábuas e piso da cabine) sai das medidas dela
 # no build_vila.gd (watchtower()), não do mapa: as tábuas não caem em linhas inteiras
-v.put(16, 11, 'k'); v.put(28, 11, 'v'); v.put(42, 11, 'v'); v.put(90, 11, 'p')
+v.put(16, 11, 'k'); v.put(36, 11, 'v'); v.put(48, 11, 'v'); v.put(90, 11, 'p')
 rooms['01_portoes'] = v
 # V2 Ruas de Lótus: 120 x 23 (linhas 0..22)
 v = G(120, -6, 28)

@@ -18,7 +18,7 @@
 >
 > **22/12 (diretrizes HK, seção 7):** a Âncora da Vila fica na **V1** (col. 16, chão 12, entre as casas), uma sala antes
 > da V2, que tem a porta do porão. A corrida até o Carrasco dá ~36 s jogando. O Partido do terraço B da V2 foi para a V1
-> (agora cols. 28 e 42), para a corrida ter só 2 inimigos na V2. Vale sobre o que está escrito abaixo.
+> (agora cols. 36 e 48, longe da Âncora), para a corrida ter só 2 inimigos na V2. Vale sobre o que está escrito abaixo.
 
 ## 1. O que a Vila é
 

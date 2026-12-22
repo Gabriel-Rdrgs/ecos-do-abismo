@@ -482,6 +482,8 @@ escurecida, com transparência.
    que mate. Ela cansa, mas não deve irritar.
 3. Na primeira passagem, o jogador **abre um atalho**: porta de um lado só, alavanca, ponte que desce, elevador. O
    atalho deixa a corrida em **~15–20 s**.
+   **Descansar é seguro:** parado ao lado da Âncora, nenhum inimigo vê, mira ou acerta o jogador (dev, 22/12). O
+   `tests/anchor_safe_check.gd` confere em todas as salas.
 4. A porta da arena mostra que é um chefe (grade, névoa, estátuas, etc.), para o jogador não entrar sem querer.
 5. **Áreas prontas (Fase 5, feita em 22/12, aprovada pelo dev).** Tempo do robô, só andando (uma pessoa: ~1,3x):
 
