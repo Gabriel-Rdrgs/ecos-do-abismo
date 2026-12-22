@@ -61,6 +61,51 @@ Animate this 2D painting from the first frame to the last frame as one continuou
 
 ---
 
+## Parte R: a visão das Ruínas, "a corrida do Veloz" (aprovada pelo dev, 22/12)
+História e planos em `docs/01_game_design/proposta_visao_ruinas.md`. Imagens montadas por `tools/cutscene/build_veloz.py`, em
+`assets/source/cutscenes/video/`. **Passo 1:** gerar as duas imagens. **Passo 2:** gerar os quatro vídeos (16:9, 8 s).
+
+### Passo 1: imagens (anexar `r_ref_colosso.jpg` e `v6_queda.jpg` nas duas)
+**R1, de costas para a luz** → salvar como `r1_costas.png`
+```
+Using the attached images as the exact reference for the character, costume and art style: a 16:9 hand-painted 2D illustration with dark ink outlines. One single stone giant in the foreground, seen from behind, from the waist up, slightly left of center: long pale stone hair, cracked stone pauldrons, heavy layered robe with worn gold trim. Far ahead of him, deep in a dark valley of ruined temples, a blinding white-gold burst of light with thin teal and orange cracks spreading in the sky, much smaller than him. He is almost a silhouette, only the edges of his hair, shoulders and robe are lit by the burst. In his lowered right hand, a tiny soft teal light. Cold greys, faded black, aged off-white, worn gold, one teal accent. Melancholic, huge, silent. No other characters, no weapon, no text, no border. 16:9.
+```
+
+**R2, os pés** → salvar como `r2_pes.png`
+```
+Using the attached images as the exact reference for the costume, stone skin and art style: a 16:9 hand-painted 2D illustration with dark ink outlines. Very low camera at ground level, side view. Only the lower legs and bare stone feet of one running giant are visible, moving to the right, the torn hem of a heavy stone-grey robe with worn gold trim swinging back. One foot is planted on cracked flagstones, the other is lifted behind. Right behind him, on the left, the ground is breaking apart and falling into a black abyss with a faint orange glow far below. Dust, dark night, cold light from the left. Cold greys, faded black, aged off-white, worn gold. Heavy, desperate. No face, no other characters, no text, no border. 16:9.
+```
+
+### Passo 2: vídeos
+| Vídeo | Primeiro quadro | Último quadro | Salvar como |
+|---|---|---|---|
+| R1 | `r1_costas.png` (a que você gerou) | não | `r1_costas.mp4` |
+| R2 | `r2_pes.png` (a que você gerou) | não | `r2_pes.mp4` |
+| R3 | `r3_punho.jpg` | não | `r3_punho.mp4` |
+| R4 | `r4_palma.jpg` | `r4_palma_fim.jpg` | `r4_palma.mp4` |
+
+**R1, ele vira as costas para a luz (8 segundos):**
+```
+Animate this 2D painting. Locked camera, no zoom, no cuts. The stone giant stands still for a moment, watching the distant burst of light. He looks down at the tiny teal light in his hand, slowly closes his stone fingers around it, then turns his shoulders away from the burst and starts to leave toward the right side of the frame. His hair and robe move in a strong hot wind coming from the light. Keep the exact hand-painted 2D look, the dark outlines and the costume unchanged. Heavy, sad, decided. No new characters, no text, no speech. 8 seconds.
+```
+
+**R2, a corrida (8 segundos):**
+```
+Animate this 2D painting. The camera travels sideways with the feet at the same speed, always at ground level, no cuts. The giant runs to the right with very heavy, slow, powerful strides. Each stone foot slams down on the flagstones, the ground cracks under it, and right after he leaves, that piece of ground breaks and falls into the black abyss behind him. Dust jumps at every step, the torn robe whips back. The collapse gets closer and closer to his heels but never reaches him. Keep the exact hand-painted 2D look and the dark outlines. No face visible, no new characters, no text, no speech. 8 seconds.
+```
+
+**R3, o punho contra o peito (8 segundos):**
+```
+Animate this 2D painting. Locked camera with a slight heavy running shake, no zoom, no cuts. The stone giant slowly closes the fingers of the hand on his chest around the small teal light and presses the fist against his heart, protecting it. Thin beams of teal light leak between the stone fingers. Dark cracks climb slowly from the wrist up the forearm and across the robe, small chips of stone fall. His chest rises and falls with deep, tired breaths. The other arm drops out of frame. Keep the exact hand-painted 2D look, the dark outlines and the costume unchanged. No face shown, no text, no speech. 8 seconds.
+```
+
+**R4, a mão pequena pega a luz (8 segundos), com primeiro e último quadro:**
+```
+Animate this 2D painting from the first frame to the last frame as one continuous shot. Locked camera, no zoom, no cuts, no dissolve. The giant stone hand is completely still, it is a statue. The small teal light rests on its palm, breathing softly. After two seconds, a tiny human-sized arm in a dark worn leather glove and a torn grey sleeve enters slowly from the right side, much smaller than the stone fingers. It hesitates, gently picks up the light, and withdraws the same way, taking the light with it. The teal glow leaves the stone hand, which stays empty and dark. Keep the exact hand-painted 2D look and the dark outlines. The stone hand never moves. No face, no other characters, no text, no speech. 8 seconds.
+```
+
+---
+
 ## Parte A: os três gestos da abertura
 São **edições** da mesma pintura, para o jogo dissolver uma na outra. Se a pose ou o enquadramento mudar entre elas, o truque aparece:
 peça sempre a partir da imagem anterior. Entregue em `assets/source/cutscenes/`.

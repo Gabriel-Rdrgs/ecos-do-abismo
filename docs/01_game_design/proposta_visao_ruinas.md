@@ -1,6 +1,6 @@
 # Proposta: a visão das Ruínas, refeita (22/12)
 
-> Pedido do dev: "refazer visão das Ruínas", no estilo da abertura nova. **Espera a aprovação do dev. Nada disto está no jogo.**
+> Pedido do dev: "refazer visão das Ruínas", no estilo da abertura nova. **✅ História aprovada pelo dev (22/12).** Falta a arte; ainda não está no jogo.
 
 ## 1. O problema
 A abertura nova já mostra a luz, o coração, o grito e a queda dos quatro Colossos. A visão atual conta a mesma coisa, com as mesmas
@@ -33,10 +33,11 @@ Das falas atuais ficam só as duas últimas. "Somos a pedra onde você pisa" é 
 sala 9 (a confirmar).
 
 ## 5. Arte e som
-- **Vídeos novos:** 4 (planos 1, 2, 3 e 6), com as imagens de partida montadas pelo agente quando der. Planos 4, 5 e 7: com o que já temos.
-- **Sons:** passos de pedra, estalos no braço, desabamento longo, a mão que pega a luz. O resto reaproveita a abertura.
-- Antes de gerar: conferir a roupa do Veloz contra a estátua dele no jogo.
+- **Vídeos novos:** R1 a R4 (planos 1, 2, 3 e 6), em `docs/05_ai_handoffs/prompts_arte_cutscenes_v2.md`, parte R; R1 e R2 pedem antes uma imagem. Planos 4, 5 e 7: com o que já temos.
+- **Sons** (AR1 a AR5, `prompts_audio.md`): passos de pedra, estalos no braço, desabamento longo, a mão que pega a luz. O resto reaproveita a abertura.
+- Conferido: o manto dele é o mesmo da estátua da sala 9.
 
-## 6. O que o dev decide
-1. A história: a corrida do Veloz (recomendado), ou a mesma história de hoje só no estilo novo?
-2. A frase das pedras vira inscrição na sala 9?
+## 6. Decisões
+1. ✅ A história é a corrida do Veloz.
+2. Em aberto: "Somos a pedra onde você pisa" vira inscrição na sala 9? E a mão de pedra que já sai do chão ao lado do altar pode ser a do
+   plano 7: seria aberta e virada para cima, com a palma vazia (precisa de arte).

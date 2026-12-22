@@ -704,6 +704,41 @@ A heavy torn cloak moving in a cold night wind on an open plain, heard from clos
 
 ---
 
+## AR. A visão das Ruínas: a corrida do Veloz (22/12)
+Gere 2 a 4 de cada; comece pelos ⭐. O coração, o grito, os ventos e o fundo do Abismo vêm da abertura.
+
+### AR1 ⭐. `AR1_visao_passo` · **1 s** · força 0,7
+Onde: planos 1 e 2 (gere 3 diferentes).
+```
+One single footstep of a colossal stone giant slamming onto old flagstones: huge deep thud, stone cracking under the weight, grit scattering. One step only. No music, no voice. 1 second.
+```
+
+### AR2 ⭐. `AR2_visao_desaba` · **8 s** · força 0,6
+Onde: planos 2 e 4: o chão caindo atrás dele.
+```
+Continuous collapse of a huge stone floor falling into a bottomless abyss, getting closer and louder: cracking slabs, heavy blocks tumbling, deep rumble below. No explosion, no music, no voice. 8 seconds.
+```
+
+### AR3. `AR3_visao_folego` · **6 s** · força 0,5
+Onde: plano 3: ele corre e respira.
+```
+Heavy tired breathing of an ancient stone giant while running: three deep slow breaths, hollow cavernous chest, faint rock creaking. Sad and determined, not a monster, not a growl. No words, no music. 6 seconds.
+```
+
+### AR4 ⭐. `AR4_visao_vira_pedra` · **4 s** · força 0,6
+Onde: plano 5: a mão se abre e vira pedra.
+```
+Living flesh slowly hardening into stone: dry creaking, fine cracks spreading, a last long grind, then stillness. Close and quiet. No impact, no music, no voice. 4 seconds.
+```
+
+### AR5 ⭐. `AR5_visao_pega_luz` · **3 s** · força 0,7
+Onde: plano 6: a luva pega a luz.
+```
+Soft leather glove gently lifting a small glowing glass object from dusty stone: faint cloth rustle, dust slipping, one delicate warm crystalline shimmer. Intimate, quiet. No music, no melody, no voice. 3 seconds.
+```
+
+---
+
 ## EV. Última Vigília (elite da Vila, 22/12)
 Ferro velho, cinza e fogo. Os demais (passo, apanhar) usam os do Vagante Partido.
 
