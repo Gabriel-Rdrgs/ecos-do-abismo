@@ -1,6 +1,6 @@
 # Elites por área: proposta (22/12)
 
-> **Estado: esperando a aprovação do dev.** Nada daqui está no jogo. Nomes e números são ponto de partida.
+> **Estado: aprovadas pelo dev em 22/12**, com arte e sons próprios (`prompts_arte_elites.md`; `prompts_audio.md`, EV e EG). Ainda não está no jogo. Nomes e números são ponto de partida.
 > Base: `diretrizes_hollow_knight.md` 1.9 (uma elite por área, guardando um prêmio), 4.3 (dano) e 11.2 (checklist).
 
 ## 1. O que é uma elite aqui
