@@ -167,7 +167,7 @@ func _refresh() -> void:
 
 ## Dano com os atributos de agora, postura e stamina do golpe leve (os números do CombatCalculator).
 func _numbers(weapon: WeaponData) -> String:
-	var light := CombatCalculator.calculate_physical_damage(_player.stats, weapon)
-	var heavy := CombatCalculator.calculate_heavy_damage(_player.stats, weapon)
+	var light := _player.memories.melee_damage(CombatCalculator.calculate_physical_damage(_player.stats, weapon))
+	var heavy := _player.memories.melee_damage(CombatCalculator.calculate_heavy_damage(_player.stats, weapon))
 	return "Dano %d (pesado %d)   Postura %d   Stamina %d" % [light, heavy,
 		roundi(CombatCalculator.calculate_posture_damage(false, weapon)), roundi(weapon.stamina_cost)]

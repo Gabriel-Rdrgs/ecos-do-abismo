@@ -162,6 +162,11 @@ func _run() -> void:
 	room.get_node("ParedeRachada1").set("secret_rect", Rect2i(0, 11, 4, 3))
 	niche_back(0, 11, 4, 3)
 	memory("SedeDaLamina", "sede_da_lamina", 1, 14)
+	# Coração de Eco (dev, 22/12): no alto da direita. Vigas e lajes até a linha 3, um cristal que cai em cima da última e, no fim,
+	# 6 tiles de vão (só com pulo + dash) até o nicho dentro do bloco do teto espelhado. Quem erra cai no salão.
+	falling_crystal(64, -2)
+	niche_back(50, 1, 6, 3)
+	memory("CoracaoDeEco", "coracao_de_eco", 52, 4)
 	crystals([[9, 14, false], [30, 14, false], [70, 14, false], [10, 0, true]])
 	finish("cavernas_06_espelhos.tscn", 72, fy(-4), fy(18))
 
@@ -189,6 +194,10 @@ func _run() -> void:
 	calamo_k8.set("unlock_flag", "calamo_cavernas_encontrado")
 	calamo_k8.set("shop_id", "calamo_cavernas")
 	lira_mark("lira_marca_4", mx(22), fy(47), 165.0, 40.0, 80.0)
+	# Fôlego Arcano (dev, 22/12): atrás da parede rachada do patamar da linha 25 (quebra com golpes).
+	room.get_node("ParedeRachada1").set("secret_rect", Rect2i(29, 22, 3, 3))
+	niche_back(29, 22, 3, 3)
+	memory("FolegoArcano", "folego_arcano", 30, 25)
 	crystals([[24, 13, false], [6, 22, false]], Color(0.65, 0.85, 1.0))
 	finish("cavernas_08_descida.tscn", 32, fy(-4), fy(49.5))
 	quit()

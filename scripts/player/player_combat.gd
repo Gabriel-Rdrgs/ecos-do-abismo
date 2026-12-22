@@ -169,6 +169,16 @@ func _release_light() -> void:
     var last := weapon.combo_length > 1 and combo_index >= weapon.combo_length - 1
     attack_cooldown_timer.wait_time = weapon.combo_end_recovery if last else weapon.recovery
     attack_started.emit(attack_direction)
+    _release_eco_wave()
+
+## Eco Transbordante: mana cheia e golpe leve de lado soltam uma onda curta de eco à frente.
+func _release_eco_wave() -> void:
+    var p := player as Player
+    var ratio := p.memories.strongest(&"full_mana_wave")
+    if ratio <= 0.0 or attack_direction.y != 0 or p.current_mana < p.max_mana:
+        return
+    var damage := p.memories.melee_damage(CombatCalculator.calculate_physical_damage(p.stats, weapon))
+    EcoWave.spawn(p, absf(_attack_shape.position.x) + _rect.size.x / 2.0, maxi(roundi(damage * ratio), 1))
 
 ## Golpe pesado: sempre de lado (no chão ou no ar), nunca quica. O dano entra no fim do preparo.
 func try_heavy_attack() -> void:
@@ -232,7 +242,7 @@ func has_armor(amount: int) -> bool:
 ## O golpe pesado afundou no chão: a onda curta sai da ponta da hitbox, rente ao chão.
 func _spawn_ground_wave() -> void:
     var tip := absf(_attack_shape.position.x) + _rect.size.x / 2.0
-    var damage := CombatCalculator.calculate_wave_damage(player.stats, weapon)
+    var damage := (player as Player).memories.melee_damage(CombatCalculator.calculate_wave_damage(player.stats, weapon))
     HeavyGroundWave.spawn(player, tip, weapon.wave_reach, damage, CombatCalculator.calculate_posture_damage(false, weapon))
 
 ## Andando no chão durante o golpe pesado: velocidade × heavy_move_factor.
@@ -308,6 +318,7 @@ func _on_attack_area_area_entered(area: Area2D) -> void:
         _crack_open(area.get_parent() as BreakableWall)
     var damage := CombatCalculator.calculate_heavy_damage(player.stats, weapon) if is_heavy \
         else CombatCalculator.calculate_physical_damage(player.stats, weapon)
+    damage = (player as Player).memories.melee_damage(damage)
     # o inimigo ajusta pelo atordoamento e pela afinidade (EnemyBase._on_hit); a postura vai junto.
     # Lâmina encantada (rito, sebo): o golpe leva uma parte extra de outro tipo (PlayerBuffs).
     var parts := { Damage.Type.PHYSICAL: damage }

@@ -39,11 +39,23 @@ enum Kind { SPELL, RELIC }
 @export var self_damage_type: Damage.Type = Damage.Type.SACRED
 
 @export_group("Relíquia")
-## Efeito multiplicador: eco_gain (Eco dos inimigos), stamina_regen, amber_heal, mana_cost (magias).
+## Efeito multiplicador: eco_gain (Eco dos inimigos), stamina_regen, amber_heal, mana_cost e spell_stamina (magias),
+## spell_damage e spell_size (projéteis de magia), melee_damage (golpes de arma).
 ## melee_mana (Sede da Lâmina): multiplica a mana por golpe da arma; duas não somam, vale a maior.
 ## amber_mana (Âmbar Arcano): mana que cada lasca devolve ao curar (soma, não multiplica).
+## parry_mana (Promessa do Parry): mana de um parry certo. full_mana_wave (Eco Transbordante): com a mana cheia, o golpe
+## leve de lado solta uma onda com esta fração do dano dele.
 @export var effect: StringName = &""
 @export var effect_value: float = 1.0
+## Outros efeitos da mesma relíquia (Coração de Eco: magia mais forte, projétil maior, golpe mais fraco).
+@export var more_effects: Dictionary[StringName, float] = {}
+
+## Todos os efeitos da relíquia: { efeito: valor }.
+func effects() -> Dictionary[StringName, float]:
+	var all: Dictionary[StringName, float] = more_effects.duplicate()
+	if effect != &"":
+		all[effect] = effect_value
+	return all
 
 ## Atende os requisitos de atributo para equipar?
 func meets_requirements(stats: PlayerStats) -> bool:

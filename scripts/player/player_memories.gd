@@ -72,13 +72,25 @@ func modifier(effect: StringName) -> float:
 func mana_cost(spell: MemoryData) -> int:
 	return roundi(spell.mana_cost * modifier(&"mana_cost"))
 
+## Quanto a magia custa de stamina agora (com o Fôlego Arcano, nada).
+func stamina_cost(spell: MemoryData) -> float:
+	return spell.stamina_cost * modifier(&"spell_stamina")
+
+## Dano de um golpe de arma com as relíquias (o Coração de Eco enfraquece).
+func melee_damage(damage: int) -> int:
+	return maxi(roundi(damage * modifier(&"melee_damage")), 1)
+
+## Dano de um projétil de magia com as relíquias.
+func spell_damage(damage: int) -> int:
+	return maxi(roundi(damage * modifier(&"spell_damage")), 1)
+
 ## Maior valor de um efeito que não acumula entre relíquias (0.0 se nenhuma equipada o tem). Ex.: melee_mana.
 func strongest(effect: StringName) -> float:
 	var best := 0.0
 	for id in equipped:
 		var data := MemoryCatalog.find(id)
-		if data != null and data.effect == effect:
-			best = maxf(best, data.effect_value)
+		if data != null:
+			best = maxf(best, float(data.effects().get(effect, 0.0)))
 	return best
 
 ## Magias equipadas, na ordem da troca.
@@ -151,8 +163,10 @@ func _on_changed() -> void:
 	_modifiers.clear()
 	for id in equipped:
 		var data := MemoryCatalog.find(id)
-		if data != null and data.kind == MemoryData.Kind.RELIC and data.effect != &"":
-			_modifiers[data.effect] = modifier(data.effect) * data.effect_value
+		if data != null and data.kind == MemoryData.Kind.RELIC:
+			var all := data.effects()
+			for effect: StringName in all:
+				_modifiers[effect] = modifier(effect) * all[effect]
 	var spells := equipped_spells()
 	_active_index = 0 if spells.is_empty() else _active_index % spells.size()
 	memories_changed.emit()

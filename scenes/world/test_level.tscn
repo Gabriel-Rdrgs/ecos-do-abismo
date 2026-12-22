@@ -120,6 +120,26 @@ memory_id = "lanca_cristalina"
 position = Vector2(1790, 212)
 memory_id = "coracao_de_ambar"
 
+[node name="SedeVoraz" parent="Memories" instance=ExtResource("16_mem")]
+position = Vector2(1850, 212)
+memory_id = "sede_voraz"
+
+[node name="EcoTransbordante" parent="Memories" instance=ExtResource("16_mem")]
+position = Vector2(1910, 212)
+memory_id = "eco_transbordante"
+
+[node name="CoracaoDeEco" parent="Memories" instance=ExtResource("16_mem")]
+position = Vector2(1970, 212)
+memory_id = "coracao_de_eco"
+
+[node name="FolegoArcano" parent="Memories" instance=ExtResource("16_mem")]
+position = Vector2(2030, 212)
+memory_id = "folego_arcano"
+
+[node name="PromessaDoParry" parent="Memories" instance=ExtResource("16_mem")]
+position = Vector2(2090, 212)
+memory_id = "promessa_do_parry"
+
 [node name="PlayerSpawn" type="Marker2D" parent="." unique_id=984575762]
 position = Vector2(80, 200)
 

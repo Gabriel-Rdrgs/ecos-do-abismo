@@ -651,14 +651,14 @@ ciclo (mais Alma por golpe, magia mais barata, magia mais forte). A **Sede da L�
 | Memória | Espaços | Efeito | Troca / custo | Onde (proposta) |
 |---|---|---|---|---|
 | **Sede da Lâmina** (aprovada) | 2 | cada golpe corpo a corpo que acerta **devolve mana**: leve 4, pesado 8, misericórdia 15 (não conta boneco de treino nem a Sombra) | ocupa 2 espaços | **Cavernas, K6**, atrás de parede rachada no beco do Golem (dev, 22/12: mais para frente que o Santuário) |
-| **Sede Voraz** | 3 | versão maior: leve 7, pesado 14, misericórdia 25. **Substitui** a Sede da Lâmina (não somam) | caro em espaços; achada tarde | prêmio de chefe opcional ou de elite (F3) |
-| **Coração de Eco** | 3 | magias **+30% de dano** e **projéteis 25% maiores** | golpes corpo a corpo **−10% de dano** | área F2/F3, atrás de desafio de plataforma |
+| **Sede Voraz** | 3 | versão maior: leve 7, pesado 14, misericórdia 26. **Substitui** a Sede da Lâmina (não somam) | caro em espaços; achada tarde | prêmio de chefe opcional ou de elite (F3); **pronta (22/12), falta o lugar** |
+| **Coração de Eco** | 3 | magias **+30% de dano** e **projéteis 25% maiores** | golpes corpo a corpo **−10% de dano** | **Cavernas, K6**, alto da direita, vigas + pulo com dash (feita 22/12) |
 | **Prece Breve** | 2 | magias custam **25% menos mana** | — (o custo é o espaço) | **Liriel, 900 de Eco** (feita 22/12) |
-| **Fôlego Arcano** | 1 | conjurar **não gasta stamina** | — | Cavernas ou Pântano |
-| **Eco Transbordante** | 2 | com a **mana cheia**, cada golpe leve solta uma pequena onda de eco à frente (alcance curto, 35% do dano do golpe) | a onda some quando a mana não está cheia (pede escolher entre gastar e guardar) | Vale ou Fortaleza |
-| **Promessa do Parry** (já listada) | 1 | parry certo devolve **10 de mana** | — | já planejada |
+| **Fôlego Arcano** | 1 | conjurar **não gasta stamina** | — | **Cavernas, K8**, atrás de parede rachada (feita 22/12) |
+| **Eco Transbordante** | 2 | com a **mana cheia**, cada golpe leve solta uma pequena onda de eco à frente (alcance curto, 35% do dano do golpe) | a onda some quando a mana não está cheia (pede escolher entre gastar e guardar) | Vale ou Fortaleza; **pronta (22/12), falta o lugar** |
+| **Promessa do Parry** (já listada) | 1 | parry certo devolve **10 de mana** | — | **Cálamo da Vila, 400 de Eco** (feita 22/12) |
 | **Âmbar Arcano** | 2 | ao usar uma Lasca de Âmbar, recupera também **20 de mana** (só se a cura acontecer) | — | **Elowen, 700 de Eco** (feita 22/12) |
-| **Voz Firme** | 1 | durante a conjuração, um golpe recebido **não interrompe** a magia (mas o dano entra) | — | Cidade Afundada |
+| **Voz Firme** | 1 | durante a conjuração, um golpe recebido **não interrompe** a magia (mas o dano entra) | — | ❓ **sem efeito hoje:** as magias saem na hora, não há o que interromper. Trocar o efeito ou esperar uma magia de conjuração longa (dev decide) |
 
 ### 13.3 Regras da família
 1. **A Sede da Lâmina é a única forma de ganhar mana fora do descanso**, junto com as suas irmãs (Sede Voraz, Promessa

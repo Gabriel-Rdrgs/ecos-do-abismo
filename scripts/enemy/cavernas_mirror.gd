@@ -23,8 +23,7 @@ func _on_area_entered(area: Area2D) -> void:
 	var spell := area as EcoProjectile
 	if not active or spell == null or spell.is_queued_for_deletion():
 		return
-	var amount := CombatCalculator.calculate_spell_damage(spell.caster_stats, spell.base_damage,
-		spell.intelligence_scaling, spell.faith_scaling)
+	var amount := spell.spell_damage()
 	var shot := CavernasReflectedShot.new()
 	shot.heading = -spell.heading.normalized() if spell.heading != Vector2.ZERO else Vector2(-spell.direction, 0)
 	shot.damage = amount

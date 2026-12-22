@@ -1,15 +1,35 @@
 # O que falta gerar (22/12/2026)
 
-**Pendente:** I3, o ícone do Âmbar Arcano (hoje há um provisório desenhado em código, e funciona).
+**Pendente:** I4 a I8, os ícones das relíquias novas (hoje há provisórios desenhados em código, e funcionam).
 
-### I3. Ícone do Âmbar Arcano — `ambar_arcano.jpg`
+### I4. Ícone de Fôlego Arcano — `folego_arcano.jpg`
 ```
-Game inventory icon, hand-painted dark fantasy style. A single rough shard of dark golden amber, cracked down the middle, and trapped inside it a small swirling wisp of spectral teal light, like a memory that refuses to go out; the teal glow leaks through the crack and tints the amber edges. Ancient, quiet, melancholic. Single centered object filling most of the frame, bold clean silhouette readable at 64x64 pixels, no frame, no text, no hands. Palette: deep worn amber gold, burnt orange shadows, spectral teal glow (#3FE0D0). Plain flat solid dark grey background (#2a2a2e) for easy cutout. Square 1:1.
+Game inventory icon, hand-painted dark fantasy style. A single small ancient reliquary of tarnished silver shaped like two folded lungs or closed wings, slightly open in the middle, exhaling one thin spiraling breath of spectral teal light that curls upward. Ancient, quiet, melancholic. Palette: aged silver-grey, faded black, spectral teal glow (#3FE0D0). Single centered object filling most of the frame, bold clean silhouette readable at 64x64 pixels, no frame, no text, no hands. Plain flat solid dark grey background (#2a2a2e) for easy cutout. Square 1:1.
+```
+
+### I5. Ícone de Coração de Eco — `coracao_de_eco.jpg`
+```
+Game inventory icon, hand-painted dark fantasy style. A single heart carved from dark cracked crystal, not anatomical, not a cute symbol, bound by two worn bands of dull gold; strong spectral teal light burns inside and escapes through the cracks. Ancient, sorrowful, powerful. Palette: near-black crystal, worn gold, spectral teal glow (#3FE0D0). Single centered object filling most of the frame, bold clean silhouette readable at 64x64 pixels, no frame, no text, no hands. Plain flat solid dark grey background (#2a2a2e) for easy cutout. Square 1:1.
+```
+
+### I6. Ícone de Promessa do Parry — `promessa_do_parry.jpg`
+```
+Game inventory icon, hand-painted dark fantasy style. Two broken old sword blades crossed and frozen at the exact moment of contact, tied together at the crossing point by a frayed ribbon of aged off-white cloth, with one small white-gold spark where the metals touch. Solemn, quiet. Palette: cold grey steel, aged off-white, worn gold spark. Single centered object filling most of the frame, bold clean silhouette readable at 64x64 pixels, no frame, no text, no hands. Plain flat solid dark grey background (#2a2a2e) for easy cutout. Square 1:1.
+```
+
+### I7. Ícone de Sede Voraz — `sede_voraz.jpg`
+```
+Game inventory icon, hand-painted dark fantasy style. A single jagged black dagger blade pointing down, with a hungry crack along its length like an open mouth, drinking thick spectral teal liquid light that climbs up the blade from a small pool below. Menacing, greedy, ancient. Palette: black iron, cold grey, intense spectral teal glow (#3FE0D0). Single centered object filling most of the frame, bold clean silhouette readable at 64x64 pixels, no frame, no text, no hands. Plain flat solid dark grey background (#2a2a2e) for easy cutout. Square 1:1.
+```
+
+### I8. Ícone de Eco Transbordante — `eco_transbordante.jpg`
+```
+Game inventory icon, hand-painted dark fantasy style. A single old chalice of worn dull gold, chipped rim, overflowing with thick spectral teal liquid light that spills in long drips down the sides. Abandoned altar mood, melancholic. Palette: worn gold, mineral brown shadows, spectral teal glow (#3FE0D0). Single centered object filling most of the frame, bold clean silhouette readable at 64x64 pixels, no frame, no text, no hands. Plain flat solid dark grey background (#2a2a2e) for easy cutout. Square 1:1.
 ```
 
 ---
 
-**Tudo daqui chegou.** Por último (22/12), a música M11 (`tools/audio/build_music.py`) e os ícones I1 e I2
+**Tudo daqui chegou.** Por último (22/12), o ícone I3 (Âmbar Arcano). Antes, a música M11 (`tools/audio/build_music.py`) e os ícones I1 e I2
 (`tools/art/process_art.py`, SHOP_ICONS). Antes, as vozes dos NPCs VN1–VN8 (`tools/audio/build_npc_voices.py`; o passo a passo do
 ElevenLabs, as descrições e os textos estão no histórico do Git deste arquivo, commit 40ccab0: use-os como modelo para um
 NPC novo) e o ícone E5 (`tools/art/build_last_echoes.py`). Antes, as Três Batidas: figuras B1 e B2 (`tools/art/build_lost_vagante.py`) e a batida C20

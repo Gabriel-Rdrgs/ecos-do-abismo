@@ -803,7 +803,13 @@ SHOP_ICONS = {
     "gume_de_eco": "memorias",
     "sede_da_lamina": "memorias",
     "prece_breve": "memorias",
-    # "ambar_arcano": "memorias",  # I3: ligar quando chegar assets/source/icones_loja/ambar_arcano.jpg
+    "ambar_arcano": "memorias",
+    # estes cinco: provisórios desenhados em código até a imagem chegar (I4 a I8); sem ela, são pulados
+    "folego_arcano": "memorias",
+    "coracao_de_eco": "memorias",
+    "promessa_do_parry": "memorias",
+    "sede_voraz": "memorias",
+    "eco_transbordante": "memorias",
     # objetos dos arcos (aba Objetos do inventário)
     "cinza_do_incensario": "objetos",
     "frasco_de_cristal": "objetos",

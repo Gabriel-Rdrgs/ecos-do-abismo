@@ -108,6 +108,9 @@ m.box(64, 67, 14, 19)          # descida para K8
 m.box(0, 13, 5, 6, '#'); m.put(1, 4, 'h')   # prateleira do Último Eco (Fase 6): pulo + dash da viga da linha 5
 m.put(36, 13, 'w'); m.put(48, 13, 'c'); m.put(10, 13, 'g'); m.put(60, 13, 'c')
 m.put(30, 13, 'p')
+if m.g[(4, 11)] != 'B': m.box(0, 4, 7, 10, '#'); m.box(0, 3, 11, 13); m.box(4, 4, 11, 13, 'B')   # Sede da Lâmina
+m.box(56, 71, -2, -1); m.box(50, 55, 1, 3)                          # Coração de Eco: o alto da direita e o nicho
+m.plat(69, 71, 11); m.plat(65, 67, 8, '='); m.plat(69, 71, 5); m.plat(62, 65, 3, '=')
 maps['06_espelhos'] = m
 
 # K7 Coração Refletido: 56 x 18 (arena do chefe)
@@ -130,6 +133,7 @@ for k, y in enumerate(range(4, 44, 3)):
 m.box(12, 19, 46, 51, 'Z')     # gelo: fim da linha (Cidade Afundada, depois)
 m.put(26, 45, 'a'); m.put(6, 45, 'l')
 m.put(3, 3, 'p')
+m.box(28, 31, 20, 24, '#'); m.box(28, 28, 22, 24, 'B'); m.box(29, 31, 22, 24)              # Fôlego Arcano atrás da parede rachada
 maps['08_descida'] = m
 
 os.makedirs(OUT, exist_ok=True)

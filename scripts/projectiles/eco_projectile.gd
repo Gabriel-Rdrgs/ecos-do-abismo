@@ -34,6 +34,8 @@ var direction: int = 1
 ## Inclinação ao sair, em graus (o leque usa -12, 0, 12). Negativo = para cima.
 var angle: float = 0.0
 var caster_stats: PlayerStats
+## Relíquias do conjurador (Coração de Eco): multiplica o dano.
+var damage_multiplier: float = 1.0
 ## Saiu dano numa HurtBox (o PlayerMagic escuta: magia enche a lasca de âmbar pela metade).
 signal damage_dealt(amount: int, target: Area2D)
 ## Direção do voo (calculada no _ready a partir de direction e angle; o homing gira ela).
@@ -42,6 +44,11 @@ var heading: Vector2 = Vector2.RIGHT
 var _has_hit: bool = false
 ## Alvos já acertados (só importa com pierce).
 var _hit_targets: Array[Area2D] = []
+
+## Dano deste projétil com os atributos e as relíquias de quem conjurou.
+func spell_damage() -> int:
+	var damage := CombatCalculator.calculate_spell_damage(caster_stats, base_damage, intelligence_scaling, faith_scaling)
+	return maxi(roundi(damage * damage_multiplier), 1)
 
 func _ready() -> void:
 	body_entered.connect(_on_body_entered)
@@ -95,9 +102,7 @@ func _on_area_entered(area: Area2D) -> void:
 		return
 	_hit_targets.append(area)
 
-	var final_damage := CombatCalculator.calculate_spell_damage(
-		caster_stats, base_damage, intelligence_scaling, faith_scaling
-	)
+	var final_damage := spell_damage()
 	(area as HurtBox).take_damage(final_damage, global_position, 0.0, false, damage_type)
 	damage_dealt.emit(final_damage, area)
 	if pierce:

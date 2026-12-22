@@ -243,7 +243,7 @@ As relíquias já existem (Memórias: Olhar Faminto, Fôlego do Colosso, Coraç�
 | Relíquia | Espaços | Efeito | Estado |
 |---|---|---|---|
 | **Sede da Lâmina** (ideia do dev) | 2 | **cada golpe físico que acerta devolve mana**: leve 4, pesado 8, misericórdia 15; golpe no dummy de treino não conta. Com a espada, ~6 golpes = 1 Dardo de Eco | ✅ (números ajustáveis no playtest) |
-| Promessa do Parry | 1 | parry certo devolve 10 de mana | |
+| Promessa do Parry | 1 | parry certo devolve 10 de mana | ✅ (22/12, Cálamo da Vila) |
 | Lâmina Paciente | 1 | golpe pesado em inimigo atordoado dá +30% de dano | |
 | Passo de Cinza | 1 | o dash passa **por dentro** de inimigos (sem empurrar) | |
 | Coração de Âmbar, Olhar Faminto | 2 / 1 | já existem; entram nas áreas novas (Cripta do Limiar, Galeria) | ✅ |

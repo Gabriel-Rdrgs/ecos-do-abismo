@@ -12,9 +12,19 @@
 - **Sombra do Eco desfazendo-se (SB8):** tira guardada em `assets/source/sombra/` para a Fase 3.
 - `processar_garra.py` agora mantém as linhas que vêm depois da "cling".
 
+### Build mágica — o resto da família (22/12)
+- **Fôlego Arcano** (1 espaço): conjurar não gasta stamina. Cavernas, Descida Fria (K8), atrás de uma parede rachada.
+- **Coração de Eco** (3 espaços): magias +30% de dano e projéteis 25% maiores; golpes de arma −10%. Cavernas, Salão dos
+  Espelhos (K6): subida nova no alto da direita, que termina num vão que só se passa com pulo + dash.
+- **Promessa do Parry** (1 espaço): parry certo devolve 10 de mana. 400 de Eco, no Cálamo da Vila.
+- **Sede Voraz** (3 espaços, 7 / 14 / 26 de mana por golpe com a espada, não soma com a Sede) e **Eco Transbordante** (2 espaços, onda de
+  eco no golpe leve com a mana cheia): prontas, esperando o lugar delas em áreas futuras. As cinco estão na sala de teste.
+- **Voz Firme ficou de fora:** nossas magias saem na hora, e um golpe não tem o que interromper. O dev decide.
+- O espelho do Prisma devolve a magia com o dano reforçado pelas relíquias. Teste: `magic_family_check.gd`. Ícones provisórios (I4 a I8).
+
 ### Build mágica — Âmbar Arcano (22/12)
 - Relíquia nova, 2 espaços, 700 de Eco na loja da Elowen: **cada Lasca que cura devolve também 20 de mana**. Cura
-  interrompida não devolve. Ícone provisório (I3 em `prompts_faltando.md`).
+  interrompida não devolve. Ícone definitivo do dev.
 - Ícones definitivos (dev) da Sede da Lâmina e da Prece Breve.
 
 ### Música da visão das Cavernas (22/12)

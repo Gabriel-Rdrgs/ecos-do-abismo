@@ -103,7 +103,7 @@ func _run() -> void:
 const CAV := "res://scenes/world/cavernas/"
 ## Sala -> [quantos cristais que caem, quantos trechos de cortantes].
 const ROOMS := {"cavernas_01_galeria": [1, 0], "cavernas_04_laboratorio": [2, 0], "cavernas_05_criptas": [1, 1],
-	"cavernas_06_espelhos": [0, 2]}
+	"cavernas_06_espelhos": [1, 2]}
 
 func _check_rooms() -> void:
 	for room_name: String in ROOMS:

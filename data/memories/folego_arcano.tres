@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="MemoryData" format=3]
+
+[ext_resource type="Script" path="res://scripts/systems/memory_data.gd" id="1_mem"]
+[ext_resource type="Texture2D" path="res://assets/ui/memorias/icone_folego_arcano.png" id="3_icon"]
+
+[resource]
+script = ExtResource("1_mem")
+id = "folego_arcano"
+display_name = "Fôlego Arcano"
+kind = 1
+icon = ExtResource("3_icon")
+slot_cost = 1
+description = "Relíquia. Conjurar magias não gasta stamina."
+lore = "Os Oráculos respiravam uma vez por dia. O resto do ar, eles guardavam para as palavras."
+effect = &"spell_stamina"
+effect_value = 0.0

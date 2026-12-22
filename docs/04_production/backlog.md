@@ -271,7 +271,10 @@ Uma fase por sessão, nesta ordem. Fases 1 e 2: bateria completa antes do commit
 - [x] Vila: Âncora do Carrasco na V1 e beirais que flutuavam depois de quebrar a parede (V2, V4) — 22/12; `breakable_walls_check.gd`
 - [x] Build mágica: Âmbar Arcano (22/12), 700 de Eco na Elowen
 - [x] Build mágica: Prece Breve (22/12), 900 de Eco na Liriel
-- [ ] Build mágica (seção 13), o resto da família (Sede Voraz, Coração de Eco, Fôlego Arcano, Eco Transbordante, Voz Firme), uma de cada vez com o dev
+- [x] Build mágica, o resto da família (22/12): Fôlego Arcano (K8), Coração de Eco (K6), Promessa do Parry (Cálamo da Vila); Sede Voraz e Eco Transbordante prontas, sem lugar ainda
+- [ ] Dar lugar à Sede Voraz (elite ou chefe opcional, F3) e ao Eco Transbordante (Vale ou Fortaleza)
+- [ ] Dev: Voz Firme não tem efeito hoje (as magias saem na hora): escolher outro efeito ou deixar para depois
+- [ ] Ícones I4 a I8 (`prompts_faltando.md`)
 - [ ] Revisar as áreas prontas com os pilares 1.16–1.25 (fronteiras entre áreas, fechadura que mostra a chave, "se travar aqui...", Âncora escondida por área)
 
 ---
