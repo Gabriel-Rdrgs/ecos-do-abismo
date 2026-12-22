@@ -50,7 +50,7 @@ Os **chefes** também falam ao cair, e não no meio da luta: eles não voltam, e
 ### Vestígios: nome novo e objetivos (dev, 22/12)
 A aba passou a se chamar **Vestígios**. Cada inimigo tem um **objetivo**; cumprido, abre uma segunda lembrança e uma
 segunda dica. Isto substitui a regra antiga "não há contador". Chefes não voltam, então o objetivo deles não é de luta.
-**As segundas frases e dicas esperam a aprovação do dev** (dicas: `tip2` em `scripts/systems/fallen_memories.gd`).
+Objetivos e segundas lembranças **aprovados pelo dev** (22/12). Dicas: `tip` e `tip2` em `scripts/systems/fallen_memories.gd`.
 
 | Inimigo | Objetivo | Segunda lembrança |
 |---|---|---|
