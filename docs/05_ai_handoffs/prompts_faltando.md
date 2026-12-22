@@ -1,6 +1,11 @@
 # O que falta gerar (22/12/2026)
 
-**Nada pendente.** O próximo pedido de arte ou som entra aqui.
+**Pendente:** I1, o ícone da Sede da Lâmina (hoje há um provisório desenhado em código, e funciona).
+
+### I1. Ícone da Sede da Lâmina — `sede_da_lamina.jpg`
+```
+Game inventory icon, hand-painted dark fantasy style. A worn steel longsword blade pointing straight down, its tip touching a small round pool of glowing spectral teal liquid light; the light climbs up inside the blade through thin cracks, as if the steel were drinking it. Tarnished brass crossguard, old leather grip. Quiet, thirsty, melancholic. Single centered object, clean readable silhouette at 64x64 pixels, no frame, no text, no hands. Palette: cold grey steel, spectral teal glow (#3FE0D0), worn gold, faded black. Plain flat solid dark grey background (#2a2a2e) for easy cutout. Square 1:1.
+```
 
 ---
 

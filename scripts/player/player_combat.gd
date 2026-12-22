@@ -64,6 +64,8 @@ var _side_offset: Vector2
 var _side_size: Vector2
 ## Cada golpe para baixo quica no máximo uma vez (mesmo acertando dois inimigos).
 var _pogo_used: bool = false
+## Este golpe já devolveu mana (Sede da Lâmina: uma vez por golpe, mesmo acertando vários).
+var _mana_given: bool = false
 ## Último inimigo em que quicou neste salto (0 = nenhum). Zera ao tocar o chão.
 var _last_pogo_enemy: int = 0
 ## O golpe atual é o pesado (do preparo até o fim da recuperação).
@@ -147,6 +149,7 @@ func try_attack() -> void:
     is_heavy = false
     attack_direction = _read_attack_direction()
     _pogo_used = false
+    _mana_given = false
     var continues := weapon.combo_length > 1 and combo_index < weapon.combo_length - 1 \
         and Time.get_ticks_msec() <= _combo_until
     combo_index = combo_index + 1 if continues else 0
@@ -183,6 +186,7 @@ func try_heavy_attack() -> void:
     _combo_until = 0 # o pesado quebra o combo
     attack_direction = Vector2i(player.facing_direction, 0)
     _pogo_used = true
+    _mana_given = false
     update_attack_area_direction()
     _windup_timer.start(heavy_windup)
     heavy_windup_started.emit()
@@ -325,6 +329,9 @@ func _on_attack_area_area_entered(area: Area2D) -> void:
             for amount: int in parts.values():
                 dealt += amount
             (player as Player).amber.add_charge(dealt)
+            if not _mana_given and not area.owner is EcoShade: # Sede da Lâmina; a Sombra não dá mana
+                _mana_given = true
+                (player as Player).gain_melee_mana(weapon.mana_heavy if is_heavy else weapon.mana_light)
         GameFeel.hitstop(heavy_hit_stop_time if is_heavy else hit_stop_time)
         GameFeel.shake(heavy_shake if is_heavy else hit_shake, 0.18 if is_heavy else 0.12)
     else:

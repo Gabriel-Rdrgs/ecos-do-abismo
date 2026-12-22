@@ -40,6 +40,7 @@ enum Kind { SPELL, RELIC }
 
 @export_group("Relíquia")
 ## Efeito multiplicador: eco_gain (Eco dos inimigos), stamina_regen, amber_heal.
+## melee_mana (Sede da Lâmina): multiplica a mana por golpe da arma; duas não somam, vale a maior.
 @export var effect: StringName = &""
 @export var effect_value: float = 1.0
 

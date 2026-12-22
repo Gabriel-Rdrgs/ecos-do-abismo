@@ -12,6 +12,14 @@
 - **Sombra do Eco desfazendo-se (SB8):** tira guardada em `assets/source/sombra/` para a Fase 3.
 - `processar_garra.py` agora mantém as linhas que vêm depois da "cling".
 
+### Build mágica — Sede da Lâmina (22/12)
+- Relíquia nova, 2 espaços: **cada golpe de arma que acerta um inimigo devolve mana**. Espada: 4 no leve, 8 no pesado,
+  15 na misericórdia. Lâminas Gêmeas 3 / 6 / 15 e Machado 7 / 11 / 15, para render parecido por segundo de luta.
+- Uma vez por golpe, mesmo acertando vários; boneco de treino e Sombra do Eco não dão. A barra de mana brilha.
+- Fica no **Salão dos Espelhos** (Cavernas, K6), no fim do beco do Golem, atrás de uma parede rachada (dev: um pouco mais
+  para frente no jogo).
+- Ícone provisório, à espera do definitivo (I1 em `prompts_faltando.md`).
+
 ### Vozes de todos os NPCs e ícone do Último Eco (22/12)
 - Elowen, Cálamo, Nara, Dália, Vigia, moradores da Vila e os Vagantes das Três Batidas agora murmuram, seis sons cada.
   Dália, Vigia e moradores soam **abafados**, porque falam atrás de portas.

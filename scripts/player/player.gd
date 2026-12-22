@@ -3,6 +3,8 @@ class_name Player
 
 signal hp_changed(current: int, maximum: int)
 signal stamina_changed(current: float, maximum: float)
+## A Sede da Lâmina devolveu mana (a barra da HUD pulsa).
+signal mana_gained(amount: int)
 signal mana_changed(current: int, maximum: int)
 ## Eco carregado (o "dinheiro/experiência" do jogo). Cai na sombra ao morrer.
 signal eco_changed(amount: int)
@@ -475,6 +477,15 @@ func set_mana_capped(capped: bool) -> void:
 	max_mana = _capped_max_mana()
 	_set_mana(current_mana)
 	mana_cap_changed.emit(capped)
+
+## Mana por um golpe que acertou um inimigo (`base` é da arma): só com a Sede da Lâmina ou uma irmã dela
+## equipada. Respeita a mana máxima de agora (2/3 com a Sombra do Eco viva).
+func gain_melee_mana(base: int) -> void:
+	var amount := mini(roundi(base * memories.strongest(&"melee_mana")), max_mana - current_mana)
+	if amount <= 0 or is_dead:
+		return
+	_set_mana(current_mana + amount)
+	mana_gained.emit(amount)
 
 func _set_mana(value: int) -> void:
 	current_mana = clampi(value, 0, max_mana)

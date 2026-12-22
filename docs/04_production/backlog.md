@@ -266,7 +266,8 @@ Uma fase por sessão, nesta ordem. Fases 1 e 2: bateria completa antes do commit
 - [x] Vozes dos NPCs: as 8 no jogo (22/12). Dev: ouvir e dizer se alguma está alta, longa ou abafada demais
 - [x] Fase 7A: Quem Eles Foram, agora **Vestígios**, com objetivos (22/12) — 12 lembranças, aba no inventário e 3 comentários da Elowen
 - [ ] Fase 7C: O Chamado do Sino (aprovado 22/12) — depois do Pântano, com a arte da Ilma
-- [ ] Build mágica (seção 13): Sede da Lâmina primeiro (já aprovada em 16/12), depois a família (Sede Voraz, Coração de Eco, Prece Breve, Fôlego Arcano, Eco Transbordante, Âmbar Arcano, Voz Firme), uma de cada vez com o dev
+- [x] Build mágica: Sede da Lâmina (22/12), no Salão dos Espelhos (K6). Dev: calibrar a mana jogando
+- [ ] Build mágica (seção 13), o resto da família (Sede Voraz, Coração de Eco, Prece Breve, Fôlego Arcano, Eco Transbordante, Âmbar Arcano, Voz Firme), uma de cada vez com o dev
 - [ ] Revisar as áreas prontas com os pilares 1.16–1.25 (fronteiras entre áreas, fechadura que mostra a chave, "se travar aqui...", Âncora escondida por área)
 
 ---
@@ -327,7 +328,7 @@ Uma fase por sessão, nesta ordem. Fases 1 e 2: bateria completa antes do commit
 - [ ] Refatorar a espada para `WeaponData` (sem mudar o jogo; renomear as misericórdias para chão/voador/chefe)
 - [ ] Machado do Carrasco (Vila, com o mini-chefe Carrasco) e Lâminas Gêmeas (Cavernas, com o Lapidário): prompts de arte, integração
 - [ ] Magias que não são tiro (seção 4): uma por escola para começar
-- [ ] Relíquia Sede da Lâmina: golpe físico devolve mana (seção 5)
+- [x] Relíquia Sede da Lâmina: golpe físico devolve mana (seção 5) — 22/12
 - [ ] Marta, a Afinadora (`npcs_interativos.md` §1.5): encontro e quest nas Cavernas (Mina dos Lapidários), lugar no Santuário, afinação +1..+5 (`WeaponData` + `CombatCalculator`), item Lasca de Eco espalhado em lugares de backtracking
 - [x] Decidir a proposta de NPCs que participam (`docs/01_game_design/npcs_interativos.md`): aprovada em 19/12
 - [ ] Cássia: teste nas Cavernas (luta interrompida na metade, flag de encontro)

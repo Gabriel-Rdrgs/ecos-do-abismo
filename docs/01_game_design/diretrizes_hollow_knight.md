@@ -647,7 +647,7 @@ ciclo (mais Alma por golpe, magia mais barata, magia mais forte). A **Sede da L�
 ### 13.2 A família (nomes provisórios, números iniciais; o dev aprova cada peça antes de entrar)
 | Memória | Espaços | Efeito | Troca / custo | Onde (proposta) |
 |---|---|---|---|---|
-| **Sede da Lâmina** (aprovada) | 2 | cada golpe corpo a corpo que acerta **devolve mana**: leve 4, pesado 8, misericórdia 15 (não conta boneco de treino nem a Sombra) | ocupa 2 espaços cedo no jogo | Ruínas ou Santuário, em caminho opcional (é a porta de entrada da build) |
+| **Sede da Lâmina** (aprovada) | 2 | cada golpe corpo a corpo que acerta **devolve mana**: leve 4, pesado 8, misericórdia 15 (não conta boneco de treino nem a Sombra) | ocupa 2 espaços | **Cavernas, K6**, atrás de parede rachada no beco do Golem (dev, 22/12: mais para frente que o Santuário) |
 | **Sede Voraz** | 3 | versão maior: leve 7, pesado 14, misericórdia 25. **Substitui** a Sede da Lâmina (não somam) | caro em espaços; achada tarde | prêmio de chefe opcional ou de elite (F3) |
 | **Coração de Eco** | 3 | magias **+30% de dano** e **projéteis 25% maiores** | golpes corpo a corpo **−10% de dano** | área F2/F3, atrás de desafio de plataforma |
 | **Prece Breve** | 2 | magias custam **25% menos mana** | — (o custo é o espaço) | loja (cara) |
@@ -667,7 +667,8 @@ ciclo (mais Alma por golpe, magia mais barata, magia mais forte). A **Sede da L�
    mágica completa (Sede + Coração de Eco + Prece Breve = 7 espaços) deve conjurar **1 magia a cada 3–4 golpes**. Mais
    que isso quebra o jogo; menos que isso não vale a pena.
 5. Cada arma muda a Sede de jeito diferente: as Lâminas Gêmeas batem muito (enchem rápido, com números por golpe
-   menores: leve 2), o machado bate pouco (leve 6). Ajustar na hora de implementar, pelo mesmo princípio da cura: o
+   menores), o machado bate pouco (maiores). **Feito (22/12):** Lâminas 3 / 6, espada 4 / 8, machado 7 / 11, ~9 de mana
+   por segundo nas três. Ajustar na hora de implementar, pelo mesmo princípio da cura: o
    **tempo** de luta para encher deve ser parecido nas três armas.
 
 ### 13.4 Outras famílias (para planejar depois, uma proposta por vez)

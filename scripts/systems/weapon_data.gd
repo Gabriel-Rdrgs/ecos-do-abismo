@@ -36,6 +36,13 @@ const DEFAULT_ID := &"espada_longa_cinzenta"
 ## Escala do dano fixo de sebos por golpe (espada 1,0; machado 1,4; lâminas 0,6), equilibrando DPS de sebo.
 @export var enchant_flat_scale: float = 1.0
 
+@export_group("Mana por golpe")
+## Mana devolvida por golpe que acerta um inimigo, só com a Sede da Lâmina equipada (PlayerCombat, PlayerMercy).
+## Ajustado pelo TEMPO: batendo sem parar, as três armas devolvem ~9 de mana por segundo.
+@export var mana_light: int = 4
+@export var mana_heavy: int = 8
+@export var mana_mercy: int = 15
+
 @export_group("Golpe leve")
 @export var stamina_cost: float = 12.0
 ## Preparo (s) do golpe leve antes de a lâmina sair (espada: 0, sai na hora).

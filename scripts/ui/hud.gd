@@ -83,6 +83,7 @@ func connect_to_player(player: Player) -> void:
 	player.hp_changed.connect(_on_hp_changed)
 	player.stamina_changed.connect(_on_stamina_changed)
 	player.mana_changed.connect(_on_mana_changed)
+	player.mana_gained.connect(func(_amount: int) -> void: mana_bar.flash()) # Sede da Lâmina
 	player.eco_changed.connect(_on_eco_changed)
 	player.amber.shards_changed.connect(_on_shards_changed)
 	player.amber.raw_changed.connect(_on_raw_changed)

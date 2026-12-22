@@ -158,7 +158,11 @@ func _run() -> void:
 	# até a ponta livre e um pulo por cima dos cristais cortantes. Quem erra cai no chão do Golem e sobe de novo.
 	cutting_crystals(4, 5, 2)
 	last_echo("cavernas_espelhos", 1)
-	crystals([[6, 14, false], [30, 14, false], [70, 14, false], [10, 0, true]])
+	# Sede da Lâmina (dev, 22/12): no fim do beco do Golem, atrás de uma parede rachada (quebra com golpes).
+	room.get_node("ParedeRachada1").set("secret_rect", Rect2i(0, 11, 4, 3))
+	niche_back(0, 11, 4, 3)
+	memory("SedeDaLamina", "sede_da_lamina", 1, 14)
+	crystals([[9, 14, false], [30, 14, false], [70, 14, false], [10, 0, true]])
 	finish("cavernas_06_espelhos.tscn", 72, fy(-4), fy(18))
 
 	# K7. Coração Refletido: arena do Cristal Vivo. Cai-se pelo canto direito; a parede lisa da direita sobe

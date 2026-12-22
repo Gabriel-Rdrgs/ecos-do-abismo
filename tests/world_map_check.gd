@@ -77,10 +77,10 @@ func _check_visits() -> void:
 	check((gm.get("mapped_rooms") as Array).has(PRACA), "as passadas a limpo também")
 
 	var inv: Node = current_scene.find_children("InventoryScreen", "", true, false)[0]
-	inv.call("open", current_scene.get_node("Player"), 3) # Habilidades, a aba antes do Mapa
+	inv.call("open", current_scene.get_node("Player"), 4) # Vestígios, a aba antes do Mapa
 	await process_frame
 	var map: Node = inv.get("map_panel")
-	check(inv.get_node("Inventory").visible and not map.visible, "o inventário abre na aba pedida (Habilidades)")
+	check(inv.get_node("Inventory").visible and not map.visible, "o inventário abre na aba pedida (Vestígios)")
 	var ev := InputEventAction.new()
 	ev.action = &"switch_item"
 	ev.pressed = true

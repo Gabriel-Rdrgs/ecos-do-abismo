@@ -68,6 +68,15 @@ func equip_block_reason(id: String) -> String:
 func modifier(effect: StringName) -> float:
 	return float(_modifiers.get(effect, 1.0))
 
+## Maior valor de um efeito que não acumula entre relíquias (0.0 se nenhuma equipada o tem). Ex.: melee_mana.
+func strongest(effect: StringName) -> float:
+	var best := 0.0
+	for id in equipped:
+		var data := MemoryCatalog.find(id)
+		if data != null and data.effect == effect:
+			best = maxf(best, data.effect_value)
+	return best
+
 ## Magias equipadas, na ordem da troca.
 func equipped_spells() -> Array[MemoryData]:
 	var spells: Array[MemoryData] = []
