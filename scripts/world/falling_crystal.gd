@@ -20,6 +20,8 @@ enum State { HANGING, WARNING, FALLING, BROKEN }
 const BASE_ART: Texture2D = preload("res://assets/sprites/world/cavernas/cristal_que_cai_base.png")
 const CRYSTAL_ART: Texture2D = preload("res://assets/sprites/world/cavernas/cristal_que_cai.png")
 const ART_SCALE := 0.5
+## Quanto o topo do cristal fica abaixo do teto (px): escondido atrás da pedra da base.
+const CRYSTAL_TOP := 12.0
 const DANGER := Color(0.95, 0.42, 0.22)
 
 ## Aviso antes de cair (diretrizes: 0,6 s).
@@ -49,7 +51,7 @@ var _crystal_height: float
 
 func _ready() -> void:
 	add_to_group(&"falling_crystal")
-	_crystal_height = CRYSTAL_ART.get_height() * ART_SCALE
+	_crystal_height = CRYSTAL_TOP + CRYSTAL_ART.get_height() * ART_SCALE
 	_build()
 	_find_floor.call_deferred()
 	var gm := get_node_or_null("/root/GameManager")
@@ -62,7 +64,8 @@ func _build() -> void:
 	base.texture = BASE_ART
 	base.scale = Vector2.ONE * ART_SCALE
 	base.centered = false
-	base.position = Vector2(-BASE_ART.get_width() * ART_SCALE / 2.0, -BASE_ART.get_height() * ART_SCALE + 6.0)
+	base.position = Vector2(-BASE_ART.get_width() * ART_SCALE / 2.0, -2.0) # o topo plano encosta no teto
+	base.z_index = 1 # na frente do topo do cristal
 	add_child(base)
 
 	_crystal = Sprite2D.new()
@@ -70,7 +73,7 @@ func _build() -> void:
 	_crystal.texture = CRYSTAL_ART
 	_crystal.scale = Vector2.ONE * ART_SCALE
 	_crystal.centered = false
-	_crystal.offset = Vector2(-CRYSTAL_ART.get_width() / 2.0, 0.0)
+	_crystal.offset = Vector2(-CRYSTAL_ART.get_width() / 2.0, CRYSTAL_TOP / ART_SCALE)
 	add_child(_crystal)
 
 	_trigger = _area("Trigger", 0, 1)
@@ -148,7 +151,12 @@ func _set_rect(area: Area2D, rect: Rect2) -> void:
 	shape.position = rect.get_center()
 
 ## Acha o chão embaixo (World, Layer 16) e estica o Trigger até ele.
+## Ao abrir a sala, a física do TileMap só existe depois de um quadro: sem esperar, o raio não achava o chão.
 func _find_floor() -> void:
+	for i in 2:
+		await get_tree().physics_frame
+		if not is_inside_tree():
+			return
 	var space := get_world_2d().direct_space_state
 	var from := global_position + Vector2(0, 4)
 	var query := PhysicsRayQueryParameters2D.create(from, from + Vector2(0, max_drop), 16)

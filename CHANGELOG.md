@@ -12,6 +12,15 @@
 - **Sombra do Eco desfazendo-se (SB8):** tira guardada em `assets/source/sombra/` para a Fase 3.
 - `processar_garra.py` agora mantém as linhas que vêm depois da "cling".
 
+### Diretrizes HK, Fase 4c — os perigos entram nas Cavernas, com a arte e os sons do dev (22/12)
+- **Arte definitiva** (P1, P2) dos cristais cortantes e do cristal que cai, e **sons próprios** (C18: aviso, queda,
+  quebra). Saíram os provisórios.
+- **Onde estão** (layout aprovado pelo dev): Galeria (K1), um que cai no degrau da entrada, lugar seguro para aprender;
+  Laboratório (K4), um sobre o Golem (dá para derrubar nele) e um no caminho das Criptas; Criptas (K5), cortantes no
+  chão da direita e um que cai na galeria alta; Espelhos (K6), um trecho curto de cortantes. Arenas de chefe sem perigos.
+- **Correção:** ao abrir uma sala, o cristal procurava o chão antes de a física do mapa existir, e cairia através dele.
+- O caixão das Criptas andou 2 blocos para a direita (encostava nos cristais). `cavernas_hazards_check` confere as salas.
+
 ### Correção — preso à direita do altar, na Câmara da Visão (22/12)
 - Sala 9 das Ruínas: o altar do Dash tem 4 blocos de altura e o pulo sobe ~3,5. À esquerda há um degrau, mas quem caía
   à direita não tinha por onde sair, nem com o Dash. Agora há um degrau de 1 bloco de largura desse lado. É estreito

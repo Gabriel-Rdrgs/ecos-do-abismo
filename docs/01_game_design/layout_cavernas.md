@@ -111,6 +111,18 @@ acima do ponto mais alto que se alcança sem ela.
 
 ## 5. As salas
 
+**Perigos (22/12, diretrizes HK, seção 8; aprovado pelo dev).** Colunas e linhas dos mapas abaixo:
+| Sala | Perigo | Onde | Papel |
+|---|---|---|---|
+| K1 | cristal que cai | col. 7, teto (linha 1) | o primeiro: lugar seguro, sem inimigo |
+| K4 | cristal que cai | col. 30, teto (linha 12) | sobre o Golem: dá para derrubar nele |
+| K4 | cristal que cai | col. 78, teto (linha 12) | no caminho das Criptas |
+| K5 | cristais cortantes | cols. 58–61, chão 18 | antes do Prisma, fora do caminho do chefe |
+| K5 | cristal que cai | col. 54, teto (linha 0) | galeria alta, antes do escuro |
+| K6 | cristais cortantes | cols. 56–57, chão 14 | depois do teto espelhado (embaixo dele o pulo não passa) |
+
+As arenas (K2, K7) ficam sem perigos.
+
 Legenda (a das Ruínas e do Santuário, mais as letras novas): `#` pedra · `-` viga atravessável · `p` onde o player
 nasce (só para testar a sala sozinha) · `a` Veio de Âmbar · `r` Fragmento de Memória · `k` Âncora.
 **Novas:** `L` parede lisa (sólida; trava da Garra) · `X` cristal grosso (sólido; trava da Investida) · `E` escuro

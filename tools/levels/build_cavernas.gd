@@ -47,6 +47,7 @@ func _run() -> void:
 	calamo_k1.set("unlock_flag", "calamo_cavernas_encontrado")
 	calamo_k1.set("shop_id", "calamo_cavernas")
 	echo_crystal("k1", 30, 22)
+	falling_crystal(7, 1) # o 1º da área, no degrau da entrada: sem inimigo nem queda por perto (HK, 10.1)
 	crystals([[58, 22, false], [86, 14, false], [36, 1, true], [70, 1, true], [6, -9, false]])
 	eco_deposit("DepositoEcoK1", mx(64), fy(22), "cristal_pequeno.png")
 	_entrance_portal("PortalDoSantuario", -56.0, fy(10), -1)
@@ -106,6 +107,8 @@ func _run() -> void:
 	nara.position = Vector2(mx(8), fy(20))
 	own(nara, room)
 	echo_crystal("k4", 76, 20)
+	falling_crystal(30, 12) # em cima do Golem: dá para derrubar nele
+	falling_crystal(78, 12) # no caminho para as Criptas
 	crystals([[4, 20, false], [12, 20, false], [34, 20, false], [60, 12, true], [88, 12, true]])
 	# o laboratório: bancada caída, prateleira de frascos (quebrável), a lente, a cuba
 	deco("lab_bancada.png", mx(18), fy(20))
@@ -124,9 +127,11 @@ func _run() -> void:
 	shaft_down(50, 53, 18, "cavernas_07_coracao.tscn", "das_criptas", "do_coracao", -1)
 	darkness()
 	echo_crystal("k5", 47, 18)
+	cutting_crystals(58, 18, 4) # antes do Prisma do chão da direita (fora do caminho do chefe)
+	falling_crystal(54, 0) # na galeria alta, antes do escuro
 	crystals([[56, 18, false], [16, 16, false], [40, 9, false], [50, 0, true]])
 	# as criptas: caixões de cristal (um partido), um vaso de flores secas e um atril (atrás: não é lápide)
-	deco("cripta_caixao.png", mx(62), fy(18))
+	deco("cripta_caixao.png", mx(64), fy(18))
 	deco("cripta_caixao_quebrado.png", mx(70), fy(18))
 	deco("cripta_vaso.png", mx(31), fy(12))
 	deco("cripta_atril.png", mx(9), fy(18), true)
@@ -142,6 +147,7 @@ func _run() -> void:
 	# id próprio: com "elowen" o NpcSpot punha a Elowen do Santuário aqui desde o começo; a etapa 4 usa este
 	npc_spot("LugarElowen", &"elowen_espelhos", "espelho", 36, 14)
 	echo_crystal("k6", 60, 14)
+	cutting_crystals(56, 14, 2) # logo depois do teto espelhado: embaixo dele o pulo bate no teto e não passa
 	crystals([[6, 14, false], [30, 14, false], [70, 14, false], [10, 0, true]])
 	finish("cavernas_06_espelhos.tscn", 72, fy(-4), fy(18))
 
@@ -282,6 +288,18 @@ func crystals(list: Array, color := Color(0.3, 0.8, 0.8)) -> void:
 		n.set("hanging", hanging)
 		n.set("seed_value", e[0] * 31 + e[1])
 		n.set("color", color)
+
+## Cristal que cai (FallingCrystal): pende do teto no topo da linha `ceiling_row` (a 1ª linha vazia), na coluna c.
+func falling_crystal(c: int, ceiling_row: int) -> void:
+	var items := room.find_children("CristalQueCai*", "", false, false)
+	inst("res://scenes/world/falling_crystal.tscn", room, "CristalQueCai%d" % (items.size() + 1), Vector2(mx(c), fy(ceiling_row)))
+
+## Cristais cortantes no chão da linha `floor_row`, das colunas c0 a c0 + width - 1 (c0 e width pares: ver a tira).
+func cutting_crystals(c0: int, floor_row: int, width: int) -> void:
+	var items := room.find_children("CristaisCortantes*", "", false, false)
+	var n := inst("res://scenes/world/cutting_crystals.tscn", room, "CristaisCortantes%d" % (items.size() + 1),
+		Vector2(cx(c0), fy(floor_row)))
+	n.set("width_tiles", width)
 
 ## Portão de cristal (CavernasCrystalGate), canto de cima à esquerda em (x, y), tamanho em px.
 func crystal_gate(node_name: String, x: float, y: float, size: Vector2, flag: String, lock: bool) -> Node:

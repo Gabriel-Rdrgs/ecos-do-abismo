@@ -240,6 +240,15 @@ CUTS: dict[str, dict] = {
                     "half_life": 0.0, "fade": 0.35, "ref": "rec_slab_tip_1"},
     "ia_slab_return": {"src": "C17_laje_volta_v1.wav", "start": 0.05, "dur": 0.95, "hp": 0.0, "lp": 8000.0,
                        "half_life": 0.0, "fade": 0.35, "ref": "rec_slab_tip_1", "pad": 0.1},
+    # C18 (ElevenLabs, 22/12): cristal que cai. Aviso: estalos fortes até 0,25 s e farelo até 0,65 s (cobre o tremor de
+    # 0,6 s). Queda: o assobio cresce até 0,33 s; o corte começa em 0,08 s (de 8 tiles a queda dura ~0,45 s).
+    # Quebra: começa no máximo; os cacos tilintam até ~0,7 s.
+    "ia_cristal_warn": {"src": "C18_cristal_aviso_v1.wav", "start": 0.0, "dur": 0.68, "hp": 0.0, "half_life": 0.0,
+                        "fade": 0.1, "ref": "rec_golem_shake_1"},
+    "ia_cristal_fall": {"src": "C18_cristal_queda_v1.wav", "start": 0.08, "dur": 0.4, "hp": 0.0, "half_life": 0.0,
+                        "fade": 0.08, "ref": "rec_reflexo_appear_1"},
+    "ia_cristal_shatter": {"src": "C18_cristal_quebra_v1.wav", "start": 0.0, "dur": 0.98, "hp": 0.0, "half_life": 0.0,
+                           "fade": 0.25, "ref": "rec_reflexo_shatter_1"},
 }
 
 
