@@ -22,7 +22,7 @@ Resumo do que é obrigatório:
 - **Cura híbrida:** Lascas de Âmbar curam 30% em 0,9 s e se recarregam com dano causado (seção 5).
 - **Morte:** a Sombra do Eco luta; enquanto existe, mana máxima −1/3 (seção 6; arte em `prompts_arte_sombra.md`).
 - **Âncora nunca na porta do chefe:** 1–2 salas antes, corrida de 20–40 s, atalho na 1ª passagem (seção 7).
-- **Perigos em toda área** (espinhos e afins, dano de um golpe comum da faixa, volta ao chão seguro) (seção 8).
+- **Perigos em toda área, menos no Santuário das Almas** (lá só o desafio do sino; dev, 22/12) (espinhos e afins, dano de um golpe comum da faixa, volta ao chão seguro) (seção 8).
 - **Vida cresce explorando:** Vigor com retorno menor + Fragmentos de Casca (seção 9).
 - **Build mágica:** a Sede da Lâmina e a família dela (seção 13) são a única forma de ganhar mana fora do descanso.
 - **Liberdade:** travado num chefe, o jogador sempre tem outro lugar para ir e ficar mais forte (seção 1.18).

@@ -516,6 +516,7 @@ escurecida, com transparência.
 | Área | Perigo | Como funciona |
 |---|---|---|
 | Ruínas | **Estacas de ferro** (os espinhos atuais) | fixas, no fundo de fossos opcionais e em desafios de pogo |
+| Santuário das Almas | **nenhum** (decisão do dev, 22/12) | é o lugar calmo do jogo: o único desafio é o do sino, que já existe. Não ponha espinhos nem outros perigos lá |
 | Cavernas | **Cristais cortantes** | fixos, nas paredes e no chão (vermelho-alaranjado, para não confundir com os cristais teal) |
 | Cavernas | **Cristais que caem** (sugestão do dev) | pendem do teto. Quando o jogador passa embaixo, tremem (0,6 s de aviso, poeira e som de rachadura) e caem. Quebram no chão em lascas, que somem. Voltam ao descansar. Dá para derrubar com um golpe para cima, de propósito, para usar contra inimigos embaixo |
 | Pântano | **Lodo podre** | poças que machucam; o Pulo Duplo atravessa (definição do chat do Pântano) |
@@ -610,7 +611,7 @@ estão no `backlog.md`.
 | **1. Dano por faixa** ✅ (21/12) | exports `tier`/`threat`; `CombatCalculator.enemy_damage()`; aplicar a tabela 4.4 em todos os inimigos atuais | `combat_calculator.gd`, `enemy_base.gd`, scripts dos inimigos | novo `difficulty_check.gd`; rodar os testes de cada inimigo |
 | **2. Cura híbrida** ✅ (21/12) | 30% da vida, 0,9 s, carga por dano, HUD da carga | `player_amber.gd`, `hud.gd` | `belt_check.gd` (usa a cura) + novo `amber_charge_check.gd` |
 | **3. Sombra do Eco que luta** | inimigo novo `EcoShade` (substitui o `eco_shadow.gd`), mana máxima −1/3, HUD rachada | `scripts/world/eco_shadow.gd` → `scripts/enemy/eco_shade.gd`, `game_manager.gd`, `hud.gd` | `room_transition_check.gd` (usa o Eco perdido) + novo `eco_shade_check.gd` (despertar, golpes, devolve Eco e mana, morrer duas vezes) |
-| **4. Perigos** | dano dos espinhos por faixa (`tier`), `HazardRespawn`, `FallingCrystal` (cristal que cai), cristais cortantes; espalhar perigos em todas as áreas prontas (com o dev) | `scripts/world/spikes.gd`, `falling_crystal.gd`, builders | `spikes_check.gd`, `hazard_kill_check.gd`, novo caso do cristal que cai |
+| **4. Perigos** | dano dos espinhos por faixa (`tier`), `HazardRespawn`, `FallingCrystal` (cristal que cai), cristais cortantes; espalhar perigos nas áreas prontas, menos no Santuário (com o dev) | `scripts/world/spikes.gd`, `falling_crystal.gd`, builders | `spikes_check.gd`, `hazard_kill_check.gd`, novo caso do cristal que cai |
 | **5. Corridas até os chefes** | rever Âncoras das Ruínas, Vila e Cavernas (com o dev); atalhos | builders das áreas | testes de rota das áreas |
 | **6. Vida nova** | fórmula com retorno menor; Fragmentos de Casca (item, cerimônia, save, HUD); espalhar os primeiros | `player_stats.gd`, item novo, builders | novo `vitality_check.gd` (fórmula) + testes de rota das áreas |
 | **7. Coleções e extras** | Registro de Ecos, Ecos Presos, viagem rápida (cada um com proposta própria antes) | — | — |
