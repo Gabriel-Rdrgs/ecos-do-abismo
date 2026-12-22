@@ -14,7 +14,7 @@ func _initialize() -> void:
 	var data := CutsceneData.new()
 	data.id = "abertura_teste"
 	data.fade_out = 1.6
-	data.shots = [_frase_inicial(), _palma(), _rosto(), _contraluz(), _coracao(), _olho(), _grito(), _estatua(), _brasa(), _frase_final()]
+	data.shots = [_frase_inicial(), _palma(), _rosto(), _contraluz(), _coracao(), _olho(), _grito(), _estatua(), _brasa(), _vagante(), _frase_final()]
 	print("abertura_teste: ", error_string(ResourceSaver.save(data, "res://data/cutscenes/abertura_teste.tres")))
 	quit()
 
@@ -58,11 +58,14 @@ func _say(s: CutsceneShot, text: String, times: Array) -> CutsceneShot:
 func _frase_inicial() -> CutsceneShot:
 	return _say(_shot(5.0, [], []), "Houve um tempo em que nada se perdia.", [0.8])
 
-## Uma luz minúscula pousa na palma de pedra, e é ela que revela a mão.
+## Vídeo tratado por tools/cutscene/grade_videos.py: a luz e o escuro já vêm nele.
+func _film(name: String) -> CutsceneLayer:
+	return _l("palma_escura.jpg", {"video": load(DIR + "video/" + name + ".ogv"), "color": Color.WHITE})
+
+## Uma luz minúscula pousa na palma de pedra, e é ela que revela a mão; os dedos se fecham em volta.
 func _palma() -> CutsceneShot:
-	var s := _shot(8.0, [
-		_l("palma_escura.jpg"),
-		_l("palma_acesa.jpg", {"additive": true, "appear_at": 4.0, "fade_in": 1.4, "pulse": 0.08, "pulse_speed_from": 0.4, "pulse_speed_to": 0.4}),
+	var s := _shot(9.0, [
+		_film("v1_palma"),
 		_l(GLOW, {"additive": true, "placeholder_height": 0.16, "slide_from": Vector2(0.09, -0.62), "slide_to": Vector2(0.03, 0.02),
 			"slide_at": 0.6, "slide_time": 3.6, "pulse": 0.15, "pulse_speed_from": 0.8, "pulse_speed_to": 0.8}),
 	], [[4.1, &"cine_eco", -8.0]])
@@ -70,13 +73,9 @@ func _palma() -> CutsceneShot:
 	s.ambience_volume = -6.0
 	return s
 
-## O rosto do Colosso: a luz sobe por ele e vai embora.
+## O rosto do Colosso: ergue o olhar para a luz, fecha os olhos, e ela vai embora.
 func _rosto() -> CutsceneShot:
-	var s := _shot(6.8, [
-		_l("rosto_escuro.jpg"),
-		_l("rosto_aceso.jpg", {"additive": true, "appear_at": 1.2, "fade_in": 1.8, "vanish_at": 4.4, "fade_out": 1.6,
-			"pulse": 0.1, "pulse_speed_from": 0.45, "pulse_speed_to": 0.45}),
-	], [[1.2, &"cine_vozes", -14.0]])
+	var s := _shot(7.8, [_film("v2_rosto")], [[0.9, &"cine_vozes", -14.0]])
 	s.pan_from = Vector2(10, 0)
 	s.pan_to = Vector2(-10, 0)
 	s.ambience = &"vento"
@@ -100,7 +99,7 @@ func _contraluz() -> CutsceneShot:
 
 ## Cheio demais: a rachadura cresce a cada batida, até tudo parar.
 func _coracao() -> CutsceneShot:
-	var layers := [_l("coracao.jpg", {"pulse": 0.22, "pulse_speed_from": 0.9, "pulse_speed_to": 3.2, "scale_to": 1.06})]
+	var layers := [_l("coracao.jpg", {"pulse": 0.22, "pulse_speed_from": 0.9, "pulse_speed_to": 3.2, "scale_to": 1.08})]
 	var cues := []
 	var beats := [0.8, 1.8, 2.7, 3.5, 4.2, 4.8, 5.3, 5.7, 6.05, 6.35]
 	for i in beats.size():
@@ -145,7 +144,7 @@ func _grito() -> CutsceneShot:
 
 ## O que sobrou deles.
 func _estatua() -> CutsceneShot:
-	var s := _shot(6.5, [_l("estatua.jpg", {"fade_in": 2.2})], [], 2.0)
+	var s := _shot(6.5, [_film("v3_estatua")], [], 2.0)
 	s.particles = &"ash"
 	s.pan_from = Vector2(-12, 6)
 	s.pan_to = Vector2(12, -6)
@@ -165,6 +164,15 @@ func _brasa() -> CutsceneShot:
 		[5.6, &"cine_eco", -10.0]], 2.0)
 	s.ambience = &"vento"
 	s.ambience_volume = -8.0
+	return s
+
+## É você. Quase só a silhueta, e a runa batendo; no fim, ele ergue a cabeça.
+func _vagante() -> CutsceneShot:
+	var film := _film("v4_vagante")
+	film.placeholder_offset = Vector2(0, 0.032) # o capuz longe da borda
+	var s := _shot(8.0, [film], [[1.35, &"cine_heartbeat", -9.0, {"times": 5, "every": 1.35}]], 1.8)
+	s.ambience = &"vento"
+	s.ambience_volume = -2.0
 	return s
 
 func _frase_final() -> CutsceneShot:

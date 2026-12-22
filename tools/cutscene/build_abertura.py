@@ -71,17 +71,12 @@ def video_stills() -> None:
 def main() -> None:
     video_stills()
     OUT.mkdir(parents=True, exist_ok=True)
-    cold, teal = (0.55, 0.68, 0.92), (0.5, 1.05, 1.0)
+    cold = (0.55, 0.68, 0.92)
     # 1. a palma: o coração da pintura some no escuro; a luz que pousa acende a mão
     a = crop(I / "intro_03_eco_perfeito.png", 850, 1010, 1000)
     hide = 1 - np.clip(spot(1255, 60, 720) * 3.2, 0, 1)
     save("palma_escura", grade(a, cold, 0.42) * hide)
-    save("palma_acesa", grade(a, teal, 1.25, 1.1) * hide * (0.12 + 0.88 * spot(700, 330, 720)))
-    # 2. o rosto do Colosso
-    a = crop(I / "intro_02_colossos.png", 900, 330, 760)
-    dark = 0.12 + 0.88 * spot(640, 400, 620)
-    save("rosto_escuro", grade(a, cold, 0.4) * dark)
-    save("rosto_aceso", grade(a, teal, 1.2, 1.15) * spot(660, 620, 760, 1.0))
+    # (o rosto, a estátua e o Vagante são vídeos: tools/cutscene/grade_videos.py)
     # 3. contraluz: os vultos diante do coração
     silhouette(V / "visao_v2_colossos.png", (60, 190, 185))
     silhouette(V / "visao_v5_colossos_caidos.png", (150, 96, 60))
@@ -90,10 +85,10 @@ def main() -> None:
     # 4. o coração de perto
     a = crop(V / "visao_v3_eco_perfeito.png", 1344, 780, 1150)
     al = a[..., 3:] / 255
-    save("coracao", np.clip(a[..., :3] * 0.85, 0, 255) * al)
+    save("coracao", grade(a, (0.62, 1.0, 0.95), 0.8, 1.7, 0.6) * al * (0.05 + 0.95 * spot(620, 350, 700)))
     # 5. o olho: a esfera rachada, com uma pupila em fenda; as pálpebras são duas folhas de sombra
     a = crop(I / "intro_03_eco_perfeito.png", 1335, 735, 900)
-    ball = grade(a, (0.75, 1.0, 0.95), 1.05, 1.0, 0.9) * np.clip(spot(640, 360, 430) * 2.2, 0, 1)
+    ball = grade(a, (0.7, 1.0, 0.93), 0.95, 1.4, 0.7) * np.clip(spot(640, 360, 430) * 2.2, 0, 1)
     pupil = Image.new("L", (W, H))
     ImageDraw.Draw(pupil).ellipse((596, 150, 684, 570), fill=255)
     p = np.asarray(pupil.filter(ImageFilter.GaussianBlur(9))).astype(float)[..., None] / 255
@@ -106,9 +101,6 @@ def main() -> None:
     # 6. o grito
     a = crop(V / "visao_v4_ruptura.png", 1344, 756, 2688)
     save("ruptura", np.clip(a[..., :3], 0, 255))
-    # 7. o que sobrou: a estátua
-    a = crop(I / "intro_07_presente.png", 640, 440, 900)
-    save("estatua", grade(a, (0.72, 0.8, 0.95), 0.62, 1.2, 0.3) * (0.2 + 0.8 * spot(600, 360, 820)))
     # 8. a brasa que sobe: o poço sem a brasa pintada (ela é animada)
     a = crop(I / "intro_09_voce.png", 1344, 756, 2688)
     x = np.linspace(0, 1, 190)[None, :, None]

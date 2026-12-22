@@ -5,22 +5,22 @@
 [ext_resource type="Script" path="res://scripts/cutscene/cutscene_cue.gd" id="3_hplxa"]
 [ext_resource type="Script" path="res://scripts/cutscene/cutscene_layer.gd" id="4_o46jq"]
 [ext_resource type="Texture2D" path="res://assets/cutscenes/abertura/palma_escura.jpg" id="5_urmrc"]
-[ext_resource type="Texture2D" path="res://assets/cutscenes/abertura/palma_acesa.jpg" id="6_6i7w1"]
+[ext_resource type="VideoStream" path="res://assets/cutscenes/abertura/video/v1_palma.ogv" id="6_6i7w1"]
 [ext_resource type="Texture2D" path="res://assets/cutscenes/brilho_eco.tres" id="7_px82q"]
-[ext_resource type="Texture2D" path="res://assets/cutscenes/abertura/rosto_escuro.jpg" id="8_wjfr1"]
-[ext_resource type="Texture2D" path="res://assets/cutscenes/abertura/rosto_aceso.jpg" id="9_661st"]
-[ext_resource type="Texture2D" path="res://assets/cutscenes/abertura/vale_noite.jpg" id="10_s3m4t"]
-[ext_resource type="Texture2D" path="res://assets/cutscenes/visao/visao_v3_eco_perfeito.png" id="11_cb76i"]
-[ext_resource type="Texture2D" path="res://assets/cutscenes/abertura/vulto_colossos.png" id="12_6jb7d"]
-[ext_resource type="Texture2D" path="res://assets/cutscenes/abertura/coracao.jpg" id="13_ngc8e"]
-[ext_resource type="Texture2D" path="res://assets/cutscenes/abertura/ruptura.jpg" id="14_082eo"]
-[ext_resource type="Texture2D" path="res://assets/cutscenes/abertura/olho.jpg" id="15_u2y1u"]
-[ext_resource type="Texture2D" path="res://assets/cutscenes/abertura/palpebra_cima.png" id="16_mm4gw"]
-[ext_resource type="Texture2D" path="res://assets/cutscenes/abertura/palpebra_baixo.png" id="17_mi663"]
-[ext_resource type="Texture2D" path="res://assets/cutscenes/brilho_quente.tres" id="18_mokki"]
-[ext_resource type="Texture2D" path="res://assets/cutscenes/abertura/vulto_colossos_caidos.png" id="19_4cruf"]
-[ext_resource type="Texture2D" path="res://assets/cutscenes/abertura/estatua.jpg" id="20_uvaye"]
-[ext_resource type="Texture2D" path="res://assets/cutscenes/abertura/poco.jpg" id="21_dp87q"]
+[ext_resource type="VideoStream" path="res://assets/cutscenes/abertura/video/v2_rosto.ogv" id="8_wjfr1"]
+[ext_resource type="Texture2D" path="res://assets/cutscenes/abertura/vale_noite.jpg" id="9_661st"]
+[ext_resource type="Texture2D" path="res://assets/cutscenes/visao/visao_v3_eco_perfeito.png" id="10_s3m4t"]
+[ext_resource type="Texture2D" path="res://assets/cutscenes/abertura/vulto_colossos.png" id="11_cb76i"]
+[ext_resource type="Texture2D" path="res://assets/cutscenes/abertura/coracao.jpg" id="12_6jb7d"]
+[ext_resource type="Texture2D" path="res://assets/cutscenes/abertura/ruptura.jpg" id="13_ngc8e"]
+[ext_resource type="Texture2D" path="res://assets/cutscenes/abertura/olho.jpg" id="14_082eo"]
+[ext_resource type="Texture2D" path="res://assets/cutscenes/abertura/palpebra_cima.png" id="15_u2y1u"]
+[ext_resource type="Texture2D" path="res://assets/cutscenes/abertura/palpebra_baixo.png" id="16_mm4gw"]
+[ext_resource type="Texture2D" path="res://assets/cutscenes/brilho_quente.tres" id="17_mi663"]
+[ext_resource type="Texture2D" path="res://assets/cutscenes/abertura/vulto_colossos_caidos.png" id="18_mokki"]
+[ext_resource type="VideoStream" path="res://assets/cutscenes/abertura/video/v3_estatua.ogv" id="19_4cruf"]
+[ext_resource type="Texture2D" path="res://assets/cutscenes/abertura/poco.jpg" id="20_uvaye"]
+[ext_resource type="VideoStream" path="res://assets/cutscenes/abertura/video/v4_vagante.ogv" id="21_dp87q"]
 
 [sub_resource type="Resource" id="Resource_3tqn2"]
 script = ExtResource("2_dw7jj")
@@ -46,21 +46,9 @@ placeholder = ExtResource("5_urmrc")
 placeholder_height = 1.08
 piece = true
 frames = PackedInt32Array()
+video = ExtResource("6_6i7w1")
 
 [sub_resource type="Resource" id="Resource_dxbt0"]
-script = ExtResource("4_o46jq")
-placeholder = ExtResource("6_6i7w1")
-placeholder_height = 1.08
-additive = true
-appear_at = 4.0
-fade_in = 1.4
-piece = true
-frames = PackedInt32Array()
-pulse = 0.08
-pulse_speed_from = 0.4
-pulse_speed_to = 0.4
-
-[sub_resource type="Resource" id="Resource_bh1ka"]
 script = ExtResource("4_o46jq")
 placeholder = ExtResource("7_px82q")
 placeholder_height = 0.16
@@ -75,10 +63,10 @@ pulse = 0.15
 pulse_speed_from = 0.8
 pulse_speed_to = 0.8
 
-[sub_resource type="Resource" id="Resource_7jsrk"]
+[sub_resource type="Resource" id="Resource_bh1ka"]
 script = ExtResource("2_dw7jj")
-layers = Array[ExtResource("4_o46jq")]([SubResource("Resource_va8xy"), SubResource("Resource_dxbt0"), SubResource("Resource_bh1ka")])
-duration = 8.0
+layers = Array[ExtResource("4_o46jq")]([SubResource("Resource_va8xy"), SubResource("Resource_dxbt0")])
+duration = 9.0
 line_times = PackedFloat32Array()
 zoom_to = 1.03
 parallax = 0.0
@@ -88,38 +76,24 @@ ambience = &"vento"
 ambience_volume = -6.0
 cues = Array[ExtResource("3_hplxa")]([SubResource("Resource_v22a4")])
 
-[sub_resource type="Resource" id="Resource_he88r"]
+[sub_resource type="Resource" id="Resource_7jsrk"]
 script = ExtResource("3_hplxa")
-at = 1.2
+at = 0.9
 sound = &"cine_vozes"
 volume = -14.0
 
+[sub_resource type="Resource" id="Resource_he88r"]
+script = ExtResource("4_o46jq")
+placeholder = ExtResource("5_urmrc")
+placeholder_height = 1.08
+piece = true
+frames = PackedInt32Array()
+video = ExtResource("8_wjfr1")
+
 [sub_resource type="Resource" id="Resource_hojw4"]
-script = ExtResource("4_o46jq")
-placeholder = ExtResource("8_wjfr1")
-placeholder_height = 1.08
-piece = true
-frames = PackedInt32Array()
-
-[sub_resource type="Resource" id="Resource_svamx"]
-script = ExtResource("4_o46jq")
-placeholder = ExtResource("9_661st")
-placeholder_height = 1.08
-additive = true
-appear_at = 1.2
-fade_in = 1.8
-vanish_at = 4.4
-fade_out = 1.6
-piece = true
-frames = PackedInt32Array()
-pulse = 0.1
-pulse_speed_from = 0.45
-pulse_speed_to = 0.45
-
-[sub_resource type="Resource" id="Resource_8cfsg"]
 script = ExtResource("2_dw7jj")
-layers = Array[ExtResource("4_o46jq")]([SubResource("Resource_hojw4"), SubResource("Resource_svamx")])
-duration = 6.8
+layers = Array[ExtResource("4_o46jq")]([SubResource("Resource_he88r")])
+duration = 7.8
 line_times = PackedFloat32Array()
 zoom_to = 1.03
 pan_from = Vector2(10, 0)
@@ -129,9 +103,9 @@ transition = 0
 transition_time = 1.6
 ambience = &"vento"
 ambience_volume = -6.0
-cues = Array[ExtResource("3_hplxa")]([SubResource("Resource_he88r")])
+cues = Array[ExtResource("3_hplxa")]([SubResource("Resource_7jsrk")])
 
-[sub_resource type="Resource" id="Resource_x7ek4"]
+[sub_resource type="Resource" id="Resource_svamx"]
 script = ExtResource("3_hplxa")
 at = 1.1
 sound = &"cine_heartbeat"
@@ -139,20 +113,20 @@ volume = -8.0
 times = 6
 every = 1.1
 
-[sub_resource type="Resource" id="Resource_p8fni"]
+[sub_resource type="Resource" id="Resource_8cfsg"]
 script = ExtResource("3_hplxa")
 at = 0.5
 sound = &"cine_coro"
 volume = -12.0
 
-[sub_resource type="Resource" id="Resource_xp473"]
+[sub_resource type="Resource" id="Resource_x7ek4"]
 script = ExtResource("4_o46jq")
-placeholder = ExtResource("10_s3m4t")
+placeholder = ExtResource("9_661st")
 placeholder_height = 1.08
 piece = true
 frames = PackedInt32Array()
 
-[sub_resource type="Resource" id="Resource_18h7s"]
+[sub_resource type="Resource" id="Resource_p8fni"]
 script = ExtResource("4_o46jq")
 placeholder = ExtResource("7_px82q")
 placeholder_height = 1.5
@@ -165,9 +139,9 @@ pulse = 0.35
 pulse_speed_from = 0.9
 pulse_speed_to = 0.9
 
-[sub_resource type="Resource" id="Resource_r34cr"]
+[sub_resource type="Resource" id="Resource_xp473"]
 script = ExtResource("4_o46jq")
-placeholder = ExtResource("11_cb76i")
+placeholder = ExtResource("10_s3m4t")
 placeholder_height = 0.5
 placeholder_offset = Vector2(0, -0.09)
 piece = true
@@ -176,18 +150,18 @@ pulse = 0.3
 pulse_speed_from = 0.9
 pulse_speed_to = 0.9
 
-[sub_resource type="Resource" id="Resource_mkse7"]
+[sub_resource type="Resource" id="Resource_18h7s"]
 script = ExtResource("4_o46jq")
-placeholder = ExtResource("12_6jb7d")
+placeholder = ExtResource("11_cb76i")
 placeholder_height = 1.1
 slide_from = Vector2(0, 0.05)
 slide_to = Vector2(0, 0.02)
 piece = true
 frames = PackedInt32Array()
 
-[sub_resource type="Resource" id="Resource_liod4"]
+[sub_resource type="Resource" id="Resource_r34cr"]
 script = ExtResource("2_dw7jj")
-layers = Array[ExtResource("4_o46jq")]([SubResource("Resource_xp473"), SubResource("Resource_18h7s"), SubResource("Resource_r34cr"), SubResource("Resource_mkse7")])
+layers = Array[ExtResource("4_o46jq")]([SubResource("Resource_x7ek4"), SubResource("Resource_p8fni"), SubResource("Resource_xp473"), SubResource("Resource_18h7s")])
 duration = 8.0
 line_times = PackedFloat32Array()
 zoom_to = 1.03
@@ -197,16 +171,16 @@ transition = 0
 transition_time = 1.6
 ambience = &"abismo"
 ambience_volume = -4.0
-cues = Array[ExtResource("3_hplxa")]([SubResource("Resource_x7ek4"), SubResource("Resource_p8fni")])
+cues = Array[ExtResource("3_hplxa")]([SubResource("Resource_svamx"), SubResource("Resource_8cfsg")])
 
-[sub_resource type="Resource" id="Resource_5crvr"]
+[sub_resource type="Resource" id="Resource_mkse7"]
 script = ExtResource("3_hplxa")
 at = 0.8
 sound = &"cine_heartbeat"
 volume = -7.0
 punch = 0.006
 
-[sub_resource type="Resource" id="Resource_2emoq"]
+[sub_resource type="Resource" id="Resource_liod4"]
 script = ExtResource("3_hplxa")
 at = 1.8
 sound = &"cine_heartbeat"
@@ -214,7 +188,7 @@ volume = -6.1
 shake = 0.6
 punch = 0.009000000000000001
 
-[sub_resource type="Resource" id="Resource_d2efs"]
+[sub_resource type="Resource" id="Resource_5crvr"]
 script = ExtResource("3_hplxa")
 at = 2.7
 sound = &"cine_heartbeat"
@@ -222,7 +196,7 @@ volume = -5.2
 shake = 1.2
 punch = 0.012
 
-[sub_resource type="Resource" id="Resource_6eu8e"]
+[sub_resource type="Resource" id="Resource_2emoq"]
 script = ExtResource("3_hplxa")
 at = 3.5
 sound = &"cine_heartbeat"
@@ -230,7 +204,7 @@ volume = -4.3
 shake = 1.7999999999999998
 punch = 0.015000000000000001
 
-[sub_resource type="Resource" id="Resource_8q47x"]
+[sub_resource type="Resource" id="Resource_d2efs"]
 script = ExtResource("3_hplxa")
 at = 4.2
 sound = &"cine_heartbeat"
@@ -238,7 +212,7 @@ volume = -3.4
 shake = 2.4
 punch = 0.018000000000000002
 
-[sub_resource type="Resource" id="Resource_hy3nb"]
+[sub_resource type="Resource" id="Resource_6eu8e"]
 script = ExtResource("3_hplxa")
 at = 4.8
 sound = &"cine_heartbeat"
@@ -246,7 +220,7 @@ volume = -2.5
 shake = 3.0
 punch = 0.020999999999999998
 
-[sub_resource type="Resource" id="Resource_m0al4"]
+[sub_resource type="Resource" id="Resource_8q47x"]
 script = ExtResource("3_hplxa")
 at = 5.3
 sound = &"cine_heartbeat"
@@ -254,7 +228,7 @@ volume = -1.5999999999999996
 shake = 3.5999999999999996
 punch = 0.024
 
-[sub_resource type="Resource" id="Resource_e18al"]
+[sub_resource type="Resource" id="Resource_hy3nb"]
 script = ExtResource("3_hplxa")
 at = 5.7
 sound = &"cine_heartbeat"
@@ -262,7 +236,7 @@ volume = -0.7000000000000002
 shake = 4.2
 punch = 0.027000000000000003
 
-[sub_resource type="Resource" id="Resource_4bwl7"]
+[sub_resource type="Resource" id="Resource_m0al4"]
 script = ExtResource("3_hplxa")
 at = 6.05
 sound = &"cine_heartbeat"
@@ -270,7 +244,7 @@ volume = 0.20000000000000018
 shake = 4.8
 punch = 0.03
 
-[sub_resource type="Resource" id="Resource_mm2c2"]
+[sub_resource type="Resource" id="Resource_e18al"]
 script = ExtResource("3_hplxa")
 at = 6.35
 sound = &"cine_heartbeat"
@@ -278,55 +252,55 @@ volume = 1.0999999999999996
 shake = 5.3999999999999995
 punch = 0.033
 
-[sub_resource type="Resource" id="Resource_vmnw2"]
+[sub_resource type="Resource" id="Resource_4bwl7"]
 script = ExtResource("3_hplxa")
 at = 2.7
 sound = &"cristal_spike"
 volume = -9.0
 
-[sub_resource type="Resource" id="Resource_6rldl"]
+[sub_resource type="Resource" id="Resource_mm2c2"]
 script = ExtResource("3_hplxa")
 at = 4.2
 sound = &"cristal_spike"
 volume = -7.0
 
-[sub_resource type="Resource" id="Resource_vhqda"]
+[sub_resource type="Resource" id="Resource_vmnw2"]
 script = ExtResource("3_hplxa")
 at = 5.3
 sound = &"cristal_spike"
 volume = -5.0
 
-[sub_resource type="Resource" id="Resource_gsj5t"]
+[sub_resource type="Resource" id="Resource_6rldl"]
 script = ExtResource("3_hplxa")
 at = 6.05
 sound = &"cristal_spike"
 volume = -3.0
 
-[sub_resource type="Resource" id="Resource_kvhea"]
+[sub_resource type="Resource" id="Resource_vhqda"]
 script = ExtResource("3_hplxa")
 at = 4.6
 sound = &"cine_suga"
 volume = -4.0
 
-[sub_resource type="Resource" id="Resource_au6wh"]
+[sub_resource type="Resource" id="Resource_gsj5t"]
 script = ExtResource("3_hplxa")
 at = 6.6
 hush = true
 
-[sub_resource type="Resource" id="Resource_4itd0"]
+[sub_resource type="Resource" id="Resource_kvhea"]
 script = ExtResource("4_o46jq")
-placeholder = ExtResource("13_ngc8e")
+placeholder = ExtResource("12_6jb7d")
 placeholder_height = 1.08
-scale_to = 1.06
+scale_to = 1.08
 piece = true
 frames = PackedInt32Array()
 pulse = 0.22
 pulse_speed_from = 0.9
 pulse_speed_to = 3.2
 
-[sub_resource type="Resource" id="Resource_p7k04"]
+[sub_resource type="Resource" id="Resource_au6wh"]
 script = ExtResource("4_o46jq")
-placeholder = ExtResource("14_082eo")
+placeholder = ExtResource("13_ngc8e")
 placeholder_height = 0.55
 placeholder_offset = Vector2(-0.03, -0.02)
 additive = true
@@ -336,9 +310,9 @@ piece = true
 frames = PackedInt32Array()
 color = Color(1, 1, 1, 0.22)
 
-[sub_resource type="Resource" id="Resource_xtji2"]
+[sub_resource type="Resource" id="Resource_4itd0"]
 script = ExtResource("4_o46jq")
-placeholder = ExtResource("14_082eo")
+placeholder = ExtResource("13_ngc8e")
 placeholder_height = 0.8
 placeholder_offset = Vector2(-0.03, -0.02)
 additive = true
@@ -348,9 +322,9 @@ piece = true
 frames = PackedInt32Array()
 color = Color(1, 1, 1, 0.32)
 
-[sub_resource type="Resource" id="Resource_hpjvs"]
+[sub_resource type="Resource" id="Resource_p7k04"]
 script = ExtResource("4_o46jq")
-placeholder = ExtResource("14_082eo")
+placeholder = ExtResource("13_ngc8e")
 placeholder_height = 1.05
 placeholder_offset = Vector2(-0.03, -0.02)
 additive = true
@@ -360,9 +334,9 @@ piece = true
 frames = PackedInt32Array()
 color = Color(1, 1, 1, 0.42)
 
-[sub_resource type="Resource" id="Resource_ai0r6"]
+[sub_resource type="Resource" id="Resource_xtji2"]
 script = ExtResource("4_o46jq")
-placeholder = ExtResource("14_082eo")
+placeholder = ExtResource("13_ngc8e")
 placeholder_height = 1.3
 placeholder_offset = Vector2(-0.03, -0.02)
 additive = true
@@ -372,9 +346,9 @@ piece = true
 frames = PackedInt32Array()
 color = Color(1, 1, 1, 0.52)
 
-[sub_resource type="Resource" id="Resource_nfywc"]
+[sub_resource type="Resource" id="Resource_hpjvs"]
 script = ExtResource("2_dw7jj")
-layers = Array[ExtResource("4_o46jq")]([SubResource("Resource_4itd0"), SubResource("Resource_p7k04"), SubResource("Resource_xtji2"), SubResource("Resource_hpjvs"), SubResource("Resource_ai0r6")])
+layers = Array[ExtResource("4_o46jq")]([SubResource("Resource_kvhea"), SubResource("Resource_au6wh"), SubResource("Resource_4itd0"), SubResource("Resource_p7k04"), SubResource("Resource_xtji2")])
 duration = 6.75
 line_times = PackedFloat32Array()
 zoom_to = 1.03
@@ -382,17 +356,17 @@ parallax = 0.0
 transition = 0
 transition_time = 1.0
 ambience = &"abismo"
-cues = Array[ExtResource("3_hplxa")]([SubResource("Resource_5crvr"), SubResource("Resource_2emoq"), SubResource("Resource_d2efs"), SubResource("Resource_6eu8e"), SubResource("Resource_8q47x"), SubResource("Resource_hy3nb"), SubResource("Resource_m0al4"), SubResource("Resource_e18al"), SubResource("Resource_4bwl7"), SubResource("Resource_mm2c2"), SubResource("Resource_vmnw2"), SubResource("Resource_6rldl"), SubResource("Resource_vhqda"), SubResource("Resource_gsj5t"), SubResource("Resource_kvhea"), SubResource("Resource_au6wh")])
+cues = Array[ExtResource("3_hplxa")]([SubResource("Resource_mkse7"), SubResource("Resource_liod4"), SubResource("Resource_5crvr"), SubResource("Resource_2emoq"), SubResource("Resource_d2efs"), SubResource("Resource_6eu8e"), SubResource("Resource_8q47x"), SubResource("Resource_hy3nb"), SubResource("Resource_m0al4"), SubResource("Resource_e18al"), SubResource("Resource_4bwl7"), SubResource("Resource_mm2c2"), SubResource("Resource_vmnw2"), SubResource("Resource_6rldl"), SubResource("Resource_vhqda"), SubResource("Resource_gsj5t")])
 
-[sub_resource type="Resource" id="Resource_b6pd0"]
+[sub_resource type="Resource" id="Resource_ai0r6"]
 script = ExtResource("3_hplxa")
 at = 1.7
 sound = &"cine_eco"
 volume = -16.0
 
-[sub_resource type="Resource" id="Resource_7rov2"]
+[sub_resource type="Resource" id="Resource_nfywc"]
 script = ExtResource("4_o46jq")
-placeholder = ExtResource("15_u2y1u")
+placeholder = ExtResource("14_082eo")
 placeholder_height = 1.08
 scale_from = 0.94
 scale_to = 1.04
@@ -402,9 +376,9 @@ pulse = 0.05
 pulse_speed_from = 2.0
 pulse_speed_to = 2.0
 
-[sub_resource type="Resource" id="Resource_agpqg"]
+[sub_resource type="Resource" id="Resource_b6pd0"]
 script = ExtResource("4_o46jq")
-placeholder = ExtResource("16_mm4gw")
+placeholder = ExtResource("15_u2y1u")
 placeholder_height = 1.3
 slide_to = Vector2(0, -0.36)
 piece = true
@@ -412,9 +386,9 @@ frames = PackedInt32Array()
 slide_at = 1.7
 slide_time = 0.45
 
-[sub_resource type="Resource" id="Resource_dettf"]
+[sub_resource type="Resource" id="Resource_7rov2"]
 script = ExtResource("4_o46jq")
-placeholder = ExtResource("17_mi663")
+placeholder = ExtResource("16_mm4gw")
 placeholder_height = 1.3
 slide_to = Vector2(0, 0.32)
 piece = true
@@ -422,41 +396,41 @@ frames = PackedInt32Array()
 slide_at = 1.7
 slide_time = 0.45
 
-[sub_resource type="Resource" id="Resource_72v8c"]
+[sub_resource type="Resource" id="Resource_agpqg"]
 script = ExtResource("2_dw7jj")
-layers = Array[ExtResource("4_o46jq")]([SubResource("Resource_7rov2"), SubResource("Resource_agpqg"), SubResource("Resource_dettf")])
+layers = Array[ExtResource("4_o46jq")]([SubResource("Resource_nfywc"), SubResource("Resource_b6pd0"), SubResource("Resource_7rov2")])
 duration = 4.6
 line_times = PackedFloat32Array()
 zoom_to = 1.03
 parallax = 0.0
 transition = 0
 transition_time = 0.3
-cues = Array[ExtResource("3_hplxa")]([SubResource("Resource_b6pd0")])
+cues = Array[ExtResource("3_hplxa")]([SubResource("Resource_ai0r6")])
 
-[sub_resource type="Resource" id="Resource_qj8vs"]
+[sub_resource type="Resource" id="Resource_dettf"]
 script = ExtResource("3_hplxa")
 at = 0.05
 sound = &"cine_grito"
 shake = 14.0
 punch = 0.06
 
-[sub_resource type="Resource" id="Resource_ctil3"]
+[sub_resource type="Resource" id="Resource_72v8c"]
 script = ExtResource("3_hplxa")
 at = 2.6
 sound = &"cine_queda"
 volume = -4.0
 shake = 6.0
 
-[sub_resource type="Resource" id="Resource_t2ukl"]
+[sub_resource type="Resource" id="Resource_qj8vs"]
 script = ExtResource("3_hplxa")
 at = 3.7
 sound = &"cine_queda"
 volume = -7.0
 shake = 4.0
 
-[sub_resource type="Resource" id="Resource_ia885"]
+[sub_resource type="Resource" id="Resource_ctil3"]
 script = ExtResource("4_o46jq")
-placeholder = ExtResource("18_mokki")
+placeholder = ExtResource("17_mi663")
 placeholder_height = 2.6
 additive = true
 vanish_at = 1.6
@@ -464,7 +438,7 @@ fade_out = 3.6
 piece = true
 frames = PackedInt32Array()
 
-[sub_resource type="Resource" id="Resource_c7017"]
+[sub_resource type="Resource" id="Resource_t2ukl"]
 script = ExtResource("4_o46jq")
 placeholder = ExtResource("7_px82q")
 placeholder_height = 2.2
@@ -474,9 +448,9 @@ fade_out = 2.6
 piece = true
 frames = PackedInt32Array()
 
-[sub_resource type="Resource" id="Resource_jd7vn"]
+[sub_resource type="Resource" id="Resource_ia885"]
 script = ExtResource("4_o46jq")
-placeholder = ExtResource("14_082eo")
+placeholder = ExtResource("13_ngc8e")
 placeholder_height = 1.08
 additive = true
 scale_to = 1.5
@@ -485,9 +459,9 @@ fade_out = 3.2
 piece = true
 frames = PackedInt32Array()
 
-[sub_resource type="Resource" id="Resource_jku2f"]
+[sub_resource type="Resource" id="Resource_c7017"]
 script = ExtResource("4_o46jq")
-placeholder = ExtResource("12_6jb7d")
+placeholder = ExtResource("11_cb76i")
 placeholder_height = 1.1
 slide_from = Vector2(0, 0.02)
 vanish_at = 1.5
@@ -495,9 +469,9 @@ fade_out = 0.7
 piece = true
 frames = PackedInt32Array()
 
-[sub_resource type="Resource" id="Resource_278xd"]
+[sub_resource type="Resource" id="Resource_jd7vn"]
 script = ExtResource("4_o46jq")
-placeholder = ExtResource("19_4cruf")
+placeholder = ExtResource("18_mokki")
 placeholder_height = 1.1
 slide_from = Vector2(0, 0.02)
 slide_to = Vector2(0, 0.3)
@@ -508,9 +482,9 @@ frames = PackedInt32Array()
 slide_at = 2.0
 slide_time = 3.2
 
-[sub_resource type="Resource" id="Resource_dm7yh"]
+[sub_resource type="Resource" id="Resource_jku2f"]
 script = ExtResource("2_dw7jj")
-layers = Array[ExtResource("4_o46jq")]([SubResource("Resource_ia885"), SubResource("Resource_c7017"), SubResource("Resource_jd7vn"), SubResource("Resource_jku2f"), SubResource("Resource_278xd")])
+layers = Array[ExtResource("4_o46jq")]([SubResource("Resource_ctil3"), SubResource("Resource_t2ukl"), SubResource("Resource_ia885"), SubResource("Resource_c7017"), SubResource("Resource_jd7vn")])
 duration = 6.0
 line_times = PackedFloat32Array()
 zoom_to = 1.03
@@ -520,19 +494,19 @@ transition = 2
 transition_time = 0.25
 flash_at = 0.05
 shake = 14.0
-cues = Array[ExtResource("3_hplxa")]([SubResource("Resource_qj8vs"), SubResource("Resource_ctil3"), SubResource("Resource_t2ukl")])
+cues = Array[ExtResource("3_hplxa")]([SubResource("Resource_dettf"), SubResource("Resource_72v8c"), SubResource("Resource_qj8vs")])
 
-[sub_resource type="Resource" id="Resource_p6yyk"]
+[sub_resource type="Resource" id="Resource_278xd"]
 script = ExtResource("4_o46jq")
-placeholder = ExtResource("20_uvaye")
+placeholder = ExtResource("5_urmrc")
 placeholder_height = 1.08
-fade_in = 2.2
 piece = true
 frames = PackedInt32Array()
+video = ExtResource("19_4cruf")
 
-[sub_resource type="Resource" id="Resource_5tj16"]
+[sub_resource type="Resource" id="Resource_dm7yh"]
 script = ExtResource("2_dw7jj")
-layers = Array[ExtResource("4_o46jq")]([SubResource("Resource_p6yyk")])
+layers = Array[ExtResource("4_o46jq")]([SubResource("Resource_278xd")])
 duration = 6.5
 line_times = PackedFloat32Array()
 zoom_to = 1.03
@@ -544,19 +518,19 @@ transition = 0
 transition_time = 2.0
 ambience = &"vento"
 
-[sub_resource type="Resource" id="Resource_nlehh"]
+[sub_resource type="Resource" id="Resource_p6yyk"]
 script = ExtResource("3_hplxa")
 at = 1.5
 sound = &"cine_heartbeat"
 volume = -12.0
 
-[sub_resource type="Resource" id="Resource_re0y3"]
+[sub_resource type="Resource" id="Resource_5tj16"]
 script = ExtResource("3_hplxa")
 at = 2.9
 sound = &"cine_heartbeat"
 volume = -15.0
 
-[sub_resource type="Resource" id="Resource_355r5"]
+[sub_resource type="Resource" id="Resource_nlehh"]
 script = ExtResource("3_hplxa")
 at = 5.6
 sound = &"cine_heartbeat"
@@ -564,20 +538,20 @@ volume = -4.0
 times = 3
 every = 1.2
 
-[sub_resource type="Resource" id="Resource_0bu07"]
+[sub_resource type="Resource" id="Resource_re0y3"]
 script = ExtResource("3_hplxa")
 at = 5.6
 sound = &"cine_eco"
 volume = -10.0
 
-[sub_resource type="Resource" id="Resource_pobvg"]
+[sub_resource type="Resource" id="Resource_355r5"]
 script = ExtResource("4_o46jq")
-placeholder = ExtResource("21_dp87q")
+placeholder = ExtResource("20_uvaye")
 placeholder_height = 1.08
 piece = true
 frames = PackedInt32Array()
 
-[sub_resource type="Resource" id="Resource_b4y8n"]
+[sub_resource type="Resource" id="Resource_0bu07"]
 script = ExtResource("4_o46jq")
 placeholder = ExtResource("7_px82q")
 placeholder_height = 0.2
@@ -593,7 +567,7 @@ pulse = 0.2
 pulse_speed_from = 0.9
 pulse_speed_to = 0.9
 
-[sub_resource type="Resource" id="Resource_1r3rp"]
+[sub_resource type="Resource" id="Resource_pobvg"]
 script = ExtResource("4_o46jq")
 placeholder = ExtResource("7_px82q")
 placeholder_height = 0.05
@@ -608,7 +582,7 @@ pulse = 0.2
 pulse_speed_from = 0.9
 pulse_speed_to = 0.9
 
-[sub_resource type="Resource" id="Resource_drsxf"]
+[sub_resource type="Resource" id="Resource_b4y8n"]
 script = ExtResource("4_o46jq")
 placeholder = ExtResource("7_px82q")
 placeholder_height = 0.3
@@ -624,9 +598,9 @@ pulse = 0.2
 pulse_speed_from = 0.9
 pulse_speed_to = 0.9
 
-[sub_resource type="Resource" id="Resource_iykv7"]
+[sub_resource type="Resource" id="Resource_1r3rp"]
 script = ExtResource("2_dw7jj")
-layers = Array[ExtResource("4_o46jq")]([SubResource("Resource_pobvg"), SubResource("Resource_b4y8n"), SubResource("Resource_1r3rp"), SubResource("Resource_drsxf")])
+layers = Array[ExtResource("4_o46jq")]([SubResource("Resource_355r5"), SubResource("Resource_0bu07"), SubResource("Resource_pobvg"), SubResource("Resource_b4y8n")])
 duration = 9.0
 line_times = PackedFloat32Array()
 zoom_to = 1.03
@@ -635,14 +609,44 @@ transition = 0
 transition_time = 2.0
 ambience = &"vento"
 ambience_volume = -8.0
-cues = Array[ExtResource("3_hplxa")]([SubResource("Resource_nlehh"), SubResource("Resource_re0y3"), SubResource("Resource_355r5"), SubResource("Resource_0bu07")])
+cues = Array[ExtResource("3_hplxa")]([SubResource("Resource_p6yyk"), SubResource("Resource_5tj16"), SubResource("Resource_nlehh"), SubResource("Resource_re0y3")])
+
+[sub_resource type="Resource" id="Resource_drsxf"]
+script = ExtResource("3_hplxa")
+at = 1.35
+sound = &"cine_heartbeat"
+volume = -9.0
+times = 5
+every = 1.35
+
+[sub_resource type="Resource" id="Resource_iykv7"]
+script = ExtResource("4_o46jq")
+placeholder = ExtResource("5_urmrc")
+placeholder_height = 1.08
+placeholder_offset = Vector2(0, 0.032)
+piece = true
+frames = PackedInt32Array()
+video = ExtResource("21_dp87q")
 
 [sub_resource type="Resource" id="Resource_wn1h7"]
+script = ExtResource("2_dw7jj")
+layers = Array[ExtResource("4_o46jq")]([SubResource("Resource_iykv7")])
+duration = 8.0
+line_times = PackedFloat32Array()
+zoom_to = 1.03
+parallax = 0.0
+transition = 0
+transition_time = 1.8
+ambience = &"vento"
+ambience_volume = -2.0
+cues = Array[ExtResource("3_hplxa")]([SubResource("Resource_drsxf")])
+
+[sub_resource type="Resource" id="Resource_3rcdb"]
 script = ExtResource("3_hplxa")
 at = 5.6
 sound = &"cine_heartbeat"
 
-[sub_resource type="Resource" id="Resource_3rcdb"]
+[sub_resource type="Resource" id="Resource_hijro"]
 script = ExtResource("2_dw7jj")
 duration = 6.5
 text = "O mundo esqueceu quase tudo.
@@ -654,9 +658,9 @@ zoom_to = 1.03
 parallax = 0.0
 transition = 0
 transition_time = 1.6
-cues = Array[ExtResource("3_hplxa")]([SubResource("Resource_wn1h7")])
+cues = Array[ExtResource("3_hplxa")]([SubResource("Resource_3rcdb")])
 
 [resource]
 script = ExtResource("1_bsnbu")
 id = "abertura_teste"
-shots = Array[ExtResource("2_dw7jj")]([SubResource("Resource_3tqn2"), SubResource("Resource_7jsrk"), SubResource("Resource_8cfsg"), SubResource("Resource_liod4"), SubResource("Resource_nfywc"), SubResource("Resource_72v8c"), SubResource("Resource_dm7yh"), SubResource("Resource_5tj16"), SubResource("Resource_iykv7"), SubResource("Resource_3rcdb")])
+shots = Array[ExtResource("2_dw7jj")]([SubResource("Resource_3tqn2"), SubResource("Resource_bh1ka"), SubResource("Resource_hojw4"), SubResource("Resource_r34cr"), SubResource("Resource_hpjvs"), SubResource("Resource_agpqg"), SubResource("Resource_jku2f"), SubResource("Resource_dm7yh"), SubResource("Resource_1r3rp"), SubResource("Resource_wn1h7"), SubResource("Resource_hijro")])

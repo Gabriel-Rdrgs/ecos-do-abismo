@@ -4,7 +4,7 @@ As pinturas de hoje ficam. O que falta é **alguma coisa acontecer dentro delas*
 move por cima (ou por baixo) da pintura. Sem elas as cutscenes funcionam; cada uma que chegar melhora um momento.
 Contexto: `docs/01_game_design/proposta_cutscenes.md`.
 
-> **Mudança de rumo (22/12):** a abertura agora segue `proposta_abertura_sem_texto.md`. **Comece pela parte V (vídeo); a parte A é o plano B.** As imagens F1–F10,
+> **Mudança de rumo (22/12):** a abertura agora segue `proposta_abertura_sem_texto.md`. **V1 a V4 chegaram e estão no teste (22/12); a parte A é o plano B.** As imagens F1–F10,
 > abaixo, ficam suspensas até o dev decidir.
 
 ## Parte V: os mesmos gestos, com gerador de vídeo (tente esta primeiro)
