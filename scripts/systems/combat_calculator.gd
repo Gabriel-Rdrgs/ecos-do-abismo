@@ -160,6 +160,10 @@ static func calculate_pogo_refund(attack_cost: float, precise: bool, refund_rati
 static func calculate_hazard_damage(base_damage: int) -> int:
 	return maxi(base_damage, 1)
 
+## Dano de um perigo de ambiente (diretrizes HK, seção 8.1): um golpe "comum" da faixa (F1 49 ... F4 164).
+static func hazard_tier_damage(tier: DifficultyTiers.Tier) -> int:
+	return enemy_damage(tier, DifficultyTiers.Threat.COMMON)
+
 ## Dano que um ataque inimigo causa no player.
 ## Por enquanto é o próprio dano base; quando houver armaduras/defesa (GDD 5.2),
 ## a redução entra aqui.

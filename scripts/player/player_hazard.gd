@@ -23,6 +23,8 @@ signal return_finished
 var player: Player
 var safe_position: Vector2
 var is_returning: bool = false
+## Zona HazardRespawn onde o player está: enquanto existir, ela manda no ponto de volta.
+var _fixed_zone: Node = null
 
 @onready var safe_timer: Timer = $SafeTimer
 @onready var return_timer: Timer = $ReturnTimer
@@ -48,6 +50,7 @@ func update() -> void:
 ## Novo ponto seguro conhecido (renascer, chegar numa sala).
 func reset(position: Vector2) -> void:
 	safe_position = position
+	_fixed_zone = null
 	safe_timer.stop()
 	return_timer.stop()
 	is_returning = false
@@ -69,8 +72,20 @@ func hit(damage: int) -> bool:
 ## Laje pendurada nunca vira chão seguro: a de uma corrente vira e some de baixo do player, e
 ## voltar para ela depois de cair no abismo seria cair de novo.
 func _on_safe_timer_timeout() -> void:
+	if is_instance_valid(_fixed_zone):
+		return
 	if player.is_on_floor() and not is_returning and not _near_hazard() and not _on_hanging_slab():
 		safe_position = player.global_position
+
+## HazardRespawn: o player entrou na zona; volta para `point` enquanto não achar chão seguro fora dela.
+func enter_fixed_zone(zone: Node, point: Vector2) -> void:
+	_fixed_zone = zone
+	if not is_returning:
+		safe_position = point
+
+func exit_fixed_zone(zone: Node) -> void:
+	if _fixed_zone == zone:
+		_fixed_zone = null
 
 func _on_hanging_slab() -> bool:
 	var hit := player.get_last_slide_collision()

@@ -1,0 +1,18 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/world/hazard_respawn.gd" id="1_hr"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_zone"]
+size = Vector2(256, 160)
+
+[node name="HazardRespawn" type="Area2D"]
+collision_layer = 0
+monitorable = false
+script = ExtResource("1_hr")
+
+[node name="Zone" type="CollisionShape2D" parent="."]
+position = Vector2(128, -80)
+shape = SubResource("RectangleShape2D_zone")
+
+[node name="Point" type="Marker2D" parent="."]
+position = Vector2(-32, -28)

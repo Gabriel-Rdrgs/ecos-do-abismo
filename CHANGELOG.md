@@ -12,6 +12,13 @@
 - **Sombra do Eco desfazendo-se (SB8):** tira guardada em `assets/source/sombra/` para a Fase 3.
 - `processar_garra.py` agora mantém as linhas que vêm depois da "cling".
 
+### Diretrizes HK, Fase 4a — dano dos perigos pela faixa e ponto de volta fixo (22/12)
+- Espinhos e fundo de abismo tiram **um golpe comum da faixa da área** (Ruínas 49, Santuário/Vila/Cavernas 77,
+  Pântano/Vale/Fortaleza/Cidade 120, Abismo 164) no lugar dos 85 fixos. A faixa vem da pasta da sala; dá para fixar
+  à mão (`tier` com `auto_tier` desligado, ou `hazard_damage`).
+- **`HazardRespawn`** (`scenes/world/hazard_respawn.tscn`): zona sobre um desafio de perigo com um ponto de volta
+  fixo antes dele, para o jogador não voltar a um lugar ruim no meio do desafio.
+
 ### Correção — texto das lápides saindo da placa (22/12)
 - A placa de leitura tinha altura fixa: o texto da Glaive do Guardião e do aviso do Guardião passava da borda. Agora a
   placa cresce na altura até caber (no máximo 560 px; se nem assim couber, a letra do texto diminui até 15). O
