@@ -283,6 +283,7 @@ Uma fase por sessão, nesta ordem. Fases 1 e 2: bateria completa antes do commit
 - [x] Teste da abertura sem texto com a arte que já temos (`abertura_teste.tres`, 22/12)
 - [x] Vídeos V5 (ritual) e V6 (queda) do dev, tratados, no lugar das silhuetas (22/12)
 - [x] Sons da abertura gravados pelo dev (AB1–AB13; `tools/audio/build_abertura.py`); o coração ficou como estava (22/12)
+- [ ] Visão das Ruínas refeita: proposta em `docs/01_game_design/proposta_visao_ruinas.md` (espera o dev)
 - [x] Intro trocada pela abertura sem texto, com o "Desperte." e o despertar da sala 0 saindo do escuro (22/12)
 - [x] Dev: ver a abertura com os 6 vídeos e os sons novos e decidir se troca a intro (F1–F10 suspensas)
 - [ ] Cutscenes, parte 2: dev gera F1–F10 (arte) e Q1–Q13 (sons); o agente integra
