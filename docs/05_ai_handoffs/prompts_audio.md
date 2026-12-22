@@ -684,10 +684,16 @@ Onde: planos 2 a 5 e 9: o ar do Abismo (laço).
 Seamless loop of the air inside a bottomless stone abyss: a very low hollow drone breathing slowly in and out, distant water drops far below, faint trembling rock. Dark, wide, calm. No melody, no voices, no sudden sounds. 15 seconds.
 ```
 
-### AB12. `AB12_abertura_brasa_reacende` · **3 s** · força 0,5
-Onde: plano 9: a brasa quase apaga e volta (acende aos 1,5 s).
+### AB12a. `AB12a_abertura_brasa_apaga` · **2 s** · força 0,8
+Onde: plano 9: a brasa quase apaga. (O AB12 único saía sem nexo: três acontecimentos num prompt só.)
 ```
-A tiny ember almost dying in the dark, then catching again: a weak fading crackle, one and a half seconds of near silence, then a soft low breath of flame returning with a faint glassy glow. Fragile, hopeful, small. No whoosh, no music, no voice. 3 seconds.
+Dying campfire ember, very quiet soft crackles fading out, close-up recording, dry. 2 seconds.
+```
+
+### AB12b. `AB12b_abertura_brasa_acende` · **1,5 s** · força 0,8
+Onde: plano 9: a brasa volta a acender.
+```
+Small flame igniting softly, gentle low fire whoosh, close-up recording, dry. 1.5 seconds.
 ```
 
 ### AB13. `AB13_abertura_capa_vento` · **8 s** · força 0,5
