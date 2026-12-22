@@ -12,6 +12,11 @@
 - **Sombra do Eco desfazendo-se (SB8):** tira guardada em `assets/source/sombra/` para a Fase 3.
 - `processar_garra.py` agora mantém as linhas que vêm depois da "cling".
 
+### Correção — texto das lápides saindo da placa (22/12)
+- A placa de leitura tinha altura fixa: o texto da Glaive do Guardião e do aviso do Guardião passava da borda. Agora a
+  placa cresce na altura até caber (no máximo 560 px; se nem assim couber, a letra do texto diminui até 15). O
+  `lore_check` abre todos os textos de `data/lore/` e confere que cabem.
+
 ### Diretrizes HK, Fase 3 — a Sombra do Eco luta (21/12)
 - **Morrer deixa a Sombra do Eco** no último chão seguro, com todo o Eco (mesmo 0; com o Rito do Alívio ela nasce
   vazia). Ela dorme até você chegar a ~250 px, desperta e luta: **Corte de Cinza** (aviso de 0,7 s, a lâmina acende) e
