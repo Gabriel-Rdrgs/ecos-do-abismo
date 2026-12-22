@@ -281,6 +281,7 @@ Uma fase por sessão, nesta ordem. Fases 1 e 2: bateria completa antes do commit
 - [ ] Elite das Cavernas: Golem Espelhado (K6), quando a arte EG chegar
 - [x] Cutscenes: primeira cena animada, intro quadro 8 (22/12), modelo para as outras
 - [x] Teste da abertura sem texto com a arte que já temos (`abertura_teste.tres`, 22/12)
+- [ ] Dev: gerar os vídeos V5 e V6 (trocam as silhuetas; imagens de partida prontas)
 - [ ] Dev: gerar os sons da abertura (AB1–AB13, `prompts_audio.md`); o coração fica como está
 - [ ] Dev: ver a abertura com os 4 vídeos tratados e decidir se troca a intro (F1–F10 suspensas)
 - [ ] Cutscenes, parte 2: dev gera F1–F10 (arte) e Q1–Q13 (sons); o agente integra

@@ -66,6 +66,55 @@ def video_stills() -> None:
         h = width * 9 / 16
         im = im.crop((round(cx - width / 2), round(cy - h / 2), round(cx + width / 2), round(cy + h / 2)))
         im.resize((1920, 1080), Image.LANCZOS).save(out / f"{name}.jpg", quality=95)
+    ritual_stills(out)
+
+
+def lit_figure(im: Image.Image, cx: float, cy: float, light: tuple, body: float) -> Image.Image:
+    """Escurece a figura e acende a borda do lado de onde vem a luz (cx, cy no espaço da figura)."""
+    a = np.asarray(im).astype(float)
+    al = a[..., 3] / 255
+    soft = np.asarray(Image.fromarray((al * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(22))).astype(float) / 255
+    gy, gx = np.gradient(soft)
+    y, x = np.mgrid[0:im.height, 0:im.width]
+    dx, dy = cx - x, cy - y
+    n = np.sqrt(dx * dx + dy * dy) + 1
+    rim = np.clip(-(gx * dx + gy * dy) / n * 48, 0, 1)
+    lum = a[..., :3].mean(axis=2, keepdims=True) / 255
+    rgb = a[..., :3] * body + rim[..., None] * np.array(light) * (0.35 + lum) * 1.15
+    return Image.fromarray(np.dstack([np.clip(rgb, 0, 255), a[..., 3]]).astype(np.uint8))
+
+
+def ritual_stills(out: Path) -> None:
+    """V5 e V6: os Colossos em volta do coração, em profundidade (um lado perto, o outro mais longe) e sem espelhar um lado no outro."""
+    w, h, hx, hy = 1920, 1080, 1010, 400
+    figs = Image.open(V / "visao_v2_colossos.png").convert("RGBA")
+    pair = figs.crop((0, 0, 1344, 1512)) # as duas figuras se sobrepõem na pintura: vão sempre juntas
+    vale = Image.open(V / "visao_v1_vale.png").convert("RGB").resize((w, h), Image.LANCZOS)
+    y, x = np.mgrid[0:h, 0:w]
+    far = np.sqrt((x - hx) ** 2 + ((y - hy) * 1.15) ** 2)
+    for name, light, sky, burst in (("v5_ritual", (120, 255, 240), (0.40, 0.62, 0.70), False), ("v6_queda", (255, 225, 180), (0.62, 0.52, 0.42), True)):
+        a = np.asarray(vale).astype(float) * np.array(sky) * (0.35 + 0.9 * np.exp(-(far / 620) ** 2))[..., None]
+        a += np.array(light) * (np.exp(-(far / (250 if burst else 210)) ** 2) * (0.8 if burst else 0.75))[..., None]
+        bg = Image.fromarray(np.clip(a, 0, 255).astype(np.uint8)).convert("RGBA")
+        if burst:
+            crack = Image.open(V / "visao_v4_ruptura.png").convert("RGB").resize((2700, 1519), Image.LANCZOS)
+            crack = np.asarray(crack.crop((1350 - hx, 759 - hy, 1350 - hx + w, 759 - hy + h))).astype(float)
+            bg = Image.fromarray(np.clip(np.asarray(bg)[..., :3] + crack * 0.7, 0, 255).astype(np.uint8)).convert("RGBA")
+        else:
+            heart = Image.open(V / "visao_v3_eco_perfeito.png").convert("RGBA").crop((640, 130, 2050, 1330)).resize((430, 366), Image.LANCZOS)
+            bg.alpha_composite(heart, (hx - 215, hy - 183))
+        # (figura, espelhada, altura em px, meio, topo, quanto do corpo se vê)
+        for fig, flip, tall_px, mid, top, body in ((pair, True, 870, 1590, 285, 0.34), (pair, False, 1090, 330, 95, 0.22)):
+            f = fig.crop(fig.getbbox())
+            f = f.transpose(Image.FLIP_LEFT_RIGHT) if flip else f
+            f = f.resize((round(f.width * tall_px / f.height), tall_px), Image.LANCZOS)
+            left = mid - f.width // 2
+            bg.alpha_composite(lit_figure(f, hx - left, hy - top, light, body), (max(left, 0), top), (max(-left, 0), 0))
+        # névoa baixa que assenta as figuras no chão
+        a = np.asarray(bg.convert("RGB")).astype(float)
+        mist = np.clip((y - 760) / 320, 0, 1)[..., None] * 0.62
+        a = a * (1 - mist) + np.array(sky) * 70 * mist
+        Image.fromarray(np.clip(a, 0, 255).astype(np.uint8)).save(out / f"{name}.jpg", quality=95)
 
 
 def main() -> None:

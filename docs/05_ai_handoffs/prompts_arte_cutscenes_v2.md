@@ -26,6 +26,8 @@ As imagens de partida são claras de propósito; o jogo escurece depois.
 | V3 | `v3_estatua.jpg` | `v3_estatua.mp4` |
 | V4 | `v4_vagante.jpg` | `v4_vagante.mp4` |
 | V1 | `v1_palma.jpg` | `v1_palma.mp4` |
+| V5 ⭐ (novo) | `v5_ritual.jpg` | `v5_ritual.mp4` |
+| V6 ⭐ (novo) | `v6_queda.jpg` | `v6_queda.mp4` |
 
 **V2, o Colosso fecha os olhos (8 segundos):**
 ```
@@ -45,6 +47,16 @@ Animate this 2D painting. Locked camera, no zoom, no cuts. The standing hooded w
 **V1, a mão recolhe a luz (8 segundos):**
 ```
 Animate this 2D painting. Locked camera, no zoom, no cuts. The giant stone hand very slowly curls its fingers inward, gently, as if cradling something fragile. Tiny flakes of stone fall from the cracks in the skin as it moves. The glowing sphere in the corner only pulses softly. The hand keeps exactly five fingers and its shape. Keep the exact hand-painted 2D look, the dark outlines and the colors unchanged. No new objects, no text. 8 seconds.
+```
+
+**V5, todos dão a sua luz ao coração (8 segundos):**
+```
+Animate this 2D painting. Locked camera, no zoom, no cuts. Four stone giants stand around a floating crystal heart in the night. Very slowly, each giant raises the open hand a little higher toward the heart, and a thin stream of soft teal light leaves each palm and flows into it. The heart pulses gently, like a slow heartbeat, a little brighter each time. Robes move faintly, low mist drifts through the valley. Their bodies stay in place and their stone faces stay calm and sad. Keep the exact hand-painted 2D look, the dark outlines, the colors, the faces and the number of giants unchanged. Slow, solemn, ceremonial. No new objects, no text, no speech. 8 seconds.
+```
+
+**V6, os Colossos caem (8 segundos):**
+```
+Animate this 2D painting. Locked camera, no zoom, no cuts. The light in the center has just burst. The four stone giants recoil from it, raising their arms to shield their faces. Cracks spread quickly across their stone bodies. Then their strength leaves them: one after another, heavily and slowly, they collapse to their knees, heads bowed, arms falling, dust rising around them. The central light fades little by little until it is almost dark. They do not explode and do not disappear. Keep the exact hand-painted 2D look, the dark outlines, the faces and the number of giants unchanged. Heavy, tragic, slow. No new objects, no blood, no text, no speech. 8 seconds.
 ```
 
 ---
