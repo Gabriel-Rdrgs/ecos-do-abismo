@@ -50,22 +50,31 @@ func _run() -> void:
 # ---------------------------------------------------------------- dados
 func _check_data() -> void:
 	var sounds: Dictionary = root.get_node("AudioManager").get("SOUNDS")
-	for id: String in ["intro", "visao_ruinas"]:
+	for id: String in ["intro", "visao_ruinas", "visao_cavernas"]:
 		var data: Resource = load("res://data/cutscenes/%s.tres" % id)
 		check(data != null, "%s: data/cutscenes/%s.tres existe" % [id, id])
 		if data == null:
 			continue
 		var shots: Array = data.get("shots")
-		check(shots.size() >= (10 if id == "intro" else 6), "%s: %d quadros" % [id, shots.size()])
+		check(shots.size() >= {"intro": 10, "visao_ruinas": 6, "visao_cavernas": 4}[id], "%s: %d quadros" % [id, shots.size()])
 		var texts := 0
 		var bad_art := []
 		var bad_sound := []
+		var bad_time := []
+		var silent := 0
 		for shot: Resource in shots:
 			if not str(shot.get("text")).strip_edges().is_empty():
 				texts += 1
 			for snd: StringName in [shot.get("sound"), shot.get("flash_sound")]:
 				if snd != &"" and not sounds.has(snd):
 					bad_sound.append(snd)
+			for cue: Resource in shot.get("cues"):
+				if cue.get("sound") != &"" and not sounds.has(cue.get("sound")):
+					bad_sound.append(cue.get("sound"))
+				if float(cue.get("at")) + (int(cue.get("times")) - 1) * float(cue.get("every")) > float(shot.get("duration")):
+					bad_time.append(cue.get("sound"))
+			if (shot.get("cues") as Array).is_empty() and shot.get("sound") == &"":
+				silent += 1
 			for layer: Resource in shot.get("layers"):
 				var image: String = layer.get("image")
 				if not image.is_empty() and not image.begins_with("res://assets/cutscenes/"):
@@ -74,6 +83,8 @@ func _check_data() -> void:
 					bad_art.append(image + " (sem substituta)")
 		check(texts == shots.size(), "%s: todo quadro tem texto (%d de %d)" % [id, texts, shots.size()])
 		check(bad_art.is_empty(), "%s: artes em assets/cutscenes/ e com substituta %s" % [id, bad_art])
+		check(silent == 0, "%s: todo quadro tem som próprio (%d sem)" % [id, silent])
+		check(bad_time.is_empty(), "%s: os sons cabem no tempo do quadro %s" % [id, bad_time])
 		check(bad_sound.is_empty(), "%s: os sons existem no AudioManager %s" % [id, bad_sound])
 
 # ---------------------------------------------------------------- tocador
@@ -91,8 +102,7 @@ func _check_player() -> void:
 	await wait(2.3)
 	cs.call("advance")
 	await wait(0.1)
-	var caption: Label = cs.get("_caption")
-	check(int(cs.call("shot_index")) == 0 and caption.visible_characters >= caption.text.length(),
+	check(int(cs.call("shot_index")) == 0 and bool(cs.call("text_complete")),
 		"Cutscene: J no meio da frase completa o texto (sem pular o quadro)")
 	await wait(0.5)
 	cs.call("advance")

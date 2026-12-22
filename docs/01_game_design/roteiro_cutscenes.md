@@ -11,12 +11,14 @@ Título → "Novo jogo" → INTRO (imagens + texto, ~80 s, dá para pular)
        → Salas 1–8 → Chefe → Sala 9: VISÃO (a memória do Colosso, ~40 s) → Dash
 ```
 
+> Som, silêncio e impacto de cada quadro: `proposta_cutscenes.md` e `tools/cutscene/direct_cutscenes.gd`.
+
 ## Como as cutscenes funcionam (para escrever e ajustar)
 - Não é vídeo: cada **quadro** é uma pintura (ou camadas) que o Godot anima. A câmera se aproxima ou
   desliza devagar (efeito Ken Burns). Há partículas (brasas, cinza, ecos teal), névoa, vinheta,
   clarões, tremor e trocas de cor.
-- O texto aparece letra a letra embaixo da imagem. **J / Espaço / E**: se o texto ainda está sendo
-  escrito, completa; se já está completo, passa ao próximo quadro. **Segurar Esc / Start**: pula tudo.
+- O texto entra uma linha por vez embaixo da imagem (22/12). **J / Espaço / E**: se falta alguma linha, mostra
+  todas; se já estão todas, passa ao próximo quadro. **Segurar Esc / Start**: pula tudo.
 - Sem a arte, o quadro usa uma arte do jogo como substituta. Em modo de teste, um aviso pequeno no canto
   diz qual arquivo falta.
 - O narrador não tem nome nem rosto. Pode ser o próprio Abismo, ou o Eco-Sussurrante (GDD 2.3).

@@ -28,6 +28,9 @@ const EXTENSIONS: PackedStringArray = [".png", ".jpg", ".jpeg", ".webp"]
 ## Tamanho próprio da camada no começo e no fim do quadro (ex.: o Eco Perfeito crescendo: 0.3 → 1.0).
 @export var scale_from: float = 1.0
 @export var scale_to: float = 1.0
+## Desliza a camada durante o quadro, em fração da tela (ex.: os Colossos afundando: 0 → 0.06 em y).
+@export var slide_from: Vector2 = Vector2.ZERO
+@export var slide_to: Vector2 = Vector2.ZERO
 ## A camada aparece em `appear_at` segundos do quadro, surgindo em `fade_in` segundos.
 @export var appear_at: float = 0.0
 @export var fade_in: float = 0.0

@@ -273,7 +273,10 @@ Uma fase por sessão, nesta ordem. Fases 1 e 2: bateria completa antes do commit
 - [x] Build mágica: Prece Breve (22/12), 900 de Eco na Liriel
 - [x] Cálamo dentro das áreas (22/12): Capela (V3) e Descida Fria (K8), folhas no chão, vai embora no descanso, bilhete, mapa à venda no Santuário
 - [x] Pogo do Machado (22/12): golpe para baixo com preparo de 0,06 s; todo desafio de pogo passa com as três armas (`weapon_pogo_check.gd`)
-- [ ] Elite por área (diretrizes 1.9): uma versão maior e mais rara de um inimigo, guardando um prêmio. Proposta escrita em `docs/01_game_design/proposta_elites.md` (22/12): Última Vigília (Vila, V5) e Golem Espelhado (Cavernas, K6). **Espera a aprovação do dev**
+- [ ] Elite por área (diretrizes 1.9): uma versão maior e mais rara de um inimigo, guardando um prêmio. Proposta escrita em `docs/01_game_design/proposta_elites.md` (22/12): Última Vigília (Vila, V5) e Golem Espelhado (Cavernas, K6). **Aprovadas pelo dev (22/12).** Prompts em `prompts_arte_elites.md`; falta gerar a arte e programar
+- [x] Cutscenes, parte 1 (22/12): sons, silêncio, texto por linha, profundidade e impacto na intro e nas duas visões (`proposta_cutscenes.md`)
+- [ ] Cutscenes, parte 2: dev gera F1–F6 (arte) e Q1–Q13 (sons); o agente integra
+- [ ] Cutscenes, parte 3: cenas dentro da sala (Guardião, visão, Carrasco, Cristal Vivo, chegada às áreas); **espera a aprovação do dev**
 - [ ] Testar o recuo de lado ao acertar golpes no ar (ideia da 1.13)
 - [ ] Temas musicais que voltam (1.23): tema do Eco-Vagante e tema do Abismo nas músicas das áreas
 - [ ] Dev: revisar os 4 bilhetes do Cálamo (`data/dialog/bilhete_*.tres`)

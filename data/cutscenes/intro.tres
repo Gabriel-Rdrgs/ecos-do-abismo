@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" path="res://scripts/cutscene/cutscene_data.gd" id="1_1ntoe"]
 [ext_resource type="Script" path="res://scripts/cutscene/cutscene_shot.gd" id="2_hxfjs"]
+[ext_resource type="Script" path="res://scripts/cutscene/cutscene_cue.gd" id="3_bexfo"]
 [ext_resource type="Script" path="res://scripts/cutscene/cutscene_layer.gd" id="3_venpa"]
 [ext_resource type="Texture2D" path="res://assets/textures/parallax/ceu.png" id="4_bexfo"]
 [ext_resource type="Texture2D" path="res://assets/textures/parallax/ruinas_longe.png" id="5_04lma"]
@@ -9,8 +10,16 @@
 [ext_resource type="Texture2D" path="res://assets/cutscenes/brilho_eco.tres" id="7_im6o3"]
 [ext_resource type="Texture2D" path="res://assets/textures/parallax/ruinas_meio.png" id="8_jr2sa"]
 [ext_resource type="Texture2D" path="res://assets/textures/parallax/ruinas_perto.png" id="9_p4h5q"]
+[ext_resource type="Texture2D" path="res://assets/cutscenes/brilho_quente.tres" id="10_04lma"]
 [ext_resource type="Texture2D" path="res://assets/textures/ruinas_fundo_longe_01.png" id="10_6qy8i"]
 [ext_resource type="Texture2D" path="res://assets/sprites/world/ruinas/colosso_enterrado_b.png" id="11_olyc1"]
+
+[sub_resource type="Resource" id="Resource_venpa"]
+script = ExtResource("3_bexfo")
+at = 2.4
+sound = &"cine_eco"
+times = 5
+every = 2.1
 
 [sub_resource type="Resource" id="Resource_3o7ur"]
 script = ExtResource("3_venpa")
@@ -21,16 +30,39 @@ placeholder_tint = Color(0.2, 0.3, 0.36, 1)
 [sub_resource type="Resource" id="Resource_bticw"]
 script = ExtResource("2_hxfjs")
 layers = Array[ExtResource("3_venpa")]([SubResource("Resource_3o7ur")])
+duration = 13.4
 text = "Houve um tempo em que nada se perdia.
 Toda vida, ao se apagar, deixava um eco, e os ecos caíam no escuro como neve que nunca toca o chão."
 text_at = 2.0
+line_times = PackedFloat32Array(2, 5.2)
 zoom_to = 1.07
 pan_from = Vector2(0, 24)
 pan_to = Vector2(0, -24)
+fog = Color(0.25, 0.45, 0.48, 0.4)
 particles = &"motes_fall"
 transition = 0
 transition_time = 3.0
+ambience = &"abismo"
+ambience_volume = 2.0
+cues = Array[ExtResource("3_bexfo")]([SubResource("Resource_venpa")])
 sound = &"cine_whoosh"
+
+[sub_resource type="Resource" id="Resource_bexfo"]
+script = ExtResource("3_bexfo")
+at = 1.7
+sound = &"cine_cinzel"
+times = 5
+every = 2.0
+shake = 2.0
+punch = 0.006
+
+[sub_resource type="Resource" id="Resource_04lma"]
+script = ExtResource("3_bexfo")
+at = 3.9
+sound = &"rubble"
+volume = -14.0
+times = 2
+every = 4.0
 
 [sub_resource type="Resource" id="Resource_oi6bq"]
 script = ExtResource("3_venpa")
@@ -46,14 +78,54 @@ placeholder_tint = Color(0.95, 0.88, 0.7, 1)
 [sub_resource type="Resource" id="Resource_te3ae"]
 script = ExtResource("2_hxfjs")
 layers = Array[ExtResource("3_venpa")]([SubResource("Resource_oi6bq"), SubResource("Resource_r0luw")])
+duration = 12.57
 text = "Os Colossos ouviam cada eco cair, e choravam por eles como por irmãos.
 Com mãos de pedra cavaram-lhes um leito no fundo do mundo: o Abismo."
+text_at = 1.4
+line_times = PackedFloat32Array(1.4, 6)
 zoom_to = 1.1
 pan_from = Vector2(30, 0)
 pan_to = Vector2(-12, 0)
+fog = Color(0.7, 0.68, 0.6, 0.35)
 particles = &"motes_rise"
 transition_time = 1.8
+ambience = &"vento"
+cues = Array[ExtResource("3_bexfo")]([SubResource("Resource_bexfo"), SubResource("Resource_04lma")])
 sound = &"cine_whoosh"
+
+[sub_resource type="Resource" id="Resource_gaqa6"]
+script = ExtResource("3_bexfo")
+at = 0.7
+sound = &"cine_heartbeat"
+volume = -3.0
+times = 2
+every = 1.2
+
+[sub_resource type="Resource" id="Resource_im6o3"]
+script = ExtResource("3_bexfo")
+at = 1.7
+sound = &"cine_suga"
+volume = -4.0
+
+[sub_resource type="Resource" id="Resource_jr2sa"]
+script = ExtResource("3_bexfo")
+at = 3.4
+sound = &"cine_vozes"
+
+[sub_resource type="Resource" id="Resource_p4h5q"]
+script = ExtResource("3_bexfo")
+at = 7.6
+sound = &"cine_queda"
+shake = 7.0
+punch = 0.02
+hush = true
+
+[sub_resource type="Resource" id="Resource_6qy8i"]
+script = ExtResource("3_bexfo")
+at = 9.0
+sound = &"cine_queda"
+volume = -7.0
+shake = 3.0
 
 [sub_resource type="Resource" id="Resource_pb12b"]
 script = ExtResource("3_venpa")
@@ -77,8 +149,11 @@ pulse_speed_to = 1.6
 [sub_resource type="Resource" id="Resource_tiau1"]
 script = ExtResource("2_hxfjs")
 layers = Array[ExtResource("3_venpa")]([SubResource("Resource_pb12b"), SubResource("Resource_rpl5v")])
+duration = 11.23
 text = "Guardar não lhes bastou. Sonharam um coração capaz de lembrar por todos.
 Ele lembrou. E os Colossos nunca mais se ergueram."
+text_at = 0.8
+line_times = PackedFloat32Array(0.8, 6)
 zoom_from = 1.02
 zoom_to = 1.14
 particles = &"converge"
@@ -87,7 +162,30 @@ tint_to = Color(0.95, 0.75, 0.65, 1)
 flash_at = 3.23
 flash_color = Color(1, 0.85, 0.7, 1)
 shake = 6.0
+ambience = &"abismo"
+cues = Array[ExtResource("3_bexfo")]([SubResource("Resource_gaqa6"), SubResource("Resource_im6o3"), SubResource("Resource_jr2sa"), SubResource("Resource_p4h5q"), SubResource("Resource_6qy8i")])
 flash_sound = &"cine_rumble"
+
+[sub_resource type="Resource" id="Resource_olyc1"]
+script = ExtResource("3_bexfo")
+at = 0.4
+sound = &"cine_whoosh"
+volume = -4.0
+
+[sub_resource type="Resource" id="Resource_8pql2"]
+script = ExtResource("3_bexfo")
+at = 3.6
+sound = &"cine_arranca"
+times = 3
+every = 3.1
+punch = 0.006
+
+[sub_resource type="Resource" id="Resource_2h2n4"]
+script = ExtResource("3_bexfo")
+at = 12.6
+sound = &"queda_cristal_shatter"
+volume = -14.0
+hush = true
 
 [sub_resource type="Resource" id="Resource_5n6h7"]
 script = ExtResource("3_venpa")
@@ -103,16 +201,53 @@ placeholder_tint = Color(0.5, 0.6, 0.85, 1)
 [sub_resource type="Resource" id="Resource_685st"]
 script = ExtResource("2_hxfjs")
 layers = Array[ExtResource("3_venpa")]([SubResource("Resource_5n6h7"), SubResource("Resource_pi7pg")])
+duration = 16.93
 text = "Sobre os ossos dos gigantes vieram os Oráculos, de mãos frias e vozes mansas.
 Arrancavam lembranças como quem arranca espinhos. Apagaram guerras, apagaram nomes, e chamaram o silêncio de paz."
+text_at = 1.4
+line_times = PackedFloat32Array(1.4, 7)
 zoom_from = 1.08
 pan_from = Vector2(40, 0)
 pan_to = Vector2(-40, 0)
+fog = Color(0.45, 0.55, 0.75, 0.3)
 particles = &"motes_fall"
 transition = 0
 transition_time = 2.0
 tint_from = Color(0.85, 0.9, 1.05, 1)
 tint_to = Color(0.85, 0.9, 1.05, 1)
+ambience = &"abismo"
+cues = Array[ExtResource("3_bexfo")]([SubResource("Resource_olyc1"), SubResource("Resource_8pql2"), SubResource("Resource_2h2n4")])
+
+[sub_resource type="Resource" id="Resource_y6rnh"]
+script = ExtResource("3_bexfo")
+at = 0.5
+sound = &"sino_grande"
+volume = -9.0
+
+[sub_resource type="Resource" id="Resource_rvohq"]
+script = ExtResource("3_bexfo")
+at = 1.2
+sound = &"cine_coro"
+
+[sub_resource type="Resource" id="Resource_dr6ii"]
+script = ExtResource("3_bexfo")
+at = 7.4
+sound = &"amber_burn"
+volume = -5.0
+
+[sub_resource type="Resource" id="Resource_m0r1y"]
+script = ExtResource("3_bexfo")
+at = 10.6
+sound = &"door_open"
+volume = -5.0
+shake = 2.5
+
+[sub_resource type="Resource" id="Resource_npoym"]
+script = ExtResource("3_bexfo")
+at = 13.0
+sound = &"cine_portas"
+shake = 5.0
+punch = 0.012
 
 [sub_resource type="Resource" id="Resource_p1yfs"]
 script = ExtResource("3_venpa")
@@ -125,43 +260,127 @@ image = "res://assets/cutscenes/intro/intro_05_chama_branca"
 placeholder = ExtResource("5_04lma")
 placeholder_tint = Color(1.25, 1.2, 1.05, 1)
 
+[sub_resource type="Resource" id="Resource_ka6da"]
+resource_name = "luz"
+script = ExtResource("3_venpa")
+placeholder = ExtResource("10_04lma")
+placeholder_height = 0.85
+placeholder_offset = Vector2(0, -0.05)
+additive = true
+color = Color(1, 1, 1, 0.42)
+pulse = 0.16
+pulse_speed_from = 2.3
+pulse_speed_to = 2.3
+
 [sub_resource type="Resource" id="Resource_ckwpb"]
 script = ExtResource("2_hxfjs")
-layers = Array[ExtResource("3_venpa")]([SubResource("Resource_p1yfs"), SubResource("Resource_fyfgf")])
+layers = Array[ExtResource("3_venpa")]([SubResource("Resource_p1yfs"), SubResource("Resource_fyfgf"), SubResource("Resource_ka6da")])
+duration = 15.67
 text = "Então o Conclave da Lótus Branca ergueu a Grande Chama Branca.
 O que ela julgava impuro virava cinza. Selaram o Abismo, e o mundo aprendeu a lembrar só o que lhe era permitido."
+text_at = 1.4
+line_times = PackedFloat32Array(1.4, 6.6)
 zoom_from = 1.04
 zoom_to = 1.1
 pan_from = Vector2(0, -28)
 pan_to = Vector2(0, 28)
+fog = Color(0.9, 0.85, 0.7, 0.18)
 particles = &"sparks"
 transition_time = 1.8
+ambience = &"fogo"
+ambience_volume = 3.0
+cues = Array[ExtResource("3_bexfo")]([SubResource("Resource_y6rnh"), SubResource("Resource_rvohq"), SubResource("Resource_dr6ii"), SubResource("Resource_m0r1y"), SubResource("Resource_npoym")])
 sound = &"cine_whoosh"
+
+[sub_resource type="Resource" id="Resource_cwlhi"]
+script = ExtResource("3_bexfo")
+at = 1.7
+sound = &"cine_suga"
+
+[sub_resource type="Resource" id="Resource_okagj"]
+script = ExtResource("3_bexfo")
+at = 3.38
+sound = &"wall_break"
+volume = -2.0
+punch = 0.07
+
+[sub_resource type="Resource" id="Resource_bg7qs"]
+script = ExtResource("3_bexfo")
+at = 6.4
+sound = &"cine_impacto"
+volume = -2.0
+times = 6
+every = 0.95
+shake = 3.5
+punch = 0.008
+
+[sub_resource type="Resource" id="Resource_6r0mh"]
+resource_name = "antes"
+script = ExtResource("3_venpa")
+image = "res://assets/cutscenes/intro/intro_05_chama_branca"
+placeholder = ExtResource("4_bexfo")
+pulse = 0.14
+pulse_speed_from = 0.8
+pulse_speed_to = 14.0
 
 [sub_resource type="Resource" id="Resource_rwhf0"]
 script = ExtResource("3_venpa")
 placeholder = ExtResource("4_bexfo")
 placeholder_tint = Color(0.7, 0.35, 0.22, 1)
+appear_at = 3.35
 
 [sub_resource type="Resource" id="Resource_u1i1a"]
 script = ExtResource("3_venpa")
 image = "res://assets/cutscenes/intro/intro_06_estilhacamento"
 placeholder = ExtResource("9_p4h5q")
 placeholder_tint = Color(1, 0.78, 0.6, 1)
+appear_at = 3.35
 
 [sub_resource type="Resource" id="Resource_m271i"]
 script = ExtResource("2_hxfjs")
-layers = Array[ExtResource("3_venpa")]([SubResource("Resource_rwhf0"), SubResource("Resource_u1i1a")])
+layers = Array[ExtResource("3_venpa")]([SubResource("Resource_6r0mh"), SubResource("Resource_rwhf0"), SubResource("Resource_u1i1a")])
+duration = 13.24
 text = "Mas quiseram mais. Quiseram reescrever o próprio mundo.
 No meio do rito, a Chama se partiu: seis fragmentos, seis feridas acesas na carne da terra."
+text_at = 0.6
+line_times = PackedFloat32Array(0.6, 5.4)
 zoom_from = 1.14
 zoom_to = 1.0
+fog = Color(0.75, 0.42, 0.25, 0.25)
 particles = &"embers"
 transition_time = 1.2
 tint_to = Color(1.1, 0.65, 0.45, 1)
 flash_at = 3.35
 shake = 14.0
+ambience = &"fogo"
+cues = Array[ExtResource("3_bexfo")]([SubResource("Resource_cwlhi"), SubResource("Resource_okagj"), SubResource("Resource_bg7qs")])
 flash_sound = &"cine_flash"
+
+[sub_resource type="Resource" id="Resource_v37in"]
+script = ExtResource("3_bexfo")
+at = 1.0
+sound = &"sino_caido"
+volume = -13.0
+
+[sub_resource type="Resource" id="Resource_sm7gh"]
+script = ExtResource("3_bexfo")
+at = 3.2
+sound = &"rubble"
+volume = -12.0
+
+[sub_resource type="Resource" id="Resource_66bir"]
+script = ExtResource("3_bexfo")
+at = 6.0
+sound = &"cine_eco"
+volume = -2.0
+times = 3
+every = 1.5
+
+[sub_resource type="Resource" id="Resource_xyy3q"]
+script = ExtResource("3_bexfo")
+at = 7.0
+sound = &"cine_vozes"
+volume = -8.0
 
 [sub_resource type="Resource" id="Resource_lmo04"]
 script = ExtResource("3_venpa")
@@ -172,15 +391,44 @@ placeholder_tint = Color(0.72, 0.75, 0.8, 1)
 [sub_resource type="Resource" id="Resource_8yeqr"]
 script = ExtResource("2_hxfjs")
 layers = Array[ExtResource("3_venpa")]([SubResource("Resource_lmo04")])
+duration = 11.48
 text = "Desde então, nada morre por inteiro.
 Das fendas do Abismo sobem almas remendadas, costuradas com o que restou de outras vidas."
+text_at = 1.6
+line_times = PackedFloat32Array(1.6, 5.3)
 zoom_from = 1.06
 zoom_to = 1.06
 pan_from = Vector2(30, 0)
 pan_to = Vector2(-30, 0)
+fog = Color(0.6, 0.63, 0.68, 0.45)
 particles = &"ash"
 transition = 0
 transition_time = 2.4
+ambience = &"vento"
+ambience_volume = 2.0
+cues = Array[ExtResource("3_bexfo")]([SubResource("Resource_v37in"), SubResource("Resource_sm7gh"), SubResource("Resource_66bir"), SubResource("Resource_xyy3q")])
+
+[sub_resource type="Resource" id="Resource_ubyhb"]
+script = ExtResource("3_bexfo")
+at = 0.6
+sound = &"step"
+times = 5
+every = 0.8
+
+[sub_resource type="Resource" id="Resource_4imla"]
+script = ExtResource("3_bexfo")
+at = 5.2
+sound = &"cine_portas"
+volume = -8.0
+times = 3
+every = 0.75
+shake = 1.5
+
+[sub_resource type="Resource" id="Resource_wfbes"]
+script = ExtResource("3_bexfo")
+at = 7.0
+sound = &"cine_vozes"
+volume = -7.0
 
 [sub_resource type="Resource" id="Resource_uyf0x"]
 script = ExtResource("3_venpa")
@@ -195,15 +443,56 @@ placeholder_tint = Color(0.5, 0.56, 0.62, 1)
 placeholder_height = 1.0
 placeholder_offset = Vector2(0.18, 0.06)
 
+[sub_resource type="Resource" id="Resource_dcc8p"]
+resource_name = "luz"
+script = ExtResource("3_venpa")
+placeholder = ExtResource("10_04lma")
+placeholder_height = 0.6
+placeholder_offset = Vector2(0.14, 0.24)
+additive = true
+color = Color(1, 1, 1, 0.4)
+pulse = 0.2
+pulse_speed_from = 0.7
+pulse_speed_to = 0.7
+
 [sub_resource type="Resource" id="Resource_rjrrk"]
 script = ExtResource("2_hxfjs")
-layers = Array[ExtResource("3_venpa")]([SubResource("Resource_uyf0x"), SubResource("Resource_hg6vv")])
-duration = 6.0
+layers = Array[ExtResource("3_venpa")]([SubResource("Resource_uyf0x"), SubResource("Resource_hg6vv"), SubResource("Resource_dcc8p")])
+duration = 9.8
 text = "Os vivos as chamam de Eco-Vagantes.
 Fecham as portas quando elas passam, e rezam para não serem lembrados."
+text_at = 1.2
+line_times = PackedFloat32Array(1.2, 4.6)
 zoom_to = 1.1
+fog = Color(0.55, 0.55, 0.6, 0.4)
 particles = &"embers"
 transition_time = 1.6
+ambience = &"vento"
+cues = Array[ExtResource("3_bexfo")]([SubResource("Resource_ubyhb"), SubResource("Resource_4imla"), SubResource("Resource_wfbes")])
+
+[sub_resource type="Resource" id="Resource_3egjl"]
+script = ExtResource("3_bexfo")
+at = 0.8
+sound = &"cine_eco"
+
+[sub_resource type="Resource" id="Resource_q820q"]
+script = ExtResource("3_bexfo")
+at = 5.6
+sound = &"cine_heartbeat"
+volume = -9.0
+
+[sub_resource type="Resource" id="Resource_u1vkd"]
+script = ExtResource("3_bexfo")
+at = 7.4
+sound = &"cine_heartbeat"
+volume = -5.0
+
+[sub_resource type="Resource" id="Resource_qy0fp"]
+script = ExtResource("3_bexfo")
+at = 8.9
+sound = &"cine_heartbeat"
+volume = -2.0
+punch = 0.01
 
 [sub_resource type="Resource" id="Resource_5dd05"]
 script = ExtResource("3_venpa")
@@ -225,14 +514,26 @@ pulse_speed_to = 0.9
 [sub_resource type="Resource" id="Resource_0afoo"]
 script = ExtResource("2_hxfjs")
 layers = Array[ExtResource("3_venpa")]([SubResource("Resource_5dd05"), SubResource("Resource_gmn7t")])
+duration = 9.97
 text = "Você é um deles.
 Sem nome. Sem rosto. Uma brasa de memória alheia que, por alguma razão, se recusa a apagar."
+text_at = 1.2
+line_times = PackedFloat32Array(1.2, 3.7)
 zoom_to = 1.12
 pan_from = Vector2(0, -36)
 pan_to = Vector2(0, 36)
+fog = Color(0.2, 0.35, 0.38, 0.3)
 particles = &"motes_rise"
 transition = 0
 transition_time = 2.0
+cues = Array[ExtResource("3_bexfo")]([SubResource("Resource_3egjl"), SubResource("Resource_q820q"), SubResource("Resource_u1vkd"), SubResource("Resource_qy0fp")])
+
+[sub_resource type="Resource" id="Resource_c8nsl"]
+script = ExtResource("3_bexfo")
+at = 2.6
+sound = &"cine_queda"
+volume = -4.0
+shake = 3.0
 
 [sub_resource type="Resource" id="Resource_s5wgq"]
 script = ExtResource("2_hxfjs")
@@ -240,10 +541,19 @@ duration = 5.5
 text = "O mundo esqueceu quase tudo.
 O Abismo, não."
 text_centered = true
-text_at = 1.2
+text_at = 0.9
+line_times = PackedFloat32Array(0.9, 2.6)
 particles = &"converge"
 transition = 0
 transition_time = 1.6
+cues = Array[ExtResource("3_bexfo")]([SubResource("Resource_c8nsl")])
+
+[sub_resource type="Resource" id="Resource_xu4ky"]
+script = ExtResource("3_bexfo")
+at = 1.9
+sound = &"cine_heartbeat"
+volume = 1.0
+punch = 0.03
 
 [sub_resource type="Resource" id="Resource_yjd5y"]
 script = ExtResource("3_venpa")
@@ -262,10 +572,12 @@ layers = Array[ExtResource("3_venpa")]([SubResource("Resource_yjd5y")])
 duration = 3.6
 text = "Desperte."
 text_centered = true
-text_at = 0.8
+text_at = 0.7
+line_times = PackedFloat32Array(0.7)
 zoom_to = 1.0
 transition = 0
 transition_time = 1.0
+cues = Array[ExtResource("3_bexfo")]([SubResource("Resource_xu4ky")])
 sound = &"cine_heartbeat"
 
 [resource]

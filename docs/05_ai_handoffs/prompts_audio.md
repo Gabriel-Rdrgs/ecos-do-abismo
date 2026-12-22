@@ -8,7 +8,7 @@ a explicação em volta fica em português.
 ## Como usar
 1. **Músicas (M0–M15):** cole o prompt no Gemini (geração de música). Gere 2 ou 3 versões de cada e escolha a que mais
    combina com o jogo. Peça a versão **mais longa** que a ferramenta deixar (ideal: 1:30 a 2:30).
-2. **Efeitos (S, C, G, U, V):** ElevenLabs Sound Effects. Antes de gerar, leia "Efeitos no ElevenLabs" logo abaixo
+2. **Efeitos (S, C, G, U, V, Q, EV, EG):** ElevenLabs Sound Effects. Antes de gerar, leia "Efeitos no ElevenLabs" logo abaixo
    (duração, força do prompt, quantas variações, como nomear).
 3. **Antes de usar:** confira nos termos da ferramenta se o uso **comercial** é permitido (anote ferramenta e data).
 4. **Salve** em `assets/source/audio_ia/musica/` ou `assets/source/audio_ia/efeitos/` com o nome indicado
@@ -538,3 +538,150 @@ A Sombra é o **som do Vagante invertido e abafado**.
 A dark shadow copy of a wandering soul preparing to strike: a muffled reversed breath, a low distorted whisper as if underwater, faint ash crackle. Ghostly, wrong. No words, no scream, no music.
 ```
 Desfazer (2,5 s): `A shadow made of ash dissolving: soft crumbling ash, a reversed whisper fading, then a pure glass tone rising from it and echoing away. No words, no music.`
+
+---
+
+## Q. Cutscenes (22/12): intro e visões
+Hoje estes momentos tocam sons sintetizados, só para marcar o tempo certo. O gravado entra no mesmo lugar, sem mudar a cena.
+Gere 2 a 4 de cada e guarde o melhor. **Comece por Q7, Q10, Q11 e Q2:** são os que mais pesam. Q12 e Q13 são laços (marque *loop*
+se a ferramenta oferecer).
+
+### Q1. `Q1_cine_eco` · **4 s** · força 0,5
+```
+A single distant glass droplet tone falling into a bottomless stone abyss: one soft clear note, then its echo answering twice, fainter each time, long dark cavern reverb. Lonely, beautiful. No music, no voice, no wind. 4 seconds.
+```
+
+### Q2. `Q2_cine_cinzel` · **3 s** · força 0,7
+```
+A colossal stone giant striking a huge chisel with a hammer, once: a hard bright crack of stone, an immense low weight behind it, chips scattering down a cliff, the blow echoing across a canyon. One strike only. No music, no voice. 3 seconds.
+```
+
+### Q3. `Q3_cine_coro` · **8 s** · força 0,4
+```
+A crowd of monks murmuring a prayer in a vast stone cathedral, heard from far away: low overlapping whispers and hummed breath, no understandable words, slow swell and fade. Solemn, slightly wrong. No melody, no instruments. 8 seconds.
+```
+
+### Q4. `Q4_cine_vozes` · **5 s** · força 0,5
+```
+Hundreds of forgotten memories speaking at once: overlapping breathy whispers of men, women and children, unintelligible, circling and rising in number until they almost become a scream, then cut. No understandable words, no music. 5 seconds.
+```
+
+### Q5. `Q5_cine_arranca` · **3 s** · força 0,6
+```
+A memory being pulled out of a sleeping person's head: a thin glassy thread stretching and trembling higher, a delicate snap, then a soft empty human exhale. Cold, intimate, disturbing. No music, no words. 3 seconds.
+```
+
+### Q6. `Q6_cine_suga` · **1,8 s** · força 0,6
+```
+All the air in a cathedral sucked inward before an explosion: a fast rising reversed rush of wind, trembling glass and low rumble that grows and then cuts abruptly to total silence. No impact at the end, no music. 1.8 seconds.
+```
+
+### Q7. `Q7_cine_estilhaco` · **6 s** · força 0,5
+```
+A sacred flame shattering above a cathedral: a gigantic crack like glass and thunder together, stained glass windows bursting, a deep shockwave rolling across the land, burning fragments screaming away into the sky in different directions. No music, no voices. 6 seconds.
+```
+
+### Q8. `Q8_cine_impacto` · **4 s** · força 0,6
+```
+A burning meteor fragment hitting the earth several kilometers away: a deep delayed boom, ground trembling, distant rocks and fire settling, a long low echo across empty hills. One impact only. No music. 4 seconds.
+```
+
+### Q9. `Q9_cine_portas` · **2 s** · força 0,7
+```
+A heavy wooden village door slammed shut in fear, then an iron bolt pushed across it, heard from outside in a cold empty street. Short natural reverb. No footsteps, no voices, no music. 2 seconds.
+```
+
+### Q10. `Q10_cine_grito` · **6 s** · força 0,4
+```
+A being made of thousands of memories screams with every mouth it remembers: a huge dissonant wail of many human voices together, men, women and children, breaking into shattering crystal and collapsing stone, then a long empty reverb. Terrifying and heartbreaking. No words, no music. 6 seconds.
+```
+
+### Q11. `Q11_cine_queda` · **5 s** · força 0,6
+```
+A giant made of stone falling to its knees and dying: cracking joints, one enormous ground-shaking impact, a slow slide of rubble and dust, and a last hollow breath leaving the stone. No music, no words. 5 seconds.
+```
+
+### Q12. `Q12_cine_vento_abismo` · **12 s** · força 0,5
+```
+Seamless loop of the inside of a bottomless abyss: very low hollow wind breathing slowly in and out, faint water drops far below, a barely audible distant hum like a sleeping giant. Dark, wide, still. No melody, no voices, no sudden sounds. 12 seconds.
+```
+
+### Q13. `Q13_cine_vento_ruinas` · **12 s** · força 0,5
+```
+Seamless loop of cold wind crossing a ruined battlefield of giant statues: long soft gusts, fine ash and sand sliding over stone, a torn cloth banner flapping far away. Desolate. No melody, no birds, no voices. 12 seconds.
+```
+
+---
+
+## EV. Última Vigília (elite da Vila, 22/12)
+Ferro velho, cinza e fogo. Os demais (passo, apanhar) usam os do Vagante Partido.
+
+### EV1. `EV1_vigilia_windup` · **0,9 s** · força 0,7
+```
+A weary armored watchman raising a long chipped sword: heavy coat cloth moving, old leather straining, a tired breath held in. Tension at the end. No impact, no words, no music. 0.9 seconds.
+```
+
+### EV2. `EV2_vigilia_attack` · **0,6 s** · força 0,7
+```
+A long heavy blade cutting down fast through cold air and scraping stone at the end, with a small rattle of an iron lantern chain. Short and dry. No voice, no music. 0.6 seconds.
+```
+
+### EV3. `EV3_vigilia_lanterna_warn` · **0,9 s** · força 0,7
+```
+An iron lantern lifted by its chain while its flame roars up: chain links clinking, hinge creaking, fire swelling with a rising whoosh that stays unresolved. No impact, no music. 0.9 seconds.
+```
+
+### EV4. `EV4_vigilia_lanterna_slam` · **1,4 s** · força 0,7
+```
+An iron lantern smashed against a stone bridge: a heavy metal clang, glass cracking, burning oil spreading fast along the ground with a low roar. No explosion, no voice, no music. 1.4 seconds.
+```
+
+### EV5. `EV5_vigilia_acende` · **1,6 s** · força 0,6
+```
+A steel blade dragged slowly across an open lantern flame and catching fire: long metallic scrape, oil hissing, fire running up the edge with a deep soft whoosh. No voice, no music. 1.6 seconds.
+```
+
+### EV6. `EV6_vigilia_fogo_corte` · **0,7 s** · força 0,7
+```
+A burning sword swung down fast: a rush of fire tearing the air, a sharp steel edge inside it, embers crackling out. Short. No voice, no music. 0.7 seconds.
+```
+
+### EV7. `EV7_vigilia_voz` · **0,8 s** · força 0,6
+```
+A tired, hollow old guard exhaling with effort inside a deep hood, half breath half groan, dry as ash. Single short grunt. No words, no scream, no music. 0.8 seconds.
+```
+
+### EV8. `EV8_vigilia_death` · **4 s** · força 0,5
+```
+The last guard of a bridge dying: a long relieved exhale, a sword falling on stone, a body crumbling softly into dry ash, a small iron lantern set down, and at the very end its flame going out with a tiny sigh. No words, no music. 4 seconds.
+```
+
+---
+
+## EG. Golem Espelhado (elite das Cavernas, 22/12)
+Pedra e vidro polido, mais agudo que o Golem comum, que empresta a voz, a morte e o sacudir.
+
+### EG1. `EG1_golem_espelhado_reflete` · **0,7 s** · força 0,7
+```
+A bolt of magic bouncing off a polished crystal mirror: a bright hard glass ping, the energy bending and flying back with a short shimmer. Clean, clear. No explosion, no music. 0.7 seconds.
+```
+
+### EG2. `EG2_golem_espelhado_fileira_warn` · **0,8 s** · força 0,7
+```
+Crystal growing under a stone floor about to erupt: tight cracking and squeaking of glass under pressure, rising in pitch, unresolved. No impact, no music. 0.8 seconds.
+```
+
+### EG3. `EG3_golem_espelhado_fileira` · **0,7 s** · força 0,7
+```
+A cluster of sharp crystals bursting up through a stone floor: one violent crack, glass blades ringing, small shards falling. Short. No voice, no music. 0.7 seconds.
+```
+
+### EG4. `EG4_golem_espelhado_quebra` · **2,2 s** · força 0,6
+```
+Large mirror crystal plates bursting off a stone golem's body: cracks racing through glass, a big bright shatter, heavy shards crashing on a stone floor, bronze clamps ringing last. No voice, no music. 2.2 seconds.
+```
+
+### EG5. `EG5_golem_espelhado_slam` · **1,2 s** · força 0,7
+```
+A huge crystal mace slamming into a stone cave floor and getting stuck: massive low impact, stone cracking, the crystal club humming like a struck glass bell. No voice, no music. 1.2 seconds.
+```

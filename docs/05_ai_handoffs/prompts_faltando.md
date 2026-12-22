@@ -1,6 +1,10 @@
 # O que falta gerar (22/12/2026)
 
-**Pendente:** I4 a I8, os ícones das relíquias novas (hoje há provisórios desenhados em código, e funcionam).
+**Pendente, em arquivos próprios:**
+- Elites: `prompts_arte_elites.md` (imagens EV1–EV20 e EG1–EG15) e `prompts_audio.md`, seções EV e EG.
+- Cutscenes: `prompts_arte_cutscenes_v2.md` (F1–F6) e `prompts_audio.md`, seção Q (Q1–Q13).
+
+**Pendente, aqui:** I4 a I8, os ícones das relíquias novas (hoje há provisórios desenhados em código, e funcionam).
 
 ### I4. Ícone de Fôlego Arcano — `folego_arcano.jpg`
 ```

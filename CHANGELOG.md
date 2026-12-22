@@ -12,6 +12,14 @@
 - **Sombra do Eco desfazendo-se (SB8):** tira guardada em `assets/source/sombra/` para a Fase 3.
 - `processar_garra.py` agora mantém as linhas que vêm depois da "cling".
 
+### Cutscenes com som, ritmo e profundidade (22/12)
+- **Todo quadro soa:** a intro e as duas visões ganharam sons no instante do que acontece (cinzel, lembrança arrancada, oração,
+  portas batendo, coração acelerando, grito) e um fundo próprio de cada lugar. Os sons novos são sintetizados, provisórios.
+- **Ritmo:** o texto entra uma linha por vez, não mais letra a letra; o fundo se cala nos momentos certos.
+- **Impacto e profundidade:** trancos de câmera, tremores, névoa e luzes vivas; nas pinturas inteiras, o que está perto se mexe mais.
+- **Consertos:** a explosão da Chama só aparece no clarão (antes já estava na tela); os Colossos não caem mais em pleno dia claro;
+  três artes provisórias saíram de cima das pinturas da visão das Cavernas.
+
 ### Âncora escondida da Vila (22/12)
 - Na **Capela da Lótus**, o fundo da câmara do sino é uma parede falsa: atrás dela, o refúgio da irmã que "subiu para a torre e
   levou as velas", com uma Âncora. Serve à Ponte Partida e encurta a corrida até o Carrasco.
