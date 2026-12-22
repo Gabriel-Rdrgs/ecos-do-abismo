@@ -3,66 +3,185 @@
 **Pendentes:** as **vozes dos NPCs** (VN1–VN8, abaixo). **Opcional, o E5:** o ícone dos Últimos Ecos; hoje é a figura
 ajoelhada (E1) reduzida, e funciona (salve em `assets/source/ultimos_ecos/`).
 
-## VN. Vozes dos NPCs (ElevenLabs Sound Effects) — pendente
+## VN. Vozes dos NPCs (ElevenLabs, **Voice Design**) — pendente
 Não é dublagem: a cada fala, o NPC solta **um murmúrio curto numa língua inventada**. O jogo já está pronto para elas
-(`NpcVoice`); sem o arquivo, o NPC fica mudo, como hoje. Pode mandar um por vez.
+(`NpcVoice`); sem o arquivo, o NPC fica mudo. Pode mandar um por vez.
 
-**Um arquivo por NPC, com seis frases separadas por silêncio.** Assim as seis têm a **mesma voz** (gerando uma por uma,
-cada uma viria de uma pessoa diferente), e eu corto em seis sons.
+Trocado em 22/12: o plano era usar o Sound Effects, mas o **Voice Design** é melhor. Ele cria a voz do personagem e a
+**guarda**: dá para gerar mais falas depois, sempre com a mesma pessoa. (Sem duração no prompt: aqui quem manda é o texto.)
 
-- Duração **12 s**, marcada à mão. Força **0,6**. Laço desligado. Gere 3 e guarde a melhor.
-- **Boa:** silêncio de verdade entre as frases, a mesma pessoa do começo ao fim, nenhuma palavra reconhecível.
-- **Ruim:** música no fundo, eco de salão (o jogo põe o dele), choro ou grito, inglês no meio.
-- **Se vier uma fala contínua:** troque `one second of silence between each` por `long pauses`, força 0,75.
-- **Ordem sugerida:** Liriel, Elowen e Cálamo primeiro (são os que mais falam).
-- Nome: `VN1_liriel_v1.wav`, em `assets/source/audio_ia/efeitos/`, ou mande no chat.
+**Como fazer, por NPC:**
+1. No ElevenLabs, abra **Voices → My Voices → Add a new voice → Voice Design**.
+2. No campo da **descrição** (prompt), cole o bloco 1. No campo do **texto de amostra**, cole o bloco 2.
+3. Gere: saem **três vozes**. Ouça e escolha. Nenhuma boa? Gere de novo.
+4. **Salve** a escolhida com o nome do código (ex.: `VN1_liriel`).
+5. Abra o **Text to Speech**, escolha essa voz, cole o **mesmo texto** (bloco 2), gere e **baixe**.
+6. Mande no chat. Eu corto as seis frases e coloco no jogo.
 
-### VN1. Irmã Liriel — `VN1_liriel` · **12 s** · força 0,6
-Como soa: voz baixa e doce, de quem reza; quase um sussurro, sempre calma demais.
-```
-A gentle middle-aged nun murmuring in an invented language, soft, low, prayer-like, almost whispering. Six short phrases, one second of silence between each. Dry. No music, no real words. 12 seconds.
-```
+- **Boa:** pausa clara entre as linhas, nenhuma palavra reconhecível, a emoção certa.
+- **Pausas curtas demais:** ponha uma linha com `...` entre as frases.
+- **Animada ou "de locutor" demais:** baixe a *Stability* e gere outra vez.
+- **Antes de vender o jogo:** o uso comercial depende do plano pago. Confira na página de preços e me diga o plano.
+- **Ordem:** Liriel primeiro, para testar no jogo; depois Elowen e Cálamo.
 
-### VN2. Sábia Elowen — `VN2_elowen` · **12 s** · força 0,6
-Como soa: voz clara e curiosa, um pouco irônica; termina as frases para cima.
+### VN1. Irmã Liriel — `VN1_liriel`
+1. Descrição:
 ```
-An ageless woman scholar speaking an invented language, curious, dry irony, phrases ending on a rising hum. Six short phrases, one second of silence between each. Dry. No music, no real words. 12 seconds.
+A middle-aged nun with a soft, low, warm voice. She speaks slowly, almost whispering, like a prayer. Too calm, gentle, tired. Intimate, close to the microphone, perfect audio quality.
 ```
+2. Texto:
+```
+Selua.
 
-### VN3. Cálamo — `VN3_calamo` · **12 s** · força 0,6
-Como soa: homem de uns 40 anos, nervoso e gentil; tropeça, solta um 'ah' baixinho.
-```
-A nervous kind man in his forties mumbling in an invented language, quick, stuttering, small startled gasps. Six short phrases, one second of silence between each. Dry. No music, no real words. 12 seconds.
-```
+Aneh, mori.
 
-### VN4. Nara — `VN4_nara` · **12 s** · força 0,6
-Como soa: jovem, cansada, fala baixo para não acordar os cristais.
-```
-A tired young woman whispering in an invented language, breathy, sad, hesitant, trailing off. Six short phrases, one second of silence between each. Dry. No music, no real words. 12 seconds.
-```
+Ilavê sorun.
 
-### VN5. Dália — `VN5_dalia` · **12 s** · força 0,6
-Como soa: mãe de meia-idade, voz presa na garganta; eu abafo no corte, porque ela fala atrás da porta.
-```
-A weary middle-aged mother muttering in an invented language, voice tight, holding back tears, never crying. Six short phrases, one second of silence between each. Dry. No music, no real words. 12 seconds.
+Oh melai, venara sulé, imoh lanta reva.
+
+Suvenah alori, nemi thoren alasué valina.
+
+Marulê, ilah senovi, tamoru enlai suveh.
 ```
 
-### VN6. Vigia do portão — `VN6_vigia` · **12 s** · força 0,6
-Como soa: homem velho e rouco, desconfiado, frases secas.
+### VN2. Sábia Elowen — `VN2_elowen`
+1. Descrição:
 ```
-A gruff old gatekeeper grumbling in an invented language, hoarse, suspicious, clipped. Six short phrases, one second of silence between each. Dry. No music, no real words. 12 seconds.
+An ageless woman scholar with a clear, crisp, slightly deep voice. Curious and dryly ironic, she savours each word and lifts the end of her sentences. Unhurried, precise, perfect audio quality.
+```
+2. Texto:
+```
+Hm, taleth?
+
+Ivareh!
+
+Ossin dael?
+
+Kethari velun, isset orai mendalé?
+
+Ah, sirelun tavek, emori datheln kiseré.
+
+Velmira othen, sai kerul indoreth avelin?
 ```
 
-### VN7. Moradores da Vila (atrás das portas) — `VN7_morador` · **12 s** · força 0,6
-Como soa: sussurro com medo, sem idade certa.
+### VN3. Cálamo — `VN3_calamo`
+1. Descrição:
 ```
-A frightened villager whispering urgently in an invented language, trembling, hushed. Six short phrases, one second of silence between each. Dry. No music, no real words. 12 seconds.
+A thin, nervous, kind man in his forties with a slightly raspy, light voice. He speaks quickly, stumbles over words and laughs a little out of fear. Warm underneath, perfect audio quality.
+```
+2. Texto:
+```
+Ah! Ah, bemo.
+
+Ti-tirru?
+
+Eh, nadolu, nadolu.
+
+Pa-parelo minku, eh, turavi dosen.
+
+Bom-bomari, lekko tavu, trisse, trisse malu.
+
+Oh, dorrini paku, eh, sela-selamo rittu.
 ```
 
-### VN8. Os Vagantes das Três Batidas — `VN8_vagante_perdido` · **12 s** · força 0,6
-Como soa: voz enferrujada, de quem não fala há muito tempo; alívio no fim.
+### VN4. Nara — `VN4_nara`
+1. Descrição:
 ```
-A lost wanderer who has not spoken in years, invented language, cracked fragile voice, relieved sighs. Six short phrases, one second of silence between each. Dry. No music, no real words. 12 seconds.
+A tired young woman with a breathy, fragile, quiet voice. She speaks very softly, hesitates and lets the end of her sentences fade away. Sad, hollow, close to the microphone, perfect audio quality.
+```
+2. Texto:
+```
+Shai.
+
+Unë, leh.
+
+Noema?
+
+Elah, sunei, no mirah leneh.
+
+Ishelu nowa, amé, sorelu hinna.
+
+Oh, wineh lasu, meru no ahlai, saneh.
+```
+
+### VN5. Dália — `VN5_dalia`
+1. Descrição:
+```
+A weary middle-aged village mother with a low, tight, slightly hoarse voice, holding back tears without ever crying. Short of breath, rural, proud, perfect audio quality.
+```
+2. Texto:
+```
+Neh. Neh.
+
+Dorra.
+
+Mairo, veh.
+
+Barenu tolme, ira donu maseh.
+
+Venda, venda horu, neh talmira doreh.
+
+Eh, manoru, bareh sola, timera vonde.
+```
+
+### VN6. Vigia do portão — `VN6_vigia`
+1. Descrição:
+```
+A gruff old gatekeeper, a man in his seventies with a hoarse, gravelly, deep voice. Suspicious, clipped, grumbling, as if everyone wastes his time. Perfect audio quality.
+```
+2. Texto:
+```
+Grah.
+
+Tork, nadda.
+
+Ohm. Barruk?
+
+Drovan kett, nur gadda morruk.
+
+Hrm, tolgar vedda, brosk umar dun.
+
+Nadda, nadda. Karrum volt, gorda strenn.
+```
+
+### VN7. Moradores da Vila — `VN7_morador`
+1. Descrição:
+```
+A frightened villager of uncertain age whispering through a closed door. Hushed, trembling, urgent, very breathy whisper. Perfect audio quality.
+```
+2. Texto:
+```
+Shht!
+
+Issa, issa.
+
+Neh sorra!
+
+Tissel vanna, shi, ossa perru.
+
+Hasse, hasse, nivel dosha fennu.
+
+Sha, imeru tass, ossili venna shu.
+```
+
+### VN8. Vagantes das Três Batidas — `VN8_vagante_perdido`
+1. Descrição:
+```
+A lost wanderer who has not spoken in years: a cracked, dry, fragile androgynous voice that finds itself again. Slow, relieved, with small sighs. Perfect audio quality.
+```
+2. Texto:
+```
+Ah. Haa.
+
+Onë?
+
+Toh, sairo.
+
+Eluh, domari, ah, vesu nai.
+
+Haa, terume oss, inoru halai.
+
+Oh, mirue, sanoh, ila torumé.
 ```
 
 ## E5. Ícone (loja da Liriel e inventário) — `ultimo_eco_icone.png`

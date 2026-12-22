@@ -26,6 +26,26 @@ Régua usada (dev, 22/12): se a ideia só existe porque o Hollow Knight tem, ela
 - **Cuidado:** a frase é de quem a pessoa foi, nunca da morte como alívio (`guia_de_escrita.md`).
 - **Código:** marca por inimigo no save, sinal da misericórdia (`mercy_struck`), dados em `data/`, aba no `inventory_panel.gd`.
 
+### As 12 frases (22/12, **para o dev aprovar**)
+Cada uma diz quem a pessoa era, por um gesto ou um ofício. Nenhuma fala da morte como alívio.
+
+| Inimigo | Frase |
+|---|---|
+| Oco Cinzento | "Disseram para esperar aqui. Varri o chão todo dia, para quando voltassem." |
+| Mariposa de Cinza | "Eu levava recados de uma torre a outra. Ainda sei o caminho de todos." |
+| Vagante Partido | "Bati na porta de casa. Disseram que eu não morava mais ali." |
+| Lanterneiro Oco | "Esta lanterna ficava na nossa janela. Saí com ela para procurar quem faltava." |
+| Golem de Cristal | "Carreguei pedra a vida inteira. Um dia não soube onde eu acabava e ela começava." |
+| Eco Retido | "Eu repetia o golpe até alguém dizer que estava bom. Ninguém disse." |
+| Prisma Vigia | "Meu trabalho era olhar. Anotei cada pessoa que entrou. Não anotei nenhuma saída." |
+| Reflexo | "Eu segurava a espada como você. Por um instante, achei que o nome também fosse meu." |
+| Guardião (chefe) | "Atrás da porta havia alguém que prometi proteger. Com o tempo, protegi a porta." |
+| Carrasco (chefe) | "Eu trancava a Vila à noite. Conhecia cada família pelo som da chave." |
+| Lapidário (chefe) | "Ela já cortava melhor do que eu. Eu devia ter dito antes de cortar." |
+| Cristal Vivo (chefe) | "Somos muitos aqui. Cada um lembra um pedaço da mesma canção." |
+
+**Exceção:** o Prisma Vigia e o Reflexo não têm postura, então não recebem misericórdia. A frase deles aparece na 1ª vitória.
+
 ## B. As Velas da Liriel
 **O problema da ideia original:** almas presas para soltar, com prêmio de um NPC, são as larvas do HK. E agora repetem os
 **Últimos Ecos**. Duas coleções de almas confundem. O dev quis manter uma quest de resgate, com outra
