@@ -32,7 +32,7 @@ Trocado em 22/12: o plano era usar o Sound Effects, mas o **Voice Design** é me
   uso comercial**; o Starter guarda 10 (cabem as 8). Dá para testar no grátis e gerar as finais no pago.
 - **Ordem:** Liriel primeiro, para testar no jogo; depois Elowen e Cálamo.
 
-### VN1. Irmã Liriel — `VN1_liriel`
+### VN1. Irmã Liriel (✅ recebida 22/12) — `VN1_liriel`
 1. Descrição:
 ```
 A middle-aged nun with a soft, low, warm voice. She speaks slowly, almost whispering, like a prayer. Too calm, gentle, tired. Intimate, close to the microphone, perfect audio quality.

@@ -47,6 +47,7 @@ Efeitos gerados pelo dev com IA (originais em `assets/source/audio_ia/efeitos/`)
 - **C14–C17** — ElevenLabs Sound Effects (21/12); plano: _a anotar_. No jogo: `ia_swing_1..3` (golpe leve), `ia_pogo`, `ia_pogo_soft`, `ia_moth_windup`, `ia_moth_dive`, `ia_moth_death` (Mariposa), `ia_slab_creak`, `ia_slab_tip`, `ia_slab_return` (laje que vira).
 - **V1–V6 vozes** — ElevenLabs Sound Effects (21/12); plano: _a anotar_. No jogo: `ia_carrasco_voice`, `ia_carrasco_death`, `ia_lapidario_voice`, `ia_cristal_vivo_wake_voice`, `ia_cristal_vivo_phase_voice`, `ia_eco_retido_voice`, `ia_golem_voice`; guardados para a Sombra: `ia_sombra_voice`, `ia_sombra_dissolve`.
 - **C20 batida na parede** — ElevenLabs Sound Effects (22/12); plano: _a anotar_. No jogo: `assets/audio/sfx/ia_batida_1.wav` a `_5.wav`.
+- **VN1 voz da Irmã Liriel** — ElevenLabs Voice Design + Text to Speech (22/12); plano: _a anotar_. No jogo: `assets/audio/voz/liriel_1.wav` a `_6.wav`.
 
 ## Criado por
 - Gabriel Rodrigues

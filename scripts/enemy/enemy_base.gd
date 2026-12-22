@@ -56,7 +56,7 @@ var state_sounds: Dictionary = {}
 ## Fração da postura máxima que um parry tira (1 = quebra na hora; o chefe usa ~1/3).
 @export_range(0.0, 1.0) var parry_posture_ratio: float = 1.0
 @export_group("Golpe de misericórdia")
-## Quem ele foi (id em FallenMemories; vazio = não entra na aba "Quem Eles Foram").
+## Quem ele foi (id em FallenMemories; vazio = não entra na aba "Vestígios").
 @export var memory_id: String = ""
 ## Qual cena o player toca ("mercy_" + tipo) e qual reação este inimigo toca.
 @export var mercy_kind: StringName = &"oco"
@@ -268,6 +268,7 @@ func receive_parry() -> void:
 	if is_dead or _ignores_hits():
 		return
 	parried.emit()
+	FallenMemories.on_parried(memory_id)
 	if posture == null:
 		_on_parried()
 		return

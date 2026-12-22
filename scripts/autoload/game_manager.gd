@@ -53,6 +53,8 @@ var visited_rooms: Array[String] = []
 var mapped_rooms: Array[String] = []
 ## Marcos da história e das missões (ex.: "calamo_met"). Vão para o save.
 var story_flags: Array[String] = []
+## Contagem dos objetivos dos Vestígios: { memory_id: quantos } (FallenMemories). Vai para o save.
+var enemy_counts: Dictionary = {}
 
 var _eco_shadow_instance: Node = null
 ## Fase e player atuais (registrados por begin_level).
@@ -415,6 +417,7 @@ func _reset_state() -> void:
     visited_rooms.clear()
     mapped_rooms.clear()
     story_flags.clear()
+    enemy_counts.clear()
     _eco_shadow_instance = null
     _player_to_respawn = null
     _respawn_timer.stop()
@@ -450,6 +453,7 @@ func _build_save_data(player: Player) -> Dictionary:
         "visited_rooms": visited_rooms.duplicate(),
         "mapped_rooms": mapped_rooms.duplicate(),
         "story_flags": story_flags.duplicate(),
+        "enemy_counts": enemy_counts.duplicate(),
         "inventory": Inventory.to_dict(), # consumíveis e materiais (desde o save versão 3)
     }
     if has_lost_eco:
@@ -538,6 +542,9 @@ func _load_save_state(data: Dictionary) -> void:
         mapped_rooms.append(str(room))
     for flag: Variant in data.get("story_flags", []):
         story_flags.append(str(flag))
+    if data.get("enemy_counts") is Dictionary: # saves antigos: começa do zero
+        for id: Variant in data["enemy_counts"]:
+            enemy_counts[str(id)] = int(data["enemy_counts"][id])
     # saves de antes da marca: o Guardião vencido ficava só como a porta da arena "coletada"
     if collected_items.has(GUARDIAN_GATE_KEY) and not story_flags.has(BossGuardiao.DEFEATED_FLAG):
         story_flags.append(BossGuardiao.DEFEATED_FLAG)

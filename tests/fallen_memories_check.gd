@@ -1,10 +1,10 @@
 extends SceneTree
 
-## Teste automático de "Quem Eles Foram" (FallenMemories; Fase 7A).
+## Teste automático dos Vestígios (FallenMemories; Fase 7A).
 ## Como rodar (na raiz do projeto):
 ##     godot --headless --path . -s res://tests/fallen_memories_check.gd
 ## Confere: textos e retratos; todo inimigo tem o seu `memory_id`; vitória só mostra a figura; misericórdia mostra a
-## frase uma vez; chefe e quem não tem postura falam ao cair; a aba do inventário; a Elowen quando a área se completa.
+## frase uma vez; objetivos (vencer, aparar, ouvir outros, marca) abrem a 2ª frase e a 2ª dica, e vão para o save; chefe e quem não tem postura falam ao cair; a aba do inventário; a Elowen quando a área se completa.
 ## Sem tipos do jogo que citam o GameManager (ver room_transition_check.gd).
 
 const SCENES := {
@@ -56,6 +56,9 @@ func _run() -> void:
 		var info: Dictionary = all[id]
 		check((info["words"] as String).length() <= 120 and not (info["tip"] as String).is_empty()
 			and data.call("portrait", id) != null and data.call("area_name", id) != "", "%s: frase, dica, retrato e área" % id)
+		check((info["words2"] as String).length() <= 120 and not (info["tip2"] as String).is_empty()
+			and not (info["goal"]["text"] as String).is_empty() and (data.call("progress", id) as Vector2i).x == 0, "%s: objetivo, 2ª frase e 2ª dica" % id)
+		check(not info.has("defeated") or info["goal"]["kind"] in ["hear", "flag"], "%s: objetivo sempre possível" % id)
 		var scene: Node = (load("res://scenes/enemy/%s.tscn" % SCENES[id]) as PackedScene).instantiate()
 		check(scene.get("memory_id") == id, "%s: a cena aponta para ele" % id)
 		var hears_on_victory: bool = info.has("defeated") or info.get("on_victory", false)
@@ -79,7 +82,7 @@ func _run() -> void:
 	check(gm.call("has_flag", "visto_oco") and not gm.call("has_flag", "lembranca_oco") and _words() == "", "Oco vencido: entra na aba, sem frase")
 	screen.call("open", p, TAB_FALLEN)
 	var entry: Dictionary = _entries(screen)[0]
-	check(entry["title"] == "Oco Cinzento" and entry["lore"] == "" and entry["desc"] == "" and entry["status"] != "", "aba: figura e nome, e como ouvir o resto")
+	check(entry["title"] == "Oco Cinzento" and entry["lore"] == "" and entry["desc"] == "" and entry["badge"] == "1/30" and (entry["status"] as String).contains("Derrote 30"), "aba: figura, nome e o objetivo")
 	screen.call("_close_current")
 	await create_timer(0.5).timeout
 
@@ -117,6 +120,33 @@ func _run() -> void:
 	var list := _entries(screen)
 	check(list.size() == 5 and (list[0]["lore"] as String).contains("Varri"), "aba: os cinco, com a frase do Oco")
 	screen.call("_close_current")
+
+	# objetivos: vencer 30 Ocos (o 1º já caiu)
+	_clear_words()
+	for i in 28:
+		data.call("on_defeated", "oco")
+	check(not data.call("is_goal_done", "oco") and _words() == "", "29 Ocos: ainda falta um")
+	data.call("on_defeated", "oco")
+	check(data.call("is_goal_done", "oco") and _words().contains("primeiro a sair"), "30 Ocos: a 2ª lembrança aparece")
+	_clear_words()
+	data.call("on_defeated", "oco")
+	check(_words() == "" and int(gm.get("enemy_counts")["oco"]) == 30, "depois disso, não conta nem repete")
+	var partido := _spawn("partido")
+	partido.call("receive_parry")
+	check(data.call("progress", "partido") == Vector2i(1, 15), "aparar o Partido conta; vencer, não")
+	data.call("on_defeated", "partido")
+	check(data.call("progress", "partido") == Vector2i(1, 15), "vencer o Partido não conta como aparar")
+	partido.queue_free()
+	check(data.call("is_goal_done", "guardiao"), "Guardião: aberto por quem ouviu o Oco e a Mariposa")
+	gm.call("set_flag", "laminas_gemeas")
+	check(data.call("is_goal_done", "lapidario"), "Lapidário: aberto pelas Lâminas")
+	check(not data.call("is_heard", "reflexo"), "Reflexo ainda calado")
+	gm.call("set_flag", "cristal_vivo_vencido")
+	check(data.call("is_heard", "reflexo"), "Cristal Vivo vencido: o Reflexo não se perde")
+	var saved: Dictionary = JSON.parse_string(JSON.stringify(gm.call("_build_save_data", p)))
+	gm.get("enemy_counts").clear()
+	gm.call("_load_save_state", saved)
+	check(int(gm.get("enemy_counts")["oco"]) == 30 and int(gm.get("enemy_counts")["partido"]) == 1, "a contagem vai e volta no save")
 
 	# a Elowen
 	for area: String in data.get("AREAS"):

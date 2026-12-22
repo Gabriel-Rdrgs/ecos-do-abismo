@@ -47,6 +47,26 @@ Cada uma diz quem a pessoa era, por um gesto ou um ofício. Nenhuma fala da mort
 **Exceção:** o Prisma Vigia e o Reflexo não têm postura, então não recebem misericórdia. A frase deles aparece na 1ª vitória.
 Os **chefes** também falam ao cair, e não no meio da luta: eles não voltam, e a frase se perderia para quem não desse a misericórdia.
 
+### Vestígios: nome novo e objetivos (dev, 22/12)
+A aba passou a se chamar **Vestígios**. Cada inimigo tem um **objetivo**; cumprido, abre uma segunda lembrança e uma
+segunda dica. Isto substitui a regra antiga "não há contador". Chefes não voltam, então o objetivo deles não é de luta.
+**As segundas frases e dicas esperam a aprovação do dev** (dicas: `tip2` em `scripts/systems/fallen_memories.gd`).
+
+| Inimigo | Objetivo | Segunda lembrança |
+|---|---|---|
+| Oco Cinzento | Derrote 30 Ocos Cinzentos. | "Os recados pararam de chegar. Ninguém quis ser o primeiro a sair." |
+| Mariposa de Cinza | Derrote 25 Mariposas de Cinza. | "O último recado ainda está comigo. Dizia para ninguém esperar." |
+| Guardião das Sombras | Ouça a lembrança do Oco Cinzento e a da Mariposa de Cinza. | "Do outro lado pediram para abrir. Eu tinha prometido que não abriria." |
+| Vagante Partido | Apare 15 golpes de Vagantes Partidos. | "Levei anos juntando o que perdi. Quando voltei, a mesa estava posta para um a menos." |
+| Lanterneiro Oco | Derrote 15 Lanterneiros Ocos. | "O Conclave mandou apagar as janelas. Naquela noite, a nossa foi a única acesa." |
+| Carrasco | Ouça a lembrança do Vagante Partido e a do Lanterneiro Oco. | "Disseram que era só por uma noite. Nunca me pediram as chaves de volta." |
+| Golem de Cristal | Derrote 12 Golens de Cristal. | "Os Oráculos diziam que a pedra guarda. Dei a ela os nomes dos meus filhos." |
+| Eco Retido | Apare 15 golpes de Ecos Retidos. | "O mestre saiu da sala antes do fim. Se eu parar, ele não vai saber que acertei." |
+| Prisma Vigia | Derrote 15 Prismas Vigias. | "Pediram que eu não piscasse. Guardo o rosto de todos. O meu, não sei onde deixei." |
+| Reflexo | Ouça a lembrança do Eco Retido e a do Prisma Vigia. | "Quando você virou de costas, eu ainda estava no vidro." |
+| Lapidário | Encontre as lâminas de quem aprendeu com ele. | "Deixei as lâminas com ela. Às vezes ainda estendo a mão para corrigir o corte." |
+| Cristal Vivo | Ouça as outras lembranças das Cavernas. | "Falta uma voz no coro. Deixamos o lugar dela vazio." |
+
 ## B. As Velas da Liriel
 **O problema da ideia original:** almas presas para soltar, com prêmio de um NPC, são as larvas do HK. E agora repetem os
 **Últimos Ecos**. Duas coleções de almas confundem. O dev quis manter uma quest de resgate, com outra

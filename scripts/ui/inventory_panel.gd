@@ -3,7 +3,7 @@ class_name InventoryPanel
 
 ## Uma aba de itens do inventário (tela InventoryScreen; docs/02_technical/inventario.md, seção 2.4).
 ## A tela diz qual aba mostrar em open(player, tab): Consumíveis, Memórias, Objetos, Habilidades
-## ou Quem Eles Foram (os inimigos vencidos: FallenMemories).
+## ou Vestígios (os inimigos vencidos: FallenMemories).
 ## À esquerda, uma grade de ícones (5 colunas, com a quantidade no canto); à direita, o selecionado:
 ## ícone, nome, tipo · quantidade, o que faz (descrição), o que é (lore, entre aspas) e uma linha de estado.
 ## Textos: data/items/*.tres e data/consumables/*.tres (ItemCatalog) e data/memories/*.tres (MemoryCatalog).
@@ -44,7 +44,7 @@ const EMPTY_TEXT := {
 	TAB_MEMORIES: "Nenhuma memória ainda.",
 	TAB_OBJECTS: "Nada guardado ainda.",
 	TAB_ABILITIES: "Nenhuma habilidade ainda.",
-	TAB_FALLEN: "Ninguém ainda.",
+	TAB_FALLEN: "Nenhum vestígio ainda.",
 }
 
 var tab: int = TAB_CONSUMABLES
@@ -393,15 +393,30 @@ func _memory_entry(data: MemoryData) -> Dictionary:
 		"kind": kind + (" · equipada" if equipped else ""), "desc": data.description, "lore": data.lore,
 		"status": "As memórias se trocam numa Âncora.", "marked": equipped, "dim": false}
 
-## Quem o inimigo foi: antes da lembrança, só a figura, o nome e a área.
+## Um Vestígio: antes da lembrança, só a figura, o nome, a área e o objetivo. A misericórdia abre a 1ª frase e a
+## 1ª dica; o objetivo, as segundas.
 func _fallen_entry(id: String) -> Dictionary:
 	var info: Dictionary = FallenMemories.ALL[id]
 	var heard := FallenMemories.is_heard(id)
-	return {"id": id, "title": info["name"], "icon": FallenMemories.portrait(id), "badge": "",
-		"kind": FallenMemories.area_name(id), "desc": info["tip"] if heard else "",
-		"lore": info["words"] if heard else "",
-		"status": "" if heard else "Quebre a postura dele e dê o golpe de misericórdia para ouvir quem ele foi.",
-		"marked": heard, "dim": false}
+	var done := FallenMemories.is_goal_done(id)
+	var step := FallenMemories.progress(id)
+	var tips := PackedStringArray()
+	var words := PackedStringArray()
+	var todo := PackedStringArray()
+	if heard:
+		tips.append(info["tip"])
+		words.append(info["words"])
+	else:
+		todo.append("Dê o golpe de misericórdia para ouvir quem ele foi.")
+	if done:
+		tips.append(info["tip2"])
+		words.append(info["words2"])
+	else:
+		todo.append("%s  %d/%d" % [info["goal"]["text"], step.x, step.y])
+	return {"id": id, "title": info["name"], "icon": FallenMemories.portrait(id),
+		"badge": "" if done else "%d/%d" % [step.x, step.y], "kind": FallenMemories.area_name(id),
+		"desc": "\n".join(tips), "lore": "”\n“".join(words), "status": "\n".join(todo),
+		"marked": heard and done, "dim": false}
 
 func _add_cell(entry: Dictionary) -> void:
 	var button := Button.new()

@@ -5,7 +5,7 @@ class_name InventoryScreen
 ## Pausa o jogo e abafa o som, como o menu de pausa (Start/Esc), que só tem
 ## Continuar / Som / Voltar ao título / Sair.
 ## Seis abas (docs/02_technical/inventario.md, seção 2.4): Consumíveis, Memórias, Objetos, Habilidades
-## e Quem Eles Foram
+## e Vestígios
 ## (InventoryPanel, o mesmo painel com outra lista) e Mapa (MapPanel, criado aqui).
 ## Troca de aba: F avança e R volta (no teclado); RB avança e LB volta (no controle). O direcional e as
 ## setas ficam para andar na grade. Na aba Mapa o R é o zoom (o mapa pega antes): F dá a volta.
@@ -19,7 +19,7 @@ class_name InventoryScreen
 
 const TAB_CONSUMABLES := InventoryPanel.TAB_CONSUMABLES
 const TAB_MAP := 5
-const TAB_NAMES := ["Consumíveis", "Memórias", "Objetos", "Habilidades", "Quem Eles Foram", "Mapa"]
+const TAB_NAMES := ["Consumíveis", "Memórias", "Objetos", "Habilidades", "Vestígios", "Mapa"]
 const COLOR_ON := Color(0.55, 0.95, 0.9)
 const COLOR_OFF := Color(0.5, 0.47, 0.4)
 

@@ -12,6 +12,12 @@
 - **Sombra do Eco desfazendo-se (SB8):** tira guardada em `assets/source/sombra/` para a Fase 3.
 - `processar_garra.py` agora mantém as linhas que vêm depois da "cling".
 
+### Vestígios: objetivos, e a voz da Liriel (22/12)
+- A aba "Quem Eles Foram" agora se chama **Vestígios**, e cada inimigo tem um **objetivo** (vencer 30 Ocos, aparar 15
+  golpes do Partido...). Cumprido, abre uma segunda lembrança e uma segunda dica. A contagem vai para o save.
+- Vencer o Cristal Vivo garante a lembrança do Reflexo (antes dava para perdê-la para sempre).
+- **A Irmã Liriel tem voz:** seis murmúrios (`assets/audio/voz/liriel_1..6.wav`, `tools/audio/build_npc_voices.py`).
+
 ### Fase 7A — Quem Eles Foram (22/12)
 - **O golpe de misericórdia revela a última lembrança do inimigo**, embaixo na tela, uma vez para cada um. Chefes, Prisma
   Vigia e Reflexo falam ao cair.
