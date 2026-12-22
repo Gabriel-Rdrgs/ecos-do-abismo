@@ -35,6 +35,8 @@ const AMBIENCES: Dictionary = {
 	&"abismo": ["res://assets/audio/ambience/masmorra_loop.ogg", 0.0],
 	&"vento": ["res://assets/audio/ambience/santuario_vento.ogg", -6.0],
 	&"fogo": ["res://assets/audio/ambience/ancora_fogo.ogg", -4.0],
+	&"abertura_abismo": ["res://assets/audio/ambience/abertura_abismo.ogg", 0.0],
+	&"abertura_vento": ["res://assets/audio/ambience/abertura_vento.ogg", 0.0],
 }
 const AMBIENCE_FADE := 1.6
 const DEPTH_DIR := "res://assets/cutscenes/profundidade/"

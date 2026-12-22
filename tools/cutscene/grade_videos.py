@@ -1,5 +1,5 @@
 """Trata os vídeos gerados por IA da abertura para que pareçam pintura animada à mão, e grava os .ogv do jogo.
-Uso (na raiz): python3 tools/cutscene/grade_videos.py [v1_palma v2_rosto v3_estatua v4_vagante]
+Uso (na raiz): python3 tools/cutscene/grade_videos.py [v1_palma v2_rosto v3_estatua v4_vagante v5_ritual]
 Entrada: assets/source/cutscenes/video/*.mp4   Saída: assets/cutscenes/abertura/video/*.ogv
 
 O que denuncia a IA e o que se faz:
@@ -104,7 +104,18 @@ def v4_vagante(clip, t):
     return out + spot(725, 262, 300, 330, 2.2) * np.array([0.02, 0.12, 0.11]) * beat
 
 
-SHOTS = {"v1_palma": (v1_palma, 9.0), "v2_rosto": (v2_rosto, 8.0), "v3_estatua": (v3_estatua, 6.7), "v4_vagante": (v4_vagante, 8.2)}
+def v5_ritual(clip, t):
+    # só até 3,7 s: depois o gerador solta bolhas e fumaça. A batida de luz é nossa, junto com o som (1,1 em 1,1 s)
+    p = pose(clip, 0.6 + t * 0.37, 1)
+    beat = np.exp(-((t - 1.1) % 1.1) / 0.3) * ramp(t, 1.0, 1.2)
+    glow = spot(672, 268, 640, 470, 1.4)
+    out = paint(p, (0.5, 0.72, 0.88), 0.62, 2.0, 0.35) * (0.10 + 0.9 * spot(672, 330, 860, 640, 1.1))
+    lum = p @ np.array([0.3, 0.55, 0.15], np.float32)
+    hot = np.clip(lum - 0.5, 0, 1)[..., None] * np.array([0.6, 1.15, 1.08])
+    return out + hot * (0.6 + 0.5 * beat) * (0.3 + 0.7 * glow) + paint(p, TEAL, 0.5, 1.7, 0.4) * glow * (0.25 + 0.6 * beat)
+
+
+SHOTS = {"v1_palma": (v1_palma, 9.0), "v2_rosto": (v2_rosto, 8.0), "v3_estatua": (v3_estatua, 6.7), "v4_vagante": (v4_vagante, 8.2), "v5_ritual": (v5_ritual, 8.2)}
 
 
 def render(name: str) -> str:

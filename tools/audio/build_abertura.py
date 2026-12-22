@@ -1,0 +1,62 @@
+"""Prepara os sons gravados da abertura sem texto (AB1 a AB13, ElevenLabs, do dev).
+Uso (na raiz): python3 tools/audio/build_abertura.py
+Corta, nivela pela parte mais forte (os originais vêm de -45 a -10 dB) e, nos dois fundos, emenda o fim no começo.
+Quando cada um toca: tools/cutscene/direct_abertura.gd."""
+import subprocess
+import wave
+from pathlib import Path
+
+import numpy as np
+
+SRC = Path("assets/source/audio_ia/efeitos")
+SFX = Path("assets/audio/sfx")
+AMB = Path("assets/audio/ambience")
+SR = 44100
+# nome: (original, começo s, duração s, força dos 0,2 s mais fortes em dB, fade no fim s)
+CUTS = {
+    "luz": ("AB1", 0.1, 4.6, -25, 1.0), "mao": ("AB2", 0.1, 3.8, -25, 0.6), "suspiro": ("AB3", 0.0, 5.6, -21, 1.2),
+    "vozes": ("AB4", 0.1, 6.8, -26, 1.0), "rachadura": ("AB5", 0.0, 0.95, -15, 0.3),
+    "suga": ("AB6", 0.0, 1.42, -14, 0.04), # termina no pico: o silêncio vem de uma vez
+    "olho": ("AB7", 0.0, 1.3, -13, 0.4), "grito": ("AB8", 0.0, 5.8, -9, 1.0), "queda": ("AB9", 0.0, 4.9, -12, 1.0),
+    "brasa_apaga": ("AB12A", 0.0, 1.95, -31, 0.5), "brasa_acende": ("AB12B", 0.0, 1.45, -19, 0.4), "capa": ("AB13", 0.1, 7.8, -25, 1.5),
+}
+LOOPS = {"abertura_vento": ("AB10", -30), "abertura_abismo": ("AB11", -28)}
+
+
+def read(name: str) -> np.ndarray:
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", str(SRC / f"{name}_abertura_v1.wav"), "-ac", "2", "-ar", str(SR), "-f", "s16le", "-"],
+                         capture_output=True, check=True).stdout
+    return np.frombuffer(raw, "<i2").reshape(-1, 2).astype(float) / 32768
+
+
+def level(x: np.ndarray, target: float) -> np.ndarray:
+    w = SR // 5
+    loud = max(np.sqrt((x[i:i + w] ** 2).mean()) for i in range(0, max(len(x) - w, 1), w // 4))
+    x = x * 10 ** (target / 20) / loud
+    return x * min(1.0, 0.95 / np.abs(x).max())
+
+
+def save(path: Path, x: np.ndarray) -> None:
+    with wave.open(str(path), "wb") as f:
+        f.setnchannels(2)
+        f.setsampwidth(2)
+        f.setframerate(SR)
+        f.writeframes((np.clip(x, -1, 1) * 32767).astype("<i2").tobytes())
+
+
+for name, (src, start, dur, target, fade) in CUTS.items():
+    x = read(src)[round(start * SR):round((start + dur) * SR)].copy()
+    n, m = round(fade * SR), round(0.008 * SR)
+    x[-n:] *= np.linspace(1, 0, n)[:, None] ** 1.5
+    if start > 0:
+        x[:m] *= np.linspace(0, 1, m)[:, None]
+    save(SFX / f"ia_abertura_{name}.wav", level(x, target))
+for name, (src, target) in LOOPS.items():
+    x = read(src)
+    n = 2 * SR
+    k = np.linspace(0, 1, n)[:, None]
+    x = np.vstack([x[-n:] * np.sqrt(1 - k) + x[:n] * np.sqrt(k), x[n:-n]])
+    tmp = AMB / f"{name}.wav"
+    save(tmp, level(x, target))
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(tmp), "-c:a", "libvorbis", "-q:a", "5", str(AMB / f"{name}.ogg")], check=True)
+    tmp.unlink()
