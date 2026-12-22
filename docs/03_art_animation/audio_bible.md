@@ -114,6 +114,7 @@ Decisões do dev (21/12):
 | `sombra_voice`, `sombra_dissolve` | ia_sombra_voice, ia_sombra_dissolve | IA (ElevenLabs, V6) | despertar e morte da Sombra do Eco |
 | `sombra_windup` | ia_sombra_voice (mais baixo) | IA (ElevenLabs, V6) | aviso dos dois golpes da Sombra |
 | `sombra_swing`, `sombra_lunge` | ia_heavy_swing, ia_dash | IA (ElevenLabs, C6/C3) | de propósito: os golpes dela são o eco dos do próprio Vagante |
+| `queda_cristal_warn` (+ `queda_cristal_crack`), `queda_cristal_fall`, `queda_cristal_shatter` | rec_golem_shake_1 + rec_cristal_spike_1, rec_reflexo_appear_1, rec_reflexo_shatter_1/2 | PROVISÓRIO (sons de cristal das Cavernas) | cristal que cai; prompts C18 em `prompts_faltando.md` |
 | `vila_rajada` | cine_whoosh | sintetizado | cine_whoosh |
 | `axe_swing` | axe_swing_1, axe_swing_2 | gravação CC0 | — |
 | `axe_heavy_swing` | axe_heavy_swing | gravação CC0 | — |

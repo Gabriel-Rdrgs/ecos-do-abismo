@@ -96,16 +96,21 @@ func _tier() -> DifficultyTiers.Tier:
 	var scene := get_tree().current_scene if is_inside_tree() else null
 	return DifficultyTiers.tier_of_scene(scene.scene_file_path if scene != null else "")
 
+## Arte da tira (as filhas trocam: CuttingCrystals).
+func _strip() -> Texture2D:
+	return STRIP
+
 ## Repete a tira alinhada ao MUNDO (dois espinhos vizinhos continuam o mesmo desenho).
 func _draw() -> void:
 	var w := width_tiles * TILE
-	var tile_w := STRIP.get_width() * STRIP_SCALE
-	var h := STRIP.get_height() * STRIP_SCALE
+	var strip := _strip()
+	var tile_w := strip.get_width() * STRIP_SCALE
+	var h := strip.get_height() * STRIP_SCALE
 	var x := 0.0
 	var u := fposmod(global_position.x, tile_w) # onde começa dentro da tira (em px do jogo)
 	while x < w:
 		var piece := minf(tile_w - u, w - x)
-		var src := Rect2(u / STRIP_SCALE, 0.0, piece / STRIP_SCALE, STRIP.get_height())
-		draw_texture_rect_region(STRIP, Rect2(x, SINK - h, piece, h), src)
+		var src := Rect2(u / STRIP_SCALE, 0.0, piece / STRIP_SCALE, strip.get_height())
+		draw_texture_rect_region(strip, Rect2(x, SINK - h, piece, h), src)
 		x += piece
 		u = 0.0

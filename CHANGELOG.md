@@ -12,6 +12,15 @@
 - **Sombra do Eco desfazendo-se (SB8):** tira guardada em `assets/source/sombra/` para a Fase 3.
 - `processar_garra.py` agora mantém as linhas que vêm depois da "cling".
 
+### Diretrizes HK, Fase 4b — perigos das Cavernas (22/12)
+- **Cristais cortantes** (`scenes/world/cutting_crystals.tscn`): os espinhos das Cavernas, em vermelho-alaranjado
+  (cor de perigo, diferente dos cristais teal do cenário). Mesma regra: dano da faixa, volta ao chão seguro, pogo.
+- **Cristal que cai** (`scenes/world/falling_crystal.tscn`, sugestão do dev): pende do teto; quando você passa
+  embaixo, treme 0,6 s (poeira e rachadura) e cai. Fere com um golpe comum da faixa, mata o inimigo que pegar e quebra
+  em lascas no chão. Volta ao descansar. Um golpe seu (o para cima) derruba na hora: dá para jogar em inimigos.
+- Arte e sons **provisórios** (os cristais teal recoloridos, sons de cristal de outros inimigos). Prompts da versão
+  definitiva (P1, P2, C18) em `docs/05_ai_handoffs/prompts_faltando.md`. Teste: `tests/cavernas_hazards_check.gd`.
+
 ### Diretrizes HK, Fase 4a — dano dos perigos pela faixa e ponto de volta fixo (22/12)
 - Espinhos e fundo de abismo tiram **um golpe comum da faixa da área** (Ruínas 49, Santuário/Vila/Cavernas 77,
   Pântano/Vale/Fortaleza/Cidade 120, Abismo 164) no lugar dos 85 fixos. A faixa vem da pasta da sala; dá para fixar

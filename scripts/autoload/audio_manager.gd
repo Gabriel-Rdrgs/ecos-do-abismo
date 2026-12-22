@@ -259,6 +259,11 @@ const SOUNDS: Dictionary = {
 	&"cristal_vivo_death": { "files": ["rec_cristal_vivo_death_1"], "volume": 0.0 },
 	&"mao_warn": { "files": ["rec_mao_warn_1"], "volume": -4.0, "pitch": 0.05 },
 	&"mao_slam": { "files": ["rec_mao_slam_1", "rec_mao_slam_2"], "volume": -2.0, "pitch": 0.04 },
+	# Perigos das Cavernas (diretrizes HK, Fase 4). PROVISÓRIOS, de sons de cristal da área; prompts C18.
+	&"queda_cristal_warn": { "files": ["rec_golem_shake_1"], "volume": -9.0, "pitch": 0.06, "with": &"queda_cristal_crack" },
+	&"queda_cristal_crack": { "files": ["rec_cristal_spike_1"], "volume": -10.0, "pitch": 0.08 },
+	&"queda_cristal_fall": { "files": ["rec_reflexo_appear_1"], "volume": -12.0, "pitch": 0.06 },
+	&"queda_cristal_shatter": { "files": ["rec_reflexo_shatter_1", "rec_reflexo_shatter_2"], "volume": -4.0, "pitch": 0.06 },
 	&"cristal_spike": { "files": ["rec_cristal_spike_1", "rec_cristal_spike_2"], "volume": -5.0, "pitch": 0.06, "gap": 0.04 },
 	# Machado de Ásper (tools/levels/vila/build_axe_sfx.py, das mesmas gravações CC0 da espada)
 	&"axe_swing": { "files": ["axe_swing_1", "axe_swing_2"], "volume": -4.0, "pitch": 0.05 },
