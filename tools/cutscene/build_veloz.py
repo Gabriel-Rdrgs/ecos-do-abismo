@@ -48,10 +48,10 @@ raw = subprocess.run(["ffmpeg", "-v", "error", "-ss", "0.05", "-i", str(OUT / "v
                       "-s", f"{W}x{H}", "-"], capture_output=True, check=True).stdout
 palm = np.frombuffer(raw, np.uint8).reshape(H, W, 3).astype(float)
 d = np.sqrt((X - 1752) ** 2 + (Y - 144) ** 2)
-hide = np.clip((462 - d) / 60, 0, 1)[..., None]
+hide = np.clip((470 - d) / 110, 0, 1)[..., None]
 # o buraco do coração recebe o fundo em volta, borrado (sem contar os dedos nem o próprio coração)
 ok = ((palm.mean(axis=2) < 60) & (d > 470)).astype(float)
-soft = [ndimage.gaussian_filter(palm[..., c] * ok, 130) / (ndimage.gaussian_filter(ok, 130) + 1e-4) for c in range(3)]
+soft = [ndimage.gaussian_filter(palm[..., c] * ok, 210) / (ndimage.gaussian_filter(ok, 210) + 1e-6) for c in range(3)]
 palm = palm * (1 - hide) + np.stack(soft, -1) * hide
 grey = palm.mean(axis=2, keepdims=True)
 cold = (grey + (palm - grey) * 0.35) * np.array([0.50, 0.55, 0.60])
