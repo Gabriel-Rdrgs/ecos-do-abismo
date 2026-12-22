@@ -39,7 +39,7 @@ enum Kind { SPELL, RELIC }
 @export var self_damage_type: Damage.Type = Damage.Type.SACRED
 
 @export_group("Relíquia")
-## Efeito multiplicador: eco_gain (Eco dos inimigos), stamina_regen, amber_heal.
+## Efeito multiplicador: eco_gain (Eco dos inimigos), stamina_regen, amber_heal, mana_cost (magias).
 ## melee_mana (Sede da Lâmina): multiplica a mana por golpe da arma; duas não somam, vale a maior.
 @export var effect: StringName = &""
 @export var effect_value: float = 1.0

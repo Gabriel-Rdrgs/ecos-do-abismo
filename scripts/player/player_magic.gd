@@ -20,14 +20,15 @@ func setup(
     if not spell_cooldown_timer.timeout.is_connected(_on_spell_cooldown_timeout):
         spell_cooldown_timer.timeout.connect(_on_spell_cooldown_timeout)
 
-## Conjura a magia ativa (Memórias equipadas; a tecla R troca). Custos vêm da MemoryData.
+## Conjura a magia ativa (Memórias equipadas; a tecla R troca). Custos vêm da MemoryData; a mana passa pelo desconto
+## das relíquias (PlayerMemories.mana_cost).
 func try_cast_spell() -> void:
     if not player.can_cast_spell or player.is_dashing:
         return
     var spell: MemoryData = player.memories.active_spell()
     if spell == null or (spell.spell_scene == null and spell.self_effect == &""):
         return # nenhuma magia equipada
-    if player.current_mana < spell.mana_cost:
+    if player.current_mana < player.memories.mana_cost(spell):
         return
     if player.current_stamina < spell.stamina_cost:
         return
@@ -42,7 +43,7 @@ func try_cast_spell() -> void:
         return
 
     player.can_cast_spell = false
-    player._set_mana(player.current_mana - spell.mana_cost)
+    player._set_mana(player.current_mana - player.memories.mana_cost(spell))
     player._set_stamina(player.current_stamina - spell.stamina_cost)
 
     update_spawn_point_direction()
@@ -70,7 +71,7 @@ func _cast_on_self(spell: MemoryData) -> void:
     if not player.buffs.apply_spell(spell):
         return
     player.can_cast_spell = false
-    player._set_mana(player.current_mana - spell.mana_cost)
+    player._set_mana(player.current_mana - player.memories.mana_cost(spell))
     player._set_stamina(player.current_stamina - spell.stamina_cost)
     AudioManager.play(&"rito_cura" if spell.self_effect == &"regen" else &"rito_lamina", player.global_position)
     spell_cooldown_timer.start()

@@ -305,7 +305,8 @@ func _refresh() -> void:
 		meta.append("+%d de vida máxima" % PlayerStats.HP_PER_ECHO)
 	else:
 		var memory := data as MemoryData
-		meta.append("%d de mana" % memory.mana_cost)
+		var spell := memory.kind == MemoryData.Kind.SPELL
+		meta.append("%d de mana" % player.memories.mana_cost(memory) if spell else "Relíquia")
 		meta.append("%d espaço%s" % [memory.slot_cost, "" if memory.slot_cost == 1 else "s"])
 		if memory.requirement_text() != "":
 			meta.append("requer " + memory.requirement_text())

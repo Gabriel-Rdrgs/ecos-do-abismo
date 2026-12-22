@@ -802,6 +802,7 @@ SHOP_ICONS = {
     "dardo_errante": "memorias",
     "gume_de_eco": "memorias",
     # "sede_da_lamina": "memorias",  # I1: ligar quando chegar assets/source/icones_loja/sede_da_lamina.jpg
+    # "prece_breve": "memorias",  # I2: idem
     # objetos dos arcos (aba Objetos do inventário)
     "cinza_do_incensario": "objetos",
     "frasco_de_cristal": "objetos",

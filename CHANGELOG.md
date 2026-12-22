@@ -12,6 +12,11 @@
 - **Sombra do Eco desfazendo-se (SB8):** tira guardada em `assets/source/sombra/` para a Fase 3.
 - `processar_garra.py` agora mantém as linhas que vêm depois da "cling".
 
+### Build mágica — Prece Breve (22/12)
+- Relíquia nova, 2 espaços, 900 de Eco na loja da Liriel: **todas as magias custam 25% menos mana** (o Dardo, 18 em vez de
+  24). A Âncora e a loja mostram o custo já com o desconto. Ícone provisório (I2 em `prompts_faltando.md`).
+- Na loja, relíquia mostra "Relíquia" em vez de "0 de mana".
+
 ### Build mágica — Sede da Lâmina (22/12)
 - Relíquia nova, 2 espaços: **cada golpe de arma que acerta um inimigo devolve mana**. Espada: 4 no leve, 8 no pesado,
   15 na misericórdia. Lâminas Gêmeas 3 / 6 / 15 e Machado 7 / 11 / 15, para render parecido por segundo de luta.

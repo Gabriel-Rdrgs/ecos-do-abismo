@@ -27,11 +27,16 @@ price = 800
 echo_id = "santuario_liriel"
 shop_lore = "Ele pediu uma vela e ficou perto dela. Leve-o. Ninguém devia parar aqui."
 
+[sub_resource type="Resource" id="Item_prece"]
+script = ExtResource("2_item")
+item_id = "prece_breve"
+price = 900
+
 [resource]
 script = ExtResource("1_shop")
 id = "liriel"
 keeper_name = "Irmã Liriel"
-stock = Array[ExtResource("2_item")]([SubResource("Item_luz"), SubResource("Item_lamina"), SubResource("Item_sebo"), SubResource("Item_eco")])
+stock = Array[ExtResource("2_item")]([SubResource("Item_luz"), SubResource("Item_lamina"), SubResource("Item_sebo"), SubResource("Item_eco"), SubResource("Item_prece")])
 greeting = "Os ritos não se vendem, Vagante. Mas o Eco que você traz mantém as velas acesas. Escolha."
 bought_line = "Diga a prece devagar. Ela lembra o resto por você."
 poor_line = "Ainda não. Volte quando o Abismo lhe tiver devolvido um pouco mais."

@@ -68,6 +68,10 @@ func equip_block_reason(id: String) -> String:
 func modifier(effect: StringName) -> float:
 	return float(_modifiers.get(effect, 1.0))
 
+## Quanto a magia custa de mana agora (a Prece Breve barateia todas).
+func mana_cost(spell: MemoryData) -> int:
+	return roundi(spell.mana_cost * modifier(&"mana_cost"))
+
 ## Maior valor de um efeito que não acumula entre relíquias (0.0 se nenhuma equipada o tem). Ex.: melee_mana.
 func strongest(effect: StringName) -> float:
 	var best := 0.0

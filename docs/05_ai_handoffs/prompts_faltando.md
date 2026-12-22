@@ -1,10 +1,15 @@
 # O que falta gerar (22/12/2026)
 
-**Pendente:** I1, o ícone da Sede da Lâmina (hoje há um provisório desenhado em código, e funciona).
+**Pendentes:** I1 e I2, os ícones da Sede da Lâmina e da Prece Breve (hoje há provisórios desenhados em código, e funcionam).
 
 ### I1. Ícone da Sede da Lâmina — `sede_da_lamina.jpg`
 ```
 Game inventory icon, hand-painted dark fantasy style. A worn steel longsword blade pointing straight down, its tip touching a small round pool of glowing spectral teal liquid light; the light climbs up inside the blade through thin cracks, as if the steel were drinking it. Tarnished brass crossguard, old leather grip. Quiet, thirsty, melancholic. Single centered object, clean readable silhouette at 64x64 pixels, no frame, no text, no hands. Palette: cold grey steel, spectral teal glow (#3FE0D0), worn gold, faded black. Plain flat solid dark grey background (#2a2a2e) for easy cutout. Square 1:1.
+```
+
+### I2. Ícone da Prece Breve — `prece_breve.jpg`
+```
+Game inventory icon, hand-painted dark fantasy style. A very short loop of old wooden and tarnished brass prayer beads, only eight beads, with a tiny candle flame burning where the pendant should be, soft white-gold light touching the nearest beads. Worn, humble, sacred, melancholic. Single centered object, clean readable silhouette at 64x64 pixels, no cross, no frame, no text, no hands. Palette: faded gold, mineral brown, off-white warm glow, cold grey shadows. Plain flat solid dark grey background (#2a2a2e) for easy cutout. Square 1:1.
 ```
 
 ---

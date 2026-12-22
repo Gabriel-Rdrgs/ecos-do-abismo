@@ -210,7 +210,7 @@ func _show_detail(data: MemoryData) -> void:
 	kind_label.text = "%s · %s" % ["Magia" if data.kind == MemoryData.Kind.SPELL else "Relíquia", slots]
 	var numbers: Array[String] = []
 	if data.kind == MemoryData.Kind.SPELL:
-		numbers.append("Mana %d · Stamina %d" % [data.mana_cost, roundi(data.stamina_cost)])
+		numbers.append("Mana %d · Stamina %d" % [_player.memories.mana_cost(data), roundi(data.stamina_cost)])
 		var damage := _spell_damage(data)
 		if damage > 0:
 			numbers.append("Dano %d" % damage)
