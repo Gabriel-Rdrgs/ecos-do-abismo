@@ -88,6 +88,12 @@ func _run() -> void:
 	own(birds, room)
 	light_shaft(cx(62) + 16, fy(0), fy(24))
 	npc_spot("LugarLiriel", &"liriel", "capela", 14, 24)
+	# As Velas da Liriel (Fase 7): uma para cada Último Eco, entre o altar dela e o pilar da coluna 24
+	var candles := Area2D.new()
+	candles.name = "VelasDosEcos"
+	candles.set_script(load("res://scripts/world/echo_candles.gd"))
+	candles.position = Vector2(cx(20), fy(24))
+	own(candles, room.get_node("Decor"))
 	npc_spot("LugarElowen", &"elowen", "leitoril", 20, 12)
 	npc_spot("LugarCartografo", &"cartografo", "banca", 104, 24)
 	npc_spot("LugarReservado", &"", "", 92, 12)

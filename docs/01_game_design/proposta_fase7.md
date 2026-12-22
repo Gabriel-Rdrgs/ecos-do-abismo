@@ -1,6 +1,7 @@
 # Fase 7 — propostas para o dev decidir (22/12/2026)
 
-Status: **esperando aprovação. Nada daqui está no jogo.** Vem das ideias da seção 1.14 das diretrizes.
+Status (dev, 22/12): **A, B e C aprovadas.** B está no jogo. A espera as 12 frases. C espera o Pântano e a arte da Ilma.
+**Nova: D, a quest de resgate** (o dev quer uma parecida com a das larvas, com a nossa história): **esperando aprovação**.
 Régua usada (dev, 22/12): se a ideia só existe porque o Hollow Knight tem, ela sai ou ganha outra forma.
 
 | | Proposta | Tamanho | Quando |
@@ -26,7 +27,8 @@ Régua usada (dev, 22/12): se a ideia só existe porque o Hollow Knight tem, ela
 
 ## B. As Velas da Liriel
 **O problema da ideia original:** almas presas para soltar, com prêmio de um NPC, são as larvas do HK. E agora repetem os
-**Últimos Ecos**. Duas coleções de almas confundem. **Recomendação: não fazer Ecos Presos.**
+**Últimos Ecos**. Duas coleções de almas confundem. O dev quis manter uma quest de resgate, com outra
+história: seção D.
 
 **A nossa:** os Últimos Ecos ganham um lugar para onde voltar.
 - Cada eco absorvido vira **uma vela acesa** na Praça do Santuário. O canto da Liriel começa escuro e vai se enchendo de luz.
@@ -48,7 +50,30 @@ rápida resolveria um problema que não existe.
 - **Limites:** não funciona em luta nem na arena do chefe. O Eco e a Sombra ficam como estão.
 - **Falta para fazer:** a arte da Ilma e o Pântano pronto.
 
+## D. Três Batidas (a quest de resgate)
+**De onde vem:** já está na história da Vila (`layout_vila.md`, seção 8). Os Vagantes são os filhos da Vila: quem some e
+volta sem memória segue o caminho de casa e bate na porta. **Ninguém abre.** A pergunta que faltava: para onde foram os
+que bateram e não entraram?
+
+**A ideia em uma frase:** eles se perderam pelo mundo e ainda batem, três vezes, em qualquer parede. Você é o primeiro a responder.
+
+- **Achar:** você ouve **três batidas** atrás de uma parede, no fundo de um poço, dentro de um caixote. O som guia.
+- **Resgatar:** não se quebra uma prisão. Você bate de volta (E): três batidas. Ele abre por dentro, aparece, e vai para o Santuário.
+  Em alguns lugares é preciso antes vencer quem ronda ali ou passar por um perigo.
+- **Quem são:** Vagantes vivos, assustados, com um número de casa costurado na roupa. Diferem dos **Últimos Ecos** (que
+  pararam no caminho) e dos **Partidos** (que se perderam de si e atacam). O Vagante do jogador é um deles.
+- **O que muda no mundo:** a cada resgatado, **a janela da casa dele acende na Vila**, e alguém deixa algo na soleira: é o
+  prêmio (Eco, Lasca de Âmbar, consumível raro, uma Memória). Não há um "pai" que paga: cada casa responde pela sua.
+- **O Santuário** ganha gente: eles se sentam, conversam baixo, ouvem o sino.
+- **Fim:** com todos achados, a Vila, que trancava as portas, **abre o portão**. É a única porta do jogo que se abre por dentro.
+- **Tema:** o eco só atravessa o abismo porque alguém respondeu do outro lado (roteiro, tema 5).
+- **Quantos:** 12, um ou dois por área. Já dá para pôr 4: Ruínas, Vila e Cavernas (2).
+- **Cuidado:** o reencontro nunca é cura. Alguns moradores só deixam a luz acesa; a porta demora.
+- **Pede:** 2 ou 3 figuras de Vagante e o som das batidas (prompts depois da aprovação). As fachadas da Vila já existem.
+- **Decisões do dev:** se um deles é o **filho da Dália** (casa 17). Em 17/12 a escolha foi "não agora"; aqui seria o último.
+
 ## Ordem sugerida
-1. **B**, que é pequena e fecha os Últimos Ecos.
-2. **A**, com as 12 frases aprovadas antes.
-3. **C** espera o Pântano e a arte da Ilma.
+1. ~~**B**~~ feita (22/12).
+2. **D**, se aprovada: 4 resgates nas áreas prontas.
+3. **A**, com as 12 frases aprovadas antes.
+4. **C** espera o Pântano e a arte da Ilma.

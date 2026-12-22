@@ -12,6 +12,12 @@
 - **Sombra do Eco desfazendo-se (SB8):** tira guardada em `assets/source/sombra/` para a Fase 3.
 - `processar_garra.py` agora mantém as linhas que vêm depois da "cling".
 
+### Fase 7B — As Velas da Liriel (22/12)
+- Ao lado do altar da Liriel, na Praça, há um degrau com 16 velas apagadas. **Cada Último Eco que você traz acende uma**,
+  ao chegar perto. Parado diante de uma vela acesa, a frase daquele Vagante aparece. Fica no save (`vela_<eco>`).
+- A Liriel comenta com 1, 4, 8, 12 e 16 velas (`data/dialog/liriel_velas_<n>.tres`).
+- Fase 7: propostas A, B e C aprovadas; a quest de resgate "Três Batidas" está escrita em `proposta_fase7.md`.
+
 ### Últimos Ecos com a arte e os sons do dev (22/12)
 - **Figuras próprias** (E1–E4, `tools/art/build_last_echoes.py`): na Vila ele está de testa na parede do fundo e se vira;
   nas Ruínas, sentado, aponta o caminho; nas Cavernas, oferece a corda. A figura ajoelhada fica para as próximas áreas

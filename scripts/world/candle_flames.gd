@@ -46,6 +46,11 @@ func _ready() -> void:
 	for i in points.size():
 		_phase.append(randf() * TAU)
 
+## Acende mais uma vela (EchoCandles).
+func add_flame(point: Vector2) -> void:
+	points.append(point)
+	_phase.append(randf() * TAU)
+
 func _process(delta: float) -> void:
 	_time += delta
 	queue_redraw()

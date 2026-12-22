@@ -19,6 +19,7 @@ signal landed(fall_speed: float)
 signal jumped
 ## A Sombra do Eco existe (ou deixou de existir): a mana máxima fica em 2/3 (diretrizes HK, seção 6).
 signal mana_cap_changed(capped: bool)
+signal last_echo_added(echo_id: String)
 
 ## Estados do player. Calculados a cada frame em _compute_state(), em ordem de prioridade.
 enum State { IDLE, RUN, JUMP, FALL, ATTACK, DASH, CAST, HURT, DEAD, HEAL, REST }
@@ -368,6 +369,7 @@ func add_last_echo(echo_id: String) -> void:
 	stats.last_echoes = stats.last_echoes + ([echo_id] as Array[String])
 	max_hp = stats.get_max_hp()
 	heal(PlayerStats.HP_PER_ECHO)
+	last_echo_added.emit(echo_id)
 
 ## Põe vida, stamina e mana nos valores dados (ao chegar de outra sala, o player é
 ## uma instância nova: o GameManager devolve os valores que ele tinha na sala anterior).
