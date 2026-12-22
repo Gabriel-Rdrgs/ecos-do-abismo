@@ -12,11 +12,17 @@
 - **Sombra do Eco desfazendo-se (SB8):** tira guardada em `assets/source/sombra/` para a Fase 3.
 - `processar_garra.py` agora mantém as linhas que vêm depois da "cling".
 
+### Arte das Três Batidas e vozes dos NPCs (22/12)
+- Três Batidas com a arte e o som do dev: o Vagante batendo, percebendo e de pé; quatro figuras diferentes descansando na
+  Praça; cinco batidas gravadas que se revezam.
+- **Vozes dos NPCs:** a cada fala, um murmúrio numa língua inventada (`NpcVoice`). Pronto no jogo, mudo até os arquivos
+  chegarem (prompts VN1–VN8).
+
 ### Fase 7D — Três Batidas, a quest de resgate (22/12)
 - Quatro **Vagantes perdidos** batem atrás de paredes (Ruínas, Vila, Criptas e Poço das Cavernas). O som e a poeira guiam;
   de perto, "Bater" responde, ele abre por dentro, diz uma frase e vai para o Santuário. Golpes não abrem essas paredes.
 - Na Vila, as casas 4, 9, 12 e 21 têm número; a de quem foi achado fica com **uma janela acesa e um presente na porta**.
-- Na Praça do Santuário aparecem os que já chegaram. Arte e som provisórios (prompts B1, B2 e C20 em `prompts_faltando.md`).
+- Na Praça do Santuário aparecem os que já chegaram.
 - Nichos escondidos nas Cavernas usam o material da rocha (antes sairiam rosa).
 
 ### Fase 7B — As Velas da Liriel (22/12)

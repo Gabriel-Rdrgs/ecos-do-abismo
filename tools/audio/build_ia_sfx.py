@@ -259,6 +259,17 @@ CUTS: dict[str, dict] = {
                        "fade": 0.12, "ref": "item_get"},
     "ia_eco_absorve": {"src": "C19_eco_absorve_v1.wav", "start": 0.0, "dur": 1.98, "hp": 0.0, "half_life": 0.0,
                        "fade": 0.5, "ref": "eco_recover"},
+    # C20 (ElevenLabs, 22/12): a batida na parede. Uma avulsa e quatro das cinco do outro arquivo, cada uma sozinha.
+    "ia_batida_1": {"src": "C20_batida_v1.wav", "start": 0.061, "dur": 0.3, "hp": 0.0, "half_life": 0.0, "fade": 0.08,
+                    "ref": "hit_stone"},
+    "ia_batida_2": {"src": "C20_batida_v2_quatro.wav", "start": 0.853, "dur": 0.22, "hp": 0.0, "half_life": 0.0, "fade": 0.08,
+                    "ref": "hit_stone"},
+    "ia_batida_3": {"src": "C20_batida_v2_quatro.wav", "start": 1.076, "dur": 0.22, "hp": 0.0, "half_life": 0.0, "fade": 0.08,
+                    "ref": "hit_stone"},
+    "ia_batida_4": {"src": "C20_batida_v2_quatro.wav", "start": 1.281, "dur": 0.22, "hp": 0.0, "half_life": 0.0, "fade": 0.08,
+                    "ref": "hit_stone"},
+    "ia_batida_5": {"src": "C20_batida_v2_quatro.wav", "start": 1.699, "dur": 0.3, "hp": 0.0, "half_life": 0.0, "fade": 0.08,
+                    "ref": "hit_stone"},
 }
 
 

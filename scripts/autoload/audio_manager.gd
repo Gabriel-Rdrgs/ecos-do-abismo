@@ -141,7 +141,7 @@ const SOUNDS: Dictionary = {
 	&"afinidade_resistido": { "files": ["afinidade_resistido"], "volume": -4.0, "pitch": 0.06, "gap": 0.05 },
 	&"afinidade_imune": { "files": ["afinidade_imune"], "volume": -5.0, "pitch": 0.06, "gap": 0.05 },
 	&"hit_stone": { "files": ["hit_stone"], "volume": -5.0, "pitch": 0.08, "gap": 0.05, "with": &"rock_tick" },
-	&"batida": { "files": ["batida"], "volume": -1.0, "pitch": 0.03 }, # Três Batidas (KnockingWall)
+	&"batida": { "files": ["ia_batida_1", "ia_batida_2", "ia_batida_3", "ia_batida_4", "ia_batida_5"], "volume": -1.0, "pitch": 0.03 }, # C20 (ElevenLabs), Três Batidas (KnockingWall)
 	&"rock_tick": { "files": ["rec_rock_hit_1", "rec_rock_hit_2"], "volume": -8.0, "pitch": 0.08 },
 	&"enemy_death": { "files": ["rec_oco_death_1", "rec_oco_death_2"], "volume": -3.0, "pitch": 0.05 },
 	&"moth_death": { "files": ["ia_moth_death"], "volume": 3.0, "pitch": 0.06 }, # C16 (IA)

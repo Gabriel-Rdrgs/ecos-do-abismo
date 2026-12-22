@@ -132,6 +132,7 @@ func _ready() -> void:
 		for button in buttons:
 			button.modulate.a = 0.0
 		_greeting.visible_characters = 0
+		NpcVoice.say(self, NpcVoice.KEEPERS.get(keeper, ""), greeting)
 		_type_timer.start()
 	else:
 		_show_options(0.1)

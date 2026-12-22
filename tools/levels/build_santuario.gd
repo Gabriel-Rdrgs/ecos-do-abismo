@@ -109,13 +109,13 @@ func _run() -> void:
 	fireflies(Vector2(cx(24), fy(24) - 70.0), Vector2(420, 110), 8) # sob os arcos dos terraços
 	fireflies(Vector2(cx(98), fy(24) - 70.0), Vector2(420, 110), 8)
 	# Três Batidas (Fase 7D): quem já foi achado descansa aqui (cena, coluna, linha do chão, quadro, virado p/ esquerda)
-	for r: Array in [["ruinas_ponte", 76, 24, 1, true], ["vila_porao", 79, 24, 0, false],
-			["cavernas_criptas", 91, 24, 1, false], ["cavernas_poco", 31, 24, 1, true]]:
+	for r: Array in [["ruinas_ponte", 76, 24, 0, false], ["vila_porao", 80, 24, 1, true],
+			["cavernas_criptas", 91, 24, 3, false], ["cavernas_poco", 31, 24, 2, false]]:
 		var rescued := Sprite2D.new()
 		rescued.name = "Resgatado_" + str(r[0])
 		rescued.set_script(load("res://scripts/world/rescued_vagante.gd"))
-		rescued.texture = load("res://assets/sprites/world/vagante_perdido.png")
-		rescued.hframes = 3
+		rescued.texture = load("res://assets/sprites/world/vagantes_descansando.png")
+		rescued.hframes = 4
 		rescued.frame = r[3]
 		rescued.flip_h = r[4]
 		rescued.offset = Vector2(0, -102)

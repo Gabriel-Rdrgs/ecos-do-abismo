@@ -58,7 +58,7 @@ func _build_figure() -> void:
 	figure = Sprite2D.new()
 	figure.name = "Vagante"
 	figure.texture = FIGURE
-	figure.hframes = 3
+	figure.hframes = 4 # batendo, punho na parede, percebe, de pé
 	figure.offset = Vector2(0, -102)
 	figure.scale = Vector2.ONE * FIGURE_SCALE
 	figure.position = Vector2(-room_side * 44.0, 0)
@@ -143,10 +143,11 @@ func _open() -> void:
 	step = Step.DONE
 	GameManager.set_flag(LostVagantes.FOUND + lost_id)
 	_wall.open_from(to_global(Vector2(-room_side * 80.0, -44.0))) # cai para o lado de quem respondeu
+	figure.frame = 1
 	opened.emit(lost_id)
 	var tween := create_tween()
 	tween.tween_interval(0.8)
-	tween.tween_callback(func() -> void: figure.frame = 1)
+	tween.tween_callback(func() -> void: figure.frame = 2)
 	tween.tween_interval(0.7)
 	tween.tween_callback(_speak)
 	tween.tween_interval(2.6)
@@ -156,11 +157,12 @@ func _open() -> void:
 	tween.tween_callback(figure.queue_free)
 
 func _speak() -> void:
-	figure.frame = 2
+	figure.frame = 3
 	var player := GameManager.current_player()
 	if player == null:
 		return
 	var house := LostVagantes.house(lost_id)
+	NpcVoice.say(self, "vagante_perdido", LostVagantes.words(lost_id))
 	LastEchoWords.show_text(player, LostVagantes.words(lost_id), "Quem é da casa %d" % house)
 	get_tree().call_group("rest_menu", "show_banner", "Três Batidas", "Na Vila, uma janela se acendeu: casa %d" % house)
 
