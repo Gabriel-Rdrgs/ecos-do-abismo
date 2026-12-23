@@ -2,6 +2,11 @@
 
 ## [Unreleased]
 
+### A sala do Cristal Vivo se apaga (23/12)
+- **Cristal Vivo vencido** (cena de sala 4 de 5), em dois tempos. Na morte (8 s, o player continua solto): o núcleo cai do corpo e rola pelo chão, e os cristais da sala se apagam um a um, dos mais longe para os mais perto; por último o corpo dele, das pontas para o meio. Só o núcleo fica aceso, e a Garra aparece.
+- Depois da Garra (5 s, Esc/Start pula): o núcleo bate mais fraco e se apaga; do escuro, a visão nasce dele.
+- O corpo e os cristais **ficam apagados para sempre**. Antes ele sumia depois de 3 s.
+
 ### O Carrasco solta a corrente (23/12)
 - **Carrasco vencido** (cena de sala 3 de 5, 10 s, o player continua solto): silêncio, o porão escurece, ele fica de joelhos e a corrente se arrasta sozinha pelo chão, aos puxões, até parar, enquanto a frase dele aparece; ele vira cinza, e só então as grades sobem e a chave aparece. A vitória é salva na hora do golpe final.
 - O capuz, o machado e a corrente **ficam no chão para sempre**, onde ele caiu.

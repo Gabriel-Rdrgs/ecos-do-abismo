@@ -333,7 +333,21 @@ func _check_reward() -> void:
 	var frag: Node2D = current_scene.get_node("Items/FragmentoDaChama2")
 	var visao: Node = current_scene.get_node("Visao")
 	check(not garra.visible and not frag.visible, "Recompensa: escondida logo que o chefe cai")
-	await wait(2.6)
+	# a cena da morte (CristalFarewell): os cristais se apagam um a um, só o núcleo fica aceso
+	var farewell: Node2D = current_scene.get_node("DespedidaDoCristal")
+	var lights := func() -> int:
+		var n := 0
+		for m: ShaderMaterial in farewell.get("_materials"):
+			if float(m.get_shader_parameter("lit")) > 0.5:
+				n += 1
+		return n
+	check(lights.call() == 7, "Morte: os 7 cristais da sala ainda acesos (%d)" % lights.call())
+	await wait(3.6)
+	check(lights.call() in range(2, 6), "Morte: eles se apagam um a um (%d acesos no meio)" % lights.call())
+	check(not garra.visible, "Morte: a recompensa espera a sala se apagar")
+	await wait(5.6)
+	check(lights.call() == 0, "Morte: no fim todos se apagaram")
+	check((farewell.get_node("Nucleo/Luz") as Node2D).visible, "Morte: o núcleo continua aceso, no chão")
 	check(garra.visible and frag.visible, "Recompensa: Garra e Fragmento II aparecem na arena")
 	check((current_scene.get_node("LuzDaQueda") as Node2D).visible, "Recompensa: as paredes lisas da queda se acendem")
 	check(visao.process_mode == Node.PROCESS_MODE_DISABLED, "Recompensa: a visão espera a Garra")
@@ -371,8 +385,13 @@ func _check_reward() -> void:
 	check(vision_quiet, "Visão das Cavernas: o ambiente da sala se cala durante ela")
 	check(audio.call("music_id") == &"cavernas", "Visão das Cavernas: no fim volta a música da área")
 	check(audio.call("ambience_id") != &"", "Visão das Cavernas: no fim volta o ambiente da sala")
+	check(not current_scene.has_node("Escuro") and not (farewell.get_node("Nucleo/Luz") as Node2D).visible,
+		"Depois da visão: a sala clareia e o núcleo está apagado")
+	check((current_scene.get_node("HUD/Root") as CanvasItem).modulate.a > 0.95, "Depois da visão: a HUD volta")
 	# voltando à sala
 	await _enter("cavernas_07_coracao.tscn", "do_coracao")
+	check(current_scene.has_node("DespedidaDoCristal/Corpo") and not current_scene.has_node("Escuro"),
+		"Voltando: o corpo apagado dele continua lá, com a sala clara")
 	check(not current_scene.has_node("Enemies/CristalVivo"), "Cristal Vivo: voltando à sala, ele não está mais lá")
 	check(not current_scene.has_node("Items/Garra") and not current_scene.has_node("Items/FragmentoDaChama2"),
 		"Recompensa: já pega, não aparece de novo")

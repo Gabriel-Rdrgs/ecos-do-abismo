@@ -38,7 +38,7 @@ bonecos, as salas e a câmera para isso. Proposta, uma por vez:
 | **Guardião vencido** ✅ (23/12) | desmoronava e desaparecia aos poucos | silêncio total; ele se ajoelha, encosta a testa na espada e vira pedra, como as estátuas da área |
 | **Entrada da visão das Ruínas** ✅ (23/12) | clarão branco | a sala escurece, só o altar aceso; as estátuas do fundo viram a cabeça para o Vagante antes do clarão |
 | **Carrasco vencido** ✅ (23/12) | cai e vira cinza | ele solta a corrente, ela arrasta sozinha até parar, e só depois a porta se abre |
-| **Cristal Vivo vencido** | visão | os cristais da sala apagam um a um até ficar escuro; a visão nasce do último |
+| **Cristal Vivo vencido** ✅ (23/12) | visão | os cristais da sala apagam um a um até ficar escuro; a visão nasce do último |
 | **Primeira chegada a cada área** | letreiro | a câmera abre devagar para a paisagem por 3 s, com o som da área, antes do letreiro (dá para andar) |
 
 Regras: até 10 s, dá para pular, sem texto, o controle volta no mesmo lugar.

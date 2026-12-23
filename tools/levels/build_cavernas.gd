@@ -436,6 +436,25 @@ func boss_reward() -> void:
 	reward.set("reward_paths", paths)
 	var after: Array[NodePath] = [NodePath("../Visao")]
 	reward.set("after_paths", after)
+	# a cena da morte: os cristais se apagam um a um; a visão nasce do núcleo, o último
+	var farewell := Node2D.new()
+	farewell.name = "DespedidaDoCristal"
+	farewell.position = Vector2(mx(28), fy(16))
+	farewell.set_script(load("res://scripts/world/cristal_farewell.gd"))
+	own(farewell, room)
+	room.move_child(farewell, room.get_node("Hints").get_index()) # atrás da recompensa e dos pilares
+	farewell.set("boss_path", NodePath("../Enemies/CristalVivo"))
+	farewell.set("vision_path", NodePath("../Visao"))
+	var lights: Array[NodePath] = []
+	for n: Node in room.get_node("DecorBack").get_children():
+		if n.name.begins_with("Cristais"):
+			lights.append(NodePath("../DecorBack/" + n.name))
+	for n: Node in room.get_children():
+		if n.name.begins_with("Pilar"):
+			lights.append(NodePath("../" + n.name))
+	farewell.set("crystal_paths", lights)
+	reward.set("farewell", farewell)
+	room.get_node("Visao").set("prelude_path", NodePath("../DespedidaDoCristal"))
 	var ending := Node.new() # fim da demonstração (tirar quando o Pântano abrir)
 	ending.name = "FimDaDemo"
 	ending.set_script(load("res://scripts/world/demo_ending.gd"))

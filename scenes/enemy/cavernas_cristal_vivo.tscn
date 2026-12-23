@@ -134,3 +134,5 @@ phase2 = &"cristal_vivo_2"
 bar_seconds = 2.0
 bar_offset = 0.07
 phase2_fade = 0.08
+death_fade = 1.5
+silence_after_death = 9.0
