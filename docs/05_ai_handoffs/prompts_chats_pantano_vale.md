@@ -1,5 +1,9 @@
 # Prompts dos chats em paralelo — 2ª rodada de áreas (19/12): Pântano e Vale
 
+> **Atualização (dev, 23/12):** o prompt do **Chat D** abaixo foi **substituído** por `prompt_chat_pantano.md` (branch
+> `feat/pantano`). O Pântano agora é **F2**. Não há `feat/vale`: só existem `master` e `feat/pantano`. O contrato das
+> portas continua valendo.
+
 Cada chat cria **uma área inteira**: layout, salas, inimigos, chefe, habilidade, NPCs e o mestre de Técnica.
 Decisão do dev (19/12). Cada um na sua branch, saindo da `master` atualizada. Cole cada bloco num chat novo.
 
@@ -110,7 +114,7 @@ Pare e me mostre. Só construa depois do meu ok.
 
 # Diretrizes novas (21/12) — leia antes do layout
 - Leia docs/01_game_design/diretrizes_hollow_knight.md (seções 0, 4, 7, 8, 9 e 11). Valem para esta área:
-  - dano dos inimigos e do chefe pela tabela de faixas (seção 4.3; esta área é a faixa F3);
+  - dano dos inimigos e do chefe pela tabela de faixas (seção 4.3; esta área é a faixa F2; dev, 23/12);
   - Âncora 1–2 salas antes do chefe, com atalho (seção 7);
   - um perigo próprio da área (seção 8.2) e até 2 Últimos Ecos (seção 9; letra `h` no mapa, já existe: deixe o
     lugar marcado no layout);
