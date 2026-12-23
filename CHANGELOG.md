@@ -2,8 +2,8 @@
 
 ## [Unreleased]
 
-### Sede da Lâmina fica para mais tarde (23/12)
-- A **Sede da Lâmina** saiu das Cavernas: devolver mana a cada golpe é forte demais para o começo do jogo (dev). Quem já a tem no save continua com ela.
+### Sede da Lâmina vai para o Pântano (23/12)
+- A **Sede da Lâmina** saiu das Cavernas: devolver mana a cada golpe é forte demais para o começo do jogo. Ela entra com o Pântano, a próxima área (dev). Quem já a tem no save continua com ela.
 - No lugar dela, atrás da parede do Golem Espelhado, está o **Coração de Âmbar** (cada Lasca de Âmbar cura 40% mais, 2 espaços), que estava pronto e sem lugar no jogo.
 
 ### Sobrecarga de Memórias (23/12)
