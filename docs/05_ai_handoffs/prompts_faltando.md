@@ -1,7 +1,7 @@
 # O que falta gerar (22/12/2026)
 
 **Pendente, em arquivos próprios:**
-- Elites: `prompts_arte_elites.md` (imagens EG1–EG15, Golem Espelhado) e `prompts_audio.md`, seção EG. A Vigília (EV) chegou inteira.
+- Elites: só os sons **EG1–EG5** do Golem Espelhado (`prompts_audio.md`, seção EG). As imagens EG chegaram (23/12; faltou só uma das tiras EG6/EG7, e a que veio serve para as duas). A Vigília (EV) chegou inteira.
 - Cutscenes: `prompts_arte_cutscenes_v2.md` (**parte C**, visão das Cavernas, e sons **AC** em `prompts_audio.md`; V1–V6 e R1–R4 chegaram, com os sons AB e AR; F1–F10 suspensas) e `prompts_audio.md`, seção Q (Q1–Q13, só se a intro antiga ficar; os AB chegaram).
 
 **Pendente, aqui:** I4 a I8, os ícones das relíquias novas (hoje há provisórios desenhados em código, e funcionam).

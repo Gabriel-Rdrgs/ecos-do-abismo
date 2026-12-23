@@ -279,7 +279,8 @@ Uma fase por sessão, nesta ordem. Fases 1 e 2: bateria completa antes do commit
 - [ ] Dev: jogar a Última Vigília (dano, ritmo) e revisar as 2 lembranças dela nos Vestígios
 - [x] Volta até a Vigília depois de morrer (23/12): dava ~69 s; com o alçapão da ronda, ~26 s (meta 20–40 s)
 - [x] Elite das Cavernas: Golem Espelhado (K6), no jogo com arte e sons provisórios (23/12)
-- [ ] Golem Espelhado: arte EG (`prompts_arte_elites.md`) e sons EG1–EG5 (`prompts_audio.md`); dev: jogar e revisar as 2 lembranças dele
+- [x] Golem Espelhado: arte EG no jogo (23/12)
+- [ ] Golem Espelhado: sons EG1–EG5 (`prompts_audio.md`); dev: jogar e revisar as 2 lembranças dele
 - [x] Cutscenes: primeira cena animada, intro quadro 8 (22/12), modelo para as outras
 - [x] Teste da abertura sem texto com a arte que já temos (`abertura_teste.tres`, 22/12)
 - [x] Vídeos V5 (ritual) e V6 (queda) do dev, tratados, no lugar das silhuetas (22/12)

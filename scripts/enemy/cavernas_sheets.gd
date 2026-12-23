@@ -10,6 +10,12 @@ const DATA := {
 		"base": 153,
 		"rows": {"idle": [0, 2], "walk": [1, 4], "turn": [2, 3], "windup": [3, 2], "slam": [4, 2], "stuck": [5, 2], "shake": [6, 3], "hurt": [7, 2], "stun": [8, 4], "death": [9, 4]},
 	},
+	"golem_espelhado": {
+		"texture": "res://assets/sprites/enemy/cavernas_golem_espelhado_sheet.png",
+		"cell": Vector2(224, 214),
+		"base": 201,
+		"rows": {"idle": [0, 2], "walk": [1, 4], "turn": [2, 3], "windup": [3, 2], "stuck": [4, 2], "fileira": [5, 3], "shake": [6, 3], "hurt": [7, 2], "quebra": [8, 4], "stun": [9, 4]},
+	},
 	"eco_retido": {
 		"texture": "res://assets/sprites/enemy/cavernas_eco_retido_sheet.png",
 		"cell": Vector2(134, 143),

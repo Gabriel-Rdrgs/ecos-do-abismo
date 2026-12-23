@@ -13,6 +13,7 @@ class_name CavernasGolemEspelhado
 
 signal plates_broken
 
+const ROW_STRIP: Texture2D = preload("res://assets/sprites/enemy/golem_fileira_cristal.png")
 const DEFEATED_FLAG := "golem_espelhado_vencido"
 
 @export var row_min_range: float = 96.0
@@ -114,7 +115,8 @@ func _on_state_timer_timeout() -> void:
 func _on_row_timer_timeout() -> void:
 	if _row_left <= 0 or is_dead:
 		return
-	CavernasGroundHazard.spawn(get_parent(), Vector2(_row_x, global_position.y) - (get_parent() as Node2D).global_position, row_damage, row_warn, false)
+	var crystal := CavernasGroundHazard.spawn(get_parent(), Vector2(_row_x, global_position.y) - (get_parent() as Node2D).global_position, row_damage, row_warn, false)
+	crystal.strip = ROW_STRIP
 	_row_left -= 1
 	_row_x += row_spacing * _row_dir
 	if _row_left > 0:
