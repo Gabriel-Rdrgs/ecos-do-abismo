@@ -436,6 +436,10 @@ func boss_reward() -> void:
 	reward.set("reward_paths", paths)
 	var after: Array[NodePath] = [NodePath("../Visao")]
 	reward.set("after_paths", after)
+	var ending := Node.new() # fim da demonstração (tirar quando o Pântano abrir)
+	ending.name = "FimDaDemo"
+	ending.set_script(load("res://scripts/world/demo_ending.gd"))
+	own(ending, room)
 
 ## Portal pintado de pedra e cristal (arco_cavernas.png) na entrada da K1.
 func _entrance_portal(node_name: String, x: float, floor_y: float, near_side: int) -> void:

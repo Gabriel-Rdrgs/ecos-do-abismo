@@ -9,7 +9,7 @@ extends SceneTree
 ## - título: o botão "Créditos" abre a tela de créditos; os nomes sobem; Esc volta ao título;
 ## - a rolagem chega ao fim, mostra "Obrigado por jogar." e volta sozinha ao título;
 ## (O "Fim da demonstração" saiu em 16/12: a sala 9 sobe para o Santuário. A cena credits_ending.tscn
-##  fica guardada para o final do jogo.)
+##  abre por cima do jogo no fim da demo: tests/demo_ending_check.gd.)
 ## O save é guardado antes e devolvido no fim. Sem tipos do jogo (ver room_transition_check.gd).
 
 const TITLE := "res://scenes/ui/title_screen.tscn"

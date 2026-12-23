@@ -255,7 +255,7 @@ func _zoom_bounds(area_only: bool) -> Rect2:
 
 func _update_zoom_label() -> void:
 	if _zoom_label != null:
-		_zoom_label.text = "zoom: %s    " % ZOOM_NAMES[zoom_level]
+		_zoom_label.text = Lang.t("zoom: %s    ") % Lang.t(ZOOM_NAMES[zoom_level])
 
 ## Mundo (px) -> ponto na vista.
 func to_view(world: Vector2) -> Vector2:
@@ -335,7 +335,7 @@ func _draw_notes() -> void:
 			var h := maxf(size * 1.6, NOTE_ICON_MIN)
 			_view.draw_texture_rect(icon, Rect2(Vector2(-h - 4.0, 0.0), Vector2(h * icon.get_width() / icon.get_height(), h)), false)
 		if text: # `at` é o canto de cima do texto (a 1ª linha desce a altura da letra)
-			_view.draw_multiline_string(font, Vector2(0, font.get_ascent(size)), n["text"], HORIZONTAL_ALIGNMENT_LEFT, -1, size, -1, NOTE_INK)
+			_view.draw_multiline_string(font, Vector2(0, font.get_ascent(size)), Lang.t(n["text"]), HORIZONTAL_ALIGNMENT_LEFT, -1, size, -1, NOTE_INK)
 	_view.draw_set_transform(Vector2.ZERO)
 
 ## Onde fica o marco de destino da sala: na Âncora (se tiver) ou no meio da sala.

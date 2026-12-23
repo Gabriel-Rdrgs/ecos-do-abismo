@@ -17,7 +17,7 @@ const COLOR_WARN: Color = Color(0.9, 0.5, 0.4)
 
 @onready var pips: HBoxContainer = $Header/Pips
 @onready var slots_label: Label = $Header/SlotsLabel
-@onready var list: VBoxContainer = $Columns/List
+@onready var list: VBoxContainer = $Columns/Scroll/List # rola com o foco quando há muitas memórias
 @onready var icon_rect: TextureRect = $Columns/Detail/Head/Icon
 @onready var name_label: Label = $Columns/Detail/Head/Titles/Name
 @onready var kind_label: Label = $Columns/Detail/Head/Titles/Kind
@@ -53,8 +53,8 @@ func _build_rows() -> void:
 		list.remove_child(child)
 		child.queue_free()
 	_rows.clear()
-	_add_section("Magias", MemoryData.Kind.SPELL)
-	_add_section("Relíquias", MemoryData.Kind.RELIC)
+	_add_section(Lang.t("Magias"), MemoryData.Kind.SPELL)
+	_add_section(Lang.t("Relíquias"), MemoryData.Kind.RELIC)
 
 func _add_section(title: String, kind: MemoryData.Kind) -> void:
 	var header := _label(title, 20, COLOR_SECTION)
@@ -190,10 +190,10 @@ func _refresh() -> void:
 	var spells := memories.equipped_spells()
 	var names: Array[String] = []
 	for spell in spells:
-		names.append(spell.display_name)
-	hint_label.text = "Magias prontas: %s%s" % [
-		" → ".join(names) if not names.is_empty() else "nenhuma",
-		"  (R troca em combate)" if spells.size() > 1 else ""]
+		names.append(Lang.t(spell.display_name))
+	hint_label.text = Lang.t("Magias prontas: %s%s") % [
+		" → ".join(names) if not names.is_empty() else Lang.t("nenhuma"),
+		Lang.t("  (R troca em combate)") if spells.size() > 1 else ""]
 
 func _show_detail(data: MemoryData) -> void:
 	icon_rect.texture = data.icon if data != null else null
@@ -206,36 +206,36 @@ func _show_detail(data: MemoryData) -> void:
 		lore_label.visible = false
 		return
 	name_label.text = data.display_name
-	var slots := "1 espaço" if data.slot_cost == 1 else "%d espaços" % data.slot_cost
-	kind_label.text = "%s · %s" % ["Magia" if data.kind == MemoryData.Kind.SPELL else "Relíquia", slots]
+	var slots := Lang.t("1 espaço") if data.slot_cost == 1 else Lang.t("%d espaços") % data.slot_cost
+	kind_label.text = "%s · %s" % [Lang.t("Magia") if data.kind == MemoryData.Kind.SPELL else Lang.t("Relíquia"), slots]
 	var numbers: Array[String] = []
 	if data.kind == MemoryData.Kind.SPELL:
-		numbers.append("Mana %d · Stamina %d" % [_player.memories.mana_cost(data), roundi(_player.memories.stamina_cost(data))])
+		numbers.append(Lang.t("Mana %d · Stamina %d") % [_player.memories.mana_cost(data), roundi(_player.memories.stamina_cost(data))])
 		var damage := _spell_damage(data)
 		if damage > 0:
-			numbers.append("Dano %d" % damage)
+			numbers.append(Lang.t("Dano %d") % damage)
 		elif data.self_effect == &"regen":
-			numbers.append("Cura %d em %d s" % [roundi(data.self_amount), roundi(data.self_duration)])
+			numbers.append(Lang.t("Cura %d em %d s") % [roundi(data.self_amount), roundi(data.self_duration)])
 		elif data.self_effect == &"enchant":
 			var sword := CombatCalculator.calculate_physical_damage(_player.stats, _player.weapons.current)
 			var bonus := CombatCalculator.calculate_enchant_bonus(_player.stats, sword, data.self_amount, 0,
 				data.self_damage_type)
-			numbers.append("+%d %s por golpe · %d s" % [bonus,
-				"sagrado" if data.self_damage_type == Damage.Type.SACRED else "mágico", roundi(data.self_duration)])
+			numbers.append(Lang.t("+%d %s por golpe · %d s") % [bonus,
+				Lang.t("sagrado") if data.self_damage_type == Damage.Type.SACRED else Lang.t("mágico"), roundi(data.self_duration)])
 	var requirement := data.requirement_text()
 	if requirement != "":
-		numbers.append("Requer %s" % requirement)
+		numbers.append(Lang.t("Requer %s") % requirement)
 	numbers_label.text = " · ".join(numbers)
 	numbers_label.visible = not numbers.is_empty()
 	numbers_label.add_theme_color_override("font_color",
 		COLOR_TEXT if data.meets_requirements(_player.stats) else COLOR_WARN)
 	description_label.text = data.description
-	lore_label.text = "“%s”" % data.lore if not data.lore.is_empty() else ""
+	lore_label.text = "“%s”" % Lang.t(data.lore) if not data.lore.is_empty() else ""
 	lore_label.visible = not data.lore.is_empty()
 	if not _warning:
 		status_label.add_theme_color_override("font_color", COLOR_EQUIPPED)
-		status_label.text = "Equipada  ·  Enter: tirar" if _player.memories.is_equipped(data.id) \
-			else "Enter: equipar"
+		status_label.text = Lang.t("Equipada  ·  Enter: tirar") if _player.memories.is_equipped(data.id) \
+			else Lang.t("Enter: equipar")
 
 ## Dano com os atributos atuais (lê os exports da cena do projétil).
 func _spell_damage(data: MemoryData) -> int:

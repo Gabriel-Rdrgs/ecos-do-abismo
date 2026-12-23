@@ -1,0 +1,3348 @@
+msgid ""
+msgstr ""
+"Language: en\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+#: data/consumables/agulhas_de_cristal.tres
+msgid "Agulhas de Cristal"
+msgstr "Crystal Needles"
+
+#: data/consumables/agulhas_de_cristal.tres
+msgid "Consumível. Arremessa uma agulha reta e rápida: 18 de dano físico. Não gasta mana."
+msgstr "Consumable. Throws a fast, straight needle: 18 physical damage. Costs no mana."
+
+#: data/consumables/agulhas_de_cristal.tres
+msgid "Elowen as usa para marcar páginas. Diz que um livro que sangra lembra melhor onde parou."
+msgstr "Elowen uses them to mark pages. She says a book that bleeds remembers better where it stopped."
+
+#: data/consumables/sebo_consagrado.tres
+msgid "Sebo Consagrado"
+msgstr "Consecrated Tallow"
+
+#: data/consumables/sebo_consagrado.tres
+msgid "Consumível. Passado na lâmina: por 30 segundos cada golpe ganha 12 de dano sagrado. Não pede atributo. Troca qualquer outro encantamento."
+msgstr "Consumable. Rubbed on the blade: for 30 seconds each strike gains 12 sacred damage. Needs no attribute. Replaces any other enchantment."
+
+#: data/consumables/sebo_consagrado.tres
+msgid "Sobra das velas da Capela, derretida com cinza de incenso. Liriel não chama de milagre; chama de economia."
+msgstr "Leftovers from the Chapel candles, melted with incense ash. Liriel does not call it a miracle; she calls it thrift."
+
+#: data/consumables/sebo_de_lampadario.tres
+msgid "Sebo de Lampadário"
+msgstr "Lamplighter's Tallow"
+
+#: data/consumables/sebo_de_lampadario.tres
+msgid "Consumível. Passado na lâmina: por 30 segundos cada golpe ganha 12 de dano mágico. Não pede atributo. Troca qualquer outro encantamento."
+msgstr "Consumable. Rubbed on the blade: for 30 seconds each strike gains 12 magic damage. Needs no attribute. Replaces any other enchantment."
+
+#: data/consumables/sebo_de_lampadario.tres
+msgid "Gordura de lampião misturada com pó de cristal. Elowen garante que funciona. Também garante que não cheira a nada."
+msgstr "Lamp grease mixed with crystal dust. Elowen swears it works. She also swears it has no smell."
+
+#: data/cutscenes/intro.tres
+msgid "Houve um tempo em que nada se perdia."
+msgstr "There was a time when nothing was lost."
+
+#: data/cutscenes/intro.tres
+msgid "O mundo esqueceu quase tudo.\nO Abismo, não."
+msgstr "The world forgot almost everything.\nThe Abyss did not."
+
+#: data/cutscenes/intro.tres
+msgid "Desperte."
+msgstr "Awaken."
+
+#: data/cutscenes/visao_cavernas.tres
+msgid "A pedra não esquece.\nSó pesa."
+msgstr "Stone does not forget.\nIt only grows heavy."
+
+#: data/cutscenes/visao_ruinas.tres
+msgid "Somos a pedra onde você pisa,\no pó que você respira."
+msgstr "We are the stone you walk on,\nthe dust you breathe."
+
+#: data/cutscenes/visao_ruinas.tres
+msgid "Lembre-se de nós, Eco.\nMas nunca lembre de tudo."
+msgstr "Remember us, Echo.\nBut never remember everything."
+
+#: data/dialog/bilhete_banca_cavernas.tres
+msgid "Bilhete do Cálamo"
+msgstr "Cálamo's Note"
+
+#: data/dialog/bilhete_banca_cavernas.tres
+msgid "Fui desenhar as Cavernas. Dizem que lá embaixo é claro. Ninguém diz por quê."
+msgstr "Gone to draw the Caverns. They say it is bright down there. No one says why."
+
+#: data/dialog/bilhete_banca_cavernas.tres
+msgid "Se vir folhas no chão, são minhas."
+msgstr "If you see pages on the ground, they are mine."
+
+#: data/dialog/bilhete_banca_vila.tres
+msgid "Fui desenhar a Vila. Vou até onde a perna deixar."
+msgstr "Gone to draw the Village. I'll go as far as my legs allow."
+
+#: data/dialog/bilhete_banca_vila.tres
+msgid "Se vir folhas no chão, são minhas. Eu seguro mal quando ando depressa."
+msgstr "If you see pages on the ground, they are mine. I hold things badly when I walk fast."
+
+#: data/dialog/bilhete_cavernas.tres
+msgid "Desenhei até a borda. Depois a pedra disse o meu nome."
+msgstr "I drew as far as the edge. Then the stone said my name."
+
+#: data/dialog/bilhete_cavernas.tres
+msgid "Voltei para a banca, no Santuário. O mapa das Cavernas veio comigo. Eu também."
+msgstr "I went back to my stall, in the Sanctuary. The map of the Caverns came with me. So did I."
+
+#: data/dialog/bilhete_vila.tres
+msgid "Voltei para a banca, no Santuário. A Capela range de noite, e eu ranjo junto."
+msgstr "I went back to my stall, in the Sanctuary. The Chapel creaks at night, and I creak along with it."
+
+#: data/dialog/bilhete_vila.tres
+msgid "O que desenhei da Vila está lá comigo."
+msgstr "What I drew of the Village is there with me."
+
+#: data/dialog/calamo_conversa_1.tres
+msgid "Cálamo"
+msgstr "Cálamo"
+
+#: data/dialog/calamo_conversa_1.tres
+msgid "Já reparou que o eco não faz sombra? Eu reparo nessas coisas. Quem desenha tem que reparar."
+msgstr "Ever noticed that an echo casts no shadow? I notice these things. Whoever draws has to notice."
+
+#: data/dialog/calamo_conversa_1.tres
+msgid "E reparar ajuda a não pensar no resto."
+msgstr "And noticing helps me not think about the rest."
+
+#: data/dialog/calamo_conversa_2.tres
+msgid "Vela comum apaga lá embaixo. Só o Eco queima nesta lanterna."
+msgstr "A common candle goes out down there. Only Echo burns in this lantern."
+
+#: data/dialog/calamo_conversa_2.tres
+msgid "Por isso cobro em Eco. Não é ganância, Vagante. É medo do escuro."
+msgstr "That is why I charge in Echo. It isn't greed, Wanderer. It's fear of the dark."
+
+#: data/dialog/calamo_conversa_3.tres
+msgid "Se você achar um círculo com uma flecha, riscado na pedra..."
+msgstr "If you find a circle with an arrow, scratched into the stone..."
+
+#: data/dialog/calamo_conversa_3.tres
+msgid "...não. Nada. Esquece. Boa caminhada."
+msgstr "...no. Nothing. Forget it. Walk well."
+
+#: data/dialog/calamo_encontro.tres
+msgid "Ah! Ah... é um Vagante. Só um Vagante."
+msgstr "Ah! Ah... it's a Wanderer. Only a Wanderer."
+
+#: data/dialog/calamo_encontro.tres
+msgid "Desculpe. Vocês andam sem fazer barulho, e eu me assusto fácil. É coisa de família. De metade da família."
+msgstr "Sorry. You people walk without a sound, and I startle easily. It runs in the family. In half the family."
+
+#: data/dialog/calamo_encontro.tres
+msgid "Cálamo. Desenho mapas. Bom... a primeira metade deles. A outra é de quem tem coragem."
+msgstr "Cálamo. I draw maps. Well... the first half of them. The other half belongs to whoever has the courage."
+
+#: data/dialog/calamo_encontro.tres
+msgid "Tome: o Santuário e as Ruínas lá de baixo. Esses são de graça. Cliente morto não compra o mapa seguinte."
+msgstr "Here: the Sanctuary and the Ruins down below. These are free. A dead customer doesn't buy the next map."
+
+#: data/dialog/calamo_encontro.tres
+msgid "> Você recebeu o Mapa do Santuário e o Mapa das Ruínas. Veja no inventário, aba Mapa."
+msgstr "> You received the Map of the Sanctuary and the Map of the Ruins. See them in the inventory, Map tab."
+
+#: data/dialog/calamo_encontro.tres
+msgid "Onde a linha para, foi onde eu voltei. E leia o que escrevi na margem: às vezes diz mais que o desenho."
+msgstr "Where the line stops is where I turned back. And read what I wrote in the margins: sometimes it says more than the drawing."
+
+#: data/dialog/calamo_encontro.tres
+msgid "Quando eu tiver começado outros, venha me ver. Eu desenho. Você anda. É uma boa sociedade."
+msgstr "When I have started others, come and see me. I draw. You walk. It's a good partnership."
+
+#: data/dialog/calamo_esquecido.tres
+msgid "Ah. Um Vagante. Só um Vagante."
+msgstr "Ah. A Wanderer. Only a Wanderer."
+
+#: data/dialog/calamo_esquecido.tres
+msgid "Engraçado. Tenho a sensação de que já desenhei você em algum lugar."
+msgstr "Funny. I have the feeling I've drawn you somewhere before."
+
+#: data/dialog/calamo_fase1_1.tres
+msgid "Ela ia na frente e eu desenhava."
+msgstr "She walked ahead and I drew."
+
+#: data/dialog/calamo_fase1_1.tres
+msgid "Quando ela parou de voltar, continuei desenhando. Não sabia fazer outra coisa."
+msgstr "When she stopped coming back, I kept drawing. I didn't know how to do anything else."
+
+#: data/dialog/calamo_fase1_2.tres
+msgid "Dizem que eu devia descansar."
+msgstr "They say I ought to rest."
+
+#: data/dialog/calamo_fase1_2.tres
+msgid "Mas parado o mapa fica em branco. E eu fico junto."
+msgstr "But when I stop, the map stays blank. And I stay blank with it."
+
+#: data/dialog/calamo_marca_1.tres
+msgid "Um círculo com uma flecha? Onde?"
+msgstr "A circle with an arrow? Where?"
+
+#: data/dialog/calamo_marca_1.tres
+msgid "...Depois do Guardião."
+msgstr "...Past the Guardian."
+
+#: data/dialog/calamo_marca_1.tres
+msgid "É dela. Ela marcava assim para eu achar o caminho. Eu nunca precisei. Até agora."
+msgstr "It's hers. She marked things that way so I could find the path. I never needed it. Until now."
+
+#: data/dialog/calamo_marca_1.tres
+msgid "Ela passou de quem eu fugi. E deixou a flecha apontando para cima. Para a saída. Para mim."
+msgstr "She got past the one I ran from. And left the arrow pointing up. To the way out. To me."
+
+#: data/dialog/calamo_marca_1.tres
+msgid "> O Cálamo pôs a marca no mapa dele."
+msgstr "> Cálamo added the mark to his map."
+
+#: data/dialog/calamo_marca_2.tres
+msgid "No fundo da Fenda? Foi aqui que eu voltei."
+msgstr "At the bottom of the Rift? That's where I turned back."
+
+#: data/dialog/calamo_marca_2.tres
+msgid "Ela foi mais um pouco. Só um pouco."
+msgstr "She went a little further. Only a little."
+
+#: data/dialog/calamo_marca_2.tres
+msgid "Eu achava que tinha ido junto."
+msgstr "I used to think I had gone with her."
+
+#: data/dialog/calamo_nada_a_venda.tres
+msgid "Vender? Ah. Os que eu tinha já são seus."
+msgstr "Sell? Ah. The ones I had are already yours."
+
+#: data/dialog/calamo_nada_a_venda.tres
+msgid "Ainda não comecei nenhum outro. Volte quando eu tiver criado coragem."
+msgstr "I haven't started any others yet. Come back when I've found the courage."
+
+#: data/dialog/calamo_saudacao.tres
+msgid "Ah! É você. Achei que fosse... nada. Não era nada."
+msgstr "Ah! It's you. I thought it was... nothing. It was nothing."
+
+#: data/dialog/calamo_saudacao.tres
+msgid "Estou só acertando a escala. Pode falar, eu escuto desenhando."
+msgstr "I'm only fixing the scale. Go on, I listen while I draw."
+
+#: data/dialog/calamo_saudacao.tres
+msgid "Voltou inteiro? Então o meu mapa estava certo. Ou você teve sorte."
+msgstr "Back in one piece? Then my map was right. Or you were lucky."
+
+#: data/dialog/calamo_saudacao.tres
+msgid "Cuidado com a prancheta. Não, tudo bem. Diga."
+msgstr "Mind the drawing board. No, it's all right. Tell me."
+
+#: data/dialog/cavernas_cristal_k1.tres
+msgid "Cristal"
+msgstr "Crystal"
+
+#: data/dialog/cavernas_cristal_k1.tres
+msgid "Pode tirar. Essa eu não uso mais."
+msgstr "You can take it. I don't use that one anymore."
+
+#: data/dialog/cavernas_cristal_k2.tres
+msgid "Ficou o lugar na mesa. Não lembro de quem."
+msgstr "There is still a place at the table. I don't remember whose."
+
+#: data/dialog/cavernas_cristal_k4.tres
+msgid "Disseram que ia ficar mais leve. Ficou. Só não sei mais o que eu carregava."
+msgstr "They said it would get lighter. It did. I just don't know what I was carrying anymore."
+
+#: data/dialog/cavernas_cristal_k5.tres
+msgid "Esqueci o rosto. Lembro que eu sorria quando via."
+msgstr "I forgot the face. I remember that I smiled when I saw it."
+
+#: data/dialog/cavernas_cristal_k6.tres
+msgid "Eu tinha um nome. Está numa destas pedras."
+msgstr "I had a name. It's in one of these stones."
+
+#: data/dialog/cavernas_cristal_k8.tres
+msgid "Não sangrou. Também não fechou."
+msgstr "It didn't bleed. It didn't close either."
+
+#: data/dialog/elowen_agua_parada.tres
+msgid "Sábia Elowen"
+msgstr "Sage Elowen"
+
+#: data/dialog/elowen_agua_parada.tres
+msgid "Está parada. Eu não."
+msgstr "It is still. I am not."
+
+#: data/dialog/elowen_agua_parada.tres
+msgid "Não, não abra. Deixe aqui, ao lado dos livros."
+msgstr "No, don't open it. Leave it here, beside the books."
+
+#: data/dialog/elowen_agua_parada.tres
+msgid "Um dia eu olho. Hoje eu só sei que ela está aqui."
+msgstr "One day I'll look. Today I only know that it's here."
+
+#: data/dialog/elowen_agua_parada.tres
+msgid "> O Frasco com Água Parada ficou com a Sábia Elowen."
+msgstr "> The Flask of Still Water stayed with Sage Elowen."
+
+#: data/dialog/elowen_conversa_1.tres
+msgid "Você se pergunta como leio de olhos vendados?"
+msgstr "You wonder how I read with my eyes covered?"
+
+#: data/dialog/elowen_conversa_1.tres
+msgid "As palavras deste livro já morreram. Eu leio o eco delas. Os olhos só atrapalhariam."
+msgstr "The words in this book are already dead. I read their echo. Eyes would only get in the way."
+
+#: data/dialog/elowen_conversa_1.tres
+msgid "E os olhos mostram coisas que não pedi para ver."
+msgstr "And eyes show me things I didn't ask to see."
+
+#: data/dialog/elowen_conversa_2.tres
+msgid "A irmã lá embaixo quer apagar o que dói. Eu quero entender o que dói."
+msgstr "The sister down there wants to erase what hurts. I want to understand what hurts."
+
+#: data/dialog/elowen_conversa_2.tres
+msgid "Diga-me, Eco: qual de nós duas você deixaria tocar a sua memória?"
+msgstr "Tell me, Echo: which of us would you let touch your memory?"
+
+#: data/dialog/elowen_conversa_2.tres
+msgid "...Não precisa responder agora. As boas perguntas envelhecem bem."
+msgstr "...No need to answer now. Good questions age well."
+
+#: data/dialog/elowen_conversa_3.tres
+msgid "Cada Colosso que você vê dormindo guarda um mundo inteiro na pedra."
+msgstr "Every Colossus you see sleeping keeps a whole world in its stone."
+
+#: data/dialog/elowen_conversa_3.tres
+msgid "Um dia alguém vai ler essas pedras. Prefiro que seja eu."
+msgstr "One day someone will read those stones. I'd rather it were me."
+
+#: data/dialog/elowen_encontro.tres
+msgid "Ah. Você tem cheiro de memória velha."
+msgstr "Ah. You smell of old memory."
+
+#: data/dialog/elowen_encontro.tres
+msgid "Diga: o que você lembra de antes da cinza? Nada? Excelente. Uma página em branco."
+msgstr "Tell me: what do you remember from before the ash? Nothing? Excellent. A blank page."
+
+#: data/dialog/elowen_encontro.tres
+msgid "Os Ecos não são prisões. São rascunhos. E rascunhos se corrigem."
+msgstr "Echoes are not prisons. They are drafts. And drafts can be corrected."
+
+#: data/dialog/elowen_encontro.tres
+msgid "Se achar pergaminhos lá embaixo, traga para mim. Tinta não deve apodrecer no escuro."
+msgstr "If you find scrolls down there, bring them to me. Ink shouldn't rot in the dark."
+
+#: data/dialog/elowen_encontro.tres
+msgid "E se quiser aprender alguma coisa, eu vendo o que já decifrei. Agulhas, sebo, uma ou outra arcana."
+msgstr "And if you want to learn something, I sell what I've already deciphered. Needles, tallow, an arcana or two."
+
+#: data/dialog/elowen_encontro.tres
+msgid "> A Sábia Elowen vende arcanas e consumíveis em troca de Eco. Fale com ela de novo e escolha Comprar."
+msgstr "> Sage Elowen sells arcana and consumables in exchange for Echo. Talk to her again and choose Buy."
+
+#: data/dialog/elowen_espera_frasco.tres
+msgid "O frasco não pesa. Pesa o que ele vai trazer."
+msgstr "The flask weighs nothing. What it will bring back does."
+
+#: data/dialog/elowen_espera_frasco.tres
+msgid "A fonte fica na academia dos Oráculos, no Pântano. Tudo lá apodrece, menos ela."
+msgstr "The spring is in the academy of the Oracles, in the Mire. Everything rots there, except that water."
+
+#: data/dialog/elowen_esquecido.tres
+msgid "Seu rosto não está em nenhum dos meus livros."
+msgstr "Your face is not in any of my books."
+
+#: data/dialog/elowen_fase1_1.tres
+msgid "Leio o eco dos outros desde menina. O meu, nunca."
+msgstr "I've read the echoes of others since I was a girl. My own, never."
+
+#: data/dialog/elowen_fase1_1.tres
+msgid "Tenho medo da letra."
+msgstr "I'm afraid of the handwriting."
+
+#: data/dialog/elowen_fase1_2.tres
+msgid "A venda? Não é pelos livros. É pela água."
+msgstr "The blindfold? It isn't for the books. It's for the water."
+
+#: data/dialog/elowen_fase1_2.tres
+msgid "Ela insiste em me devolver uma cara."
+msgstr "It insists on giving me back a face."
+
+#: data/dialog/elowen_frasco_1.tres
+msgid "Ele fica ali. Eu leio, e ele fica ali."
+msgstr "It stays there. I read, and it stays there."
+
+#: data/dialog/elowen_frasco_1.tres
+msgid "Engraçado. Um frasco fechado faz mais barulho que um livro aberto."
+msgstr "Funny. A closed flask is louder than an open book."
+
+#: data/dialog/elowen_frasco_2.tres
+msgid "Os Oráculos tinham uma academia no Pântano. Estudei lá, antes da venda."
+msgstr "The Oracles had an academy in the Mire. I studied there, before the blindfold."
+
+#: data/dialog/elowen_frasco_2.tres
+msgid "Se passar por lá, não leia meus cadernos. Ou leia. Eu não vou saber."
+msgstr "If you pass through, don't read my notebooks. Or do. I won't know."
+
+#: data/dialog/elowen_lembrancas_cavernas.tres
+msgid "Seis vozes das Cavernas. Nós guardamos milhares ali."
+msgstr "Six voices from the Caverns. We kept thousands down there."
+
+#: data/dialog/elowen_lembrancas_cavernas.tres
+msgid "Nunca ouvimos uma até o fim. Você ouviu seis."
+msgstr "We never listened to a single one to the end. You listened to six."
+
+#: data/dialog/elowen_lembrancas_cavernas.tres
+msgid "...Vou precisar de um livro mais grosso."
+msgstr "...I'm going to need a thicker book."
+
+#: data/dialog/elowen_lembrancas_ruinas.tres
+msgid "Você voltou das Ruínas com três vozes."
+msgstr "You came back from the Ruins with three voices."
+
+#: data/dialog/elowen_lembrancas_ruinas.tres
+msgid "Um varria, um levava recados, um guardava a porta."
+msgstr "One swept, one carried messages, one guarded the door."
+
+#: data/dialog/elowen_lembrancas_ruinas.tres
+msgid "Todos ainda esperavam alguém. Anotei os três na mesma página."
+msgstr "All of them were still waiting for someone. I wrote the three on the same page."
+
+#: data/dialog/elowen_lembrancas_vila.tres
+msgid "Três vozes da Vila. Uma bate, uma procura, uma tranca."
+msgstr "Three voices from the Village. One knocks, one searches, one locks."
+
+#: data/dialog/elowen_lembrancas_vila.tres
+msgid "Repare: nenhuma sabe falar de si sem falar de uma casa."
+msgstr "Notice: none of them can speak of themselves without speaking of a house."
+
+#: data/dialog/elowen_pedido_frasco.tres
+msgid "Um frasco de cristal. Do tempo em que eu ainda olhava as coisas de frente."
+msgstr "A crystal flask. From the time when I still looked at things straight on."
+
+#: data/dialog/elowen_pedido_frasco.tres
+msgid "Encha de água parada. No Pântano, na velha academia dos Oráculos, há uma fonte que não apodrece. Dizem que a água de lá não se mexe."
+msgstr "Fill it with still water. In the Mire, in the old academy of the Oracles, there is a spring that does not rot. They say the water there never moves."
+
+#: data/dialog/elowen_pedido_frasco.tres
+msgid "Não me pergunte para quê. Ainda não sei."
+msgstr "Don't ask me what for. I don't know yet."
+
+#: data/dialog/elowen_pedido_frasco.tres
+msgid "> Recebeu: Frasco de Cristal."
+msgstr "> Received: Crystal Flask."
+
+#: data/dialog/elowen_pergaminho_dardo_errante.tres
+msgid "Isto veio da torre. A tinta ainda treme com o sino."
+msgstr "This came from the tower. The ink still trembles with the bell."
+
+#: data/dialog/elowen_pergaminho_dardo_errante.tres
+msgid "Selo do Conclave, mas a letra é de um escriba cansado. Ele escreveu sobre um dardo que não sabia parar de procurar."
+msgstr "The Conclave's seal, but a tired scribe's hand. He wrote about a dart that didn't know how to stop searching."
+
+#: data/dialog/elowen_pergaminho_dardo_errante.tres
+msgid "Deixe comigo. Quando quiser, eu lhe ensino o que ele queria dizer. Pelo preço do papel, claro."
+msgstr "Leave it with me. Whenever you like, I'll teach you what he meant. For the price of the paper, of course."
+
+#: data/dialog/elowen_pergaminho_dardo_errante.tres
+msgid "> A Sábia Elowen decifrou o pergaminho: o Dardo Errante agora está na loja dela."
+msgstr "> Sage Elowen deciphered the scroll: the Wandering Dart is now in her shop."
+
+#: data/dialog/elowen_saudacao.tres
+msgid "Hm. Passos de quem desceu fundo. O que traz?"
+msgstr "Hm. The footsteps of someone who went deep. What do you bring?"
+
+#: data/dialog/elowen_saudacao.tres
+msgid "Não precisa se anunciar. Seu eco chega antes de você."
+msgstr "No need to announce yourself. Your echo arrives before you do."
+
+#: data/dialog/elowen_saudacao.tres
+msgid "Uma pergunta, uma compra ou um silêncio? Os três custam."
+msgstr "A question, a purchase or a silence? All three have a price."
+
+#: data/dialog/elowen_saudacao.tres
+msgid "Fale. Eu estava lendo, mas o livro espera. Ele não tem pressa."
+msgstr "Speak. I was reading, but the book can wait. It's in no hurry."
+
+#: data/dialog/liriel_cinza_1.tres
+msgid "Irmã Liriel"
+msgstr "Sister Liriel"
+
+#: data/dialog/liriel_cinza_1.tres
+msgid "A vela ficou sozinha sem a cinza do lado. Ela queima igual."
+msgstr "The candle is alone now, without the ash beside it. It burns the same."
+
+#: data/dialog/liriel_cinza_1.tres
+msgid "Eu é que olho para ela mais vezes."
+msgstr "I'm the one who looks at it more often."
+
+#: data/dialog/liriel_cinza_2.tres
+msgid "Você ainda carrega a cinza? Não precisa me dizer."
+msgstr "Are you still carrying the ash? You don't have to tell me."
+
+#: data/dialog/liriel_cinza_2.tres
+msgid "Só não deixe cair no caminho. Por favor."
+msgstr "Just don't let it fall on the way. Please."
+
+#: data/dialog/liriel_cinza_entregue.tres
+msgid "Isto é do incensário. A cinza de um nome."
+msgstr "This is from the censer. The ash of a name."
+
+#: data/dialog/liriel_cinza_entregue.tres
+msgid "Não sei por que guardei. Leve. Aqui ela me olha."
+msgstr "I don't know why I kept it. Take it. Here, it looks at me."
+
+#: data/dialog/liriel_cinza_entregue.tres
+msgid "> Recebeu: Cinza do Incensário."
+msgstr "> Received: Censer Ash."
+
+#: data/dialog/liriel_conversa_1.tres
+msgid "A Chama Branca já iluminou o vale inteiro. Hoje cabe num incensário."
+msgstr "The White Flame once lit the whole valley. Now it fits in a censer."
+
+#: data/dialog/liriel_conversa_1.tres
+msgid "Mas uma brasa basta. Uma brasa sempre basta."
+msgstr "But one ember is enough. One ember is always enough."
+
+#: data/dialog/liriel_conversa_2.tres
+msgid "O cartógrafo procura a irmã em cada parede. Eu rezo para que ele a esqueça."
+msgstr "The cartographer looks for his sister in every wall. I pray that he forgets her."
+
+#: data/dialog/liriel_conversa_2.tres
+msgid "Não é crueldade, Eco. É misericórdia. Ele ainda não sabe a diferença."
+msgstr "It isn't cruelty, Echo. It's mercy. He doesn't know the difference yet."
+
+#: data/dialog/liriel_conversa_3.tres
+msgid "A sábia lá em cima diz que memórias são rascunhos."
+msgstr "The sage up there says memories are drafts."
+
+#: data/dialog/liriel_conversa_3.tres
+msgid "Rascunho se joga fora. Ela só não diz isso em voz alta."
+msgstr "Drafts get thrown away. She just doesn't say that part out loud."
+
+#: data/dialog/liriel_encontro.tres
+msgid "Mais um Eco subindo a escada. Vocês sempre sobem."
+msgstr "One more Echo climbing the stairs. You always climb."
+
+#: data/dialog/liriel_encontro.tres
+msgid "Não tenha medo. Aqui ninguém vai te pedir que lembre."
+msgstr "Don't be afraid. No one here will ask you to remember."
+
+#: data/dialog/liriel_encontro.tres
+msgid "Lembrar é uma ferida que não fecha. Eu sei fechar feridas."
+msgstr "Remembering is a wound that won't close. I know how to close wounds."
+
+#: data/dialog/liriel_encontro.tres
+msgid "Quando o peso dobrar seus ombros, volte. A Chama ainda aquece. Pouco, mas aquece."
+msgstr "When the weight bends your shoulders, come back. The Flame still warms. Not much, but it warms."
+
+#: data/dialog/liriel_encontro.tres
+msgid "E se quiser levar um pouco dela com você, eu ensino os ritos. Não de graça: as velas não se acendem sozinhas."
+msgstr "And if you want to take a little of it with you, I teach the rites. Not for free: candles don't light themselves."
+
+#: data/dialog/liriel_encontro.tres
+msgid "> A Irmã Liriel ensina ritos em troca de Eco. Fale com ela de novo e escolha Comprar."
+msgstr "> Sister Liriel teaches rites in exchange for Echo. Talk to her again and choose Buy."
+
+#: data/dialog/liriel_esquecido.tres
+msgid "Descanse, se quiser. Aqui ninguém vai te pedir que lembre."
+msgstr "Rest, if you like. No one here will ask you to remember."
+
+#: data/dialog/liriel_fase1_1.tres
+msgid "Essa vela? É para alguém. Não sei quem."
+msgstr "That candle? It's for someone. I don't know who."
+
+#: data/dialog/liriel_fase1_1.tres
+msgid "Queimei o nome junto com a dor. Foi o combinado."
+msgstr "I burned the name along with the pain. That was the agreement."
+
+#: data/dialog/liriel_fase1_2.tres
+msgid "Doía menos. Depois, nada doía."
+msgstr "It hurt less. Then nothing hurt."
+
+#: data/dialog/liriel_fase1_2.tres
+msgid "Depois, nada."
+msgstr "Then, nothing."
+
+#: data/dialog/liriel_rito_oferta.tres
+msgid "Você voltou de mais longe. Pesa, eu vejo."
+msgstr "You came back from further away. It weighs on you, I can see."
+
+#: data/dialog/liriel_rito_oferta.tres
+msgid "Posso tirar o peso de você. Fiz isso comigo."
+msgstr "I can take the weight from you. I did it to myself."
+
+#: data/dialog/liriel_rito_oferta.tres
+msgid "Doeu menos. Lembro menos também."
+msgstr "It hurt less. I remember less, too."
+
+#: data/dialog/liriel_rito_oferta.tres
+msgid "> A Irmã Liriel oferece o Rito do Alívio."
+msgstr "> Sister Liriel offers the Rite of Relief."
+
+#: data/dialog/liriel_saudacao.tres
+msgid "Que a Chama Branca te aqueça, Vagante. Do que precisa?"
+msgstr "May the White Flame warm you, Wanderer. What do you need?"
+
+#: data/dialog/liriel_saudacao.tres
+msgid "Ainda inteiro. Ou quase. Sente-se um pouco."
+msgstr "Still whole. Or almost. Sit down for a while."
+
+#: data/dialog/liriel_saudacao.tres
+msgid "As velas tremeram quando você entrou. É bom sinal."
+msgstr "The candles trembled when you came in. That's a good sign."
+
+#: data/dialog/liriel_saudacao.tres
+msgid "Voltou. Eu sempre fico contente quando voltam."
+msgstr "You came back. I'm always glad when they come back."
+
+#: data/dialog/liriel_velas_1.tres
+msgid "Você não veio só. Senti quando entrou."
+msgstr "You didn't come alone. I felt it when you walked in."
+
+#: data/dialog/liriel_velas_1.tres
+msgid "Deixe aqui. Eu acendo uma para quem você trouxe."
+msgstr "Leave it here. I'll light one for whoever you brought."
+
+#: data/dialog/liriel_velas_12.tres
+msgid "Antes eu acendia uma vela só. Não sei para quem."
+msgstr "I used to light a single candle. I don't know for whom."
+
+#: data/dialog/liriel_velas_12.tres
+msgid "Agora ela tem companhia. Eu também."
+msgstr "Now it has company. So do I."
+
+#: data/dialog/liriel_velas_16.tres
+msgid "Dezesseis. Nenhuma apagou."
+msgstr "Sixteen. Not one went out."
+
+#: data/dialog/liriel_velas_16.tres
+msgid "Eu achava que cuidava delas. Acho que é dos dois lados."
+msgstr "I thought I was looking after them. I think it goes both ways."
+
+#: data/dialog/liriel_velas_4.tres
+msgid "Quatro velas. Fazia tempo que eu não contava velas."
+msgstr "Four candles. It had been a long time since I counted candles."
+
+#: data/dialog/liriel_velas_4.tres
+msgid "Não sei os nomes. Você sabe como eles falavam. Já é muito."
+msgstr "I don't know the names. You know how they spoke. That's already a lot."
+
+#: data/dialog/liriel_velas_8.tres
+msgid "Oito. Do outro lado da Praça, parece uma janela acesa."
+msgstr "Eight. From the other side of the Square, it looks like a lit window."
+
+#: data/dialog/liriel_velas_8.tres
+msgid "Alguém passou ontem e parou para olhar. Só isso. Parou."
+msgstr "Someone walked by yesterday and stopped to look. That's all. They stopped."
+
+#: data/dialog/nara_cristal.tres
+msgid "Cristal de Voz"
+msgstr "Voice Crystal"
+
+#: data/dialog/nara_cristal.tres
+msgid "O cristal vibra frio na sua mão. Uma voz calma ecoa lá de dentro:"
+msgstr "The crystal hums cold in your hand. A calm voice echoes from inside:"
+
+#: data/dialog/nara_cristal.tres
+msgid "\"Nara, espera. Eu não aguento carregar isso sozinho. Volta... eu preciso de você aqui.\""
+msgstr "\"Nara, wait. I can't carry this alone. Come back... I need you here.\""
+
+#: data/dialog/nara_depois.tres
+msgid "Nara"
+msgstr "Nara"
+
+#: data/dialog/nara_depois.tres
+msgid "Ainda consigo ouvir os outros cristais. Mas agora eles não falam mais alto que esse."
+msgstr "I can still hear the other crystals. But they don't speak louder than this one anymore."
+
+#: data/dialog/nara_depois.tres
+msgid "Obrigada por subir até lá."
+msgstr "Thank you for climbing up there."
+
+#: data/dialog/nara_desfecho.tres
+msgid "...De onde você tirou isso? Essa voz..."
+msgstr "...Where did you get this? That voice..."
+
+#: data/dialog/nara_desfecho.tres
+msgid "Ele veio atrás de mim até o poço. Eu nem ouvi."
+msgstr "He came after me, all the way to the shaft. I didn't even hear him."
+
+#: data/dialog/nara_desfecho.tres
+msgid "Eu tinha esquecido que alguém também precisava de mim."
+msgstr "I had forgotten that someone needed me, too."
+
+#: data/dialog/nara_encontro.tres
+msgid "Shh... escuta. O cristal repete tudo que eu disse no dia em que saí de casa."
+msgstr "Shh... listen. The crystal repeats everything I said the day I left home."
+
+#: data/dialog/nara_encontro.tres
+msgid "Fica voltando. Que eu só atrapalhava. Que eu era um peso."
+msgstr "It keeps coming back. That I only got in the way. That I was a burden."
+
+#: data/dialog/nara_encontro.tres
+msgid "Às vezes acho que eles só ficaram em silêncio porque eu fui embora."
+msgstr "Sometimes I think they only went quiet because I left."
+
+#: data/dialog/vila_confessionario.tres
+msgid "Atrás da grade"
+msgstr "Behind the grate"
+
+#: data/dialog/vila_confessionario.tres
+msgid "A irmã que rezava aqui subiu para a torre. Levou as velas. A gente ficou."
+msgstr "The sister who prayed here went up to the tower. She took the candles. We stayed."
+
+#: data/dialog/vila_confessionario_depois.tres
+msgid "Ouviu o porão calar?"
+msgstr "Did you hear the cellar go quiet?"
+
+#: data/dialog/vila_confessionario_depois.tres
+msgid "A pedra lá embaixo ainda guarda o peso. Mas hoje a noite está mais leve."
+msgstr "The stone down there still holds the weight. But tonight is lighter."
+
+#: data/dialog/vila_dalia.tres
+msgid "Atrás da porta"
+msgstr "Behind the door"
+
+#: data/dialog/vila_dalia.tres
+msgid "Se for você, espera. Eu ainda não consigo abrir."
+msgstr "If it's you, wait. I can't open it yet."
+
+#: data/dialog/vila_dalia_desfecho.tres
+msgid "Dália"
+msgstr "Dália"
+
+#: data/dialog/vila_dalia_desfecho.tres
+msgid "Deixei a porta assim. Se ele vier, entra."
+msgstr "I left the door like this. If he comes, he can come in."
+
+#: data/dialog/vila_dalia_desfecho.tres
+msgid "Se não vier, tudo bem. A porta fica."
+msgstr "If he doesn't, that's all right. The door stays."
+
+#: data/dialog/vila_dalia_pedido.tres
+msgid "Parou o barulho lá embaixo."
+msgstr "The noise down there stopped."
+
+#: data/dialog/vila_dalia_pedido.tres
+msgid "O Coletor levou as coisas do meu menino. Disse que era para a Chama."
+msgstr "The Collector took my boy's things. He said they were for the Flame."
+
+#: data/dialog/vila_dalia_pedido.tres
+msgid "Casa 17. Se ainda existir alguma coisa, eu não quero ver."
+msgstr "House 17. If anything is left, I don't want to see it."
+
+#: data/dialog/vila_dalia_pedido.tres
+msgid "Quero, sim."
+msgstr "Yes. I do."
+
+#: data/dialog/vila_dalia_soleira.tres
+msgid "Ele dormia com esse cavalo. Tinha medo do escuro."
+msgstr "He slept with this horse. He was afraid of the dark."
+
+#: data/dialog/vila_dalia_soleira.tres
+msgid "Não abre a porta. Eu pego depois."
+msgstr "Don't open the door. I'll get it later."
+
+#: data/dialog/vila_familia.tres
+msgid "Não é ele. Não é ele. Apaga a vela."
+msgstr "It's not him. It's not him. Put out the candle."
+
+#: data/dialog/vila_familia_depois.tres
+msgid "As correntes pararam."
+msgstr "The chains stopped."
+
+#: data/dialog/vila_familia_depois.tres
+msgid "Mesmo assim, não abre. O silêncio aqui nunca dura."
+msgstr "Don't open it anyway. Silence never lasts here."
+
+#: data/dialog/vila_pedra_olhar.tres
+msgid "Um machado cravado na pedra até a metade da lâmina. No cabo, um nome gasto: Ásper."
+msgstr "An axe driven into the stone up to half its blade. On the handle, a worn name: Ásper."
+
+#: data/dialog/vila_pedra_olhar.tres
+msgid "Alguém montou guarda aqui. A pedra não tem uma marca de quem tentou puxar."
+msgstr "Someone stood guard here. The stone has no marks from anyone trying to pull it out."
+
+#: data/dialog/vila_pedra_vazia.tres
+msgid "A fenda guarda o formato da lâmina. Ninguém mais vai olhar para ela."
+msgstr "The gap keeps the shape of the blade. No one will look at it anymore."
+
+#: data/dialog/vila_vigia.tres
+msgid "Vigia, pelo postigo"
+msgstr "Watchman, through the hatch"
+
+#: data/dialog/vila_vigia.tres
+msgid "Volte para a torre. Aqui não tem mais nada para levar."
+msgstr "Go back to the tower. There's nothing left here to take."
+
+#: data/dialog/vila_vigia_aberto.tres
+msgid "Quem abriu? Fecha. Fecha, por favor."
+msgstr "Who opened it? Close it. Please, close it."
+
+#: data/items/ambar_de_colosso.tres
+msgid "Âmbar de Colosso"
+msgstr "Colossus Amber"
+
+#: data/items/ambar_de_colosso.tres
+msgid "Âmbar bruto, tirado de um Veio de Âmbar. Queime-o numa Âncora de Eco para ganhar uma Lasca de Âmbar a mais."
+msgstr "Raw amber, taken from an Amber Vein. Burn it at an Echo Anchor to gain one more Amber Shard."
+
+#: data/items/ambar_de_colosso.tres
+msgid "Pesa mais do que deveria. Dizem que guarda o último pensamento de um gigante. É isso que pesa."
+msgstr "It weighs more than it should. They say it holds a giant's last thought. That is what weighs."
+
+#: data/items/cavalinho_de_madeira.tres
+msgid "Cavalinho de Madeira"
+msgstr "Little Wooden Horse"
+
+#: data/items/cavalinho_de_madeira.tres
+msgid "Estava na caixa 17 do porão do Coletor. A Dália, da porta com a xícara na rua das casas, mora no número 17."
+msgstr "It was in box 17, in the Collector's cellar. Dália, behind the door with the cup on the street of houses, lives at number 17."
+
+#: data/items/cavalinho_de_madeira.tres
+msgid "Uma perna mais curta que as outras. Alguém consertou com cera. Alguém tentou."
+msgstr "One leg shorter than the others. Someone mended it with wax. Someone tried."
+
+#: data/items/chave_elevador.tres
+msgid "Chave do Elevador"
+msgstr "Elevator Key"
+
+#: data/items/chave_elevador.tres
+msgid "Liga o elevador da Fenda Leste, no Santuário."
+msgstr "Powers the elevator in the East Rift, in the Sanctuary."
+
+#: data/items/chave_elevador.tres
+msgid "Estava no cinto do Carrasco, entre as chaves de todas as casas. Era a única que ainda abria alguma coisa."
+msgstr "It hung from the Executioner's belt, among the keys to every house. It was the only one that still opened anything."
+
+#: data/items/cinza_do_incensario.tres
+msgid "Cinza do Incensário"
+msgstr "Censer Ash"
+
+#: data/items/cinza_do_incensario.tres
+msgid "Cinza que a Irmã Liriel guardou do incensário da Capela. Só a Sábia Elowen sabe lê-la."
+msgstr "Ash that Sister Liriel kept from the Chapel censer. Only Sage Elowen can read it."
+
+#: data/items/cinza_do_incensario.tres
+msgid "Ainda tem a forma de um nome. Ela não soube dizer por que guardou."
+msgstr "It still has the shape of a name. She couldn't say why she kept it."
+
+#: data/items/cristal_da_nara.tres
+msgid "Uma lasca de cristal que guarda outra voz — alguém chamando por Nara. Encontrado no alto do poço."
+msgstr "A shard of crystal that holds another voice: someone calling for Nara. Found at the top of the shaft."
+
+#: data/items/cristal_da_nara.tres
+msgid "O cristal não escolhe o que repete. Só devolve o que foi dito perto dele. Alguém falou antes de ir embora."
+msgstr "Crystal doesn't choose what it repeats. It only gives back what was said near it. Someone spoke before leaving."
+
+#: data/items/dash.tres
+msgid "Dash"
+msgstr "Dash"
+
+#: data/items/dash.tres
+msgid "Um avanço rápido que cruza vãos e escapa de golpes. Gasta stamina."
+msgstr "A quick burst that crosses gaps and slips past attacks. Uses stamina."
+
+#: data/items/dash.tres
+msgid "Dizem que o Colosso Veloz não corria: ele esquecia a distância."
+msgstr "They say the Swift Colossus did not run: it forgot the distance."
+
+#: data/items/eco.tres
+msgid "Eco"
+msgstr "Echo"
+
+#: data/items/eco.tres
+msgid "Fragmentos de memória arrancados dos que você derrota. Usados para subir de nível nas Âncoras de Eco. Ao morrer, ficam na sua sombra, no lugar da queda: volte até lá para recuperá-los."
+msgstr "Fragments of memory torn from those you defeat. Used to level up at Echo Anchors. When you die, they stay with your shade, where you fell: go back there to recover them."
+
+#: data/items/eco.tres
+msgid "Tudo o que vive deixa rastro. Você não junta riquezas: junta o que os outros deixaram de lembrar."
+msgstr "Everything that lives leaves a trace. You don't gather riches: you gather what others stopped remembering."
+
+#: data/items/fragmento_chama_2.tres
+msgid "Fragmento da Chama II"
+msgstr "Flame Fragment II"
+
+#: data/items/fragmento_chama_2.tres
+msgid "Um dos seis Fragmentos da Chama Branca. O Núcleo do Vazio só se abre com quatro."
+msgstr "One of the six Fragments of the White Flame. The Core of the Void only opens with four."
+
+#: data/items/fragmento_chama_2.tres
+msgid "Dentro do teal, uma luz branca que não é do cristal. Ela ainda lembra de ter sido inteira."
+msgstr "Inside the teal, a white light that isn't the crystal's. It still remembers being whole."
+
+#: data/items/fragmento_de_memoria.tres
+msgid "Fragmento de Memória"
+msgstr "Memory Fragment"
+
+#: data/items/fragmento_de_memoria.tres
+msgid "Cada fragmento dá um espaço de memória a mais, para equipar magias e relíquias nas Âncoras de Eco."
+msgstr "Each fragment grants one more memory slot, to equip spells and relics at Echo Anchors."
+
+#: data/items/fragmento_de_memoria.tres
+msgid "Um pedaço de alguém que você nunca conheceu. Cabe no vazio que você carrega, como se fosse dali."
+msgstr "A piece of someone you never met. It fits the emptiness you carry as if it belonged there."
+
+#: data/items/frasco_com_agua.tres
+msgid "Frasco com Água Parada"
+msgstr "Flask of Still Water"
+
+#: data/items/frasco_com_agua.tres
+msgid "Água da fonte da academia dos Oráculos, no Pântano. Leve para a Sábia Elowen, no Santuário."
+msgstr "Water from the spring in the academy of the Oracles, in the Mire. Take it to Sage Elowen, in the Sanctuary."
+
+#: data/items/frasco_com_agua.tres
+msgid "Não se mexe, nem quando você corre. Parece esperar alguém olhar para ela."
+msgstr "It doesn't move, even when you run. It seems to be waiting for someone to look at it."
+
+#: data/items/frasco_de_cristal.tres
+msgid "Frasco de Cristal"
+msgstr "Crystal Flask"
+
+#: data/items/frasco_de_cristal.tres
+msgid "Frasco vazio, emprestado pela Sábia Elowen. Encha-o na fonte da velha academia dos Oráculos, no Pântano."
+msgstr "An empty flask, lent by Sage Elowen. Fill it at the spring in the old academy of the Oracles, in the Mire."
+
+#: data/items/frasco_de_cristal.tres
+msgid "Leve como um fôlego. Feito para guardar o que não se pode segurar com as mãos."
+msgstr "Light as a breath. Made to keep what hands cannot hold."
+
+#: data/items/garra.tres
+msgid "Garra"
+msgstr "Claw"
+
+#: data/items/garra.tres
+msgid "Agarra as paredes lisas: escorrega devagar e pula delas, para o outro lado ou para cima."
+msgstr "Grips smooth walls: slide down slowly and jump off them, to the other side or straight up."
+
+#: data/items/garra.tres
+msgid "Quem guarda memória aprende a não soltar. Nem a pedra, nem o que dói."
+msgstr "Whoever keeps memories learns not to let go. Not of the stone, nor of what hurts."
+
+#: data/items/laminas_gemeas.tres
+msgid "Lâminas Gêmeas"
+msgstr "Twin Blades"
+
+#: data/items/laminas_gemeas.tres
+msgid "Arma. Rápidas e leves: até cinco cortes seguidos, estocada dupla que avança, pouca postura. Troca-se na Âncora, em Arma."
+msgstr "Weapon. Fast and light: up to five cuts in a row, a double thrust that moves forward, low posture damage. Change weapons at an Anchor, under Weapon."
+
+#: data/items/laminas_gemeas.tres
+msgid "Um par feito para mãos que ainda aprendiam. Cortam limpo. Ninguém ensinou a elas o que esquecer."
+msgstr "A pair made for hands that were still learning. They cut clean. No one taught them what to forget."
+
+#: data/items/lasca_de_ambar.tres
+msgid "Lasca de Âmbar"
+msgstr "Amber Shard"
+
+#: data/items/lasca_de_ambar.tres
+msgid "Item do cinto. Apertada contra a runa do peito, cura 30% da vida máxima (mais com o Coração de Âmbar). Levar dano no meio interrompe, e a lasca se perde. As lascas voltam ao descansar numa Âncora e, aos poucos, com o dano que você causa."
+msgstr "Belt item. Pressed to the rune on your chest, it heals 30% of maximum health (more with the Heart of Amber). Taking damage midway interrupts it, and the shard is lost. Shards return when you rest at an Anchor and, little by little, with the damage you deal."
+
+#: data/items/lasca_de_ambar.tres
+msgid "Seiva dos Colossos, endurecida em séculos de silêncio. Guarda o calor de um corpo que já não existe, e o empresta a quem ainda tem um."
+msgstr "Sap of the Colossi, hardened by centuries of silence. It keeps the warmth of a body that no longer exists, and lends it to whoever still has one."
+
+#: data/items/machado_de_asper.tres
+msgid "Machado de Ásper"
+msgstr "Axe of Ásper"
+
+#: data/items/machado_de_asper.tres
+msgid "Arma. Lenta e pesada: dois golpes largos, pesado que afunda no chão, quebra postura e parede rachada. Troca-se na Âncora, em Arma."
+msgstr "Weapon. Slow and heavy: two wide swings, a heavy attack that sinks into the ground, breaks posture and cracked walls. Change weapons at an Anchor, under Weapon."
+
+#: data/items/machado_de_asper.tres
+msgid "O nome está no cabo, gasto de tanta mão. O Carrasco passava as noites de costas para a porta, olhando para ele."
+msgstr "The name is on the handle, worn down by so many hands. The Executioner spent his nights with his back to the door, looking at it."
+
+#: data/items/mapa_cavernas.tres
+msgid "Mapa das Cavernas de Cristal"
+msgstr "Map of the Crystal Caverns"
+
+#: data/items/mapa_cavernas.tres
+msgid "Desenhado pelo Cálamo. Abra o inventário (aba Mapa) para ver as galerias de cristal e as anotações na margem."
+msgstr "Drawn by Cálamo. Open the inventory (Map tab) to see the crystal galleries and the notes in the margins."
+
+#: data/items/mapa_cavernas.tres
+msgid "O grafite borrou com a umidade. Nas bordas, rabiscos apressados sobre o zumbido que vem do fundo."
+msgstr "Damp smeared the graphite. Along the edges, hurried scribbles about the hum that comes from below."
+
+#: data/items/mapa_ruinas.tres
+msgid "Mapa das Ruínas Cinzentas"
+msgstr "Map of the Ashen Ruins"
+
+#: data/items/mapa_ruinas.tres
+msgid "Desenhado pelo Cálamo. Abra o inventário (aba Mapa) para ver as salas que ele percorreu e as anotações na margem."
+msgstr "Drawn by Cálamo. Open the inventory (Map tab) to see the rooms he walked and the notes in the margins."
+
+#: data/items/mapa_ruinas.tres
+msgid "Ele parou antes do Guardião. O traço treme onde ele começou a correr."
+msgstr "He stopped before the Guardian. The line trembles where he started to run."
+
+#: data/items/mapa_santuario.tres
+msgid "Mapa do Santuário"
+msgstr "Map of the Sanctuary"
+
+#: data/items/mapa_santuario.tres
+msgid "Uma sala inteira ficou em branco. Ao lado, só uma palavra: voltei."
+msgstr "One whole room was left blank. Beside it, a single word: returned."
+
+#: data/items/mapa_vila.tres
+msgid "Mapa da Vila Cerrada"
+msgstr "Map of the Shuttered Village"
+
+#: data/items/mapa_vila.tres
+msgid "Desenhado pelo Cálamo. Abra o inventário (aba Mapa) para ver as ruas da Vila e as anotações na margem."
+msgstr "Drawn by Cálamo. Open the inventory (Map tab) to see the Village streets and the notes in the margins."
+
+#: data/items/mapa_vila.tres
+msgid "Ele não bateu em nenhuma porta. Copiou os nomes das ruas de longe e parou antes do porão."
+msgstr "He didn't knock on any door. He copied the street names from afar and stopped before the cellar."
+
+#: data/items/pergaminho_selado.tres
+msgid "Pergaminho Selado"
+msgstr "Sealed Scroll"
+
+#: data/items/pergaminho_selado.tres
+msgid "Um pergaminho de arcana, lacrado. Leve para a Sábia Elowen, no Santuário."
+msgstr "A scroll of arcana, sealed. Take it to Sage Elowen, in the Sanctuary."
+
+#: data/items/pergaminho_selado.tres
+msgid "O lacre ainda está morno. Alguém o escondeu com pressa, e não voltou para buscar."
+msgstr "The wax is still warm. Someone hid it in a hurry, and never came back for it."
+
+#: data/items/ultimo_eco.tres
+msgid "Último Eco"
+msgstr "Last Echo"
+
+#: data/items/ultimo_eco.tres
+msgid "O que ficou de um Vagante que parou no caminho. Cada um: +10 de vida máxima."
+msgstr "What remains of a Wanderer who stopped along the way. Each one: +10 maximum health."
+
+#: data/items/ultimo_eco.tres
+msgid "Alguém parou aqui. O que sobrou ainda quer seguir com alguém."
+msgstr "Someone stopped here. What is left still wants to go on with someone."
+
+#: data/lore/estela_abismo.tres
+msgid "Estela da Borda"
+msgstr "Stele of the Edge"
+
+#: data/lore/estela_abismo.tres
+msgid "Não se debruce.\nO fogo lá embaixo não queima a carne:\nqueima o que você foi.\n\nCavamos o Abismo para guardar os ecos que transbordavam.\nNão cavamos fundo o bastante."
+msgstr "Do not lean over.\nThe fire down there does not burn flesh:\nit burns what you were.\n\nWe dug the Abyss to hold the echoes that overflowed.\nWe did not dig deep enough."
+
+#: data/lore/estela_abismo.tres
+msgid "— aviso talhado às pressas"
+msgstr "— a warning carved in haste"
+
+#: data/lore/estela_cavernas_descida.tres
+msgid "Descida Fria"
+msgstr "Cold Descent"
+
+#: data/lore/estela_cavernas_descida.tres
+msgid "Daqui para baixo a água esquece de correr.\nDesci contando os patamares, para saber voltar.\nPerdi a conta no décimo.\n\nVoltei assim mesmo."
+msgstr "From here down, water forgets to run.\nI counted the landings as I went, so I could find my way back.\nI lost count at the tenth.\n\nI came back anyway."
+
+#: data/lore/estela_cavernas_descida.tres
+msgid "— riscado na pedra, sem nome"
+msgstr "— scratched into the stone, unnamed"
+
+#: data/lore/estela_cavernas_galeria.tres
+msgid "Galeria Refratária"
+msgstr "Refracting Gallery"
+
+#: data/lore/estela_cavernas_galeria.tres
+msgid "Aqui a luz entrava inteira e saía partida.\nOs Oráculos diziam que a memória também:\nentra uma, sai em pedaços que se pode guardar.\n\nGuardamos tanto que as paredes começaram a falar."
+msgstr "Here light came in whole and left broken.\nThe Oracles said memory does the same:\none goes in, and pieces you can keep come out.\n\nWe kept so many that the walls began to speak."
+
+#: data/lore/estela_cavernas_galeria.tres
+msgid "— inscrição dos laboratórios"
+msgstr "— laboratory inscription"
+
+#: data/lore/estela_escolha.tres
+msgid "Última Estela"
+msgstr "Last Stele"
+
+#: data/lore/estela_escolha.tres
+msgid "Se tudo for lembrado, o mundo pesa demais para ficar de pé.\nSe tudo for esquecido, ele fica de pé sobre o nada.\n\nEntre a pedra e a chama caminha o eco.\nEscolha o que carregar."
+msgstr "If everything is remembered, the world weighs too much to stand.\nIf everything is forgotten, it stands on nothing.\n\nBetween the stone and the flame walks the echo.\nChoose what to carry."
+
+#: data/lore/estela_escolha.tres
+msgid "— sem assinatura"
+msgstr "— unsigned"
+
+#: data/lore/estela_fenda.tres
+msgid "No Fundo da Fenda"
+msgstr "At the Bottom of the Rift"
+
+#: data/lore/estela_fenda.tres
+msgid "Os Oráculos abriram esta pedra para ouvir o que ela lembrava.\nA pedra respondeu com vento, e o vento não parou mais.\n\nDo outro lado, os cristais ainda repetem as vozes que guardaram.\nQuem passa depressa não ouve nada."
+msgstr "The Oracles opened this stone to hear what it remembered.\nThe stone answered with wind, and the wind never stopped.\n\nOn the other side, the crystals still repeat the voices they kept.\nWhoever hurries past hears nothing."
+
+#: data/lore/estela_fenda.tres
+msgid "— um aprendiz dos Oráculos"
+msgstr "— an apprentice of the Oracles"
+
+#: data/lore/estela_santuario.tres
+msgid "Estela do Santuário"
+msgstr "Stele of the Sanctuary"
+
+#: data/lore/estela_santuario.tres
+msgid "Aqui os que sobem do fundo param de cair.\nNão é um templo: ninguém reza ao Colosso sentado.\nÉ só o lugar onde o eco descansa antes de escolher o caminho.\n\nOs que vierem depois de você também vão parar aqui.\nDeixe a chama acesa."
+msgstr "Here, those who climb from the depths stop falling.\nIt is not a temple: no one prays to the seated Colossus.\nIt is only the place where the echo rests before choosing its path.\n\nThose who come after you will stop here too.\nLeave the flame lit."
+
+#: data/lore/estela_santuario.tres
+msgid "— gravado por muitas mãos"
+msgstr "— carved by many hands"
+
+#: data/lore/estela_vagantes.tres
+msgid "Estela dos Que Voltam"
+msgstr "Stele of Those Who Return"
+
+#: data/lore/estela_vagantes.tres
+msgid "Você não é o primeiro a subir do fundo.\nOutros vieram, vazios como você,\ne se ajoelharam diante das âncoras.\n\nAlguns encontraram quem eram.\nOutros só encontraram o caminho de volta para baixo."
+msgstr "You are not the first to climb from the depths.\nOthers came, empty like you,\nand knelt before the anchors.\n\nSome found who they were.\nOthers only found the way back down."
+
+#: data/lore/estela_vagantes.tres
+msgid "— várias mãos, várias eras"
+msgstr "— many hands, many ages"
+
+#: data/lore/ruinas_corrida_colosso.tres
+msgid "Marcas de Corrida"
+msgstr "Marks of the Race"
+
+#: data/lore/ruinas_corrida_colosso.tres
+msgid "Aqui em cima ninguém sobe a pé.\nO Veloz cruzava o salão num só passo,\ne os aprendizes tentavam alcançar este canto\nantes que o eco dele apagasse no ar.\n\nQuem chegava, riscava o nome na pedra.\nRestam poucos nomes. Muitos riscos de queda."
+msgstr "No one gets up here on foot.\nThe Swift One crossed the hall in a single step,\nand the apprentices tried to reach this corner\nbefore its echo faded in the air.\n\nWhoever made it scratched their name in the stone.\nFew names are left. Many scrapes from falling."
+
+#: data/lore/ruinas_corrida_colosso.tres
+msgid "— riscos e nomes, quase todos apagados"
+msgstr "— scratches and names, almost all worn away"
+
+#: data/lore/ruinas_despertar_colossos.tres
+msgid "Estela dos Colossos"
+msgstr "Stele of the Colossi"
+
+#: data/lore/ruinas_despertar_colossos.tres
+msgid "As figuras de pedra ao longe olham todas para o mesmo horizonte vazio.\n\nCair não os apagou.\nSó os deixou pesados demais para levantar."
+msgstr "The stone figures in the distance all look toward the same empty horizon.\n\nFalling did not erase them.\nIt only left them too heavy to rise."
+
+#: data/lore/ruinas_glaive_guardiao.tres
+msgid "O Guardião"
+msgstr "The Guardian"
+
+#: data/lore/ruinas_glaive_guardiao.tres
+msgid "De pedra, com a testa na glaive.\nA haste ainda está morna de eco.\n\nGuardou a porta tanto tempo\nque esqueceu o que havia do outro lado.\nTodo eco que subia, ele confundia com o fim.\n\nA porta está aberta agora.\nNinguém precisa mais esperar aqui."
+msgstr "Made of stone, his forehead against the glaive.\nThe shaft is still warm with echo.\n\nHe guarded the door for so long\nthat he forgot what was on the other side.\nEvery echo that climbed, he mistook for the end.\n\nThe door is open now.\nNo one needs to wait here anymore."
+
+#: data/lore/ruinas_glaive_guardiao.tres
+msgid "— na haste, riscos de muitas mãos"
+msgstr "— on the shaft, scratches from many hands"
+
+#: data/lore/ruinas_guardiao_aviso.tres
+msgid "Aviso Riscado na Parede"
+msgstr "Warning Scratched on the Wall"
+
+#: data/lore/ruinas_guardiao_aviso.tres
+msgid "Ele não dorme. Só espera.\nServe a uma porta que ninguém mais atravessa,\ne todo eco que chega, ele confunde com o fim.\n\nNão fuja para longe: de longe ele avança.\nPule a lâmina. Bata quando ela cravar no chão.\n\nNós aprendemos tarde. Escrevemos aqui dentro\npara que a pedra guardasse o que nós não guardamos."
+msgstr "He does not sleep. He only waits.\nHe serves a door that no one crosses anymore,\nand every echo that arrives, he mistakes for the end.\n\nDon't run far: from afar, he charges.\nJump the blade. Strike when it sticks in the ground.\n\nWe learned too late. We wrote it here inside\nso the stone would keep what we could not."
+
+#: data/lore/ruinas_guardiao_aviso.tres
+msgid "— riscado às pressas, do lado de dentro"
+msgstr "— scratched in haste, from the inside"
+
+#: data/lore/ruinas_leito_abismo.tres
+msgid "Estela do Leito"
+msgstr "Stele of the Bed"
+
+#: data/lore/ruinas_leito_abismo.tres
+msgid "Fios pálidos de cinza sobem devagar da fenda sem fundo.\n\nO Abismo não devolve tudo o que leva —\nsó o que se recusa a calar."
+msgstr "Pale threads of ash rise slowly from the bottomless rift.\n\nThe Abyss does not return everything it takes,\nonly what refuses to fall silent."
+
+#: data/lore/ruinas_poco_colosso.tres
+msgid "Estátua do Colosso Veloz"
+msgstr "Statue of the Swift Colossus"
+
+#: data/lore/ruinas_poco_colosso.tres
+msgid "Dizem que este subia o poço em dois passos,\nantes que a pedra atrás dele tivesse tempo de ceder.\n\nAgora só resta o peso do granito —\ne o que ainda vigia além da galeria."
+msgstr "They say this one climbed the shaft in two steps,\nbefore the stone behind it had time to give way.\n\nNow only the weight of granite remains,\nand what still keeps watch beyond the gallery."
+
+#: data/lore/ruinas_poco_colosso.tres
+msgid "— inscrição gasta no pedestal"
+msgstr "— worn inscription on the pedestal"
+
+#: data/lore/tumulo_laminas.tres
+msgid "Túmulo da Aprendiz"
+msgstr "The Apprentice's Tomb"
+
+#: data/lore/tumulo_laminas.tres
+msgid "Aprendeu a cortar nesta bancada.\nCortava limpo, sem tremer.\nUm dia pediu que eu cortasse dela o ofício.\nCortei limpo.\n\nAs lâminas ficam aqui. Ela não saberia mais segurá-las."
+msgstr "She learned to cut at this bench.\nShe cut clean, without trembling.\nOne day she asked me to cut the craft out of her.\nI cut clean.\n\nThe blades stay here. She would no longer know how to hold them."
+
+#: data/lore/tumulo_laminas.tres
+msgid "— riscado na pedra, com a ponta de uma lâmina"
+msgstr "— scratched into the stone with the tip of a blade"
+
+#: data/lore/vila_aviso_coletor.tres
+msgid "Aviso na Porta Arrombada"
+msgstr "Notice on the Broken Door"
+
+#: data/lore/vila_aviso_coletor.tres
+msgid "Ordem do Conclave: nenhum objeto dos Vagantes fica nas casas.\nEntregue ao Coletor antes do sino.\n\n(Riscado com carvão, noutra letra:)\nNão queimei. Está tudo no porão, com o número da porta."
+msgstr "By order of the Conclave: no belonging of the Wanderers stays in the houses.\nHand it to the Collector before the bell.\n\n(Scrawled in charcoal, in another hand:)\nI didn't burn it. It's all in the cellar, with the door number on it."
+
+#: data/lore/vila_aviso_coletor.tres
+msgid "— rasgado na pressa"
+msgstr "— torn off in a hurry"
+
+#: data/lore/vila_carta_coletor.tres
+msgid "Página Solta no Vento"
+msgstr "Loose Page in the Wind"
+
+#: data/lore/vila_carta_coletor.tres
+msgid "Fechei a grade atrás de mim. O homem do machado não sobe escada.\nTentei cruzar a ponte com o resto das chaves.\nA pedra cedeu antes do meio. Voltei sem olhar para trás.\nQuem achar o porão: a caixa 17 não é minha."
+msgstr "I closed the grate behind me. The man with the axe doesn't climb stairs.\nI tried to cross the bridge with the rest of the keys.\nThe stone gave way before the middle. I went back without looking behind me.\nWhoever finds the cellar: box 17 is not mine."
+
+#: data/lore/vila_carta_coletor.tres
+msgid "— última folha do livro"
+msgstr "— last page of the book"
+
+#: data/lore/vila_edito.tres
+msgid "Édito do Portão"
+msgstr "Edict of the Gate"
+
+#: data/lore/vila_edito.tres
+msgid "Por ordem do Conclave:\nNão abra a quem bate depois do sino.\nNão acenda lanterna para quem foi.\nO que foi, a Chama limpa."
+msgstr "By order of the Conclave:\nDo not open to anyone who knocks after the bell.\nDo not light a lantern for those who are gone.\nWhat is gone, the Flame cleanses."
+
+#: data/lore/vila_edito.tres
+msgid "— Selo da Lótus"
+msgstr "— Seal of the Lotus"
+
+#: data/lore/vila_estela_ponte.tres
+msgid "Na Quebra da Ponte"
+msgstr "Where the Bridge Broke"
+
+#: data/lore/vila_estela_ponte.tres
+msgid "A ponte caiu no ano da Chama.\nNinguém mandou consertar.\nDo outro lado a estrada ainda espera.\nEstrada não sabe que ninguém vem."
+msgstr "The bridge fell in the year of the Flame.\nNo one had it mended.\nOn the other side, the road still waits.\nRoads don't know that no one is coming."
+
+#: data/lore/vila_estela_ponte.tres
+msgid "— riscado na pedra"
+msgstr "— scratched into the stone"
+
+#: data/lore/vila_livro_coletor.tres
+msgid "Livro do Coletor"
+msgstr "The Collector's Book"
+
+#: data/lore/vila_livro_coletor.tres
+msgid "Casa 4: um gorro de lã.\nCasa 9: duas cartas. Não abri.\nCasa 12: nada. A mãe disse que não guardou nada.\nMentia. Todas mentem. Eu também."
+msgstr "House 4: a woollen cap.\nHouse 9: two letters. I didn't open them.\nHouse 12: nothing. The mother said she had kept nothing.\nShe was lying. They all lie. So do I."
+
+#: data/lore/vila_livro_coletor.tres
+msgid "— o Coletor"
+msgstr "— the Collector"
+
+#: data/memories/ambar_arcano.tres
+msgid "Âmbar Arcano"
+msgstr "Arcane Amber"
+
+#: data/memories/ambar_arcano.tres
+msgid "Relíquia. Cada Lasca de Âmbar que cura você devolve também 20 de mana."
+msgstr "Relic. Each Amber Shard that heals you also restores 20 mana."
+
+#: data/memories/ambar_arcano.tres
+msgid "O âmbar fecha a ferida. Elowen anotou na margem: e o que saiu por ela, para onde foi?"
+msgstr "Amber closes the wound. Elowen noted in the margin: and what came out of it, where did it go?"
+
+#: data/memories/coracao_de_ambar.tres
+msgid "Coração de Âmbar"
+msgstr "Heart of Amber"
+
+#: data/memories/coracao_de_ambar.tres
+msgid "Relíquia. Cada Lasca de Âmbar cura 40% mais."
+msgstr "Relic. Each Amber Shard heals 40% more."
+
+#: data/memories/coracao_de_ambar.tres
+msgid "O âmbar guarda o que o tempo quer levar. Este guardou um coração que ainda bate, devagar, como quem se recusa a terminar a última frase."
+msgstr "Amber keeps what time wants to take. This one kept a heart that still beats, slowly, like someone refusing to finish their last sentence."
+
+#: data/memories/coracao_de_eco.tres
+msgid "Coração de Eco"
+msgstr "Heart of Echo"
+
+#: data/memories/coracao_de_eco.tres
+msgid "Relíquia. Os projéteis de magia causam 30% mais dano e ficam 25% maiores. Os golpes de arma causam 10% menos."
+msgstr "Relic. Spell projectiles deal 30% more damage and are 25% larger. Weapon strikes deal 10% less."
+
+#: data/memories/coracao_de_eco.tres
+msgid "Bate fora do peito. Quem o carrega aperta menos a espada: a mão está ocupada em ouvir."
+msgstr "It beats outside the chest. Whoever carries it grips the sword more loosely: the hand is busy listening."
+
+#: data/memories/dardo_de_eco.tres
+msgid "Dardo de Eco"
+msgstr "Echo Dart"
+
+#: data/memories/dardo_de_eco.tres
+msgid "Arcana. Um fragmento de eco disparado à frente: rápido, alcance curto, acerta um alvo."
+msgstr "Arcana. A fragment of echo fired forward: fast, short range, hits one target."
+
+#: data/memories/dardo_de_eco.tres
+msgid "Toda memória quer ser ouvida. Atirada, até a menor fere."
+msgstr "Every memory wants to be heard. Thrown, even the smallest one wounds."
+
+#: data/memories/dardo_errante.tres
+msgid "Dardo Errante"
+msgstr "Wandering Dart"
+
+#: data/memories/dardo_errante.tres
+msgid "Arcana. Um dardo mais lento que procura sozinho o inimigo mais perto à frente e faz a curva atrás dele. Alcance longo."
+msgstr "Arcana. A slower dart that seeks the nearest enemy ahead on its own and curves after it. Long range."
+
+#: data/memories/dardo_errante.tres
+msgid "Decifrado do pergaminho da torre. A memória de alguém que nunca parou de procurar. Agora procura por você."
+msgstr "Deciphered from the tower scroll. The memory of someone who never stopped searching. Now it searches on your behalf."
+
+#: data/memories/eco_transbordante.tres
+msgid "Eco Transbordante"
+msgstr "Overflowing Echo"
+
+#: data/memories/eco_transbordante.tres
+msgid "Relíquia. Com a mana cheia, cada golpe leve de lado solta uma onda de eco à frente, com 35% do dano do golpe."
+msgstr "Relic. With full mana, each light side strike releases a wave of echo forward, for 35% of the strike's damage."
+
+#: data/memories/eco_transbordante.tres
+msgid "O copo está cheio há muito tempo. Ninguém bebe. Ninguém para de servir."
+msgstr "The cup has been full for a long time. No one drinks. No one stops pouring."
+
+#: data/memories/folego_arcano.tres
+msgid "Fôlego Arcano"
+msgstr "Arcane Breath"
+
+#: data/memories/folego_arcano.tres
+msgid "Relíquia. Conjurar magias não gasta stamina."
+msgstr "Relic. Casting spells uses no stamina."
+
+#: data/memories/folego_arcano.tres
+msgid "Os Oráculos respiravam uma vez por dia. O resto do ar, eles guardavam para as palavras."
+msgstr "The Oracles breathed once a day. The rest of the air they saved for words."
+
+#: data/memories/folego_do_colosso.tres
+msgid "Fôlego do Colosso"
+msgstr "Breath of the Colossus"
+
+#: data/memories/folego_do_colosso.tres
+msgid "Relíquia. A stamina se recupera 20% mais rápido."
+msgstr "Relic. Stamina recovers 20% faster."
+
+#: data/memories/folego_do_colosso.tres
+msgid "Respirar é lembrar ao corpo que ele ainda não acabou. Os gigantes respiravam uma vez a cada estação."
+msgstr "To breathe is to remind the body that it isn't over yet. The giants breathed once every season."
+
+#: data/memories/gume_de_eco.tres
+msgid "Gume de Eco"
+msgstr "Echo Edge"
+
+#: data/memories/gume_de_eco.tres
+msgid "Arcana. O fio da espada se cobre de eco cristalizado por 20 segundos: cada golpe ganha dano mágico (20% do golpe, mais com INT)."
+msgstr "Arcana. The sword's edge is covered in crystallized echo for 20 seconds: each strike gains magic damage (20% of the strike, more with INT)."
+
+#: data/memories/gume_de_eco.tres
+msgid "Elowen chama de nota de rodapé: uma memória pequena, presa ao fio, que corta junto."
+msgstr "Elowen calls it a footnote: a small memory, fastened to the edge, that cuts along with it."
+
+#: data/memories/lamina_sagrada.tres
+msgid "Lâmina Sagrada"
+msgstr "Sacred Blade"
+
+#: data/memories/lamina_sagrada.tres
+msgid "Rito. A espada brilha em branco-dourado por 20 segundos: cada golpe ganha dano sagrado (20% do golpe, mais com FÉ). Fere o que a lâmina sozinha não fere."
+msgstr "Rite. The sword glows white-gold for 20 seconds: each strike gains sacred damage (20% of the strike, more with FTH). It wounds what the blade alone cannot."
+
+#: data/memories/lamina_sagrada.tres
+msgid "Uma prece curta, dita entre os dentes, sobre o fio. O Conclave chamava de bênção; os soldados, de \"esquentar o ferro\"."
+msgstr "A short prayer, said through the teeth, over the edge. The Conclave called it a blessing; the soldiers, \"warming the iron\"."
+
+#: data/memories/lanca_cristalina.tres
+msgid "Lança Cristalina"
+msgstr "Crystalline Lance"
+
+#: data/memories/lanca_cristalina.tres
+msgid "Arcana. Eco cristalizado em ponta de lança: mais lenta e pesada, atravessa todos os inimigos no caminho."
+msgstr "Arcana. Echo crystallized into a spearhead: slower and heavier, it pierces every enemy in its path."
+
+#: data/memories/lanca_cristalina.tres
+msgid "Os Oráculos aprenderam a endurecer lembranças. Uma lembrança dura não se curva: atravessa."
+msgstr "The Oracles learned to harden memories. A hard memory does not bend: it goes through."
+
+#: data/memories/leque_de_eco.tres
+msgid "Leque de Eco"
+msgstr "Echo Fan"
+
+#: data/memories/leque_de_eco.tres
+msgid "Arcana. Três dardos menores saem em leque: cobrem o alto e o baixo, alcance curto. De perto, os três acertam o mesmo alvo."
+msgstr "Arcana. Three smaller darts spread out in a fan: they cover high and low, at short range. Up close, all three hit the same target."
+
+#: data/memories/leque_de_eco.tres
+msgid "Uma lembrança contada três vezes, por três bocas diferentes. Nenhuma versão é a certa; todas ferem."
+msgstr "One memory told three times, by three different mouths. No version is the right one; all of them wound."
+
+#: data/memories/luz_reconfortante.tres
+msgid "Luz Reconfortante"
+msgstr "Comforting Light"
+
+#: data/memories/luz_reconfortante.tres
+msgid "Rito. Uma luz morna envolve o corpo e fecha as rachaduras aos poucos: recupera 60 de vida em 6 segundos. Dá para lutar enquanto cura."
+msgstr "Rite. A warm light surrounds the body and slowly closes its cracks: restores 60 health over 6 seconds. You can fight while it heals."
+
+#: data/memories/luz_reconfortante.tres
+msgid "As irmãs do Conclave a acendiam à cabeceira dos doentes, para que ninguém passasse a noite no escuro. Liriel ainda a acende, por hábito, para quem passa."
+msgstr "The sisters of the Conclave lit it at the bedside of the sick, so that no one would spend the night in the dark. Liriel still lights it, out of habit, for whoever passes by."
+
+#: data/memories/olhar_faminto.tres
+msgid "Olhar Faminto"
+msgstr "Hungry Gaze"
+
+#: data/memories/olhar_faminto.tres
+msgid "Relíquia. Os inimigos derrotados deixam 25% mais Eco."
+msgstr "Relic. Defeated enemies leave 25% more Echo."
+
+#: data/memories/olhar_faminto.tres
+msgid "Esta fome nunca foi sua. Ainda assim, ela sabe o seu nome."
+msgstr "This hunger was never yours. Even so, it knows your name."
+
+#: data/memories/prece_breve.tres
+msgid "Prece Breve"
+msgstr "Brief Prayer"
+
+#: data/memories/prece_breve.tres
+msgid "Relíquia. Todas as magias custam 25% menos mana."
+msgstr "Relic. All spells cost 25% less mana."
+
+#: data/memories/prece_breve.tres
+msgid "A irmã cortou metade das palavras. Ninguém lá em cima pareceu notar."
+msgstr "The sister cut half the words. No one up there seemed to notice."
+
+#: data/memories/promessa_do_parry.tres
+msgid "Promessa do Parry"
+msgstr "Promise of the Parry"
+
+#: data/memories/promessa_do_parry.tres
+msgid "Relíquia. Aparar um golpe devolve 10 de mana."
+msgstr "Relic. Parrying a strike restores 10 mana."
+
+#: data/memories/promessa_do_parry.tres
+msgid "Duas lâminas se tocaram e nenhuma cortou. Alguém chamou isso de promessa."
+msgstr "Two blades touched and neither one cut. Someone called that a promise."
+
+#: data/memories/sede_da_lamina.tres
+msgid "Sede da Lâmina"
+msgstr "Thirst of the Blade"
+
+#: data/memories/sede_da_lamina.tres
+msgid "Relíquia. Cada golpe de arma que acerta um inimigo devolve mana: 4 no leve, 8 no pesado, 15 na misericórdia (com a espada)."
+msgstr "Relic. Each weapon strike that hits an enemy restores mana: 4 for light, 8 for heavy, 15 for a mercy strike (with the sword)."
+
+#: data/memories/sede_da_lamina.tres
+msgid "Uma lâmina não mata a própria sede. Esta aprendeu a dividir o que bebe."
+msgstr "A blade cannot quench its own thirst. This one learned to share what it drinks."
+
+#: data/memories/sede_voraz.tres
+msgid "Sede Voraz"
+msgstr "Ravenous Thirst"
+
+#: data/memories/sede_voraz.tres
+msgid "Relíquia. Cada golpe de arma que acerta um inimigo devolve muita mana: 7 no leve, 14 no pesado, 26 na misericórdia (com a espada). Não soma com a Sede da Lâmina."
+msgstr "Relic. Each weapon strike that hits an enemy restores a lot of mana: 7 for light, 14 for heavy, 26 for a mercy strike (with the sword). Does not stack with Thirst of the Blade."
+
+#: data/memories/sede_voraz.tres
+msgid "A outra aprendeu a dividir. Esta só aprendeu a pedir mais."
+msgstr "The other one learned to share. This one only learned to ask for more."
+
+#: data/shops/calamo.tres
+msgid "Achei no chão, entre dois mortos que não se feriram. Desenhei o lugar. Isto não coube no desenho."
+msgstr "I found it on the ground, between two dead who never wounded each other. I drew the place. This didn't fit in the drawing."
+
+#: data/shops/calamo.tres
+msgid "Rascunhei até onde a perna deu. Se o papel ajudar, é seu por um pouco de Eco."
+msgstr "I sketched as far as my legs would go. If the paper helps, it's yours for a little Echo."
+
+#: data/shops/calamo.tres
+msgid "Tome cuidado com as dobras. E com o que eu não desenhei."
+msgstr "Be careful with the folds. And with what I didn't draw."
+
+#: data/shops/calamo.tres
+msgid "O papel está caro lá em cima. Volte quando juntar um pouco mais de Eco."
+msgstr "Paper is expensive up there. Come back when you've gathered a little more Echo."
+
+#: data/shops/calamo_cavernas.tres
+msgid "Rabiscar aqui embaixo com esse zumbido não foi fácil. Leve o mapa das galerias se ajudar."
+msgstr "Scribbling down here with that hum wasn't easy. Take the map of the galleries if it helps."
+
+#: data/shops/calamo_cavernas.tres
+msgid "Tome cuidado com o que reflete lá embaixo. Eu parei antes do fundo."
+msgstr "Be careful with what reflects down there. I stopped before the bottom."
+
+#: data/shops/calamo_cavernas.tres
+msgid "O grafite aqui não sai de graça. Volte quando juntar um pouco mais de Eco."
+msgstr "Graphite doesn't come free down here. Come back when you've gathered a little more Echo."
+
+#: data/shops/calamo_vila.tres
+msgid "Rascunhei as ruas da Vila de longe. Ninguém abre a porta por aqui, só a Capela. Quer uma cópia?"
+msgstr "I sketched the Village streets from afar. No one opens their door around here, only the Chapel. Want a copy?"
+
+#: data/shops/calamo_vila.tres
+msgid "Tome cuidado com as dobras. E com o porão que eu não desenhei."
+msgstr "Be careful with the folds. And with the cellar I didn't draw."
+
+#: data/shops/elowen.tres
+msgid "Conhecimento custa. Não para mim: para você. Eu só cobro o papel."
+msgstr "Knowledge has a price. Not for me: for you. I only charge for the paper."
+
+#: data/shops/elowen.tres
+msgid "Anotado. Não perca; não faço segunda via."
+msgstr "Noted. Don't lose it; I don't make second copies."
+
+#: data/shops/elowen.tres
+msgid "Faltam páginas nesse seu Eco. Volte com o volume completo."
+msgstr "There are pages missing from that Echo of yours. Come back with the complete volume."
+
+#: data/shops/liriel.tres
+msgid "Ele pediu uma vela e ficou perto dela. Leve-o. Ninguém devia parar aqui."
+msgstr "He asked for a candle and stayed close to it. Take him with you. No one should stop here."
+
+#: data/shops/liriel.tres
+msgid "Os ritos não se vendem, Vagante. Mas o Eco que você traz mantém as velas acesas. Escolha."
+msgstr "Rites are not for sale, Wanderer. But the Echo you bring keeps the candles lit. Choose."
+
+#: data/shops/liriel.tres
+msgid "Diga a prece devagar. Ela lembra o resto por você."
+msgstr "Say the prayer slowly. It will remember the rest for you."
+
+#: data/shops/liriel.tres
+msgid "Ainda não. Volte quando o Abismo lhe tiver devolvido um pouco mais."
+msgstr "Not yet. Come back when the Abyss has given you back a little more."
+
+#: data/weapons/espada_longa_cinzenta.tres
+msgid "Espada Longa Cinzenta"
+msgstr "Ashen Longsword"
+
+#: data/weapons/espada_longa_cinzenta.tres
+msgid "Equilibrada. Golpes rápidos de alcance médio, pesado que quebra postura, pogo e parry no tempo de sempre. Escala com Força e Destreza. Troca-se na Âncora."
+msgstr "Balanced. Fast strikes of medium reach, a heavy attack that breaks posture, pogo and parry with the usual timing. Scales with Strength and Dexterity. Change weapons at an Anchor."
+
+#: data/weapons/espada_longa_cinzenta.tres
+msgid "A primeira forma que o eco lembrou. Não tem peso nem fio de verdade: é a lembrança de uma espada, e corta como uma."
+msgstr "The first shape the echo remembered. It has no real weight or edge: it is the memory of a sword, and it cuts like one."
+
+#: data/weapons/laminas_gemeas.tres
+msgid "Rápidas e leves. Até cinco cortes seguidos, alternando as mãos; o dash corta a recuperação do golpe. O pesado é uma estocada dupla que avança. Tiram pouca postura. Parry mais largo, que quebra menos. Pogo baixo e rápido. Escala com Destreza. Troca-se na Âncora, em Arma."
+msgstr "Fast and light. Up to five cuts in a row, alternating hands; the dash cancels the strike's recovery. The heavy attack is a double thrust that moves forward. Low posture damage. A wider parry window that breaks less posture. Low, quick pogo. Scales with Dexterity. Change weapons at an Anchor, under Weapon."
+
+#: data/weapons/machado_de_asper.tres
+msgid "Lento e pesado. Dois golpes largos; para baixo ele cai rápido e quica alto; o pesado afunda no chão e solta uma onda curta. Tira muito mais postura e abre parede rachada num golpe. No preparo, aguenta golpes leves sem recuar. Parry mais justo, que quebra mais postura. Escala com Força. Troca-se na Âncora, em Arma."
+msgstr "Slow and heavy. Two wide swings; downward it drops fast and bounces high; the heavy attack sinks into the ground and releases a short wave. Deals far more posture damage and opens cracked walls in one strike. While winding up, it takes light hits without flinching. A tighter parry window that breaks more posture. Scales with Strength. Change weapons at an Anchor, under Weapon."
+
+#: scenes/enemy/cavernas_cristal_vivo.tscn
+msgid "Cristal Vivo"
+msgstr "Living Crystal"
+
+#: scenes/enemy/cavernas_lapidario.tscn
+msgid "Lapidário"
+msgstr "Lapidary"
+
+#: scenes/enemy/vila_carrasco.tscn
+msgid "Carrasco"
+msgstr "Executioner"
+
+#: scenes/ui/memory_panel.tscn
+msgid "Espaços de memória"
+msgstr "Memory slots"
+
+#: scenes/ui/memory_panel.tscn
+msgid "Voltar"
+msgstr "Back"
+
+#: scenes/ui/pause_menu.tscn
+msgid "Pausa"
+msgstr "Paused"
+
+#: scenes/ui/pause_menu.tscn
+msgid "Continuar"
+msgstr "Continue"
+
+#: scenes/ui/pause_menu.tscn
+msgid "Som"
+msgstr "Sound"
+
+#: scenes/ui/pause_menu.tscn
+msgid "Voltar ao título"
+msgstr "Return to title"
+
+#: scenes/ui/pause_menu.tscn
+msgid "Sair do jogo"
+msgstr "Quit game"
+
+#: scenes/ui/rest_menu.tscn
+msgid "Âncora de Eco"
+msgstr "Echo Anchor"
+
+#: scenes/ui/rest_menu.tscn
+msgid "Subir de nível"
+msgstr "Level up"
+
+#: scenes/ui/rest_menu.tscn
+msgid "Memórias"
+msgstr "Memories"
+
+#: scenes/ui/rest_menu.tscn
+msgid "Queimar âmbar"
+msgstr "Burn amber"
+
+#: scenes/ui/rest_menu.tscn
+msgid "Levantar"
+msgstr "Stand up"
+
+#: scenes/ui/rest_menu.tscn
+msgid "Nível 1"
+msgstr "Level 1"
+
+#: scenes/ui/rest_menu.tscn
+msgid "Eco 0"
+msgstr "Echo 0"
+
+#: scenes/ui/rest_menu.tscn
+msgid "Próximo nível: 80"
+msgstr "Next level: 80"
+
+#: scenes/ui/rest_menu.tscn
+msgid "Efeitos"
+msgstr "Effects"
+
+#: scenes/ui/rest_menu.tscn
+msgid "Confirmar"
+msgstr "Confirm"
+
+#: scenes/ui/rest_menu.tscn
+msgid "Âncora de Eco desperta"
+msgstr "Echo Anchor awakened"
+
+#: scenes/ui/title_screen.tscn
+msgid "Novo jogo"
+msgstr "New game"
+
+#: scenes/ui/title_screen.tscn
+msgid "Créditos"
+msgstr "Credits"
+
+#: scenes/ui/title_screen.tscn
+msgid "Sair"
+msgstr "Exit"
+
+#: scenes/ui/title_screen.tscn
+msgid "protótipo técnico"
+msgstr "technical prototype"
+
+#: scenes/world/cavernas/cavernas_01_galeria.tscn
+msgid "Cavernas de Cristal"
+msgstr "Crystal Caverns"
+
+#: scenes/world/cavernas/cavernas_07_coracao.tscn
+msgid "Agarre a parede lisa e pule dela"
+msgstr "Grip the smooth wall and jump off it"
+
+#: scenes/world/cavernas/cavernas_07_coracao.tscn
+msgid "Agarre as paredes lisas e pule delas."
+msgstr "Grip smooth walls and jump off them."
+
+#: scenes/world/cavernas/cavernas_07_coracao.tscn
+msgid "Um dos seis Fragmentos da Chama Branca"
+msgstr "One of the six Fragments of the White Flame"
+
+#: scenes/world/checkpoint.tscn
+msgid "Descansar"
+msgstr "Rest"
+
+#: scenes/world/lore_stone.tscn
+msgid "Ler"
+msgstr "Read"
+
+#: scenes/world/one_way_door.tscn
+msgid "Abrir"
+msgstr "Open"
+
+#: scenes/world/ruinas/ruinas_00_leito.tscn
+msgid "Andar"
+msgstr "Move"
+
+#: scenes/world/ruinas/ruinas_01_despertar.tscn
+msgid "Pular (segure para pular mais alto)"
+msgstr "Jump (hold to jump higher)"
+
+#: scenes/world/ruinas/ruinas_02_escadaria.tscn
+msgid "Atacar"
+msgstr "Attack"
+
+#: scenes/world/ruinas/ruinas_02_escadaria.tscn
+msgid "Golpe pesado"
+msgstr "Heavy attack"
+
+#: scenes/world/ruinas/ruinas_02_escadaria.tscn
+msgid "Dourado: golpe pesado para executar"
+msgstr "Golden: heavy attack to execute"
+
+#: scenes/world/ruinas/ruinas_02_escadaria.tscn
+msgid "Aparar no instante do golpe"
+msgstr "Parry at the moment of impact"
+
+#: scenes/world/ruinas/ruinas_03_limiar.tscn
+msgid "No ar: golpe para baixo. Quica nos espinhos!"
+msgstr "In the air: strike downward. Bounce on the spikes!"
+
+#: scenes/world/ruinas/ruinas_04_salao.tscn
+msgid "Curar com âmbar"
+msgstr "Heal with amber"
+
+#: scenes/world/ruinas/ruinas_05_corredor.tscn
+msgid "Magia: acerta de longe"
+msgstr "Magic: strikes from afar"
+
+#: scenes/world/santuario/santuario_01_escada.tscn
+msgid "Pulo + dash: vãos largos"
+msgstr "Jump + dash: wide gaps"
+
+#: scenes/world/santuario/santuario_01_escada.tscn
+msgid "Santuário das Almas"
+msgstr "Sanctuary of Souls"
+
+#: scenes/world/santuario/santuario_01_escada.tscn
+msgid "Escada do Peregrino"
+msgstr "Pilgrim's Stair"
+
+#: scenes/world/santuario/santuario_04_fenda.tscn
+msgid "Trancado: falta a Chave do Elevador"
+msgstr "Locked: the Elevator Key is missing"
+
+#: scenes/world/vila/vila_01_portoes.tscn
+msgid "Vila Cerrada"
+msgstr "Shuttered Village"
+
+#: scenes/world/vila/vila_01_portoes.tscn
+msgid "Portões Fechados"
+msgstr "Closed Gates"
+
+#: scenes/world/vila/vila_01_portoes.tscn
+msgid "Psiu… apaga o lampião."
+msgstr "Psst… put out the lamp."
+
+#: scenes/world/vila/vila_01_portoes.tscn
+msgid "Tira as crianças da janela."
+msgstr "Get the children away from the window."
+
+#: scenes/world/vila/vila_01_portoes.tscn
+msgid "É outro deles lá fora…"
+msgstr "There's another one of them out there…"
+
+#: scenes/world/vila/vila_01_portoes.tscn
+msgid "Ouviu? O sino não tocou hoje."
+msgstr "Did you hear? The bell didn't ring today."
+
+#: scenes/world/vila/vila_01_portoes.tscn
+msgid "Dizem que o porão calou."
+msgstr "They say the cellar went quiet."
+
+#: scenes/world/vila/vila_02_ruas.tscn
+msgid "Tranca a tramela."
+msgstr "Bar the door."
+
+#: scenes/world/vila/vila_02_ruas.tscn
+msgid "Não olha pela fresta…"
+msgstr "Don't look through the crack…"
+
+#: scenes/world/vila/vila_02_ruas.tscn
+msgid "Ainda tá na rua?"
+msgstr "Is it still on the street?"
+
+#: scenes/world/vila/vila_02_ruas.tscn
+msgid "O machado parou…"
+msgstr "The axe stopped…"
+
+#: scenes/world/vila/vila_02_ruas.tscn
+msgid "Será que acabou mesmo?"
+msgstr "Is it really over?"
+
+#: scenes/world/vila/vila_02_ruas.tscn
+msgid "Fica quieto, já vai passar…"
+msgstr "Keep quiet, it'll pass…"
+
+#: scenes/world/vila/vila_02_ruas.tscn
+msgid "Fecha a cortina."
+msgstr "Close the curtain."
+
+#: scenes/world/vila/vila_02_ruas.tscn
+msgid "Deixa uma fresta aberta."
+msgstr "Leave it open a crack."
+
+#: scenes/world/vila/vila_02_ruas.tscn
+msgid "A rua tá mais quieta."
+msgstr "The street is quieter."
+
+#: scenes/world/vila/vila_04_porao.tscn
+msgid "Subir"
+msgstr "Go up"
+
+#: scenes/world/world_prompt.tscn
+msgid "Usar"
+msgstr "Use"
+
+#: scripts/autoload/game_manager.gd
+msgid "Sua Sombra espera onde você caiu."
+msgstr "Your Shade waits where you fell."
+
+#: scripts/autoload/game_manager.gd
+msgid "O Rito do Alívio guardou seu Eco. Sua Sombra espera assim mesmo."
+msgstr "The Rite of Relief kept your Echo safe. Your Shade waits all the same."
+
+#: scripts/autoload/game_manager.gd
+msgid "Sua Sombra guarda o seu Eco onde você caiu."
+msgstr "Your Shade keeps your Echo where you fell."
+
+#: scripts/autoload/save_manager.gd
+msgid "Ruínas Cinzentas"
+msgstr "Ashen Ruins"
+
+#: scripts/cutscene/cutscene_player.gd
+msgid "Segure Start para pular"
+msgstr "Hold Start to skip"
+
+#: scripts/cutscene/cutscene_player.gd
+msgid "Segure Esc para pular"
+msgstr "Hold Esc to skip"
+
+#: scripts/npc/calamo.gd
+msgid "Conversar"
+msgstr "Talk"
+
+#: scripts/npc/calamo.gd
+msgid "Comprar"
+msgstr "Buy"
+
+#: scripts/npc/calamo.gd
+msgid "Falar"
+msgstr "Talk"
+
+#: scripts/npc/talking_npc.gd
+msgid "Feche os olhos. Na próxima queda, nada fica para trás."
+msgstr "Close your eyes. The next time you fall, nothing is left behind."
+
+#: scripts/npc/talking_npc.gd
+msgid "Rito do Alívio"
+msgstr "Rite of Relief"
+
+#: scripts/npc/talking_npc.gd
+msgid "Receber o rito"
+msgstr "Receive the rite"
+
+#: scripts/player/player_memories.gd
+msgid "Memória desconhecida."
+msgstr "Unknown memory."
+
+#: scripts/player/player_memories.gd
+msgid "Requer %s."
+msgstr "Requires %s."
+
+#: scripts/player/player_memories.gd
+msgid "Sem espaço de memória."
+msgstr "No memory slots left."
+
+#: scripts/systems/audio_settings.gd
+msgid "Geral"
+msgstr "Master"
+
+#: scripts/systems/audio_settings.gd
+msgid "Música"
+msgstr "Music"
+
+#: scripts/systems/audio_settings.gd
+msgid "Ambiente"
+msgstr "Ambience"
+
+#: scripts/systems/cartographer_maps.gd
+msgid "Algo acordou nas cinzas.\nNão me seguiu. Ainda."
+msgstr "Something woke in the ashes.\nIt didn't follow me. Yet."
+
+#: scripts/systems/cartographer_maps.gd
+msgid "Degraus podres no terceiro lance.\nPule, não confie."
+msgstr "Rotten steps on the third flight.\nJump, don't trust them."
+
+#: scripts/systems/cartographer_maps.gd
+msgid "Lira acendia esta âncora toda noite.\nAinda está morna."
+msgstr "Lira lit this anchor every night.\nIt's still warm."
+
+#: scripts/systems/cartographer_maps.gd
+msgid "Os colossos não dormem. Fingem."
+msgstr "The colossi don't sleep. They pretend."
+
+#: scripts/systems/cartographer_maps.gd
+msgid "As correntes rangem antes da laje cair.\nEscute."
+msgstr "The chains creak before the slab falls.\nListen."
+
+#: scripts/systems/cartographer_maps.gd
+msgid "Descanse antes do Guardião.\nEu não descansei. Por isso corri."
+msgstr "Rest before the Guardian.\nI didn't. That's why I ran."
+
+#: scripts/systems/cartographer_maps.gd
+msgid "Ela passou daqui.\nEu não."
+msgstr "She got past here.\nI didn't."
+
+#: scripts/systems/cartographer_maps.gd
+msgid "Contei 212 degraus.\nNa volta, 211."
+msgstr "I counted 212 steps.\nOn the way back, 211."
+
+#: scripts/systems/cartographer_maps.gd
+msgid "Liriel cura. Elowen pergunta. Eu desenho.\nCada um foge do seu jeito."
+msgstr "Liriel heals. Elowen asks. I draw.\nWe each run in our own way."
+
+#: scripts/systems/cartographer_maps.gd
+msgid "Aqui ouvi alguma coisa respirar.\nVoltei."
+msgstr "I heard something breathing here.\nI turned back."
+
+#: scripts/systems/cartographer_maps.gd
+msgid "Ela foi mais um pouco.\nSó um pouco."
+msgstr "She went a little further.\nOnly a little."
+
+#: scripts/systems/cartographer_maps.gd
+msgid "O elevador ainda obedece.\nNão pergunte a quem."
+msgstr "The elevator still obeys.\nDon't ask whom."
+
+#: scripts/systems/cartographer_maps.gd
+msgid "As janelas fecham quando passo.\nMelhor que o silêncio das Ruínas."
+msgstr "The windows close when I walk by.\nBetter than the silence of the Ruins."
+
+#: scripts/systems/cartographer_maps.gd
+msgid "Bateram na casa de baixo.\nNão desci para ver quem sobrou."
+msgstr "Someone knocked on the house below.\nI didn't go down to see who was left."
+
+#: scripts/systems/cartographer_maps.gd
+msgid "O sino da capela não toca.\nMas alguém ainda reza atrás da grade."
+msgstr "The chapel bell doesn't ring.\nBut someone still prays behind the grate."
+
+#: scripts/systems/cartographer_maps.gd
+msgid "A ponte cedeu no meio.\nSó os sinos de ferro ainda aguentam."
+msgstr "The bridge gave way in the middle.\nOnly the iron bells still hold."
+
+#: scripts/systems/cartographer_maps.gd
+msgid "Tudo aqui brilha bonito.\nE tudo que brilha foi tirado de alguém."
+msgstr "Everything here shines so prettily.\nAnd everything that shines was taken from someone."
+
+#: scripts/systems/cartographer_maps.gd
+msgid "Os picaretas ainda cantam.\nNão há mineiros."
+msgstr "The pickaxes still sing.\nThere are no miners."
+
+#: scripts/systems/cartographer_maps.gd
+msgid "Os assistentes repetem o corte.\nMesmo sem mesa."
+msgstr "The assistants repeat the cut.\nEven without a table."
+
+#: scripts/systems/cartographer_maps.gd
+msgid "Não olhe tempo demais para o cristal.\nEle devolve o que você esqueceu."
+msgstr "Don't look at the crystal too long.\nIt gives back what you forgot."
+
+#: scripts/systems/fallen_memories.gd
+msgid "Oco Cinzento"
+msgstr "Ashen Hollow"
+
+#: scripts/systems/fallen_memories.gd
+msgid "Disseram para esperar aqui. Varri o chão todo dia, para quando voltassem."
+msgstr "They told me to wait here. I swept the floor every day, for when they came back."
+
+#: scripts/systems/fallen_memories.gd
+msgid "Apare o golpe dele: ele fica atordoado, aberto para a misericórdia."
+msgstr "Parry its strike: it is stunned, open to a mercy strike."
+
+#: scripts/systems/fallen_memories.gd
+msgid "Derrote 30 Ocos Cinzentos."
+msgstr "Defeat 30 Ashen Hollows."
+
+#: scripts/systems/fallen_memories.gd
+msgid "Os recados pararam de chegar. Ninguém quis ser o primeiro a sair."
+msgstr "The messages stopped coming. No one wanted to be the first to leave."
+
+#: scripts/systems/fallen_memories.gd
+msgid "Perto de espinhos ou de um buraco, um golpe o empurra para a queda. O Eco vem do mesmo jeito."
+msgstr "Near spikes or a pit, a strike pushes it over the edge. The Echo comes to you all the same."
+
+#: scripts/systems/fallen_memories.gd
+msgid "Mariposa de Cinza"
+msgstr "Ash Moth"
+
+#: scripts/systems/fallen_memories.gd
+msgid "Eu levava recados de uma torre a outra. Ainda sei o caminho de todos."
+msgstr "I carried messages from one tower to another. I still know the way to all of them."
+
+#: scripts/systems/fallen_memories.gd
+msgid "O mergulho é em linha reta. Saia da linha e bata enquanto ela está tonta."
+msgstr "The dive is a straight line. Step out of the line and strike while it is dazed."
+
+#: scripts/systems/fallen_memories.gd
+msgid "Derrote 25 Mariposas de Cinza."
+msgstr "Defeat 25 Ash Moths."
+
+#: scripts/systems/fallen_memories.gd
+msgid "O último recado ainda está comigo. Dizia para ninguém esperar."
+msgstr "The last message is still with me. It said not to wait."
+
+#: scripts/systems/fallen_memories.gd
+msgid "O mergulho pode ser aparado. Se ela bater numa parede, fica tonta do mesmo jeito."
+msgstr "The dive can be parried. If it hits a wall, it is dazed just the same."
+
+#: scripts/systems/fallen_memories.gd
+msgid "Guardião das Sombras"
+msgstr "Guardian of Shadows"
+
+#: scripts/systems/fallen_memories.gd
+msgid "Atrás da porta havia alguém que prometi proteger. Com o tempo, protegi a porta."
+msgstr "Behind the door was someone I promised to protect. In time, I protected the door."
+
+#: scripts/systems/fallen_memories.gd
+msgid "De longe, ele avança. Pule a lâmina e bata quando ela cravar no chão."
+msgstr "From afar, he charges. Jump the blade and strike when it sticks in the ground."
+
+#: scripts/systems/fallen_memories.gd
+msgid "Ouça a lembrança do Oco Cinzento e a da Mariposa de Cinza."
+msgstr "Hear the memory of the Ashen Hollow and of the Ash Moth."
+
+#: scripts/systems/fallen_memories.gd
+msgid "Do outro lado pediram para abrir. Eu tinha prometido que não abriria."
+msgstr "From the other side they asked me to open. I had promised I wouldn't."
+
+#: scripts/systems/fallen_memories.gd
+msgid "Não fique em cima dele: depois de dois quiques, ele corta para o alto."
+msgstr "Don't stay above him: after two bounces, he cuts upward."
+
+#: scripts/systems/fallen_memories.gd
+msgid "Vagante Partido"
+msgstr "Broken Wanderer"
+
+#: scripts/systems/fallen_memories.gd
+msgid "Bati na porta de casa. Disseram que eu não morava mais ali."
+msgstr "I knocked on the door of my home. They said I didn't live there anymore."
+
+#: scripts/systems/fallen_memories.gd
+msgid "Ele segura o golpe para enganar. Espere a lâmina descer antes de aparar."
+msgstr "It holds its strike to deceive you. Wait for the blade to fall before you parry."
+
+#: scripts/systems/fallen_memories.gd
+msgid "Apare 15 golpes de Vagantes Partidos."
+msgstr "Parry 15 strikes from Broken Wanderers."
+
+#: scripts/systems/fallen_memories.gd
+msgid "Levei anos juntando o que perdi. Quando voltei, a mesa estava posta para um a menos."
+msgstr "I spent years gathering what I had lost. When I came back, the table was set for one less."
+
+#: scripts/systems/fallen_memories.gd
+msgid "Depois do primeiro corte pode vir outro. Se leva dois golpes, ele recua num salto."
+msgstr "A second cut may follow the first. After taking two hits, it leaps back."
+
+#: scripts/systems/fallen_memories.gd
+msgid "Lanterneiro Oco"
+msgstr "Hollow Lamplighter"
+
+#: scripts/systems/fallen_memories.gd
+msgid "Esta lanterna ficava na nossa janela. Saí com ela para procurar quem faltava."
+msgstr "This lantern hung in our window. I took it with me to look for whoever was missing."
+
+#: scripts/systems/fallen_memories.gd
+msgid "Chegue perto entre um frasco e outro. Contra a parede, ele quase não se defende."
+msgstr "Get close between one flask and the next. Against a wall, it can barely defend itself."
+
+#: scripts/systems/fallen_memories.gd
+msgid "Derrote 15 Lanterneiros Ocos."
+msgstr "Defeat 15 Hollow Lamplighters."
+
+#: scripts/systems/fallen_memories.gd
+msgid "O Conclave mandou apagar as janelas. Naquela noite, a nossa foi a única acesa."
+msgstr "The Conclave ordered the windows dark. That night, ours was the only one lit."
+
+#: scripts/systems/fallen_memories.gd
+msgid "O frasco não se apara. Corra na direção dele: de perto, ele foge em vez de arremessar."
+msgstr "The flask can't be parried. Run toward it: up close, it flees instead of throwing."
+
+#: scripts/systems/fallen_memories.gd
+msgid "Eu trancava a Vila à noite. Conhecia cada família pelo som da chave."
+msgstr "I locked the Village at night. I knew every family by the sound of its key."
+
+#: scripts/systems/fallen_memories.gd
+msgid "Não fique colado nele. Bata quando o machado prender no chão."
+msgstr "Don't stay right next to him. Strike when the axe gets stuck in the ground."
+
+#: scripts/systems/fallen_memories.gd
+msgid "Ouça a lembrança do Vagante Partido e a do Lanterneiro Oco."
+msgstr "Hear the memory of the Broken Wanderer and of the Hollow Lamplighter."
+
+#: scripts/systems/fallen_memories.gd
+msgid "Disseram que era só por uma noite. Nunca me pediram as chaves de volta."
+msgstr "They said it was only for one night. They never asked me for the keys back."
+
+#: scripts/systems/fallen_memories.gd
+msgid "O machado por cima e a varredura podem ser aparados. O agarrão e a corrente, não."
+msgstr "The overhead axe and the sweep can be parried. The grab and the chain cannot."
+
+#: scripts/systems/fallen_memories.gd
+msgid "Última Vigília"
+msgstr "Last Vigil"
+
+#: scripts/systems/fallen_memories.gd
+msgid "Combinamos apagar a lanterna quando o último voltasse. Ou contei errado, ou falta um."
+msgstr "We agreed to put out the lantern when the last one came back. Either I miscounted, or one is missing."
+
+#: scripts/systems/fallen_memories.gd
+msgid "Quando a lanterna bater no chão, esteja do outro lado dele: o fogo só corre para a frente."
+msgstr "When the lantern hits the ground, be on his other side: the fire only runs forward."
+
+#: scripts/systems/fallen_memories.gd
+msgid "Ouça a lembrança do Carrasco."
+msgstr "Hear the memory of the Executioner."
+
+#: scripts/systems/fallen_memories.gd
+msgid "Da ponte dava para ver a minha janela. Uma noite, achei que era a névoa."
+msgstr "You could see my window from the bridge. One night, I thought it was the fog."
+
+#: scripts/systems/fallen_memories.gd
+msgid "Na metade da vida ele para e acende a lâmina. É a melhor hora de bater."
+msgstr "At half health he stops and lights his blade. It's the best time to strike."
+
+#: scripts/systems/fallen_memories.gd
+msgid "Golem de Cristal"
+msgstr "Crystal Golem"
+
+#: scripts/systems/fallen_memories.gd
+msgid "Carreguei pedra a vida inteira. Um dia não soube onde eu acabava e ela começava."
+msgstr "I carried stone my whole life. One day I couldn't tell where I ended and it began."
+
+#: scripts/systems/fallen_memories.gd
+msgid "Espere a maça prender no chão e entre com o golpe pesado."
+msgstr "Wait for the mace to get stuck in the ground, then go in with a heavy attack."
+
+#: scripts/systems/fallen_memories.gd
+msgid "Derrote 12 Golens de Cristal."
+msgstr "Defeat 12 Crystal Golems."
+
+#: scripts/systems/fallen_memories.gd
+msgid "Os Oráculos diziam que a pedra guarda. Dei a ela os nomes dos meus filhos."
+msgstr "The Oracles said that stone keeps things. I gave it the names of my children."
+
+#: scripts/systems/fallen_memories.gd
+msgid "Ele demora a se virar. O golpe pesado pelas costas abala a postura em dobro."
+msgstr "It is slow to turn. A heavy attack from behind deals double posture damage."
+
+#: scripts/systems/fallen_memories.gd
+msgid "Eco Retido"
+msgstr "Held Echo"
+
+#: scripts/systems/fallen_memories.gd
+msgid "Eu repetia o golpe até alguém dizer que estava bom. Ninguém disse."
+msgstr "I repeated the strike until someone told me it was good. No one did."
+
+#: scripts/systems/fallen_memories.gd
+msgid "O corte dele se repete no mesmo lugar. Apare o primeiro e o eco se desfaz."
+msgstr "Its cut repeats in the same place. Parry the first one and the echo comes undone."
+
+#: scripts/systems/fallen_memories.gd
+msgid "Apare 15 golpes de Ecos Retidos."
+msgstr "Parry 15 strikes from Held Echoes."
+
+#: scripts/systems/fallen_memories.gd
+msgid "O mestre saiu da sala antes do fim. Se eu parar, ele não vai saber que acertei."
+msgstr "The master left the room before the end. If I stop, he won't know I got it right."
+
+#: scripts/systems/fallen_memories.gd
+msgid "Depois de dois golpes ele some. Volta de frente para você, com a lâmina já erguida."
+msgstr "After two strikes it vanishes. It returns facing you, its blade already raised."
+
+#: scripts/systems/fallen_memories.gd
+msgid "Prisma Vigia"
+msgstr "Watcher Prism"
+
+#: scripts/systems/fallen_memories.gd
+msgid "Meu trabalho era olhar. Anotei cada pessoa que entrou. Não anotei nenhuma saída."
+msgstr "My job was to look. I wrote down every person who came in. I never wrote down anyone leaving."
+
+#: scripts/systems/fallen_memories.gd
+msgid "Ele devolve magia. O golpe pesado racha o cristal e corta a carga do feixe."
+msgstr "It reflects magic. A heavy attack cracks the crystal and interrupts the beam."
+
+#: scripts/systems/fallen_memories.gd
+msgid "Derrote 15 Prismas Vigias."
+msgstr "Defeat 15 Watcher Prisms."
+
+#: scripts/systems/fallen_memories.gd
+msgid "Pediram que eu não piscasse. Guardo o rosto de todos. O meu, não sei onde deixei."
+msgstr "They asked me not to blink. I keep everyone's face. Mine, I don't know where I left it."
+
+#: scripts/systems/fallen_memories.gd
+msgid "De cima, o golpe para baixo tira o dano inteiro. Ao lado dele, não pare: ele solta um pulso."
+msgstr "From above, a downward strike deals its full damage. Don't stand still beside it: it releases a pulse."
+
+#: scripts/systems/fallen_memories.gd
+msgid "Reflexo"
+msgstr "Reflection"
+
+#: scripts/systems/fallen_memories.gd
+msgid "Eu segurava a espada como você. Por um instante, achei que o nome também fosse meu."
+msgstr "I held the sword the way you do. For a moment, I thought the name was mine, too."
+
+#: scripts/systems/fallen_memories.gd
+msgid "O terceiro golpe demora. Apare esse e o reflexo se estilhaça."
+msgstr "The third strike is delayed. Parry that one and the reflection shatters."
+
+#: scripts/systems/fallen_memories.gd
+msgid "Ouça a lembrança do Eco Retido e a do Prisma Vigia."
+msgstr "Hear the memory of the Held Echo and of the Watcher Prism."
+
+#: scripts/systems/fallen_memories.gd
+msgid "Quando você virou de costas, eu ainda estava no vidro."
+msgstr "When you turned your back, I was still in the glass."
+
+#: scripts/systems/fallen_memories.gd
+msgid "Quebrado só com golpes, ele some e o núcleo continua fechado."
+msgstr "Broken by strikes alone, it vanishes and the core stays closed."
+
+#: scripts/systems/fallen_memories.gd
+msgid "Ela já cortava melhor do que eu. Eu devia ter dito antes de cortar."
+msgstr "She already cut better than I did. I should have said so before I cut."
+
+#: scripts/systems/fallen_memories.gd
+msgid "Três cortes rápidos, uma pausa, o corte forte. Apare o último."
+msgstr "Three quick cuts, a pause, the strong cut. Parry the last one."
+
+#: scripts/systems/fallen_memories.gd
+msgid "Encontre as lâminas de quem aprendeu com ele."
+msgstr "Find the blades of the one who learned from him."
+
+#: scripts/systems/fallen_memories.gd
+msgid "Deixei as lâminas com ela. Às vezes ainda estendo a mão para corrigir o corte."
+msgstr "I left the blades with her. Sometimes I still reach out to correct the cut."
+
+#: scripts/systems/fallen_memories.gd
+msgid "O corte em X demora. Apare e ele fica atordoado na hora."
+msgstr "The X-shaped cut is slow to come. Parry it and he is stunned at once."
+
+#: scripts/systems/fallen_memories.gd
+msgid "Somos muitos aqui. Cada um lembra um pedaço da mesma canção."
+msgstr "We are many in here. Each of us remembers a piece of the same song."
+
+#: scripts/systems/fallen_memories.gd
+msgid "Apare o último golpe do reflexo: o núcleo se abre."
+msgstr "Parry the reflection's last strike: the core opens."
+
+#: scripts/systems/fallen_memories.gd
+msgid "Ouça as outras lembranças das Cavernas."
+msgstr "Hear the other memories of the Caverns."
+
+#: scripts/systems/fallen_memories.gd
+msgid "Falta uma voz no coro. Deixamos o lugar dela vazio."
+msgstr "One voice is missing from the choir. We left its place empty."
+
+#: scripts/systems/fallen_memories.gd
+msgid "Bata na mão enquanto ela está presa no chão: isso abala a postura dele."
+msgstr "Strike the hand while it is stuck in the ground: that wears down its posture."
+
+#: scripts/systems/lang.gd
+msgid "Português"
+msgstr "Português"
+
+#: scripts/systems/lang.gd
+msgid "English"
+msgstr "English"
+
+#: scripts/systems/last_echoes.gd
+msgid "Quem subiu primeiro"
+msgstr "One who climbed first"
+
+#: scripts/systems/last_echoes.gd
+msgid "Daqui se vê o caminho inteiro. Eu queria ter mostrado a alguém."
+msgstr "You can see the whole path from here. I wish I could have shown it to someone."
+
+#: scripts/systems/last_echoes.gd
+msgid "Quem pediu uma vela"
+msgstr "One who asked for a candle"
+
+#: scripts/systems/last_echoes.gd
+msgid "Não me lembrava do meu nome. Ela acendeu a vela mesmo assim."
+msgstr "I couldn't remember my name. She lit the candle anyway."
+
+#: scripts/systems/last_echoes.gd
+msgid "Quem bateu no portão"
+msgstr "One who knocked at the gate"
+
+#: scripts/systems/last_echoes.gd
+msgid "Contei os tijolos até alguém abrir. Cheguei a mil e recomecei."
+msgstr "I counted the bricks until someone opened. I got to a thousand and started over."
+
+#: scripts/systems/last_echoes.gd
+msgid "Quem tentou o salto"
+msgstr "One who tried the jump"
+
+#: scripts/systems/last_echoes.gd
+msgid "Do outro lado parecia perto. Deixei a corda para quem viesse depois."
+msgstr "It looked close from the other side. I left the rope for whoever came after."
+
+#: scripts/systems/leveling.gd
+msgid "Vigor"
+msgstr "Vigor"
+
+#: scripts/systems/leveling.gd
+msgid "Resistência"
+msgstr "Endurance"
+
+#: scripts/systems/leveling.gd
+msgid "Força"
+msgstr "Strength"
+
+#: scripts/systems/leveling.gd
+msgid "Destreza"
+msgstr "Dexterity"
+
+#: scripts/systems/leveling.gd
+msgid "Inteligência"
+msgstr "Intelligence"
+
+#: scripts/systems/leveling.gd
+msgid "Fé"
+msgstr "Faith"
+
+#: scripts/systems/leveling.gd
+msgid "Aumenta a vida máxima: +20 por ponto até 20, +10 até 35, +4 depois."
+msgstr "Raises maximum health: +20 per point up to 20, +10 up to 35, +4 after that."
+
+#: scripts/systems/leveling.gd
+msgid "Aumenta a stamina máxima: +10 por ponto."
+msgstr "Raises maximum stamina: +10 per point."
+
+#: scripts/systems/leveling.gd
+msgid "Aumenta o dano das armas. Rende mais nas pesadas e na espada."
+msgstr "Raises weapon damage. Works best with heavy weapons and the sword."
+
+#: scripts/systems/leveling.gd
+msgid "Aumenta o dano das armas. Rende mais nas leves."
+msgstr "Raises weapon damage. Works best with light weapons."
+
+#: scripts/systems/leveling.gd
+msgid "Aumenta a mana máxima (+4) e o dano das magias. As arcanas mais fortes pedem INT."
+msgstr "Raises maximum mana (+4) and spell damage. The strongest arcana require INT."
+
+#: scripts/systems/leveling.gd
+msgid "Aumenta a mana máxima (+4) e o dano sagrado dos ritos na lâmina. Os ritos pedem FÉ."
+msgstr "Raises maximum mana (+4) and the sacred damage rites add to your blade. Rites require FTH."
+
+#: scripts/systems/lost_vagantes.gd
+msgid "Bati em toda pedra que parecia porta. Esta respondeu."
+msgstr "I knocked on every stone that looked like a door. This one answered."
+
+#: scripts/systems/lost_vagantes.gd
+msgid "300 de Eco, embrulhados num pano. O pano ainda está morno."
+msgstr "300 Echo, wrapped in a cloth. The cloth is still warm."
+
+#: scripts/systems/lost_vagantes.gd
+msgid "Eu ouvia passos lá em cima. Achei que era a minha casa."
+msgstr "I heard footsteps up there. I thought it was my home."
+
+#: scripts/systems/lost_vagantes.gd
+msgid "Dois sebos de lampadário, um consagrado. Embaixo, uma carta aberta."
+msgstr "Two lamplighter's tallows, one consecrated. Underneath, an open letter."
+
+#: scripts/systems/lost_vagantes.gd
+msgid "Aqui embaixo ninguém manda embora quem bate."
+msgstr "Down here, no one turns away whoever knocks."
+
+#: scripts/systems/lost_vagantes.gd
+msgid "600 de Eco. No bilhete: \"Eu guardei, sim.\""
+msgstr "600 Echo. On the note: \"I did keep it.\""
+
+#: scripts/systems/lost_vagantes.gd
+msgid "Subi para ver uma luz acesa. Era só o cristal."
+msgstr "I climbed up to see a light. It was only the crystal."
+
+#: scripts/systems/lost_vagantes.gd
+msgid "Um Fragmento de Memória: +1 espaço de memória."
+msgstr "A Memory Fragment: +1 memory slot."
+
+#: scripts/systems/memory_data.gd
+msgid "INT %d"
+msgstr "INT %d"
+
+#: scripts/systems/memory_data.gd
+msgid "FÉ %d"
+msgstr "FTH %d"
+
+#: scripts/systems/shop.gd
+msgid "Já aprendida."
+msgstr "Already learned."
+
+#: scripts/systems/shop.gd
+msgid "Bolsa cheia."
+msgstr "Pouch full."
+
+#: scripts/systems/shop.gd
+msgid "Eco insuficiente."
+msgstr "Not enough Echo."
+
+#: scripts/systems/shop.gd
+msgid "Indisponível."
+msgstr "Unavailable."
+
+#: scripts/ui/ability_get_screen.gd
+msgid "NOVA HABILIDADE"
+msgstr "NEW ABILITY"
+
+#: scripts/ui/credits_data.gd
+msgid "Direção"
+msgstr "Direction"
+
+#: scripts/ui/credits_data.gd
+msgid "Gabriel Rodrigues"
+msgstr "Gabriel Rodrigues"
+
+#: scripts/ui/credits_data.gd
+msgid "Criação e design do jogo"
+msgstr "Game creation and design"
+
+#: scripts/ui/credits_data.gd
+msgid "Arte"
+msgstr "Art"
+
+#: scripts/ui/credits_data.gd
+msgid "Desenhos de referência — Gabriel Rodrigues"
+msgstr "Reference drawings — Gabriel Rodrigues"
+
+#: scripts/ui/credits_data.gd
+msgid "Sprites, animações e cenários gerados com Google Gemini"
+msgstr "Sprites, animation and backgrounds generated with Google Gemini"
+
+#: scripts/ui/credits_data.gd
+msgid "Cenas em vídeo geradas com Google Flow"
+msgstr "Video scenes generated with Google Flow"
+
+#: scripts/ui/credits_data.gd
+msgid "Melodias — Gabriel Rodrigues"
+msgstr "Melodies — Gabriel Rodrigues"
+
+#: scripts/ui/credits_data.gd
+msgid "Trilha sonora gerada com Google Gemini"
+msgstr "Soundtrack generated with Google Gemini"
+
+#: scripts/ui/credits_data.gd
+msgid "\"Medieval: The Bard's Tale\""
+msgstr "\"Medieval: The Bard's Tale\""
+
+#: scripts/ui/credits_data.gd
+msgid "Vila Cerrada. CC0 — opengameart.org/content/medieval-the-bards-tale"
+msgstr "Shuttered Village. CC0 — opengameart.org/content/medieval-the-bards-tale"
+
+#: scripts/ui/credits_data.gd
+msgid "Sons e vozes"
+msgstr "Sound and voices"
+
+#: scripts/ui/credits_data.gd
+msgid "Efeitos e vozes gerados com ElevenLabs (elevenlabs.io)"
+msgstr "Effects and voices generated with ElevenLabs (elevenlabs.io)"
+
+#: scripts/ui/credits_data.gd
+msgid "JaggedStone — \"Loopable Dungeon Ambience\""
+msgstr "JaggedStone — \"Loopable Dungeon Ambience\""
+
+#: scripts/ui/credits_data.gd
+msgid "SketchMan3 — \"wind whoosh loop\""
+msgstr "SketchMan3 — \"wind whoosh loop\""
+
+#: scripts/ui/credits_data.gd
+msgid "PagDev — \"Fireplace Sound loop\""
+msgstr "PagDev — \"Fireplace Sound loop\""
+
+#: scripts/ui/credits_data.gd
+msgid "isaiah658 — \"Ambient Bird Sounds\""
+msgstr "isaiah658 — \"Ambient Bird Sounds\""
+
+#: scripts/ui/credits_data.gd
+msgid "Fantozzi e qubodup — \"Fantozzi's Footsteps\""
+msgstr "Fantozzi and qubodup — \"Fantozzi's Footsteps\""
+
+#: scripts/ui/credits_data.gd
+msgid "rubberduck — pacotes de efeitos CC0"
+msgstr "rubberduck — CC0 sound effect packs"
+
+#: scripts/ui/credits_data.gd
+msgid "artisticdude — \"Swishes Sound Pack\""
+msgstr "artisticdude — \"Swishes Sound Pack\""
+
+#: scripts/ui/credits_data.gd
+msgid "qubodup — \"37 hits/punches\""
+msgstr "qubodup — \"37 hits/punches\""
+
+#: scripts/ui/credits_data.gd
+msgid "StarNinjas — espadas, impactos e criaturas"
+msgstr "StarNinjas — swords, impacts and creatures"
+
+#: scripts/ui/credits_data.gd
+msgid "Kenney, lentikula, CoMiGo e outros — \"150 Combat Sound Effects\""
+msgstr "Kenney, lentikula, CoMiGo and others — \"150 Combat Sound Effects\""
+
+#: scripts/ui/credits_data.gd
+msgid "CC0 — OpenGameArt"
+msgstr "CC0 — OpenGameArt"
+
+#: scripts/ui/credits_data.gd
+msgid "Efeitos visuais"
+msgstr "Visual effects"
+
+#: scripts/ui/credits_data.gd
+msgid "\"Thick Fog\" — LFA"
+msgstr "\"Thick Fog\" — LFA"
+
+#: scripts/ui/credits_data.gd
+msgid "\"Smoke Vapor Particles\" — Fupi"
+msgstr "\"Smoke Vapor Particles\" — Fupi"
+
+#: scripts/ui/credits_data.gd
+msgid "\"Particle Pack\" — Kenney"
+msgstr "\"Particle Pack\" — Kenney"
+
+#: scripts/ui/credits_data.gd
+msgid "CC0 — OpenGameArt e kenney.nl"
+msgstr "CC0 — OpenGameArt and kenney.nl"
+
+#: scripts/ui/credits_data.gd
+msgid "Fonte"
+msgstr "Font"
+
+#: scripts/ui/credits_data.gd
+msgid "Alegreya SC — The Alegreya Project Authors"
+msgstr "Alegreya SC — The Alegreya Project Authors"
+
+#: scripts/ui/credits_data.gd
+msgid "SIL Open Font License 1.1"
+msgstr "SIL Open Font License 1.1"
+
+#: scripts/ui/credits_data.gd
+msgid "Ferramentas"
+msgstr "Tools"
+
+#: scripts/ui/credits_data.gd
+msgid "Feito com Godot Engine"
+msgstr "Made with Godot Engine"
+
+#: scripts/ui/credits_data.gd
+msgid "Código com auxílio de Claude (Anthropic)"
+msgstr "Code written with help from Claude (Anthropic)"
+
+#: scripts/ui/credits_data.gd
+msgid "Obrigado por jogar."
+msgstr "Thank you for playing."
+
+#: scripts/ui/credits_screen.gd
+msgid "Licença da Godot Engine"
+msgstr "Godot Engine License"
+
+#: scripts/ui/credits_screen.gd
+msgid "Fim da demonstração"
+msgstr "End of the demo"
+
+#: scripts/ui/credits_screen.gd
+msgid "O Abismo continua. A história também."
+msgstr "The Abyss goes on. So does the story."
+
+#: scripts/ui/credits_screen.gd
+msgid "Depois dos créditos, você volta ao jogo."
+msgstr "After the credits, you return to the game."
+
+#: scripts/ui/death_screen.gd
+msgid "ECO EXTINTO"
+msgstr "ECHO EXTINGUISHED"
+
+#: scripts/ui/death_screen.gd
+msgid "As cinzas chamam de volta à Âncora."
+msgstr "The ashes call you back to the Anchor."
+
+#: scripts/ui/extras_screen.gd
+msgid "EXTRAS  ·  TRILHA SONORA"
+msgstr "EXTRAS  ·  SOUNDTRACK"
+
+#: scripts/ui/input_glyph.gd
+msgid "Select"
+msgstr "Select"
+
+#: scripts/ui/input_glyph.gd
+msgid "Start"
+msgstr "Start"
+
+#: scripts/ui/input_glyph.gd
+msgid "Space"
+msgstr "Space"
+
+#: scripts/ui/input_glyph.gd
+msgid "Espaço"
+msgstr "Space"
+
+#: scripts/ui/input_glyph.gd
+msgid "Escape"
+msgstr "Escape"
+
+#: scripts/ui/input_glyph.gd
+msgid "Esc"
+msgstr "Esc"
+
+#: scripts/ui/input_glyph.gd
+msgid "Enter"
+msgstr "Enter"
+
+#: scripts/ui/inventory_panel.gd
+msgid "Nenhuma memória ainda."
+msgstr "No memories yet."
+
+#: scripts/ui/inventory_panel.gd
+msgid "Nada guardado ainda."
+msgstr "Nothing stored yet."
+
+#: scripts/ui/inventory_panel.gd
+msgid "Nenhuma habilidade ainda."
+msgstr "No abilities yet."
+
+#: scripts/ui/inventory_panel.gd
+msgid "Nenhum vestígio ainda."
+msgstr "No vestiges yet."
+
+#: scripts/ui/inventory_panel.gd
+msgid "Cinto"
+msgstr "Belt"
+
+#: scripts/ui/inventory_panel.gd
+msgid "Equipar / tirar do cinto"
+msgstr "Add to / remove from belt"
+
+#: scripts/ui/inventory_panel.gd
+msgid "Escolher o espaço"
+msgstr "Choose the slot"
+
+#: scripts/ui/inventory_panel.gd
+msgid "Trocar"
+msgstr "Swap"
+
+#: scripts/ui/inventory_panel.gd
+msgid "Cancelar"
+msgstr "Cancel"
+
+#: scripts/ui/inventory_panel.gd
+msgid "Eco  %d"
+msgstr "Echo  %d"
+
+#: scripts/ui/inventory_panel.gd
+msgid "Objeto"
+msgstr "Object"
+
+#: scripts/ui/inventory_panel.gd
+msgid "Material · ×%d"
+msgstr "Material · ×%d"
+
+#: scripts/ui/inventory_panel.gd
+msgid "Recurso · ×%d"
+msgstr "Resource · ×%d"
+
+#: scripts/ui/inventory_panel.gd
+msgid "Último Eco · +%d de vida"
+msgstr "Last Echo · +%d health"
+
+#: scripts/ui/inventory_panel.gd
+msgid "Habilidade"
+msgstr "Ability"
+
+#: scripts/ui/inventory_panel.gd
+msgid "Consumível · %d/%d lascas"
+msgstr "Consumable · %d/%d shards"
+
+#: scripts/ui/inventory_panel.gd
+msgid "Consumível · %d/%d"
+msgstr "Consumable · %d/%d"
+
+#: scripts/ui/inventory_panel.gd
+msgid "Consumível · %d"
+msgstr "Consumable · %d"
+
+#: scripts/ui/inventory_panel.gd
+msgid "No cinto (espaço %d)."
+msgstr "On the belt (slot %d)."
+
+#: scripts/ui/inventory_panel.gd
+msgid "Fora do cinto."
+msgstr "Not on the belt."
+
+#: scripts/ui/inventory_panel.gd
+msgid "Magia"
+msgstr "Spell"
+
+#: scripts/ui/inventory_panel.gd
+msgid "Relíquia"
+msgstr "Relic"
+
+#: scripts/ui/inventory_panel.gd
+msgid " · equipada"
+msgstr " · equipped"
+
+#: scripts/ui/inventory_panel.gd
+msgid "As memórias se trocam numa Âncora."
+msgstr "Memories can be changed at an Anchor."
+
+#: scripts/ui/inventory_panel.gd
+msgid "Dê o golpe de misericórdia para ouvir quem ele foi."
+msgstr "Land a mercy strike to hear who they were."
+
+#: scripts/ui/inventory_screen.gd
+msgid "Consumíveis"
+msgstr "Consumables"
+
+#: scripts/ui/inventory_screen.gd
+msgid "Objetos"
+msgstr "Objects"
+
+#: scripts/ui/inventory_screen.gd
+msgid "Habilidades"
+msgstr "Abilities"
+
+#: scripts/ui/inventory_screen.gd
+msgid "Vestígios"
+msgstr "Vestiges"
+
+#: scripts/ui/inventory_screen.gd
+msgid "Mapa"
+msgstr "Map"
+
+#: scripts/ui/loading_screen.gd
+msgid "As Âncoras guardam o que o Abismo tenta apagar."
+msgstr "Anchors keep what the Abyss tries to erase."
+
+#: scripts/ui/loading_screen.gd
+msgid "Um golpe aparado no instante certo quebra a postura até do maior guardião."
+msgstr "A strike parried at the right moment breaks the posture of even the greatest guardian."
+
+#: scripts/ui/loading_screen.gd
+msgid "O Eco perdido permanece onde você caiu — volte para retomá-lo."
+msgstr "Lost Echo stays where you fell. Go back to reclaim it."
+
+#: scripts/ui/loading_screen.gd
+msgid "Ataques que brilham em laranja não podem ser aparados: salte ou esquive."
+msgstr "Attacks that glow orange can't be parried: jump or dodge."
+
+#: scripts/ui/loading_screen.gd
+msgid "Descansar numa Âncora passa a limpo no mapa as salas que você percorreu."
+msgstr "Resting at an Anchor inks the rooms you've walked onto the map."
+
+#: scripts/ui/loading_screen.gd
+msgid "Nem toda parede rachada cede ao primeiro olhar — teste a pedra com a lâmina."
+msgstr "Not every cracked wall gives way at first glance. Test the stone with your blade."
+
+#: scripts/ui/loading_screen.gd
+msgid "Alguns caminhos fechados guardam segredos para quando você voltar mais forte."
+msgstr "Some closed paths keep secrets for when you return stronger."
+
+#: scripts/ui/loading_screen.gd
+msgid "O Abismo não devolve tudo o que leva, mas ecoa o que se recusa a calar."
+msgstr "The Abyss does not return everything it takes, but it echoes what refuses to fall silent."
+
+#: scripts/ui/loading_screen.gd
+msgid "Santuário"
+msgstr "Sanctuary"
+
+#: scripts/ui/loading_screen.gd
+msgid "Pântano da Podridão"
+msgstr "Rotting Mire"
+
+#: scripts/ui/loading_screen.gd
+msgid "Vale dos Colossos"
+msgstr "Vale of the Colossi"
+
+#: scripts/ui/lore_panel.gd
+msgid "Fechar"
+msgstr "Close"
+
+#: scripts/ui/map_panel.gd
+msgid "área"
+msgstr "area"
+
+#: scripts/ui/map_panel.gd
+msgid "Nada explorado ainda."
+msgstr "Nothing explored yet."
+
+#: scripts/ui/map_panel.gd
+msgid "Você ainda não tem nenhum mapa."
+msgstr "You don't have any maps yet."
+
+#: scripts/ui/map_panel.gd
+msgid "Ruínas"
+msgstr "Ruins"
+
+#: scripts/ui/map_panel.gd
+msgid "mover o mapa    "
+msgstr "move the map    "
+
+#: scripts/ui/map_panel.gd
+msgid "zoom: perto    "
+msgstr "zoom: close    "
+
+#: scripts/ui/map_panel.gd
+msgid "você    "
+msgstr "you    "
+
+#: scripts/ui/map_panel.gd
+msgid "Âncora acesa"
+msgstr "Lit Anchor"
+
+#: scripts/ui/map_panel.gd
+msgid "zoom: %s    "
+msgstr "zoom: %s    "
+
+#: scripts/ui/memory_panel.gd
+msgid "Magias"
+msgstr "Spells"
+
+#: scripts/ui/memory_panel.gd
+msgid "Relíquias"
+msgstr "Relics"
+
+#: scripts/ui/memory_panel.gd
+msgid "Magias prontas: %s%s"
+msgstr "Spells ready: %s%s"
+
+#: scripts/ui/memory_panel.gd
+msgid "  (R troca em combate)"
+msgstr "  (R switches in combat)"
+
+#: scripts/ui/memory_panel.gd
+msgid "1 espaço"
+msgstr "1 slot"
+
+#: scripts/ui/memory_panel.gd
+msgid "%d espaços"
+msgstr "%d slots"
+
+#: scripts/ui/memory_panel.gd
+msgid "Mana %d · Stamina %d"
+msgstr "Mana %d · Stamina %d"
+
+#: scripts/ui/memory_panel.gd
+msgid "Dano %d"
+msgstr "Damage %d"
+
+#: scripts/ui/memory_panel.gd
+msgid "Cura %d em %d s"
+msgstr "Heals %d over %d s"
+
+#: scripts/ui/memory_panel.gd
+msgid "+%d %s por golpe · %d s"
+msgstr "+%d %s per strike · %d s"
+
+#: scripts/ui/memory_panel.gd
+msgid "mágico"
+msgstr "magic"
+
+#: scripts/ui/memory_panel.gd
+msgid "Requer %s"
+msgstr "Requires %s"
+
+#: scripts/ui/memory_panel.gd
+msgid "Equipada  ·  Enter: tirar"
+msgstr "Equipped  ·  Enter: remove"
+
+#: scripts/ui/memory_panel.gd
+msgid "Enter: equipar"
+msgstr "Enter: equip"
+
+#: scripts/ui/rest_menu.gd
+msgid "Arma"
+msgstr "Weapon"
+
+#: scripts/ui/rest_menu.gd
+msgid "Queimar âmbar (%d)"
+msgstr "Burn amber (%d)"
+
+#: scripts/ui/rest_menu.gd
+msgid "O âmbar queima na Âncora"
+msgstr "The amber burns at the Anchor"
+
+#: scripts/ui/rest_menu.gd
+msgid "+1 Lasca de Âmbar"
+msgstr "+1 Amber Shard"
+
+#: scripts/ui/rest_menu.gd
+msgid "Nível"
+msgstr "Level"
+
+#: scripts/ui/rest_menu.gd
+msgid "Próximo nível: %d"
+msgstr "Next level: %d"
+
+#: scripts/ui/rest_menu.gd
+msgid "Vida"
+msgstr "Health"
+
+#: scripts/ui/rest_menu.gd
+msgid "Stamina"
+msgstr "Stamina"
+
+#: scripts/ui/rest_menu.gd
+msgid "Mana"
+msgstr "Mana"
+
+#: scripts/ui/rest_menu.gd
+msgid "Dano da arma"
+msgstr "Weapon damage"
+
+#: scripts/ui/rest_menu.gd
+msgid "Dano do Dardo de Eco"
+msgstr "Echo Dart damage"
+
+#: scripts/ui/shop_screen.gd
+msgid "(nada à venda)"
+msgstr "(nothing for sale)"
+
+#: scripts/ui/shop_screen.gd
+msgid "Eco: %d"
+msgstr "Echo: %d"
+
+#: scripts/ui/shop_screen.gd
+msgid "Adquirido"
+msgstr "Acquired"
+
+#: scripts/ui/shop_screen.gd
+msgid "Com você"
+msgstr "With you"
+
+#: scripts/ui/shop_screen.gd
+msgid "Aprendida"
+msgstr "Learned"
+
+#: scripts/ui/shop_screen.gd
+msgid "Cheia"
+msgstr "Full"
+
+#: scripts/ui/shop_screen.gd
+msgid "Consumível do cinto"
+msgstr "Belt consumable"
+
+#: scripts/ui/shop_screen.gd
+msgid "você tem %d de %d"
+msgstr "you have %d of %d"
+
+#: scripts/ui/shop_screen.gd
+msgid "Mapa de área"
+msgstr "Area map"
+
+#: scripts/ui/shop_screen.gd
+msgid "aba Mapa no inventário"
+msgstr "Map tab in the inventory"
+
+#: scripts/ui/shop_screen.gd
+msgid "+%d de vida máxima"
+msgstr "+%d maximum health"
+
+#: scripts/ui/shop_screen.gd
+msgid "%d de mana"
+msgstr "%d mana"
+
+#: scripts/ui/shop_screen.gd
+msgid "%d espaço%s"
+msgstr "%d slot%s"
+
+#: scripts/ui/shop_screen.gd
+msgid "Mapa adquirido. Abra o inventário (aba Mapa) para consultar."
+msgstr "Map acquired. Open the inventory (Map tab) to see it."
+
+#: scripts/ui/shop_screen.gd
+msgid "Ele segue com você: +%d de vida máxima."
+msgstr "They go with you: +%d maximum health."
+
+#: scripts/ui/shop_screen.gd
+msgid "Aprendida. Equipe numa Âncora de Eco (Memórias)."
+msgstr "Learned. Equip it at an Echo Anchor (Memories)."
+
+#: scripts/ui/shop_screen.gd
+msgid "Bolsa cheia. Use no cinto (Q) e volte para comprar mais."
+msgstr "Pouch full. Use some from your belt (Q) and come back to buy more."
+
+#: scripts/ui/shop_screen.gd
+msgid "Faltam %d de Eco."
+msgstr "You need %d more Echo."
+
+#: scripts/ui/shop_screen.gd
+msgid "Levá-lo por %d de Eco? Aperte de novo para confirmar."
+msgstr "Take them with you for %d Echo? Press again to confirm."
+
+#: scripts/ui/shop_screen.gd
+msgid "Comprar por %d de Eco? Aperte de novo para confirmar."
+msgstr "Buy for %d Echo? Press again to confirm."
+
+#: scripts/ui/shop_screen.gd
+msgid "%d de Eco cada. Cada aperto compra um."
+msgstr "%d Echo each. Each press buys one."
+
+#: scripts/ui/shop_screen.gd
+msgid "%d de Eco."
+msgstr "%d Echo."
+
+#: scripts/ui/shop_screen.gd
+msgid "Você pode comprar, mas só equipa com %s."
+msgstr "You can buy it, but equipping it requires %s."
+
+#: scripts/ui/soundtrack_data.gd
+msgid "Longing in the Nave"
+msgstr "Longing in the Nave"
+
+#: scripts/ui/soundtrack_data.gd
+msgid "Tema do Eco (ainda só nos Extras)"
+msgstr "Theme of the Echo (only in Extras for now)"
+
+#: scripts/ui/soundtrack_data.gd
+msgid "Iron Toll in the Twilight"
+msgstr "Iron Toll in the Twilight"
+
+#: scripts/ui/soundtrack_data.gd
+msgid "Tela inicial"
+msgstr "Title screen"
+
+#: scripts/ui/soundtrack_data.gd
+msgid "Kingdom of Stilled Stone"
+msgstr "Kingdom of Stilled Stone"
+
+#: scripts/ui/soundtrack_data.gd
+msgid "Abertura (Houve um tempo em que nada se perdia…)"
+msgstr "Opening (There was a time when nothing was lost…)"
+
+#: scripts/ui/soundtrack_data.gd
+msgid "Letters to a Buried King"
+msgstr "Letters to a Buried King"
+
+#: scripts/ui/soundtrack_data.gd
+msgid "Visão das Ruínas (sala 9, ao pegar o Dash)"
+msgstr "Vision of the Ruins (on gaining the Dash)"
+
+#: scripts/ui/soundtrack_data.gd
+msgid "When Stone Meets Glass"
+msgstr "When Stone Meets Glass"
+
+#: scripts/ui/soundtrack_data.gd
+msgid "Visão das Cavernas (depois do Cristal Vivo)"
+msgstr "Vision of the Caverns (after the Living Crystal)"
+
+#: scripts/ui/soundtrack_data.gd
+msgid "Beneath the Still Stone"
+msgstr "Beneath the Still Stone"
+
+#: scripts/ui/soundtrack_data.gd
+msgid "Estudo para a Visão das Cavernas (só aqui nos Extras)"
+msgstr "Study for the Vision of the Caverns (only here in Extras)"
+
+#: scripts/ui/soundtrack_data.gd
+msgid "Where Giants Slept"
+msgstr "Where Giants Slept"
+
+#: scripts/ui/soundtrack_data.gd
+msgid "Ruínas (área)"
+msgstr "Ruins (area)"
+
+#: scripts/ui/soundtrack_data.gd
+msgid "Beneath the Stone Hearth"
+msgstr "Beneath the Stone Hearth"
+
+#: scripts/ui/soundtrack_data.gd
+msgid "Santuário das Almas (área)"
+msgstr "Sanctuary of Souls (area)"
+
+#: scripts/ui/soundtrack_data.gd
+msgid "A Well of Silent Glass"
+msgstr "A Well of Silent Glass"
+
+#: scripts/ui/soundtrack_data.gd
+msgid "Oath of the Stone Guard"
+msgstr "Oath of the Stone Guard"
+
+#: scripts/ui/soundtrack_data.gd
+msgid "O Guardião (chefe das Ruínas)"
+msgstr "The Guardian (boss of the Ruins)"
+
+#: scripts/ui/soundtrack_data.gd
+msgid "Clash of Clockwork Steel"
+msgstr "Clash of Clockwork Steel"
+
+#: scripts/ui/soundtrack_data.gd
+msgid "O Lapidário (chefe das Cavernas)"
+msgstr "The Lapidary (boss of the Caverns)"
+
+#: scripts/ui/soundtrack_data.gd
+msgid "Liturgy of the Pierced Light"
+msgstr "Liturgy of the Pierced Light"
+
+#: scripts/ui/soundtrack_data.gd
+msgid "O Cristal Vivo (chefe das Cavernas)"
+msgstr "The Living Crystal (boss of the Caverns)"
+
+#: scripts/ui/soundtrack_data.gd
+msgid "The Chainbound King"
+msgstr "The Chainbound King"
+
+#: scripts/ui/soundtrack_data.gd
+msgid "O Carrasco (Porão do Coletor, Vila Cerrada)"
+msgstr "The Executioner (Collector's Cellar, Shuttered Village)"
+
+#: scripts/ui/soundtrack_data.gd
+msgid "Beneath the Dripping Bough"
+msgstr "Beneath the Dripping Bough"
+
+#: scripts/ui/soundtrack_data.gd
+msgid "O Pântano"
+msgstr "The Mire"
+
+#: scripts/ui/soundtrack_data.gd
+msgid "Beneath Withered Crowns"
+msgstr "Beneath Withered Crowns"
+
+#: scripts/ui/soundtrack_data.gd
+msgid "O Vale dos Colossos"
+msgstr "The Vale of the Colossi"
+
+#: scripts/ui/title_screen.gd
+msgid "Selecionar Save"
+msgstr "Select save"
+
+#: scripts/ui/title_screen.gd
+msgid "Extras"
+msgstr "Extras"
+
+#: scripts/ui/title_screen.gd
+msgid "ESCOLHER SAVE"
+msgstr "CHOOSE A SAVE"
+
+#: scripts/ui/title_screen.gd
+msgid "Slot %d — %s"
+msgstr "Slot %d — %s"
+
+#: scripts/ui/title_screen.gd
+msgid "Nível %d  ·  %d Eco%s%s"
+msgstr "Level %d  ·  %d Echo%s%s"
+
+#: scripts/ui/title_screen.gd
+msgid "Jogar"
+msgstr "Play"
+
+#: scripts/ui/title_screen.gd
+msgid "Confirmar?"
+msgstr "Confirm?"
+
+#: scripts/ui/title_screen.gd
+msgid "Apagar"
+msgstr "Delete"
+
+#: scripts/ui/title_screen.gd
+msgid "Slot %d — Espaço Vazio"
+msgstr "Slot %d — Empty"
+
+#: scripts/ui/title_screen.gd
+msgid "Iniciar nova jornada neste espaço"
+msgstr "Begin a new journey in this slot"
+
+#: scripts/ui/title_screen.gd
+msgid "Novo Jogo"
+msgstr "New game"
+
+#: scripts/ui/weapon_panel.gd
+msgid "O eco não carrega armas: aprende a forma delas. Todas brilham com a mesma luz."
+msgstr "The echo doesn't carry weapons: it learns their shape. They all glow with the same light."
+
+#: scripts/ui/weapon_panel.gd
+msgid "Formas lembradas"
+msgstr "Remembered shapes"
+
+#: scripts/ui/weapon_panel.gd
+msgid "Empunhada"
+msgstr "Wielded"
+
+#: scripts/ui/weapon_panel.gd
+msgid "Escolha para empunhar"
+msgstr "Choose to wield"
+
+#: scripts/ui/weapon_panel.gd
+msgid "Dano %d (pesado %d)   Postura %d   Stamina %d"
+msgstr "Damage %d (heavy %d)   Posture %d   Stamina %d"
+
+#: scripts/world/ability_pickup.gd
+msgid "Um avanço rápido que cruza vãos e escapa de golpes."
+msgstr "A quick burst that crosses gaps and slips past attacks."
+
+#: scripts/world/amber_vein.gd
+msgid "Queime numa Âncora de Eco: +1 Lasca de Âmbar"
+msgstr "Burn it at an Echo Anchor: +1 Amber Shard"
+
+#: scripts/world/awakening.gd
+msgid "Leito de Cinzas"
+msgstr "Bed of Ashes"
+
+#: scripts/world/awakening.gd
+msgid "Pular"
+msgstr "Skip"
+
+#: scripts/world/bell_challenge.gd
+msgid "O Sino Desperta"
+msgstr "The Bell Awakens"
+
+#: scripts/world/bell_challenge.gd
+msgid "os ecos da torre respondem"
+msgstr "the echoes of the tower answer"
+
+#: scripts/world/cavernas_darkness.gd
+msgid "Escuro impenetrável — falta luz"
+msgstr "Impenetrable dark. You need a light"
+
+#: scripts/world/cavernas_nara.gd
+msgid "Entregar cristal"
+msgstr "Give crystal"
+
+#: scripts/world/cavernas_nara_crystal.gd
+msgid "Pegar"
+msgstr "Take"
+
+#: scripts/world/drop_bridge.gd
+msgid "Soltar a ponte"
+msgstr "Release the bridge"
+
+#: scripts/world/elevator_console.gd
+msgid "Trancado"
+msgstr "Locked"
+
+#: scripts/world/elevator_console.gd
+msgid "Preso lá em cima"
+msgstr "Stuck up above"
+
+#: scripts/world/elevator_console.gd
+msgid "Destravar"
+msgstr "Unlock"
+
+#: scripts/world/elevator_console.gd
+msgid "Chamar"
+msgstr "Call"
+
+#: scripts/world/guardiao_glaive.gd
+msgid "Rune"
+msgstr "Rune"
+
+#: scripts/world/knocking_wall.gd
+msgid "Quem é da casa %d"
+msgstr "One who belongs to house %d"
+
+#: scripts/world/knocking_wall.gd
+msgid "Bater"
+msgstr "Knock"
+
+#: scripts/world/lira_mark.gd
+msgid "Olhar"
+msgstr "Look"
+
+#: scripts/world/memory_pickup.gd
+msgid "+1 espaço de memória"
+msgstr "+1 memory slot"
+
+#: scripts/world/memory_pickup.gd
+msgid "Nova memória: %s"
+msgstr "New memory: %s"
+
+#: scripts/world/memory_pickup.gd
+msgid "Equipe numa Âncora de Eco"
+msgstr "Equip it at an Echo Anchor"
+
+#: scripts/world/one_way_door.gd
+msgid "Não abre deste lado"
+msgstr "Doesn't open from this side"
+
+#: scripts/world/scroll_pickup.gd
+msgid "Leve para a Sábia Elowen"
+msgstr "Take it to Sage Elowen"
+
+#: scripts/world/sealed_floor.gd
+msgid "Runas firmes: o golpe não basta"
+msgstr "Firm runes: the strike isn't enough"
+
+#: scripts/world/still_water.gd
+msgid "Encher"
+msgstr "Fill"
+
+#: scripts/world/twin_blades_tomb.gd
+msgid "Rápidas e leves: até cinco cortes seguidos, e o dash corta a recuperação. Equipe na Âncora, em Arma."
+msgstr "Fast and light: up to five cuts in a row, and the dash cancels the recovery. Equip them at an Anchor, under Weapon."
+
+#: scripts/world/twin_blades_tomb.gd
+msgid "Tomar"
+msgstr "Take"
+
+#: scripts/world/twin_blades_tomb.gd
+msgid "NOVA ARMA"
+msgstr "NEW WEAPON"
+
+#: scripts/world/vagante_house.gd
+msgid "Não cabe na bolsa"
+msgstr "Doesn't fit in the pouch"
+
+#: scripts/world/vila_ambient_whisper.gd
+msgid "O porão calou…"
+msgstr "The cellar went quiet…"
+
+#: scripts/world/vila_ambient_whisper.gd
+msgid "Será que acabou?"
+msgstr "Is it over?"
+
+#: scripts/world/vila_caixa_17.gd
+msgid "Da caixa 17. A Dália mora no número 17, na rua das casas."
+msgstr "From box 17. Dália lives at number 17, on the street of houses."
+
+#: scripts/world/vila_dalia_door.gd
+msgid "Deixar na soleira"
+msgstr "Leave on the doorstep"
+
+#: scripts/world/vila_dalia_door.gd
+msgid "Escutar"
+msgstr "Listen"
+
+#: scripts/world/vila_passage.gd
+msgid "Entrar"
+msgstr "Enter"
+
+#: scripts/world/weapon_stone.gd
+msgid "Lento e pesado: quebra postura e parede rachada num golpe. Equipe na Âncora, em Arma."
+msgstr "Slow and heavy: breaks posture and cracked walls in one strike. Equip it at an Anchor, under Weapon."
+
+#: scripts/world/weapon_stone.gd
+msgid "Puxar"
+msgstr "Pull"
+
+#: (lista EXTRA de textos.py)
+msgid "perto"
+msgstr "close"
+
+#: (lista EXTRA de textos.py)
+msgid "mundo"
+msgstr "world"
+
+#: (lista EXTRA de textos.py)
+msgid "sagrado"
+msgstr "sacred"
+
+#: (lista EXTRA de textos.py)
+msgid "requer "
+msgstr "requires "
+
+#: (lista EXTRA de textos.py)
+msgid "Carregando..."
+msgstr "Loading..."
+
+#: (lista EXTRA de textos.py)
+msgid "   (nenhuma)"
+msgstr "   (none)"
+
+
+msgid "nenhuma"
+msgstr "none"

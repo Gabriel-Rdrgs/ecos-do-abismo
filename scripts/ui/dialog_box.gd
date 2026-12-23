@@ -117,7 +117,7 @@ func next_line() -> void:
 	if data == null or index >= data.lines.size():
 		close()
 		return
-	var line := data.lines[index]
+	var line := Lang.t(data.lines[index])
 	var note := line.begins_with(DialogData.NOTE_PREFIX)
 	_name.text = "" if note else data.speaker
 	_text.text = line.trim_prefix(DialogData.NOTE_PREFIX)

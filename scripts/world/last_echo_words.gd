@@ -32,14 +32,14 @@ static func show_text(player: Player, text: String, speaker: String, wait: float
 
 func _build(text: String, speaker: String) -> void:
 	layer = 5
-	words = _line("\"%s\"" % text, 30, COLOR_WORDS, -150.0)
+	words = _line("\"%s\"" % Lang.t(text), 30, COLOR_WORDS, -150.0)
 	# frase longa quebra em duas linhas e cresce para cima, sem encostar nas bordas
 	words.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	words.vertical_alignment = VERTICAL_ALIGNMENT_BOTTOM
 	words.offset_left = 90.0
 	words.offset_right = -90.0
 	words.offset_top = -200.0
-	who = _line("— " + speaker, 22, COLOR_WHO, -106.0)
+	who = _line("— " + Lang.t(speaker), 22, COLOR_WHO, -106.0)
 
 func _line(text: String, size: int, color: Color, top: float) -> Label:
 	var label := Label.new()

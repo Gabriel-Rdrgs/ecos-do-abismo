@@ -6,15 +6,14 @@ Para refazer a capa e a faixa: `python3 tools/art/build_itch.py`.
 ## Antes de publicar
 1. **ElevenLabs:** a central de ajuda deles diz que o plano gratuito **não** tem licença comercial. Se os sons ou as vozes foram gerados nele, publique sem doações até resolver isso. Confirme em qual plano cada lote foi gerado e o que vale para sons antigos: https://elevenlabs.io/docs/help-center/legal/can-i-publish-the-content-i-generate-on-the-platform
 2. **Google (Gemini e Flow):** confira nos termos o uso comercial do seu plano e guarde a data em que leu.
-3. **Fim da demo:** decidir o que acontece depois do Cristal Vivo (hoje o jogo continua aberto, sem aviso de fim).
-4. Testar o `.exe` num computador que nunca abriu o projeto, em jogo novo, do começo ao fim.
+3. Testar o `.exe` num computador que nunca abriu o projeto, em jogo novo, do começo ao fim.
 
 ## Campos do formulário (Create new project)
 | Campo | O que pôr |
 |---|---|
 | Title | `Ecos do Abismo` |
 | Project URL | `ecos-do-abismo` |
-| Short description | `Metroidvânia souls-like em um mundo que esqueceu de si. Demo gratuita, em português.` |
+| Short description | `Metroidvânia souls-like em um mundo que esqueceu de si. Demo gratuita. PT-BR / English.` |
 | Classification | Games |
 | Kind of project | Downloadable |
 | Release status | In development |
@@ -23,7 +22,7 @@ Para refazer a capa e a faixa: `python3 tools/art/build_itch.py`.
 | Genre | Platformer (ou Action) |
 | Tags | `metroidvania`, `souls-like`, `2d`, `dark-fantasy`, `atmospheric`, `exploration`, `singleplayer`, `godot` |
 | AI generation disclosure | **Sim**: gráficos, som e código |
-| Languages | Portuguese (Brazil) |
+| Languages | Portuguese (Brazil), English |
 | Inputs | Keyboard, Xbox controller |
 | Average session | About a few hours |
 | Community | Comments |
@@ -43,6 +42,7 @@ Explore ruínas, uma vila de portas fechadas e cavernas onde os cristais ainda f
 - Três armas, magias e Memórias que mudam o jeito de lutar
 - Segredos, atalhos e personagens que lembram de você
 - Cerca de 3 horas na primeira vez (estimativa)
+- Em português e em inglês (o botão fica no canto do título)
 
 **Controles**
 
@@ -65,13 +65,49 @@ Explore ruínas, uma vila de portas fechadas e cavernas onde os cristais ainda f
 **Como o jogo é feito**
 Direção, criação e design: Gabriel Rodrigues. Em geral, os desenhos de referência e as melodias são meus, e uso IA para transformá-los em jogo: Google Gemini (sprites, animações, cenários e trilha), Google Flow (cenas em vídeo) e ElevenLabs (efeitos e vozes). O código é feito com auxílio do Claude. A música da Vila Cerrada é "Medieval: The Bard's Tale", de RandomMind (CC0). A lista completa está nos créditos do jogo.
 
-## Description (English, optional, below the Portuguese)
+## Description (English; to reach more people, put it above the Portuguese)
 
 **You are an Echo-Wanderer: what is left of someone, waking at the bottom of a world that forgot itself.**
 
-A 2D metroidvania with souls-like combat. This free demo has four connected areas, four bosses, three weapons, spells and plenty of secrets, about 3 hours on a first run (estimate). **The game is currently in Brazilian Portuguese only.** Windows, keyboard or Xbox controller.
+Explore ruins, a village of closed doors and caverns where the crystals still speak. Learn the rhythm of every enemy. Die, go back, and recover what you left behind.
+
+**In this demo**
+- Four connected areas: the Ashen Ruins, the Sanctuary of Souls, the Shuttered Village and the Crystal Caverns
+- Four bosses, each with its own music
+- Three weapons, spells and Memories that change how you fight
+- Secrets, shortcuts and characters who remember you
+- About 3 hours on a first run (estimate)
+- English and Brazilian Portuguese (switch in the corner of the title screen)
+
+**Controls**
+
+| Action | Keyboard | Controller |
+|---|---|---|
+| Jump | Space | A |
+| Attack / heavy attack | J / L | RB / RT |
+| Dash | Shift | LT |
+| Parry | U | LB |
+| Spell | K | B |
+| Use item (heal) | Q | X |
+| Interact and rest | E | Y |
+| Inventory and map | Tab | Select |
+| Pause | Esc | Start |
+
+**How to install:** download the `.zip`, extract it and open `EcosDoAbismo.exe`. Windows may show "Windows protected your PC" because the game is not digitally signed: click *More info*, then *Run anyway*.
+
+**In development.** Tell me in the comments where you got stuck, what felt unfair and which boss you liked most.
 
 Directed, created and designed by Gabriel Rodrigues. Most reference drawings and melodies are my own; generative AI turns them into game assets: Google Gemini (sprites, animation, backgrounds, soundtrack), Google Flow (video scenes) and ElevenLabs (sound effects, voices). Code written with help from Claude.
 
+## Site próprio (`site/`)
+O itch.io não aceita HTML, CSS ou JavaScript próprios na descrição do jogo. Por isso a página animada é um **site à parte**, com um botão que leva ao itch.io.
+- **Ver:** abra `site/index.html` no navegador (não precisa de servidor).
+- **Ligar o botão:** cole o endereço do jogo em `site/config.js`. Vazio, o botão do fim diz "Demo em breve".
+- **Publicar:** a pasta `site/` inteira vai para uma hospedagem de site estático (GitHub Pages, Netlify, Cloudflare Pages).
+- **Mudar textos:** português em `site/index.html`, inglês e listas em `site/textos.js`.
+- **Refazer as imagens e músicas:** `python3 tools/site/build_site.py --som`.
+
 ## Mensagem da doação
 > A demo é gratuita. Se ela ficou com você, uma doação ajuda a construir a próxima área.
+>
+> This demo is free. If it stayed with you, a donation helps build the next area.

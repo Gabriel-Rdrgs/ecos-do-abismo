@@ -178,10 +178,16 @@ func _build_layout() -> void:
 
 	# Lista de faixas (esquerda)
 	var list := VBoxContainer.new()
-	list.position = Vector2(120, 110)
-	list.size = Vector2(380, 440)
+	list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	# a lista é maior que a tela: rola sozinha até a música escolhida, sem passar por cima do Voltar
+	var scroll := ScrollContainer.new()
+	scroll.position = Vector2(120, 104)
+	scroll.size = Vector2(400, 440)
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	scroll.follow_focus = true
+	add_child(scroll)
 	list.add_theme_constant_override("separation", 8)
-	add_child(list)
+	scroll.add_child(list)
 	for i in SoundtrackData.count():
 		var button := Button.new()
 		button.text = str(SoundtrackData.track(i)["title"])

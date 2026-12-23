@@ -25,6 +25,7 @@
 [ext_resource type="Script" path="res://scripts/world/vision_trigger.gd" id="23_2gie7"]
 [ext_resource type="Resource" path="res://data/cutscenes/visao_cavernas.tres" id="24_g6w8e"]
 [ext_resource type="Script" path="res://scripts/world/cavernas_reward.gd" id="25_dwv0g"]
+[ext_resource type="Script" path="res://scripts/world/demo_ending.gd" id="60_demo"]
 [ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="26_fsw6k"]
 [ext_resource type="Script" path="res://scripts/player/player.gd" id="27_67xcs"]
 [ext_resource type="Script" path="res://scripts/player/player_stats.gd" id="28_3dleb"]
@@ -232,6 +233,9 @@ script = ExtResource("25_dwv0g")
 boss_path = NodePath("../Enemies/CristalVivo")
 reward_paths = Array[NodePath]([NodePath("../Items/Garra"), NodePath("../Items/FragmentoDaChama2"), NodePath("../Hints/Dica0"), NodePath("../LuzDaQueda")])
 after_paths = Array[NodePath]([NodePath("../Visao")])
+
+[node name="FimDaDemo" type="Node" parent="."]
+script = ExtResource("60_demo")
 
 [node name="PlayerSpawn" type="Marker2D" parent="." unique_id=1734913203]
 position = Vector2(1488, 495)

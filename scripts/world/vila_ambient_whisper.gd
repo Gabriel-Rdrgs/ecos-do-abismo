@@ -52,7 +52,7 @@ func _show_whisper() -> void:
 	var pool := lines_after if (not after_flag.is_empty() and GameManager.has_flag(after_flag) and lines_after.size() > 0) else lines_before
 	if pool.is_empty():
 		return
-	_label.text = "“" + pool[posmod(_idx, pool.size())] + "”"
+	_label.text = "“" + Lang.t(pool[posmod(_idx, pool.size())]) + "”"
 	_idx += 1
 	_cooldown_left = cooldown
 	_label.visible = true

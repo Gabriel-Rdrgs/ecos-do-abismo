@@ -53,7 +53,13 @@ offset_bottom = 500.0
 grow_horizontal = 2
 theme_override_constants/separation = 40
 
-[node name="List" type="VBoxContainer" parent="Columns"]
+[node name="Scroll" type="ScrollContainer" parent="Columns"]
+custom_minimum_size = Vector2(396, 0)
+layout_mode = 2
+follow_focus = true
+horizontal_scroll_mode = 0
+
+[node name="List" type="VBoxContainer" parent="Columns/Scroll"]
 custom_minimum_size = Vector2(380, 0)
 layout_mode = 2
 theme_override_constants/separation = 6

@@ -8,6 +8,6 @@ script = ExtResource("1_item")
 id = "lasca_de_ambar"
 display_name = "Lasca de Âmbar"
 icon = ExtResource("2_icon")
-description = "Item do cinto. Apertada contra a runa do peito, cura 150 de vida (mais com o Coração de Âmbar). Levar dano no meio interrompe, e a lasca se perde. As lascas voltam ao descansar numa Âncora."
+description = "Item do cinto. Apertada contra a runa do peito, cura 30% da vida máxima (mais com o Coração de Âmbar). Levar dano no meio interrompe, e a lasca se perde. As lascas voltam ao descansar numa Âncora e, aos poucos, com o dano que você causa."
 lore = "Seiva dos Colossos, endurecida em séculos de silêncio. Guarda o calor de um corpo que já não existe, e o empresta a quem ainda tem um."
 category = 0

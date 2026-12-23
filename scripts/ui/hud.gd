@@ -231,4 +231,4 @@ func _on_active_spell_changed(spell: MemoryData, player: Player) -> void:
 		spell_label.text = ""
 		return
 	var can_switch := player.memories.equipped_spells().size() > 1
-	spell_label.text = spell.display_name + ("  [R]" if can_switch else "")
+	spell_label.text = Lang.t(spell.display_name) + ("  [R]" if can_switch else "")

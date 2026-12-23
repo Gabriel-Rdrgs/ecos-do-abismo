@@ -343,7 +343,7 @@ func _play_video(layer: Dictionary, t: float) -> void:
 func _shot_length(shot: CutsceneShot) -> float:
 	if shot.text.is_empty():
 		return shot.duration
-	var last := shot.text.split("\n")[-1]
+	var last := Lang.t(shot.text).split("\n")[-1]
 	return maxf(shot.duration, _line_starts(shot)[-1] + LINE_FADE + maxf(MIN_READ, last.length() / READ_SPEED))
 
 ## O instante em que cada linha do texto começa a surgir.
@@ -351,7 +351,7 @@ func _line_starts(shot: CutsceneShot) -> PackedFloat32Array:
 	var starts := PackedFloat32Array()
 	var at := shot.text_at
 	var i := 0
-	for line: String in shot.text.split("\n"):
+	for line: String in Lang.t(shot.text).split("\n"):
 		if i < shot.line_times.size():
 			at = shot.line_times[i]
 		starts.append(at)
@@ -442,7 +442,7 @@ func _set_text(shot: CutsceneShot) -> void:
 	_text_box.size = Vector2(960, 220) if big else Vector2(840, 116)
 	_text_box.alignment = BoxContainer.ALIGNMENT_CENTER if big else BoxContainer.ALIGNMENT_BEGIN
 	_text_box.add_theme_constant_override("separation", 14 if big else 5)
-	for line: String in shot.text.split("\n", false):
+	for line: String in Lang.t(shot.text).split("\n", false):
 		var l := _label(38 if big else 23, HORIZONTAL_ALIGNMENT_CENTER, _text_box)
 		if big:
 			l.add_theme_font_override("font", BOLD_FONT)

@@ -32,16 +32,17 @@ var _extras_button: Button
 var _slots_overlay: Control
 var _slots_list: VBoxContainer
 var _pending_delete_slot: int = 0
+var _language_button: Button
 
 func _ready() -> void:
 	_slots_button = Button.new()
 	_slots_button.name = "SlotsButton"
-	_slots_button.text = "Selecionar Save"
+	_slots_button.text = Lang.t("Selecionar Save")
 	menu_box.add_child(_slots_button)
 	menu_box.move_child(_slots_button, new_game_button.get_index())
 	_extras_button = Button.new()
 	_extras_button.name = "ExtrasButton"
-	_extras_button.text = "Extras"
+	_extras_button.text = Lang.t("Extras")
 	menu_box.add_child(_extras_button)
 	menu_box.move_child(_extras_button, credits_button.get_index())
 
@@ -58,10 +59,32 @@ func _ready() -> void:
 	AudioManager.play_ambience(&"titulo", 3.0) # o vento das Ruínas já sopra no título, com a música dele (M9)
 
 	_build_slots_panel()
+	_build_language_button()
 
 	fade.color.a = 1.0
 	fade.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	create_tween().tween_property(fade, "color:a", 0.0, fade_in_time)
+
+## Canto de baixo, à direita: mostra a OUTRA língua, escrita nela mesma. Trocar recarrega o título já traduzido.
+func _build_language_button() -> void:
+	_language_button = Button.new()
+	_language_button.name = "LanguageButton"
+	_language_button.text = Lang.NAMES[Lang.other()]
+	_language_button.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+	_language_button.flat = true
+	_language_button.add_theme_font_size_override("font_size", 18)
+	_language_button.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_RIGHT, Control.PRESET_MODE_MINSIZE, 20)
+	_language_button.grow_horizontal = Control.GROW_DIRECTION_BEGIN
+	_language_button.grow_vertical = Control.GROW_DIRECTION_BEGIN
+	_language_button.pressed.connect(_on_language_pressed)
+	add_child(_language_button)
+	move_child(_language_button, _slots_overlay.get_index())
+	quit_button.focus_neighbor_right = quit_button.get_path_to(_language_button)
+	_language_button.focus_neighbor_left = _language_button.get_path_to(quit_button)
+
+func _on_language_pressed() -> void:
+	Lang.choose(Lang.other())
+	get_tree().reload_current_scene()
 
 func _unhandled_input(event: InputEvent) -> void:
 	if _slots_overlay != null and _slots_overlay.visible and event.is_action_pressed("ui_cancel"):
@@ -166,7 +189,7 @@ func _build_slots_panel() -> void:
 	panel.add_child(col)
 
 	var title := Label.new()
-	title.text = "ESCOLHER SAVE"
+	title.text = Lang.t("ESCOLHER SAVE")
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	title.add_theme_font_override("font", BOLD_FONT)
 	title.add_theme_font_size_override("font_size", 28)
@@ -183,7 +206,7 @@ func _build_slots_panel() -> void:
 	col.add_child(_slots_list)
 
 	var back_btn := Button.new()
-	back_btn.text = "Voltar"
+	back_btn.text = Lang.t("Voltar")
 	back_btn.pressed.connect(_close_slots_panel)
 	col.add_child(back_btn)
 
@@ -243,28 +266,28 @@ func _rebuild_slot_cards() -> void:
 			first_focus = play_btn
 
 		if info["exists"]:
-			header.text = "Slot %d — %s" % [s, str(info["area"])]
+			header.text = Lang.t("Slot %d — %s") % [s, Lang.t(str(info["area"]))]
 			header.add_theme_color_override("font_color", TEXT_LIGHT)
 			var dt := _format_time(int(info["saved_at"]))
 			var played := float(info["play_time"])
-			sub.text = "Nível %d  ·  %d Eco%s%s" % [int(info["level"]), int(info["eco"]),
+			sub.text = Lang.t("Nível %d  ·  %d Eco%s%s") % [int(info["level"]), int(info["eco"]),
 				("  ·  " + PlayLog.short_clock(played)) if played > 0.0 else "", ("  ·  " + dt) if not dt.is_empty() else ""]
-			play_btn.text = "Jogar"
+			play_btn.text = Lang.t("Jogar")
 			play_btn.pressed.connect(_fade_out_then.bind(_continue_slot.bind(s)))
 			row.add_child(play_btn)
 
 			var del_btn := Button.new()
 			del_btn.custom_minimum_size = Vector2(96, 36)
-			del_btn.text = "Confirmar?" if _pending_delete_slot == s else "Apagar"
+			del_btn.text = Lang.t("Confirmar?") if _pending_delete_slot == s else Lang.t("Apagar")
 			if _pending_delete_slot == s:
 				del_btn.add_theme_color_override("font_color", DANGER)
 			del_btn.pressed.connect(_on_delete_slot_pressed.bind(s))
 			row.add_child(del_btn)
 		else:
-			header.text = "Slot %d — Espaço Vazio" % s
+			header.text = Lang.t("Slot %d — Espaço Vazio") % s
 			header.add_theme_color_override("font_color", TEXT_MUTED)
-			sub.text = "Iniciar nova jornada neste espaço"
-			play_btn.text = "Novo Jogo"
+			sub.text = Lang.t("Iniciar nova jornada neste espaço")
+			play_btn.text = Lang.t("Novo Jogo")
 			play_btn.pressed.connect(_fade_out_then.bind(_start_new_game_in_slot.bind(s)))
 			row.add_child(play_btn)
 

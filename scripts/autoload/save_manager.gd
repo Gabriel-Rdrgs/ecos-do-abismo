@@ -21,6 +21,7 @@ const OLDEST_LOADABLE_VERSION: int = 2
 var current_slot: int = 1
 
 func _ready() -> void:
+	Lang.load_and_apply() # o 1º autoload: antes de qualquer texto aparecer
 	_load_last_slot()
 
 func set_slot(slot: int) -> void:

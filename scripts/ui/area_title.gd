@@ -30,7 +30,7 @@ func _build(title: String, subtitle: String) -> void:
 	_box.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_box.modulate.a = 0.0
 	add_child(_box)
-	var name_label := _label(title.to_upper(), 40, TEXT, 120)
+	var name_label := _label(Lang.t(title).to_upper(), 40, TEXT, 120)
 	name_label.add_theme_font_override("font", BOLD_FONT)
 	name_label.add_theme_constant_override("outline_size", 8)
 	if not subtitle.is_empty():

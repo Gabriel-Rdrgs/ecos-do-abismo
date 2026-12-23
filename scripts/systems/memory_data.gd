@@ -65,7 +65,7 @@ func meets_requirements(stats: PlayerStats) -> bool:
 func requirement_text() -> String:
 	var parts: Array[String] = []
 	if required_intelligence > 0:
-		parts.append("INT %d" % required_intelligence)
+		parts.append(Lang.t("INT %d") % required_intelligence)
 	if required_faith > 0:
-		parts.append("FÉ %d" % required_faith)
+		parts.append(Lang.t("FÉ %d") % required_faith)
 	return " · ".join(parts)

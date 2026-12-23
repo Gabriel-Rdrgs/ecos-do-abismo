@@ -116,7 +116,7 @@ static func _body_font_size(data: LoreData) -> int:
 	if data == null:
 		return 19
 	for size: int in range(19, 14, -1):
-		if _chrome_height(data) + _text_height(data.text, size) <= MAX_PANEL_H:
+		if _chrome_height(data) + _text_height(Lang.t(data.text), size) <= MAX_PANEL_H:
 			return size
 	return 15
 
@@ -124,7 +124,7 @@ static func _body_font_size(data: LoreData) -> int:
 static func _panel_size(data: LoreData) -> Vector2:
 	if data == null:
 		return PANEL_SIZE
-	var need := _chrome_height(data) + _text_height(data.text, _body_font_size(data)) + 12.0
+	var need := _chrome_height(data) + _text_height(Lang.t(data.text), _body_font_size(data)) + 12.0
 	return Vector2(PANEL_SIZE.x, clampf(need, PANEL_SIZE.y, MAX_PANEL_H))
 
 func _label(text: String, size: int, color: Color) -> Label:

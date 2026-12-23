@@ -57,11 +57,11 @@ func is_equipped(id: String) -> bool:
 func equip_block_reason(id: String) -> String:
 	var data := MemoryCatalog.find(id)
 	if data == null:
-		return "Memória desconhecida."
+		return Lang.t("Memória desconhecida.")
 	if not data.meets_requirements(player.stats):
-		return "Requer %s." % data.requirement_text()
+		return Lang.t("Requer %s.") % data.requirement_text()
 	if used_slots() + data.slot_cost > capacity():
-		return "Sem espaço de memória."
+		return Lang.t("Sem espaço de memória.")
 	return ""
 
 ## Multiplicador de um efeito de relíquia (1.0 se nenhuma equipada o tem).

@@ -43,6 +43,7 @@ godot --headless --path . --export-release "Windows Desktop" build/windows/EcosD
 - Controles: teclado (J ataca, K magia, Espaço pula, E interage, Esc pausa) ou controle de Xbox.
 
 ## Publicar no itch.io
+Antes de exportar, confira o inglês: `python3 tools/i18n/textos.py` (0 sem tradução).
 Textos, imagens, configuração e o que conferir antes: `docs/04_production/itch/pagina_itch.md`.
 
 ## Ícone

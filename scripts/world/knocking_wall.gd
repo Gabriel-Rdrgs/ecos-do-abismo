@@ -163,14 +163,14 @@ func _speak() -> void:
 		return
 	var house := LostVagantes.house(lost_id)
 	NpcVoice.say(self, "vagante_perdido", LostVagantes.words(lost_id))
-	LastEchoWords.show_text(player, LostVagantes.words(lost_id), "Quem é da casa %d" % house)
+	LastEchoWords.show_text(player, LostVagantes.words(lost_id), Lang.t("Quem é da casa %d") % house)
 	get_tree().call_group("rest_menu", "show_banner", "Três Batidas", "Na Vila, uma janela se acendeu: casa %d" % house)
 
 func _on_body_entered(body: Node2D) -> void:
 	if body is Player:
 		_player = body as Player
 		if step == Step.WAITING:
-			prompt.show_text("Bater", true)
+			prompt.show_text(Lang.t("Bater"), true)
 
 func _on_body_exited(body: Node2D) -> void:
 	if body == _player:

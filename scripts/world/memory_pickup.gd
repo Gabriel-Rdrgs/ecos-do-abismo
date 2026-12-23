@@ -41,12 +41,12 @@ func _on_body_entered(body: Node2D) -> void:
 	var subtitle: String
 	if memory_id == "":
 		player.memories.add_slot()
-		title = "Fragmento de Memória"
-		subtitle = "+1 espaço de memória"
+		title = Lang.t("Fragmento de Memória")
+		subtitle = Lang.t("+1 espaço de memória")
 	else:
 		player.memories.learn(memory_id)
-		title = "Nova memória: %s" % MemoryCatalog.find(memory_id).display_name
-		subtitle = "Equipe numa Âncora de Eco"
+		title = Lang.t("Nova memória: %s") % Lang.t(MemoryCatalog.find(memory_id).display_name)
+		subtitle = Lang.t("Equipe numa Âncora de Eco")
 	GameManager.register_collected(self, player)
 	set_deferred("monitoring", false)
 	var seq := ItemGetSequence.play(self, visual, player, Color(0.55, 1.0, 0.95), PICKUP_VFX)

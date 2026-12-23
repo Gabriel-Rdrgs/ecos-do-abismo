@@ -212,7 +212,7 @@ func _listen(echo_id: String) -> void:
 	_caption_tween.tween_property(_caption, "modulate:a", 0.0, fade_time * _caption.modulate.a)
 	if echo_id != "":
 		_caption_tween.tween_callback(func() -> void:
-			words.text = "\"%s\"" % LastEchoes.words(echo_id)
-			who.text = "— " + LastEchoes.who(echo_id)
+			words.text = "\"%s\"" % Lang.t(LastEchoes.words(echo_id))
+			who.text = "— " + Lang.t(LastEchoes.who(echo_id))
 			_caption.position.x = _candles[ORDER[lit.find(echo_id)]].position.x)
 		_caption_tween.tween_property(_caption, "modulate:a", 1.0, fade_time)

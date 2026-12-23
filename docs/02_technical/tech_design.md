@@ -613,6 +613,15 @@ Roteiro e texto: `docs/01_game_design/roteiro_cutscenes.md`; prompts das artes: 
 
 ---
 
+### Idiomas (`Lang`, `assets/i18n/en.po`)
+- O português é o texto original (nas cenas, nos `.tres` e nos scripts) e serve de chave; o inglês fica no `en.po`.
+- Texto inteiro num Label/Button: o Godot traduz sozinho. Texto montado, em maiúsculas ou desenhado: `Lang.t()` em cada pedaço, antes de montar.
+- **Texto novo ou mudado:** rode `python3 tools/i18n/textos.py --completa`, traduza as linhas vazias no `en.po` e rode de novo sem `--completa` (tem de dar 0 sem tradução). Mudar uma vírgula no português já muda a chave.
+- `Lang.load_and_apply()` roda no `SaveManager` (1º autoload). No editor o padrão é português; a escolha do título fica em `user://configuracoes.cfg`. Se o editor estiver em inglês, os testes que leem textos falham: volte para o português no título.
+
+### Fim da demonstração (`DemoEnding`, `CreditsScreen.open_over_game`)
+- O nó `FimDaDemo` da K7 espera a `Visao` acabar e abre os créditos por cima do jogo pausado. Quando o Pântano abrir, apague o nó e o trecho dele em `tools/levels/build_cavernas.gd`.
+
 ## Collision Layers (configuração atual)
 
 | Layer nº | Valor | Uso |

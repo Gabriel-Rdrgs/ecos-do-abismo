@@ -2,6 +2,17 @@
 
 ## [Unreleased]
 
+### Site do jogo (23/12)
+- `site/`: página animada (WebGL) em português e inglês. O mundo está cinza; a luz do visitante devolve a cor, e ela se perde de novo. O Vagante anda pelas Âncoras conforme a página rola (J golpeia, K lança o Dardo). Quatro áreas, quatro chefes com música, memórias, controles e créditos.
+
+### Jogo em inglês (23/12)
+- Todos os textos (836) em `assets/i18n/en.po`. O jogo abre no idioma do computador (português ou inglês) e o botão no canto do título troca; a escolha fica guardada.
+- Ferramenta `tools/i18n/textos.py` (mostra o que falta traduzir) e teste `tests/lang_check.gd` (percorre as telas em inglês procurando português).
+- Corrigido no caminho: a Lasca de Âmbar dizia curar 150 (cura 30% da vida máxima); as listas de Memórias e de músicas saíam da tela quando cresciam e agora rolam.
+
+### Fim da demonstração (23/12)
+- Depois da visão das Cavernas: "Fim da demonstração", créditos (Esc pula) e volta ao mesmo lugar, com o jogo salvo. Uma vez por jogo. Teste: `tests/demo_ending_check.gd`.
+
 ### Descrições dos atributos em dia (23/12)
 - Os seis textos da Âncora dizem o que cada atributo faz hoje (armas diferentes, magias, ritos). A prévia mostra o dano da **arma na mão**, não mais sempre o da espada.
 
