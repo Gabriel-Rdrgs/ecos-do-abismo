@@ -8,6 +8,7 @@
 - **Lodo e chapéus:** o lodo não aceita pogo; no Brejo, dois chapéus de cogumelo levam pelo lodo largo.
 - **Segredos e caminhos:** porta de um lado só da Lagoa para a cripta da Torre (o círculo), Âncora escondida e Lasca de Eco no Canal, Último Eco no nicho da chaminé (Garra) e na cova sob a névoa (depois do Rei), armário das Três Batidas no dormitório, os dois anéis do Pulo Duplo no Charco.
 - `conferir_alcance.py` agora simula o pogo nos chapéus; a física do player é a mesma de 21/12.
+- **Prompts de arte e som:** `prompts_arte_pantano.md` (gerado por `tools/levels/pantano/gerar_prompts_arte.py`: materiais, fundo com o livro de pedra, peças, os seis inimigos com o Rei e a coroa solta, ícones e o Pulo Duplo nas três armas, cada um dizendo o que anexar) e a seção PA do `prompts_audio.md` (respiração, lodo, chapéus, inimigos, Rei e a música M7).
 
 ### Escuta: parar para ouvir (23/12)
 - Em 11 lugares das quatro áreas, quem fica **parado por 2 segundos** ouve um pedaço de conversa que ficou ali. A música abaixa, entra um sussurro e as falas aparecem uma a uma. Andar, atacar ou apanhar corta; dá para ouvir de novo.
