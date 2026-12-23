@@ -7,33 +7,54 @@ Hoje ela usa a folha da Liriel recolorida, um poste com lanterna, três ícones 
 próprio, e o martelo se ouve antes de se ver quem bate. O desenho é nosso: brasa de **âmbar**, bigorna de **cristal**, martelo de
 face teal. A história não muda: ela não molda metal, ela emenda e afina o eco da arma.
 
+**Visual novo (23/12; o primeiro resultado não agradou ao dev).** A Marta antiga era "ferreira robusta de avental": serve em qualquer jogo.
+A Liriel e a Elowen funcionam porque cada uma tem **silhueta só dela**, **um brilho só** e **algo que não é deste mundo**. A Marta agora:
+- **uns trinta anos**, alta e esguia, cabelo preto comprido com as pontas cor de cinza;
+- **o braço direito de cristal**, quebrado e remontado, com as rachaduras preenchidas de **ouro gasto**. É a fala dela em forma de corpo:
+  "Rachadura não se tampa. Se preenche.";
+- **um manto de lascas** nas costas: as sobras dos cortes que ela fez. Ela carrega o que cortou.
+
 **Ordem:** uma conversa para a personagem (MT1 a MT4), outra para a forja (MF1 a MF4) e os ícones (MT5) em qualquer uma. Anexe em
-**todos** os pedidos `assets/source/ecovagante_referencia_01.jpg` (o estilo). Do MT2 ao MT4, anexe também a MT1 pronta; do MF2 ao
+**todos** os pedidos `assets/source/ecovagante_referencia_01.jpg` (o estilo). Nos da personagem, anexe também
+`assets/source/liriel/liriel_referencia.jpg` e `assets/source/elowen/elowen_referencia.jpg`. Do MT2 ao MT4, mais a MT1 nova; do MF2 ao
 MF4, a MF1 pronta. Salve em `assets/source/marta/` com o nome do título. Se for gerar só um pouco agora: **MT1, MT2, MF1 e MF2**.
 
 # Personagem
 
 ## MT1. `marta_referencia` (folha de referência)
+Comece numa **conversa nova**: na antiga, o gerador tende a repetir a Marta anterior. Só siga para a MT2 quando gostar desta. Se o braço
+vier como armadura, responda: `The arm is not armor. It is her own arm, made of cracked translucent crystal, repaired with gold.`
 ```
 STYLE GUIDE — "Ecos do Abismo", a 2D side-scrolling dark fantasy metroidvania (soulslike).
 Match the attached reference of the main character EXACTLY in rendering: dark ink outlines, muted desaturated painterly
 colors, textured hand-painted shading with deep shadows, tattered and frayed cloth, worn materials.
 Mood: ruin, melancholy, mystery, corrupted spirituality. NOT clean medieval fantasy, NOT cartoonish, NOT anime,
 NOT cute, NOT warm saturated colors.
+The attached sheets of Liriel and Elowen are from the SAME game: match their line weight, elegant elongated proportions, layered
+ragged clothing and level of detail. She must look like she stands beside them, without copying their clothes or faces.
 Palette (base): cold ash greys, faded black, desaturated grey-green, aged off-white, worn tarnished gold, dark mineral brown.
 Lighting: neutral, even, from upper left. No dramatic background lighting.
 Readability over detail. The silhouette must read clearly at small size in pure side view.
 
-THE CHARACTER — Marta, the Tuner: a sturdy woman in her late fifties, once a cutter of memories, who now mends broken weapons.
-Broad shoulders, strong forearms, tired steady face, short ash-grey hair tied under a slate-grey cloth. A heavy, scorched
-dark-brown leather apron over a faded grey-green work dress with rolled sleeves. Her fingers are wrapped in thin strips of old
-linen, with faint teal light in small cracks on her knuckles, like veins of repaired crystal. A tool roll hangs on her belt.
-Her tool is a short, heavy hammer: dark iron head with a teal crystal face, worn wooden handle. No armour, no halo, no magic aura.
+THE CHARACTER (keep identical in every image): "Marta, the Tuner", a tall, lean adult woman of about thirty, once a cutter of
+memories, who now mends what broke. Sharp, quiet face, high cheekbones, light-brown skin dusted with ash, dark tired eyes that look
+as if she is listening. Long black hair, uneven, tied high and falling down her back, its last third turned ash-white.
+HER RIGHT ARM, from the shoulder to the fingertips, IS MADE OF CRYSTAL: dull translucent teal, shattered long ago and put back
+together piece by piece, every crack filled with thin seams of worn GOLD. A faint teal light sleeps inside it (the only glow on her).
+She wears a long, narrow, high-collared sleeveless coat of faded black leather and charcoal cloth, split at the sides, with scorched,
+frayed edges almost touching the ground; a faded rust-brown sash; dark wrapped boots. Her left arm is wrapped in grey cloth.
+From her shoulders, down her back, hangs a MANTLE OF SHARDS: rows of small dull crystal splinters tied on threads, uneven lengths,
+like a ragged cape of silent chimes. Her hammer has a long thin dark handle and a small heavy head of teal crystal bound in gold.
+Silhouette: tall and narrow, long tied hair, ragged fringe of shards behind her, long thin hammer.
+Practical, dignified, fully covered. NOT a typical blacksmith: no apron, no bulky body, no rolled sleeves, no headscarf.
+Standing height: about 245 px from feet to the top of the head.
 
-Create a character reference sheet (2048x1024): the same woman twice, full body, pure side view facing RIGHT. Left: standing
-upright, the hammer hanging from her right hand. Right: working, feet apart, leaning slightly forward, the hammer raised to
-shoulder height, her other hand held low in front of her as if steadying a blade. Do not draw the blade or the anvil.
-Same scale. Solid flat magenta background (#FF00FF). No text, no shadows on the ground.
+Create a character reference sheet, 3 images side by side, same scale (each 512x512, total 1536x512):
+1) pure side view facing RIGHT, standing, the crystal arm nearest to the viewer, the hammer held low in the crystal hand, its head
+near the ground;
+2) the same pose as a flat solid dark silhouette only (to check readability);
+3) three-quarter front view to show the face, the crystal arm with its gold seams, the high collar and the mantle of shards behind.
+Solid flat magenta background (#FF00FF). No text, no shadows on the ground.
 ```
 
 ## MT2. `marta_martelando_tira` (6 quadros: longe do jogador)
@@ -44,6 +65,8 @@ Match the attached reference of the main character EXACTLY in rendering: dark in
 colors, textured hand-painted shading with deep shadows, tattered and frayed cloth, worn materials.
 Mood: ruin, melancholy, mystery, corrupted spirituality. NOT clean medieval fantasy, NOT cartoonish, NOT anime,
 NOT cute, NOT warm saturated colors.
+The attached sheets of Liriel and Elowen are from the SAME game: match their line weight, elegant elongated proportions, layered
+ragged clothing and level of detail. She must look like she stands beside them, without copying their clothes or faces.
 Palette (base): cold ash greys, faded black, desaturated grey-green, aged off-white, worn tarnished gold, dark mineral brown.
 Lighting: neutral, even, from upper left. No dramatic background lighting.
 Readability over detail. The silhouette must read clearly at small size in pure side view.
@@ -53,17 +76,25 @@ scale in EVERY frame. The feet (or knees, or stool) stand on the SAME ground lin
 bottom edge of the frame. The character stays horizontally centered in each frame. Everything stays fully inside the
 frame. Flat solid magenta (#FF00FF) background. No shadow on the ground, no text, no frame borders, no motion lines.
 
-THE CHARACTER — Marta, the Tuner: a sturdy woman in her late fifties, once a cutter of memories, who now mends broken weapons.
-Broad shoulders, strong forearms, tired steady face, short ash-grey hair tied under a slate-grey cloth. A heavy, scorched
-dark-brown leather apron over a faded grey-green work dress with rolled sleeves. Her fingers are wrapped in thin strips of old
-linen, with faint teal light in small cracks on her knuckles, like veins of repaired crystal. A tool roll hangs on her belt.
-Her tool is a short, heavy hammer: dark iron head with a teal crystal face, worn wooden handle. No armour, no halo, no magic aura.
+THE CHARACTER (keep identical in every image): "Marta, the Tuner", a tall, lean adult woman of about thirty, once a cutter of
+memories, who now mends what broke. Sharp, quiet face, high cheekbones, light-brown skin dusted with ash, dark tired eyes that look
+as if she is listening. Long black hair, uneven, tied high and falling down her back, its last third turned ash-white.
+HER RIGHT ARM, from the shoulder to the fingertips, IS MADE OF CRYSTAL: dull translucent teal, shattered long ago and put back
+together piece by piece, every crack filled with thin seams of worn GOLD. A faint teal light sleeps inside it (the only glow on her).
+She wears a long, narrow, high-collared sleeveless coat of faded black leather and charcoal cloth, split at the sides, with scorched,
+frayed edges almost touching the ground; a faded rust-brown sash; dark wrapped boots. Her left arm is wrapped in grey cloth.
+From her shoulders, down her back, hangs a MANTLE OF SHARDS: rows of small dull crystal splinters tied on threads, uneven lengths,
+like a ragged cape of silent chimes. Her hammer has a long thin dark handle and a small heavy head of teal crystal bound in gold.
+Silhouette: tall and narrow, long tied hair, ragged fringe of shards behind her, long thin hammer.
+Practical, dignified, fully covered. NOT a typical blacksmith: no apron, no bulky body, no rolled sleeves, no headscarf.
+Standing height: about 245 px from feet to the top of the head.
 
-Using the attached reference sheet, create a horizontal sprite strip of 6 frames (total 3072x512) of a WORKING loop: she hammers
-something in front of her at waist height. Do NOT draw the anvil or the blade; leave that space empty.
+Using the attached reference sheet, create a horizontal sprite strip of 6 frames (total 3072x512) of a WORKING loop: she tunes
+something in front of her at waist height, with slow, precise, almost ceremonial hammer blows. The crystal arm holds the hammer. Do NOT draw the anvil or the blade; leave that space empty.
 Frame 1: hammer resting low at waist height in front of her. Frame 2: hammer rising to her shoulder. Frame 3: hammer at its highest,
 body leaning back a little. Frame 4: the strike, arm straight, hammer head at waist height in front of her, body leaning forward.
-Frame 5: the hammer bounces up slightly. Frame 6: she pauses and tilts her head, listening to the ringing.
+Frame 5: the hammer bounces up slightly. Frame 6: she pauses, eyes closed, head tilted, listening to the
+ringing. The mantle of shards sways slightly, half a beat behind her body.
 The hammer lands on exactly the same point in frames 1 and 4. Feet never move.
 ```
 
@@ -74,6 +105,8 @@ Match the attached reference of the main character EXACTLY in rendering: dark in
 colors, textured hand-painted shading with deep shadows, tattered and frayed cloth, worn materials.
 Mood: ruin, melancholy, mystery, corrupted spirituality. NOT clean medieval fantasy, NOT cartoonish, NOT anime,
 NOT cute, NOT warm saturated colors.
+The attached sheets of Liriel and Elowen are from the SAME game: match their line weight, elegant elongated proportions, layered
+ragged clothing and level of detail. She must look like she stands beside them, without copying their clothes or faces.
 Palette (base): cold ash greys, faded black, desaturated grey-green, aged off-white, worn tarnished gold, dark mineral brown.
 Lighting: neutral, even, from upper left. No dramatic background lighting.
 Readability over detail. The silhouette must read clearly at small size in pure side view.
@@ -83,15 +116,23 @@ scale in EVERY frame. The feet (or knees, or stool) stand on the SAME ground lin
 bottom edge of the frame. The character stays horizontally centered in each frame. Everything stays fully inside the
 frame. Flat solid magenta (#FF00FF) background. No shadow on the ground, no text, no frame borders, no motion lines.
 
-THE CHARACTER — Marta, the Tuner: a sturdy woman in her late fifties, once a cutter of memories, who now mends broken weapons.
-Broad shoulders, strong forearms, tired steady face, short ash-grey hair tied under a slate-grey cloth. A heavy, scorched
-dark-brown leather apron over a faded grey-green work dress with rolled sleeves. Her fingers are wrapped in thin strips of old
-linen, with faint teal light in small cracks on her knuckles, like veins of repaired crystal. A tool roll hangs on her belt.
-Her tool is a short, heavy hammer: dark iron head with a teal crystal face, worn wooden handle. No armour, no halo, no magic aura.
+THE CHARACTER (keep identical in every image): "Marta, the Tuner", a tall, lean adult woman of about thirty, once a cutter of
+memories, who now mends what broke. Sharp, quiet face, high cheekbones, light-brown skin dusted with ash, dark tired eyes that look
+as if she is listening. Long black hair, uneven, tied high and falling down her back, its last third turned ash-white.
+HER RIGHT ARM, from the shoulder to the fingertips, IS MADE OF CRYSTAL: dull translucent teal, shattered long ago and put back
+together piece by piece, every crack filled with thin seams of worn GOLD. A faint teal light sleeps inside it (the only glow on her).
+She wears a long, narrow, high-collared sleeveless coat of faded black leather and charcoal cloth, split at the sides, with scorched,
+frayed edges almost touching the ground; a faded rust-brown sash; dark wrapped boots. Her left arm is wrapped in grey cloth.
+From her shoulders, down her back, hangs a MANTLE OF SHARDS: rows of small dull crystal splinters tied on threads, uneven lengths,
+like a ragged cape of silent chimes. Her hammer has a long thin dark handle and a small heavy head of teal crystal bound in gold.
+Silhouette: tall and narrow, long tied hair, ragged fringe of shards behind her, long thin hammer.
+Practical, dignified, fully covered. NOT a typical blacksmith: no apron, no bulky body, no rolled sleeves, no headscarf.
+Standing height: about 245 px from feet to the top of the head.
 
 Using the attached reference sheet, create a horizontal sprite strip of 3 frames (total 1536x512): she notices someone.
 Frame 1: leaning over her work, hammer low, only her eyes and head turned up. Frame 2: straightening her back, the hammer going down
-to her side. Frame 3: standing upright, facing RIGHT, hammer hanging from one hand, the other hand wiped on the apron.
+to her side. Frame 3: standing upright, facing RIGHT, the hammer
+resting upright beside her like a staff, the light in her crystal arm a little brighter.
 Same scale and ground line in every frame. Do not draw the anvil.
 ```
 
@@ -102,6 +143,8 @@ Match the attached reference of the main character EXACTLY in rendering: dark in
 colors, textured hand-painted shading with deep shadows, tattered and frayed cloth, worn materials.
 Mood: ruin, melancholy, mystery, corrupted spirituality. NOT clean medieval fantasy, NOT cartoonish, NOT anime,
 NOT cute, NOT warm saturated colors.
+The attached sheets of Liriel and Elowen are from the SAME game: match their line weight, elegant elongated proportions, layered
+ragged clothing and level of detail. She must look like she stands beside them, without copying their clothes or faces.
 Palette (base): cold ash greys, faded black, desaturated grey-green, aged off-white, worn tarnished gold, dark mineral brown.
 Lighting: neutral, even, from upper left. No dramatic background lighting.
 Readability over detail. The silhouette must read clearly at small size in pure side view.
@@ -111,15 +154,23 @@ scale in EVERY frame. The feet (or knees, or stool) stand on the SAME ground lin
 bottom edge of the frame. The character stays horizontally centered in each frame. Everything stays fully inside the
 frame. Flat solid magenta (#FF00FF) background. No shadow on the ground, no text, no frame borders, no motion lines.
 
-THE CHARACTER — Marta, the Tuner: a sturdy woman in her late fifties, once a cutter of memories, who now mends broken weapons.
-Broad shoulders, strong forearms, tired steady face, short ash-grey hair tied under a slate-grey cloth. A heavy, scorched
-dark-brown leather apron over a faded grey-green work dress with rolled sleeves. Her fingers are wrapped in thin strips of old
-linen, with faint teal light in small cracks on her knuckles, like veins of repaired crystal. A tool roll hangs on her belt.
-Her tool is a short, heavy hammer: dark iron head with a teal crystal face, worn wooden handle. No armour, no halo, no magic aura.
+THE CHARACTER (keep identical in every image): "Marta, the Tuner", a tall, lean adult woman of about thirty, once a cutter of
+memories, who now mends what broke. Sharp, quiet face, high cheekbones, light-brown skin dusted with ash, dark tired eyes that look
+as if she is listening. Long black hair, uneven, tied high and falling down her back, its last third turned ash-white.
+HER RIGHT ARM, from the shoulder to the fingertips, IS MADE OF CRYSTAL: dull translucent teal, shattered long ago and put back
+together piece by piece, every crack filled with thin seams of worn GOLD. A faint teal light sleeps inside it (the only glow on her).
+She wears a long, narrow, high-collared sleeveless coat of faded black leather and charcoal cloth, split at the sides, with scorched,
+frayed edges almost touching the ground; a faded rust-brown sash; dark wrapped boots. Her left arm is wrapped in grey cloth.
+From her shoulders, down her back, hangs a MANTLE OF SHARDS: rows of small dull crystal splinters tied on threads, uneven lengths,
+like a ragged cape of silent chimes. Her hammer has a long thin dark handle and a small heavy head of teal crystal bound in gold.
+Silhouette: tall and narrow, long tied hair, ragged fringe of shards behind her, long thin hammer.
+Practical, dignified, fully covered. NOT a typical blacksmith: no apron, no bulky body, no rolled sleeves, no headscarf.
+Standing height: about 245 px from feet to the top of the head.
 
 Using the attached reference sheet, create a horizontal sprite strip of 4 frames (total 2048x512) of a TALKING loop: she stands
-facing RIGHT, the hammer hanging from one hand. Frame 1: neutral. Frame 2: she raises her free hand, linen-wrapped, palm half open.
-Frame 3: she tilts her head, listening. Frame 4: her hand lowers, back to neutral. Feet do not move. Short, practical gestures.
+facing RIGHT, the hammer resting beside her like a staff. Frame 1: neutral. Frame 2: she raises her crystal hand, fingers half open, as if feeling
+a sound in the air.
+Frame 3: she tilts her head, listening. Frame 4: the crystal hand lowers, back to neutral. Feet do not move. Short, practical gestures.
 Do not draw the anvil.
 ```
 
@@ -255,7 +306,7 @@ O passo a passo é o das outras vozes (histórico do Git de `prompts_faltando.md
 e gere o áudio com o bloco 2 em *Text to Speech*. Sem duração: aqui quem manda é o texto.
 1. Descrição:
 ```
-A sturdy craftswoman in her late fifties with a low, dry, slightly rough voice. She speaks in short, plain, unhurried phrases, as if her hands were busy. Kind without showing it, perfect audio quality.
+A woman of about thirty with a low, calm, slightly husky voice. She speaks in short, plain, unhurried phrases, softly, as if she were listening to something else at the same time. Dry, precise, kind without showing it, perfect audio quality.
 ```
 
 2. Texto:

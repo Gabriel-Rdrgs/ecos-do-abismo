@@ -129,6 +129,8 @@ domina. As salas de teste entram junto com essas áreas.
   forte com as rachaduras preenchidas, não apagadas.
 - **A forja (dev, 23/12):** ela tem oficina de verdade: fornalha com brasa de **âmbar**, bigorna de **cristal** e um martelo que se
   ouve de longe. Continua sem moldar metal: aquece e bate para o eco da arma assentar. Prompts: `prompts_marta.md`, MF1 a MF4.
+- **Aparência (dev, 23/12: mais jovem e única):** uns trinta anos, alta e esguia. O **braço direito é de cristal**, quebrado e remontado
+  com as rachaduras preenchidas de ouro gasto; nas costas, um **manto de lascas**, as sobras do que ela cortou.
 - **Onde:** encontrada na Mina dos Lapidários (Cavernas, perto do K2), presa a uma culpa de ofício. Depois da quest
   dela, sobe ao Santuário e ocupa um lugar no hub.
 - **Mecânica:** cada arma tem **níveis de afinação** (+1 a +5). Cada nível pede **Lascas de Eco** (um material
