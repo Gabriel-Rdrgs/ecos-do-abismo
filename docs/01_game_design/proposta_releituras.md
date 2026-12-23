@@ -1,6 +1,7 @@
 # As Releituras da Elowen: enfrentar os chefes de novo (23/12)
 
-> **Estado: à espera da aprovação do dev.** Nada disto está no jogo. Nomes, números e falas são ponto de partida.
+> **Estado: guardada para o fim do jogo (dev, 23/12).** Vale a regra 1.26: só entra com o jogo principal completo, sem a
+> exceção do Guardião (seção 7). Nada disto está no jogo; golpes, números e falas ainda precisam da aprovação do dev.
 > Base: `diretrizes_hollow_knight.md` 1.8 e 1.26 ("Ecos dos Chefes", ideia já aprovada), 4.3 (dano de conteúdo opcional).
 
 ## 1. A ideia

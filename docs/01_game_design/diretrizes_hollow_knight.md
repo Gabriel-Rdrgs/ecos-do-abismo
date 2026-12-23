@@ -292,7 +292,8 @@ Os pilares estão em ordem de impacto para o nosso jogo agora.
   morte permanente e finais extras.
 - **Regra / ideias aprovadas para planejar mais tarde:** "Ecos dos Chefes" (revanches no Santuário, 1.8), a Trilha dos
   Penitentes (1.10), finais múltiplos (já no GDD) e um **modo opcional de vida única** liberado depois do primeiro
-  final. Nada disso entra antes do jogo principal estar completo.
+  final. Nada disso entra antes do jogo principal estar completo. Desenho das revanches, guardado (dev, 23/12):
+  `proposta_releituras.md`.
 
 ---
 
