@@ -304,7 +304,7 @@ Uma fase por sessão, nesta ordem. Fases 1 e 2: bateria completa antes do commit
 - [x] Escuta (1.24, 23/12): parar 2 s para ouvir, 11 conversas nas 4 áreas (`docs/01_game_design/proposta_escuta.md`)
 - [x] Sussurros próprios da Escuta (ES1 a ES3, do dev, 23/12)
 - [x] Sobrecarga de Memórias (1.7, 23/12): 1 espaço além do limite, dano recebido ×1,5
-- [ ] Temas musicais que voltam (1.23): tema do Eco-Vagante e tema do Abismo nas músicas das áreas
+- [ ] Temas musicais que voltam (1.23): proposta em `docs/01_game_design/proposta_temas_musicais.md`, esperando o dev
 - [ ] Dev: revisar os 4 bilhetes do Cálamo (`data/dialog/bilhete_*.tres`)
 - [x] Build mágica, o resto da família (22/12): Fôlego Arcano (K8), Coração de Eco (K6), Promessa do Parry (Cálamo da Vila); Sede Voraz e Eco Transbordante prontas, sem lugar ainda
 - [ ] **Releituras da Elowen** (enfrentar os chefes de novo): **guardada para o fim do jogo** (dev, 23/12), não começar antes; `docs/01_game_design/proposta_releituras.md`
@@ -379,7 +379,7 @@ Uma fase por sessão, nesta ordem. Fases 1 e 2: bateria completa antes do commit
 - [x] Relíquia Sede da Lâmina: golpe físico devolve mana (seção 5) — 22/12
 - [x] Marta, a Afinadora (23/12; `npcs_interativos.md` §1.5): encontro e quest nas Cavernas (Mina dos Lapidários), lugar no Santuário, afinação +1..+5 (`WeaponData` + `CombatCalculator`), item Lasca de Eco espalhado em lugares de backtracking
 - [x] Dev aprovou a Marta e os textos (23/12)
-- [ ] Dev: gerar a arte, a voz e os sons (`prompts_marta.md`)
+- [ ] Dev: gerar a arte, a forja, a voz e os sons (`prompts_marta.md`; a forja entrou em 23/12)
 - [ ] Lascas de Eco e Lascas Puras nas próximas áreas: hoje há 3 Lascas (uma por área) e nenhuma Pura; uma arma em +5 pede 10 e 1. Manter poucas e espalhadas; **Lasca Pura só no fim do jogo** (dev, 23/12)
 - [x] Decidir a proposta de NPCs que participam (`docs/01_game_design/npcs_interativos.md`): aprovada em 19/12
 - [ ] Cássia: teste nas Cavernas (luta interrompida na metade, flag de encontro)

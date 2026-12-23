@@ -127,6 +127,8 @@ domina. As salas de teste entram junto com essas áreas.
 - **A solução:** Marta não forja, ela **afina** o eco da arma. É uma ex-Lapidária dos Oráculos (os que cortavam
   memórias nas Cavernas) que hoje faz o contrário: **emenda o que quebrou**. Tema: **integrar**. A arma fica mais
   forte com as rachaduras preenchidas, não apagadas.
+- **A forja (dev, 23/12):** ela tem oficina de verdade: fornalha com brasa de **âmbar**, bigorna de **cristal** e um martelo que se
+  ouve de longe. Continua sem moldar metal: aquece e bate para o eco da arma assentar. Prompts: `prompts_marta.md`, MF1 a MF4.
 - **Onde:** encontrada na Mina dos Lapidários (Cavernas, perto do K2), presa a uma culpa de ofício. Depois da quest
   dela, sobe ao Santuário e ocupa um lugar no hub.
 - **Mecânica:** cada arma tem **níveis de afinação** (+1 a +5). Cada nível pede **Lascas de Eco** (um material
