@@ -135,6 +135,6 @@ func _run() -> void:
 		for file: String in DirAccess.get_files_at("res://scenes/world/" + area):
 			if file.ends_with(".tscn") and FileAccess.get_file_as_string("res://scenes/world/%s/%s" % [area, file]).contains('"%s"' % ID):
 				placed.append(file)
-	check(placed.is_empty(), "a Sede da Lâmina não está nas áreas de hoje (dev: mais para o fim do jogo) %s" % [placed])
+	check(placed.is_empty(), "a Sede da Lâmina não está nas áreas de hoje (dev: vem com o Vale dos Colossos) %s" % [placed])
 	print("FALHAS: %d" % fails)
 	quit(1 if fails > 0 else 0)

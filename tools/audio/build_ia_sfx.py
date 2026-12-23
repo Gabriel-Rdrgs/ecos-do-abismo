@@ -300,6 +300,13 @@ CUTS: dict[str, dict] = {
                      "ref": "rec_golem_death_1", "pad": 0.25},
     "ia_golem_espelhado_slam": {"src": "EG5_golem_espelhado_slam_v1.wav", "start": 0.0, "dur": 1.15, "hp": 0.0, "half_life": 0.0, "fade": 0.3,
                      "ref": "rec_golem_slam_2"},
+    # --- Escuta (ES1–ES3, ElevenLabs, 23/12; lote do dev). Vieram bem baixos: o pico em -1 dB nivela os três. ---
+    "ia_escuta_conversa": {"src": "ES1_escuta_conversa_v1.wav", "start": 0.0, "dur": 5.6, "hp": 0.0, "half_life": 0.0, "fade": 0.8,
+                     "ref": "rec_golem_shake_1"},
+    "ia_escuta_medo": {"src": "ES2_escuta_medo_v1.wav", "start": 0.0, "dur": 4.6, "hp": 0.0, "half_life": 0.0, "fade": 0.6,
+                     "ref": "rec_golem_shake_1"},
+    "ia_escuta_silencio": {"src": "ES3_escuta_silencio_v1.wav", "start": 0.0, "dur": 1.47, "hp": 0.0, "half_life": 0.0, "fade": 0.3,
+                     "ref": "rec_golem_shake_1"},
 }
 
 

@@ -129,7 +129,7 @@ que você citou); combina com o Dash, que vem da estátua do mesmo Colosso Veloz
 ### Rota principal (a que a maioria faz)
 1. **Ruínas** → Guardião → Dash → sobe ao **Santuário**.
 2. (Opcional, mas natural) **Vila Cerrada**: conhece Liriel, pega a chave do elevador, **vê a Ponte Partida** que não dá para atravessar.
-3. **Pântano** (rota segura) → Rei dos Esporos → **Pulo Duplo**. Na volta, a **Cripta do Limiar** das Ruínas já dá para alcançar (Coração de Âmbar).
+3. **Pântano** (rota segura) → Rei dos Esporos → **Pulo Duplo**. Na volta, a **Cripta do Limiar** das Ruínas já dá para alcançar (prêmio a definir: o Coração de Âmbar foi para as Cavernas em 23/12).
 4. **Cavernas de Cristal** → Cristal Vivo → **Garra**. *(Os passos 3 e 4 podem trocar de ordem.)*
 5. **Fortaleza da Lótus** (o Pulo Duplo abre a torre) → Senhor da Lótus → **Cálice**.
 6. **Cidade Afundada** → Arquivista → **Queda do Colosso**. *(Os passos 5 e 6 podem trocar de ordem.)*
@@ -153,7 +153,7 @@ As Ruínas ganham 4 lugares que **já aparecem agora** e só se alcançam muito 
 
 | Onde | O que o jogador vê agora | Abre com | O que tem |
 |---|---|---|---|
-| **Sala 3** (sacada atrás da porta trancada) | a sacada e uma passagem escura acima dela | Pulo Duplo | **Cripta do Limiar**: Coração de Âmbar; a Galeria da Cripta segue até um atalho de mão única para o Poço da Galeria (sala 6) |
+| **Sala 3** (sacada atrás da porta trancada) | a sacada e uma passagem escura acima dela | Pulo Duplo | **Cripta do Limiar**: prêmio a definir (era o Coração de Âmbar, que foi para as Cavernas em 23/12); a Galeria da Cripta segue até um atalho de mão única para o Poço da Galeria (sala 6) |
 | **Sala 4** (Salão dos Colossos) | um nicho alto do outro lado de um vão enorme, com um brilho dourado | Investida | **Alcova do Colosso**: Fragmento de Memória |
 | **Sala 7** (o poço antigo) | um piso de pedra selado com runas, que o golpe para baixo não quebra | Queda do Colosso | **Poço Selado** → Fendas do Abismo → queda até a Cidade Afundada |
 | **Sala 0** (Leito de Cinzas) | o fogo do Abismo na fenda à esquerda, de onde o Vagante veio | Véu de Cinza | desce às Fendas: o Eco-Sussurrante espera ali |

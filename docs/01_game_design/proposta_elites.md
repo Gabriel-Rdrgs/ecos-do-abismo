@@ -47,7 +47,7 @@ implementar; se passar, a guarita ganha um atalho.
 **Quem é:** um Golem que os Lapidários cobriram com placas do teto do Salão dos Espelhos. Reflete quem olha para ele.
 
 **Onde:** K6 (Salão dos Espelhos), no beco da esquerda. Entra **no lugar do Golem comum** (col. 10), na frente da parede
-rachada que esconde o **Coração de Âmbar** (era a Sede da Lâmina; o dev a levou para mais tarde em 23/12).
+rachada que esconde o **Coração de Âmbar** (era a Sede da Lâmina; o dev a levou para depois em 23/12: Vale dos Colossos).
 
 **O que ensina:** magia pela frente volta (como no Prisma, na mesma sala). Só a lâmina, ou a magia pelas costas, resolve.
 

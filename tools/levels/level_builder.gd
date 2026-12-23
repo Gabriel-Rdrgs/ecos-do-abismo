@@ -310,6 +310,18 @@ func lore_stone(lore_id: String, x: float, y: float) -> void:
 	var lore: Node = inst("res://scenes/world/lore_stone.tscn", room.get_node("Decor"), "Lapide_" + lore_id, Vector2(x, y))
 	lore.set("lore_id", lore_id)
 
+## Escuta (ListeningSpot): parado aqui por 2 s, ouve-se data/dialog/escuta_<id>.tres. Coluna e linha do chão.
+## `sound`: "conversa" (ao longe) ou "medo" (cochicho de quem se esconde); ver prompts_escuta.md.
+func listening(id: String, c: float, floor_row: int, needs_flag := "", sound := "conversa") -> void:
+	var n := Area2D.new()
+	n.name = "Escuta_" + id
+	n.set_script(load("res://scripts/world/listening_spot.gd"))
+	n.position = Vector2(cx(c) + 16.0, fy(floor_row))
+	own(n, room.get_node("Decor"))
+	n.set("dialog", load("res://data/dialog/escuta_%s.tres" % id))
+	n.set("whisper", load("res://assets/audio/sfx/ia_escuta_%s.wav" % sound))
+	n.set("needs_flag", needs_flag)
+
 ## Quanto cada decoração afunda no chão (px do jogo, na escala da frente). Montes de pedra têm
 ## pedrinhas soltas embaixo: com o pé exatamente na linha do chão pareciam flutuar (dev, 15/12).
 const DECO_SINK := {"deco_entulho.png": 6.0, "deco_coluna_caida.png": 4.0, "deco_cristais.png": 2.0,

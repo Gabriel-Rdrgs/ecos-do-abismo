@@ -77,6 +77,7 @@ func _run() -> void:
 	npc_spot("LugarMarta", &"marta", "", 34, 18)
 	room.get_node("Decor/LugarMarta").set("needs_flag", "lapidario_vencido")
 	room.get_node("Decor/LugarMarta").set("gone_flag", "marta_diapasao_de_cristal")
+	listening("cavernas_mina", 57, 18, "lapidario_vencido", "medo")
 	finish("cavernas_02_mina.tscn", 72, fy(-0.5), fy(20)) # fy(20): não invade a K5 no mapa do mundo
 
 	# K3. Poço Cristalino: a Âncora do braço de cima (atrás do portão do Lapidário). As paredes lisas sobem até
@@ -169,7 +170,7 @@ func _run() -> void:
 	# até a ponta livre e um pulo por cima dos cristais cortantes. Quem erra cai no chão do Golem e sobe de novo.
 	cutting_crystals(4, 5, 2)
 	last_echo("cavernas_espelhos", 1)
-	# Coração de Âmbar (dev, 23/12: a Sede da Lâmina, que ficava aqui, foi para mais tarde no jogo): no fim do beco do Golem, atrás de uma parede rachada (quebra com golpes).
+	# Coração de Âmbar (dev, 23/12: a Sede da Lâmina, que ficava aqui, vai para o Vale dos Colossos): no fim do beco do Golem, atrás de uma parede rachada (quebra com golpes).
 	room.get_node("ParedeRachada1").set("secret_rect", Rect2i(0, 11, 4, 3))
 	niche_back(0, 11, 4, 3)
 	# Golem Espelhado (elite; proposta_elites.md, seção 3): guarda o beco. A maça dele também abre a parede.
@@ -213,6 +214,7 @@ func _run() -> void:
 	niche_back(29, 22, 3, 3)
 	memory("FolegoArcano", "folego_arcano", 30, 25)
 	crystals([[24, 13, false], [6, 22, false]], Color(0.65, 0.85, 1.0))
+	listening("cavernas_descida", 25, 25) # pista: o Fôlego Arcano
 	finish("cavernas_08_descida.tscn", 32, fy(-4), fy(49.5))
 	quit()
 

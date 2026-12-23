@@ -82,6 +82,7 @@ func _run() -> void:
 	vagante_house("ruinas_ponte", 8, 12, true)
 	vagante_house("vila_porao", 22, 12, false)
 	vagante_house("cavernas_criptas", 38, 12, true)
+	listening("vila_muralha", 59, 12, "", "medo") # pista: o Último Eco dentro da muralha
 	finish("vila_01_portoes.tscn", 96, fy(-6), fy(15))
 
 	# V2. Ruas de Lótus (5 x 1,8 telas): três terraços descendo para oeste (A chão 11, B chão 17, C chão 23),
@@ -150,6 +151,7 @@ func _run() -> void:
 	vagante_house("cavernas_poco", 110, 11, false)
 	# a parede tem 2 tiles: a linha 20 fica de pé, senão o beiral das cols. 36–39 flutuava
 	knocking_wall("vila_porao", Rect2i(40, 21, 1, 2), Rect2i(41, 20, 4, 3), -1)
+	listening("vila_janela", 92, 11, "", "medo")
 	finish("vila_02_ruas.tscn", 120, fy(0), fy(26))
 
 	# V3. Capela da Lótus (3 x 1,5 telas): a nave (chão 20) e a torre da capela à esquerda, subida por quatro
@@ -187,6 +189,7 @@ func _run() -> void:
 	door_voice("VozDoConfessionario", 30, 20, "vila_confessionario", "vila_confessionario_depois", "carrasco_vencido")
 	# Lasca de Eco (Marta): nicho no alto da nave, em cima da porta da direita. Só com a Garra (volta depois).
 	echo_shard_niche("LascaDeEco", 70, 7, 3, 2, [70, 9, 15], Color(0.46, 0.44, 0.43))
+	listening("vila_banco", 63, 20)
 	finish("vila_03_capela.tscn", 72, fy(-1.5), fy(23), cx(73) + 16.0) # fy(23): sem pisar no Porão no mapa (18/12)
 
 	# V4. Porão do Coletor (3 x 1,2 telas + poço): chega-se pela escada da casa do Coletor no patamar do alto do

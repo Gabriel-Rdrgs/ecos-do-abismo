@@ -125,6 +125,7 @@ func _run() -> void:
 		rescued.position = Vector2(cx(r[1]), fy(r[2]))
 		own(rescued, room.get_node("Decor"))
 		rescued.set("lost_id", r[0])
+	listening("santuario_colosso", 80, 24) # na outra ponta dos pés dele: entre as cols. 66 e 78 o chão é o corpo do Colosso
 	finish("santuario_02_praca.tscn", 120, fy(0), fy(27))
 
 	# S3. Passagem Oeste (4 x 0,8 telas): colunata que desce para o oeste, rumo ao Pântano. Poça funda no
@@ -132,7 +133,8 @@ func _run() -> void:
 	#     só com Pulo Duplo. A porta do Pântano (esquerda) está fechada até ele existir.
 	begin_room("Santuario03Passagem", "03_passagem.txt")
 	door_right(96, 8, "santuario_02_praca.tscn")
-	deco("deco_entulho.png", cx(2), fy(10)) # a passagem do Pântano, desmoronada
+	deco("deco_entulho.png", cx(2), fy(10)) # a passagem do Pântano, desmoronada: não quebra (é o que a fecha)
+	room.get_node("Decor/DecoEntulho0/Quebravel").free()
 	deco("deco_coluna_caida.png", cx(6), fy(10))
 	lampiao(cx(20), fy(10))
 	deco("deco_peregrino.png", cx(72), fy(8))
@@ -142,6 +144,7 @@ func _run() -> void:
 	hang("deco_estandarte.png", cx(60), fy(-1))
 	fireflies(Vector2(cx(20), fy(10) - 70.0), Vector2(520, 110), 12) # sob a colunata
 	fireflies(Vector2(cx(78), fy(8) - 70.0), Vector2(360, 100), 8)
+	listening("santuario_peregrino", 72, 8)
 	finish("santuario_03_passagem.tscn", 96, fy(-1.5), fy(12.5))
 
 	# S4. Fenda Leste (4 x 0,75 telas): o elevador parado (falta a chave da Vila), o alçapão selado no teto
@@ -173,6 +176,7 @@ func _run() -> void:
 	for c: Array in [[78, 14, "cristal_pequeno"], [87, 8, "cristal_pequeno"], [91, 8, "cristal_medio"], [94, 8, "cristal_grande"]]:
 		_cavernas_crystal(cx(c[0]) + 16.0, fy(c[1]), c[2])
 	_cavernas_portal("PortalDasCavernas", cx(96) + 56.0, fy(8), 1)
+	listening("santuario_elevador", 38, 8) # do outro lado do vão, longe do aviso do painel
 	finish("santuario_04_fenda.tscn", 96, fy(-2.5), fy(14.5))
 
 	# S5. Torre do Sino (2 x 5,2 telas): cinco lances até o andar da Vila (porta à esquerda: a Vila Cerrada).

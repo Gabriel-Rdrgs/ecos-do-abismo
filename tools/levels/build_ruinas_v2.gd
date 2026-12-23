@@ -128,6 +128,7 @@ func _run() -> void:
 	eco_deposit("DepositoEcoS2", cx(9), fy(4))
 	# Lasca de Eco (Marta): nicho no alto da parede da direita, à vista do patamar do 1º Oco. Só com a Garra (volta depois).
 	echo_shard_niche("LascaDeEco", 48, -22, 3, 2, [48, -20, -14])
+	listening("ruinas_nicho", 46, -13) # pista: a Lasca de Eco do nicho
 	finish("ruinas_02_escadaria.tscn", 48, fy(-25), fy(12), cx(51) + 16.0)
 
 	# 3. Âncora do Limiar (2 x 2 telas): a Âncora no santuário de baixo; logo depois, o fosso de espinhos
@@ -162,6 +163,7 @@ func _run() -> void:
 	hang("deco_estandarte.png", cx(24), fy(-7))
 	deco("deco_coluna_caida.png", cx(2), fy(-6))
 	deco("deco_cristais.png", cx(35), fy(6))
+	listening("ruinas_estatua", 21, 6)
 	finish("ruinas_03_limiar.tscn", 48, fy(-10.5), fy(12))
 
 	# 4. Salão dos Colossos (4 x 2 telas): a rota de cima (lajes penduradas, cabeças de dois colossos) é o
@@ -343,6 +345,7 @@ func _run() -> void:
 	lore_s7.set("lore_id", "ruinas_guardiao_aviso")
 	drop_bridge("ponte_ancora_colosso", 55, -1, [[30, 0, 6], [45, -1, 10]], [46, -1])
 	colosso_antechamber()
+	listening("ruinas_rosto", 37, -2)
 	finish("ruinas_07_ancora_colosso.tscn", 64, fy(-12.5), fy(9))
 
 	# 8. Arena do Guardião: chão largo, duas lajes fixas para fugir da investida. A porta da direita
