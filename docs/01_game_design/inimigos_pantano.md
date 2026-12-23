@@ -1,5 +1,8 @@
 # Inimigos do Pântano da Podridão — proposta detalhada
 
+> **Atualização (23/12): aprovado com as mudanças de `revisao_pantano.md`.** Onde os dois discordarem, vale a revisão
+> (faixa F2, Âncora na M4, respiração, elite, números). Falta passar as mudanças para este arquivo.
+>
 > **Status (21/12/2026): PROPOSTA, aguardando o desenvolvedor.** Os **números** são ponto de partida, para ajustar
 > jogando. ❓ = decidir. Base: GDD 3.2 (item 2: "fungos venenosos, sapos saltadores, ex-alunos enlouquecidos"; chefe
 > "Rei dos Esporos, fase 1 ranged venenosa, fase 2 melee"), `planejamento_futuro.md` (2: ritmos), o formato do

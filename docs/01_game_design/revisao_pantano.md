@@ -1,7 +1,7 @@
 # Pântano da Podridão: revisão com as diretrizes HK (23/12/2026)
 
-> **Estado: PROPOSTA, esperando o dev. Nada foi construído.** Compara `layout_pantano.md` e `inimigos_pantano.md` (21/12, escritos no
-> mesmo dia das diretrizes) com `diretrizes_hollow_knight.md`. Depois do ok, este documento atualiza os dois. Mapa: `revisao_pantano.png`.
+> **Estado: APROVADA pelo dev em 23/12, as seis decisões da seção 7. Nada foi construído ainda.** Compara `layout_pantano.md` e `inimigos_pantano.md` (21/12, escritos no
+> mesmo dia das diretrizes) com `diretrizes_hollow_knight.md`. Onde este documento e os dois discordarem, **vale este**. Mapa: `revisao_pantano.png`.
 
 ## 1. O que já estava bom e fica
 As 9 salas e o papel de cada uma; a academia afundada; o Ivo e a fonte da Elowen; o Fungo, o Sapo e o Aluno; a luta do Rei em duas fases;
@@ -88,15 +88,15 @@ pogo (a lâmina afunda). Com o Pulo Duplo voltando a cada pogo, daria para atrav
 | Mapa | M7, Cálamo | seguir as folhas |
 | Caderno do Ivo | M5, quarto do alto | Pulo Duplo |
 
-**Escuta (rascunhos, para você aprovar):**
+**Escuta (rascunhos: mostrar ao dev antes de gravar):**
 - M3, banco da fonte: "Qual você apagou?" / "Não lembro." / "Então funcionou."
 - M5, corredor do dormitório: "Quem dorme nessa cama?" / "Ninguém. Está sempre feita."
 - M9, comporta: "O canaleiro foi embora?" / "Mora aí. Do outro lado da pedra." (pista da Âncora escondida)
 
 **Fica para depois, com proposta própria:** a visão do Pântano, a cena do Rei, o Caderno de Aluna da Elowen, as falas do Ivo.
 
-## 7. O que preciso de você
-| # | Decisão | Minha recomendação |
+## 7. Decisões do dev (23/12): todas aprovadas
+| # | Decisão | Aprovado |
 |---|---|---|
 | 1 | Faixa do Pântano | **F2**, como a Vila e as Cavernas: o jogador escolhe a ordem das três |
 | 2 | O Pântano respira | **sim**: é o que faz a área ser só nossa |
@@ -108,7 +108,7 @@ pogo (a lâmina afunda). Com o Pulo Duplo voltando a cada pogo, daria para atrav
 As outras perguntas antigas (seção 9 do layout) se resolvem com o que já foi decidido: sem mini-chefe na M4 (a elite ocupa esse papel), sem estado
 de veneno, o monta-cargas fica, e a música já está pronta (M5).
 
-## 8. Ordem de construção, depois do ok
+## 8. Ordem de construção
 1. Redesenhar os mapas e conferir o alcance e a corrida, ainda sem arte.
 2. Prompts de arte e som, para você gerar em paralelo.
 3. Salas M1 a M4 com a respiração, jogáveis com arte provisória. **Você joga antes de eu seguir.**

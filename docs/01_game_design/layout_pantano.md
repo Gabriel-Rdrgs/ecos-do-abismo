@@ -1,5 +1,8 @@
 # Layout do Pântano da Podridão
 
+> **Atualização (23/12): aprovado com as mudanças de `revisao_pantano.md`.** Onde os dois discordarem, vale a revisão
+> (faixa F2, Âncora na M4, respiração, elite, números). Falta passar as mudanças para este arquivo.
+>
 > **Status (21/12/2026): PROPOSTA, aguardando o ok do dev para construir (Tarefa 1).** Nada foi construído.
 > Os mapas ASCII abaixo são os mesmos arquivos de `tools/levels/pantano/` (1 caractere = 1 tile de 32 px); saem de
 > `python3 tools/levels/pantano/gerar_mapas.py` e as cenas vão sair de `tools/levels/build_pantano.gd`.
