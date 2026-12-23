@@ -301,7 +301,7 @@ Uma fase por sessão, nesta ordem. Fases 1 e 2: bateria completa antes do commit
 - [ ] Demo no itch.io: [x] créditos, textos, capa e capturas (`docs/04_production/itch/`); [ ] dev: licenças da ElevenLabs e do Google; [x] fim da demo depois da visão das Cavernas; [x] site animado (`site/`); [ ] dev: publicar o site e pôr o link em `site/config.js`; [x] versão em inglês (falta a leitura do dev e de um falante nativo); [ ] testar o `.exe` em outro computador; [ ] publicar
 - [x] Recuo de lado ao acertar golpes no ar (1.13, 23/12): dev, jogar e dizer se fica
 - [x] Silêncio nos segredos (10.4, 23/12): `SecretHush`
-- [ ] Diretrizes HK que ainda pedem uma decisão do dev: sobrecarga de Memórias (1.7), Escuta (1.24), Marta e a afinação das armas (1.15)
+- [ ] Diretrizes HK que ainda pedem uma decisão do dev: sobrecarga de Memórias (1.7), Escuta (1.24)
 - [ ] Temas musicais que voltam (1.23): tema do Eco-Vagante e tema do Abismo nas músicas das áreas
 - [ ] Dev: revisar os 4 bilhetes do Cálamo (`data/dialog/bilhete_*.tres`)
 - [x] Build mágica, o resto da família (22/12): Fôlego Arcano (K8), Coração de Eco (K6), Promessa do Parry (Cálamo da Vila); Sede Voraz e Eco Transbordante prontas, sem lugar ainda
@@ -373,7 +373,9 @@ Uma fase por sessão, nesta ordem. Fases 1 e 2: bateria completa antes do commit
 - [ ] Machado do Carrasco (Vila, com o mini-chefe Carrasco) e Lâminas Gêmeas (Cavernas, com o Lapidário): prompts de arte, integração
 - [ ] Magias que não são tiro (seção 4): uma por escola para começar
 - [x] Relíquia Sede da Lâmina: golpe físico devolve mana (seção 5) — 22/12
-- [ ] Marta, a Afinadora (`npcs_interativos.md` §1.5): encontro e quest nas Cavernas (Mina dos Lapidários), lugar no Santuário, afinação +1..+5 (`WeaponData` + `CombatCalculator`), item Lasca de Eco espalhado em lugares de backtracking
+- [x] Marta, a Afinadora (23/12; `npcs_interativos.md` §1.5): encontro e quest nas Cavernas (Mina dos Lapidários), lugar no Santuário, afinação +1..+5 (`WeaponData` + `CombatCalculator`), item Lasca de Eco espalhado em lugares de backtracking
+- [ ] Dev: revisar os textos da Marta (`data/dialog/marta_*.tres`), jogar a afinação e gerar a arte, a voz e os sons (`prompts_marta.md`)
+- [ ] Lascas de Eco e Lascas Puras nas próximas áreas: hoje há 6 e 1; as três armas em +5 pedem 24 e 3
 - [x] Decidir a proposta de NPCs que participam (`docs/01_game_design/npcs_interativos.md`): aprovada em 19/12
 - [ ] Cássia: teste nas Cavernas (luta interrompida na metade, flag de encontro)
 - [x] Fala da Dália que liga o porão do Carrasco ao filho (fase `carrasco_vencido`): já existe em `vila_dalia_pedido` ("O Coletor levou as coisas do meu menino")

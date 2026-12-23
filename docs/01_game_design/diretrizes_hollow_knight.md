@@ -179,7 +179,7 @@ Os pilares estão em ordem de impacto para o nosso jogo agora.
 ### 1.15 Economia que obriga a escolher
 - **HK:** o dinheiro compra mapas, amuletos e melhorias da arma (que pedem um minério raro). Tudo é caro o bastante
   para o jogador escolher.
-- **Nós hoje:** o Eco compra níveis e itens; a Marta afina armas com Lascas de Eco.
+- **Nós hoje:** o Eco compra níveis e itens; a Marta afina armas com Lascas de Eco (no jogo desde 23/12: `npcs_interativos.md`, 1.5).
 - **Regra:** o preço de uma melhoria grande equivale a **~2 áreas de Eco**. As melhorias de arma pedem um material raro
   (Lascas de Eco), que só existe **em lugares escondidos ou difíceis**, nunca à venda sem limite.
 

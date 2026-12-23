@@ -3376,3 +3376,171 @@ msgstr "Go down"
 
 msgid "Abrir o alçapão"
 msgstr "Open the hatch"
+
+msgid "Marta, a Afinadora"
+msgstr "Marta, the Tuner"
+
+msgid "Toda noite eu varro. De manhã há lascas de novo."
+msgstr "Every night I sweep. By morning there are shards again."
+
+msgid "Não reclamo. São minhas."
+msgstr "I don't complain. They're mine."
+
+msgid "O diapasão? No alto do Poço, onde a pedra é lisa."
+msgstr "The tuning fork? High up the Well, where the stone runs smooth."
+
+msgid "Subi com as unhas, uma vez só. Você talvez arranje coisa melhor."
+msgstr "I climbed it with my fingernails, just the once. You may find something better."
+
+msgid "Esse som. Escute. Ele me dá a nota, e faz anos que eu não respondo."
+msgstr "That sound. Listen. It gives me the note, and for years I haven't answered."
+
+msgid "Me empreste a arma. Rachadura não se tampa. Se preenche."
+msgstr "Lend me the weapon. You don't cover a crack. You fill it."
+
+msgid "Para isso eu preciso de Lascas de Eco. São sobras de corte. Cada uma ainda tem um som."
+msgstr "For that I need Echo Shards. Offcuts. Each one still holds a sound."
+
+msgid "Já varri esta sala o bastante. Vou subir. Dizem que há uma praça com uma lanterna sem dono."
+msgstr "I've swept this room long enough. I'm going up. They say there's a square with a lantern nobody owns."
+
+msgid "> Marta afina armas com Lascas de Eco e Eco. A partir de agora, ela fica na Praça do Santuário das Almas."
+msgstr "> Marta tunes weapons with Echo Shards and Echo. From now on, you'll find her in the Square of the Sanctuary of Souls."
+
+msgid "Ele parou. Eu ouvia o cinzel dele daqui, todo dia, batendo em nada."
+msgstr "He stopped. I could hear his chisel from here, every day, striking nothing."
+
+msgid "Eu também cortava. Chegava uma lembrança inteira, saía o pedaço encomendado. O resto ia para o chão."
+msgstr "I was a cutter too. A whole memory came in, the piece they ordered went out. The rest went on the floor."
+
+msgid "Este chão. Você está pisando no meu ofício."
+msgstr "This floor. You're standing on my trade."
+
+msgid "Hoje tento o contrário: encosto uma lasca na outra e escuto se ainda tocam."
+msgstr "Now I try the opposite: I hold one shard to another and listen for whether they still ring."
+
+msgid "Sua arma está rachada de ponta a ponta. Eu saberia afinar isso, se tivesse o meu diapasão."
+msgstr "Your weapon is cracked from end to end. I'd know how to tune that, if I had my tuning fork."
+
+msgid "Larguei num nicho do Poço, bem no alto, onde a parede não dá apoio. Eu queria que desse trabalho buscar."
+msgstr "I left it in a niche of the Well, right at the top, where the wall gives no footing. I wanted it to be hard to get back."
+
+msgid "> Marta precisa do diapasão: um nicho na parede lisa do Poço Cristalino, a sala ao lado."
+msgstr "> Marta needs her tuning fork: a niche in the smooth wall of the Crystal Well, the next room."
+
+msgid "Bom dia. Eu conserto coisas, se tiver alguma."
+msgstr "Good day. I mend things, if you have any."
+
+msgid "Engraçado. Estou com o seu nome na ponta da língua, e você não me disse nenhum."
+msgstr "Funny. I have your name on the tip of my tongue, and you never gave me one."
+
+msgid "Deixe. Se caiu alguma coisa, depois eu varro."
+msgstr "Never mind. If something fell, I'll sweep it up later."
+
+msgid "Uma mulher pediu que eu tirasse a voz do irmão. Só a voz. Cortei bem."
+msgstr "A woman asked me to take out her brother's voice. Only the voice. I cut it well."
+
+msgid "Ela voltou no outro dia. Queria saber por que a casa estava tão quieta."
+msgstr "She came back the next day. She wanted to know why the house was so quiet."
+
+msgid "Peça emendada soa diferente. Mais grave."
+msgstr "A mended piece sounds different. Lower."
+
+msgid "No começo eu achava que era defeito."
+msgstr "At first I took it for a flaw."
+
+msgid "Aqui em cima me perguntam o que eu faço. Digo que conserto."
+msgstr "Up here they ask me what I do. I say I mend."
+
+msgid "Ontem foi a primeira vez que não pareceu mentira."
+msgstr "Yesterday was the first time it didn't sound like a lie."
+
+msgid "Espere. Essa não é sobra. Ninguém cortou."
+msgstr "Wait. That one is no offcut. Nobody cut it."
+
+msgid "Quebrou sozinha, de tanto guardar. Eu nunca tive uma dessas na mão."
+msgstr "It broke on its own, from holding so much. I've never had one of these in my hand."
+
+msgid "> Uma Lasca Pura leva uma arma de +4 a +5."
+msgstr "> A Pure Shard takes a weapon from +4 to +5."
+
+msgid "Ouvi você chegar. A arma vem na frente."
+msgstr "I heard you coming. The weapon gets here first."
+
+msgid "Está desafinando para a esquerda. Sente."
+msgstr "It's pulling flat on the left. Sit."
+
+msgid "Trouxe lascas, ou só o barulho?"
+msgstr "Did you bring shards, or only the noise?"
+
+msgid "Pode falar. Eu escuto melhor com as mãos ocupadas."
+msgstr "Go on, talk. I listen better with my hands busy."
+
+msgid "Diapasão de Cristal"
+msgstr "Crystal Tuning Fork"
+
+msgid "Ferramenta de lapidário, com um nome riscado no cabo: Marta. Ela está na Mina dos Lapidários, nas Cavernas de Cristal."
+msgstr "A lapidary's tool with a name scratched on the handle: Marta. She is in the Lapidaries' Mine, in the Crystal Caverns."
+
+msgid "Dá sempre a mesma nota. Quem o largou aqui sabia que alguém teria de subir para ouvi-la."
+msgstr "It always gives the same note. Whoever left it here knew someone would have to climb to hear it."
+
+msgid "Lasca de Eco"
+msgstr "Echo Shard"
+
+msgid "Material de afinação. Marta usa Lascas de Eco para levar uma arma de +1 a +4."
+msgstr "Tuning material. Marta uses Echo Shards to take a weapon from +1 to +4."
+
+msgid "Sobra de um corte antigo. Encostada no ouvido, ainda termina uma frase que ninguém começou."
+msgstr "An offcut from an old cutting. Held to the ear, it still finishes a sentence no one began."
+
+msgid "Lasca Pura"
+msgstr "Pure Shard"
+
+msgid "Material raro. Leva uma arma de +4 a +5. Só chefes fora do caminho guardam uma."
+msgstr "Rare material. Takes a weapon from +4 to +5. Only bosses off the main path hold one."
+
+msgid "Ninguém a cortou. Guardou tanto que se partiu por dentro, e o som ficou inteiro."
+msgstr "No one cut it. It held so much that it split from within, and the sound stayed whole."
+
+msgid "No cabo, um nome riscado: Marta"
+msgstr "On the handle, a scratched name: Marta"
+
+msgid "Afinar"
+msgstr "Tune"
+
+msgid "Deixe eu ouvir. Qual delas está pedindo?"
+msgstr "Let me hear. Which one is asking?"
+
+msgid "Pronto. A rachadura continua aí. Agora ela canta junto."
+msgstr "There. The crack is still in it. Now it sings along."
+
+msgid "Dano %d   Pesado %d"
+msgstr "Damage %d   Heavy %d"
+
+msgid "Dano %d → %d   Pesado %d → %d"
+msgstr "Damage %d → %d   Heavy %d → %d"
+
+msgid "Afinada por inteiro. Não há mais o que preencher."
+msgstr "Fully tuned. There is nothing left to fill."
+
+msgid "Faltam Lascas de Eco. Procure em lugares altos por onde você já passou."
+msgstr "Not enough Echo Shards. Look in high places you have already passed."
+
+msgid "Falta uma Lasca Pura. Só chefes fora do caminho guardam uma."
+msgstr "You need a Pure Shard. Only bosses off the main path hold one."
+
+msgid "Falta Eco."
+msgstr "Not enough Echo."
+
+msgid "Aperte de novo para afinar."
+msgstr "Press again to tune."
+
+msgid "Afinar soma 10% ao dano base da arma."
+msgstr "Tuning adds 10% to the weapon's base damage."
+
+msgid "Marta sabe o que fazer com ela"
+msgstr "Marta knows what to do with it"
+
+msgid "Ainda ressoa. Alguém deve saber usar isto"
+msgstr "It still rings. Someone must know how to use this"

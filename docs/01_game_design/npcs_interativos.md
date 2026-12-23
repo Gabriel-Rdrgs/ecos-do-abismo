@@ -133,6 +133,10 @@ domina. As salas de teste entram junto com essas áreas.
   novo, espalhado pelo mundo em lugares de backtracking: o motivo de voltar a áreas velhas) e algum Eco. Cada nível
   sobe o dano base da arma; o +5 pede uma **Lasca Pura** que só sai de chefes opcionais.
 - **Quest:** ela pede uma ferramenta antiga dela, deixada num lugar que só se alcança com a Garra.
+- **Feito (23/12):** aparece na K2 depois do Lapidário; a ferramenta é o **Diapasão de Cristal**, no alto da K3. +10% de dano base por nível.
+  Preço: 1 / 2 / 2 / 3 Lascas e a Pura no +5; Eco 200 / 400 / 700 / 1100 / 1600. Uma arma inteira pede 8 Lascas e 1 Pura. Hoje o mundo
+  tem 6 Lascas (uma arma chega a +3 e sobra 1) e 1 Pura (Golem Espelhado). **Área nova:** ponha 3 a 5 Lascas em lugares de volta e
+  uma Pura em cada chefe opcional.
 
 ### 1.6 Os chefes com relação a NPCs
 Os chefes deixam de ser só monstros quando alguém os conhecia:
