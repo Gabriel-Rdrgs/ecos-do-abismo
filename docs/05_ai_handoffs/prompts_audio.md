@@ -846,3 +846,88 @@ Large mirror crystal plates bursting off a stone golem's body: cracks racing thr
 ```
 A huge crystal mace slamming into a stone cave floor and getting stuck: massive low impact, stone cracking, the crystal club humming like a struck glass bell. No voice, no music. 1.2 seconds.
 ```
+
+---
+
+## Vale dos Colossos, salas C1 e C2 (23/12)
+A área é de **vento, pedra e distância**. A Passada é o som mais importante: primeiro o chão, depois os três passos, depois o vento que fica.
+
+### VP1. `VP1_vale_pegada` · **1,0 s** · força 0,6
+```
+A dormant stone footprint waking up under someone's foot: a low hollow stone thump, then a soft airy shimmer rising. No impact boom, no voice, no music. 1.0 seconds.
+```
+
+### VP2. `VP2_vale_tremor` · **1,2 s** · força 0,6
+```
+The ground starting to shake before something enormous arrives: deep earth rumble growing steadily, small pebbles rattling and jumping, dry grass hissing, unresolved. No impact, no voice, no music. 1.2 seconds.
+```
+
+### VP3. `VP3_vale_passo` · **1,3 s** · força 0,7
+```
+One single footstep of a running giant made of light, far away across a valley: an immense soft deep thud with a long low tail, more air than stone. Majestic, not aggressive. Only one step. No voice, no music. 1.3 seconds.
+```
+
+### VP4. `VP4_vale_esteira` · **3 s** · força 0,6
+```
+The rush of wind left behind by a giant running past: a strong wide gust arriving fast, long grass flattening, then slowly dying away to silence. No whistle, no thunder, no voice, no music. 3 seconds.
+```
+
+### VP5. `VP5_vale_pedra_rola` · **3 s, em laço** · força 0,6
+```
+A heavy round boulder rolling steadily over rough stone ground: constant low grinding and knocking, small gravel crunching, even speed from start to end. Seamless loop. No crash, no music. 3 seconds.
+```
+
+### VP6. `VP6_vale_pedra_quebra` · **1,0 s** · força 0,7
+```
+A big limestone boulder shattering: one dry heavy crack, chunks tumbling on stone, a little dust settling. No explosion, no voice, no music. 1.0 seconds.
+```
+
+### VG1. `VG1_gralha_voz` · **0,7 s** · força 0,6
+```
+A strange stone bird calling: one short dry croak like two pieces of chalk scraped together. Not a real crow, no echo, no music. 0.7 seconds.
+```
+
+### VG2. `VG2_gralha_mergulho_warn` · **0,5 s** · força 0,7
+```
+A stone bird opening its slate wings wide before a dive: thin stone slabs clacking apart and one rising scrape, unresolved. No impact, no music. 0.5 seconds.
+```
+
+### VG3. `VG3_gralha_mergulho` · **0,6 s** · força 0,7
+```
+A heavy stone bird diving through the air: a fast dense whoosh with a dry stony edge. Short. No impact, no voice, no music. 0.6 seconds.
+```
+
+### VG4. `VG4_gralha_death` · **1,0 s** · força 0,6
+```
+A small stone bird falling and breaking on rock: a brittle crack like a clay pot, light limestone pieces scattering. No voice, no music. 1.0 seconds.
+```
+
+### VC1. `VC1_carniceiro_warn` · **0,45 s** · força 0,7
+```
+A heavy stone jaw opening fast: a short grinding creak of rock on rock with a wet breath behind it, rising, unresolved. No bite, no music. 0.45 seconds.
+```
+
+### VC2. `VC2_carniceiro_mordida` · **0,4 s** · força 0,7
+```
+Broad millstone teeth snapping shut on nothing: one hard dull stone clack, very short, heavy. No voice, no music. 0.4 seconds.
+```
+
+### VC3. `VC3_carniceiro_rosna` · **0,7 s** · força 0,6
+```
+A large stone beast holding still and growling very low, like a millstone turning slowly, tense and patient. Steady, no attack, no music. 0.7 seconds.
+```
+
+### VC4. `VC4_carniceiro_terceira` · **0,8 s** · força 0,7
+```
+A heavy stone beast slamming its whole weight down with its jaw closing on the ground: a deep stone crunch, cracks, gravel jumping. No roar, no music. 0.8 seconds.
+```
+
+### VC5. `VC5_carniceiro_hurt` · **0,4 s** · força 0,6
+```
+A stone-hided beast struck by a blade: a short deep grunt with a chip of rock breaking off. No scream, no music. 0.4 seconds.
+```
+
+### VC6. `VC6_carniceiro_death` · **2 s** · força 0,6
+```
+A heavy stone beast collapsing: a long tired breath leaving it, stone plates cracking apart and falling, a few small glassy amber crumbs rolling out at the end. No scream, no music. 2 seconds.
+```

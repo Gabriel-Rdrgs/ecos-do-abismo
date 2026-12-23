@@ -1,0 +1,296 @@
+"""Gera docs/05_ai_handoffs/prompts_arte_vale.md e os moldes do Vale (assets/source/moldes/molde_vale_*.png).
+
+Os moldes saem dos mapas ASCII (tools/levels/vale/*.txt): se a sala mudar, rode de novo antes de pedir a arte.
+Uso (na raiz do repositório):  python3 tools/art/gen_prompts_vale.py
+"""
+from pathlib import Path
+from PIL import Image, ImageDraw
+
+ROOT = Path(__file__).resolve().parents[2]
+OUT = ROOT / "docs/05_ai_handoffs/prompts_arte_vale.md"
+MOLDS = ROOT / "assets/source/moldes"
+
+STYLE = """STYLE GUIDE — "Ecos do Abismo", a 2D side-scrolling dark fantasy metroidvania (Soulsvania).
+Mood: ruin, melancholy, vastness, silence after something enormous fell. NOT clean medieval fantasy, NOT cartoonish, NOT anime.
+Rendering: stylized hand-painted 2D game art, crisp readable silhouettes, soft cel-like shading, subtle texture, thin dark outline. No photorealism, no 3D render look, no pixel art.
+Palette: pale grey-green stone, bone white, dry pale grass, cold greys, worn gold only as thin metal trim. Accent ONLY where asked: spectral teal (echo light).
+Lighting: soft overcast daylight from the upper left. Seen exactly from the side (no perspective, no top view)."""
+FLAT = "Flat solid magenta (#FF00FF) background, perfectly flat, no shadow or glow on it. No text, no labels, no border"
+
+VELOZ = """THE CHARACTER (keep identical in every image): "the Swift Colossus", an echo of light, the memory of a giant who runs forever. Same people as the attached stone Colossi (long braided hair, robe with thin gold trim, broad shoulder plates), but built for running: LEAN, long legs, bare feet, the robe torn at the knees and pulled back by the wind, no belt tabard. He is made of translucent pale teal-white light, brighter at the outline and almost empty inside, dissolving into streaks behind him. The face is calm and looking straight ahead, never at the viewer."""
+CROW = """THE CHARACTER (keep identical in every image): the "Lime Crow", a stone bird the size of a round shield that nests on fallen giants. Body like a chipped lump of chalk-white limestone; big blunt beak like a mason's chisel; wings made of thin overlapping flat stone slabs like roof slates; small hollow black eyes with NO glow; thin dark legs. Heavy, dusty and a little stupid, not elegant."""
+SCAV = """THE CHARACTER (keep identical in every image): the "Stone Scavenger", a low, WIDE four-legged beast that gnaws the bodies of fallen giants. Silhouette of a hyena crossed with a badger: huge head and jaw, massive shoulders, back sloping down to small hindquarters. Hide of cracked grey-green stone plates over dark sinew, pale dust on its back. Jaw full of broad flat millstone teeth, with small crumbs of dull AMBER stuck between them. Tiny dark eyes with NO glow. Hungry and patient, not a monster from hell, no horns, no spikes."""
+
+
+def mold(name, src, cells, hollow=(), fill=(), scale=64, pad=1):
+    """Cinza = sólido, magenta = ar, cinza-escuro = o oco por dentro. `cells` = (col0, linha0, col1, linha1)."""
+    lines = (ROOT / "tools/levels/vale" / src).read_text().splitlines()
+    r0 = int(lines[0].split()[-1])
+    at = lambda c, r: lines[1 + r - r0][c + 6]
+    c0, ra, c1, rb = cells
+    im = Image.new("RGB", ((c1 - c0 + 1 + 2 * pad) * scale, (rb - ra + 1 + pad) * scale), (255, 0, 255))
+    d = ImageDraw.Draw(im)
+    for c in range(c0, c1 + 1):
+        for r in range(ra, rb + 1):
+            x, y = (c - c0 + pad) * scale, (r - ra + pad) * scale
+            ch = at(c, r)
+            inside = any(a <= c <= b and e <= r <= f for a, e, b, f in hollow)
+            if inside or ch in "#3" or any(a <= c <= b and e <= r <= f for a, e, b, f in fill):
+                d.rectangle([x, y, x + scale - 1, y + scale - 1], fill=(60, 60, 60) if inside else (128, 128, 128))
+    im.save(MOLDS / name)
+    return im.size
+
+
+HAND = mold("molde_vale_mao_fechada.png", "02_braco.txt", (70, 8, 89, 13), fill=[(70, 11, 80, 13)])
+mold("molde_vale_mao_aberta.png", "02_braco.txt", (70, 8, 89, 13), hollow=[(70, 11, 80, 13)])
+FOOT = mold("molde_vale_pe.png", "01_pe.txt", (50, 9, 71, 20))
+
+items = []  # (código, título, arquivo, estrela, onde entra, anexos, prompt)
+
+
+def add(code, title, file, where, attach, prompt, star=False):
+    items.append((code, title, file, star, where, attach, prompt.strip()))
+
+
+def strip(code, title, file, where, attach, who, frames, size, extra, star=False):
+    n = len(frames)
+    body = "\n".join("Frame %d: %s" % (i + 1, f) for i, f in enumerate(frames))
+    add(code, title, file, where, attach, f"""{STYLE}
+
+{who}
+
+Using the attached reference image (same character, same scale, same ground line), create a horizontal sprite strip of {n} frames, pure side view facing RIGHT:
+{body}
+FRAME RULES: exactly {n} frames, each {size[0]}x{size[1]} (strip total {size[0] * n}x{size[1]}), left to right with no gaps and no borders. {extra} No part of the character may touch or cross the edge of its frame. Same scale in every frame. {FLAT}, no ground shadow, no frame numbers, no motion lines, no slash trails, no dust (the game draws its own).""", star)
+
+
+T = """I am attaching 2 images:
+- IMAGE 1 is a LAYOUT MASK for a side-view game terrain. Grey = solid ground. Magenta = empty air."""
+KEEP = "Every grey shape must stay exactly where it is, with exactly the same size and outline. Do not add, remove, move or resize anything. The magenta stays perfectly flat #FF00FF, with no shadow, glow or texture on it."
+
+# ---- 1. A Passada (o que mais ajuda agora)
+add("VZ1", "Referência do Colosso Veloz", "veloz_referencia.png", "a corrida que cruza o fundo; depois, o chefe",
+    ["assets/source/visao/visao_v2_colossos.png"], f"""{STYLE}
+
+{VELOZ}
+
+The attached image shows the living Colossi of this world: copy their faces, hair, robe trim and rendering style, not their pose. Create a 2D game character reference sheet of "the Swift Colossus". Show the SAME character three times side by side, same scale, feet on the same baseline: 1) running at full speed, pure side view facing RIGHT, body leaning far forward; 2) the same pose as a flat dark silhouette only; 3) standing still, side view facing RIGHT, head bowed, one hand open.
+Canvas 1920x1024, character about 820 px tall when standing. {FLAT}, no ground shadow.""", True)
+RUN = "He is about 640 px tall. The body stays horizontally centered and the ground line is 40 px above the bottom edge."
+strip("VZ2", "Corrida, primeira metade", "veloz_corrida_a_tira.png", "a Passada, quadros 1 a 3 (laço de 6)", ["veloz_referencia.png"], VELOZ,
+      ["a giant running stride, RIGHT heel about to strike the ground far ahead, left leg fully stretched behind, body leaning forward.",
+       "the whole weight falls on the bent right leg, body at its LOWEST, robe hem whipping back.",
+       "passing pose, the left knee swinging forward past the right leg, body rising."], (640, 768), RUN, True)
+strip("VZ3", "Corrida, segunda metade", "veloz_corrida_b_tira.png", "a Passada, quadros 4 a 6", ["veloz_referencia.png", "veloz_corrida_a_tira.png"], VELOZ,
+      ["LEFT heel about to strike the ground far ahead, right leg fully stretched behind, body leaning forward.",
+       "the whole weight falls on the bent left leg, body at its LOWEST, robe hem whipping back.",
+       "passing pose, the right knee swinging forward past the left leg, body rising (loops back to the first strip)."], (640, 768), RUN, True)
+add("VP1", "A pegada", "vale_pegada.png", "C1 e C2, no chão: apagada, acesa e gasta", ["assets/source/ruinas_terreno_01.jpg"], f"""{STYLE}
+
+The attached image shows how the ground of this game is painted (scale and outline only).
+Paint THREE versions of the same object side by side, same size, with wide magenta gaps: a giant bare FOOTPRINT pressed into pale grey-green stone, seen exactly from the side as a wide, very shallow dent: a flat piece of ground 700 px wide and only 90 px tall, the heel mark on the left, the five toe marks on the right, a few cracks and small pushed-up stones at the toe end.
+1) ASLEEP: a single thin line of spectral teal light along the bottom of the dent.
+2) AWAKE: the whole dent filled with bright teal light, thin light threads leaning to the RIGHT.
+3) SPENT: no light at all, only dust.
+Canvas 2560x512. {FLAT}.""", True)
+add("VP2", "A pedra que rola", "vale_pedra_rola.png", "C2 e C6: o perigo da área", ["assets/source/colosso_enterrado.jpg"], f"""{STYLE}
+
+The attached image shows a fallen stone giant of this world: this boulder is a broken piece of one of them.
+Paint, side by side with wide magenta gaps:
+1) ONE large rolling boulder, almost perfectly round (it will be ROTATED by the game, so light it evenly, no strong shadow on one side), pale grey-green stone, heavy cracks, a fragment of carved robe trim with worn gold still visible on it, about 420 px wide.
+2) The same boulder breaking: five separate chunks flying slightly apart.
+3) Four small loose pebbles, each different.
+The outline must say "danger": a thin rim of dull rust-orange dust around the first boulder only.
+Canvas 1536x512. {FLAT}.""", True)
+
+# ---- 2. Peças únicas
+add("P1", "A mão fechada", "vale_mao_fechada.png", "C2: a parede de onde vêm as três batidas",
+    ["assets/source/moldes/molde_vale_mao_fechada.png", "assets/source/visao/visao_v2_colossos.png"], f"""{STYLE}
+
+I am attaching 2 images. IMAGE 1 is a LAYOUT MASK: grey = solid stone, magenta = air. IMAGE 2 shows the stone Colossi of this world (copy the hands, the sleeve trim and the rendering).
+Task: paint IMAGE 1 as the CLOSED FIST of a gigantic fallen stone Colossus lying on the ground, big as a house, seen from the side. The arm comes from the LEFT, sunk in the ground, with only the edge of the sleeve (thin worn gold trim) showing near the bottom left. The back of the hand is the flat top; on the RIGHT the big knuckles go down like steps. The fingers are curled back under the palm, so on the LEFT face, near the ground, the four fingertips are pressed tightly together like a closed door, with only thin dark lines between them.
+Pale grey-green weathered stone, long cracks, dry pale grass growing in the creases. No light coming out. {KEEP}
+Every top edge is perfectly straight and level, exactly at the top of the grey shape: characters walk on it.
+Output: same size and proportions as IMAGE 1 ({HAND[0]}x{HAND[1]}). No text, no border, no characters.""", True)
+add("P2", "A mão que se abriu", "vale_mao_aberta.png", "C2, depois de responder às batidas",
+    ["assets/source/moldes/molde_vale_mao_aberta.png", "vale_mao_fechada.png"], f"""{STYLE}
+
+I am attaching 2 images. IMAGE 1 is a LAYOUT MASK: grey = solid stone, dark grey = the hollow inside the hand, magenta = air. IMAGE 2 is the approved closed fist.
+Task: paint the SAME hand as IMAGE 2, identical in every detail, but the four fingertips on the left have LIFTED: where the mask is dark grey we now see into the hollow of the palm, a small sheltered place in deep shadow, with the lines of the palm on its back wall, a bed of dry grass and a few personal things left by someone who lived there (a bowl, a folded cloth). Very soft, faint light inside, no glow.
+{KEEP}
+Output: same size and proportions as IMAGE 1. No text, no border, no characters.""")
+add("P3", "Os dedos do pé", "vale_pe.png", "C1: a escada que dá a volta no pé",
+    ["assets/source/moldes/molde_vale_pe.png", "assets/source/visao/visao_v2_colossos.png"], f"""{STYLE}
+
+I am attaching 2 images. IMAGE 1 is a LAYOUT MASK: grey = solid stone, magenta = air. IMAGE 2 shows the stone Colossi of this world (copy the stone and the rendering).
+Task: paint IMAGE 1 as the FOOT of a gigantic fallen Colossus: the shape rises like a staircase, and each step is one enormous bare stone toe, from the little toe (lowest, left) to the big toe (highest, right), each with a flat worn toenail as the tread of the step. Behind and to the right, the sole of the foot. Pale grey-green weathered stone, deep cracks, dust and dry pale grass between the toes. It must be recognised as a foot only after a second look.
+{KEEP}
+Every top edge is perfectly straight and level, exactly at the top of the grey shape: characters walk on it.
+Output: same size and proportions as IMAGE 1 ({FOOT[0]}x{FOOT[1]}). No text, no border, no characters.""")
+add("P4", "A correia da sandália", "vale_correia.png", "C1: a ponte de couro onde pousam as Gralhas", ["assets/source/moldes/molde_vale_pe.png", "vale_pe.png"], f"""{STYLE}
+
+The second image is the approved giant stone foot; this object belongs to it.
+Paint a giant SANDAL STRAP used as a bridge, seen exactly from the side: a long, thick, straight band of old cracked leather, 96 px thick, with a double line of heavy stitching and thin worn gold studs, dry grass hanging from its lower edge. Paint THREE separate pieces side by side with magenta gaps, all with exactly the same height and thickness, so they can be joined in a row: 1) left end, riveted to a stone block; 2) MIDDLE piece, 640 px wide, SEAMLESS: its left and right edges continue each other exactly; 3) right end, with a big dull bronze buckle.
+The top edge is perfectly straight and level along all three pieces. Canvas 1920x512. {FLAT}.""")
+add("P5", "Decoração do Vale", "vale_decoracao.png", "todas as salas", ["assets/source/ruinas_decoracao_01.jpg"], f"""{STYLE}
+
+The attached image shows the scale and outline of this game's props. Paint EIGHT separate props in 2 rows of 4, wide magenta gaps, all standing on a flat base line:
+1) a tall tuft of dry pale grass bent by the wind; 2) a low wide patch of the same grass; 3) a broken piece of a giant stone finger lying on the ground; 4) a giant dull gold ring half buried, grass growing through it; 5) a crow's nest made of stone chips and dry grass; 6) a pile of gnawed stone crumbs with small bits of dull amber; 7) a runner's cairn: a small pile of flat stones with a strip of faded cloth tied to it; 8) a worn pair of small human sandals placed neatly side by side.
+Canvas 1920x1080. {FLAT}, no ground shadow.""")
+
+# ---- 3. Terreno
+add("T1", "Terreno: todas as junções", "vale_terreno_01.png", "o chão e as paredes de todas as salas",
+    ["assets/source/moldes/molde_terreno_01.png", "assets/source/ruinas_terreno_01.jpg"], f"""{STYLE}
+
+{T}
+- IMAGE 2 is a terrain that was already painted on this exact mask for another level. Copy HOW it is built: the same scale, the thick cap on every top, every grey shape filled exactly. Do NOT copy its bricks.
+
+Task: paint IMAGE 1 again, filling every grey area with the BODY OF A FALLEN STONE GIANT: not masonry, not bricks. {KEEP}
+Floor, wall and ceiling must look clearly DIFFERENT:
+- FLOOR (the top of every shape, where a character walks): a thick pale cap of worn smooth stone skin, with short dry pale grass and lichen in the cracks. The top line is perfectly straight and level, exactly at the top of the grey shape. The grass may rise at most 6 px above it.
+- WALLS (left and right sides): big carved folds of a stone robe, long vertical curves, cracked and weathered, here and there a thin line of worn gold trim.
+- CEILINGS (undersides): the hollow underside of the folds, darker, with hanging dry roots.
+- OUTER CORNERS: one rounded worn edge wrapping both faces. INNER CORNERS: dust and small stone chips gathered at the foot of the wall.
+- DEEP INSIDE the big shapes: the stone gets darker the farther it is from the air, down to a dark grey-green black in the middle.
+Same scale, light and style everywhere.
+Output: same size and proportions as IMAGE 1 (3:2). No text, no grid lines, no border, no characters.""", True)
+add("T2", "Terreno: variações", "vale_terreno_02.png", "para as retas longas não se repetirem",
+    ["assets/source/moldes/molde_terreno_02.png", "vale_terreno_01.png"], f"""{STYLE}
+
+{T}
+- IMAGE 2 is the approved terrain of this level. Use EXACTLY its material, scale and colors.
+
+Task: paint IMAGE 1, filling every grey area with that same stone giant's body. {KEEP}
+Along the long straight edges make it VARIED, always at the same height and thickness, so any piece fits next to any other:
+- floors: a wide crack, a bare smooth patch, a tuft of taller grass (at most 6 px above the line), three small gnaw marks;
+- walls: a deep fold, a broken piece of gold trim, claw scratches;
+- ceilings: longer roots, a missing chip.
+Output: same size and proportions as IMAGE 1 (3:2). No text, no grid lines, no border, no characters.""")
+add("T3", "Terreno: beirais", "vale_plataformas_01.png", "beirais e lajes",
+    ["assets/source/moldes/molde_plataformas_01.png", "vale_terreno_01.png"], f"""{STYLE}
+
+{T}
+- IMAGE 2 is the approved terrain of this level: use exactly its material, colors and scale.
+
+Task: paint IMAGE 1, keeping every grey shape exactly where it is and exactly the same size:
+- The two tall grey columns at the left and right edges: plain walls like IMAGE 2, exactly as wide as the mask.
+- The two ledges sticking out of the walls (a thin slab with a slanted part underneath): a flat fold of the stone robe; the slanted underside is a carved stone bracket. Paint the bracket ONLY inside the slanted grey part, never over the wall.
+- The slab at the top center, with two thin dark bars above it: a slab of pale stone hanging from two thick old ropes (the two bars).
+- The slab at the bottom center: a giant stone finger lying flat, its top worn level.
+Every walkable top is perfectly straight and level. The magenta stays perfectly flat #FF00FF.
+Output: same size and proportions as IMAGE 1 (3:2). No text, no grid lines, no border, no characters.""")
+
+# ---- 4. Fundo
+LAY = "SEAMLESS HORIZONTAL TILE: the left and right edges must continue each other exactly."
+P = "No characters, no sky. 1920x1080. " + FLAT + "."
+add("F1", "Fundo: muito longe", "vale_fundo_c1_muito_longe.png", "a Vila, a Torre do Sino e a Ponte, ao longe",
+    ["assets/source/vila/vila_fundo_c1_muito_longe.jpg"], f"""{STYLE}
+
+The attached image is the same landscape seen from the opposite side (from the village). Copy its light, haze and softness.
+Paint the FARTHEST PARALLAX LAYER: across a deep misty valley, a distant highland with, very small, a closed village with a thin chapel tower, a lonely tall bell tower on its own hill, and one end of a long broken stone bridge. Very pale grey-green, almost the color of the sky, very low contrast, soft edges.
+Composition: everything in the lower 40% of the image; the bottom 10% is a continuous pale band touching both side edges. {LAY}
+{P}""", True)
+add("F2", "Fundo: longe", "vale_fundo_c2_colossos.png", "outros Colossos caídos", ["vale_fundo_c1_muito_longe.png", "assets/source/visao/visao_v5_colossos_caidos.png"], f"""{STYLE}
+
+Same style and horizon as the first image; the second shows the Colossi of this world.
+Paint the SECOND PARALLAX LAYER: two or three GIGANTIC hooded stone Colossi fallen long ago, lying on their side and on their back like hills, grass growing on them: a shoulder, a hood, a hand open to the sky. Pale grey-green, a little more contrast than the far layer, still hazy. No fire, no cracks of light, no teal.
+Composition: they rise from the bottom edge to at most 55% of the height, with wide gaps between them. No long flat tops that look like walkable platforms. {LAY}
+{P}""", True)
+add("F3", "Fundo: meio", "vale_fundo_c3_meio.png", "o corpo em que se anda", ["vale_fundo_c2_colossos.png"], f"""{STYLE}
+
+Same style and horizon. Paint the MIDDLE PARALLAX LAYER: closer parts of one lying giant: long sloping folds of a stone robe like cliffs, a line of worn gold trim running through them, tall dry grass bending to the right in the wind. Grey-green, medium contrast, clearly less than the game's foreground.
+Composition: rises from the bottom edge to at most 60%, in 3 groups with gaps. Only sloped, curved shapes, nothing flat. {LAY}
+{P}""", True)
+add("F4", "Fundo: perto", "vale_fundo_c4_perto.png", "logo atrás do jogador", ["vale_fundo_c3_meio.png"], f"""{STYLE}
+
+Same style. Paint the NEAR PARALLAX LAYER, just behind the playable area: a few large DARK, almost silhouette shapes: tall dry grass, a broken stone finger pointing up, a runner's cairn with a strip of cloth in the wind. Dark grey-green, low detail, a faint pale rim of light on the upper-left edges.
+Composition: everything stands on the bottom edge and stays in the lower 45%; at least half of the width is empty. No flat tops. {LAY}
+{P}""")
+add("F0", "Céu", "vale_fundo_c0_ceu.png", "o primeiro céu aberto do jogo", ["vale_fundo_c1_muito_longe.png"], f"""{STYLE}
+
+Same world as the attached image. Paint ONLY THE SKY: the first open sky of the game, wide and pale, a high thin layer of cloud pulled into long streaks by the wind, all in the same direction (to the right); a colder grey at the top, bone-white light low on the horizon. Calm, immense, a little sad. The lower third is a hazy pale tone (it will be covered).
+No sun, no birds, no mountains, no characters. 1920x1080, filled edge to edge. No text, no border.""", True)
+add("F5", "Frente", "vale_fundo_c5_frente.png", "silhuetas perto da câmera", ["vale_fundo_c4_perto.png"], f"""{STYLE}
+
+Paint THREE SEPARATE FOREGROUND SILHOUETTES, side by side with wide magenta gaps: (1) a big clump of tall dry grass bent to the right, on the bottom edge; (2) a hanging fold of stone robe with roots, coming down from the top edge; (3) a leaning broken stone finger on the bottom edge. VERY close to the camera: almost black, slightly out of focus, simple shapes.
+{P}""")
+
+# ---- 5. Gralha
+add("G1", "Referência da Gralha de Cal", "gralha_referencia.png", "C1 e C6", ["assets/source/mariposa_referencia_01.jpg"], f"""{STYLE}
+
+{CROW}
+
+The attached image is another flying creature of this game: use it only for rendering style and scale. Create a 2D game character reference sheet of the "Lime Crow", the SAME bird three times side by side, same scale: 1) perched, wings folded, side view facing RIGHT; 2) flying, wings open, side view facing RIGHT; 3) the flying pose as a flat dark silhouette only.
+Canvas 1536x512, the perched bird about 220 px tall. {FLAT}, no ground shadow.""", True)
+B = "The bird's body stays at the same point of every frame."
+A = ["gralha_referencia.png"]
+strip("G2", "Pousada", "gralha_pousada_tira.png", "laço, antes de notar o jogador", A, CROW,
+      ["perched, wings folded, head sunk between the shoulders.", "the same pose, the head turned a little, pecking at its own stone feathers.", "alert: neck stretched up, looking to the right, wings slightly open."], (512, 512), B)
+strip("G3", "Voar", "gralha_voo_tira.png", "laço", A, CROW, ["wings high above the body.", "wings halfway down, body rising.", "wings fully down.", "wings halfway up, body sinking."], (512, 512), B, True)
+strip("G4", "Mergulho: aviso e golpe", "gralha_mergulho_tira.png", "1–2 aviso (0,5 s), 3–4 mergulho", A, CROW,
+      ["pulling back in the air, wings spread wide open, chest out.", "the same pose at its widest, a thin teal glint on the edge of the beak (parry cue).", "diving down to the right at 45 degrees, wings folded back, beak first like a chisel.", "the same dive, wings pressed tighter."], (512, 512), B, True)
+strip("G5", "Dano e morte", "gralha_morte_tira.png", "1 dano; 2–5 morte", A, CROW,
+      ["knocked back, wings twisted.", "falling, wings limp.", "hitting the ground, cracks across the body.", "broken into five or six pale stone pieces.", "only small white rubble and dust."], (512, 512), B)
+
+# ---- 6. Carniceiro
+add("C1", "Referência do Carniceiro de Pedra", "carniceiro_referencia.png", "C2 e C3", ["assets/source/oco_referencia_01.jpg"], f"""{STYLE}
+
+{SCAV}
+
+The attached image is another enemy of this game: use it only for rendering style and outline. Create a 2D game character reference sheet of the "Stone Scavenger", the SAME beast three times side by side, same scale, feet on the same baseline: 1) standing, side view facing RIGHT, mouth closed; 2) side view facing RIGHT, jaw wide open; 3) the first pose as a flat dark silhouette only.
+Canvas 1920x512, the beast about 260 px tall and 420 px long. {FLAT}, no ground shadow.""", True)
+B = "The beast is about 260 px tall and 420 px long when standing. Its feet stand on the SAME ground line in every frame, 40 px above the bottom edge, and the body stays horizontally centered."
+A = ["carniceiro_referencia.png", "uma tira já aprovada dele, da 3ª imagem em diante"]
+Z = (640, 512)
+strip("C2", "Roendo e parado", "carniceiro_parado_tira.png", "laço, antes de notar o jogador", A, SCAV, ["head down, gnawing at the stone ground.", "the same pose, jaw closed on the stone, neck tense.", "head raised, listening.", "head raised, body 4 px lower as if breathing."], Z, B)
+strip("C3", "Andar", "carniceiro_andar_tira.png", "laço", A, SCAV, ["heavy walk, right front paw forward.", "weight moving over it, head low.", "passing pose.", "left front paw forward.", "weight moving over it, head low.", "passing pose (loops with frame 1)."], Z, B, True)
+strip("C4", "Duas mordidas rápidas", "carniceiro_mordida_tira.png", "1 aviso; 2 mordida; 3 aviso; 4 mordida", A, SCAV,
+      ["neck pulled back, jaw opening, a thin teal glint on the teeth (parry cue).", "lunging forward, jaw snapped shut in front of him.", "neck pulled back to the other side, jaw opening again, the same teal glint.", "second lunge, jaw snapped shut lower."], Z, B, True)
+strip("C5", "A pausa: rosna", "carniceiro_rosna_tira.png", "laço de 0,7 s, entre a segunda e a terceira mordida", A, SCAV,
+      ["frozen after the bite, body low, jaw closed, staring ahead, front paws spread.", "the same pose with a tiny tremble of the shoulders and lips pulled back, only a very small difference."], Z, B, True)
+strip("C6", "A terceira mordida", "carniceiro_terceira_tira.png", "1–2 aviso; 3–4 golpe", A, SCAV,
+      ["the whole body rises on the hind legs, jaw wide open.", "the same pose at its highest, a strong teal glint across all the teeth (parry cue).", "falling forward with the whole weight, jaw closing.", "landed, jaw shut on the ground, front paws flat, stuck for a moment."], Z, B, True)
+strip("C7", "Levou golpe", "carniceiro_dano_tira.png", "uma vez", A, SCAV, ["head knocked aside, stone chips on the shoulder lifting.", "bringing the head back."], Z, B)
+strip("C8", "Postura quebrada", "carniceiro_atordoado_tira.png", "1–2 uma vez, 3–4 laço", A, SCAV, ["front legs giving way.", "chest on the ground, jaw hanging open.", "chest on the ground, head swaying to the left.", "the same, head swaying to the right (loops with frame 3)."], Z, B)
+strip("C9", "Golpe de misericórdia: cai e levanta", "carniceiro_misericordia_tira.png", "1–3 cai, 4–6 levanta", A, SCAV,
+      ["struck in the neck, head thrown back.", "rolling onto its side.", "lying on its side, still.", "lying on its side, one paw scratching the ground.", "pushing up on the front legs.", "standing low, head shaking."], Z, B)
+strip("C10", "Morte", "carniceiro_morte_tira.png", "uma vez", A, SCAV, ["legs folding.", "falling on its side, the stone plates cracking apart.", "a broken heap, small crumbs of dull amber rolling out of the jaw.", "only grey rubble with three crumbs of amber."], Z, B)
+
+GROUPS = [("VZ|VP", "1. A Passada", "É a ideia central da área: estas são as que mais ajudam agora."), ("P1|P2|P3|P4|P5", "2. Peças únicas", "Os moldes saíram do mapa das salas: a mão e o pé precisam preencher exatamente o cinza."),
+          ("T", "3. Terreno", "Mesmo processo da Vila e do Santuário. **Não anexe os moldes `_guia`.**"), ("F", "4. Fundo", "Na mesma conversa, na ordem em que estão aqui. Substituem os fundos emprestados da Vila."),
+          ("G", "5. Gralha de Cal", "Por enquanto, no jogo, é a Mariposa que faz o papel dela."), ("C", "6. Carniceiro de Pedra", "Por enquanto, no jogo, é o Oco que faz o papel dele.")]
+
+md = ["""# Prompts de arte: Vale dos Colossos, salas C1 e C2
+
+> Pedido do dev em 23/12: gerar a arte enquanto as salas são construídas. Este arquivo é **gerado**: para mudar um prompt, edite
+> `tools/art/gen_prompts_vale.py` e rode de novo. Layout: `docs/01_game_design/layout_vale.md`; inimigos: `inimigos_vale.md`.
+
+**Como usar**
+- Um prompt = uma imagem. Cada bloco já vem completo: copie inteiro e cole.
+- **Anexe as imagens da linha "Anexe", na ordem.** As que não têm pasta são as que você acabou de gerar.
+- Faça a **referência** de cada personagem primeiro e só siga quando gostar dela.
+- Salve em `assets/source/vale/` com o nome indicado, ou me mande aqui aos poucos. **⭐ = faça primeiro.**
+- Se vier com o número errado de quadros, gere de novo numa conversa nova.
+
+**Se for fazer poucas hoje:** VZ1, VZ2, VZ3 e VP1 (a Passada), P1 (a mão) e T1 (o terreno).
+
+**Cores que são regra do jogo:** teal = eco, ou o brilho de um golpe que dá para aparar; laranja = não dá para aparar, ou perigo.
+
+**Sons das duas salas:** `prompts_audio.md`, blocos VP, VG e VC.
+
+## Lista
+
+| Feito | Código | Imagem | Onde entra |
+|---|---|---|---|"""]
+for code, title, file, star, where, _, _ in items:
+    md.append("| ☐ | %s | %s%s | %s |" % (code, title, " ⭐" if star else "", where))
+for keys, head, note in GROUPS:
+    md.append("\n---\n\n## %s\n\n%s" % (head, note))
+    for code, title, file, star, where, attach, prompt in items:
+        if not any(code.startswith(k) for k in keys.split("|")):
+            continue
+        att = " · ".join("%d. %s" % (i + 1, "`%s`" % a if a.endswith((".png", ".jpg")) else a) for i, a in enumerate(attach))
+        md.append("\n### %s. %s%s: `%s`\n\nNo jogo: %s.\n**Anexe:** %s\n\n```\n%s\n```" % (code, title, " ⭐" if star else "", file, where, att, prompt))
+OUT.write_text("\n".join(md) + "\n")
+missing = [a for i in items for a in i[5] if a.startswith("assets/") and not (ROOT / a).exists()]
+print(len(items), "prompts; anexos que não existem:", missing)
