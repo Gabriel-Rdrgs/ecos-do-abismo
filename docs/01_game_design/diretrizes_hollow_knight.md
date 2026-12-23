@@ -271,7 +271,8 @@ Os pilares estão em ordem de impacto para o nosso jogo agora.
 - **HK:** uma ferramenta deixa ouvir os pensamentos de inimigos, NPCs e cadáveres: lore escondida que só aparece para
   quem procura.
 - **Nós:** os cristais que repetem vozes nas Cavernas e as lápides.
-- **Ideia para o dev decidir:** uma habilidade de **"Escuta"** (nome provisório) ganha cedo: perto de certos inimigos,
+- **Proposta (23/12, esperando o dev):** `proposta_escuta.md` (parar para ouvir, sem botão).
+- **Ideia original:** uma habilidade de **"Escuta"** (nome provisório) ganha cedo: perto de certos inimigos,
   estátuas e restos, o jogador ouve uma frase do eco que ficou ali. Isso espalha a lore sem telas de texto e dá uma
   segunda leitura para as áreas antigas.
 
@@ -658,7 +659,7 @@ ciclo (mais Alma por golpe, magia mais barata, magia mais forte). A **Sede da L�
 ### 13.2 A família (nomes provisórios, números iniciais; o dev aprova cada peça antes de entrar)
 | Memória | Espaços | Efeito | Troca / custo | Onde (proposta) |
 |---|---|---|---|---|
-| **Sede da Lâmina** (aprovada) | 2 | cada golpe corpo a corpo que acerta **devolve mana**: leve 4, pesado 8, misericórdia 15 (não conta boneco de treino nem a Sombra) | ocupa 2 espaços | **Pântano**, a próxima área, sala a definir no layout (dev, 23/12: cedo demais nas Cavernas; o beco do Golem ficou com o Coração de Âmbar); **pronta** |
+| **Sede da Lâmina** (aprovada) | 2 | cada golpe corpo a corpo que acerta **devolve mana**: leve 4, pesado 8, misericórdia 15 (não conta boneco de treino nem a Sombra) | ocupa 2 espaços | **Vale dos Colossos Caídos** (dev, 23/12: numa área logo depois de Pântano, Cavernas e Vila; o Vale só abre com a Garra, por dentro do Pântano), sala a definir (saiu das Cavernas por ser cedo demais; o beco do Golem ficou com o Coração de Âmbar); **pronta** |
 | **Sede Voraz** | 3 | versão maior: leve 7, pesado 14, misericórdia 26. **Substitui** a Sede da Lâmina (não somam) | caro em espaços; achada tarde, sempre depois da Sede da Lâmina | prêmio de chefe opcional ou de elite (F3); **pronta (22/12), falta o lugar** |
 | **Coração de Eco** | 3 | magias **+30% de dano** e **projéteis 25% maiores** | golpes corpo a corpo **−10% de dano** | **Cavernas, K6**, alto da direita, vigas + pulo com dash (feita 22/12) |
 | **Prece Breve** | 2 | magias custam **25% menos mana** | — (o custo é o espaço) | **Liriel, 900 de Eco** (feita 22/12) |

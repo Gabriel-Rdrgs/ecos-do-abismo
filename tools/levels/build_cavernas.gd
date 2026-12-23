@@ -169,7 +169,7 @@ func _run() -> void:
 	# até a ponta livre e um pulo por cima dos cristais cortantes. Quem erra cai no chão do Golem e sobe de novo.
 	cutting_crystals(4, 5, 2)
 	last_echo("cavernas_espelhos", 1)
-	# Coração de Âmbar (dev, 23/12: a Sede da Lâmina, que ficava aqui, vai para o Pântano): no fim do beco do Golem, atrás de uma parede rachada (quebra com golpes).
+	# Coração de Âmbar (dev, 23/12: a Sede da Lâmina, que ficava aqui, vai para o Vale dos Colossos): no fim do beco do Golem, atrás de uma parede rachada (quebra com golpes).
 	room.get_node("ParedeRachada1").set("secret_rect", Rect2i(0, 11, 4, 3))
 	niche_back(0, 11, 4, 3)
 	# Golem Espelhado (elite; proposta_elites.md, seção 3): guarda o beco. A maça dele também abre a parede.

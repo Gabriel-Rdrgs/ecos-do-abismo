@@ -246,7 +246,7 @@ As relíquias já existem (Memórias: Olhar Faminto, Fôlego do Colosso, Coraç�
 | Promessa do Parry | 1 | parry certo devolve 10 de mana | ✅ (22/12, Cálamo da Vila) |
 | Lâmina Paciente | 1 | golpe pesado em inimigo atordoado dá +30% de dano | |
 | Passo de Cinza | 1 | o dash passa **por dentro** de inimigos (sem empurrar) | |
-| Coração de Âmbar, Olhar Faminto | 2 / 1 | já existem; entram nas áreas novas (Cripta do Limiar, Galeria) | ✅ |
+| Coração de Âmbar, Olhar Faminto | 2 / 1 | já no jogo: Cavernas K6 e Vila (23/12) | ✅ |
 
 Regra da mana (GDD 4.1): mana só enche ao descansar/renascer. A Sede da Lâmina é a **única exceção** e por isso custa 2
 espaços. Ela casa com as Lâminas Gêmeas (muitos golpes) e cria a build "espada-e-magia".

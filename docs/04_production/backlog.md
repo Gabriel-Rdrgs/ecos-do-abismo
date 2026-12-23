@@ -245,7 +245,7 @@ Itens organizados por prioridade e área. Cada item deve ser pequeno o suficient
 - [x] Inimigos da Vila Cerrada (dev, 16/12): Vagante Partido, Lanterneiro Oco e o Carrasco (`inimigos_vila.md`)
 - [ ] Vila Cerrada: layout sala a sala → salas
 - [ ] Vila: aprovar os números de `inimigos_vila.md` → prompts de arte (Partido, Lanterneiro, Carrasco) — **depois de terminar o Santuário** (dev, 16/12)
-- [ ] Layout do Pântano sala a sala (próxima área; inclui o lugar da Sede da Lâmina)
+- [ ] Layout do Pântano sala a sala (próxima área)
 
 ---
 
@@ -301,13 +301,14 @@ Uma fase por sessão, nesta ordem. Fases 1 e 2: bateria completa antes do commit
 - [ ] Demo no itch.io: [x] créditos, textos, capa e capturas (`docs/04_production/itch/`); [ ] dev: licenças da ElevenLabs e do Google; [x] fim da demo depois da visão das Cavernas; [x] site animado (`site/`); [ ] dev: publicar o site e pôr o link em `site/config.js`; [x] versão em inglês (falta a leitura do dev e de um falante nativo); [ ] testar o `.exe` em outro computador; [ ] publicar
 - [x] Recuo de lado ao acertar golpes no ar (1.13, 23/12): dev, jogar e dizer se fica
 - [x] Silêncio nos segredos (10.4, 23/12): `SecretHush`
-- [ ] Diretrizes HK que ainda pedem uma decisão do dev: Escuta (1.24)
+- [ ] Diretrizes HK que ainda pedem uma decisão do dev: Escuta (1.24; proposta em `docs/01_game_design/proposta_escuta.md`)
 - [x] Sobrecarga de Memórias (1.7, 23/12): 1 espaço além do limite, dano recebido ×1,5
 - [ ] Temas musicais que voltam (1.23): tema do Eco-Vagante e tema do Abismo nas músicas das áreas
 - [ ] Dev: revisar os 4 bilhetes do Cálamo (`data/dialog/bilhete_*.tres`)
 - [x] Build mágica, o resto da família (22/12): Fôlego Arcano (K8), Coração de Eco (K6), Promessa do Parry (Cálamo da Vila); Sede Voraz e Eco Transbordante prontas, sem lugar ainda
 - [ ] **Releituras da Elowen** (enfrentar os chefes de novo): **guardada para o fim do jogo** (dev, 23/12), não começar antes; `docs/01_game_design/proposta_releituras.md`
-- [ ] **Sede da Lâmina no Pântano** (dev, 23/12): escolher a sala no layout e calibrar a mana lá. O Coração de Eco fica nas Cavernas (dev)
+- [ ] **Sede da Lâmina no Vale dos Colossos** (dev, 23/12: área logo depois de Pântano, Cavernas e Vila): escolher a sala e calibrar a mana lá. O Coração de Eco fica nas Cavernas (dev)
+- [ ] Cripta do Limiar (Ruínas, Pulo Duplo): escolher outro prêmio; o Coração de Âmbar foi para as Cavernas (K6)
 - [ ] Dar lugar à Sede Voraz (elite ou chefe opcional, F3) e ao Eco Transbordante (Vale ou Fortaleza)
 - [ ] Dev: Voz Firme não tem efeito hoje (as magias saem na hora): escolher outro efeito ou deixar para depois
 - [x] Ícones I4 a I8 (23/12, arte do dev)
