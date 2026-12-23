@@ -74,7 +74,7 @@ func _run() -> void:
 	hang("mina_lanterna.png", mx(20), fy(0))
 	hang("mina_lanterna.png", mx(52), fy(0))
 	# Marta, a Afinadora (npcs_interativos.md 1.5): aparece depois do Lapidário; com o diapasão entregue, muda-se para a Praça.
-	npc_spot("LugarMarta", &"marta", "", 34, 18)
+	npc_spot("LugarMarta", &"marta", "forja_mina", 34, 18)
 	room.get_node("Decor/LugarMarta").set("needs_flag", "lapidario_vencido")
 	room.get_node("Decor/LugarMarta").set("gone_flag", "marta_diapasao_de_cristal")
 	listening("cavernas_mina", 57, 18, "lapidario_vencido", "medo")

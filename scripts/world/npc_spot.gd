@@ -9,7 +9,7 @@ class_name NpcSpot
 const GROUP: StringName = &"npc_spot"
 
 @export var npc_id: StringName = &""
-## "capela", "leitoril", "banca" ou "" (só a lanterna).
+## "capela", "leitoril", "banca", "forja" / "forja_mina" (MartaForge, só com a Marta lá) ou "" (só a lanterna).
 @export var kind: String = ""
 ## O NPC só está aqui com esta marca da história (vazio = sempre) e enquanto não tiver a outra (vazio = para sempre).
 ## É assim que um NPC muda de sala (a Marta: Mina -> Praça). Vale ao entrar na sala.
@@ -33,7 +33,7 @@ const NPCS: Dictionary = {
 }
 const NPC_OFFSET := Vector2(-84, 0)
 ## Quem fica em outro lugar: Elowen à direita do atril (à esquerda há a corrente da lanterna).
-const NPC_OFFSETS: Dictionary = {&"elowen": Vector2(76, 0)}
+const NPC_OFFSETS: Dictionary = {&"elowen": Vector2(76, 0), &"marta": Vector2(-12, 0)}
 const LANTERN_LIGHT := Color(1.0, 0.78, 0.45)
 
 var occupied := false
@@ -44,11 +44,22 @@ func _ready() -> void:
 	if occupied:
 		var npc := (load(NPCS[npc_id]) as PackedScene).instantiate() as Node2D
 		npc.position = NPC_OFFSETS.get(npc_id, NPC_OFFSET)
+		if kind.begins_with("forja"):
+			_build_forge(npc as TalkingNpc)
 		add_child(npc)
 		if kind == "capela": # com a Liriel na Capela, as velas do altar ficam acesas
 			_light_altar()
 		elif kind == "": # a lanterna do poste, enfim acesa
 			add_child(_lantern_light())
+
+## A oficina fica atrás da Marta, com a bigorna no ponto em que o martelo cai.
+func _build_forge(smith: TalkingNpc) -> void:
+	var forge := MartaForge.new()
+	forge.name = "Forja"
+	forge.at_mine = kind == "forja_mina"
+	forge.strike_x = smith.position.x + smith.work_point.x
+	add_child(forge)
+	smith.worked.connect(forge.spark)
 
 func _is_here() -> bool:
 	return (needs_flag == "" or GameManager.has_flag(needs_flag)) and (gone_flag == "" or not GameManager.has_flag(gone_flag))
@@ -92,6 +103,8 @@ func _draw() -> void:
 		var h: float = ART_HEIGHT[kind]
 		var w := h * tex.get_width() / tex.get_height()
 		draw_texture_rect(tex, Rect2(-w / 2.0, 2.0 - h, w, h), false) # 2 px da sombra entram no chão
+		return
+	if kind.begins_with("forja") and occupied: # a lanterna do poste foi para o gancho da oficina
 		return
 	if gone_flag != "" and not occupied: # lugar de passagem: sem ninguém, não sobra nada
 		return

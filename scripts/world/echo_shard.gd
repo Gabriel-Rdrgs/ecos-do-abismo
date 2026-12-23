@@ -59,7 +59,7 @@ func _on_body_entered(body: Node2D) -> void:
 	GameManager.set_flag(item_id) # a 1ª de cada tipo: a Marta comenta
 	GameManager.register_collected(self, player) # salva já com ela na bolsa
 	_bob.kill()
-	AudioManager.play(&"pickup", global_position)
+	AudioManager.play(&"lasca_pega", global_position)
 	var tween := create_tween()
 	tween.tween_property(visual, "position:y", visual.position.y - 14.0, pop_time).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 	tween.parallel().tween_property(visual, "scale", Vector2.ONE * 1.4, pop_time)

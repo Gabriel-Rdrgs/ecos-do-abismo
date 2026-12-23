@@ -845,18 +845,6 @@ def main_ritos() -> None:
     save("sebo_lamina", sebo_lamina(), -5, soften=6000)
 
 
-def marta_afina() -> np.ndarray:
-    """Afinar (provisório até o MS1): o toque no diapasão e duas notas quase iguais que se encontram numa só."""
-    d = 1.9
-    t = np.arange(int(d * SR)) / SR
-    ring = np.exp(-t * 2.4)
-    drift = 1.0 + 0.012 * np.exp(-t * 3.2)  # a 2ª nota começa fora do tom e chega
-    note = np.sin(2 * np.pi * 440 * t) + 0.7 * np.sin(2 * np.pi * np.cumsum(440 * drift) / SR)
-    over = 0.18 * np.sin(2 * np.pi * 1216 * t) * np.exp(-t * 9)
-    tick = lowpass(noise(0.03), 3000) * env(0.03, 0.001, 0.02, 4) * 0.4
-    return tail(mix((note + over) * ring * 0.5, tick), 1.0, 0.25, 2200)
-
-
 def main_afinidade() -> None:
     global rng
     rng = np.random.default_rng(1717)
@@ -871,8 +859,6 @@ if __name__ == "__main__":
         main_sinos()
     elif sys.argv[1:] == ["ritos"]:
         main_ritos()
-    elif sys.argv[1:] == ["marta"]:
-        save("marta_afina", marta_afina())
     elif sys.argv[1:] == ["afinidade"]:
         main_afinidade()
     else:

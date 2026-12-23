@@ -241,6 +241,7 @@ kind = "banca"
 position = Vector2(2960, 395)
 script = ExtResource("17_7pevu")
 npc_id = &"marta"
+kind = "forja"
 needs_flag = "marta_diapasao_de_cristal"
 
 [node name="Lapide_estela_santuario" type="Area2D" parent="Decor" unique_id=126414878 instance=ExtResource("19_h7nwo")]

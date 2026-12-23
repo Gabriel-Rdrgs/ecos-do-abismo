@@ -17,6 +17,8 @@ signal talked(dialog_id: String)
 ## Abriu a tela de compra (para os testes e para quem quiser reagir).
 signal shop_opened(screen: ShopScreen)
 signal tuning_opened(screen: TuningScreen)
+## Um golpe de trabalho caiu (Marta na bigorna).
+signal worked(at: Vector2)
 
 const SHEET_SCALE := 0.5 # a folha tem 2x o tamanho do jogo
 ## O que a Liriel diz ao oferecer o rito pelo menu (a fala longa é "liriel_rito_oferta").
@@ -37,6 +39,11 @@ const RITE_TEXT := "Feche os olhos. Na próxima queda, nada fica para trás."
 @export var idle_times: Array[float] = [0.8, 0.8, 0.8, 0.8]
 @export var notice_times: Array[float] = [0.22, 0.3, 0.3]
 @export var talk_times: Array[float] = [0.45, 0.5, 0.6, 0.45]
+## Trabalha parado (Marta): neste quadro o golpe cai, com este som e uma faísca em `work_point` (olhando para a
+## direita). Ao voltar ao trabalho, vira de novo para a bancada. -1 = não trabalha.
+@export var work_frame: int = -1
+@export var work_sound: StringName = &""
+@export var work_point := Vector2.ZERO
 
 @onready var sprite: Sprite2D = $Sprite2D
 @onready var frame_timer: Timer = $FrameTimer
@@ -55,7 +62,7 @@ var _sheet: Dictionary = {} # constantes da folha (CELL, ANCHOR, ROWS, IDLE, NOT
 func _ready() -> void:
 	_sheet = (load("res://scripts/npc/%s_sheet.gd" % npc_id) as GDScript).get_script_constant_map()
 	sprite.texture = load("res://assets/sprites/npc/%s.png" % npc_id)
-	sprite.hframes = 4
+	sprite.hframes = _cols()
 	sprite.vframes = 3
 	sprite.centered = false
 	sprite.scale = Vector2.ONE * SHEET_SCALE
@@ -220,6 +227,14 @@ func _update_prompt() -> void:
 	else:
 		prompt.visible = false
 
+func _cols() -> int:
+	return int(_sheet.get("COLS", 4))
+
+func _strike() -> void:
+	var at := to_global(Vector2(-work_point.x if sprite.flip_h else work_point.x, work_point.y))
+	AudioManager.play(work_sound, at)
+	worked.emit(at)
+
 func _count() -> int:
 	return int(_sheet["ROWS"][anim][1])
 
@@ -232,7 +247,9 @@ func _times() -> Array[float]:
 
 func _show(i: int) -> void:
 	_frame = i
-	sprite.frame = int(_sheet["ROWS"][anim][0]) * 4 + i
+	sprite.frame = int(_sheet["ROWS"][anim][0]) * _cols() + i
+	if i == work_frame and anim == _sheet["IDLE"]:
+		_strike()
 	var times := _times()
 	frame_timer.start(times[i % times.size()])
 
@@ -246,7 +263,10 @@ func _next_frame() -> void:
 		if _step > 0:
 			play(_sheet["TALK"], true) # terminou de levantar: em pé, gesticulando
 		else:
-			play(_sheet["IDLE"], true) # voltou a rezar / ler
+			if work_frame >= 0:
+				sprite.flip_h = face_left
+				_apply_flip()
+			play(_sheet["IDLE"], true) # voltou a rezar / ler / trabalhar
 	else:
 		frame_timer.stop()
 

@@ -128,7 +128,7 @@ domina. As salas de teste entram junto com essas áreas.
   memórias nas Cavernas) que hoje faz o contrário: **emenda o que quebrou**. Tema: **integrar**. A arma fica mais
   forte com as rachaduras preenchidas, não apagadas.
 - **A forja (dev, 23/12):** ela tem oficina de verdade: fornalha com brasa de **âmbar**, bigorna de **cristal** e um martelo que se
-  ouve de longe. Continua sem moldar metal: aquece e bate para o eco da arma assentar. Prompts: `prompts_marta.md`, MF1 a MF4.
+  ouve de longe. Continua sem moldar metal: aquece e bate para o eco da arma assentar. No jogo desde 23/12; falta só a fornalha (MF1).
 - **Aparência (dev, 23/12: mais jovem e única):** uns trinta anos, alta e esguia. O **braço direito é de cristal**, quebrado e remontado
   com as rachaduras preenchidas de ouro gasto; nas costas, um **manto de lascas**, as sobras do que ela cortou.
 - **Onde:** encontrada na Mina dos Lapidários (Cavernas, perto do K2), presa a uma culpa de ofício. Depois da quest

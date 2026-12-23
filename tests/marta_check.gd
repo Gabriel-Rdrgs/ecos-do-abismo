@@ -236,6 +236,22 @@ func _check_marta() -> void:
 	await _open(PRACA)
 	marta = _marta()
 	check(marta != null, "está na Praça do Santuário")
-	check((current_scene.get_node("Decor/LugarMarta") as Node).get_node_or_null("Lanterna") != null, "a lanterna do lugar dela está acesa")
+	# a forja (arte do dev, 23/12): longe, ela martela na bigorna, virada para ela
+	var hits := [0]
+	marta.connect("worked", func(at: Vector2) -> void:
+		var anvil: Node2D = current_scene.get_node("Decor/LugarMarta/Forja/Bigorna")
+		if absf(at.x - anvil.global_position.x) < 6.0:
+			hits[0] += 1)
+	await create_timer(3.0).timeout
+	check(hits[0] >= 1, "longe, ela martela em cima da bigorna")
+	var hero: Node2D = root.get_node("GameManager").call("current_player")
+	var from := hero.global_position
+	hero.global_position = marta.global_position + Vector2(-40, -28)
+	await create_timer(1.2).timeout
+	check(marta.get("anim") == "falando" and (marta.get_node("Sprite2D") as Sprite2D).flip_h, "chegando pela esquerda, ela se vira para o player")
+	hero.global_position = from
+	await create_timer(1.4).timeout
+	check(marta.get("anim") == "martelando" and not (marta.get_node("Sprite2D") as Sprite2D).flip_h, "ele sai: ela volta para a bigorna")
+	check((current_scene.get_node("Decor/LugarMarta") as Node).get_node_or_null("Forja/Lanterna") != null, "a lanterna do lugar dela foi para o gancho da forja, acesa")
 	var talks: Object = load("res://scripts/systems/npc_talks.gd").call("find", "marta")
 	check(talks.call("next") == "marta_fase1_1", "e as conversas são outras")

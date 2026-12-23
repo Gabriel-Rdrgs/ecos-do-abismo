@@ -307,6 +307,21 @@ CUTS: dict[str, dict] = {
                      "ref": "rec_golem_shake_1"},
     "ia_escuta_silencio": {"src": "ES3_escuta_silencio_v1.wav", "start": 0.0, "dur": 1.47, "hp": 0.0, "half_life": 0.0, "fade": 0.3,
                      "ref": "rec_golem_shake_1"},
+    # --- Marta (MS1–MS4, ElevenLabs, 23/12; lote do dev) ---
+    "ia_marta_afina": {"src": "MS1_marta_afina_v1.wav", "start": 0.0, "dur": 1.9, "hp": 0.0, "half_life": 0.0, "fade": 0.5,
+                     "ref": "rec_golem_shake_1"},
+    "ia_lasca_pega": {"src": "MS2_lasca_pega_v1.wav", "start": 0.0, "dur": 0.8, "hp": 0.0, "half_life": 0.0, "fade": 0.3,
+                     "ref": "pickup"},
+    "ia_marta_martelo_1": {"src": "MS3_marta_martelo_1.wav", "start": 0.0, "dur": 1.18, "hp": 0.0, "half_life": 0.0, "fade": 0.3,
+                     "ref": "rec_golem_shake_1"},
+    "ia_marta_martelo_2": {"src": "MS3_marta_martelo_2.wav", "start": 0.0, "dur": 1.18, "hp": 0.0, "half_life": 0.0, "fade": 0.3,
+                     "ref": "rec_golem_shake_1"},
+    "ia_marta_martelo_3": {"src": "MS3_marta_martelo_3.wav", "start": 0.0, "dur": 1.18, "hp": 0.0, "half_life": 0.0, "fade": 0.3,
+                     "ref": "rec_golem_shake_1"},
+    # a brasa, em laço de 7 s: o último segundo do original entra por baixo do começo (a MartaForge liga o laço)
+    "ia_marta_fornalha": {"src": "MS4_marta_fornalha_v1.wav", "hp": 0.0, "half_life": 0.0, "fade": 0.004, "ref": "rec_golem_shake_1",
+                     "parts": [{"start": 0.0, "dur": 7.0, "at": 0.0, "fade_in": 1.0},
+                               {"start": 7.0, "dur": 0.99, "at": 0.0, "fade_out": 0.99}]},
 }
 
 

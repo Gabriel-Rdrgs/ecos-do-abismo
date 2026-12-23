@@ -31,7 +31,7 @@ func _clip(seconds: float) -> AudioStreamWAV:
 func _run() -> void:
 	var voice: GDScript = load("res://scripts/systems/npc_voice.gd")
 	var dialog: GDScript = load("res://scripts/systems/dialog_data.gd")
-	var mute := ["cavernas_cristal", "vila_pedra", "nara_cristal", "bilhete"]
+	var mute := ["cavernas_cristal", "vila_pedra", "nara_cristal", "bilhete", "escuta_"] # a Escuta tem os sussurros dela (ListeningSpot)
 	for file in DirAccess.get_files_at("res://data/dialog"):
 		var data: Resource = load("res://data/dialog/" + file.trim_suffix(".remap"))
 		var id: String = data.get("id")

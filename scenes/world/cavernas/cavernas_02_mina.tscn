@@ -145,6 +145,7 @@ sound = &"sineta"
 position = Vector2(1104, 587)
 script = ExtResource("16_61hv6")
 npc_id = &"marta"
+kind = "forja_mina"
 needs_flag = "lapidario_vencido"
 gone_flag = "marta_diapasao_de_cristal"
 

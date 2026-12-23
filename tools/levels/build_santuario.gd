@@ -97,7 +97,7 @@ func _run() -> void:
 	own(candles, room.get_node("Decor"))
 	npc_spot("LugarElowen", &"elowen", "leitoril", 20, 12)
 	npc_spot("LugarCartografo", &"cartografo", "banca", 104, 24)
-	npc_spot("LugarMarta", &"marta", "", 92, 12) # o 4º lugar: a lanterna acende quando a Marta chega da Mina
+	npc_spot("LugarMarta", &"marta", "forja", 92, 12) # o 4º lugar: a lanterna acende quando a Marta chega da Mina
 	room.get_node("Decor/LugarMarta").set("needs_flag", "marta_diapasao_de_cristal")
 	lore_stone("estela_santuario", cx(46), fy(24))
 	for c: int in [12, 24, 36, 86, 98, 110]:

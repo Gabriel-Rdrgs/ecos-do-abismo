@@ -133,7 +133,9 @@ const SOUNDS: Dictionary = {
 	&"rito_cura": { "files": ["rito_cura"], "volume": -6.0, "pitch": 0.02 },
 	&"rito_lamina": { "files": ["rito_lamina"], "volume": -6.0, "pitch": 0.02 },
 	&"loja_compra": { "files": ["loja_compra"], "volume": -5.0, "pitch": 0.03, "bus": &"UI" },
-	&"marta_afina": { "files": ["marta_afina"], "volume": -5.0, "pitch": 0.02, "bus": &"UI" },
+	&"marta_afina": { "files": ["ia_marta_afina"], "volume": -6.0, "pitch": 0.02, "bus": &"UI" }, # MS1
+	&"marta_martelo": { "files": ["ia_marta_martelo_1", "ia_marta_martelo_2", "ia_marta_martelo_3"], "volume": -5.0, "pitch": 0.03 }, # MS3: ouve-se de longe
+	&"lasca_pega": { "files": ["ia_lasca_pega"], "volume": 4.0, "pitch": 0.03 }, # MS2
 	# consumíveis do cinto (PlayerBelt)
 	&"agulha_arremesso": { "files": ["agulha_arremesso"], "volume": -6.0, "pitch": 0.06, "gap": 0.05 },
 	&"sebo_lamina": { "files": ["sebo_lamina"], "volume": -6.0, "pitch": 0.03 },

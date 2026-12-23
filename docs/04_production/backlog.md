@@ -380,7 +380,8 @@ Uma fase por sessão, nesta ordem. Fases 1 e 2: bateria completa antes do commit
 - [x] Relíquia Sede da Lâmina: golpe físico devolve mana (seção 5) — 22/12
 - [x] Marta, a Afinadora (23/12; `npcs_interativos.md` §1.5): encontro e quest nas Cavernas (Mina dos Lapidários), lugar no Santuário, afinação +1..+5 (`WeaponData` + `CombatCalculator`), item Lasca de Eco espalhado em lugares de backtracking
 - [x] Dev aprovou a Marta e os textos (23/12)
-- [ ] Dev: gerar a arte, a forja, a voz e os sons (`prompts_marta.md`; a forja entrou em 23/12)
+- [x] Marta: arte, forja, voz e sons próprios (dev, 23/12)
+- [ ] Dev: gerar a fornalha da Marta (MF1, `prompts_marta.md`)
 - [ ] Lascas de Eco e Lascas Puras nas próximas áreas: hoje há 3 Lascas (uma por área) e nenhuma Pura; uma arma em +5 pede 10 e 1. Manter poucas e espalhadas; **Lasca Pura só no fim do jogo** (dev, 23/12)
 - [x] Decidir a proposta de NPCs que participam (`docs/01_game_design/npcs_interativos.md`): aprovada em 19/12
 - [ ] Cássia: teste nas Cavernas (luta interrompida na metade, flag de encontro)

@@ -28,7 +28,7 @@ import sys
 from pathlib import Path
 
 import numpy as np
-from PIL import Image, ImageDraw
+from PIL import Image, ImageDraw, ImageFilter
 from scipy import ndimage
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -1932,6 +1932,97 @@ def build_elowen_objects() -> None:
         _save_game_w(crop_alpha(rgba[b], 0), NPC_SPRITES / f"elowen_{obj}.png", w)
 
 
+# --- Marta, a Afinadora (docs/05_ai_handoffs/prompts_marta.md): tiras, forja e ícones ---
+MARTA_SRC = SRC / "marta"
+MARTA_FORGE = ROOT / "assets" / "sprites" / "world" / "forja"
+MARTA_STAND = 130  # altura em pé, 2x o jogo
+# tira -> (nome da animação, x do meio dos pés em cada quadro, no original). A âncora são os pés: a cabeça se
+# mexe a cada martelada.
+MARTA_ROWS = [
+    ("martelando", [161, 156, 144, 137, 150, 161]),
+    ("levanta", [334, 333, 335]),
+    ("falando", [231, 232, 231, 231]),
+]
+
+
+def build_marta() -> None:
+    rows = []
+    for anim, feet in MARTA_ROWS:
+        rgba = _kill_pink_halo(key_color(MARTA_SRC / f"marta_{anim}_tira.jpg", TEAL, MAGENTA, solid_core=True))
+        w = rgba.shape[1] / len(feet)
+        cells = [rgba[:, round(i * w):round((i + 1) * w)] for i in range(len(feet))]
+        ref = -1 if anim == "levanta" else 0  # quadro em pé que dá a escala
+        k = MARTA_STAND / _body_h(cells[ref])
+        row = []
+        for cell, foot in zip(cells, feet):
+            ys, xs = np.nonzero(cell[..., 3] > 60)
+            x0, x1, y0, y1 = xs.min(), xs.max() + 1, ys.min(), ys.max() + 1
+            f = cell[y0:y1, x0:x1]
+            row.append((_resized(f, round((x1 - x0) * k), round((y1 - y0) * k)), round((foot - x0) * k)))
+        rows.append(row)
+    left = max(ax for r in rows for _, ax in r) + 2
+    right = max(f.shape[1] - ax for r in rows for f, ax in r) + 2
+    up = max(f.shape[0] for r in rows for f, _ in r) + 2
+    cols = max(len(r) for r in rows)
+    cw = left + right
+    sheet = np.zeros((up * 3, cw * cols, 4), np.uint8)
+    for ri, r in enumerate(rows):
+        for fi, (f, ax) in enumerate(r):
+            x0, y0 = fi * cw + left - ax, (ri + 1) * up - f.shape[0]
+            sheet[y0:y0 + f.shape[0], x0:x0 + f.shape[1]] = f
+    _save_rgba(sheet, NPC_SPRITES / "marta.png")
+    (ROOT / "scripts" / "npc" / "marta_sheet.gd").write_text("\n".join([
+        "# GERADO por tools/art/process_art.py (build_marta). Não edite à mão.",
+        "class_name MartaSheet", "",
+        f"## Folha assets/sprites/npc/marta.png: {cols} colunas x 3 linhas, a folha tem 2x o tamanho do jogo.",
+        f"const COLS := {cols}",
+        f"const CELL := Vector2({cw}, {up})",
+        "## Ponto da célula que fica no chão, entre os pés (onde o nó do NPC está).",
+        f"const ANCHOR := Vector2({left}, {up})",
+        "## nome -> [linha, quadros]. Ordem: parado, notou, falando.",
+        "const ROWS := {" + ", ".join(f'"{a}": [{i}, {len(f)}]' for i, (a, f) in enumerate(MARTA_ROWS)) + "}",
+        'const IDLE := "martelando"', 'const NOTICE := "levanta"', 'const TALK := "falando"', ""]))
+    print("marta: celula", cw, "x", up)
+
+
+def build_marta_forge() -> None:
+    """Peças da forja, 2x o jogo. A bigorna perde as raízes do toco (o martelo bate na altura do joelho)."""
+    MARTA_FORGE.mkdir(parents=True, exist_ok=True)
+    rgba, boxes = _sheet_objects(MARTA_SRC / "marta_bigorna.jpg", 20000)
+    rgba = _kill_pink_halo(rgba)
+    assert len(boxes) == 4, f"bigorna: esperava 4 objetos, achei {len(boxes)}"
+    for b, (name, w) in zip(boxes, [("bigorna", 56), ("tina", 84), ("suporte", 74), ("caixa", 60)]):
+        piece = crop_alpha(rgba[b], 0)
+        if name == "bigorna":
+            piece = crop_alpha(piece[:285], 0)
+        _save_game_w(piece, MARTA_FORGE / f"{name}.png", w)
+    rgba = _kill_pink_halo(key_color(MARTA_SRC / "marta_abrigo.jpg", TEAL, MAGENTA, solid_core=True))
+    _save_game_w(crop_alpha(rgba, 0), MARTA_FORGE / "abrigo.png", 480)
+    rgba = _kill_pink_halo(key_color(MARTA_SRC / "marta_oficina_mina.jpg", TEAL, MAGENTA, solid_core=True))
+    k = 2000 / 1932.0  # medidas tiradas da imagem vista em 1932 px
+    cut = round(640 * k)
+    fire, bench = rgba[:, :cut].copy(), rgba[:, cut:].copy()
+    fire[:round(1215 * k)] = 0  # fumaça e faíscas: quem faz é o jogo
+    _save_game_w(crop_alpha(fire, 0), MARTA_FORGE / "brasa.png", 52)
+    _save_game_w(crop_alpha(bench, 0), MARTA_FORGE / "bancada_mina.png", 104)
+
+
+def build_marta_icons() -> None:
+    """Os 3 ícones (96 px), com a mesma luz fraca por trás dos provisórios."""
+    rgba = _kill_pink_halo(key_color(MARTA_SRC / "marta_icones.jpg", TEAL, MAGENTA, solid_core=True))
+    w = rgba.shape[1] / 3
+    glows = [("lasca_de_eco", (90, 230, 220)), ("lasca_pura", (255, 232, 170)), ("diapasao_de_cristal", (90, 230, 220))]
+    for i, (name, glow) in enumerate(glows):
+        art = crop_alpha(rgba[:, round(i * w):round((i + 1) * w)], 0)
+        k = 84 / max(art.shape[:2])
+        im = Image.fromarray(_resized(art, round(art.shape[1] * k), round(art.shape[0] * k)))
+        icon = Image.new("RGBA", (96, 96))
+        icon.alpha_composite(im, ((96 - im.size[0]) // 2, (96 - im.size[1]) // 2))
+        halo = Image.new("RGBA", icon.size, glow + (0,))
+        halo.putalpha(icon.getchannel("A").filter(ImageFilter.GaussianBlur(7)).point(lambda v: int(v * 0.5)))
+        Image.alpha_composite(halo, icon).save(ROOT / "assets" / "ui" / "objetos" / f"icone_{name}.png", optimize=True)
+
+
 def _save_game_w(rgba: np.ndarray, path: Path, w: int) -> None:
     h = max(1, round(rgba.shape[0] * w / rgba.shape[1]))
     _save_rgba(_resized(rgba, w, h), path)
@@ -1945,6 +2036,11 @@ if __name__ == "__main__":
         build_npc("liriel")
         build_npc("elowen")
         build_elowen_objects()
+        sys.exit(0)
+    if sys.argv[1:] == ["marta"]:
+        build_marta()
+        build_marta_forge()
+        build_marta_icons()
         sys.exit(0)
     if sys.argv[1:] == ["calamo"]:
         build_calamo()
