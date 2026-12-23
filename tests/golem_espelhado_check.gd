@@ -5,7 +5,7 @@ extends SceneTree
 ##     godot --headless --path . -s res://tests/golem_espelhado_check.gd
 ## Confere: espera no posto; magia pela frente volta e pelas costas entra; de longe, fileira de 3 cristais para a frente;
 ## a maça tem aviso maior que a do Golem; na metade da vida as placas caem (não reflete, vira mais rápido); a maça abre a
-## parede da Sede da Lâmina; longe do posto ele desiste; vencido: marca e não volta. Sem tipos do jogo (ver room_transition_check.gd).
+## parede do Coração de Âmbar; longe do posto ele desiste; vencido: marca e não volta. Sem tipos do jogo (ver room_transition_check.gd).
 
 const ROOM := "res://scenes/world/cavernas/cavernas_06_espelhos.tscn"
 const PATROL := 0

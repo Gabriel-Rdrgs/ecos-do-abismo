@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### Sede da Lâmina fica para mais tarde (23/12)
+- A **Sede da Lâmina** saiu das Cavernas: devolver mana a cada golpe é forte demais para o começo do jogo (dev). Quem já a tem no save continua com ela.
+- No lugar dela, atrás da parede do Golem Espelhado, está o **Coração de Âmbar** (cada Lasca de Âmbar cura 40% mais, 2 espaços), que estava pronto e sem lugar no jogo.
+
 ### Sobrecarga de Memórias (23/12)
 - Na Âncora dá para passar do limite de Memórias em **1 espaço**. Em troca, **todo dano recebido é ×1,5** (inimigos, magias e perigos) enquanto durar.
 - O jogo não ensina: ao tentar equipar sem espaço, o 1º aperto avisa e o 2º força. O espaço extra aparece laranja e partido, e a moldura da barra de vida racha. Tirou a Memória, tudo volta.

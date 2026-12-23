@@ -7,7 +7,7 @@ class_name CavernasGolemEspelhado
 ##   - Fileira de cristais (laranja, não se apara): de longe, bate a maça e o chão brilha em `row_count` pontos, um depois do
 ##     outro; cada um sobe `row_warn` s depois do brilho. Resposta: pular ou dash no ritmo.
 ##   - Na metade da vida as placas caem: não reflete mais, mas se vira mais rápido (`broken_turn_time`).
-##   - A maça dele abre a parede rachada do beco (o segredo da Sede da Lâmina).
+##   - A maça dele abre a parede rachada do beco (o segredo do Coração de Âmbar).
 ## Espera no lugar dele até o player chegar perto; a mais de `leash` px do posto, desiste e volta: dá para fugir.
 ## Vencido uma vez, não volta (marca DEFEATED_FLAG).
 

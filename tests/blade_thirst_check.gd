@@ -5,11 +5,13 @@ extends SceneTree
 ##     godot --headless --path . -s res://tests/blade_thirst_check.gd
 ## Confere: sem ela, golpe não dá mana; com ela, leve 4, pesado 8, misericórdia 15 (espada), uma vez por golpe mesmo
 ## em dois inimigos; boneco e Sombra não dão; para na mana máxima e no limite da Sombra viva; as três armas rendem
-## parecido por segundo; duas irmãs não somam; cabe com o Dardo no começo; está no Salão dos Espelhos (K6),
-## atrás da parede rachada: dá para quebrar, pegar e sair.
+## parecido por segundo; duas irmãs não somam; cabe com o Dardo no começo; não está em nenhuma área
+## de hoje. No Salão dos Espelhos (K6), atrás da parede rachada, está o Coração de Âmbar: dá para quebrar, pegar e sair.
 ## Sem tipos do jogo que citam o GameManager (ver room_transition_check.gd).
 
 const ID := "sede_da_lamina"
+## O que está atrás da parede do beco do Golem Espelhado.
+const PRIZE := "coracao_de_ambar"
 const ESPELHOS := "res://scenes/world/cavernas/cavernas_06_espelhos.tscn"
 var fails := 0
 var p: Node2D
@@ -118,15 +120,21 @@ func _run() -> void:
 		await wait(0.6)
 	Input.action_press(&"move_left")
 	var left := 3.0
-	while left > 0.0 and not (p.get("memories").get("known") as Array).has(ID):
+	while left > 0.0 and not (p.get("memories").get("known") as Array).has(PRIZE):
 		await wait(0.1)
 		left -= 0.1
 	Input.action_release(&"move_left")
-	check((p.get("memories").get("known") as Array).has(ID), "três golpes abrem a parede e a relíquia está atrás")
+	check((p.get("memories").get("known") as Array).has(PRIZE), "três golpes abrem a parede e o Coração de Âmbar está atrás")
 	await wait(3.5)
 	Input.action_press(&"move_right")
 	await wait(2.0)
 	Input.action_release(&"move_right")
 	check(p.global_position.x > 32.0 * 6, "e sai andando")
+	var placed: Array[String] = []
+	for area: String in DirAccess.get_directories_at("res://scenes/world"):
+		for file: String in DirAccess.get_files_at("res://scenes/world/" + area):
+			if file.ends_with(".tscn") and FileAccess.get_file_as_string("res://scenes/world/%s/%s" % [area, file]).contains('"%s"' % ID):
+				placed.append(file)
+	check(placed.is_empty(), "a Sede da Lâmina não está nas áreas de hoje (dev: mais para o fim do jogo) %s" % [placed])
 	print("FALHAS: %d" % fails)
 	quit(1 if fails > 0 else 0)

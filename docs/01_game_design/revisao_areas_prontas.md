@@ -27,7 +27,7 @@
 | **Guardião** (Ruínas) | é obrigatório (exceção da regra). Mesmo assim, nas Ruínas: Último Eco (sala 1), 3 Fragmentos de Memória (salas 2 e 4), Três Batidas (sala 5), Fôlego do Colosso, Lança Cristalina e Veio de Âmbar (sala 7) |
 | **Carrasco** (Vila) | ir às Cavernas; na Vila: Último Eco (V1), Três Batidas (V2), Fragmento (V3), Promessa do Parry (Cálamo); no Santuário: Prece Breve, Âmbar Arcano, forja |
 | **Lapidário** (Cavernas) | opcional: o braço de baixo inteiro fica aberto (K4 a K8) |
-| **Cristal Vivo** (Cavernas) | ir à Vila; nas Cavernas: Coração de Eco e Sede da Lâmina (K6), Último Eco (K6), Fôlego Arcano (K8), Três Batidas (K5), Âncora do Poço (K3) |
+| **Cristal Vivo** (Cavernas) | ir à Vila; nas Cavernas: Coração de Eco e Coração de Âmbar (K6), Último Eco (K6), Fôlego Arcano (K8), Três Batidas (K5), Âncora do Poço (K3) |
 
 ## 4. Âncora escondida por área (1.25)
 | Área | Situação |

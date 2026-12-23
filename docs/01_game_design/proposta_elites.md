@@ -47,10 +47,9 @@ implementar; se passar, a guarita ganha um atalho.
 **Quem é:** um Golem que os Lapidários cobriram com placas do teto do Salão dos Espelhos. Reflete quem olha para ele.
 
 **Onde:** K6 (Salão dos Espelhos), no beco da esquerda. Entra **no lugar do Golem comum** (col. 10), na frente da parede
-rachada que esconde a **Sede da Lâmina**.
+rachada que esconde o **Coração de Âmbar** (era a Sede da Lâmina; o dev a levou para mais tarde em 23/12).
 
-**O que ensina:** magia pela frente volta (como no Prisma, na mesma sala). Só a lâmina, ou a magia pelas costas, resolve. O
-prêmio é a Memória que faz a lâmina devolver mana: a luta explica o item.
+**O que ensina:** magia pela frente volta (como no Prisma, na mesma sala). Só a lâmina, ou a magia pelas costas, resolve.
 
 | Golpe | Aviso | Resposta | Dano |
 |---|---|---|---|
@@ -60,7 +59,7 @@ prêmio é a Memória que faz a lâmina devolver mana: a luta explica o item.
 
 Vida 600, postura 110, Eco 250. Sacode os cristais contra o pogo, como o Golem comum (55).
 
-**Prêmio:** o caminho até a **Sede da Lâmina**, que não muda de lugar. Se a maça dele acertar a parede rachada, **ela
+**Prêmio:** o caminho até o **Coração de Âmbar** (cada Lasca de Âmbar cura 40% mais; 2 espaços). Se a maça dele acertar a parede rachada, **ela
 quebra**: quem não tinha percebido o segredo o descobre lutando. Quem preferir pode abri-la com a própria arma.
 
 ## 4. Ruínas Cinzentas: depois

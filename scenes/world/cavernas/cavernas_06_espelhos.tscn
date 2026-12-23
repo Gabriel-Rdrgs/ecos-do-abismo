@@ -175,11 +175,11 @@ collision_layer = 0
 script = ExtResource("17_4f5gm")
 echo_id = "cavernas_espelhos"
 
-[node name="SedeDaLamina" type="Area2D" parent="Items" unique_id=1339327428 instance=ExtResource("18_b2c6s")]
+[node name="CoracaoDeAmbar" type="Area2D" parent="Items" unique_id=1339327428 instance=ExtResource("18_b2c6s")]
 position = Vector2(48, 436)
 collision_layer = 0
 script = ExtResource("19_w2ujf")
-memory_id = "sede_da_lamina"
+memory_id = "coracao_de_ambar"
 
 [node name="CoracaoDeEco" type="Area2D" parent="Items" unique_id=1612415027 instance=ExtResource("18_b2c6s")]
 position = Vector2(1680, 116)

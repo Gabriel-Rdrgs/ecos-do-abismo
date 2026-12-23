@@ -169,12 +169,12 @@ func _run() -> void:
 	# até a ponta livre e um pulo por cima dos cristais cortantes. Quem erra cai no chão do Golem e sobe de novo.
 	cutting_crystals(4, 5, 2)
 	last_echo("cavernas_espelhos", 1)
-	# Sede da Lâmina (dev, 22/12): no fim do beco do Golem, atrás de uma parede rachada (quebra com golpes).
+	# Coração de Âmbar (dev, 23/12: a Sede da Lâmina, que ficava aqui, foi para mais tarde no jogo): no fim do beco do Golem, atrás de uma parede rachada (quebra com golpes).
 	room.get_node("ParedeRachada1").set("secret_rect", Rect2i(0, 11, 4, 3))
 	niche_back(0, 11, 4, 3)
 	# Golem Espelhado (elite; proposta_elites.md, seção 3): guarda o beco. A maça dele também abre a parede.
 	inst(ENEMY + "cavernas_golem_espelhado.tscn", room.get_node("Enemies"), "GolemEspelhado", Vector2(mx(10), fy(14)))
-	memory("SedeDaLamina", "sede_da_lamina", 1, 14)
+	memory("CoracaoDeAmbar", "coracao_de_ambar", 1, 14)
 	# Coração de Eco (dev, 22/12): no alto da direita. Vigas e lajes até a linha 3, um cristal que cai em cima da última e, no fim,
 	# 6 tiles de vão (só com pulo + dash) até o nicho dentro do bloco do teto espelhado. Quem erra cai no salão.
 	falling_crystal(64, -2)

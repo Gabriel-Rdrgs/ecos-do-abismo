@@ -266,7 +266,7 @@ Uma fase por sessão, nesta ordem. Fases 1 e 2: bateria completa antes do commit
 - [x] Vozes dos NPCs: as 8 no jogo (22/12). Dev: ouvir e dizer se alguma está alta, longa ou abafada demais
 - [x] Fase 7A: Quem Eles Foram, agora **Vestígios**, com objetivos (22/12) — 12 lembranças, aba no inventário e 3 comentários da Elowen
 - [ ] Fase 7C: O Chamado do Sino (aprovado 22/12) — depois do Pântano, com a arte da Ilma
-- [x] Build mágica: Sede da Lâmina (22/12), no Salão dos Espelhos (K6). Dev: calibrar a mana jogando
+- [x] Build mágica: Sede da Lâmina (22/12). Pronta, mas **fora das áreas de hoje** (dev, 23/12: cedo demais)
 - [x] Descansar é seguro: Prisma do Laboratório e inimigos dos Portões longe da Âncora — 22/12; `anchor_safe_check.gd`
 - [x] Vila: Âncora do Carrasco na V1 e beirais que flutuavam depois de quebrar a parede (V2, V4) — 22/12; `breakable_walls_check.gd`
 - [x] Build mágica: Âmbar Arcano (22/12), 700 de Eco na Elowen
@@ -307,6 +307,7 @@ Uma fase por sessão, nesta ordem. Fases 1 e 2: bateria completa antes do commit
 - [ ] Dev: revisar os 4 bilhetes do Cálamo (`data/dialog/bilhete_*.tres`)
 - [x] Build mágica, o resto da família (22/12): Fôlego Arcano (K8), Coração de Eco (K6), Promessa do Parry (Cálamo da Vila); Sede Voraz e Eco Transbordante prontas, sem lugar ainda
 - [ ] **Releituras da Elowen** (enfrentar os chefes de novo): **guardada para o fim do jogo** (dev, 23/12), não começar antes; `docs/01_game_design/proposta_releituras.md`
+- [ ] Dar lugar à **Sede da Lâmina** numa área mais para o fim do jogo (dev, 23/12) e calibrar a mana lá
 - [ ] Dar lugar à Sede Voraz (elite ou chefe opcional, F3) e ao Eco Transbordante (Vale ou Fortaleza)
 - [ ] Dev: Voz Firme não tem efeito hoje (as magias saem na hora): escolher outro efeito ou deixar para depois
 - [x] Ícones I4 a I8 (23/12, arte do dev)
