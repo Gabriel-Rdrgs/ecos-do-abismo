@@ -160,6 +160,7 @@ cinza, pano, fogo) ou **eco** (a alma: ressonância, reverberação longa, um to
 | Eco Retido | eco da alma presa, voz que repete | aparecer, preparo, corte, **o eco do corte** (o mesmo som, atrasado e abafado), sumir |
 | Prisma Vigia | cristal afinado | carga do feixe (tom subindo), disparo, pulso, "tinido" quando resiste |
 | Golem de Cristal | rocha + cristal, peso | passos pesados, preparo, pancada, preso no chão, tremor, morte (desmoronando) |
+| Golem Espelhado (elite) | pedra e vidro polido, mais agudo que o Golem | reflexo da magia, aviso da fileira, cristal que sobe, placas quebrando, maça; preparo, sacudir e morte emprestados do Golem |
 | Reflexo | vidro com a voz do Vagante | aparecer, golpe, estilhaçar no parry |
 | Lapidário | lâminas afiadas, precisão, metal em cristal | preparo de cada corte, cortes (agudos), estocada, X, estilhaço, exposto, morte |
 | Cristal Vivo | ressonância enorme, coral dentro do vidro | despertar, mão (aviso, batida, presa), espinhos subindo, feixe, núcleo abrindo, troca de fase, morte |

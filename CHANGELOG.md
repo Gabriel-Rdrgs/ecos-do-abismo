@@ -6,7 +6,7 @@
 - **Silêncio nos segredos** (10.4): dentro de toda câmara atrás de parede falsa a música some devagar e volta na saída, de onde estava.
 - **Recuo ao bater no ar** (1.13): o golpe de lado que acerta um inimigo no ar empurra o Vagante ~13 px para trás. Ajuste em `PlayerCombat`, grupo "Recuo no ar".
 - **Alcova do Colosso** (1.5, 1.17): na sala 4 das Ruínas, um Fragmento de Memória à vista atrás de cristal grosso. Só a Investida vai abrir.
-- **Golem Espelhado** (1.9), a elite das Cavernas (K6), no lugar do Golem do beco: devolve magia pela frente, levanta fileiras de cristal, perde as placas na metade da vida e abre a parede da Sede da Lâmina com a maça. Vencido, não volta. **Sons provisórios** até EG1–EG5.
+- **Golem Espelhado** (1.9), a elite das Cavernas (K6), no lugar do Golem do beco: devolve magia pela frente, levanta fileiras de cristal, perde as placas na metade da vida e abre a parede da Sede da Lâmina com a maça. Vencido, não volta. Sons próprios (EG1–EG5): reflexo, fileira, cristal, placas e maça.
 - **Arte do Golem Espelhado** (23/12): folha própria, placas que estouram em cacos, fileira de cristais com brilho laranja e retrato em "Quem Eles Foram". Sem as placas, ele usa a folha do Golem comum, aumentada.
 - **Ícones pintados** (23/12) de Fôlego Arcano, Coração de Eco, Promessa do Parry, Sede Voraz e Eco Transbordante, no lugar dos provisórios.
 - **Atalho da ronda** (seção 7): a corrida do refúgio da Capela até a Última Vigília levava ~69 s (meta: 20–40 s). Um alçapão perto dela, que só abre daquele lado, liga por dentro da ponte até a guarita.

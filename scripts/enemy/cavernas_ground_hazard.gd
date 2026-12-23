@@ -20,6 +20,7 @@ var from_above: bool = true
 ## Tira de 4 quadros (aviso, pontas, cheio, apagado), 2 px por px do jogo, chão 24 px acima da borda de baixo.
 ## Vazia: o aviso e os espinhos padrão.
 var strip: Texture2D = null
+var strike_sound: StringName = &"cristal_spike"
 var width: float = 48.0
 var height: float = 72.0
 
@@ -63,7 +64,7 @@ func _process(delta: float) -> void:
 func _strike() -> void:
 	monitoring = true
 	struck.emit()
-	AudioManager.play(&"cristal_spike", global_position)
+	AudioManager.play(strike_sound, global_position)
 	var done := Timer.new()
 	done.one_shot = true
 	done.timeout.connect(_finish)

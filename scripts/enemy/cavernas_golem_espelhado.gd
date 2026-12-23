@@ -52,6 +52,7 @@ func _ready() -> void:
 		return
 	_mirror_offset = mirror.position
 	super._ready()
+	slam_sound = &"golem_espelhado_slam"
 	state_sounds[AiState.WINDUP] = &"golem_espelhado_windup"
 	_home_x = global_position.x
 	row_timer.timeout.connect(_on_row_timer_timeout)
@@ -99,7 +100,7 @@ func _on_state_timer_timeout() -> void:
 	if ai_state == AiState.WINDUP and is_row:
 		_start(AiState.SLAM, slam_active_time) # a maça bate no chão perto dele: quem machuca são os cristais
 		GameFeel.shake(3.5, 0.2)
-		AudioManager.play(&"golem_espelhado_slam", global_position)
+		AudioManager.play(slam_sound, global_position)
 		_row_left = row_count
 		_row_dir = facing_direction
 		_row_x = global_position.x + row_first * _row_dir
@@ -117,6 +118,7 @@ func _on_row_timer_timeout() -> void:
 		return
 	var crystal := CavernasGroundHazard.spawn(get_parent(), Vector2(_row_x, global_position.y) - (get_parent() as Node2D).global_position, row_damage, row_warn, false)
 	crystal.strip = ROW_STRIP
+	crystal.strike_sound = &"golem_espelhado_fileira"
 	_row_left -= 1
 	_row_x += row_spacing * _row_dir
 	if _row_left > 0:

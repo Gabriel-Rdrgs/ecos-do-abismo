@@ -287,6 +287,19 @@ CUTS: dict[str, dict] = {
                      "ref": "rec_partido_windup_1"},
     "ia_vigilia_death": {"src": "EV8_vigilia_death_v1.wav", "start": 0.06, "dur": 3.9, "hp": 0.0, "half_life": 0.0, "fade": 0.8,
                      "ref": "rec_partido_death_1"},
+    # --- Golem Espelhado (EG1–EG5, ElevenLabs, 23/12; lote do dev) ---
+    "ia_golem_espelhado_reflete": {"src": "EG1_golem_espelhado_reflete_v1.wav", "start": 0.0, "dur": 0.62, "hp": 0.0, "half_life": 0.0, "fade": 0.2,
+                     "ref": "rec_golem_shake_1"},
+    # os estalos vão de 0,2 a 0,75 s: começam junto com o aviso (row_windup 0,55 s)
+    "ia_golem_espelhado_fileira_warn": {"src": "EG2_golem_espelhado_fileira_warn_v1.wav", "start": 0.19, "dur": 0.6, "hp": 0.0, "half_life": 0.0, "fade": 0.1,
+                     "ref": "rec_golem_shake_1"},
+    "ia_golem_espelhado_fileira": {"src": "EG3_golem_espelhado_fileira_v1.wav", "start": 0.0, "dur": 0.6, "hp": 0.0, "half_life": 0.0, "fade": 0.2,
+                     "ref": "rec_cristal_spike_1"},
+    # estoura já no começo: pad = BURST_AT dos visuais, para cair junto com as placas saltando
+    "ia_golem_espelhado_quebra": {"src": "EG4_golem_espelhado_quebra_v1.wav", "start": 0.0, "dur": 2.15, "hp": 0.0, "half_life": 0.0, "fade": 0.6,
+                     "ref": "rec_golem_death_1", "pad": 0.25},
+    "ia_golem_espelhado_slam": {"src": "EG5_golem_espelhado_slam_v1.wav", "start": 0.0, "dur": 1.15, "hp": 0.0, "half_life": 0.0, "fade": 0.3,
+                     "ref": "rec_golem_slam_2"},
 }
 
 

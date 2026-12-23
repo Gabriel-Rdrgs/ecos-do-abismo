@@ -42,6 +42,8 @@ enum AiState { PATROL, CHASE, TURN, WINDUP, SLAM, STUCK, SHAKE_WINDUP, SHAKE }
 
 var ai_state: AiState = AiState.PATROL
 var target: Player = null
+## Som da maça no chão (o Golem Espelhado troca).
+var slam_sound: StringName = &"golem_slam"
 var _pogo_count: int = 0
 var _attack_offset: Vector2
 var _wall_target: Vector2
@@ -120,7 +122,7 @@ func _on_state_timer_timeout() -> void:
 			attack_hitbox.monitoring = true
 			_start(AiState.SLAM, slam_active_time)
 			GameFeel.shake(3.0, 0.15)
-			AudioManager.play(&"golem_slam", global_position)
+			AudioManager.play(slam_sound, global_position)
 		AiState.SLAM:
 			attack_hitbox.set_deferred("monitoring", false)
 			_start(AiState.STUCK, stuck_time)

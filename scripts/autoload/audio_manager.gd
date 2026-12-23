@@ -294,12 +294,13 @@ const SOUNDS: Dictionary = {
 	&"golem_slam": { "files": ["rec_golem_slam_1", "rec_golem_slam_2"], "volume": -2.0, "pitch": 0.04 },
 	&"golem_shake": { "files": ["rec_golem_shake_1"], "volume": -3.0, "pitch": 0.04 },
 	&"golem_death": { "files": ["rec_golem_death_1"], "volume": -2.0 },
-	# Golem Espelhado (elite): provisórios com as gravações do Golem, até os EG1–EG5 do dev (prompts_audio.md)
+	# Golem Espelhado (elite): EG1–EG5 do dev (23/12); preparo e morte são os do Golem
 	&"golem_espelhado_windup": { "files": ["rec_golem_windup_2"], "volume": -3.0, "pitch": 0.04, "with": &"golem_voice" },
-	&"golem_espelhado_slam": { "files": ["rec_golem_slam_2"], "volume": -1.0, "pitch": 0.04 },
-	&"golem_espelhado_fileira_warn": { "files": ["rec_golem_shake_1"], "volume": -5.0, "pitch": 0.04 },
-	&"golem_espelhado_reflete": { "files": ["rec_golem_shake_1"], "volume": -9.0, "pitch": 0.08 },
-	&"golem_espelhado_quebra": { "files": ["rec_golem_death_1"], "volume": -5.0 },
+	&"golem_espelhado_slam": { "files": ["ia_golem_espelhado_slam"], "volume": 0.0, "pitch": 0.04 },
+	&"golem_espelhado_fileira_warn": { "files": ["ia_golem_espelhado_fileira_warn"], "volume": -4.0, "pitch": 0.04 },
+	&"golem_espelhado_fileira": { "files": ["ia_golem_espelhado_fileira"], "volume": 0.0, "pitch": 0.06, "gap": 0.04 },
+	&"golem_espelhado_reflete": { "files": ["ia_golem_espelhado_reflete"], "volume": -7.0, "pitch": 0.05 },
+	&"golem_espelhado_quebra": { "files": ["ia_golem_espelhado_quebra"], "volume": -4.0 },
 	&"golem_espelhado_death": { "files": ["rec_golem_death_1"], "volume": -1.0 },
 	&"reflexo_appear": { "files": ["rec_reflexo_appear_1"], "volume": -8.0, "pitch": 0.05 },
 	&"reflexo_cut": { "files": ["rec_reflexo_cut_1", "rec_reflexo_cut_2"], "volume": -5.0, "pitch": 0.06 },

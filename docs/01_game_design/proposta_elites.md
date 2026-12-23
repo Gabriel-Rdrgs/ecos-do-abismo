@@ -1,6 +1,6 @@
 # Elites por área: proposta (22/12)
 
-> **Estado: aprovadas pelo dev em 22/12**, com arte e sons próprios. **A Última Vigília está no jogo (22/12)** e o **Golem Espelhado também (23/12), com a arte dele; sons provisórios**. Nomes e números são ponto de partida.
+> **Estado: aprovadas pelo dev em 22/12**, com arte e sons próprios. **A Última Vigília está no jogo (22/12)** e o **Golem Espelhado também (23/12), com arte e sons próprios**. Nomes e números são ponto de partida.
 > Base: `diretrizes_hollow_knight.md` 1.9 (uma elite por área, guardando um prêmio), 4.3 (dano) e 11.2 (checklist).
 
 ## 1. O que é uma elite aqui
