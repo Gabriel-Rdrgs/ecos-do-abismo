@@ -28,7 +28,16 @@ Para refazer a capa e a faixa: `python3 tools/art/build_itch.py`.
 | Community | Comments |
 | Visibility | **Draft** primeiro; Public depois de testar o download |
 
-Cores do tema: fundo `#0b0f14`, caixa `#121820`, texto `#d9d5c8`, links `#5fd9c9`, botão `#8a7440`.
+Cores do tema: fundo `#07090d`, caixa `#07090d` (a mesma cor: as imagens do Details se emendam na página), texto `#d9d5c8`, links `#5fd9c9`, botão `#8a7440`.
+
+## Campo Details em HTML (recomendado)
+`detalhes.html`: a página bilíngue pronta, com GIFs do jogo (`details/`). O itch aceita HTML simples e remove scripts e quase todo estilo; por isso o movimento está nos GIFs.
+1. No campo **Details**, clique no botão de código (**`<>`**, "View HTML") e cole o conteúdo inteiro de `detalhes.html`.
+2. Salve e abra a prévia. As imagens vêm do GitHub; se o itch não as mostrar, apague cada uma e envie o arquivo de mesmo nome da pasta `details/` pelo botão de imagem.
+3. Em **Edit theme**: fundo e caixa `#07090d`, texto `#d9d5c8`, links `#5fd9c9`, botão `#8a7440`.
+4. Depois de colar, edite sempre no modo HTML: o editor visual pode reescrever o código.
+
+Refazer os GIFs: `python3 tools/art/build_itch_details.py`. Os textos abaixo são a versão simples, sem imagens.
 
 ## Descrição (português)
 
@@ -100,7 +109,7 @@ Explore ruins, a village of closed doors and caverns where the crystals still sp
 Directed, created and designed by Gabriel Rodrigues. Most reference drawings and melodies are my own; generative AI turns them into game assets: Google Gemini (sprites, animation, backgrounds, soundtrack), Google Flow (video scenes) and ElevenLabs (sound effects, voices). Code written with help from Claude.
 
 ## Site próprio (`site/`)
-O itch.io não aceita HTML, CSS ou JavaScript próprios na descrição do jogo. Por isso a página animada é um **site à parte**, com um botão que leva ao itch.io.
+O campo Details do itch.io aceita HTML simples, mas não JavaScript nem CSS livre. Por isso a página animada é um **site à parte**, com um botão que leva ao itch.io.
 - **Ver:** abra `site/index.html` no navegador (não precisa de servidor).
 - **Ligar o botão:** cole o endereço do jogo em `site/config.js`. Vazio, o botão do fim diz "Demo em breve".
 - **Publicar (GitHub Pages, de graça e público):**
