@@ -4,7 +4,7 @@ Imagens nesta pasta: `capa.png` (630×500), `faixa.png` (960×300) e `capturas/`
 Para refazer a capa e a faixa: `python3 tools/art/build_itch.py`.
 
 ## Antes de publicar
-1. **ElevenLabs:** a central de ajuda deles diz que o plano gratuito **não** tem licença comercial. Se os sons ou as vozes foram gerados nele, publique sem doações até resolver isso. Confirme em qual plano cada lote foi gerado e o que vale para sons antigos: https://elevenlabs.io/docs/help-center/legal/can-i-publish-the-content-i-generate-on-the-platform
+1. **Licenças de IA:** o dev informou (22/12) que usa os planos **pagos** de todas as ferramentas. Falta só confirmar que nenhum som ou voz da ElevenLabs foi gerado antes da assinatura, no plano gratuito (sem licença comercial); se algum foi, gere de novo. Guarde os recibos. https://elevenlabs.io/docs/help-center/legal/can-i-publish-the-content-i-generate-on-the-platform
 2. **Google (Gemini e Flow):** confira nos termos o uso comercial do seu plano e guarde a data em que leu.
 3. Testar o `.exe` num computador que nunca abriu o projeto, em jogo novo, do começo ao fim.
 
@@ -17,7 +17,7 @@ Para refazer a capa e a faixa: `python3 tools/art/build_itch.py`.
 | Classification | Games |
 | Kind of project | Downloadable |
 | Release status | In development |
-| Pricing | grátis com doação opcional; **sem pagamentos** enquanto o item 1 não estiver resolvido |
+| Pricing | grátis com doação opcional, valor sugerido US$ 3 (depois de conferir o item 1) |
 | Uploads | o `.zip` do Windows, marcado como **Windows** e como demo, se a opção aparecer |
 | Genre | Platformer (ou Action) |
 | Tags | `metroidvania`, `souls-like`, `2d`, `dark-fantasy`, `atmospheric`, `exploration`, `singleplayer`, `godot` |
