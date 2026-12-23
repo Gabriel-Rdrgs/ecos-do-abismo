@@ -87,3 +87,6 @@ Só licenças que permitem uso comercial (CC0, CC-BY 3.0/4.0, OFL...). CC-BY exi
 - Sons do Machado de Ásper (`assets/audio/sfx/axe_*.wav`): montados das gravações CC0 já creditadas acima ("Swishes Sound Pack" — artisticdude; "37 hits/punches" — qubodup; "80 CC0 RPG SFX" e "75 CC0 breaking/falling/hit sfx" — rubberduck). Nada novo baixado.
 
 ### Cavernas de Cristal (`feat/cavernas`)
+
+## Fontes
+- **Cormorant SC** (Catharsis Fonts), licença SIL OFL 1.1: letreiro da tela inicial (`assets/source/titulo/CormorantSC_OFL.txt`).

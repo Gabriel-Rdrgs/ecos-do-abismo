@@ -708,3 +708,7 @@ Conexão feita em `test_level.gd` via `hud.connect_to_player(player)`.
 
 ### Próximo foco
 - Preparar integração com AnimationPlayer
+
+## Tela inicial (23/12)
+- `TitleScreen` (`scripts/ui/title_screen.gd`) cuida do menu; `TitleCover` (`scripts/ui/title_cover.gd`, nó `Background`) cuida da pintura: shader `title_cover.gdshader` + mapa `capa_<nome>_mapa.png` (R profundidade, G luz, B água/névoa), poeira e deslize com o mouse.
+- `TitleScreen.cover` escolhe a capa (AGUA ou CALICE); `LOGO_RECTS` e `MENU_RECTS` dizem onde ficam o letreiro e o menu em cada uma. O F2 é provisório (só em build de debug).

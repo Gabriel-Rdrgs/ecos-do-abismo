@@ -3,7 +3,8 @@ class_name TitleScreen
 
 ## Tela de título: logotipo, "Continuar" (último slot), "Selecionar Save" (3 slots), "Novo jogo",
 ## "Extras" (trilha sonora com capas), "Créditos" e "Sair". Funciona com mouse, teclado e controle.
-## Nós: Menu/ContinueButton, Menu/NewGameButton, Menu/CreditsButton, Menu/QuitButton, Fade.
+## A pintura é o TitleCover; `cover` diz qual das duas capas (o logotipo e o menu mudam de lugar com ela).
+## Nós: Background (TitleCover), Logo, Menu/ContinueButton, Menu/NewGameButton, Menu/CreditsButton, Menu/QuitButton, Fade.
 
 const THEME: Theme = preload("res://assets/ui/tema_padrao.tres")
 const BOLD_FONT: Font = preload("res://assets/fonts/AlegreyaSC-Bold.ttf")
@@ -11,7 +12,16 @@ const GOLD := Color(0.78, 0.66, 0.40)
 const TEXT_LIGHT := Color(0.90, 0.87, 0.78)
 const TEXT_MUTED := Color(0.68, 0.65, 0.58)
 const DANGER := Color(0.84, 0.28, 0.24)
-const MENU_BUTTON_MARGIN := 7.0
+const MENU_FONT_SIZE := 23
+const MENU_TEXT := Color(0.86, 0.84, 0.78, 0.82)
+const MENU_FOCUS := Color(1.0, 0.93, 0.76)
+const LOGOS: Array[Texture2D] = [preload("res://assets/ui/titulo/logo_empilhado.png"), preload("res://assets/ui/titulo/logo.png")]
+## Por capa (AGUA, CALICE), em fração da tela: o logotipo e o menu.
+const LOGO_RECTS: Array[Rect2] = [Rect2(0.055, 0.075, 0.27, 0.26), Rect2(0.26, 0.775, 0.48, 0.125)]
+const MENU_RECTS: Array[Rect2] = [Rect2(0.068, 0.55, 0.26, 0.40), Rect2(0.05, 0.905, 0.90, 0.06)]
+
+## A capa em uso. Provisório, até o dev escolher: F2 troca, só ao rodar pelo editor.
+static var cover: TitleCover.Kind = TitleCover.Kind.AGUA
 
 ## Primeira cena ao apertar "Novo jogo": a intro, que leva à sala 0.
 @export_file("*.tscn") var first_scene: String = "res://scenes/cutscenes/intro.tscn"
@@ -20,7 +30,9 @@ const MENU_BUTTON_MARGIN := 7.0
 @export var fade_in_time: float = 0.8
 @export var fade_out_time: float = 0.5
 
-@onready var menu_box: VBoxContainer = $Menu
+@onready var background: TitleCover = $Background
+@onready var logo: TextureRect = $Logo
+@onready var menu_box: BoxContainer = $Menu
 @onready var continue_button: Button = $Menu/ContinueButton
 @onready var new_game_button: Button = $Menu/NewGameButton
 @onready var credits_button: Button = $Menu/CreditsButton
@@ -46,7 +58,8 @@ func _ready() -> void:
 	menu_box.add_child(_extras_button)
 	menu_box.move_child(_extras_button, credits_button.get_index())
 
-	_compact_menu()
+	_style_menu()
+	_apply_cover()
 	_refresh_menu_visibility()
 	MenuButtons.setup(_buttons())
 	continue_button.pressed.connect(_fade_out_then.bind(_continue_last_slot))
@@ -87,6 +100,11 @@ func _on_language_pressed() -> void:
 	get_tree().reload_current_scene()
 
 func _unhandled_input(event: InputEvent) -> void:
+	if OS.is_debug_build() and event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_F2:
+		cover = (int(cover) + 1) % TitleCover.Kind.size() as TitleCover.Kind
+		_style_menu()
+		_apply_cover(true)
+		return
 	if _slots_overlay != null and _slots_overlay.visible and event.is_action_pressed("ui_cancel"):
 		get_viewport().set_input_as_handled()
 		_close_slots_panel()
@@ -96,16 +114,66 @@ func _refresh_menu_visibility() -> void:
 	continue_button.visible = any_save
 	_slots_button.visible = any_save
 
-## Com save, o menu tem 6 botões: a placa do tema (72 px de altura) não caberia na tela.
-## Mesma placa com menos margem em cima e embaixo.
-func _compact_menu() -> void:
+func _apply_cover(replay: bool = false) -> void:
+	background.show_cover(cover, replay)
+	logo.texture = LOGOS[cover]
+	_place(logo, LOGO_RECTS[cover])
+	_place(menu_box, MENU_RECTS[cover])
+	logo.modulate.a = 0.0
+	create_tween().tween_property(logo, "modulate:a", 1.0, 1.6).set_delay(0.5)
+
+func _place(node: Control, rect: Rect2) -> void:
+	node.anchor_left = rect.position.x
+	node.anchor_top = rect.position.y
+	node.anchor_right = rect.end.x
+	node.anchor_bottom = rect.end.y
+	node.set_offsets_preset(Control.PRESET_FULL_RECT)
+	for side: Side in [SIDE_LEFT, SIDE_TOP, SIDE_RIGHT, SIDE_BOTTOM]:
+		node.set_offset(side, 0.0)
+
+## Menu sem placas, só letra sobre a pintura: em coluna na capa da água, em linha no pé do cálice.
+## O botão com foco clareia e ganha um risco de luz.
+func _style_menu() -> void:
+	var column := cover == TitleCover.Kind.AGUA
+	menu_box.vertical = column
+	menu_box.alignment = BoxContainer.ALIGNMENT_BEGIN if column else BoxContainer.ALIGNMENT_CENTER
+	var plain := StyleBoxEmpty.new()
+	var lit := StyleBoxTexture.new()
+	lit.texture = _light_stroke(column)
+	for style: StyleBox in [plain, lit]:
+		style.content_margin_left = 16.0 if column else 13.0
+		style.content_margin_right = 16.0 if column else 13.0
+		style.content_margin_top = 3.0
+		style.content_margin_bottom = 5.0
 	for button: Button in _buttons():
-		for state: String in ["normal", "hover", "pressed", "hover_pressed", "disabled"]:
-			var style := button.get_theme_stylebox(state).duplicate() as StyleBox
-			style.content_margin_top = MENU_BUTTON_MARGIN
-			style.content_margin_bottom = MENU_BUTTON_MARGIN
-			button.add_theme_stylebox_override(state, style)
-		button.custom_minimum_size.y = 0.0
+		for state: String in ["normal", "disabled", "focus"]:
+			button.add_theme_stylebox_override(state, plain)
+		for state: String in ["hover", "pressed", "hover_pressed"]:
+			button.add_theme_stylebox_override(state, lit)
+		if button.has_focus():
+			button.add_theme_stylebox_override("normal", lit)
+		button.remove_meta(&"menu_normal")
+		button.set_meta(&"menu_normal", plain)
+		button.alignment = HORIZONTAL_ALIGNMENT_LEFT if column else HORIZONTAL_ALIGNMENT_CENTER
+		button.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN if column else Control.SIZE_SHRINK_CENTER
+		button.custom_minimum_size = Vector2(230.0 if column else 0.0, 0.0)
+		button.add_theme_font_size_override("font_size", MENU_FONT_SIZE if column else MENU_FONT_SIZE - 2)
+		button.add_theme_color_override("font_color", MENU_TEXT)
+		for state: String in ["font_hover_color", "font_focus_color", "font_pressed_color", "font_hover_pressed_color"]:
+			button.add_theme_color_override(state, MENU_FOCUS)
+		button.add_theme_constant_override("outline_size", 5)
+		button.add_theme_color_override("font_outline_color", Color(0.02, 0.03, 0.04, 0.55))
+
+## Um risco de luz dourada embaixo da palavra, que some nas pontas (na coluna, só para a direita).
+func _light_stroke(from_left: bool) -> Texture2D:
+	var img := Image.create(128, 32, false, Image.FORMAT_RGBA8)
+	for x in 128:
+		var u := x / 127.0
+		var along := (1.0 - u) if from_left else 1.0 - absf(u * 2.0 - 1.0)
+		for y in 32:
+			var line := 0.9 if y == 30 else 0.16 * smoothstep(4.0, 30.0, y)
+			img.set_pixel(x, y, Color(GOLD.lerp(Color.WHITE, 0.25), line * smoothstep(0.0, 1.0, along)))
+	return ImageTexture.create_from_image(img)
 
 func _buttons() -> Array[Button]:
 	return [continue_button, _slots_button, new_game_button, _extras_button, credits_button, quit_button]

@@ -381,6 +381,8 @@ Uma fase por sessão, nesta ordem. Fases 1 e 2: bateria completa antes do commit
 - [x] Marta, a Afinadora (23/12; `npcs_interativos.md` §1.5): encontro e quest nas Cavernas (Mina dos Lapidários), lugar no Santuário, afinação +1..+5 (`WeaponData` + `CombatCalculator`), item Lasca de Eco espalhado em lugares de backtracking
 - [x] Dev aprovou a Marta e os textos (23/12)
 - [x] Marta: arte, forja, voz e sons próprios (dev, 23/12)
+- [x] Capa da tela inicial: CP1 (água) e CP2 (cálice) tratadas e animadas no jogo (23/12)
+- [ ] Dev: escolher a capa (F2 troca no título); depois tirar o F2 e a que sobrar, ou guardar o cálice para o fim do jogo
 - [x] Fornalha da Marta (MF1): fria antes dela, acesa depois (23/12)
 - [ ] Lascas de Eco e Lascas Puras nas próximas áreas: hoje há 3 Lascas (uma por área) e nenhuma Pura; uma arma em +5 pede 10 e 1. Manter poucas e espalhadas; **Lasca Pura só no fim do jogo** (dev, 23/12)
 - [x] Decidir a proposta de NPCs que participam (`docs/01_game_design/npcs_interativos.md`): aprovada em 19/12
