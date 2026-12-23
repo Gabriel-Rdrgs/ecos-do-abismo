@@ -302,7 +302,7 @@ Uma fase por sessão, nesta ordem. Fases 1 e 2: bateria completa antes do commit
 - [x] Recuo de lado ao acertar golpes no ar (1.13, 23/12): dev, jogar e dizer se fica
 - [x] Silêncio nos segredos (10.4, 23/12): `SecretHush`
 - [x] Escuta (1.24, 23/12): parar 2 s para ouvir, 11 conversas nas 4 áreas (`docs/01_game_design/proposta_escuta.md`)
-- [ ] Dev: gerar os sussurros da Escuta (`docs/05_ai_handoffs/prompts_escuta.md`)
+- [x] Sussurros próprios da Escuta (ES1 a ES3, do dev, 23/12)
 - [x] Sobrecarga de Memórias (1.7, 23/12): 1 espaço além do limite, dano recebido ×1,5
 - [ ] Temas musicais que voltam (1.23): tema do Eco-Vagante e tema do Abismo nas músicas das áreas
 - [ ] Dev: revisar os 4 bilhetes do Cálamo (`data/dialog/bilhete_*.tres`)

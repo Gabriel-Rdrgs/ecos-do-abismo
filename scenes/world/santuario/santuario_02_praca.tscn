@@ -30,7 +30,7 @@
 [ext_resource type="Script" path="res://scripts/world/rescued_vagante.gd" id="28_stujy"]
 [ext_resource type="Script" path="res://scripts/world/listening_spot.gd" id="29_t8wal"]
 [ext_resource type="Resource" path="res://data/dialog/escuta_santuario_colosso.tres" id="30_1rj3d"]
-[ext_resource type="AudioStream" path="res://assets/audio/ambience/sussurros/provisorio_1.wav" id="31_ufm6q"]
+[ext_resource type="AudioStream" uid="uid://dr4n2seucnqb7" path="res://assets/audio/sfx/ia_escuta_conversa.wav" id="31_ufm6q"]
 [ext_resource type="Script" path="res://scripts/world/room_entry.gd" id="32_0vs7c"]
 [ext_resource type="Script" path="res://scripts/world/room_exit.gd" id="33_0j03d"]
 [ext_resource type="PackedScene" path="res://scenes/world/room_exit.tscn" id="34_0wxyy"]

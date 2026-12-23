@@ -58,6 +58,7 @@ func _run() -> void:
 	check(not _playing(), "antes de 2 s, nada")
 	await wait(1.7)
 	check(_playing() and bool(audio.call("is_music_hushed")), "parado 2 s: a conversa começa e a música abaixa")
+	check((spot.get("_hush_sound") as AudioStreamPlayer2D).playing, "o ar que para toca primeiro")
 	Input.action_press("move_right")
 	await wait(0.15)
 	Input.action_release("move_right")
@@ -91,11 +92,14 @@ func _run() -> void:
 		spot.connect("heard", func() -> void: got[0] = true)
 		await wait(0.6)
 		var on_floor: bool = p.call("is_on_floor") and absf(p.global_position.y - (spot.global_position.y - 28.0)) < 20.0
+		var voice := spot.get("_voice") as AudioStreamPlayer2D
+		var spoke := false
 		var left := 9.0
 		while left > 0.0 and not got[0]:
 			await wait(0.1)
 			left -= 0.1
-		check(on_floor and got[0] and (spot.get("labels") as Array).size() == int(s[2]), "%s: ouvem-se as %d falas" % [s[1], s[2]])
+			spoke = spoke or (voice.playing and "ia_escuta_" in voice.stream.resource_path)
+		check(on_floor and spoke and got[0] and (spot.get("labels") as Array).size() == int(s[2]), "%s: ouvem-se as %d falas, com a voz" % [s[1], s[2]])
 	root.get_node("SaveManager").call("delete_save")
 	print("FALHAS: %d" % fails)
 	quit(1 if fails > 0 else 0)

@@ -1,7 +1,7 @@
 # Escuta: sussurros (23/12/2026)
 
-Sons para o ElevenLabs (**Sound Effects**). Hoje a Escuta usa os três sussurros provisórios dos cristais das Cavernas. Estes ficam
-**por baixo** do texto: nenhuma palavra pode ser entendida. Exporte em `.wav` ou `.mp3` com o nome do título. Sem arte nova.
+Sons para o ElevenLabs (**Sound Effects**). **Chegaram e estão no jogo (23/12)**, cortados por `tools/audio/build_ia_sfx.py`. Ficam
+**por baixo** do texto: nenhuma palavra pode ser entendida. ES1 e ES2 vieram bem baixos e foram nivelados.
 
 ## ES1. Conversa ao longe, 6 segundos (`ES1_escuta_conversa`)
 Usado na maioria dos lugares.

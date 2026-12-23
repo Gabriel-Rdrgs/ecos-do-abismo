@@ -21,7 +21,7 @@
 [ext_resource type="Script" path="res://scripts/world/candle_flames.gd" id="19_s0v8k"]
 [ext_resource type="Script" path="res://scripts/world/listening_spot.gd" id="20_2hcsu"]
 [ext_resource type="Resource" path="res://data/dialog/escuta_vila_banco.tres" id="21_jnf7v"]
-[ext_resource type="AudioStream" path="res://assets/audio/ambience/sussurros/provisorio_1.wav" id="22_ispmw"]
+[ext_resource type="AudioStream" uid="uid://dr4n2seucnqb7" path="res://assets/audio/sfx/ia_escuta_conversa.wav" id="22_ispmw"]
 [ext_resource type="PackedScene" path="res://scenes/world/memory_pickup.tscn" id="23_pmuev"]
 [ext_resource type="Script" path="res://scripts/world/memory_pickup.gd" id="24_kd07o"]
 [ext_resource type="PackedScene" path="res://scenes/world/echo_shard.tscn" id="25_2eao1"]

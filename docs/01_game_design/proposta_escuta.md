@@ -1,6 +1,6 @@
 # Escuta: proposta (diretrizes HK, 1.24)
 
-> **Estado: aprovada pelo dev e no jogo (23/12).** Sussurros provisórios (os dos cristais); prompts em `docs/05_ai_handoffs/prompts_escuta.md`.
+> **Estado: aprovada pelo dev e no jogo (23/12).** Sons próprios ES1 a ES3 (`docs/05_ai_handoffs/prompts_escuta.md`).
 
 ## 1. O problema
 O jogo já conta história em seis lugares: lápides, cristais que falam, Vestígios (misericórdia), Últimos Ecos, vozes atrás das

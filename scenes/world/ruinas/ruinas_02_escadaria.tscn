@@ -20,7 +20,7 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/world/ruinas/deco_coluna_quebrada.png" id="18_pcnt0"]
 [ext_resource type="Script" path="res://scripts/world/listening_spot.gd" id="19_dugwo"]
 [ext_resource type="Resource" path="res://data/dialog/escuta_ruinas_nicho.tres" id="20_invvm"]
-[ext_resource type="AudioStream" path="res://assets/audio/ambience/sussurros/provisorio_3.wav" id="21_ja5ve"]
+[ext_resource type="AudioStream" uid="uid://dr4n2seucnqb7" path="res://assets/audio/sfx/ia_escuta_conversa.wav" id="21_ja5ve"]
 [ext_resource type="PackedScene" path="res://scenes/world/tutorial_hint.tscn" id="22_ehjnb"]
 [ext_resource type="Script" path="res://scripts/world/tutorial_hint.gd" id="23_c8g73"]
 [ext_resource type="PackedScene" path="res://scenes/world/memory_pickup.tscn" id="24_otcvw"]

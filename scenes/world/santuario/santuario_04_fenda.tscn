@@ -33,7 +33,7 @@
 [ext_resource type="Script" path="res://scripts/world/santuario_fireflies.gd" id="31_3yy0p"]
 [ext_resource type="Script" path="res://scripts/world/listening_spot.gd" id="32_8f7ii"]
 [ext_resource type="Resource" path="res://data/dialog/escuta_santuario_elevador.tres" id="33_2lict"]
-[ext_resource type="AudioStream" path="res://assets/audio/ambience/sussurros/provisorio_3.wav" id="34_t7wf7"]
+[ext_resource type="AudioStream" uid="uid://dr4n2seucnqb7" path="res://assets/audio/sfx/ia_escuta_conversa.wav" id="34_t7wf7"]
 [ext_resource type="Script" path="res://scripts/world/room_entry.gd" id="35_ppc3g"]
 [ext_resource type="PackedScene" path="res://scenes/world/room_exit.tscn" id="36_25csm"]
 [ext_resource type="Script" path="res://scripts/world/room_exit.gd" id="37_ejkme"]

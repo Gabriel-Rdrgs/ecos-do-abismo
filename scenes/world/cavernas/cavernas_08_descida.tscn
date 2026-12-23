@@ -13,6 +13,7 @@
 [ext_resource type="Script" path="res://scripts/world/cavernas_echo_crystal.gd" id="11_f8phc"]
 [ext_resource type="Resource" path="res://data/dialog/cavernas_cristal_k8.tres" id="12_cp12k"]
 [ext_resource type="AudioStream" path="res://assets/audio/ambience/sussurros/provisorio_3.wav" id="13_3r53y"]
+[ext_resource type="AudioStream" uid="uid://dr4n2seucnqb7" path="res://assets/audio/sfx/ia_escuta_conversa.wav" id="escuta_som"]
 [ext_resource type="Script" path="res://scripts/world/npc_spot.gd" id="14_jpbk5"]
 [ext_resource type="PackedScene" path="res://scenes/world/lira_mark.tscn" id="15_f43ag"]
 [ext_resource type="Script" path="res://scripts/world/lira_mark.gd" id="16_d108g"]
@@ -142,7 +143,7 @@ zone_width = 80.0
 position = Vector2(816, 811)
 script = ExtResource("17_my1yt")
 dialog = ExtResource("18_42vgk")
-whisper = ExtResource("13_3r53y")
+whisper = ExtResource("escuta_som")
 
 [node name="Hints" type="Node2D" parent="." unique_id=1054732315]
 

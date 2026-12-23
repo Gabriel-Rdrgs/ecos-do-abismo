@@ -82,7 +82,7 @@ func _run() -> void:
 	vagante_house("ruinas_ponte", 8, 12, true)
 	vagante_house("vila_porao", 22, 12, false)
 	vagante_house("cavernas_criptas", 38, 12, true)
-	listening("vila_muralha", 59, 12) # pista: o Último Eco dentro da muralha
+	listening("vila_muralha", 59, 12, "", "medo") # pista: o Último Eco dentro da muralha
 	finish("vila_01_portoes.tscn", 96, fy(-6), fy(15))
 
 	# V2. Ruas de Lótus (5 x 1,8 telas): três terraços descendo para oeste (A chão 11, B chão 17, C chão 23),
@@ -151,7 +151,7 @@ func _run() -> void:
 	vagante_house("cavernas_poco", 110, 11, false)
 	# a parede tem 2 tiles: a linha 20 fica de pé, senão o beiral das cols. 36–39 flutuava
 	knocking_wall("vila_porao", Rect2i(40, 21, 1, 2), Rect2i(41, 20, 4, 3), -1)
-	listening("vila_janela", 92, 11)
+	listening("vila_janela", 92, 11, "", "medo")
 	finish("vila_02_ruas.tscn", 120, fy(0), fy(26))
 
 	# V3. Capela da Lótus (3 x 1,5 telas): a nave (chão 20) e a torre da capela à esquerda, subida por quatro

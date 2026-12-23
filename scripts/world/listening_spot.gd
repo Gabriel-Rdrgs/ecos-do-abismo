@@ -21,6 +21,12 @@ signal heard
 ## Altura das falas acima do chão (px).
 @export var caption_height: float = 118.0
 
+## O ar que para: toca quando a música abaixa; a conversa entra logo depois.
+const SILENCE: AudioStream = preload("res://assets/audio/sfx/ia_escuta_silencio.wav")
+const VOICE_DB := -6.0
+const SILENCE_DB := -6.0
+const VOICE_DELAY := 0.8
+
 const COLOR_WORDS := Color(0.8, 0.96, 0.93)
 const FADE_IN := 0.6
 const FADE_OUT := 0.7
@@ -40,6 +46,7 @@ var labels: Array[Label] = []
 var _player: Player
 var _still: Timer
 var _voice: AudioStreamPlayer2D
+var _hush_sound: AudioStreamPlayer2D
 var _motes: CPUParticles2D
 var _motes_tween: Tween
 var _tween: Tween
@@ -60,16 +67,21 @@ func _ready() -> void:
 	_still.wait_time = still_time
 	_still.timeout.connect(_on_still)
 	add_child(_still)
-	_voice = AudioStreamPlayer2D.new()
-	_voice.bus = &"Ecos"
-	_voice.volume_db = -4.0
-	_voice.max_distance = 900.0
-	_voice.position = Vector2(0, -40)
-	_voice.stream = whisper
-	add_child(_voice)
+	_voice = _build_sound(whisper, VOICE_DB)
+	_hush_sound = _build_sound(SILENCE, SILENCE_DB)
 	_build_motes()
 	body_entered.connect(_on_body_entered)
 	body_exited.connect(_on_body_exited)
+
+func _build_sound(stream: AudioStream, volume: float) -> AudioStreamPlayer2D:
+	var sound := AudioStreamPlayer2D.new()
+	sound.bus = &"Ecos"
+	sound.stream = stream
+	sound.volume_db = volume
+	sound.max_distance = 900.0
+	sound.position = Vector2(0, -40)
+	add_child(sound)
+	return sound
 
 func _exit_tree() -> void:
 	_set_hush(false) # saiu da sala no meio da conversa
@@ -118,10 +130,13 @@ func _enemy_near() -> bool:
 func _play() -> void:
 	is_playing = true
 	_set_hush(true)
-	if _voice.stream != null:
-		_voice.play()
-	_clear_labels()
+	if _tween != null:
+		_tween.kill() # a conversa anterior ainda sumindo
+	_silence()
+	_hush_sound.play()
 	_tween = create_tween()
+	_tween.tween_interval(VOICE_DELAY)
+	_tween.tween_callback(_voice.play)
 	for i in dialog.lines.size():
 		var label := _build_label(i)
 		_tween.tween_property(label, "modulate:a", 1.0, FADE_IN)
@@ -143,11 +158,14 @@ func _stop() -> void:
 	for label in labels:
 		_tween.tween_property(label, "modulate:a", 0.0, FADE_OUT)
 	_tween.tween_property(_voice, "volume_db", -40.0, FADE_OUT)
+	_tween.tween_property(_hush_sound, "volume_db", -40.0, FADE_OUT)
 	_tween.chain().tween_callback(_silence)
 
 func _silence() -> void:
 	_voice.stop()
-	_voice.volume_db = -4.0
+	_voice.volume_db = VOICE_DB
+	_hush_sound.stop()
+	_hush_sound.volume_db = SILENCE_DB
 	_clear_labels()
 
 func _clear_labels() -> void:

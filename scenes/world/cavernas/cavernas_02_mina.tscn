@@ -11,6 +11,7 @@
 [ext_resource type="Script" path="res://scripts/world/cavernas_echo_crystal.gd" id="9_u03gq"]
 [ext_resource type="Resource" path="res://data/dialog/cavernas_cristal_k2.tres" id="10_emkwr"]
 [ext_resource type="AudioStream" path="res://assets/audio/ambience/sussurros/provisorio_2.wav" id="11_0ffy1"]
+[ext_resource type="AudioStream" uid="uid://dtkkb8hya1fp8" path="res://assets/audio/sfx/ia_escuta_medo.wav" id="escuta_som"]
 [ext_resource type="Texture2D" path="res://assets/sprites/world/cavernas/mina_carrinho.png" id="12_bsu57"]
 [ext_resource type="Texture2D" path="res://assets/sprites/world/cavernas/mina_minerio.png" id="13_c425s"]
 [ext_resource type="Texture2D" path="res://assets/sprites/world/cavernas/mina_lanterna.png" id="14_360v6"]
@@ -151,7 +152,7 @@ gone_flag = "marta_diapasao_de_cristal"
 position = Vector2(1840, 587)
 script = ExtResource("17_ewt06")
 dialog = ExtResource("18_4htra")
-whisper = ExtResource("11_0ffy1")
+whisper = ExtResource("escuta_som")
 needs_flag = "lapidario_vencido"
 
 [node name="Hints" type="Node2D" parent="." unique_id=1993510893]

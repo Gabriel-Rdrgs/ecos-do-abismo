@@ -20,7 +20,7 @@
 [ext_resource type="Script" path="res://scripts/world/santuario_warm_light.gd" id="18_n1t3h"]
 [ext_resource type="Script" path="res://scripts/world/listening_spot.gd" id="19_fe6rc"]
 [ext_resource type="Resource" path="res://data/dialog/escuta_ruinas_estatua.tres" id="20_x0ykn"]
-[ext_resource type="AudioStream" path="res://assets/audio/ambience/sussurros/provisorio_2.wav" id="21_kab6d"]
+[ext_resource type="AudioStream" uid="uid://dr4n2seucnqb7" path="res://assets/audio/sfx/ia_escuta_conversa.wav" id="21_kab6d"]
 [ext_resource type="PackedScene" path="res://scenes/world/tutorial_hint.tscn" id="22_3u07n"]
 [ext_resource type="Script" path="res://scripts/world/tutorial_hint.gd" id="23_kqviu"]
 [ext_resource type="Script" path="res://scripts/world/room_entry.gd" id="24_t4bwd"]

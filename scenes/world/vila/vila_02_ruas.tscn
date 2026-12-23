@@ -39,7 +39,7 @@
 [ext_resource type="Script" path="res://scripts/world/lore_stone.gd" id="37_rx5p0"]
 [ext_resource type="Script" path="res://scripts/world/listening_spot.gd" id="38_igkwh"]
 [ext_resource type="Resource" path="res://data/dialog/escuta_vila_janela.tres" id="39_uh2ae"]
-[ext_resource type="AudioStream" path="res://assets/audio/ambience/sussurros/provisorio_1.wav" id="40_ajq4c"]
+[ext_resource type="AudioStream" uid="uid://dtkkb8hya1fp8" path="res://assets/audio/sfx/ia_escuta_medo.wav" id="40_ajq4c"]
 [ext_resource type="PackedScene" path="res://scenes/world/amber_vein.tscn" id="41_00yxv"]
 [ext_resource type="Script" path="res://scripts/world/amber_vein.gd" id="42_fjax2"]
 [ext_resource type="Script" path="res://scripts/world/room_entry.gd" id="43_8137s"]

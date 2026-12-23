@@ -4,6 +4,7 @@
 
 ### Escuta: parar para ouvir (23/12)
 - Em 11 lugares das quatro áreas, quem fica **parado por 2 segundos** ouve um pedaço de conversa que ficou ali. A música abaixa, entra um sussurro e as falas aparecem uma a uma. Andar, atacar ou apanhar corta; dá para ouvir de novo.
+- Sons próprios (ES1 a ES3, gerados pelo dev): o ar que para, a conversa ao longe e, na janela, na muralha da Vila e na Mina, o cochicho com medo.
 - Sem botão e sem tutorial: a pista é uma poeira lenta e teal no ar. Com inimigo vivo por perto, nada se ouve.
 - Três conversas apontam segredos que já existem (Ruínas 2, Vila 1 e Cavernas 8).
 - O estandarte da Passagem Oeste agora balança quando se passa, como os das outras salas (a sala estava atrasada em relação ao construtor).

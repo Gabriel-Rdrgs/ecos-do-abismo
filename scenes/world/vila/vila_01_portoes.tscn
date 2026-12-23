@@ -39,7 +39,7 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/world/vila/adarve.png" id="37_7d81j"]
 [ext_resource type="Script" path="res://scripts/world/listening_spot.gd" id="38_sehf0"]
 [ext_resource type="Resource" path="res://data/dialog/escuta_vila_muralha.tres" id="39_70ms0"]
-[ext_resource type="AudioStream" path="res://assets/audio/ambience/sussurros/provisorio_2.wav" id="40_a3qxt"]
+[ext_resource type="AudioStream" uid="uid://dtkkb8hya1fp8" path="res://assets/audio/sfx/ia_escuta_medo.wav" id="40_a3qxt"]
 [ext_resource type="PackedScene" path="res://scenes/world/last_echo_pickup.tscn" id="41_hwvyo"]
 [ext_resource type="Script" path="res://scripts/world/last_echo_pickup.gd" id="42_thdfp"]
 [ext_resource type="Script" path="res://scripts/world/room_entry.gd" id="43_b2tft"]

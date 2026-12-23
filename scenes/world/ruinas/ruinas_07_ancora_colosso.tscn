@@ -23,7 +23,7 @@
 [ext_resource type="Script" path="res://scripts/world/broken_weapons.gd" id="21_qfy3t"]
 [ext_resource type="Script" path="res://scripts/world/listening_spot.gd" id="22_cv7qo"]
 [ext_resource type="Resource" path="res://data/dialog/escuta_ruinas_rosto.tres" id="23_idvy5"]
-[ext_resource type="AudioStream" path="res://assets/audio/ambience/sussurros/provisorio_3.wav" id="24_swmtq"]
+[ext_resource type="AudioStream" uid="uid://dr4n2seucnqb7" path="res://assets/audio/sfx/ia_escuta_conversa.wav" id="24_swmtq"]
 [ext_resource type="PackedScene" path="res://scenes/world/amber_vein.tscn" id="25_x0wgl"]
 [ext_resource type="Script" path="res://scripts/world/amber_vein.gd" id="26_mfg2w"]
 [ext_resource type="Script" path="res://scripts/world/room_entry.gd" id="27_j5n5b"]
