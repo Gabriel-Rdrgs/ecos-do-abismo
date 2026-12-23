@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="DialogData" format=3]
+
+[ext_resource type="Script" path="res://scripts/systems/dialog_data.gd" id="1_dialog"]
+
+[resource]
+script = ExtResource("1_dialog")
+id = "escuta_santuario_elevador"
+lines = PackedStringArray("Desce você primeiro.", "Desce você.", "Então a gente desce junto.")

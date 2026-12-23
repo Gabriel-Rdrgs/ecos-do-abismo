@@ -77,6 +77,7 @@ func _run() -> void:
 	npc_spot("LugarMarta", &"marta", "", 34, 18)
 	room.get_node("Decor/LugarMarta").set("needs_flag", "lapidario_vencido")
 	room.get_node("Decor/LugarMarta").set("gone_flag", "marta_diapasao_de_cristal")
+	listening("cavernas_mina", 57, 18, "lapidario_vencido")
 	finish("cavernas_02_mina.tscn", 72, fy(-0.5), fy(20)) # fy(20): não invade a K5 no mapa do mundo
 
 	# K3. Poço Cristalino: a Âncora do braço de cima (atrás do portão do Lapidário). As paredes lisas sobem até
@@ -213,6 +214,7 @@ func _run() -> void:
 	niche_back(29, 22, 3, 3)
 	memory("FolegoArcano", "folego_arcano", 30, 25)
 	crystals([[24, 13, false], [6, 22, false]], Color(0.65, 0.85, 1.0))
+	listening("cavernas_descida", 25, 25) # pista: o Fôlego Arcano
 	finish("cavernas_08_descida.tscn", 32, fy(-4), fy(49.5))
 	quit()
 

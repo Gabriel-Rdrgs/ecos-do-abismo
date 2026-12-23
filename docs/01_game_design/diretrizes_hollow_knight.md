@@ -271,7 +271,7 @@ Os pilares estão em ordem de impacto para o nosso jogo agora.
 - **HK:** uma ferramenta deixa ouvir os pensamentos de inimigos, NPCs e cadáveres: lore escondida que só aparece para
   quem procura.
 - **Nós:** os cristais que repetem vozes nas Cavernas e as lápides.
-- **Proposta (23/12, esperando o dev):** `proposta_escuta.md` (parar para ouvir, sem botão).
+- **No jogo desde 23/12:** a **Escuta**, sem botão: parar 2 s em certos lugares (`proposta_escuta.md`; 2 ou 3 por área).
 - **Ideia original:** uma habilidade de **"Escuta"** (nome provisório) ganha cedo: perto de certos inimigos,
   estátuas e restos, o jogador ouve uma frase do eco que ficou ali. Isso espalha a lore sem telas de texto e dá uma
   segunda leitura para as áreas antigas.

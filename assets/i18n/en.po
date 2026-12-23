@@ -3550,3 +3550,75 @@ msgstr "The echo does not fit in you. Every blow will hurt more. Press again to 
 
 msgid "+50% de dano recebido"
 msgstr "+50% damage taken"
+
+msgid "Está pesado?"
+msgstr "Is it heavy?"
+
+msgid "Está. Continue contando."
+msgstr "It is. Keep counting."
+
+msgid "Ainda ouve a gente?"
+msgstr "Can you still hear us?"
+
+msgid "Só quando vocês param de andar."
+msgstr "Only when you stop walking."
+
+msgid "Deixou onde?"
+msgstr "Where did you leave it?"
+
+msgid "No alto. A pedra é lisa. Volte com outras mãos."
+msgstr "High up. The stone is smooth. Come back with other hands."
+
+msgid "Ele está rezando?"
+msgstr "Is he praying?"
+
+msgid "Está cansado. Senta também."
+msgstr "He's tired. Sit down too."
+
+msgid "Falta muito?"
+msgstr "Is it much farther?"
+
+msgid "Falta. Me dá a sua mochila um pouco."
+msgstr "It is. Let me carry your pack a while."
+
+msgid "Desce você primeiro."
+msgstr "You go down first."
+
+msgid "Desce você."
+msgstr "You go down."
+
+msgid "Então a gente desce junto."
+msgstr "Then we go down together."
+
+msgid "Tem alguém lá fora."
+msgstr "There's someone out there."
+
+msgid "Eu sei. Apaga a luz."
+msgstr "I know. Put out the light."
+
+msgid "Reza por quem?"
+msgstr "Who do you pray for?"
+
+msgid "Não sei mais. Mas ainda venho."
+msgstr "I don't know anymore. But I still come."
+
+msgid "Cadê o vigia?"
+msgstr "Where's the watchman?"
+
+msgid "Atrás da parede do fundo. Diz que o turno não acabou."
+msgstr "Behind the far wall. Says his shift isn't over."
+
+msgid "Dói?"
+msgstr "Does it hurt?"
+
+msgid "Não. É isso que me assusta."
+msgstr "No. That's what scares me."
+
+msgid "Respira."
+msgstr "Breathe."
+
+msgid "Onde?"
+msgstr "Where?"
+
+msgid "Atrás da pedra rachada. Lá o ar é outro."
+msgstr "Behind the cracked stone. The air is different there."

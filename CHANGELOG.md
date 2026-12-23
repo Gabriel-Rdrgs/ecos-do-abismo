@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+### Escuta: parar para ouvir (23/12)
+- Em 11 lugares das quatro áreas, quem fica **parado por 2 segundos** ouve um pedaço de conversa que ficou ali. A música abaixa, entra um sussurro e as falas aparecem uma a uma. Andar, atacar ou apanhar corta; dá para ouvir de novo.
+- Sem botão e sem tutorial: a pista é uma poeira lenta e teal no ar. Com inimigo vivo por perto, nada se ouve.
+- Três conversas apontam segredos que já existem (Ruínas 2, Vila 1 e Cavernas 8).
+- O estandarte da Passagem Oeste agora balança quando se passa, como os das outras salas (a sala estava atrasada em relação ao construtor).
+
 ### Sede da Lâmina fica para depois (23/12)
 - A **Sede da Lâmina** saiu das Cavernas: devolver mana a cada golpe é forte demais para o começo do jogo. Ela entra no Vale dos Colossos, que só abre depois do Pântano e das Cavernas (dev). Quem já a tem no save continua com ela.
 - No lugar dela, atrás da parede do Golem Espelhado, está o **Coração de Âmbar** (cada Lasca de Âmbar cura 40% mais, 2 espaços), que estava pronto e sem lugar no jogo.
