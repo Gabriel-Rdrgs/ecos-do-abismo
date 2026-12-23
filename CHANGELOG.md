@@ -19,7 +19,7 @@
 
 ### Capa da tela inicial (23/12)
 - Duas pinturas do dev, tratadas e vivas (`TitleCover`): **a água** (a cidade se acende no reflexo) e **o cálice** (a luz enche a taça entre os dois rostos). O dev ainda vai escolher; no editor, **F2** troca de uma para a outra.
-- Letreiro novo (Cormorant SC, gasto e rachado) e menu só de letra, sem placas: em coluna na água, em linha no pé do cálice.
+- Letreiro novo (Cormorant SC, gasto e rachado; na água, em negrito, com o céu mais escuro atrás) e menu só de letra, sem placas: em coluna na água, em linha no pé do cálice.
 - Pôsteres 2560 x 1440 para a loja: `assets/source/titulo/poster_agua.jpg` e `poster_calice.jpg`.
 
 ### Marta, a Afinadora (23/12)

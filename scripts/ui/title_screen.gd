@@ -17,8 +17,8 @@ const MENU_TEXT := Color(0.86, 0.84, 0.78, 0.82)
 const MENU_FOCUS := Color(1.0, 0.93, 0.76)
 const LOGOS: Array[Texture2D] = [preload("res://assets/ui/titulo/logo_empilhado.png"), preload("res://assets/ui/titulo/logo.png")]
 ## Por capa (AGUA, CALICE), em fração da tela: o logotipo e o menu.
-const LOGO_RECTS: Array[Rect2] = [Rect2(0.055, 0.075, 0.27, 0.26), Rect2(0.26, 0.775, 0.48, 0.125)]
-const MENU_RECTS: Array[Rect2] = [Rect2(0.068, 0.55, 0.26, 0.40), Rect2(0.05, 0.905, 0.90, 0.06)]
+const LOGO_RECTS: Array[Rect2] = [Rect2(0.03, 0.05, 0.296, 0.31), Rect2(0.26, 0.775, 0.48, 0.125)]
+const MENU_RECTS: Array[Rect2] = [Rect2(0.041, 0.55, 0.26, 0.40), Rect2(0.05, 0.905, 0.90, 0.06)]
 
 ## A capa em uso. Provisório, até o dev escolher: F2 troca, só ao rodar pelo editor.
 static var cover: TitleCover.Kind = TitleCover.Kind.AGUA

@@ -146,6 +146,8 @@ def agua():
     c.mul(above, COLD * 0.80)
     c.mul(above * (1 - step(0, 1000, c.x)) * 0.5, [0.5, 0.56, 0.66])
     c.mul(above * (1 - step(-120, 260, c.y)) * 0.55, [0.42, 0.48, 0.58])
+    # o céu fecha atrás do letreiro
+    c.mul(above * np.clip(c.spot(330, 200, 430, 270) * 1.25, 0, 1) * (1 - step(640, 900, c.x)), [0.26, 0.30, 0.36])
     # um claro pálido onde devia estar a cabeça do Colosso
     lum = c.lum()
     sky = np.clip(step(0.16, 0.42, blur(lum, 3)), 0, 1) * above
@@ -196,7 +198,7 @@ def agua():
     depth = depth * (1 - blur(pier, 8)) + blur(pier, 8) * 0.86
     life = np.maximum(life * below, 0)
     pic = save("agua", img, depth, np.maximum(life, np.clip(c.spot(1621, 962, 24, 48) * 1.2, 0, 1)), below)
-    poster(pic, "agua", "logo_empilhado", (0.188, 0.205), 0.262)
+    poster(pic, "agua", "logo_empilhado", (0.178, 0.205), 0.292)
 
 
 # ---------------------------------------------------------------- CP2: o cálice
@@ -288,12 +290,13 @@ def calice():
 
 # ---------------------------------------------------------------- logotipo
 
-FONT = SRC / "CormorantSC-Medium.ttf"  # licença OFL (CormorantSC_OFL.txt)
+FONT = SRC / "CormorantSC-Medium.ttf"
+FONT_BOLD = SRC / "CormorantSC-Bold.ttf"  # na água o céu é claro: a letra precisa de corpo  # licença OFL (CormorantSC_OFL.txt)
 
 
-def _word(text, size, track):
+def _word(text, size, track, font=FONT):
     """Máscara de uma palavra, com espaço entre as letras."""
-    ft = ImageFont.truetype(str(FONT), size)
+    ft = ImageFont.truetype(str(font), size)
     w = int(sum(ft.getlength(ch) + track for ch in text) - track)
     m = Image.new("L", (w + size, size * 2), 0)
     d, x = ImageDraw.Draw(m), size // 4
@@ -303,7 +306,7 @@ def _word(text, size, track):
     return m.crop(m.getbbox())
 
 
-def _stone(mask, seed, crack):
+def _stone(mask, seed, crack, solid=0.0):
     """Letra gasta: beira comida, pedra clara que vai para o ouro, uma rachadura só, com um resto de eco dentro."""
     pad = 90
     m = np.pad(np.asarray(mask, np.float32) / 255, pad)
@@ -326,11 +329,14 @@ def _stone(mask, seed, crack):
     worn = np.clip((nd.gaussian_filter(m, 1.8) + noise(3) * 0.055 + noise(11) * 0.045 - 0.42) / 0.16, 0, 1)
     alpha = worn * gap
     t = np.clip((yy - pad) / (h - 2 * pad), 0, 1)[..., None]
-    base = np.array([0.96, 0.94, 0.88]) * (1 - t) + np.array([0.80, 0.70, 0.50]) * t
+    top, foot = np.array([0.96, 0.94, 0.88]), np.array([0.80, 0.70, 0.50])
+    foot = foot + (np.array([0.96, 0.87, 0.68]) - foot) * solid  # solid: mais clara embaixo e com sombra mais fechada
+    base = top * (1 - t) + foot * t
     base = base * (1 + noise(14) * 0.05 + noise(2) * 0.025)[..., None]
     glow = np.exp(-(side / 5) ** 2) * nd.gaussian_filter(m, 7) * np.exp(-(((xx - (x0 + x1) / 2) / (w * 0.16)) ** 2))
     base = base + (np.array([0.35, 0.95, 0.88]) - base) * np.clip(glow * 1.3, 0, 0.9)[..., None]
-    halo = np.clip(nd.gaussian_filter(m, 26) * 0.62 + nd.gaussian_filter(m, 7) * 0.30, 0, 0.72)
+    halo = np.clip(nd.gaussian_filter(m, 26) * 0.62 + nd.gaussian_filter(m, 7) * 0.30, 0, 0.72) * (1 + 0.25 * solid)
+    halo = np.maximum(halo, np.clip(nd.gaussian_filter(m, 3.5) * 1.5, 0, 0.9) * solid)
     a = alpha + (halo + glow * 0.5).clip(0, 1) * (1 - alpha)
     back = np.array([0.02, 0.025, 0.035]) + np.array([0.10, 0.62, 0.56]) * glow[..., None]
     col = (base * alpha[..., None] + back * (a - alpha)[..., None]) / np.maximum(a, 1e-4)[..., None]
@@ -341,16 +347,15 @@ def logo():
     OUT.mkdir(parents=True, exist_ok=True)
     one = _stone(_word("Ecos do Abismo", 250, 30), 4, ((0.30, -0.35), (0.80, 1.35)))
     one.resize((one.width * 5 // 8, one.height * 5 // 8), Image.LANCZOS).save(OUT / "logo.png", optimize=True)
-    abismo = _word("ABISMO", 270, 34)
-    ecos = _word("ECOS", 270, 34)
-    do = _word("do", 120, 14)
-    m = Image.new("L", (abismo.width, ecos.height + abismo.height + 78), 0)
+    abismo = _word("ABISMO", 270, 24, FONT_BOLD)
+    ecos = _word("ECOS", 270, 40, FONT_BOLD)
+    do = _word("do", 200, 14, FONT_BOLD)
+    m = Image.new("L", (abismo.width, ecos.height + abismo.height + 62), 0)
     m.paste(ecos, (0, 0))
     m.paste(abismo, (0, m.height - abismo.height))
     x = m.width - do.width
-    m.paste(do, (x, ecos.height - do.height - 4))
-    ImageDraw.Draw(m).line([(ecos.width + 46, ecos.height - 34), (x - 30, ecos.height - 34)], fill=235, width=5)
-    st = _stone(m, 7, ((0.95, -0.12), (0.18, 1.10)))
+    m.paste(do, (x, ecos.height - do.height - 3))
+    st = _stone(m, 7, ((0.95, -0.12), (0.18, 1.10)), 1.0)
     st.resize((st.width * 5 // 8, st.height * 5 // 8), Image.LANCZOS).save(OUT / "logo_empilhado.png", optimize=True)
 
 
