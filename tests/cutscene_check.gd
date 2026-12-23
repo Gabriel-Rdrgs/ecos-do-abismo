@@ -56,7 +56,7 @@ func _check_data() -> void:
 		if data == null:
 			continue
 		var shots: Array = data.get("shots")
-		check(shots.size() >= {"intro": 10, "visao_ruinas": 6, "visao_cavernas": 4}[id], "%s: %d quadros" % [id, shots.size()])
+		check(shots.size() >= {"intro": 10, "visao_ruinas": 6, "visao_cavernas": 8}[id], "%s: %d quadros" % [id, shots.size()])
 		var texts := 0
 		var bad_art := []
 		var bad_sound := []
@@ -81,7 +81,9 @@ func _check_data() -> void:
 					bad_art.append(image)
 				if layer.call("final_texture") == null and layer.get("placeholder") == null:
 					bad_art.append(image + " (sem substituta)")
-		if id == "visao_ruinas": # quase sem palavras: só as falas do fim
+		if id == "visao_cavernas": # uma frase só, no fim
+			check(texts == 1 and not str(shots[-1].get("text")).is_empty(), "visao_cavernas: só o último quadro tem texto (%d)" % texts)
+		elif id == "visao_ruinas": # quase sem palavras: só as falas do fim
 			check(texts == 2, "visao_ruinas: só 2 quadros com texto (%d)" % texts)
 		elif id == "intro": # contada quase sem palavras: uma frase no começo, uma no fim e o "Desperte."
 			check(texts == 3 and str(shots[-1].get("text")) == "Desperte.", "intro: só 3 quadros com texto, e o último é \"Desperte.\" (%d)" % texts)

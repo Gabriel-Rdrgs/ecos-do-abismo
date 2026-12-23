@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### Visão das Cavernas refeita: a última lição (23/12)
+- Oito planos quase sem palavras (cerca de 1 min): a aprendiz do Lapidário perde o ofício, o cristal que o guardou cresce e a primeira forma dele é a mão dela.
+- Vídeos do dev tratados em `tools/cutscene/grade_licao.py`; sons AC1–AC5; sem música (a M11 ficou guardada). Uma frase só, no fim.
+
 ### Registro de jogo: tempo e mortes (23/12)
 - O jogo conta sozinho o tempo por sala e área, as mortes e as lutas de chefe (`PlayLog`, `GameManager.play_log`), dentro do save.
 - A cada save grava `relatorio_0N.txt` ao lado dele, para o testador mandar. O cartão do save no título mostra o tempo de jogo.

@@ -29,6 +29,13 @@ VISAO = {
     "vira_pedra": ("AR4", 0.1, 3.8, -24, 0.4), "pega_luz": ("AR5", 0.1, 2.7, -29, 0.8),
 }
 
+# visão das Cavernas, "a última lição" (AC1 a AC5): ia_licao_<nome>
+LICAO = {
+    "corte_a": ("AC1A", 0.08, 0.6, -13, 0.3), "corte_b": ("AC1B", 0.0, 0.6, -13, 0.3), "corte_c": ("AC1C", 0.08, 0.7, -13, 0.3),
+    "fio": ("AC2", 0.0, 0.62, -14, 0.25), "lamina_cai": ("AC3", 0.66, 0.75, -17, 0.35), "cristal_cresce": ("AC4", 0.1, 5.05, -13, 0.03),
+    "garra_rasga": ("AC5", 0.0, 2.4, -11, 0.5),
+}
+
 
 def read(name: str, of: str = "abertura") -> np.ndarray:
     raw = subprocess.run(["ffmpeg", "-v", "error", "-i", str(SRC / f"{name}_{of}_v1.wav"), "-ac", "2", "-ar", str(SR), "-f", "s16le", "-"],
@@ -51,8 +58,8 @@ def save(path: Path, x: np.ndarray) -> None:
         f.writeframes((np.clip(x, -1, 1) * 32767).astype("<i2").tobytes())
 
 
-for name, (src, start, dur, target, fade) in [*CUTS.items(), *VISAO.items()]:
-    of = "visao" if src.startswith("AR") else "abertura"
+for name, (src, start, dur, target, fade) in [*CUTS.items(), *VISAO.items(), *LICAO.items()]:
+    of = {"AR": "visao", "AC": "licao"}.get(src[:2], "abertura")
     x = read(src, of)[round(start * SR):round((start + dur) * SR)].copy()
     n, m = round(fade * SR), round(0.008 * SR)
     x[-n:] *= np.linspace(1, 0, n)[:, None] ** 1.5

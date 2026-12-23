@@ -17,22 +17,10 @@ const TEAL_GLOW: Texture2D = preload("res://assets/cutscenes/brilho_eco.tres")
 ## clean = tira as artes provisórias que sobraram por cima da pintura final (camadas sem `image`), glow [[quente?, deslocamento (fração da tela), altura (fração), alfa, pulso, velocidade]].
 ## Centro de cada casa que se fecha, na faixa da rua (saída de build_rua.py).
 const RUA_HOUSES: Array[float] = [-0.5013, -0.1176, 0.2322, 0.6159]
-var visao_cavernas: Array[Dictionary] = [
-	{"dur": 6.73, "lines": [1.0, 3.3], "clean": true, "glow": [[false, Vector2(0.205, 0.18), 0.32, 0.5, 0.25, 0.6]], "amb": [&"abismo", 2.0], "fog": Color(0.25, 0.5, 0.5, 0.35),
-		"cues": [[1.6, &"lapidario_cut", -9.0, {"times": 2, "every": 1.1}], [3.2, &"cine_arranca", 0.0, {"punch": 0.008}]]},
-	{"dur": 5.78, "lines": [0.8, 2.85], "clean": true, "glow": [[false, Vector2(-0.01, 0.01), 0.4, 0.45, 0.3, 0.7]], "amb": [&"abismo", 2.0],
-		"cues": [[0.9, &"queda_cristal_warn", -4.0, {}], [2.85, &"hit_stone", -4.0, {"shake": 2.0, "punch": 0.012}],
-			[3.4, &"cine_vozes", -8.0, {}]]},
-	{"dur": 5.51, "lines": [0.5, 2.6], "clean": true, "amb": [&"abismo", 4.0], "fog": Color(0.2, 0.5, 0.5, 0.35),
-		"glow": [[false, Vector2(0.07, -0.08), 1.1, 0.3, 0.25, 0.8]],
-		"cues": [[0.3, &"cristal_spike", -5.0, {"times": 5, "every": 0.5, "shake": 1.5}],
-			[2.6, &"cristal_vivo_wake_voice", 0.0, {"shake": 5.0, "punch": 0.03}]]},
-	{"dur": 6.0, "lines": [1.0, 3.0], "clean": true, "caption": true, "glow": [[false, Vector2(0.09, 0.12), 0.4, 0.55, 0.3, 0.5]],
-		"cues": [[1.0, &"lapidario_cut", -14.0, {"times": 4, "every": 1.25}]]},
-]
 
 func _initialize() -> void:
-	_direct("visao_cavernas", visao_cavernas)
+	print("Nenhuma cutscene usa esta direção hoje: a abertura e as visões têm a delas (direct_abertura, direct_visao_*).")
+	# _direct("id", plano) para dirigir uma nova, feita de pinturas
 	quit()
 
 func _direct(id: String, plan: Array[Dictionary]) -> void:

@@ -75,7 +75,7 @@ const MUSIC: Dictionary = {
 	&"titulo": { "file": "res://assets/audio/music/titulo_sino_de_ferro.ogg", "volume": -14.0, "loop_offset": 41.0 },
 	# M10 (IA, dev) "Letters to a Buried King": música da visão das Ruínas, sem laço (acompanha os quadros e some)
 	&"visao_ruinas": { "file": "res://assets/audio/music/visao_ruinas.ogg", "volume": -6.0, "loop": false },
-	# M11 (IA, dev) "Beneath the Still Stone": visão das Cavernas, sem laço (a nota aguda final cai no último quadro)
+	# M11 (IA, dev) "When Stone Meets Glass": era da visão antiga das Cavernas; guardada (audio_bible 2.4)
 	&"visao_cavernas": { "file": "res://assets/audio/music/visao_cavernas.ogg", "volume": -8.5, "loop": false },
 	# M15 (IA, dev) "Kingdom of Stilled Stone": a abertura do jogo, sem laço (1,9 s de silêncio antes: a volta forte
 	# da música cai no clarão da Chama se partindo; no "Desperte." ela já quase sumiu)
@@ -242,6 +242,12 @@ const SOUNDS: Dictionary = {
 	&"visao_vira_pedra": { "files": ["ia_visao_vira_pedra"], "volume": 0.0, "bus": &"UI" },
 	&"visao_pega_luz": { "files": ["ia_visao_pega_luz"], "volume": 0.0, "bus": &"UI" },
 	&"visao_grito_longe": { "files": ["ia_visao_grito_longe"], "volume": 0.0, "bus": &"UI" },
+	# Visão das Cavernas, a última lição (AC1–AC5)
+	&"licao_corte": { "files": ["ia_licao_corte_a", "ia_licao_corte_b", "ia_licao_corte_c"], "volume": 0.0, "pitch": 0.05, "bus": &"UI" },
+	&"licao_fio": { "files": ["ia_licao_fio"], "volume": 0.0, "bus": &"UI" },
+	&"licao_lamina_cai": { "files": ["ia_licao_lamina_cai"], "volume": 0.0, "bus": &"UI" },
+	&"licao_cristal_cresce": { "files": ["ia_licao_cristal_cresce"], "volume": 0.0, "bus": &"UI" },
+	&"licao_garra_rasga": { "files": ["ia_licao_garra_rasga"], "volume": 0.0, "bus": &"UI" },
 	&"wake_gather": { "files": ["wake_gather"], "volume": -6.0 },
 	&"wake_form": { "files": ["wake_form"], "volume": -3.0 },
 	&"ui_move": { "files": ["ia_ui_move"], "volume": -8.5, "pitch": 0.03, "gap": 0.03, "bus": &"UI" },
