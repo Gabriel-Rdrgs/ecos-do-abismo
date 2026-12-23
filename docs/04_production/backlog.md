@@ -300,6 +300,7 @@ Uma fase por sessão, nesta ordem. Fases 1 e 2: bateria completa antes do commit
 - [ ] Temas musicais que voltam (1.23): tema do Eco-Vagante e tema do Abismo nas músicas das áreas
 - [ ] Dev: revisar os 4 bilhetes do Cálamo (`data/dialog/bilhete_*.tres`)
 - [x] Build mágica, o resto da família (22/12): Fôlego Arcano (K8), Coração de Eco (K6), Promessa do Parry (Cálamo da Vila); Sede Voraz e Eco Transbordante prontas, sem lugar ainda
+- [ ] **Releituras da Elowen** (enfrentar os chefes de novo): proposta à espera do dev, `docs/01_game_design/proposta_releituras.md`
 - [ ] Dar lugar à Sede Voraz (elite ou chefe opcional, F3) e ao Eco Transbordante (Vale ou Fortaleza)
 - [ ] Dev: Voz Firme não tem efeito hoje (as magias saem na hora): escolher outro efeito ou deixar para depois
 - [ ] Ícones I4 a I8 (`prompts_faltando.md`)
