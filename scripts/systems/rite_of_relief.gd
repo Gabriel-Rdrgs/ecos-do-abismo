@@ -35,6 +35,7 @@ const FRIENDS: Dictionary = {
 	"liriel": "liriel_encontro",
 	"elowen": "elowen_encontro",
 	"calamo": "calamo_met",
+	"marta": "marta_encontro",
 }
 ## Áreas do começo (pastas de scenes/world/): entrar nelas não conta como área nova.
 const OLD_AREAS: PackedStringArray = ["ruinas", "santuario"]

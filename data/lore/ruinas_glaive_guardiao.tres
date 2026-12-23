@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="LoreData" format=3]
+
+[ext_resource type="Script" path="res://scripts/systems/lore_data.gd" id="1_lore"]
+
+[resource]
+script = ExtResource("1_lore")
+id = "ruinas_glaive_guardiao"
+title = "O Guardião"
+text = "De pedra, com a testa na glaive.
+A haste ainda está morna de eco.
+
+Guardou a porta tanto tempo
+que esqueceu o que havia do outro lado.
+Todo eco que subia, ele confundia com o fim.
+
+A porta está aberta agora.
+Ninguém precisa mais esperar aqui."
+signature = "— na haste, riscos de muitas mãos"

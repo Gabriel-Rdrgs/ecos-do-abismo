@@ -41,6 +41,7 @@ func _run() -> void:
 	await _check_ponte()
 	await _check_poco()
 	await _check_colosso()
+	await _check_visao()
 	_check_single_amber()
 	for scene in ["ruinas_00_leito.tscn", "ruinas_01_despertar.tscn", "ruinas_02_escadaria.tscn", "ruinas_03_limiar.tscn", "ruinas_04_salao.tscn",
 			"ruinas_05_corredor.tscn", "ruinas_06_galeria.tscn", "ruinas_07_ancora_colosso.tscn", "ruinas_08_arena.tscn",
@@ -97,6 +98,19 @@ func _hop(p: Node, start: Vector2, dir: String, row: float, c0: float, c1: float
 ## não alcança cai pelo menos 3 tiles, então a folga não esconde erro).
 func _landed(pos: Vector2, row: float, c0: float, c1: float) -> bool:
 	return pos.y > py(row) - 6.0 and pos.y < py(row) + 20.0 and pos.x > c0 * 32.0 and pos.x < (c1 + 1) * 32.0
+
+## Sala 9 (bug de 22/12): quem cai à direita do altar volta por um degrau. O beiral da saída continua
+## pedindo o Dash: do degrau, só pulando, não chega.
+func _check_visao() -> void:
+	var p: Node = await _open("ruinas_09_visao.tscn")
+	current_scene.get_node("Items/DashColossoVeloz").free() # a cerimônia pausaria o jogo
+	current_scene.get_node("Visao").free()
+	var pos := await _hop(p, Vector2(mx(15), py(4)), "move_left", 2, 13, 13)
+	check(_landed(pos, 2, 13, 13), "Visão: do chão à direita, sobe no degrau (%s)" % pos)
+	pos = await _hop(p, Vector2(mx(13), py(2)), "move_left", 0, 10, 12)
+	check(_landed(pos, 0, 10, 12), "Visão: do degrau da direita, volta ao topo do altar (%s)" % pos)
+	pos = await _hop(p, Vector2(cx_of(14), py(2)), "move_right", 0, 20, 24)
+	check(not _landed(pos, 0, 20, 24), "Visão: do degrau, sem Dash, o beiral da saída não alcança (%s)" % pos)
 
 ## Cura é rara: no nível 1 inteiro (salas 1–9) há um único Veio de Âmbar, na sala antes do chefe.
 func _check_single_amber() -> void:

@@ -17,11 +17,16 @@ var damage: int = 30
 var warn_time: float = 1.2
 var active_time: float = 0.15
 var from_above: bool = true
+## Tira de 4 quadros (aviso, pontas, cheio, apagado), 2 px por px do jogo, chão 24 px acima da borda de baixo.
+## Vazia: o aviso e os espinhos padrão.
+var strip: Texture2D = null
+var strike_sound: StringName = &"cristal_spike"
 var width: float = 48.0
 var height: float = 72.0
 
 var _t: float = 0.0
 var _hit: bool = false
+var _struck_t: float = 0.0
 
 static func spawn(parent: Node, pos: Vector2, amount: int, warn: float, above: bool) -> CavernasGroundHazard:
 	var h := CavernasGroundHazard.new()
@@ -59,12 +64,13 @@ func _process(delta: float) -> void:
 func _strike() -> void:
 	monitoring = true
 	struck.emit()
-	AudioManager.play(&"hit_stone", global_position)
+	AudioManager.play(strike_sound, global_position)
 	var done := Timer.new()
 	done.one_shot = true
 	done.timeout.connect(_finish)
 	add_child(done)
 	done.start(active_time)
+	_struck_t = _t
 
 func _finish() -> void:
 	set_deferred("monitoring", false)
@@ -86,7 +92,13 @@ func _draw() -> void:
 		var warn_w := width * (1.15 + 0.15 * k)
 		var warn_h := height * (1.35 if from_above else 0.95)
 		var alpha := 0.48 + 0.45 * pulse * (0.4 + 0.6 * k)
-		draw_texture_rect(TEX_WARN, Rect2(-warn_w * 0.5, -warn_h + 6.0, warn_w, warn_h), false, Color(1.0, 1.0, 1.0, alpha))
+		if strip != null:
+			_draw_strip(0, clampf(k * 5.0, 0.0, 1.0))
+		draw_texture_rect(TEX_WARN, Rect2(-warn_w * 0.5, -warn_h + 6.0, warn_w, warn_h), false, Color(1.0, 1.0, 1.0, alpha * (0.6 if strip != null else 1.0)))
+		return
+	if strip != null:
+		var since := _t - _struck_t
+		_draw_strip(1 if since < 0.04 else (2 if since < active_time else 3), 1.0)
 		return
 	# golpe pintado: feixe de cristais ocupando exatamente a área de impacto
 	var spike_w := width * 1.18
@@ -99,3 +111,8 @@ func _draw() -> void:
 	else:
 		# Espinhos subindo do chão (Cristal Vivo)
 		draw_texture_rect(TEX_SPIKES, Rect2(-spike_w * 0.5, -spike_h + 4.0, spike_w, spike_h), false, Color.WHITE)
+
+func _draw_strip(frame: int, alpha: float) -> void:
+	var cell := Vector2(strip.get_width() / 4.0, strip.get_height())
+	draw_texture_rect_region(strip, Rect2(-cell.x * 0.25, -cell.y * 0.5 + 12.0, cell.x * 0.5, cell.y * 0.5),
+		Rect2(cell.x * frame, 0.0, cell.x, cell.y), Color(1.0, 1.0, 1.0, alpha))

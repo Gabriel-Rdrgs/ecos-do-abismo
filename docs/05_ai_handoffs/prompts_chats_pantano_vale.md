@@ -80,7 +80,8 @@ Crie e use `feat/pantano`, saindo da master atualizada. Push só nela.
   faltam as fases `pedido` e `frasco_guardado` em data/talks/elowen.tres e a StillWater (scripts/world/
   still_water.gd) na fonte da academia, que grava `agua_parada`. Siga exatamente o que o tech_design descreve.
 - Com o Pulo Duplo, outros lugares já prontos passam a abrir (o nicho do teto da S3, o beiral do Portão Branco
-  na Torre, a Cripta do Limiar nas Ruínas). NÃO mexa nessas salas: só confira, num teste, que o Pulo Duplo
+  na Torre, a Cripta do Limiar nas Ruínas, a sacada
+  com o Fragmento de Memória no alto da arena do Guardião, sala 8: da laje da direita até a linha -5: 6 tiles, uns 192 px; se o Pulo Duplo não chegar, avise o dev, que a sacada desce ou ganha um apoio). NÃO mexa nessas salas: só confira, num teste, que o Pulo Duplo
   alcança a altura que elas pedem, e me diga onde não alcança.
 
 # Tarefa 1 — Layout e inimigos (para eu aprovar ANTES de construir)
@@ -106,6 +107,15 @@ Pare e me mostre. Só construa depois do meu ok.
   (item-chave) num lugar de backtracking, e o desfecho. Me mostre as falas ANTES de gravar, no tom do
   guia_de_escrita.md.
 - Elowen, etapas 1–2: as fases e a StillWater, como o tech_design descreve.
+
+# Diretrizes novas (21/12) — leia antes do layout
+- Leia docs/01_game_design/diretrizes_hollow_knight.md (seções 0, 4, 7, 8, 9 e 11). Valem para esta área:
+  - dano dos inimigos e do chefe pela tabela de faixas (seção 4.3; esta área é a faixa F3);
+  - Âncora 1–2 salas antes do chefe, com atalho (seção 7);
+  - um perigo próprio da área (seção 8.2) e até 2 Últimos Ecos (seção 9; letra `h` no mapa, já existe: deixe o
+    lugar marcado no layout);
+  - os checklists da seção 11 entram no documento de layout.
+- A cura, a Sombra do Eco e a fórmula de vida vão mudar em outra frente: não mexa nelas.
 
 # Testes
 - Teste de rota (como tests/cavernas_route_check.gd): da porta do Santuário até o Pulo Duplo.
@@ -200,6 +210,15 @@ Pare e me mostre. Só construa depois do meu ok.
 - Gorm: cena do NPC (use o TalkingNpc como a Liriel), conversas por fase, o teste na sala, o recado.
 - Titã Remanescente: a visão e o bônus. Me mostre as falas dos dois ANTES de gravar, no tom do
   guia_de_escrita.md.
+
+# Diretrizes novas (21/12) — leia antes do layout
+- Leia docs/01_game_design/diretrizes_hollow_knight.md (seções 0, 4, 7, 8, 9 e 11). Valem para esta área:
+  - dano dos inimigos e do chefe pela tabela de faixas (seção 4.3; esta área é a faixa F3);
+  - Âncora 1–2 salas antes do chefe, com atalho (seção 7);
+  - um perigo próprio da área (seção 8.2) e até 2 Últimos Ecos (seção 9; letra `h` no mapa, já existe: deixe o
+    lugar marcado no layout);
+  - os checklists da seção 11 entram no documento de layout.
+- A cura, a Sombra do Eco e a fórmula de vida vão mudar em outra frente: não mexa nelas.
 
 # Testes
 - Teste de rota (como tests/cavernas_route_check.gd): da porta do Pântano até a Investida.

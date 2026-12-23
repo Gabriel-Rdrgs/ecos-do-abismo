@@ -21,11 +21,11 @@ enum AiState { IDLE, CHARGE, COOLDOWN, PULSE_WINDUP, PULSE }
 @export var charge_time: float = 0.8
 @export var aim_lock_time: float = 0.2
 @export var cooldown_time: float = 2.2
-@export var beam_damage: int = 42
+@export var beam_damage: int = 61
 @export var pulse_range: float = 64.0
 @export var pulse_after: float = 1.0
 @export var pulse_windup: float = 0.3
-@export var pulse_damage: int = 26
+@export var pulse_damage: int = 46
 ## Altura da lente acima da base (px): de onde sai o feixe.
 @export var lens_height: float = 40.0
 @export var light_multiplier: float = 0.5
@@ -43,6 +43,7 @@ var _near_time: float = 0.0
 
 func _ready() -> void:
 	super._ready()
+	state_sounds = { AiState.CHARGE: &"prisma_charge", AiState.PULSE_WINDUP: &"prisma_charge", AiState.PULSE: &"prisma_pulse" }
 	affinity_magic = Damage.Affinity.IMMUNE
 	pulse_area.monitoring = false
 	pulse_area.area_entered.connect(func(a: Area2D) -> void: strike(a, pulse_damage, false))
@@ -91,6 +92,7 @@ func _set_state(state: AiState) -> void:
 		return
 	ai_state = state
 	ai_state_changed.emit(state)
+	play_state_sound(state)
 
 func _start(state: AiState, time: float) -> void:
 	_set_state(state)
@@ -101,7 +103,7 @@ func _on_state_timer_timeout() -> void:
 		AiState.CHARGE:
 			beam.fire(lens_position(), aim, beam_damage)
 			beam_fired.emit()
-			AudioManager.play(&"afinidade_resistido", global_position)
+			AudioManager.play(&"prisma_beam", global_position)
 			_start(AiState.COOLDOWN, cooldown_time)
 		AiState.COOLDOWN:
 			_set_state(AiState.IDLE)

@@ -36,6 +36,13 @@ const AMBIENCE: Dictionary = {
 		"bed": "res://assets/audio/ambience/masmorra_loop.ogg", "bed_volume": 2.0,
 		"music": &"ruinas",
 	},
+	## Tela inicial: o mesmo vento e camada das Ruínas (continuam sem emenda quando o jogo começa nelas),
+	## com a música do título (M9).
+	&"titulo": {
+		"loop": "amb_ruinas", "whispers": "res://assets/audio/ambience/sussurros",
+		"bed": "res://assets/audio/ambience/masmorra_loop.ogg", "bed_volume": 2.0,
+		"music": &"titulo",
+	},
 	## Santuário: o mesmo vento sintetizado (continua sem emenda vindo das Ruínas) e, por baixo, o vento
 	## aberto do alto (gravação CC0, "wind whoosh loop", SketchMan3; ver CREDITS.md). Sem gotas da masmorra
 	## nem sussurros: lugar alto e seguro. Os pássaros da Praça e o fogo da Âncora são da sala.
@@ -50,23 +57,56 @@ const AMBIENCE: Dictionary = {
 		"music": &"vila",
 	},
 	## Cavernas de Cristal (feat/cavernas): o vento baixo, as gotas da masmorra e os sussurros (os cristais
-	## repetem vozes); provisório até a área ter som e música próprios (usa a música das Ruínas).
+	## repetem vozes). Música própria (M1, gerada pelo dev): "A Well of Silent Glass".
 	&"cavernas": {
 		"loop": "amb_ruinas", "whispers": "res://assets/audio/ambience/sussurros",
 		"bed": "res://assets/audio/ambience/masmorra_loop.ogg", "bed_volume": 4.0,
-		"music": &"ruinas",
+		"music": &"cavernas",
 	},
 }
-## Músicas em laço: id -> { file (.ogg), volume (dB), loop_offset (s: para onde o laço volta) }.
+## Músicas em laço: id -> { file (.ogg), volume (dB), loop_offset (s: para onde o laço volta), loop (falso = uma vez) }.
 ## Origem e licença em CREDITS.md. A das Ruínas fica baixa: o vento e os sons vêm na frente.
-## As do Guardião são cortes de "Laments of the War" (fase 1: sem a orquestra; fase 2: orquestral),
-## feitos em compassos inteiros de 6 s (ver docs/02_technical/tech_design.md, Áudio).
+## As de chefe são cortadas em compassos inteiros, em duas fases (ver docs/02_technical/tech_design.md, Áudio).
 const MUSIC: Dictionary = {
-	&"ruinas": { "file": "res://assets/audio/music/ruinas_lamentos.ogg", "volume": -19.0 },
-	&"santuario": { "file": "res://assets/audio/music/santuario_catedral.ogg", "volume": -15.0 },
-	&"guardiao_1": { "file": "res://assets/audio/music/guardiao_fase1.ogg", "volume": -4.0, "loop_offset": 11.98 },
-	&"guardiao_2": { "file": "res://assets/audio/music/guardiao_fase2.ogg", "volume": -4.0 },
+	# M12 (IA, dev) "Where Giants Slept" (troca "Ruinous Laments" desde 21/12): introdução 0–56,85 s uma vez; laço
+	# 59,85–129,6 s. Baixa: o vento e os sussurros vêm na frente.
+	&"ruinas": { "file": "res://assets/audio/music/ruinas_onde_gigantes_dormiam.ogg", "volume": -23.0, "loop_offset": 59.85 },
+	# M9 (IA, dev) "Iron Toll in the Twilight", 60 BPM: introdução 0–38 s uma vez; laço 41–102 s (tools/audio/build_music.py)
+	&"titulo": { "file": "res://assets/audio/music/titulo_sino_de_ferro.ogg", "volume": -14.0, "loop_offset": 41.0 },
+	# M10 (IA, dev) "Letters to a Buried King": música da visão das Ruínas, sem laço (acompanha os quadros e some)
+	&"visao_ruinas": { "file": "res://assets/audio/music/visao_ruinas.ogg", "volume": -6.0, "loop": false },
+	# M11 (IA, dev) "When Stone Meets Glass": visão das Cavernas, bem ao fundo; se cala com o fio cortado
+	&"visao_cavernas": { "file": "res://assets/audio/music/visao_cavernas.ogg", "volume": -20.0, "loop": false },
+	# M15 (IA, dev) "Kingdom of Stilled Stone": a abertura do jogo, sem laço (1,9 s de silêncio antes: a volta forte
+	# da música cai no clarão da Chama se partindo; no "Desperte." ela já quase sumiu)
+	&"abertura": { "file": "res://assets/audio/music/abertura_reino_de_pedra.ogg", "volume": -11.0, "loop": false },
+	# M13 (IA, dev) "Beneath the Stone Hearth", 60 BPM: introdução 0–36 s uma vez; laço 39–100 s (tools/audio/build_music.py)
+	&"santuario": { "file": "res://assets/audio/music/santuario_lareira_de_pedra.ogg", "volume": -18.0, "loop_offset": 39.0 },
+	# M14 (IA, dev) "Oath of the Stone Guard", 105 BPM: fase 1 = introdução grave uma vez + a parte que cresce em
+	# laço (48,62–85,19 s); fase 2 = da entrada da parte cheia, laço de 12 compassos (tools/audio/build_music.py)
+	&"guardiao_1": { "file": "res://assets/audio/music/guardiao_fase1.ogg", "volume": -4.0, "loop_offset": 48.621 },
+	&"guardiao_2": { "file": "res://assets/audio/music/guardiao_fase2.ogg", "volume": -4.0, "loop_offset": 0.02 },
 	&"vila": { "file": "res://assets/audio/music/vila_bardo.ogg", "volume": -18.0 },
+	# M1 (IA, dev): a introdução (0–27 s) toca uma vez; o laço é 32–110,5 s (tools/audio/build_music.py)
+	&"cavernas": { "file": "res://assets/audio/music/cavernas_poco_de_vidro.ogg", "volume": -18.0, "loop_offset": 32.0 },
+	# M2 (IA, dev) "Clash of Clockwork Steel", 144 BPM: fase 1 = introdução + a tensão em laço; fase 2 = da
+	# explosão ao fim do clímax, em laço (cortes em compassos inteiros, tools/audio/build_music.py)
+	&"lapidario_1": { "file": "res://assets/audio/music/lapidario_fase1.ogg", "volume": -4.0, "loop_offset": 13.41 },
+	&"lapidario_2": { "file": "res://assets/audio/music/lapidario_fase2.ogg", "volume": -4.0, "loop_offset": 0.02 },
+	# M3 (IA, dev) "Liturgy of the Pierced Light", 120 BPM: fase 1 = a parte sombria e a respiração em laço;
+	# fase 2 = da explosão ao fim da parte intensa, em laço (sem o final calmo)
+	&"cristal_vivo_1": { "file": "res://assets/audio/music/cristal_vivo_fase1.ogg", "volume": -5.0, "loop_offset": 2.07 },
+	&"cristal_vivo_2": { "file": "res://assets/audio/music/cristal_vivo_fase2.ogg", "volume": -5.0, "loop_offset": 0.02 },
+	# M4 (IA, dev) "The Chainbound King": fase 1 = a marcha lenta e a marcha em laço; fase 2 = da entrada
+	# brutal em diante, em laço. As correntes do Carrasco continuam por cima, como som do jogo.
+	&"carrasco_1": { "file": "res://assets/audio/music/carrasco_fase1.ogg", "volume": -5.0, "loop_offset": 27.38 },
+	&"carrasco_2": { "file": "res://assets/audio/music/carrasco_fase2.ogg", "volume": -5.0, "loop_offset": 0.02 },
+	# M5 (IA, dev) "Beneath the Dripping Bough": música do Pântano, pronta antes da área (feat/pantano).
+	# Quem criar o AMBIENCE &"pantano" usa "music": &"pantano". Laço 3,3–87,57 s (96 batidas a 66 BPM).
+	&"pantano": { "file": "res://assets/audio/music/pantano_galho_que_goteja.ogg", "volume": -21.0, "loop_offset": 3.3 },
+	# M6 (IA, dev) "Beneath Withered Crowns": música do Vale dos Colossos, pronta antes da área.
+	# Quem criar o AMBIENCE &"vale" usa "music": &"vale". Introdução 0–41 s uma vez; laço 44,1–121,1 s.
+	&"vale": { "file": "res://assets/audio/music/vale_coroas_murchas.ogg", "volume": -21.0, "loop_offset": 44.1 },
 }
 ## Canais simultâneos. Se todos estiverem ocupados, o som mais antigo é cortado.
 const WORLD_VOICES := 24
@@ -76,15 +116,15 @@ const MAX_DISTANCE := 1100.0
 
 ## id -> { files, volume (dB), pitch (variação ±), gap (s entre repetições) }
 const SOUNDS: Dictionary = {
-	&"swing": { "files": ["rec_swing_1", "rec_swing_2", "rec_swing_3"], "volume": -5.0, "pitch": 0.06 },
+	&"swing": { "files": ["ia_swing_1", "ia_swing_2", "ia_swing_3"], "volume": 4.0, "pitch": 0.05 }, # C14 (IA)
 	&"hit": { "files": ["rec_hit_1", "rec_hit_2", "rec_hit_3"], "volume": -2.0, "pitch": 0.07, "gap": 0.04 },
-	&"heavy_windup": { "files": ["heavy_windup"], "volume": -7.0, "pitch": 0.04 },
-	&"heavy_swing": { "files": ["heavy_swing"], "volume": -4.0, "pitch": 0.05 },
-	&"heavy_hit": { "files": ["heavy_hit"], "volume": -3.0, "pitch": 0.05 },
-	&"posture_break": { "files": ["posture_break"], "volume": -4.0, "pitch": 0.04 },
-	&"mercy_strike": { "files": ["mercy_strike"], "volume": -2.0, "pitch": 0.03 },
-	&"parry": { "files": ["parry"], "volume": -2.0, "pitch": 0.05 },
-	&"unparryable": { "files": ["unparryable"], "volume": -5.0, "pitch": 0.03 },
+	&"heavy_windup": { "files": ["ia_heavy_windup"], "volume": -11.0, "pitch": 0.04 },
+	&"heavy_swing": { "files": ["ia_heavy_swing"], "volume": -5.0, "pitch": 0.05 },
+	&"heavy_hit": { "files": ["ia_heavy_hit"], "volume": -1.5, "pitch": 0.05 },
+	&"posture_break": { "files": ["ia_posture_break"], "volume": -7.5, "pitch": 0.04 },
+	&"mercy_strike": { "files": ["ia_mercy_strike"], "volume": 2.0, "pitch": 0.03 },
+	&"parry": { "files": ["ia_parry"], "volume": 3.0, "pitch": 0.05 },
+	&"unparryable": { "files": ["ia_unparryable"], "volume": -5.0, "pitch": 0.03 },
 	# sinos de decoração do Santuário (BellRing): tocam quando acertados
 	&"sineta": { "files": ["sineta_1", "sineta_2", "sineta_3"], "volume": -6.0, "pitch": 0.03, "gap": 0.08 },
 	&"sino_caido": { "files": ["sino_caido"], "volume": -5.0, "pitch": 0.05, "gap": 0.08 },
@@ -93,6 +133,9 @@ const SOUNDS: Dictionary = {
 	&"rito_cura": { "files": ["rito_cura"], "volume": -6.0, "pitch": 0.02 },
 	&"rito_lamina": { "files": ["rito_lamina"], "volume": -6.0, "pitch": 0.02 },
 	&"loja_compra": { "files": ["loja_compra"], "volume": -5.0, "pitch": 0.03, "bus": &"UI" },
+	&"marta_afina": { "files": ["ia_marta_afina"], "volume": -6.0, "pitch": 0.02, "bus": &"UI" }, # MS1
+	&"marta_martelo": { "files": ["ia_marta_martelo_1", "ia_marta_martelo_2", "ia_marta_martelo_3"], "volume": -5.0, "pitch": 0.03 }, # MS3: ouve-se de longe
+	&"lasca_pega": { "files": ["ia_lasca_pega"], "volume": 4.0, "pitch": 0.03 }, # MS2
 	# consumíveis do cinto (PlayerBelt)
 	&"agulha_arremesso": { "files": ["agulha_arremesso"], "volume": -6.0, "pitch": 0.06, "gap": 0.05 },
 	&"sebo_lamina": { "files": ["sebo_lamina"], "volume": -6.0, "pitch": 0.03 },
@@ -101,67 +144,189 @@ const SOUNDS: Dictionary = {
 	&"afinidade_resistido": { "files": ["afinidade_resistido"], "volume": -4.0, "pitch": 0.06, "gap": 0.05 },
 	&"afinidade_imune": { "files": ["afinidade_imune"], "volume": -5.0, "pitch": 0.06, "gap": 0.05 },
 	&"hit_stone": { "files": ["hit_stone"], "volume": -5.0, "pitch": 0.08, "gap": 0.05, "with": &"rock_tick" },
+	&"batida": { "files": ["ia_batida_1", "ia_batida_2", "ia_batida_3", "ia_batida_4", "ia_batida_5"], "volume": -1.0, "pitch": 0.03 }, # C20 (ElevenLabs), Três Batidas (KnockingWall)
 	&"rock_tick": { "files": ["rec_rock_hit_1", "rec_rock_hit_2"], "volume": -8.0, "pitch": 0.08 },
 	&"enemy_death": { "files": ["rec_oco_death_1", "rec_oco_death_2"], "volume": -3.0, "pitch": 0.05 },
-	&"moth_death": { "files": ["rec_moth_death_1", "rec_moth_death_2"], "volume": -4.0, "pitch": 0.06 },
+	&"moth_death": { "files": ["ia_moth_death"], "volume": 3.0, "pitch": 0.06 }, # C16 (IA)
 	&"player_hurt": { "files": ["rec_player_hurt_1", "rec_player_hurt_2"], "volume": 0.0, "pitch": 0.03 },
-	&"player_death": { "files": ["player_death"], "volume": -1.0 },
+	&"player_death": { "files": ["ia_player_death"], "volume": 3.0 },
 	&"step": { "files": ["rec_step_1", "rec_step_2", "rec_step_3", "rec_step_4", "rec_step_5", "rec_step_6"], "volume": -16.0, "pitch": 0.08 },
-	&"jump": { "files": ["jump"], "volume": -10.0, "pitch": 0.06 },
-	&"land": { "files": ["land"], "volume": -9.0, "pitch": 0.06, "gap": 0.08 },
-	&"land_heavy": { "files": ["land_heavy"], "volume": -3.0, "pitch": 0.04 },
-	&"dash": { "files": ["dash"], "volume": -6.0, "pitch": 0.05 },
-	&"cast": { "files": ["cast"], "volume": -5.0, "pitch": 0.04 },
-	&"spell_impact": { "files": ["spell_impact"], "volume": -6.0, "pitch": 0.06, "gap": 0.05 },
-	&"pogo": { "files": ["rec_pogo_1", "rec_pogo_2"], "volume": -1.0, "pitch": 0.03 },
-	&"pogo_soft": { "files": ["rec_pogo_soft_1", "rec_pogo_soft_2"], "volume": -3.5, "pitch": 0.03 },
-	&"heal": { "files": ["heal"], "volume": -4.0 },
+	&"jump": { "files": ["ia_jump"], "volume": -17.0, "pitch": 0.06 },
+	&"land": { "files": ["ia_land"], "volume": -11.0, "pitch": 0.06, "gap": 0.08 },
+	&"land_heavy": { "files": ["ia_land_heavy"], "volume": -1.0, "pitch": 0.04 },
+	&"dash": { "files": ["ia_dash"], "volume": -5.0, "pitch": 0.05 },
+	&"cast": { "files": ["ia_cast"], "volume": -5.5, "pitch": 0.04 },
+	&"spell_impact": { "files": ["ia_spell_impact"], "volume": -3.0, "pitch": 0.06, "gap": 0.05 },
+	&"pogo": { "files": ["ia_pogo"], "volume": 3.0, "pitch": 0.04 }, # C15 (IA)
+	&"pogo_soft": { "files": ["ia_pogo_soft"], "volume": -6.5, "pitch": 0.04 },
+	&"heal": { "files": ["heal"], "volume": -6.0, "with": &"heal_crunch" }, # tom quente antigo + o S9 por cima
+	&"heal_crunch": { "files": ["ia_heal"], "volume": 0.0 }, # S9 (IA): a lasca estala e esfarela
 	&"anchor_light": { "files": ["anchor_light"], "volume": -2.0 },
-	&"anchor_rest": { "files": ["anchor_rest"], "volume": -5.0 },
-	&"pickup": { "files": ["pickup"], "volume": -5.0, "pitch": 0.02 },
-	&"item_get": { "files": ["item_get"], "volume": -3.0 },
-	&"ability_get": { "files": ["ability_get"], "volume": -1.0 },
-	&"amber_burn": { "files": ["amber_burn"], "volume": -3.0 },
-	&"wall_break": { "files": ["wall_break"], "volume": -2.0, "pitch": 0.04, "with": &"rubble" },
+	&"anchor_rest": { "files": ["ia_anchor_rest"], "volume": -2.0 },
+	# S1 (ElevenLabs, dev): sino de vidro quente (tools/audio/build_ia_sfx.py); antigo: "pickup" (fica no âmbar)
+	&"pickup": { "files": ["ia_pickup"], "volume": 1.0, "pitch": 0.03 },
+	# S2 (ElevenLabs, dev): livro fechando na catedral + cristal e cordas subindo (tools/audio/build_ia_sfx.py)
+	&"item_get": { "files": ["ia_item_get"], "volume": -1.0 },
+	# S4 (ElevenLabs, dev): arma presa na pedra puxada (WeaponStone): estalo, raspagem, a lâmina solta em 0,8 s e o anel
+	&"weapon_get": { "files": ["ia_weapon_get"], "volume": 4.0 },
+	# S3 (ElevenLabs, dev): inspiração, coro e vidro (12,4 s); a tela de habilidade baixa o som ao fechar
+	&"ability_get": { "files": ["ia_ability_get"], "volume": 0.0 },
+	# S5 (ElevenLabs, dev): o sopro no arco, o fogo pega em 0,6 s (a ignição do AmberOffering) e assenta
+	&"amber_burn": { "files": ["ia_amber_burn"], "volume": -3.0 },
+	&"amber_recharge": { "files": ["ia_amber_recharge"], "volume": -6.0, "pitch": 0.03 }, # lasca de âmbar voltou lutando (HUD)
+	&"wall_break": { "files": ["ia_wall_break"], "volume": 5.0, "pitch": 0.04 }, # C12 (IA): o entulho já vem no arquivo
+	&"crystal_break": { "files": ["wall_break"], "volume": -2.0, "pitch": 0.04, "with": &"rubble" }, # cristal pequeno (BreakableProp)
 	&"rubble": { "files": ["rec_rubble_1", "rec_rubble_2", "rec_rubble_3", "rec_rubble_4", "rec_rubble_5"], "volume": 0.0, "pitch": 0.05 },
 	&"chain": { "files": ["rec_chain_1", "rec_chain_2", "rec_chain_3"], "volume": -12.0, "pitch": 0.08, "gap": 0.1 },
-	&"slab_creak": { "files": ["slab_creak"], "volume": -6.0, "pitch": 0.06 },
-	&"slab_tip": { "files": ["rec_slab_tip_1", "rec_slab_tip_2"], "volume": -4.0, "pitch": 0.06 },
-	&"door_open": { "files": ["door_open"], "volume": -4.0 },
-	&"moth_windup": { "files": ["rec_moth_windup_1", "rec_moth_windup_2"], "volume": -1.0, "pitch": 0.08 },
-	&"moth_dive": { "files": ["rec_moth_dive_1", "rec_moth_dive_2"], "volume": -9.0, "pitch": 0.08 },
+	&"slab_creak": { "files": ["ia_slab_creak"], "volume": 1.0, "pitch": 0.06 }, # C17 (IA)
+	&"slab_tip": { "files": ["ia_slab_tip"], "volume": -7.0, "pitch": 0.06 },
+	&"slab_return": { "files": ["ia_slab_return"], "volume": -8.0, "pitch": 0.06 }, # a laje volta ao lugar
+	&"door_open": { "files": ["ia_door_open"], "volume": -3.0 },
+	&"moth_windup": { "files": ["ia_moth_windup"], "volume": -1.5, "pitch": 0.08 }, # C16 (IA)
+	&"moth_dive": { "files": ["ia_moth_dive"], "volume": -7.5, "pitch": 0.08 },
 	&"oco_windup": { "files": ["rec_oco_windup_1", "rec_oco_windup_2"], "volume": -9.5, "pitch": 0.08 },
 	&"oco_attack": { "files": ["rec_oco_attack_1", "rec_oco_attack_2"], "volume": -8.0, "pitch": 0.08 },
-	&"guardiao_windup": { "files": ["guardiao_windup"], "volume": -4.0, "pitch": 0.04 },
-	&"guardiao_strike": { "files": ["guardiao_strike"], "volume": -3.0, "pitch": 0.05 },
-	&"guardiao_impact": { "files": ["guardiao_impact"], "volume": -2.0, "pitch": 0.04 },
-	&"guardiao_phase": { "files": ["guardiao_phase"], "volume": -1.0 },
-	&"guardiao_sink": { "files": ["guardiao_sink"], "volume": -4.0, "pitch": 0.04 },
-	&"guardiao_death": { "files": ["guardiao_death"], "volume": -1.0 },
-	&"guardiao_energy": { "files": ["guardiao_energy"], "volume": -3.0 },
-	&"guardiao_wave": { "files": ["guardiao_wave"], "volume": -3.0, "pitch": 0.04 },
-	&"eco_recover": { "files": ["eco_recover"], "volume": -3.0 },
-	&"hazard_return": { "files": ["hazard_return"], "volume": -5.0 },
+	&"guardiao_windup": { "files": ["ia_guardiao_windup"], "volume": 4.5, "pitch": 0.04 },
+	&"guardiao_strike": { "files": ["ia_guardiao_strike"], "volume": -2.0, "pitch": 0.05 },
+	&"guardiao_impact": { "files": ["ia_guardiao_impact"], "volume": 5.0, "pitch": 0.04 },
+	&"guardiao_phase": { "files": ["ia_guardiao_phase"], "volume": -1.0 },
+	&"guardiao_sink": { "files": ["ia_guardiao_sink"], "volume": 4.0, "pitch": 0.04 },
+	&"guardiao_death": { "files": ["ia_guardiao_death"], "volume": 1.0 },
+	&"guardiao_energy": { "files": ["ia_guardiao_energy"], "volume": 1.5 },
+	&"guardiao_wave": { "files": ["ia_guardiao_wave"], "volume": -2.0, "pitch": 0.04 },
+	# Últimos Ecos (C19, ElevenLabs): ele se levanta (suspiro e pano) e entra em você (batida do coração e vidro).
+	# A presença (ia_eco_presenca) é um laço no próprio LastEchoPickup.
+	&"ultimo_eco_levanta": { "files": ["ia_eco_levanta"], "volume": 0.0 },
+	&"ultimo_eco_absorve": { "files": ["ia_eco_absorve"], "volume": 0.0 },
+	&"eco_recover": { "files": ["ia_eco_recover"], "volume": 2.5 },
+	# Sombra do Eco (Fase 3 das diretrizes HK, ainda sem a luta): voz do preparo e o desfazer (V6, ElevenLabs)
+	&"sombra_voice": { "files": ["ia_sombra_voice"], "volume": -4.0, "pitch": 0.05 },
+	&"sombra_dissolve": { "files": ["ia_sombra_dissolve"], "volume": -1.5 },
+	# Sombra do Eco: o aviso de cada golpe é a voz dela (V6); os golpes são o eco dos do próprio Vagante
+	# (o corte pesado e o dash dele, mais baixos), de propósito: ela é o que ele perdeu.
+	&"sombra_windup": { "files": ["ia_sombra_voice"], "volume": -7.0, "pitch": 0.08 },
+	&"sombra_swing": { "files": ["ia_heavy_swing"], "volume": -8.0, "pitch": 0.05 },
+	&"sombra_lunge": { "files": ["ia_dash"], "volume": -6.0, "pitch": 0.05 },
+	&"hazard_return": { "files": ["ia_hazard_return"], "volume": 2.5 },
 	# cutscenes (intro, visão) e despertar: bus UI, para não abafar quando o jogo está pausado
 	&"cine_whoosh": { "files": ["cine_whoosh"], "volume": -8.0, "bus": &"UI" },
 	&"cine_heartbeat": { "files": ["cine_heartbeat"], "volume": -3.0, "bus": &"UI" },
 	&"cine_flash": { "files": ["cine_flash"], "volume": -3.0, "bus": &"UI" },
 	&"cine_rumble": { "files": ["cine_rumble"], "volume": -4.0, "bus": &"UI" },
+	# momentos dos quadros (CutsceneCue): sintetizados, provisórios até os da seção Q de prompts_audio.md
+	&"cine_eco": { "files": ["cine_eco"], "volume": -6.0, "pitch": 0.12, "bus": &"UI" },
+	&"cine_cinzel": { "files": ["cine_cinzel"], "volume": -7.0, "pitch": 0.04, "bus": &"UI" },
+	&"cine_coro": { "files": ["cine_coro"], "volume": -6.0, "bus": &"UI" },
+	&"cine_vozes": { "files": ["cine_vozes"], "volume": -7.0, "pitch": 0.04, "bus": &"UI" },
+	&"cine_arranca": { "files": ["cine_arranca"], "volume": -6.0, "pitch": 0.08, "bus": &"UI" },
+	&"cine_suga": { "files": ["cine_suga"], "volume": -4.0, "bus": &"UI" },
+	&"cine_impacto": { "files": ["cine_impacto"], "volume": -5.0, "pitch": 0.1, "bus": &"UI" },
+	&"cine_portas": { "files": ["cine_portas"], "volume": -5.0, "pitch": 0.08, "bus": &"UI" },
+	&"cine_grito": { "files": ["cine_grito"], "volume": -2.0, "bus": &"UI" },
+	&"cine_queda": { "files": ["cine_queda"], "volume": -2.0, "pitch": 0.06, "bus": &"UI" },
+	# Abertura sem texto (AB1–AB13, gravados pelo dev): já nivelados em tools/audio/build_abertura.py
+	&"abertura_luz": { "files": ["ia_abertura_luz"], "volume": 0.0, "bus": &"UI" },
+	&"abertura_mao": { "files": ["ia_abertura_mao"], "volume": 0.0, "bus": &"UI" },
+	&"abertura_suspiro": { "files": ["ia_abertura_suspiro"], "volume": 0.0, "bus": &"UI" },
+	&"abertura_vozes": { "files": ["ia_abertura_vozes"], "volume": 0.0, "bus": &"UI" },
+	&"abertura_rachadura": { "files": ["ia_abertura_rachadura"], "volume": 0.0, "pitch": 0.14, "bus": &"UI" },
+	&"abertura_suga": { "files": ["ia_abertura_suga"], "volume": 0.0, "bus": &"UI" },
+	&"abertura_olho": { "files": ["ia_abertura_olho"], "volume": 0.0, "bus": &"UI" },
+	&"abertura_grito": { "files": ["ia_abertura_grito"], "volume": 0.0, "bus": &"UI" },
+	&"abertura_queda": { "files": ["ia_abertura_queda"], "volume": 0.0, "bus": &"UI" },
+	&"abertura_brasa_apaga": { "files": ["ia_abertura_brasa_apaga"], "volume": 0.0, "bus": &"UI" },
+	&"abertura_brasa_acende": { "files": ["ia_abertura_brasa_acende"], "volume": 0.0, "bus": &"UI" },
+	&"abertura_capa": { "files": ["ia_abertura_capa"], "volume": 0.0, "bus": &"UI" },
+	# Visão das Ruínas, a corrida do Veloz (AR1–AR5)
+	&"visao_passo": { "files": ["ia_visao_passo"], "volume": 0.0, "pitch": 0.12, "bus": &"UI" },
+	&"visao_desaba": { "files": ["ia_visao_desaba"], "volume": 0.0, "bus": &"UI" },
+	&"visao_desaba_cresce": { "files": ["ia_visao_desaba_cresce"], "volume": 0.0, "bus": &"UI" },
+	&"visao_folego": { "files": ["ia_visao_folego"], "volume": 0.0, "bus": &"UI" },
+	&"visao_vira_pedra": { "files": ["ia_visao_vira_pedra"], "volume": 0.0, "bus": &"UI" },
+	&"visao_pega_luz": { "files": ["ia_visao_pega_luz"], "volume": 0.0, "bus": &"UI" },
+	&"visao_grito_longe": { "files": ["ia_visao_grito_longe"], "volume": 0.0, "bus": &"UI" },
+	# Visão das Cavernas, a última lição (AC1–AC5)
+	&"licao_corte": { "files": ["ia_licao_corte_a", "ia_licao_corte_b", "ia_licao_corte_c"], "volume": 0.0, "pitch": 0.05, "bus": &"UI" },
+	&"licao_fio": { "files": ["ia_licao_fio"], "volume": 0.0, "bus": &"UI" },
+	&"licao_lamina_cai": { "files": ["ia_licao_lamina_cai"], "volume": 0.0, "bus": &"UI" },
+	&"licao_cristal_cresce": { "files": ["ia_licao_cristal_cresce"], "volume": 0.0, "bus": &"UI" },
+	&"licao_garra_rasga": { "files": ["ia_licao_garra_rasga"], "volume": 0.0, "bus": &"UI" },
 	&"wake_gather": { "files": ["wake_gather"], "volume": -6.0 },
 	&"wake_form": { "files": ["wake_form"], "volume": -3.0 },
-	&"ui_move": { "files": ["ui_move"], "volume": -12.0, "pitch": 0.03, "gap": 0.03, "bus": &"UI" },
-	&"ui_confirm": { "files": ["ui_confirm"], "volume": -8.0, "bus": &"UI" },
-	&"ui_back": { "files": ["ui_back"], "volume": -9.0, "bus": &"UI" },
-	&"ui_open": { "files": ["ui_open"], "volume": -8.0, "bus": &"UI" },
-	# Vila Cerrada (provisórios: reaproveitam sons que já existem até termos os próprios)
-	&"vila_frasco": { "files": ["rec_rock_hit_1", "rec_rock_hit_2"], "volume": -4.0, "pitch": 0.12, "gap": 0.05 },
-	&"vila_lanterna_aviso": { "files": ["moth_windup"], "volume": -6.0, "pitch": 0.05 },
-	&"vila_arremesso": { "files": ["rec_swing_1", "rec_swing_2"], "volume": -7.0, "pitch": 0.1 },
-	&"carrasco_windup": { "files": ["guardiao_windup"], "volume": -4.0, "pitch": 0.05 },
-	&"carrasco_impact": { "files": ["guardiao_impact"], "volume": -2.0, "pitch": 0.04, "with": &"rock_tick" },
+	&"ui_move": { "files": ["ia_ui_move"], "volume": -8.5, "pitch": 0.03, "gap": 0.03, "bus": &"UI" },
+	&"ui_confirm": { "files": ["ia_ui_confirm"], "volume": -13.5, "bus": &"UI" },
+	&"ui_back": { "files": ["ia_ui_back"], "volume": -3.0, "bus": &"UI" },
+	&"ui_open": { "files": ["ia_ui_open"], "volume": -6.5, "bus": &"UI" },
+	# Vila Cerrada (tools/audio/build_rec_enemies.py: cada inimigo com a sua matéria, bíblia de som 2.3)
+	&"partido_windup": { "files": ["rec_partido_windup_1", "rec_partido_windup_2"], "volume": -8.0, "pitch": 0.05 },
+	&"partido_attack": { "files": ["rec_partido_attack_1", "rec_partido_attack_2"], "volume": -6.0, "pitch": 0.06 },
+	&"partido_death": { "files": ["rec_partido_death_1", "rec_partido_death_2"], "volume": -4.0, "pitch": 0.05 },
+	# Última Vigília (elite, EV1–EV8)
+	&"vigilia_windup": { "files": ["ia_vigilia_windup"], "volume": -6.0, "pitch": 0.05 },
+	&"vigilia_attack": { "files": ["ia_vigilia_attack"], "volume": -4.0, "pitch": 0.05 },
+	&"vigilia_lanterna_warn": { "files": ["ia_vigilia_lanterna_warn"], "volume": -5.0, "pitch": 0.03 },
+	&"vigilia_lanterna_slam": { "files": ["ia_vigilia_lanterna_slam"], "volume": -3.0, "pitch": 0.04 },
+	&"vigilia_acende": { "files": ["ia_vigilia_acende"], "volume": -4.0, "pitch": 0.0 },
+	&"vigilia_fogo_corte": { "files": ["ia_vigilia_fogo_corte"], "volume": -4.0, "pitch": 0.05 },
+	&"vigilia_voz": { "files": ["ia_vigilia_voz"], "volume": -8.0, "pitch": 0.05 },
+	&"vigilia_death": { "files": ["ia_vigilia_death"], "volume": -3.0, "pitch": 0.0 },
+	&"vila_lanterna_aviso": { "files": ["rec_lanterneiro_windup_1", "rec_lanterneiro_windup_2"], "volume": -5.0, "pitch": 0.05 },
+	&"vila_arremesso": { "files": ["rec_lanterneiro_throw_1", "rec_lanterneiro_throw_2"], "volume": -6.0, "pitch": 0.08 },
+	&"vila_frasco": { "files": ["rec_lanterneiro_flask_1", "rec_lanterneiro_flask_2"], "volume": -4.0, "pitch": 0.06, "gap": 0.05 },
+	&"lanterneiro_swing": { "files": ["rec_lanterneiro_swing_1", "rec_lanterneiro_swing_2"], "volume": -5.0, "pitch": 0.06 },
+	&"lanterneiro_death": { "files": ["rec_lanterneiro_death_1", "rec_lanterneiro_death_2"], "volume": -4.0, "pitch": 0.04 },
+	&"carrasco_windup": { "files": ["rec_carrasco_windup_1", "rec_carrasco_windup_2"], "volume": -3.0, "pitch": 0.04, "with": &"carrasco_voice" },
+	&"carrasco_voice": { "files": ["ia_carrasco_voice"], "volume": 0.0, "pitch": 0.05 },
+	&"carrasco_impact": { "files": ["rec_carrasco_impact_1", "rec_carrasco_impact_2"], "volume": -2.0, "pitch": 0.04 },
 	&"carrasco_chain": { "files": ["rec_chain_1", "rec_chain_2", "rec_chain_3"], "volume": -3.0, "pitch": 0.06, "gap": 0.08 },
-	&"carrasco_death": { "files": ["guardiao_death"], "volume": -2.0, "pitch": 0.0 },
+	&"carrasco_wake": { "files": ["rec_carrasco_wake_1"], "volume": -2.0 },
+	&"carrasco_death": { "files": ["ia_carrasco_death"], "volume": 0.5 },
 	&"vila_rajada": { "files": ["cine_whoosh"], "volume": -16.0, "pitch": 0.12 }, # ventania da Vila (provisório)
+	# Cavernas de Cristal (tools/audio/build_rec_enemies.py: cristal, vidro e eco)
+	&"eco_retido_windup": { "files": ["rec_eco_retido_windup_1", "rec_eco_retido_windup_2"], "volume": -6.0, "pitch": 0.05, "with": &"eco_retido_voice" },
+	&"eco_retido_voice": { "files": ["ia_eco_retido_voice"], "volume": -5.5, "pitch": 0.05 },
+	&"eco_retido_cut": { "files": ["rec_eco_retido_cut_1", "rec_eco_retido_cut_2"], "volume": -5.0, "pitch": 0.05 },
+	&"eco_retido_echo": { "files": ["rec_eco_retido_echo_1", "rec_eco_retido_echo_2"], "volume": -7.0, "pitch": 0.03 },
+	&"eco_retido_death": { "files": ["rec_eco_retido_death_1"], "volume": -4.0 },
+	&"prisma_charge": { "files": ["rec_prisma_charge_1", "rec_prisma_charge_2"], "volume": -8.0, "pitch": 0.03 },
+	&"prisma_beam": { "files": ["rec_prisma_beam_1", "rec_prisma_beam_2"], "volume": -6.0, "pitch": 0.04 },
+	&"prisma_pulse": { "files": ["rec_prisma_pulse_1"], "volume": -6.0, "pitch": 0.04 },
+	&"prisma_death": { "files": ["rec_prisma_death_1"], "volume": -4.0, "pitch": 0.05 },
+	&"golem_windup": { "files": ["rec_golem_windup_1", "rec_golem_windup_2"], "volume": -4.0, "pitch": 0.04, "with": &"golem_voice" },
+	&"golem_voice": { "files": ["ia_golem_voice"], "volume": -6.0, "pitch": 0.05 },
+	&"golem_slam": { "files": ["rec_golem_slam_1", "rec_golem_slam_2"], "volume": -2.0, "pitch": 0.04 },
+	&"golem_shake": { "files": ["rec_golem_shake_1"], "volume": -3.0, "pitch": 0.04 },
+	&"golem_death": { "files": ["rec_golem_death_1"], "volume": -2.0 },
+	# Golem Espelhado (elite): EG1–EG5 do dev (23/12); preparo e morte são os do Golem
+	&"golem_espelhado_windup": { "files": ["rec_golem_windup_2"], "volume": -3.0, "pitch": 0.04, "with": &"golem_voice" },
+	&"golem_espelhado_slam": { "files": ["ia_golem_espelhado_slam"], "volume": 0.0, "pitch": 0.04 },
+	&"golem_espelhado_fileira_warn": { "files": ["ia_golem_espelhado_fileira_warn"], "volume": -4.0, "pitch": 0.04 },
+	&"golem_espelhado_fileira": { "files": ["ia_golem_espelhado_fileira"], "volume": 0.0, "pitch": 0.06, "gap": 0.04 },
+	&"golem_espelhado_reflete": { "files": ["ia_golem_espelhado_reflete"], "volume": -7.0, "pitch": 0.05 },
+	&"golem_espelhado_quebra": { "files": ["ia_golem_espelhado_quebra"], "volume": -4.0 },
+	&"golem_espelhado_death": { "files": ["rec_golem_death_1"], "volume": -1.0 },
+	&"reflexo_appear": { "files": ["rec_reflexo_appear_1"], "volume": -8.0, "pitch": 0.05 },
+	&"reflexo_cut": { "files": ["rec_reflexo_cut_1", "rec_reflexo_cut_2"], "volume": -5.0, "pitch": 0.06 },
+	&"reflexo_shatter": { "files": ["rec_reflexo_shatter_1", "rec_reflexo_shatter_2"], "volume": -3.0, "pitch": 0.05, "gap": 0.05 },
+	&"lapidario_windup": { "files": ["rec_lapidario_windup_1", "rec_lapidario_windup_2"], "volume": -5.0, "pitch": 0.05, "with": &"lapidario_voice" },
+	&"lapidario_voice": { "files": ["ia_lapidario_voice"], "volume": -8.5, "pitch": 0.05 },
+	&"lapidario_cut": { "files": ["rec_lapidario_cut_1", "rec_lapidario_cut_2"], "volume": -4.0, "pitch": 0.06, "gap": 0.04 },
+	&"lapidario_thrust": { "files": ["rec_lapidario_thrust_1"], "volume": -3.0, "pitch": 0.04 },
+	&"lapidario_death": { "files": ["rec_lapidario_death_1"], "volume": -1.0 },
+	&"cristal_vivo_wake": { "files": ["rec_cristal_vivo_wake_1"], "volume": -1.0, "with": &"cristal_vivo_wake_voice" },
+	&"cristal_vivo_wake_voice": { "files": ["ia_cristal_vivo_wake_voice"], "volume": -2.5 },
+	&"cristal_vivo_phase": { "files": ["rec_cristal_vivo_phase_1"], "volume": -1.0, "with": &"cristal_vivo_phase_voice" },
+	&"cristal_vivo_phase_voice": { "files": ["ia_cristal_vivo_phase_voice"], "volume": 3.0 },
+	&"cristal_vivo_beam": { "files": ["rec_cristal_vivo_energy_1"], "volume": -4.0 },
+	&"cristal_vivo_core": { "files": ["rec_cristal_vivo_core_1"], "volume": -3.0 },
+	&"cristal_vivo_death": { "files": ["rec_cristal_vivo_death_1"], "volume": 0.0 },
+	&"mao_warn": { "files": ["rec_mao_warn_1"], "volume": -4.0, "pitch": 0.05 },
+	&"mao_slam": { "files": ["rec_mao_slam_1", "rec_mao_slam_2"], "volume": -2.0, "pitch": 0.04 },
+	# Perigos das Cavernas (diretrizes HK, Fase 4): cristal que cai (C18, ElevenLabs)
+	&"queda_cristal_warn": { "files": ["ia_cristal_warn"], "volume": -10.0, "pitch": 0.05 },
+	&"queda_cristal_fall": { "files": ["ia_cristal_fall"], "volume": -16.0, "pitch": 0.05 },
+	&"queda_cristal_shatter": { "files": ["ia_cristal_shatter"], "volume": -2.0, "pitch": 0.06 },
+	&"cristal_spike": { "files": ["rec_cristal_spike_1", "rec_cristal_spike_2"], "volume": -5.0, "pitch": 0.06, "gap": 0.04 },
 	# Machado de Ásper (tools/levels/vila/build_axe_sfx.py, das mesmas gravações CC0 da espada)
 	&"axe_swing": { "files": ["axe_swing_1", "axe_swing_2"], "volume": -4.0, "pitch": 0.05 },
 	&"axe_heavy_swing": { "files": ["axe_heavy_swing"], "volume": -3.0, "pitch": 0.04 },
@@ -193,6 +358,10 @@ var _resume_timer: Timer
 var _pause_tween: Tween
 ## Quanto o jogo (bus "Jogo") baixa com a pausa. O filtro que abafa é o efeito 0 do bus.
 const PAUSE_DUCK_DB := -10.0
+## Silêncio dos segredos: 1 = música normal, 0 = calada (hush_music).
+var _hush: float = 1.0
+var _hush_goal: float = 1.0
+var _hush_tween: Tween
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
@@ -272,6 +441,16 @@ func play(id: StringName, at: Vector2 = Vector2.INF, volume_offset: float = 0.0,
 	var extra: StringName = info.get("with", &"")
 	if extra != &"":
 		play(extra, at, volume_offset, bus)
+
+## Baixa até o silêncio, em `time` s, os sons de interface (sem posição) de `id` que ainda tocam, e para.
+## Para sons longos que acompanham uma tela (ex.: a nova habilidade) e não devem seguir alto depois dela.
+func fade_sound(id: StringName, time: float) -> void:
+	var list: Array = _streams.get(id, [])
+	for p: AudioStreamPlayer in _ui_players:
+		if p.playing and list.has(p.stream):
+			var t := create_tween()
+			t.tween_property(p, "volume_db", -60.0, time).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN)
+			t.tween_callback(p.stop)
 
 func _start(p: Node, stream: AudioStream, volume: float, pitch: float) -> void:
 	p.set(&"stream", stream)
@@ -362,7 +541,7 @@ func play_music(id: StringName, fade: float = 2.0) -> void:
 		push_warning("[AudioManager] música não encontrada: %s" % info["file"])
 		return
 	ogg = ogg.duplicate() as AudioStreamOggVorbis
-	ogg.loop = true
+	ogg.loop = bool(info.get("loop", true)) # música de cena (visão) toca uma vez e some
 	ogg.loop_offset = float(info.get("loop_offset", 0.0))
 	_music_active = 1 - _music_active
 	var next := _music[_music_active]
@@ -408,7 +587,27 @@ func _fade(player: AudioStreamPlayer, base_db: float, to_gain: float, time: floa
 
 func _apply_gain(gain: float, player: AudioStreamPlayer) -> void:
 	_gain[player] = gain
-	player.volume_db = float(_base_db.get(player, 0.0)) + linear_to_db(maxf(gain, 0.001))
+	var hush := _hush if _music.has(player) else 1.0
+	player.volume_db = float(_base_db.get(player, 0.0)) + linear_to_db(maxf(gain * hush, 0.001))
+
+## Segredo (SecretHush): a música some sem parar, por cima de qualquer troca ou fade, e volta de onde estava.
+func hush_music(on: bool, time: float = 1.5) -> void:
+	var goal := 0.0 if on else 1.0
+	if is_equal_approx(goal, _hush_goal):
+		return
+	_hush_goal = goal
+	if _hush_tween != null:
+		_hush_tween.kill()
+	_hush_tween = create_tween()
+	_hush_tween.tween_method(_set_hush, _hush, goal, maxf(time, 0.01))
+
+func _set_hush(value: float) -> void:
+	_hush = value
+	for player: AudioStreamPlayer in _music:
+		_apply_gain(float(_gain.get(player, 0.0)), player)
+
+func is_music_hushed() -> bool:
+	return _hush_goal < 0.5
 
 ## Pausa: o som do jogo (efeitos, ambiente, música) baixa e fica abafado; os menus não.
 func set_paused_mix(paused: bool, time: float = 0.25) -> void:

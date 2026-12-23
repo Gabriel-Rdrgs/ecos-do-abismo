@@ -23,6 +23,12 @@ uniform float fade_bottom : hint_range(0.0, 1.0) = 1.0;
 uniform float patches = 0.0;
 uniform float patch_speed = 0.01;
 
+varying vec4 node_color; // modulate do nó e dos pais: a névoa escurece junto com a sala
+
+void vertex() {
+	node_color = COLOR;
+}
+
 // Serve para ruído (cinza, opaco) e para névoa pintada (branca, com alpha): usa cor × alpha.
 float sample_fog(sampler2D tex, vec2 uv) {
 	vec4 c = texture(tex, uv);
@@ -42,5 +48,5 @@ void fragment() {
 		float wave = 0.5 + 0.5 * sin(6.2831853 * (UV.x * patches + TIME * patch_speed));
 		band *= smoothstep(0.35, 0.9, wave);
 	}
-	COLOR = vec4(tint.rgb, tint.a * density * n * band);
+	COLOR = vec4(tint.rgb, tint.a * density * n * band) * node_color;
 }

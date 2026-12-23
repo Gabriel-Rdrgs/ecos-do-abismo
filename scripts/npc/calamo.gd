@@ -10,6 +10,8 @@ class_name Calamo
 ##   salva; depois, falar abre "Conversar / Comprar / Sair" (NpcMenu): Conversar abre as conversas
 ##   curtas por fase (NpcTalks, data/talks/calamo.tres: as não ouvidas primeiro, depois em roda); Comprar dá a fala de nada à venda ("calamo_nada_a_venda",
 ##   lojas_santuario.md seção 5: a loja de mapas de verdade entra com a Vila).
+## - Um só no mundo (CalamoRoute): `area` diz onde é este lugar ("" = a banca do Santuário). Fora daqui, some e deixa um
+##   bilhete (CalamoPaper + data/dialog/bilhete_*.tres), se já esteve aqui; "Ler" abre o bilhete.
 ## Folha gerada por tools/art/process_art.py `calamo` (CalamoSheet: célula, âncora no chão, linhas).
 
 signal met
@@ -28,6 +30,8 @@ const FRAME_TIME := {
 	"susto": [0.16, 0.24, 0.4],
 	"falando": [0.35, 0.4, 0.6, 0.4],
 }
+## Lugar no mundo: "" = a banca do Santuário; "vila" ou "cavernas" (CalamoRoute.AREAS).
+@export var area: String = ""
 @export var unlock_flag: String = "" ## marca gravada ao encontrar Cálamo numa área nova (libera o mapa dela na loja)
 @export var shop_id: String = "calamo" ## loja aberta por esta instância ("calamo_vila", "calamo_cavernas" ou "calamo" no Santuário)
 
@@ -41,6 +45,8 @@ var _frame := 0
 var _loop := false
 var _player: Node2D = null
 var _box: CanvasLayer = null # DialogBox ou NpcMenu aberto
+var is_present := true ## ele está aqui agora
+var _note: CalamoPaper = null
 
 func _ready() -> void:
 	sprite.hframes = 4
@@ -57,6 +63,27 @@ func _ready() -> void:
 		_stop_at(0)
 	else:
 		play("desenhando", true)
+	_note = CalamoPaper.new()
+	_note.name = "Bilhete"
+	_note.pinned = true
+	add_child(_note)
+	add_to_group(CalamoRoute.GROUP)
+	refresh_route()
+
+## Ele está aqui? (GameManager avisa a cada sala nova e a cada descanso.)
+func refresh_route() -> void:
+	is_present = CalamoRoute.current_area() == area
+	sprite.visible = is_present
+	_note.visible = note_id() != ""
+	_update_prompt()
+
+## O bilhete deste lugar agora ("" = nenhum: ele está aqui, ou ainda não veio).
+func note_id() -> String:
+	if is_present:
+		return ""
+	if area == "":
+		return "bilhete_banca_" + CalamoRoute.current_area()
+	return "bilhete_" + area if CalamoRoute.has_left(area) else ""
 
 func play(anim_name: String, loop: bool) -> void:
 	anim = anim_name
@@ -68,12 +95,20 @@ func is_met() -> bool:
 
 ## Pode conversar agora? (player perto, o susto já acabou, sem conversa aberta)
 func can_talk() -> bool:
-	return _player != null and _box == null and not (anim == "susto" and _frame < 2) and anim != "desenhando"
+	return is_present and _player != null and _box == null and not (anim == "susto" and _frame < 2) and anim != "desenhando"
 
 func _unhandled_input(event: InputEvent) -> void:
-	if event.is_action_pressed("interact") and can_talk() and (_player as Player).can_rest():
+	if not event.is_action_pressed("interact") or _player == null or not (_player as Player).can_rest():
+		return
+	if can_talk():
 		get_viewport().set_input_as_handled()
 		talk()
+	elif can_read():
+		get_viewport().set_input_as_handled()
+		open_dialog(note_id())
+
+func can_read() -> bool:
+	return _player != null and _box == null and note_id() != ""
 
 ## Falar (E / Y): antes dos mapas, o encontro; depois, o menu (também usado pelos testes).
 func talk() -> void:
@@ -154,6 +189,8 @@ func _on_ui_closed() -> void:
 func _update_prompt() -> void:
 	if can_talk():
 		prompt.show_text("Falar", true)
+	elif can_read():
+		prompt.show_text("Ler", true)
 	else:
 		prompt.visible = false
 
@@ -179,6 +216,9 @@ func _on_body_entered(body: Node2D) -> void:
 	if not body is Player:
 		return
 	_player = body
+	if not is_present:
+		_update_prompt()
+		return
 	if not unlock_flag.is_empty():
 		GameManager.set_flag(unlock_flag)
 	if anim == "desenhando":

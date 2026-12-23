@@ -61,11 +61,16 @@ func _run() -> void:
 	drop_exit(61, 66, 11, "ruinas_02_escadaria.tscn", "queda")
 	door_left(7, "ruinas_00_leito.tscn") # volta para o Leito de Cinzas (a dica "Andar" ficou lá)
 	hint(10, 7, ["jump"], "Pular (segure para pular mais alto)") # antes do primeiro degrau (col. 14)
-	light_shaft(cx(34), fy(-6), fy(2))
+	light_shaft(cx(34), fy(-14), fy(2))
 	var s1_mid := room.get_node("DecorBack").get_node_or_null("FachoDeLuz1")
 	if s1_mid != null:
 		s1_mid.set("dust", 12)
-	light_shaft(cx(63.5), fy(-6), fy(11))
+	light_shaft(cx(63.5), fy(-14), fy(11))
+	# Último Eco (Fase 6, dev 22/12): nicho no alto da parede da direita; a parede lisa só a Garra sobe.
+	# O mapa ganhou 8 linhas de céu em cima e a câmera mostra o fundo do nicho.
+	smooth_wall(67, -10, 9)
+	niche_back(67, -12, 4, 2)
+	last_echo("ruinas_despertar", -1) # olha para o caminho
 	var s1_exit := room.get_node("DecorBack").get_node_or_null("FachoDeLuz2")
 	if s1_exit != null:
 		s1_exit.set("dust", 14)
@@ -84,7 +89,7 @@ func _run() -> void:
 	moths.set("count", 3)
 	own(moths, room.get_node("Decor"))
 	eco_deposit("DepositoEcoS1", cx(56), fy(4))
-	finish("ruinas_01_despertar.tscn", 67, fy(-2.5), fy(11))
+	finish("ruinas_01_despertar.tscn", 67, fy(-14), fy(11), cx(71) + 16.0)
 
 	# 2. Escadaria Partida (2 x 3 telas): desce em zigue-zague; 1º Oco sozinho no patamar largo,
 	#    buracos levam ao andar de baixo (não matam), parede rachada com um Fragmento de Memória.
@@ -121,7 +126,10 @@ func _run() -> void:
 		w_s2.set("secret_rect", Rect2i(49, -7, 3, 3))
 	deco("deco_coluna_quebrada.png", cx(36), fy(4))
 	eco_deposit("DepositoEcoS2", cx(9), fy(4))
-	finish("ruinas_02_escadaria.tscn", 48, fy(-25), fy(12))
+	# Lasca de Eco (Marta): nicho no alto da parede da direita, à vista do patamar do 1º Oco. Só com a Garra (volta depois).
+	echo_shard_niche("LascaDeEco", 48, -22, 3, 2, [48, -20, -14])
+	listening("ruinas_nicho", 46, -13) # pista: a Lasca de Eco do nicho
+	finish("ruinas_02_escadaria.tscn", 48, fy(-25), fy(12), cx(51) + 16.0)
 
 	# 3. Âncora do Limiar (2 x 2 telas): a Âncora no santuário de baixo; logo depois, o fosso de espinhos
 	#    largo demais para pular: ensina o golpe para baixo (pogo), perto da Âncora. Depois uma colunata
@@ -155,6 +163,7 @@ func _run() -> void:
 	hang("deco_estandarte.png", cx(24), fy(-7))
 	deco("deco_coluna_caida.png", cx(2), fy(-6))
 	deco("deco_cristais.png", cx(35), fy(6))
+	listening("ruinas_estatua", 21, 6)
 	finish("ruinas_03_limiar.tscn", 48, fy(-10.5), fy(12))
 
 	# 4. Salão dos Colossos (4 x 2 telas): a rota de cima (lajes penduradas, cabeças de dois colossos) é o
@@ -204,6 +213,12 @@ func _run() -> void:
 	# por ela até o nicho do alto, com um Fragmento de Memória ("r" no mapa). Sem a Garra, o nicho fica
 	# 9 linhas acima do chão da passagem; a passagem continua com 4 linhas de altura.
 	smooth_wall(92, -14, -9)
+	# Alcova do Colosso (mapa_mundo.md, seção 8): um bloco pendurado no teto, do outro lado do vão, com um Fragmento de Memória
+	# atrás de cristal grosso. À vista desde a 1ª passagem; só a Investida (Vale) quebra o cristal, vinda da viga da linha -12, na parede esquerda.
+	crystal_lock(64, -15, -13)
+	# fora do mapa de letras: um "r" ali trocaria o número do Fragmento da Garra, que já está nos saves
+	inst("res://scenes/world/memory_pickup.tscn", room.get_node("Items"), "FragmentoDaAlcova", Vector2(mx(67), fy(-12) - 23))
+	_ruinas_light(Vector2(cx(67), fy(-13.5)), Color(1.0, 0.78, 0.42), 0.55, 120.0, 0.1)
 	finish("ruinas_04_salao.tscn", 96, fy(-18), fy(12))
 
 	# 5. Ponte das Correntes (4 telas): o grande abismo. Dois caminhos:
@@ -254,6 +269,8 @@ func _run() -> void:
 	deco("deco_entulho.png", cx(45), fy(-9))
 	hang("deco_estandarte.png", cx(10), fy(-8))
 	hang("deco_estandarte.png", cx(66), fy(-8))
+	# Três Batidas (Fase 7D): atrás da parede do fim esquerdo da galeria de cima
+	knocking_wall("ruinas_ponte", Rect2i(34, -12, 1, 3), Rect2i(30, -12, 4, 3), 1)
 	finish("ruinas_05_corredor.tscn", 96, fy(-16), fy(9))
 
 	# 6. Poço da Galeria (1,8 x 3,6 telas): sobe em quatro andares; cada um se atravessa (laje fixa sobre
@@ -299,6 +316,8 @@ func _run() -> void:
 	#    (O nicho no teto, que guardava o Fôlego do Colosso, foi fechado: o Fôlego está na sala 5.)
 	#    (O poço do último patamar e a passagem para a sala 3 foram fechados: reservados ao backtracking futuro;
 	#    o poço tem agora o piso selado com runas, que só a Queda do Colosso vai abrir.)
+	#    Corrida até o Guardião (HK, Fase 5, dev 22/12): a Âncora foi para o topo da sala 6. Atalho: depois do 3º fosso,
+	#    [E] solta uma ponte de lajes sobre os fossos 2 e 3 (DropBridge); até lá elas pendem no alto, à vista.
 	#    Combate: uma Mariposa sobre o fosso 2 e o Oco do bloco alto longe da beirada (col. 39).
 	begin("Ruinas07AncoraColosso")
 	load_map("07_colosso.txt")
@@ -324,7 +343,9 @@ func _run() -> void:
 	var lore_s7: Node = inst("res://scenes/world/lore_stone.tscn", room.get_node("Decor"), "Lapide_ruinas_guardiao_aviso",
 		Vector2(mx(0), fy(-6)))
 	lore_s7.set("lore_id", "ruinas_guardiao_aviso")
+	drop_bridge("ponte_ancora_colosso", 55, -1, [[30, 0, 6], [45, -1, 10]], [46, -1])
 	colosso_antechamber()
+	listening("ruinas_rosto", 37, -2)
 	finish("ruinas_07_ancora_colosso.tscn", 64, fy(-12.5), fy(9))
 
 	# 8. Arena do Guardião: chão largo, duas lajes fixas para fugir da investida. A porta da direita
@@ -340,37 +361,99 @@ func _run() -> void:
 	boss.set("start_facing", -1) # olhando para a entrada
 	var gate: Node = inst("res://scenes/world/boss_gate.tscn", room, "BossGate", Vector2(cx(40) + 16, fy(4) - 64))
 	gate.set("boss", boss)
-	deco("estatua_colosso.png", cx(6), fy(4), true)
-	deco("estatua_colosso.png", cx(34), fy(4), true)
+	# Polimento (21/12): o Guardião dorme ajoelhado entre as duas estátuas (ele parece a terceira) e acorda quando
+	# o player chega perto; uma grade fecha a porta da esquerda durante a luta (VilaArenaGate, a mesma do Carrasco).
+	deco("estatua_colosso.png", cx(19), fy(4), true)
+	deco("estatua_colosso.png", cx(33), fy(4), true)
 	hang("deco_estandarte.png", cx(4), fy(-10))
 	hang("deco_estandarte.png", cx(20), fy(-10))
 	hang("deco_estandarte.png", cx(36), fy(-10))
+	guardiao_arena(boss)
 	finish("ruinas_08_arena.tscn", 40, fy(-10.5), fy(9))
 
-	# 9. Câmara da Visão: a Estátua do Colosso Veloz dá o Dash no pedestal (recompensa do chefe);
-	#    logo na entrada, a visão (VisionTrigger: a memória do Colosso, fim da fatia).
-	#    A Lança Cristalina foi para o nicho secreto da sala 6.
-	#    Saída: um poço no teto, à direita (col. 19-22), com dois beirais na parede; sobe para a Escada do
-	#    Peregrino (Santuário). A passagem da direita, que levava ao "Fim da demonstração", fechou (dev, 16/12).
+	# 9. Câmara da Visão: o Altar do Colosso Veloz dá o Dash (recompensa do chefe).
+	#    Polimento (21/12, dev): o pedestal virou um altar com degrau (cols 8-12, topo na linha 0); pegar o Dash
+	#    abre a tela de "Nova habilidade" e, ao fechar, a visão toca (a memória do Colosso; antes tocava na
+	#    entrada). Depois, os olhos da estátua acendem e um eco do Colosso faz o pulo + dash até o beiral da
+	#    direita: a subida para o poço (Escada do Peregrino, Santuário) pede o dash no ar (vão de 7 até o
+	#    beiral da linha 0; do chão ele fica alto demais). Segredo: o beiral alto da esquerda (linha -2,
+	#    cols 0-4), a 5 tiles do altar e 2 linhas acima (o pulo sozinho não chega), encosta numa parede falsa; atrás, riscos de quem treinava o dash (lore; as Ruínas têm um Veio de Âmbar só, na sala 7).
+	#    Degrau da direita (22/12): o altar tem 4 tiles e o pulo sobe ~3,5; sem ele, quem caía desse lado ficava
+	#    preso. Tem 1 tile de largura (col 13) de propósito: mais largo, o beiral sairia sem o Dash.
+	#    A Lança Cristalina foi para o nicho secreto da sala 6. A passagem da direita, que levava ao
+	#    "Fim da demonstração", fechou (dev, 16/12).
 	begin("Ruinas09Visao")
 	load_map("09_visao.txt")
 	place_marks()
 	door_left(4, "ruinas_08_arena.tscn")
-	inst("res://scenes/world/ability_pickup.tscn", room.get_node("Items"), "DashColossoVeloz", Vector2(mx(15), fy(2) - 40))
-	vision_trigger(6, 9, 4, "res://data/cutscenes/visao_ruinas.tres",
+	var dash_item: Node = inst("res://scenes/world/ability_pickup.tscn", room.get_node("Items"), "DashColossoVeloz",
+		Vector2(mx(11), fy(0) - 40))
+	vision_trigger(10, 12, 0, "res://data/cutscenes/visao_ruinas.tres",
 		"res://scenes/world/santuario/santuario_02_praca.tscn") # a visão mostra a Praça do Santuário
+	var vision: Node = room.get_node("Visao")
+	vision.set("starts_on_touch", false)
 	shaft_up(19, 22, -7, "res://scenes/world/santuario/santuario_01_escada.tscn", "da_visao", "da_escada")
-	echo_draft(19, 22, fy(4), fy(-12))
+	echo_draft(19, 22, fy(-3), fy(-12))
 	light_shaft(cx(20.5), fy(-7), fy(4))
-	deco("estatua_colosso.png", cx(19), fy(4), true)
+	deco("estatua_colosso.png", cx(16.5), fy(4), true)
 	lore_stone("estela_escolha", cx(5), fy(4))
-	# 1ª marca da Lira (roteiro 3.8, dev 17/12): na face da pedra do pedestal, a flecha aponta para o poço de luz.
+	# 1ª marca da Lira (roteiro 3.8, dev 17/12): na face do altar, a flecha aponta para o poço de luz.
 	# Ela passou do Guardião, de quem o Cálamo correu (o mapa dele acaba antes da arena).
-	lira_mark("lira_marca_1", cx(15) + 16, fy(4), -62.0, 30.0)
-	hang("deco_estandarte.png", cx(10), fy(-6))
-	hang("deco_estandarte.png", cx(15), fy(-6))
+	lira_mark("lira_marca_1", cx(11) + 16, fy(4), -50.0, 30.0)
+	hang("deco_estandarte.png", cx(6), fy(-6))
+	hang("deco_estandarte.png", cx(14), fy(-6))
+	var w_s9 := room.get_node_or_null("ParedeRachada1")
+	if w_s9 != null:
+		w_s9.set("secret_rect", Rect2i(-4, -4, 3, 2))
+	var lore_s9: Node = inst("res://scenes/world/lore_stone.tscn", room.get_node("Decor"), "Lapide_ruinas_corrida_colosso",
+		Vector2(mx(-3), fy(-2)))
+	lore_s9.set("lore_id", "ruinas_corrida_colosso")
+	var altar := Node2D.new()
+	altar.name = "AltarDoColosso"
+	altar.set_script(load("res://scripts/world/colosso_altar.gd"))
+	altar.position = Vector2(cx(10), fy(0))
+	altar.z_index = 5
+	own(altar, room.get_node("Decor"))
+	altar.set("pickup_path", altar.get_path_to(dash_item))
+	altar.set("vision_path", altar.get_path_to(vision))
+	altar.set("eye_position", Vector2(cx(16.5), fy(4) - 202) - altar.position)
+	altar.set("ghost_texture", deco_texture("estatua_colosso.png"))
+	var o: Vector2 = altar.position
+	altar.set("ghost_path", PackedVector2Array([Vector2(cx(12.6), fy(0)) - o, Vector2(cx(14), fy(0) - 100) - o,
+		Vector2(cx(19.5), fy(0) - 100) - o, Vector2(cx(21.5), fy(0)) - o]))
+	colossus_watch(vision, altar)
 	finish("ruinas_09_visao.tscn", 24, fy(-6.5), fy(9))
 	quit()
+
+## Sala 9: três colossos ao longe e a cena antes da visão (as cabeças se viram para o Vagante; ColossusWatch).
+func colossus_watch(vision: Node, altar: Node) -> void:
+	var back := room.get_node("DecorBack")
+	var near: Node = null
+	for n: Node in back.get_children():
+		if n.name.begins_with("EstatuaColosso"):
+			near = n
+	var statues: Array[Node] = [near]
+	for spot: Vector2 in [Vector2(231, 0.31), Vector2(613, 0.22), Vector2(72, 0.25)]: # x, escala (menor = mais longe)
+		var s := Sprite2D.new()
+		s.name = "ColossoAoLonge%d" % statues.size()
+		s.texture = deco_texture("estatua_colosso.png")
+		s.offset = Vector2(0, -s.texture.get_height() / 2.0)
+		s.position = Vector2(spot.x, fy(4) + 8)
+		s.scale = Vector2(spot.y, spot.y)
+		s.modulate = Color(0.5, 0.58, 0.68, 0.55)
+		own(s, back)
+		back.move_child(s, 0) # atrás do arco, da luz e do colosso de perto
+		statues.append(s)
+	var watch := Node2D.new()
+	watch.name = "VigiaDosColossos"
+	watch.set_script(load("res://scripts/world/colossus_watch.gd"))
+	own(watch, room.get_node("Decor"))
+	var paths: Array[NodePath] = []
+	for s: Node in statues:
+		paths.append(watch.get_path_to(s))
+	watch.set("statue_paths", paths)
+	watch.set("altar_path", watch.get_path_to(altar))
+	vision.set("prelude_path", vision.get_path_to(watch))
 
 ## Antessala do chefe (sala 7, cols 58-64, chão na linha -1): luz fria, cinza caindo, entulho e armas
 ## quebradas, o piso selado com runas sobre o poço antigo (cols 60-63; backtracking com a Queda do Colosso)
@@ -431,20 +514,17 @@ func buried_deco(file: String, x: float, floor_y: float, scale: float, visible_f
 	s.modulate = Color(0.74, 0.8, 0.85, 0.85)
 	own(s, parent)
 
-## Parede lisa (só a Garra sobe), feita para as Cavernas: os tiles continuam sólidos e um CavernasTileArt
-## ("lisa", grupo `parede_lisa`) desenha as lajes de mármore com riscos de garra por cima. Coluna `c`, linhas r0..r1.
-func smooth_wall(c: int, r0: int, r1: int) -> void:
+## Cristal grosso (letra "X" do mapa; só a Investida quebra): a mesma arte das Cavernas, para a trava ter sempre a mesma cara.
+func crystal_lock(c: int, r0: int, r1: int) -> void:
 	var art := Node2D.new()
-	art.name = "TravaLisa"
+	art.name = "TravaCristal"
 	art.set_script(load("res://scripts/world/cavernas_tile_art.gd"))
 	art.position = Vector2(0, 11)
 	own(art, room)
-	art.set("kind", "lisa")
-	art.set("smooth_sheet", load("res://assets/tilesets/ruinas/ruinas_parede_lisa.png")) # mármore do templo
-	art.set("smooth_tint", Color(0.6, 0.6, 0.63)) # perto da alvenaria do Salão
-	art.set("smooth_scratches", load("res://assets/tilesets/ruinas/ruinas_parede_lisa_riscos.png")) # só os riscos
+	art.set("kind", "cristal")
 	var list: Array[Vector2i] = []
 	for r in range(r0, r1 + 1):
+		layer.set_cell(Vector2i(c, r), 0, SOLID)
 		list.append(Vector2i(c, r))
 	art.set("cells", list)
 
@@ -507,3 +587,76 @@ func _ruinas_light(pos: Vector2, col: Color, energy: float, radius: float, flick
 	light.set("flicker", flicker)
 	own(light, room.get_node("Decor"))
 
+
+## Sala 8 (polimento, 21/12): a arena que reage à luta (GuardiaoArena) e o que fica depois dela.
+## - Grade na porta da esquerda: aberta até o Guardião acordar, fecha na luta, abre na vitória (VilaArenaGate).
+## - Marcas de arena entalhadas na face do chão (ArenaFloorMarks): medalhão de runas no centro e riscos de lâmina.
+## - Facho de luz pela fresta do teto e a glaive cravada no centro (LoreStone "ruinas_glaive_guardiao"): só depois
+##   da vitória. O estandarte do meio cai na vitória.
+## - Sacada no alto da parede direita (linha -5, cols 33-39) com um Fragmento de Memória: só com o Pulo Duplo
+##   (do Pântano). Subiu da linha -3 para a -5 (21/12): quicar (pogo) no Guardião chegava na -3.
+func guardiao_arena(boss: Node2D) -> void:
+	var gate: Node = inst("res://scenes/world/boss_gate.tscn", room, "GradeDaArena", Vector2(8, fy(4) - 64))
+	gate.set_script(load("res://scripts/world/vila_arena_gate.gd"))
+	gate.set("boss", boss)
+	gate.set("starts_open", true)
+	gate.set("closed_art", load("res://assets/sprites/world/vila/grade_fechada.png"))
+	(gate as CanvasItem).modulate = Color(0.78, 0.8, 0.86)
+	var marks := Node2D.new()
+	marks.name = "MarcasDaArena"
+	marks.set_script(load("res://scripts/world/arena_floor_marks.gd"))
+	marks.position = Vector2(cx(20), fy(4))
+	marks.z_index = 5
+	own(marks, room.get_node("Decor"))
+	light_shaft(cx(21), fy(-11), fy(4))
+	var back := room.get_node("DecorBack")
+	var shaft: Node = back.get_child(back.get_child_count() - 1)
+	var glaive: Node = inst("res://scenes/world/lore_stone.tscn", room.get_node("Decor"), "GlaiveDoGuardiao",
+		Vector2(cx(20), fy(4)))
+	glaive.set("lore_id", "ruinas_glaive_guardiao")
+	(glaive.get_node("Sprite2D") as CanvasItem).visible = false
+	(glaive.get_node("Rune") as CanvasItem).visible = false
+	var art := Node2D.new()
+	art.name = "Arte"
+	art.set_script(load("res://scripts/world/guardiao_glaive.gd"))
+	own(art, glaive)
+	glaive.move_child(art, 0)
+	deco("deco_entulho.png", cx(34), fy(-5)) # a sacada quebrada (na beirada; o Fragmento fica à vista, na col. 37)
+	var arena := Node2D.new()
+	arena.name = "ArenaDoGuardiao"
+	arena.set_script(load("res://scripts/world/guardiao_arena.gd"))
+	own(arena, room)
+	arena.set("boss_path", arena.get_path_to(boss))
+	var slabs: Array[NodePath] = []
+	for slab: Node in room.get_node("Slabs").get_children():
+		slabs.append(arena.get_path_to(slab))
+	arena.set("slab_paths", slabs)
+	arena.set("backdrop_path", arena.get_path_to(room.get_node("Backdrop")))
+	arena.set("banner_path", arena.get_path_to(room.get_node("Decor/PenduradoDecoEstandarte1")))
+	arena.set("shaft_path", arena.get_path_to(shaft))
+	arena.set("glaive_path", arena.get_path_to(glaive))
+	var eyes: Array[Vector2] = [Vector2(cx(19), fy(4) - 202), Vector2(cx(33), fy(4) - 202)]
+	arena.set("eye_positions", eyes)
+	arena.set("arena_rect", Rect2(0, fy(-10), cx(40), fy(4) - fy(-10)))
+	arena.set("glaive_spot", Vector2(cx(20), fy(4)))
+
+## Ponte que se solta (DropBridge): corrente no chão da coluna c, linha `floor_row`. `spans`: [coluna, linha, largura]
+## de cada laje, já no lugar final. `old`: [coluna, linha] da laje que gira e que a ponte substitui.
+func drop_bridge(flag: String, c: int, floor_row: int, spans: Array, old: Array) -> void:
+	var parent := room.get_node("Slabs")
+	var old_slab: Node2D = null
+	for s: Node2D in parent.get_children():
+		if absf(s.position.y - fy(old[1])) < 1.0 and s.position.x > cx(old[0]) and s.position.x < cx(old[0] + 3):
+			old_slab = s
+	var bridge: Node = inst("res://scenes/world/drop_bridge.tscn", room, "PonteDoAtalho", Vector2(mx(c), fy(floor_row)))
+	var paths: Array[NodePath] = []
+	for i in spans.size():
+		var e: Array = spans[i]
+		var slab: Node = inst("res://scenes/world/hanging_slab.tscn", parent, "Ponte%d" % (i + 1),
+			Vector2(cx(e[0]) + 16.0 * int(e[2]), fy(e[1])))
+		slab.set("chain_count", 2)
+		slab.set("width_tiles", e[2])
+		paths.append(bridge.get_path_to(slab))
+	bridge.set("flag_id", flag)
+	bridge.set("slabs", paths)
+	bridge.set("replaced", bridge.get_path_to(old_slab))

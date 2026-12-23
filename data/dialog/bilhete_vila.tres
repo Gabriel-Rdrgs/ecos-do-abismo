@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="DialogData" format=3]
+
+[ext_resource type="Script" path="res://scripts/systems/dialog_data.gd" id="1_dialog"]
+
+[resource]
+script = ExtResource("1_dialog")
+id = "bilhete_vila"
+speaker = "Bilhete do Cálamo"
+lines = PackedStringArray("Voltei para a banca, no Santuário. A Capela range de noite, e eu ranjo junto.", "O que desenhei da Vila está lá comigo.")

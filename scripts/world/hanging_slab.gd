@@ -102,6 +102,19 @@ func _rebuild() -> void:
 	sensor_shape2.position = Vector2(0, -6.0)
 	queue_redraw()
 
+## Desce (dy > 0) ou sobe a laje inteira; as correntes continuam presas no mesmo ponto do teto (DropBridge).
+func shift(dy: float) -> void:
+	_body.sync_to_physics = false # com ele ligado, mover um nó acima do corpo não chega à física
+	position.y += dy
+	for i in _chain_tops.size():
+		_chain_tops[i] -= dy
+	queue_redraw()
+
+## Assentou no lugar: poeira e o balanço de quem recebe um peso.
+func settle() -> void:
+	_spawn_dust(1.2)
+	_dip(1.5)
+
 ## Prende as correntes no teto de verdade (primeiro bloco do Mundo acima da laje).
 func _find_ceiling() -> void:
 	var space := get_world_2d().direct_space_state
@@ -249,6 +262,7 @@ func _start_tip() -> void:
 	_tween.tween_property(_pivot, "rotation", deg_to_rad(tip_angle_degrees) * side, tip_time) \
 		.set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
 	_tween.tween_interval(reset_time)
+	_tween.tween_callback(AudioManager.play.bind(&"slab_return", global_position)) # corrente e pedra assentando
 	_tween.tween_property(_pivot, "rotation", 0.0, 0.6).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 	_tween.tween_callback(_set_solid.bind(true))
 	_tween.tween_callback(func() -> void: _tipping = false)

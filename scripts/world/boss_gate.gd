@@ -21,6 +21,10 @@ func _ready() -> void:
 		boss.died.connect(_on_boss_died)
 
 func _on_boss_died() -> void:
+	_save_victory()
+	queue_free()
+
+func _save_victory() -> void:
 	var flag: Variant = boss.get_script().get_script_constant_map().get("DEFEATED_FLAG")
 	if flag is String:
 		GameManager.set_flag(flag) # antes do save do register_collected
@@ -28,4 +32,3 @@ func _on_boss_died() -> void:
 	if player != null:
 		GameManager.register_collected(boss, player)
 		GameManager.register_collected(self, player)
-	queue_free()

@@ -7,12 +7,16 @@
 
 [node name="VilaPartido" instance=ExtResource("1_base")]
 script = ExtResource("2_partido")
+memory_id = "partido"
+tier = 1
+threat = 1
+death_sound = &"partido_death"
 max_hp = 200
 eco_reward = 60
 patrol_speed = 45.0
 chase_speed = 120.0
 attack_range = 44.0
-attack_damage = 55
+attack_damage = 77
 windup_min = 0.35
 windup_max = 1.0
 

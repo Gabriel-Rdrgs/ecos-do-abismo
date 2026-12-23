@@ -12,13 +12,15 @@ signal ai_state_changed(state: AiState)
 enum AiState { PATROL, CHASE, WINDUP, ATTACK, RECOVER }
 
 @export var patrol_speed: float = 40.0
+## Até onde ele patrulha do lugar onde nasceu (px); 0 = até a parede ou a beirada. Use perto de uma Âncora.
+@export var patrol_range: float = 0.0
 @export var chase_speed: float = 110.0
 ## Distância horizontal até o player para começar o ataque.
 @export var attack_range: float = 40.0
 @export var windup_time: float = 0.45
 @export var attack_active_time: float = 0.15
 @export var recover_time: float = 0.6
-@export var attack_damage: int = 40
+@export var attack_damage: int = 49
 
 @onready var detection_area: Area2D = $DetectionArea
 @onready var attack_hitbox: Area2D = $AttackHitbox
@@ -31,6 +33,7 @@ var ai_state: AiState = AiState.PATROL
 var target: Player = null
 
 var _state_time: float = 0.0
+var _home_x: float = 0.0
 var _attack_shape_offset: Vector2
 var _wall_ray_target: Vector2
 var _ledge_ray_offset: Vector2
@@ -40,6 +43,7 @@ func _ready() -> void:
 	_attack_shape_offset = attack_shape.position
 	_wall_ray_target = wall_ray.target_position
 	_ledge_ray_offset = ledge_ray.position
+	_home_x = global_position.x
 	attack_hitbox.monitoring = false
 	(visual as EnemyBasicVisuals).setup(self)
 
@@ -49,6 +53,11 @@ func _ready() -> void:
 	state_timer.timeout.connect(_on_state_timer_timeout)
 	_on_facing_changed()
 
+## Andou patrol_range para longe de casa (voltando, segue andando).
+func _patrol_ended() -> bool:
+	var away := (global_position.x - _home_x) * facing_direction
+	return patrol_range > 0.0 and away >= patrol_range
+
 func _ai_process(delta: float) -> void:
 	_state_time += delta
 	match ai_state:
@@ -56,7 +65,7 @@ func _ai_process(delta: float) -> void:
 			if target != null:
 				_set_ai_state(AiState.CHASE)
 				return
-			if _blocked_ahead():
+			if _blocked_ahead() or _patrol_ended():
 				set_facing(-facing_direction)
 			velocity.x = patrol_speed * facing_direction
 

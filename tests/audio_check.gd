@@ -158,14 +158,14 @@ func _run() -> void:
 	await wait(0.6)
 	_press("attack")
 	await wait(0.05)
-	check(_count("rec_swing_") >= 1, "golpe toca o corte (%s)" % [_playing()])
+	check(_count("ia_swing_") >= 1, "golpe toca o corte (%s)" % [_playing()])
 
-	# camada: parede rachada = estrondo sintetizado + entulho gravado, juntos
+	# camada: cristal quebrando = estrondo sintetizado + entulho gravado, juntos
 	_stop_all()
-	audio.call("play", &"wall_break", p.global_position)
+	audio.call("play", &"crystal_break", p.global_position)
 	await process_frame
 	check(_count("wall_break") == 1 and _count("rec_rubble_") == 1,
-		"parede quebrando toca o estrondo e o entulho juntos (%s)" % [_playing()])
+		"cristal quebrando toca o estrondo e o entulho juntos (%s)" % [_playing()])
 
 	# sussurros dos ecos
 	var whispers: Node = audio.call("whispers")
@@ -201,7 +201,7 @@ func _run() -> void:
 		var bus := &""
 		for i in 90:
 			await physics_frame
-			bus = _bus_of("land")
+			bus = _bus_of("ia_land")
 			if bus != &"":
 				break
 		check(bus == &"SFXSeco", "pouso na laje: mesmo som, bus seco (%s)" % bus)
@@ -222,10 +222,35 @@ func _check_mix() -> void:
 		"morte: Mariposa e Oco com sons diferentes")
 	moth.free()
 	oco.free()
+	# bíblia de som (21/12): cada inimigo e chefe com sons próprios, nenhum morre com o som do Oco
+	var sounds: Dictionary = audio.get("SOUNDS")
+	var deaths := {}
+	for scene in ["vila_partido", "vila_lanterneiro", "cavernas_eco_retido", "cavernas_prisma", "cavernas_golem", "cavernas_golem_espelhado",
+			"cavernas_reflexo", "cavernas_lapidario", "cavernas_cristal_vivo", "vila_carrasco", "vila_vigilia", "boss_guardiao"]:
+		var e: Node = (load("res://scenes/enemy/%s.tscn" % scene) as PackedScene).instantiate()
+		var d: StringName = e.get("death_sound")
+		check(d != &"enemy_death" and (d == &"" or sounds.has(d)), "%s: morte própria (%s)" % [scene, d])
+		if d != &"":
+			check(not deaths.has(d), "%s: som de morte não repete o de outro inimigo" % scene)
+			deaths[d] = true
+		e.free()
+	# ids de inimigo (prefixo = dono) nunca usam o arquivo de outro dono
+	var owner_of := {}
+	for id: StringName in sounds:
+		var prefix := String(id).split("_")[0]
+		if not prefix in ["partido", "lanterneiro", "carrasco", "eco", "prisma", "golem", "reflexo", "lapidario",
+				"cristal", "mao", "guardiao", "oco", "moth", "vigilia"]:
+			continue
+		for f: String in sounds[id]["files"]:
+			if owner_of.has(f) and owner_of[f] != prefix:
+				check(false, "%s reaproveita o arquivo %s de %s" % [id, f, owner_of[f]])
+			owner_of[f] = prefix
+	check(true, "ids de inimigo conferidos (%d arquivos)" % owner_of.size())
 	for id: StringName in [&"swing", &"hit", &"player_hurt", &"pogo", &"pogo_soft", &"enemy_death", &"moth_death",
 			&"oco_windup", &"oco_attack", &"moth_windup", &"moth_dive"]:
 		var files: Array = audio.get("SOUNDS")[id]["files"]
-		check(str(files[0]).begins_with("rec_"), "%s usa som gravado (%s)" % [id, files[0]])
+		check(str(files[0]).begins_with("rec_") or str(files[0]).begins_with("ia_"),
+			"%s usa som gravado ou gerado por IA, não sintetizado (%s)" % [id, files[0]])
 	# árvore de buses
 	check(_parent_bus(&"Efeitos") == &"Jogo" and _parent_bus(&"SFX") == &"Efeitos"
 		and _parent_bus(&"SFXSeco") == &"Efeitos" and _parent_bus(&"Ambience") == &"Jogo"

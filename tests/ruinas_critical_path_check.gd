@@ -230,10 +230,13 @@ const R8 := [
 	["exit", "move_right", "ruinas_09_visao.tscn"],
 ]
 const R9 := [
+	["walk", 6],
+	["hop", "move_right", 2, 8, 9, "degrau do altar"],
+	["hop", "move_right", 0, 10, 12, "topo do altar"],
+	["got", "DashColossoVeloz", "Dash no altar do Colosso (recompensa do chefe)"],
 	["vision"],
-	["walk", 12],
-	["hop", "move_right", 2, 14, 16, "pedestal"],
-	["got", "DashColossoVeloz", "Dash na estátua do pedestal (recompensa do chefe)"],
+	["edge", 12],
+	["dash", 0, 20, 23, "do altar, pulo + dash até o beiral da direita"],
 ]
 
 func _run() -> void:
@@ -359,7 +362,7 @@ func _play(label: String, steps: Array) -> void:
 			return
 	_release_all()
 
-## Sala 9: anda para a direita até a visão começar; ela pausa o jogo e o _tick aperta J (passa os
+## Sala 9: a visão começa quando a tela do Dash fecha (ou anda para a direita até ela começar); ela pausa o jogo e o _tick aperta J (passa os
 ## quadros); no fim o jogo volta e o player se levanta.
 func _vision(label: String) -> void:
 	await _until_floor()
@@ -370,7 +373,7 @@ func _vision(label: String) -> void:
 			break
 	Input.action_release("move_right")
 	var area: Node = current_scene.get_node_or_null("Visao")
-	check(area != null and bool(area.call("has_started")), "%s: a visão começa ao entrar na sala" % label)
+	check(area != null and bool(area.call("has_started")), "%s: a visão começa depois de pegar o Dash" % label)
 	var saw := false
 	for i in 4800:
 		await _tick()

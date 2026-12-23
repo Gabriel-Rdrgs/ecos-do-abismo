@@ -195,7 +195,7 @@ func _show_main() -> void:
 func _build_weapon_entry() -> void:
 	weapon_button = memory_button.duplicate() as Button
 	weapon_button.name = "WeaponButton"
-	weapon_button.text = "Arma"
+	weapon_button.text = Lang.t("Arma")
 	main_menu.add_child(weapon_button)
 	main_menu.move_child(weapon_button, memory_button.get_index() + 1)
 	weapon_panel = WeaponPanel.new()
@@ -214,7 +214,7 @@ func _show_weapon_panel() -> void:
 func _update_offer_button() -> void:
 	var raw := _player.amber.raw if _player != null else 0
 	offer_button.visible = raw > 0
-	offer_button.text = "Queimar âmbar" if raw <= 1 else "Queimar âmbar (%d)" % raw
+	offer_button.text = Lang.t("Queimar âmbar") if raw <= 1 else Lang.t("Queimar âmbar (%d)") % raw
 
 func _on_offer_pressed() -> void:
 	if _player == null or _player.amber.raw <= 0 or _closing:
@@ -233,7 +233,7 @@ func _on_offer_pressed() -> void:
 func _on_amber_burned() -> void:
 	_player.amber.offer()
 	_player.amber.refill()
-	show_banner("O âmbar queima na Âncora", "+1 Lasca de Âmbar")
+	show_banner(Lang.t("O âmbar queima na Âncora"), Lang.t("+1 Lasca de Âmbar"))
 
 func _on_offering_finished() -> void:
 	_closing = false
@@ -297,9 +297,9 @@ func _refresh() -> void:
 	var price := Leveling.total_cost(stats.level, points)
 	var next_cost := Leveling.cost(stats.level + points + 1)
 
-	level_label.text = _arrow("Nível", stats.level, stats.level + points)
-	eco_label.text = _arrow("Eco", _player.eco, _player.eco - price)
-	cost_label.text = "Próximo nível: %d" % next_cost
+	level_label.text = _arrow(Lang.t("Nível"), stats.level, stats.level + points)
+	eco_label.text = _arrow(Lang.t("Eco"), _player.eco, _player.eco - price)
+	cost_label.text = Lang.t("Próximo nível: %d") % next_cost
 	cost_label.add_theme_color_override("font_color",
 		COLOR_TEXT if _player.eco - price >= next_cost else COLOR_WARN)
 
@@ -316,8 +316,8 @@ func _refresh() -> void:
 	_set_effect("hp", stats.get_max_hp(), after.get_max_hp())
 	_set_effect("stamina", stats.get_max_stamina(), after.get_max_stamina())
 	_set_effect("mana", stats.get_max_mana(), after.get_max_mana())
-	_set_effect("sword", CombatCalculator.calculate_physical_damage(stats),
-		CombatCalculator.calculate_physical_damage(after))
+	_set_effect("sword", CombatCalculator.calculate_physical_damage(stats, _player.weapons.current),
+		CombatCalculator.calculate_physical_damage(after, _player.weapons.current))
 	_set_effect("spell",
 		CombatCalculator.calculate_spell_damage(stats, SPELL_BASE_DAMAGE, SPELL_INT_SCALING),
 		CombatCalculator.calculate_spell_damage(after, SPELL_BASE_DAMAGE, SPELL_INT_SCALING))
@@ -381,8 +381,8 @@ func _build_stat_rows() -> void:
 
 func _build_effect_rows() -> void:
 	var names := {
-		"hp": "Vida", "stamina": "Stamina", "mana": "Mana",
-		"sword": "Dano da espada", "spell": "Dano do Dardo de Eco",
+		"hp": Lang.t("Vida"), "stamina": Lang.t("Stamina"), "mana": Lang.t("Mana"),
+		"sword": Lang.t("Dano da arma"), "spell": Lang.t("Dano do Dardo de Eco"),
 	}
 	for key: String in names:
 		effects_grid.add_child(_label(names[key], 20))

@@ -7,8 +7,8 @@ class_name KillZone
 ## Layer 0 / Mask 1 + 8: detecta o corpo do player e a HurtBox dos inimigos (que morrem na hora).
 
 @export var lethal: bool = false
-## Dano fixo da queda (o mesmo dos espinhos; não é fração da vida).
-@export var damage: int = 85
+## Dano fixo da queda à mão; 0 = o mesmo dos espinhos: um golpe comum da faixa da sala (diretrizes HK 8.1).
+@export var hazard_damage: int = 0
 
 ## Desenha a névoa e as brasas nos buracos que dão aqui (AbyssHaze). Desligue para um abismo sem aviso.
 @export var show_haze: bool = true
@@ -45,7 +45,14 @@ func _on_body_entered(body: Node2D) -> void:
 	if lethal:
 		player.kill()
 	else:
-		player.hazard.hit(CombatCalculator.calculate_hazard_damage(damage))
+		player.hazard.hit(CombatCalculator.calculate_hazard_damage(hit_damage()))
+
+## Dano de uma queda: o fixo, ou o golpe comum da faixa da sala.
+func hit_damage() -> int:
+	if hazard_damage > 0:
+		return hazard_damage
+	var scene := get_tree().current_scene
+	return CombatCalculator.hazard_tier_damage(DifficultyTiers.tier_of_scene(scene.scene_file_path if scene != null else ""))
 
 ## HurtBox de inimigo encostou no abismo: morre (a não ser que seja imune, como o chefe).
 func _on_area_entered(area: Area2D) -> void:

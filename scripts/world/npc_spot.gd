@@ -9,8 +9,12 @@ class_name NpcSpot
 const GROUP: StringName = &"npc_spot"
 
 @export var npc_id: StringName = &""
-## "capela", "leitoril", "banca" ou "" (só a lanterna).
+## "capela", "leitoril", "banca", "forja" / "forja_mina" (MartaForge, só com a Marta lá) ou "" (só a lanterna).
 @export var kind: String = ""
+## O NPC só está aqui com esta marca da história (vazio = sempre) e enquanto não tiver a outra (vazio = para sempre).
+## É assim que um NPC muda de sala (a Marta: Mina -> Praça). Vale ao entrar na sala.
+@export var needs_flag: String = ""
+@export var gone_flag: String = ""
 
 const ART: Dictionary = {
 	"capela": preload("res://assets/sprites/world/santuario/lugar_capela.png"), # altarzinho do Conclave com velas apagadas
@@ -25,19 +29,71 @@ const NPCS: Dictionary = {
 	&"cartografo": "res://scenes/npc/calamo.tscn",
 	&"liriel": "res://scenes/npc/liriel.tscn",
 	&"elowen": "res://scenes/npc/elowen.tscn",
+	&"marta": "res://scenes/npc/marta.tscn",
 }
 const NPC_OFFSET := Vector2(-84, 0)
 ## Quem fica em outro lugar: Elowen à direita do atril (à esquerda há a corrente da lanterna).
-const NPC_OFFSETS: Dictionary = {&"elowen": Vector2(76, 0)}
+const NPC_OFFSETS: Dictionary = {&"elowen": Vector2(76, 0), &"marta": Vector2(-12, 0)}
+const LANTERN_LIGHT := Color(1.0, 0.78, 0.45)
+
+var occupied := false
 
 func _ready() -> void:
 	add_to_group(GROUP)
-	if NPCS.has(npc_id):
+	occupied = NPCS.has(npc_id) and _is_here()
+	if occupied:
 		var npc := (load(NPCS[npc_id]) as PackedScene).instantiate() as Node2D
 		npc.position = NPC_OFFSETS.get(npc_id, NPC_OFFSET)
+		if kind.begins_with("forja"):
+			_build_forge(npc as TalkingNpc)
 		add_child(npc)
 		if kind == "capela": # com a Liriel na Capela, as velas do altar ficam acesas
 			_light_altar()
+		elif kind == "": # a lanterna do poste, enfim acesa
+			add_child(_lantern_light())
+	elif kind == "forja":
+		_build_cold_furnace()
+
+## A oficina fica atrás da Marta, com a bigorna no ponto em que o martelo cai.
+func _build_forge(smith: TalkingNpc) -> void:
+	var forge := MartaForge.new()
+	forge.name = "Forja"
+	forge.at_mine = kind == "forja_mina"
+	forge.strike_x = smith.position.x + smith.work_point.x
+	add_child(forge)
+	smith.worked.connect(forge.spark)
+
+## Antes de a Marta chegar: a fornalha fria, sem dono, atrás da lanterna apagada.
+func _build_cold_furnace() -> void:
+	var furnace := Sprite2D.new()
+	furnace.name = "FornalhaFria"
+	furnace.texture = load(MartaForge.FOLDER % "fornalha_apagada")
+	furnace.scale = Vector2.ONE * MartaForge.ART_SCALE
+	furnace.position = Vector2(MartaForge.FURNACE_X, 2.0 - furnace.texture.get_height() * MartaForge.ART_SCALE / 2.0)
+	furnace.show_behind_parent = true
+	add_child(furnace)
+
+func _is_here() -> bool:
+	return (needs_flag == "" or GameManager.has_flag(needs_flag)) and (gone_flag == "" or not GameManager.has_flag(gone_flag))
+
+func _lantern_light() -> PointLight2D:
+	var grad := Gradient.new()
+	grad.colors = PackedColorArray([Color.WHITE, Color(1, 1, 1, 0)])
+	var tex := GradientTexture2D.new()
+	tex.gradient = grad
+	tex.fill = GradientTexture2D.FILL_RADIAL
+	tex.fill_from = Vector2(0.5, 0.5)
+	tex.fill_to = Vector2(0.5, 0.0)
+	tex.width = 128
+	tex.height = 128
+	var light := PointLight2D.new()
+	light.name = "Lanterna"
+	light.texture = tex
+	light.texture_scale = 2.0
+	light.color = LANTERN_LIGHT
+	light.energy = 0.35
+	light.position = Vector2(42, -77)
+	return light
 
 ## As duas velas do altar da Capela (pavios em px da arte, 201 x 120, desenhada com altura 60).
 func _light_altar() -> void:
@@ -60,7 +116,15 @@ func _draw() -> void:
 		var w := h * tex.get_width() / tex.get_height()
 		draw_texture_rect(tex, Rect2(-w / 2.0, 2.0 - h, w, h), false) # 2 px da sombra entram no chão
 		return
-	# lanterna apagada num poste (o sinal de "alguém vai morar aqui")
+	if kind.begins_with("forja") and occupied: # a lanterna do poste foi para o gancho da oficina
+		return
+	if gone_flag != "" and not occupied: # lugar de passagem: sem ninguém, não sobra nada
+		return
+	if kind == "forja": # o poste fica ao lado da fornalha fria, sem tapar a boca
+		draw_set_transform(Vector2(-66, 0))
+	# lanterna num poste: apagada, é o sinal de "alguém vai morar aqui"; acesa, alguém mora
 	draw_rect(Rect2(40, -72, 4, 72), IRON)
 	draw_rect(Rect2(34, -84, 16, 14), IRON)
-	draw_rect(Rect2(37, -81, 10, 8), Color(0.12, 0.12, 0.13))
+	draw_rect(Rect2(37, -81, 10, 8), Color(0.62, 0.4, 0.18) if occupied else Color(0.12, 0.12, 0.13))
+	if occupied:
+		draw_circle(Vector2(42, -77), 2.5, LANTERN_LIGHT)

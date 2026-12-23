@@ -32,6 +32,7 @@ var _text: Label
 var _next: HBoxContainer
 var _type_timer: Timer
 var _closing := false
+var _voice: NpcVoice
 
 static func open(tree: SceneTree, dialog: DialogData) -> DialogBox:
 	var box := DialogBox.new()
@@ -85,6 +86,8 @@ func _build() -> void:
 	_next.size = Vector2(230, 24)
 	_root.add_child(_next)
 
+	_voice = NpcVoice.new()
+	add_child(_voice)
 	_type_timer = Timer.new()
 	_type_timer.wait_time = CHAR_TIME
 	_type_timer.timeout.connect(_type_next)
@@ -114,14 +117,17 @@ func next_line() -> void:
 	if data == null or index >= data.lines.size():
 		close()
 		return
-	var line := data.lines[index]
+	var line := Lang.t(data.lines[index])
 	var note := line.begins_with(DialogData.NOTE_PREFIX)
 	_name.text = "" if note else data.speaker
 	_text.text = line.trim_prefix(DialogData.NOTE_PREFIX)
 	_text.add_theme_color_override("font_color", TEAL if note else TEXT)
 	_text.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER if note else HORIZONTAL_ALIGNMENT_LEFT
 	if note:
+		_voice.hush()
 		AudioManager.play(&"ui_open")
+	else:
+		_voice.speak(NpcVoice.voice_of(data), line)
 	_text.visible_characters = 0
 	_next.modulate.a = 0.0
 	_type_timer.start()
@@ -158,6 +164,7 @@ func close() -> void:
 		return
 	_closing = true
 	_type_timer.stop()
+	_voice.hush()
 	AudioManager.play(&"ui_back")
 	UiAnim.leave(_root, _finish, 0.2)
 

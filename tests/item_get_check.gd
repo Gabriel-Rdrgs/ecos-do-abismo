@@ -60,6 +60,12 @@ func _run() -> void:
 		"âmbar: o save guarda o âmbar na bolsa (inventário)")
 
 	# Queimar na Âncora: menu da Âncora, botão "Queimar âmbar"
+	change_scene_to_file(DIR + "ruinas_06_galeria.tscn") # a Âncora fica na sala antes (22/12)
+	await wait(0.8)
+	p = current_scene.get_node("Player")
+	amber = p.get("amber")
+	p.global_position = (current_scene.get_node("Checkpoint") as Node2D).global_position + Vector2(0, -28)
+	await wait(0.3)
 	var menu: Node = current_scene.get_node("RestMenu")
 	var anchor: Node2D = current_scene.get_node("Checkpoint")
 	menu.call("open", p, anchor.global_position + Vector2(0, -49))

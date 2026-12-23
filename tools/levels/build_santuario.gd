@@ -35,7 +35,8 @@ func _run() -> void:
 	shaft_down(19, 22, 4, RUINAS + "ruinas_09_visao.tscn", "da_escada", "da_visao", -1)
 	shaft_up(4, 7, -41, "santuario_02_praca.tscn", "da_escada", "da_praca")
 	echo_draft(4, 7, fy(-36), fy(-46))
-	area_title(10, 18, 4, "Santuário das Almas", "Escada do Peregrino")
+	area_title(10, 18, 4, "Santuário das Almas", "Escada do Peregrino",
+		{"view_zoom": 0.92, "view_shift": Vector2(-60, -142), "sound": &"sino_grande", "sound_volume": -10.0}) # a chegada: a câmera se abre para a paisagem
 	hint(6, -5, ["jump", "dash"], "Pulo + dash: vãos largos")
 	pillar(cx(6) + 16, fy(4), fy(-3))     # sob o andar 1 (esquerda)
 	pillar(cx(17) + 16, fy(-5), fy(-12))  # sob o andar 2 (direita)
@@ -88,9 +89,16 @@ func _run() -> void:
 	own(birds, room)
 	light_shaft(cx(62) + 16, fy(0), fy(24))
 	npc_spot("LugarLiriel", &"liriel", "capela", 14, 24)
+	# As Velas da Liriel (Fase 7): uma para cada Último Eco, entre o altar dela e o pilar da coluna 24
+	var candles := Area2D.new()
+	candles.name = "VelasDosEcos"
+	candles.set_script(load("res://scripts/world/echo_candles.gd"))
+	candles.position = Vector2(cx(20), fy(24))
+	own(candles, room.get_node("Decor"))
 	npc_spot("LugarElowen", &"elowen", "leitoril", 20, 12)
 	npc_spot("LugarCartografo", &"cartografo", "banca", 104, 24)
-	npc_spot("LugarReservado", &"", "", 92, 12)
+	npc_spot("LugarMarta", &"marta", "forja", 92, 12) # o 4º lugar: a lanterna acende quando a Marta chega da Mina
+	room.get_node("Decor/LugarMarta").set("needs_flag", "marta_diapasao_de_cristal")
 	lore_stone("estela_santuario", cx(46), fy(24))
 	for c: int in [12, 24, 36, 86, 98, 110]:
 		pillar(cx(c), fy(24), fy(14)) # arcos sob os terraços
@@ -102,6 +110,22 @@ func _run() -> void:
 	hang("deco_estandarte.png", cx(116), fy(14))
 	fireflies(Vector2(cx(24), fy(24) - 70.0), Vector2(420, 110), 8) # sob os arcos dos terraços
 	fireflies(Vector2(cx(98), fy(24) - 70.0), Vector2(420, 110), 8)
+	# Três Batidas (Fase 7D): quem já foi achado descansa aqui (cena, coluna, linha do chão, quadro, virado p/ esquerda)
+	for r: Array in [["ruinas_ponte", 76, 24, 0, false], ["vila_porao", 80, 24, 1, true],
+			["cavernas_criptas", 91, 24, 3, false], ["cavernas_poco", 31, 24, 2, false]]:
+		var rescued := Sprite2D.new()
+		rescued.name = "Resgatado_" + str(r[0])
+		rescued.set_script(load("res://scripts/world/rescued_vagante.gd"))
+		rescued.texture = load("res://assets/sprites/world/vagantes_descansando.png")
+		rescued.hframes = 4
+		rescued.frame = r[3]
+		rescued.flip_h = r[4]
+		rescued.offset = Vector2(0, -102)
+		rescued.scale = Vector2(0.333, 0.333)
+		rescued.position = Vector2(cx(r[1]), fy(r[2]))
+		own(rescued, room.get_node("Decor"))
+		rescued.set("lost_id", r[0])
+	listening("santuario_colosso", 80, 24) # na outra ponta dos pés dele: entre as cols. 66 e 78 o chão é o corpo do Colosso
 	finish("santuario_02_praca.tscn", 120, fy(0), fy(27))
 
 	# S3. Passagem Oeste (4 x 0,8 telas): colunata que desce para o oeste, rumo ao Pântano. Poça funda no
@@ -109,7 +133,8 @@ func _run() -> void:
 	#     só com Pulo Duplo. A porta do Pântano (esquerda) está fechada até ele existir.
 	begin_room("Santuario03Passagem", "03_passagem.txt")
 	door_right(96, 8, "santuario_02_praca.tscn")
-	deco("deco_entulho.png", cx(2), fy(10)) # a passagem do Pântano, desmoronada
+	deco("deco_entulho.png", cx(2), fy(10)) # a passagem do Pântano, desmoronada: não quebra (é o que a fecha)
+	room.get_node("Decor/DecoEntulho0/Quebravel").free()
 	deco("deco_coluna_caida.png", cx(6), fy(10))
 	lampiao(cx(20), fy(10))
 	deco("deco_peregrino.png", cx(72), fy(8))
@@ -119,6 +144,7 @@ func _run() -> void:
 	hang("deco_estandarte.png", cx(60), fy(-1))
 	fireflies(Vector2(cx(20), fy(10) - 70.0), Vector2(520, 110), 12) # sob a colunata
 	fireflies(Vector2(cx(78), fy(8) - 70.0), Vector2(360, 100), 8)
+	listening("santuario_peregrino", 72, 8)
 	finish("santuario_03_passagem.tscn", 96, fy(-1.5), fy(12.5))
 
 	# S4. Fenda Leste (4 x 0,75 telas): o elevador parado (falta a chave da Vila), o alçapão selado no teto
@@ -146,7 +172,11 @@ func _run() -> void:
 	deco("estatua_colosso.png", cx(48), fy(8), true)
 	hang("deco_estandarte.png", cx(20), fy(-2))
 	fireflies(Vector2(cx(80) + 16.0, fy(14) - 60.0), Vector2(150, 80), 6) # o fundo da Fenda, no escuro (vão: colunas 77–83)
+	# Fronteira (diretrizes HK, 1.17; dev, 22/12): os cristais das Cavernas já nascem deste lado, mais perto da porta mais altos.
+	for c: Array in [[78, 14, "cristal_pequeno"], [87, 8, "cristal_pequeno"], [91, 8, "cristal_medio"], [94, 8, "cristal_grande"]]:
+		_cavernas_crystal(cx(c[0]) + 16.0, fy(c[1]), c[2])
 	_cavernas_portal("PortalDasCavernas", cx(96) + 56.0, fy(8), 1)
+	listening("santuario_elevador", 38, 8) # do outro lado do vão, longe do aviso do painel
 	finish("santuario_04_fenda.tscn", 96, fy(-2.5), fy(14.5))
 
 	# S5. Torre do Sino (2 x 5,2 telas): cinco lances até o andar da Vila (porta à esquerda: a Vila Cerrada).
@@ -208,6 +238,10 @@ func _run() -> void:
 	hang("deco_estandarte.png", cx(10), fy(-48)) # sob o andar da Vila
 	hang("deco_sineta.png", cx(16), fy(-48))
 	bell_ring(_last_decor(), "pendurado", &"sineta", 0.4)
+	# Fronteira (diretrizes HK, 1.17; dev, 22/12): perto da porta da Vila, as coisas de quem fugiu para lá e parou aqui.
+	_vila_prop("deco_carroca", cx(6), fy(-49))
+	_vila_prop("deco_barril", cx(8) + 16.0, fy(-49))
+	_vila_prop("deco_lenha", cx(3), fy(-49))
 	finish("santuario_05_torre.tscn", 48, fy(-66.5), fy(8))
 	quit()
 
@@ -259,14 +293,14 @@ func fireflies(center: Vector2, size: Vector2, n := 10) -> void:
 	f.set("count", n)
 
 ## Fecha a sala: antes, os estandartes ganham o balanço do vento (SantuarioSway).
-func finish(file: String, w: int, limit_top: float, limit_bottom: float, limit_right := -1.0) -> void:
+func finish(file: String, w: int, limit_top: float, limit_bottom: float, limit_right := -1.0, limit_left := -32.0) -> void:
 	for d: Node in room.get_node("Decor").get_children():
 		if d.name.begins_with("PenduradoDecoEstandarte"):
 			var sway := Node2D.new()
 			sway.name = "Balanco"
 			sway.set_script(load("res://scripts/world/santuario_sway.gd"))
 			own(sway, d)
-	super.finish(file, w, limit_top, limit_bottom, limit_right)
+	super.finish(file, w, limit_top, limit_bottom, limit_right, limit_left)
 
 func _flames(sprite: Sprite2D, pts: PackedVector2Array, height: float, glow: float) -> Node2D:
 	var f := Node2D.new()
@@ -340,7 +374,7 @@ func begin_room(node_name: String, map_file: String) -> void:
 	place_marks()
 
 ## Letreiro da área (AreaTitleTrigger) na zona das colunas c0..c1, do chão da linha floor_row até 4 acima.
-func area_title(c0: int, c1: int, floor_row: int, title: String, subtitle: String) -> void:
+func area_title(c0: int, c1: int, floor_row: int, title: String, subtitle: String, arrival: Dictionary = {}) -> void:
 	var a := Area2D.new()
 	a.name = "Letreiro"
 	a.set_script(load("res://scripts/world/area_title_trigger.gd"))
@@ -348,6 +382,8 @@ func area_title(c0: int, c1: int, floor_row: int, title: String, subtitle: Strin
 	own(a, room)
 	a.set("title", title)
 	a.set("subtitle", subtitle)
+	for key: String in arrival:
+		a.set(key, arrival[key])
 	var shape := CollisionShape2D.new()
 	shape.name = "CollisionShape2D"
 	var rect := RectangleShape2D.new()
@@ -450,6 +486,25 @@ func _santuario_door_depth(node_name: String, x: float, floor_y: float, near_sid
 	d.set("front_tint", Color(1.0, 0.99, 0.96, 1.0))
 	d.set("shadow_width", 128.0)
 	own(d, room.get_node("DecorBack"))
+
+## Cristal das Cavernas (CavernasCrystalCluster) nas salas da fronteira, atrás do player.
+func _cavernas_crystal(x: float, floor_y: float, art: String) -> void:
+	var n := Node2D.new()
+	n.name = "CristalDaFronteira%d" % (room.find_children("CristalDaFronteira*", "", true, false).size() + 1)
+	n.set_script(load("res://scripts/world/cavernas_crystal_cluster.gd"))
+	n.position = Vector2(x, floor_y)
+	own(n, room.get_node("DecorBack"))
+	n.set("texture", load("res://assets/sprites/world/cavernas/%s.png" % art))
+
+## Objeto de cenário da Vila (arte no dobro do tamanho), em pé no chão, atrás do player.
+func _vila_prop(art: String, x: float, floor_y: float) -> void:
+	var s := Sprite2D.new()
+	s.name = "Vila" + art.to_pascal_case()
+	s.texture = load("res://assets/sprites/world/vila/%s.png" % art)
+	s.offset = Vector2(0, -s.texture.get_height() / 2.0)
+	s.position = Vector2(x, floor_y + 2.0)
+	s.scale = Vector2(0.5, 0.5)
+	own(s, room.get_node("DecorBack"))
 
 ## Portal pintado de pedra e cristal (arco_cavernas.png) encostado rente à parede leste da S4.
 func _cavernas_portal(node_name: String, x: float, floor_y: float, near_side: int) -> void:

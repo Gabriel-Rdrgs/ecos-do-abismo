@@ -31,19 +31,19 @@ enum AiState { DORMANT, CHASE, CUT_WINDUP, CUT, RECOVER, THRUST_BACK, THRUST_WIN
 @export var thrust_max_range: float = 240.0
 ## Tempo antes de cada corte da lapidação: o primeiro aviso, rápido, rápido, PAUSA.
 @export var cut_windups: Array[float] = [0.35, 0.2, 0.2, 0.6]
-@export var cut_damages: Array[int] = [36, 36, 36, 52]
+@export var cut_damages: Array[int] = [64, 64, 64, 92]
 @export var cut_active_time: float = 0.08
 @export var recover_time: float = 0.7
 @export var thrust_back_time: float = 0.2
 @export var thrust_windup: float = 0.15
 @export var thrust_distance: float = 160.0
 @export var thrust_speed: float = 640.0
-@export var thrust_damage: int = 58
+@export var thrust_damage: int = 92
 @export var exposed_time: float = 0.8
 @export var x_hold_min: float = 0.4
 @export var x_hold_max: float = 1.1
-@export var x_damage: int = 68
-@export var shard_damage: int = 38
+@export var x_damage: int = 110
+@export var shard_damage: int = 55
 @export var shard_warn: float = 1.2
 @export var shard_spacing: float = 88.0
 @export var hits_to_backstep: int = 3
@@ -70,6 +70,7 @@ var _attack_offset: Vector2
 
 func _ready() -> void:
 	super._ready()
+	state_sounds = { AiState.CUT_WINDUP: &"lapidario_windup", AiState.THRUST_WINDUP: &"lapidario_windup", AiState.CUT: &"lapidario_cut", AiState.X_CUT: &"lapidario_cut", AiState.THRUST: &"lapidario_thrust" }
 	if GameManager.has_flag(DEFEATED_FLAG):
 		queue_free() # já vencido (o save também o apaga da sala)
 		return
@@ -92,6 +93,7 @@ func awaken(player: Player) -> void:
 		lock.call("close")
 	_set_state(AiState.CHASE)
 	awakened.emit()
+	AudioManager.play(&"lapidario_windup", global_position)
 
 func _on_detection_body_entered(body: Node2D) -> void:
 	if body is Player:
@@ -143,7 +145,7 @@ func start_thrust() -> void:
 func start_x() -> void:
 	_attacks_since_carve += 1
 	_start(AiState.X_HOLD, rng.randf_range(x_hold_min, x_hold_max))
-	AudioManager.play(&"guardiao_windup", global_position)
+	AudioManager.play(&"lapidario_windup", global_position)
 
 ## Lapidar a sala: três pontos no chão em volta do jogador (um em cima dele).
 func start_carve() -> void:
@@ -160,6 +162,7 @@ func _set_state(state: AiState) -> void:
 		return
 	ai_state = state
 	ai_state_changed.emit(state)
+	play_state_sound(state)
 
 func _start(state: AiState, time: float) -> void:
 	velocity.x = 0.0

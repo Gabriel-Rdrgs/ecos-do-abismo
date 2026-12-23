@@ -80,7 +80,9 @@ func _run() -> void:
 		"res://scenes/world/santuario/santuario_05_torre.tscn"] as Array[String])
 	player.call("_set_eco", 300)
 	gm.call("on_player_death", player)
-	check(not gm.get("has_lost_eco") and int(player.get("eco")) == 300, "com o rito, o Eco não cai (sem sombra)")
+	check(gm.get("has_lost_eco") and int(gm.get("lost_eco")) == 0 and int(player.get("eco")) == 300,
+		"com o rito, o Eco não cai (a Sombra nasce vazia, para cobrar a mana)")
+	gm.call("try_recover_eco", player)
 	check(not rite.call("is_active"), "o rito foi usado")
 	check((gm.get("visited_rooms") as Array) == ["res://scenes/world/santuario/santuario_02_praca.tscn"],
 		"as salas desde o último descanso somem do mapa")

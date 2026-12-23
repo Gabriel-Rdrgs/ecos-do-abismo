@@ -47,7 +47,7 @@ ao Cristal Vivo. O K6 e o K8 saem do braço de baixo para o sul (Elowen e a Desc
    As duas são naturais; o mapa não diz qual. O K2 tem o mini-chefe (o jogador pode deixá-lo para depois).
 4. **K4**: o Laboratório, baixo e comprido. **Nara** sentada num canto, entre cristais que repetem a voz dela. O primeiro
    **Eco Retido** (o duelista). Um cristal grosso no fundo da parede esquerda, com um brilho atrás (Investida).
-5. **K5**: a Âncora das Criptas (proposta), e a queda para o chefe, com luz subindo de baixo.
+5. **K5**: as criptas, e a queda para o chefe, com luz subindo de baixo.
 6. **K7**: o Cristal Vivo. Vencido: a **Garra**. Sobe-se de volta pela própria queda (paredes lisas).
 7. Com a Garra: a chaminé do K1 (Fragmento de Memória), o alto do K3 (até a boca do Arquivo, fechada) e a alcova do K3.
 
@@ -73,7 +73,7 @@ Detalhe, números e o que cada um pede no código: `inimigos_cavernas.md`. Nomes
 
 | Inimigo | Ritmo | Pune | Resposta principal | Onde |
 |---|---|---|---|---|
-| **Golem de Cristal** | **lento que bate rápido** | ficar colado trocando golpes | **distância**; entrar **depois** do golpe com o pesado | K1, K4, K6 |
+| **Golem de Cristal** | **lento que bate rápido** | ficar colado trocando golpes | **distância**; entrar **depois** do golpe com o pesado | K1, K4 (o K6 agora é do **Golem Espelhado**, a elite: `proposta_elites.md`, seção 3) |
 | **Eco Retido** (o fantasma) | **golpe com eco** (o golpe se repete 0,45 s depois, no mesmo lugar) | esquivar e voltar logo; trocar golpes | **parry** (desfaz o eco e atordoa) | K1, K4, K5 |
 | **Prisma Vigia** (o cristal que reflete magia) | **de longe** (feixe carregado, laranja) | ficar parado; usar magia (ela volta) | **dash** entre os disparos, cobertura, **golpe pesado** de perto | K1, K4, K5, K6 |
 | **Lapidário** (mini-chefe, K2) | sequência quebrada + estocada laranja + corte segurado | apertar no ritmo; pânico | contar os cortes; parry no último; pular a estocada | K2 |
@@ -91,7 +91,7 @@ Por sala, a regra "um de cada" vale **em cada sala com luta** (K1, K4, K5, K6), 
 | Quem cai sempre volta | não há abismo (`KillZone`). Cada queda de poço tem o **Sopro do Eco** de volta (K1↔K4, K4↔K6, K6↔K8) ou beirais; a **única** queda sem volta imediata é a do chefe (K5 → K7), que se abre na hora da luta e se sobe com a Garra |
 | Cura é rara | 2 Veios de Âmbar: fundo do K8 (beco) e o canto escuro do K5 (Lamparina). Proposta: um 3º na alcova do K3 (Garra) |
 | Itens importantes têm cerimônia | Garra + Fragmento II (K7) e as Lâminas Gêmeas (K2), com `ItemGetSequence` |
-| Beco sem saída tem recompensa | K1 chaminé → Fragmento de Memória; K4 atrás do cristal → Fragmento de Memória; K5 canto escuro → Veio de Âmbar; K8 fundo → Veio de Âmbar + lápide; K3 alcova → Veio de Âmbar (ou o cristal da Nara, seção 8) |
+| Beco sem saída tem recompensa | K1 chaminé → Fragmento de Memória; K4 atrás do cristal → Fragmento de Memória; K5 canto escuro → Veio de Âmbar; K8 fundo → Veio de Âmbar + lápide; K6 beco do Golem (col. 0–4, parede rachada) → **Coração de Âmbar** (23/12; antes, a Sede da Lâmina); K6 alto da direita (vigas, lajes e um pulo com dash até o nicho, col. 50–55, linha 4) → **Coração de Eco**; K8 patamar da linha 25, parede rachada (col. 28) → **Fôlego Arcano**; K3 alcova → Veio de Âmbar (ou o cristal da Nara, seção 8) |
 | Mostrar antes de alcançar | K1 chaminé lisa com brilho; K3 o alto do poço (a boca do Arquivo, com luz e páginas caindo); K4 o cristal grosso (Investida) com o brilho atrás; K5 o canto escuro (Lamparina); K8 o gelo do fundo, com a luz fria da Cidade passando |
 | Cada habilidade abre ≥ 3 lugares, 1 numa área antiga | a **Garra** abre aqui a chaminé do K1, o alto e a alcova do K3 e a saída do K7. Na área antiga: ❓ (Ruínas e Santuário não são deste chat; seção 8) |
 | Travas legíveis | parede lisa (Garra): pedra polida com riscos de garra; cristal (Investida): bloco grosso translúcido; escuro (Lamparina): a névoa preta das Ruínas; gelo (Cidade): azul-branco, sem brilho teal |
@@ -110,6 +110,20 @@ um bloco sólido grudado na parede lisa bloquearia a subida, porque o pulo da pa
 acima do ponto mais alto que se alcança sem ela.
 
 ## 5. As salas
+
+**Perigos (22/12, diretrizes HK, seção 8; aprovado pelo dev).** Colunas e linhas dos mapas abaixo:
+| Sala | Perigo | Onde | Papel |
+|---|---|---|---|
+| K1 | cristal que cai | col. 7, teto (linha 1) | o primeiro: lugar seguro, sem inimigo |
+| K4 | cristal que cai | col. 30, teto (linha 12) | sobre o Golem: dá para derrubar nele |
+| K4 | cristal que cai | col. 78, teto (linha 12) | no caminho das Criptas |
+| K5 | cristais cortantes | cols. 58–61, chão 18 | antes do Prisma, fora do caminho do chefe |
+| K5 | cristal que cai | col. 54, teto (linha 0) | galeria alta, antes do escuro |
+| K6 | cristais cortantes | cols. 4–5, chão 5 | prateleira do Último Eco (Fase 6): pulo + dash da viga da linha 5 |
+| K6 | cristal que cai | col. 64, teto −2 | em cima da última laje da subida do Coração de Eco |
+| K6 | cristais cortantes | cols. 56–57, chão 14 | depois do teto espelhado (embaixo dele o pulo não passa) |
+
+As arenas (K2, K7) ficam sem perigos.
 
 Legenda (a das Ruínas e do Santuário, mais as letras novas): `#` pedra · `-` viga atravessável · `p` onde o player
 nasce (só para testar a sala sozinha) · `a` Veio de Âmbar · `r` Fragmento de Memória · `k` Âncora.
@@ -131,9 +145,8 @@ Portas, poços, Sopro do Eco, letreiros, lápides e decoração ficam no código
   - **poço no chão** (col. 44–47) → K4, com Sopro do Eco para voltar;
   - **porta alta da direita** (chão 14) → K2: sobe por dois beirais (col. 68–74) **sob os feixes do Prisma** (col. 88).
 - **Lápide:** na prateleira da entrada (col. 10), o que eram as Cavernas (texto depois, pelo guia de escrita).
-- **Cálamo (dev, 17/12):** aparece aqui, **no começo da área**, na prateleira da entrada (col. 16), desenhando a galeria
-  lá de cima, sem descer (`NpcSpot` com `npc_id = "calamo"`). As falas são do chat A. Mais adiante ele volta num 2º lugar
-  (proposta: o alto do K8, olhando a Descida Fria; seção 8).
+- **Cálamo:** não fica mais aqui (dev, 22/12: nunca na entrada da área). O lugar dele é o alto do K8, com folhas de papel
+  no chão da K4 (col. 29) e da K6 (col. 62) que levam até lá.
 - **Saídas:** esquerda → S4 (porta `door_left`, entrada `porta_dir` lá, pelo contrato); direita → K2; poço → K4.
 - **Visível e inalcançável:** a **chaminé lisa** (col. 0–3, sobe 12 linhas do teto) e, no alto, o nicho com um
   **Fragmento de Memória** (col. 8). Só com a **Garra**.
@@ -330,7 +343,7 @@ Portas, poços, Sopro do Eco, letreiros, lápides e decoração ficam no código
   das bancadas **repetem frases** quando o jogador passa (seção 6). Na esquerda, num canto, **Nara**, sentada entre
   cristais que repetem a voz dela.
 - **Caminho:** cai do poço do K1 (col. 44–47) no meio da sala; beirais na col. 40–43 (linhas 17 e 14) levam de volta ao
-  poço (Sopro do Eco). Para a **esquerda**, o Golem (col. 30) e a Nara (col. 8); para a **direita**, uma bancada caída (col. 58–71) com um **Prisma** em cima e um **Eco Retido** (col. 84) perto da
+  poço (Sopro do Eco). Para a **esquerda**, o Golem (col. 30) e a Nara (col. 8); para a **direita**, uma bancada caída (col. 58–71) que é cobertura contra o **Prisma** no degrau de trás (col. 74; 22/12: em cima dela ele atirava em quem levantava da Âncora) e um **Eco Retido** (col. 84) perto da
   porta do K5. No chão, à esquerda, o **poço para o K6** (col. 20–23).
 - **Saídas:** poço de cima → K1; direita → K5; poço do chão → K6.
 - **Visível e inalcançável:** na parede da esquerda, atrás da Nara, um **cristal grosso** (`X`, col. −2 a −1) com um
@@ -355,7 +368,7 @@ Portas, poços, Sopro do Eco, letreiros, lápides e decoração ficam no código
 #...XX................................................##................c...................................
 #...XX............................................----##............##########..............................
 #...XX..............................................................##########..............................
-#.r.XX........n.....................g..............p............##################........f.................
+#.r.XX........n.....................g..............p........k...##################........f.................
 ##########################....##############################################################################
 ##########################....##############################################################################
 ##########################....##############################################################################
@@ -404,7 +417,7 @@ Portas, poços, Sopro do Eco, letreiros, lápides e decoração ficam no código
 ..........................################....................................######
 ..........................################....................................######
 ..................########################....................................######
-.........p..k.....########################......f.......................c.....######
+.........p........########################......f.......................c.....######
 #######################################################L....L#######################
 #######################################################L....L#######################
 #######################################################L....L#######################
@@ -435,9 +448,9 @@ Portas, poços, Sopro do Eco, letreiros, lápides e decoração ficam no código
 ######........................##..............################................######
 ######....................----##..............################................######
 ######........................##..............################................######
-######........................##..............################................######
-######....................----##..............################................######
-######........................##..............################................######
+######.h......................##..............################................######
+####################......----##..............################................######
+####################..........##..............################................######
 ######........................##..............################................######
 ######....................----##..............################................######
 ######........................##..............MMMMMMMMMMMMMMMM................######
@@ -462,7 +475,7 @@ Portas, poços, Sopro do Eco, letreiros, lápides e decoração ficam no código
 - **Vencido:** o cristal se parte; o núcleo cai no chão e vira o **Fragmento II** (luz da Chama, branca, dentro do teal)
   e a **Garra** (cerimônia com `ItemGetSequence`, como o Dash). As **paredes lisas da queda** se acendem de leve: a dica
   de que agora dá para subir. Placa de dica: "Agarre a parede e pule dela" com `ActionPrompt`.
-- **Saídas:** alto → K5 (pela queda, com a Garra). A Âncora do K5 fica logo em cima: a volta é curta.
+- **Saídas:** alto → K5 (pela queda, com a Garra). A Âncora fica na K4 (22/12): a volta leva ~25 s.
 - **Visível e inalcançável:** —.
 
 ```
@@ -611,7 +624,7 @@ Assets de fora (se precisar, por exemplo sons de cristal): só depois do seu ok,
 
 ## 8. Respostas do desenvolvedor (17/12) e o que falta
 
-1. **Âncoras: duas** — a do K3 (do mapa) e a do K5, antes da queda do chefe. ✅
+1. **Âncoras: duas** — a do K3 (do mapa) e a do K4 (era na K5; mudou em 22/12 para servir ao Cristal Vivo e ao Lapidário). ✅
 2. **Garra só nas paredes lisas** (`L`) por enquanto. ✅ Mais tarde, uma **melhoria da Garra** em algum lugar do jogo
    passa a deixar escalar qualquer parede (fica anotado no backlog, a decidir onde).
 3. **Garra numa área antiga: eu escolho e faço.** ✅ Feito (18/12): no Salão das Ruínas, uma torre desce do teto sobre a passagem
@@ -626,7 +639,7 @@ Assets de fora (se precisar, por exemplo sons de cristal): só depois do seu ok,
    **onde fica esse cristal escondido**. Proposta: na **alcova alta do K3**, que só se alcança com a Garra (o jogador
    volta lá depois do chefe, e o arco anda junto com o jogo). Eu deixo o lugar marcado; a fala e a fase são do chat A. ✅ (dev, 19/12):
    `Decor/LugarCristalNara` no K3 (`Marker2D`, grupo `lugar_quest`, chão da alcova, col. −2; o Veio de Âmbar continua na −4).
-6. **Cálamo: no começo da área** (K1, prateleira da entrada). ✅ O 2º lugar, onde ficar mais natural: proponho o **alto do
+6. **Cálamo:** ~~no começo da área (K1)~~ só no K8 (dev, 22/12). O lugar: **alto do
    K8**, na beira da Descida Fria (ele desenha a borda, não desce: combina com o arco), com a **marca torta da Lira**
    (etapa 4) no fundo do K8, que o jogador decalca. ✅ (dev, 19/12): `Decor/LugarCalamoDescida` (`NpcSpot`, id `calamo_descida`,
    vazio, col. 13 do patamar do alto) e `Decor/MarcaDaLira` (`LiraMark`, `lira_marca_4`, col. 22 do fundo, à direita do gelo,

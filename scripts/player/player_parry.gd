@@ -85,6 +85,8 @@ func _try_deflect(attacker: Node2D) -> bool:
 	if first:
 		player._set_stamina(minf(player.current_stamina + stamina_cost * success_refund, player.max_stamina))
 		_strong_parry(attacker)
+		if not attacker is EcoShade: # Promessa do Parry; a Sombra não dá mana
+			player.gain_mana(roundi(player.memories.strongest(&"parry_mana")))
 	_recovery_timer.start(deflect_time) # desvio: ainda apara; depois volta a agir
 	GameFeel.hitstop(0.11)
 	GameFeel.shake(4.0, 0.18)

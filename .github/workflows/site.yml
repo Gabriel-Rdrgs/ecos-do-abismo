@@ -1,0 +1,34 @@
+# Publica a pasta site/ no GitHub Pages: https://gabriel-rdrgs.github.io/ecos-do-abismo/
+# Só roda à mão: Actions → "Publicar site" → Run workflow. Antes, uma vez só: Settings → Pages → Source: GitHub Actions.
+# Passo a passo: docs/04_production/itch/pagina_itch.md.
+name: Publicar site
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: site
+  cancel-in-progress: false
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.publicacao.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          sparse-checkout: site
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: site
+      - id: publicacao
+        uses: actions/deploy-pages@v5

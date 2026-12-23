@@ -61,3 +61,5 @@ Antes de sugerir mudanças, o chat deve ler:
 - docs/01_game_design/gdd.md
 - docs/04_production/roadmap.md
 - docs/05_ai_handoffs/chat_protocol.md
+- docs/01_game_design/diretrizes_hollow_knight.md (obrigatório desde 21/12: dificuldade, cura, morte, perigos,
+  corridas até o chefe e checklists de sala/inimigo/chefe/área)

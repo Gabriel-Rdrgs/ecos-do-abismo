@@ -14,6 +14,8 @@ const TEAL := Color(0.45, 0.95, 0.9)
 const DUST := Color(0.55, 0.5, 0.44)
 
 var _damage: int = 1
+## Quem soltou a onda: acertar inimigo enche a lasca de âmbar dele.
+var _amber: PlayerAmber
 var _posture: float = 0.0
 var _direction: int = 1
 var _start: float = 0.0
@@ -28,6 +30,7 @@ var _hit: Array[Area2D] = []
 static func spawn(player: Node2D, tip: float, reach: float, damage: int, posture: float) -> HeavyGroundWave:
 	var wave := HeavyGroundWave.new()
 	wave._damage = damage
+	wave._amber = player.get_node_or_null("Amber") as PlayerAmber
 	wave._posture = posture
 	wave._direction = int(player.get("facing_direction"))
 	wave._start = tip
@@ -74,6 +77,8 @@ func _on_area_entered(area: Area2D) -> void:
 		return
 	_hit.append(area)
 	(area as HurtBox).take_damage(_damage, global_position, _posture, false)
+	if _amber != null and is_instance_valid(_amber) and PlayerAmber.is_charge_target(area):
+		_amber.add_charge(_damage)
 
 
 func _draw() -> void:

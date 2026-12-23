@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="MemoryData" format=3]
+
+[ext_resource type="Script" path="res://scripts/systems/memory_data.gd" id="1_mem"]
+[ext_resource type="Texture2D" path="res://assets/ui/memorias/icone_sede_voraz.png" id="3_icon"]
+
+[resource]
+script = ExtResource("1_mem")
+id = "sede_voraz"
+display_name = "Sede Voraz"
+kind = 1
+icon = ExtResource("3_icon")
+slot_cost = 3
+description = "Relíquia. Cada golpe de arma que acerta um inimigo devolve muita mana: 7 no leve, 14 no pesado, 26 na misericórdia (com a espada). Não soma com a Sede da Lâmina."
+lore = "A outra aprendeu a dividir. Esta só aprendeu a pedir mais."
+effect = &"melee_mana"
+effect_value = 1.75

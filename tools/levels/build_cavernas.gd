@@ -35,22 +35,22 @@ func _run() -> void:
 
 	# K1. Galeria Refratária: a porta da área. Do degrau alto da entrada se vê a galeria inteira: o Golem no
 	#     chão largo, o Prisma guardando a porta alta da Mina, a chaminé lisa com o Fragmento (Garra).
-	#     O Cálamo fica no degrau da entrada (dev, 17/12), desenhando a galeria lá de cima.
 	begin_room("Cavernas01Galeria", "01_galeria.txt")
 	door_left(10, SAN + "santuario_04_fenda.tscn")
 	door_right(96, 14, "cavernas_02_mina.tscn")
 	shaft_down(44, 47, 22, "cavernas_04_laboratorio.tscn", "da_galeria", "do_laboratorio", 1)
-	area_title(0, 12, 10, "Cavernas de Cristal", "Galeria Refratária")
+	area_title(0, 12, 10, "Cavernas de Cristal", "Galeria Refratária",
+		{"view_zoom": 0.68, "view_shift": Vector2(160, -40), "whisper": true}) # a chegada: a câmera se abre para a paisagem
 	lore_stone("estela_cavernas_galeria", mx(10), fy(10))
-	npc_spot("LugarCalamo", &"calamo", "borda", 16, 10, true)
-	var calamo_k1 := inst("res://scenes/npc/calamo.tscn", room, "Calamo", Vector2(mx(16), fy(10)))
-	calamo_k1.set("unlock_flag", "calamo_cavernas_encontrado")
-	calamo_k1.set("shop_id", "calamo_cavernas")
 	echo_crystal("k1", 30, 22)
+	falling_crystal(7, 1) # o 1º da área, no degrau da entrada: sem inimigo nem queda por perto (HK, 10.1)
 	crystals([[58, 22, false], [86, 14, false], [36, 1, true], [70, 1, true], [6, -9, false]])
 	eco_deposit("DepositoEcoK1", mx(64), fy(22), "cristal_pequeno.png")
 	_entrance_portal("PortalDoSantuario", -56.0, fy(10), -1)
-	finish("cavernas_01_galeria.tscn", 96, fy(-12.5), fy(25.5))
+	# Lasca de Eco (Marta): nicho em cima da porta da Mina, guardado pelo Prisma. Só com a Garra.
+	echo_shard_niche("LascaDeEco", 96, 2, 3, 2)
+	room.set_meta("map_trim", Vector2(0, 80)) # o nicho invadiria a K5 no mapa do mundo
+	finish("cavernas_01_galeria.tscn", 96, fy(-12.5), fy(25.5), cx(99) + 16.0)
 
 	# K2. Mina dos Lapidários: arena do Lapidário. A luta começa quando o Vagante desce; a porta da esquerda
 	#     tranca (cristal) até ele cair. Vencido: o portão do K3 se desfaz e o túmulo das Lâminas se descobre
@@ -73,6 +73,11 @@ func _run() -> void:
 	deco("mina_minerio.png", mx(58), fy(18))
 	hang("mina_lanterna.png", mx(20), fy(0))
 	hang("mina_lanterna.png", mx(52), fy(0))
+	# Marta, a Afinadora (npcs_interativos.md 1.5): aparece depois do Lapidário; com o diapasão entregue, muda-se para a Praça.
+	npc_spot("LugarMarta", &"marta", "forja_mina", 34, 18)
+	room.get_node("Decor/LugarMarta").set("needs_flag", "lapidario_vencido")
+	room.get_node("Decor/LugarMarta").set("gone_flag", "marta_diapasao_de_cristal")
+	listening("cavernas_mina", 57, 18, "lapidario_vencido", "medo")
 	finish("cavernas_02_mina.tscn", 72, fy(-0.5), fy(20)) # fy(20): não invade a K5 no mapa do mundo
 
 	# K3. Poço Cristalino: a Âncora do braço de cima (atrás do portão do Lapidário). As paredes lisas sobem até
@@ -90,15 +95,26 @@ func _run() -> void:
 	nara_crystal.set_script(load("res://scripts/world/cavernas_nara_crystal.gd"))
 	nara_crystal.position = Vector2(mx(-2), fy(-26))
 	own(nara_crystal, room)
-	finish("cavernas_03_poco.tscn", 32, fy(-50.5), fy(9.5))
+	# Três Batidas (Fase 7D): na parede da prateleira alta (linha -38, só com a Garra). A câmera mostra mais rocha à
+	# direita para o nicho caber na tela
+	knocking_wall("cavernas_poco", Rect2i(32, -41, 1, 3), Rect2i(33, -41, 3, 3), -1)
+	# O diapasão da Marta (npcs_interativos.md 1.5): nicho no alto da parede direita, ao lado da boca do Arquivo. Só com a Garra.
+	niche_back(32, -50, 4, 3)
+	var fork := scroll("DiapasaoDaMarta", "diapasao_de_cristal", 34, -47)
+	fork.set("title", "Diapasão de Cristal")
+	fork.set("subtitle", "No cabo, um nome riscado: Marta")
+	fork.set("art", load("res://assets/ui/objetos/icone_diapasao_de_cristal.png"))
+	finish("cavernas_03_poco.tscn", 32, fy(-50.5), fy(9.5), cx(37))
 
-	# K4. Laboratório: o cruzamento do braço de baixo. Nara num canto, o cristal
+	# K4. Laboratório: o cruzamento do braço de baixo, com a Âncora (dev, 22/12) que serve aos dois chefes.
+	#     Nara num canto, o cristal
 	#     grosso da Investida na parede atrás dela (Fragmento de Memória do outro lado).
 	begin_room("Cavernas04Laboratorio", "04_laboratorio.txt")
 	shaft_up(44, 47, 9, "cavernas_01_galeria.tscn", "do_laboratorio", "da_galeria")
 	echo_draft(44, 47, fy(14), fy(2))
 	shaft_down(20, 23, 20, "cavernas_06_espelhos.tscn", "do_laboratorio", "dos_espelhos", 1)
 	door_right(96, 20, "cavernas_05_criptas.tscn")
+	calamo_paper("cavernas", 29, 20) # o rastro do Cálamo: K4 -> K6 -> K8
 	npc_spot("LugarNara", &"nara", "cristais", 8, 20, true)
 	var nara := Area2D.new()
 	nara.name = "Nara"
@@ -106,6 +122,8 @@ func _run() -> void:
 	nara.position = Vector2(mx(8), fy(20))
 	own(nara, room)
 	echo_crystal("k4", 76, 20)
+	falling_crystal(30, 12) # em cima do Golem: dá para derrubar nele
+	falling_crystal(78, 12) # no caminho para as Criptas
 	crystals([[4, 20, false], [12, 20, false], [34, 20, false], [60, 12, true], [88, 12, true]])
 	# o laboratório: bancada caída, prateleira de frascos (quebrável), a lente, a cuba
 	deco("lab_bancada.png", mx(18), fy(20))
@@ -115,21 +133,26 @@ func _run() -> void:
 	eco_deposit("DepositoEcoK4", mx(84), fy(20), "cristal_pequeno.png")
 	finish("cavernas_04_laboratorio.tscn", 96, fy(2), fy(24))
 
-	# K5. Criptas Cristalinas: Âncora antes do chefe (dev, 17/12). Criptas empilhadas sobem à galeria alta;
+	# K5. Criptas Cristalinas (a Âncora daqui foi para a K4 em 22/12: a corrida até o chefe era de 10 s). Criptas empilhadas sobem à galeria alta;
 	#     na ponta dela, o escuro (Lamparina) com um Veio de Âmbar. O buraco do chão é a queda para o chefe:
-	#     paredes lisas, só se volta com a Garra.
+	#     paredes lisas, só se volta com a Garra. Uma cripta empilhada (cols 36-38, topo na linha 15) encostada
+	#     na cripta 3 deixa quem desceu ao chão da direita voltar (dev, 21/12: antes só restava o poço do chefe).
 	begin_room("Cavernas05Criptas", "05_criptas.txt")
 	door_left(18, "cavernas_04_laboratorio.tscn")
 	shaft_down(50, 53, 18, "cavernas_07_coracao.tscn", "das_criptas", "do_coracao", -1)
 	darkness()
 	echo_crystal("k5", 47, 18)
+	cutting_crystals(58, 18, 4) # antes do Prisma do chão da direita (fora do caminho do chefe)
+	falling_crystal(54, 0) # na galeria alta, antes do escuro
 	crystals([[56, 18, false], [16, 16, false], [40, 9, false], [50, 0, true]])
 	# as criptas: caixões de cristal (um partido), um vaso de flores secas e um atril (atrás: não é lápide)
-	deco("cripta_caixao.png", mx(62), fy(18))
+	deco("cripta_caixao.png", mx(64), fy(18))
 	deco("cripta_caixao_quebrado.png", mx(70), fy(18))
 	deco("cripta_vaso.png", mx(31), fy(12))
 	deco("cripta_atril.png", mx(9), fy(18), true)
-	eco_deposit("DepositoEcoK5", mx(22), fy(16), "cristal_pequeno.png")
+	eco_deposit("DepositoEcoK5", mx(22), fy(14), "cristal_pequeno.png") # em cima da cripta 2
+	# Três Batidas (Fase 7D): dentro da parede grossa que o Prisma guarda (cols. 68-71)
+	knocking_wall("cavernas_criptas", Rect2i(68, 15, 1, 3), Rect2i(69, 15, 3, 3), -1)
 	finish("cavernas_05_criptas.tscn", 72, fy(-0.5), fy(22))
 
 	# K6. Salão dos Espelhos: o lugar da Elowen (etapa 4), diante do corredor de teto espelhado, e a descida
@@ -141,7 +164,24 @@ func _run() -> void:
 	# id próprio: com "elowen" o NpcSpot punha a Elowen do Santuário aqui desde o começo; a etapa 4 usa este
 	npc_spot("LugarElowen", &"elowen_espelhos", "espelho", 36, 14)
 	echo_crystal("k6", 60, 14)
-	crystals([[6, 14, false], [30, 14, false], [70, 14, false], [10, 0, true]])
+	calamo_paper("cavernas", 62, 14)
+	cutting_crystals(56, 14, 2) # logo depois do teto espelhado: embaixo dele o pulo bate no teto e não passa
+	# Último Eco (Fase 6, dev 22/12): prateleira na parede esquerda; pulo + dash da viga da linha 5
+	# até a ponta livre e um pulo por cima dos cristais cortantes. Quem erra cai no chão do Golem e sobe de novo.
+	cutting_crystals(4, 5, 2)
+	last_echo("cavernas_espelhos", 1)
+	# Coração de Âmbar (dev, 23/12: a Sede da Lâmina, que ficava aqui, vai para o Vale dos Colossos): no fim do beco do Golem, atrás de uma parede rachada (quebra com golpes).
+	room.get_node("ParedeRachada1").set("secret_rect", Rect2i(0, 11, 4, 3))
+	niche_back(0, 11, 4, 3)
+	# Golem Espelhado (elite; proposta_elites.md, seção 3): guarda o beco. A maça dele também abre a parede.
+	inst(ENEMY + "cavernas_golem_espelhado.tscn", room.get_node("Enemies"), "GolemEspelhado", Vector2(mx(10), fy(14)))
+	memory("CoracaoDeAmbar", "coracao_de_ambar", 1, 14)
+	# Coração de Eco (dev, 22/12): no alto da direita. Vigas e lajes até a linha 3, um cristal que cai em cima da última e, no fim,
+	# 6 tiles de vão (só com pulo + dash) até o nicho dentro do bloco do teto espelhado. Quem erra cai no salão.
+	falling_crystal(64, -2)
+	niche_back(50, 1, 6, 3)
+	memory("CoracaoDeEco", "coracao_de_eco", 52, 4)
+	crystals([[9, 14, false], [30, 14, false], [70, 14, false], [10, 0, true]])
 	finish("cavernas_06_espelhos.tscn", 72, fy(-4), fy(18))
 
 	# K7. Coração Refletido: arena do Cristal Vivo. Cai-se pelo canto direito; a parede lisa da direita sobe
@@ -155,7 +195,7 @@ func _run() -> void:
 
 	# K8. Descida Fria: patamares presos às paredes, alternando os lados (cada queda leva só ao patamar de
 	#     baixo). No fundo, o gelo (a Cidade, fechada), um Veio de Âmbar e uma lápide.
-	#     Cálamo, 2º lugar (dev, 19/12): no alto, na beira da descida, desenhando a borda sem descer (falas do
+	#     Cálamo, o lugar dele nas Cavernas (dev, 22/12: dentro da área, não na entrada): no alto, na beira da descida, desenhando a borda sem descer (falas do
 	#     chat A). Logo depois de onde ele para, no fundo, a marca torta da Lira (etapa 4 do arco dele, roteiro
 	#     3.8: ela seguiu cansada); a flecha aponta para o gelo, por onde ela foi.
 	begin_room("Cavernas08Descida", "08_descida.txt")
@@ -165,10 +205,16 @@ func _run() -> void:
 	echo_crystal("k8", 28, 31)
 	npc_spot("LugarCalamoDescida", &"calamo_descida", "borda", 13, 4, true)
 	var calamo_k8 := inst("res://scenes/npc/calamo.tscn", room, "Calamo", Vector2(mx(13), fy(4)))
+	calamo_k8.set("area", "cavernas")
 	calamo_k8.set("unlock_flag", "calamo_cavernas_encontrado")
 	calamo_k8.set("shop_id", "calamo_cavernas")
 	lira_mark("lira_marca_4", mx(22), fy(47), 165.0, 40.0, 80.0)
+	# Fôlego Arcano (dev, 22/12): atrás da parede rachada do patamar da linha 25 (quebra com golpes).
+	room.get_node("ParedeRachada1").set("secret_rect", Rect2i(29, 22, 3, 3))
+	niche_back(29, 22, 3, 3)
+	memory("FolegoArcano", "folego_arcano", 30, 25)
 	crystals([[24, 13, false], [6, 22, false]], Color(0.65, 0.85, 1.0))
+	listening("cavernas_descida", 25, 25) # pista: o Fôlego Arcano
 	finish("cavernas_08_descida.tscn", 32, fy(-4), fy(49.5))
 	quit()
 
@@ -218,7 +264,7 @@ func _place_enemies() -> void:
 			inst(ENEMY + k[1], enemies, node_name, Vector2(mx(c.x), fy(c.y + 1)))
 
 ## Letreiro da área (AreaTitleTrigger) nas colunas c0..c1, do chão da linha floor_row até 4 acima.
-func area_title(c0: int, c1: int, floor_row: int, title: String, subtitle: String) -> void:
+func area_title(c0: int, c1: int, floor_row: int, title: String, subtitle: String, arrival: Dictionary = {}) -> void:
 	var a := Area2D.new()
 	a.name = "Letreiro"
 	a.set_script(load("res://scripts/world/area_title_trigger.gd"))
@@ -226,6 +272,8 @@ func area_title(c0: int, c1: int, floor_row: int, title: String, subtitle: Strin
 	own(a, room)
 	a.set("title", title)
 	a.set("subtitle", subtitle)
+	for key: String in arrival:
+		a.set(key, arrival[key])
 	var shape := CollisionShape2D.new()
 	shape.name = "CollisionShape2D"
 	var rect := RectangleShape2D.new()
@@ -281,6 +329,18 @@ func crystals(list: Array, color := Color(0.3, 0.8, 0.8)) -> void:
 		n.set("hanging", hanging)
 		n.set("seed_value", e[0] * 31 + e[1])
 		n.set("color", color)
+
+## Cristal que cai (FallingCrystal): pende do teto no topo da linha `ceiling_row` (a 1ª linha vazia), na coluna c.
+func falling_crystal(c: int, ceiling_row: int) -> void:
+	var items := room.find_children("CristalQueCai*", "", false, false)
+	inst("res://scenes/world/falling_crystal.tscn", room, "CristalQueCai%d" % (items.size() + 1), Vector2(mx(c), fy(ceiling_row)))
+
+## Cristais cortantes no chão da linha `floor_row`, das colunas c0 a c0 + width - 1 (c0 e width pares: ver a tira).
+func cutting_crystals(c0: int, floor_row: int, width: int) -> void:
+	var items := room.find_children("CristaisCortantes*", "", false, false)
+	var n := inst("res://scenes/world/cutting_crystals.tscn", room, "CristaisCortantes%d" % (items.size() + 1),
+		Vector2(cx(c0), fy(floor_row)))
+	n.set("width_tiles", width)
 
 ## Portão de cristal (CavernasCrystalGate), canto de cima à esquerda em (x, y), tamanho em px.
 func crystal_gate(node_name: String, x: float, y: float, size: Vector2, flag: String, lock: bool) -> Node:
@@ -396,6 +456,29 @@ func boss_reward() -> void:
 	reward.set("reward_paths", paths)
 	var after: Array[NodePath] = [NodePath("../Visao")]
 	reward.set("after_paths", after)
+	# a cena da morte: os cristais se apagam um a um; a visão nasce do núcleo, o último
+	var farewell := Node2D.new()
+	farewell.name = "DespedidaDoCristal"
+	farewell.position = Vector2(mx(28), fy(16))
+	farewell.set_script(load("res://scripts/world/cristal_farewell.gd"))
+	own(farewell, room)
+	room.move_child(farewell, room.get_node("Hints").get_index()) # atrás da recompensa e dos pilares
+	farewell.set("boss_path", NodePath("../Enemies/CristalVivo"))
+	farewell.set("vision_path", NodePath("../Visao"))
+	var lights: Array[NodePath] = []
+	for n: Node in room.get_node("DecorBack").get_children():
+		if n.name.begins_with("Cristais"):
+			lights.append(NodePath("../DecorBack/" + n.name))
+	for n: Node in room.get_children():
+		if n.name.begins_with("Pilar"):
+			lights.append(NodePath("../" + n.name))
+	farewell.set("crystal_paths", lights)
+	reward.set("farewell", farewell)
+	room.get_node("Visao").set("prelude_path", NodePath("../DespedidaDoCristal"))
+	var ending := Node.new() # fim da demonstração (tirar quando o Pântano abrir)
+	ending.name = "FimDaDemo"
+	ending.set_script(load("res://scripts/world/demo_ending.gd"))
+	own(ending, room)
 
 ## Portal pintado de pedra e cristal (arco_cavernas.png) na entrada da K1.
 func _entrance_portal(node_name: String, x: float, floor_y: float, near_side: int) -> void:

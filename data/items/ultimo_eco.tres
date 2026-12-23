@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Script" path="res://scripts/systems/item_data.gd" id="1_item"]
+[ext_resource type="Texture2D" path="res://assets/ui/icone_ultimo_eco.png" id="2_icon"]
+
+[resource]
+script = ExtResource("1_item")
+id = "ultimo_eco"
+display_name = "Último Eco"
+icon = ExtResource("2_icon")
+description = "O que ficou de um Vagante que parou no caminho. Cada um: +10 de vida máxima."
+lore = "Alguém parou aqui. O que sobrou ainda quer seguir com alguém."
+category = 4

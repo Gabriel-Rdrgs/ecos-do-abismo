@@ -1,126 +1,360 @@
 [gd_resource type="Resource" script_class="CutsceneData" format=3]
 
-[ext_resource type="Script" path="res://scripts/cutscene/cutscene_data.gd" id="1_data"]
-[ext_resource type="Script" path="res://scripts/cutscene/cutscene_shot.gd" id="2_shot"]
-[ext_resource type="Script" path="res://scripts/cutscene/cutscene_layer.gd" id="3_layer"]
-[ext_resource type="Texture2D" path="res://assets/textures/parallax/ceu.png" id="4_ceu"]
-[ext_resource type="Texture2D" path="res://assets/cutscenes/brilho_eco.tres" id="5_brilho"]
-[ext_resource type="Texture2D" path="res://assets/sprites/world/cavernas/fragmento_chama_2.png" id="6_cristal"]
+[ext_resource type="Script" path="res://scripts/cutscene/cutscene_data.gd" id="1_hjlxm"]
+[ext_resource type="Script" path="res://scripts/cutscene/cutscene_shot.gd" id="2_clme3"]
+[ext_resource type="Script" path="res://scripts/cutscene/cutscene_cue.gd" id="3_rg6a4"]
+[ext_resource type="Script" path="res://scripts/cutscene/cutscene_layer.gd" id="4_rgsc1"]
+[ext_resource type="Texture2D" path="res://assets/cutscenes/abertura/palma_escura.jpg" id="5_6oarb"]
+[ext_resource type="VideoStream" path="res://assets/cutscenes/visao/video/c1_licao.ogv" id="6_q5om0"]
+[ext_resource type="VideoStream" path="res://assets/cutscenes/visao/video/c7_fio.ogv" id="7_yxf7e"]
+[ext_resource type="VideoStream" path="res://assets/cutscenes/visao/video/c2_esqueceu.ogv" id="8_b3noi"]
+[ext_resource type="VideoStream" path="res://assets/cutscenes/visao/video/c3_prateleira.ogv" id="9_fr4ao"]
+[ext_resource type="VideoStream" path="res://assets/cutscenes/visao/video/c4_lapidario.ogv" id="10_mw836"]
+[ext_resource type="VideoStream" path="res://assets/cutscenes/visao/video/c8_cresce.ogv" id="11_fq8v5"]
+[ext_resource type="VideoStream" path="res://assets/cutscenes/visao/video/c5_mao.ogv" id="12_xd3je"]
+[ext_resource type="VideoStream" path="res://assets/cutscenes/visao/video/c6_riscos.ogv" id="13_b825x"]
 
-[sub_resource type="Resource" id="Resource_fundo1"]
-script = ExtResource("3_layer")
-image = "res://assets/cutscenes/visao/visao_cavernas_1_bancadas"
-placeholder = ExtResource("4_ceu")
-placeholder_tint = Color(0.32, 0.52, 0.58, 1)
+[sub_resource type="Resource" id="Resource_oky7b"]
+script = ExtResource("3_rg6a4")
+at = 1.1
+sound = &"licao_corte"
 
-[sub_resource type="Resource" id="Resource_luz1"]
-script = ExtResource("3_layer")
-placeholder = ExtResource("5_brilho")
-additive = true
-scale_from = 0.2
-scale_to = 0.3
-pulse = 0.2
-pulse_speed_from = 0.5
-pulse_speed_to = 0.5
+[sub_resource type="Resource" id="Resource_pcqer"]
+script = ExtResource("3_rg6a4")
+at = 3.9
+sound = &"licao_corte"
 
-[sub_resource type="Resource" id="Resource_shot1"]
-script = ExtResource("2_shot")
-layers = Array[ExtResource("3_layer")]([SubResource("Resource_fundo1"), SubResource("Resource_luz1")])
+[sub_resource type="Resource" id="Resource_6ibyq"]
+script = ExtResource("3_rg6a4")
+at = 5.0
+sound = &"licao_corte"
+
+[sub_resource type="Resource" id="Resource_cpkir"]
+script = ExtResource("4_rgsc1")
+placeholder = ExtResource("5_6oarb")
+placeholder_height = 1.08
+piece = true
+frames = PackedInt32Array()
+video = ExtResource("6_q5om0")
+
+[sub_resource type="Resource" id="Resource_7k6u6"]
+script = ExtResource("2_clme3")
+layers = Array[ExtResource("4_rgsc1")]([SubResource("Resource_cpkir")])
 duration = 6.0
-text = "Aqui guardávamos o que doía.
-Cortado com cuidado, para não sangrar."
-text_at = 1.2
-zoom_to = 1.05
-particles = &"motes_fall"
-transition = 2
-transition_time = 1.6
-sound = &"cine_whoosh"
-
-[sub_resource type="Resource" id="Resource_fundo2"]
-script = ExtResource("3_layer")
-image = "res://assets/cutscenes/visao/visao_cavernas_2_pedra"
-placeholder = ExtResource("4_ceu")
-placeholder_tint = Color(0.26, 0.44, 0.5, 1)
-
-[sub_resource type="Resource" id="Resource_cristal2"]
-script = ExtResource("3_layer")
-placeholder = ExtResource("6_cristal")
-placeholder_height = 0.45
-scale_from = 0.7
-scale_to = 1.0
-appear_at = 0.3
-fade_in = 1.2
-
-[sub_resource type="Resource" id="Resource_shot2"]
-script = ExtResource("2_shot")
-layers = Array[ExtResource("3_layer")]([SubResource("Resource_fundo2"), SubResource("Resource_cristal2")])
-duration = 5.5
-text = "Cada lembrança virava pedra.
-A pedra não esquece. Só pesa."
-text_at = 1.0
-particles = &"converge"
+line_times = PackedFloat32Array()
+zoom_to = 1.03
+parallax = 0.0
 transition = 0
-transition_time = 1.2
+transition_time = 0.6
+cues = Array[ExtResource("3_rg6a4")]([SubResource("Resource_oky7b"), SubResource("Resource_pcqer"), SubResource("Resource_6ibyq")])
 
-[sub_resource type="Resource" id="Resource_fundo3"]
-script = ExtResource("3_layer")
-image = "res://assets/cutscenes/visao/visao_cavernas_3_crescendo"
-placeholder = ExtResource("4_ceu")
-placeholder_tint = Color(0.2, 0.36, 0.42, 1)
+[sub_resource type="Resource" id="Resource_lhrdg"]
+script = ExtResource("3_rg6a4")
+at = 1.13
+sound = &"licao_fio"
 
-[sub_resource type="Resource" id="Resource_cristal3"]
-script = ExtResource("3_layer")
-placeholder = ExtResource("6_cristal")
-placeholder_height = 0.6
-scale_from = 1.0
-scale_to = 1.7
-pulse = 0.15
-pulse_speed_from = 0.4
-pulse_speed_to = 1.2
+[sub_resource type="Resource" id="Resource_wu2e3"]
+script = ExtResource("4_rgsc1")
+placeholder = ExtResource("5_6oarb")
+placeholder_height = 1.08
+piece = true
+frames = PackedInt32Array()
+video = ExtResource("7_yxf7e")
 
-[sub_resource type="Resource" id="Resource_shot3"]
-script = ExtResource("2_shot")
-layers = Array[ExtResource("3_layer")]([SubResource("Resource_fundo3"), SubResource("Resource_cristal3")])
-duration = 5.5
-text = "Guardamos tanto que o cristal
-começou a lembrar por nós."
-text_at = 0.9
-zoom_to = 1.12
-particles = &"converge"
+[sub_resource type="Resource" id="Resource_gbn4e"]
+script = ExtResource("2_clme3")
+layers = Array[ExtResource("4_rgsc1")]([SubResource("Resource_wu2e3")])
+duration = 3.0
+line_times = PackedFloat32Array()
+zoom_to = 1.03
+parallax = 0.0
 transition = 0
-transition_time = 0.8
-shake = 2.0
+transition_time = 0.15
+cues = Array[ExtResource("3_rg6a4")]([SubResource("Resource_lhrdg")])
 
-[sub_resource type="Resource" id="Resource_fundo4"]
-script = ExtResource("3_layer")
-image = "res://assets/cutscenes/visao/visao_cavernas_4_o_que_nao_para"
-placeholder = ExtResource("4_ceu")
-placeholder_tint = Color(0.14, 0.2, 0.24, 1)
+[sub_resource type="Resource" id="Resource_efmv2"]
+script = ExtResource("3_rg6a4")
+at = 5.85
+sound = &"licao_lamina_cai"
 
-[sub_resource type="Resource" id="Resource_luz4"]
-script = ExtResource("3_layer")
-placeholder = ExtResource("5_brilho")
-additive = true
-scale_from = 0.35
-scale_to = 0.15
-pulse = 0.3
-pulse_speed_from = 1.0
-pulse_speed_to = 0.3
+[sub_resource type="Resource" id="Resource_sva8j"]
+script = ExtResource("4_rgsc1")
+placeholder = ExtResource("5_6oarb")
+placeholder_height = 1.08
+piece = true
+frames = PackedInt32Array()
+video = ExtResource("8_b3noi")
 
-[sub_resource type="Resource" id="Resource_shot4"]
-script = ExtResource("2_shot")
-layers = Array[ExtResource("3_layer")]([SubResource("Resource_fundo4"), SubResource("Resource_luz4")])
-duration = 6.0
-text = "Um de nós não soube mais parar.
-Ainda está guardando."
+[sub_resource type="Resource" id="Resource_76e0e"]
+script = ExtResource("2_clme3")
+layers = Array[ExtResource("4_rgsc1")]([SubResource("Resource_sva8j")])
+duration = 7.6
+line_times = PackedFloat32Array()
+zoom_to = 1.03
+parallax = 0.0
+transition = 0
+transition_time = 0.9
+cues = Array[ExtResource("3_rg6a4")]([SubResource("Resource_efmv2")])
+
+[sub_resource type="Resource" id="Resource_s6qip"]
+script = ExtResource("3_rg6a4")
+at = 2.5
+sound = &"licao_corte"
+volume = -12.0
+
+[sub_resource type="Resource" id="Resource_6p1y1"]
+script = ExtResource("3_rg6a4")
+at = 4.5
+sound = &"cine_heartbeat"
+volume = -9.0
+
+[sub_resource type="Resource" id="Resource_fxnxx"]
+script = ExtResource("3_rg6a4")
+at = 5.6
+sound = &"cine_heartbeat"
+volume = -7.5
+
+[sub_resource type="Resource" id="Resource_ebfs0"]
+script = ExtResource("3_rg6a4")
+at = 6.7
+sound = &"cine_heartbeat"
+volume = -6.0
+
+[sub_resource type="Resource" id="Resource_0yr13"]
+script = ExtResource("3_rg6a4")
+at = 7.800000000000001
+sound = &"cine_heartbeat"
+volume = -4.5
+
+[sub_resource type="Resource" id="Resource_2f7p0"]
+script = ExtResource("4_rgsc1")
+placeholder = ExtResource("5_6oarb")
+placeholder_height = 1.08
+piece = true
+frames = PackedInt32Array()
+video = ExtResource("9_fr4ao")
+
+[sub_resource type="Resource" id="Resource_wvi2k"]
+script = ExtResource("2_clme3")
+layers = Array[ExtResource("4_rgsc1")]([SubResource("Resource_2f7p0")])
+duration = 9.2
+line_times = PackedFloat32Array()
+zoom_to = 1.03
+parallax = 0.0
+transition = 0
+transition_time = 1.0
+ambience = &"abertura_vento"
+ambience_volume = -10.0
+cues = Array[ExtResource("3_rg6a4")]([SubResource("Resource_s6qip"), SubResource("Resource_6p1y1"), SubResource("Resource_fxnxx"), SubResource("Resource_ebfs0"), SubResource("Resource_0yr13")])
+
+[sub_resource type="Resource" id="Resource_me854"]
+script = ExtResource("3_rg6a4")
+at = 0.7
+sound = &"licao_corte"
+volume = -2.0
+punch = 0.004
+
+[sub_resource type="Resource" id="Resource_5h7da"]
+script = ExtResource("3_rg6a4")
+at = 2.1
+sound = &"licao_corte"
+volume = -3.0
+punch = 0.004
+
+[sub_resource type="Resource" id="Resource_sexgj"]
+script = ExtResource("3_rg6a4")
+at = 5.5
+sound = &"abertura_suspiro"
+volume = -10.0
+
+[sub_resource type="Resource" id="Resource_vxxf1"]
+script = ExtResource("3_rg6a4")
+at = 7.9
+sound = &"licao_corte"
+volume = -2.0
+punch = 0.006
+
+[sub_resource type="Resource" id="Resource_6vti8"]
+script = ExtResource("4_rgsc1")
+placeholder = ExtResource("5_6oarb")
+placeholder_height = 1.08
+piece = true
+frames = PackedInt32Array()
+video = ExtResource("10_mw836")
+
+[sub_resource type="Resource" id="Resource_ykb1d"]
+script = ExtResource("2_clme3")
+layers = Array[ExtResource("4_rgsc1")]([SubResource("Resource_6vti8")])
+duration = 9.2
+line_times = PackedFloat32Array()
+zoom_to = 1.03
+parallax = 0.0
+transition = 0
+transition_time = 0.3
+cues = Array[ExtResource("3_rg6a4")]([SubResource("Resource_me854"), SubResource("Resource_5h7da"), SubResource("Resource_sexgj"), SubResource("Resource_vxxf1")])
+
+[sub_resource type="Resource" id="Resource_sooh3"]
+script = ExtResource("3_rg6a4")
+sound = &"licao_cristal_cresce"
+
+[sub_resource type="Resource" id="Resource_0ng6l"]
+script = ExtResource("3_rg6a4")
+at = 0.55
+sound = &"cine_heartbeat"
+volume = -6.0
+shake = 1.5
+punch = 0.004
+
+[sub_resource type="Resource" id="Resource_15ws4"]
+script = ExtResource("3_rg6a4")
+at = 1.65
+sound = &"cine_heartbeat"
+volume = -5.0
+shake = 2.5
+punch = 0.006
+
+[sub_resource type="Resource" id="Resource_pqtlt"]
+script = ExtResource("3_rg6a4")
+at = 2.55
+sound = &"cine_heartbeat"
+volume = -4.0
+shake = 3.5
+punch = 0.008
+
+[sub_resource type="Resource" id="Resource_vi512"]
+script = ExtResource("3_rg6a4")
+at = 3.25
+sound = &"cine_heartbeat"
+volume = -3.0
+shake = 4.5
+punch = 0.01
+
+[sub_resource type="Resource" id="Resource_coujh"]
+script = ExtResource("3_rg6a4")
+at = 3.8
+sound = &"cine_heartbeat"
+volume = -2.0
+shake = 5.5
+punch = 0.012
+
+[sub_resource type="Resource" id="Resource_fv8k6"]
+script = ExtResource("3_rg6a4")
+at = 4.25
+sound = &"cine_heartbeat"
+volume = -1.0
+shake = 6.5
+punch = 0.014
+
+[sub_resource type="Resource" id="Resource_5757y"]
+script = ExtResource("3_rg6a4")
+at = 4.6
+sound = &"cine_heartbeat"
+shake = 7.5
+punch = 0.016
+
+[sub_resource type="Resource" id="Resource_nn0me"]
+script = ExtResource("4_rgsc1")
+placeholder = ExtResource("5_6oarb")
+placeholder_height = 1.08
+piece = true
+frames = PackedInt32Array()
+video = ExtResource("11_fq8v5")
+
+[sub_resource type="Resource" id="Resource_ixw8p"]
+script = ExtResource("2_clme3")
+layers = Array[ExtResource("4_rgsc1")]([SubResource("Resource_nn0me")])
+duration = 5.0
+line_times = PackedFloat32Array()
+zoom_to = 1.03
+parallax = 0.0
+transition = 0
+transition_time = 0.6
+cues = Array[ExtResource("3_rg6a4")]([SubResource("Resource_sooh3"), SubResource("Resource_0ng6l"), SubResource("Resource_15ws4"), SubResource("Resource_pqtlt"), SubResource("Resource_vi512"), SubResource("Resource_coujh"), SubResource("Resource_fv8k6"), SubResource("Resource_5757y")])
+
+[sub_resource type="Resource" id="Resource_ph2nc"]
+script = ExtResource("3_rg6a4")
+at = 0.3
+sound = &"licao_garra_rasga"
+shake = 9.0
+
+[sub_resource type="Resource" id="Resource_5sw4e"]
+script = ExtResource("3_rg6a4")
+at = 1.5
+shake = 5.0
+
+[sub_resource type="Resource" id="Resource_a4s7m"]
+script = ExtResource("3_rg6a4")
+at = 2.6
+shake = 3.0
+
+[sub_resource type="Resource" id="Resource_ctbc6"]
+script = ExtResource("4_rgsc1")
+placeholder = ExtResource("5_6oarb")
+placeholder_height = 1.08
+piece = true
+frames = PackedInt32Array()
+video = ExtResource("12_xd3je")
+
+[sub_resource type="Resource" id="Resource_satbj"]
+script = ExtResource("2_clme3")
+layers = Array[ExtResource("4_rgsc1")]([SubResource("Resource_ctbc6")])
+duration = 4.8
+line_times = PackedFloat32Array()
+zoom_to = 1.03
+parallax = 0.0
+transition = 0
+transition_time = 0.1
+cues = Array[ExtResource("3_rg6a4")]([SubResource("Resource_ph2nc"), SubResource("Resource_5sw4e"), SubResource("Resource_a4s7m")])
+
+[sub_resource type="Resource" id="Resource_yiega"]
+script = ExtResource("3_rg6a4")
+at = 4.6
+sound = &"visao_pega_luz"
+
+[sub_resource type="Resource" id="Resource_jfw3u"]
+script = ExtResource("3_rg6a4")
+at = 5.6
+sound = &"cine_heartbeat"
+volume = -4.0
+
+[sub_resource type="Resource" id="Resource_gxvc5"]
+script = ExtResource("3_rg6a4")
+at = 6.8
+sound = &"cine_heartbeat"
+volume = -8.0
+
+[sub_resource type="Resource" id="Resource_yg1p4"]
+script = ExtResource("3_rg6a4")
+at = 13.4
+sound = &"cine_heartbeat"
+
+[sub_resource type="Resource" id="Resource_h1qi5"]
+script = ExtResource("4_rgsc1")
+placeholder = ExtResource("5_6oarb")
+placeholder_height = 1.08
+piece = true
+frames = PackedInt32Array()
+video = ExtResource("13_b825x")
+
+[sub_resource type="Resource" id="Resource_2dfgm"]
+script = ExtResource("2_clme3")
+layers = Array[ExtResource("4_rgsc1")]([SubResource("Resource_h1qi5")])
+duration = 14.4
+text = "A pedra não esquece.
+Só pesa."
 text_centered = true
-text_at = 1.2
-particles = &"motes_fall"
+text_at = 8.8
+line_times = PackedFloat32Array(8.8, 10.8)
+zoom_to = 1.03
+parallax = 0.0
 transition = 0
 transition_time = 1.6
+ambience = &"abertura_vento"
+cues = Array[ExtResource("3_rg6a4")]([SubResource("Resource_yiega"), SubResource("Resource_jfw3u"), SubResource("Resource_gxvc5"), SubResource("Resource_yg1p4")])
 
 [resource]
-script = ExtResource("1_data")
+script = ExtResource("1_hjlxm")
 id = "visao_cavernas"
-shots = Array[ExtResource("2_shot")]([SubResource("Resource_shot1"), SubResource("Resource_shot2"), SubResource("Resource_shot3"), SubResource("Resource_shot4")])
+shots = Array[ExtResource("2_clme3")]([SubResource("Resource_7k6u6"), SubResource("Resource_gbn4e"), SubResource("Resource_76e0e"), SubResource("Resource_wvi2k"), SubResource("Resource_ykb1d"), SubResource("Resource_ixw8p"), SubResource("Resource_satbj"), SubResource("Resource_2dfgm")])
 fade_out = 1.4
+music = &"visao_cavernas"

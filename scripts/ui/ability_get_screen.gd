@@ -88,7 +88,7 @@ func _build(title: String, description: String, art: Texture2D, actions: Array[S
 	_kicker = _label("NOVA HABILIDADE", 18, GOLD)
 	_kicker.position.y = CENTER.y + EMBLEM_SIZE / 2.0 + 8.0
 	root.add_child(_kicker)
-	_title = _label(title.to_upper(), 46, TEXT)
+	_title = _label(Lang.t(title).to_upper(), 46, TEXT)
 	_title.position.y = _kicker.position.y + 24.0
 	_title.add_theme_color_override("font_outline_color", Color(0.05, 0.25, 0.25))
 	_title.add_theme_constant_override("outline_size", 6)
@@ -135,7 +135,7 @@ func _build(title: String, description: String, art: Texture2D, actions: Array[S
 	add_child(_prompt_timer)
 
 func _set_lore(text: String) -> void:
-	_lore.text = "“%s”" % text if not text.is_empty() else ""
+	_lore.text = "“%s”" % Lang.t(text) if not text.is_empty() else ""
 
 func _label(text: String, font_size: int, color: Color, centered := true) -> Label:
 	var label := Label.new()
@@ -250,6 +250,7 @@ func _unhandled_input(event: InputEvent) -> void:
 func close() -> void:
 	_closing = true
 	AudioManager.play(&"ui_confirm")
+	AudioManager.fade_sound(&"ability_get", 2.5) # o coro some junto com a visão, sem seguir alto no jogo
 	var t := create_tween()
 	t.set_parallel()
 	for node: CanvasItem in [_emblem, _kicker, _title, _desc, _keys, _lore, _prompt, _motes]:

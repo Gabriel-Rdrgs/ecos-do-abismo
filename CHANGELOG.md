@@ -2,6 +2,382 @@
 
 ## [Unreleased]
 
+### Escuta: parar para ouvir (23/12)
+- Em 11 lugares das quatro áreas, quem fica **parado por 2 segundos** ouve um pedaço de conversa que ficou ali. A música abaixa, entra um sussurro e as falas aparecem uma a uma. Andar, atacar ou apanhar corta; dá para ouvir de novo.
+- Sons próprios (ES1 a ES3, gerados pelo dev): o ar que para, a conversa ao longe e, na janela, na muralha da Vila e na Mina, o cochicho com medo.
+- Sem botão e sem tutorial: a pista é uma poeira lenta e teal no ar. Com inimigo vivo por perto, nada se ouve.
+- Três conversas apontam segredos que já existem (Ruínas 2, Vila 1 e Cavernas 8).
+- O estandarte da Passagem Oeste agora balança quando se passa, como os das outras salas (a sala estava atrasada em relação ao construtor).
+
+### Sede da Lâmina fica para depois (23/12)
+- A **Sede da Lâmina** saiu das Cavernas: devolver mana a cada golpe é forte demais para o começo do jogo. Ela entra no Vale dos Colossos, que só abre depois do Pântano e das Cavernas (dev). Quem já a tem no save continua com ela.
+- No lugar dela, atrás da parede do Golem Espelhado, está o **Coração de Âmbar** (cada Lasca de Âmbar cura 40% mais, 2 espaços), que estava pronto e sem lugar no jogo.
+
+### Sobrecarga de Memórias (23/12)
+- Na Âncora dá para passar do limite de Memórias em **1 espaço**. Em troca, **todo dano recebido é ×1,5** (inimigos, magias e perigos) enquanto durar.
+- O jogo não ensina: ao tentar equipar sem espaço, o 1º aperto avisa e o 2º força. O espaço extra aparece laranja e partido, e a moldura da barra de vida racha. Tirou a Memória, tudo volta.
+
+### Capa da tela inicial (23/12)
+- Duas pinturas do dev, tratadas e vivas (`TitleCover`): **a água** (a cidade se acende no reflexo) e **o cálice** (a luz enche a taça entre os dois rostos). A água abre o jogo; o cálice aparece **só para quem terminou** (`GameEnding`, vale para todos os saves). No editor, **F2** espia a outra.
+- Letreiro novo (Cormorant SC, gasto e rachado; na água, em negrito, com o céu mais escuro atrás) e menu só de letra, sem placas: em coluna na água, em linha no pé do cálice.
+- Pôsteres 2560 x 1440 para a loja: `assets/source/titulo/poster_agua.jpg` e `poster_calice.jpg`.
+
+### Marta, a Afinadora (23/12)
+- **Encontro:** vencido o Lapidário, ela está na Mina (K2). Pede o diapasão dela, num nicho no alto do Poço Cristalino (K3), só com a Garra. Entregue, passa a afinar e, na próxima visita, está na Praça do Santuário, no lugar que esperava por alguém. Lá a lanterna fica acesa.
+- **Afinação:** cada arma vai de +1 a +5; cada nível soma 10% ao dano base (leve, pesado, onda e misericórdia). Preços: 1, 2, 3 e 4 Lascas de Eco e, no +5, uma Lasca Pura; em Eco, 600, 1500, 2600, 4200 e 6500 (dev: mais caro que na 1ª versão). Tela própria; o nível aparece no nome da arma e vai no save.
+- **3 Lascas de Eco**, uma por área e só com a Garra (dev: poucas e espalhadas, para a arma não ficar forte cedo): Ruínas (sala 2), Capela da Vila e Galeria das Cavernas (K1). Dão no máximo uma arma +2. **Lasca Pura**: nenhuma por enquanto; fica para os chefes opcionais do fim do jogo (dev), então ninguém chega ao +5 antes disso.
+- O Rito do Alívio também apaga a Marta.
+- **Arte, voz e sons próprios (dev, 23/12):** uns trinta anos, braço de cristal emendado com ouro, manto de lascas. Ela tem **forja**: na Mina, uma roda de fogo e uma laje de cristal; na Praça, um abrigo com bigorna, tina, armas quebradas e âmbar, e a lanterna no gancho.
+- Longe do jogador ela **martela**, com faísca e som que se ouve antes de vê-la; ao chegar perto ela para, vira-se e conversa. A Lasca de Eco tem som próprio ao ser pega.
+- **Fornalha (dev, 23/12):** apagada e sem dono na Praça desde o começo; acende quando a Marta se muda para lá.
+
+### Diretrizes Hollow Knight: o que ainda faltava (23/12)
+- **Silêncio nos segredos** (10.4): dentro de toda câmara atrás de parede falsa a música some devagar e volta na saída, de onde estava.
+- **Recuo ao bater no ar** (1.13): o golpe de lado que acerta um inimigo no ar empurra o Vagante ~13 px para trás. Ajuste em `PlayerCombat`, grupo "Recuo no ar".
+- **Alcova do Colosso** (1.5, 1.17): na sala 4 das Ruínas, um Fragmento de Memória à vista atrás de cristal grosso. Só a Investida vai abrir.
+- **Golem Espelhado** (1.9), a elite das Cavernas (K6), no lugar do Golem do beco: devolve magia pela frente, levanta fileiras de cristal, perde as placas na metade da vida e abre a parede da Sede da Lâmina com a maça. Vencido, não volta. Sons próprios (EG1–EG5): reflexo, fileira, cristal, placas e maça.
+- **Arte do Golem Espelhado** (23/12): folha própria, placas que estouram em cacos, fileira de cristais com brilho laranja e retrato em "Quem Eles Foram". Sem as placas, ele usa a folha do Golem comum, aumentada.
+- **Ícones pintados** (23/12) de Fôlego Arcano, Coração de Eco, Promessa do Parry, Sede Voraz e Eco Transbordante, no lugar dos provisórios.
+- **Atalho da ronda** (seção 7): a corrida do refúgio da Capela até a Última Vigília levava ~69 s (meta: 20–40 s). Um alçapão perto dela, que só abre daquele lado, liga por dentro da ponte até a guarita.
+
+### O mapa mostra o que falta explorar (23/12)
+- **Mapa do Cálamo completo**: uma porta marca cada passagem por onde você ainda não foi; cadeados, alçapões e elevadores marcam o que está trancado; as Âncoras ainda apagadas aparecem em cinza. Passou ou abriu, a marca some. Segredos não aparecem. Usa os ícones que o dev já tinha gerado.
+- Fundo do mapa em tom de papel no lugar do preto, e as anotações do Cálamo ficam legíveis em cima dos desenhos.
+
+### A primeira chegada a cada área (23/12)
+- Santuário, Vila e Cavernas (última das 5 cenas de sala): na primeira vez, a música e a HUD somem, ouve-se só o lugar (o sino, o vento, os sussurros) e a **câmera se abre para a paisagem** por 3 s; então vêm o letreiro e a música da área, e a câmera volta. O player anda à vontade; atacar, esquivar ou levar dano encerra na hora.
+- As Ruínas continuam com o despertar, que já é a chegada delas.
+- O entulho da Escada do Peregrino agora quebra, como o da Fenda (a sala estava atrasada em relação ao construtor).
+
+### A sala do Cristal Vivo se apaga (23/12)
+- **Cristal Vivo vencido** (cena de sala 4 de 5), em dois tempos. Na morte (8 s, o player continua solto): o núcleo cai do corpo e rola pelo chão, e os cristais da sala se apagam um a um, dos mais longe para os mais perto; por último o corpo dele, das pontas para o meio. Só o núcleo fica aceso, e a Garra aparece.
+- Depois da Garra (5 s, Esc/Start pula): o núcleo bate mais fraco e se apaga; do escuro, a visão nasce dele.
+- O corpo e os cristais **ficam apagados para sempre**. Antes ele sumia depois de 3 s.
+
+### O Carrasco solta a corrente (23/12)
+- **Carrasco vencido** (cena de sala 3 de 5, 10 s, o player continua solto): silêncio, o porão escurece, ele fica de joelhos e a corrente se arrasta sozinha pelo chão, aos puxões, até parar, enquanto a frase dele aparece; ele vira cinza, e só então as grades sobem e a chave aparece. A vitória é salva na hora do golpe final.
+- O capuz, o machado e a corrente **ficam no chão para sempre**, onde ele caiu.
+- As grades sobem de verdade (antes sumiam de uma vez). Corrigido: ao voltar à sala, a moldura da grade levantada sumia.
+
+### Os colossos olham para você (23/12)
+- **Entrada da visão das Ruínas** (cena de sala 2 de 5): fechou a tela do Dash, o vento e a música se calam, a sala escurece e só o altar fica aceso; o colosso de perto surge do escuro e vira a cabeça, aos trancos, para o Vagante ajoelhado; depois os três que estavam ao longe; os olhos acendem juntos numa batida de coração e vem o clarão. 8 s, Esc/Start pula. A visão em vídeo não mudou.
+- As cabeças **ficam viradas para sempre**, sem aviso. A sala 9 ganhou três colossos ao longe, em silhueta.
+- A névoa agora escurece junto com a sala (antes continuava clara no escuro; vale também para a cena do Guardião).
+
+### Site do jogo (23/12)
+- Perfil do itch.io (`docs/04_production/itch/perfil/`): os Ecos escrevem o nome do dev e um olho se abre para o jogo (`tools/art/build_itch_perfil.py`).
+- Pacote para rodar o site dentro da página do itch.io (`tools/site/build_itch_zip.py`) e abertura corrigida em janelas menos largas.
+- Campo Details do itch.io em HTML (`docs/04_production/itch/detalhes.html`), com GIFs em que a luz devolve a cor.
+- Publicação no GitHub Pages por disparo manual (`.github/workflows/site.yml`), com imagem para links compartilhados.
+- `site/`: página animada (WebGL) em português e inglês. O mundo está cinza; a luz do visitante devolve a cor, e ela se perde de novo. O Vagante anda pelas Âncoras conforme a página rola (J golpeia, K lança o Dardo). Quatro áreas, quatro chefes com música, memórias, controles e créditos.
+
+### Jogo em inglês (23/12)
+- Todos os textos (836) em `assets/i18n/en.po`. O jogo abre no idioma do computador (português ou inglês) e o botão no canto do título troca; a escolha fica guardada.
+- Ferramenta `tools/i18n/textos.py` (mostra o que falta traduzir) e teste `tests/lang_check.gd` (percorre as telas em inglês procurando português).
+- Corrigido no caminho: a Lasca de Âmbar dizia curar 150 (cura 30% da vida máxima); as listas de Memórias e de músicas saíam da tela quando cresciam e agora rolam.
+
+### Fim da demonstração (23/12)
+- Depois da visão das Cavernas: "Fim da demonstração", créditos (Esc pula) e volta ao mesmo lugar, com o jogo salvo. Uma vez por jogo. Teste: `tests/demo_ending_check.gd`.
+
+### Descrições dos atributos em dia (23/12)
+- Os seis textos da Âncora dizem o que cada atributo faz hoje (armas diferentes, magias, ritos). A prévia mostra o dano da **arma na mão**, não mais sempre o da espada.
+
+### Demo no itch.io: créditos e página (23/12)
+- Créditos refeitos: direção e melodias de Gabriel Rodrigues, ferramentas de IA (Gemini, Flow, ElevenLabs, Claude) e os autores dos sons e da música da Vila que faltavam.
+- Duas músicas aposentadas não vão mais no jogo exportado.
+- Textos, capa, faixa e capturas da página em `docs/04_production/itch/`.
+
+### Guardião vencido: ele volta a ser estátua (23/12)
+- Primeira cena dentro da sala: silêncio, a arena escurece, ele se ajoelha onde caiu, encosta a testa na glaive e vira pedra dos pés ao elmo; os olhos dos colossos se apagam e o facho de luz entra em cima dele. O jogador continua solto.
+- A estátua fica na arena para sempre, no lugar em que ele caiu, e guarda o texto que era da glaive cravada (as duas primeiras linhas mudaram). A glaive que caía do teto saiu.
+
+### Visão das Cavernas refeita: a última lição (23/12)
+- Oito planos quase sem palavras (cerca de 1 min): a aprendiz do Lapidário perde o ofício, o cristal que o guardou cresce e a primeira forma dele é a mão dela.
+- Vídeos do dev tratados em `tools/cutscene/grade_licao.py`; sons AC1–AC5. Uma frase só, no fim.
+- Ajustes do dev: a cena da lâmina se apaga antes de ela tocar a mesa (o som vem no escuro); ela e a do Lapidário viraram poucas poses paradas, com pincel, que só a luz mostra; a M11 toca bem ao fundo e se cala quando o fio é cortado.
+
+### Registro de jogo: tempo e mortes (23/12)
+- O jogo conta sozinho o tempo por sala e área, as mortes e as lutas de chefe (`PlayLog`, `GameManager.play_log`), dentro do save.
+- A cada save grava `relatorio_0N.txt` ao lado dele, para o testador mandar. O cartão do save no título mostra o tempo de jogo.
+- Teste: `tests/play_log_check.gd`.
+
+### Arte — últimas tiras (21/12)
+- **O Guardião anda de verdade:** chegou a 2ª metade do andar (G3b). O andar tem agora 8 quadros (duas linhas da folha,
+  `walk` + `walk_b`); antes a 1ª metade repetia em laço, com a mesma perna sempre na frente.
+- **Misericórdia própria contra o Carrasco (M1):** com a espada, o Vagante sobe no joelho do gigante, agarra o capuz e
+  crava a lâmina (linha 21 da folha, quadros 126–131; `tools/levels/vila/processar_misericordia_carrasco.py`). O
+  Carrasco usa `mercy_kind = carrasco`; o machado e as Lâminas, que não têm essa cena, usam a do Guardião
+  (`PlayerVisuals.MERCY_FALLBACK`). A folha da espada tem 22 linhas (a 20 fica vazia de propósito).
+- **Sombra do Eco desfazendo-se (SB8):** tira guardada em `assets/source/sombra/` para a Fase 3.
+- `processar_garra.py` agora mantém as linhas que vêm depois da "cling".
+
+### Visão das Ruínas refeita: a corrida do Veloz (22/12)
+- `data/cutscenes/visao_ruinas.tres` é outra: 7 planos quase sem texto, com os vídeos R1–R4 e os sons AR1–AR5 do dev, sem música.
+  Direção em `tools/cutscene/direct_visao_ruinas.gd`; tratamento dos vídeos em `tools/cutscene/grade_veloz.py`.
+- `VisionTrigger`: visão sem música cala o ambiente da sala e o devolve no fim (a cena tem silêncios).
+
+### Abertura sem texto (22/12)
+- **A intro do jogo é outra** (`data/cutscenes/intro.tres`): a história em 10 planos escuros, duas frases e o "Desperte.", sem música.
+- **O despertar da sala 0 sai do escuro:** só a brasa no preto, depois a cinza, e a luz do corpo se formando revela o cenário, com o
+  fundo por último. A brasa do "Desperte." termina no mesmo ponto da tela em que acende na sala. O despertar ficou 2,4 s mais longo.
+- `CutsceneLayer` ganhou deslize com hora marcada (`slide_at`, `slide_time`) e aceita vídeo gerado por IA (`video`).
+- Seis vídeos do dev na abertura (palma, rosto, ritual, queda, estátua, Vagante), tratados por `tools/cutscene/grade_videos.py`;
+  as silhuetas saíram. Sons próprios gravados pelo dev (AB1–AB13), preparados por `tools/audio/build_abertura.py`.
+
+### Última Vigília e a primeira cena animada (22/12)
+- **Elite da Vila, na Ponte Partida:** a Última Vigília, com a arte e os 8 sons do dev. Fica de costas até você chegar; corte segurado,
+  lanterna que faz o fogo correr pelo chão, e a lâmina acesa na metade da vida. Vencida, não volta, e deixa o **Olhar Faminto**.
+  Entrou no lugar de um Lanterneiro. Página nova nos Vestígios. Teste: `vila_vigilia_check.gd`.
+- **Intro, quadro 8, agora é animado:** um Vagante atravessa a Vila e as casas se fecham à passagem dele. As cutscenes aceitam
+  personagens em folha de quadros e cenários em camadas.
+
+### Cutscenes com som, ritmo e profundidade (22/12)
+- **Todo quadro soa:** a intro e as duas visões ganharam sons no instante do que acontece (cinzel, lembrança arrancada, oração,
+  portas batendo, coração acelerando, grito) e um fundo próprio de cada lugar. Os sons novos são sintetizados, provisórios.
+- **Ritmo:** o texto entra uma linha por vez, não mais letra a letra; o fundo se cala nos momentos certos.
+- **Impacto e profundidade:** trancos de câmera, tremores, névoa e luzes vivas; nas pinturas inteiras, o que está perto se mexe mais.
+- **Consertos:** a explosão da Chama só aparece no clarão (antes já estava na tela); os Colossos não caem mais em pleno dia claro;
+  três artes provisórias saíram de cima das pinturas da visão das Cavernas.
+
+### Âncora escondida da Vila (22/12)
+- Na **Capela da Lótus**, o fundo da câmara do sino é uma parede falsa: atrás dela, o refúgio da irmã que "subiu para a torre e
+  levou as velas", com uma Âncora. Serve à Ponte Partida e encurta a corrida até o Carrasco.
+- **Paredes falsas mais discretas, em todas as áreas:** o vão secreto tem agora a cor e a sombra da pedra em volta (antes
+  aparecia como um retângulo mais claro, muito visível no Porão e na Capela), a rachadura é mais fraca e as luzes de dentro só acendem ao abrir.
+- O mapa não mostra mais o vão das paredes falsas.
+
+### Pogo com o Machado (22/12)
+- **O golpe para baixo do Machado sai em 0,06 s** (era 0,22 s, o preparo dos outros golpes dele, que não mudam). Antes, no
+  fosso da sala 3, era preciso apertar 0,29 s antes de encostar; a espada aceita de 0,05 a 0,26 s. Agora ele aceita de 0,11 a 0,35 s.
+- `WeaponData.down_windup` e o teste `weapon_pogo_check.gd`: os 11 desafios de pogo do jogo passam com as três armas.
+
+### O Cálamo anda pelo mundo (22/12)
+- **Dentro das áreas, não na entrada:** na Vila, ao pé da torre do sino da Capela (V3); nas Cavernas, só no alto da Descida
+  Fria (K8). Folhas de papel no chão levam até ele (V2, V3, K4, K6).
+- **Vai embora:** ao descansar com o mapa comprado, ou depois de avançar muito (chefe vencido, 4 salas da Vila, 6 das
+  Cavernas), ou ao entrar em outra área. No lugar fica um bilhete; ele volta para a banca e vende o mapa que ficou para trás.
+- Enquanto ele está numa área, a banca do Santuário tem só um bilhete.
+- Mapas mais caros no Santuário: Vila 170 (120 na área), Cavernas 215 (150). A Promessa do Parry também vai para a banca.
+
+### Revisão das áreas prontas (22/12)
+- **Fronteiras:** na Fenda Leste (S4) nascem cristais que crescem até a porta das Cavernas; na Torre do Sino (S5), perto da
+  porta da Vila, a carroça, o barril e a lenha de quem fugiu. O jogador percebe a área nova antes de entrar.
+- `docs/01_game_design/revisao_areas_prontas.md`: o que cumpre, o que mudou, o que fazer com o Pântano e "se travar aqui, ele pode...".
+
+### Build mágica — o resto da família (22/12)
+- **Fôlego Arcano** (1 espaço): conjurar não gasta stamina. Cavernas, Descida Fria (K8), atrás de uma parede rachada.
+- **Coração de Eco** (3 espaços): magias +30% de dano e projéteis 25% maiores; golpes de arma −10%. Cavernas, Salão dos
+  Espelhos (K6): subida nova no alto da direita, que termina num vão que só se passa com pulo + dash.
+- **Promessa do Parry** (1 espaço): parry certo devolve 10 de mana. 400 de Eco, no Cálamo da Vila.
+- **Sede Voraz** (3 espaços, 7 / 14 / 26 de mana por golpe com a espada, não soma com a Sede) e **Eco Transbordante** (2 espaços, onda de
+  eco no golpe leve com a mana cheia): prontas, esperando o lugar delas em áreas futuras. As cinco estão na sala de teste.
+- **Voz Firme ficou de fora:** nossas magias saem na hora, e um golpe não tem o que interromper. O dev decide.
+- O espelho do Prisma devolve a magia com o dano reforçado pelas relíquias. Teste: `magic_family_check.gd`. Ícones provisórios (I4 a I8).
+
+### Build mágica — Âmbar Arcano (22/12)
+- Relíquia nova, 2 espaços, 700 de Eco na loja da Elowen: **cada Lasca que cura devolve também 20 de mana**. Cura
+  interrompida não devolve. Ícone definitivo do dev.
+- Ícones definitivos (dev) da Sede da Lâmina e da Prece Breve.
+
+### Música da visão das Cavernas (22/12)
+- A música depois do Cristal Vivo era alegre demais (veio em tom maior). Agora toca **"When Stone Meets Glass"** (dev), em
+  Lá menor: aperta quando o cristal cresce e se desfaz em "Ainda está guardando". Nos Extras, inteira e com a capa.
+
+### Âncoras seguras (22/12, apontado pelo dev)
+- **Laboratório (K4):** o Prisma atirava em quem levantava da Âncora. Foi para o degrau de trás da bancada (col. 74): ela
+  serve de cobertura, e ele só vê quem já subiu e passou do meio.
+- **Portões da Vila (V1):** a Mariposa e os dois Partidos também alcançavam a Âncora nova; ficaram perto do portão, e os Partidos têm limite de
+  patrulha (`patrol_range`, novo no `EnemyBasic`; antes andavam a rua inteira).
+- Teste novo `anchor_safe_check.gd`: em toda sala com Âncora, 40 s de jogo parado de cada lado, e ninguém ataca.
+
+### Vila — Âncora do Carrasco e beirais soltos (22/12, apontados pelo dev)
+- **Âncora:** saiu das Ruas de Lótus (V2), que é a sala da porta do porão, e foi para a rua dos Portões (V1), entre as
+  casas. A corrida até o Carrasco passou de ~22 para ~36 s jogando. Um dos Partidos da V2 foi para a V1.
+- **Beirais:** na V2 (Três Batidas) e no porão (V4), o beiral se apoiava no tile de cima da parede quebrável e ficava no ar
+  depois dela cair. A parede agora tem 2 tiles e a pedra de cima fica.
+- Testes: `breakable_walls_check.gd` (novo: nenhuma parede do jogo deixa beiral solto) e, no `boss_run_check.gd`, nenhuma
+  Âncora em sala com porta para uma arena.
+
+### Build mágica — Prece Breve (22/12)
+- Relíquia nova, 2 espaços, 900 de Eco na loja da Liriel: **todas as magias custam 25% menos mana** (o Dardo, 18 em vez de
+  24). A Âncora e a loja mostram o custo já com o desconto. Ícone provisório (I2 em `prompts_faltando.md`).
+- Na loja, relíquia mostra "Relíquia" em vez de "0 de mana".
+
+### Build mágica — Sede da Lâmina (22/12)
+- Relíquia nova, 2 espaços: **cada golpe de arma que acerta um inimigo devolve mana**. Espada: 4 no leve, 8 no pesado,
+  15 na misericórdia. Lâminas Gêmeas 3 / 6 / 15 e Machado 7 / 11 / 15, para render parecido por segundo de luta.
+- Uma vez por golpe, mesmo acertando vários; boneco de treino e Sombra do Eco não dão. A barra de mana brilha.
+- Fica no **Salão dos Espelhos** (Cavernas, K6), no fim do beco do Golem, atrás de uma parede rachada (dev: um pouco mais
+  para frente no jogo).
+- Ícone provisório, à espera do definitivo (I1 em `prompts_faltando.md`).
+
+### Vozes de todos os NPCs e ícone do Último Eco (22/12)
+- Elowen, Cálamo, Nara, Dália, Vigia, moradores da Vila e os Vagantes das Três Batidas agora murmuram, seis sons cada.
+  Dália, Vigia e moradores soam **abafados**, porque falam atrás de portas.
+- Ícone próprio do Último Eco (loja da Liriel e inventário): a figura ajoelhada dentro de uma chama.
+
+### Vestígios: objetivos, e a voz da Liriel (22/12)
+- A aba "Quem Eles Foram" agora se chama **Vestígios**, e cada inimigo tem um **objetivo** (vencer 30 Ocos, aparar 15
+  golpes do Partido...). Cumprido, abre uma segunda lembrança e uma segunda dica. A contagem vai para o save.
+- Vencer o Cristal Vivo garante a lembrança do Reflexo (antes dava para perdê-la para sempre).
+- **A Irmã Liriel tem voz:** seis murmúrios (`assets/audio/voz/liriel_1..6.wav`, `tools/audio/build_npc_voices.py`).
+
+### Fase 7A — Quem Eles Foram (22/12)
+- **O golpe de misericórdia revela a última lembrança do inimigo**, embaixo na tela, uma vez para cada um. Chefes, Prisma
+  Vigia e Reflexo falam ao cair.
+- Aba nova no inventário, **Quem Eles Foram**: vencer mostra figura, nome e área; ouvir a lembrança abre a frase e uma dica de luta.
+- A Elowen comenta quando as lembranças de uma área estão completas (Ruínas, Vila, Cavernas).
+- Frases longas na tela agora quebram em duas linhas (vale também para os Últimos Ecos e as Três Batidas).
+
+### Arte das Três Batidas e vozes dos NPCs (22/12)
+- Três Batidas com a arte e o som do dev: o Vagante batendo, percebendo e de pé; quatro figuras diferentes descansando na
+  Praça; cinco batidas gravadas que se revezam.
+- **Vozes dos NPCs:** a cada fala, um murmúrio numa língua inventada (`NpcVoice`). Pronto no jogo, mudo até os arquivos
+  chegarem (prompts VN1–VN8).
+
+### Fase 7D — Três Batidas, a quest de resgate (22/12)
+- Quatro **Vagantes perdidos** batem atrás de paredes (Ruínas, Vila, Criptas e Poço das Cavernas). O som e a poeira guiam;
+  de perto, "Bater" responde, ele abre por dentro, diz uma frase e vai para o Santuário. Golpes não abrem essas paredes.
+- Na Vila, as casas 4, 9, 12 e 21 têm número; a de quem foi achado fica com **uma janela acesa e um presente na porta**.
+- Na Praça do Santuário aparecem os que já chegaram.
+- Nichos escondidos nas Cavernas usam o material da rocha (antes sairiam rosa).
+
+### Fase 7B — As Velas da Liriel (22/12)
+- Ao lado do altar da Liriel, na Praça, há um degrau com 16 velas apagadas. **Cada Último Eco que você traz acende uma**,
+  ao chegar perto. Parado diante de uma vela acesa, a frase daquele Vagante aparece. Fica no save (`vela_<eco>`).
+- A Liriel comenta com 1, 4, 8, 12 e 16 velas (`data/dialog/liriel_velas_<n>.tres`).
+- Fase 7: propostas A, B e C aprovadas; a quest de resgate "Três Batidas" está escrita em `proposta_fase7.md`.
+
+### Últimos Ecos com a arte e os sons do dev (22/12)
+- **Figuras próprias** (E1–E4, `tools/art/build_last_echoes.py`): na Vila ele está de testa na parede do fundo e se vira;
+  nas Ruínas, sentado, aponta o caminho; nas Cavernas, oferece a corda. A figura ajoelhada fica para as próximas áreas
+  e virou o ícone, até o E5 chegar.
+- **Sons** (C19): a presença dele se ouve de perto (ajuda a achar o nicho), o suspiro ao se levantar e a batida do
+  coração quando a luz entra em você. As quatro frases foram aprovadas pelo dev.
+
+### Diretrizes HK, Fase 6 — vida nova e Últimos Ecos (22/12)
+- **Fórmula da vida:** o Vigor rende +20 até 20, +10 de 21 a 35 e +4 depois (`PlayerStats.vigor_hp`). Com o Vigor
+  inicial (12) a vida continua 340. Saves com Vigor acima de 20 perdem um pouco de vida.
+- **Último Eco:** o que ficou de um Vagante que parou no caminho, um vulto teal ajoelhado. Ao tocar, ele se levanta,
+  vira luz e entra em você: **+10 de vida máxima** e uma frase dele, sem pausar o jogo. Cada um tem o próprio espaço em
+  Objetos, no inventário, e vai no save (`stats.last_echoes`). Substitui o "Estilhaço de Casca" (4 pedaços = +40), que
+  o dev achou parecido demais com o Hollow Knight; o total de vida é o mesmo. Quem salvou com estilhaços não os leva.
+- **Os 4 primeiros lugares** (aprovados pelo dev): Ruínas sala 1, nicho no alto da parede (Garra); Santuário, com a
+  Liriel, por 800 de Eco para as velas; Vila V1, dentro da muralha (parede rachada); Cavernas K6, prateleira alta (pulo + dash).
+- A sala 1 das Ruínas ganhou 8 linhas de céu em cima. 
+- Teste novo: `tests/vitality_check.gd`.
+
+### Diretrizes HK, Fase 5 — corridas da Âncora até os chefes (22/12)
+- **Medido com um robô** (só o tempo andando; uma pessoa leva ~1,3x): Guardião 11 s, Carrasco 8 s, Cristal Vivo 10 s,
+  Lapidário 73 s na 1ª visita. A meta é 20 a 40 s jogando. Mudanças aprovadas pelo dev:
+  - **Ruínas:** a Âncora saiu da sala 7 e foi para o topo do Poço da Galeria (sala 6). 17,5 s com o atalho.
+  - **Atalho novo, a ponte que se solta** (`DropBridge`): na sala 7, duas lajes pendem no alto. Depois do 3º fosso,
+    [E] solta a corrente e elas descem sobre os fossos 2 e 3, para sempre. O 1º fosso continua pedindo o pogo.
+  - **Vila:** a Âncora subiu para o terraço do meio das Ruas de Lótus. 17,3 s até o Carrasco.
+  - **Cavernas:** a Âncora das Criptas (K5) foi para o Laboratório (K4) e serve aos dois chefes: 19,2 s até o Cristal
+    Vivo e 16,6 s até o Lapidário.
+- O bilhete do Cálamo sobre descansar antes do Guardião acompanhou a Âncora no mapa. Mapa do mundo refeito.
+- Teste novo: `tests/boss_run_check.gd` (falha se uma corrida sair da meta).
+- **Corrigido:** os sete Vagantes Partidos das salas da Vila ainda batiam 55 (valor antigo salvo dentro das salas); agora
+  batem 77, o da tabela aprovada (F2 comum). O `difficulty_check.gd` passou a conferir isso.
+
+### Diretrizes HK, Fase 4c — os perigos entram nas Cavernas, com a arte e os sons do dev (22/12)
+- **Arte definitiva** (P1, P2) dos cristais cortantes e do cristal que cai, e **sons próprios** (C18: aviso, queda,
+  quebra). Saíram os provisórios.
+- **Onde estão** (layout aprovado pelo dev): Galeria (K1), um que cai no degrau da entrada, lugar seguro para aprender;
+  Laboratório (K4), um sobre o Golem (dá para derrubar nele) e um no caminho das Criptas; Criptas (K5), cortantes no
+  chão da direita e um que cai na galeria alta; Espelhos (K6), um trecho curto de cortantes. Arenas de chefe sem perigos.
+- **Correção:** ao abrir uma sala, o cristal procurava o chão antes de a física do mapa existir, e cairia através dele.
+- O caixão das Criptas andou 2 blocos para a direita (encostava nos cristais). `cavernas_hazards_check` confere as salas.
+
+### Correção — preso à direita do altar, na Câmara da Visão (22/12)
+- Sala 9 das Ruínas: o altar do Dash tem 4 blocos de altura e o pulo sobe ~3,5. À esquerda há um degrau, mas quem caía
+  à direita não tinha por onde sair, nem com o Dash. Agora há um degrau de 1 bloco de largura desse lado. É estreito
+  de propósito: a saída (o beiral da direita) continua pedindo o Dash. Teste: `ruinas_v2_route_check` (sala 9).
+
+### Diretrizes HK, Fase 4b — perigos das Cavernas (22/12)
+- **Cristais cortantes** (`scenes/world/cutting_crystals.tscn`): os espinhos das Cavernas, em vermelho-alaranjado
+  (cor de perigo, diferente dos cristais teal do cenário). Mesma regra: dano da faixa, volta ao chão seguro, pogo.
+- **Cristal que cai** (`scenes/world/falling_crystal.tscn`, sugestão do dev): pende do teto; quando você passa
+  embaixo, treme 0,6 s (poeira e rachadura) e cai. Fere com um golpe comum da faixa, mata o inimigo que pegar e quebra
+  em lascas no chão. Volta ao descansar. Um golpe seu (o para cima) derruba na hora: dá para jogar em inimigos.
+- Arte e sons **provisórios** (os cristais teal recoloridos, sons de cristal de outros inimigos). Prompts da versão
+  definitiva (P1, P2, C18) em `docs/05_ai_handoffs/prompts_faltando.md`. Teste: `tests/cavernas_hazards_check.gd`.
+
+### Diretrizes HK, Fase 4a — dano dos perigos pela faixa e ponto de volta fixo (22/12)
+- Espinhos e fundo de abismo tiram **um golpe comum da faixa da área** (Ruínas 49, Santuário/Vila/Cavernas 77,
+  Pântano/Vale/Fortaleza/Cidade 120, Abismo 164) no lugar dos 85 fixos. A faixa vem da pasta da sala; dá para fixar
+  à mão (`tier` com `auto_tier` desligado, ou `hazard_damage`).
+- **`HazardRespawn`** (`scenes/world/hazard_respawn.tscn`): zona sobre um desafio de perigo com um ponto de volta
+  fixo antes dele, para o jogador não voltar a um lugar ruim no meio do desafio.
+
+### Correção — texto das lápides saindo da placa (22/12)
+- A placa de leitura tinha altura fixa: o texto da Glaive do Guardião e do aviso do Guardião passava da borda. Agora a
+  placa cresce na altura até caber (no máximo 560 px; se nem assim couber, a letra do texto diminui até 15). O
+  `lore_check` abre todos os textos de `data/lore/` e confere que cabem.
+
+### Diretrizes HK, Fase 3 — a Sombra do Eco luta (21/12)
+- **Morrer deixa a Sombra do Eco** no último chão seguro, com todo o Eco (mesmo 0; com o Rito do Alívio ela nasce
+  vazia). Ela dorme até você chegar a ~250 px, desperta e luta: **Corte de Cinza** (aviso de 0,7 s, a lâmina acende) e
+  **Avanço** (aviso de 0,5 s, atravessa você). Atravessa paredes, mas não sai de ~300 px de onde nasceu.
+- **Vida de 4 golpes leves** da arma equipada (3 pesados); dano de 50% de um inimigo comum da área. O parry desfaz o
+  golpe e a atordoa 0,8 s. Vencida, ela se desfaz em cinza e devolve o Eco.
+- **Enquanto ela existe, a mana máxima fica em 2/3**: a barra continua do tamanho cheio, com o último terço em vidro
+  rachado (arte SB9). Vencida, o máximo volta (a mana atual não enche). Descansar não tira a Sombra; morrer de novo
+  troca a Sombra (o Eco da antiga se perde).
+- Arte do dev (SB2–SB8) numa folha só: `tools/art/processar_sombra.py`. O quadrado provisório (`eco_shadow`) saiu.
+- `room_transition_check` volta a passar (esperava 2,3 s pela volta à Âncora; com a tela de carregamento leva ~2,4 s).
+
+### Testes — falhas antigas corrigidas (21/12)
+- `posture_check`: o Guardião agora começa ajoelhado e, ao acordar, levanta do joelho (PHASE_UP, `wake_time`), quando
+  ignora golpes; o teste golpeava nesse meio-tempo. Agora espera ele ficar de pé.
+- `cavernas_bosses_check`: a vida do Lapidário (920) e do Cristal Vivo (1800) subiu com as faixas de dano e o dano fixo
+  do teste não passava da metade. Agora o teste põe o chefe logo acima da metade e dá um golpe pequeno.
+
+### Correção — lápides das salas 0 e 1 (21/12)
+- As lápides do Leito de Cinzas e do Despertar não abriam: o texto delas tinha sido criado como diálogo
+  (`data/dialog/`), e a lápide procura em `data/lore/`. Os dois textos viraram `LoreData` ("Estela do Leito" e "Estela
+  dos Colossos"); o `lore_check` deixa de contar só 3 lápides.
+- **Sons novos do ElevenLabs (C14–C17):** golpe leve (3 alturas do mesmo som), pogo preciso e fraco, Mariposa (aviso,
+  mergulho e morte) e laje que vira (aviso, virar e, som novo, `slab_return` quando ela volta ao lugar). Volume igualado
+  ao dos antigos; o golpe leve e a morte da Mariposa ganharam menos do que a regra pedia, para não estourar. O
+  `audio_check` aceita som gravado ou de IA (nunca sintetizado) nos sons do player e da Mariposa
+  (`prompts_faltando.md`).
+- **Andar do Guardião, G3b refeita:** a 2ª metade agora segura a glaive na diagonal, como a 1ª (a emenda não pula mais).
+
+### Som — Extras e trilha sonora (21/12)
+- **Tela "Extras" no título:** a Trilha sonora do jogo, com a capa de cada música, o título, onde ela toca e o tempo. Escolher toca do começo; apertar de novo pausa e continua; no fim passa para a próxima. Esc/B volta.
+- **Primeira música gerada pelo dev:** "Longing in the Nave" (M0, tema do Eco; catedral em ruínas, 53 s), com a capa tirada do vídeo. Por enquanto só nos Extras.
+- **As Cavernas de Cristal ganharam música própria:** "A Well of Silent Glass" (M1). A introdução calma toca uma vez ao entrar; depois um laço de 78 s com 5 s de fusão na emenda (`tools/audio/build_music.py`). Antes as Cavernas usavam a música das Ruínas. Nos Extras, as músicas de área somem nos últimos 4 s.
+- **O Lapidário ganhou música própria em duas fases:** "Clash of Clockwork Steel" (M2, 144 BPM). Ao acordar, a introdução contida e a tensão crescendo (laço de 14 compassos); na metade da vida, a música entra na explosão **no próximo tempo forte** e repete até o fim do clímax (laço de 48 compassos). Antes ele usava a fase 1 do Guardião. `CavernasBossMusic` ganhou `bar_offset` (onde cai o tempo forte) e `phase2_fade`.
+- **O Cristal Vivo ganhou música própria em duas fases:** "Liturgy of the Pierced Light" (M3, 120 BPM). Fase 1: coro grave, órgão e taikos (laço de 30 compassos, com a respiração antes da explosão); na fase 2 entra a parte intensa no próximo tempo forte (laço de 33 compassos, sem o final calmo). Antes ele usava as músicas do Guardião.
+- **O Carrasco ganhou música (muda a decisão de 18/12):** "The Chainbound King" (M4). Ao acordar, a marcha lenta e a marcha (laço de 27 s); na metade da vida, quando ele solta a corrente, entra a parte brutal (laço de 39 s, com a pausa seca antes da última investida). As correntes continuam por cima. Ele agora usa o mesmo nó de música dos chefes das Cavernas.
+- **Música do Pântano pronta:** "Beneath the Dripping Bough" (M5, 66 BPM). Laço de 84 s, emendado onde o ritmo e o timbre repetem os do começo (96 batidas depois), com 3 s de fusão. A área ainda não está na master: o id `pantano` já existe no `AudioManager` e a música já toca nos Extras.
+- **Música do Vale pronta:** "Beneath Withered Crowns" (M6, 72 BPM). A introdução cresce uma vez (0–41 s); depois um laço de 77 s cujas pontas ficam a 96 batidas uma da outra, com 3 s de fusão. O id `vale` já existe no `AudioManager`; a área ainda não está no repositório. Nos Extras, com capa provisória (o vídeo não tinha capa).
+- **Som de pegar item (S1) gerado pelo dev:** o gerador devolveu uma faixa de 57 s; recortado o único ataque com brilho de sino (8,08 s), sem o grave do tambor e com decaimento de 0,75 s (`tools/audio/build_ia_sfx.py`). O som antigo continua só na recarga da lasca de âmbar.
+- **Som de pegar item (S1) definitivo, do ElevenLabs:** um sino de vidro redondo e quente (~300 Hz, quase o Ré do tom do jogo) que toca e some em 0,95 s. Substitui o recorte provisório da faixa do Gemini.
+- **Som de item importante (S2) novo, gerado pelo dev no ElevenLabs e aprovado:** um baque fundo de livro fechando numa catedral e cristal com cordas graves subindo e sumindo na reverberação (6,5 s). Toca na tela de item e no desafio dos sinos.
+- **Som de queimar âmbar na Âncora (S5), do ElevenLabs:** um sopro que cresce enquanto o âmbar voa, o fogo pegando com estalos de brasa no instante da ignição e a chama assentando (2,8 s).
+- **Som de nova arma (S4), do ElevenLabs:** puxar o machado da pedra agora tem som próprio: um estalo no "Puxar", a lâmina raspando na pedra e, quando ela sai, uma batida metálica e o anel da lâmina sumindo (1,85 s). Antes eram o preparo do ataque forte e a parede quebrando. A pedra treme 0,8 s (era 0,7) para a batida cair junto com o machado saindo.
+- **Som de nova habilidade (S3) novo, do ElevenLabs:** inspiração lenta, coro sem palavras e vidro que sobem e somem (12,4 s). Ao fechar a tela da habilidade, o som desce em 2,5 s (`AudioManager.fade_sound`), para o ápice não tocar alto por cima do jogo. A outra versão que o dev gostou (com um baque grave enorme) ficou guardada para um momento grande (`audio_bible.md`, seção 2.4).
+- **Som de descansar na Âncora (S6), do ElevenLabs (2ª tentativa):** o joelho batendo na pedra, um suspiro cansado e um coro sem palavras que cresce enquanto a chama incha e some no fogo baixo (4,2 s). A 1ª tentativa só tinha o coro.
+- **Som de recuperar o Eco (S7), do ElevenLabs:** ao encostar na Sombra, o fim de um sopro de vidro, um baque grave no peito e um tom de vidro frio sumindo (2,9 s).
+- **Som de curar (S9), do ElevenLabs:** a lasca de âmbar estala e se esfarela (1 s), por cima do tom quente que já existia (um pouco mais baixo). O arquivo novo não trouxe o tom quente.
+- **Som da lasca de âmbar recarregada (S8):** o ElevenLabs só devolveu bipes; o som foi montado com pedaços já aprovados: o estalo e o crepitar do fogo pegando (S5) e o sino quente de pegar item (S1) uma quinta acima, curto (0,55 s). Deixou de usar o som de pegar item antigo.
+- **A visão das Cavernas ganhou música:** "Beneath the Still Stone" (M11, 2ª tentativa): cordas e vidro que escurecem e terminam numa nota aguda sozinha, que cai em "Ainda está guardando". Toca uma vez só; no fim volta a música das Cavernas. Também nos Extras.
+- **Últimos sons do ElevenLabs:** o Guardião ganhou o preparo (pedra rangendo) e a energia (vidro subindo); o golpe no ar veio grave de novo e foi montado com o golpe forte do Vagante uma quarta abaixo. Menus com sons novos: tique de pedra ao andar, tom de vidro ao confirmar, pergaminho ao abrir o diário e um "voltar" que desce (montado). Os chefes e inimigos ganharam voz por cima do preparo: Carrasco (esforço e morte nova), Lapidário (chiado de vidro), Cristal Vivo (despertar e troca de fase), Eco Retido (sopro invertido que chega ao máximo no corte) e Golem. As duas vozes da Sombra do Eco ficam guardadas para quando ela lutar.
+- **Novo documento `docs/05_ai_handoffs/prompts_faltando.md`:** só os prompts do que ainda falta gerar, prontos para copiar: sons do Guardião (G1, G2, G4), interface (U1–U4), vozes (V1–V6) e três tiras de imagem (2ª metade do andar do Guardião, a Sombra se desfazendo, a misericórdia contra o Carrasco).
+- **A abertura ganhou música:** "Kingdom of Stilled Stone" (M15), suave e melancólica, toca uma vez com a cena "Houve um tempo em que nada se perdia…". Ela entra 1,9 s depois do começo para que a volta forte, depois de um respiro, caia no clarão da Chama se partindo; no "Desperte." ela já quase sumiu. Também nos Extras, com capa.
+- **Música nova do Guardião:** "Oath of the Stone Guard" (M14, 105 BPM) troca "Laments of the War". Fase 1: a introdução grave (tambores, coro baixo) toca uma vez e depois a parte que cresce, em laço. Fase 2: quando ele ajoelha, no tempo forte do próximo compasso entra a parte cheia (cordas, tambores, coro subindo), num laço de 12 compassos. Também nos Extras, com capa.
+- **Música nova no Santuário:** "Beneath the Stone Hearth" (M13, 60 BPM) troca "Cathedral in the forest". Harpa, cordas e coro baixo, abrigo com tristeza antiga; a introdução (36 s) toca uma vez e depois um laço de 61 s. No mesmo volume da antiga, por baixo do vento. A parte mais cheia (112–142 s) só na versão inteira, nos Extras, com capa.
+- **Música nova nas Ruínas:** "Where Giants Slept" (M12) troca "Ruinous Laments". Textura calma e contínua, sem picos; a introdução toca uma vez e depois um laço de 73 s. Fica baixa, por baixo do vento e dos sussurros, como a antiga. Também nos Extras, com capa.
+- **A visão das Ruínas ganhou música:** "Letters to a Buried King" (M10, Ré menor). Começa terna com harpa e cordas; a explosão cai junto com "...e gritou com todas as bocas que lembrava"; depois baixa nos quadros de luto e some com a cena. Toca uma vez só (sem laço) e, quando a visão acaba (ou é pulada), a música das Ruínas volta. Também nos Extras, com capa.
+- **A tela inicial ganhou música própria:** "Iron Toll in the Twilight" (M9, 60 BPM): violoncelo com o tema do Eco, sino de ferro rachado e harmônica de vidro, por cima do vento das Ruínas. A introdução (38 s) toca uma vez e depois um laço de 61 s. Ao começar o jogo nas Ruínas, o vento continua sem emenda e só a música troca. Também nos Extras, com capa.
+- **Guardião com sons novos, do ElevenLabs:** golpe no chão (estrondo de pedra), onda de choque (ronco com pedras chacoalhando), troca de fase (rugido da casca rachando), afundar no chão e morte (o gigante desabando). Preparo, golpe no ar e carregar energia esperam uma 2ª geração.
+- **Sons de combate novos, do ElevenLabs (C1–C13):** pulo, aterrissar (e a aterrissagem pesada, mais grave), esquiva, aparar, aviso do golpe que não se apara, preparo/golpe/acerto do ataque forte, postura quebrada, conjurar, parede falsa desabando e porta de pedra. Cada um cortado para o momento forte cair na hora da ação e com o volume igualado ao som antigo. A parede falsa agora traz o próprio entulho; os cristais pequenos que quebram (`BreakableProp`) ganharam o id `crystal_break`, com o estrondo antigo. Misericórdia, acerto da magia, morte e volta do espinho entraram na 2ª geração: estocada com estalo de pedra; baque com cacos de vidro; suspiro, corpo caindo e cinzas se esfarelando (5,7 s); e o sopro de volta com o pé tocando o chão na hora em que o Vagante reaparece.
+- **Extras tocam a música inteira** (`assets/audio/music/extras/`), como o dev ouviu ao gerar; o jogo usa os cortes em laço.
+- O menu do título ficou mais baixo (6 botões com save) para caber na tela; os botões de lista com placa compacta voltam à placa compacta ao perder o foco.
+
 ### Frentes em paralelo (17/12): cada branch escreve só na sua seção
 #### Santuário (`feat/santuario-polish`)
 - **A chama da Âncora principal refeita**: o foguinho pequeno da Praça virou um fogo feito no código (shader com ruído: base dourada, corpo teal do eco, miolo claro, duas camadas que não se repetem), com halo que pulsa, brasas subindo, uma luz que treme no cenário e o crepitar do fogo baixinho por perto. Aparece, some e cresce no descanso como antes. **Som do Santuário**: um vento aberto por baixo do vento de sempre e pássaros bem longe no céu da Praça (sons CC0, ver CREDITS.md).
@@ -68,6 +444,13 @@
 
 ### Added
 - **Sala 7 das Ruínas (Âncora do Colosso) revisada:** no fim da sala, sobre o antigo poço, um **piso selado com runas** (`SealedFloor`, `scripts/world/sealed_floor.gd`): pisar ou dar pogo nele mostra "Runas firmes: o golpe não basta" e a pedra responde, mas não quebra (o pogo quica; `required_ability = &"queda_colosso"` já preparado, por enquanto nunca abre; o atalho para a sala 3 continua fechado). **Antessala do chefe** (colunas 58–64): luz fria azulada, cinza caindo, entulho e armas quebradas cravadas no piso (`BrokenWeapons`) e um tremor leve na entrada, uma vez por visita (`TremorZone`). **Combate:** uma Mariposa paira sobre o fosso 2 e o Oco do bloco alto foi para a coluna 39, longe da beirada da queda (nenhum inimigo a menos). **Segredo:** a beirada alta à esquerda (sobe-se do degrau de pedra) encosta numa parede falsa; atrás, num nicho, uma lápide com o aviso sobre o Guardião (`data/lore/ruinas_guardiao_aviso.tres`), sem luz nem brilho entregando. **Marco:** o rosto de um colosso meio enterrado no bloco alto, no fundo.
+- **Sala 8 das Ruínas (Arena do Guardião) revisada:** a luta e os números do chefe são os mesmos; muda o que está em volta. **Entrada:** o Guardião começa **ajoelhado entre as duas estátuas**, parado, em cor de pedra, com poeira caindo dele ("ele não dorme, só espera"). Ele nota o player de longe, mas só **levanta quando o player chega a 300 px**: dá para vê-lo ajoelhado na tela antes. Ao acordar: tremor, a pedra vira armadura com um clarão teal, ele levanta (1,4 s, sem golpe e sem levar dano) e a barra de chefe aparece. **Tranca:** uma grade de ferro desce na porta da esquerda quando ele acorda e sobe quando ele cai (a mesma do Carrasco, `VilaArenaGate`); se o player morre, a sala volta aberta. **Arena que reage** (`GuardiaoArena`, só visual e som): o chão tem um medalhão de runas gasto e riscos de lâmina (`ArenaFloorMarks`); quando a investida acaba na parede, as lajes das correntes tremem e cai poeira do teto; na **fase 2** o céu escurece, começa a cair cinza e os olhos das estátuas acendem teal. **Depois da vitória:** a cinza para, o céu clareia, o estandarte do meio cai, um facho de luz entra pela fresta do teto e a **glaive do Guardião** desce e se crava no centro da arena ("Ler": `data/lore/ruinas_glaive_guardiao.tres`, rascunho). Voltando à sala, ela está assim, quieta. **Teaser:** uma sacada quebrada no alto da parede direita (linha -5; subiu da -3 porque dava para chegar quicando no Guardião) com um **Fragmento de Memória**, à vista e alcançável só com o **Pulo Duplo** (Pântano).
+- **Repaginada do som, etapa S1 (pedido do dev):** a **bíblia de som** (`docs/03_art_animation/audio_bible.md`) com o levantamento de todos os sons (62 de 84 eram sintetizados, vários reaproveitados entre inimigos e chefes), a identidade por área e por inimigo, regras para inimigo novo e as etapas S1–S5; e os **prompts** de música para o Gemini (tema do Eco, Cavernas, Lapidário, Cristal Vivo, Carrasco, Pântano e Vale) e de efeitos para IA (cerimônias e vozes de chefe) em `docs/05_ai_handoffs/prompts_audio.md`. **Cada inimigo e chefe da Vila e das Cavernas agora tem os próprios sons**, montados de gravações CC0 (`tools/audio/build_rec_enemies.py`): o Vagante Partido treme a lâmina no preparo; o Lanterneiro destampa e acende o frasco, que quebra em vidro e fogo; o Carrasco bufa, racha a pedra e tem despertar e morte próprios; o Eco Retido suspira e o eco do corte é o mesmo som, abafado e invertido; o Prisma carrega um tom de vidro que sobe; o Golem range e desmorona; o Reflexo estilhaça; o Lapidário saca e corta com lâminas finas; o Cristal Vivo desperta, racha na troca de fase e se desfaz em cascata de vidro; a Mão de Cristal range antes de bater. Ninguém morre mais com o som do Oco, e o Guardião e o Carrasco deixaram de tocar a morte do Oco por baixo da deles. O `audio_check` confere isso.
+- **Cura híbrida (Fase 2 das diretrizes Hollow Knight):** cada Lasca de Âmbar agora cura **30% da vida máxima** (102 no começo, antes 150) e leva **0,9 s** (antes 0,45 s; a animação acompanha). E as lascas **voltam lutando**: todo dano causado a inimigos enche a próxima lasca gasta (15 golpes leves da espada = 1 lasca, contado em dano, então vale igual para machado e lâminas; magia conta metade; parry dá um golpe de bônus; o golpe de misericórdia conta inteiro). Um tubinho de âmbar ao lado das lascas, na HUD, enche enquanto você bate e pisca com um som quando a lasca volta. Boneco de treino, sinos e paredes não contam. A carga passa de sala e some ao descansar. Teste novo: `tests/amber_charge_check.gd`.
+- **Dano por faixa (Fase 1 das diretrizes Hollow Knight):** cada inimigo declara a faixa da área (`tier`: F1 Ruínas, F2 Santuário/Vila/Cavernas...) e o papel (`threat`: fraco, comum, forte, chefe), e o dano dele sai da meta de **golpes para morrer**. Nova tabela `DifficultyTiers` (`scripts/systems/difficulty_tiers.gd`) e `CombatCalculator.enemy_damage(faixa, classe, peso)`. Ruínas: Oco 40 → 49, Mariposa 30 → 38 (Guardião sem mudança). Vila e Cavernas (F2) bem mais perigosas: Partido 77, Lanterneiro 77 (frasco 61), Carrasco 83–110, Eco Retido 77/61, Prisma 61/46, Golem 92/55, Reflexo 77, Lapidário 55–110, Cristal Vivo 74–92; as mariposas da Vila dão 58. Tabela completa na seção 4.6 das diretrizes. Teste novo: `tests/difficulty_check.gd`.
+- **Diretrizes "Hollow Knight"** (`docs/01_game_design/diretrizes_hollow_knight.md`, decisões do dev em 21/12): o que faz o HK ser amado, pilar por pilar, e como entra no Ecos do Abismo. Inclui a meta de **golpes para morrer** por faixa do jogo e o dano-alvo dos inimigos (com a auditoria dos atuais), a **cura híbrida**, a **Sombra do Eco que luta**, as **corridas até o chefe**, os **perigos** por área (com os cristais que caem), a **vida com retorno menor** e os **Fragmentos de Casca**, checklists de sala, inimigo, chefe e área, e o plano em 7 fases (no backlog). Ligado ao `CLAUDE.md`, ao `chat_protocol.md`, aos prompts dos chats do Pântano e do Vale e ao GDD (4.1, 7.1, 7.4). **Prompts de arte da Sombra do Eco** em `docs/05_ai_handoffs/prompts_arte_sombra.md`. Depois, mais pesquisa (entrevistas da Team Cherry, análises de mapa, chefes, movimento e trilha): pilares 1.16–1.26 (controle total, mundo que se anuncia, liberdade para não travar, confiar no jogador, ataques legíveis, chefes reativos × proativos, escala, música com temas que voltam, "Escuta", recompensas que se encaixam, fim de jogo), a **build mágica** (seção 13: Sede da Lâmina e a família de Memórias de apoio à magia) e a lista de referências.
+- **Sala 9 das Ruínas (Câmara da Visão) revisada:** **Altar do Colosso Veloz:** o bloco liso virou um altar com degrau, com runas entalhadas (a do avanço, ">>" num anel) que acendem em teal quando o player chega perto (`ColossoAltar`). O Dash fica no topo. **Visão no lugar certo:** ela não toca mais na entrada; toca quando a tela de "Nova habilidade" do Dash fecha (a memória vem com o poder). No fim da visão, os olhos da estátua acendem e um **eco do Colosso** faz o pulo + dash do altar até o beiral da direita, mostrando o caminho. **Subida que ensina:** do chão o beiral da direita (linha 0) é alto demais; do altar, só com pulo + dash (vão de 7). Errar só faz cair no chão. Depois, um beiral de uma via sobe ao poço do Santuário (linha -3; quem desce do Santuário pousa nele). **Segredo:** um beiral alto na parede esquerda (linha -2), a 5 tiles do altar e 2 linhas acima, só com pulo + dash; nele, uma parede falsa com o véu de tijolos e, atrás, a lápide "Marcas de Corrida" (`data/lore/ruinas_corrida_colosso.tres`, rascunho). `VisionTrigger` ganhou `starts_on_touch`/`play()` e `AbilityPickup` o sinal `ceremony_finished`.
+- **Cavernas K5 (Criptas): dava para ficar preso no chão da direita.** Quem descia da cripta 3 para o chão da direita só podia seguir pelo poço do chefe (a cripta tem 6 tiles; o pulo, 3,5). Uma cripta empilhada nova (cols 36–38, 3 tiles) encostada nela deixa voltar em dois pulos. O depósito de Eco da K5, que estava enterrado na cripta 2, foi para cima dela. O `cavernas_route_check` agora faz a volta.
 - **Arco do Cálamo, etapas 1 e 2 (as marcas da Lira)**: um círculo com uma flecha, riscado na pedra, na **sala 9 das Ruínas** (na pedra do pedestal, a flecha aponta para o poço de luz) e no **fundo da Fenda Leste** (na parede, depois de onde ele voltou). Com E ("Olhar") a marca fica no save. Depois do aprofundamento, o Cálamo fala de cada marca achada, na ordem, e anota o lugar no mapa dele ("Ela passou daqui. Eu não." / "Ela foi mais um pouco. Só um pouco."). Quem achou a marca antes não perde nada. Teste novo: `tests/lira_marks_check.gd`.
 - **Fenda Leste revisada e o pergaminho na Torre do Sino** (pedido do dev): o **Pergaminho Selado** saiu do fundo da Fenda e fica agora na **Torre do Sino**, no lance logo depois do vão que pede o Dash, com velas acesas ao lado (um escriba do Conclave o largou com pressa). Quem já tinha pego não vê outro. Na Fenda, o **alçapão** do teto finalmente aparece: a placa "Não abre deste lado" falava de uma porta fora da tela; agora a câmera sobe um pouco embaixo dele e a laje com o selo da Lótus fica à vista. A Fenda continua como teste de Dash, com beiradas quebradas e vento subindo do fundo. A Elowen comenta que o pergaminho "veio da torre".
 - **Arco da Elowen, etapas 1 e 2 (preparadas)**: as falas do pedido do frasco, a reação à água e as conversas do frasco guardado, os itens e a água parada (`StillWater`) estão prontos, mas a água fica no **Pântano** (fonte da velha academia dos Oráculos) e o pedido só entra no jogo quando a área existir. A sala 7 das Ruínas **continua fechada** (a reabertura de 17/12 foi desfeita). O construtor de salas aceita `ONLY_ROOMS` para gerar só algumas.

@@ -24,11 +24,11 @@ enum AiState { PATROL, CHASE, TURN, WINDUP, SLAM, STUCK, SHAKE_WINDUP, SHAKE }
 @export var windup_time: float = 0.12
 @export var slam_active_time: float = 0.1
 @export var stuck_time: float = 1.4
-@export var attack_damage: int = 78
+@export var attack_damage: int = 92
 @export var pogo_limit: int = 2
 @export var shake_windup: float = 0.4
 @export var shake_active_time: float = 0.12
-@export var shake_damage: int = 36
+@export var shake_damage: int = 55
 ## Abaixo disto (px acima dos pés) o golpe conta como vindo de cima (pogo).
 @export var pogo_height: float = 44.0
 
@@ -42,6 +42,8 @@ enum AiState { PATROL, CHASE, TURN, WINDUP, SLAM, STUCK, SHAKE_WINDUP, SHAKE }
 
 var ai_state: AiState = AiState.PATROL
 var target: Player = null
+## Som da maça no chão (o Golem Espelhado troca).
+var slam_sound: StringName = &"golem_slam"
 var _pogo_count: int = 0
 var _attack_offset: Vector2
 var _wall_target: Vector2
@@ -49,6 +51,7 @@ var _ledge_offset: Vector2
 
 func _ready() -> void:
 	super._ready()
+	state_sounds = { AiState.WINDUP: &"golem_windup", AiState.SHAKE_WINDUP: &"golem_windup", AiState.SHAKE: &"golem_shake" }
 	_attack_offset = attack_shape.position
 	_wall_target = wall_ray.target_position
 	_ledge_offset = ledge_ray.position
@@ -97,6 +100,7 @@ func _set_state(state: AiState) -> void:
 		return
 	ai_state = state
 	ai_state_changed.emit(state)
+	play_state_sound(state)
 
 func _start(state: AiState, time: float) -> void:
 	velocity.x = 0.0
@@ -118,7 +122,7 @@ func _on_state_timer_timeout() -> void:
 			attack_hitbox.monitoring = true
 			_start(AiState.SLAM, slam_active_time)
 			GameFeel.shake(3.0, 0.15)
-			AudioManager.play(&"hit_stone", global_position)
+			AudioManager.play(slam_sound, global_position)
 		AiState.SLAM:
 			attack_hitbox.set_deferred("monitoring", false)
 			_start(AiState.STUCK, stuck_time)

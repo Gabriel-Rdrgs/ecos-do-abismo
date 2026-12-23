@@ -42,13 +42,22 @@ const IMMUNE_SPARK := Color(0.55, 0.55, 0.58, 0.85)
 @export var fade_on_death: bool = true
 ## Som da morte (id do AudioManager): cada inimigo pode ter o seu.
 @export var death_sound: StringName = &"enemy_death"
+## Som ao entrar em cada estado da IA (estado -> id do AudioManager). Cada inimigo preenche o seu
+## (bíblia de som: ids próprios, nunca os de outro inimigo). Quem chama: _set_state de cada filho.
+var state_sounds: Dictionary = {}
 ## Abismo e espinhos matam na hora (decisão de 15/12). O chefe liga isto: a arena é dele.
 @export var immune_to_hazards: bool = false
+## Faixa da área e papel deste inimigo (diretrizes HK, seção 4). O dano dele sai da tabela:
+## CombatCalculator.enemy_damage(tier, threat, peso). tests/difficulty_check.gd confere.
+@export var tier: DifficultyTiers.Tier = DifficultyTiers.Tier.F1
+@export var threat: DifficultyTiers.Threat = DifficultyTiers.Threat.COMMON
 
 @export_group("Parry")
 ## Fração da postura máxima que um parry tira (1 = quebra na hora; o chefe usa ~1/3).
 @export_range(0.0, 1.0) var parry_posture_ratio: float = 1.0
 @export_group("Golpe de misericórdia")
+## Quem ele foi (id em FallenMemories; vazio = não entra na aba "Vestígios").
+@export var memory_id: String = ""
 ## Qual cena o player toca ("mercy_" + tipo) e qual reação este inimigo toca.
 @export var mercy_kind: StringName = &"oco"
 ## Distância do player até o inimigo durante a cena (o inimigo é posto lá).
@@ -259,6 +268,7 @@ func receive_parry() -> void:
 	if is_dead or _ignores_hits():
 		return
 	parried.emit()
+	FallenMemories.on_parried(memory_id)
 	if posture == null:
 		_on_parried()
 		return
@@ -366,6 +376,7 @@ func _on_mercy_survived() -> bool:
 ## Golpe de misericórdia: o golpe mais pesado do jogo (congela mais, treme mais, faísca dupla).
 func _mercy_feedback() -> void:
 	mercy_struck.emit()
+	FallenMemories.on_mercy(memory_id)
 	AudioManager.play(&"mercy_strike", global_position)
 	GameFeel.hitstop(0.18)
 	GameFeel.shake(9.0, 0.35)
@@ -383,6 +394,7 @@ func _die() -> void:
 		visual.modulate = Color(1, 1, 1, 0.4)
 	_on_died()
 	died.emit()
+	FallenMemories.on_defeated(memory_id)
 	AudioManager.play(death_sound, global_position)
 	GameFeel.hitstop(0.08) # o golpe final pesa um pouco mais
 	GameFeel.shake(4.0, 0.18)
@@ -445,3 +457,9 @@ func stop_hold_tremor() -> void:
 	_hold_tween.kill()
 	_hold_tween = null
 	visual.position.x = _hold_origin_x
+
+## Toca o som do estado (se houver um em `state_sounds`).
+func play_state_sound(state: int) -> void:
+	var id: StringName = state_sounds.get(state, &"")
+	if id != &"":
+		AudioManager.play(id, global_position)

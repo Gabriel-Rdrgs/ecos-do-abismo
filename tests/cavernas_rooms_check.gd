@@ -76,7 +76,7 @@ func _check_inside_free(room: Node, scene: String) -> void:
 func _check_traps() -> void:
 	var k1: Node = load(DIR + "cavernas_01_galeria.tscn").instantiate()
 	check(k1.has_node("TravaLisa"), "K1: a chaminé tem parede lisa (Garra)")
-	check(k1.has_node("Decor/LugarCalamo"), "K1: lugar do Cálamo no começo da área")
+	check(not k1.has_node("Calamo"), "K1: o Cálamo não fica na entrada da área")
 	k1.free()
 	var k2: Node = load(DIR + "cavernas_02_mina.tscn").instantiate()
 	check(k2.has_node("PortaoDeCristal") and k2.has_node("TrancaDaArena"), "K2: portão de cristal e a tranca da arena")
@@ -89,9 +89,10 @@ func _check_traps() -> void:
 	var k4: Node = load(DIR + "cavernas_04_laboratorio.tscn").instantiate()
 	check(k4.has_node("TravaCristal"), "K4: cristal grosso (Investida)")
 	check(k4.has_node("Decor/LugarNara"), "K4: lugar da Nara")
+	check(k4.has_node("Checkpoint"), "K4: Âncora (serve ao Cristal Vivo e ao Lapidário)")
 	k4.free()
 	var k5: Node = load(DIR + "cavernas_05_criptas.tscn").instantiate()
-	check(k5.has_node("Checkpoint") and k5.has_node("Escuro"), "K5: Âncora e o escuro (Lamparina)")
+	check(not k5.has_node("Checkpoint") and k5.has_node("Escuro"), "K5: o escuro (Lamparina), sem Âncora (ela está na K4)")
 	k5.free()
 	var k6: Node = load(DIR + "cavernas_06_espelhos.tscn").instantiate()
 	check(k6.has_node("Decor/LugarElowen") and k6.has_node("TravaEspelho"), "K6: lugar da Elowen e o teto espelhado")
@@ -158,7 +159,7 @@ func _check_echo_crystals() -> void:
 ## NpcSpot cria o NPC de quem estiver na lista dele, então o id do lugar não pode ser o de um NPC do Santuário
 ## (com "elowen", a Elowen da biblioteca aparecia no Salão dos Espelhos desde o começo).
 func _check_npc_spots() -> void:
-	var expected := {"cavernas_01_galeria.tscn": &"calamo", "cavernas_04_laboratorio.tscn": &"nara",
+	var expected := {"cavernas_04_laboratorio.tscn": &"nara",
 		"cavernas_06_espelhos.tscn": &"elowen_espelhos", "cavernas_08_descida.tscn": &"calamo_descida"}
 	for scene: String in expected:
 		var room: Node = load(DIR + scene).instantiate()

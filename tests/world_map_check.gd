@@ -45,7 +45,7 @@ func _check_data() -> void:
 	for i in mini(saved_rooms.size(), fresh_rooms.size()):
 		var a: Dictionary = saved_rooms[i]
 		var b: Dictionary = fresh_rooms[i]
-		if a["scene"] != b["scene"] or a["origin"] != b["origin"] or a["size"] != b["size"] or a["cells"] != b["cells"]:
+		if a["exits"] != b["exits"] or a["marks"] != b["marks"] or a["anchors"] != b["anchors"] or a["scene"] != b["scene"] or a["origin"] != b["origin"] or a["size"] != b["size"] or a["cells"] != b["cells"]:
 			same = false
 	check(same, "world_map.tres atualizado (se falhar: rode tools/map/build_world_map.gd)")
 	builder.free()
@@ -77,10 +77,10 @@ func _check_visits() -> void:
 	check((gm.get("mapped_rooms") as Array).has(PRACA), "as passadas a limpo também")
 
 	var inv: Node = current_scene.find_children("InventoryScreen", "", true, false)[0]
-	inv.call("open", current_scene.get_node("Player"), 3) # Habilidades, a aba antes do Mapa
+	inv.call("open", current_scene.get_node("Player"), 4) # Vestígios, a aba antes do Mapa
 	await process_frame
 	var map: Node = inv.get("map_panel")
-	check(inv.get_node("Inventory").visible and not map.visible, "o inventário abre na aba pedida (Habilidades)")
+	check(inv.get_node("Inventory").visible and not map.visible, "o inventário abre na aba pedida (Vestígios)")
 	var ev := InputEventAction.new()
 	ev.action = &"switch_item"
 	ev.pressed = true
@@ -110,7 +110,40 @@ func _check_visits() -> void:
 		var p1: Vector2 = map.call("to_view", Vector2(r["origin"]) + Vector2(r["size"]) * 32.0)
 		all_in = all_in and Rect2(Vector2.ZERO, view).grow(1.0).encloses(Rect2(p0, p1 - p0))
 	check(all_in, "zoom \"mundo\": todas as salas do mapa cabem na tela (Ruínas e Santuário)")
+	_check_marks(gm, map)
 	map.call("set_zoom", 0, false)
 	map.call("close")
 	await process_frame
 	check(not paused, "fechar o mapa despausa o jogo")
+
+
+## Marcas do mapa do Cálamo: passagens por onde ainda não se foi, travas e Âncoras; os segredos ficam de fora.
+func _check_marks(gm: Node, map: Node) -> void:
+	var data: Resource = map.get("data")
+	var room := func(scene: String) -> Dictionary: return data.call("room", scene)
+	var limiar := "res://scenes/world/ruinas/ruinas_03_limiar.tscn"
+	var visited: Array = gm.get("visited_rooms")
+	var targets := func(scene: String) -> Array: return (map.call("unexplored_exits", room.call(scene)) as Array).map(func(e: Dictionary) -> String: return e["target"])
+	var salao := "res://scenes/world/ruinas/ruinas_04_salao.tscn"
+	check((targets.call(limiar) as Array).has(salao), "sala visitada: a passagem para onde ainda não se foi aparece")
+	visited.append(salao)
+	check(not (targets.call(limiar) as Array).has(salao), "passou por ela: a marca some")
+	check((targets.call("res://scenes/world/ruinas/ruinas_05_corredor.tscn") as Array).is_empty(), "sala não visitada não mostra passagens")
+	var locks := func(scene: String) -> Array: return map.call("shown_marks", room.call(scene))
+	check((locks.call(limiar) as Array).size() == 1, "a porta trancada do Limiar aparece")
+	(gm.get("collected_items") as Array).append(limiar + "::" + str(((locks.call(limiar) as Array)[0] as Dictionary)["path"]))
+	check((locks.call(limiar) as Array).is_empty(), "aberta: o cadeado some")
+	var mina := "res://scenes/world/cavernas/cavernas_02_mina.tscn"
+	check((locks.call(mina) as Array).size() == 1, "o portão de cristal da Mina aparece")
+	gm.call("set_flag", "lapidario_vencido")
+	check((locks.call(mina) as Array).is_empty(), "Lapidário vencido: some")
+	var torre := "res://scenes/world/santuario/santuario_05_torre.tscn"
+	var lift: Array = locks.call(torre)
+	check(lift.size() == 1 and not bool(map.call("is_open", room.call(torre), lift[0])), "o elevador da Torre aparece uma vez, preso")
+	(gm.get("collected_items") as Array).append(torre + "::" + str((lift[0] as Dictionary)["path"]))
+	check((locks.call(torre) as Array).size() == 1 and bool(map.call("is_open", room.call(torre), lift[0])), "destravado: o elevador fica, sem o cadeado")
+	var secret := 0
+	for r: Dictionary in data.get("rooms"):
+		for a: Dictionary in r["anchors"]:
+			secret += int(a["secret"])
+	check(secret == 1, "a Âncora escondida da Capela não é entregue pelo mapa")

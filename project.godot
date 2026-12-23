@@ -565,6 +565,11 @@ inventory={
 )]
 }
 
+[internationalization]
+
+locale/translations=PackedStringArray("res://assets/i18n/en.po")
+locale/fallback="pt_BR"
+
 [layer_names]
 
 2d_physics/layer_1="Player"

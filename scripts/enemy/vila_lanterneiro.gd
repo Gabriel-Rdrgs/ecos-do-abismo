@@ -35,7 +35,9 @@ const HAND := Vector2(12, -40)
 @export var swing_windup: float = 0.45
 @export var swing_active: float = 0.15
 @export var swing_recover: float = 0.7
-@export var swing_damage: int = 34
+@export var swing_damage: int = 77
+## Dano do frasco (laranja, não se apara): 80% do golpe, como ataque de longe.
+@export var flask_damage: int = 61
 
 @onready var detection_area: Area2D = $DetectionArea
 @onready var attack_hitbox: Area2D = $AttackHitbox
@@ -49,6 +51,7 @@ var _attack_shape_offset: Vector2
 
 func _ready() -> void:
 	super._ready()
+	state_sounds = { AiState.SWING: &"lanterneiro_swing" }
 	_attack_shape_offset = attack_shape.position
 	attack_hitbox.monitoring = false
 	detection_area.body_entered.connect(_on_detection_body_entered)
@@ -106,6 +109,7 @@ func _set_ai_state(state: AiState) -> void:
 		return
 	ai_state = state
 	ai_state_changed.emit(state)
+	play_state_sound(state)
 
 func _on_state_timer_timeout() -> void:
 	match ai_state:
@@ -131,6 +135,7 @@ func throw_flask() -> VilaFrasco:
 		aim = target.global_position + Vector2(0, 20)
 	var flight := clampf(absf(aim.x - from.x) / 300.0, 0.55, 1.1)
 	var flask := FLASK_SCENE.instantiate() as VilaFrasco
+	flask.damage = flask_damage
 	flask.fall_gravity = FLASK_GRAVITY
 	flask.velocity = VilaFrasco.launch_velocity(from, aim, flight, FLASK_GRAVITY)
 	flask.global_position = from

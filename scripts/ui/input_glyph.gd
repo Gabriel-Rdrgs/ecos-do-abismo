@@ -91,7 +91,7 @@ static func describe(action: StringName, gamepad: bool) -> Dictionary:
 			if ResourceLoader.exists(path):
 				info.kind = Kind.TEXTURE
 				info.texture = load(path)
-			info.label = KEY_NAMES.get(name, name)
+			info.label = Lang.t(KEY_NAMES.get(name, name))
 			return info
 	return info
 

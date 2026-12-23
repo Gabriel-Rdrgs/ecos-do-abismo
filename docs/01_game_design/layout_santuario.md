@@ -68,6 +68,7 @@ A regra "parry útil + outra mecânica melhor" vale para as áreas que saem daqu
 | Nada "recortado por um quadrado" | o teto da base da torre (S2) desce numa verga de porta; o teto baixo da S3 é parte do teto, com o nicho cavado nele; sem blocos soltos |
 | Máx. ~4 correntes por tela | S1: 2 + 1 + 2 em telas diferentes; S5: 3 (uma laje fixa + uma que vira) na mesma tela; elevadores usam correntes como arte da plataforma, não como peças soltas |
 | Quem cai sempre volta | todos os vãos caem no andar de baixo, com beirais para subir; o fundo da Fenda (S4) tem degrau; cair no poço da S1 leva à sala 9, que tem os beirais de volta |
+| Sem perigos (dev, 22/12) | nada de espinhos ou perigos de área no Santuário: só o desafio do sino |
 | Cura é rara | 2 Veios de Âmbar no Santuário: um num desvio da S1 (alcançável já), um na câmara do sino (só com Pulo Duplo) |
 | Itens importantes têm cerimônia | nada de item-chave aqui; a chave do elevador (Vila) e o Pulo Duplo (Pântano) têm a cerimônia deles lá |
 | Beco sem saída tem recompensa | S1 nicho → Veio de Âmbar; S4 fundo da Fenda → lápide; S3 nicho (Pulo Duplo) → Fragmento de Memória; S5 sino (Pulo Duplo) → Veio de Âmbar |

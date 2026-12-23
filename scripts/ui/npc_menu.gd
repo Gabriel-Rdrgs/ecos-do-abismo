@@ -77,7 +77,7 @@ func _build() -> void:
 	_title = title
 
 	_greeting = Label.new()
-	_greeting.text = "\u201c%s\u201d" % greeting if greeting != "" else ""
+	_greeting.text = "\u201c%s\u201d" % Lang.t(greeting) if greeting != "" else ""
 	_greeting.visible = greeting != ""
 	_greeting.add_theme_font_size_override("font_size", GREETING_SIZE)
 	_greeting.add_theme_color_override("font_color", TEXT)
@@ -132,6 +132,7 @@ func _ready() -> void:
 		for button in buttons:
 			button.modulate.a = 0.0
 		_greeting.visible_characters = 0
+		NpcVoice.say(self, NpcVoice.KEEPERS.get(keeper, ""), greeting)
 		_type_timer.start()
 	else:
 		_show_options(0.1)

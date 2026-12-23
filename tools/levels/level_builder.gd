@@ -140,6 +140,9 @@ func place_marks() -> void:
 	for i in cells_of("r").size():
 		var c: Vector2i = cells_of("r")[i]
 		inst("res://scenes/world/memory_pickup.tscn", items, "FragmentoDeMemoria%d" % (i + 1), Vector2(mx(c.x), fy(c.y + 1) - 23))
+	for i in cells_of("h").size():
+		var c: Vector2i = cells_of("h")[i]
+		inst("res://scenes/world/last_echo_pickup.tscn", items, "UltimoEco%d" % (i + 1), Vector2(mx(c.x), fy(c.y + 1) - 23))
 	for c: Vector2i in cells_of("k"):
 		inst("res://scenes/world/checkpoint.tscn", room, "Checkpoint", Vector2(mx(c.x), fy(c.y + 1)))
 	for i in cells_of("D").size():
@@ -306,6 +309,18 @@ func hint(c: int, floor_row: int, actions: Array, text: String) -> void:
 func lore_stone(lore_id: String, x: float, y: float) -> void:
 	var lore: Node = inst("res://scenes/world/lore_stone.tscn", room.get_node("Decor"), "Lapide_" + lore_id, Vector2(x, y))
 	lore.set("lore_id", lore_id)
+
+## Escuta (ListeningSpot): parado aqui por 2 s, ouve-se data/dialog/escuta_<id>.tres. Coluna e linha do chão.
+## `sound`: "conversa" (ao longe) ou "medo" (cochicho de quem se esconde); ver prompts_escuta.md.
+func listening(id: String, c: float, floor_row: int, needs_flag := "", sound := "conversa") -> void:
+	var n := Area2D.new()
+	n.name = "Escuta_" + id
+	n.set_script(load("res://scripts/world/listening_spot.gd"))
+	n.position = Vector2(cx(c) + 16.0, fy(floor_row))
+	own(n, room.get_node("Decor"))
+	n.set("dialog", load("res://data/dialog/escuta_%s.tres" % id))
+	n.set("whisper", load("res://assets/audio/sfx/ia_escuta_%s.wav" % sound))
+	n.set("needs_flag", needs_flag)
 
 ## Quanto cada decoração afunda no chão (px do jogo, na escala da frente). Montes de pedra têm
 ## pedrinhas soltas embaixo: com o pé exatamente na linha do chão pareciam flutuar (dev, 15/12).
@@ -508,10 +523,21 @@ func memory(node_name: String, id: String, c: int, floor_row: int) -> void:
 	var m := inst("res://scenes/world/memory_pickup.tscn", room.get_node("Items"), node_name, Vector2(mx(c), fy(floor_row) - 23))
 	m.set("memory_id", id)
 
+## Folhas do Cálamo caídas (CalamoPaper): o rastro até ele, só enquanto ele está na área.
+func calamo_paper(area: String, c: int, floor_row: int) -> void:
+	var n := Node2D.new()
+	n.name = "FolhasDoCalamo%d" % c
+	n.set_script(load("res://scripts/npc/calamo_paper.gd"))
+	n.position = Vector2(mx(c), fy(floor_row))
+	own(n, room.get_node("Decor"))
+	n.set("area", area)
+	n.set("seed_value", c + floor_row)
+
 ## Pergaminho no chão (ScrollPickup): marca `flag` na história ao ser pego.
-func scroll(node_name: String, flag: String, c: int, floor_row: int) -> void:
+func scroll(node_name: String, flag: String, c: int, floor_row: int) -> Node:
 	var s := inst("res://scenes/world/scroll_pickup.tscn", room.get_node("Items"), node_name, Vector2(mx(c), fy(floor_row) - 16))
 	s.set("flag_id", flag)
+	return s
 
 ## Marca de trilha da Lira (LiraMark): origem no chão `floor_y`, risco `height` px acima, flecha em graus.
 func lira_mark(flag: String, x: float, floor_y: float, angle: float, height := 40.0, zone_width := 120.0) -> void:
@@ -533,7 +559,7 @@ func side_door(exit_name: String, entry_id: String, right: bool, w: int, f: int,
 ## limit_right: borda direita da câmera (padrão: 1 tile depois da sala).
 ## Para gerar só algumas salas (as outras ficam como estão), passe os arquivos na variável ONLY_ROOMS:
 ##     ONLY_ROOMS=ruinas_03_limiar.tscn,ruinas_07_ancora_colosso.tscn godot --headless --path . -s res://tools/levels/build_ruinas_v2.gd
-func finish(file: String, w: int, limit_top: float, limit_bottom: float, limit_right := -1.0) -> void:
+func finish(file: String, w: int, limit_top: float, limit_bottom: float, limit_right := -1.0, limit_left := -32.0) -> void:
 	var spawn := spawn_point()
 	var sp := Marker2D.new()
 	sp.name = "PlayerSpawn"
@@ -548,7 +574,7 @@ func finish(file: String, w: int, limit_top: float, limit_bottom: float, limit_r
 		room.get_node("Backdrop").set("fog_amount", fog_back)
 	inst("res://scenes/ui/hud.tscn", room, "HUD", Vector2.ZERO)
 	var cam: Camera2D = inst("res://scenes/world/game_camera.tscn", room, "GameCamera", spawn)
-	cam.limit_left = -32
+	cam.limit_left = int(limit_left)
 	cam.limit_right = int(cx(w) + 32) if limit_right < 0.0 else int(limit_right)
 	cam.limit_top = int(limit_top)
 	cam.limit_bottom = int(limit_bottom)
@@ -567,3 +593,93 @@ func finish(file: String, w: int, limit_top: float, limit_bottom: float, limit_r
 ## Caminho da cena de destino: nome solto = sala desta área (`out_dir`); "res://..." = outra área.
 func scene_path(scene: String) -> String:
 	return scene if scene.begins_with("res://") else out_dir + scene
+
+## Três Batidas (KnockingWall): cava `hidden` na pedra, fecha com a parede `door` (as duas em tiles, já sólidas no
+## mapa) e põe o Vagante perdido lá dentro. side = lado da sala: -1 esquerda da parede, 1 direita.
+func knocking_wall(id: String, door: Rect2i, hidden: Rect2i, side: int) -> void:
+	for y in range(hidden.position.y, hidden.end.y):
+		for x in range(hidden.position.x, hidden.end.x):
+			layer.erase_cell(Vector2i(x, y))
+	niche_back(hidden.position.x, hidden.position.y, hidden.size.x, hidden.size.y)
+	var wall: Node = inst("res://scenes/world/breakable_wall.tscn", room, "ParedeDasBatidas", Vector2.ZERO)
+	wall.set("terrain", layer)
+	wall.set("cells", door)
+	wall.set("secret_rect", hidden)
+	var knock := Area2D.new()
+	knock.name = "TresBatidas"
+	knock.set_script(load("res://scripts/world/knocking_wall.gd"))
+	knock.position = Vector2(mx(door.position.x), fy(door.end.y))
+	knock.collision_layer = 0
+	knock.collision_mask = 1
+	knock.monitorable = false
+	own(knock, room)
+	knock.set("lost_id", id)
+	knock.set("room_side", side)
+	knock.set("wall_path", knock.get_path_to(wall))
+	var shape := CollisionShape2D.new()
+	shape.name = "CollisionShape2D"
+	var rect := RectangleShape2D.new()
+	rect.size = Vector2(72, 80)
+	shape.shape = rect
+	shape.position = Vector2(side * 50.0, -40.0)
+	own(shape, knock)
+	inst("res://scenes/world/world_prompt.tscn", knock, "Prompt", Vector2(side * 50.0, -92.0))
+
+## Fundo de um nicho cavado numa parede com céu atrás (sem ele, a parede fica vazada): a mesma alvenaria da área,
+## escurecida e sem colisão. Canto de cima à esquerda na célula (c, r), tamanho em tiles. Entra uma célula para
+## dentro da pedra em volta, para não aparecer a borda do desenho.
+func niche_back(c: int, r: int, w: int, h: int) -> void:
+	var back := TileMapLayer.new()
+	back.name = "FundoDoNicho"
+	back.tile_set = layer.tile_set
+	back.position = layer.position
+	back.collision_enabled = false
+	back.modulate = Color(0.3, 0.3, 0.34)
+	own(back, room.get_node("DecorBack"))
+	for y in range(r - 1, r + h + 1):
+		for x in range(c - 1, c + w + 1):
+			var inside := x >= c and x < c + w and y >= r and y < r + h
+			if inside or layer.get_cell_source_id(Vector2i(x, y)) != -1:
+				back.set_cell(Vector2i(x, y), 0, SOLID)
+	var art := Node2D.new()
+	art.name = "Art"
+	art.set_script(load("res://scripts/world/ruin_terrain_art.gd"))
+	if skin != "ruinas":
+		art.set("skin", skin)
+	art.material = layer.get_node("Art").material # nas Cavernas é o material que dá a cor da rocha
+	own(art, back)
+
+## Diz quem é o Último Eco da sala (letra `h` no mapa) e para que lado ele olha.
+func last_echo(echo_id: String, facing: int) -> void:
+	var echo := room.get_node("Items/UltimoEco1")
+	echo.set("echo_id", echo_id)
+	echo.set("facing", facing)
+
+## Parede lisa (só a Garra sobe), feita para as Cavernas: os tiles continuam sólidos e um CavernasTileArt
+## ("lisa", grupo `parede_lisa`) desenha as lajes de mármore com riscos de garra por cima. Coluna `c`, linhas r0..r1.
+func smooth_wall(c: int, r0: int, r1: int, tint := Color(0.6, 0.6, 0.63)) -> void:
+	var art := Node2D.new()
+	art.name = "TravaLisa"
+	art.set_script(load("res://scripts/world/cavernas_tile_art.gd"))
+	art.position = Vector2(0, 11)
+	own(art, room)
+	art.set("kind", "lisa")
+	art.set("smooth_sheet", load("res://assets/tilesets/ruinas/ruinas_parede_lisa.png")) # mármore do templo
+	art.set("smooth_tint", tint) # o padrão combina com a alvenaria das Ruínas
+	art.set("smooth_scratches", load("res://assets/tilesets/ruinas/ruinas_parede_lisa_riscos.png")) # só os riscos
+	var list: Array[Vector2i] = []
+	for r in range(r0, r1 + 1):
+		list.append(Vector2i(c, r))
+	art.set("cells", list)
+
+## Nicho com uma Lasca de Eco (Marta, npcs_interativos.md 1.5): fundo escuro do vão `w` x `h` (já aberto no mapa .txt), a Lasca no
+## chão dele e, com `smooth` = [coluna, linha de cima, linha de baixo], a parede lisa por onde se sobe. Nas Cavernas a lisa vem da letra L.
+func echo_shard_niche(node_name: String, c: int, r: int, w: int, h: int, smooth: Array = [], tint := Color(0.6, 0.6, 0.63)) -> Node:
+	niche_back(c, r, w, h)
+	if not smooth.is_empty():
+		smooth_wall(smooth[0], smooth[1], smooth[2], tint)
+	return echo_shard(node_name, mx(c + w / 2), fy(r + h))
+
+## Lasca de Eco (EchoShard) com a base em (x, floor_y). O nome do nó vai para o save: não mude depois de publicado.
+func echo_shard(node_name: String, x: float, floor_y: float) -> Node:
+	return inst("res://scenes/world/echo_shard.tscn", room.get_node("Items"), node_name, Vector2(x, floor_y - 22.0))

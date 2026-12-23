@@ -5,7 +5,8 @@ extends SceneTree
 ##     godot --headless --path . -s res://tests/boss_guardiao_check.gd
 ## Confere:
 ## - a folha guardiao_sheet (json) bate com as medidas do BossGuardiaoVisuals;
-## - na arena, dorme olhando para a entrada, sem barra de vida; acorda quando o player chega;
+## - na arena, dorme ajoelhado olhando para a entrada, sem barra de vida; nota o player a 330 px mas só acorda
+##   perto (wake_distance 300: levanta no PHASE_UP) e a grade da porta esquerda fecha;
 ## - perto: aviso do golpe largo (sem hitbox) -> golpe (hitbox ligada, machuca, arco do corte) -> lâmina cravada;
 ## - alcance: andar para trás durante o aviso NÃO escapa do golpe largo (ele chega e avança no golpe);
 ## - perto, sorteia golpe largo, golpe carregado e investida (todos saem; nunca o mesmo 3 vezes seguidas);
@@ -145,9 +146,15 @@ func _check_dormant_and_wake() -> void:
 	check(absf(b.global_position.y - FLOOR_Y) < 2.0, "Pés no chão da arena (y=%.0f)" % b.global_position.y)
 	var audio: Node = root.get_node("AudioManager")
 	check(audio.call("music_id") == &"ruinas", "Antes da luta: música das Ruínas (%s)" % audio.call("music_id"))
+	var gate: Node = current_scene.get_node_or_null("GradeDaArena")
+	check(gate != null and bool(gate.call("is_open")), "Grade da porta esquerda aberta antes da luta")
 	_put_player(b.global_position.x - 330.0)
 	await wait(0.3)
-	check(int(b.get("state")) != S.DORMANT, "Acorda quando o player entra na arena")
+	check(int(b.get("state")) == S.DORMANT, "A 330 px ele já notou, mas continua ajoelhado (dá para vê-lo)")
+	_put_player(b.global_position.x - 250.0)
+	await wait(0.3)
+	check(int(b.get("state")) == S.PHASE_UP, "A 250 px acorda: levanta do joelho (PHASE_UP)")
+	check(gate != null and not bool(gate.call("is_open")), "Ao acordar, a grade fecha a porta da esquerda")
 	check(audio.call("music_id") == &"guardiao_1", "Ao acordar: música do chefe, fase 1")
 	check(bar.visible, "Barra de vida aparece ao acordar")
 
@@ -376,7 +383,7 @@ func _check_phase_change() -> void:
 	check(int(b.get("state")) == S.PHASE_DOWN, "Com 50%: ajoelha (troca de fase)")
 	var audio: Node = root.get_node("AudioManager")
 	check(audio.call("music_id") == &"guardiao_1", "Ajoelhando: a fase 1 continua até o fim do compasso")
-	_watch_phase2_music(6.0 - fmod(float(audio.call("music_position")), 6.0)) # roda em paralelo
+	_watch_phase2_music(2.2857 - fposmod(float(audio.call("music_position")) - 0.621, 2.2857)) # roda em paralelo
 	check(_boxes_on().is_empty(), "Troca de fase: nenhuma hitbox ligada")
 	hurt.call("take_damage", 50, Vector2.INF)
 	await physics_frame
@@ -441,11 +448,11 @@ func _watch_phase2_music(bar_wait: float) -> void:
 	while audio.call("music_id") != &"guardiao_2" and Time.get_ticks_msec() / 1000.0 - t0 < 7.0:
 		await process_frame
 	var elapsed := Time.get_ticks_msec() / 1000.0 - t0
-	# na virada exata do compasso (esperado ~6 s, entrou em ~0 s, ou o contrário) também vale
+	# na virada exata do compasso (esperado ~2,29 s, entrou em ~0 s, ou o contrário) também vale
 	var diff := absf(elapsed - bar_wait)
-	diff = minf(diff, absf(diff - 6.0))
+	diff = minf(diff, absf(diff - 2.2857))
 	check(audio.call("music_id") == &"guardiao_2" and diff < 0.3,
-		"Fase 2 (orquestral) entra no próximo compasso (%.2f s; esperado %.2f s)" % [elapsed, bar_wait])
+		"Fase 2 (a parte cheia) entra no próximo compasso (%.2f s; esperado %.2f s)" % [elapsed, bar_wait])
 
 func _check_death() -> void:
 	var gate_before := current_scene.has_node("BossGate")
@@ -458,8 +465,28 @@ func _check_death() -> void:
 	check(_boxes_on().is_empty(), "Morto: nenhuma hitbox ligada")
 	var audio: Node = root.get_node("AudioManager")
 	check(audio.call("music_id") == &"", "Morte: a música do chefe some")
-	await wait(5.0)
+	check(audio.call("ambience_id") == &"", "Morte: o vento da sala também se cala")
+	var statue_path := "Decor/EstatuaDoGuardiao"
+	var died_x := b.global_position.x
+	await wait(2.4)
+	check(current_scene.has_node(statue_path) and not bool((b.get_node("Visual") as CanvasItem).visible), "Ele se ajoelha: a estátua toma o lugar do corpo")
+	check(not paused and p.is_physics_processing(), "Cena da estátua: o jogador continua solto")
+	var statue: Node2D = current_scene.get_node(statue_path)
+	check(not bool(statue.call("is_stone")), "A pedra ainda não subiu")
+	await wait(2.6)
 	check(not current_scene.has_node("Guardiao"), "Depois da animação de morte, o corpo sai da cena")
 	check(audio.call("music_id") == &"", "Silêncio depois da luta")
-	await wait(5.5)
+	await wait(1.8)
+	check(bool(statue.call("is_stone")), "Ele virou pedra")
+	check(absf(statue.global_position.x - clampf(died_x, 110.0, 1170.0)) < 2.0, "A estátua fica onde ele caiu (longe das portas)")
+	await wait(5.2)
+	var lore: Area2D = current_scene.get_node("Decor/GlaiveDoGuardiao")
+	check(lore.monitoring and absf(lore.global_position.x - statue.global_position.x) < 1.0, "O texto (Ler) fica na estátua")
+	check(not current_scene.has_node("Decor/Escuro"), "A sala clareou de novo")
+	check(audio.call("ambience_id") == &"ruinas", "O vento volta")
 	check(audio.call("music_id") == &"ruinas", "Depois do silêncio, volta a música das Ruínas")
+	var x := statue.position.x
+	change_scene_to_file(DIR + "ruinas_08_arena.tscn")
+	await wait(0.8)
+	check(current_scene.has_node(statue_path) and bool(current_scene.get_node(statue_path).call("is_stone")) \
+		and absf((current_scene.get_node(statue_path) as Node2D).position.x - x) < 1.0, "Voltando à arena: a estátua está lá, no mesmo lugar")

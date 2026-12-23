@@ -2,14 +2,15 @@ extends RefCounted
 class_name CombatCalculator
 
 ## Dano do golpe leve da arma `weapon` (WeaponData; null = a espada, a arma de referência):
-## (FOR × escala de FOR + DES × escala de DES) × multiplicador da arma. Espada: FOR × 1,5 + DES.
+## (FOR × escala de FOR + DES × escala de DES) × multiplicador da arma × afinação (Marta: +10% por nível).
+## Espada: FOR × 1,5 + DES. Pesado, onda e misericórdia partem daqui: a afinação chega a todos.
 static func calculate_physical_damage(stats: PlayerStats, weapon: WeaponData = null) -> int:
 	if stats == null:
 		push_warning("CombatCalculator recebeu stats nulo.")
 		return 1
 	var w := _weapon(weapon)
 	var base_damage := (stats.strength * w.strength_scaling + stats.dexterity * w.dexterity_scaling) \
-		* w.damage_multiplier
+		* w.damage_multiplier * w.tuning_multiplier()
 	return maxi(int(base_damage), 1)
 
 static func _weapon(weapon: WeaponData) -> WeaponData:
@@ -160,8 +161,19 @@ static func calculate_pogo_refund(attack_cost: float, precise: bool, refund_rati
 static func calculate_hazard_damage(base_damage: int) -> int:
 	return maxi(base_damage, 1)
 
+## Dano de um perigo de ambiente (diretrizes HK, seção 8.1): um golpe "comum" da faixa (F1 49 ... F4 164).
+static func hazard_tier_damage(tier: DifficultyTiers.Tier) -> int:
+	return enemy_damage(tier, DifficultyTiers.Threat.COMMON)
+
 ## Dano que um ataque inimigo causa no player.
 ## Por enquanto é o próprio dano base; quando houver armaduras/defesa (GDD 5.2),
 ## a redução entra aqui.
 static func calculate_enemy_damage(base_damage: int) -> int:
 	return maxi(base_damage, 1)
+
+## Dano-alvo de um golpe inimigo pela tabela de faixas (diretrizes HK, seção 4): vida esperada da
+## faixa / golpes para morrer da classe, vezes o peso do golpe (1,0 normal; 0,8 varredura; até
+## 1,25 o golpe mais forte de um chefe; 0,5 golpes de apoio). Use para escolher os números dos
+## inimigos; o teste tests/difficulty_check.gd confere que cada inimigo está dentro da faixa.
+static func enemy_damage(tier: DifficultyTiers.Tier, threat: DifficultyTiers.Threat, weight: float = 1.0) -> int:
+	return maxi(roundi(DifficultyTiers.base_damage(tier, threat) * weight), 1)

@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="DialogData" format=3]
+
+[ext_resource type="Script" path="res://scripts/systems/dialog_data.gd" id="1_dialog"]
+
+[resource]
+script = ExtResource("1_dialog")
+id = "marta_encontro"
+speaker = "Marta, a Afinadora"
+lines = PackedStringArray("Ele parou. Eu ouvia o cinzel dele daqui, todo dia, batendo em nada.", "Eu também cortava. Chegava uma lembrança inteira, saía o pedaço encomendado. O resto ia para o chão.", "Este chão. Você está pisando no meu ofício.", "Hoje tento o contrário: encosto uma lasca na outra e escuto se ainda tocam.", "Sua arma está rachada de ponta a ponta. Eu saberia afinar isso, se tivesse o meu diapasão.", "Larguei num nicho do Poço, bem no alto, onde a parede não dá apoio. Eu queria que desse trabalho buscar.", "> Marta precisa do diapasão: um nicho na parede lisa do Poço Cristalino, a sala ao lado.")

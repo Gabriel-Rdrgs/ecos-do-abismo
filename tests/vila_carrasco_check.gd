@@ -64,6 +64,13 @@ func _run() -> void:
 	await _check_grab(p, boss)
 	await _check_chain(p, boss)
 	await _check_death(p, boss, gate, stone_gate, key)
+	# voltando à sala: o que sobrou dele e a grade levantada continuam lá
+	paused = false
+	change_scene_to_file(current_scene.scene_file_path)
+	await wait(0.6)
+	check(current_scene.get_node_or_null("DespedidaDoCarrasco/RestosDoCarrasco") != null, "voltando: o capuz e o machado estão no chão")
+	check(current_scene.get_node_or_null("Carrasco") == null, "voltando: ele não renasce")
+	check(bool(current_scene.get_node("DecorBack/PortaoDaPedraProfundidade").get("visible")), "voltando: a grade da pedra continua levantada")
 	print("FALHAS: %d" % fails)
 	quit(1 if fails > 0 else 0)
 
@@ -193,9 +200,16 @@ func _check_death(p: Node2D, boss: Node2D, gate: Node2D, stone_gate: Node2D, key
 	(boss.get_node("HurtBox") as Area2D).call("take_damage", 5000, Vector2.INF)
 	await wait(0.3)
 	check(bool(boss.get("is_dead")), "o Carrasco cai")
+	check(bool(gm.call("has_flag", "carrasco_vencido")), "marca carrasco_vencido na história (na hora: sair no meio da cena não perde a vitória)")
+	# a cena da morte: a corrente se arrasta e para; só depois a grade sobe
+	await wait(6.4)
+	check(is_instance_valid(gate) and is_instance_valid(stone_gate), "as grades esperam a corrente parar")
+	check(float(current_scene.get_node("DespedidaDoCarrasco").get("_chain").get("head")) > 200.0, "a corrente se arrastou pelo chão")
+	check(not key.visible, "a chave também espera")
+	await wait(5.4)
 	check(not is_instance_valid(gate) and not is_instance_valid(stone_gate), "os dois portões abrem")
-	check(bool(gm.call("has_flag", "carrasco_vencido")), "marca carrasco_vencido na história")
-	await wait(1.5)
+	check(is_instance_valid(boss), "o capuz e o machado dele ficam no chão")
+	check(current_scene.get_node_or_null("Escuro") == null or float(current_scene.get_node("Escuro").get("color").a) < 0.4, "o porão clareia de novo")
 	check(key.visible and bool(key.get("monitoring")), "a Chave do Elevador aparece onde ele caiu")
 	var player_abilities: Node = p.get_node("Abilities")
 	p.global_position = key.global_position + Vector2(0, 12)

@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Script" path="res://scripts/systems/item_data.gd" id="1_item"]
+[ext_resource type="Texture2D" path="res://assets/ui/objetos/icone_diapasao_de_cristal.png" id="2_icon"]
+
+[resource]
+script = ExtResource("1_item")
+id = "diapasao_de_cristal"
+display_name = "Diapasão de Cristal"
+icon = ExtResource("2_icon")
+description = "Ferramenta de lapidário, com um nome riscado no cabo: Marta. Ela está na Mina dos Lapidários, nas Cavernas de Cristal."
+lore = "Dá sempre a mesma nota. Quem o largou aqui sabia que alguém teria de subir para ouvi-la."
+category = 1
+owned_flag = "diapasao_de_cristal"
+gone_flag = "marta_diapasao_de_cristal"

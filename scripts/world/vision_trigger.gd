@@ -17,12 +17,21 @@ signal vision_finished
 ## Tempo ajoelhado antes do clarão (s).
 @export var kneel_time: float = 1.1
 @export var white_time: float = 0.9
+## Falso: tocar a área não faz nada; quem dispara é outro nó, com play() (ex.: o altar da sala 9,
+## depois que o player pega o Dash).
+@export var starts_on_touch: bool = true
+
+## Cena na sala antes do clarão (ex.: ColossusWatch). Precisa de `play(player)`, `settle()` e do sinal `finished`.
+## Vazio: só o tempo ajoelhado (`kneel_time`).
+@export var prelude_path: NodePath
 
 const STAND_TIME := 0.4
 
 var _player: Player
 var _visuals: PlayerVisuals
 var _started: bool = false
+## Visão sem música: o ambiente da sala se cala e volta depois (a cena tem silêncios).
+var _muted_ambience: StringName = &""
 var _white: ColorRect
 var _overlay: CanvasLayer
 var _kneel_timer: Timer
@@ -43,7 +52,11 @@ func _make_timer(time: float, callback: Callable) -> Timer:
 	return t
 
 func _on_body_entered(body: Node2D) -> void:
-	var player := body as Player
+	if starts_on_touch:
+		play(body as Player)
+
+## Começa a visão (uma vez só).
+func play(player: Player) -> void:
 	if _started or player == null or player.is_dead or cutscene == null:
 		return
 	_started = true
@@ -55,7 +68,19 @@ func _on_body_entered(body: Node2D) -> void:
 	player.transition.hold()
 	_visuals.play_scripted(&"rest", &"rest_loop") # ajoelha e respira
 	vision_started.emit()
-	_kneel_timer.start()
+	var prelude := get_node_or_null(prelude_path)
+	if prelude == null:
+		_kneel_timer.start()
+		return
+	_mute_ambience()
+	prelude.connect(&"finished", _flash_white, CONNECT_ONE_SHOT)
+	prelude.call(&"play", player)
+
+## O ambiente da sala se cala: a visão tem os sons dela.
+func _mute_ambience() -> void:
+	if _muted_ambience == &"":
+		_muted_ambience = AudioManager.ambience_id()
+	AudioManager.play_ambience(&"", 0.8)
 
 ## A tela clareia em branco; com ela toda branca, a visão começa por baixo.
 func _flash_white() -> void:
@@ -75,6 +100,10 @@ func _flash_white() -> void:
 
 func _open_vision() -> void:
 	get_tree().paused = true
+	_mute_ambience()
+	var prelude := get_node_or_null(prelude_path)
+	if prelude != null:
+		prelude.call(&"settle") # com a tela branca, a sala volta à luz de antes
 	var player := CutscenePlayer.open(get_tree().current_scene, cutscene, true)
 	player.finished.connect(_on_vision_black)
 	player.closed.connect(_on_vision_closed)
@@ -86,6 +115,10 @@ func _open_vision() -> void:
 ## A visão acabou e a tela está preta: o jogo volta a rodar por baixo.
 func _on_vision_black() -> void:
 	get_tree().paused = false
+	if cutscene.music != &"":
+		AudioManager.resume_area_music(3.0) # a música da visão acabou (ou foi pulada): volta a da área
+	if _muted_ambience != &"":
+		AudioManager.play_ambience(_muted_ambience, 3.0)
 
 ## A tela clareou: ele se levanta.
 func _on_vision_closed() -> void:

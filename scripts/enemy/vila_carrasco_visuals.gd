@@ -59,6 +59,8 @@ var _next_loop: bool = false
 var _smear: Smear = Smear.NONE
 var _smear_t: float = 0.0
 var _smear_dur: float = 0.22
+## A sala tem a cena da morte (CarrascoFarewell): ele fica de joelhos até `crumble()`.
+var waits_farewell: bool = false
 
 
 func setup(boss: VilaCarrasco) -> void:
@@ -251,7 +253,25 @@ func _on_got_up() -> void:
 func _on_died() -> void:
 	_embers.emitting = false
 	_sprite.self_modulate = Color.WHITE
-	_play(_frames(Row.DEATH, [0, 1, 2, 3, 4], 0.22) + _frames(Row.ASH, [0, 1, 2, 3, 4], 0.3))
+	if waits_farewell:
+		_play(_frames(Row.DEATH, [0, 1, 2, 3, 4], 0.34))
+	else:
+		_play(_frames(Row.DEATH, [0, 1, 2, 3, 4], 0.22) + _frames(Row.ASH, [0, 1, 2, 3, 4], 0.3))
+
+## Vira cinzas (fim da cena); o capuz e o machado ficam no chão.
+func crumble() -> void:
+	_play(_frames(Row.ASH, [0, 1, 2, 3, 4], 0.36))
+
+## O que sobra dele, para quem volta à sala: um sprite parado, com o pé na origem.
+static func remains() -> Sprite2D:
+	var s := Sprite2D.new()
+	s.texture = SHEET
+	s.hframes = COLUMNS
+	s.vframes = ROWS
+	s.frame = Row.ASH * COLUMNS + 4
+	s.scale = Vector2(SCALE, SCALE)
+	s.offset = Vector2(0, OFFSET_Y)
+	return s
 
 
 func _process(delta: float) -> void:

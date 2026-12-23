@@ -4,7 +4,7 @@ extends SceneTree
 ## Como rodar (na raiz do projeto):
 ##     godot --headless --path . -s res://tests/lore_check.gd
 ## Confere:
-## - as 3 lápides das Ruínas (salas 5, 7 e 9) têm texto (data/lore/<id>.tres com título e texto), sem repetir;
+## - toda lápide das Ruínas tem texto (data/lore/<id>.tres com título e texto), sem repetir;
 ## - perto da lápide aparece "Ler"; E abre a tela de leitura: o jogo pausa e o som abafa;
 ##   Esc com a tela aberta não abre o menu de pausa nem fecha antes do tempo; E fecha e tudo volta;
 ## - toda memória (magia/relíquia) tem lore; a tela de Memórias tem o campo dela;
@@ -47,6 +47,7 @@ func _run() -> void:
 	root.get_node("GameManager").new_game()
 	_check_texts()
 	await _check_reading()
+	await _check_fit()
 	_check_memories()
 	await _check_ability_screen()
 	await _check_inventory()
@@ -56,6 +57,26 @@ func _run() -> void:
 		DirAccess.remove_absolute(BACKUP)
 	print("FALHAS: %d" % fails)
 	quit(1 if fails > 0 else 0)
+
+## Todo texto de lápide cabe na placa (a placa cresce; a letra diminui se precisar).
+func _check_fit() -> void:
+	var panel_script: GDScript = load("res://scripts/ui/lore_panel.gd")
+	var data_script: GDScript = load("res://scripts/systems/lore_data.gd")
+	var over: Array[String] = []
+	for file in DirAccess.get_files_at("res://data/lore/"):
+		if not file.ends_with(".tres"):
+			continue
+		var data: Resource = load("res://data/lore/" + file)
+		var panel: Node = panel_script.call("open", self, data)
+		await process_frame
+		await process_frame
+		var box: Control = panel.find_children("*", "VBoxContainer", true, false)[0]
+		var plate: Control = panel.find_children("*", "NinePatchRect", true, false)[0]
+		if box.get_combined_minimum_size().y > box.size.y + 0.5 or box.position.y + box.size.y > plate.position.y + plate.size.y:
+			over.append("%s (%.0f > %.0f)" % [file, box.get_combined_minimum_size().y, box.size.y])
+		panel.call("_finish")
+		await process_frame
+	check(over.is_empty(), "todo texto de lápide cabe na placa %s" % [over])
 
 ## Todas as lápides de todas as salas: texto existe e não repete.
 func _check_texts() -> void:
@@ -78,7 +99,7 @@ func _check_texts() -> void:
 	var unique := {}
 	for i in ids:
 		unique[i] = true
-	check(ids.size() == 3, "3 lápides com lore nas Ruínas (%d)" % ids.size())
+	check(ids.size() >= 3, "lápides com lore nas Ruínas (%d)" % ids.size())
 	check(missing.is_empty(), "toda lápide tem título e texto %s" % [missing])
 	check(unique.size() == ids.size(), "nenhum texto repetido")
 	# sala 5: o aviso das chamas fica na entrada, antes do 1º buraco (coluna 10 = x 320)

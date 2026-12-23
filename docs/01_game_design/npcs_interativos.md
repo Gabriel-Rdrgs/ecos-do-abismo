@@ -127,12 +127,22 @@ domina. As salas de teste entram junto com essas áreas.
 - **A solução:** Marta não forja, ela **afina** o eco da arma. É uma ex-Lapidária dos Oráculos (os que cortavam
   memórias nas Cavernas) que hoje faz o contrário: **emenda o que quebrou**. Tema: **integrar**. A arma fica mais
   forte com as rachaduras preenchidas, não apagadas.
+- **A forja (dev, 23/12):** ela tem oficina de verdade: fornalha com brasa de **âmbar**, bigorna de **cristal** e um martelo que se
+  ouve de longe. Continua sem moldar metal: aquece e bate para o eco da arma assentar. No jogo desde 23/12; a fornalha da Praça fica fria até ela chegar.
+- **Aparência (dev, 23/12: mais jovem e única):** uns trinta anos, alta e esguia. O **braço direito é de cristal**, quebrado e remontado
+  com as rachaduras preenchidas de ouro gasto; nas costas, um **manto de lascas**, as sobras do que ela cortou.
 - **Onde:** encontrada na Mina dos Lapidários (Cavernas, perto do K2), presa a uma culpa de ofício. Depois da quest
   dela, sobe ao Santuário e ocupa um lugar no hub.
 - **Mecânica:** cada arma tem **níveis de afinação** (+1 a +5). Cada nível pede **Lascas de Eco** (um material
   novo, espalhado pelo mundo em lugares de backtracking: o motivo de voltar a áreas velhas) e algum Eco. Cada nível
   sobe o dano base da arma; o +5 pede uma **Lasca Pura** que só sai de chefes opcionais.
 - **Quest:** ela pede uma ferramenta antiga dela, deixada num lugar que só se alcança com a Garra.
+- **Feito (23/12):** aparece na K2 depois do Lapidário; a ferramenta é o **Diapasão de Cristal**, no alto da K3. +10% de dano base por nível.
+  Preço (dev, 23/12: caro): 1 / 2 / 3 / 4 Lascas e a Pura no +5; Eco 600 / 1500 / 2600 / 4200 / 6500 (uma área rende ~900 em
+  inimigos comuns). Uma arma inteira pede 10 Lascas e 1 Pura. Hoje o mundo tem **3 Lascas, uma por área** (Ruínas 02, Vila 03,
+  Cavernas K1), no máximo uma arma +2 e nenhuma Pura. **Área nova:** 1 ou 2 Lascas, longe umas das outras e em
+  lugares de volta; a **Lasca Pura só no fim do jogo** (dev, 23/12), em chefe
+  opcional das últimas áreas (Abismo Ígneo em diante; a Fortaleza ainda é cedo, porque pode ser a 3ª área).
 
 ### 1.6 Os chefes com relação a NPCs
 Os chefes deixam de ser só monstros quando alguém os conhecia:

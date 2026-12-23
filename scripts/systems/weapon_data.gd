@@ -21,6 +21,12 @@ const DEFAULT_ID := &"espada_longa_cinzenta"
 ## Arte grande da tela "NOVA ARMA" (o emblema). Vazio = usa `icon`.
 @export var emblem: Texture2D
 
+## Afinação da Marta (0 a WeaponTuning.MAX_LEVEL). Não fica no .tres: a arma empunhada é uma cópia com o nível dela
+## (`tuned`; quem guarda os níveis é o PlayerWeapons).
+var tuning: int = 0
+## Cada nível de afinação soma isto ao dano base (+5 = ×1,5).
+const TUNING_BONUS := 0.10
+
 @export_group("Dano")
 ## Dano do golpe leve = (FOR × strength_scaling + DES × dexterity_scaling) × damage_multiplier.
 @export var strength_scaling: float = 1.5
@@ -36,10 +42,20 @@ const DEFAULT_ID := &"espada_longa_cinzenta"
 ## Escala do dano fixo de sebos por golpe (espada 1,0; machado 1,4; lâminas 0,6), equilibrando DPS de sebo.
 @export var enchant_flat_scale: float = 1.0
 
+@export_group("Mana por golpe")
+## Mana devolvida por golpe que acerta um inimigo, só com a Sede da Lâmina equipada (PlayerCombat, PlayerMercy).
+## Ajustado pelo TEMPO: batendo sem parar, as três armas devolvem ~9 de mana por segundo.
+@export var mana_light: int = 4
+@export var mana_heavy: int = 8
+@export var mana_mercy: int = 15
+
 @export_group("Golpe leve")
 @export var stamina_cost: float = 12.0
 ## Preparo (s) do golpe leve antes de a lâmina sair (espada: 0, sai na hora).
 @export var windup: float = 0.0
+## Preparo (s) do golpe para BAIXO (pogo). Negativo = igual a `windup`. Arma lenta precisa de um menor: o tempo de
+## apertar o pogo tem que ser quase o mesmo com todas (dev, 22/12; tests/weapon_pogo_check.gd).
+@export var down_windup: float = -1.0
 ## Tempo (s) com a hitbox ligada.
 @export var active_time: float = 0.15
 ## Recuperação (s) até poder atacar de novo (entre os golpes do combo).
@@ -128,6 +144,29 @@ const DEFAULT_ID := &"espada_longa_cinzenta"
 ## A cena de misericórdia do Guardião tem um salto (MERCY_LIFT no PlayerVisuals) feito para a espada.
 ## Falso = a arma ainda não tem a cena dela e usa a do chão, sem o salto.
 @export var mercy_lift: bool = true
+
+## Preparo (s) do golpe leve naquela direção.
+func windup_for(direction: Vector2i) -> float:
+	return down_windup if direction == Vector2i.DOWN and down_windup >= 0.0 else windup
+
+## Quanto a afinação multiplica o dano base (o CombatCalculator aplica).
+func tuning_multiplier() -> float:
+	return 1.0 + TUNING_BONUS * tuning
+
+
+## Esta arma no nível de afinação `level`: uma cópia, para o recurso do disco (a arma de referência) nunca mudar.
+func tuned(level: int) -> WeaponData:
+	if level <= 0:
+		return self
+	var copy := duplicate() as WeaponData
+	copy.tuning = level
+	return copy
+
+
+## Nome na tela, traduzido, com o nível: "Lâminas Gêmeas +2".
+func title() -> String:
+	return Lang.t(display_name) + (" +%d" % tuning if tuning > 0 else "")
+
 
 ## A arma de id `weapon_id` (data/weapons/<id>.tres), ou null se não existe.
 static func find(weapon_id: StringName) -> WeaponData:

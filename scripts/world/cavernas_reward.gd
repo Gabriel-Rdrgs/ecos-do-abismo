@@ -15,6 +15,8 @@ class_name CavernasReward
 @export var after_ability: StringName = &"garra"
 @export var after_paths: Array[NodePath] = []
 @export var reveal_delay: float = 2.2
+## Cena da morte (CristalFarewell): com ela, a recompensa aparece no `finished_dying`.
+@export var farewell: Node
 
 var revealed: bool = false
 var _timer: Timer
@@ -28,6 +30,9 @@ func _ready() -> void:
 		_set_on(get_node_or_null(path), false)
 	if GameManager.has_flag(defeated_flag):
 		_reveal.call_deferred()
+		return
+	if farewell != null:
+		farewell.connect(&"finished_dying", _reveal, CONNECT_ONE_SHOT)
 		return
 	var boss := get_node_or_null(boss_path) as EnemyBase
 	if boss != null:

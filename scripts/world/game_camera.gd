@@ -37,6 +37,9 @@ var _shake_time: float = 0.0
 var _shake_total: float = 0.0
 var _base_zoom: Vector2
 var _zoom_tween: Tween
+## Chegada a uma área (AreaTitleTrigger): inclinação da câmera para a paisagem.
+var _view_shift: Vector2 = Vector2.ZERO
+var _view_tween: Tween
 
 func _ready() -> void:
 	_base_zoom = zoom
@@ -49,11 +52,34 @@ func _on_mercy_started(_enemy: EnemyBase) -> void:
 func _on_mercy_finished() -> void:
 	_zoom_to(_base_zoom)
 
-func _zoom_to(goal: Vector2) -> void:
+## Cena dentro da sala (ex.: o Guardião vira pedra): aproxima devagar; 1.0 volta ao normal.
+func scene_zoom(factor: float, seconds: float = 2.2) -> void:
+	_zoom_to(_base_zoom * factor, seconds)
+
+## Paisagem: abre o zoom (`factor` < 1, até onde os limites da sala deixam) e se inclina `shift` px, devagar.
+func open_view(factor: float, shift: Vector2, seconds: float) -> void:
+	var screen := get_viewport_rect().size
+	var room := Vector2(limit_right - limit_left, limit_bottom - limit_top)
+	var smallest := maxf(screen.x / room.x, screen.y / room.y)
+	_move_view(_base_zoom * maxf(factor, minf(smallest / _base_zoom.x, 1.0)), shift, seconds)
+
+func close_view(seconds: float) -> void:
+	_move_view(_base_zoom, Vector2.ZERO, seconds)
+
+func _move_view(goal: Vector2, shift: Vector2, seconds: float) -> void:
+	for t: Tween in [_zoom_tween, _view_tween]:
+		if t != null:
+			t.kill()
+	_zoom_tween = create_tween().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	_zoom_tween.tween_property(self, "zoom", goal, seconds)
+	_view_tween = create_tween().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	_view_tween.tween_property(self, "_view_shift", shift, seconds)
+
+func _zoom_to(goal: Vector2, seconds: float = mercy_zoom_time) -> void:
 	if _zoom_tween != null:
 		_zoom_tween.kill()
 	_zoom_tween = create_tween().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
-	_zoom_tween.tween_property(self, "zoom", goal, mercy_zoom_time)
+	_zoom_tween.tween_property(self, "zoom", goal, seconds)
 
 
 func follow(player: Player) -> void:
@@ -73,7 +99,7 @@ func _process(delta: float) -> void:
 		return # morto: a câmera fica parada onde ele morreu
 	_look_ahead = move_toward(_look_ahead, _look_ahead_goal, look_ahead_speed * delta)
 	_look_vertical = move_toward(_look_vertical, _vertical_look_goal(delta), look_speed * delta)
-	global_position = _target.global_position + Vector2(_look_ahead, vertical_offset + _look_vertical)
+	global_position = _target.global_position + Vector2(_look_ahead, vertical_offset + _look_vertical) + _view_shift
 	# o tremor vai no `offset` (acima): não passa pela suavização, senão viraria uma ondulação
 	# lenta; são poucos pixels, então ignorar os limites ali não mostra nada fora da sala
 

@@ -25,13 +25,14 @@ const ROWS: Dictionary = {
 	&"charge_stop": [9, 4], &"rise_windup": [10, 4], &"rise": [11, 4], &"backhand": [12, 4],
 	&"phase_down": [13, 5], &"phase_up": [14, 5], &"sink": [15, 5], &"emerge": [16, 5],
 	&"hurt": [17, 3], &"death_a": [18, 5], &"death_b": [19, 5], &"stagger": [20, 4],
-	&"mercy_fall": [21, 5], &"mercy_getup": [22, 4],
+	&"mercy_fall": [21, 5], &"mercy_getup": [22, 4], &"walk_b": [23, 4],
 }
-## Animações do jogo: [linha da folha, quadros usados, peso de cada quadro, em laço].
+## Animações do jogo: [linha da folha, quadros usados, peso de cada quadro, em laço, (opcional) mais quadros de
+## outra linha: [linha, quadros]]. O andar tem 8 quadros em duas linhas (a folha só tem 5 colunas).
 ## O peso diz quanto cada quadro fica na tela em relação aos outros.
 const ANIMS: Dictionary = {
 	&"idle": [&"idle", [0, 1, 2, 3, 4], [], true],
-	&"walk": [&"walk", [0, 1, 2, 3], [], true], # falta a 2ª metade do andar (G3b): 4 quadros em laço
+	&"walk": [&"walk", [0, 1, 2, 3], [], true, [&"walk_b", [0, 1, 2, 3]]], # 1ª metade (G3a) + 2ª (G3b)
 	&"turn": [&"turn", [0, 1, 2], [], false],
 	&"sweep_windup": [&"sweep_windup", [0, 1, 2, 3, 4], [], false],
 	&"sweep": [&"sweep", [0, 1, 2, 3], [1, 1.4, 1, 1], false],
@@ -51,6 +52,8 @@ const ANIMS: Dictionary = {
 	&"hurt": [&"hurt", [0, 1, 2], [], false],
 	&"death_a": [&"death_a", [0, 1, 2, 3, 4], [], false],
 	&"death_b": [&"death_b", [0, 1, 2, 3, 4], [1, 1, 1, 1.5, 2], false],
+	&"last_light": [&"death_a", [0], [], false],
+	&"last_kneel": [&"phase_down", [0, 1, 2, 3], [1.2, 1, 1, 0.6], false],
 	&"stagger": [&"stagger", [0, 1], [1, 1.5], false], # postura quebrada: o tranco
 	&"stagger_loop": [&"stagger", [2, 3], [], true], # apoiado na glaive, cambaleando
 	&"mercy_fall": [&"mercy_fall", [0, 1, 2, 3, 4], [1, 1, 1, 1, 2], false], # golpe de misericórdia: cai de joelhos
@@ -94,7 +97,17 @@ const ARCS: Dictionary = {
 const ARC_TIME: float = 0.3
 var _arc_tween: Tween
 
+## Na arena das Ruínas ele não se desfaz: cambaleia, se ajoelha e vira estátua (GuardiaoArena liga isto e assume no knelt).
+signal knelt
+const LAST_LIGHT_TIME: float = 1.0
+const KNEEL_TIME: float = 0.7
+var becomes_statue: bool = false
 var _boss: BossGuardiao
+## Dormindo (sala 8): ajoelhado no último quadro do phase_down, cor de pedra, poeira caindo.
+const STONE_TINT := Color(0.6, 0.63, 0.68)
+const WAKE_FLASH := Color(0.75, 1.4, 1.35)
+var _dormant: bool = false
+var _dormant_dust: CPUParticles2D
 var _hurt_playing: bool = false
 
 func _ready() -> void:
@@ -110,16 +123,20 @@ static func build_frames() -> SpriteFrames:
 	frames.remove_animation(&"default")
 	for anim_name: StringName in ANIMS:
 		var spec: Array = ANIMS[anim_name]
-		var row: int = ROWS[spec[0]][0]
 		var weights: Array = spec[2]
 		frames.add_animation(anim_name)
 		frames.set_animation_loop(anim_name, spec[3])
 		frames.set_animation_speed(anim_name, LOOP_FPS.get(anim_name, 1.0))
-		var used: Array = spec[1]
-		for i: int in used.size():
+		var cells: Array = [] # [linha, coluna] de cada quadro, na ordem
+		for col: int in spec[1]:
+			cells.append([ROWS[spec[0]][0], col])
+		if spec.size() > 4:
+			for col: int in spec[4][1]:
+				cells.append([ROWS[spec[4][0]][0], col])
+		for i: int in cells.size():
 			var atlas := AtlasTexture.new()
 			atlas.atlas = SHEET
-			atlas.region = Rect2(used[i] * CELL.x, row * CELL.y, CELL.x, CELL.y)
+			atlas.region = Rect2(cells[i][1] * CELL.x, cells[i][0] * CELL.y, CELL.x, CELL.y)
 			frames.add_frame(anim_name, atlas, float(weights[i]) if i < weights.size() else 1.0)
 	return frames
 
@@ -171,7 +188,7 @@ func _on_state_changed(state: BossGuardiao.State) -> void:
 		_warn_unparryable()
 	match state:
 		BossGuardiao.State.DORMANT:
-			_play_loop(&"idle")
+			_show_dormant()
 		BossGuardiao.State.WALK:
 			_hurt_playing = false
 			_play_loop(&"idle")
@@ -224,7 +241,10 @@ func _on_state_changed(state: BossGuardiao.State) -> void:
 		BossGuardiao.State.PHASE_DOWN:
 			play_timed(&"phase_down", b.phase_down_time)
 		BossGuardiao.State.PHASE_UP:
-			play_timed(&"phase_up", b.phase_up_time)
+			if _dormant:
+				_wake_up(b.wake_time)
+			else:
+				play_timed(&"phase_up", b.phase_up_time)
 		BossGuardiao.State.STAGGER:
 			# postura quebrada: o tranco (0,35 s) e depois apoiado na glaive, em laço
 			play_timed(&"stagger", 0.35)
@@ -312,6 +332,10 @@ func _on_animation_finished() -> void:
 		_hurt_playing = false
 	elif sprite.animation == &"stagger" and _boss.state == BossGuardiao.State.STAGGER:
 		_play_loop(&"stagger_loop")
+	elif sprite.animation == &"last_kneel":
+		AudioManager.play(&"guardiao_impact", global_position, -10.0)
+		GameFeel.shake(2.0, 0.2)
+		knelt.emit()
 	elif sprite.animation == &"death_a":
 		play_timed(&"death_b", DEATH_B_TIME)
 	elif sprite.animation == &"death_b":
@@ -321,4 +345,60 @@ func _on_animation_finished() -> void:
 
 func _on_died() -> void:
 	modulate = Color(1, 1, 1, 1)
-	play_timed(&"death_a", DEATH_A_TIME)
+	if not becomes_statue:
+		play_timed(&"death_a", DEATH_A_TIME)
+		return
+	_hurt_playing = false
+	sprite.play(&"last_light") # a cabeça para trás, o eco escapando pelas rachaduras
+	smoke.emitting = false
+	energy_gather.emitting = false
+	var t := create_tween()
+	t.tween_property(sprite, "offset:x", 1.5, 0.05)
+	t.tween_property(sprite, "offset:x", -1.5, 0.05)
+	t.set_loops(int(LAST_LIGHT_TIME / 0.1))
+	t.finished.connect(func() -> void:
+		sprite.offset.x = 0.0
+		play_timed(&"last_kneel", KNEEL_TIME))
+
+## Ajoelhado como uma estátua: o último quadro do phase_down, parado, na cor de pedra, com poeira caindo.
+func _show_dormant() -> void:
+	_dormant = true
+	sprite.play(&"phase_down")
+	sprite.frame = sprite.sprite_frames.get_frame_count(&"phase_down") - 1
+	sprite.pause()
+	sprite.self_modulate = STONE_TINT
+	if _dormant_dust == null:
+		_dormant_dust = CPUParticles2D.new()
+		_dormant_dust.name = "PoeiraDormente"
+		_dormant_dust.position = Vector2(0, -110)
+		_dormant_dust.emission_shape = CPUParticles2D.EMISSION_SHAPE_RECTANGLE
+		_dormant_dust.emission_rect_extents = Vector2(34, 10)
+		_dormant_dust.amount = 6
+		_dormant_dust.lifetime = 2.4
+		_dormant_dust.preprocess = 2.0
+		_dormant_dust.direction = Vector2(0, 1)
+		_dormant_dust.spread = 15.0
+		_dormant_dust.gravity = Vector2(0, 30)
+		_dormant_dust.initial_velocity_min = 4.0
+		_dormant_dust.initial_velocity_max = 10.0
+		_dormant_dust.scale_amount_min = 1.5
+		_dormant_dust.scale_amount_max = 2.5
+		var grad := Gradient.new()
+		grad.offsets = PackedFloat32Array([0.0, 0.2, 1.0])
+		grad.colors = PackedColorArray([Color(0.7, 0.7, 0.68, 0.0), Color(0.7, 0.7, 0.68, 0.45), Color(0.6, 0.6, 0.58, 0.0)])
+		_dormant_dust.color_ramp = grad
+		add_child(_dormant_dust)
+	_dormant_dust.emitting = true
+
+## Acorda: levanta do joelho (phase_up), a pedra vira armadura com um clarão teal, a poeira cai de uma vez.
+func _wake_up(seconds: float) -> void:
+	_dormant = false
+	play_timed(&"phase_up", seconds)
+	if _dormant_dust != null:
+		_dormant_dust.emitting = false
+	smoke.restart()
+	smoke.emitting = true
+	var tween := create_tween()
+	tween.tween_property(sprite, "self_modulate", WAKE_FLASH, seconds * 0.35)
+	tween.tween_property(sprite, "self_modulate", Color(1, 1, 1), seconds * 0.5)
+	tween.tween_callback(func() -> void: smoke.emitting = _boss != null and _boss.phase == 2)

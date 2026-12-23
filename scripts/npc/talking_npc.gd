@@ -16,17 +16,22 @@ class_name TalkingNpc
 signal talked(dialog_id: String)
 ## Abriu a tela de compra (para os testes e para quem quiser reagir).
 signal shop_opened(screen: ShopScreen)
+signal tuning_opened(screen: TuningScreen)
+## Um golpe de trabalho caiu (Marta na bigorna).
+signal worked(at: Vector2)
 
 const SHEET_SCALE := 0.5 # a folha tem 2x o tamanho do jogo
 ## O que a Liriel diz ao oferecer o rito pelo menu (a fala longa é "liriel_rito_oferta").
 const RITE_TEXT := "Feche os olhos. Na próxima queda, nada fica para trás."
 
-## "liriel" ou "elowen": acha a folha, a tabela da folha e as conversas.
+## "liriel", "elowen" ou "marta": acha a folha, a tabela da folha e as conversas.
 @export var npc_id: String = "liriel"
 ## Parado, olha para a esquerda (a arte olha para a direita).
 @export var face_left := false
 ## Loja (data/shops/<id>.tres). Vazio = só conversa.
 @export var shop_id: String = ""
+## Afina armas (Marta): marca da história que abre "Afinar" no menu. Vazio = não afina.
+@export var tuning_flag: String = ""
 ## Marcas da história que o NPC comenta uma vez: com a marca e sem ter comentado, falar abre
 ## "<npc>_<marca>" antes de tudo (ex.: Elowen e o pergaminho da Fenda). Marca "<npc>_<marca>" depois.
 @export var reaction_flags: PackedStringArray = []
@@ -34,6 +39,11 @@ const RITE_TEXT := "Feche os olhos. Na próxima queda, nada fica para trás."
 @export var idle_times: Array[float] = [0.8, 0.8, 0.8, 0.8]
 @export var notice_times: Array[float] = [0.22, 0.3, 0.3]
 @export var talk_times: Array[float] = [0.45, 0.5, 0.6, 0.45]
+## Trabalha parado (Marta): neste quadro o golpe cai, com este som e uma faísca em `work_point` (olhando para a
+## direita). Ao voltar ao trabalho, vira de novo para a bancada. -1 = não trabalha.
+@export var work_frame: int = -1
+@export var work_sound: StringName = &""
+@export var work_point := Vector2.ZERO
 
 @onready var sprite: Sprite2D = $Sprite2D
 @onready var frame_timer: Timer = $FrameTimer
@@ -52,7 +62,7 @@ var _sheet: Dictionary = {} # constantes da folha (CELL, ANCHOR, ROWS, IDLE, NOT
 func _ready() -> void:
 	_sheet = (load("res://scripts/npc/%s_sheet.gd" % npc_id) as GDScript).get_script_constant_map()
 	sprite.texture = load("res://assets/sprites/npc/%s.png" % npc_id)
-	sprite.hframes = 4
+	sprite.hframes = _cols()
 	sprite.vframes = 3
 	sprite.centered = false
 	sprite.scale = Vector2.ONE * SHEET_SCALE
@@ -89,14 +99,18 @@ func talk() -> void:
 	var reaction := pending_reaction()
 	if reaction != "" and GameManager.has_flag(first_talk_id()):
 		open_dialog(reaction)
-	elif shop_id != "" and GameManager.has_flag(first_talk_id()):
+	elif (shop_id != "" or can_tune()) and GameManager.has_flag(first_talk_id()):
 		open_menu()
 	else:
 		open_dialog()
 
 ## "Conversar / Comprar / Sair", com uma saudação curta em cima (data/dialog/<npc>_saudacao.tres).
 func open_menu() -> void:
-	var options: Array = [[&"talk", "Conversar"], [&"shop", "Comprar"]]
+	var options: Array = [[&"talk", "Conversar"]]
+	if shop_id != "":
+		options.append([&"shop", "Comprar"])
+	if can_tune():
+		options.append([&"tune", "Afinar"])
 	if npc_id == RiteOfRelief.NPC and RiteOfRelief.can_offer():
 		options.append([&"rite", "Rito do Alívio"])
 	var menu := NpcMenu.open(get_tree(), _keeper_name(), options, DialogData.next_line_of("%s_saudacao" % npc_id))
@@ -111,14 +125,30 @@ func _on_menu_chosen(option: StringName) -> void:
 			open_dialog()
 		&"shop":
 			open_shop()
+		&"tune":
+			open_tuning()
 		&"rite":
 			open_rite()
 		_:
 			_on_ui_closed()
 
 func _keeper_name() -> String:
-	var shop := ShopData.find(shop_id)
-	return shop.keeper_name if shop != null else npc_id
+	if shop_id == "":
+		return DialogData.find(first_talk_id()).speaker
+	return ShopData.find(shop_id).keeper_name
+
+func can_tune() -> bool:
+	return tuning_flag != "" and GameManager.has_flag(tuning_flag)
+
+func open_tuning() -> void:
+	if _player == null:
+		_on_ui_closed()
+		return
+	var screen := TuningScreen.open(get_tree(), _keeper_name(), _player as Player)
+	_box = screen
+	screen.closed.connect(_on_ui_closed)
+	_hold_while_open()
+	tuning_opened.emit(screen)
 
 ## Rito do Alívio (só a Liriel; RiteOfRelief): receber ou sair. Ninguém diz que é errado.
 func open_rite() -> void:
@@ -197,6 +227,14 @@ func _update_prompt() -> void:
 	else:
 		prompt.visible = false
 
+func _cols() -> int:
+	return int(_sheet.get("COLS", 4))
+
+func _strike() -> void:
+	var at := to_global(Vector2(-work_point.x if sprite.flip_h else work_point.x, work_point.y))
+	AudioManager.play(work_sound, at)
+	worked.emit(at)
+
 func _count() -> int:
 	return int(_sheet["ROWS"][anim][1])
 
@@ -209,7 +247,9 @@ func _times() -> Array[float]:
 
 func _show(i: int) -> void:
 	_frame = i
-	sprite.frame = int(_sheet["ROWS"][anim][0]) * 4 + i
+	sprite.frame = int(_sheet["ROWS"][anim][0]) * _cols() + i
+	if i == work_frame and anim == _sheet["IDLE"]:
+		_strike()
 	var times := _times()
 	frame_timer.start(times[i % times.size()])
 
@@ -223,7 +263,10 @@ func _next_frame() -> void:
 		if _step > 0:
 			play(_sheet["TALK"], true) # terminou de levantar: em pé, gesticulando
 		else:
-			play(_sheet["IDLE"], true) # voltou a rezar / ler
+			if work_frame >= 0:
+				sprite.flip_h = face_left
+				_apply_flip()
+			play(_sheet["IDLE"], true) # voltou a rezar / ler / trabalhar
 	else:
 		frame_timer.stop()
 

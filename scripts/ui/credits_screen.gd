@@ -5,6 +5,7 @@ class_name CreditsScreen
 ## "Obrigado por jogar." e volta ao título. Texto em `credits_data.gd`.
 ## Aberta pelo botão "Créditos" do título e no fim do level 1 (`credits_ending.tscn`, com `ending`
 ## ligado: antes da rolagem aparece o letreiro "Fim da demonstração").
+## Por cima do jogo (`open_over_game`, fim da demo): o jogo para, os créditos passam e, no fim, tudo continua de onde parou.
 ## Segurar J / Espaço / Enter (A ou RB no controle) acelera; Esc / Start / B / Y volta ao título.
 
 @export_file("*.tscn") var title_scene: String = "res://scenes/ui/title_screen.tscn"
@@ -12,6 +13,9 @@ class_name CreditsScreen
 @export var ending: bool = false
 @export var scroll_speed: float = 42.0
 @export var fast_factor: float = 5.0
+
+## Só quando aberta por cima do jogo: a tela saiu e o jogo voltou.
+signal closed
 
 const SCREEN := Vector2(1152, 648)
 const ROLL_WIDTH := 820.0
@@ -27,6 +31,8 @@ const ENDING_HOLD := 4.0
 const THANKS_HOLD := 4.0
 const SKIP_GUARD := 0.6 # não sair sem querer com a tecla ainda apertada da cena anterior
 
+var _over_game: bool = false
+var _game_ambience: StringName = &""
 var _roll: VBoxContainer
 var _fade: ColorRect
 var _rolling: bool = false
@@ -36,6 +42,19 @@ var _age: float = 0.0
 var _end_card: Control
 var _thanks: Label
 var _hold_timer: Timer
+
+static func open_over_game(parent: Node) -> CreditsScreen:
+	var layer := CanvasLayer.new()
+	layer.name = "TelaDeCreditos"
+	layer.layer = 98 # acima da HUD, dos menus e das cutscenes
+	layer.process_mode = Node.PROCESS_MODE_ALWAYS
+	var screen := (load("res://scenes/ui/credits_ending.tscn") as PackedScene).instantiate() as CreditsScreen
+	screen._over_game = true
+	screen._game_ambience = AudioManager.ambience_id()
+	layer.add_child(screen)
+	parent.get_tree().paused = true
+	parent.add_child(layer)
+	return screen
 
 func _ready() -> void:
 	theme = load("res://assets/ui/tema_padrao.tres")
@@ -58,8 +77,11 @@ func _ready() -> void:
 	_hold_timer.one_shot = true
 	add_child(_hold_timer)
 
-	AudioManager.play_ambience(&"ruinas", 2.0) # vento + "Ruinous Laments"
+	AudioManager.play_ambience(&"ruinas", 2.0) # vento e música das Ruínas
 	var tween := create_tween()
+	if _over_game: # primeiro o jogo escurece, depois a tela aparece
+		modulate.a = 0.0
+		tween.tween_property(self, "modulate:a", 1.0, FADE_TIME)
 	tween.tween_property(_fade, "color:a", 0.0, FADE_TIME)
 	if ending:
 		tween.tween_property(_end_card, "modulate:a", 1.0, 1.5)
@@ -99,10 +121,22 @@ func leave() -> void:
 	_rolling = false
 	var tween := create_tween()
 	tween.tween_property(_fade, "color:a", 1.0, FADE_TIME * 0.6)
-	tween.tween_callback(_go_to_title)
+	tween.tween_callback(_return_to_game if _over_game else _go_to_title)
 
 func is_rolling() -> bool:
 	return _rolling
+
+## A tela está preta: o jogo volta a rodar por baixo e aparece devagar.
+func _return_to_game() -> void:
+	get_tree().paused = false
+	AudioManager.play_ambience(_game_ambience, 2.0)
+	var tween := create_tween()
+	tween.tween_property(self, "modulate:a", 0.0, FADE_TIME)
+	tween.tween_callback(_close)
+
+func _close() -> void:
+	closed.emit()
+	get_parent().queue_free()
 
 func _go_to_title() -> void:
 	get_tree().change_scene_to_file(title_scene)
@@ -184,7 +218,7 @@ func _entry(kind: String, text: String) -> Control:
 		"secao":
 			var box := VBoxContainer.new()
 			box.add_child(_spacer(4))
-			box.add_child(_label(text.to_upper(), 20, GOLD, true))
+			box.add_child(_label(Lang.t(text).to_upper(), 20, GOLD, true))
 			return box
 		"nome":
 			return _label(text, 30, WHITE, true)
@@ -202,9 +236,13 @@ func _build_end_card() -> Control:
 	var title := _label("Fim da demonstração", 46, WHITE, true)
 	_center(title, -24.0)
 	card.add_child(title)
-	var sub := _label("Ruínas Cinzentas", 22, GOLD, false)
+	var sub := _label("O Abismo continua. A história também.", 22, GOLD, false)
 	_center(sub, 34.0)
 	card.add_child(sub)
+	if _over_game:
+		var back := _label("Depois dos créditos, você volta ao jogo.", 18, PLAIN, false)
+		_center(back, 84.0)
+		card.add_child(back)
 	return card
 
 func _label(text: String, font_size: int, color: Color, bold: bool) -> Label:

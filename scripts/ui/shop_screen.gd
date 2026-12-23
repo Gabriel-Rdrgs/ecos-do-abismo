@@ -88,7 +88,7 @@ func _build() -> void:
 		list.add_child(row)
 		rows.append(row)
 	if items.is_empty():
-		list.add_child(_label("(nada à venda)", 18, COLOR_DONE))
+		list.add_child(_label(Lang.t("(nada à venda)"), 18, COLOR_DONE))
 
 	var detail := _plate(Vector2(540, 150), Vector2(512, 390))
 	_root.add_child(detail)
@@ -113,8 +113,8 @@ func _build() -> void:
 	_root.add_child(_eco)
 	var keys := HBoxContainer.new()
 	keys.add_theme_constant_override("separation", 28)
-	keys.add_child(ActionPrompt.with_text([&"interact"], "Comprar", 24.0, 17, COLOR_SUB))
-	keys.add_child(ActionPrompt.with_text([&"ui_cancel"], "Sair", 24.0, 17, COLOR_SUB, [&"pause"]))
+	keys.add_child(ActionPrompt.with_text([&"interact"], Lang.t("Comprar"), 24.0, 17, COLOR_SUB))
+	keys.add_child(ActionPrompt.with_text([&"ui_cancel"], Lang.t("Sair"), 24.0, 17, COLOR_SUB, [&"pause"]))
 	keys.position = Vector2(780, 558)
 	_root.add_child(keys)
 
@@ -273,13 +273,13 @@ func _finish() -> void:
 # --- Tela ---
 
 func _refresh() -> void:
-	_eco.text = "Eco: %d" % player.eco
+	_eco.text = Lang.t("Eco: %d") % player.eco
 	for i in rows.size():
 		var reason := Shop.block_reason(items[i], player)
 		var owned := reason == Shop.OWNED or reason == Shop.FULL
 		var price := rows[i].find_child("Price", true, false) as Label
-		var owned_label := "Adquirido" if items[i].is_map() else "Aprendida"
-		price.text = (owned_label if reason == Shop.OWNED else "Cheia") if owned else "%d" % items[i].price
+		var owned_label := Lang.t("Adquirido") if items[i].is_map() else (Lang.t("Com você") if items[i].is_last_echo() else Lang.t("Aprendida"))
+		price.text = (owned_label if reason == Shop.OWNED else Lang.t("Cheia")) if owned else "%d" % items[i].price
 		price.add_theme_color_override("font_color", COLOR_DONE if owned else
 			(COLOR_ECO if player.eco >= items[i].price else COLOR_WARN))
 		(rows[i].find_child("Name", true, false) as Label).add_theme_color_override("font_color",
@@ -295,21 +295,27 @@ func _refresh() -> void:
 	var meta: Array[String] = []
 	if item.is_consumable():
 		var max_carry: int = data.get("max_carry")
-		meta.append("Consumível do cinto")
-		meta.append("você tem %d de %d" % [max_carry - player.belt.room_for(item.item_id), max_carry])
+		meta.append(Lang.t("Consumível do cinto"))
+		meta.append(Lang.t("você tem %d de %d") % [max_carry - player.belt.room_for(item.item_id), max_carry])
 	elif item.is_map():
-		meta.append("Mapa de área")
-		meta.append("aba Mapa no inventário")
+		meta.append(Lang.t("Mapa de área"))
+		meta.append(Lang.t("aba Mapa no inventário"))
+	elif item.is_last_echo():
+		meta.append(Lang.t("Vida"))
+		meta.append(Lang.t("+%d de vida máxima") % PlayerStats.HP_PER_ECHO)
 	else:
 		var memory := data as MemoryData
-		meta.append("%d de mana" % memory.mana_cost)
-		meta.append("%d espaço%s" % [memory.slot_cost, "" if memory.slot_cost == 1 else "s"])
+		var spell := memory.kind == MemoryData.Kind.SPELL
+		meta.append(Lang.t("%d de mana") % player.memories.mana_cost(memory) if spell else Lang.t("Relíquia"))
+		meta.append(Lang.t("%d espaço%s") % [memory.slot_cost, "" if memory.slot_cost == 1 else "s"])
 		if memory.requirement_text() != "":
-			meta.append("requer " + memory.requirement_text())
+			meta.append(Lang.t("requer ") + memory.requirement_text())
 	_meta.text = " · ".join(meta)
 	_desc.text = str(data.get("description"))
-	var lore := str(data.get("lore"))
-	_lore.text = "\"%s\"" % lore if lore != "" else ""
+	var lore := item.shop_lore if item.shop_lore != "" else str(data.get("lore"))
+	if item.is_last_echo() and Shop.block_reason(item, player) == Shop.OWNED:
+		lore = LastEchoes.words(item.echo_id) # recebido: a frase de quem ele foi
+	_lore.text = "\"%s\"" % Lang.t(lore) if lore != "" else ""
 	_status.text = _status_text(item, data)
 
 func _status_text(item: ShopItem, data: Resource) -> String:
@@ -318,22 +324,26 @@ func _status_text(item: ShopItem, data: Resource) -> String:
 	if reason == Shop.OWNED:
 		_status.add_theme_color_override("font_color", COLOR_DONE)
 		if item.is_map():
-			return "Mapa adquirido. Abra o inventário (aba Mapa) para consultar."
-		return "Aprendida. Equipe numa Âncora de Eco (Memórias)."
+			return Lang.t("Mapa adquirido. Abra o inventário (aba Mapa) para consultar.")
+		if item.is_last_echo():
+			return Lang.t("Ele segue com você: +%d de vida máxima.") % PlayerStats.HP_PER_ECHO
+		return Lang.t("Aprendida. Equipe numa Âncora de Eco (Memórias).")
 	if reason == Shop.FULL:
 		_status.add_theme_color_override("font_color", COLOR_DONE)
-		return "Bolsa cheia. Use no cinto (Q) e volte para comprar mais."
+		return Lang.t("Bolsa cheia. Use no cinto (Q) e volte para comprar mais.")
 	if reason == Shop.NO_ECO:
 		_status.add_theme_color_override("font_color", COLOR_WARN)
-		return "Faltam %d de Eco." % (item.price - player.eco)
+		return Lang.t("Faltam %d de Eco.") % (item.price - player.eco)
 	if confirming == selected:
-		return "Comprar por %d de Eco? Aperte de novo para confirmar." % item.price
+		if item.is_last_echo():
+			return Lang.t("Levá-lo por %d de Eco? Aperte de novo para confirmar.") % item.price
+		return Lang.t("Comprar por %d de Eco? Aperte de novo para confirmar.") % item.price
 	if item.is_consumable():
-		return "%d de Eco cada. Cada aperto compra um." % item.price
-	if item.is_map():
-		return "%d de Eco." % item.price
+		return Lang.t("%d de Eco cada. Cada aperto compra um.") % item.price
+	if item.is_map() or item.is_last_echo():
+		return Lang.t("%d de Eco.") % item.price
 	var memory := data as MemoryData
 	if not memory.meets_requirements(player.stats):
 		_status.add_theme_color_override("font_color", COLOR_WARN)
-		return "Você pode comprar, mas só equipa com %s." % memory.requirement_text()
-	return "%d de Eco." % item.price
+		return Lang.t("Você pode comprar, mas só equipa com %s.") % memory.requirement_text()
+	return Lang.t("%d de Eco.") % item.price

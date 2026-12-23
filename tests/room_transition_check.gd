@@ -117,8 +117,13 @@ func _checks() -> void:
 	check(gm().has_lost_eco and gm().eco_lost_scene == B, "sombra de eco na sala B")
 	var save = root.get_node("SaveManager").load_game()
 	check(str(save.get("scene")) == A, "save aponta para a sala da Âncora (A)")
-	await wait(2.3)
-	check(current_scene.scene_file_path == A, "renasceu na sala A")
+	# tela de morte (2,1 s) + carregar a sala da Âncora (a tela de carregamento entrou em 20/12)
+	var t := 0.0
+	while t < 6.0 and (current_scene == null or current_scene.scene_file_path != A or cur_player() == null):
+		await wait(0.1)
+		t += 0.1
+	await wait(0.6)
+	check(current_scene.scene_file_path == A, "renasceu na sala A (%.1f s)" % t)
 	p = cur_player()
 	check(p.global_position.distance_to(Vector2(100, 207)) < 4, "no ponto de renascimento: %s" % p.global_position)
 	check(p.eco == 0 and p.current_hp == p.max_hp and not p.is_dead, "vivo, cheio e sem eco")
@@ -160,6 +165,6 @@ func _checks() -> void:
 
 func _find_shadow() -> Node:
 	for n in current_scene.get_children():
-		if n.get_script() != null and str(n.get_script().resource_path).ends_with("eco_shadow.gd"):
+		if n.get_script() != null and str(n.get_script().resource_path).ends_with("eco_shade.gd"):
 			return n
 	return null

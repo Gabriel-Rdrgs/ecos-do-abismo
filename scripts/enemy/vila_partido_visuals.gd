@@ -18,6 +18,10 @@ const CUT2_FRAMES: Array[int] = [67, 68]
 
 var _partido: VilaPartido
 
+func _init() -> void:
+	windup_sound = &"partido_windup"
+	attack_sound = &"partido_attack"
+
 
 func setup(enemy: EnemyBasic) -> void:
 	_partido = enemy as VilaPartido
@@ -38,7 +42,7 @@ func _on_ai_state_changed(state: EnemyBasic.AiState) -> void:
 				return
 			EnemyBasic.AiState.ATTACK:
 				animation_player.play(CUT2)
-				AudioManager.play(&"oco_attack", _enemy.global_position)
+				AudioManager.play(attack_sound, _enemy.global_position)
 				return
 	super._on_ai_state_changed(state)
 	if state == EnemyBasic.AiState.WINDUP:

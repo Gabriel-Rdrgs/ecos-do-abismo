@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Ecos do Abismo</title>
+<meta name="claude:search" content="Site of Ecos do Abismo, a dark 2D metroidvania. The world on the page is grey and forgotten; the visitor's cursor is a light that brings colour back while a small hooded wanderer walks along the bottom. Shows the four areas, four bosses, spells, controls and credits, in Portuguese and English. Game landing page.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Metroidvânia souls-like em um mundo que esqueceu de si. Demo gratuita para Windows, em português e inglês.">
+<meta name="theme-color" content="#07090d">
+<link rel="icon" type="image/webp" href="img/m_dardo_de_eco.webp">
+<link rel="canonical" href="https://gabriel-rdrgs.github.io/ecos-do-abismo/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Ecos do Abismo">
+<meta property="og:description" content="O mundo esqueceu de si. Você é o que restou de alguém. Demo gratuita, PT-BR / English.">
+<meta property="og:url" content="https://gabriel-rdrgs.github.io/ecos-do-abismo/">
+<meta property="og:image" content="https://gabriel-rdrgs.github.io/ecos-do-abismo/img/cartao.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<canvas id="mundo" aria-hidden="true"></canvas>
+<canvas id="ecos" aria-hidden="true"></canvas>
+<div id="olho" aria-hidden="true"><i></i></div>
+
+<header>
+  <button id="som" type="button" aria-pressed="false"><span data-t="som">Ouvir</span></button>
+  <button id="lingua" type="button" lang="en">English</button>
+</header>
+
+<main>
+  <section id="inicio" data-cena="colosso" data-som="titulo">
+    <div class="abre">
+      <h1><img src="img/logo.webp" width="1119" height="155" alt="Ecos do Abismo"></h1>
+      <p class="grande" data-t="sub">O mundo esqueceu de si. Você é o que restou de alguém.</p>
+      <p><a class="baixar" data-t="baixar" href="#baixar">Baixar a demo gratuita</a></p>
+      <p class="nota" data-t="ficha">Metroidvânia souls-like para Windows. Em português e inglês.</p>
+    </div>
+    <p class="dica" data-t="dica">Passe a luz. O que ela toca, lembra.</p>
+  </section>
+
+  <section id="ecos-antigos" data-cena="ecos" data-som="titulo" class="centro">
+    <p class="fala" data-t="lore1">Houve um tempo em que nada se perdia.</p>
+    <p class="fala" data-t="lore2">O mundo esqueceu quase tudo.<br>O Abismo, não.</p>
+  </section>
+
+  <section id="vagante" data-cena="vagante" data-som="ruinas" class="direita">
+    <div class="texto">
+      <h2 data-t="vag_t">Você é um Eco-Vagante</h2>
+      <p data-t="vag_1">Um corpo vazio que acordou no fundo. Sem nome, sem rosto, com uma runa acesa no peito.</p>
+      <p data-t="vag_2">Tudo o que vive deixa um eco, e é dele que você se faz. Quando você cai, o que juntou fica com a sua Sombra, no lugar da queda. Ela não devolve sem luta.</p>
+      <p class="teclas" data-t="vag_3">Experimente aqui: <kbd>J</kbd> golpeia, <kbd>K</kbd> lança um Dardo de Eco. Ou toque no Vagante.</p>
+    </div>
+  </section>
+
+  <section id="ruinas" data-cena="ruinas" data-som="ruinas" class="lugar">
+    <div class="texto">
+      <h2 data-t="ru_t">Ruínas Cinzentas</h2>
+      <p data-t="ru_1">Aqui ficavam os gigantes. As mãos ainda saem do chão.</p>
+      <blockquote><p data-t="ru_q">Os colossos não dormem. Fingem.</p><cite data-t="ru_c">nota na margem do mapa de Cálamo</cite></blockquote>
+    </div>
+  </section>
+
+  <section id="santuario" data-cena="santuario" data-som="santuario" class="lugar">
+    <div class="texto">
+      <h2 data-t="sa_t">Santuário das Almas</h2>
+      <p data-t="sa_1">O único lugar onde nada quer ferir você. Alguém acende velas aqui, e não sabe mais por quem.</p>
+      <blockquote><p data-t="sa_q">Os que vierem depois de você também vão parar aqui. Deixe a chama acesa.</p><cite data-t="sa_c">talhado por muitas mãos</cite></blockquote>
+    </div>
+  </section>
+
+  <section id="vila" data-cena="vila" data-som="vila" class="lugar">
+    <div class="texto">
+      <h2 data-t="vi_t">Vila Cerrada</h2>
+      <p data-t="vi_1">Todas as portas têm número. Nenhuma abre depois do sino.</p>
+      <blockquote><p data-t="vi_q">Tranca a tramela.</p><cite data-t="vi_c">atrás de uma janela</cite></blockquote>
+    </div>
+  </section>
+
+  <section id="cavernas" data-cena="cavernas" data-som="cavernas" class="lugar">
+    <div class="texto">
+      <h2 data-t="ca_t">Cavernas de Cristal</h2>
+      <p data-t="ca_1">Guardaram tantas memórias na pedra que as paredes começaram a falar.</p>
+      <blockquote><p data-t="ca_q">Do outro lado, os cristais ainda repetem as vozes que guardaram. Quem passa depressa não ouve nada.</p><cite data-t="ca_c">um aprendiz dos Oráculos</cite></blockquote>
+    </div>
+  </section>
+
+  <section id="guardas" data-cena="poco" data-som="guardiao" class="largo">
+    <h2 data-t="gu_t">Quatro que ficaram</h2>
+    <p class="intro" data-t="gu_i">Eles não são maus. Só não souberam parar. Aproxime a luz de cada um e escute.</p>
+    <div class="chefes" id="chefes"></div>
+    <p class="fala" id="fala-chefe" aria-live="polite"></p>
+  </section>
+
+  <section id="memorias" data-cena="oraculos" data-som="santuario" class="largo">
+    <h2 data-t="me_t">Escolha o que carregar</h2>
+    <p class="intro" data-t="me_i">Magias e relíquias são memórias de alguém, e elas ocupam lugar. Você começa com três espaços. Escolha três.</p>
+    <div class="constelacao" id="constelacao"><svg aria-hidden="true"><path/></svg></div>
+    <div class="lembranca" id="lembranca" aria-live="polite"></div>
+  </section>
+
+  <section id="oficio" data-cena="oficio" data-som="titulo" class="direita">
+    <div class="texto">
+      <h2 data-t="of_t">Como o jogo é feito</h2>
+      <p data-t="of_1">Ecos do Abismo é dirigido, criado e desenhado por Gabriel Rodrigues. Em geral, os desenhos de referência e as melodias são dele.</p>
+      <p data-t="of_2">Ferramentas de IA transformam esse material em jogo: Google Gemini nos sprites, cenários e trilha; Google Flow nas cenas em vídeo; ElevenLabs nos efeitos e nas vozes. O código tem auxílio do Claude. A música da Vila é “Medieval: The Bard’s Tale”, de RandomMind (CC0).</p>
+      <p data-t="of_3">A lista completa está nos créditos do jogo.</p>
+    </div>
+  </section>
+
+  <section id="baixar" data-cena="voce" data-som="titulo" class="fim">
+    <div class="abre">
+      <p class="desperte" data-t="desperte">Desperte.</p>
+      <p><a class="baixar" id="link" data-t="baixar" href="#baixar">Baixar a demo gratuita</a></p>
+      <p class="nota" data-t="fim_1">Quatro áreas e quatro chefes, cerca de 3 horas na primeira vez. O jogo está em desenvolvimento.</p>
+    </div>
+    <div class="chao">
+      <div>
+        <h3 data-t="ct_t">Controles</h3>
+        <table id="controles"></table>
+      </div>
+      <div>
+        <h3 data-t="in_t">Como instalar</h3>
+        <p data-t="in_1">Baixe o arquivo .zip, extraia e abra EcosDoAbismo.exe.</p>
+        <p data-t="in_2">O Windows pode avisar que protegeu o computador, porque o jogo não tem assinatura digital. Clique em “Mais informações” e depois em “Executar assim mesmo”.</p>
+        <p data-t="in_3">Teclado ou controle de Xbox. O jogo não envia nada pela internet.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<nav id="caminho" aria-label="Partes da página"><div id="ancoras"></div><button id="heroi" type="button" aria-label="Eco-Vagante: atacar"></button></nav>
+
+<script src="config.js"></script>
+<script src="imagens.js"></script>
+<script src="textos.js"></script>
+<script src="pagina.js"></script>
+</body>
+</html>

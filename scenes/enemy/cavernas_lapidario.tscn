@@ -23,6 +23,10 @@ size = Vector2(84, 56)
 collision_layer = 0
 collision_mask = 16
 script = ExtResource("1_5buet")
+memory_id = "lapidario"
+tier = 1
+threat = 3
+death_sound = &"lapidario_death"
 max_hp = 920
 knockback_speed = 0.0
 eco_reward = 450
@@ -86,4 +90,8 @@ boss_name = "Lapidário"
 
 [node name="Music" type="Node" parent="." unique_id=1253566403]
 script = ExtResource("6_fsoag")
-phase2 = &""
+phase1 = &"lapidario_1"
+phase2 = &"lapidario_2"
+bar_seconds = 1.6664
+bar_offset = 13.41
+phase2_fade = 0.08

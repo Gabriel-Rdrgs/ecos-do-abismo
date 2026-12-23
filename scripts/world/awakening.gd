@@ -3,22 +3,33 @@ class_name Awakening
 
 ## O despertar da sala 0 (Leito de Cinzas), logo depois da intro. Fica no chão, onde o player nasce.
 ## O Eco-Vagante se forma de um monte de cinza (animação "wake" do player):
-##   tela preta e batidas de coração → a tela clareia sobre a cinza → ecos teal vêm de longe e entram
-##   nela → clarão, o corpo se forma → caído, se apoia, fica de joelhos e respira → levanta →
-##   o controle volta, a HUD entra suavemente e aparece o letreiro "Ruínas Cinzentas".
+##   tudo preto; uma brasa acende a cada batida e mostra só a cinza → ecos teal vêm do escuro e entram
+##   nela → clarão, o corpo se forma, e é a luz dele que vai abrindo o escuro e revelando o cenário →
+##   caído, se apoia, fica de joelhos e respira → levanta → o controle volta, a HUD entra suavemente
+##   e aparece o letreiro "Ruínas Cinzentas".
 ## Enquanto isso o player não anda nem leva dano (PlayerTransition.hold) e a HUD fica escondida.
 ## Atacar, pular ou interagir (depois de SKIP_AFTER s) apressa: vai direto ao fim.
 ## Só acontece uma vez: marca-se como "coletado" (sem salvar), e o GameManager o apaga ao voltar à sala.
 
 signal finished
 
-## Tempos da sequência (s). FORM_AT tem de bater com o quadro de clarão da animação "wake" do player
-## (scenes/player/player.tscn) e WAKE_LENGTH com o tamanho dela.
-const REVEAL_TIME := 3.0
-const HEARTBEATS: Array[float] = [0.5, 1.9]
-const GATHER_AT := 0.9
-const FORM_AT := 3.2
-const WAKE_LENGTH := 8.0
+## Tempos da sequência (s). Durante PRELUDE a animação "wake" do player espera no 1º quadro (a cinza);
+## FORM_AT - PRELUDE tem de bater com o clarão dela (3,2 s, scenes/player/player.tscn) e
+## WAKE_LENGTH - PRELUDE com o tamanho dela (8 s).
+const PRELUDE := 2.4
+const HEARTBEATS: Array[float] = [0.5, 1.8, 3.1, 4.4]
+const GATHER_AT := PRELUDE + 0.9
+const FORM_AT := PRELUDE + 3.2
+const WAKE_LENGTH := PRELUDE + 8.0
+## Alcance da luz do Eco no escuro (px da tela) em cada momento; no clarão ela cresce em BODY_LIGHT_TIME s.
+## O resto do cenário (o fundo) volta por último, em AMBIENT_TIME s, começando AMBIENT_DELAY s depois do clarão.
+const EMBER_LIGHT := 38.0
+const GATHER_LIGHT := 70.0
+const BODY_LIGHT := 430.0
+const BODY_LIGHT_TIME := 3.4
+const AMBIENT_DELAY := 0.8
+const AMBIENT_TIME := 3.9
+const DARK_SHADER: Shader = preload("res://assets/shaders/awakening_dark.gdshader")
 const SKIP_AFTER := 1.0
 const HUD_FADE_TIME := 0.65
 const ZOOM_FACTOR := 1.14
@@ -35,6 +46,12 @@ var _hud: CanvasLayer
 var _camera: Camera2D
 var _base_zoom: Vector2 = Vector2(1.5, 1.5)
 var _black: ColorRect
+var _dark: ShaderMaterial
+## Camada da brasa e dos ecos: acompanha o mundo, mas fica por cima do escuro.
+var _light_layer: CanvasLayer
+var _dark_tween: Tween
+## Névoas da frente: esperam o clarão, senão cobrem o monte de cinza.
+var _fogs: Array[CanvasItem] = []
 var _skip_label: Label
 var _overlay: CanvasLayer
 var _gather: CPUParticles2D
@@ -59,6 +76,7 @@ func _start() -> void:
 	_player.transition.hold()
 	_visuals = _player.get_node("Visuals") as PlayerVisuals
 	_visuals.play_scripted(&"wake")
+	_visuals.animation_player.speed_scale = 0.0 # espera no monte de cinza até o fim do PRELUDE
 	_hud = get_parent().get_node_or_null("HUD") as CanvasLayer
 	if _hud != null:
 		_hud.visible = false
@@ -66,10 +84,16 @@ func _start() -> void:
 	if _camera != null:
 		_base_zoom = _camera.zoom
 		_camera.zoom = _base_zoom * ZOOM_FACTOR
+	for path: String in ["Foreground/FogMid", "Foreground/FogFront"]:
+		var fog := get_parent().get_node_or_null(path) as CanvasItem
+		if fog != null:
+			fog.modulate.a = 0.0
+			_fogs.append(fog)
 	_build_effects()
 
 	_tween = create_tween()
-	_tween.tween_property(_black, "color:a", 0.0, REVEAL_TIME).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN)
+	_tween.tween_callback(_open_dark.bind(EMBER_LIGHT, 1.6)).set_delay(HEARTBEATS[0])
+	_tween.parallel().tween_callback(_wake_body).set_delay(PRELUDE)
 	for beat: float in HEARTBEATS:
 		_tween.parallel().tween_callback(AudioManager.play.bind(&"cine_heartbeat")).set_delay(beat)
 	_tween.parallel().tween_callback(_begin_gather).set_delay(GATHER_AT)
@@ -82,7 +106,11 @@ func _build_effects() -> void:
 	_overlay.layer = 80
 	add_child(_overlay)
 	_black = ColorRect.new()
-	_black.color = Color.BLACK
+	_dark = ShaderMaterial.new()
+	_dark.shader = DARK_SHADER
+	_dark.set_shader_parameter("reach", 1.0)
+	_dark.set_shader_parameter("ambient", 0.0)
+	_black.material = _dark
 	_black.set_anchors_preset(Control.PRESET_FULL_RECT)
 	_black.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_overlay.add_child(_black)
@@ -108,10 +136,14 @@ func _build_effects() -> void:
 	_glow = Sprite2D.new()
 	_glow.texture = GLOW
 	_glow.material = add
-	_glow.position = Vector2(0, 18) # o nó fica no centro do player; a cinza está no chão (+28)
+	_glow.position = global_position + Vector2(0, 18) # o nó fica no centro do player; a cinza está no chão (+28)
 	_glow.scale = Vector2.ONE * 0.12
-	_glow.modulate = Color(TEAL, 0.35)
-	add_child(_glow)
+	_glow.modulate = Color(TEAL, 0.0)
+	_light_layer = CanvasLayer.new()
+	_light_layer.layer = 81
+	_light_layer.follow_viewport_enabled = true
+	add_child(_light_layer)
+	_light_layer.add_child(_glow)
 
 	_gather = CPUParticles2D.new()
 	_gather.material = add
@@ -120,7 +152,7 @@ func _build_effects() -> void:
 	_gather.amount = 60
 	_gather.lifetime = 1.6
 	_gather.local_coords = false
-	_gather.position = Vector2(0, 14)
+	_gather.position = global_position + Vector2(0, 14)
 	_gather.emission_shape = CPUParticles2D.EMISSION_SHAPE_SPHERE_SURFACE
 	_gather.emission_sphere_radius = 150.0
 	_gather.gravity = Vector2.ZERO
@@ -134,7 +166,24 @@ func _build_effects() -> void:
 	ramp.offsets = PackedFloat32Array([0.0, 0.3, 0.85, 1.0])
 	ramp.colors = PackedColorArray([Color(TEAL, 0.0), TEAL, TEAL, Color(TEAL, 0.0)])
 	_gather.color_ramp = ramp
-	add_child(_gather)
+	_light_layer.add_child(_gather)
+	_follow_glow()
+
+## A cinza começa a se mexer.
+func _wake_body() -> void:
+	_visuals.animation_player.speed_scale = 1.0
+
+## A luz do Eco passa a alcançar `reach` px em `time` s.
+func _open_dark(reach: float, time: float) -> void:
+	if _dark_tween != null:
+		_dark_tween.kill()
+	_dark_tween = create_tween()
+	_dark_tween.tween_property(_dark, "shader_parameter/reach", reach, time).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+
+## O centro do escuro segue a brasa na tela (a câmera se move e muda o zoom).
+func _follow_glow() -> void:
+	_dark.set_shader_parameter("center", get_viewport().get_canvas_transform() * _glow.position)
+	_dark.set_shader_parameter("size", get_viewport().get_visible_rect().size)
 
 func _show_skip_hint() -> void:
 	if _skip_label == null or not _running:
@@ -146,10 +195,15 @@ func _process(delta: float) -> void:
 	if not _running:
 		return
 	_time += delta
+	_follow_glow()
 	if _time < FORM_AT:
-		# a cinza "respira" cada vez mais forte enquanto os ecos chegam
+		# a brasa acende a cada batida do coração e fica um pouco mais forte a cada uma
+		var beat := 0.0
+		for at: float in HEARTBEATS:
+			if _time >= at:
+				beat = exp(-(_time - at) * 2.2)
 		var k := _time / FORM_AT
-		_glow.modulate.a = 0.25 + 0.3 * k + 0.12 * sin(_time * (3.0 + 6.0 * k))
+		_glow.modulate.a = clampf((_time - HEARTBEATS[0]) / 0.15, 0.0, 1.0) * (0.2 + 0.35 * k + 0.45 * beat)
 
 func _unhandled_input(event: InputEvent) -> void:
 	if not _running or _time < SKIP_AFTER:
@@ -162,6 +216,7 @@ func _unhandled_input(event: InputEvent) -> void:
 
 func _begin_gather() -> void:
 	_gather.emitting = true
+	_open_dark(GATHER_LIGHT, 2.0)
 	AudioManager.play(&"wake_gather", global_position)
 
 ## Clarão: o corpo se forma de uma vez e a câmera abre suavemente para o quadro normal.
@@ -169,6 +224,11 @@ func _form() -> void:
 	_gather.emitting = false
 	AudioManager.play(&"wake_form", global_position)
 	GameFeel.shake(3.0, 0.35)
+	_open_dark(BODY_LIGHT, BODY_LIGHT_TIME)
+	_dark_tween.parallel().tween_property(_dark, "shader_parameter/ambient", 1.0, AMBIENT_TIME) \
+		.set_delay(AMBIENT_DELAY).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN)
+	for fog: CanvasItem in _fogs:
+		_dark_tween.parallel().tween_property(fog, "modulate:a", 1.0, AMBIENT_TIME).set_delay(AMBIENT_DELAY)
 	var t := create_tween()
 	_glow.modulate = Color(TEAL, 1.0)
 	t.tween_property(_glow, "scale", Vector2.ONE * 0.5, 0.5).set_ease(Tween.EASE_OUT)
@@ -187,7 +247,12 @@ func skip() -> void:
 		_zoom_tween.kill()
 	if is_instance_valid(_camera):
 		_camera.zoom = _base_zoom
-	_black.color.a = 0.0
+	if _dark_tween != null:
+		_dark_tween.kill()
+	_black.visible = false
+	for fog: CanvasItem in _fogs:
+		fog.modulate.a = 1.0
+	_wake_body()
 	_gather.emitting = false
 	_glow.visible = false
 	_visuals.finish_scripted_animation()

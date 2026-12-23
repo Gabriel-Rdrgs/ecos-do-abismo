@@ -2,8 +2,9 @@
 extends Node2D
 class_name Spikes
 
-## Espinhos (estacas de ferro velho das Ruínas). Não matam: tiram um valor fixo de vida (85)
-## e devolvem o player ao último chão seguro (PlayerHazard). Dá para fazer pogo neles.
+## Espinhos (estacas de ferro velho das Ruínas). Não matam: tiram o dano de um golpe "comum" da faixa da área
+## (diretrizes HK, seção 8.1: F1 49, F2 77, F3 120, F4 164) e devolvem o player ao último chão seguro
+## (PlayerHazard, ou o HazardRespawn da zona). Dá para fazer pogo neles.
 ## A origem do nó é o canto de BAIXO à ESQUERDA, em cima do chão (alinhe com a grade de 32 px).
 ## Inimigos cuja HurtBox encosta nas pontas morrem na hora (EnemyBase.die_by_hazard).
 ## Filhos (criados aqui): DamageArea (Mask 1 + 8: corpo do player e HurtBox dos inimigos) e PogoBox (HurtBox na
@@ -22,8 +23,11 @@ const SINK := 5.0
 	set(value):
 		width_tiles = value
 		_rebuild()
-## Dano fixo (decisão de 15/12: não é fração da vida; mais Vigor = mais margem).
-@export var damage: int = 85
+## Faixa do dano: automática pela pasta da sala (DifficultyTiers.tier_of_scene). Desligue para escolher.
+@export var auto_tier: bool = true
+@export var tier: DifficultyTiers.Tier = DifficultyTiers.Tier.F1
+## Dano fixo à mão; 0 = o golpe comum da faixa (decisão de 15/12: não é fração da vida; mais Vigor = mais margem).
+@export var hazard_damage: int = 0
 ## Altura das estacas (px).
 @export var spike_height: float = 26.0
 
@@ -78,18 +82,35 @@ func danger_rect() -> Rect2:
 func _on_body_entered(body: Node2D) -> void:
 	if body is Player:
 		var player := body as Player
-		player.hazard.hit(CombatCalculator.calculate_hazard_damage(damage))
+		player.hazard.hit(CombatCalculator.calculate_hazard_damage(hit_damage()))
+
+## Dano de um toque: o fixo, ou o golpe comum da faixa (a da sala, se auto_tier).
+func hit_damage() -> int:
+	if hazard_damage > 0:
+		return hazard_damage
+	return CombatCalculator.hazard_tier_damage(_tier())
+
+func _tier() -> DifficultyTiers.Tier:
+	if not auto_tier:
+		return tier
+	var scene := get_tree().current_scene if is_inside_tree() else null
+	return DifficultyTiers.tier_of_scene(scene.scene_file_path if scene != null else "")
+
+## Arte da tira (as filhas trocam: CuttingCrystals).
+func _strip() -> Texture2D:
+	return STRIP
 
 ## Repete a tira alinhada ao MUNDO (dois espinhos vizinhos continuam o mesmo desenho).
 func _draw() -> void:
 	var w := width_tiles * TILE
-	var tile_w := STRIP.get_width() * STRIP_SCALE
-	var h := STRIP.get_height() * STRIP_SCALE
+	var strip := _strip()
+	var tile_w := strip.get_width() * STRIP_SCALE
+	var h := strip.get_height() * STRIP_SCALE
 	var x := 0.0
 	var u := fposmod(global_position.x, tile_w) # onde começa dentro da tira (em px do jogo)
 	while x < w:
 		var piece := minf(tile_w - u, w - x)
-		var src := Rect2(u / STRIP_SCALE, 0.0, piece / STRIP_SCALE, STRIP.get_height())
-		draw_texture_rect_region(STRIP, Rect2(x, SINK - h, piece, h), src)
+		var src := Rect2(u / STRIP_SCALE, 0.0, piece / STRIP_SCALE, strip.get_height())
+		draw_texture_rect_region(strip, Rect2(x, SINK - h, piece, h), src)
 		x += piece
 		u = 0.0

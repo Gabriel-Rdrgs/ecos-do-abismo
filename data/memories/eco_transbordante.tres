@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="MemoryData" format=3]
+
+[ext_resource type="Script" path="res://scripts/systems/memory_data.gd" id="1_mem"]
+[ext_resource type="Texture2D" path="res://assets/ui/memorias/icone_eco_transbordante.png" id="3_icon"]
+
+[resource]
+script = ExtResource("1_mem")
+id = "eco_transbordante"
+display_name = "Eco Transbordante"
+kind = 1
+icon = ExtResource("3_icon")
+slot_cost = 2
+description = "Relíquia. Com a mana cheia, cada golpe leve de lado solta uma onda de eco à frente, com 35% do dano do golpe."
+lore = "O copo está cheio há muito tempo. Ninguém bebe. Ninguém para de servir."
+effect = &"full_mana_wave"
+effect_value = 0.35

@@ -157,7 +157,7 @@ func _process(delta: float) -> void:
 func show_loading(area_name: String = "", fade_time: float = 0.25) -> void:
 	if _tween != null:
 		_tween.kill()
-	_area_label.text = area_name.to_upper()
+	_area_label.text = Lang.t(area_name).to_upper()
 	_area_label.visible = not area_name.is_empty()
 	_tip_label.text = _pick_tip()
 	_root.visible = true

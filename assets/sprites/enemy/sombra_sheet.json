@@ -1,0 +1,36 @@
+{
+  "cell_w": 346,
+  "cell_h": 243,
+  "baseline_y": 226,
+  "columns": 8,
+  "rows": {
+    "idle": {
+      "row": 0,
+      "frames": 6
+    },
+    "wake": {
+      "row": 1,
+      "frames": 5
+    },
+    "float": {
+      "row": 2,
+      "frames": 4
+    },
+    "slash": {
+      "row": 3,
+      "frames": 6
+    },
+    "lunge": {
+      "row": 4,
+      "frames": 5
+    },
+    "hurt": {
+      "row": 5,
+      "frames": 2
+    },
+    "dissolve": {
+      "row": 6,
+      "frames": 8
+    }
+  }
+}

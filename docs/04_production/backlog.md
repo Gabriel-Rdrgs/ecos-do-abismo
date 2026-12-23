@@ -157,6 +157,8 @@ Itens organizados por prioridade e área. Cada item deve ser pequeno o suficient
 - [x] Chefe: corte ascendente em quem fica parado na laje da arena
 - [x] Fechar o atalho 7→3 (chegava a uma sacada vazia); +3 inimigos em áreas vazias (salas 2, 6 e 7)
 - [x] Sala 7 (21/12): piso selado com runas no antigo poço (só abre com a Queda do Colosso, no futuro), antessala do chefe (luz fria, cinza, armas quebradas, tremor), Mariposa sobre o fosso 2, Oco do bloco alto longe da beirada, parede falsa com o aviso sobre o Guardião (4ª lápide, secreta) e o rosto do colosso enterrado
+- [x] Sala 8 (21/12): Guardião ajoelhado como uma estátua (acorda a 300 px), grade na porta da esquerda durante a luta, arena que reage (medalhão e riscos no chão, lajes tremendo na investida, céu, cinza e olhos teal na fase 2), glaive cravada e lida depois da vitória, sacada com Fragmento de Memória para o Pulo Duplo
+- [x] Sala 9 (21/12): altar do Colosso Veloz (runas que acendem), visão depois de pegar o Dash, eco do Colosso mostrando o pulo + dash, subida ao poço que pede o dash, segredo no alto à esquerda (parede falsa com véu, lápide)
 - [ ] Backtracking: usar a sacada da sala 3 (atrás da porta trancada) e o antigo poço da sala 7 para algo que se alcança com o Dash (dev, 17/12: a sala 7 continua fechada; nada de reabrir salas prontas sem um plano)
 - [x] Tela de créditos no jogo (obrigatória para as músicas CC-BY; lista em `CREDITS.md`): botão no título + fim do level 1 (passagem à direita da sala 9)
 - Tileset
@@ -170,7 +172,7 @@ Itens organizados por prioridade e área. Cada item deve ser pequeno o suficient
 - [ ] Criar primeiro encontro guiado
 - Guardião das Sombras (chefe; golpes, fases e avisos em `docs/05_ai_handoffs/prompts_arte_guardiao.md`)
   - [x] Prompts de arte G1–G12 (cavaleiro com glaive; golpe largo, investida, corte ascendente anti-pogo, 2 fases, passo de sombra; 4–10 quadros por golpe)
-  - [x] Gerar as artes G1–G12 (desenvolvedor) — falta só a G3b (2ª metade do andar; o jogo usa a 1ª metade em laço)
+  - [x] Gerar as artes G1–G12 (desenvolvedor) — a G3b (2ª metade do andar) chegou em 21/12: o andar tem 8 quadros
   - [x] Recortar a folha e montar a cena do chefe com a IA (avisos longos, castigo largo, regra anti-pogo) — `scenes/enemy/boss_guardiao.tscn`, teste `tests/boss_guardiao_check.gd`
   - [x] 1ª rodada de ajuste (dev: "fácil demais"): mais vida, alcance maior, sorteio de golpes, golpe carregado com onda, investida dupla, passo de sombra que sai golpeando
   - [x] 2ª rodada: ~20% mais rápido (andar, avisos, recuperações, investida)
@@ -184,7 +186,7 @@ Itens organizados por prioridade e área. Cada item deve ser pequeno o suficient
 - [x] Escopo e áreas novas: as 14 áreas entram (dev, 16/12)
 - [ ] Desenvolvedor decide (seção 10 do documento): habilidades, fragmentos, chefes, mapa no jogo
 - [ ] Passar o mapa aprovado para o GDD (3.x, 8.x, 9)
-- [ ] Teasers nas Ruínas: nicho visível e inalcançável na sala 4 (Investida) e piso selado na sala 7 (Queda) — o piso da sala 7 já existe (`SealedFloor`, 21/12); falta a sala 4
+- [x] (23/12: a Alcova do Colosso, sala 4) Teasers nas Ruínas: nicho visível e inalcançável na sala 4 (Investida) e piso selado na sala 7 (Queda) — o piso da sala 7 já existe (`SealedFloor`, 21/12); falta a sala 4
 - [x] Como o mapa aparece no jogo (dev, 16/12): rascunho automático + Cartógrafo + marco de destino da visão (`mapa_no_jogo.md`)
 - [x] Posição das salas no mundo: montada sozinha pelas portas (`tools/map/build_world_map.gd`), em vez de acertar o `mapa_mundo.json` à mão
 - [x] Tela de mapa no jogo (aba do inventário, Select) com o rascunho automático das salas visitadas (`MapPanel`, `data/world_map.tres`)
@@ -192,7 +194,7 @@ Itens organizados por prioridade e área. Cada item deve ser pequeno o suficient
 - [ ] Cartógrafo **Cálamo** (nome e história aprovados 16/12: a irmã Lira, e no fim da trilha resta só a lanterna dela) → ✅ arte e presença na banca (`scenes/npc/calamo.tscn`) → ✅ conversa (DialogBox) e os mapas grátis → loja (ainda não existe sistema de NPC nem de loja). Proposta: `mapa_no_jogo.md` seção 3
 - [x] Arte do mapa no jogo (Gemini): papel, traço a tinta (rascunho), pintura (passada a limpo), moldura e ícones
 - [x] Mapa do Cálamo: as salas que ele percorreu aparecem apagadas (`CartographerMaps`, sala de fora em `skip`)
-- [ ] Mapa do Cálamo: portas, travas, Âncoras e as anotações na margem (dicas de segredo)
+- [x] Mapa do Cálamo: passagens ainda não exploradas, travas, Âncoras apagadas e as anotações na margem (23/12)
 - [x] **Santuário das Almas**: layout sala a sala (`layout_santuario.md`) → salas S1–S5 → teste de rota (`tests/santuario_route_check.gd`); a demo acabou (sala 9 sobe para o Santuário)
 - [x] Santuário: arte A1–A7 integrada (tileset próprio, fundo de 6 camadas, elevador, painéis, trava, alçapão, sino, lugares dos NPCs, altar da Âncora principal)
 - [x] Santuário: decoração própria (A8)
@@ -243,7 +245,128 @@ Itens organizados por prioridade e área. Cada item deve ser pequeno o suficient
 - [x] Inimigos da Vila Cerrada (dev, 16/12): Vagante Partido, Lanterneiro Oco e o Carrasco (`inimigos_vila.md`)
 - [ ] Vila Cerrada: layout sala a sala → salas
 - [ ] Vila: aprovar os números de `inimigos_vila.md` → prompts de arte (Partido, Lanterneiro, Carrasco) — **depois de terminar o Santuário** (dev, 16/12)
-- [ ] Layout do Pântano sala a sala
+- [ ] Layout do Pântano sala a sala (próxima área)
+
+---
+
+## P0 — Pacote Hollow Knight (`docs/01_game_design/diretrizes_hollow_knight.md`, aprovado em 21/12)
+Uma fase por sessão, nesta ordem. Fases 1 e 2: bateria completa antes do commit.
+- [x] Diretrizes escritas e ligadas ao CLAUDE.md, ao protocolo e aos prompts dos chats (21/12)
+- [x] Prompts de arte da Sombra do Eco (`docs/05_ai_handoffs/prompts_arte_sombra.md`) — dev gera a arte
+- [x] Fase 1: dano por faixa (`tier`/`threat`, `CombatCalculator.enemy_damage`, tabela 4.4 em todos os inimigos, `difficulty_check.gd`) — 21/12; valores na seção 4.6 das diretrizes
+- [x] Fase 2: cura híbrida (30%, 0,9 s, carga por dano causado, HUD da carga) — 21/12
+- [x] Fase 3: Sombra do Eco que luta (`EcoShade`, mana máxima −1/3, HUD rachada; com a arte do dev, SB2–SB9) — 21/12; `eco_shade_check.gd`
+- [x] Fase 4: perigos (~~dano dos espinhos por faixa, `HazardRespawn`~~ feito 22/12; ~~cristal que cai, cristais cortantes~~ feito 22/12, com a arte e os sons do dev; ~~Cavernas~~ feito 22/12; Santuário fica **sem perigos**, só o desafio do sino (dev, 22/12); a Vila fica com os da Ponte)
+- [x] Fase 5: corridas até os chefes (Âncoras novas nas Ruínas, Vila e Cavernas; ponte-atalho `DropBridge` na sala 7) — 22/12; `boss_run_check.gd`
+- [x] Fase 6: vida nova (fórmula com retorno menor; Últimos Ecos: item, cerimônia, save, inventário, loja e os 4 primeiros lugares) — 22/12; `vitality_check.gd`. Arte (E1–E4) e sons (C19) do dev no jogo; falta só o ícone próprio (E5)
+- [x] Fase 7B: As Velas da Liriel (`EchoCandles` na Praça, uma vela por Último Eco; `echo_candles_check.gd`) — 22/12
+- [x] Fase 7D, parte 1: **Três Batidas** (aprovada 22/12): 4 Vagantes perdidos (Ruínas, Vila, Criptas, Poço), casas 4, 9, 12 e 21, presentes, resgatados na Praça (`lost_vagantes_check.gd`) — 22/12
+- [x] Fase 7D: arte definitiva (B1, B2), som da batida (C20) e textos aprovados pelo dev — 22/12
+- [ ] Fase 7D: os outros 8, um ou dois por área nova; o 12º é o filho da Dália (casa 17) e, com ele, a Vila abre o portão
+- [x] Vozes dos NPCs: as 8 no jogo (22/12). Dev: ouvir e dizer se alguma está alta, longa ou abafada demais
+- [x] Fase 7A: Quem Eles Foram, agora **Vestígios**, com objetivos (22/12) — 12 lembranças, aba no inventário e 3 comentários da Elowen
+- [ ] Fase 7C: O Chamado do Sino (aprovado 22/12) — depois do Pântano, com a arte da Ilma
+- [x] Build mágica: Sede da Lâmina (22/12). Pronta, mas **fora das áreas de hoje** (dev, 23/12: cedo demais)
+- [x] Descansar é seguro: Prisma do Laboratório e inimigos dos Portões longe da Âncora — 22/12; `anchor_safe_check.gd`
+- [x] Vila: Âncora do Carrasco na V1 e beirais que flutuavam depois de quebrar a parede (V2, V4) — 22/12; `breakable_walls_check.gd`
+- [x] Build mágica: Âmbar Arcano (22/12), 700 de Eco na Elowen
+- [x] Build mágica: Prece Breve (22/12), 900 de Eco na Liriel
+- [x] Cálamo dentro das áreas (22/12): Capela (V3) e Descida Fria (K8), folhas no chão, vai embora no descanso, bilhete, mapa à venda no Santuário
+- [x] Pogo do Machado (22/12): golpe para baixo com preparo de 0,06 s; todo desafio de pogo passa com as três armas (`weapon_pogo_check.gd`)
+- [x] Elites das áreas prontas, Vila e Cavernas (23/12); as próximas vêm com cada área. Elite por área (diretrizes 1.9): uma versão maior e mais rara de um inimigo, guardando um prêmio. Proposta escrita em `docs/01_game_design/proposta_elites.md` (22/12): Última Vigília (Vila, V5) e Golem Espelhado (Cavernas, K6). **Aprovadas pelo dev (22/12).** Prompts em `prompts_arte_elites.md`; falta gerar a arte e programar
+- [x] Cutscenes, parte 1 (22/12): sons, silêncio, texto por linha, profundidade e impacto na intro e nas duas visões (`proposta_cutscenes.md`)
+- [x] Elite da Vila: Última Vigília na V5 (22/12); prêmio Olhar Faminto; `vila_vigilia_check.gd`
+- [ ] Dev: jogar a Última Vigília (dano, ritmo) e revisar as 2 lembranças dela nos Vestígios
+- [x] Volta até a Vigília depois de morrer (23/12): dava ~69 s; com o alçapão da ronda, ~26 s (meta 20–40 s)
+- [x] Elite das Cavernas: Golem Espelhado (K6), no jogo com arte e sons provisórios (23/12)
+- [x] Golem Espelhado: arte EG no jogo (23/12)
+- [x] Golem Espelhado: sons EG1–EG5 no jogo (23/12)
+- [ ] Golem Espelhado: dev joga, ouve e revisa as 2 lembranças dele
+- [x] Cutscenes: primeira cena animada, intro quadro 8 (22/12), modelo para as outras
+- [x] Teste da abertura sem texto com a arte que já temos (`abertura_teste.tres`, 22/12)
+- [x] Vídeos V5 (ritual) e V6 (queda) do dev, tratados, no lugar das silhuetas (22/12)
+- [x] Sons da abertura gravados pelo dev (AB1–AB13; `tools/audio/build_abertura.py`); o coração ficou como estava (22/12)
+- [x] Visão das Ruínas refeita: proposta em `docs/01_game_design/proposta_visao_ruinas.md` (história aprovada: a corrida do Veloz)
+- [x] Dev: gerar as imagens R1 e R2, os vídeos R1–R4 (`prompts_arte_cutscenes_v2.md`, parte R) e os sons AR1–AR5
+- [x] Registro de jogo (tempo por área, mortes, tentativas por chefe) no save e em `relatorio_0N.txt` (23/12)
+- [ ] Dev: 2 ou 3 testadores que nunca jogaram, do começo e sem ajuda; juntar os relatórios (`exportar.md`)
+- [x] Visão das Cavernas refeita (23/12), "a última lição": proposta em `docs/01_game_design/proposta_visao_cavernas.md` (aprovada, 22/12)
+- [x] Dev: visão das Cavernas aprovada (23/12)
+- [x] Dev: gerar as imagens C1 e C2, os vídeos C1–C6 (`prompts_arte_cutscenes_v2.md`, parte C) e os sons AC1–AC5
+- [x] Intro trocada pela abertura sem texto, com o "Desperte." e o despertar da sala 0 saindo do escuro (22/12)
+- [x] Dev: ver a abertura com os 6 vídeos e os sons novos e decidir se troca a intro (F1–F10 suspensas)
+- [ ] Cutscenes, parte 2: dev gera F1–F10 (arte) e Q1–Q13 (sons); o agente integra
+- [x] Cutscenes, parte 3: cenas dentro da sala (aprovada, 23/12), uma por vez: [x] Guardião; [x] entrada da visão das Ruínas; [x] Carrasco; [x] Cristal Vivo; [x] chegada às áreas
+- [x] Dev aprovou a cena do Guardião e o texto novo dele (23/12)
+- [ ] Demo no itch.io: [x] créditos, textos, capa e capturas (`docs/04_production/itch/`); [ ] dev: licenças da ElevenLabs e do Google; [x] fim da demo depois da visão das Cavernas; [x] site animado (`site/`); [ ] dev: publicar o site e pôr o link em `site/config.js`; [x] versão em inglês (falta a leitura do dev e de um falante nativo); [ ] testar o `.exe` em outro computador; [ ] publicar
+- [x] Recuo de lado ao acertar golpes no ar (1.13, 23/12): dev, jogar e dizer se fica
+- [x] Silêncio nos segredos (10.4, 23/12): `SecretHush`
+- [x] Escuta (1.24, 23/12): parar 2 s para ouvir, 11 conversas nas 4 áreas (`docs/01_game_design/proposta_escuta.md`)
+- [x] Sussurros próprios da Escuta (ES1 a ES3, do dev, 23/12)
+- [x] Sobrecarga de Memórias (1.7, 23/12): 1 espaço além do limite, dano recebido ×1,5
+- [ ] **Suspenso (dev, 23/12: nenhuma música de hoje é trocada; música nova só para área nova).** Temas musicais que voltam (1.23): temas novos, a gerar pelo dev (`docs/05_ai_handoffs/prompts_capa_e_temas.md`); momentos em `docs/01_game_design/proposta_temas_musicais.md`
+- [x] Capa nova da tela inicial (23/12): dev gera e escolhe (`prompts_capa_e_temas.md`, CP1 a CP3); depois, menu à esquerda e a pintura com movimento
+- [ ] Dev: revisar os 4 bilhetes do Cálamo (`data/dialog/bilhete_*.tres`)
+- [x] Build mágica, o resto da família (22/12): Fôlego Arcano (K8), Coração de Eco (K6), Promessa do Parry (Cálamo da Vila); Sede Voraz e Eco Transbordante prontas, sem lugar ainda
+- [ ] **Releituras da Elowen** (enfrentar os chefes de novo): **guardada para o fim do jogo** (dev, 23/12), não começar antes; `docs/01_game_design/proposta_releituras.md`
+- [ ] **Sede da Lâmina no Vale dos Colossos** (dev, 23/12: área logo depois de Pântano, Cavernas e Vila): escolher a sala e calibrar a mana lá. O Coração de Eco fica nas Cavernas (dev)
+- [ ] Cripta do Limiar (Ruínas, Pulo Duplo): escolher outro prêmio; o Coração de Âmbar foi para as Cavernas (K6)
+- [ ] Dar lugar à Sede Voraz (elite ou chefe opcional, F3) e ao Eco Transbordante (Vale ou Fortaleza)
+- [ ] Dev: Voz Firme não tem efeito hoje (as magias saem na hora): escolher outro efeito ou deixar para depois
+- [x] Ícones I4 a I8 (23/12, arte do dev)
+- [x] Revisar as áreas prontas com os pilares 1.16–1.25 (22/12): `docs/01_game_design/revisao_areas_prontas.md`; cristais na S4 e coisas da Vila na S5
+- [x] Âncora escondida da Vila (22/12): Capela, no fundo da câmara do sino; `hidden_anchor_check.gd`
+- [ ] Com o Pântano: S3 mostra o Pântano antes da porta; sinal único do Pulo Duplo nos 4 lugares antigos
+
+---
+
+## P0 — Repaginada do som (`docs/03_art_animation/audio_bible.md`, pedida pelo dev em 21/12, antes da Fase 3)
+- [x] Levantamento, bíblia de som e prompts de música (Gemini) e de efeitos (IA) — `docs/05_ai_handoffs/prompts_audio.md`
+- [x] S1: inimigos e chefes da Vila e das Cavernas com sons próprios (gravações CC0), mortes próprias, teste no `audio_check`
+- [x] Prompts de efeitos reescritos para o ElevenLabs (21/12): S1–S9, C1–C13 (combate), G1–G8 (Guardião), U1–U4 (interface), V1–V6 (vozes)
+- [ ] S2: cerimônias (pegar item, nova habilidade, nova arma, âmbar, Âncora, Eco recuperado) — **esperando o dev gerar S1–S9**
+  - [x] S1 pegar item: recorte de "The Glass Offering" (`ia_pickup.wav`, `tools/audio/build_ia_sfx.py`) — trocado em 21/12 pela 2ª tentativa no ElevenLabs (prompt ajustado: sino redondo em ~300 Hz)
+  - [x] S2 item importante: ElevenLabs, aprovado pelo dev (`ia_item_get.wav`)
+  - [x] S5 queimar âmbar: ElevenLabs "_2" (`ia_amber_burn.wav`): sopro no arco, o fogo pega na ignição (0,6 s) e assenta
+  - [x] S4 nova arma: ElevenLabs "_3" (`ia_weapon_get.wav`): estalo, raspagem e a lâmina soltando em 0,8 s; a pedra treme 0,8 s
+  - [x] S3 nova habilidade: ElevenLabs "un_3", aprovado (`ia_ability_get.wav`; some quando a tela fecha). O "un_2" ficou guardado (`audio_bible.md` 2.4)
+  - [x] S6 descansar na Âncora: ElevenLabs, 2ª tentativa com prompt curto (`ia_anchor_rest.wav`, 4,2 s): o joelho batendo na pedra, um suspiro e o coro que cresce junto com a chama (dois trechos do arquivo emendados)
+  - [x] S7 recuperar o Eco: ElevenLabs "_1" (`ia_eco_recover.wav`, 2,9 s): fim do sopro, baque grave ao encostar na Sombra e tom de vidro sumindo
+  - [x] S8 âmbar recarregado: as gerações vieram como bipe; montado com o fogo pegando do S5 + o sino do S1 uma quinta acima (`ia_amber_recharge.wav`, 0,55 s)
+  - [x] S9 curar: ElevenLabs "_2" (`ia_heal.wav`, 1 s): estalo e esfarelar da lasca, tocando por cima do tom quente antigo (o tom que sobe não veio)
+- [ ] S3: o Vagante e o combate (trocar os sintetizados por gravações) e o conjunto do Guardião
+  - [x] Lote C1–C13 do ElevenLabs (21/12): **entraram** pulo, aterrissar (e a pesada), esquiva, aparar, não aparável (2ª), ataque forte (preparo, golpe, acerto), postura quebrada, conjurar, parede falsa e porta de pedra (`ia_*.wav`, cortes em `build_ia_sfx.py`)
+  - [x] 2ª tentativa de C8 misericórdia, C9 acertar a magia, C10 morte (5,7 s, com o silêncio do meio cortado) e C11 volta do espinho (o pé cai quando o Vagante reaparece): **combate completo**
+  - [x] Guardião (21/12): G3 golpe no chão, G5 onda, G6 troca de fase, G7 afundar e G8 morte (`ia_guardiao_*.wav`)
+  - [x] 2ª tentativa de G1 preparo (pedra rangendo) e G4 carregar energia (vidro subindo); o G2 golpe no ar veio grave de novo e foi montado com o golpe forte do Vagante (C6) uma quarta abaixo + o grave do G2: **conjunto do Guardião completo**
+  - [x] Últimas 3 tiras de `prompts_faltando.md` (21/12): andar do Guardião completo (G3b), misericórdia própria contra o
+    Carrasco (M1, só a espada; machado e Lâminas seguem com a do Guardião) e a Sombra desfazendo-se (SB8, guardada para a Fase 3)
+  - [x] C14 ataque leve, C15 pogo e C16 Mariposa (aviso, mergulho, morte) e C17 laje que vira (aviso, virar, voltar) pelo ElevenLabs (21/12; a volta da laje ganhou som, `slab_return`)
+  - [x] Vozes V1–V6 (21/12), por cima do preparo que já existia (`with`): Carrasco (esforço; a morte troca a gravação), Lapidário, Cristal Vivo (despertar e troca de fase), Eco Retido, Golem; a Sombra (V6, voz e desfazer) fica guardada em `sombra_voice`/`sombra_dissolve` até a Fase 3
+- [ ] S4: músicas (Cavernas, Lapidário, Cristal Vivo, Carrasco, tema do Eco, Pântano, Vale) — **esperando o dev gerar M0–M6**
+  - [x] Tela **Extras → Trilha sonora** no título (capa, título, onde toca, tempo; toca inteira e passa para a próxima) — `extras_check`
+  - [x] Pedido de 21/12, M9–M15 (todas geradas e no jogo). O que falta gerar (sons e imagens): `docs/05_ai_handoffs/prompts_faltando.md`
+    - [x] M9 tela inicial: "Iron Toll in the Twilight" (60 BPM; introdução 0–38 s, laço 41–102 s), ambiente `titulo` (o vento das Ruínas + a música), nos Extras com capa
+    - [x] M10 visão das Ruínas: "Letters to a Buried King" (sem laço; a explosão cai no quadro "...e gritou", depois baixa e some com a cena); a música da área volta no fim da visão
+    - [x] M12 Ruínas: "Where Giants Slept" troca "Ruinous Laments" (introdução 0–56,85 s, laço de 72,75 s, baixa por baixo do vento)
+    - [x] M11 visão das Cavernas: 2ª tentativa "Beneath the Still Stone" (a 1ª, só grave e bumbo, foi descartada); corte de 23 s com a nota aguda final no último quadro
+    - [x] M15 Abertura: "Kingdom of Stilled Stone" (sem laço; 1,9 s de silêncio antes: a volta forte cai no clarão da Chama se partindo, 73 s; quase silêncio no "Desperte.")
+    - [x] M14 Guardião: "Oath of the Stone Guard" troca "Laments of the War" (105 BPM; fase 1 = introdução grave + laço da parte que cresce; fase 2 = a parte cheia em laço de 12 compassos, entra no tempo forte)
+    - [x] M13 Santuário: "Beneath the Stone Hearth" troca "Cathedral in the forest" (60 BPM; introdução 0–36 s, laço 39–100 s, −18 dB por baixo do vento)
+  - [x] M0 Tema do Eco: "Longing in the Nave" (nos Extras; **onde toca no jogo: decisão do dev**)
+  - [x] M11 visão das Cavernas, 3ª tentativa: "When Stone Meets Glass", sombria (22/12)
+  - [x] M1 Cavernas: "A Well of Silent Glass" — música das Cavernas de Cristal (intro uma vez + laço 32–110,5 s)
+  - [x] M2 Lapidário: "Clash of Clockwork Steel" — fase 1 (tensão em laço) e fase 2 (da explosão ao clímax), troca no tempo forte
+  - [x] M3 Cristal Vivo: "Liturgy of the Pierced Light" — fase 1 (parte sombria + respiração) e fase 2 (da explosão), troca no tempo forte
+  - [x] M4 Carrasco: "The Chainbound King" — fase 1 (marcha) e fase 2 (da entrada brutal), troca no meio-ciclo da bateria
+  - [x] M5 Pântano: "Beneath the Dripping Bough" — pronta no `AudioManager` (`&"pantano"`) e nos Extras
+  - [ ] **Ligar a M5 quando a área existir** (`feat/pantano`): no `AMBIENCE[&"pantano"]`, `"music": &"pantano"` (o `extras_check` confere)
+  - [x] M6 Vale: "Beneath Withered Crowns" — pronta no `AudioManager` (`&"vale"`) e nos Extras
+  - [ ] **Ligar a M6 quando a área existir**: no `AMBIENCE[&"vale"]`, `"music": &"vale"` (o `extras_check` confere)
+  - [ ] Capa da M6: o vídeo veio só com uma animação de partículas; nos Extras está um quadro dela (provisória)
+  - [ ] Capa da M2 com o título errado escrito pela IA ("In-ash of…"): trocar quando o dev refizer as capas
+- [ ] S5: interface e cutscenes
+  - [x] U1–U4 do ElevenLabs (21/12): andar no menu (tique de pedra), confirmar (tom de vidro), abrir o diário (pergaminho); o voltar veio só uma pancada de 65 Hz e foi montado com o tique do U1 + o vidro do U2 uma quinta abaixo
 
 ---
 
@@ -254,8 +377,15 @@ Itens organizados por prioridade e área. Cada item deve ser pequeno o suficient
 - [ ] Refatorar a espada para `WeaponData` (sem mudar o jogo; renomear as misericórdias para chão/voador/chefe)
 - [ ] Machado do Carrasco (Vila, com o mini-chefe Carrasco) e Lâminas Gêmeas (Cavernas, com o Lapidário): prompts de arte, integração
 - [ ] Magias que não são tiro (seção 4): uma por escola para começar
-- [ ] Relíquia Sede da Lâmina: golpe físico devolve mana (seção 5)
-- [ ] Marta, a Afinadora (`npcs_interativos.md` §1.5): encontro e quest nas Cavernas (Mina dos Lapidários), lugar no Santuário, afinação +1..+5 (`WeaponData` + `CombatCalculator`), item Lasca de Eco espalhado em lugares de backtracking
+- [x] Relíquia Sede da Lâmina: golpe físico devolve mana (seção 5) — 22/12
+- [x] Marta, a Afinadora (23/12; `npcs_interativos.md` §1.5): encontro e quest nas Cavernas (Mina dos Lapidários), lugar no Santuário, afinação +1..+5 (`WeaponData` + `CombatCalculator`), item Lasca de Eco espalhado em lugares de backtracking
+- [x] Dev aprovou a Marta e os textos (23/12)
+- [x] Marta: arte, forja, voz e sons próprios (dev, 23/12)
+- [x] Capa da tela inicial: CP1 (água) e CP2 (cálice) tratadas e animadas no jogo (23/12)
+- [x] Capa: a água abre o jogo, o cálice aparece para quem terminou (dev, 23/12)
+- [ ] Quando existir a cena final do jogo: chamar `GameEnding.mark_seen()` antes de voltar ao título
+- [x] Fornalha da Marta (MF1): fria antes dela, acesa depois (23/12)
+- [ ] Lascas de Eco e Lascas Puras nas próximas áreas: hoje há 3 Lascas (uma por área) e nenhuma Pura; uma arma em +5 pede 10 e 1. Manter poucas e espalhadas; **Lasca Pura só no fim do jogo** (dev, 23/12)
 - [x] Decidir a proposta de NPCs que participam (`docs/01_game_design/npcs_interativos.md`): aprovada em 19/12
 - [ ] Cássia: teste nas Cavernas (luta interrompida na metade, flag de encontro)
 - [x] Fala da Dália que liga o porão do Carrasco ao filho (fase `carrasco_vencido`): já existe em `vila_dalia_pedido` ("O Coletor levou as coisas do meu menino")
@@ -284,7 +414,7 @@ Ver `docs/05_ai_handoffs/trabalho_paralelo.md`.
 ### Vila Cerrada (`feat/vila`)
 - [x] Layout da Vila (aprovado pelo dev) e as 5 salas
 - [x] Inimigos da Vila (Vagante Partido, Lanterneiro Oco) e o Carrasco; a Chave do Elevador cai dele
-- [ ] Arte da Vila (prompts prontos em `prompts_arte_vila.md`) (a música da Vila já entrou; o Carrasco luta sem música; a arte do Carrasco entrou, 21 animações)
+- [ ] Arte da Vila (prompts prontos em `prompts_arte_vila.md`) (a música da Vila já entrou; o Carrasco ganhou música própria em 21/12, M4; a arte do Carrasco entrou, 21 animações)
 - [x] `WeaponData` (a espada vira dados, sem mudar o jogo) e troca de arma na Âncora ("Arma", abaixo de Memórias; `tests/weapon_check.gd`)
 - [x] Machado de Ásper: a pedra (Olhar/Puxar, cerimônia, "NOVA ARMA"), o item, a arma jogável (combo de 2, preparo com armadura, pesado com onda, parry forte, pogo alto, parede em 1 golpe); chave do elevador. Arte do player com o machado integrada (folha de 20 linhas, ícone, emblema, misericórdia contra inimigo grande) e os sons do machado
 
@@ -316,6 +446,6 @@ Ver `docs/05_ai_handoffs/trabalho_paralelo.md`.
 - [x] Garra numa área antiga: torre lisa + nicho com Fragmento de Memória no Salão das Ruínas (dev aprovou em 18/12)
 - [x] Arte da parede lisa da Garra (P1–P4; prompts em `docs/05_ai_handoffs/prompts_arte_parede_lisa.md`): no jogo, o terreno da sala com os riscos de garra recortados das lajes (aprovado pelo dev, 19/12). Cavernas e Salão das Ruínas ligados; Vila com a folha pronta; Santuário só a original (área do chat A)
 - [x] Lugares das quests (dev, 19/12): cristal da Nara na alcova do K3, 2º lugar do Cálamo no alto do K8 e a marca torta da Lira (`lira_marca_4`) no fundo; Elowen do Santuário não aparece mais na K6
-- [ ] Chat A: falas/fases da Nara (K4 + cristal do K3), Elowen etapa 4 (K6, id `elowen_espelhos`), Cálamo na K1 (id `calamo`; o `NpcSpot` conhece o Cálamo por `cartografo`) e no K8 (`calamo_descida`) com a reação à `lira_marca_4`
+- [ ] Chat A: falas/fases da Nara (K4 + cristal do K3), Elowen etapa 4 (K6, id `elowen_espelhos`), Cálamo no K8 (`calamo_descida`) com a reação à `lira_marca_4`
 - [ ] Depois (fora desta rodada): melhoria da Garra que deixa escalar qualquer parede (dev, 17/12; onde, a decidir)
 

@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="DialogData" format=3]
+
+[ext_resource type="Script" path="res://scripts/systems/dialog_data.gd" id="1_dialog"]
+
+[resource]
+script = ExtResource("1_dialog")
+id = "marta_saudacao"
+speaker = "Marta, a Afinadora"
+lines = PackedStringArray("Ouvi você chegar. A arma vem na frente.", "Está desafinando para a esquerda. Sente.", "Trouxe lascas, ou só o barulho?", "Pode falar. Eu escuto melhor com as mãos ocupadas.")

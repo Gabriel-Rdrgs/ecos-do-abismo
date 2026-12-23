@@ -3,7 +3,7 @@ extends "res://tests/santuario_route_check.gd"
 ## Teste de rota de PORTA A PORTA das Cavernas de Cristal, sem teletransporte (teclas simuladas, como o
 ## do Santuário). Como rodar (na raiz do projeto):
 ##     godot --headless --path . -s res://tests/cavernas_route_check.gd
-## 1. Até o chefe: K1 (entrando pela porta da Fenda Leste) → poço → K4 → K5 (descansa na Âncora) →
+## 1. Até o chefe: K1 (entrando pela porta da Fenda Leste) → poço → K4 (descansa na Âncora) → K5 →
 ##    queda → K7, a arena do Cristal Vivo.
 ## 2. Até o Poço: K1 → K2 (o Lapidário é dado como vencido pelo teste: o portão abre) → K3 (descansa).
 ## 3. Voltas: da K4 pelo Sopro do Eco até a K1 e a porta da Fenda Leste; da arena da K2 à porta dela.
@@ -24,6 +24,8 @@ const K4_TO_K5 := [
 	["land", 14, 44, 47, "cai do poço na viga embaixo dele"],
 	["walk", 42],
 	["land", 20, 24, 47, "chão do Laboratório"],
+	["walk", 54],
+	["rest"],
 	["walk", 57],
 	["hop", "move_right", 19, 58, 61, "degrau da bancada caída"],
 	["hop", "move_right", 17, 62, 71, "bancada"],
@@ -31,8 +33,6 @@ const K4_TO_K5 := [
 	["exit", "move_right", "cavernas_05_criptas.tscn"],
 ]
 const K5_TO_K7 := [
-	["walk", 6],
-	["rest"],
 	["walk", 10],
 	["hop", "move_right", 16, 12, 19, "cripta 1"],
 	["walk", 18],
@@ -41,6 +41,12 @@ const K5_TO_K7 := [
 	["hop", "move_right", 12, 28, 35, "cripta 3"],
 	["walk", 40],
 	["land", 18, 36, 49, "desce das criptas por baixo da galeria alta"],
+	# quem desce ao chão da direita sem querer o chefe volta pela cripta empilhada (dev, 21/12)
+	["walk", 41],
+	["hop", "move_left", 15, 36, 38, "volta: cripta empilhada"],
+	["hop", "move_left", 12, 28, 35, "volta: cripta 3"],
+	["walk", 40],
+	["land", 18, 36, 49, "desce de novo"],
 	["exit", "move_right", "cavernas_07_coracao.tscn"],
 ]
 const K7_ARRIVE := [

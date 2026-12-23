@@ -239,6 +239,9 @@ Depois de qualquer final: a mensagem discreta de apoio (créditos, CVV).
 
 ### 4.1. Atributos
 
+> **Atualização 21/12:** o Vigor passa a render menos depois de 20; a vida cresce também com Últimos Ecos
+> (`diretrizes_hollow_knight.md`, seção 9).
+
 - **VIG** – Vida.
 - **STA** – Stamina.
 - **STR** – Força física.
@@ -248,7 +251,7 @@ Depois de qualquer final: a mensagem discreta de apoio (créditos, CVV).
 
 Fórmulas iniciais:
 
-- HP máximo: `HP = 100 + VIG * 20`
+- HP máximo: `HP = 100 + 20×min(VIG,20) + 10×clamp(VIG−20,0,15) + 4×max(VIG−35,0) + 10×(Últimos Ecos)`
 - Stamina máxima: `STA_MAX = 50 + STA * 10`
 - Mana máxima: `MANA_MAX = 20 + (INT + FTH) * 4` (a mana é só para magia e só enche ao descansar ou renascer; o Eco é outro recurso, ver seção 7). O Vagante Cinzento começa com 96: quatro Dardos de Eco. Cada ponto de INT ou FTH dá +4.
 
@@ -432,6 +435,9 @@ Todas começam no nível 1, com 10 em cada atributo de base + redistribuição d
 
 ### 7.1. Morte
 
+> **Atualização 21/12:** a Sombra do Eco passa a **lutar** e, enquanto existe, a mana máxima cai 1/3. Regras em
+> `diretrizes_hollow_knight.md`, seção 6 (valem sobre o texto abaixo).
+
 - Ao morrer:
   - Jogador deixa um **Eco da Alma** no local.
   - Eco contém:
@@ -466,8 +472,11 @@ Duas opções (decidir na implementação):
 
 ### 7.4. Cura: Âmbar dos Colossos
 
+> **Atualização 21/12:** cura híbrida: cada lasca cura 30% da vida em 0,9 s e golpes acertados recarregam lascas gastas.
+> Regras em `diretrizes_hollow_knight.md`, seção 5 (valem sobre o texto abaixo).
+
 - **Conceito:** os Colossos choravam uma seiva que endurecia em âmbar e guardava memórias da era de harmonia com os Ecos. O Eco-Vagante esmaga uma **Lasca de Âmbar** contra a runa do peito e absorve essa memória: as rachaduras do corpo se fecham.
-- **Lascas de Âmbar** (cargas de cura): começam em 3; cada uma cura 150 HP depois de 0,7 s exposto (dano interrompe e a lasca se perde). Recarregam ao descansar numa Âncora de Eco.
+- **Lascas de Âmbar** (cargas de cura): começam em 3; cada uma cura 30% da vida máxima depois de 0,9 s exposto (dano interrompe e a lasca se perde). Recarregam todas ao descansar numa Âncora de Eco e, lutando, uma de cada vez: o dano causado a inimigos enche a próxima (15 golpes leves de espada = 1 lasca; magia conta metade). Detalhes: `diretrizes_hollow_knight.md`, seção 5.
 - **Veio de Âmbar** (upgrade, raro: um por nível): encontrado em restos de colossos; dá um **Âmbar de Colosso** (fica na bolsa, coletado uma vez só). Só ao **queimá-lo numa Âncora de Eco** (opção do menu da Âncora) ele vira +1 lasca para sempre: a memória do colosso é oferecida à chama.
 - Cor da cura: **âmbar quente**, distinta do teal (Eco), do azul (mana) e do vermelho (vida).
 - Arte: `docs/05_ai_handoffs/arquivo/prompts_arte_ambar.md`.

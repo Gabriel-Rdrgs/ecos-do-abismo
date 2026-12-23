@@ -28,9 +28,38 @@ const EXTENSIONS: PackedStringArray = [".png", ".jpg", ".jpeg", ".webp"]
 ## Tamanho próprio da camada no começo e no fim do quadro (ex.: o Eco Perfeito crescendo: 0.3 → 1.0).
 @export var scale_from: float = 1.0
 @export var scale_to: float = 1.0
+## Desliza a camada durante o quadro, em fração da tela (ex.: os Colossos afundando: 0 → 0.06 em y).
+@export var slide_from: Vector2 = Vector2.ZERO
+@export var slide_to: Vector2 = Vector2.ZERO
 ## A camada aparece em `appear_at` segundos do quadro, surgindo em `fade_in` segundos.
 @export var appear_at: float = 0.0
 @export var fade_in: float = 0.0
+## Some em `vanish_at` segundos do quadro (< 0 = fica até o fim), em `fade_out` segundos.
+@export var vanish_at: float = -1.0
+@export var fade_out: float = 0.0
+
+@export_group("Peça animada")
+## Peça solta (personagem, casa, objeto), e não uma pintura que cobre a tela: a arte final também usa
+## `placeholder_height` e `placeholder_offset`, e não ganha o efeito de profundidade das pinturas.
+@export var piece: bool = false
+## Folha de quadros: quantas colunas e linhas a imagem tem, quais quadros tocar e a que velocidade.
+## `frames` vazio = imagem parada. Sem laço, para no último. A altura da peça é a de UM quadro.
+@export var hframes: int = 1
+@export var vframes: int = 1
+@export var frames: PackedInt32Array = PackedInt32Array()
+@export var fps: float = 8.0
+@export var frames_at: float = 0.0
+@export var frames_loop: bool = true
+@export var flip: bool = false
+## O deslize anda em velocidade constante (quem caminha não acelera nem freia).
+@export var slide_linear: bool = false
+## O deslize começa em `slide_at` s e dura `slide_time` s (0 = o quadro inteiro).
+@export var slide_at: float = 0.0
+@export var slide_time: float = 0.0
+## Vídeo (.ogv, feito por tools/cutscene/convert_video.sh) no lugar da imagem parada: começa em `appear_at` e para no
+## último quadro. `placeholder` continua sendo a pintura de onde ele nasceu (dá a forma da peça).
+@export var video: VideoStream
+@export_group("")
 ## Cor da camada (a arte final e a substituta). Alfa < 1 deixa a camada transparente.
 @export var color: Color = Color.WHITE
 ## Pulsar de brilho: amplitude (0 = parado) e velocidade inicial/final (vezes por segundo).
@@ -46,6 +75,13 @@ func final_texture() -> Texture2D:
 		if ResourceLoader.exists(image + ext):
 			return load(image + ext) as Texture2D
 	return null
+
+## O quadro da folha em `t` segundos do quadro da cutscene.
+func frame_at(t: float) -> int:
+	if frames.is_empty():
+		return 0
+	var i := maxi(int((t - frames_at) * fps), 0)
+	return frames[i % frames.size()] if frames_loop else frames[mini(i, frames.size() - 1)]
 
 ## Nome do arquivo que falta (para o aviso de "arte substituta"), ou "" se já existe.
 func missing_file() -> String:

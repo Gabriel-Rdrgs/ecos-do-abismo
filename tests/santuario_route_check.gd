@@ -24,12 +24,13 @@ extends "res://tests/ruinas_critical_path_check.gd"
 const SAN := "res://scenes/world/santuario/"
 const R9_SCENE := "res://scenes/world/ruinas/ruinas_09_visao.tscn"
 
-const R9_UP := [ # da porta da esquerda: sobe no pedestal (o Dash da estátua já foi pego) e vai ao poço
-	["walk", 12],
-	["hop", "move_right", 2, 14, 16, "sala 9: pedestal"],
-	["walk", 19],
-	["hop", "move_right", 1, 19, 23, "sala 9: beiral 1"],
-	["hop", "", -2, 19, 23, "sala 9: beiral 2"],
+const R9_UP := [ # da porta da esquerda: sobe no altar (o Dash já foi pego), pulo + dash até o beiral e vai ao poço
+	["walk", 6],
+	["hop", "move_right", 2, 8, 9, "sala 9: degrau do altar"],
+	["hop", "move_right", 0, 10, 12, "sala 9: topo do altar"],
+	["edge", 12],
+	["dash", 0, 20, 23, "sala 9: pulo + dash até o beiral da direita"],
+	["hop", "", -3, 19, 23, "sala 9: beiral de cima"],
 	["up", "", "santuario_01_escada.tscn"],
 ]
 const S1_BOTTOM := [ # chegou pulando do poço do chão: sobe pela esquerda até o andar 1
@@ -220,7 +221,7 @@ func _descents() -> void:
 	await _route("Descida S2 -> S1", [["land", -36, 0, 7, "cai na sacada embaixo do poço"]])
 	await _enter_at(SAN + "santuario_01_escada.tscn", "da_visao", true)
 	await _route("Descida S1 -> sala 9", [["land", 4, 8, 18, "chega"], ["exit", "move_right", "ruinas_09_visao.tscn"]])
-	await _route("Descida S1 -> sala 9", [["land", -2, 19, 23, "cai no beiral embaixo do poço"]])
+	await _route("Descida S1 -> sala 9", [["land", -3, 19, 23, "cai no beiral embaixo do poço"]])
 
 ## Sem Dash o vão de 7 da S1 não passa (cai no andar de baixo e pode tentar de novo).
 func _without_ability() -> void:

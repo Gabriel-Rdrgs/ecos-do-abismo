@@ -3,6 +3,8 @@ class_name Player
 
 signal hp_changed(current: int, maximum: int)
 signal stamina_changed(current: float, maximum: float)
+## A Sede da Lâmina devolveu mana (a barra da HUD pulsa).
+signal mana_gained(amount: int)
 signal mana_changed(current: int, maximum: int)
 ## Eco carregado (o "dinheiro/experiência" do jogo). Cai na sombra ao morrer.
 signal eco_changed(amount: int)
@@ -17,6 +19,9 @@ signal facing_changed(direction: int)
 signal landed(fall_speed: float)
 ## Saiu do chão pulando (para a poeira e o "esticar" do pulo).
 signal jumped
+## A Sombra do Eco existe (ou deixou de existir): a mana máxima fica em 2/3 (diretrizes HK, seção 6).
+signal mana_cap_changed(capped: bool)
+signal last_echo_added(echo_id: String)
 
 ## Estados do player. Calculados a cada frame em _compute_state(), em ordem de prioridade.
 enum State { IDLE, RUN, JUMP, FALL, ATTACK, DASH, CAST, HURT, DEAD, HEAL, REST }
@@ -82,6 +87,8 @@ var claw: PlayerClaw
 var max_hp: int
 var max_stamina: float
 var max_mana: int
+## Com a Sombra do Eco viva, a mana máxima é 2/3 da cheia (arredondada para baixo; a parte travada é a HUD rachada).
+var mana_capped: bool = false
 
 var current_hp: int
 var current_stamina: float
@@ -130,7 +137,7 @@ func _ready() -> void:
 
 	max_hp = stats.get_max_hp()
 	max_stamina = float(stats.get_max_stamina())
-	max_mana = stats.get_max_mana()
+	max_mana = _capped_max_mana()
 
 	current_hp = max_hp
 	current_stamina = max_stamina
@@ -218,6 +225,7 @@ func _physics_process(delta: float) -> void:
 			velocity.x = combat.lunge_velocity() # pesado das Lâminas Gêmeas: avança
 		if claw.is_kicking():
 			velocity.x = claw.kick_velocity() # pulo da parede: o empurrão manda um instante
+		velocity.x += combat.take_recoil(delta) # acertou no ar: um empurrãozinho para trás
 		if parry.is_active:
 			velocity.x = 0.0 # aparando: firme no lugar
 
@@ -319,6 +327,7 @@ func _compute_state() -> State:
 func take_damage(amount: int, armored: bool = false) -> void:
 	if is_dead or rester.is_resting or transition.is_active:
 		return
+	amount = memories.damage_taken(amount) # Sobrecarga de Memórias: dói mais
 	current_hp = maxi(current_hp - amount, 0)
 	hp_changed.emit(current_hp, max_hp)
 	amber.interrupt() # apanhou antes da cura: perde a lasca
@@ -350,12 +359,21 @@ func can_rest() -> bool:
 func apply_stats() -> void:
 	max_hp = stats.get_max_hp()
 	max_stamina = float(stats.get_max_stamina())
-	max_mana = stats.get_max_mana()
+	max_mana = _capped_max_mana()
 	current_hp = max_hp
 	hp_changed.emit(current_hp, max_hp)
 	residual.clear()
 	_set_stamina(max_stamina)
 	_set_mana(max_mana)
+
+## Absorveu um Último Eco (achado ou recebido): a vida máxima e a atual sobem. O mesmo eco não conta duas vezes.
+func add_last_echo(echo_id: String) -> void:
+	if stats.last_echoes.has(echo_id):
+		return
+	stats.last_echoes = stats.last_echoes + ([echo_id] as Array[String])
+	max_hp = stats.get_max_hp()
+	heal(PlayerStats.HP_PER_ECHO)
+	last_echo_added.emit(echo_id)
 
 ## Põe vida, stamina e mana nos valores dados (ao chegar de outra sala, o player é
 ## uma instância nova: o GameManager devolve os valores que ele tinha na sala anterior).
@@ -443,6 +461,37 @@ func _on_death() -> void:
 func _set_stamina(value: float) -> void:
 	current_stamina = clampf(value, 0.0, max_stamina)
 	stamina_changed.emit(current_stamina, max_stamina)
+
+## Mana máxima pelos atributos, sem a trava da Sombra (a HUD desenha a barra neste tamanho).
+func full_max_mana() -> int:
+	return stats.get_max_mana()
+
+func _capped_max_mana() -> int:
+	var full := stats.get_max_mana()
+	return full * 2 / 3 if mana_capped else full
+
+## Liga/desliga a trava. Travando, a mana atual que passar do novo máximo se perde; destravando, a mana
+## atual não enche (só o máximo volta).
+func set_mana_capped(capped: bool) -> void:
+	if capped == mana_capped:
+		return
+	mana_capped = capped
+	max_mana = _capped_max_mana()
+	_set_mana(current_mana)
+	mana_cap_changed.emit(capped)
+
+## Mana por um golpe que acertou um inimigo (`base` é da arma): só com a Sede da Lâmina ou uma irmã dela
+## equipada. Respeita a mana máxima de agora (2/3 com a Sombra do Eco viva).
+func gain_melee_mana(base: int) -> void:
+	gain_mana(roundi(base * memories.strongest(&"melee_mana")))
+
+## Devolve mana (Sede da Lâmina, Âmbar Arcano) até a máxima de agora, com o brilho na HUD.
+func gain_mana(value: int) -> void:
+	var amount := mini(value, max_mana - current_mana)
+	if amount <= 0 or is_dead:
+		return
+	_set_mana(current_mana + amount)
+	mana_gained.emit(amount)
 
 func _set_mana(value: int) -> void:
 	current_mana = clampi(value, 0, max_mana)

@@ -9,6 +9,9 @@ class_name AbilityPickup
 ## Visual no mundo: o redemoinho da memória, maior e teal.
 ## Nós: Visual (flutua), Visual/Sprite2D, Visual/Glow (partículas).
 
+## A tela de "Nova habilidade" fechou (o jogo volta). Ex.: o altar da sala 9 toca a visão aqui.
+signal ceremony_finished
+
 const PICKUP_VFX: PackedScene = preload("res://scenes/vfx/vfx_eco_impact.tscn")
 
 @export var ability_id: StringName = PlayerAbilities.DASH
@@ -51,5 +54,9 @@ func lore_text() -> String:
 
 ## Entrou no player: a tela de "Nova habilidade".
 func _on_absorbed() -> void:
-	AbilityGetScreen.open(get_tree(), title, subtitle, art, actions, lore_text())
+	var screen := AbilityGetScreen.open(get_tree(), title, subtitle, art, actions, lore_text())
+	screen.closed.connect(_on_screen_closed)
+
+func _on_screen_closed() -> void:
+	ceremony_finished.emit()
 	queue_free()

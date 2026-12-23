@@ -19,7 +19,7 @@ const MAPS: Dictionary = {
 			{"scene": "res://scenes/world/ruinas/ruinas_03_limiar.tscn", "at": Vector2(14, 29), "text": "Lira acendia esta âncora toda noite.\nAinda está morna."},
 			{"scene": "res://scenes/world/ruinas/ruinas_04_salao.tscn", "at": Vector2(40, 35), "text": "Os colossos não dormem. Fingem."},
 			{"scene": "res://scenes/world/ruinas/ruinas_05_corredor.tscn", "at": Vector2(30, 31), "text": "As correntes rangem antes da laje cair.\nEscute."},
-			{"scene": "res://scenes/world/ruinas/ruinas_07_ancora_colosso.tscn", "at": Vector2(4, -14), "text": "Descanse antes do Guardião.\nEu não descansei. Por isso corri."},
+			{"scene": "res://scenes/world/ruinas/ruinas_06_galeria.tscn", "at": Vector2(14, -40), "text": "Descanse antes do Guardião.\nEu não descansei. Por isso corri."},
 			# as marcas da Lira (roteiro 3.8): aparecem depois que o Cálamo fala da marca
 			{"scene": "res://scenes/world/ruinas/ruinas_09_visao.tscn", "at": Vector2(12, 4), "text": "Ela passou daqui.\nEu não.", "requires": "calamo_marca_1"},
 		],
@@ -64,6 +64,10 @@ const MAPS: Dictionary = {
 static func shows(room: Dictionary) -> bool:
 	var map: Dictionary = MAPS.get(room.get("area", ""), {})
 	return not map.is_empty() and GameManager.has_flag(map["flag"]) and not (map["skip"] as Array).has(room["scene"])
+
+## O jogador tem o mapa desta área?
+static func has_map(area: String) -> bool:
+	return MAPS.has(area) and GameManager.has_flag(MAPS[area]["flag"])
 
 ## O jogador já tem algum mapa do Cálamo? Sem nenhum, a aba Mapa fica em branco (dev, 17/12).
 static func has_any() -> bool:

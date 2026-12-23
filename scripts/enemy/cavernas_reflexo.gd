@@ -20,7 +20,7 @@ enum AiState { APPEAR, WALK, WINDUP, CUT, RECOVER }
 @export var hold_max: float = 1.0
 @export var cut_active_time: float = 0.1
 @export var recover_time: float = 0.9
-@export var damage: int = 45
+@export var damage: int = 77
 @export var appear_time: float = 0.5
 
 @onready var attack_hitbox: Area2D = $AttackHitbox
@@ -37,6 +37,7 @@ var _attack_offset: Vector2
 
 func _ready() -> void:
 	super._ready()
+	state_sounds = { AiState.APPEAR: &"reflexo_appear", AiState.CUT: &"reflexo_cut" }
 	rng.randomize()
 	_attack_offset = attack_shape.position
 	attack_hitbox.monitoring = false
@@ -65,6 +66,7 @@ func is_holding() -> bool:
 func _set_state(s: AiState) -> void:
 	ai_state = s
 	ai_state_changed.emit(s)
+	play_state_sound(s)
 
 func _start(s: AiState, time: float) -> void:
 	velocity.x = 0.0
@@ -110,4 +112,4 @@ func _on_facing_changed() -> void:
 func _on_died() -> void:
 	state_timer.stop()
 	attack_hitbox.set_deferred("monitoring", false)
-	AudioManager.play(&"afinidade_imune", global_position)
+	AudioManager.play(&"reflexo_shatter", global_position)

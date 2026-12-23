@@ -71,7 +71,7 @@ func _build() -> void:
 	detail.add_child(_status_label)
 	_back_button = Button.new()
 	_back_button.name = "BackButton"
-	_back_button.text = "Voltar"
+	_back_button.text = Lang.t("Voltar")
 	_back_button.custom_minimum_size = Vector2(280, 58)
 	_place(_back_button, Rect2(-140, 534, 280, 58))
 	MenuButtons.setup([_back_button])
@@ -106,7 +106,7 @@ func _build_rows() -> void:
 		_list.remove_child(child)
 		child.queue_free()
 	_rows.clear()
-	_list.add_child(_label("Formas lembradas", 20, COLOR_SECTION))
+	_list.add_child(_label(Lang.t("Formas lembradas"), 20, COLOR_SECTION))
 	for weapon_id in _player.weapons.known:
 		var weapon := WeaponData.find(weapon_id)
 		if weapon == null:
@@ -154,20 +154,20 @@ func _refresh() -> void:
 		button.add_theme_color_override("font_color", color)
 		button.add_theme_color_override("font_focus_color", COLOR_FOCUS)
 		button.add_theme_color_override("font_hover_color", COLOR_FOCUS)
-		button.text = ("◆ " if weapon_id == equipped_id else "   ") + WeaponData.find(weapon_id).display_name
-	var weapon := WeaponData.find(_selected)
+		button.text = ("◆ " if weapon_id == equipped_id else "   ") + _player.weapons.form(weapon_id).title()
+	var weapon := _player.weapons.form(_selected)
 	if weapon == null:
 		return
-	_name_label.text = weapon.display_name
+	_name_label.text = weapon.title()
 	_numbers_label.text = _numbers(weapon)
 	_description_label.text = weapon.description
 	_lore_label.text = weapon.lore
-	_status_label.text = "Empunhada" if weapon.id == equipped_id else "Escolha para empunhar"
+	_status_label.text = Lang.t("Empunhada") if weapon.id == equipped_id else Lang.t("Escolha para empunhar")
 
 
 ## Dano com os atributos de agora, postura e stamina do golpe leve (os números do CombatCalculator).
 func _numbers(weapon: WeaponData) -> String:
-	var light := CombatCalculator.calculate_physical_damage(_player.stats, weapon)
-	var heavy := CombatCalculator.calculate_heavy_damage(_player.stats, weapon)
-	return "Dano %d (pesado %d)   Postura %d   Stamina %d" % [light, heavy,
+	var light := _player.memories.melee_damage(CombatCalculator.calculate_physical_damage(_player.stats, weapon))
+	var heavy := _player.memories.melee_damage(CombatCalculator.calculate_heavy_damage(_player.stats, weapon))
+	return Lang.t("Dano %d (pesado %d)   Postura %d   Stamina %d") % [light, heavy,
 		roundi(CombatCalculator.calculate_posture_damage(false, weapon)), roundi(weapon.stamina_cost)]

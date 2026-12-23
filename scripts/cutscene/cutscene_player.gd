@@ -2,7 +2,8 @@ extends CanvasLayer
 class_name CutscenePlayer
 
 ## Toca uma cutscene de imagens (CutsceneData): cada quadro tem camadas que a "câmera" aproxima e
-## desliza devagar (Ken Burns), partículas, névoa, clarões, tremor, troca de cor e texto letra a letra.
+## desliza devagar, com profundidade (o que está perto se mexe mais), partículas, névoa, clarões, tremor e
+## troca de cor. O texto entra uma linha por vez; os sons de cada quadro vêm dos CutsceneCue dele.
 ## Montada em código (como a AbilityGetScreen); roda mesmo com o jogo pausado.
 ##
 ## Controles: J / Espaço / E / Enter completam o texto ou passam ao próximo quadro;
@@ -24,10 +25,23 @@ const BOLD_FONT: Font = preload("res://assets/fonts/AlegreyaSC-Bold.ttf")
 const SCREEN := Vector2(1152, 648)
 const TEXT_COLOR := Color(0.9, 0.87, 0.78)
 const TEAL := Color(0.45, 0.95, 0.9)
-## Letras por segundo ao escrever; e quanto tempo a frase fica depois de escrita (letras/s, mínimo).
-const TYPE_SPEED := 40.0
+## Cada linha surge inteira em LINE_FADE s; depois, o tempo de leitura (letras/s, mínimo) e a pausa até a próxima.
+const LINE_FADE := 0.9
 const READ_SPEED := 17.0
-const MIN_READ := 2.5
+const MIN_READ := 2.0
+const LINE_GAP := 0.6
+## Fundos em laço dos quadros (CutsceneShot.ambience): arquivo e volume (dB).
+const AMBIENCES: Dictionary = {
+	&"abismo": ["res://assets/audio/ambience/masmorra_loop.ogg", 0.0],
+	&"vento": ["res://assets/audio/ambience/santuario_vento.ogg", -6.0],
+	&"fogo": ["res://assets/audio/ambience/ancora_fogo.ogg", -4.0],
+	&"abertura_abismo": ["res://assets/audio/ambience/abertura_abismo.ogg", 0.0],
+	&"abertura_vento": ["res://assets/audio/ambience/abertura_vento.ogg", 0.0],
+}
+const AMBIENCE_FADE := 1.6
+const DEPTH_DIR := "res://assets/cutscenes/profundidade/"
+const PAINTING_SHADER: Shader = preload("res://assets/shaders/cutscene_painting.gdshader")
+const FOG_SHADER: Shader = preload("res://assets/shaders/cutscene_fog.gdshader")
 ## A arte cobre a tela com esta folga (o deslize não mostra a borda).
 const COVER_MARGIN := 1.06
 const SKIP_HOLD := 1.0
@@ -55,6 +69,10 @@ var _flash_alpha: float = 0.0
 ## Segundos de texto "adiantados" (o jogador mandou completar a frase).
 var _text_boost: float = 0.0
 var _text_tween: Tween
+## Tranco da câmera (CutsceneCue.punch): sobe de uma vez e volta sozinho.
+var _punch: float = 0.0
+var _ambience: AudioStreamPlayer
+var _ambience_key: StringName = &""
 var _since_advance: float = 0.0
 ## Tempo do escurecimento final (o de data; menor quando o jogador pula).
 var _fade_out: float = 1.0
@@ -67,8 +85,9 @@ var _bottom_shade: TextureRect
 var _grain: ColorRect
 var _flash: ColorRect
 var _black: ColorRect
-var _caption: Label
-var _title: Label
+## As linhas do quadro (uma Label por linha), na legenda embaixo ou no meio da tela.
+var _lines: Array[Label] = []
+var _text_box: VBoxContainer
 var _skip_label: Label
 var _skip_bar: ColorRect
 var _missing_label: Label
@@ -124,15 +143,9 @@ func _build() -> void:
 	_grain.material = grain_material
 
 	_flash = _rect(Color(1, 1, 1, 0))
-	_caption = _label(23, HORIZONTAL_ALIGNMENT_CENTER)
-	_caption.position = Vector2(156, 518)
-	_caption.size = Vector2(840, 110)
-	_caption.vertical_alignment = VERTICAL_ALIGNMENT_TOP
-	_title = _label(38, HORIZONTAL_ALIGNMENT_CENTER)
-	_title.add_theme_font_override("font", BOLD_FONT)
-	_title.position = Vector2(96, 214)
-	_title.size = Vector2(960, 220)
-	_title.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	_text_box = VBoxContainer.new()
+	_text_box.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_root.add_child(_text_box)
 	_black = _rect(Color(0, 0, 0, 0))
 
 	_skip_label = _label(15, HORIZONTAL_ALIGNMENT_RIGHT)
@@ -159,11 +172,10 @@ func _rect(color: Color) -> ColorRect:
 	_root.add_child(r)
 	return r
 
-func _label(font_size: int, align: HorizontalAlignment) -> Label:
+func _label(font_size: int, align: HorizontalAlignment, parent: Node = null) -> Label:
 	var l := Label.new()
 	l.horizontal_alignment = align
 	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	l.visible_characters_behavior = TextServer.VC_CHARS_AFTER_SHAPING # a quebra de linha não pula
 	l.add_theme_font_size_override("font_size", font_size)
 	l.add_theme_color_override("font_color", TEXT_COLOR)
 	l.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.75))
@@ -172,7 +184,7 @@ func _label(font_size: int, align: HorizontalAlignment) -> Label:
 	l.add_theme_constant_override("shadow_offset_y", 2)
 	l.add_theme_constant_override("line_spacing", 4)
 	l.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_root.add_child(l)
+	(parent if parent != null else _root).add_child(l)
 	return l
 
 func _radial_texture() -> Texture2D:
@@ -242,6 +254,7 @@ func _next_shot() -> void:
 		_leaving.append(_current)
 	_current = _spawn(shot)
 	_show_text(shot)
+	_play_ambience(shot.ambience, shot.ambience_volume)
 	_update_missing()
 	if shot.sound != &"":
 		AudioManager.play(shot.sound)
@@ -264,48 +277,179 @@ func _spawn(shot: CutsceneShot) -> Dictionary:
 			var mat := CanvasItemMaterial.new()
 			mat.blend_mode = CanvasItemMaterial.BLEND_MODE_ADD
 			sprite.material = mat
-		var size := tex.get_size()
+		elif is_final and not layer_data.piece:
+			sprite.material = _painting_material(layer_data.image.get_file())
+		sprite.hframes = layer_data.hframes
+		sprite.vframes = layer_data.vframes
+		sprite.flip_h = layer_data.flip
+		sprite.frame = layer_data.frame_at(0.0)
+		var size := tex.get_size() / Vector2(layer_data.hframes, layer_data.vframes)
 		var base := maxf(SCREEN.x / size.x, SCREEN.y / size.y) * COVER_MARGIN
 		var offset := Vector2.ZERO
 		var tint := layer_data.color
 		if not is_final:
 			tint *= layer_data.placeholder_tint
+		if not is_final or layer_data.piece:
 			offset = layer_data.placeholder_offset * SCREEN
 			if layer_data.placeholder_height > 0.0:
 				base = SCREEN.y * layer_data.placeholder_height / size.y
 		node.add_child(sprite)
-		layers.append({"data": layer_data, "sprite": sprite, "base": base, "offset": offset, "tint": tint, "phase": 0.0})
+		var video: VideoStreamPlayer = null
+		if layer_data.video != null:
+			video = _video(layer_data.video)
+			sprite.add_child(video)
+		layers.append({"data": layer_data, "sprite": sprite, "video": video, "base": base, "offset": offset, "tint": tint, "phase": 0.0})
+	if shot.fog.a > 0.0:
+		node.add_child(_fog(shot.fog))
 	if shot.particles != &"":
 		var p := _particles(shot.particles)
 		if p != null:
 			node.add_child(p)
-	return {"shot": shot, "node": node, "t": 0.0, "layers": layers, "flashed": false,
+	return {"shot": shot, "node": node, "t": 0.0, "layers": layers, "flashed": false, "cues": _cue_list(shot),
 		"total": _shot_length(shot)}
+
+## Tocador escondido: só empresta a imagem ao Sprite2D da camada. O som do vídeo não entra (os sons são os do jogo).
+func _video(stream: VideoStream) -> VideoStreamPlayer:
+	var video := VideoStreamPlayer.new()
+	video.stream = stream
+	video.volume_db = -80.0
+	video.self_modulate.a = 0.0
+	return video
+
+## Põe o quadro atual do vídeo na camada, na mesma altura da pintura. No fim, fica o último quadro.
+func _play_video(layer: Dictionary, t: float) -> void:
+	var video: VideoStreamPlayer = layer["video"]
+	var d: CutsceneLayer = layer["data"]
+	if t < d.appear_at or layer.has("video_done"):
+		return
+	if not layer.has("video_on"):
+		layer["video_on"] = true
+		video.play()
+		return
+	var frame := video.get_video_texture()
+	if not video.is_playing():
+		layer["video_done"] = true
+		if frame != null and frame.get_image() != null: # parado, o tocador solta a imagem: guarda uma cópia
+			(layer["sprite"] as Sprite2D).texture = ImageTexture.create_from_image(frame.get_image())
+		return
+	if frame == null or frame.get_height() <= 0:
+		return
+	var sprite: Sprite2D = layer["sprite"]
+	if sprite.texture != frame:
+		layer["base"] = float(layer["base"]) * sprite.texture.get_height() / float(frame.get_height())
+		sprite.texture = frame
 
 ## Quanto o quadro dura: o tempo pedido ou o necessário para escrever e ler o texto.
 func _shot_length(shot: CutsceneShot) -> float:
-	var letters := shot.text.replace("\n", "").length()
-	if letters == 0:
+	if shot.text.is_empty():
 		return shot.duration
-	var read := maxf(MIN_READ, letters / READ_SPEED)
-	return maxf(shot.duration, shot.text_at + letters / TYPE_SPEED + read)
+	var last := Lang.t(shot.text).split("\n")[-1]
+	return maxf(shot.duration, _line_starts(shot)[-1] + LINE_FADE + maxf(MIN_READ, last.length() / READ_SPEED))
+
+## O instante em que cada linha do texto começa a surgir.
+func _line_starts(shot: CutsceneShot) -> PackedFloat32Array:
+	var starts := PackedFloat32Array()
+	var at := shot.text_at
+	var i := 0
+	for line: String in Lang.t(shot.text).split("\n"):
+		if i < shot.line_times.size():
+			at = shot.line_times[i]
+		starts.append(at)
+		at += LINE_FADE + line.length() / READ_SPEED + LINE_GAP
+		i += 1
+	return starts
+
+## Os acontecimentos do quadro, já com as repetições, em ordem de tempo: [instante, cue].
+func _cue_list(shot: CutsceneShot) -> Array:
+	var list := []
+	for cue: CutsceneCue in shot.cues:
+		for i in cue.times:
+			list.append([cue.at + i * cue.every, cue])
+	list.sort_custom(func(a: Array, b: Array) -> bool: return float(a[0]) < float(b[0]))
+	return list
+
+func _run_cues(entry: Dictionary) -> void:
+	var list: Array = entry["cues"]
+	while not list.is_empty() and float(list[0][0]) <= float(entry["t"]):
+		var cue: CutsceneCue = list.pop_front()[1]
+		if cue.sound != &"":
+			AudioManager.play(cue.sound, Vector2.INF, cue.volume, &"UI")
+		_shake = maxf(_shake, cue.shake)
+		_punch = maxf(_punch, cue.punch)
+		if cue.hush:
+			_play_ambience(&"", 0.0)
+
+## Troca o fundo em laço com um fade cruzado; o mesmo fundo continua sem emenda.
+func _play_ambience(key: StringName, volume: float) -> void:
+	if key == _ambience_key:
+		return
+	_ambience_key = key
+	if _ambience != null:
+		var old := _ambience
+		_ambience = null
+		var out := old.create_tween()
+		out.tween_property(old, "volume_db", -60.0, AMBIENCE_FADE).set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_SINE)
+		out.tween_callback(old.queue_free)
+	if not AMBIENCES.has(key):
+		return
+	var stream := (load(AMBIENCES[key][0]) as AudioStreamOggVorbis).duplicate() as AudioStreamOggVorbis
+	stream.loop = true
+	_ambience = AudioStreamPlayer.new()
+	_ambience.stream = stream
+	_ambience.bus = &"UI" # o jogo pode estar pausado (visão)
+	_ambience.volume_db = -60.0
+	add_child(_ambience)
+	_ambience.play()
+	_ambience.create_tween().tween_property(_ambience, "volume_db", float(AMBIENCES[key][1]) + volume, AMBIENCE_FADE) \
+		.set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_EXPO)
+
+## Pintura com profundidade e um tremular bem leve; null se ela não tem mapa.
+func _painting_material(painting: String) -> ShaderMaterial:
+	var path := DEPTH_DIR + painting + ".png"
+	if not ResourceLoader.exists(path):
+		return null
+	var m := ShaderMaterial.new()
+	m.shader = PAINTING_SHADER
+	m.set_shader_parameter("depth_map", load(path))
+	return m
+
+func _fog(color: Color) -> ColorRect:
+	var fog := ColorRect.new()
+	fog.size = SCREEN * 1.2
+	fog.position = -fog.size / 2.0
+	fog.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var m := ShaderMaterial.new()
+	m.shader = FOG_SHADER
+	m.set_shader_parameter("fog_color", color)
+	fog.material = m
+	return fog
 
 func _show_text(shot: CutsceneShot) -> void:
 	_text_boost = 0.0
 	if _text_tween != null:
 		_text_tween.kill()
 	_text_tween = create_tween()
-	_text_tween.tween_property(_caption, "modulate:a", 0.0, TEXT_FADE)
-	_text_tween.parallel().tween_property(_title, "modulate:a", 0.0, TEXT_FADE)
+	_text_tween.tween_property(_text_box, "modulate:a", 0.0, TEXT_FADE)
 	_text_tween.tween_callback(_set_text.bind(shot))
 
 func _set_text(shot: CutsceneShot) -> void:
-	_caption.text = "" if shot.text_centered else shot.text
-	_title.text = shot.text if shot.text_centered else ""
-	_caption.visible_characters = 0
-	_title.visible_characters = 0
-	_caption.modulate.a = 1.0
-	_title.modulate.a = 1.0
+	for old: Label in _lines:
+		_text_box.remove_child(old)
+		old.queue_free()
+	_lines.clear()
+	var big := shot.text_centered
+	_text_box.position = Vector2(96, 214) if big else Vector2(156, 512)
+	_text_box.size = Vector2(960, 220) if big else Vector2(840, 116)
+	_text_box.alignment = BoxContainer.ALIGNMENT_CENTER if big else BoxContainer.ALIGNMENT_BEGIN
+	_text_box.add_theme_constant_override("separation", 14 if big else 5)
+	for line: String in Lang.t(shot.text).split("\n", false):
+		var l := _label(38 if big else 23, HORIZONTAL_ALIGNMENT_CENTER, _text_box)
+		if big:
+			l.add_theme_font_override("font", BOLD_FONT)
+		l.text = line
+		l.modulate.a = 0.0
+		_lines.append(l)
+	_text_box.modulate.a = 1.0
 
 ## Arte que ainda falta (só nas versões de teste): o dev sabe qual arquivo gerar.
 func _update_missing() -> void:
@@ -392,6 +536,8 @@ func _process(delta: float) -> void:
 	if not _current.is_empty():
 		_current["t"] = float(_current["t"]) + delta
 		_animate(_current, delta)
+		if not _ending:
+			_run_cues(_current)
 		if not _ending and float(_current["t"]) >= float(_current["total"]):
 			_next_shot()
 	for leaving: Dictionary in _leaving.duplicate():
@@ -416,16 +562,34 @@ func _animate(entry: Dictionary, delta: float) -> void:
 	var pan := shot.pan_from.lerp(shot.pan_to, ease_k)
 	for layer: Dictionary in entry["layers"]:
 		var d: CutsceneLayer = layer["data"]
+		if layer["video"] != null:
+			_play_video(layer, t)
 		var sprite: Sprite2D = layer["sprite"]
 		var own_scale := lerpf(d.scale_from, d.scale_to, ease_k)
 		var layer_zoom := 1.0 + (zoom - 1.0) * d.depth
 		sprite.scale = Vector2.ONE * float(layer["base"]) * own_scale * layer_zoom
-		sprite.position = (Vector2(layer["offset"]) + pan * d.depth) * layer_zoom
+		var slide_k := k if d.slide_linear else ease_k
+		if d.slide_time > 0.0:
+			slide_k = clampf((t - d.slide_at) / d.slide_time, 0.0, 1.0)
+			if not d.slide_linear:
+				slide_k = slide_k * slide_k * (3.0 - 2.0 * slide_k)
+		sprite.position = (Vector2(layer["offset"]) + pan * d.depth + d.slide_from.lerp(d.slide_to, slide_k) * SCREEN) * layer_zoom
+		var painting := sprite.material as ShaderMaterial
+		if painting != null:
+			# a câmera anda de lado (e um pouco sozinha, como na mão); o que está perto acompanha mais
+			var side := lerpf(-1.0, 1.0, ease_k) * (-1.0 if shot.pan_to.x < shot.pan_from.x else 1.0)
+			var sway := Vector2(side + 0.18 * sin(t * 0.7), 0.35 * sin(t * 0.45))
+			painting.set_shader_parameter("offset", sway * shot.parallax / SCREEN)
+			painting.set_shader_parameter("dolly", 0.05 * ease_k * signf(shot.zoom_to - shot.zoom_from + 0.001))
 		var alpha := 1.0
 		if t < d.appear_at:
 			alpha = 0.0
 		elif d.fade_in > 0.0:
 			alpha = clampf((t - d.appear_at) / d.fade_in, 0.0, 1.0)
+		if d.vanish_at >= 0.0 and t > d.vanish_at:
+			alpha *= clampf(1.0 - (t - d.vanish_at) / maxf(d.fade_out, 0.001), 0.0, 1.0)
+		if not d.frames.is_empty():
+			sprite.frame = d.frame_at(t)
 		var bright := 1.0
 		if d.pulse > 0.0:
 			layer["phase"] = float(layer["phase"]) + delta * lerpf(d.pulse_speed_from, d.pulse_speed_to, k) * TAU
@@ -470,14 +634,14 @@ func _update_text() -> void:
 	if _current.is_empty() or (_text_tween != null and _text_tween.is_running()):
 		return
 	var shot: CutsceneShot = _current["shot"]
-	var label := _title if shot.text_centered else _caption
-	var typed := (float(_current["t"]) - shot.text_at + _text_boost) * TYPE_SPEED
-	label.visible_characters = clampi(int(typed), 0, label.text.length())
+	var starts := _line_starts(shot)
+	for i in _lines.size():
+		var k := clampf((float(_current["t"]) + _text_boost - starts[i]) / LINE_FADE, 0.0, 1.0)
+		_lines[i].modulate.a = k * k * (3.0 - 2.0 * k)
 
-func _text_complete() -> bool:
-	var shot: CutsceneShot = _current["shot"]
-	var label := _title if shot.text_centered else _caption
-	return label.visible_characters >= label.text.length()
+## Todas as linhas do quadro já apareceram por inteiro?
+func text_complete() -> bool:
+	return not _lines.is_empty() and _lines[-1].modulate.a >= 1.0
 
 func _update_flash(delta: float) -> void:
 	var white := 0.0
@@ -494,6 +658,8 @@ func _update_flash(delta: float) -> void:
 
 func _update_shake(delta: float) -> void:
 	_shake = maxf(_shake - delta * maxf(_shake * 2.5, 6.0), 0.0)
+	_punch = lerpf(_punch, 0.0, 1.0 - exp(-3.0 * delta))
+	_stage.scale = Vector2.ONE * (1.0 + _punch)
 	_stage.position = SCREEN / 2.0 + Vector2(randf_range(-1, 1), randf_range(-1, 1)) * _shake
 
 # ------------------------------------------------------------------ fim e pular
@@ -505,8 +671,8 @@ func _start_end() -> void:
 	if _text_tween != null:
 		_text_tween.kill()
 	_text_tween = create_tween()
-	_text_tween.tween_property(_caption, "modulate:a", 0.0, TEXT_FADE)
-	_text_tween.parallel().tween_property(_title, "modulate:a", 0.0, TEXT_FADE)
+	_text_tween.tween_property(_text_box, "modulate:a", 0.0, TEXT_FADE)
+	_play_ambience(&"", 0.0)
 
 func _update_end(delta: float) -> void:
 	_end_t += delta
@@ -527,7 +693,7 @@ func _finish() -> void:
 	# a tela some (o fundo preto também) e o jogo aparece por baixo
 	for child: Node in _stage.get_children():
 		child.queue_free()
-	for item: CanvasItem in [_bg, _vignette, _bottom_shade, _grain, _flash, _caption, _title, _skip_label, _skip_bar, _missing_label]:
+	for item: CanvasItem in [_bg, _vignette, _bottom_shade, _grain, _flash, _text_box, _skip_label, _skip_bar, _missing_label]:
 		item.visible = false
 	var tween := create_tween()
 	tween.tween_property(_black, "color:a", 0.0, RETURN_FADE)
@@ -572,14 +738,14 @@ func _input(event: InputEvent) -> void:
 	if InputMap.has_action(&"pause") and event.is_action_pressed(&"pause"):
 		get_viewport().set_input_as_handled() # segurar pula; o menu de pausa não abre por baixo
 
-## Completa a frase que está sendo escrita; se já está completa, passa ao próximo quadro.
+## Mostra logo todas as linhas; se já está completa, passa ao próximo quadro.
 func advance() -> void:
 	if _ending or _current.is_empty() or _since_advance < ADVANCE_GUARD:
 		return
 	var shot: CutsceneShot = _current["shot"]
 	var t: float = _current["t"]
-	if not shot.text.is_empty() and not _text_complete():
-		_text_boost = shot.text.length() / TYPE_SPEED + maxf(shot.text_at - t, 0.0)
+	if not shot.text.is_empty() and not text_complete():
+		_text_boost = _line_starts(shot)[-1] + LINE_FADE - t
 		return
 	_since_advance = 0.0
 	_next_shot()

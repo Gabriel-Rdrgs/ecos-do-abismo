@@ -4,11 +4,12 @@ extends SceneTree
 ## Como rodar (na raiz do projeto):
 ##     godot --headless --path . -s res://tests/credits_check.gd
 ## Confere:
-## - o texto tem o autor e o crédito obrigatório da música CC-BY ("Ruinous Laments", el-corleo);
+## - o texto tem a direção, as ferramentas de IA e os autores da música e dos sons que estão no jogo;
+## - as músicas aposentadas (uma delas CC-BY) não vão no jogo exportado;
 ## - título: o botão "Créditos" abre a tela de créditos; os nomes sobem; Esc volta ao título;
 ## - a rolagem chega ao fim, mostra "Obrigado por jogar." e volta sozinha ao título;
 ## (O "Fim da demonstração" saiu em 16/12: a sala 9 sobe para o Santuário. A cena credits_ending.tscn
-##  fica guardada para o final do jogo.)
+##  abre por cima do jogo no fim da demo: tests/demo_ending_check.gd.)
 ## O save é guardado antes e devolvido no fim. Sem tipos do jogo (ver room_transition_check.gd).
 
 const TITLE := "res://scenes/ui/title_screen.tscn"
@@ -60,10 +61,12 @@ func _check_text() -> void:
 	var all := ""
 	for entry: Array in data.get_script_constant_map()["LINES"]:
 		all += str(entry[1]) + "\n"
-	check(all.contains("Gabriel Rodrigues"), "Créditos: autor")
-	check(all.contains("Ruinous Laments") and all.contains("el-corleo") and all.contains("CC-BY"),
-		"Créditos: música CC-BY com título, autor e licença")
-	check(all.contains("Laments of the War") and all.contains("Godot"), "Créditos: outra música e a engine")
+	check(all.begins_with("Direção\nGabriel Rodrigues"), "Créditos: abre com a direção")
+	check(all.contains("Gemini") and all.contains("ElevenLabs") and all.contains("Claude"), "Créditos: ferramentas de IA")
+	check(all.contains("RandomMind") and all.contains("Godot"), "Créditos: música da Vila e a engine")
+	var presets := FileAccess.get_file_as_string("res://export_presets.cfg")
+	check(presets.count("ruinas_lamentos.ogg") == 2 and not all.contains("Ruinous Laments"),
+		"Música CC-BY aposentada: fora da exportação (Windows e Linux) e dos créditos")
 
 func _check_from_title() -> void:
 	change_scene_to_file(TITLE)

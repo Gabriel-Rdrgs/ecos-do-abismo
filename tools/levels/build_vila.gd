@@ -16,9 +16,12 @@ extends "res://tools/levels/level_builder.gd"
 
 const SANTUARIO_TORRE := "res://scenes/world/santuario/santuario_05_torre.tscn"
 const PARTIDO := "res://scenes/enemy/vila_partido.tscn"
+const VIGILIA := "res://scenes/enemy/vila_vigilia.tscn"
 const LANTERNEIRO := "res://scenes/enemy/vila_lanterneiro.tscn"
 const CARRASCO := "res://scenes/enemy/vila_carrasco.tscn"
 const MOTH := "res://scenes/enemy/enemy_moth.tscn"
+## Dano da mariposa na Vila: fraco da F2 (460 / 8 golpes).
+const VILA_MOTH_DAMAGE := 58
 const WEAPON_STONE := "res://scenes/world/weapon_stone.tscn"
 const VILA_ART := "res://assets/sprites/world/vila/"
 
@@ -32,15 +35,13 @@ func _run() -> void:
 	# V1. Portões Fechados (4 x 1,3 telas): o player chega da Torre do Sino (direita). A muralha (col. 52–57)
 	#     fecha a rua: o portão pintado (só abre por dentro) com as ameias em cima. Sobe-se pela torre de vigia
 	#     (arte, col. 61–68: as tábuas da face direita e o piso da cabine), desce-se no adarve (col. 58–62), sobe-se
-	#     na muralha e abre-se o portão por dentro (atalho).
+	#     na muralha e abre-se o portão por dentro (atalho). A Âncora da Vila fica na rua, entre as casas (col. 16).
 	outdoor()
 	begin_room("Vila01Portoes", "01_portoes.txt")
 	door_right(96, 12, SANTUARIO_TORRE, "porta_esq")
 	door_left(12, "vila_02_ruas.tscn")
-	area_title(78, 95, 12, "Vila Cerrada", "Portões Fechados")
-	var calamo_v1 := inst("res://scenes/npc/calamo.tscn", room, "Calamo", Vector2(mx(86), fy(12)))
-	calamo_v1.set("unlock_flag", "calamo_vila_encontrado")
-	calamo_v1.set("shop_id", "calamo_vila")
+	area_title(78, 95, 12, "Vila Cerrada", "Portões Fechados",
+		{"view_zoom": 0.64, "view_shift": Vector2(-120, -60), "sound": &"vila_rajada", "sound_volume": 6.0}) # a chegada: a câmera se abre para a paisagem
 	lore_stone("vila_edito", cx(76), fy(12)) # na rua, antes da torre de vigia
 	prop("deco_telhas", cx(84), fy(12))
 	lamp_post(80, 12)
@@ -52,14 +53,20 @@ func _run() -> void:
 	prop("deco_oratorio", cx(48), fy(12)) # o oratório da Lótus antes do portão
 	city_wall(52, 57, 58, 62, 12)
 	watchtower(cx(61), 12)
+	# Último Eco (Fase 6, dev 22/12): nicho dentro da muralha; a parede rachada dá para o adarve
+	room.get_node("ParedeRachada1").set("secret_rect", Rect2i(54, 4, 3, 2))
+	niche_back(54, 4, 4, 2)
+	last_echo("vila_muralha", -1) # de testa na parede do fundo, de costas para quem quebra a rachada
 	room.get_node("DecorBack").move_child(room.get_node("DecorBack/SustentacaoPoterna"), -1)
-	moth(12, 7) # atraída pelas janelas acesas da primeira casa
-	var f_v1_a := facade(8, 12, 8.5, 3)
+	for partido: String in ["Partido1", "Partido2"]: # não patrulham até a Âncora
+		room.get_node("Enemies/" + partido).set("patrol_range", 192.0)
+	moth(38, 7) # sobre a casa de dentro do portão, longe da Âncora (col. 16)
+	var f_v1_a := facade(8, 12, 8.5, 3, "batida_ruinas_ponte", 1)
 	wall_lantern(f_v1_a, -102.0, -108.0)
 	chimney_smoke(f_v1_a, Vector2(52.0, -148.0))
-	var f_v1_b := facade(22, 12, 6.0, 2)
+	var f_v1_b := facade(22, 12, 6.0, 2, "batida_vila_porao", 1)
 	chimney_smoke(f_v1_b, Vector2(-32.0, -214.0))
-	var f_v1_c := facade(38, 12, 8.5, 3)
+	var f_v1_c := facade(38, 12, 8.5, 3, "batida_cavernas_criptas", 1)
 	sway_ribbons(f_v1_c, 0.0, -138.0)
 	chimney_smoke(f_v1_c, Vector2(54.0, -148.0))
 	clothesline(cx(12), fy(12) - 118.0, cx(19), fy(12) - 134.0, 5, 1)
@@ -71,15 +78,21 @@ func _run() -> void:
 	perched_birds(cx(55), fy(3), 2)
 	var gate: Node = room.get_node("PortaTrancada1")
 	door_voice("VozDoVigia", 70, 12, "vila_vigia", "vila_vigia_aberto", "", gate)
+	# Três Batidas (Fase 7D): as casas de quem foi achado
+	vagante_house("ruinas_ponte", 8, 12, true)
+	vagante_house("vila_porao", 22, 12, false)
+	vagante_house("cavernas_criptas", 38, 12, true)
+	listening("vila_muralha", 59, 12, "", "medo") # pista: o Último Eco dentro da muralha
 	finish("vila_01_portoes.tscn", 96, fy(-6), fy(15))
 
 	# V2. Ruas de Lótus (5 x 1,8 telas): três terraços descendo para oeste (A chão 11, B chão 17, C chão 23),
-	#     cada um com um beiral para voltar ao de cima. No telhado da casa do terraço B, o Lanterneiro. No C, a
-	#     Âncora e a casa do Coletor: pela porta arrombada ("Entrar") desce-se ao porão (V4). Sacada alta (Veio de Âmbar) só com Pulo Duplo.
+	#     cada um com um beiral para voltar ao de cima. No telhado da casa do terraço B, o Lanterneiro. A Âncora fica na V1
+	#     (22/12: nunca na sala da porta do chefe). No C, a casa do Coletor: pela porta arrombada ("Entrar") desce-se ao porão (V4). Sacada alta (Veio de Âmbar) só com Pulo Duplo.
 	outdoor()
 	begin_room("Vila02Ruas", "02_ruas.txt")
 	door_right(120, 11, "vila_01_portoes.tscn")
 	door_left(23, "vila_03_capela.tscn")
+	calamo_paper("vila", 1, 23) # o rastro do Cálamo, até a porta da Capela
 	prop("deco_carroca", cx(102), fy(11))
 	prop("deco_barril", cx(90), fy(11))
 	lamp_post(88, 11)
@@ -92,7 +105,7 @@ func _run() -> void:
 	moth(102, 6) # perto das janelas acesas do terraço A
 	var f_v2_dalia := facade(96, 11, 8.5, 3, "carrasco_vencido", 1) # a casa da Dália: depois do Carrasco, uma janela fica acesa
 	chimney_smoke(f_v2_dalia, Vector2(-54.0, -148.0))
-	var f_v2_a := facade(110, 11, 6.0, 2)
+	var f_v2_a := facade(110, 11, 6.0, 2, "batida_cavernas_poco", 1)
 	wall_lantern(f_v2_a, -70.0, -92.0)
 	chimney_smoke(f_v2_a, Vector2(32.0, -214.0))
 	var f_v2_b := facade(48, 17, 6.0, 2)
@@ -134,6 +147,11 @@ func _run() -> void:
 	entry("da_rua", Vector2(door_x, py(23)), 1, 0.0)
 	dalia_door(96, 11)
 	door_voice("VozDaFamilia", 48, 17, "vila_familia", "vila_familia_depois", "carrasco_vencido")
+	# Três Batidas (Fase 7D): a casa 21 e o porão murado embaixo do terraço B
+	vagante_house("cavernas_poco", 110, 11, false)
+	# a parede tem 2 tiles: a linha 20 fica de pé, senão o beiral das cols. 36–39 flutuava
+	knocking_wall("vila_porao", Rect2i(40, 21, 1, 2), Rect2i(41, 20, 4, 3), -1)
+	listening("vila_janela", 92, 11, "", "medo")
 	finish("vila_02_ruas.tscn", 120, fy(0), fy(26))
 
 	# V3. Capela da Lótus (3 x 1,5 telas): a nave (chão 20) e a torre da capela à esquerda, subida por quatro
@@ -151,13 +169,28 @@ func _run() -> void:
 	eco_deposit("DepositoEcoV3", cx(60), fy(20))
 	prop("banco_capela", cx(64), fy(20))
 	prop("confessionario", cx(30), fy(20), true) # a voz atrás da grade
+	# Cálamo (dev, 22/12: dentro da área, não na entrada): ao pé da torre do sino, no fundo da Capela
+	var calamo := inst("res://scenes/npc/calamo.tscn", room, "Calamo", Vector2(mx(13), fy(20)))
+	calamo.set("area", "vila")
+	calamo.set("unlock_flag", "calamo_vila_encontrado")
+	calamo.set("shop_id", "calamo_vila")
+	calamo_paper("vila", 67, 20)
 	hang_prop("sino_capela", cx(9) + 16, fy(0), 0.7) # na câmara do sino, em cima da torre
-	light_shaft(cx(40), fy(0), fy(20))
-	light_shaft(cx(28), fy(0), fy(20))
+	light_shaft(cx(40), fy(6), fy(20)) # do teto da nave
+	light_shaft(cx(28), fy(6), fy(20))
 	moth(36, 12) # sob os fachos de luz da nave
 	moth(11, 10) # guarda a subida vertical da torre do sino
+	# Âncora escondida (dev, 22/12): o refúgio da irmã que "subiu para a torre e levou as velas" (a voz do confessionário)
+	room.get_node("ParedeRachada1").set("secret_rect", Rect2i(19, 1, 7, 4))
+	niche_back(19, 1, 7, 4)
+	lit_candles(mx(21), fy(5))
+	lit_candles(mx(25) - 4.0, fy(5))
+	warm_light(Vector2(cx(23), fy(5) - 40.0), 110.0, 0.3)
 	door_voice("VozDoConfessionario", 30, 20, "vila_confessionario", "vila_confessionario_depois", "carrasco_vencido")
-	finish("vila_03_capela.tscn", 72, fy(-1.5), fy(23)) # fy(23): sem pisar no Porão no mapa (18/12)
+	# Lasca de Eco (Marta): nicho no alto da nave, em cima da porta da direita. Só com a Garra (volta depois).
+	echo_shard_niche("LascaDeEco", 70, 7, 3, 2, [70, 9, 15], Color(0.46, 0.44, 0.43))
+	listening("vila_banco", 63, 20)
+	finish("vila_03_capela.tscn", 72, fy(-1.5), fy(23), cx(73) + 16.0) # fy(23): sem pisar no Porão no mapa (18/12)
 
 	# V4. Porão do Coletor (3 x 1,2 telas + poço): chega-se pela escada da casa do Coletor no patamar do alto do
 	#     poço (col. 64–69, chão 5) e desce-se pelo poço (col. 60–63) até a antessala. Arena (col. 8–49)
@@ -213,13 +246,18 @@ func _run() -> void:
 	finish("vila_04_porao.tscn", 72, fy(0), fy(23))
 
 	# V5. Ponte Partida (13 x 1 telas): da porta da torre da capela (direita) até a quebra (col. 10–23).
-	#     Vãos de 5, 7 (dash) e 5, a guarita, os topos de pilares e dois Lanterneiros. Embaixo, o vale: KillZone.
+	#     Vãos de 5, 7 (dash) e 5, a guarita, os topos de pilares, dois Lanterneiros e a Última Vigília (elite, col. 34). Embaixo, o vale: KillZone.
 	#     O outro lado (col. 0–9) só se vê: a estrada do Vale espera a Investida.
 	outdoor()
 	begin_room("Vila05Ponte", "05_ponte.txt")
 	door_right(312, 9, "vila_03_capela.tscn")
 	abyss(cx(-6), cx(318), fy(16))
 	room.get_node("KillZone").set("fire", false) # vale de névoa, sem Fogo do Abismo (18/12)
+	vigilia(34, 30, 9)
+	# Atalho da ronda (proposta_elites.md, seção 2; diretrizes HK, seção 7): da porta da Capela até a Vigília eram ~69 s.
+	# Um alçapão perto dela abre a galeria por dentro da ponte, que sai logo depois da guarita, do lado da Capela.
+	watch_hatch("AlcapaoDaRonda", 64, 9, "da_ronda", "da_guarita", true)
+	watch_hatch("AlcapaoDaGuarita", 240, 9, "da_guarita", "da_ronda", false)
 	lore_stone("vila_estela_ponte", cx(31), fy(9))
 	lore_stone("vila_carta_coletor", cx(229), fy(2)) # última folha do Coletor, no topo da guarita no meio da ponte
 	inst("res://scenes/world/amber_vein.tscn", room.get_node("Items"), "VeioDeAmbarDaPonte", Vector2(mx(28), fy(5) - 20))
@@ -311,6 +349,20 @@ func _enemy(path: String, parent: Node, node_name: String, pos: Vector2) -> void
 		return
 	inst(path, parent, node_name, pos)
 
+## Última Vigília (elite): de costas na coluna `c`, olhando a quebra. Vencida, deixa a Memória Olhar Faminto onde
+## caiu (VilaBossDrop, depois de a lanterna apagar); quem sair sem pegar a encontra na coluna `prize_c`.
+func vigilia(c: int, prize_c: int, floor_row: int) -> void:
+	var elite: Node = inst(VIGILIA, room.get_node("Enemies"), "UltimaVigilia", Vector2(mx(c), fy(floor_row) - 38))
+	memory("OlharFaminto", "olhar_faminto", prize_c, floor_row)
+	var drop := Node.new()
+	drop.name = "PremioDaVigilia"
+	drop.set_script(load("res://scripts/world/vila_boss_drop.gd"))
+	own(drop, room)
+	drop.set("boss", elite)
+	drop.set("pickup", room.get_node("Items/OlharFaminto"))
+	drop.set("owned_flag", "olhar_faminto")
+	drop.set("appear_delay", 4.6)
+
 ## Arena do Carrasco: o chefe (na letra C do mapa, fora do nó Enemies: chefe não renasce), o portão da arena
 ## (sob a verga das colunas gate_c0..gate_c1; começa aberto e fecha quando ele acorda), o portão da câmara da
 ## pedra (sob a verga stone_c0..stone_c1; fechado até ele cair) e a Chave do Elevador (escondida até ele cair;
@@ -338,6 +390,18 @@ func carrasco_arena(gate_c0: int, gate_c1: int, stone_c0: int, stone_c1: int, ke
 	own(drop, room)
 	drop.set("boss", boss)
 	drop.set("pickup", key)
+	# a cena da morte: a corrente se arrasta, ele vira cinza e só então a grade sobe e a chave aparece
+	var farewell := Node2D.new()
+	farewell.name = "DespedidaDoCarrasco"
+	farewell.set_script(load("res://scripts/world/carrasco_farewell.gd"))
+	own(farewell, room)
+	farewell.set("boss", boss)
+	farewell.set("floor_y", fy(floor_row))
+	farewell.set("arena_x", Vector2(cx(stone_c1 + 1), cx(gate_c0)))
+	for n: String in ["PortaoDaArena", "PortaoDaPedra"]:
+		room.get_node(n).set("farewell", farewell)
+	drop.set("farewell", farewell)
+	drop.set("appear_delay", 1.6)
 
 ## Arco gótico pintado (arco_capela.png) com lateralidade 3D para as saídas da Capela da Lótus (V3).
 func capela_arch(node_name: String, x: float, floor_y: float, near_side: int) -> Node2D:
@@ -377,6 +441,26 @@ func warm_light(pos: Vector2, radius := 115.0, energy := 0.36) -> void:
 	l.set("radius", radius)
 	l.set("base_energy", energy)
 	own(l, room.get_node("DecorBack"))
+
+## Velas acesas no chão (a arte e os pavios das velas do Santuário).
+const CANDLE_WICKS := [Vector2(25, 3), Vector2(15.5, 13), Vector2(37.5, 14.5), Vector2(32, 24), Vector2(23.5, 35), Vector2(49, 33)]
+func lit_candles(x: float, floor_y: float) -> void:
+	var s := Sprite2D.new()
+	s.name = "Velas%d" % int(x)
+	s.texture = load("res://assets/sprites/world/santuario/deco_velas.png")
+	s.offset = Vector2(0, -30)
+	s.scale = Vector2(0.5, 0.5)
+	s.position = Vector2(x, floor_y + 1.0)
+	own(s, room.get_node("Decor"))
+	var flames := Node2D.new()
+	flames.name = "Chamas"
+	flames.set_script(load("res://scripts/world/candle_flames.gd"))
+	own(flames, s)
+	var points := PackedVector2Array()
+	for w: Vector2 in CANDLE_WICKS:
+		points.append(w - Vector2(33, 60))
+	flames.set("points", points)
+	flames.set("glow_radius", 18.0)
 
 ## Lampião da Vila (lampiao_poste.png) com luz quente opcional no vidro e reação a golpes.
 func lamp_post(c: int, floor_row: int, lit := true) -> void:
@@ -512,9 +596,15 @@ func watchtower(x: float, floor_row: int) -> void:
 		Vector2(mx(64), art_y.call(TOWER_PLANKS[3][2]) - 26.0))
 
 ## Mariposa de Cinza (inimigo voador das Ruínas, scenes/enemy/enemy_moth.tscn) na coluna c, linha row.
+## Na Vila (faixa F2) ela dá o dano de inimigo fraco da F2 (diretrizes HK, seção 4).
 func moth(c: int, row: int) -> void:
 	var enemies := room.get_node("Enemies")
-	_enemy(MOTH, enemies, "Mariposa%d" % (enemies.get_child_count() + 1), Vector2(mx(c), fy(row)))
+	var node_name := "Mariposa%d" % (enemies.get_child_count() + 1)
+	_enemy(MOTH, enemies, node_name, Vector2(mx(c), fy(row)))
+	var m := enemies.get_node_or_null(node_name)
+	if m != null:
+		m.set("tier", DifficultyTiers.Tier.F2)
+		m.set("attack_damage", VILA_MOTH_DAMAGE)
 
 ## Portão de grade sob a verga das colunas c0..c1 (o vão de 4 tiles até o chão floor_row): o VilaArenaGate (com
 ## a colisão e a grade fechada) e, no fundo, a moldura com a grade levantada (aparece quando ele abre).
@@ -651,6 +741,37 @@ func passage(node_name: String, x: float, floor_y: float, scene: String, target_
 	own(shape, v)
 	inst("res://scenes/world/world_prompt.tscn", v, "Prompt", Vector2(0, -96))
 
+## Uma ponta da passagem de ronda da Ponte (V5): alçapão na coluna c que leva à entrada `target` da mesma sala. `unlocks`: abre deste lado.
+func watch_hatch(node_name: String, c: int, floor_row: int, entry_id: String, target: String, unlocks: bool) -> void:
+	passage(node_name, cx(c), fy(floor_row), "vila_05_ponte.tscn", target, "Descer")
+	var v := room.get_node("Exits/" + node_name)
+	v.set("open_flag", "atalho_ronda")
+	v.set("unlocks", unlocks)
+	v.set("mouth_art", load(VILA_ART + "boca_porao.png"))
+	v.set("z_index", 1)
+	entry(entry_id, Vector2(cx(c), py(floor_row)), -1, 0.0)
+
+## Casa de um Vagante das Três Batidas (VaganteHouse): número e presente na porta da fachada da coluna c.
+func vagante_house(id: String, c: int, floor_row: int, wide: bool) -> void:
+	var h := Area2D.new()
+	h.name = "CasaDe_" + id
+	h.set_script(load("res://scripts/world/vagante_house.gd"))
+	h.position = Vector2(mx(c) + (77.0 if wide else -33.0), fy(floor_row))
+	h.collision_layer = 0
+	h.collision_mask = 1
+	h.monitorable = false
+	own(h, room)
+	room.move_child(h, room.get_node("DecorBack").get_index() + 1) # na frente da fachada, atrás do player
+	h.set("lost_id", id)
+	var shape := CollisionShape2D.new()
+	shape.name = "CollisionShape2D"
+	var rect := RectangleShape2D.new()
+	rect.size = Vector2(80.0, 72.0)
+	shape.shape = rect
+	shape.position = Vector2(0, -36)
+	own(shape, h)
+	inst("res://scenes/world/world_prompt.tscn", h, "Prompt", Vector2(0, -88))
+
 ## Voz atrás de uma porta (VilaDoorVoice): "Escutar" com o player perto (3 tiles para cada lado da coluna c).
 ## alt_dialog: a fala que vale com a marca alt_flag, ou quando o nó alt_gone (ex.: o portão) já não está na sala.
 func door_voice(node_name: String, c: int, floor_row: int, dialog: String, alt_dialog := "", alt_flag := "",
@@ -696,7 +817,7 @@ func camera_peek(c0: int, c1: int, floor_row: int) -> void:
 
 ## Letreiro da área (AreaTitleTrigger) na zona das colunas c0..c1, do chão da linha floor_row até 4 acima.
 ## (Cópia do helper do build_santuario.gd: os geradores não dependem um do outro.)
-func area_title(c0: int, c1: int, floor_row: int, title: String, subtitle: String) -> void:
+func area_title(c0: int, c1: int, floor_row: int, title: String, subtitle: String, arrival: Dictionary = {}) -> void:
 	var a := Area2D.new()
 	a.name = "Letreiro"
 	a.set_script(load("res://scripts/world/area_title_trigger.gd"))
@@ -704,6 +825,8 @@ func area_title(c0: int, c1: int, floor_row: int, title: String, subtitle: Strin
 	own(a, room)
 	a.set("title", title)
 	a.set("subtitle", subtitle)
+	for key: String in arrival:
+		a.set(key, arrival[key])
 	var shape := CollisionShape2D.new()
 	shape.name = "CollisionShape2D"
 	var rect := RectangleShape2D.new()

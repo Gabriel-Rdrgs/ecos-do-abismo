@@ -20,6 +20,7 @@ const AMBER_ICON_SPENT: Texture2D = preload("res://assets/ui/hud/icone_ambar_gas
 @onready var crystal_glow: TextureRect = $Root/Medallion/CrystalGlow
 @onready var eco_label: Label = $Root/EcoRow/EcoLabel
 ## Máximo de lascas da última vez (-1 = ainda não recebeu): para saber quando ele sobe.
+var _player: Player
 var _amber_max: int = -1
 @onready var amber_icon: TextureRect = $Root/AmberRow/AmberIcon
 @onready var amber_label: Label = $Root/AmberRow/AmberLabel
@@ -36,6 +37,9 @@ var _raw_label: Label
 ## o ícone da tecla de trocar (F / direcional).
 var _belt: PlayerBelt
 var _switch_prompt: ActionPrompt
+## Carga da próxima lasca gasta (recarga lutando), ao lado do ícone do âmbar.
+var _charge_gauge: AmberChargeGauge
+var _amber: PlayerAmber
 
 func _ready() -> void:
 	_use_lining_numbers(eco_label)
@@ -47,6 +51,10 @@ func _ready() -> void:
 	_raw_label.visible = false
 	amber_label.get_parent().add_child(_raw_label)
 	_use_lining_numbers(_raw_label)
+	_charge_gauge = AmberChargeGauge.new()
+	_charge_gauge.name = "AmberChargeGauge"
+	amber_icon.get_parent().add_child(_charge_gauge)
+	amber_icon.get_parent().move_child(_charge_gauge, amber_icon.get_index() + 1)
 	_switch_prompt = ActionPrompt.new()
 	_switch_prompt.name = "BeltSwitchPrompt"
 	_switch_prompt.actions = [&"switch_item"]
@@ -69,14 +77,20 @@ func _use_lining_numbers(label: Label) -> void:
 	label.add_theme_font_override("font", font)
 
 func connect_to_player(player: Player) -> void:
+	_player = player
 	player.memories.active_spell_changed.connect(_on_active_spell_changed.bind(player))
 	_on_active_spell_changed(player.memories.active_spell(), player)
+	player.memories.memories_changed.connect(_on_memories_changed)
 	player.hp_changed.connect(_on_hp_changed)
 	player.stamina_changed.connect(_on_stamina_changed)
 	player.mana_changed.connect(_on_mana_changed)
+	player.mana_gained.connect(func(_amount: int) -> void: mana_bar.flash()) # Sede da Lâmina
 	player.eco_changed.connect(_on_eco_changed)
 	player.amber.shards_changed.connect(_on_shards_changed)
 	player.amber.raw_changed.connect(_on_raw_changed)
+	_amber = player.amber
+	player.amber.charge_changed.connect(_on_charge_changed)
+	player.amber.shard_recharged.connect(_on_shard_recharged)
 	_belt = player.belt
 	_belt.changed.connect(_on_belt_changed)
 	player.residual.residual_changed.connect(hp_bar.set_residual)
@@ -87,6 +101,7 @@ func connect_to_player(player: Player) -> void:
 	# O player emite os valores iniciais no _ready() dele, antes desta conexão existir.
 	# Por isso a HUD lê o estado atual uma vez aqui.
 	_on_hp_changed(player.current_hp, player.max_hp)
+	_on_memories_changed()
 	_on_stamina_changed(player.current_stamina, player.max_stamina)
 	_on_mana_changed(player.current_mana, player.max_mana)
 	_set_shown_eco(player.eco)
@@ -99,11 +114,18 @@ func connect_to_player(player: Player) -> void:
 func _on_hp_changed(current: int, maximum: int) -> void:
 	hp_bar.set_values(current, maximum)
 
+## Sobrecarga de Memórias: a moldura da vida racha enquanto durar.
+func _on_memories_changed() -> void:
+	hp_bar.set_cracked(_player.memories.is_overloaded())
+
 func _on_stamina_changed(current: float, maximum: float) -> void:
 	stamina_bar.set_values(current, maximum)
 
+## Com a Sombra do Eco viva a mana máxima é 2/3: a barra fica no tamanho cheio, com o último terço rachado.
 func _on_mana_changed(current: int, maximum: int) -> void:
-	mana_bar.set_values(current, maximum)
+	var full := _player.full_max_mana() if is_instance_valid(_player) else maximum
+	mana_bar.set_values(current, full)
+	mana_bar.set_locked(full - maximum)
 
 func _on_residual_recovered(_amount: int) -> void:
 	hp_bar.flash()
@@ -113,12 +135,31 @@ func _on_residual_recovered(_amount: int) -> void:
 func _on_shards_changed(current: int, maximum: int) -> void:
 	if _belt != null and _belt.selected() != PlayerBelt.AMBER:
 		_amber_max = maximum # mostrando um consumível: só guarda o máximo
+		_charge_gauge.set_charge(0.0, false)
 		return
+	_charge_gauge.set_charge(_amber.charge_ratio() if _amber != null else 0.0, current < maximum)
 	amber_label.text = str(current)
 	amber_icon.texture = AMBER_ICON if current > 0 else AMBER_ICON_SPENT
 	if _amber_max >= 0 and maximum > _amber_max:
 		_pulse_amber()
 	_amber_max = maximum
+
+## Bater encheu um pouco a próxima lasca.
+func _on_charge_changed(ratio: float) -> void:
+	var on_amber := _belt == null or _belt.selected() == PlayerBelt.AMBER
+	_charge_gauge.set_charge(ratio, on_amber and _amber.current_shards < _amber.max_shards)
+
+## Uma lasca voltou lutando: o tubo pisca, o ícone dá um pulinho e toca o som (mesmo mostrando um consumível).
+func _on_shard_recharged() -> void:
+	_charge_gauge.flash()
+	AudioManager.play(&"amber_recharge")
+	if _belt == null or _belt.selected() == PlayerBelt.AMBER:
+		amber_icon.pivot_offset = amber_icon.size / 2.0
+		var tween := create_tween()
+		tween.tween_property(amber_icon, "scale", Vector2.ONE * 1.35, 0.1).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+		tween.parallel().tween_property(amber_icon, "modulate", Color(1.7, 1.35, 0.8), 0.1)
+		tween.tween_property(amber_icon, "scale", Vector2.ONE, 0.2)
+		tween.parallel().tween_property(amber_icon, "modulate", Color.WHITE, 0.2)
 
 ## Pegou (ou queimou) Âmbar de Colosso: "+N" ao lado das lascas; ao pegar, dá um pulinho.
 ## Trocou o item do cinto (ou a quantidade mudou).
@@ -196,4 +237,4 @@ func _on_active_spell_changed(spell: MemoryData, player: Player) -> void:
 		spell_label.text = ""
 		return
 	var can_switch := player.memories.equipped_spells().size() > 1
-	spell_label.text = spell.display_name + ("  [R]" if can_switch else "")
+	spell_label.text = Lang.t(spell.display_name) + ("  [R]" if can_switch else "")

@@ -32,6 +32,10 @@ size = Vector2(76, 86)
 collision_layer = 0
 collision_mask = 16
 script = ExtResource("1_oshdj")
+memory_id = "cristal_vivo"
+tier = 1
+threat = 3
+death_sound = &"cristal_vivo_death"
 max_hp = 1800
 knockback_speed = 0.0
 eco_reward = 900
@@ -125,3 +129,10 @@ boss_name = "Cristal Vivo"
 
 [node name="Music" type="Node" parent="." unique_id=1718099787]
 script = ExtResource("9_fd3tj")
+phase1 = &"cristal_vivo_1"
+phase2 = &"cristal_vivo_2"
+bar_seconds = 2.0
+bar_offset = 0.07
+phase2_fade = 0.08
+death_fade = 1.5
+silence_after_death = 9.0

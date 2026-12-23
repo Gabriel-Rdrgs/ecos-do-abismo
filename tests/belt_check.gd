@@ -87,7 +87,7 @@ func _buy(p: Node2D, gm: Node) -> void:
 	var ids: Array[String] = []
 	for item: Resource in shop.get("items"):
 		ids.append(item.item_id)
-	check(ids == ["leque_de_eco", "gume_de_eco", "agulhas_de_cristal", "sebo_de_lampadario"], "à venda na Elowen: %s" % ", ".join(ids))
+	check(ids == ["leque_de_eco", "gume_de_eco", "agulhas_de_cristal", "sebo_de_lampadario", "ambar_arcano"], "à venda na Elowen: %s" % ", ".join(ids))
 	var belt: Node = p.get("belt")
 	shop.call("press", 2)
 	check(int(belt.call("count", "agulhas_de_cristal")) == 1 and int(p.get("eco")) == 1985, "agulha: um aperto compra uma (15)")

@@ -6,7 +6,9 @@ signal player_respawned(player: Player)
 ## Player descansou num checkpoint: a fase deve trazer os inimigos de volta (EnemyRespawner).
 signal player_rested(player: Player)
 
-const ECO_SHADOW_SCENE = preload("res://scenes/world/eco_shadow.tscn")
+const ECO_SHADE_SCENE = preload("res://scenes/enemy/eco_shade.tscn")
+## A Sombra flutua com o fim do pano um pouco acima dos pés do player (a origem dele fica 28 px acima dos pés).
+const SHADE_FLOAT_OFFSET := Vector2(0, 22)
 const SCREEN_FADE_SCENE = preload("res://scenes/ui/screen_fade.tscn")
 
 ## Tempo entre a morte e o renascimento (segundos).
@@ -51,6 +53,10 @@ var visited_rooms: Array[String] = []
 var mapped_rooms: Array[String] = []
 ## Marcos da história e das missões (ex.: "calamo_met"). Vão para o save.
 var story_flags: Array[String] = []
+## Contagem dos objetivos dos Vestígios: { memory_id: quantos } (FallenMemories). Vai para o save.
+var enemy_counts: Dictionary = {}
+## Tempo por sala, mortes e lutas de chefe (medir a duração do jogo). Vai para o save.
+var play_log: PlayLog
 
 var _eco_shadow_instance: Node = null
 ## Fase e player atuais (registrados por begin_level).
@@ -76,6 +82,10 @@ var _pending_entry: StringName = &""
 var _carried_player: Dictionary = {}
 
 func _ready() -> void:
+    play_log = PlayLog.new()
+    play_log.name = "PlayLog"
+    add_child(play_log)
+
     _respawn_timer = Timer.new()
     _respawn_timer.one_shot = true
     _respawn_timer.wait_time = RESPAWN_DELAY
@@ -145,6 +155,8 @@ func begin_level(level: Node, player: Player, default_spawn: Vector2) -> void:
     if not has_respawn_point:
         set_respawn_point(default_spawn) # primeira fase de um jogo novo
 
+    # Sombra do Eco viva: mana máxima em 2/3 (antes de pôr a mana trazida, que é cortada no máximo novo)
+    player.set_mana_capped(has_lost_eco)
     if not _carried_player.is_empty():
         _apply_player_data(player, _carried_player)
         _carried_player = {}
@@ -160,6 +172,8 @@ func begin_level(level: Node, player: Player, default_spawn: Vector2) -> void:
     _apply_room_state(level)
     if not level.scene_file_path.is_empty() and not visited_rooms.has(level.scene_file_path):
         visited_rooms.append(level.scene_file_path)
+    play_log.enter_room(level.scene_file_path)
+    CalamoRoute.on_room_entered() # o Cálamo vai para a área nova
     RiteOfRelief.on_room_entered(level.scene_file_path) # a área nova abre a oferta do rito da Liriel
     story_flags.erase(DESTINATION_PREFIX + level.scene_file_path) # chegou ao destino
     _is_traveling = false
@@ -170,6 +184,10 @@ func begin_level(level: Node, player: Player, default_spawn: Vector2) -> void:
 ## O player da sala atual (null se não houver sala ativa).
 func current_player() -> Player:
     return _player if is_instance_valid(_player) else null
+
+## Há uma sala ativa, com player (não é o título nem a troca de sala).
+func is_playing() -> bool:
+    return is_instance_valid(_level) and is_instance_valid(_player)
 
 ## O ponto de renascimento passa a ser `position` na sala atual.
 func set_respawn_point(position: Vector2) -> void:
@@ -202,30 +220,32 @@ func rest_at(player: Player, spawn_position: Vector2, checkpoint: Node = null) -
     for room: String in visited_rooms:
         if not mapped_rooms.has(room):
             mapped_rooms.append(room)
+    CalamoRoute.on_rest() # mapa comprado ou área adiantada: o Cálamo volta para o Santuário
     player.rest()
     player_rested.emit(player)
     _save(player)
 
+## Morte (diretrizes HK, seção 6): nasce SEMPRE uma Sombra do Eco no último chão seguro, com todo o Eco do
+## jogador (0 também: a mana máxima cai do mesmo jeito). Uma Sombra antiga some com o Eco dela (perdido de vez).
+## Com o Rito do Alívio (RiteOfRelief) o Eco não cai, mas a Sombra nasce assim mesmo, vazia, para cobrar a mana.
 func on_player_death(player: Player) -> void:
-    # Se morrer com 0 de eco, a sombra anterior (se existir) continua onde está,
-    # com o valor dela intacto. Com o Rito do Alívio (RiteOfRelief), o Eco não cai e o rito cobra o preço.
+    play_log.player_died(player.last_grounded_position)
     var relieved := RiteOfRelief.on_death()
-    var dropped_eco := false
-    if player.eco > 0 and not relieved:
-        lost_eco = player.eco
-        eco_lost_position = player.last_grounded_position
-        eco_lost_scene = _level.scene_file_path if is_instance_valid(_level) else ""
-        has_lost_eco = true
-        dropped_eco = true
-        eco_lost.emit(lost_eco, eco_lost_position)
-        _spawn_eco_shadow()
+    lost_eco = 0 if relieved else player.eco
+    eco_lost_position = player.last_grounded_position + SHADE_FLOAT_OFFSET
+    eco_lost_scene = _level.scene_file_path if is_instance_valid(_level) else ""
+    has_lost_eco = true
+    eco_lost.emit(lost_eco, eco_lost_position)
+    _spawn_eco_shade()
+    if not relieved:
         player._set_eco(0)
+    player.set_mana_capped(true)
 
-    var death_sub := "As cinzas chamam de volta à Âncora."
+    var death_sub := "Sua Sombra espera onde você caiu."
     if relieved:
-        death_sub = "O Rito do Alívio guardou seu Eco."
-    elif dropped_eco:
-        death_sub = "Seu Eco aguarda onde você caiu."
+        death_sub = "O Rito do Alívio guardou seu Eco. Sua Sombra espera assim mesmo."
+    elif lost_eco > 0:
+        death_sub = "Sua Sombra guarda o seu Eco onde você caiu."
     _death_screen.show_death(death_sub)
 
     if not has_respawn_point:
@@ -239,6 +259,12 @@ func on_player_death(player: Player) -> void:
     _respawn_timer.start()
     _save(player) # já com o eco perdido marcado: fechar o jogo não devolve o eco
 
+## A Sombra do Eco foi vencida (EcoShade._on_died): devolve o Eco e a mana máxima (a mana atual não enche).
+func on_shade_defeated(_shade: Node) -> void:
+    var player := current_player()
+    if player != null and not player.is_dead:
+        try_recover_eco(player)
+
 func try_recover_eco(player: Player) -> void:
     if not has_lost_eco:
         return
@@ -251,6 +277,8 @@ func try_recover_eco(player: Player) -> void:
     _eco_shadow_instance = null
 
     player.add_eco(recovered)
+    player.set_mana_capped(false)
+    AudioManager.play(&"eco_recover", player.global_position)
     eco_recovered.emit(recovered)
     _save(player)
 
@@ -364,7 +392,7 @@ func _apply_room_state(level: Node) -> void:
         if node is Checkpoint:
             (node as Checkpoint).light()
     if has_lost_eco and eco_lost_scene == level.scene_file_path:
-        _spawn_eco_shadow()
+        _spawn_eco_shade()
 
 ## Os nós desta sala cujas chaves ("cena::caminho") estão na lista.
 func _nodes_in_room(level: Node, keys: Array[String]) -> Array[Node]:
@@ -381,11 +409,11 @@ func _nodes_in_room(level: Node, keys: Array[String]) -> Array[Node]:
 func _node_key(node: Node) -> String:
     return _level.scene_file_path + KEY_SEPARATOR + str(_level.get_path_to(node))
 
-func _spawn_eco_shadow() -> void:
+func _spawn_eco_shade() -> void:
     if is_instance_valid(_eco_shadow_instance):
         _eco_shadow_instance.queue_free()
 
-    _eco_shadow_instance = ECO_SHADOW_SCENE.instantiate()
+    _eco_shadow_instance = ECO_SHADE_SCENE.instantiate()
     _eco_shadow_instance.global_position = eco_lost_position
     var parent: Node = _level if is_instance_valid(_level) else get_tree().current_scene
     parent.add_child.call_deferred(_eco_shadow_instance)
@@ -403,6 +431,8 @@ func _reset_state() -> void:
     visited_rooms.clear()
     mapped_rooms.clear()
     story_flags.clear()
+    enemy_counts.clear()
+    play_log.reset()
     _eco_shadow_instance = null
     _player_to_respawn = null
     _respawn_timer.stop()
@@ -423,7 +453,8 @@ func _reset_state() -> void:
 func _save(player: Player) -> void:
     if not is_instance_valid(_level) or _level.scene_file_path.is_empty():
         return # fase sem arquivo de cena (ex.: cena montada por código): nada a salvar
-    SaveManager.save_game(_build_save_data(player))
+    if SaveManager.save_game(_build_save_data(player)):
+        SaveManager.save_report(play_log.report())
 
 ## "scene" é a sala da Âncora (onde o player acorda ao continuar), não a sala atual.
 func _build_save_data(player: Player) -> Dictionary:
@@ -438,6 +469,8 @@ func _build_save_data(player: Player) -> Dictionary:
         "visited_rooms": visited_rooms.duplicate(),
         "mapped_rooms": mapped_rooms.duplicate(),
         "story_flags": story_flags.duplicate(),
+        "enemy_counts": enemy_counts.duplicate(),
+        "play_log": play_log.to_dict(),
         "inventory": Inventory.to_dict(), # consumíveis e materiais (desde o save versão 3)
     }
     if has_lost_eco:
@@ -467,6 +500,7 @@ func _player_data(player: Player, with_vitals: bool) -> Dictionary:
             "stamina": player.current_stamina,
             "mana": player.current_mana,
             "amber": player.amber.current_shards,
+            "amber_charge": player.amber.charge, # carga da próxima lasca (recarga lutando)
             "facing": player.facing_direction,
         }
         data["buffs"] = player.buffs.to_dict() # cura e lâmina encantada continuam na sala nova
@@ -494,6 +528,7 @@ func _apply_player_data(player: Player, pd: Dictionary) -> void:
         var v := vitals as Dictionary
         player.restore_vitals(int(v.get("hp", player.max_hp)), float(v.get("stamina", player.max_stamina)), int(v.get("mana", player.max_mana)))
         player.amber.set_current_shards(int(v.get("amber", player.amber.max_shards)))
+        player.amber.set_charge(float(v.get("amber_charge", 0.0)))
         player.face(int(v.get("facing", 1)))
     if pd.get("buffs") is Dictionary:
         player.buffs.from_dict(pd["buffs"])
@@ -524,12 +559,16 @@ func _load_save_state(data: Dictionary) -> void:
         mapped_rooms.append(str(room))
     for flag: Variant in data.get("story_flags", []):
         story_flags.append(str(flag))
+    if data.get("enemy_counts") is Dictionary: # saves antigos: começa do zero
+        for id: Variant in data["enemy_counts"]:
+            enemy_counts[str(id)] = int(data["enemy_counts"][id])
+    play_log.from_dict(data["play_log"] if data.get("play_log") is Dictionary else {})
     # saves de antes da marca: o Guardião vencido ficava só como a porta da arena "coletada"
     if collected_items.has(GUARDIAN_GATE_KEY) and not story_flags.has(BossGuardiao.DEFEATED_FLAG):
         story_flags.append(BossGuardiao.DEFEATED_FLAG)
 
     var lost: Variant = data.get("lost_eco")
-    if lost is Dictionary and int((lost as Dictionary).get("amount", 0)) > 0:
+    if lost is Dictionary: # a Sombra pode guardar 0 de Eco (ela existe e trava a mana assim mesmo)
         lost_eco = int((lost as Dictionary)["amount"])
         eco_lost_position = _to_vector((lost as Dictionary).get("position"))
         eco_lost_scene = str((lost as Dictionary).get("scene", scene)) # saves antigos: sala do save

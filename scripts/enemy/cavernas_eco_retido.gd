@@ -28,8 +28,8 @@ enum AiState { HOVER, CHASE, WINDUP, CUT, ECHO_WAIT, ECHO, RECOVER, FADE }
 @export var cut_active_time: float = 0.1
 @export var echo_delay: float = 0.45
 @export var recover_time: float = 0.5
-@export var attack_damage: int = 44
-@export var echo_damage: int = 44
+@export var attack_damage: int = 77
+@export var echo_damage: int = 61
 @export var fade_time: float = 0.6
 @export var fade_every: float = 4.0
 @export var reappear_distance: float = 64.0
@@ -53,6 +53,7 @@ var _home: Vector2
 
 func _ready() -> void:
 	super._ready()
+	state_sounds = { AiState.WINDUP: &"eco_retido_windup", AiState.CUT: &"eco_retido_cut", AiState.ECHO: &"eco_retido_echo" }
 	affinity_physical = Damage.Affinity.RESISTANT
 	gravity = 0.0
 	_home = global_position
@@ -102,6 +103,7 @@ func _set_state(state: AiState) -> void:
 		return
 	ai_state = state
 	ai_state_changed.emit(state)
+	play_state_sound(state)
 
 func _start(state: AiState, time: float) -> void:
 	velocity = Vector2.ZERO

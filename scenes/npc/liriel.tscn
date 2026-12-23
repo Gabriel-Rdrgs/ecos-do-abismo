@@ -10,6 +10,7 @@ radius = 100.0
 script = ExtResource("1_npc")
 npc_id = "liriel"
 shop_id = "liriel"
+reaction_flags = PackedStringArray("velas_1", "velas_4", "velas_8", "velas_12", "velas_16")
 idle_times = Array[float]([1.1, 0.9, 1.0, 0.9])
 
 [node name="Sprite2D" type="Sprite2D" parent="."]

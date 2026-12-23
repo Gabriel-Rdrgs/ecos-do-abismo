@@ -46,10 +46,11 @@ func _run() -> void:
 		"Consumíveis: a Lasca de Âmbar em primeiro, depois os da loja (%s)" % [_ids(catalog, [CONSUMABLE_CAT])])
 	check(_ids(catalog, [KEY, MATERIAL]) == ["mapa_ruinas", "mapa_santuario", "pergaminho_selado",
 		"frasco_de_cristal", "frasco_com_agua", "cinza_do_incensario", "ambar_de_colosso", "chave_elevador",
-		"machado_de_asper", "cavalinho_de_madeira", "fragmento_chama_2", "laminas_gemeas", "mapa_vila", "mapa_cavernas", "cristal_da_nara"],
+		"machado_de_asper", "cavalinho_de_madeira", "fragmento_chama_2", "laminas_gemeas", "mapa_vila", "mapa_cavernas",
+		"lasca_de_eco", "lasca_pura", "diapasao_de_cristal", "cristal_da_nara"],
 		"Objetos: mapas, pergaminho, frascos, cinza, Âmbar de Colosso, itens da Vila e das Cavernas (%s)" % [_ids(catalog, [KEY, MATERIAL])])
 	check(_ids(catalog, [ABILITY]) == ["dash", "garra"], "Habilidades: a Investida e a Garra")
-	check(_ids(catalog, [RESOURCE]) == ["eco", "fragmento_de_memoria"], "Recursos (fora da grade): Eco e Fragmento")
+	check(_ids(catalog, [RESOURCE]) == ["eco", "fragmento_de_memoria", "ultimo_eco"], "Recursos (fora da grade): Eco, Fragmento e Último Eco")
 
 	var needles: Resource = catalog.call("find", "agulhas_de_cristal")
 	check(needles.get_script() == load(CONSUMABLE) and needles.get("effect") != null,

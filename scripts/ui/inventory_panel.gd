@@ -2,7 +2,8 @@ extends Control
 class_name InventoryPanel
 
 ## Uma aba de itens do inventário (tela InventoryScreen; docs/02_technical/inventario.md, seção 2.4).
-## A tela diz qual aba mostrar em open(player, tab): Consumíveis, Memórias, Objetos ou Habilidades.
+## A tela diz qual aba mostrar em open(player, tab): Consumíveis, Memórias, Objetos, Habilidades
+## ou Vestígios (os inimigos vencidos: FallenMemories).
 ## À esquerda, uma grade de ícones (5 colunas, com a quantidade no canto); à direita, o selecionado:
 ## ícone, nome, tipo · quantidade, o que faz (descrição), o que é (lore, entre aspas) e uma linha de estado.
 ## Textos: data/items/*.tres e data/consumables/*.tres (ItemCatalog) e data/memories/*.tres (MemoryCatalog).
@@ -21,6 +22,7 @@ const TAB_CONSUMABLES := 0
 const TAB_MEMORIES := 1
 const TAB_OBJECTS := 2
 const TAB_ABILITIES := 3
+const TAB_FALLEN := 4
 
 const COLOR_TEXT := Color(0.86, 0.82, 0.7)
 const COLOR_SECTION := Color(0.55, 0.95, 0.9)
@@ -42,6 +44,7 @@ const EMPTY_TEXT := {
 	TAB_MEMORIES: "Nenhuma memória ainda.",
 	TAB_OBJECTS: "Nada guardado ainda.",
 	TAB_ABILITIES: "Nenhuma habilidade ainda.",
+	TAB_FALLEN: "Nenhum vestígio ainda.",
 }
 
 var tab: int = TAB_CONSUMABLES
@@ -103,7 +106,7 @@ func _ready() -> void:
 	_build_belt()
 
 	_back = Button.new()
-	_back.text = "Voltar"
+	_back.text = Lang.t("Voltar")
 	_back.custom_minimum_size = Vector2(300, 58)
 	_back.position = Vector2(426, 572)
 	add_child(_back)
@@ -146,7 +149,7 @@ func _build_belt() -> void:
 	_belt_box.size = Vector2(GRID_RECT.size.x, 62)
 	_belt_box.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(_belt_box)
-	var title := _label("Cinto", 20, COLOR_SUB)
+	var title := _label(Lang.t("Cinto"), 20, COLOR_SUB)
 	title.position = Vector2(0, 16)
 	_belt_box.add_child(title)
 	for i in PlayerBelt.MAX_SLOTS:
@@ -168,14 +171,14 @@ func _build_belt() -> void:
 		slot.add_child(badge)
 		_belt_box.add_child(slot)
 		_belt_slots.append(slot)
-	_hint_use = ActionPrompt.with_text([&"interact"], "Equipar / tirar do cinto", 24.0, 16, COLOR_SUB, [&"jump"])
+	_hint_use = ActionPrompt.with_text([&"interact"], Lang.t("Equipar / tirar do cinto"), 24.0, 16, COLOR_SUB, [&"jump"])
 	_hint_use.position = Vector2(GRID_RECT.position.x, 530)
 	add_child(_hint_use)
 	var pick := HBoxContainer.new()
 	pick.add_theme_constant_override("separation", 22)
-	pick.add_child(ActionPrompt.with_text([&"move_left", &"move_right"], "Escolher o espaço", 24.0, 16, COLOR_SECTION))
-	pick.add_child(ActionPrompt.with_text([&"interact"], "Trocar", 24.0, 16, COLOR_SECTION, [&"jump"]))
-	pick.add_child(ActionPrompt.with_text([&"ui_cancel"], "Cancelar", 24.0, 16, COLOR_SECTION, [&"pause"]))
+	pick.add_child(ActionPrompt.with_text([&"move_left", &"move_right"], Lang.t("Escolher o espaço"), 24.0, 16, COLOR_SECTION))
+	pick.add_child(ActionPrompt.with_text([&"interact"], Lang.t("Trocar"), 24.0, 16, COLOR_SECTION, [&"jump"]))
+	pick.add_child(ActionPrompt.with_text([&"ui_cancel"], Lang.t("Cancelar"), 24.0, 16, COLOR_SECTION, [&"pause"]))
 	pick.position = Vector2(GRID_RECT.position.x, 530)
 	add_child(pick)
 	_hint_pick = pick
@@ -312,7 +315,7 @@ func _build() -> void:
 		_add_cell(entry)
 	_empty.text = EMPTY_TEXT.get(tab, "")
 	_empty.visible = _entries.is_empty()
-	_eco.text = "Eco  %d" % (_player.eco if _player != null else 0)
+	_eco.text = Lang.t("Eco  %d") % (_player.eco if _player != null else 0)
 	var consumables := tab == TAB_CONSUMABLES
 	_belt_box.visible = consumables
 	_hint_use.visible = consumables and picking.is_empty()
@@ -339,18 +342,29 @@ func _collect() -> Array[Dictionary]:
 			for item in Inventory.items([ItemData.Category.KEY, ItemData.Category.MATERIAL]):
 				var n := Inventory.count(item.id)
 				var is_key := item.category == ItemData.Category.KEY
-				list.append(_entry(item, "" if is_key else "×%d" % n, "Objeto" if is_key else "Material · ×%d" % n))
+				list.append(_entry(item, "" if is_key else "×%d" % n, Lang.t("Objeto") if is_key else Lang.t("Material · ×%d") % n))
 			if _player.memories.extra_slots > 0:
 				var fragment := ItemCatalog.find("fragmento_de_memoria")
 				var n: int = _player.memories.extra_slots
-				list.append(_entry(fragment, "×%d" % n, "Recurso · ×%d" % n))
+				list.append(_entry(fragment, "×%d" % n, Lang.t("Recurso · ×%d") % n))
+			# um espaço para cada Último Eco: quem ele foi e a frase dele
+			for echo_id in _player.stats.last_echoes:
+				var entry := _entry(ItemCatalog.find("ultimo_eco"), "", Lang.t("Último Eco · +%d de vida") % PlayerStats.HP_PER_ECHO)
+				entry["id"] = "ultimo_eco:" + echo_id
+				entry["title"] = LastEchoes.who(echo_id)
+				entry["lore"] = LastEchoes.words(echo_id)
+				list.append(entry)
 		TAB_ABILITIES:
 			for id in _player.abilities.to_list():
 				var item := ItemCatalog.find(id)
 				# só habilidades de verdade (a Chave do Elevador também é liberada como "habilidade" para o
 				# painel do elevador, mas aparece em Objetos)
 				if item != null and item.category == ItemData.Category.ABILITY:
-					list.append(_entry(item, "", "Habilidade"))
+					list.append(_entry(item, "", Lang.t("Habilidade")))
+		TAB_FALLEN:
+			for id: String in FallenMemories.ALL:
+				if FallenMemories.is_met(id):
+					list.append(_fallen_entry(id))
 	return list
 
 func _entry(item: ItemData, badge: String, kind: String) -> Dictionary:
@@ -363,21 +377,46 @@ func _consumable_entry(item: ItemData) -> Dictionary:
 	var entry: Dictionary
 	if item.id == PlayerBelt.AMBER:
 		var most := _player.amber.max_shards
-		entry = _entry(item, "%d/%d" % [n, most], "Consumível · %d/%d lascas" % [n, most])
+		entry = _entry(item, "%d/%d" % [n, most], Lang.t("Consumível · %d/%d lascas") % [n, most])
 	else:
-		entry = _entry(item, str(n), "Consumível · %d/%d" % [n, item.max_carry] if item.max_carry > 0 else "Consumível · %d" % n)
+		entry = _entry(item, str(n), Lang.t("Consumível · %d/%d") % [n, item.max_carry] if item.max_carry > 0 else Lang.t("Consumível · %d") % n)
 		entry["dim"] = n <= 0
 	var slot := belt.slot_of(item.id)
 	entry["marked"] = slot >= 0
-	entry["status"] = "No cinto (espaço %d)." % (slot + 1) if slot >= 0 else "Fora do cinto."
+	entry["status"] = Lang.t("No cinto (espaço %d).") % (slot + 1) if slot >= 0 else Lang.t("Fora do cinto.")
 	return entry
 
 func _memory_entry(data: MemoryData) -> Dictionary:
 	var equipped := _player.memories.is_equipped(data.id)
-	var kind := "Magia" if data.kind == MemoryData.Kind.SPELL else "Relíquia"
+	var kind := Lang.t("Magia") if data.kind == MemoryData.Kind.SPELL else Lang.t("Relíquia")
 	return {"id": data.id, "title": data.display_name, "icon": data.icon, "badge": "",
-		"kind": kind + (" · equipada" if equipped else ""), "desc": data.description, "lore": data.lore,
-		"status": "As memórias se trocam numa Âncora.", "marked": equipped, "dim": false}
+		"kind": kind + (Lang.t(" · equipada") if equipped else ""), "desc": data.description, "lore": data.lore,
+		"status": Lang.t("As memórias se trocam numa Âncora."), "marked": equipped, "dim": false}
+
+## Um Vestígio: antes da lembrança, só a figura, o nome, a área e o objetivo. A misericórdia abre a 1ª frase e a
+## 1ª dica; o objetivo, as segundas.
+func _fallen_entry(id: String) -> Dictionary:
+	var info: Dictionary = FallenMemories.ALL[id]
+	var heard := FallenMemories.is_heard(id)
+	var done := FallenMemories.is_goal_done(id)
+	var step := FallenMemories.progress(id)
+	var tips := PackedStringArray()
+	var words := PackedStringArray()
+	var todo := PackedStringArray()
+	if heard:
+		tips.append(Lang.t(info["tip"]))
+		words.append(Lang.t(info["words"]))
+	else:
+		todo.append(Lang.t("Dê o golpe de misericórdia para ouvir quem ele foi."))
+	if done:
+		tips.append(Lang.t(info["tip2"]))
+		words.append(Lang.t(info["words2"]))
+	else:
+		todo.append("%s  %d/%d" % [Lang.t(info["goal"]["text"]), step.x, step.y])
+	return {"id": id, "title": info["name"], "icon": FallenMemories.portrait(id),
+		"badge": "" if done else "%d/%d" % [step.x, step.y], "kind": FallenMemories.area_name(id),
+		"desc": "\n".join(tips), "lore": "”\n“".join(words), "status": "\n".join(todo),
+		"marked": heard and done, "dim": false}
 
 func _add_cell(entry: Dictionary) -> void:
 	var button := Button.new()
@@ -449,7 +488,7 @@ func _show(entry: Dictionary) -> void:
 	_kind.text = entry.get("kind", "")
 	_desc.text = entry.get("desc", "")
 	var lore: String = entry.get("lore", "")
-	_lore.text = "“%s”" % lore if not lore.is_empty() else ""
+	_lore.text = "“%s”" % Lang.t(lore) if not lore.is_empty() else ""
 	_status.text = entry.get("status", "")
 
 ## A faixa do cinto: ícone e quantidade de cada espaço; acende o espaço do item selecionado ou,

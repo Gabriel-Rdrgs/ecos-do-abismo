@@ -9,6 +9,9 @@ class_name VilaFogo
 
 @export var damage: int = 22
 @export var duration: float = 3.0
+## Dano de quem é pego pela chama nascendo (a onda da Última Vigília); 0 = só `damage`.
+@export var burst: int = 0
+@export var burst_time: float = 0.3
 @export var tick_time: float = 0.6
 
 @onready var life_timer: Timer = $LifeTimer
@@ -45,7 +48,7 @@ func _on_tick() -> void:
 func _burn(area: Area2D) -> void:
 	if _fading or not area is HurtBox:
 		return
-	(area as HurtBox).take_damage(CombatCalculator.calculate_enemy_damage(damage), global_position)
+	(area as HurtBox).take_damage(CombatCalculator.calculate_enemy_damage(burst if burst > 0 and _time < burst_time else damage), global_position)
 
 ## Acabou o tempo: para de queimar e as chamas somem.
 func _on_life_timeout() -> void:

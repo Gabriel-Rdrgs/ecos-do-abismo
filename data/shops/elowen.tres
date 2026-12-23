@@ -31,11 +31,16 @@ item_id = "dardo_errante"
 price = 600
 required_flag = "pergaminho_dardo_errante"
 
+[sub_resource type="Resource" id="Item_ambar"]
+script = ExtResource("2_item")
+item_id = "ambar_arcano"
+price = 700
+
 [resource]
 script = ExtResource("1_shop")
 id = "elowen"
 keeper_name = "Sábia Elowen"
-stock = Array[ExtResource("2_item")]([SubResource("Item_leque"), SubResource("Item_errante"), SubResource("Item_gume"), SubResource("Item_agulhas"), SubResource("Item_sebo")])
+stock = Array[ExtResource("2_item")]([SubResource("Item_leque"), SubResource("Item_errante"), SubResource("Item_gume"), SubResource("Item_agulhas"), SubResource("Item_sebo"), SubResource("Item_ambar")])
 greeting = "Conhecimento custa. Não para mim: para você. Eu só cobro o papel."
 bought_line = "Anotado. Não perca; não faço segunda via."
 poor_line = "Faltam páginas nesse seu Eco. Volte com o volume completo."

@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="DialogData" format=3]
+
+[ext_resource type="Script" path="res://scripts/systems/dialog_data.gd" id="1_dialog"]
+
+[resource]
+script = ExtResource("1_dialog")
+id = "marta_diapasao_de_cristal"
+speaker = "Marta, a Afinadora"
+lines = PackedStringArray("Esse som. Escute. Ele me dá a nota, e faz anos que eu não respondo.", "Me empreste a arma. Rachadura não se tampa. Se preenche.", "Para isso eu preciso de Lascas de Eco. São sobras de corte. Cada uma ainda tem um som.", "Já varri esta sala o bastante. Vou subir. Dizem que há uma praça com uma lanterna sem dono.", "> Marta afina armas com Lascas de Eco e Eco. A partir de agora, ela fica na Praça do Santuário das Almas.")
