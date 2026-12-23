@@ -103,7 +103,11 @@ Directed, created and designed by Gabriel Rodrigues. Most reference drawings and
 O itch.io não aceita HTML, CSS ou JavaScript próprios na descrição do jogo. Por isso a página animada é um **site à parte**, com um botão que leva ao itch.io.
 - **Ver:** abra `site/index.html` no navegador (não precisa de servidor).
 - **Ligar o botão:** cole o endereço do jogo em `site/config.js`. Vazio, o botão do fim diz "Demo em breve".
-- **Publicar:** a pasta `site/` inteira vai para uma hospedagem de site estático (GitHub Pages, Netlify, Cloudflare Pages).
+- **Publicar (GitHub Pages, de graça e público):**
+  1. Uma vez só: no GitHub, Settings → Pages → *Build and deployment* → Source: **GitHub Actions**.
+  2. Actions → **Publicar site** → **Run workflow** (branch `master`). Em cerca de um minuto a página fica em https://gabriel-rdrgs.github.io/ecos-do-abismo/
+  3. Mudou algo em `site/`? Repita só o passo 2. Para tirar do ar: Settings → Pages → *Unpublish site*.
+- **Link compartilhado:** a imagem que aparece no WhatsApp, Discord e redes é `site/img/cartao.jpg`.
 - **Mudar textos:** português em `site/index.html`, inglês e listas em `site/textos.js`.
 - **Refazer as imagens e músicas:** `python3 tools/site/build_site.py --som`.
 

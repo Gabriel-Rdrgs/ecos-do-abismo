@@ -3,6 +3,7 @@
 ## [Unreleased]
 
 ### Site do jogo (23/12)
+- Publicação no GitHub Pages por disparo manual (`.github/workflows/site.yml`), com imagem para links compartilhados.
 - `site/`: página animada (WebGL) em português e inglês. O mundo está cinza; a luz do visitante devolve a cor, e ela se perde de novo. O Vagante anda pelas Âncoras conforme a página rola (J golpeia, K lança o Dardo). Quatro áreas, quatro chefes com música, memórias, controles e créditos.
 
 ### Jogo em inglês (23/12)
