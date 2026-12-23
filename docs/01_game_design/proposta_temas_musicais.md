@@ -1,5 +1,7 @@
 # Temas musicais que voltam: proposta (diretrizes HK, 1.23)
 
+**Suspensa (dev, 23/12):** as músicas de hoje ficam como estão; música nova só para área nova.
+
 **Estado (23/12): o dev quer temas novos.** Os prompts estão prontos; os momentos (seção 3) ainda esperam aprovação. Nada está no jogo.
 
 ## 1. O que o jogo já tem

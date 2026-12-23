@@ -102,6 +102,9 @@ na CP1, a água ondula devagar e a chama respira; na CP2, a névoa corre dentro 
 
 # 2. Temas musicais
 
+**Suspenso (dev, 23/12).** Nenhuma música de hoje é trocada, nem a da tela inicial (M9). Música nova só para área nova; a do Pântano (M5) e a
+do Vale (M6) já estão prontas. O texto abaixo fica guardado, para o caso de querermos um tema que volta perto do fim do jogo.
+
 **Como o tema vai funcionar:** o gerador não obedece a notas pedidas (medimos: quase nenhuma música veio com elas). Então agora é ao
 contrário: **ele inventa a melodia, você escolhe a mais bonita, e eu copio as notas dela**. Por isso os prompts pedem que a frase apareça
 **sozinha no começo, com silêncio em volta**: dali eu recorto a frase e a levo para o jogo inteiro, no tom de cada área.
