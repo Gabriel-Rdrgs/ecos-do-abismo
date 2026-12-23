@@ -22,7 +22,7 @@ com uma porta de verdade (`door_left` / `door_right`):
 - **Pântano ↔ Santuário:** `scenes/world/pantano/pantano_01_<nome>.tscn`, com porta à **direita** que volta para
   `res://scenes/world/santuario/santuario_03_passagem.tscn`, entrada `porta_esq` (a saída do Pântano, hoje com entulho).
 - **Pântano ↔ Vale:** a "subida lisa" do Pântano (só com a Garra) termina numa porta para
-  `res://scenes/world/vale/vale_01_<nome>.tscn`, entrada `do_pantano`. O Vale cria essa entrada e uma porta de
+  `res://scenes/world/vale/vale_01_pe.tscn` (nome fechado em 23/12), entrada `do_pantano`. O Vale cria essa entrada e uma porta de
   volta para a sala do Pântano, entrada `do_vale`. Os nomes das salas vão no `tech_design.md` de cada um; o chat
   principal confere e liga os dois lados depois.
 - **Vale ↔ Vila:** a última sala do Vale tem a porta para o outro lado da **Ponte Partida**

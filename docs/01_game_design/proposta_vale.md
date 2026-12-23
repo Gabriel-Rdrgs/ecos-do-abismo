@@ -1,7 +1,7 @@
 # Vale dos Colossos Caídos: proposta da área (23/12/2026)
 
-> **Estado: PROPOSTA, esperando o dev. Nada foi construído.** Mapa: `proposta_vale.png`. Depois do ok, vira `layout_vale.md` (mapas
-> sala a sala, com o alcance conferido) e `inimigos_vale.md`.
+> **Estado: a base do layout (o dev mandou seguir em 23/12). Nada foi construído.** Mapa: `proposta_vale.png`. Sala a sala: `layout_vale.md`;
+> inimigos: `inimigos_vale.md`. Onde discordarem, valem os dois novos.
 > **Já estava decidido:** 7 salas, os Colossos deitados ao ar livre, o Eco do Colosso Veloz, a Investida, o Fragmento VI, o Titã Remanescente, o
 > Gorm e o Impacto, a saída pela Ponte Partida, a Sede da Lâmina aqui, faixa F3. **Todo o resto é proposta.**
 

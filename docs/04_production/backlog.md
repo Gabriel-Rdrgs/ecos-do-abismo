@@ -246,7 +246,7 @@ Itens organizados por prioridade e área. Cada item deve ser pequeno o suficient
 - [ ] Vila Cerrada: layout sala a sala → salas
 - [ ] Vila: aprovar os números de `inimigos_vila.md` → prompts de arte (Partido, Lanterneiro, Carrasco) — **depois de terminar o Santuário** (dev, 16/12)
 - [ ] **Pântano: em construção no outro chat** (`feat/pantano`; dev, 23/12). As 6 propostas da revisão estão aprovadas: `docs/01_game_design/revisao_pantano.md`, nesse branch. Este chat (`master`) faz outra área ao mesmo tempo
-- [ ] **Vale dos Colossos** (este chat, `master`): proposta pronta (23/12), **esperando o dev**: `docs/01_game_design/proposta_vale.md`. Depois do ok, `layout_vale.md` sala a sala
+- [ ] **Vale dos Colossos** (este chat, `master`): layout das 7 salas e inimigos no papel (23/12), alcance conferido por script, **esperando o dev** antes de construir: `layout_vale.md`, `inimigos_vale.md`. No mapa do mundo (`tools/map/mapa_mundo.json`) as salas ainda têm a numeração antiga: trocar ao construir
 
 ---
 
