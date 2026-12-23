@@ -304,7 +304,8 @@ Uma fase por sessão, nesta ordem. Fases 1 e 2: bateria completa antes do commit
 - [x] Escuta (1.24, 23/12): parar 2 s para ouvir, 11 conversas nas 4 áreas (`docs/01_game_design/proposta_escuta.md`)
 - [x] Sussurros próprios da Escuta (ES1 a ES3, do dev, 23/12)
 - [x] Sobrecarga de Memórias (1.7, 23/12): 1 espaço além do limite, dano recebido ×1,5
-- [ ] Temas musicais que voltam (1.23): proposta em `docs/01_game_design/proposta_temas_musicais.md`, esperando o dev
+- [ ] Temas musicais que voltam (1.23): temas novos, a gerar pelo dev (`docs/05_ai_handoffs/prompts_capa_e_temas.md`); momentos em `docs/01_game_design/proposta_temas_musicais.md`
+- [ ] Capa nova da tela inicial: dev gera e escolhe (`prompts_capa_e_temas.md`, CP1 a CP3); depois, menu à esquerda e a pintura com movimento
 - [ ] Dev: revisar os 4 bilhetes do Cálamo (`data/dialog/bilhete_*.tres`)
 - [x] Build mágica, o resto da família (22/12): Fôlego Arcano (K8), Coração de Eco (K6), Promessa do Parry (Cálamo da Vila); Sede Voraz e Eco Transbordante prontas, sem lugar ainda
 - [ ] **Releituras da Elowen** (enfrentar os chefes de novo): **guardada para o fim do jogo** (dev, 23/12), não começar antes; `docs/01_game_design/proposta_releituras.md`
