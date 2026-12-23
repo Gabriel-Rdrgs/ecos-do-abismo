@@ -106,6 +106,65 @@ Animate this 2D painting from the first frame to the last frame as one continuou
 
 ---
 
+## Parte C: a visão das Cavernas, "a última lição" (aprovada pelo dev, 22/12)
+História e planos em `docs/01_game_design/proposta_visao_cavernas.md`. Imagens montadas por `tools/cutscene/build_licao.py`, em
+`assets/source/cutscenes/video/`. **Passo 1:** gerar as duas imagens. **Passo 2:** gerar os seis vídeos (16:9, 8 s).
+Uma ação só em cada vídeo. Se aparecerem raios ou brilhos exagerados, não precisa refazer: isso sai no tratamento. Refaça se **a mão
+mudar de forma, ganhar dedos ou atravessar um objeto**.
+
+### Passo 1: imagens
+**C1, a lição** (anexar `c_ref_bancada.jpg` e `c_ref_laminas.jpg`) → salvar como `c1_licao.png`
+```
+Using the first attached image as the exact reference for the art style, the old man's wrapped hands and the workbench, and the second attached image as the exact reference for the two short crystal blades: a 16:9 hand-painted 2D illustration with dark ink outlines. Close-up of a dark wooden workbench, seen from the front and slightly above, only hands and forearms visible. In the center, one raw teal crystal held in a small iron stand, the only light in the scene. A young woman's two slender bare hands with rolled-up plain grey sleeves come from the bottom of the frame, each hand holding one of the short crystal blades by its brown leather handle, the blades touching the crystal. One old, thin, wrinkled hand with cloth wraps around the wrist comes from the left and rests lightly on her right wrist, guiding it. Everything else is almost black. Cold greys, faded black, aged off-white, mineral brown, one teal accent. Intimate, quiet, tender. No faces, no other objects, no text, no border. 16:9.
+```
+
+**C2, as mãos que esqueceram** (anexar só a `c1_licao.png` que você gerou) → salvar como `c2_esqueceu.png`
+```
+Edit the attached image. Keep the same framing, the same camera, the same workbench, the same young woman's hands and sleeves, the same art style and darkness. Changes: the old hand is gone. The crystal is gone and the iron stand is empty. The two short crystal blades now lie flat on the wooden bench, side by side, not glowing. The young woman's two hands are empty, open, palms half turned up, hovering just above the blades, hesitant. The light is now a weak cold grey light from above. No faces, no new objects, no text. 16:9.
+```
+
+### Passo 2: vídeos
+| Vídeo | Primeiro quadro | Último quadro | Salvar como |
+|---|---|---|---|
+| C1 | `c1_licao.png` (a que você gerou) | não | `c1_licao.mp4` |
+| C2 | `c2_esqueceu.png` (a que você gerou) | não | `c2_esqueceu.mp4` |
+| C3 | `c3_prateleira.jpg` | não | `c3_prateleira.mp4` |
+| C4 | `c4_lapidario.jpg` | não | `c4_lapidario.mp4` |
+| C5 | `c5_mao.jpg` | não | `c5_mao.mp4` |
+| C6 | `c6_riscos.jpg` | não | `c6_riscos.mp4` |
+
+**C1, a mão velha se recolhe (8 segundos):**
+```
+Animate this 2D painting. Locked camera, no zoom, no cuts. The old hand gently tilts the young woman's right wrist, correcting its angle, then slowly lets go and withdraws out of the frame to the left. The young hands stay and keep carving the crystal alone with small, slow, precise strokes. The crystal does not move and keeps its shape. Keep the exact hand-painted 2D look, the dark outlines and the darkness. Calm and tender. No faces, no sparks, no light rays, no text, no speech. 8 seconds.
+```
+
+**C2, a lâmina cai (8 segundos):**
+```
+Animate this 2D painting. Locked camera, no zoom, no cuts. The young woman's right hand slowly lowers and tries to pick up one of the blades by its handle. Her fingers close around it awkwardly, as if she had never held one. She lifts it a little, her hand trembles, and the blade slips from her fingers and falls back onto the wooden bench. Her empty hand stays open in the air, still. Keep the exact hand-painted 2D look, the dark outlines and the darkness. Slow, silent, sad. No faces, no magic, no light effects, no blood, no text, no speech. 8 seconds.
+```
+
+**C3, mais um cristal na prateleira (8 segundos):**
+```
+Animate this 2D painting. Locked camera, no zoom, no cuts. The gloved hand slowly places the glowing crystal upright on the wooden shelf, in the empty space beside the other crystals, lets go of it carefully, and withdraws out of the frame to the right. The glowing crystal stays on the shelf, standing still, softly lit. All the other crystals stay dark and do not move. Keep the exact hand-painted 2D look, the dark outlines and the darkness. Slow and solemn. No light rays, no new objects, no text, no speech. 8 seconds.
+```
+
+**C4, a mão procura quem não está (8 segundos):**
+```
+Animate this 2D painting. Locked camera, no zoom, no cuts. The old man stops carving. Without looking up, he slowly stretches his left hand to the right, over the table, into the empty dark space beside him, as if to gently guide the wrist of someone sitting there. His fingers close on nothing. He holds still for a moment, then slowly brings the hand back to the crystal. Keep the exact hand-painted 2D look, the dark outlines and the darkness. Keep his face, hood and the crystals on his shoulders unchanged. Lonely, restrained, slow. No other person appears, no light rays, no text, no speech. 8 seconds.
+```
+
+**C5, a mão rasga a rocha (8 segundos):**
+```
+Animate this 2D painting. Locked camera, no zoom, no cuts. The giant crystal hand slowly curls its fingers and digs the fingertips into the rock wall. Then, with great strength, it drags down toward the lower left, tearing deep parallel gouges in the rock. Stone chips and dust fall. The hand never lets go of the wall. The hand keeps exactly four fingers and one thumb, made of hard faceted crystal. Keep the exact hand-painted 2D look, the dark outlines and the darkness. Heavy, slow, desperate. No light rays, no explosion, no text, no speech. 8 seconds.
+```
+
+**C6, a luva encosta nos riscos (8 segundos):**
+```
+Animate this 2D painting. Locked camera, no zoom, no cuts. Three glowing teal claw marks in a dark rock wall, completely still. After two seconds, one human arm in a dark worn leather glove and a torn grey sleeve enters slowly from the right side. The open gloved hand gently rests on the middle claw mark and stays there. Slowly, the teal light of the three marks fades until they are dark. Keep the exact hand-painted 2D look, the dark outlines and the darkness. Quiet, reverent. The marks keep their shape. No face, no other characters, no light rays, no text, no speech. 8 seconds.
+```
+
+---
+
 ## Parte A: os três gestos da abertura
 São **edições** da mesma pintura, para o jogo dissolver uma na outra. Se a pose ou o enquadramento mudar entre elas, o truque aparece:
 peça sempre a partir da imagem anterior. Entregue em `assets/source/cutscenes/`.

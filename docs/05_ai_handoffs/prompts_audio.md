@@ -739,6 +739,41 @@ Soft leather glove gently lifting a small glowing glass object from dusty stone:
 
 ---
 
+## AC. A visão das Cavernas: a última lição (22/12)
+Planos em `docs/01_game_design/proposta_visao_cavernas.md`. O resto (coração, pega a luz, rachadura, vento) já existe.
+
+### AC1 ⭐. `AC1_licao_corte` · **1 s** · força 0,7
+Onde: planos 1 e 5: um corte da lapidação (gere 3 diferentes).
+```
+One single slow clean cut of a sharp crystal blade carving a hard crystal: a thin precise glassy scrape, a tiny chip falling on wood. One cut only. Close and quiet. No ringing bell, no music, no voice. 1 second.
+```
+
+### AC2 ⭐. `AC2_licao_fio` · **2 s** · força 0,6
+Onde: plano 2: o fio da lembrança é cortado, e tudo se cala.
+```
+One tight thin string stretched to its limit, then snapped by a blade: a faint strained creak, one dry clean snap, then nothing. Close, in total silence. No echo, no music, no voice. 2 seconds.
+```
+
+### AC3 ⭐. `AC3_licao_lamina_cai` · **2 s** · força 0,7
+Onde: plano 3: a lâmina escapa da mão.
+```
+One short knife slipping from a hand and falling flat on an old wooden table: one clear hit, two small rattles, then still. Lonely, in a quiet cave. No scream, no music, no voice. 2 seconds.
+```
+
+### AC4 ⭐. `AC4_licao_cristal_cresce` · **8 s** · força 0,6
+Onde: plano 6: o cristal engole a sala.
+```
+Crystals growing fast over stone and wood: constant glassy cracking and creaking, wooden shelves splintering under pressure, a deep low rumble underneath, dense and unbroken from start to end. No explosion, no bells, no music, no voice. 8 seconds.
+```
+
+### AC5 ⭐. `AC5_licao_garra_rasga` · **3 s** · força 0,7
+Onde: plano 6: a mão arranca três riscos da rocha.
+```
+Giant hard claws tearing slowly down a rock wall: one long heavy grinding scrape, stone breaking away, rubble falling at the end. One scrape only. No creature, no growl, no music, no voice. 3 seconds.
+```
+
+---
+
 ## EV. Última Vigília (elite da Vila, 22/12)
 Ferro velho, cinza e fogo. Os demais (passo, apanhar) usam os do Vagante Partido.
 

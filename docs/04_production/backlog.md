@@ -285,7 +285,8 @@ Uma fase por sessão, nesta ordem. Fases 1 e 2: bateria completa antes do commit
 - [x] Sons da abertura gravados pelo dev (AB1–AB13; `tools/audio/build_abertura.py`); o coração ficou como estava (22/12)
 - [x] Visão das Ruínas refeita: proposta em `docs/01_game_design/proposta_visao_ruinas.md` (história aprovada: a corrida do Veloz)
 - [x] Dev: gerar as imagens R1 e R2, os vídeos R1–R4 (`prompts_arte_cutscenes_v2.md`, parte R) e os sons AR1–AR5
-- [ ] Visão das Cavernas refeita, "a última lição": proposta em `docs/01_game_design/proposta_visao_cavernas.md` (aguarda o dev)
+- [ ] Visão das Cavernas refeita, "a última lição": proposta em `docs/01_game_design/proposta_visao_cavernas.md` (aprovada, 22/12)
+- [ ] Dev: gerar as imagens C1 e C2, os vídeos C1–C6 (`prompts_arte_cutscenes_v2.md`, parte C) e os sons AC1–AC5
 - [x] Intro trocada pela abertura sem texto, com o "Desperte." e o despertar da sala 0 saindo do escuro (22/12)
 - [x] Dev: ver a abertura com os 6 vídeos e os sons novos e decidir se troca a intro (F1–F10 suspensas)
 - [ ] Cutscenes, parte 2: dev gera F1–F10 (arte) e Q1–Q13 (sons); o agente integra

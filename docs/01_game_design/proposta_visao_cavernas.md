@@ -1,6 +1,6 @@
 # Proposta: a visão das Cavernas, refeita (22/12)
 
-> Pedido do dev, no estilo da abertura e da visão das Ruínas. **Aguardando o dev.** Nada mudou no jogo ainda.
+> Pedido do dev, no estilo da abertura e da visão das Ruínas. **✅ Aprovada pelo dev.** Falta a arte; ainda não está no jogo.
 
 ## 1. O problema
 Os quatro quadros de hoje explicam as Cavernas de longe: "guardávamos", "guardamos tanto". São frases bonitas sobre ninguém. O jogador
@@ -41,16 +41,16 @@ outros. As mãos dela esquecem. O cristal não: cresce, engole tudo, e a primeir
 Das falas atuais fica só "A pedra não esquece. Só pesa.". A música M11 (When Stone Meets Glass) é sombria e combina, mas a cena depende
 dos silêncios dos planos 2 e 3. Sugestão: visão sem música, e a M11 guardada para outro momento (`audio_bible.md`, 2.4).
 
-## 5. Arte e som (os prompts vêm depois da aprovação)
-- **Vídeos novos, 5:** C1 mãos lapidando (plano 1), C2 a lâmina que cai (3), C3 a prateleira (4), C4 o Lapidário (5), C5 a mão de
-  cristal (6). Uma ação só em cada um, sem magia nem raios: a luz é nossa, no tratamento, como em R1 e R3.
+## 5. Arte e som 
+- **Vídeos novos, 6** (`prompts_arte_cutscenes_v2.md`, parte C): C1 mãos lapidando (plano 1), C2 a lâmina que cai (3), C3 a prateleira (4), C4 o Lapidário (5), C5 a mão de
+  cristal (6), C6 a luva nos riscos (7). Uma ação só em cada um, sem magia nem raios: a luz é nossa, no tratamento, como em R1 e R3.
 - **Imagens de partida:** C3 e C4 saem das pinturas que já temos (`visao_cavernas_2_pedra`, `visao_cavernas_4_o_que_nao_para`), e C5 da
   mão do Cristal Vivo. Só **C1 e C2** pedem imagem nova.
-- **Feito aqui:** o fio cortado (2), a luz que engole a sala (6, com `visao_cavernas_3_crescendo`), os riscos (7 e 8). A luva do plano 7
-  é a do vídeo R4, se o recorte ficar bom; se não, vira um sexto vídeo.
-- **Sons novos, uns 5:** corte de cristal limpo, o fio cortado, a lâmina caindo na pedra, cristal crescendo, a mão rasgando a rocha.
+- **Feito aqui:** o fio cortado (2), a luz que engole a sala (6, com `visao_cavernas_3_crescendo`), os riscos (7 e 8). A luva do R4 não
+  serviu para o plano 7: está sempre por cima da palma gigante.
+- **Sons novos, 5** (`prompts_audio.md`, AC1 a AC5): corte de cristal limpo, o fio cortado, a lâmina caindo na pedra, cristal crescendo, a mão rasgando a rocha.
 
-## 6. Decisões do dev
-1. A história: o Cristal Vivo cresceu do ofício da aprendiz, e a mão dele é a dela?
-2. Visão sem música, com a M11 guardada?
-3. "A pedra não esquece. Só pesa." como única frase?
+## 6. Decisões do dev (aprovadas, 22/12)
+1. ✅ O Cristal Vivo cresceu do ofício da aprendiz, e a mão dele é a lembrança da mão dela.
+2. ✅ Visão sem música, com a M11 guardada.
+3. ✅ "A pedra não esquece. Só pesa." é a única frase.
