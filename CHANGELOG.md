@@ -2,6 +2,11 @@
 
 ## [Unreleased]
 
+### A primeira chegada a cada área (23/12)
+- Santuário, Vila e Cavernas (última das 5 cenas de sala): na primeira vez, a música e a HUD somem, ouve-se só o lugar (o sino, o vento, os sussurros) e a **câmera se abre para a paisagem** por 3 s; então vêm o letreiro e a música da área, e a câmera volta. O player anda à vontade; atacar, esquivar ou levar dano encerra na hora.
+- As Ruínas continuam com o despertar, que já é a chegada delas.
+- O entulho da Escada do Peregrino agora quebra, como o da Fenda (a sala estava atrasada em relação ao construtor).
+
 ### A sala do Cristal Vivo se apaga (23/12)
 - **Cristal Vivo vencido** (cena de sala 4 de 5), em dois tempos. Na morte (8 s, o player continua solto): o núcleo cai do corpo e rola pelo chão, e os cristais da sala se apagam um a um, dos mais longe para os mais perto; por último o corpo dele, das pontas para o meio. Só o núcleo fica aceso, e a Garra aparece.
 - Depois da Garra (5 s, Esc/Start pula): o núcleo bate mais fraco e se apaga; do escuro, a visão nasce dele.

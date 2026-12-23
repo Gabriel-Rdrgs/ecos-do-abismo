@@ -35,7 +35,8 @@ func _run() -> void:
 	shaft_down(19, 22, 4, RUINAS + "ruinas_09_visao.tscn", "da_escada", "da_visao", -1)
 	shaft_up(4, 7, -41, "santuario_02_praca.tscn", "da_escada", "da_praca")
 	echo_draft(4, 7, fy(-36), fy(-46))
-	area_title(10, 18, 4, "Santuário das Almas", "Escada do Peregrino")
+	area_title(10, 18, 4, "Santuário das Almas", "Escada do Peregrino",
+		{"view_zoom": 0.92, "view_shift": Vector2(-60, -142), "sound": &"sino_grande", "sound_volume": -10.0}) # a chegada: a câmera se abre para a paisagem
 	hint(6, -5, ["jump", "dash"], "Pulo + dash: vãos largos")
 	pillar(cx(6) + 16, fy(4), fy(-3))     # sob o andar 1 (esquerda)
 	pillar(cx(17) + 16, fy(-5), fy(-12))  # sob o andar 2 (direita)
@@ -368,7 +369,7 @@ func begin_room(node_name: String, map_file: String) -> void:
 	place_marks()
 
 ## Letreiro da área (AreaTitleTrigger) na zona das colunas c0..c1, do chão da linha floor_row até 4 acima.
-func area_title(c0: int, c1: int, floor_row: int, title: String, subtitle: String) -> void:
+func area_title(c0: int, c1: int, floor_row: int, title: String, subtitle: String, arrival: Dictionary = {}) -> void:
 	var a := Area2D.new()
 	a.name = "Letreiro"
 	a.set_script(load("res://scripts/world/area_title_trigger.gd"))
@@ -376,6 +377,8 @@ func area_title(c0: int, c1: int, floor_row: int, title: String, subtitle: Strin
 	own(a, room)
 	a.set("title", title)
 	a.set("subtitle", subtitle)
+	for key: String in arrival:
+		a.set(key, arrival[key])
 	var shape := CollisionShape2D.new()
 	shape.name = "CollisionShape2D"
 	var rect := RectangleShape2D.new()

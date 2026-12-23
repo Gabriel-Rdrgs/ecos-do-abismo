@@ -40,7 +40,8 @@ func _run() -> void:
 	begin_room("Vila01Portoes", "01_portoes.txt")
 	door_right(96, 12, SANTUARIO_TORRE, "porta_esq")
 	door_left(12, "vila_02_ruas.tscn")
-	area_title(78, 95, 12, "Vila Cerrada", "Portões Fechados")
+	area_title(78, 95, 12, "Vila Cerrada", "Portões Fechados",
+		{"view_zoom": 0.64, "view_shift": Vector2(-120, -60), "sound": &"vila_rajada", "sound_volume": 6.0}) # a chegada: a câmera se abre para a paisagem
 	lore_stone("vila_edito", cx(76), fy(12)) # na rua, antes da torre de vigia
 	prop("deco_telhas", cx(84), fy(12))
 	lamp_post(80, 12)
@@ -797,7 +798,7 @@ func camera_peek(c0: int, c1: int, floor_row: int) -> void:
 
 ## Letreiro da área (AreaTitleTrigger) na zona das colunas c0..c1, do chão da linha floor_row até 4 acima.
 ## (Cópia do helper do build_santuario.gd: os geradores não dependem um do outro.)
-func area_title(c0: int, c1: int, floor_row: int, title: String, subtitle: String) -> void:
+func area_title(c0: int, c1: int, floor_row: int, title: String, subtitle: String, arrival: Dictionary = {}) -> void:
 	var a := Area2D.new()
 	a.name = "Letreiro"
 	a.set_script(load("res://scripts/world/area_title_trigger.gd"))
@@ -805,6 +806,8 @@ func area_title(c0: int, c1: int, floor_row: int, title: String, subtitle: Strin
 	own(a, room)
 	a.set("title", title)
 	a.set("subtitle", subtitle)
+	for key: String in arrival:
+		a.set(key, arrival[key])
 	var shape := CollisionShape2D.new()
 	shape.name = "CollisionShape2D"
 	var rect := RectangleShape2D.new()

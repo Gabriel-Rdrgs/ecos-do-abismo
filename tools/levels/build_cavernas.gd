@@ -39,7 +39,8 @@ func _run() -> void:
 	door_left(10, SAN + "santuario_04_fenda.tscn")
 	door_right(96, 14, "cavernas_02_mina.tscn")
 	shaft_down(44, 47, 22, "cavernas_04_laboratorio.tscn", "da_galeria", "do_laboratorio", 1)
-	area_title(0, 12, 10, "Cavernas de Cristal", "Galeria Refratária")
+	area_title(0, 12, 10, "Cavernas de Cristal", "Galeria Refratária",
+		{"view_zoom": 0.68, "view_shift": Vector2(160, -40), "whisper": true}) # a chegada: a câmera se abre para a paisagem
 	lore_stone("estela_cavernas_galeria", mx(10), fy(10))
 	echo_crystal("k1", 30, 22)
 	falling_crystal(7, 1) # o 1º da área, no degrau da entrada: sem inimigo nem queda por perto (HK, 10.1)
@@ -246,7 +247,7 @@ func _place_enemies() -> void:
 			inst(ENEMY + k[1], enemies, node_name, Vector2(mx(c.x), fy(c.y + 1)))
 
 ## Letreiro da área (AreaTitleTrigger) nas colunas c0..c1, do chão da linha floor_row até 4 acima.
-func area_title(c0: int, c1: int, floor_row: int, title: String, subtitle: String) -> void:
+func area_title(c0: int, c1: int, floor_row: int, title: String, subtitle: String, arrival: Dictionary = {}) -> void:
 	var a := Area2D.new()
 	a.name = "Letreiro"
 	a.set_script(load("res://scripts/world/area_title_trigger.gd"))
@@ -254,6 +255,8 @@ func area_title(c0: int, c1: int, floor_row: int, title: String, subtitle: Strin
 	own(a, room)
 	a.set("title", title)
 	a.set("subtitle", subtitle)
+	for key: String in arrival:
+		a.set(key, arrival[key])
 	var shape := CollisionShape2D.new()
 	shape.name = "CollisionShape2D"
 	var rect := RectangleShape2D.new()
