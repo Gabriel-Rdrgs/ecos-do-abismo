@@ -62,8 +62,7 @@ que **anuncia o chefe**: o mesmo chapéu, a mesma chuva de esporos, em pequeno.
   Por cima (golpe para cima, ou **pogo** no chapéu) o dano é normal e o pogo quica sempre. O **pesado** abre o chapéu
   (2× de postura). Fechado, não cospe.
 - **Magia:** normal (ele não anda nem desvia). Golpe de misericórdia: o "de chão".
-- **Onde:** M1 (a aula, no monte de raízes, sem perigo por perto), M2 (no toco da saída), M4 (na névoa), M5 (andar da
-  entrada, longe do monta-cargas), M6.
+- **Onde:** M1 (a aula, no monte de raízes, sem perigo por perto), M2 (no toco da saída), M4 (na névoa), M6.
 
 ## 2. Sapo Saltador (comum; o "outra mecânica": esquiva)
 **Quem é:** um sapo do brejo do tamanho de um cachorro grande, gordo, com bolhas de esporos nas costas e um **papo** que
@@ -103,9 +102,9 @@ e um **estilete de escriba** comprido na outra. Anda devagar, lendo, murmurando.
   (ele deixa cair o livro) → golpe de misericórdia. Sem parry: sair dos 2 tiles na 1ª batida e entrar na releitura.
   Golpes leves não interrompem a lição; o pesado interrompe e tira o dobro de postura.
 - **Errou três vezes seguidas:** vira a página (0,6 s, sem perigo) e recomeça a mesma lição.
-- **Onde:** M5, no 1º andar e na cripta: **fora do caminho do monta-cargas**, como pede a revisão. A aula do parry é o
-  1º andar da Torre, com chão plano e sem lodo. ❓ A revisão faz da M3 o respiro e não diz onde o Aluno aparece
-  primeiro; tirei o dele do pátio e o da M4 (a corrida até o Rei fica com um inimigo só).
+- **Onde** (dev, 23/12): o **1º, sozinho**, no andar da entrada da M5 (col. 9; anda só nas col. 8–18, **sem chegar ao
+  monta-cargas**): a aula do parry, em chão plano. O 2º na cripta. Nenhum na M3 (respiro) nem na M4 (a corrida até o
+  Rei fica com um inimigo só).
 
 ## 4. Folhas Soltas (fraco, em grupo de 3; novo)
 **Quem é:** as páginas que os alunos arrancaram de si. Dormem como papel no chão, entre outros papéis velhos.
@@ -123,8 +122,8 @@ e um **estilete de escriba** comprido na outra. Anda devagar, lendo, murmurando.
 - **Resposta:** um **golpe largo** (o pesado, o machado) pega duas de uma vez; ou **dash por dentro** da fila, que passa
   pelas três. Magia: uma bola mata uma folha.
 - **Morte:** rasga ao meio (som `pantano_folhas_rasga`). Volta ao descansar, como todos.
-- **Onde:** M5 (o dormitório, chão 8) e M9 (passarela do meio do Canal). Primeira vez: o dormitório, chão plano.
-  ❓ A revisão não diz onde ficam; é proposta.
+- **Onde:** M5 (o dormitório, chão 8, **sem o Aluno junto**: os dois não estreiam juntos; dev, 23/12) e M9 (passarela do
+  meio do Canal). Primeira vez: o dormitório, chão plano.
 
 ## 5. A Primeira da Turma (elite; M3, no alto da biblioteca)
 **Quem é:** a melhor aluna da academia. Apagou **todos** os erros, e por isso **não erra duas vezes**. Uma Oráculo

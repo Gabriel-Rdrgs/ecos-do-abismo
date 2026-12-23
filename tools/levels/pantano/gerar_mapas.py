@@ -16,6 +16,7 @@ Legenda (as letras comuns do level_builder, mais as do Pântano). Revisão de 23
   :  névoa que nunca baixa (some para sempre quando o Rei cai)
   2  dois anéis de cogumelo claro na pedra, um acima do outro (o sinal do Pulo Duplo: a célula é pedra)
   3  porta do armário das Três Batidas (pedra; o builder usa knocking_wall)
+  |  boca de um poço que se sobe (Sopro do Eco: o builder põe shaft_up e echo_draft)
   L  parede lisa (trava da Garra)   N  parede rachada escura (o Ninhal: fechada nesta rodada)
   G  grade do Canal (a saída para a Cidade Afundada, fechada até a Cidade existir)
   f  Fungo Cuspidor   s  Sapo Saltador   u  Aluno Enlouquecido   t  Folhas Soltas (uma letra por folha, em grupos de 3)
@@ -151,10 +152,11 @@ maps['04_estufas'] = m
 # M5 Torre dos Alunos: 32 x 48 (desce). Entra-se no meio (direita, chão 0). O quarto do alto (chão -12) fica
 # 6 acima da laje mais alta (linha -6): só com Pulo Duplo. Monta-cargas no poço das col. 24-27, preso em cima;
 # a trava fica embaixo, no salão de baixo: depois de soltar, entrada → salão de baixo → porta do Trono sem inimigo.
-# Os dois Alunos ficam fora desse caminho (1º andar e cripta). Na cripta, a porta de um lado só que vem da M7.
+# O 1º Aluno fica sozinho no andar da entrada, sem chegar ao monta-cargas; o 2º, na cripta. O dormitório só tem Folhas. Na cripta, a porta de um lado só que vem da M7.
 m = M(32, -22, 37)
 m.box(0, 31, -17, 29)
 m.box(0, 7, -12, -12, '#'); m.put(3, -13, 'c')            # o quarto do alto, com o caderno
+m.put(7, -11, '2'); m.put(7, -10, '2')                    # mísula sob a ponta do quarto, com os dois anéis
 m.box(8, 31, 0, 0, '#')                                   # andar da entrada (chão 0); vão à esquerda (0-7)
 m.box(24, 27, 0, 0, '.'); m.put(25, 0, 'y')               # o monta-cargas, preso no andar da entrada
 m.plat(19, 22, -2, '='); m.plat(14, 17, -4, '='); m.plat(9, 12, -6, '=')   # lajes penduradas por correntes
@@ -171,8 +173,8 @@ m.put(29, 29, 'D')                                        # porta de um lado só
 m.plat(0, 3, 5); m.plat(0, 3, 2)                          # beirais de volta: 8 → 0
 m.plat(19, 22, 13); m.plat(19, 22, 10)                    # 16 → 8
 m.plat(0, 3, 21); m.plat(0, 3, 18)                        # 24 → 16
-m.put(12, 7, 'u'); m.put(4, 7, 't'); m.put(6, 7, 't'); m.put(8, 7, 't'); m.put(14, 7, 'z')
-m.put(9, -1, 'f')
+m.put(4, 7, 't'); m.put(6, 7, 't'); m.put(8, 7, 't'); m.put(14, 7, 'z')
+m.put(9, -1, 'u')                                         # o 1º Aluno, sozinho (anda só nas col. 8-18)
 m.put(20, 29, 'u')
 m.put(12, 15, 'i'); m.put(-3, 29, 'a'); m.put(6, 29, 'l')
 m.put(30, -1, 'p')
@@ -184,7 +186,9 @@ maps['05_torre'] = m
 m = M(72, -6, 19)
 m.box(0, 71, 0, 13)
 m.box(30, 33, -6, -1)                                     # chega do poço da M4
+m.plat(30, 33, -1, '|')                                   # a boca: Sopro do Eco de volta à M4
 m.ground(0, 71, 14)
+m.plat(34, 37, 11); m.plat(26, 29, 8); m.plat(34, 37, 5); m.plat(26, 29, 2)   # raízes-prateleira até a boca
 m.box(14, 19, 14, 15, 'W'); m.plat(16, 17, 13)            # lodo de 6, com um tronco deitado
 m.box(38, 49, 14, 15, 'W'); m.plat(42, 43, 13, 'O'); m.plat(46, 47, 13, 'O')   # lodo largo (12): dois chapéus (pogo)
 m.ground(26, 27, 12)                                      # toco
@@ -194,7 +198,7 @@ m.put(55, 16, 'h')
 m.box(64, 67, 14, 19)                                     # poço → M7
 m.box(-5, -2, 10, 13); m.box(-1, -1, 10, 13, 'B'); m.put(-4, 13, 'r')   # parede falsa → nicho
 m.put(26, 11, 's'); m.put(61, 13, 's'); m.put(8, 13, 'f')
-m.put(31, 13, 'p')
+m.put(35, 13, 'p')
 maps['06_brejo'] = m
 
 # M7 Lagoa dos Sapos: 72 x 16. Pedras no lodo; o Cálamo na beira (folhas no chão desde a M6); a descida para o
@@ -236,6 +240,7 @@ m.box(0, 31, 1, 32)
 m.box(4, 7, -6, 0)                                        # chega de cima (a descida da M7)
 m.ground(0, 31, 33)
 m.box(0, 7, 19, 22, '#')                                  # o beiral sobre a boca do túnel
+m.put(7, 21, '2'); m.put(7, 22, '2')                      # os dois anéis na cara da laje, vistos do fundo
 m.box(-5, -1, 23, 26)                                     # o túnel (chão 27)
 m.box(-6, -6, 23, 26, 'G')                                # a grade (Cidade Afundada, fechada)
 m.box(-5, -2, 29, 32); m.box(-1, -1, 29, 32, 'B')         # a casa do canaleiro, atrás da parede falsa

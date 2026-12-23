@@ -3622,3 +3622,24 @@ msgstr "Where?"
 
 msgid "Atrás da pedra rachada. Lá o ar é outro."
 msgstr "Behind the cracked stone. The air is different there."
+
+msgid "Qual você apagou?"
+msgstr "Which one did you erase?"
+
+msgid "Não lembro."
+msgstr "I don't remember."
+
+msgid "Então funcionou."
+msgstr "Then it worked."
+
+msgid "Quem dorme nessa cama?"
+msgstr "Who sleeps in that bed?"
+
+msgid "Ninguém. Está sempre feita."
+msgstr "No one. It's always made."
+
+msgid "O canaleiro foi embora?"
+msgstr "Did the canal keeper leave?"
+
+msgid "Mora aí. Do outro lado da pedra."
+msgstr "Still lives there. On the other side of the stone."

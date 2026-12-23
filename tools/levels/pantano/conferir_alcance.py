@@ -128,6 +128,8 @@ def sim(room, x, y, plan, double_jump):
                     if plan['t_dj'] is not None:
                         plan = dict(plan, t_dj=t + 0.3)
         cs, rs = overlap_cells(x - W_BODY / 2, x + W_BODY / 2, y - H_BODY, y)
+        if vy < 0 and any(room.ch(c, r) == '|' for c in cs for r in rs):
+            return 'out:sopro'  # subindo pela boca do poço: a saída de volta
         if any(room.ch(c, r) == 'W' for c in cs for r in rs):
             return 'W'
         if y - H_BODY > (room.r0 + room.h) * T:
