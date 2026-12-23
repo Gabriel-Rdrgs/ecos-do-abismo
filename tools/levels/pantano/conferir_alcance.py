@@ -4,6 +4,9 @@ Sem argumentos: as salas do Pântano e os lugares de outras áreas que o Pulo Du
 
 Física (a do player.gd / player_jump.gd / player_dash.gd): corpo 20 x 56, anda 180 px/s, gravidade 980,
 pulo -460 (~3,4 tiles), dash 420 px/s por 0,18 s (zera a queda; volta depois de 0,5 s), segundo pulo -460.
+Conferido de novo em 23/12, depois das mudanças das diretrizes HK: os números do player são os mesmos (só entrou o
+recuo no ar, que não muda o alcance). Pogo nos chapéus (O): quique de -330 (o mais baixo das armas, as Lâminas
+Gêmeas; a espada é -400, o machado -470), devolve o dash e o Pulo Duplo. O lodo (W) não aceita pogo.
 Não é o jogo: serve para conferir as medidas do papel. O teste de rota de verdade roda no Godot.
 """
 import os
@@ -15,7 +18,8 @@ W_BODY, H_BODY = 20.0, 56.0
 SPEED, GRAV, JUMP_V = 180.0, 980.0, -460.0
 DASH_V, DASH_T, DASH_CD = 420.0, 0.18, 0.5
 DT = 1.0 / 60.0
-SOLID = set('#BLNGXZM=~')
+POGO_V = -330.0
+SOLID = set('#BLNGXZM=~23D')
 # Parede rachada: quebra com golpes. Para conferir o que tem atrás, rode com QUEBRA = True.
 QUEBRA = '--quebra' in sys.argv
 if QUEBRA:
@@ -114,6 +118,15 @@ def sim(room, x, y, plan, double_jump):
         else:
             y = ny
         t += DT
+        if vy > 0:
+            # golpe para baixo: a área do golpe pega um chapéu até ~1 tile abaixo dos pés
+            cs, rs = overlap_cells(x - W_BODY / 2, x + W_BODY / 2, y, y + T)
+            if any(room.ch(c, r) == 'O' for c in cs for r in rs):
+                vy = POGO_V; used_dash = False; dash_ready_at = 0.0
+                if used_dj:
+                    used_dj = False
+                    if plan['t_dj'] is not None:
+                        plan = dict(plan, t_dj=t + 0.3)
         cs, rs = overlap_cells(x - W_BODY / 2, x + W_BODY / 2, y - H_BODY, y)
         if any(room.ch(c, r) == 'W' for c in cs for r in rs):
             return 'W'
@@ -229,7 +242,7 @@ def reached_mark(seen, c, r, radius=1):
     return False
 
 
-def report(path, letters='kacrhjeFiCfsuKBG', doubles=True):
+def report(path, letters='kacrhxdjeFiCfsuEtzKBGD3', doubles=True):
     room = Room(path)
     s0, e0 = reach(room, False)
     out = ['== ' + room.name]

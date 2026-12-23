@@ -1,154 +1,164 @@
 # Layout do Pântano da Podridão
 
-> **Atualização (23/12): aprovado com as mudanças de `revisao_pantano.md`.** Onde os dois discordarem, vale a revisão
-> (faixa F2, Âncora na M4, respiração, elite, números). Falta passar as mudanças para este arquivo.
->
-> **Status (21/12/2026): PROPOSTA, aguardando o ok do dev para construir (Tarefa 1).** Nada foi construído.
-> Os mapas ASCII abaixo são os mesmos arquivos de `tools/levels/pantano/` (1 caractere = 1 tile de 32 px); saem de
-> `python3 tools/levels/pantano/gerar_mapas.py` e as cenas vão sair de `tools/levels/build_pantano.gd`.
+> **Status (23/12/2026): revisão aprovada pelo dev, passada para este arquivo, com mapas novos. Nada foi construído.**
+> Fonte principal: `revisao_pantano.md` (e `revisao_pantano.png`); onde discordarem, vale ela. Prompt da área:
+> `docs/05_ai_handoffs/prompt_chat_pantano.md`. Inimigos em detalhe: `inimigos_pantano.md`.
+> Os mapas ASCII abaixo são os arquivos de `tools/levels/pantano/` (1 caractere = 1 tile de 32 px). Saem de
+> `python3 tools/levels/pantano/gerar_mapas.py tools/levels/pantano`; as cenas vão sair de `tools/levels/build_pantano.gd`.
 > **Conferido por script:** `python3 tools/levels/pantano/conferir_alcance.py` simula a física do player (pulo, dash,
-> Pulo Duplo) sobre os mapas e diz o que se alcança com e sem o Pulo Duplo (seção 4).
-> Base: `mapa_mundo.md` (seção 4 e as salas M1–M9 do `mapa_mundo.json`), GDD 3.2 (item 2), `planejamento_futuro.md`
-> (seção 2), `roteiro_subtexto.md` (3.6 Ivo; 3.8 Elowen etapas 1–2), `prompts_chats_pantano_vale.md` (contrato das
-> portas). Inimigos em detalhe: `inimigos_pantano.md`. Mesmo formato do `layout_vila.md`. Perguntas ao dev: seção 9.
+> Pulo Duplo, pogo nos chapéus) e diz o que se alcança com e sem o Pulo Duplo (seção 4).
+> Checklists das diretrizes (seção 11) nas seções 5 (salas) e 7 (área); os do inimigo e do chefe, em `inimigos_pantano.md` 7.
+> ❓ = ainda pede o dev (perguntas na seção 12).
 
 ## 1. O que o Pântano é
+A **escola dos Oráculos**: uma academia que afundou num brejo. Os Oráculos jovens aprendiam a mexer em memórias, e os
+mais aplicados **testaram em si mesmos**: tiraram o que doía, corrigiram o que tinham errado. Onde a memória saía,
+crescia fungo. O **Reitor** foi o primeiro (o Rei dos Esporos); os alunos copiaram o mestre. As Cavernas são a oficina
+dos Oráculos; o Pântano é a sala de aula. A emoção é **abafamento e pena**.
 
-A **escola dos Oráculos**: uma academia que afundou num brejo. Aqui os Oráculos jovens aprendiam a mexer em memórias,
-e os mais aplicados **testaram em si mesmos**: tiraram o que doía, corrigiram o que tinham errado. O que sobrou deles é
-fungo. As Cavernas são a oficina dos Oráculos; o Pântano é a sala de aula. A emoção é **abafamento e pena**: tudo é
-úmido, lento e meio vivo, e cada inimigo foi um aluno que queria acertar.
-
-É a **rota segura** do jogo: entra direto pelo Santuário (S3, Passagem Oeste), sem trava, e os inimigos são um degrau
-abaixo das Cavernas. Fica a oeste e um pouco abaixo do Santuário. Desce em dois braços a partir das Estufas: o braço
-da **Torre dos Alunos**, que leva ao Rei dos Esporos, e o braço do **Brejo**, que desce até o Canal Velho (o caminho
-da Cidade Afundada, que pede o Pulo Duplo).
+**Faixa F2**, como a Vila e as Cavernas: o jogador escolhe a ordem das três. Entra pelo Santuário (S3, sem trava).
 
 ```
-                         Vale dos Colossos (porta do contrato, fechada até o merge)
-                                ▲ subida lisa (Garra)
-                                │
- [M5] Torre dos Alunos ◄──── [M4] Estufas de Esporos ◄── [M3] Academia Afundada ⚓ ◄── [M2] Charco Raso ◄── [M1] Margem ◄── S3 Passagem Oeste
-  quarto do alto (Pulo Duplo)    │ poço no chão               fonte (água parada)
-  Ivo (2º andar)                 ▼                            biblioteca
-  monta-cargas (atalho)      [M6] Brejo Profundo (segredo: parede rachada)
-  cripta: parede escura          │ poço
-  (Ninhal, fechada)              ▼
-    │ porta                  [M7] Lagoa dos Sapos (lugar do Cálamo, etapa 3)
-    ▼                            │ descida
- [M8] Trono dos Esporos          ▼
-  Rei dos Esporos            [M9] Canal Velho ──(túnel, Pulo Duplo)──► grade da Cidade Afundada (fechada)
-  → Pulo Duplo + Fragmento I
+                              Vale dos Colossos (Garra; fechado até o merge)
+                                      ▲ chaminé lisa
+                                      │
+ [M5] Torre dos Alunos ◄──────── [M4] Estufas ⚓ ◄── [M3] Academia ◄── [M2] Charco ◄── [M1] Margem ◄── S3
+  quarto do alto (Pulo Duplo)       │ poço           (respiro: fonte,   (aula da        (livro de pedra
+  dormitório: Três Batidas          ▼                 elite no alto)    respiração)      ao fundo)
+  Ivo (2º andar)               [M6] Brejo (chapéus; Fragmento; Último Eco sob a névoa)
+  monta-cargas (atalho)             │ poço
+  cripta ◄─(porta de um lado só)── [M7] Lagoa (Cálamo)
+    │ porta                         │ descida
+    ▼                               ▼
+ [M8] Trono dos Esporos         [M9] Canal Velho (⚓ escondida; túnel: Lasca de Eco, Pulo Duplo)
+  Rei → Pulo Duplo + Fragmento I       └─ grade da Cidade Afundada (fechada)
 ```
 
-### Ordem em que o jogador vê as coisas (primeira visita)
-1. **S3**: a porta da esquerda (hoje com entulho; o chat principal abre depois do merge) leva à **M1**.
-2. **M1 Margem**: letreiro "Pântano da Podridão". O fim de uma estrada de pedra da academia desce para a lama; ao longe,
-   a silhueta da academia afundada. O primeiro **Fungo Cuspidor**, num monte de raízes, cospe de longe. O primeiro
-   **poço fundo** (lama podre: dói e devolve à margem, não mata).
-3. **M2 Charco Raso**: ilhas de lama e três poços; os primeiros **Sapos Saltadores**.
-4. **M3 Academia Afundada**: o pátio da escola, com a **fonte** no meio (água parada) e a **Âncora** ao lado. O
-   primeiro **Aluno Enlouquecido**, sozinho no pátio largo (a aula do parry). A biblioteca à esquerda.
-5. **M4 Estufas de Esporos**: estufas de vidro quebrado. Uma **chaminé de pedra lisa** sobe do teto com luz do céu lá
-   em cima (o Vale, com a Garra). Escolhe: a porta da esquerda (Torre) ou o **poço do chão** (Brejo).
-6. **M5 Torre dos Alunos**: entra-se no meio da torre. **Lá em cima, um quarto com uma vela acesa**, alto demais
-   (Pulo Duplo). Desce-se andar por andar; no 2º andar, **Ivo**, repetindo a mesma lição. No salão de baixo, a porta do
-   Trono e o **monta-cargas** preso lá em cima (a trava fica embaixo: o atalho). Embaixo do salão, a cripta, com uma
-   **parede rachada escura** que não cede (o Ninhal).
-7. **M8 Trono dos Esporos**: o **Rei dos Esporos**. Vencido: o **Pulo Duplo** e o **Fragmento da Chama I**.
-8. Na volta: o monta-cargas sobe; o **quarto do alto** da Torre (o caderno do Ivo) agora se alcança. Ivo lê.
-9. O braço do Brejo (M6 → M7 → M9) pode ser feito antes ou depois do chefe. No fundo do Canal, a boca de um túnel
-   com uma grade fica 6 tiles acima da lama: só com o Pulo Duplo (e a grade só abre quando a Cidade existir).
+**O círculo:** M4 → M6 → M7 → cripta da Torre → monta-cargas → M4. Ao Rei, pela Torre **ou** pelo Brejo.
 
-### Tamanhos: mapa × jogo
-Como nas Cavernas, as salas ficam **menores no jogo que no mapa do mundo**: a graça aqui é a luta e a descida, não
-atravessar.
+### 1.1 Ordem em que o jogador vê as coisas (primeira visita)
+1. **S3** (fronteira, do chat principal): as últimas 20 colunas ganham raízes, água rasa e esporos; ouve-se a primeira
+   respiração, de longe.
+2. **M1 Margem:** letreiro. Ao fundo, o **gigante da área**: um **livro de pedra aberto**, do tamanho de um monte, afundado
+   até a metade, com cogumelos entre as páginas. O primeiro **Fungo** e o primeiro **lodo**, cada um em lugar seguro.
+3. **M2 Charco:** a **aula da respiração** logo na entrada (uma boca, nenhum inimigo, um toco para esperar). Depois, os
+   **Sapos**. No meio, um pilar com **dois anéis de cogumelo claro** e um beiral alto (Pulo Duplo).
+4. **M3 Academia (respiro):** a fonte, a biblioteca, nenhum inimigo no caminho. No alto da biblioteca, **A Primeira da
+   Turma**, vista de baixo.
+5. **M4 Estufas:** a **Âncora** na única estufa de vidro inteiro. A névoa do lado esquerdo. A chaminé lisa (Vale). O cruzamento.
+6. **M5 Torre:** o quarto com a vela, alto demais; o dormitório (alguém bate num armário); **Ivo**; o monta-cargas preso.
+7. **M8 Trono:** o Rei. Vencido: o Pântano **para de respirar, para sempre**; Pulo Duplo e Fragmento da Chama I.
+8. O Brejo (M6 → M7 → M9) antes ou depois do chefe. Depois do Rei, a cova da M6 se abre (Último Eco).
 
+### 1.2 Tamanhos: mapa × jogo
 | Sala | Mapa (telas) | Jogo (tiles de dentro) | Jogo (telas) | Por quê |
 |---|---|---|---|---|
-| M1 Margem | 5 × 2 | 72 × 18 | 3 × 1,3 | a porta da área; uma luta só |
-| M2 Charco Raso | 6 × 2 | 96 × 18 | 4 × 1,3 | travessia de ilhas, baixa e comprida |
-| M3 Academia Afundada | 7 × 3 | 96 × 19 | 4 × 1,4 | o pátio, a fonte e a biblioteca cabem em 4 telas |
+| M1 Margem | 5 × 2 | 72 × 18 | 3 × 1,3 | a porta da área |
+| M2 Charco Raso | 6 × 2 | 96 × 18 | 4 × 1,3 | a aula da respiração e a travessia |
+| M3 Academia Afundada | 7 × 3 | 96 × 19 (+ galeria de 14) | 4 × 1,4 | o respiro; a galeria da elite sobe por cima |
 | M4 Estufas de Esporos | 6 × 3 | 72 × 14 (+ chaminé de 18) | 3 × 1 (+1,3) | a altura do mapa é a chaminé do Vale |
-| M5 Torre dos Alunos | 3 × 7 | 32 × 47 | 1,3 × 3,5 | **metade**, como o K3: a descida fica em ~20 s |
+| M5 Torre dos Alunos | 3 × 7 | 32 × 47 | 1,3 × 3,5 | metade, como o K3 |
 | M6 Brejo Profundo | 5 × 2 | 72 × 14 | 3 × 1 | |
 | M7 Lagoa dos Sapos | 5 × 2 | 72 × 16 | 3 × 1,2 | |
-| M8 Trono dos Esporos | 6 × 3 | 64 × 16 | 2,7 × 1,2 | arena de chefe (52) + antessala (12) |
-| M9 Canal Velho | 2 × 6 | 32 × 32 | 1,3 × 2,4 | **metade** |
+| M8 Trono dos Esporos | 6 × 3 | 64 × 16 | 2,7 × 1,2 | arena (52) + antessala (12) |
+| M9 Canal Velho | 2 × 6 | 32 × 32 | 1,3 × 2,4 | metade |
 
-## 2. Inimigos (inimigo → ritmo → resposta)
+## 2. A regra da área e o perigo
+### 2.1 O Pântano respira (revisão 3)
+O fungo do Rei é o pulmão do brejo inteiro. Um relógio **só**, para todas as salas (o ciclo não recomeça a cada porta):
+1. **Calmo, 9 s.** Anda-se em qualquer lugar.
+2. **Inspira, 2 s.** Um som grave; os esporos do ar correm para o **oeste**, para o Rei. É o aviso, igual em todas as salas.
+3. **Expira, 4 s.** A névoa sai das **bocas** (`v`, sempre visíveis no chão) e cobre os trechos marcados (`,` no mapa)
+   até **2 tiles** de altura. No alto (um toco ou floreira de 2), não chega.
+- Dentro da névoa, o **1º segundo é de graça**; depois, **46** (golpe de apoio, F2) a cada **1,2 s**. Saiu, parou.
+  Não existe "envenenado".
+- **Onde:** M2 (uma boca, sem inimigo: a aula), M4 (lado esquerdo), M6, M7. **Nunca** na M1, na M3, na M8 (lá quem
+  sopra é o Rei, no mesmo relógio), nem perto de uma Âncora.
+- Os inimigos seguem o mesmo fôlego: na névoa, o Fungo cospe mais.
+- **Com o Rei morto, o Pântano para de respirar, para sempre** (marca `pantano_respiracao_parada` no save): silêncio, os
+  esporos caem como neve, e onde a névoa nunca baixava aparece um lugar novo (a cova da M6).
+- **Medidas:** cada trecho com névoa tem um lugar alto de **2 tiles** (um toco, uma floreira) a no máximo 6 tiles de
+  qualquer ponto dele, para esperar. Atravessar um trecho inteiro no calmo (9 s) é fácil: o maior tem 26 tiles (~5 s).
 
-Regra do dev (16/12): um inimigo em que o **parry é a melhor resposta** e um em que **outra mecânica é melhor**.
-Detalhe e números: `inimigos_pantano.md`. Nomes provisórios.
+### 2.2 O perigo: lodo podre, e os chapéus
+- **Lodo podre** (`W`): **77** (um golpe comum da F2) e volta ao **último chão seguro**, como os espinhos. Não mata na
+  hora. Cor de perigo: verde-escuro com bolhas amarelas e borda laranja; som de borbulha ao tocar.
+- **Não aceita pogo** (a única exceção, dev): a lâmina afunda. Com o Pulo Duplo voltando a cada pogo, daria para
+  atravessar a área quicando.
+- **Chapéus de cogumelo** (`O`) sobre o lodo **aceitam pogo, com qualquer arma**: fazem o jogador quicar e mostram o
+  caminho. Não se pisa neles: quem cai sem golpear passa pelo chapéu e afunda.
+- **Mostrar antes** (diretrizes 10.1): o primeiro lodo é o da M1 (sem inimigo perto); o primeiro chapéu é o da M6, num
+  lodo largo sem inimigo em cima (o Sapo fica do outro lado).
 
-| Inimigo | Ritmo | Pune | Resposta principal | Onde |
-|---|---|---|---|---|
-| **Fungo Cuspidor** | **de longe** (cuspe laranja em arco) + zona pequena (a poça de esporos) | ficar parado; trocar golpes de frente quando ele fecha o chapéu | **dash** para fechar a distância; **pogo** no chapéu; magia | M1, M2, M3 (sacada), M4 (floreira), M5, M6 |
-| **Sapo Saltador** | **agarrão** (a língua, laranja) + salto em arco | ficar colado; tentar aparar | **dash para trás / pular por cima** quando o papo incha; bater na língua presa; **pogo** no salto | M2, M6, M7 |
-| **Aluno Enlouquecido** | **lento que bate rápido**, sempre no mesmo compasso ("a lição decorada") | esquivar por pânico; ficar colado sem ler o tique | **parry** no compasso (atordoa na hora); quem não apara: distância e entrar depois | M3 (pátio: a aula), M4, M5 |
-| **Rei dos Esporos** (chefe, M8) | de longe + zona (o chão vira névoa) + segurado + lento que bate rápido | ficar no chão; ficar no mesmo lugar | subir nas galerias; **parry** no esporo teal (volta nele) e no cetro; pular o pisão | M8 |
+## 3. Inimigos (resumo; detalhe em `inimigos_pantano.md`)
+| Inimigo | Classe (F2) | Resposta principal | Onde |
+|---|---|---|---|
+| **Fungo Cuspidor** (anuncia o Rei) | comum | dash, pogo no chapéu, magia | M1, M2, M4 (névoa), M5, M6 |
+| **Sapo Saltador** | comum | sair de perto; bater na língua presa | M2 (2), M6 (2), M7 (2) |
+| **Aluno Enlouquecido** | comum | **parry** no compasso | M5 (1º andar e cripta, fora do monta-cargas) |
+| **Folhas Soltas** | fraco, grupo de 3 | golpe largo; dash por dentro | M5 (dormitório), M9 (Canal) |
+| **A Primeira da Turma** | elite | variar os golpes | M3, galeria da biblioteca |
+| **Rei dos Esporos** | chefe | lutar no alto; parry no esporo, na raiz e no cetro | M8 |
 
-Total: 6 Fungos, 7 Sapos, 4 Alunos, 1 Rei. Em cada sala com luta há um de cada tipo ou só um tipo, nunca o mesmo
-problema repetido três vezes seguidas.
+## 4. Medidas e conferência
+### 4.1 Medidas
+- `fy(r) = 11 + 32r` (topo do chão da linha r); player em pé em `fy(r) − 28`; centro da coluna `32c + 16`.
+- Física de hoje (conferida em 23/12, igual à de 21/12; só entrou o recuo no ar, que não muda o alcance): corpo 20 × 56,
+  anda 180 px/s, gravidade 980, pulo −460 (~3,4 tiles), dash 420 px/s por 0,18 s. Um **bloco sólido** sobe-se até **2**
+  (3 só por uma viga `-`); vão sem dash ≤ ~5,3 tiles na mesma altura, ~6,5 com dash.
+- **Pulo Duplo:** os lugares dele ficam **6 tiles** acima do ponto mais alto que se alcança sem ele.
+- **Pogo:** o quique mais baixo é o das Lâminas Gêmeas (−330); o script confere com ele (a espada é −400, o machado −470).
+- **Névoa:** 2 tiles; lugar de espera: 2 tiles de altura.
+- **Nada flutua:** vigas `-` são troncos deitados no lodo, tábuas de estante (com a estante desenhada embaixo), floreiras
+  penduradas por correntes e beirais presos às paredes; o builder desenha o apoio (`pillar`, `chain`). As lajes `=` da
+  Torre ficam penduradas por correntes. O beiral dos anéis (M2) é preso a um pilar quebrado que desce do teto.
 
-## 3. Regras de design conferidas
+### 4.2 O que o script diz (mapas de 23/12)
+- **Sem Pulo Duplo** se alcança: todos os inimigos, a fonte, o Ivo, o Cálamo, o lugar da Elowen, a elite (M3), a
+  Âncora da M4, a Escuta das três salas, o armário das Três Batidas, o Veio da cripta (M5), a porta de um lado só (do
+  lado da Lagoa), todas as portas de saída. **Atravessar o lodo largo da M6 pede o pogo nos chapéus** (sem dash: um
+  jeito só; com dash: cinco).
+- **Só com Pulo Duplo:** o Veio de Âmbar do beiral dos anéis (M2), o caderno do Ivo (M5), a Lasca de Eco do túnel (M9).
+- **Nunca sem a Garra:** o Último Eco do nicho da chaminé (M4) e a saída do Vale (M4).
+- **Atrás de parede falsa** (rodando com `--quebra`): o Fragmento de Memória (M6) e a Âncora escondida (M9).
+- **Depois do Rei:** a cova da M6 se alcança (o script não sabe da névoa; o Último Eco só aparece com a marca do Rei).
+- **Volta de toda queda:** da cripta e do salão de baixo da Torre à entrada, pelos beirais; do fundo do Canal ao alto.
+- **Outras áreas** (o Pulo Duplo abre; salas sem mudança desde 21/12, a V2 conferida de novo): S3 nicho do teto,
+  S5 beiral do Portão Branco e câmara do sino, V2 sacada alta: **alcançam**. **Ruínas, sala 3: não alcança** (fica com o
+  chat principal, prompt 11).
 
-| Regra | Como o Pântano cumpre |
-|---|---|
-| Nada flutua | as vigas `-` são **troncos caídos** (M2, M6), **floreiras penduradas** por correntes do teto da estufa (M4), **estantes** e **beirais de madeira** presos nas paredes da Torre (M5) e do Canal (M9), **galerias** de pedra presas na parede da arena (M8). As pedras da lagoa (M7) saem do fundo |
-| Nada "recortado por um quadrado" | o monte de raízes (M1) e o toco (M2) são raízes; a fonte (M3) tem borda e fundo; o beiral sobre o túnel do Canal (M9) é a laje da antiga comporta |
-| Quem cai sempre volta | a **lama funda** (`W`) é um `KillZone` sem fogo (85 de dano e volta ao último chão firme, como os espinhos; nunca mata). Toda queda de andar (Torre, Canal) tem beirais de 3 em 3 para subir; os poços entre salas (M4→M6, M6→M7, M7→M9) têm o **Sopro do Eco** de volta, como nas Cavernas |
-| Cura é rara | 2 Veios de Âmbar: a cripta da Torre (beco, ao lado da parede escura) e o túnel do Canal (Pulo Duplo). A cura da área é a Âncora da M3 |
-| Itens importantes têm cerimônia | **Pulo Duplo** (tela de habilidade) e **Fragmento da Chama I** (M8); o caderno do Ivo (`ItemGetSequence`, como o Frasco da Elowen) |
-| Beco sem saída tem recompensa | M6 atrás da parede rachada → Fragmento de Memória; M5 cripta → Veio de Âmbar + lápide; M5 quarto do alto → o caderno do Ivo; M9 túnel → Veio de Âmbar |
-| Mostrar antes de alcançar | M4 a chaminé lisa com o céu do Vale lá em cima (Garra); M5 o quarto do alto com a vela (Pulo Duplo) e a parede rachada escura (Ninhal); M9 a grade da Cidade no túnel alto (Pulo Duplo) |
-| Cada habilidade abre ≥ 3 lugares, 1 numa área antiga | **Pulo Duplo**: aqui o quarto do alto (M5) e o túnel do Canal (M9); fora, o nicho da S3, o Portão Branco e o sino da S5, a sacada da V2 (conferido, seção 4). **Garra**: a chaminé do Vale (M4) |
-| Toda área: ≥ 2 entradas e atalho até uma Âncora | entradas: S3 (agora), Vale (Garra) e Cidade (Pulo Duplo), as duas depois dos merges. Atalho: o **monta-cargas** da Torre (destrava-se embaixo; depois liga o andar da entrada ao salão do Trono). Da Âncora (M3) ao Rei: M3 → M4 (só atravessar) → monta-cargas → porta do Trono |
-| Parry útil + outra mecânica melhor | Aluno (parry) e Fungo/Sapo (dash, pogo, distância) |
-| Travas legíveis | parede lisa (Garra): a pedra polida das Cavernas, com riscos; parede rachada escura (Ninhal): a parede rachada comum, mas preta e com névoa (`N`, não quebra nesta rodada); a grade do Canal: ferro com limo |
-
-## 4. Medidas usadas
-
-As do Santuário e das Cavernas: o pulo sobe ~3,4 tiles, mas um **bloco sólido** sobe no máximo **2** (3 só passando
-por uma viga `-`); vão sem dash ≤ ~6,5; com dash no alto do pulo ~8. `fy(r) = 11 + 32r` (topo do chão da linha r),
-player em pé em `fy(r) − 28`, centro da coluna `32c + 16`. Poço com Sopro do Eco: o beiral de baixo 3 linhas abaixo da boca.
-- **Pulo Duplo**: os lugares dele ficam **6 tiles** acima do ponto mais alto que se alcança sem ele (como a S3, a S5 e a V2).
-- **Garra**: a saída do Vale fica 15 linhas acima do ponto mais alto que se alcança sem ela (mesmo com Pulo Duplo).
-- **Lama funda** (`W`): a água fica **no nível da margem ou abaixo** (nunca acima do chão onde se pisa).
-
-**Conferido com o script** (`conferir_alcance.py`, física do player: corpo 20 × 56, pulo −460, gravidade 980, dash
-420 px/s por 0,18 s, segundo pulo −460):
-- Pântano: todos os inimigos, a Âncora, a fonte, o Ivo, os lugares do Cálamo e da Elowen e todas as portas se alcançam
-  **sem** Pulo Duplo; **só com** Pulo Duplo: o caderno do Ivo (M5) e o túnel da grade (M9); **nunca** sem a Garra: a
-  saída do Vale (M4). Da cripta e do salão de baixo da Torre volta-se à entrada pelos beirais; do fundo do Canal, ao
-  alto. A galeria do meio da arena (a mais alta) se alcança.
-- Outras áreas, com o Pulo Duplo proposto (seção 7): **S3** nicho do teto → **alcança** (sem ele, não). **S5** beiral do
-  Portão Branco → **alcança**; a câmara do sino, a partir do beiral → **alcança**. **V2** sacada alta → **alcança**.
-  **Ruínas, sala 3** (a sacada da Cripta do Limiar) → **NÃO alcança, nem com o Pulo Duplo** (seção 7.4).
+### 4.3 Corrida até o Rei (conta, não medida)
+Da Âncora da M4 (col. 64) até o portão da arena, andando (180 px/s = 5,6 tiles/s), com o monta-cargas já solto:
+M4 até a porta da esquerda, 64 tiles (~11,4 s) → M5: entrada ao monta-cargas (~1 s), descida de 24 linhas (~4,8 s com
+a partida e a chegada) e o salão até a porta do Trono, 25 tiles (~4,4 s) → M8: antessala, 10 tiles (~1,8 s) → duas
+portas (~1,5 s). **Total ~25 s do robô** (o `boss_run_check` pede 13–31 s); uma pessoa, ~33 s. Se pegar a expiração na
+névoa da M4, espera até 6 s (em média ~1,5 s). Inimigos no caminho: **1** (o Fungo da M4). Sem o monta-cargas (1ª vez,
+pelos andares): ~25 s também, mas com o Aluno e as Folhas do dormitório. **Medir:** pôr o Rei no `tests/boss_run_check.gd`.
 
 ## 5. As salas
+Legenda (a do `level_builder` mais as do Pântano; também no topo do `gerar_mapas.py`):
+`#` pedra · `-` viga atravessável · `=` laje pendurada · `B` parede rachada ou falsa · `D` porta de um lado só ·
+`p` onde o player nasce (testar a sala sozinha) · `a` Veio de Âmbar · `r` Fragmento de Memória · `k` Âncora · `l` lápide ·
+`h` Último Eco · `x` Lasca de Eco. **Do Pântano:** `W` lodo podre · `w` água rasa (desenho) · `O` chapéu de cogumelo (pogo) ·
+`v` boca da névoa · `,` chão coberto pela névoa (ela sobe 2 tiles daí) · `:` névoa que nunca baixa (até o Rei) ·
+`2` os dois anéis do Pulo Duplo (na pedra) · `3` porta do armário das Três Batidas · `L` parede lisa (Garra) ·
+`N` parede escura (Ninhal, fechada) · `G` grade do Canal (Cidade, fechada) · `f` Fungo · `s` Sapo · `u` Aluno ·
+`t` Folha Solta · `E` A Primeira da Turma · `K` Rei · `i` Ivo · `c` caderno do Ivo · `F` a fonte (StillWater) ·
+`z` Escuta · `e` lugar reservado (Elowen, etapa 3) · `C` lugar do Cálamo · `d` Pulo Duplo · `j` Fragmento da Chama I ·
+`y` monta-cargas. Portas, poços, letreiros, decoração e o portão da arena ficam no código do gerador.
 
-Legenda (a das Ruínas e das Cavernas, mais as letras do Pântano): `#` pedra · `-` viga/beiral atravessável ·
-`B` parede rachada · `p` onde o player nasce (só para testar a sala sozinha) · `a` Veio de Âmbar · `r` Fragmento de
-Memória · `k` Âncora · `l` lápide. **Novas:** `W` lama funda (`KillZone` sem fogo) · `w` água rasa (só o desenho) ·
-`L` parede lisa (Garra) · `N` parede rachada escura (Ninhal, fechada) · `G` grade do Canal (Cidade, fechada) ·
-`f` Fungo Cuspidor · `s` Sapo Saltador · `u` Aluno Enlouquecido · `K` Rei dos Esporos · `h` Pulo Duplo ·
-`j` Fragmento da Chama I · `i` Ivo · `c` o caderno do Ivo · `F` a fonte (água parada da Elowen) · `e` lugar reservado
-(Caderno de Aluna da Elowen, etapa 3) · `C` lugar do Cálamo (etapa 3) · `y` o monta-cargas da Torre.
-Portas, poços, Sopro do Eco, letreiros, lápides, o portão da arena e a decoração ficam no código do gerador, como nas
-outras áreas. A 1ª linha de cada mapa diz a coluna e a linha do canto.
+Checklist de cada sala (diretrizes 11.1): **Papel** · **Queda** (quem cai volta) · **Novo em lugar seguro** ·
+**Olho** (pista, segredo, visível e inalcançável ou vista) · **Véu** (parede falsa com `secret_rect`) · **Números** (`difficulty_check`, depois de construir).
 
 ### M1 — Margem (3 × 1,3 telas)
-- **Objetivo:** a porta da área. Ensinar as duas coisas novas do Pântano com calma: o **Fungo** que cospe de longe e
-  a **lama funda** que dói e devolve.
-- **O que o jogador vê:** sai da porta (direita, chão 12) no fim de uma **estrada de pedra** da academia, que desce em
-  dois degraus para a lama (chão 14 e 16). Água rasa, raízes, juncos; ao longe (fundo), a academia afundada e a Torre.
-  Letreiro "Pântano da Podridão" (`AreaTitleTrigger`) e uma **lápide** no começo (col. 62).
-- **Caminho:** desce da estrada; no meio da margem, um **monte de raízes** (col. 16–21, chão 14) com o primeiro **Fungo
-  Cuspidor** em cima; ele cospe quem desce a estrada (alcance de ~10 tiles). Depois, o **primeiro poço fundo** (col.
-  32–36, 5 tiles: pula-se). Quem cai leva 85 e volta à beirada.
-- **Saídas:** direita → **S3** (`santuario_03_passagem.tscn`, entrada `porta_esq`: o contrato); esquerda → M2.
-- **Visível e inalcançável:** —
+- **Papel:** passagem; a porta da área. Ensina com calma o Fungo e o lodo.
+- **O que se vê:** sai da porta (direita, chão 12) no fim de uma **estrada de pedra** da academia, que desce em dois
+  degraus para a lama. Ao fundo, o **livro de pedra** (o gigante da área). Letreiro e uma lápide (col. 62).
+- **Caminho:** um **monte de raízes** (col. 16–21) com o primeiro **Fungo**; depois o **primeiro lodo** (col. 32–36, 5
+  tiles, pula-se), sem inimigo perto. **Sem névoa:** só se ouve a respiração.
+- **Saídas:** direita → S3 (`santuario_03_passagem.tscn`, entrada `porta_esq`: o contrato); esquerda → M2.
+- **Checklist:** Papel ✓ · Queda: o lodo devolve ✓ · Novo em lugar seguro: Fungo e lodo separados ✓ · Olho: o livro de
+  pedra (vista) ✓ · Véu: — · Números ☐.
 
 ```
 # coluna -6 linha -6
@@ -183,13 +193,16 @@ outras áreas. A 1ª linha de cada mapa diz a coluna e a linha do canto.
 ```
 
 ### M2 — Charco Raso (4 × 1,3 telas)
-- **Objetivo:** atravessar o charco; os primeiros **Sapos Saltadores** (com espaço para aprender o salto e a língua).
-- **O que o jogador vê:** um charco largo e raso, com ilhas de lama e troncos; três **poços fundos** (5, 4 e 5 tiles).
-- **Caminho:** da direita para a esquerda. Sobre o 1º poço, um **tronco caído** (viga, col. 73–79) para quem não quer
-  pular rente à água. Um **Sapo** em cada trecho entre os poços (col. 64 e 42): o salto dele atravessa os poços, o do
-  jogador também. No fim, um **toco** (col. 8–13, chão 14) com um **Fungo** que cobre a saída.
+- **Papel:** a **aula da respiração** e a travessia dos Sapos.
+- **Caminho (da direita):** logo depois da porta, o trecho das col. 80–90 com **uma boca** (col. 88) e um **toco de 2**
+  (col. 83–84): ninguém luta aqui; a névoa sobe, o jogador espera no toco ou corre no calmo. Depois, o 1º lodo com um
+  **tronco deitado** (col. 75–77), os dois **Sapos** (col. 64 e 38) e, no fim, o **Fungo** no toco da saída (col. 8–13).
+- **Os dois anéis:** um **pilar quebrado** desce do teto (col. 47, até a linha 9) com **dois anéis de cogumelo claro**,
+  um acima do outro (o sinal do Pulo Duplo); preso a ele, um **beiral** 6 acima do chão (col. 43–46, linha 10) com um
+  **Veio de Âmbar** ❓ (a revisão diz "1 Lasca de Âmbar": pergunta 1).
 - **Saídas:** direita → M1; esquerda → M3.
-- **Visível e inalcançável:** —
+- **Checklist:** Papel ✓ · Queda: lodos devolvem ✓ · Novo em lugar seguro: a névoa sem inimigo; o 1º Sapo em chão
+  plano ✓ · Olho: o beiral com os anéis (visível e inalcançável) ✓ · Véu: — · Números ☐.
 
 ```
 # coluna -6 linha -6
@@ -199,22 +212,22 @@ outras áreas. A 1ª linha de cada mapa diz a coluna e a linha do canto.
 ############################################################################################################
 ############################################################################################################
 ############################################################################################################
-######................................................................................................######
-######................................................................................................######
-######................................................................................................######
-######................................................................................................######
-######................................................................................................######
-######................................................................................................######
-######................................................................................................######
-######................................................................................................######
-######................................................................................................######
-######................................................................................................######
-######................................................................................................######
+######...............................................#................................................######
+######...............................................#................................................######
+######...............................................#................................................######
+######...............................................#................................................######
+######...............................................#................................................######
+######...............................................#................................................######
+######...............................................#................................................######
+######...............................................#................................................######
+######...............................................2................................................######
+######............................................a..2................................................######
+######...........................................----.................................................######
 ######................................................................................................######
 ............................................................................................................
-................f..............................................................-------......................
-..............######........................................................................................
-..............######wwwwwwwwwwwwww........wwwwwwswwwwwwww.........wwwwswwwwwww..................p...........
+................f...........................................................................................
+..............######.....................................................................##.................
+..............######wwwwwwwwwwwwww........wwswwww.................wwwwswwwwwww...---..,,,##,,,v,,..p........
 ##################################WWWWW###################WWWW##################WWWWW#######################
 ##################################WWWWW###################WWWW##################WWWWW#######################
 ############################################################################################################
@@ -223,53 +236,55 @@ outras áreas. A 1ª linha de cada mapa diz a coluna e a linha do canto.
 ############################################################################################################
 ```
 
-### M3 — Academia Afundada (4 × 1,4 telas)
-- **Objetivo:** o coração da área: a **Âncora**, a **fonte** da Elowen, o primeiro **Aluno** (a aula do parry) e a biblioteca.
-- **O que o jogador vê:** entra por um **terraço** alto (direita, chão 15) e vê o **pátio** da escola embaixo (chão 23):
-  arcos quebrados no teto, colunas cobertas de fungo, e no meio a **fonte**, com a água parada e escura (a única água
-  limpa do Pântano: não tem fungo; seção 8). Ao lado da fonte, a **Âncora** (col. 36). À esquerda, a fachada da
-  **biblioteca** (piso alto, chão 19).
-- **Caminho:** desce do terraço (beirais de volta nas col. 76–79, linhas 20 e 17). No pátio largo, o **Aluno
-  Enlouquecido** (col. 66), sozinho: chão plano e espaço para errar o parry e tentar de novo, perto da Âncora. Numa
-  **sacada** da academia (col. 28–33, linha 20), um **Fungo** cospe no pátio. A fonte tem borda de 2 tiles (sobe-se).
-  A biblioteca sobe em dois degraus (col. 16–19).
-- **A fonte (Elowen, etapas 1–2):** a `StillWater` (`F`, col. 48–53) fica **na água da fonte**. Com o Frasco de
-  Cristal vazio, aparece "Encher"; sem ele, nada (como o `tech_design` descreve).
-- **Lugar reservado (`e`, col. 8):** na biblioteca, uma mesa de estudante, para o **Caderno de Aluna** da Elowen
-  (etapa 3 do arco dela, roteiro 3.8). Nesta rodada só o `Marker2D` do grupo `lugar_quest` (como o `LugarCristalNara`).
-- **Lápide** (col. 4): o que a academia ensinava (texto depois, pelo guia de escrita).
-- **Saídas:** direita → M2; esquerda (biblioteca, chão 19) → M4.
-- **Visível e inalcançável:** —
+### M3 — Academia Afundada (4 × 1,4 telas + galeria)
+- **Papel:** **respiro** (depois do Charco): a fonte, a biblioteca, a Escuta. **Sem Âncora** e sem inimigo no caminho.
+- **O que se vê:** entra por um terraço alto (direita, chão 15) e vê o **pátio** (chão 23) com a **fonte** no meio, a
+  única água limpa do Pântano. À esquerda, a **biblioteca** (chão 19) e, **lá em cima**, a **galeria** (chão 10), onde
+  **A Primeira da Turma** anda de um lado para o outro, vista de baixo.
+- **A galeria (elite, fora do caminho):** sobe-se pelas **tábuas das estantes** (col. 8–11 na linha 16, col. 14–17 na 13)
+  até a ponta de tábua da galeria (col. 16–19, linha 10). Arena de 20 × 14 tiles. Prêmio: a Memória **Lição Decorada**.
+- **A fonte (Elowen, etapas 1–2):** a `StillWater` (`F`) na água; com o Frasco de Cristal vazio aparece "Encher".
+  **Escuta** no banco da fonte (`z`, col. 43).
+- **Lugar reservado (`e`):** mesa de estudante na biblioteca (Caderno de Aluna da Elowen, etapa 3). Lápide na col. 4.
+- **Saídas:** direita → M2; esquerda (piso da biblioteca) → M4.
+- **Checklist:** Papel ✓ · Queda: os beirais do terraço (col. 76–79) devolvem ao alto ✓ · Novo em lugar seguro: a
+  elite fica fora do caminho ✓ · Olho: a elite na galeria (vista de baixo) ✓ · Véu: — · Números ☐.
 
 ```
-# coluna -6 linha -4
+# coluna -6 linha -10
 ############################################################################################################
 ############################################################################################################
 ############################################################################################################
 ############################################################################################################
 ############################################################################################################
 ############################################################################################################
-############################################################################################################
-############################################################################################################
+######....................##################################################################################
+######....................##################################################################################
+######....................##################################################################################
+######....................##################################################################################
+######....................##################################################################################
+######....................##################################################################################
+######....................##################################################################################
+######....................##################################################################################
 ######................................................................................................######
 ######................................................................................................######
 ######................................................................................................######
 ######................................................................................................######
 ######................................................................................................######
-######................................................................................................######
-######................................................................................................######
+######......E.........................................................................................######
+######################----............................................................................######
 ######......................................................................................................
 ######......................................................................................................
-######......................................................................................................
+######..............----....................................................................................
 ######........................................................................................p.............
 ......................................................................................######################
-......................................................................................######################
+..............----....................................................................######################
 ..................................................................................----######################
 ..........l...e.......................................................................######################
-######################..............f.................................................######################
-######################............------..........................................----######################
+######################................................................................######################
+######################............................................................----######################
 ##########################...........................#..F...#.........................######################
-##########################................k..........########...........u.............######################
+##########################.......................z...########.........................######################
 ############################################################################################################
 ############################################################################################################
 ############################################################################################################
@@ -278,20 +293,18 @@ outras áreas. A 1ª linha de cada mapa diz a coluna e a linha do canto.
 ```
 
 ### M4 — Estufas de Esporos (3 × 1 telas + chaminé)
-- **Objetivo:** o cruzamento da área: a Torre (o chefe) ou o Brejo (o Canal); a subida para o Vale (Garra).
-- **O que o jogador vê:** uma estufa comprida de ferro e vidro quebrado, cheia de canteiros de fungo que soltam
-  esporos devagar (partículas). No teto, à direita, uma **chaminé de pedra lisa** (col. 56–59) sobe 16 linhas; lá em
-  cima entra **luz de céu aberto** e vento (o Vale).
-- **Caminho:** um **Aluno** perto da porta da esquerda (col. 18) e um **Fungo** numa **floreira** pendurada (col.
-  50–53, linha 12) que cobre o chão. Duas **floreiras** (vigas) levam até a boca da chaminé: dali dá para olhar para
-  cima, não para subir (as paredes são lisas).
-- **Poço no chão** (col. 30–33) → M6 (Sopro do Eco para voltar).
-- **A subida lisa (contrato Pântano ↔ Vale):** chaminé de 4 tiles com paredes lisas (`L`); no alto, uma passagem
-  (chão −10) até a **porta da direita** → `res://scenes/world/vale/vale_01_<nome>.tscn`, entrada `do_pantano`. A volta
-  do Vale chega aqui pela entrada **`do_vale`**, em cima da passagem. **Até o merge**, a porta fica com entulho (como a
-  S3 fazia), porque o arquivo do Vale ainda não existe; o chat principal liga os dois lados.
-- **Saídas:** direita → M3; esquerda (chão 18) → M5; poço → M6; alto da chaminé → Vale (Garra).
-- **Visível e inalcançável:** a chaminé lisa com o céu lá em cima (Garra).
+- **Papel:** o **cruzamento**: a Torre (o Rei) ou o Brejo (o Canal); a subida do Vale (Garra). A Âncora.
+- **A Âncora (`k`, col. 64):** na **única estufa de vidro inteiro**, à direita, perto da porta da M3. Serve ao Rei (2 salas)
+  e ao Canal. Longe da névoa e de inimigo (`anchor_safe_check`).
+- **Caminho:** floreiras penduradas no meio (col. 44–51); o **poço** no chão (col. 30–33) → M6; à esquerda, a **névoa**
+  (col. 3–28, bocas nas col. 7 e 18) com duas **floreiras de 2** para esperar (col. 10–11 e 22–23) e o **Fungo** no chão
+  (col. 16), que cospe mais dentro dela. Porta da esquerda → M5.
+- **A chaminé lisa:** col. 56–59, paredes lisas (`L`); no alto, a passagem (chão −10) → Vale (porta do contrato, fechada
+  até o merge). **No meio da chaminé**, um nicho na parede da esquerda (col. 52–55, linhas −5 e −4) com o **Último Eco 2**:
+  só com a Garra.
+- **Checklist:** Papel ✓ · Queda: o poço é a descida de mão única para o Brejo; o Brejo volta pelo círculo (M7 → cripta
+  → monta-cargas) ✓ · Novo em lugar seguro: a névoa já foi ensinada na M2 ✓ · Olho: a chaminé com céu lá em cima e o
+  nicho (visível e inalcançável) ✓ · Véu: — · Números ☐.
 
 ```
 # coluna -6 linha -16
@@ -306,8 +319,8 @@ outras áreas. A 1ª linha de cada mapa diz a coluna e a linha do canto.
 #############################################################L....L#################
 #############################################################L....L#################
 #############################################################L....L#################
-#############################################################L....L#################
-#############################################################L....L#################
+##########################################################........L#################
+##########################################################.h......L#################
 #############################################################L....L#################
 #############################################################L....L#################
 #############################################################L....L#################
@@ -322,13 +335,13 @@ outras áreas. A 1ª linha de cada mapa diz a coluna e a linha do canto.
 ######........................................................................######
 ######........................................................................######
 ######........................................................................######
-######...................................................f....................######
-######..................................................----..................######
+######........................................................................######
+######................................................----....................######
 ######........................................................................######
 ....................................................................................
-....................................................----............................
-....................................................................................
-........................u...............................................p...........
+..................................................----..............................
+................##..........##......................................................
+.........,,,,v,,##,,,,f,v,,,##,,,,,...................................k...p.........
 ####################################....############################################
 ####################################....############################################
 ####################################....############################################
@@ -340,28 +353,22 @@ outras áreas. A 1ª linha de cada mapa diz a coluna e a linha do canto.
 ```
 
 ### M5 — Torre dos Alunos (1,3 × 3,5 telas, desce)
-- **Objetivo:** descer até o Trono; conhecer o **Ivo**; mostrar o quarto do alto (Pulo Duplo) e a parede escura (Ninhal).
-- **O que o jogador vê:** o dormitório dos alunos, uma torre estreita de andares de madeira, com camas, estantes e
-  lousas riscadas. Entra-se **no meio** (direita, chão 0). Olhando para cima: estantes subindo pela parede e, **6 tiles
-  acima da estante mais alta**, um **quarto com uma vela acesa** (o quarto antigo do Ivo; ninguém sobe lá há muito).
-- **Caminho (desce):** andar da entrada (chão 0, um **Fungo**) → vão à esquerda → **1º andar** (chão 8, um **Aluno**)
-  → vão à direita → **2º andar** (chão 16): a sala do **Ivo** (col. 12), uma sala de aula com uma lousa cheia; ele
-  repete a mesma lição (seção 8) → vão à esquerda → **salão de baixo** (chão 24, um **Aluno** guardando a porta do
-  Trono). Cada queda leva só ao andar de cima por beirais de 3 em 3 (col. 4–7, 17–20, 2–5).
-- **O monta-cargas (atalho):** no poço das col. 24–27 (paredes nas col. 23 e 28–31), entre o andar da entrada e o
-  salão de baixo. Na 1ª visita está **preso no andar da entrada** (é o chão por onde se entra); o painel diz "Preso: a
-  trava é lá embaixo". No salão de baixo, ao lado do poço, a **trava** ("Destravar", vai no save): a plataforma desce e
-  daí em diante anda entre os dois andares (`MovingPlatform` + `ElevatorLock` + `ElevatorConsole`, como o elevador da
-  Torre do Sino, com a trava do outro lado). Com a plataforma embaixo, o poço fica aberto no andar da entrada (4 tiles:
-  pula-se, ou cai-se direto no salão de baixo).
-- **A cripta** (embaixo do salão, chão 30; desce-se pelo vão das col. 12–15, beiral de volta na linha 27): uma
-  **lápide** (col. 6), um **Veio de Âmbar** (col. −3, num nicho) e, no fundo do nicho, a **parede rachada escura**
-  (`N`, col. −6): preta, com névoa saindo das rachaduras; golpes não quebram ("Escuro demais. Algo responde lá dentro."
-  como placa, ❓ texto). É a entrada do Ninhal (Lamparina + parede rachada, futuro).
-- **O quarto do alto** (chão −12, col. 0–7): o **caderno do Ivo** (`c`). Da estante mais alta (linha −6) são 6 tiles:
-  só com **Pulo Duplo** (conferido). É o primeiro lugar em que o jogador usa o Pulo Duplo, logo na volta do chefe.
-- **Saídas:** direita (chão 0) → M4; esquerda (salão de baixo, chão 24) → M8.
-- **Visível e inalcançável:** o quarto do alto (Pulo Duplo); a parede rachada escura (Ninhal).
+- **Papel:** a descida até o Trono; o Ivo; as Três Batidas; o atalho (monta-cargas); o quarto do alto (Pulo Duplo).
+- **O que se vê:** entra-se **no meio** (direita, chão 0). Olhando para cima: **lajes penduradas por correntes** (linhas
+  −2, −4, −6) e, **6 tiles acima da mais alta**, um **quarto com uma vela acesa** (o caderno do Ivo).
+- **Caminho, 1ª vez (desce):** andar da entrada (o **Fungo**, col. 9, longe do monta-cargas) → vão à esquerda →
+  **dormitório** (chão 8): **Folhas Soltas** no chão, um **Aluno**, a **Escuta** do corredor e o **armário das Três
+  Batidas** na parede da esquerda (o Vagante perdido, 5º de 12) → vão à direita → sala do **Ivo** (chão 16) → vão à
+  esquerda → **salão de baixo** (chão 24) → porta da esquerda → **M8**.
+- **O monta-cargas:** no poço das col. 24–27, **preso no andar da entrada**; a trava fica no salão de baixo. Solto, liga
+  a entrada ao salão sem passar pelos andares (a corrida da seção 4.3) e traz de volta quem vem da cripta.
+- **A cripta** (chão 30, embaixo do salão; sobe-se por um degrau de pedra e uma tábua, col. 12–15): o 2º **Aluno**, um
+  **Veio de Âmbar** no túnel da esquerda, a lápide, a **parede escura** (Ninhal, fechada) e, à direita, a **porta de um
+  lado só** (`D`, col. 29): da cripta ela está fechada; quem chega da **Lagoa** (M7) abre, e o círculo fecha.
+- **Volta das quedas:** beirais presos às paredes (col. 0–3 e 19–22), de 3 em 3.
+- **Saídas:** direita (chão 0) → M4; esquerda (chão 24) → M8; direita (chão 30) ← M7.
+- **Checklist:** Papel ✓ · Queda: beirais de 3 em 3 ✓ · Novo em lugar seguro: o 1º Aluno e as 1as Folhas no dormitório,
+  chão plano ✓ · Olho: o quarto da vela, a parede escura ✓ · Véu: o armário (`knocking_wall`, com `secret_rect`) ✓ · Números ☐.
 
 ```
 # coluna -6 linha -22
@@ -381,42 +388,42 @@ outras áreas. A 1ª linha de cada mapa diz a coluna e a linha do canto.
 ######................................######
 ######................................######
 ######................................######
-######..........----..................######
+######.........====...................######
 ######................................######
+######..............====....................
 ######......................................
-######................----..................
-######......................................
-######..............f...............p.......
+######...................====...............
+######.........f....................p.......
 ######........################.y..##########
 ######.......................#....##########
-######....----...............#....##########
+######----...................#....##########
 ######.......................#....##########
 ######.......................#....##########
-######....----...............#....##########
-######.......................#....##########
-######..........u............#....##########
+######----...................#....##########
+##...3.......................#....##########
+##...3....t.t.t...u.z........#....##########
 #######################......#....##########
 ######.......................#....##########
-######.................----..#....##########
+######...................----#....##########
 ######.......................#....##########
 ######.......................#....##########
-######.................----..#....##########
+######...................----#....##########
 ######.......................#....##########
 ######............i..........#....##########
 ######......##################....##########
 ######.......................#....##########
-######..----.................#....##########
+######----...................#....##########
 ######.......................#....##########
 .............................#....##########
-........----.................#....##########
+......----...................#....##########
 .............................#....##########
-..........................u..#....##########
+.............................#....##########
 ##################....########....##########
 ######................................######
-N.....................................######
-N.................----................######
-N.....................................######
-N..a........l.........................######
+N.................--........................
+N...........................................
+N...................##......................
+N..a........l.......##....u........D........
 ############################################
 ############################################
 ############################################
@@ -428,15 +435,18 @@ N..a........l.........................######
 ```
 
 ### M6 — Brejo Profundo (3 × 1 telas)
-- **Objetivo:** o braço do Canal: um brejo de lama funda, troncos e Sapos; um segredo.
-- **O que o jogador vê:** cai do poço da estufa (col. 30–33) num brejo escuro, coberto de raízes. Dois trechos de **lama
-  funda** de 6 tiles com um **tronco** em cima de cada (viga, 3 acima do chão).
-- **Caminho:** dois **Sapos** (col. 26 e 50) e um **Fungo** na ponta esquerda (col. 8). O poço da direita (col. 60–63)
-  desce para a M7.
-- **Segredo (parede rachada `B`, col. −1):** na parede esquerda, uma rachadura comum (3 golpes de espada); atrás, um
-  nicho com um **Fragmento de Memória**.
-- **Saídas:** cima (poço) → M4 (Sopro do Eco); poço da direita → M7.
-- **Visível e inalcançável:** —
+- **Papel:** travessia no ritmo da respiração; um segredo; a cova que só se abre depois do Rei.
+- **Caminho:** cai do poço da estufa (col. 30–33). À esquerda, um lodo de 6 com um **tronco deitado** e o **Fungo**
+  (col. 8). À direita, a **névoa** (col. 20–29, boca na col. 23) com um **toco de 2** (col. 26–27, com um **Sapo**) e o
+  **lodo largo** (col. 38–49, 12 tiles) com **dois chapéus** (col. 42–43 e 46–47): pogo num, pogo no outro, e do outro
+  lado. Depois a **cova** e o poço → M7.
+- **A cova sob a névoa (col. 52–59):** um buraco de 3 (fundo na linha 17) coberto por uma névoa **que nunca baixa** (`:`).
+  Entrar dói como a névoa comum; o fundo não se vê. **Com o Rei morto**, a névoa some e aparece o **Último Eco 1**.
+- **Fragmento de Memória:** atrás da **parede falsa** no fim da sala, à esquerda (col. −1): a mesma pedra da parede,
+  com uma mancha gasta; atrás, o nicho (`secret_rect`).
+- **Saídas:** o poço (col. 64–67) → M7. Não se volta para a M4 por aqui: a volta é o círculo.
+- **Checklist:** Papel ✓ · Queda: o lodo devolve; a queda para a M7 é de mão única e **com saída** (o círculo) ✓ · Novo
+  em lugar seguro: o 1º chapéu, sem inimigo em cima ✓ · Olho: a névoa que nunca baixa (volte depois) ✓ · Véu ✓ · Números ☐.
 
 ```
 # coluna -6 linha -6
@@ -457,37 +467,35 @@ N..a........l.........................######
 ######........................................................................######
 ######........................................................................######
 #....B........................................................................######
-#....B...............----..................----...............................######
-#....B........................................................................######
-#.r..B........f.................s...p...................s.....................######
-####################WWWWWW################WWWWWW##################....##############
-####################WWWWWW################WWWWWW##################....##############
-##################################################################....##############
-##################################################################....##############
-##################################################################....##############
-##################################################################....##############
+#....B..........................s.............................................######
+#....B..........................##........................::::::::............######
+#.r..B........f.......--..,,,v,,##,,.p..........OO..OO....::::::::.s..........######
+####################WWWWWW##################WWWWWWWWWWWW####::::######....##########
+####################WWWWWW##################WWWWWWWWWWWW####::::######....##########
+############################################################:h::######....##########
+######################################################################....##########
+######################################################################....##########
+######################################################################....##########
 ```
 
 ### M7 — Lagoa dos Sapos (3 × 1,2 telas)
-- **Objetivo:** a lagoa dos Sapos (três, saltando de pedra em pedra) e a beira da descida para o Canal.
-- **O que o jogador vê:** chega do alto (col. 60–63) numa margem; à esquerda, uma **lagoa funda** (col. 12–51) com
-  **quatro pedras** (1 tile acima da margem, vãos de 5). Na outra margem, à esquerda, a **boca do Canal Velho**
-  (col. 0–3), um buraco de pedra trabalhada que desce no escuro.
-- **Caminho:** de pedra em pedra; dois **Sapos** nas pedras (col. 26 e 44) e um na margem da chegada (col. 58).
-- **Lugar do Cálamo (`C`, col. 8):** na beira da descida, um `NpcSpot` com id próprio (`calamo_pantano`, nunca o id
-  do Santuário), para a **etapa 3** do arco dele (roteiro 3.8: "Vim até a borda. A borda eu sei desenhar."). Nesta
-  rodada fica **vazio** (as falas e a 3ª marca da Lira são de outra rodada) ❓.
-- **Saídas:** cima → M6 (Sopro do Eco); a descida (col. 0–3) → M9.
-- **Visível e inalcançável:** —
+- **Papel:** a lagoa dos Sapos; o Cálamo; a descida do Canal; a porta da cripta (fecha o círculo).
+- **Caminho:** chega do alto (col. 64–67) na **névoa** da margem (col. 53–62, boca na col. 55, toco de 2 nas col. 58–59).
+  A lagoa de lodo (col. 14–51) com **quatro pedras** (vãos de 5) e dois **Sapos**. Na margem oeste, o **Cálamo** (`C`,
+  col. 10), com **folhas de papel no chão desde a M6** (a trilha dele), a **descida do Canal** (col. 4–7) e, além dela,
+  a **porta para a cripta da Torre** (esquerda, chão 16).
+- **Saídas:** a descida → M9; esquerda → M5, cripta (a porta de um lado só abre do lado de lá, ao chegar).
+- **Checklist:** Papel ✓ · Queda: o lodo devolve ✓ · Novo em lugar seguro: nada novo ✓ · Olho: a trilha de folhas até o
+  Cálamo ✓ · Véu: — · Números ☐.
 
 ```
 # coluna -6 linha -6
-##################################################################....##############
-##################################################################....##############
-##################################################################....##############
-##################################################################....##############
-##################################################################....##############
-##################################################################....##############
+######################################################################....##########
+######################################################################....##########
+######################################################################....##########
+######################################################################....##########
+######################################################################....##########
+######################################################################....##########
 ######........................................................................######
 ######........................................................................######
 ######........................................................................######
@@ -500,33 +508,27 @@ N..a........l.........................######
 ######........................................................................######
 ######........................................................................######
 ######........................................................................######
-######........................................................................######
-######........................................................................######
-######..........................s.................s...........................######
-######........C.......####.....####.....####.....####...........s...p.........######
-######....########WWWW####WWWWW####WWWWW####WWWWW####WWWWW##########################
-######....########WWWW####WWWWW####WWWWW####WWWWW####WWWWW##########################
-######....########WWWW####WWWWW####WWWWW####WWWWW####WWWWW##########################
-######....##########################################################################
-######....##########################################################################
-######....##########################################################################
+..............................................................................######
+..............................................................................######
+.................................s.................s............##............######
+................C......####.....####.....####.....####.....,,v,,##,,,...p.....######
+##########....######WWW####WWWWW####WWWWW####WWWWW####WWWW##########################
+##########....######WWW####WWWWW####WWWWW####WWWWW####WWWW##########################
+##########....######WWW####WWWWW####WWWWW####WWWWW####WWWW##########################
+##########....######################################################################
+##########....######################################################################
+##########....######################################################################
 ```
 
 ### M8 — Trono dos Esporos (2,7 × 1,2 telas)
-- **Objetivo:** a luta com o **Rei dos Esporos**; o **Pulo Duplo** e o **Fragmento da Chama I**.
-- **O que o jogador vê:** da porta do salão da Torre, uma **antessala** curta (col. 54–63) e o **portão** (verga nas
-  col. 52–53). A arena é o antigo **auditório** da academia: chão largo, três **galerias** de pedra presas na parede
-  (col. 8–13, 22–29, 40–45, 3 tiles acima do chão) e uma **mais alta** no meio (col. 30–35, linha 10). No fundo, à
-  esquerda, o **trono** (col. 0–4, 4 tiles de altura) tomado por um fungo enorme: o Rei, sentado.
-- **Luta:** ao entrar, o portão fecha (`BossGate`); barra de chefe ("Rei dos Esporos") e música. **Fase 1** de longe,
-  do trono; a **névoa** cobre o chão (até 2 tiles de altura) por alguns segundos: é a hora de **lutar no alto**, nas
-  galerias. **Fase 2** (50%): ele levanta do trono e luta de perto. Golpes e números: `inimigos_pantano.md` 4.
-  Golpe de misericórdia: o de chefe (por enquanto o do Guardião, `mercy_guardiao`, como o Carrasco).
-- **Vencido (a cerimônia, seção 7.3):** o fungo seca e cai como neve; o portão abre. Do corpo sobe um **esporo de luz**
-  que para no ar (`h`, ~2 tiles acima do chão: pega-se pulando) → **Pulo Duplo** (`AbilityGetScreen`). No trono
-  rachado, o **Fragmento da Chama I** (`j`, `ScrollPickup` + `ItemGetSequence`). ❓ a visão do Pântano (seção 9).
-- **Saídas:** direita → M5 (salão de baixo). Beco: a arena é o fim do braço.
-- **Visível e inalcançável:** —
+- **Papel:** chefe.
+- **A porta anuncia o chefe:** da porta do salão da Torre, uma antessala curta e o **portão** (verga nas col. 52–53)
+  **coberto de fungo que incha e murcha com a respiração**. Arena sem distração: chão largo, três **galerias** a 3 tiles
+  (a névoa não chega) e uma a 6 no meio; o **trono** à esquerda.
+- **Luta:** `inimigos_pantano.md` 6. **Vencido:** a respiração para; o fungo cai como neve; do corpo sobe o **esporo de luz**
+  (`d`, Pulo Duplo); no trono rachado, o **Fragmento da Chama I** (`j`).
+- **Checklist:** Papel ✓ · Queda: — · Novo em lugar seguro: o sopro do Rei é a respiração que o jogador já conhece ✓ ·
+  Olho: o trono ✓ · Véu: — · Números ☐.
 
 ```
 # coluna -6 linha -6
@@ -551,7 +553,7 @@ N..a........l.........................######
 ###########.................................................................
 ###########...------........--------..........------........................
 ###########.................................................................
-###########...............h.....j...............................p...........
+###########...............d.....j...............................p...........
 ############################################################################
 ############################################################################
 ############################################################################
@@ -561,26 +563,26 @@ N..a........l.........................######
 ```
 
 ### M9 — Canal Velho (1,3 × 2,4 telas, desce)
-- **Objetivo:** o caminho da Cidade Afundada (fechado nesta rodada) e o 2º lugar do Pulo Duplo no Pântano.
-- **O que o jogador vê:** um canal de pedra, alto e seco no alto, que desce até um fundo de água rasa. Beirais de
-  madeira (as passarelas dos canaleiros) em zigue-zague. Embaixo, à esquerda, sob a **laje da comporta** (o beiral das
-  col. 0–7, linhas 19–22), a boca de um **túnel** (chão 27) com uma **grade** de ferro no fundo e uma luz fria atrás
-  (a Cidade), e um **Veio de Âmbar** no túnel.
-- **Caminho:** desce pelos beirais (ou cai direto no fundo). Do fundo, o túnel fica **6 tiles acima**; a laje da
-  comporta impede de chegar nele por cima. Só com **Pulo Duplo** (conferido). A grade não abre (Cidade, depois:
-  `mapa_mundo.json` M9 ↔ U1, trava `P`).
-- **Saídas:** cima → M7 (Sopro do Eco); túnel → Cidade Afundada (fechado).
-- **Visível e inalcançável:** o túnel com a grade e o brilho do Veio (Pulo Duplo).
+- **Papel:** o caminho da Cidade Afundada (fechado); segredos: a Âncora escondida e a Lasca de Eco.
+- **Caminho:** desce pelas passarelas dos canaleiros em zigue-zague (as **Folhas Soltas** na do meio) até o fundo de água rasa.
+- **A Lasca de Eco** (a única da área): no **túnel da grade** (chão 27), 6 tiles acima do fundo, sob a laje da comporta:
+  só com o **Pulo Duplo**. A grade não abre (Cidade, depois: trava `P`).
+- **A Âncora escondida:** no fundo, à esquerda, a **casa do canaleiro**, dentro da parede de pedra do canal, atrás de uma
+  **parede falsa** (col. −1, a pedra do canal, sem rachadura). A pista é a **Escuta da comporta** (`z`, col. 2): *"O
+  canaleiro foi embora?" / "Mora aí. Do outro lado da pedra."* Servirá à Cidade Afundada.
+- **Saídas:** cima → M7 (pelas passarelas); túnel → Cidade (fechado).
+- **Checklist:** Papel ✓ · Queda: do fundo ao alto pelas passarelas ✓ · Novo em lugar seguro: — · Olho: o túnel com a
+  grade e o brilho da Lasca ✓ · Véu ✓ · Números ☐.
 
 ```
 # coluna -6 linha -6
-######....##################################
-######....##################################
-######....##################################
-######....##################################
-######....##################################
-######....##################################
-######....##################################
+##########....##############################
+##########....##############################
+##########....##############################
+##########....##############################
+##########....##############################
+##########....##############################
+##########....##############################
 ######................................######
 ######................................######
 ######--------........................######
@@ -591,7 +593,7 @@ N..a........l.........................######
 ######................................######
 ######--------........................######
 ######................................######
-######................................######
+######........t.t.t...................######
 ######......--------..................######
 ######................................######
 ######................................######
@@ -606,13 +608,13 @@ N..a........l.........................######
 G.....................................######
 G.............................--------######
 G.....................................######
-G..a..................................######
+G..x..................................######
 ######........................--------######
 ######................................######
-######................................######
-######........................--------######
-######................................######
-######........wwwwwwwwwwwwpwwwwwwwwwww######
+#....B................................######
+#....B........................--------######
+#....B................................######
+#..k.B..z.....wwwwwwwwwwwwpwwwwwwwwwww######
 ############################################
 ############################################
 ############################################
@@ -621,123 +623,133 @@ G..a..................................######
 ############################################
 ```
 
-## 6. Peças novas de código (Tarefa 2, depois do ok)
+## 6. Recompensas e Escuta
+| O quê | Onde | Pede | Categoria (1.25) |
+|---|---|---|---|
+| Pulo Duplo e Fragmento da Chama I | M8 | o Rei | — |
+| Fragmento de Memória | M6, parede falsa | achar | build |
+| **Último Eco 1** | M6, a cova sob a névoa | o Rei vencido | vida |
+| **Último Eco 2** | M4, nicho no meio da chaminé | Garra | vida |
+| **Lasca de Eco** (a única) | M9, túnel da grade | Pulo Duplo | arma |
+| Memória Lição Decorada | M3, galeria da biblioteca | a elite | build |
+| Veio de Âmbar | M5, cripta | descer | cura |
+| Veio de Âmbar ❓ | M2, beiral dos anéis | Pulo Duplo | cura |
+| Vagante perdido (5º de 12) | M5, armário do dormitório | ouvir as batidas | história |
+| Âncora escondida | M9, casa do canaleiro | achar | mundo |
+| Mapa | M7, Cálamo | seguir as folhas | mundo |
+| Caderno do Ivo | M5, quarto do alto | Pulo Duplo | história |
 
+**Escuta** (rascunhos da revisão, com `listening()`; o texto e o inglês passam pelo dev antes de gravar):
+- M3, banco da fonte: "Qual você apagou?" / "Não lembro." / "Então funcionou."
+- M5, corredor do dormitório: "Quem dorme nessa cama?" / "Ninguém. Está sempre feita."
+- M9, comporta: "O canaleiro foi embora?" / "Mora aí. Do outro lado da pedra." (pista da Âncora escondida)
+
+**Fica para depois, com proposta própria ao dev:** a visão do Pântano, a cena do Rei, o Caderno de Aluna da Elowen, as falas do Ivo.
+
+## 7. A área inteira (diretrizes 11.4 e 1.18)
+- [x] 4–6 inimigos novos (Fungo, Sapo, Aluno, Folhas), **um anuncia o chefe** (o Fungo: o mesmo chapéu e a mesma chuva),
+  **uma elite** (A Primeira da Turma).
+- [x] Regra própria (a respiração) e perigo próprio (o lodo podre, sem pogo; os chapéus com pogo).
+- [x] Até 2 Últimos Ecos: a cova da M6 (o Rei) e o nicho da M4 (**Garra**, habilidade futura). Fragmento de Memória: M6.
+- [x] Cálamo escondido (M7, no fim da trilha de folhas; o mapa não é de graça).
+- [x] Uma visão (proposta própria, depois), várias pistas pequenas (Escutas, lápides, o livro de pedra), NPCs que
+  reaparecem (Ivo; Elowen pela fonte; Cálamo).
+- [x] Pelo menos 3 lugares que se abrem com habilidades futuras: **Pulo Duplo** (beiral da M2, caderno da M5, túnel da
+  M9), **Garra** (chaminé da M4: Vale e Último Eco), **Ninhal** (parede escura da M5), **Cidade** (grade da M9).
+- [x] Âncora escondida (M9); Âncora fora da porta do chefe (M4, a 2 salas).
+- **Se o jogador travar no Rei, pode:** ir à Vila ou às Cavernas (F2 também); fazer o Brejo e o Canal (Fragmento, Âncora
+  escondida); vencer a elite (Lição Decorada); buscar o Veio da cripta; falar com o Ivo; ouvir as Três Batidas.
+- **Salas de fronteira:** a S3 (do chat principal) ganha raízes, água e esporos; a M1 só ouve a respiração.
+- **Fechaduras que mostram a chave:** os dois anéis (Pulo Duplo: M2 e, ❓, ao lado do caderno e do túnel), os riscos de
+  garra na chaminé (Garra), a parede escura com névoa (Ninhal), a grade com luz fria (Cidade).
+
+## 8. Pulo Duplo
+### 8.1 Altura
+- O segundo pulo tem a **mesma força** do primeiro (−460, ~3,4 tiles); somados, até **~6,7 tiles** (216 px). Os lugares
+  dele ficam 6 acima: a janela para o segundo pulo vai de **0,27 s a 0,67 s** depois do primeiro (larga).
+- Altura variável igual ao primeiro (soltar corta × 0,5). Custo: a stamina do pulo (10).
+
+### 8.2 Quando ele volta
+| Situação | Volta? |
+|---|---|
+| Pousar no chão ou numa viga | sim |
+| Agarrar uma parede lisa (Garra) | sim |
+| **Pogo** (golpe para baixo que acerta) | **sim** (dev, 23/12: já devolve o dash; a luta do Rei é no alto) |
+| Dash no ar | não devolve e não gasta |
+| Levar dano no ar | não |
+| Sair de uma beirada andando | o 1º aperto no tempo de coiote (0,1 s) é o pulo do chão; o seguinte é o Pulo Duplo |
+
+O lodo não aceita pogo: assim o pogo + Pulo Duplo não atravessa a área quicando (só os chapéus).
+
+**Código:** `scripts/player/player_double_jump.gd` (`PlayerDoubleJump`, nó `DoubleJump`), habilidade `&"pulo_duplo"` no
+`PlayerAbilities` (vai no save pela lista `abilities`). O `player.gd` só **acrescenta** a criação do nó e a chamada
+logo depois do `jump.update`. A volta no pogo e na Garra escuta os sinais que já existem (`pogo_bounced`, `clung`).
+
+### 8.3 A cerimônia
+1. O Rei cai (morte em duas partes). **O Pântano para de respirar**: silêncio, o fungo cai como neve. O portão abre.
+2. Do corpo sobe um **esporo de luz** (dourado com miolo teal) e para no ar, ~2 tiles acima do chão: pega-se **pulando**.
+3. `AbilityGetScreen`: "Pulo Duplo", "No ar, pule de novo.", a tecla pelo `ActionPrompt` (`jump`) e uma linha de lore
+   (rascunho, para o dev): *"Os alunos chamavam de segunda tentativa. Errar o primeiro salto já não era cair."*
+4. No trono rachado, o **Fragmento da Chama I** (`ScrollPickup` + `ItemGetSequence`).
+5. A cena do Rei e a visão do Pântano: proposta própria, depois (prompt, decidido 10).
+
+## 9. Peças de código (etapas 3 e 4, depois do ok)
 | Peça | O que faz | Onde |
 |---|---|---|
-| Gerador | `build_pantano.gd` estende `level_builder.gd` (`out_dir`, `maps_dir`, `skin`), lê os `.txt`; as letras do Pântano são tratadas **no `build_pantano.gd`** (o `level_builder.gd` só ganha funções novas no fim, se precisar) | `tools/levels/` |
-| Lama funda (`W`) | um `KillZone` por trecho, com `fire = false` e névoa verde-escura no lugar do fogo; o topo da área fica alguns px abaixo da superfície (encostar na borda não conta) | reuso de `scripts/world/kill_zone.gd` |
-| Água rasa (`w`) | só o desenho: faixa de água com reflexo, na frente dos pés | `scripts/world/pantano_water.gd` |
-| Esporos no ar | partículas lentas nas estufas e no trono (`CPUParticles2D`, como a poeira do facho) | no gerador |
-| Parede escura (`N`) | parede rachada preta com névoa; não quebra (`can_break()` falso por enquanto, como o `SealedFloor`); placa ao chegar perto | `scripts/world/pantano_dark_wall.gd` |
-| Grade do Canal (`G`) | grade fechada com a luz fria da Cidade atrás; placa "Fechada" | `scripts/world/pantano_grate.gd` |
-| Monta-cargas | `MovingPlatform` + `ElevatorLock` + `ElevatorConsole` (já existem), com a trava **embaixo**; se o `MovingPlatform` não aceitar começar na parada de cima presa, acrescento um export no fim (`start_stop`) | reuso |
-| Fonte da Elowen | a `StillWater` (já existe) na água da fonte, com `needs_flag = elowen_pedido_frasco` e `fill_flag = agua_parada` | reuso |
-| Inimigos | `PantanoFungo`, `PantanoSapo`, `PantanoAluno`, `PantanoReiEsporos` (todos `extends EnemyBase`, sem mexer nele); projéteis `pantano_cuspe` e `pantano_esporo` e a `pantano_nuvem` (zona de dano por tique, Layer 32 / Mask 4) | `scripts/enemy/pantano_*`, `scenes/enemy/pantano_*`, `scripts/projectiles/pantano_*` |
-| Pulo Duplo | `PlayerDoubleJump` (script novo); o `player.gd` só **acrescenta** as linhas que ligam | `scripts/player/player_double_jump.gd` (seção 7) |
-| Itens | `pulo_duplo` (ABILITY, aba Habilidades), `fragmento_chama_1` (como o II), `caderno_do_ivo` (KEY) | `data/items/` |
-| Ivo | cena com o `TalkingNpc` (como a Liriel), `data/talks/ivo.tres`, falas em `data/dialog/ivo_*` (Tarefa 3, falas antes de gravar) | `scenes/npc/ivo.tscn` |
-| Som | `AudioManager`: ambiente `&"pantano"` e os sons dos inimigos, **acrescentados no fim** (provisórios com arquivos que já existem) | `scripts/autoload/audio_manager.gd` |
-| Mapa no jogo | incluir `res://scenes/world/pantano/` em `AREAS` do `tools/map/build_world_map.gd` quando a porta da S3 for aberta (como as Cavernas) ❓ quem faz | `tools/map/` |
-| Testes | `tests/pantano_route_check.gd` (da porta da S3 até o Pulo Duplo, com a física de verdade: M1 → M2 → M3 (descansa) → M4 → M5 → destrava o monta-cargas → M8 (vence o Rei com o dano do teste) → Pulo Duplo e Fragmento no save → sobe pelo monta-cargas → pega o caderno; o caderno e o túnel do Canal **não** se alcançam sem o Pulo Duplo; a saída do Vale nunca sem a Garra; nada flutua; nenhuma sala sem saída); `tests/double_jump_check.gd` (seção 7); as fases do Ivo e da Elowen no `tests/npc_talks_check.gd` (ou num teste novo, para não mexer no que é de todos) | `tests/` |
+| Gerador | `build_pantano.gd` estende `level_builder.gd`; as letras do Pântano são tratadas **nele** | `tools/levels/` |
+| Respiração | relógio comum (tempo de jogo); `PantanoBreath` por sala liga as névoas dos trechos `,` (2 tiles) e as bocas `v`; desliga com `pantano_respiracao_parada`; som de inspirar em todas as salas | `scripts/world/pantano_breath.gd`, `pantano_mist.gd` |
+| Lodo (`W`) | perigo como os espinhos (`spikes.gd`): `tier` F2 (77), volta ao chão seguro, **fora** do grupo `pogo_obstacle` | `scripts/world/pantano_mud.gd` |
+| Chapéu (`O`) | área no grupo `pogo_obstacle`, sem colisão de chão; incha e murcha com a respiração | `scripts/world/pantano_cap.gd` |
+| Névoa da cova (`:`) | uma névoa da respiração sempre ligada até a marca do Rei; o Último Eco com `needs_flag` | reuso |
+| Anéis (`2`) | decoração de cogumelo claro em pedra (o sinal do Pulo Duplo) | no gerador |
+| Porta de um lado só (`D`) | `one_way_door` com `open_side = +1` (abre de quem chega da M7) | reuso |
+| Armário (`3`) | `knocking_wall` (Três Batidas) | reuso |
+| Paredes falsas | `B` + `secret_rect` (M6, M9) | reuso |
+| Monta-cargas | `MovingPlatform` + `ElevatorLock` + `ElevatorConsole`, trava embaixo | reuso |
+| Fonte | `StillWater` (`needs_flag = elowen_pedido_frasco`, `fill_flag = agua_parada`) | reuso |
+| Escuta | `listening()` nas três salas; textos em `data/dialog/escuta_pantano_*` | reuso |
+| Inimigos | `pantano_fungo`, `pantano_sapo`, `pantano_aluno`, `pantano_folhas`, `pantano_primeira`, `pantano_rei` (`extends EnemyBase`) | `scripts/enemy/`, `scenes/enemy/` |
+| Pulo Duplo | `player_double_jump.gd`; o `player.gd` só acrescenta | `scripts/player/` |
+| Itens | `pulo_duplo` (ABILITY), `fragmento_chama_1`, `caderno_do_ivo` (KEY); Memória `licao_decorada` | `data/items/`, `memory_catalog.gd` (acrescentar) |
+| Últimos Ecos | 2 novos em `last_echoes.gd` (acrescentar) | |
+| Som | `AMBIENCE[&"pantano"]` com `"music": &"pantano"` (já pronta); sons dos inimigos, do lodo e da respiração | `audio_manager.gd` (acrescentar) |
+| Testes | `tests/pantano_route_check.gd` (da porta da S3 ao Pulo Duplo); `tests/double_jump_check.gd`; o Rei no `boss_run_check.gd`; `pantano_enemies_check.gd`; `anchor_safe_check` | `tests/` |
 
-## 7. Pulo Duplo (proposta)
+## 10. Lore (aprovado em 23/12)
+- **A academia** ensinava os Oráculos jovens a mexer em memórias. Os melhores treinavam em si mesmos; onde a memória
+  saía, ficava um buraco úmido, e no buraco **cresceu o fungo**.
+- **O Rei dos Esporos era o Reitor**, o primeiro a apagar a própria memória. Os alunos copiaram o mestre. **Ninguém diz o
+  que ele apagou.** O fungo dele é o pulmão do brejo: por isso o Pântano respira com ele, e para quando ele cai.
+- **O livro de pedra** (M1): o livro da academia, do tamanho de um monte, afundado até a metade.
+- **A fonte** do pátio é a única água sem fungo: os alunos lavavam as mãos nela antes de mexer numa memória. Por isso a
+  água parada da Elowen vem dela.
+- **Ivo** (roteiro 3.6) mora na sala de aula do 2º andar e repete a mesma lição. As falas vêm com proposta própria.
+- Textos (lápides, placas, Escutas, a linha do Pulo Duplo): pelo `guia_de_escrita.md`, com `Lang.t` e inglês, mostrados
+  ao dev antes de gravar.
 
-### 7.1 Altura
-- **O segundo pulo tem a mesma força do primeiro** (−460, ~3,4 tiles). Somados, no máximo **~6,7 tiles** (216 px),
-  quando o segundo sai no alto do primeiro.
-- Os lugares que ele abre ficam **6 tiles** acima (S3, S5, V2 e os dois do Pântano). Com esta força, o segundo pulo
-  pode sair **de 0,27 s a 0,67 s** depois do primeiro (o alto é em 0,47 s): uma janela larga, que não pede precisão.
-  Comparando: com 90% da força (−420) o máximo seria 6,2 tiles e a janela 0,41–0,53 s, apertada demais.
-- **Altura variável igual ao primeiro:** soltar o botão na subida corta (× 0,5). Toque curto = pulinho no ar.
-- **Custo:** a mesma stamina do pulo (10). Sem stamina, não sai.
+## 11. Pedidos ao chat principal (no fim, junto do merge)
+1. **S3:** abrir a porta da esquerda (contrato: `pantano_01_margem.tscn`, entrada `porta_dir`) e pôr a fronteira nas
+   últimas 20 colunas (raízes, água rasa, esporos, o som da respiração de longe).
+2. **O sinal do Pulo Duplo** (os dois anéis de cogumelo claro) nos 4 lugares antigos: nicho da S3, beiral do Portão
+   Branco e câmara do sino (S5), sacada da V2. A peça de decoração fica pronta aqui (`pantano_aneis`), para reusar.
+3. **Ruínas, sala 3:** o Pulo Duplo não chega à sacada (seção 4.2).
+4. A **janela do 5º Vagante** na Vila (o do armário da M5).
+5. Tirar o nó do `demo_ending.gd` que encerra a demo antes do Pântano (se ainda estiver lá).
+6. A ligação com o **Vale** (porta da chaminé da M4, entrada `do_pantano` / `do_vale`) quando o Vale existir.
+7. Incluir `res://scenes/world/pantano/` no mapa do jogo (`tools/map/build_world_map.gd`) quando a porta da S3 abrir.
+8. O **merge**, só com o ok do dev.
 
-### 7.2 Quando ele volta (proposta)
-
-| Situação | Volta o Pulo Duplo? | Por quê |
-|---|---|---|
-| Pousar no chão (ou numa viga) | **sim** | o normal |
-| Agarrar uma parede lisa (**Garra**) | **sim** | quem se segura recomeça; a subida das chaminés fica mais livre |
-| Pulo da parede (Garra) | **não gasta** | o pulo da parede é "do chão" |
-| **Pogo** (golpe para baixo que acerta) | **sim** ❓ | o pogo já devolve o dash; quicar e pular de novo é o jeito do jogo de "lutar no alto" (a luta do Rei pede isso) |
-| **Dash** no ar | **não devolve e não gasta** | dá para pular, dar dash e pular de novo (ou o contrário), uma vez cada |
-| Levar dano no ar | não | |
-| Sair de uma beirada andando | o 1º aperto dentro do tempo de coiote (0,1 s) é o pulo **do chão**; depois dele, é o Pulo Duplo | quem cai de uma beirada tem um pulo no ar, como esperado |
-
-**Código:** `scripts/player/player_double_jump.gd` (`class_name PlayerDoubleJump`, nó `DoubleJump`), habilidade
-`&"pulo_duplo"` no `PlayerAbilities` (vai no save pela lista `abilities` que já está no `_player_data`: não precisa
-mexer no `GameManager`). O `player.gd` só **acrescenta**: criar o nó (como a `Claw`) e chamar
-`double_jump.update(pode_agir)` logo depois do `jump.update`. O `PlayerJump` ganha **uma** função pequena (saber se o
-aperto deste quadro já virou pulo do chão), sem mudar o pulo de hoje. A volta no pogo e na Garra escuta os sinais
-que já existem (`pogo_bounced`, `clung`). Visual provisório: um anel de esporos dourado-teal sob os pés e o quadro do
-pulo de novo; a arte própria (uma pirueta curta) vai nos prompts.
-
-### 7.3 A cerimônia de ganhar
-1. O Rei cai (morte em duas partes, como o Guardião). O fungo da arena **seca e cai devagar, como neve**; a névoa do
-   chão some. O portão abre.
-2. Do corpo sobe um **esporo de luz** (dourado com o miolo teal) e **para no ar**, ~2 tiles acima do chão,
-   pulsando. É o `AbilityPickup` do `pulo_duplo` (como a Garra). Para pegá-lo, **pula-se**: o primeiro gesto da
-   habilidade é o pulo.
-3. Tocou: a tela **`AbilityGetScreen`** (a mesma do Dash), com o medalhão novo, o título "Pulo Duplo", a descrição
-   "No ar, pule de novo." e a tecla pelo `ActionPrompt` (`jump`), e a linha de lore (rascunho, pelo guia de escrita):
-   *"Os alunos chamavam de segunda tentativa. Errar o primeiro salto já não era cair."* ❓
-4. No trono rachado, o **Fragmento da Chama I** (`ScrollPickup` + `ItemGetSequence`, como o II nas Cavernas).
-5. ❓ A **visão** do Pântano (GDD 3.2: "Oráculos usando edição de memórias para apagar guerras, criando indivíduos sem
-   passado"): um `VisionTrigger` com quadros provisórios, como nas Cavernas. Proponho deixar **para depois** desta
-   rodada (o texto e a arte pedem a sua aprovação); a sala já fica com o lugar.
-6. Na volta, o **primeiro uso de verdade** é logo ali: o quarto do alto da Torre (o caderno do Ivo).
-
-### 7.4 O que ele abre em outras áreas (conferido pelo script; NÃO mexi nessas salas)
-| Lugar | Altura pedida | Resultado |
-|---|---|---|
-| S3, nicho do teto (Fragmento de Memória) | 6 tiles acima do chão sob a abertura | **alcança** com o Pulo Duplo; sem ele, não |
-| S5, beiral do Portão Branco (porta da Fortaleza) | 6 tiles acima do andar da Vila | **alcança** |
-| S5, câmara do sino (Veio de Âmbar) | 4 tiles acima do beiral, 7 para o lado | **alcança** (a partir do beiral) |
-| V2, sacada alta (Veio de Âmbar) | 6 tiles acima do terraço A | **alcança** |
-| **Ruínas, sala 3: a sacada da porta trancada (Cripta do Limiar)** | — | **NÃO alcança, nem com o Pulo Duplo.** A sacada (col. −5..8, piso na linha −6) só se liga ao resto da sala por uma **fresta de 1 tile** (linha −7) embaixo do teto das col. 9–33; o player tem 1,75 tile de altura e não passa. O ponto mais alto que se alcança na sala é o chão da saída (linha −6, col. 37–52), na **mesma altura** da sacada, do outro lado da fresta. A "passagem escura acima" que o `mapa_mundo.md` cita ainda não existe. Para o Pulo Duplo abrir a Cripta, a sala 3 precisa de uma mudança (por exemplo, abrir o teto das col. 9–12 nas linhas −9 e −8, para se subir do alto da laje até a fresta). Fica para quem cuida das Ruínas. |
-
-## 8. Lore proposto (para o dev aprovar) — rascunho
-
-**A ideia em uma frase:** a escola onde se aprendia a **corrigir** a memória, e os alunos que corrigiram demais.
-
-- **A academia** ensinava os Oráculos jovens a mexer em memórias dos outros. Os melhores alunos treinavam **em si
-  mesmos**: tiravam um erro, uma vergonha, um medo. Onde a memória saía, ficava um buraco úmido, e no buraco
-  **cresceu o fungo**. O Pântano é a academia depois que o fungo ganhou.
-- **O Fungo Cuspidor** foi um aluno que tirou tanto de si que só sobrou a raiz. Não anda: ficou onde estava estudando.
-  Cospe o que ainda tem dentro.
-- **O Aluno Enlouquecido** ainda está no meio da lição: anda com o livro aberto e repete o mesmo gesto, no mesmo
-  compasso, porque apagou o erro e não sabe onde errou. (É o mesmo tema do Ivo, visto de fora.)
-- **O Sapo Saltador** não é aluno: é bicho do brejo, que engorda comendo esporos. Nem tudo no Pântano foi gente.
-- **O Rei dos Esporos** ❓: proposta, o **Reitor** da academia. Foi o primeiro a testar em si mesmo, e os alunos
-  copiaram o mestre. O fungo dele é o maior porque ele apagou mais. A coroa é o chapéu do fungo; o cetro, o bastão
-  de reitor. (Lacuna: ninguém diz o que ele apagou.)
-- **A fonte** do pátio é a única água sem fungo do Pântano: os alunos lavavam as mãos nela antes de mexer numa memória
-  ("não se mexe em ninguém de mãos sujas"). Por isso a água parada da Elowen vem dela.
-- **Ivo** (roteiro 3.6) mora no 2º andar da Torre, numa sala de aula. Ele apagou cada erro e repete a mesma lição todo
-  dia. O caderno antigo dele ficou no quarto do alto, onde ele morava antes; ele não lembra de ter morado lá. As falas
-  e o desfecho vêm na Tarefa 3, para você aprovar antes de gravar.
-- **Textos (lápides, placas):** escritos na Tarefa 2, pelo guia de escrita, e mostrados antes de gravar.
-
-## 9. Perguntas para o dev
-
-1. **O inimigo do parry.** O `planejamento_futuro.md` pôs o Aluno como "lento que bate rápido" (resposta: distância), o
-   Sapo como agarrão e o Fungo como "de longe": nenhum dos três é de parry. Proponho que o Aluno seja o duelista
-   **sem mudar o ritmo dele**: o golpe é rápido (aviso curto), mas vem **sempre no mesmo compasso** (a "lição
-   decorada"), então quem aprende o tique apara e atordoa na hora; quem não aprende usa a distância. Ok?
-2. **Mini-chefe.** O `mapa_mundo.json` marca um mini-chefe (`b`) nas Estufas (M4), mas o pedido desta rodada não fala
-   dele. Proponho **não** ter mini-chefe agora (a M4 fica como cruzamento). Ou quer um?
-3. **Visão do Pântano** (GDD 3.2): fazer agora, com quadros provisórios e o texto para você aprovar, ou deixar para
-   depois (proposta: depois)?
-4. **Veneno.** Não existe veneno no jogo. Proponho que "venenoso" seja **zona**: poças e névoa de esporos que dão dano
-   por tique enquanto o jogador está dentro (como o fogo do Lanterneiro), sem um estado novo no player. Ok, ou quer
-   um veneno que continua depois de sair (mais código, e mexe no player)?
-5. **Pogo devolve o Pulo Duplo?** (seção 7.2; proponho sim).
-6. **Atalho da Torre:** o monta-cargas que destrava embaixo (proposta) ou uma 2ª Âncora no salão de baixo, perto do
-   Trono (mais simples, menos "lugar")?
-7. **O Rei era o Reitor** da academia (seção 8)? E os outros pontos do lore da seção 8.
-8. **Lugares de outras etapas:** reservo o `NpcSpot` vazio do Cálamo (`calamo_pantano`, M7) e o lugar do Caderno de
-   Aluna da Elowen (etapa 3, M3), sem falas nem itens. Ok?
-9. **Ruínas, sala 3:** o Pulo Duplo não chega à sacada (seção 7.4). Quer que eu proponha a mudança (num documento,
-   sem mexer na sala), ou fica com o chat principal?
-10. **Música:** até você aprovar uma lista de candidatas (gratuitas, licença comercial), a área usa o ambiente do
-    Santuário e a luta usa a música do Guardião. Ok?
+## 12. Perguntas abertas para o dev
+1. **"1 Lasca de Âmbar" na M2** (revisão 4): é um **Veio de Âmbar** (o item que vira +1 lasca na Âncora)? Então a área
+   fica com dois Veios (M2 e a cripta da M5); o `amber_vein.gd` diz "raro: um por nível". Dois, ou tiro um?
+2. **O lodo largo da M6 pede o pogo** nos dois chapéus (sem ele não se passa). O pogo é ensinado nas Ruínas e o Rei
+   não depende do Brejo (vai-se pela Torre). Ok, ou quer um jeito de passar sem pogo (um tronco a mais)?
+3. **Onde o Aluno e as Folhas aparecem:** a revisão faz da M3 o respiro e tira inimigos do caminho do monta-cargas. Pus o
+   1º Aluno e as 1as Folhas no dormitório da M5 (aula do parry), o 2º Aluno na cripta e as Folhas também no Canal.
+   Tirei o Aluno da M4 (a corrida até o Rei fica com um inimigo). Ok?
+4. **Atalho da corrida:** o monta-cargas economiza pouco na descida (~25 s com ou sem ele, pela conta); o ganho é pular o
+   dormitório (Aluno e Folhas). A regra 7.3 pede ~15–20 s com o atalho. Fica assim (a conta está dentro de 20–40 s), ou
+   quer um atalho que encurte de verdade (por exemplo, uma porta de um lado só do salão de baixo direto para a M4)?
+5. **O sinal do Pulo Duplo no Pântano:** os anéis ficam na M2 (como a revisão pede). Ponho também no quarto do Ivo e na
+   boca do túnel do Canal?
+6. **Escutas:** posso gravar os três rascunhos da seção 6 como estão (com o inglês), ou quer mexer no texto?

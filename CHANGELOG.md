@@ -2,6 +2,13 @@
 
 ## [Unreleased]
 
+### Pântano (feat/pantano)
+- **Mapas novos com a revisão aprovada (23/12; nada construído ainda):** a Âncora sai da Academia e vai para as Estufas, na única estufa de vidro inteiro; a Academia vira um respiro, com A Primeira da Turma (elite) numa galeria no alto da biblioteca.
+- **O Pântano respira:** bocas de névoa no Charco (a aula, sem inimigo), nas Estufas, no Brejo e na Lagoa, com tocos e floreiras de 2 para esperar no alto.
+- **Lodo e chapéus:** o lodo não aceita pogo; no Brejo, dois chapéus de cogumelo levam pelo lodo largo.
+- **Segredos e caminhos:** porta de um lado só da Lagoa para a cripta da Torre (o círculo), Âncora escondida e Lasca de Eco no Canal, Último Eco no nicho da chaminé (Garra) e na cova sob a névoa (depois do Rei), armário das Três Batidas no dormitório, os dois anéis do Pulo Duplo no Charco.
+- `conferir_alcance.py` agora simula o pogo nos chapéus; a física do player é a mesma de 21/12.
+
 ### Escuta: parar para ouvir (23/12)
 - Em 11 lugares das quatro áreas, quem fica **parado por 2 segundos** ouve um pedaço de conversa que ficou ali. A música abaixa, entra um sussurro e as falas aparecem uma a uma. Andar, atacar ou apanhar corta; dá para ouvir de novo.
 - Sons próprios (ES1 a ES3, gerados pelo dev): o ar que para, a conversa ao longe e, na janela, na muralha da Vila e na Mina, o cochicho com medo.

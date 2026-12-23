@@ -449,3 +449,10 @@ Ver `docs/05_ai_handoffs/trabalho_paralelo.md`.
 - [ ] Chat A: falas/fases da Nara (K4 + cristal do K3), Elowen etapa 4 (K6, id `elowen_espelhos`), Cálamo no K8 (`calamo_descida`) com a reação à `lira_marca_4`
 - [ ] Depois (fora desta rodada): melhoria da Garra que deixa escalar qualquer parede (dev, 17/12; onde, a decidir)
 
+
+### Pântano (`feat/pantano`)
+- [x] Layout, inimigos e proposta do Pulo Duplo (21/12)
+- [x] Revisão do dev (23/12) passada para os mapas, o `layout_pantano.md` e o `inimigos_pantano.md`, com os checklists e o alcance conferido na física de hoje — **esperando o dev ver** (6 perguntas no layout, seção 12)
+- [ ] Prompts de arte e som (`prompts_arte_pantano.md`, `prompts_audio.md`)
+- [ ] Salas M1 a M4 com a respiração, arte provisória — o dev joga antes de seguir
+- [ ] Inimigos, um por vez; salas M5 a M9; o Rei e o Pulo Duplo; Ivo e Elowen (etapas 1 e 2)
