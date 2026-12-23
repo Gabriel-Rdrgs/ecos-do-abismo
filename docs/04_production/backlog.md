@@ -294,7 +294,8 @@ Uma fase por sessão, nesta ordem. Fases 1 e 2: bateria completa antes do commit
 - [x] Dev: ver a abertura com os 6 vídeos e os sons novos e decidir se troca a intro (F1–F10 suspensas)
 - [ ] Cutscenes, parte 2: dev gera F1–F10 (arte) e Q1–Q13 (sons); o agente integra
 - [ ] Cutscenes, parte 3: cenas dentro da sala (aprovada, 23/12), uma por vez: [x] Guardião; [ ] entrada da visão das Ruínas; [ ] Carrasco; [ ] Cristal Vivo; [ ] chegada às áreas
-- [ ] Dev: ver a cena do Guardião no jogo e aprovar as 2 linhas novas do texto dele (`data/lore/ruinas_glaive_guardiao.tres`)
+- [x] Dev aprovou a cena do Guardião e o texto novo dele (23/12)
+- [ ] Demo no itch.io: [x] créditos, textos, capa e capturas (`docs/04_production/itch/`); [ ] dev: licenças da ElevenLabs e do Google; [ ] fim da demo depois do Cristal Vivo (decisão do dev); [ ] testar o `.exe` em outro computador; [ ] publicar
 - [ ] Testar o recuo de lado ao acertar golpes no ar (ideia da 1.13)
 - [ ] Temas musicais que voltam (1.23): tema do Eco-Vagante e tema do Abismo nas músicas das áreas
 - [ ] Dev: revisar os 4 bilhetes do Cálamo (`data/dialog/bilhete_*.tres`)

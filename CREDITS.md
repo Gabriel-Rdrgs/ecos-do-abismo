@@ -1,8 +1,8 @@
 # Créditos
 
 ## Música
-- **"Ruinous Laments"** — el-corleo (OpenGameArt), licença **CC-BY 3.0** (crédito obrigatório). https://opengameart.org/content/ruinous-laments — versão sem percussão, cortada em laço (`assets/audio/music/ruinas_lamentos.ogg`): foi a música das Ruínas até 21/12; hoje fora do jogo (o arquivo continua no repositório).
-- **"Cathedral in the forest (ambient loop)"** — congusbongus (OpenGameArt), CC0. https://opengameart.org/content/cathedral-in-the-forest-ambient-loop — cortada em laço (`assets/audio/music/santuario_catedral.ogg`): foi a música do Santuário até 21/12; hoje fora do jogo (o arquivo continua no repositório).
+- **"Ruinous Laments"** — el-corleo (OpenGameArt), licença **CC-BY 3.0** (crédito obrigatório). https://opengameart.org/content/ruinous-laments — versão sem percussão, cortada em laço (`assets/audio/music/ruinas_lamentos.ogg`): foi a música das Ruínas até 21/12; hoje fora do jogo e da exportação (o arquivo continua no repositório).
+- **"Cathedral in the forest (ambient loop)"** — congusbongus (OpenGameArt), CC0. https://opengameart.org/content/cathedral-in-the-forest-ambient-loop — cortada em laço (`assets/audio/music/santuario_catedral.ogg`): foi a música do Santuário até 21/12; hoje fora do jogo e da exportação (o arquivo continua no repositório).
 - **"Laments of the War"** — Cethiel (OpenGameArt), CC0. https://opengameart.org/content/laments-of-the-war — foi a música da luta do Guardião até 21/12 (trocada pela M14); hoje fora do jogo (o original continua em `assets/source/terceiros/musica/`).
 
 ### Guardadas para o futuro (ainda fora do jogo)
@@ -49,8 +49,8 @@ Efeitos gerados pelo dev com IA (originais em `assets/source/audio_ia/efeitos/`)
 - **C20 batida na parede** — ElevenLabs Sound Effects (22/12); plano: _a anotar_. No jogo: `assets/audio/sfx/ia_batida_1.wav` a `_5.wav`.
 - **VN1–VN8 vozes dos NPCs** — ElevenLabs Voice Design + Text to Speech (22/12); plano: _a anotar_. No jogo: `assets/audio/voz/<voz>_1.wav` a `_6.wav` (liriel, elowen, calamo, nara, dalia, vigia, morador, vagante_perdido).
 
-## Criado por
-- Gabriel Rodrigues
+## Direção, criação e design
+- Gabriel Rodrigues (dev, 23/12: em geral, os desenhos de referência e as melodias são dele; o Gemini gera os sprites, as animações e a trilha a partir deles)
 
 ## Fonte
 - Alegreya SC — The Alegreya Project Authors, SIL Open Font License 1.1 (`assets/fonts/AlegreyaSC_OFL.txt`).
@@ -58,7 +58,7 @@ Efeitos gerados pelo dev com IA (originais em `assets/source/audio_ia/efeitos/`)
 ## Ferramentas
 - Godot Engine (licença MIT; o texto da licença aparece no fim dos créditos).
 - Código com auxílio de Claude (Anthropic).
-- Ferramentas de geração de imagens: ficam só para os créditos finais (decisão do dev: a lista ainda vai mudar).
+- Imagens e trilha: Google Gemini; vídeos das cenas: Google Flow; efeitos e vozes: ElevenLabs. Nos créditos do jogo desde a demo (23/12).
 
 ## Assets de terceiros (CC0)
 Licença CC0: crédito não obrigatório; registrado por gratidão e para rastrear a origem.

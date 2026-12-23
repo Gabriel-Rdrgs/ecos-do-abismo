@@ -2,6 +2,11 @@
 
 ## [Unreleased]
 
+### Demo no itch.io: créditos e página (23/12)
+- Créditos refeitos: direção e melodias de Gabriel Rodrigues, ferramentas de IA (Gemini, Flow, ElevenLabs, Claude) e os autores dos sons e da música da Vila que faltavam.
+- Duas músicas aposentadas não vão mais no jogo exportado.
+- Textos, capa, faixa e capturas da página em `docs/04_production/itch/`.
+
 ### Guardião vencido: ele volta a ser estátua (23/12)
 - Primeira cena dentro da sala: silêncio, a arena escurece, ele se ajoelha onde caiu, encosta a testa na glaive e vira pedra dos pés ao elmo; os olhos dos colossos se apagam e o facho de luz entra em cima dele. O jogador continua solto.
 - A estátua fica na arena para sempre, no lugar em que ele caiu, e guarda o texto que era da glaive cravada (as duas primeiras linhas mudaram). A glaive que caía do teto saiu.

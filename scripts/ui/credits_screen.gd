@@ -58,7 +58,7 @@ func _ready() -> void:
 	_hold_timer.one_shot = true
 	add_child(_hold_timer)
 
-	AudioManager.play_ambience(&"ruinas", 2.0) # vento + "Ruinous Laments"
+	AudioManager.play_ambience(&"ruinas", 2.0) # vento e música das Ruínas
 	var tween := create_tween()
 	tween.tween_property(_fade, "color:a", 0.0, FADE_TIME)
 	if ending:

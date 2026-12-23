@@ -42,6 +42,9 @@ godot --headless --path . --export-release "Windows Desktop" build/windows/EcosD
   (descanso, morte, item pego, sair do jogo). Fica só no computador dele: o jogo não envia nada.
 - Controles: teclado (J ataca, K magia, Espaço pula, E interage, Esc pausa) ou controle de Xbox.
 
+## Publicar no itch.io
+Textos, imagens, configuração e o que conferir antes: `docs/04_production/itch/pagina_itch.md`.
+
 ## Ícone
 `assets/ui/icone/icone.ico` (16 a 256 px) vai no `.exe` (`application/icon` no preset do Windows e
 `config/windows_native_icon` no projeto); `icone_256.png` é o ícone da janela (`config/icon`).
