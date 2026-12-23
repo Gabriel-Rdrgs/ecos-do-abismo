@@ -316,8 +316,8 @@ func _refresh() -> void:
 	_set_effect("hp", stats.get_max_hp(), after.get_max_hp())
 	_set_effect("stamina", stats.get_max_stamina(), after.get_max_stamina())
 	_set_effect("mana", stats.get_max_mana(), after.get_max_mana())
-	_set_effect("sword", CombatCalculator.calculate_physical_damage(stats),
-		CombatCalculator.calculate_physical_damage(after))
+	_set_effect("sword", CombatCalculator.calculate_physical_damage(stats, _player.weapons.current),
+		CombatCalculator.calculate_physical_damage(after, _player.weapons.current))
 	_set_effect("spell",
 		CombatCalculator.calculate_spell_damage(stats, SPELL_BASE_DAMAGE, SPELL_INT_SCALING),
 		CombatCalculator.calculate_spell_damage(after, SPELL_BASE_DAMAGE, SPELL_INT_SCALING))
@@ -382,7 +382,7 @@ func _build_stat_rows() -> void:
 func _build_effect_rows() -> void:
 	var names := {
 		"hp": "Vida", "stamina": "Stamina", "mana": "Mana",
-		"sword": "Dano da espada", "spell": "Dano do Dardo de Eco",
+		"sword": "Dano da arma", "spell": "Dano do Dardo de Eco",
 	}
 	for key: String in names:
 		effects_grid.add_child(_label(names[key], 20))

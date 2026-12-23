@@ -18,13 +18,14 @@ const STAT_NAMES: Dictionary = {
 	"intelligence": "Inteligência",
 	"faith": "Fé",
 }
+## O que cada atributo faz hoje. Mudou a conta (PlayerStats, CombatCalculator, WeaponData)? Mude aqui também.
 const STAT_HINTS: Dictionary = {
-	"vigor": "Aumenta a vida máxima (rende menos depois de 20).",
-	"stamina": "Aumenta a stamina máxima.",
-	"strength": "Aumenta o dano da espada.",
-	"dexterity": "Aumenta o dano da espada (menos que a Força).",
-	"intelligence": "Aumenta a mana máxima e o dano do Dardo de Eco.",
-	"faith": "Aumenta a mana máxima. Os Ritos (magias de fé) virão depois.",
+	"vigor": "Aumenta a vida máxima: +20 por ponto até 20, +10 até 35, +4 depois.",
+	"stamina": "Aumenta a stamina máxima: +10 por ponto.",
+	"strength": "Aumenta o dano das armas. Rende mais nas pesadas e na espada.",
+	"dexterity": "Aumenta o dano das armas. Rende mais nas leves.",
+	"intelligence": "Aumenta a mana máxima (+4) e o dano das magias. As arcanas mais fortes pedem INT.",
+	"faith": "Aumenta a mana máxima (+4) e o dano sagrado dos ritos na lâmina. Os ritos pedem FÉ.",
 }
 
 ## Eco para chegar ao nível target_level (a partir do anterior).

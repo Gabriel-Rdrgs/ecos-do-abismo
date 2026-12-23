@@ -2,6 +2,9 @@
 
 ## [Unreleased]
 
+### Descrições dos atributos em dia (23/12)
+- Os seis textos da Âncora dizem o que cada atributo faz hoje (armas diferentes, magias, ritos). A prévia mostra o dano da **arma na mão**, não mais sempre o da espada.
+
 ### Demo no itch.io: créditos e página (23/12)
 - Créditos refeitos: direção e melodias de Gabriel Rodrigues, ferramentas de IA (Gemini, Flow, ElevenLabs, Claude) e os autores dos sons e da música da Vila que faltavam.
 - Duas músicas aposentadas não vão mais no jogo exportado.

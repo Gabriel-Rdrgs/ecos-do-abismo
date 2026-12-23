@@ -217,7 +217,7 @@ func _show_detail(data: MemoryData) -> void:
 		elif data.self_effect == &"regen":
 			numbers.append("Cura %d em %d s" % [roundi(data.self_amount), roundi(data.self_duration)])
 		elif data.self_effect == &"enchant":
-			var sword := CombatCalculator.calculate_physical_damage(_player.stats)
+			var sword := CombatCalculator.calculate_physical_damage(_player.stats, _player.weapons.current)
 			var bonus := CombatCalculator.calculate_enchant_bonus(_player.stats, sword, data.self_amount, 0,
 				data.self_damage_type)
 			numbers.append("+%d %s por golpe · %d s" % [bonus,
