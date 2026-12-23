@@ -37,6 +37,9 @@ godot --headless --path . --export-release "Windows Desktop" build/windows/EcosD
 - O Windows pode mostrar **"O Windows protegeu o computador"** (SmartScreen), porque o `.exe` não é assinado:
   o testador clica em **Mais informações → Executar assim mesmo**. É normal em jogos indie.
 - O save do testador fica em `%APPDATA%\Godot\app_userdata\Ecos do Abismo\saves\`.
+- **Tempo e mortes:** na mesma pasta fica o `relatorio_01.txt` (02 e 03 para os outros slots). Peça esse arquivo ao testador: tem o
+  tempo por área e sala, a hora em que chegou a cada área, as tentativas em cada chefe e onde morreu. Ele se atualiza a cada save
+  (descanso, morte, item pego, sair do jogo). Fica só no computador dele: o jogo não envia nada.
 - Controles: teclado (J ataca, K magia, Espaço pula, E interage, Esc pausa) ou controle de Xbox.
 
 ## Ícone

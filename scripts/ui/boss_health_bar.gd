@@ -3,7 +3,8 @@ class_name BossHealthBar
 
 ## Barra de vida do chefe, embaixo da tela (como nos Souls): nome + barra larga.
 ## Aparece quando o chefe acorda e some devagar quando ele morre.
-## Escuta os sinais do chefe (awakened, health_changed, died); não decide nada de jogo.
+## Escuta os sinais do chefe (awakened, health_changed, died); não decide nada de jogo. Avisa o registro de
+## jogo (PlayLog) quando a luta começa e quando ele cai: todo chefe com barra já entra na conta.
 ## Os nós são montados por código (Root, Name, Back, Trail, Fill, PostureBack, Posture).
 ## Embaixo, uma faixa fina de postura (dourado gasto), visível só quando danificada; atordoado,
 ## ela fica branco-dourada.
@@ -79,6 +80,7 @@ func setup(boss: EnemyBase) -> void:
 		boss.posture.broken.connect(_on_posture_broken)
 
 func _on_awakened() -> void:
+	GameManager.play_log.boss_started(boss_name)
 	visible = true
 	root.modulate.a = 0.0
 	create_tween().tween_property(root, "modulate:a", 1.0, 0.6)
@@ -124,6 +126,7 @@ func _fade_posture(alpha: float) -> void:
 	_posture_tween.tween_property(posture_back, "modulate:a", alpha, t).set_delay(0.0 if alpha > 0.0 else 0.4)
 
 func _on_died() -> void:
+	GameManager.play_log.boss_defeated(boss_name)
 	var tween := create_tween()
 	tween.tween_interval(1.5)
 	tween.tween_property(root, "modulate:a", 0.0, 1.2)

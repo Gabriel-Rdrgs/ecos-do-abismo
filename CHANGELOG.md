@@ -2,6 +2,11 @@
 
 ## [Unreleased]
 
+### Registro de jogo: tempo e mortes (23/12)
+- O jogo conta sozinho o tempo por sala e área, as mortes e as lutas de chefe (`PlayLog`, `GameManager.play_log`), dentro do save.
+- A cada save grava `relatorio_0N.txt` ao lado dele, para o testador mandar. O cartão do save no título mostra o tempo de jogo.
+- Teste: `tests/play_log_check.gd`.
+
 ### Arte — últimas tiras (21/12)
 - **O Guardião anda de verdade:** chegou a 2ª metade do andar (G3b). O andar tem agora 8 quadros (duas linhas da folha,
   `walk` + `walk_b`); antes a 1ª metade repetia em laço, com a mesma perna sempre na frente.

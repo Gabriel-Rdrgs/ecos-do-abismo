@@ -246,7 +246,9 @@ func _rebuild_slot_cards() -> void:
 			header.text = "Slot %d — %s" % [s, str(info["area"])]
 			header.add_theme_color_override("font_color", TEXT_LIGHT)
 			var dt := _format_time(int(info["saved_at"]))
-			sub.text = "Nível %d  ·  %d Eco%s" % [int(info["level"]), int(info["eco"]), ("  ·  " + dt) if not dt.is_empty() else ""]
+			var played := float(info["play_time"])
+			sub.text = "Nível %d  ·  %d Eco%s%s" % [int(info["level"]), int(info["eco"]),
+				("  ·  " + PlayLog.short_clock(played)) if played > 0.0 else "", ("  ·  " + dt) if not dt.is_empty() else ""]
 			play_btn.text = "Jogar"
 			play_btn.pressed.connect(_fade_out_then.bind(_continue_slot.bind(s)))
 			row.add_child(play_btn)

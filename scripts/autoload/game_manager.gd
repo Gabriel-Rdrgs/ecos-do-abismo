@@ -55,6 +55,8 @@ var mapped_rooms: Array[String] = []
 var story_flags: Array[String] = []
 ## Contagem dos objetivos dos Vestígios: { memory_id: quantos } (FallenMemories). Vai para o save.
 var enemy_counts: Dictionary = {}
+## Tempo por sala, mortes e lutas de chefe (medir a duração do jogo). Vai para o save.
+var play_log: PlayLog
 
 var _eco_shadow_instance: Node = null
 ## Fase e player atuais (registrados por begin_level).
@@ -80,6 +82,10 @@ var _pending_entry: StringName = &""
 var _carried_player: Dictionary = {}
 
 func _ready() -> void:
+    play_log = PlayLog.new()
+    play_log.name = "PlayLog"
+    add_child(play_log)
+
     _respawn_timer = Timer.new()
     _respawn_timer.one_shot = true
     _respawn_timer.wait_time = RESPAWN_DELAY
@@ -166,6 +172,7 @@ func begin_level(level: Node, player: Player, default_spawn: Vector2) -> void:
     _apply_room_state(level)
     if not level.scene_file_path.is_empty() and not visited_rooms.has(level.scene_file_path):
         visited_rooms.append(level.scene_file_path)
+    play_log.enter_room(level.scene_file_path)
     CalamoRoute.on_room_entered() # o Cálamo vai para a área nova
     RiteOfRelief.on_room_entered(level.scene_file_path) # a área nova abre a oferta do rito da Liriel
     story_flags.erase(DESTINATION_PREFIX + level.scene_file_path) # chegou ao destino
@@ -177,6 +184,10 @@ func begin_level(level: Node, player: Player, default_spawn: Vector2) -> void:
 ## O player da sala atual (null se não houver sala ativa).
 func current_player() -> Player:
     return _player if is_instance_valid(_player) else null
+
+## Há uma sala ativa, com player (não é o título nem a troca de sala).
+func is_playing() -> bool:
+    return is_instance_valid(_level) and is_instance_valid(_player)
 
 ## O ponto de renascimento passa a ser `position` na sala atual.
 func set_respawn_point(position: Vector2) -> void:
@@ -218,6 +229,7 @@ func rest_at(player: Player, spawn_position: Vector2, checkpoint: Node = null) -
 ## jogador (0 também: a mana máxima cai do mesmo jeito). Uma Sombra antiga some com o Eco dela (perdido de vez).
 ## Com o Rito do Alívio (RiteOfRelief) o Eco não cai, mas a Sombra nasce assim mesmo, vazia, para cobrar a mana.
 func on_player_death(player: Player) -> void:
+    play_log.player_died(player.last_grounded_position)
     var relieved := RiteOfRelief.on_death()
     lost_eco = 0 if relieved else player.eco
     eco_lost_position = player.last_grounded_position + SHADE_FLOAT_OFFSET
@@ -420,6 +432,7 @@ func _reset_state() -> void:
     mapped_rooms.clear()
     story_flags.clear()
     enemy_counts.clear()
+    play_log.reset()
     _eco_shadow_instance = null
     _player_to_respawn = null
     _respawn_timer.stop()
@@ -440,7 +453,8 @@ func _reset_state() -> void:
 func _save(player: Player) -> void:
     if not is_instance_valid(_level) or _level.scene_file_path.is_empty():
         return # fase sem arquivo de cena (ex.: cena montada por código): nada a salvar
-    SaveManager.save_game(_build_save_data(player))
+    if SaveManager.save_game(_build_save_data(player)):
+        SaveManager.save_report(play_log.report())
 
 ## "scene" é a sala da Âncora (onde o player acorda ao continuar), não a sala atual.
 func _build_save_data(player: Player) -> Dictionary:
@@ -456,6 +470,7 @@ func _build_save_data(player: Player) -> Dictionary:
         "mapped_rooms": mapped_rooms.duplicate(),
         "story_flags": story_flags.duplicate(),
         "enemy_counts": enemy_counts.duplicate(),
+        "play_log": play_log.to_dict(),
         "inventory": Inventory.to_dict(), # consumíveis e materiais (desde o save versão 3)
     }
     if has_lost_eco:
@@ -547,6 +562,7 @@ func _load_save_state(data: Dictionary) -> void:
     if data.get("enemy_counts") is Dictionary: # saves antigos: começa do zero
         for id: Variant in data["enemy_counts"]:
             enemy_counts[str(id)] = int(data["enemy_counts"][id])
+    play_log.from_dict(data["play_log"] if data.get("play_log") is Dictionary else {})
     # saves de antes da marca: o Guardião vencido ficava só como a porta da arena "coletada"
     if collected_items.has(GUARDIAN_GATE_KEY) and not story_flags.has(BossGuardiao.DEFEATED_FLAG):
         story_flags.append(BossGuardiao.DEFEATED_FLAG)

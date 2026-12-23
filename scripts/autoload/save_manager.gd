@@ -31,6 +31,19 @@ func save_path(slot: int = -1) -> String:
 	var s := current_slot if slot < 1 else clampi(slot, 1, MAX_SLOTS)
 	return "%s/save_%02d.json" % [SAVE_DIR, s]
 
+## Registro de jogo em texto (PlayLog.report), ao lado do save: é o arquivo que o testador manda para o dev.
+func report_path(slot: int = -1) -> String:
+	var s := current_slot if slot < 1 else clampi(slot, 1, MAX_SLOTS)
+	return "%s/relatorio_%02d.txt" % [SAVE_DIR, s]
+
+func save_report(text: String, slot: int = -1) -> void:
+	var file := FileAccess.open(report_path(slot), FileAccess.WRITE)
+	if file == null:
+		push_warning("[SaveManager] Não consegui gravar o relatório: %s" % error_string(FileAccess.get_open_error()))
+		return
+	file.store_string(text)
+	file.close()
+
 func _temp_path(slot: int) -> String:
 	var s := clampi(slot, 1, MAX_SLOTS)
 	return "%s/save_%02d.tmp" % [SAVE_DIR, s]
@@ -109,9 +122,9 @@ func first_empty_slot() -> int:
 	return 1
 
 func delete_save(slot: int = -1) -> void:
-	var path := save_path(slot)
-	if FileAccess.file_exists(path):
-		DirAccess.remove_absolute(path)
+	for path: String in [save_path(slot), report_path(slot)]:
+		if FileAccess.file_exists(path):
+			DirAccess.remove_absolute(path)
 
 ## Resumo leve de um slot para a tela de seleção (área, nível, eco, data).
 func slot_summary(slot: int) -> Dictionary:
@@ -131,6 +144,7 @@ func slot_summary(slot: int) -> Dictionary:
 			+ int(st.get("strength", 1)) + int(st.get("attunement", 1))
 		level = maxi(1, total_pts - 3)
 	var saved_at := int(data.get("saved_at", 0))
+	var log_data: Dictionary = data["play_log"] if data.get("play_log") is Dictionary else {}
 	return {
 		"slot": slot,
 		"exists": true,
@@ -138,6 +152,7 @@ func slot_summary(slot: int) -> Dictionary:
 		"level": level,
 		"eco": eco,
 		"saved_at": saved_at,
+		"play_time": float(log_data.get("total", 0.0)), # 0 = save de antes do registro
 	}
 
 func _save_last_slot() -> void:
