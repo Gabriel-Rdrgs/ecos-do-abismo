@@ -305,8 +305,6 @@ func _run() -> void:
 	deco("deco_cristais.png", cx(9), fy(-12))
 	hang("deco_estandarte.png", cx(20), fy(-36))
 	hang("deco_estandarte.png", cx(40), fy(-36))
-	# Lasca de Eco (Marta): nicho na parede da direita do salão do meio; sobe-se com a Garra, do beiral de cima.
-	echo_shard_niche("LascaDeEco", 44, -27, 3, 2, [44, -25, -19])
 	finish("ruinas_06_galeria.tscn", 44, fy(-37), fy(9), cx(49))
 
 	# 7. Âncora do Colosso (2,7 x 2 telas): a segunda Âncora e três fossos de espinhos no nível do chão, largos

@@ -191,12 +191,10 @@ func _run() -> void:
 	# K7. Coração Refletido: arena do Cristal Vivo. Cai-se pelo canto direito; a parede lisa da direita sobe
 	#     até a saída (só com a Garra, ganha aqui). Quatro pilares de cristal: cobertura contra o feixe.
 	begin_room("Cavernas07Coracao", "07_coracao.txt")
-	shaft_up(52, 55, -7, "cavernas_05_criptas.tscn", "do_coracao", "das_criptas")
+	shaft_up(52, 55, -6, "cavernas_05_criptas.tscn", "do_coracao", "das_criptas")
 	pillars()
 	crystals([[4, 16, false], [12, 0, true], [40, 0, true]])
 	boss_reward()
-	# Lasca de Eco (Marta): a meio da subida, na parede da frente: a 1ª coisa que a Garra alcança.
-	echo_shard_niche("LascaDeEco", 49, -4, 3, 3) # acima do vão a pedra não é lisa: quem passa do ponto cai para dentro
 	finish("cavernas_07_coracao.tscn", 56, fy(-8), fy(19.5))
 
 	# K8. Descida Fria: patamares presos às paredes, alternando os lados (cada queda leva só ao patamar de
@@ -445,7 +443,7 @@ func boss_reward() -> void:
 	var glow := Node2D.new()
 	glow.name = "LuzDaQueda"
 	own(glow, room)
-	for strip: Array in [[cx(52), fy(-1), fy(0)], [cx(56) - 6, fy(-8), fy(16)]]:
+	for strip: Array in [[cx(52), fy(-8), fy(0)], [cx(56) - 6, fy(-8), fy(16)]]:
 		var poly := Polygon2D.new()
 		poly.color = Color(0.45, 0.95, 0.9, 0.35)
 		poly.polygon = PackedVector2Array([Vector2(strip[0], strip[1]), Vector2(strip[0] + 6, strip[1]),

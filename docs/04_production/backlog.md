@@ -374,8 +374,9 @@ Uma fase por sessão, nesta ordem. Fases 1 e 2: bateria completa antes do commit
 - [ ] Magias que não são tiro (seção 4): uma por escola para começar
 - [x] Relíquia Sede da Lâmina: golpe físico devolve mana (seção 5) — 22/12
 - [x] Marta, a Afinadora (23/12; `npcs_interativos.md` §1.5): encontro e quest nas Cavernas (Mina dos Lapidários), lugar no Santuário, afinação +1..+5 (`WeaponData` + `CombatCalculator`), item Lasca de Eco espalhado em lugares de backtracking
-- [ ] Dev: revisar os textos da Marta (`data/dialog/marta_*.tres`), jogar a afinação e gerar a arte, a voz e os sons (`prompts_marta.md`)
-- [ ] Lascas de Eco e Lascas Puras nas próximas áreas: hoje há 6 e 1; as três armas em +5 pedem 24 e 3
+- [x] Dev aprovou a Marta e os textos (23/12)
+- [ ] Dev: gerar a arte, a voz e os sons (`prompts_marta.md`)
+- [ ] Lascas de Eco e Lascas Puras nas próximas áreas: hoje há 3 (uma por área) e 1; uma arma em +5 pede 10 e 1. Manter poucas e espalhadas (dev, 23/12)
 - [x] Decidir a proposta de NPCs que participam (`docs/01_game_design/npcs_interativos.md`): aprovada em 19/12
 - [ ] Cássia: teste nas Cavernas (luta interrompida na metade, flag de encontro)
 - [x] Fala da Dália que liga o porão do Carrasco ao filho (fase `carrasco_vencido`): já existe em `vila_dalia_pedido` ("O Coletor levou as coisas do meu menino")

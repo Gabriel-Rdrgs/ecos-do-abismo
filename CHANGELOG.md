@@ -4,9 +4,9 @@
 
 ### Marta, a Afinadora (23/12)
 - **Encontro:** vencido o Lapidário, ela está na Mina (K2). Pede o diapasão dela, num nicho no alto do Poço Cristalino (K3), só com a Garra. Entregue, passa a afinar e, na próxima visita, está na Praça do Santuário, no lugar que esperava por alguém. Lá a lanterna fica acesa.
-- **Afinação:** cada arma vai de +1 a +5; cada nível soma 10% ao dano base (leve, pesado, onda e misericórdia). Preços: 1, 2, 2 e 3 Lascas de Eco e, no +5, uma Lasca Pura, mais 200 a 1600 de Eco. Tela própria; o nível aparece no nome da arma e vai no save.
-- **6 Lascas de Eco**, todas só com a Garra: Ruínas (salas 2 e 6), Escada do Peregrino, Capela da Vila, Galeria (K1) e a subida do Cristal Vivo (K7). **1 Lasca Pura**: cai do Golem Espelhado; quem já o venceu a encontra no beco dele.
-- O Rito do Alívio também apaga a Marta. A saída de cima da arena do Cristal Vivo subiu um tile, para o nicho caber embaixo dela.
+- **Afinação:** cada arma vai de +1 a +5; cada nível soma 10% ao dano base (leve, pesado, onda e misericórdia). Preços: 1, 2, 3 e 4 Lascas de Eco e, no +5, uma Lasca Pura; em Eco, 600, 1500, 2600, 4200 e 6500 (dev: mais caro que na 1ª versão). Tela própria; o nível aparece no nome da arma e vai no save.
+- **3 Lascas de Eco**, uma por área e só com a Garra (dev: poucas e espalhadas, para a arma não ficar forte cedo): Ruínas (sala 2), Capela da Vila e Galeria das Cavernas (K1). Dão no máximo uma arma +2. **1 Lasca Pura**: cai do Golem Espelhado; quem já o venceu a encontra no beco dele.
+- O Rito do Alívio também apaga a Marta.
 - Provisório: a folha dela, os três ícones e o som de afinar (`docs/05_ai_handoffs/prompts_marta.md`).
 
 ### Diretrizes Hollow Knight: o que ainda faltava (23/12)

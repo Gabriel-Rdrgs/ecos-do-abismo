@@ -5,7 +5,7 @@ extends SceneTree
 ##     godot --headless --path . -s res://tests/marta_check.gd
 ## Confere:
 ## - WeaponTuning: preço, bloqueios, +1..+5 só com o que é pedido, +10% de dano por nível, save e referência intacta;
-## - as 6 Lascas de Eco e o diapasão: alcançados com a Garra, pulando de verdade; pegos uma vez só;
+## - as 3 Lascas de Eco (uma por área) e o diapasão: alcançados com a Garra, pulando de verdade; pegos uma vez só;
 ## - a Lasca Pura só aparece quando o Golem Espelhado cai (na hora e ao voltar à sala);
 ## - Marta: some até o Lapidário cair, encontro, entrega do diapasão, "Afinar", e muda da Mina para a Praça;
 ## - a tela: o 1º aperto pergunta, o 2º afina; Esc desiste.
@@ -17,11 +17,8 @@ const PRACA := W + "santuario/santuario_02_praca.tscn"
 ## sala, coluna e linha do chão de onde se começa a subir, lado da parede lisa
 const NICHES := [
 	["ruinas/ruinas_02_escadaria", 46.0, -13.0, "move_right"],
-	["ruinas/ruinas_06_galeria", 42.0, -18.0, "move_right"],
 	["vila/vila_03_capela", 68.5, 20.0, "move_right"],
-	["santuario/santuario_01_escada", 1.5, -5.0, "move_left"],
 	["cavernas/cavernas_01_galeria", 94.5, 14.0, "move_right"],
-	["cavernas/cavernas_07_coracao", 54.5, 16.0, "move_right"],
 ]
 var fails := 0
 var gm: Node
@@ -109,15 +106,15 @@ func _check_rules() -> void:
 	var base := _damage(weapons.get("current"))
 	var block: Dictionary = tuning.get("Block")
 	check(int(tuning.call("block_reason", p, id)) == block["NO_SHARDS"], "sem Lasca não afina")
-	inv.call("add", "lasca_de_eco", 8)
+	inv.call("add", "lasca_de_eco", 10)
 	check(int(tuning.call("block_reason", p, id)) == block["NO_ECO"] and not tuning.call("tune", p, id), "sem Eco também não")
-	p.call("add_eco", 4000)
-	check(tuning.call("tune", p, id) and int(p.get("eco")) == 3800 and int(inv.call("count", "lasca_de_eco")) == 7, "+1: 1 Lasca e 200 de Eco")
+	p.call("add_eco", 20000)
+	check(tuning.call("tune", p, id) and int(p.get("eco")) == 19400 and int(inv.call("count", "lasca_de_eco")) == 9, "+1: 1 Lasca e 600 de Eco")
 	check(_damage(weapons.get("current")) == int(base * 1.1), "+10%% de dano na mão (%d -> %d)" % [base, _damage(weapons.get("current"))])
 	check(_damage(null) == base, "a arma de referência não muda")
 	for i in 3:
 		tuning.call("tune", p, id)
-	check(int(weapons.call("tuning", id)) == 4 and int(inv.call("count", "lasca_de_eco")) == 0 and int(p.get("eco")) == 1600, "+4: 8 Lascas ao todo")
+	check(int(weapons.call("tuning", id)) == 4 and int(inv.call("count", "lasca_de_eco")) == 0 and int(p.get("eco")) == 11100, "+4: 10 Lascas ao todo")
 	check(int(tuning.call("block_reason", p, id)) == block["NO_PURE"], "+5 pede a Lasca Pura")
 	inv.call("add", "lasca_pura", 1)
 	check(tuning.call("tune", p, id) and int(tuning.call("block_reason", p, id)) == block["MAX"], "+5 é o fim")
@@ -141,16 +138,7 @@ func _check_niche(n: Array) -> void:
 	check(p.global_position.y - shard.global_position.y > 4.5 * 32.0, "%s: fora do alcance de um pulo" % n[0])
 	var before := int(inv.call("count", "lasca_de_eco"))
 	var got := func() -> bool: return int(inv.call("count", "lasca_de_eco")) > before
-	var ok := false
-	if str(n[0]).ends_with("coracao"): # o nicho fica na parede da frente: sobe pela direita e pula para a esquerda
-		var level := func() -> bool: return bool(p.get("claw").get("is_clinging")) and p.global_position.y < fy(1)
-		await _climb("move_right", level, 20.0)
-		Input.action_release("move_right")
-		Input.action_press("move_left")
-		await _tap_jump(16)
-		ok = await _climb("move_left", got, 6.0)
-	else:
-		ok = await _climb(n[3], got, 12.0)
+	var ok := await _climb(n[3], got, 12.0)
 	_release_all()
 	check(ok, "%s: com a Garra se chega e se pega" % n[0])
 	await _frames(40)

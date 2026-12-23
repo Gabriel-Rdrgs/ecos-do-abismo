@@ -48,10 +48,7 @@ func _run() -> void:
 	deco("deco_entulho.png", cx(4), fy(4))
 	lampiao(cx(21), fy(-23))
 	velas(cx(2), fy(-36))
-	# Lasca de Eco (Marta): nicho na parede da esquerda, em cima do beiral do andar 1. Só com a Garra (volta depois).
-	echo_shard_niche("LascaDeEco", -3, -12, 3, 2, [-1, -10, -6])
-	room.set_meta("map_trim", Vector2(80, 0)) # o nicho invadiria a arena das Ruínas no mapa do mundo
-	finish("santuario_01_escada.tscn", 24, fy(-40.5), fy(8), -1.0, cx(-3) - 16.0)
+	finish("santuario_01_escada.tscn", 24, fy(-40.5), fy(8))
 
 	# S2. Praça da Âncora (5 x 1,8 telas): a Âncora principal aos pés de um Colosso sentado (a cena das
 	#     Ruínas: degraus à direita, é a escada do meio). Ponte de vigas entre os terraços passando pela

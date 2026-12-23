@@ -3,19 +3,19 @@ class_name WeaponTuning
 
 ## Afinação de armas (Marta, a Afinadora; docs/01_game_design/npcs_interativos.md, 1.5). Classe estática com as regras:
 ## cada arma vai de +1 a +5; cada nível soma 10% ao dano base (WeaponData.TUNING_BONUS, aplicado no CombatCalculator).
-## Custa Lascas de Eco (espalhadas pelo mundo) e um pouco de Eco; o +5 pede uma Lasca Pura (só de chefe opcional).
+## Custa Lascas de Eco (espalhadas pelo mundo) e Eco (régua: uma área rende ~900 em inimigos comuns); o +5 pede uma Lasca Pura (só de chefe opcional).
 ## O nível de cada arma fica no PlayerWeapons (save). Quem mostra: TuningScreen.
 
 const SHARD := "lasca_de_eco"
 const PURE := "lasca_pura"
 const MAX_LEVEL := 5
-## Preço de cada nível, do +1 ao +5. Uma arma inteira: 8 Lascas de Eco e 1 Lasca Pura.
+## Preço de cada nível, do +1 ao +5. Uma arma inteira: 10 Lascas de Eco e 1 Lasca Pura.
 const COSTS: Array[Dictionary] = [
-	{"shards": 1, "pure": 0, "eco": 200},
-	{"shards": 2, "pure": 0, "eco": 400},
-	{"shards": 2, "pure": 0, "eco": 700},
-	{"shards": 3, "pure": 0, "eco": 1100},
-	{"shards": 0, "pure": 1, "eco": 1600},
+	{"shards": 1, "pure": 0, "eco": 600},
+	{"shards": 2, "pure": 0, "eco": 1500},
+	{"shards": 3, "pure": 0, "eco": 2600},
+	{"shards": 4, "pure": 0, "eco": 4200},
+	{"shards": 0, "pure": 1, "eco": 6500},
 ]
 
 enum Block { OK, MAX, NO_SHARDS, NO_PURE, NO_ECO }
