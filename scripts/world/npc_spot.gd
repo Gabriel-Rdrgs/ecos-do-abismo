@@ -51,6 +51,8 @@ func _ready() -> void:
 			_light_altar()
 		elif kind == "": # a lanterna do poste, enfim acesa
 			add_child(_lantern_light())
+	elif kind == "forja":
+		_build_cold_furnace()
 
 ## A oficina fica atrás da Marta, com a bigorna no ponto em que o martelo cai.
 func _build_forge(smith: TalkingNpc) -> void:
@@ -60,6 +62,16 @@ func _build_forge(smith: TalkingNpc) -> void:
 	forge.strike_x = smith.position.x + smith.work_point.x
 	add_child(forge)
 	smith.worked.connect(forge.spark)
+
+## Antes de a Marta chegar: a fornalha fria, sem dono, atrás da lanterna apagada.
+func _build_cold_furnace() -> void:
+	var furnace := Sprite2D.new()
+	furnace.name = "FornalhaFria"
+	furnace.texture = load(MartaForge.FOLDER % "fornalha_apagada")
+	furnace.scale = Vector2.ONE * MartaForge.ART_SCALE
+	furnace.position = Vector2(MartaForge.FURNACE_X, 2.0 - furnace.texture.get_height() * MartaForge.ART_SCALE / 2.0)
+	furnace.show_behind_parent = true
+	add_child(furnace)
 
 func _is_here() -> bool:
 	return (needs_flag == "" or GameManager.has_flag(needs_flag)) and (gone_flag == "" or not GameManager.has_flag(gone_flag))
@@ -108,6 +120,8 @@ func _draw() -> void:
 		return
 	if gone_flag != "" and not occupied: # lugar de passagem: sem ninguém, não sobra nada
 		return
+	if kind == "forja": # o poste fica ao lado da fornalha fria, sem tapar a boca
+		draw_set_transform(Vector2(-66, 0))
 	# lanterna num poste: apagada, é o sinal de "alguém vai morar aqui"; acesa, alguém mora
 	draw_rect(Rect2(40, -72, 4, 72), IRON)
 	draw_rect(Rect2(34, -84, 16, 14), IRON)

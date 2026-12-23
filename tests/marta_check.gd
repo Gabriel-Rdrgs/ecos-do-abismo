@@ -88,6 +88,8 @@ func _run() -> void:
 	for n: Array in NICHES:
 		await _check_niche(n)
 	check(int(inv.call("count", "lasca_de_eco")) == NICHES.size(), "as %d Lascas estão na bolsa" % NICHES.size())
+	await _open(PRACA)
+	check((current_scene.get_node("Decor/LugarMarta") as Node).get_node_or_null("FornalhaFria") != null, "antes dela, a fornalha da Praça está fria")
 	await _open(W + str(NICHES[0][0]) + ".tscn")
 	check(current_scene.get_node_or_null("Items/LascaDeEco") == null, "Lasca pega não volta")
 	await _check_pure()
@@ -236,6 +238,7 @@ func _check_marta() -> void:
 	await _open(PRACA)
 	marta = _marta()
 	check(marta != null, "está na Praça do Santuário")
+	check((current_scene.get_node("Decor/LugarMarta") as Node).get_node_or_null("FornalhaFria") == null, "a fornalha da Praça está acesa")
 	# a forja (arte do dev, 23/12): longe, ela martela na bigorna, virada para ela
 	var hits := [0]
 	marta.connect("worked", func(at: Vector2) -> void:

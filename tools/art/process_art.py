@@ -2007,6 +2007,16 @@ def build_marta_forge() -> None:
     _save_game_w(crop_alpha(bench, 0), MARTA_FORGE / "bancada_mina.png", 104)
 
 
+def build_marta_furnace() -> None:
+    """MF1: a fornalha apagada e a acesa, no mesmo tamanho, viradas para a esquerda (o fole fica do lado da bigorna)."""
+    rgba, boxes = _sheet_objects(MARTA_SRC / "marta_fornalha.jpg", 20000)
+    rgba = _depink(_kill_pink_halo(rgba), (1.0, 0.75, 0.5))
+    assert len(boxes) == 2, f"fornalha: esperava 2 objetos, achei {len(boxes)}"
+    for b, name in zip(boxes, ["fornalha_apagada", "fornalha_acesa"]):
+        piece = crop_alpha(rgba[b], 0)[:, ::-1]
+        _save_game_w(piece, MARTA_FORGE / f"{name}.png", 196)
+
+
 def build_marta_icons() -> None:
     """Os 3 ícones (96 px), com a mesma luz fraca por trás dos provisórios."""
     rgba = _kill_pink_halo(key_color(MARTA_SRC / "marta_icones.jpg", TEAL, MAGENTA, solid_core=True))
@@ -2040,6 +2050,7 @@ if __name__ == "__main__":
     if sys.argv[1:] == ["marta"]:
         build_marta()
         build_marta_forge()
+        build_marta_furnace()
         build_marta_icons()
         sys.exit(0)
     if sys.argv[1:] == ["calamo"]:

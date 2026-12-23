@@ -2,7 +2,7 @@
 
 **Pendente, em arquivos próprios:**
 - **Capa da tela inicial e temas musicais:** `prompts_capa_e_temas.md` (CP1 a CP3, escolher uma; TE1 ou TE2; TA1).
-- **Marta, a Afinadora:** `prompts_marta.md` (só a fornalha, MF1). O resto chegou e está no jogo.
+- **Marta, a Afinadora:** `prompts_marta.md` (tudo chegou e está no jogo, 23/12).
 - Elites: nada. A Vigília (EV) e o Golem Espelhado (EG, 23/12) chegaram inteiros, imagens e sons.
 - Cutscenes: `prompts_arte_cutscenes_v2.md` (**parte C**, visão das Cavernas, e sons **AC** em `prompts_audio.md`; V1–V6 e R1–R4 chegaram, com os sons AB e AR; F1–F10 suspensas) e `prompts_audio.md`, seção Q (Q1–Q13, só se a intro antiga ficar; os AB chegaram).
 

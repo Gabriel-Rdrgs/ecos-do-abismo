@@ -2,7 +2,8 @@ extends Node2D
 class_name MartaForge
 
 ## A oficina da Marta (arte MF2 a MF4, prompts_marta.md). Criada pelo NpcSpot, atrás dela, só enquanto ela está lá.
-## - Praça: o abrigo, a bigorna de cristal, a tina, as armas quebradas e o âmbar; a lanterna do poste vai para o gancho.
+## - Praça: o abrigo, a fornalha acesa, a bigorna de cristal, a tina, as armas quebradas e o âmbar; a lanterna do poste vai
+##   para o gancho. Antes de ela chegar, só a fornalha apagada (NpcSpot).
 ## - Mina (`at_mine`): só uma roda de fogo e uma laje de cristal numa roda de carrinho.
 ## O calor é do jogo: luz âmbar que treme, brasas que sobem e o som da fornalha. Origem no chão.
 
@@ -19,6 +20,9 @@ const LIGHT_SQUARE := Vector2(1.7, 0.2)
 const HOOK := Vector2(32, -54)
 const LANTERN_HEIGHT := 24.0
 
+## Meio da fornalha na Praça (a boca fica 10 px à direita dele).
+const FURNACE_X := 42.0
+
 var at_mine := false
 ## Onde o martelo cai (x).
 var strike_x := 0.0
@@ -29,14 +33,16 @@ var _sparks: CPUParticles2D
 func _ready() -> void:
 	if at_mine:
 		_piece("bancada_mina", strike_x + 13.0)
-		_build_fire(-44.0)
+		_piece("brasa", -44.0)
+		_build_fire(Vector2(-44, -8))
 	else:
+		_piece("fornalha_acesa", FURNACE_X)
 		_piece("abrigo", 0.0)
-		_piece("suporte", -68.0)
-		_piece("tina", 52.0)
-		_piece("caixa", 84.0)
+		_piece("suporte", -72.0)
+		_piece("tina", -42.0)
+		_piece("caixa", 88.0)
 		_piece("bigorna", strike_x)
-		_build_fire(-42.0)
+		_build_fire(Vector2(FURNACE_X + 10.0, -18))
 		_build_lantern()
 	_build_sparks()
 
@@ -55,16 +61,16 @@ func _piece(file: String, x: float) -> Sprite2D:
 	add_child(s)
 	return s
 
-func _build_fire(x: float) -> void:
-	_piece("brasa", x)
+## `at`: o meio da brasa.
+func _build_fire(at: Vector2) -> void:
 	var fire := LIGHT_MINE if at_mine else LIGHT_SQUARE
-	_light = _glow(Vector2(x, -14), EMBER, fire.x, fire.y)
+	_light = _glow(at + Vector2(0, -6), EMBER, fire.x, fire.y)
 	var flicker := create_tween().set_loops()
 	for step: Array in [[0.8, 0.35], [1.1, 0.22], [0.9, 0.4], [1.0, 0.28]]:
 		flicker.tween_property(_light, "energy", fire.y * float(step[0]), float(step[1])).set_trans(Tween.TRANS_SINE)
 	var embers := CPUParticles2D.new()
 	embers.name = "Brasas"
-	embers.position = Vector2(x, -8)
+	embers.position = at
 	embers.amount = 7
 	embers.lifetime = 2.2
 	embers.preprocess = 2.2
@@ -89,7 +95,7 @@ func _build_fire(x: float) -> void:
 	sound.bus = &"Ambience"
 	sound.volume_db = FIRE_DB
 	sound.max_distance = 420.0
-	sound.position = Vector2(x, -10)
+	sound.position = at
 	sound.autoplay = true
 	add_child(sound)
 

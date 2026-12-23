@@ -1,12 +1,10 @@
-# Marta, a Afinadora: falta só a fornalha (23/12/2026)
+# Marta, a Afinadora: tudo no jogo (23/12/2026)
 
 **Chegaram e estão no jogo (23/12):** a personagem (MT1 a MT4), os ícones (MT5), a forja (MF2 a MF4), a voz (VN9) e os sons (MS1 a MS4).
 Quem corta: `python3 tools/art/process_art.py marta`, `tools/audio/build_npc_voices.py marta` e `tools/audio/build_ia_sfx.py`. Os prompts usados
 estão no histórico do Git deste arquivo (commit "visual novo nos prompts").
 
-**Falta a MF1.** Enquanto ela não vem, a Praça usa a roda de fogo da Mina: funciona, como se ela a tivesse trazido. Anexe
-`assets/source/ecovagante_referencia_01.jpg`, `assets/source/marta/marta_abrigo.jpg` e `assets/source/marta/marta_bigorna.jpg` (a fornalha fica
-embaixo desse telhado, atrás dessa bigorna). Salve em `assets/source/marta/marta_fornalha.jpg`.
+**A fornalha (MF1) também chegou (23/12):** a apagada fica na Praça antes da Marta; a acesa entra com ela. Nada pendente. O prompt fica abaixo como registro.
 
 ## MF1. `marta_fornalha` (a peça principal, apagada e acesa)
 Fica atrás dela, na Praça. Apagada enquanto a Marta não chega; acesa quando ela se muda. A luz que treme é do jogo.

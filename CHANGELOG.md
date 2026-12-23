@@ -24,7 +24,7 @@
 - O Rito do Alívio também apaga a Marta.
 - **Arte, voz e sons próprios (dev, 23/12):** uns trinta anos, braço de cristal emendado com ouro, manto de lascas. Ela tem **forja**: na Mina, uma roda de fogo e uma laje de cristal; na Praça, um abrigo com bigorna, tina, armas quebradas e âmbar, e a lanterna no gancho.
 - Longe do jogador ela **martela**, com faísca e som que se ouve antes de vê-la; ao chegar perto ela para, vira-se e conversa. A Lasca de Eco tem som próprio ao ser pega.
-- Falta só a fornalha (MF1, `docs/05_ai_handoffs/prompts_marta.md`).
+- **Fornalha (dev, 23/12):** apagada e sem dono na Praça desde o começo; acende quando a Marta se muda para lá.
 
 ### Diretrizes Hollow Knight: o que ainda faltava (23/12)
 - **Silêncio nos segredos** (10.4): dentro de toda câmara atrás de parede falsa a música some devagar e volta na saída, de onde estava.
