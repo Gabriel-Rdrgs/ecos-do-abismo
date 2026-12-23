@@ -20,8 +20,8 @@ const LOGOS: Array[Texture2D] = [preload("res://assets/ui/titulo/logo_empilhado.
 const LOGO_RECTS: Array[Rect2] = [Rect2(0.03, 0.05, 0.296, 0.31), Rect2(0.26, 0.775, 0.48, 0.125)]
 const MENU_RECTS: Array[Rect2] = [Rect2(0.041, 0.55, 0.26, 0.40), Rect2(0.05, 0.905, 0.90, 0.06)]
 
-## A capa em uso. Provisório, até o dev escolher: F2 troca, só ao rodar pelo editor.
-static var cover: TitleCover.Kind = TitleCover.Kind.AGUA
+## A água abre o jogo; o cálice só para quem já viu o fim (GameEnding).
+var cover: TitleCover.Kind = TitleCover.Kind.AGUA
 
 ## Primeira cena ao apertar "Novo jogo": a intro, que leva à sala 0.
 @export_file("*.tscn") var first_scene: String = "res://scenes/cutscenes/intro.tscn"
@@ -58,8 +58,11 @@ func _ready() -> void:
 	menu_box.add_child(_extras_button)
 	menu_box.move_child(_extras_button, credits_button.get_index())
 
+	if GameEnding.was_seen():
+		cover = TitleCover.Kind.CALICE
 	_style_menu()
-	_apply_cover()
+	_apply_cover(GameEnding.just_seen)
+	GameEnding.just_seen = false
 	_refresh_menu_visibility()
 	MenuButtons.setup(_buttons())
 	continue_button.pressed.connect(_fade_out_then.bind(_continue_last_slot))
@@ -100,6 +103,7 @@ func _on_language_pressed() -> void:
 	get_tree().reload_current_scene()
 
 func _unhandled_input(event: InputEvent) -> void:
+	# F2: espiar a outra capa (só ao rodar pelo editor; a versão exportada não tem)
 	if OS.is_debug_build() and event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_F2:
 		cover = (int(cover) + 1) % TitleCover.Kind.size() as TitleCover.Kind
 		_style_menu()

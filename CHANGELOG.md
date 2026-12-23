@@ -18,7 +18,7 @@
 - O jogo não ensina: ao tentar equipar sem espaço, o 1º aperto avisa e o 2º força. O espaço extra aparece laranja e partido, e a moldura da barra de vida racha. Tirou a Memória, tudo volta.
 
 ### Capa da tela inicial (23/12)
-- Duas pinturas do dev, tratadas e vivas (`TitleCover`): **a água** (a cidade se acende no reflexo) e **o cálice** (a luz enche a taça entre os dois rostos). O dev ainda vai escolher; no editor, **F2** troca de uma para a outra.
+- Duas pinturas do dev, tratadas e vivas (`TitleCover`): **a água** (a cidade se acende no reflexo) e **o cálice** (a luz enche a taça entre os dois rostos). A água abre o jogo; o cálice aparece **só para quem terminou** (`GameEnding`, vale para todos os saves). No editor, **F2** espia a outra.
 - Letreiro novo (Cormorant SC, gasto e rachado; na água, em negrito, com o céu mais escuro atrás) e menu só de letra, sem placas: em coluna na água, em linha no pé do cálice.
 - Pôsteres 2560 x 1440 para a loja: `assets/source/titulo/poster_agua.jpg` e `poster_calice.jpg`.
 

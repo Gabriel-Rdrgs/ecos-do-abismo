@@ -2,7 +2,7 @@ extends TextureRect
 class_name TitleCover
 
 ## A pintura da tela inicial, viva: shader title_cover (água, névoa, luz que respira), poeira de luz e o deslize leve com o
-## mouse. Duas capas à escolha do dev (23/12): AGUA (CP1) e CALICE (CP2). Arte: tools/art/build_capas.py.
+## mouse. Duas capas (dev, 23/12): AGUA (CP1) abre o jogo; CALICE (CP2) só depois do fim. Arte: tools/art/build_capas.py.
 
 enum Kind { AGUA, CALICE }
 

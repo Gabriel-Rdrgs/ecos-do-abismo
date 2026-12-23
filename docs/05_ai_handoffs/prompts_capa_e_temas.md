@@ -5,8 +5,8 @@ encontram: o tema do Eco nasce como a **música da tela inicial**.
 
 # 1. Capa
 
-**Chegaram (23/12):** CP1 e CP2, tratadas por `tools/art/build_capas.py` e no jogo. Falta o dev escolher (F2 na tela inicial troca).
-Ideia em aberto: usar as duas, com o cálice aparecendo só para quem terminou o jogo.
+**Chegaram (23/12):** CP1 e CP2, tratadas por `tools/art/build_capas.py` e no jogo. **Decisão do dev:** a água abre o jogo; o cálice
+aparece só para quem terminou. Por isso o pôster do cálice é **segredo**: não usar na loja, no site nem no trailer.
 
 **Como gerar:** uma conversa para cada ideia. Anexe `assets/source/ecovagante_referencia_01.jpg` (o Vagante) e
 `assets/source/ruinas_estatua_01.jpg` (um Colosso). Faça 3 ou 4 versões de cada uma e me mande as que mais gostar.

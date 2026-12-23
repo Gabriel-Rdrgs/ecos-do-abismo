@@ -711,4 +711,4 @@ Conexão feita em `test_level.gd` via `hud.connect_to_player(player)`.
 
 ## Tela inicial (23/12)
 - `TitleScreen` (`scripts/ui/title_screen.gd`) cuida do menu; `TitleCover` (`scripts/ui/title_cover.gd`, nó `Background`) cuida da pintura: shader `title_cover.gdshader` + mapa `capa_<nome>_mapa.png` (R profundidade, G luz, B água/névoa), poeira e deslize com o mouse.
-- `TitleScreen.cover` escolhe a capa (AGUA ou CALICE); `LOGO_RECTS` e `MENU_RECTS` dizem onde ficam o letreiro e o menu em cada uma. O F2 é provisório (só em build de debug).
+- `TitleScreen.cover`: AGUA, ou CALICE se `GameEnding.was_seen()` (`scripts/systems/game_ending.gd`, grava em `user://fim.cfg`, fora dos slots). A cena final do jogo deve chamar `GameEnding.mark_seen()` e voltar ao título; o fim da demo não. `LOGO_RECTS` e `MENU_RECTS` dizem onde ficam o letreiro e o menu em cada uma. F2 espia a outra capa (só em build de debug). Teste: `tests/title_cover_check.gd`.
