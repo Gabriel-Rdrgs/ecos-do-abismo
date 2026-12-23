@@ -126,7 +126,9 @@ func _run() -> void:
 		w_s2.set("secret_rect", Rect2i(49, -7, 3, 3))
 	deco("deco_coluna_quebrada.png", cx(36), fy(4))
 	eco_deposit("DepositoEcoS2", cx(9), fy(4))
-	finish("ruinas_02_escadaria.tscn", 48, fy(-25), fy(12))
+	# Lasca de Eco (Marta): nicho no alto da parede da direita, à vista do patamar do 1º Oco. Só com a Garra (volta depois).
+	echo_shard_niche("LascaDeEco", 48, -22, 3, 2, [48, -20, -14])
+	finish("ruinas_02_escadaria.tscn", 48, fy(-25), fy(12), cx(51) + 16.0)
 
 	# 3. Âncora do Limiar (2 x 2 telas): a Âncora no santuário de baixo; logo depois, o fosso de espinhos
 	#    largo demais para pular: ensina o golpe para baixo (pogo), perto da Âncora. Depois uma colunata
@@ -303,6 +305,8 @@ func _run() -> void:
 	deco("deco_cristais.png", cx(9), fy(-12))
 	hang("deco_estandarte.png", cx(20), fy(-36))
 	hang("deco_estandarte.png", cx(40), fy(-36))
+	# Lasca de Eco (Marta): nicho na parede da direita do salão do meio; sobe-se com a Garra, do beiral de cima.
+	echo_shard_niche("LascaDeEco", 44, -27, 3, 2, [44, -25, -19])
 	finish("ruinas_06_galeria.tscn", 44, fy(-37), fy(9), cx(49))
 
 	# 7. Âncora do Colosso (2,7 x 2 telas): a segunda Âncora e três fossos de espinhos no nível do chão, largos
@@ -508,23 +512,6 @@ func buried_deco(file: String, x: float, floor_y: float, scale: float, visible_f
 	s.scale = Vector2(scale, scale)
 	s.modulate = Color(0.74, 0.8, 0.85, 0.85)
 	own(s, parent)
-
-## Parede lisa (só a Garra sobe), feita para as Cavernas: os tiles continuam sólidos e um CavernasTileArt
-## ("lisa", grupo `parede_lisa`) desenha as lajes de mármore com riscos de garra por cima. Coluna `c`, linhas r0..r1.
-func smooth_wall(c: int, r0: int, r1: int) -> void:
-	var art := Node2D.new()
-	art.name = "TravaLisa"
-	art.set_script(load("res://scripts/world/cavernas_tile_art.gd"))
-	art.position = Vector2(0, 11)
-	own(art, room)
-	art.set("kind", "lisa")
-	art.set("smooth_sheet", load("res://assets/tilesets/ruinas/ruinas_parede_lisa.png")) # mármore do templo
-	art.set("smooth_tint", Color(0.6, 0.6, 0.63)) # perto da alvenaria do Salão
-	art.set("smooth_scratches", load("res://assets/tilesets/ruinas/ruinas_parede_lisa_riscos.png")) # só os riscos
-	var list: Array[Vector2i] = []
-	for r in range(r0, r1 + 1):
-		list.append(Vector2i(c, r))
-	art.set("cells", list)
 
 ## Cristal grosso (letra "X" do mapa; só a Investida quebra): a mesma arte das Cavernas, para a trava ter sempre a mesma cara.
 func crystal_lock(c: int, r0: int, r1: int) -> void:

@@ -79,6 +79,8 @@ func _read_room(scene: String) -> Dictionary:
 	var room: Node = (load(scene) as PackedScene).instantiate()
 	var cam := room.get_node("GameCamera") as Camera2D
 	var limits := Rect2(cam.limit_left, cam.limit_top, cam.limit_right - cam.limit_left, cam.limit_bottom - cam.limit_top)
+	var trim: Vector2 = room.get_meta("map_trim", Vector2.ZERO) # (esquerda, direita): um nicho que não entra no desenho do mapa
+	limits = limits.grow_individual(-trim.x, 0, -trim.y, 0)
 	var terrain := room.get_node("Terrain") as TileMapLayer
 	var used := terrain.get_used_rect()
 	var cells := PackedByteArray()

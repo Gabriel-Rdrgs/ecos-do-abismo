@@ -48,7 +48,10 @@ func _run() -> void:
 	deco("deco_entulho.png", cx(4), fy(4))
 	lampiao(cx(21), fy(-23))
 	velas(cx(2), fy(-36))
-	finish("santuario_01_escada.tscn", 24, fy(-40.5), fy(8))
+	# Lasca de Eco (Marta): nicho na parede da esquerda, em cima do beiral do andar 1. Só com a Garra (volta depois).
+	echo_shard_niche("LascaDeEco", -3, -12, 3, 2, [-1, -10, -6])
+	room.set_meta("map_trim", Vector2(80, 0)) # o nicho invadiria a arena das Ruínas no mapa do mundo
+	finish("santuario_01_escada.tscn", 24, fy(-40.5), fy(8), -1.0, cx(-3) - 16.0)
 
 	# S2. Praça da Âncora (5 x 1,8 telas): a Âncora principal aos pés de um Colosso sentado (a cena das
 	#     Ruínas: degraus à direita, é a escada do meio). Ponte de vigas entre os terraços passando pela
@@ -97,7 +100,8 @@ func _run() -> void:
 	own(candles, room.get_node("Decor"))
 	npc_spot("LugarElowen", &"elowen", "leitoril", 20, 12)
 	npc_spot("LugarCartografo", &"cartografo", "banca", 104, 24)
-	npc_spot("LugarReservado", &"", "", 92, 12)
+	npc_spot("LugarMarta", &"marta", "", 92, 12) # o 4º lugar: a lanterna acende quando a Marta chega da Mina
+	room.get_node("Decor/LugarMarta").set("needs_flag", "marta_diapasao_de_cristal")
 	lore_stone("estela_santuario", cx(46), fy(24))
 	for c: int in [12, 24, 36, 86, 98, 110]:
 		pillar(cx(c), fy(24), fy(14)) # arcos sob os terraços
@@ -288,14 +292,14 @@ func fireflies(center: Vector2, size: Vector2, n := 10) -> void:
 	f.set("count", n)
 
 ## Fecha a sala: antes, os estandartes ganham o balanço do vento (SantuarioSway).
-func finish(file: String, w: int, limit_top: float, limit_bottom: float, limit_right := -1.0) -> void:
+func finish(file: String, w: int, limit_top: float, limit_bottom: float, limit_right := -1.0, limit_left := -32.0) -> void:
 	for d: Node in room.get_node("Decor").get_children():
 		if d.name.begins_with("PenduradoDecoEstandarte"):
 			var sway := Node2D.new()
 			sway.name = "Balanco"
 			sway.set_script(load("res://scripts/world/santuario_sway.gd"))
 			own(sway, d)
-	super.finish(file, w, limit_top, limit_bottom, limit_right)
+	super.finish(file, w, limit_top, limit_bottom, limit_right, limit_left)
 
 func _flames(sprite: Sprite2D, pts: PackedVector2Array, height: float, glow: float) -> Node2D:
 	var f := Node2D.new()

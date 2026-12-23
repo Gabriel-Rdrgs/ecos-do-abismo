@@ -47,7 +47,10 @@ func _run() -> void:
 	crystals([[58, 22, false], [86, 14, false], [36, 1, true], [70, 1, true], [6, -9, false]])
 	eco_deposit("DepositoEcoK1", mx(64), fy(22), "cristal_pequeno.png")
 	_entrance_portal("PortalDoSantuario", -56.0, fy(10), -1)
-	finish("cavernas_01_galeria.tscn", 96, fy(-12.5), fy(25.5))
+	# Lasca de Eco (Marta): nicho em cima da porta da Mina, guardado pelo Prisma. Só com a Garra.
+	echo_shard_niche("LascaDeEco", 96, 2, 3, 2)
+	room.set_meta("map_trim", Vector2(0, 80)) # o nicho invadiria a K5 no mapa do mundo
+	finish("cavernas_01_galeria.tscn", 96, fy(-12.5), fy(25.5), cx(99) + 16.0)
 
 	# K2. Mina dos Lapidários: arena do Lapidário. A luta começa quando o Vagante desce; a porta da esquerda
 	#     tranca (cristal) até ele cair. Vencido: o portão do K3 se desfaz e o túmulo das Lâminas se descobre
@@ -70,6 +73,10 @@ func _run() -> void:
 	deco("mina_minerio.png", mx(58), fy(18))
 	hang("mina_lanterna.png", mx(20), fy(0))
 	hang("mina_lanterna.png", mx(52), fy(0))
+	# Marta, a Afinadora (npcs_interativos.md 1.5): aparece depois do Lapidário; com o diapasão entregue, muda-se para a Praça.
+	npc_spot("LugarMarta", &"marta", "", 34, 18)
+	room.get_node("Decor/LugarMarta").set("needs_flag", "lapidario_vencido")
+	room.get_node("Decor/LugarMarta").set("gone_flag", "marta_diapasao_de_cristal")
 	finish("cavernas_02_mina.tscn", 72, fy(-0.5), fy(20)) # fy(20): não invade a K5 no mapa do mundo
 
 	# K3. Poço Cristalino: a Âncora do braço de cima (atrás do portão do Lapidário). As paredes lisas sobem até
@@ -90,6 +97,12 @@ func _run() -> void:
 	# Três Batidas (Fase 7D): na parede da prateleira alta (linha -38, só com a Garra). A câmera mostra mais rocha à
 	# direita para o nicho caber na tela
 	knocking_wall("cavernas_poco", Rect2i(32, -41, 1, 3), Rect2i(33, -41, 3, 3), -1)
+	# O diapasão da Marta (npcs_interativos.md 1.5): nicho no alto da parede direita, ao lado da boca do Arquivo. Só com a Garra.
+	niche_back(32, -50, 4, 3)
+	var fork := scroll("DiapasaoDaMarta", "diapasao_de_cristal", 34, -47)
+	fork.set("title", "Diapasão de Cristal")
+	fork.set("subtitle", "No cabo, um nome riscado: Marta")
+	fork.set("art", load("res://assets/ui/objetos/icone_diapasao_de_cristal.png"))
 	finish("cavernas_03_poco.tscn", 32, fy(-50.5), fy(9.5), cx(37))
 
 	# K4. Laboratório: o cruzamento do braço de baixo, com a Âncora (dev, 22/12) que serve aos dois chefes.
@@ -162,6 +175,11 @@ func _run() -> void:
 	# Golem Espelhado (elite; proposta_elites.md, seção 3): guarda o beco. A maça dele também abre a parede.
 	inst(ENEMY + "cavernas_golem_espelhado.tscn", room.get_node("Enemies"), "GolemEspelhado", Vector2(mx(10), fy(14)))
 	memory("SedeDaLamina", "sede_da_lamina", 1, 14)
+	# Lasca Pura (Marta, +5): só sai de chefe opcional. Aparece no posto do Golem Espelhado quando ele cai (ou já caiu, em saves antigos).
+	var pure := echo_shard("LascaPura", mx(8), fy(14))
+	pure.set("item_id", "lasca_pura")
+	pure.set("needs_flag", "golem_espelhado_vencido")
+	pure.set("guard_path", pure.get_path_to(room.get_node("Enemies/GolemEspelhado")))
 	# Coração de Eco (dev, 22/12): no alto da direita. Vigas e lajes até a linha 3, um cristal que cai em cima da última e, no fim,
 	# 6 tiles de vão (só com pulo + dash) até o nicho dentro do bloco do teto espelhado. Quem erra cai no salão.
 	falling_crystal(64, -2)
@@ -173,10 +191,12 @@ func _run() -> void:
 	# K7. Coração Refletido: arena do Cristal Vivo. Cai-se pelo canto direito; a parede lisa da direita sobe
 	#     até a saída (só com a Garra, ganha aqui). Quatro pilares de cristal: cobertura contra o feixe.
 	begin_room("Cavernas07Coracao", "07_coracao.txt")
-	shaft_up(52, 55, -6, "cavernas_05_criptas.tscn", "do_coracao", "das_criptas")
+	shaft_up(52, 55, -7, "cavernas_05_criptas.tscn", "do_coracao", "das_criptas")
 	pillars()
 	crystals([[4, 16, false], [12, 0, true], [40, 0, true]])
 	boss_reward()
+	# Lasca de Eco (Marta): a meio da subida, na parede da frente: a 1ª coisa que a Garra alcança.
+	echo_shard_niche("LascaDeEco", 49, -4, 3, 3) # acima do vão a pedra não é lisa: quem passa do ponto cai para dentro
 	finish("cavernas_07_coracao.tscn", 56, fy(-8), fy(19.5))
 
 	# K8. Descida Fria: patamares presos às paredes, alternando os lados (cada queda leva só ao patamar de
@@ -425,7 +445,7 @@ func boss_reward() -> void:
 	var glow := Node2D.new()
 	glow.name = "LuzDaQueda"
 	own(glow, room)
-	for strip: Array in [[cx(52), fy(-8), fy(0)], [cx(56) - 6, fy(-8), fy(16)]]:
+	for strip: Array in [[cx(52), fy(-1), fy(0)], [cx(56) - 6, fy(-8), fy(16)]]:
 		var poly := Polygon2D.new()
 		poly.color = Color(0.45, 0.95, 0.9, 0.35)
 		poly.polygon = PackedVector2Array([Vector2(strip[0], strip[1]), Vector2(strip[0] + 6, strip[1]),

@@ -185,7 +185,9 @@ func _run() -> void:
 	lit_candles(mx(25) - 4.0, fy(5))
 	warm_light(Vector2(cx(23), fy(5) - 40.0), 110.0, 0.3)
 	door_voice("VozDoConfessionario", 30, 20, "vila_confessionario", "vila_confessionario_depois", "carrasco_vencido")
-	finish("vila_03_capela.tscn", 72, fy(-1.5), fy(23)) # fy(23): sem pisar no Porão no mapa (18/12)
+	# Lasca de Eco (Marta): nicho no alto da nave, em cima da porta da direita. Só com a Garra (volta depois).
+	echo_shard_niche("LascaDeEco", 70, 7, 3, 2, [70, 9, 15], Color(0.46, 0.44, 0.43))
+	finish("vila_03_capela.tscn", 72, fy(-1.5), fy(23), cx(73) + 16.0) # fy(23): sem pisar no Porão no mapa (18/12)
 
 	# V4. Porão do Coletor (3 x 1,2 telas + poço): chega-se pela escada da casa do Coletor no patamar do alto do
 	#     poço (col. 64–69, chão 5) e desce-se pelo poço (col. 60–63) até a antessala. Arena (col. 8–49)

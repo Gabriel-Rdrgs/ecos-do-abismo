@@ -522,9 +522,10 @@ func calamo_paper(area: String, c: int, floor_row: int) -> void:
 	n.set("seed_value", c + floor_row)
 
 ## Pergaminho no chão (ScrollPickup): marca `flag` na história ao ser pego.
-func scroll(node_name: String, flag: String, c: int, floor_row: int) -> void:
+func scroll(node_name: String, flag: String, c: int, floor_row: int) -> Node:
 	var s := inst("res://scenes/world/scroll_pickup.tscn", room.get_node("Items"), node_name, Vector2(mx(c), fy(floor_row) - 16))
 	s.set("flag_id", flag)
+	return s
 
 ## Marca de trilha da Lira (LiraMark): origem no chão `floor_y`, risco `height` px acima, flecha em graus.
 func lira_mark(flag: String, x: float, floor_y: float, angle: float, height := 40.0, zone_width := 120.0) -> void:
@@ -546,7 +547,7 @@ func side_door(exit_name: String, entry_id: String, right: bool, w: int, f: int,
 ## limit_right: borda direita da câmera (padrão: 1 tile depois da sala).
 ## Para gerar só algumas salas (as outras ficam como estão), passe os arquivos na variável ONLY_ROOMS:
 ##     ONLY_ROOMS=ruinas_03_limiar.tscn,ruinas_07_ancora_colosso.tscn godot --headless --path . -s res://tools/levels/build_ruinas_v2.gd
-func finish(file: String, w: int, limit_top: float, limit_bottom: float, limit_right := -1.0) -> void:
+func finish(file: String, w: int, limit_top: float, limit_bottom: float, limit_right := -1.0, limit_left := -32.0) -> void:
 	var spawn := spawn_point()
 	var sp := Marker2D.new()
 	sp.name = "PlayerSpawn"
@@ -561,7 +562,7 @@ func finish(file: String, w: int, limit_top: float, limit_bottom: float, limit_r
 		room.get_node("Backdrop").set("fog_amount", fog_back)
 	inst("res://scenes/ui/hud.tscn", room, "HUD", Vector2.ZERO)
 	var cam: Camera2D = inst("res://scenes/world/game_camera.tscn", room, "GameCamera", spawn)
-	cam.limit_left = -32
+	cam.limit_left = int(limit_left)
 	cam.limit_right = int(cx(w) + 32) if limit_right < 0.0 else int(limit_right)
 	cam.limit_top = int(limit_top)
 	cam.limit_bottom = int(limit_bottom)
@@ -641,3 +642,32 @@ func last_echo(echo_id: String, facing: int) -> void:
 	var echo := room.get_node("Items/UltimoEco1")
 	echo.set("echo_id", echo_id)
 	echo.set("facing", facing)
+
+## Parede lisa (só a Garra sobe), feita para as Cavernas: os tiles continuam sólidos e um CavernasTileArt
+## ("lisa", grupo `parede_lisa`) desenha as lajes de mármore com riscos de garra por cima. Coluna `c`, linhas r0..r1.
+func smooth_wall(c: int, r0: int, r1: int, tint := Color(0.6, 0.6, 0.63)) -> void:
+	var art := Node2D.new()
+	art.name = "TravaLisa"
+	art.set_script(load("res://scripts/world/cavernas_tile_art.gd"))
+	art.position = Vector2(0, 11)
+	own(art, room)
+	art.set("kind", "lisa")
+	art.set("smooth_sheet", load("res://assets/tilesets/ruinas/ruinas_parede_lisa.png")) # mármore do templo
+	art.set("smooth_tint", tint) # o padrão combina com a alvenaria das Ruínas
+	art.set("smooth_scratches", load("res://assets/tilesets/ruinas/ruinas_parede_lisa_riscos.png")) # só os riscos
+	var list: Array[Vector2i] = []
+	for r in range(r0, r1 + 1):
+		list.append(Vector2i(c, r))
+	art.set("cells", list)
+
+## Nicho com uma Lasca de Eco (Marta, npcs_interativos.md 1.5): fundo escuro do vão `w` x `h` (já aberto no mapa .txt), a Lasca no
+## chão dele e, com `smooth` = [coluna, linha de cima, linha de baixo], a parede lisa por onde se sobe. Nas Cavernas a lisa vem da letra L.
+func echo_shard_niche(node_name: String, c: int, r: int, w: int, h: int, smooth: Array = [], tint := Color(0.6, 0.6, 0.63)) -> Node:
+	niche_back(c, r, w, h)
+	if not smooth.is_empty():
+		smooth_wall(smooth[0], smooth[1], smooth[2], tint)
+	return echo_shard(node_name, mx(c + w / 2), fy(r + h))
+
+## Lasca de Eco (EchoShard) com a base em (x, floor_y). O nome do nó vai para o save: não mude depois de publicado.
+func echo_shard(node_name: String, x: float, floor_y: float) -> Node:
+	return inst("res://scenes/world/echo_shard.tscn", room.get_node("Items"), node_name, Vector2(x, floor_y - 22.0))
