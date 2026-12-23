@@ -353,6 +353,7 @@ func _check_reward() -> void:
 	check(FileAccess.get_file_as_string(SAVE).contains("\"garra\""), "Garra: vai no save")
 	var started := false
 	var vision_quiet := false
+	var vision_music := false
 	var audio: Node = root.get_node("AudioManager")
 	for i in 60 * 40:
 		await _tick_paused()
@@ -360,10 +361,13 @@ func _check_reward() -> void:
 			started = true
 		if paused and started and audio.call("ambience_id") == &"":
 			vision_quiet = true
+		if paused and audio.call("music_id") == &"visao_cavernas":
+			vision_music = true
 		if started and not paused and not bool(p.get("transition").get("is_active")):
 			break
 	check(started, "Visão das Cavernas: toca depois da cerimônia da Garra")
 	check(not paused and not bool(p.get("transition").get("is_active")), "Visão das Cavernas: no fim o controle volta")
+	check(vision_music, "Visão das Cavernas: a música dela toca ao fundo")
 	check(vision_quiet, "Visão das Cavernas: o ambiente da sala se cala durante ela")
 	check(audio.call("music_id") == &"cavernas", "Visão das Cavernas: no fim volta a música da área")
 	check(audio.call("ambience_id") != &"", "Visão das Cavernas: no fim volta o ambiente da sala")

@@ -17,6 +17,7 @@ import subprocess
 import sys
 
 import numpy as np
+from scipy.signal import butter, sosfilt
 
 SR = 44100
 ROOT = os.path.join(os.path.dirname(__file__), "..", "..")
@@ -65,11 +66,12 @@ TRACKS: dict[str, dict] = {
     # 102 s é o mais parecido com o de 38 s (64 batidas depois), e o final que some (111 s em diante) fica nos Extras.
     "titulo_sino_de_ferro": {"src": "M9_titulo_Iron_Toll_in_the_Twilight.mp3", "end": 102.0, "loop": 38.0,
                              "xfade": 3.0, "mode": "head"},
-    # M11 Visão das Cavernas (3ª tentativa, sem laço), 60 s em Lá menor. A cena tem ~23 s: começa num respiro (22,0 s), cresce
-    # até o auge no quadro em que o cristal cresce (11-17 s da cena) e pula de 38,8 para 52,8 s (a frase se repete quase igual
-    # 14 s depois), para o final que se desfaz cair em "Ainda está guardando." (17-23 s).
-    "visao_cavernas": {"src": "M11_visao_cavernas_v3_When_Stone_Meets_Glass.mp3", "start": 22.0, "end": 58.4,
-                       "cut": (38.8, 52.8), "xfade": 0.5, "env": [(0.0, -12.0), (0.6, 0.0), (21.4, 0.0), (22.4, -60.0)]},
+    # M11 Visão das Cavernas (3ª tentativa, sem laço), 60 s, quase a duração da visão: toca inteira, sem emendas, bem ao fundo e
+    # abafada. Some no instante em que o fio é cortado (7,2 s) e só volta com o cristal na prateleira; cresce com ele, recua na
+    # garra e se desfaz sozinha na frase do fim. Mudou o tempo dos planos em direct_visao_cavernas.gd, acerte os pontos aqui.
+    "visao_cavernas": {"src": "M11_visao_cavernas_v3_When_Stone_Meets_Glass.mp3", "lowpass": 2400.0,
+                       "env": [(0.0, -8.0), (3.0, 0.0), (7.15, 0.0), (7.3, -60.0), (16.5, -60.0), (17.5, -20.0), (21.0, 0.0), (34.5, 0.0),
+                               (39.0, 5.0), (39.5, -8.0), (44.0, -6.0), (47.0, 1.0)]},
     # M12 Ruínas, ~65 BPM, textura sem picos: o trecho em 129,6 s é o mais parecido com o de 56,85 s (72,75 s depois).
     # A introdução (0 → 56,85 s) toca uma vez; o final que some (146 s em diante) fica nos Extras.
     "ruinas_onde_gigantes_dormiam": {"src": "M12_ruinas_Where_Giants_Slept.mp3", "end": 129.6, "loop": 56.85,
@@ -170,6 +172,8 @@ def main() -> None:
                 y = cut_middle(x, start, end, tr["cut"], float(tr["xfade"]))
             if tr.get("env"):
                 y = apply_env(y, tr["env"])
+            if tr.get("lowpass"):
+                y = sosfilt(butter(2, float(tr["lowpass"]), fs=SR, output="sos"), y, axis=0)
             if tr.get("pad"):
                 y = np.concatenate([np.zeros((int(float(tr["pad"]) * SR), 2)), y])
             print(f"{name}: {len(y) / SR:.2f} s, sem laço")

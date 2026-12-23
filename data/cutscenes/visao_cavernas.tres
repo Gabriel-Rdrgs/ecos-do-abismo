@@ -74,7 +74,7 @@ cues = Array[ExtResource("3_rg6a4")]([SubResource("Resource_lhrdg")])
 
 [sub_resource type="Resource" id="Resource_efmv2"]
 script = ExtResource("3_rg6a4")
-at = 6.05
+at = 5.85
 sound = &"licao_lamina_cai"
 
 [sub_resource type="Resource" id="Resource_sva8j"]
@@ -88,7 +88,7 @@ video = ExtResource("8_b3noi")
 [sub_resource type="Resource" id="Resource_76e0e"]
 script = ExtResource("2_clme3")
 layers = Array[ExtResource("4_rgsc1")]([SubResource("Resource_sva8j")])
-duration = 8.0
+duration = 7.6
 line_times = PackedFloat32Array()
 zoom_to = 1.03
 parallax = 0.0
@@ -149,27 +149,30 @@ cues = Array[ExtResource("3_rg6a4")]([SubResource("Resource_s6qip"), SubResource
 
 [sub_resource type="Resource" id="Resource_me854"]
 script = ExtResource("3_rg6a4")
-at = 0.5
+at = 0.7
 sound = &"licao_corte"
-volume = -3.0
+volume = -2.0
+punch = 0.004
 
 [sub_resource type="Resource" id="Resource_5h7da"]
 script = ExtResource("3_rg6a4")
-at = 2.6
-sound = &"abertura_rachadura"
-volume = -14.0
+at = 2.1
+sound = &"licao_corte"
+volume = -3.0
+punch = 0.004
 
 [sub_resource type="Resource" id="Resource_sexgj"]
 script = ExtResource("3_rg6a4")
-at = 5.0
+at = 5.5
 sound = &"abertura_suspiro"
 volume = -10.0
 
 [sub_resource type="Resource" id="Resource_vxxf1"]
 script = ExtResource("3_rg6a4")
-at = 8.2
+at = 7.9
 sound = &"licao_corte"
-volume = -5.0
+volume = -2.0
+punch = 0.006
 
 [sub_resource type="Resource" id="Resource_6vti8"]
 script = ExtResource("4_rgsc1")
@@ -182,12 +185,12 @@ video = ExtResource("10_mw836")
 [sub_resource type="Resource" id="Resource_ykb1d"]
 script = ExtResource("2_clme3")
 layers = Array[ExtResource("4_rgsc1")]([SubResource("Resource_6vti8")])
-duration = 8.8
+duration = 9.2
 line_times = PackedFloat32Array()
 zoom_to = 1.03
 parallax = 0.0
 transition = 0
-transition_time = 1.0
+transition_time = 0.3
 cues = Array[ExtResource("3_rg6a4")]([SubResource("Resource_me854"), SubResource("Resource_5h7da"), SubResource("Resource_sexgj"), SubResource("Resource_vxxf1")])
 
 [sub_resource type="Resource" id="Resource_sooh3"]
@@ -354,3 +357,4 @@ script = ExtResource("1_hjlxm")
 id = "visao_cavernas"
 shots = Array[ExtResource("2_clme3")]([SubResource("Resource_7k6u6"), SubResource("Resource_gbn4e"), SubResource("Resource_76e0e"), SubResource("Resource_wvi2k"), SubResource("Resource_ykb1d"), SubResource("Resource_ixw8p"), SubResource("Resource_satbj"), SubResource("Resource_2dfgm")])
 fade_out = 1.4
+music = &"visao_cavernas"

@@ -9,6 +9,7 @@ func _initialize() -> void:
 	var data := CutsceneData.new()
 	data.id = "visao_cavernas"
 	data.fade_out = 1.4
+	data.music = &"visao_cavernas" # bem ao fundo; os silêncios dela estão em tools/audio/build_music.py
 	data.shots = [_licao(), _fio(), _esqueceu(), _prateleira(), _lapidario(), _cresce(), _mao(), _riscos()]
 	print("visao_cavernas: ", error_string(ResourceSaver.save(data, "res://data/cutscenes/visao_cavernas.tres")))
 	quit()
@@ -21,9 +22,9 @@ func _licao() -> CutsceneShot:
 func _fio() -> CutsceneShot:
 	return _shot(3.0, [_film("c7_fio")], [[1.13, &"licao_fio", 0.0]], 0.15)
 
-## As mesmas mãos, o mesmo quadro: os dedos não sabem mais.
+## As mesmas mãos, o mesmo quadro: os dedos não sabem mais. Tudo se apaga antes da queda: o tinido vem no escuro.
 func _esqueceu() -> CutsceneShot:
-	return _shot(8.0, [_film("c2_esqueceu")], [[6.05, &"licao_lamina_cai", 0.0]], 0.9)
+	return _shot(7.6, [_film("c2_esqueceu")], [[5.85, &"licao_lamina_cai", 0.0]], 0.9)
 
 ## Mais um na prateleira. Só esse continua batendo.
 func _prateleira() -> CutsceneShot:
@@ -35,10 +36,10 @@ func _prateleira() -> CutsceneShot:
 	s.ambience_volume = -10.0
 	return s
 
-## Ele ainda corrige o corte de quem não está mais ali.
+## Só os cortes acendem a cena. Entre eles, a mão procura a dela e se fecha no vazio.
 func _lapidario() -> CutsceneShot:
-	return _shot(8.8, [_film("c4_lapidario")], [[0.5, &"licao_corte", -3.0], [2.6, &"abertura_rachadura", -14.0], [5.0, &"abertura_suspiro", -10.0],
-		[8.2, &"licao_corte", -5.0]], 1.0)
+	return _shot(9.2, [_film("c4_lapidario")], [[0.7, &"licao_corte", -2.0, {"punch": 0.004}], [2.1, &"licao_corte", -3.0, {"punch": 0.004}],
+		[5.5, &"abertura_suspiro", -10.0], [7.9, &"licao_corte", -2.0, {"punch": 0.006}]], 0.3)
 
 ## O cristal dela cresce aos trancos e engole a sala.
 func _cresce() -> CutsceneShot:
