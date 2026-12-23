@@ -293,7 +293,7 @@ Uma fase por sessão, nesta ordem. Fases 1 e 2: bateria completa antes do commit
 - [x] Intro trocada pela abertura sem texto, com o "Desperte." e o despertar da sala 0 saindo do escuro (22/12)
 - [x] Dev: ver a abertura com os 6 vídeos e os sons novos e decidir se troca a intro (F1–F10 suspensas)
 - [ ] Cutscenes, parte 2: dev gera F1–F10 (arte) e Q1–Q13 (sons); o agente integra
-- [ ] Cutscenes, parte 3: cenas dentro da sala (aprovada, 23/12), uma por vez: [x] Guardião; [x] entrada da visão das Ruínas; [ ] Carrasco; [ ] Cristal Vivo; [ ] chegada às áreas
+- [ ] Cutscenes, parte 3: cenas dentro da sala (aprovada, 23/12), uma por vez: [x] Guardião; [x] entrada da visão das Ruínas; [x] Carrasco; [ ] Cristal Vivo; [ ] chegada às áreas
 - [x] Dev aprovou a cena do Guardião e o texto novo dele (23/12)
 - [ ] Demo no itch.io: [x] créditos, textos, capa e capturas (`docs/04_production/itch/`); [ ] dev: licenças da ElevenLabs e do Google; [x] fim da demo depois da visão das Cavernas; [x] site animado (`site/`); [ ] dev: publicar o site e pôr o link em `site/config.js`; [x] versão em inglês (falta a leitura do dev e de um falante nativo); [ ] testar o `.exe` em outro computador; [ ] publicar
 - [ ] Testar o recuo de lado ao acertar golpes no ar (ideia da 1.13)

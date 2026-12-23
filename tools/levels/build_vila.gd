@@ -380,6 +380,18 @@ func carrasco_arena(gate_c0: int, gate_c1: int, stone_c0: int, stone_c1: int, ke
 	own(drop, room)
 	drop.set("boss", boss)
 	drop.set("pickup", key)
+	# a cena da morte: a corrente se arrasta, ele vira cinza e só então a grade sobe e a chave aparece
+	var farewell := Node2D.new()
+	farewell.name = "DespedidaDoCarrasco"
+	farewell.set_script(load("res://scripts/world/carrasco_farewell.gd"))
+	own(farewell, room)
+	farewell.set("boss", boss)
+	farewell.set("floor_y", fy(floor_row))
+	farewell.set("arena_x", Vector2(cx(stone_c1 + 1), cx(gate_c0)))
+	for n: String in ["PortaoDaArena", "PortaoDaPedra"]:
+		room.get_node(n).set("farewell", farewell)
+	drop.set("farewell", farewell)
+	drop.set("appear_delay", 1.6)
 
 ## Arco gótico pintado (arco_capela.png) com lateralidade 3D para as saídas da Capela da Lótus (V3).
 func capela_arch(node_name: String, x: float, floor_y: float, near_side: int) -> Node2D:

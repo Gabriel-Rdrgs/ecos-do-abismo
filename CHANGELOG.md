@@ -2,6 +2,11 @@
 
 ## [Unreleased]
 
+### O Carrasco solta a corrente (23/12)
+- **Carrasco vencido** (cena de sala 3 de 5, 10 s, o player continua solto): silêncio, o porão escurece, ele fica de joelhos e a corrente se arrasta sozinha pelo chão, aos puxões, até parar, enquanto a frase dele aparece; ele vira cinza, e só então as grades sobem e a chave aparece. A vitória é salva na hora do golpe final.
+- O capuz, o machado e a corrente **ficam no chão para sempre**, onde ele caiu.
+- As grades sobem de verdade (antes sumiam de uma vez). Corrigido: ao voltar à sala, a moldura da grade levantada sumia.
+
 ### Os colossos olham para você (23/12)
 - **Entrada da visão das Ruínas** (cena de sala 2 de 5): fechou a tela do Dash, o vento e a música se calam, a sala escurece e só o altar fica aceso; o colosso de perto surge do escuro e vira a cabeça, aos trancos, para o Vagante ajoelhado; depois os três que estavam ao longe; os olhos acendem juntos numa batida de coração e vem o clarão. 8 s, Esc/Start pula. A visão em vídeo não mudou.
 - As cabeças **ficam viradas para sempre**, sem aviso. A sala 9 ganhou três colossos ao longe, em silhueta.

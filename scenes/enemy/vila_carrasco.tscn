@@ -153,4 +153,5 @@ phase2 = &"carrasco_2"
 bar_seconds = 2.285
 bar_offset = 2.265
 phase2_fade = 0.08
-silence_after_death = 4.0
+death_fade = 1.5
+silence_after_death = 9.0

@@ -342,7 +342,7 @@ func _carrasco(label: String) -> void:
 	check(int(boss.get("state")) != 0, "%s: o Carrasco acorda" % label)
 	check(not bool(gate.call("is_open")), "%s: o portão fecha atrás" % label)
 	(boss.get_node("HurtBox") as Area2D).call("take_damage", 5000, Vector2.INF)
-	await _wait(1.8)
+	await _wait(12.2) # a cena da morte (CarrascoFarewell)
 	check(not current_scene.has_node("PortaoDaArena") and not current_scene.has_node("PortaoDaPedra"),
 		"%s: com o Carrasco vencido os portões abrem" % label)
 	var key: Node2D = current_scene.get_node("Items/ChaveDoElevador")

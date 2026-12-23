@@ -14,6 +14,12 @@ class_name VilaArenaGate
 @export var closed_art: Texture2D
 @export var art_height: float = 128.0
 @export var open_art: NodePath
+## Cena da morte do chefe (CarrascoFarewell): a vitória é salva na hora, mas a grade só sobe no `finished` dela.
+@export var farewell: Node
+
+## As barras dentro da arte da grade fechada (o resto é a moldura).
+const BARS := Rect2(53.0, 41.0, 197.0, 211.0)
+const LIFT_TIME := 1.5
 
 func _ready() -> void:
 	super._ready()
@@ -31,7 +37,13 @@ func _ready() -> void:
 		_set_open(true)
 		boss.connect(&"awakened", _set_open.bind(false))
 	else:
-		_show_open_art(false)
+		_show_open_art(_boss_defeated()) # chefe vencido antes: a sala apaga este nó e a grade levantada fica
+
+func _boss_defeated() -> bool:
+	if boss == null:
+		return true
+	var flag: Variant = boss.get_script().get_script_constant_map().get("DEFEATED_FLAG")
+	return flag is String and GameManager.has_flag(flag)
 
 func _set_open(open: bool) -> void:
 	visible = not open
@@ -42,8 +54,39 @@ func _set_open(open: bool) -> void:
 		GameFeel.shake(3.0, 0.2)
 
 func _on_boss_died() -> void:
+	if farewell == null or is_open():
+		_show_open_art(true)
+		super._on_boss_died()
+		return
+	_save_victory()
+	farewell.connect(&"finished", _lift, CONNECT_ONE_SHOT)
+
+## A grade sobe para dentro da verga, aos trancos, e o caminho abre.
+func _lift() -> void:
 	_show_open_art(true)
-	super._on_boss_died()
+	($CollisionShape2D as CollisionShape2D).set_deferred("disabled", true)
+	AudioManager.play(&"carrasco_chain", global_position)
+	var bars := get_node_or_null(^"Grade") as Sprite2D
+	if bars == null:
+		queue_free()
+		return
+	bars.region_enabled = true
+	bars.centered = false
+	bars.offset = Vector2.ZERO
+	_set_lift(0.0, bars)
+	var t := create_tween()
+	for step: float in [0.3, 0.62, 1.0]:
+		t.tween_method(_set_lift.bind(bars), step - 0.32 if step < 1.0 else 0.62, step, LIFT_TIME / 3.0) \
+			.set_trans(Tween.TRANS_BACK if step < 1.0 else Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+		t.tween_callback(AudioManager.play.bind(&"chain", global_position))
+	t.tween_callback(AudioManager.play.bind(&"carrasco_impact", global_position, -4.0))
+	t.tween_callback(queue_free)
+
+func _set_lift(amount: float, bars: Sprite2D) -> void:
+	var cut := clampf(amount, 0.0, 0.98) * BARS.size.y
+	bars.region_rect = Rect2(BARS.position + Vector2(0, cut), BARS.size - Vector2(0, cut))
+	var top_left := Vector2(-closed_art.get_width() * 0.5, PILLAR_TILES * 16.0 / bars.scale.y - closed_art.get_height())
+	bars.position = (top_left + BARS.position) * bars.scale
 
 func _show_open_art(open: bool) -> void:
 	var art := get_node_or_null(open_art) as CanvasItem

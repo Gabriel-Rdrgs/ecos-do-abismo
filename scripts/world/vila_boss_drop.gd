@@ -11,6 +11,8 @@ class_name VilaBossDrop
 @export var owned_flag: String = "chave_elevador"
 ## Espera depois da morte antes de a chave aparecer (o corpo cai primeiro).
 @export var appear_delay: float = 1.2
+## Cena da morte (CarrascoFarewell): com ela, a espera só começa no `finished`.
+@export var farewell: Node
 
 var _timer: Timer
 
@@ -32,7 +34,10 @@ func _on_boss_died() -> void:
 	if not is_instance_valid(pickup):
 		return
 	pickup.global_position = Vector2(boss.global_position.x, pickup.global_position.y)
-	_timer.start(appear_delay)
+	if farewell != null:
+		farewell.connect(&"finished", _timer.start.bind(appear_delay), CONNECT_ONE_SHOT)
+	else:
+		_timer.start(appear_delay)
 
 func _set_shown(shown: bool) -> void:
 	if not is_instance_valid(pickup):
