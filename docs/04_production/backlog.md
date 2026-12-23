@@ -273,7 +273,7 @@ Uma fase por sessão, nesta ordem. Fases 1 e 2: bateria completa antes do commit
 - [x] Build mágica: Prece Breve (22/12), 900 de Eco na Liriel
 - [x] Cálamo dentro das áreas (22/12): Capela (V3) e Descida Fria (K8), folhas no chão, vai embora no descanso, bilhete, mapa à venda no Santuário
 - [x] Pogo do Machado (22/12): golpe para baixo com preparo de 0,06 s; todo desafio de pogo passa com as três armas (`weapon_pogo_check.gd`)
-- [ ] Elite por área (diretrizes 1.9): uma versão maior e mais rara de um inimigo, guardando um prêmio. Proposta escrita em `docs/01_game_design/proposta_elites.md` (22/12): Última Vigília (Vila, V5) e Golem Espelhado (Cavernas, K6). **Aprovadas pelo dev (22/12).** Prompts em `prompts_arte_elites.md`; falta gerar a arte e programar
+- [x] Elites das áreas prontas, Vila e Cavernas (23/12); as próximas vêm com cada área. Elite por área (diretrizes 1.9): uma versão maior e mais rara de um inimigo, guardando um prêmio. Proposta escrita em `docs/01_game_design/proposta_elites.md` (22/12): Última Vigília (Vila, V5) e Golem Espelhado (Cavernas, K6). **Aprovadas pelo dev (22/12).** Prompts em `prompts_arte_elites.md`; falta gerar a arte e programar
 - [x] Cutscenes, parte 1 (22/12): sons, silêncio, texto por linha, profundidade e impacto na intro e nas duas visões (`proposta_cutscenes.md`)
 - [x] Elite da Vila: Última Vigília na V5 (22/12); prêmio Olhar Faminto; `vila_vigilia_check.gd`
 - [ ] Dev: jogar a Última Vigília (dano, ritmo) e revisar as 2 lembranças dela nos Vestígios
@@ -305,7 +305,7 @@ Uma fase por sessão, nesta ordem. Fases 1 e 2: bateria completa antes do commit
 - [x] Sussurros próprios da Escuta (ES1 a ES3, do dev, 23/12)
 - [x] Sobrecarga de Memórias (1.7, 23/12): 1 espaço além do limite, dano recebido ×1,5
 - [ ] Temas musicais que voltam (1.23): temas novos, a gerar pelo dev (`docs/05_ai_handoffs/prompts_capa_e_temas.md`); momentos em `docs/01_game_design/proposta_temas_musicais.md`
-- [ ] Capa nova da tela inicial: dev gera e escolhe (`prompts_capa_e_temas.md`, CP1 a CP3); depois, menu à esquerda e a pintura com movimento
+- [x] Capa nova da tela inicial (23/12): dev gera e escolhe (`prompts_capa_e_temas.md`, CP1 a CP3); depois, menu à esquerda e a pintura com movimento
 - [ ] Dev: revisar os 4 bilhetes do Cálamo (`data/dialog/bilhete_*.tres`)
 - [x] Build mágica, o resto da família (22/12): Fôlego Arcano (K8), Coração de Eco (K6), Promessa do Parry (Cálamo da Vila); Sede Voraz e Eco Transbordante prontas, sem lugar ainda
 - [ ] **Releituras da Elowen** (enfrentar os chefes de novo): **guardada para o fim do jogo** (dev, 23/12), não começar antes; `docs/01_game_design/proposta_releituras.md`
