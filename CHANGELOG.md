@@ -3,6 +3,7 @@
 ## [Unreleased]
 
 ### Site do jogo (23/12)
+- Perfil do itch.io (`docs/04_production/itch/perfil/`): os Ecos escrevem o nome do dev e um olho se abre para o jogo (`tools/art/build_itch_perfil.py`).
 - Pacote para rodar o site dentro da página do itch.io (`tools/site/build_itch_zip.py`) e abertura corrigida em janelas menos largas.
 - Campo Details do itch.io em HTML (`docs/04_production/itch/detalhes.html`), com GIFs em que a luz devolve a cor.
 - Publicação no GitHub Pages por disparo manual (`.github/workflows/site.yml`), com imagem para links compartilhados.
