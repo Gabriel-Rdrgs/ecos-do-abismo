@@ -342,8 +342,8 @@ A **vida esperada** é a de um jogador que explorou de forma normal (sem farmar 
 | Faixa | Áreas | Vigor esperado | Últimos Ecos esperados | Vida esperada |
 |---|---|---|---|---|
 | **F1** | Ruínas Cinzentas | 12 | 0 | **340** |
-| **F2** | Santuário, Vila Cerrada, Cavernas de Cristal | 16 | 4 | **460** |
-| **F3** | Pântano, Vale dos Colossos, Fortaleza, Cidade Afundada | 22 | 8 | **600** |
+| **F2** | Santuário, Vila Cerrada, Cavernas de Cristal, Pântano (dev, 23/12) | 16 | 4 | **460** |
+| **F3** | Vale dos Colossos, Fortaleza, Cidade Afundada | 22 | 8 | **600** |
 | **F4** | Abismo Ígneo e as áreas finais | 28 | 16 | **740** |
 | **Opcional** | conteúdo opcional difícil (Trilha dos Penitentes, revanches) | — | — | usa a vida da F4 |
 
@@ -531,7 +531,7 @@ escurecida, com transparência.
 | Santuário das Almas | **nenhum** (decisão do dev, 22/12) | é o lugar calmo do jogo: o único desafio é o do sino, que já existe. Não ponha espinhos nem outros perigos lá |
 | Cavernas | **Cristais cortantes** | fixos, nas paredes e no chão (vermelho-alaranjado, para não confundir com os cristais teal) |
 | Cavernas | **Cristais que caem** (sugestão do dev) | pendem do teto. Quando o jogador passa embaixo, tremem (0,6 s de aviso, poeira e som de rachadura) e caem. Quebram no chão em lascas, que somem. Voltam ao descansar. Dá para derrubar com um golpe para cima, de propósito, para usar contra inimigos embaixo |
-| Pântano | **Lodo podre** | poças que machucam; o Pulo Duplo atravessa (definição do chat do Pântano) |
+| Pântano | **Lodo podre** | poças que machucam e devolvem ao chão seguro. **Não aceita pogo** (a única exceção; dev, 23/12): quem aceita são os chapéus de cogumelo |
 | Vale | **Pedras que rolam** dos colossos | aviso de poeira, caem em linha |
 | Fortaleza | **Lâminas de guarda** | lâminas que giram e passam em trilhos (estilo armadilha da fortaleza) |
 | Abismo Ígneo | **Cinza ardente** | chão que esquenta (fica laranja) e queima depois de 1 s parado |

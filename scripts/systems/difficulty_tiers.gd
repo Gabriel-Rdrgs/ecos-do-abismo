@@ -20,7 +20,7 @@ const EXPECTED_HP: Array[int] = [340, 460, 600, 740, 740]
 const HITS: Array = [
 	[9.0, 7.0, 6.0, 5.5],   # F1 Ruínas
 	[8.0, 6.0, 5.0, 5.0],   # F2 Santuário, Vila, Cavernas
-	[7.0, 5.0, 4.5, 4.5],   # F3 Pântano, Vale, Fortaleza, Cidade
+	[7.0, 5.0, 4.5, 4.5],   # F3 Vale, Fortaleza, Cidade
 	[6.0, 4.5, 4.0, 4.0],   # F4 Abismo Ígneo e fim
 	[5.0, 3.5, 3.0, 3.25],  # Opcional
 ]
@@ -44,7 +44,8 @@ static func base_damage(tier: Tier, threat: Threat) -> float:
 const AREA_TIERS: Dictionary = {
 	"ruinas": Tier.F1,
 	"santuario": Tier.F2, "vila": Tier.F2, "cavernas": Tier.F2,
-	"pantano": Tier.F3, "vale": Tier.F3, "fortaleza": Tier.F3, "cidade": Tier.F3,
+	"pantano": Tier.F2, # dev, 23/12: abre junto com a Vila e as Cavernas
+	"vale": Tier.F3, "fortaleza": Tier.F3, "cidade": Tier.F3,
 	"abismo": Tier.F4,
 }
 
