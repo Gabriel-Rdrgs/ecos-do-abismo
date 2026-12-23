@@ -236,7 +236,24 @@ func _check_vision() -> void:
 				n.call("close")
 	check(area != null and bool(area.call("has_started")), "Sala 9: a visão começa quando a tela do Dash fecha")
 	check(bool(p.get("transition").get("is_active")), "Sala 9: o player para (se ajoelha) para a visão")
-	await wait(2.4)
+	# antes do clarão: a sala escurece e os colossos viram a cabeça (ColossusWatch)
+	await wait(4.4)
+	check(not paused, "Sala 9: a cena dos colossos roda na sala, sem pausar")
+	check(current_scene.get_node_or_null("Escuro") != null, "Sala 9: a sala escurece antes da visão")
+	var near: Node = current_scene.get_node("DecorBack/EstatuaColosso3")
+	check(float(near.get("material").call("get_shader_parameter", "turn")) < -0.9, "Sala 9: o colosso de perto vira a cabeça para o altar")
+	var esc := InputEventAction.new() # Esc pula para a visão
+	esc.action = &"pause"
+	esc.pressed = true
+	Input.parse_input_event(esc)
+	await wait(0.1)
+	esc = InputEventAction.new()
+	esc.action = &"pause"
+	Input.parse_input_event(esc)
+	await wait(1.6)
+	check(not bool(current_scene.get_node("PauseMenu").get("visible")) or not bool(current_scene.get_node("PauseMenu").call("is_open") if current_scene.get_node("PauseMenu").has_method("is_open") else false), "Sala 9: o Esc não abre o menu de pausa")
+	check(current_scene.get_node_or_null("Escuro") == null, "Sala 9: com a tela branca, a luz da sala volta")
+	check(is_equal_approx(float((current_scene.get_node("HUD/Root") as CanvasItem).modulate.a), 1.0), "Sala 9: o HUD volta")
 	check(paused, "Sala 9: durante a visão o jogo fica pausado")
 	var cs: Node = null
 	for child: Node in current_scene.get_children():
@@ -255,3 +272,5 @@ func _check_vision() -> void:
 	await wait(1.0)
 	var again: Node = current_scene.get_node_or_null("Visao")
 	check(again == null or again.is_queued_for_deletion(), "Sala 9: a visão não se repete ao voltar")
+	near = current_scene.get_node("DecorBack/EstatuaColosso3")
+	check(float(near.get("material").call("get_shader_parameter", "turn")) < -0.9, "Sala 9: ao voltar, a cabeça do colosso continua virada")

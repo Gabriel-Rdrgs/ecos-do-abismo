@@ -111,6 +111,10 @@ func _awaken_statue() -> void:
 	t.tween_property(_eye, "modulate:a", 0.85, 0.8)
 	_play_ghost()
 
+## A cabeça da estátua virou (ColossusWatch): o brilho dos olhos acompanha.
+func move_eye(offset: Vector2) -> void:
+	_eye.position = eye_position + offset
+
 func _build_eye() -> void:
 	var tex := GradientTexture2D.new()
 	tex.fill = GradientTexture2D.FILL_RADIAL

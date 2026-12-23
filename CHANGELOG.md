@@ -2,6 +2,11 @@
 
 ## [Unreleased]
 
+### Os colossos olham para você (23/12)
+- **Entrada da visão das Ruínas** (cena de sala 2 de 5): fechou a tela do Dash, o vento e a música se calam, a sala escurece e só o altar fica aceso; o colosso de perto surge do escuro e vira a cabeça, aos trancos, para o Vagante ajoelhado; depois os três que estavam ao longe; os olhos acendem juntos numa batida de coração e vem o clarão. 8 s, Esc/Start pula. A visão em vídeo não mudou.
+- As cabeças **ficam viradas para sempre**, sem aviso. A sala 9 ganhou três colossos ao longe, em silhueta.
+- A névoa agora escurece junto com a sala (antes continuava clara no escuro; vale também para a cena do Guardião).
+
 ### Site do jogo (23/12)
 - Perfil do itch.io (`docs/04_production/itch/perfil/`): os Ecos escrevem o nome do dev e um olho se abre para o jogo (`tools/art/build_itch_perfil.py`).
 - Pacote para rodar o site dentro da página do itch.io (`tools/site/build_itch_zip.py`) e abertura corrigida em janelas menos largas.

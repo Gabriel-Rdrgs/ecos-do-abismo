@@ -410,8 +410,39 @@ func _run() -> void:
 	var o: Vector2 = altar.position
 	altar.set("ghost_path", PackedVector2Array([Vector2(cx(12.6), fy(0)) - o, Vector2(cx(14), fy(0) - 100) - o,
 		Vector2(cx(19.5), fy(0) - 100) - o, Vector2(cx(21.5), fy(0)) - o]))
+	colossus_watch(vision, altar)
 	finish("ruinas_09_visao.tscn", 24, fy(-6.5), fy(9))
 	quit()
+
+## Sala 9: três colossos ao longe e a cena antes da visão (as cabeças se viram para o Vagante; ColossusWatch).
+func colossus_watch(vision: Node, altar: Node) -> void:
+	var back := room.get_node("DecorBack")
+	var near: Node = null
+	for n: Node in back.get_children():
+		if n.name.begins_with("EstatuaColosso"):
+			near = n
+	var statues: Array[Node] = [near]
+	for spot: Vector2 in [Vector2(231, 0.31), Vector2(613, 0.22), Vector2(72, 0.25)]: # x, escala (menor = mais longe)
+		var s := Sprite2D.new()
+		s.name = "ColossoAoLonge%d" % statues.size()
+		s.texture = deco_texture("estatua_colosso.png")
+		s.offset = Vector2(0, -s.texture.get_height() / 2.0)
+		s.position = Vector2(spot.x, fy(4) + 8)
+		s.scale = Vector2(spot.y, spot.y)
+		s.modulate = Color(0.5, 0.58, 0.68, 0.55)
+		own(s, back)
+		back.move_child(s, 0) # atrás do arco, da luz e do colosso de perto
+		statues.append(s)
+	var watch := Node2D.new()
+	watch.name = "VigiaDosColossos"
+	watch.set_script(load("res://scripts/world/colossus_watch.gd"))
+	own(watch, room.get_node("Decor"))
+	var paths: Array[NodePath] = []
+	for s: Node in statues:
+		paths.append(watch.get_path_to(s))
+	watch.set("statue_paths", paths)
+	watch.set("altar_path", watch.get_path_to(altar))
+	vision.set("prelude_path", vision.get_path_to(watch))
 
 ## Antessala do chefe (sala 7, cols 58-64, chão na linha -1): luz fria, cinza caindo, entulho e armas
 ## quebradas, o piso selado com runas sobre o poço antigo (cols 60-63; backtracking com a Queda do Colosso)

@@ -21,6 +21,10 @@ signal vision_finished
 ## depois que o player pega o Dash).
 @export var starts_on_touch: bool = true
 
+## Cena na sala antes do clarão (ex.: ColossusWatch). Precisa de `play(player)`, `settle()` e do sinal `finished`.
+## Vazio: só o tempo ajoelhado (`kneel_time`).
+@export var prelude_path: NodePath
+
 const STAND_TIME := 0.4
 
 var _player: Player
@@ -64,7 +68,19 @@ func play(player: Player) -> void:
 	player.transition.hold()
 	_visuals.play_scripted(&"rest", &"rest_loop") # ajoelha e respira
 	vision_started.emit()
-	_kneel_timer.start()
+	var prelude := get_node_or_null(prelude_path)
+	if prelude == null:
+		_kneel_timer.start()
+		return
+	_mute_ambience()
+	prelude.connect(&"finished", _flash_white, CONNECT_ONE_SHOT)
+	prelude.call(&"play", player)
+
+## O ambiente da sala se cala: a visão tem os sons dela.
+func _mute_ambience() -> void:
+	if _muted_ambience == &"":
+		_muted_ambience = AudioManager.ambience_id()
+	AudioManager.play_ambience(&"", 0.8)
 
 ## A tela clareia em branco; com ela toda branca, a visão começa por baixo.
 func _flash_white() -> void:
@@ -84,8 +100,10 @@ func _flash_white() -> void:
 
 func _open_vision() -> void:
 	get_tree().paused = true
-	_muted_ambience = AudioManager.ambience_id() # o ambiente da sala se cala: a visão tem os sons dela
-	AudioManager.play_ambience(&"", 0.8)
+	_mute_ambience()
+	var prelude := get_node_or_null(prelude_path)
+	if prelude != null:
+		prelude.call(&"settle") # com a tela branca, a sala volta à luz de antes
 	var player := CutscenePlayer.open(get_tree().current_scene, cutscene, true)
 	player.finished.connect(_on_vision_black)
 	player.closed.connect(_on_vision_closed)
