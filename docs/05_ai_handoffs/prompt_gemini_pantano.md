@@ -13,7 +13,12 @@ reescreva**: se um precisar mudar, anote e avise o dev).
 2. `git fetch origin feat/pantano` e `git switch feat/pantano` (ou `git switch -c feat/pantano --track origin/feat/pantano`), depois `git pull --no-rebase`.
 3. Crie a pasta `assets/source/pantano/` se não existir.
 
-## 1. Primeiro, um teste (e PARE)
+## 1. O teste já foi feito (24/12)
+O dev aprovou o estilo: as referências de todos os inimigos, o Fungo parado/aviso/cuspe, T1, T3 e T4 já estão em
+`assets/source/pantano/`. O `prompts_arte_pantano.md` agora mostra **só o que falta, na ordem de gerar**: siga de cima
+para baixo. O teste antigo, para referência:
+
+### Teste (feito)
 Gere só duas imagens e mostre ao dev antes de seguir:
 - **F1** Referência do Fungo (`pantano_fungo_referencia.png`), nada para anexar;
 - **T1** Terreno (`pantano_terreno_01.png`), anexando `assets/source/moldes/molde_terreno_01.png` e `assets/source/ruinas_terreno_01.jpg`.
@@ -42,7 +47,8 @@ O dev aprova o estilo (e o jeito de trabalhar) e só então você segue.
 - Se errar: use as frases da seção "Quando a IA errar" no fim do `prompts_arte_pantano.md`, ou gere de novo numa
   conversa nova. No máximo 3 tentativas por bloco; se não sair, anote e passe para o próximo.
 
-## 4. Ordem (depois do teste)
+## 4. Ordem
+A do próprio `prompts_arte_pantano.md` (seção "Ordem recomendada"). A antiga, para referência:
 1. Referências e tiras de **aviso + golpe** de cada inimigo: Fungo (F2–F4), Aluno (A1–A4), Sapo (S1–S7), Folhas (L1–L5),
    a Primeira da Turma (P-1–P-6) e o Rei (R1–R9). **Mostre ao dev cada referência** (F1, A1, S1, L1, P-1, R1) antes das
    tiras daquele personagem: a Primeira da Turma e o Rei têm de parecer **pessoas**, não inimigos genéricos.

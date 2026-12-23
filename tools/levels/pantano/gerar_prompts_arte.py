@@ -150,7 +150,7 @@ def reference(key, num, extra=''):
 
 
 A1 = lambda key: '`%s_referencia.png`' % CHARS[key]['prefix']
-A2 = lambda key: '`%s_referencia.png` + uma tira já aprovada deste personagem' % CHARS[key]['prefix']
+A2 = lambda key: '`%s_referencia.png` + uma tira já aprovada deste personagem (se já houver)' % CHARS[key]['prefix']
 
 # ---------------------------------------------------------------------------------------------------------------
 w('# Prompts de arte: Pântano da Podridão (cenário, peças, inimigos, chefe, ícones e o Pulo Duplo)')
@@ -158,8 +158,9 @@ w()
 w('> Gerado por `tools/levels/pantano/gerar_prompts_arte.py` (mude lá e gere de novo). Layout e mapas:')
 w('> `docs/01_game_design/layout_pantano.md`; inimigos: `docs/01_game_design/inimigos_pantano.md`.')
 w()
-w('**Status (23/12):** a gerar. As salas ainda não existem; vão entrar com arte provisória (peças desenhadas em código e o')
-w('tileset das Ruínas tingido), e cada imagem daqui substitui uma peça provisória. Pode mandar aos poucos.')
+w('**Status (24/12):** este arquivo mostra **só o que falta gerar**. O que já chegou está na tabela "Já chegaram", logo')
+w('abaixo, e salvo em `assets/source/pantano/` (registro em `LEIAME.md` dessa pasta). As salas entram com arte provisória')
+w('e cada imagem daqui substitui uma peça provisória. Pode mandar aos poucos.')
 w()
 w('**Um prompt = uma imagem.** Cada bloco já está **completo** (guia de estilo + descrição + o que desenhar + regras de')
 w('tamanho): copie o bloco inteiro e cole. Os prompts estão em **inglês** (o gerador segue melhor); as explicações, em')
@@ -178,12 +179,12 @@ w()
 w('**Personagens marcantes** (pedido do dev): a Primeira da Turma e o Rei precisam parecer **alguém**, com o cuidado da')
 w('Liriel e da Elowen. Se a referência sair genérica, gere de novo antes de fazer as tiras.')
 w()
-w('## Ordem recomendada')
-w('1. **Inimigos** (o que o jogador mais olha): referência + aviso + golpe de cada um já bastam para começar.')
-w('   Fungo (F) e Aluno (A) primeiro; depois Sapo (S), Folhas (L), a Primeira da Turma (P) e o Rei (R).')
-w('2. **Materiais** (T1–T3) e as **peças especiais** (T4: lodo, chapéu, boca da névoa, os dois anéis).')
+w('## Ordem recomendada (o que falta)')
+w('1. **Refazer a T2** (a primeira saiu com a laje de cima fina demais; veja o aviso no bloco).')
+w('2. **Aviso e golpe de cada inimigo**, que já tem a referência: Aluno (A2–A4), Sapo (S2–S7), Folhas (L2–L5),')
+w('   a Primeira da Turma (P-2–P-8) e o Rei (R2–R9). O Fungo já tem parado, aviso e cuspe: faltam F5–F8.')
 w('3. **Fundo de fora** (C0–C5, com o livro de pedra) e os **fundos de dentro** (CI1–CI4).')
-w('4. Peças do cenário (P1–P9), ícones (I1–I4), efeitos (E1–E2) e o Pulo Duplo do Vagante (D1–D3).')
+w('4. O resto das tiras, peças do cenário (P1–P9), ícones (I1–I4), efeitos (E1–E2), o Pulo Duplo (D1–D3) e a coroa (R23).')
 w()
 w('**Fica para depois, com proposta própria ao dev:** o Ivo (aparência junto das falas), a visão do Pântano e a cena do Rei.')
 w()
@@ -763,6 +764,70 @@ w('4. Laranja **só** em golpe que não se apara e no lodo; teal **só** em golp
 w('5. Nada de letra de verdade (livros, lousas e placas com linhas ilegíveis).')
 w('6. Nome do arquivo como indicado, em `assets/source/pantano/`.')
 
+# ---------------------------------------------------------------------------------------------------------------
+# O que já chegou (24/12): some do arquivo e entra na tabela. Para marcar outra imagem, ponha o código aqui.
+DONE = {
+    'T1': 'pantano_terreno_01.png', 'T3': 'pantano_plataformas_01.png', 'T4': 'pantano_especiais_01.png',
+    'F1': 'pantano_fungo_referencia.png', 'F2': 'pantano_fungo_idle_tira.png', 'F3': 'pantano_fungo_windup_tira.png',
+    'F4': 'pantano_fungo_spit_tira.png', 'A1': 'pantano_aluno_referencia.png', 'S1': 'pantano_sapo_referencia.png',
+    'L1': 'pantano_folhas_referencia.png (+ _b e _c)', 'P-1': 'pantano_primeira_referencia.png',
+    'R1': 'pantano_rei_referencia.png',
+}
+REDO = {
+    'T2': '**Refazer (24/12).** A 1ª saiu com a laje de cima com **2 fileiras de blocos em vez de 3** (ela tem de descer até '
+          'a linha do meio do molde) e com os blocos de baixo encostando nas bordas da imagem (o molde tem uma faixa '
+          'magenta dos dois lados). Use a **edição de imagem** sobre o próprio molde, não a geração nova, e confira lado a '
+          'lado com o molde antes de salvar. A tentativa ruim ficou em `pantano_terreno_02_refazer.png`.',
+}
+
+
+def filtrar(lines):
+    res, skip = [], False
+    for ln in lines:
+        if ln.startswith('### '):
+            code = ln.split()[1]
+            skip = code in DONE
+            if skip:
+                continue
+            res.append(ln)
+            if code in REDO:
+                res.append('')
+                res.append(REDO[code])
+            continue
+        if ln.startswith('## ') or ln.startswith('---'):
+            skip = False
+        if not skip:
+            res.append(ln)
+    return res
+
+
 if __name__ == '__main__':
-    open(OUT, 'w').write('\n'.join(out) + '\n')
+    lines = '\n'.join(out).split('\n')
+    i = lines.index('## Lista')
+    tabela = ['## Já chegaram', '', '| # | Arquivo em `assets/source/pantano/` |', '|---|---|']
+    tabela += ['| %s | `%s` |' % (k, v) for k, v in DONE.items()]
+    lines = lines[:i] + tabela + [''] + lines[i:]
+    lines = filtrar(lines)
+    # Seções na ordem de gerar (a mesma da "Ordem recomendada"): o que vem antes do primeiro "## " fica no topo.
+    ORDEM = ['Ordem', 'Já chegaram', 'Lista', 'Materiais', 'Fungo', 'Aluno', 'Sapo', 'Folhas', 'A Primeira', 'Rei',
+             'Fundo de fora', 'Fundos de dentro', 'Peças', 'Ícones', 'Efeitos', 'Pulo Duplo', 'Quando', 'Checklist']
+    topo, secoes = [], []
+    for ln in lines:
+        if ln.startswith('## '):
+            secoes.append([ln])
+        elif secoes:
+            secoes[-1].append(ln)
+        else:
+            topo.append(ln)
+
+    def chave(sec):
+        t = sec[0][3:]
+        return next(i for i, k in enumerate(ORDEM) if t.startswith(k))
+    secoes.sort(key=chave)
+    final = topo[:]
+    for sec in secoes:
+        while sec and sec[-1] in ('', '---'):
+            sec.pop()
+        final += sec + ['', '---', '']
+    open(OUT, 'w').write('\n'.join(final).rstrip('-\n ') + '\n')
     print(os.path.normpath(OUT), len(out), 'linhas')
