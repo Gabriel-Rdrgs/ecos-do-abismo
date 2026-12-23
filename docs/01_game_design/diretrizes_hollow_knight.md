@@ -256,6 +256,7 @@ Os pilares estão em ordem de impacto para o nosso jogo agora.
   art bible. As áreas vizinhas não podem ter a mesma cor dominante.
 
 ### 1.23 Música: poucos instrumentos, temas que voltam
+**Proposta (23/12, esperando o dev):** `proposta_temas_musicais.md`.
 - **HK:** o pedido da Team Cherry ao compositor foi uma trilha **clássica, melancólica e com poucos instrumentos**. O
   tema principal volta em várias áreas, mudando altura, ritmo e andamento: o jogador sente que tudo está ligado, mesmo
   sem perceber. A música acompanha a história e cada área tem identidade própria.
