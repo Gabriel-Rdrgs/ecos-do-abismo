@@ -585,10 +585,15 @@ func finish(file: String, w: int, limit_top: float, limit_bottom: float, limit_r
 		print(file, " pulada (ONLY_ROOMS)")
 		room.free()
 		return
+	_before_pack()
 	var packed := PackedScene.new()
 	packed.pack(room)
 	print(file, " ", error_string(ResourceSaver.save(packed, out_dir + file)))
 	room.free()
+
+## Últimos nós da sala, depois do Player, da HUD e dos menus (cada gerador usa se precisar).
+func _before_pack() -> void:
+	pass
 
 ## Caminho da cena de destino: nome solto = sala desta área (`out_dir`); "res://..." = outra área.
 func scene_path(scene: String) -> String:

@@ -2,6 +2,14 @@
 
 ## [Unreleased]
 
+### Vale dos Colossos: as duas primeiras salas e a Passada (23/12)
+- **C1 Pé do Colosso** e **C2 Braço Estendido** jogáveis, com arte provisória. Ainda não se chega a elas pelo jogo (a entrada é o Pântano): abra `scenes/world/vale/vale_01_pe.tscn` e aperte F6.
+- **A Passada:** pisar numa pegada chama o eco de um Colosso que corre pelo fundo. O vento que ele deixa empurra por 3 s: o dash para aquele lado vai muito mais longe. Na C2 há um vão que só passa assim.
+- **Pedra que rola**, o perigo do Vale: 120 e volta ao chão seguro. Aceita pogo, quebra com o pesado e mata o inimigo que estiver na frente.
+- O capim deita para o lado da corrida.
+- Sala do Vale aberta sozinha no editor já vem com Dash, Garra e atributos dessa altura do jogo, e grava num arquivo à parte: não mexe nos saves de verdade.
+- Regra nova para as próximas áreas: os **Cercos**, salas que se fecham e soltam ondas de inimigos (diretrizes, 8.3).
+
 ### Escuta: parar para ouvir (23/12)
 - Em 11 lugares das quatro áreas, quem fica **parado por 2 segundos** ouve um pedaço de conversa que ficou ali. A música abaixa, entra um sussurro e as falas aparecem uma a uma. Andar, atacar ou apanhar corta; dá para ouvir de novo.
 - Sons próprios (ES1 a ES3, gerados pelo dev): o ar que para, a conversa ao longe e, na janela, na muralha da Vila e na Mina, o cochicho com medo.

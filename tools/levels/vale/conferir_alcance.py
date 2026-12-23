@@ -3,7 +3,7 @@ Uso (raiz do projeto): python3 tools/levels/vale/conferir_alcance.py [sala ...]
 
 Física (player.gd, player_jump.gd, player_dash.gd, player_claw.gd): corpo 20 x 56, anda 180 px/s, gravidade 980, pulo -460,
 dash 420 px/s por 0,18 s. Garra: agarra na pedra lisa (L), pulo da parede com empurrão de 210 px/s por 0,12 s.
-Propostas do Vale: dash na esteira da Passada 620 px/s por 0,30 s, para quem salta até 16 tiles depois da pegada, no
+Propostas do Vale: dash na esteira da Passada 620 px/s por 0,30 s, para quem salta até 20 tiles depois da pegada, no
 sentido dela; Investida 600 px/s por 0,96 s (18 tiles), do chão ou da parede; o segundo pulo é o do Pântano (-460).
 Não é o jogo: serve para conferir as medidas do papel. O teste de rota de verdade roda no Godot.
 """
@@ -14,7 +14,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 T, WB, HB = 32.0, 20.0, 56.0
 SPEED, GRAV, JUMP, DT = 180.0, 980.0, -460.0, 1 / 60.0
 DASH = (420.0, 0.18)
-WAKE = (620.0, 0.30)
+WAKE = (620.0, 0.36)
 WAKE_RANGE = 16
 CHARGE = (600.0, 0.96)
 

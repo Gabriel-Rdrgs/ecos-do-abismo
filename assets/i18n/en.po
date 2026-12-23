@@ -3622,3 +3622,9 @@ msgstr "Where?"
 
 msgid "Atrás da pedra rachada. Lá o ar é outro."
 msgstr "Behind the cracked stone. The air is different there."
+
+msgid "Vale dos Colossos Caídos"
+msgstr "Vale of the Fallen Colossi"
+
+msgid "Pé do Colosso"
+msgstr "Foot of the Colossus"

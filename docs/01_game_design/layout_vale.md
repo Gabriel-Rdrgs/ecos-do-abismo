@@ -1,6 +1,6 @@
 # Layout do Vale dos Colossos Caídos (23/12/2026)
 
-> **Estado: esperando o ok do dev para construir. Não há cena no Godot ainda.** Base: `proposta_vale.md`. Inimigos: `inimigos_vale.md`.
+> **Estado (23/12): C1 e C2 jogáveis com arte provisória; as outras cinco, no papel.** Base: `proposta_vale.md`. Inimigos: `inimigos_vale.md`.
 > Imagem: `layout_vale.png`. Mapas (1 letra = 1 tile de 32 px): `tools/levels/vale/*.txt`; a legenda está em `gerar_mapas.py`.
 > No desenho, o "teto" das salas abertas é só a borda do mapa: no jogo é céu.
 
@@ -19,7 +19,8 @@
 **Ninguém fica preso:** de cada lugar alcançado há caminho de volta. A única queda sem volta imediata é a da C3 (o fundo do peito), e a saída é o próprio
 atalho: subir pela esquerda e soltar a costela.
 
-**Falta medir no jogo:** a física de verdade, a esteira (o script usa dash de 620 px/s por 0,30 s) e a corrida até o chefe. Pela conta são 150 tiles:
+**Medido no jogo (C1 e C2):** o vão de 10 passa com a esteira (dash de 620 px/s por 0,36 s, até 20 tiles à frente da pegada) e não passa sem ela.
+`vale_route_check` faz a rota de ida e volta só com teclas. **Falta medir** a corrida até o chefe. Pela conta são 150 tiles:
 ~27 s do robô, **~35 s de uma pessoa**, com 1 inimigo no caminho (meta: 20 a 40 s).
 
 ## 2. As salas
@@ -54,7 +55,13 @@ atalho: subir pela esquerda e soltar a costela.
   pelas vigas e **solta-se a costela** (col. 37), que cai e vira ponte.
 - **Depois:** reto por cima até o chefe, com um Carniceiro no caminho.
 - **Cálamo** numa costela alta (col. 67), fora do caminho; as folhas dele começam na C2.
-- **Veio de Âmbar** no fundo do peito, atrás do Seguidor.
+- **Veio de Âmbar** no fundo do peito, atrás do Seguidor. É o **Cerco do Vale: as costelas se fecham** (proposta, esperando o dev). Ao tocar no âmbar,
+  a batida lenta dispara e as costelas descem dos dois lados (col. 56–82). Três ondas:
+  1. um Carniceiro e duas Gralhas;
+  2. um Seguidor e duas Gralhas (ele corre, bate na costela e fica tonto);
+  3. um Seguidor e um Carniceiro: a corrida de um atropela o outro.
+
+  Quando acaba, o coração volta ao ritmo lento e as costelas se abrem. **Prêmio:** o Veio e 500 de Eco. Você feriu alguém vivo, e ele se defendeu.
 - **A batida:** um som grave a cada ~8 s, só nesta sala. Ninguém explica.
 - **Visível e inalcançável:** o Último Eco na costela quebrada, 6 tiles acima.
 
@@ -103,5 +110,6 @@ Arquivos em `scenes/world/vale/`: `vale_01_pe`, `vale_02_braco`, `vale_03_peito`
 - [x] 2 Últimos Ecos, os dois com habilidade; 1 Lasca de Eco; 1 Veio; 1 Fragmento de Memória.
 - [x] Lugares para voltar: C2 (Investida), C3 (Pulo Duplo), C6 (Impacto). Fora: Ponte Partida, Alcova do Colosso, cristal da K4.
 - [x] Fechaduras que mostram a chave: cristal, pedra lisa, piso rachado, e os dois anéis do Pulo Duplo na costela da C3.
+- [x] Um Cerco fora do caminho obrigatório (C3, o Veio).
 - [x] Nada flutua: correia, andaime, costelas e vigas têm apoio.
 - [ ] No jogo: números (`difficulty_check`), corrida (`boss_run_check`), descanso seguro (`anchor_safe_check`), pogo na pedra com toda arma (`weapon_pogo_check`).
