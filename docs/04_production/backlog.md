@@ -307,7 +307,7 @@ Uma fase por sessão, nesta ordem. Fases 1 e 2: bateria completa antes do commit
 - [ ] **Releituras da Elowen** (enfrentar os chefes de novo): **guardada para o fim do jogo** (dev, 23/12), não começar antes; `docs/01_game_design/proposta_releituras.md`
 - [ ] Dar lugar à Sede Voraz (elite ou chefe opcional, F3) e ao Eco Transbordante (Vale ou Fortaleza)
 - [ ] Dev: Voz Firme não tem efeito hoje (as magias saem na hora): escolher outro efeito ou deixar para depois
-- [ ] Ícones I4 a I8 (`prompts_faltando.md`)
+- [x] Ícones I4 a I8 (23/12, arte do dev)
 - [x] Revisar as áreas prontas com os pilares 1.16–1.25 (22/12): `docs/01_game_design/revisao_areas_prontas.md`; cristais na S4 e coisas da Vila na S5
 - [x] Âncora escondida da Vila (22/12): Capela, no fundo da câmara do sino; `hidden_anchor_check.gd`
 - [ ] Com o Pântano: S3 mostra o Pântano antes da porta; sinal único do Pulo Duplo nos 4 lugares antigos

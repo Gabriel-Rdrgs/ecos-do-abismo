@@ -804,7 +804,6 @@ SHOP_ICONS = {
     "sede_da_lamina": "memorias",
     "prece_breve": "memorias",
     "ambar_arcano": "memorias",
-    # estes cinco: provisórios desenhados em código até a imagem chegar (I4 a I8); sem ela, são pulados
     "folego_arcano": "memorias",
     "coracao_de_eco": "memorias",
     "promessa_do_parry": "memorias",
