@@ -9,6 +9,7 @@ const guarda = (k, v) => { try { return v === undefined ? localStorage.getItem(k
 const PT = {};
 $$("[data-t]").forEach(e => PT[e.dataset.t] ??= e.innerHTML);
 PT.breve = "Demo em breve";
+PT.abaixo = "O download fica logo abaixo desta janela";
 let ing = (guarda("lingua") || navigator.language || "pt").toLowerCase().startsWith("pt") ? 0 : 1;
 let chefe = -1;
 const escolhidas = [];
@@ -20,7 +21,8 @@ function traduz() {
   $("#lingua").lang = ing ? "pt-BR" : "en";
   const link = $("#link");
   if (window.LINK_DA_DEMO) $$("a.baixar").forEach(a => { a.href = LINK_DA_DEMO; });
-  else link.textContent = (ing ? EN : PT).breve;
+  else link.textContent = (ing ? EN : PT)[window.DENTRO_DO_ITCH ? "abaixo" : "breve"];
+  if (window.DENTRO_DO_ITCH) { link.className = "aviso"; link.removeAttribute("href"); }
   $("#controles").innerHTML = CONTROLES.map(([n, t, c]) => `<tr><th scope="row">${n[ing]}</th><td><kbd>${t[ing]}</kbd></td><td><kbd>${c}</kbd></td></tr>`).join("");
   $$("#chefes button").forEach((b, i) => { b.lastChild.textContent = CHEFES[i][4][ing]; });
   $$("#constelacao button").forEach((b, i) => b.setAttribute("aria-label", MEMORIAS[i][3][ing]));
@@ -155,7 +157,7 @@ uniform sampler2D A,B,DA,DB,mem;uniform vec2 res,l;uniform float t,tempo,pa,pb,f
 float h1(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
 vec2 h2(vec2 p){return vec2(h1(p),h1(p+19.7));}
 vec2 cobre(vec2 u,float foco){float r=res.x/res.y,i=16./9.;vec2 s=r>i?vec2(1.,i/r):vec2(r/i,1.);
- s*=.94;return vec2(mix(s.x*.5,1.-s.x*.5,(foco-s.x*.5)/max(1.-s.x,1e-3)*step(s.x,.93)+.5*step(.93,s.x)),.5)+(u-.5)*s;}
+ s*=.94;return vec2(mix(s.x*.5,1.-s.x*.5,clamp((foco-s.x*.5)/max(1.-s.x,1e-3),0.,1.)*step(s.x,.93)+.5*step(.93,s.x)),.5)+(u-.5)*s;}
 vec3 cena(sampler2D c,sampler2D d,float p,float foco,float m,vec2 u0){
  foco=clamp(foco,0.,1.);vec2 u=cobre(u0,foco);u.x=clamp(u.x,.0,1.);
  vec2 olho=(l-.5)*vec2(-.034,-.022)+vec2(0.,desce*.02);

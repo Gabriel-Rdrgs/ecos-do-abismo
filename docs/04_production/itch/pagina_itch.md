@@ -30,7 +30,17 @@ Para refazer a capa e a faixa: `python3 tools/art/build_itch.py`.
 
 Cores do tema: fundo `#07090d`, caixa `#07090d` (a mesma cor: as imagens do Details se emendam na página), texto `#d9d5c8`, links `#5fd9c9`, botão `#8a7440`.
 
-## Campo Details em HTML (recomendado)
+## O site dentro da página do itch.io (recomendado)
+Projeto do tipo HTML: o itch roda o nosso site num quadro no topo da página, e o jogo para Windows continua como download logo abaixo.
+1. Gere o pacote: `python3 tools/site/build_itch_zip.py` → `exports/site_itch.zip` (cerca de 10 MB, 56 arquivos).
+2. Em *Edit game*: **Kind of project → HTML**.
+3. **Uploads:** envie `site_itch.zip` e marque **This file will be played in the browser**. Mantenha o `.zip` do jogo na lista, marcado só como **Windows**.
+4. **Embed options:** *Embed in page*, tamanho **960 × 640**, com o botão de tela cheia ligado e a barra de rolagem desligada (o site tem a dele).
+5. Mudou algo em `site/`? Refaça o passo 1 e envie o arquivo de novo.
+
+O botão do fim avisa que o download fica abaixo da janela. Com o site no topo, o Details abaixo pode ficar completo ou só com controles, instalação e "como é feito".
+
+## Campo Details em HTML
 `detalhes.html`: a página bilíngue pronta, com GIFs do jogo (`details/`). O itch aceita HTML simples e remove scripts e quase todo estilo; por isso o movimento está nos GIFs.
 1. No campo **Details**, clique no botão de código (**`<>`**, "View HTML") e cole o conteúdo inteiro de `detalhes.html`.
 2. Salve e abra a prévia. As imagens vêm do GitHub; se o itch não as mostrar, apague cada uma e envie o arquivo de mesmo nome da pasta `details/` pelo botão de imagem.

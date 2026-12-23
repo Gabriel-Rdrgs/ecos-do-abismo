@@ -1,7 +1,7 @@
 // O português está no index.html. Aqui fica o inglês (mesmas chaves dos data-t) e as listas, nas duas línguas.
 window.EN = {
   som: "Listen", sub: "The world forgot itself. You are what is left of someone.",
-  baixar: "Download the free demo", breve: "Demo coming soon",
+  baixar: "Download the free demo", breve: "Demo coming soon", abaixo: "The download is right below this window",
   ficha: "A souls-like metroidvania for Windows. In English and Portuguese.",
   dica: "Move the light. What it touches, remembers.",
   lore1: "There was a time when nothing was lost.",
