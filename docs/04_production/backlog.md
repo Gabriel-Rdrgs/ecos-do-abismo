@@ -288,7 +288,7 @@ Uma fase por sessão, nesta ordem. Fases 1 e 2: bateria completa antes do commit
 - [x] Registro de jogo (tempo por área, mortes, tentativas por chefe) no save e em `relatorio_0N.txt` (23/12)
 - [ ] Dev: 2 ou 3 testadores que nunca jogaram, do começo e sem ajuda; juntar os relatórios (`exportar.md`)
 - [x] Visão das Cavernas refeita (23/12), "a última lição": proposta em `docs/01_game_design/proposta_visao_cavernas.md` (aprovada, 22/12)
-- [ ] Dev: ver a visão das Cavernas no jogo (ritmo, escuro, volume dos sons)
+- [x] Dev: visão das Cavernas aprovada (23/12)
 - [x] Dev: gerar as imagens C1 e C2, os vídeos C1–C6 (`prompts_arte_cutscenes_v2.md`, parte C) e os sons AC1–AC5
 - [x] Intro trocada pela abertura sem texto, com o "Desperte." e o despertar da sala 0 saindo do escuro (22/12)
 - [x] Dev: ver a abertura com os 6 vídeos e os sons novos e decidir se troca a intro (F1–F10 suspensas)
