@@ -80,6 +80,7 @@ func connect_to_player(player: Player) -> void:
 	_player = player
 	player.memories.active_spell_changed.connect(_on_active_spell_changed.bind(player))
 	_on_active_spell_changed(player.memories.active_spell(), player)
+	player.memories.memories_changed.connect(_on_memories_changed)
 	player.hp_changed.connect(_on_hp_changed)
 	player.stamina_changed.connect(_on_stamina_changed)
 	player.mana_changed.connect(_on_mana_changed)
@@ -100,6 +101,7 @@ func connect_to_player(player: Player) -> void:
 	# O player emite os valores iniciais no _ready() dele, antes desta conexão existir.
 	# Por isso a HUD lê o estado atual uma vez aqui.
 	_on_hp_changed(player.current_hp, player.max_hp)
+	_on_memories_changed()
 	_on_stamina_changed(player.current_stamina, player.max_stamina)
 	_on_mana_changed(player.current_mana, player.max_mana)
 	_set_shown_eco(player.eco)
@@ -111,6 +113,10 @@ func connect_to_player(player: Player) -> void:
 
 func _on_hp_changed(current: int, maximum: int) -> void:
 	hp_bar.set_values(current, maximum)
+
+## Sobrecarga de Memórias: a moldura da vida racha enquanto durar.
+func _on_memories_changed() -> void:
+	hp_bar.set_cracked(_player.memories.is_overloaded())
 
 func _on_stamina_changed(current: float, maximum: float) -> void:
 	stamina_bar.set_values(current, maximum)

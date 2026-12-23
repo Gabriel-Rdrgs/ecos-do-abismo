@@ -30,6 +30,15 @@ const LOCKED_TEXTURE: Texture2D = preload("res://assets/ui/hud_mana_rachada.png"
 const INNER_MARGIN := Vector2(11, 5)
 var _locked: float = 0.0
 var _locked_rect: TextureRect
+## Moldura rachada (a vida na Sobrecarga de Memórias): só o desenho, a barra vale o mesmo.
+const CRACK_COLOR := Color(1.0, 0.52, 0.2)
+## Riscos a partir da ponta direita da barra (x para a esquerda, y de 0 a 1 da altura).
+const CRACKS: Array[Array] = [
+	[Vector2(6, 0.0), Vector2(13, 0.3), Vector2(9, 0.5), Vector2(19, 0.75), Vector2(16, 1.0)],
+	[Vector2(13, 0.3), Vector2(24, 0.2), Vector2(31, 0.42)],
+	[Vector2(19, 0.75), Vector2(29, 0.68), Vector2(38, 0.95)],
+]
+var _cracks: Control
 
 func _ready() -> void:
 	fill.texture_progress = fill_texture
@@ -39,6 +48,8 @@ func _ready() -> void:
 func set_values(current: float, maximum: float) -> void:
 	custom_minimum_size.x = clampf(maximum * px_per_point, min_width, max_width)
 	size.x = custom_minimum_size.x
+	if _cracks != null:
+		_cracks.position.x = size.x
 	var previous := fill.value
 	fill.max_value = maximum
 	trail.max_value = maximum
@@ -69,6 +80,27 @@ func set_locked(amount: float) -> void:
 		add_child(_locked_rect)
 		move_child(_locked_rect, fill.get_index() + 1) # por cima do preenchimento, embaixo da moldura
 	_place_locked()
+
+## Racha (ou conserta) a ponta da moldura.
+func set_cracked(cracked: bool) -> void:
+	if cracked and _cracks == null:
+		_cracks = Control.new()
+		_cracks.name = "Cracks"
+		_cracks.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		_cracks.position.x = size.x
+		for crack in CRACKS:
+			var line := Line2D.new()
+			line.width = 1.6
+			line.default_color = CRACK_COLOR
+			for point: Vector2 in crack:
+				line.add_point(Vector2(-point.x, point.y * size.y))
+			_cracks.add_child(line)
+		add_child(_cracks) # por cima da moldura
+	if _cracks != null:
+		_cracks.visible = cracked
+
+func is_cracked() -> bool:
+	return _cracks != null and _cracks.visible
 
 func is_locked() -> bool:
 	return _locked > 0.0

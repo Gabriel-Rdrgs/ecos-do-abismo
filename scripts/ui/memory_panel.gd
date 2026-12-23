@@ -4,6 +4,7 @@ class_name MemoryPanel
 ## Tela de Memórias, dentro do menu da Âncora de Eco (GDD 7.5).
 ## Lista as magias e relíquias conhecidas; Enter/clique equipa ou desequipa (se couber nos
 ## espaços e o requisito de atributo for atendido). À direita, os detalhes da selecionada.
+## Se faltar só 1 espaço, um segundo aperto força (Sobrecarga: PlayerMemories.OVERLOAD_*), sem o jogo ensinar antes.
 ## A troca vale na hora e o jogo salva. "Voltar" (ou Esc, tratado pelo RestMenu) emite back.
 
 signal back
@@ -14,6 +15,7 @@ const COLOR_SECTION: Color = Color(0.55, 0.95, 0.9)
 const COLOR_EQUIPPED: Color = Color(0.45, 0.9, 0.85)
 const COLOR_EMPTY: Color = Color(0.4, 0.38, 0.34)
 const COLOR_WARN: Color = Color(0.9, 0.5, 0.4)
+const COLOR_OVERLOAD: Color = Color(1.0, 0.52, 0.2)
 
 @onready var pips: HBoxContainer = $Header/Pips
 @onready var slots_label: Label = $Header/SlotsLabel
@@ -34,6 +36,8 @@ var _rows: Dictionary = {}
 var _selected: String = ""
 ## Mostrando um aviso (ex.: "Sem espaço de memória") até mudar de linha.
 var _warning: bool = false
+## Memória que espera o segundo aperto da Sobrecarga ("" = nenhuma).
+var _forcing: String = ""
 
 func _ready() -> void:
 	MenuButtons.setup([back_button])
@@ -121,6 +125,7 @@ func _make_row(data: MemoryData) -> Button:
 func _select(id: String) -> void:
 	_selected = id
 	_warning = false
+	_forcing = ""
 	_refresh()
 
 func _toggle(id: String) -> void:
@@ -129,11 +134,18 @@ func _toggle(id: String) -> void:
 		memories.unequip(id)
 	else:
 		var reason := memories.equip_block_reason(id)
-		if reason != "":
+		if reason != "" and not memories.can_overload(id):
 			_warn(reason)
 			return
-		memories.equip(id)
+		if reason != "" and _forcing != id:
+			_forcing = id
+			_warn(Lang.t("O eco não cabe em você. Todo golpe vai doer mais. Aperte de novo para forçar."))
+			return
+		memories.equip(id, true)
+		if memories.is_overloaded():
+			AudioManager.play(&"abertura_rachadura")
 	_warning = false
+	_forcing = ""
 	GameManager.save_progress()
 	_refresh()
 	_pulse(_rows[id])
@@ -165,7 +177,14 @@ func _refresh() -> void:
 		child.queue_free()
 	for i in total:
 		pips.add_child(_pip(i < used, 14))
+	for i in used - total: # Sobrecarga: o espaço que não existe, rachado
+		pips.add_child(_cracked_pip(14))
 	slots_label.text = "%d/%d" % [used, total]
+	if memories.is_overloaded():
+		slots_label.text += "  ·  " + Lang.t("+50% de dano recebido")
+		slots_label.add_theme_color_override("font_color", COLOR_OVERLOAD)
+	else:
+		slots_label.remove_theme_color_override("font_color")
 
 	for id: String in _rows:
 		var button := _rows[id] as Button
@@ -279,6 +298,22 @@ func _pip(filled: bool, size: float = 10.0) -> Panel:
 	diamond.add_theme_stylebox_override("panel", style)
 	diamond.name = "Diamond"
 	holder.add_child(diamond)
+	return holder
+
+## Losango laranja partido ao meio: o espaço além do limite.
+func _cracked_pip(size: float) -> Panel:
+	var holder := _pip(true, size)
+	holder.name = "Overload"
+	var diamond := holder.get_node("Diamond") as Panel
+	var style := diamond.get_theme_stylebox("panel") as StyleBoxFlat
+	style.bg_color = COLOR_OVERLOAD
+	style.border_color = COLOR_OVERLOAD.lightened(0.3)
+	var crack := Line2D.new()
+	crack.width = 2.0
+	crack.default_color = Color(0.08, 0.05, 0.04)
+	for point: Vector2 in [Vector2(0.0, 0.15), Vector2(0.4, 0.35), Vector2(0.35, 0.6), Vector2(0.75, 0.7), Vector2(1.0, 1.0)]:
+		crack.add_point(point * size)
+	diamond.add_child(crack)
 	return holder
 
 func _set_pip_filled(holder: Panel, filled: bool) -> void:

@@ -5,6 +5,7 @@ class_name PlayerMemories
 ## Equipar/desequipar só no menu da Âncora de Eco. A soma dos espaços das equipadas
 ## não passa da capacidade:
 ##   capacidade = 3 + 1 a cada 4 pontos de INT+FTH acima de 19 (o inicial) + Fragmentos de Memória
+## Sobrecarga (diretrizes HK 1.7): dá para passar do limite em 1 espaço; enquanto passa, todo dano recebido é ×1,5.
 ## Em combate, R / direcional ↑ (ação "switch_spell") e direcional ↓ ("switch_spell_prev") trocam a magia ativa.
 
 signal memories_changed
@@ -13,6 +14,9 @@ signal active_spell_changed(spell: MemoryData)
 const BASE_CAPACITY: int = 3
 const BASE_INT_FTH: int = 19
 const POINTS_PER_SLOT: int = 4
+## Quantos espaços além do limite o eco aguenta, e o preço disso.
+const OVERLOAD_SLOTS: int = 1
+const OVERLOAD_DAMAGE: float = 1.5
 
 ## Começa sabendo o Dardo de Eco, já equipado.
 @export var starting_memories: Array[String] = ["dardo_de_eco"]
@@ -49,6 +53,22 @@ func used_slots() -> int:
 		if data != null:
 			total += data.slot_cost
 	return total
+
+## Está acima do limite (Sobrecarga).
+func is_overloaded() -> bool:
+	return used_slots() > capacity()
+
+## Dano que o player recebe de verdade.
+func damage_taken(amount: int) -> int:
+	return ceili(amount * OVERLOAD_DAMAGE) if is_overloaded() else amount
+
+## Só falta espaço, e a Sobrecarga cobre a falta.
+func can_overload(id: String) -> bool:
+	var data := MemoryCatalog.find(id)
+	if data == null or not data.meets_requirements(player.stats):
+		return false
+	var total := used_slots() + data.slot_cost
+	return total > capacity() and total <= capacity() + OVERLOAD_SLOTS
 
 func is_equipped(id: String) -> bool:
 	return equipped.has(id)
@@ -121,8 +141,11 @@ func add_slot() -> void:
 	extra_slots += 1
 	memories_changed.emit()
 
-func equip(id: String) -> bool:
-	if not known.has(id) or is_equipped(id) or equip_block_reason(id) != "":
+## `overload`: aceita passar do limite, se couber na Sobrecarga.
+func equip(id: String, overload: bool = false) -> bool:
+	if not known.has(id) or is_equipped(id):
+		return false
+	if equip_block_reason(id) != "" and not (overload and can_overload(id)):
 		return false
 	equipped.append(id)
 	_on_changed()

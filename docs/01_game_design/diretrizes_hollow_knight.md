@@ -111,8 +111,8 @@ Os pilares estão em ordem de impacto para o nosso jogo agora.
 - **Regra:** toda Memória nova tem um **custo ou uma troca** clara (não só "+10%"). Pelo menos uma por área muda o
   **jeito de jogar** (ex.: o dash deixa um rastro que corta). As Memórias se organizam em **famílias que montam builds**
   (magia, cura, parry, golpe pesado, exploração), e cada família tem 4–6 peças espalhadas pelo mundo. A família da
-  magia está na seção 13. Ideia para o dev decidir depois: **sobrecarga** (passar
-  1 espaço do limite = levar ×1,5 de dano).
+  magia está na seção 13. **Sobrecarga** (no jogo desde 23/12):
+  passar 1 espaço do limite = levar ×1,5 de dano; o jogo não ensina, o jogador descobre na Âncora.
 
 ### 1.8 Chefes como provas de habilidade
 - **HK:** cada chefe testa uma habilidade ou ideia. Os padrões são aprendíveis, as arenas são simples e a música é

@@ -3544,3 +3544,9 @@ msgstr "Marta knows what to do with it"
 
 msgid "Ainda ressoa. Alguém deve saber usar isto"
 msgstr "It still rings. Someone must know how to use this"
+
+msgid "O eco não cabe em você. Todo golpe vai doer mais. Aperte de novo para forçar."
+msgstr "The echo does not fit in you. Every blow will hurt more. Press again to force it."
+
+msgid "+50% de dano recebido"
+msgstr "+50% damage taken"

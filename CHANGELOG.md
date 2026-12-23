@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### Sobrecarga de Memórias (23/12)
+- Na Âncora dá para passar do limite de Memórias em **1 espaço**. Em troca, **todo dano recebido é ×1,5** (inimigos, magias e perigos) enquanto durar.
+- O jogo não ensina: ao tentar equipar sem espaço, o 1º aperto avisa e o 2º força. O espaço extra aparece laranja e partido, e a moldura da barra de vida racha. Tirou a Memória, tudo volta.
+
 ### Marta, a Afinadora (23/12)
 - **Encontro:** vencido o Lapidário, ela está na Mina (K2). Pede o diapasão dela, num nicho no alto do Poço Cristalino (K3), só com a Garra. Entregue, passa a afinar e, na próxima visita, está na Praça do Santuário, no lugar que esperava por alguém. Lá a lanterna fica acesa.
 - **Afinação:** cada arma vai de +1 a +5; cada nível soma 10% ao dano base (leve, pesado, onda e misericórdia). Preços: 1, 2, 3 e 4 Lascas de Eco e, no +5, uma Lasca Pura; em Eco, 600, 1500, 2600, 4200 e 6500 (dev: mais caro que na 1ª versão). Tela própria; o nível aparece no nome da arma e vai no save.

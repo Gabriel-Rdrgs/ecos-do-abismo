@@ -327,6 +327,7 @@ func _compute_state() -> State:
 func take_damage(amount: int, armored: bool = false) -> void:
 	if is_dead or rester.is_resting or transition.is_active:
 		return
+	amount = memories.damage_taken(amount) # Sobrecarga de Memórias: dói mais
 	current_hp = maxi(current_hp - amount, 0)
 	hp_changed.emit(current_hp, max_hp)
 	amber.interrupt() # apanhou antes da cura: perde a lasca
