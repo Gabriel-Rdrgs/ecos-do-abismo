@@ -1,6 +1,6 @@
 # Elites por área: proposta (22/12)
 
-> **Estado: aprovadas pelo dev em 22/12**, com arte e sons próprios. **A Última Vigília está no jogo (22/12)**; falta o Golem Espelhado (EG). Nomes e números são ponto de partida.
+> **Estado: aprovadas pelo dev em 22/12**, com arte e sons próprios. **A Última Vigília está no jogo (22/12)** e o **Golem Espelhado também (23/12), com arte e sons provisórios**. Nomes e números são ponto de partida.
 > Base: `diretrizes_hollow_knight.md` 1.9 (uma elite por área, guardando um prêmio), 4.3 (dano) e 11.2 (checklist).
 
 ## 1. O que é uma elite aqui
@@ -41,6 +41,7 @@ sala de teste; em 15/12 ficou decidido que iria para uma área depois das Ruína
 
 **Volta depois de morrer:** da Âncora escondida da Capela, uns 40–50 s de ponte, por estimativa. A meta é 20–40 s. Medir ao
 implementar; se passar, a guarita ganha um atalho.
+**Medido (23/12):** ~69 s; o alçapão da ronda, aberto por dentro perto dela, baixou para ~26 s.
 
 ## 3. Cavernas de Cristal: o Golem Espelhado
 **Quem é:** um Golem que os Lapidários cobriram com placas do teto do Salão dos Espelhos. Reflete quem olha para ele.

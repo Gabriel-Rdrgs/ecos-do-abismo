@@ -209,6 +209,12 @@ func _run() -> void:
 	# por ela até o nicho do alto, com um Fragmento de Memória ("r" no mapa). Sem a Garra, o nicho fica
 	# 9 linhas acima do chão da passagem; a passagem continua com 4 linhas de altura.
 	smooth_wall(92, -14, -9)
+	# Alcova do Colosso (mapa_mundo.md, seção 8): um bloco pendurado no teto, do outro lado do vão, com um Fragmento de Memória
+	# atrás de cristal grosso. À vista desde a 1ª passagem; só a Investida (Vale) quebra o cristal, vinda da viga da linha -12, na parede esquerda.
+	crystal_lock(64, -15, -13)
+	# fora do mapa de letras: um "r" ali trocaria o número do Fragmento da Garra, que já está nos saves
+	inst("res://scenes/world/memory_pickup.tscn", room.get_node("Items"), "FragmentoDaAlcova", Vector2(mx(67), fy(-12) - 23))
+	_ruinas_light(Vector2(cx(67), fy(-13.5)), Color(1.0, 0.78, 0.42), 0.55, 120.0, 0.1)
 	finish("ruinas_04_salao.tscn", 96, fy(-18), fy(12))
 
 	# 5. Ponte das Correntes (4 telas): o grande abismo. Dois caminhos:
@@ -517,6 +523,20 @@ func smooth_wall(c: int, r0: int, r1: int) -> void:
 	art.set("smooth_scratches", load("res://assets/tilesets/ruinas/ruinas_parede_lisa_riscos.png")) # só os riscos
 	var list: Array[Vector2i] = []
 	for r in range(r0, r1 + 1):
+		list.append(Vector2i(c, r))
+	art.set("cells", list)
+
+## Cristal grosso (letra "X" do mapa; só a Investida quebra): a mesma arte das Cavernas, para a trava ter sempre a mesma cara.
+func crystal_lock(c: int, r0: int, r1: int) -> void:
+	var art := Node2D.new()
+	art.name = "TravaCristal"
+	art.set_script(load("res://scripts/world/cavernas_tile_art.gd"))
+	art.position = Vector2(0, 11)
+	own(art, room)
+	art.set("kind", "cristal")
+	var list: Array[Vector2i] = []
+	for r in range(r0, r1 + 1):
+		layer.set_cell(Vector2i(c, r), 0, SOLID)
 		list.append(Vector2i(c, r))
 	art.set("cells", list)
 

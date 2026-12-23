@@ -2,6 +2,13 @@
 
 ## [Unreleased]
 
+### Diretrizes Hollow Knight: o que ainda faltava (23/12)
+- **Silêncio nos segredos** (10.4): dentro de toda câmara atrás de parede falsa a música some devagar e volta na saída, de onde estava.
+- **Recuo ao bater no ar** (1.13): o golpe de lado que acerta um inimigo no ar empurra o Vagante ~13 px para trás. Ajuste em `PlayerCombat`, grupo "Recuo no ar".
+- **Alcova do Colosso** (1.5, 1.17): na sala 4 das Ruínas, um Fragmento de Memória à vista atrás de cristal grosso. Só a Investida vai abrir.
+- **Golem Espelhado** (1.9), a elite das Cavernas (K6), no lugar do Golem do beco: devolve magia pela frente, levanta fileiras de cristal, perde as placas na metade da vida e abre a parede da Sede da Lâmina com a maça. Vencido, não volta. **Arte e sons provisórios** até EG1 em diante.
+- **Atalho da ronda** (seção 7): a corrida do refúgio da Capela até a Última Vigília levava ~69 s (meta: 20–40 s). Um alçapão perto dela, que só abre daquele lado, liga por dentro da ponte até a guarita.
+
 ### O mapa mostra o que falta explorar (23/12)
 - **Mapa do Cálamo completo**: uma porta marca cada passagem por onde você ainda não foi; cadeados, alçapões e elevadores marcam o que está trancado; as Âncoras ainda apagadas aparecem em cinza. Passou ou abriu, a marca some. Segredos não aparecem. Usa os ícones que o dev já tinha gerado.
 - Fundo do mapa em tom de papel no lugar do preto, e as anotações do Cálamo ficam legíveis em cima dos desenhos.

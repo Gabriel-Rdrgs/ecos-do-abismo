@@ -249,6 +249,10 @@ func _run() -> void:
 	abyss(cx(-6), cx(318), fy(16))
 	room.get_node("KillZone").set("fire", false) # vale de névoa, sem Fogo do Abismo (18/12)
 	vigilia(34, 30, 9)
+	# Atalho da ronda (proposta_elites.md, seção 2; diretrizes HK, seção 7): da porta da Capela até a Vigília eram ~69 s.
+	# Um alçapão perto dela abre a galeria por dentro da ponte, que sai logo depois da guarita, do lado da Capela.
+	watch_hatch("AlcapaoDaRonda", 64, 9, "da_ronda", "da_guarita", true)
+	watch_hatch("AlcapaoDaGuarita", 240, 9, "da_guarita", "da_ronda", false)
 	lore_stone("vila_estela_ponte", cx(31), fy(9))
 	lore_stone("vila_carta_coletor", cx(229), fy(2)) # última folha do Coletor, no topo da guarita no meio da ponte
 	inst("res://scenes/world/amber_vein.tscn", room.get_node("Items"), "VeioDeAmbarDaPonte", Vector2(mx(28), fy(5) - 20))
@@ -731,6 +735,16 @@ func passage(node_name: String, x: float, floor_y: float, scene: String, target_
 	shape.position = Vector2(0, -32)
 	own(shape, v)
 	inst("res://scenes/world/world_prompt.tscn", v, "Prompt", Vector2(0, -96))
+
+## Uma ponta da passagem de ronda da Ponte (V5): alçapão na coluna c que leva à entrada `target` da mesma sala. `unlocks`: abre deste lado.
+func watch_hatch(node_name: String, c: int, floor_row: int, entry_id: String, target: String, unlocks: bool) -> void:
+	passage(node_name, cx(c), fy(floor_row), "vila_05_ponte.tscn", target, "Descer")
+	var v := room.get_node("Exits/" + node_name)
+	v.set("open_flag", "atalho_ronda")
+	v.set("unlocks", unlocks)
+	v.set("mouth_art", load(VILA_ART + "boca_porao.png"))
+	v.set("z_index", 1)
+	entry(entry_id, Vector2(cx(c), py(floor_row)), -1, 0.0)
 
 ## Casa de um Vagante das Três Batidas (VaganteHouse): número e presente na porta da fachada da coluna c.
 func vagante_house(id: String, c: int, floor_row: int, wide: bool) -> void:

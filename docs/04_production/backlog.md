@@ -186,7 +186,7 @@ Itens organizados por prioridade e área. Cada item deve ser pequeno o suficient
 - [x] Escopo e áreas novas: as 14 áreas entram (dev, 16/12)
 - [ ] Desenvolvedor decide (seção 10 do documento): habilidades, fragmentos, chefes, mapa no jogo
 - [ ] Passar o mapa aprovado para o GDD (3.x, 8.x, 9)
-- [ ] Teasers nas Ruínas: nicho visível e inalcançável na sala 4 (Investida) e piso selado na sala 7 (Queda) — o piso da sala 7 já existe (`SealedFloor`, 21/12); falta a sala 4
+- [x] (23/12: a Alcova do Colosso, sala 4) Teasers nas Ruínas: nicho visível e inalcançável na sala 4 (Investida) e piso selado na sala 7 (Queda) — o piso da sala 7 já existe (`SealedFloor`, 21/12); falta a sala 4
 - [x] Como o mapa aparece no jogo (dev, 16/12): rascunho automático + Cartógrafo + marco de destino da visão (`mapa_no_jogo.md`)
 - [x] Posição das salas no mundo: montada sozinha pelas portas (`tools/map/build_world_map.gd`), em vez de acertar o `mapa_mundo.json` à mão
 - [x] Tela de mapa no jogo (aba do inventário, Select) com o rascunho automático das salas visitadas (`MapPanel`, `data/world_map.tres`)
@@ -277,8 +277,9 @@ Uma fase por sessão, nesta ordem. Fases 1 e 2: bateria completa antes do commit
 - [x] Cutscenes, parte 1 (22/12): sons, silêncio, texto por linha, profundidade e impacto na intro e nas duas visões (`proposta_cutscenes.md`)
 - [x] Elite da Vila: Última Vigília na V5 (22/12); prêmio Olhar Faminto; `vila_vigilia_check.gd`
 - [ ] Dev: jogar a Última Vigília (dano, ritmo) e revisar as 2 lembranças dela nos Vestígios
-- [ ] Volta até a Vigília depois de morrer: medir jogando (278 tiles de ponte; meta 20–40 s); se passar, atalho na guarita
-- [ ] Elite das Cavernas: Golem Espelhado (K6), quando a arte EG chegar
+- [x] Volta até a Vigília depois de morrer (23/12): dava ~69 s; com o alçapão da ronda, ~26 s (meta 20–40 s)
+- [x] Elite das Cavernas: Golem Espelhado (K6), no jogo com arte e sons provisórios (23/12)
+- [ ] Golem Espelhado: arte EG (`prompts_arte_elites.md`) e sons EG1–EG5 (`prompts_audio.md`); dev: jogar e revisar as 2 lembranças dele
 - [x] Cutscenes: primeira cena animada, intro quadro 8 (22/12), modelo para as outras
 - [x] Teste da abertura sem texto com a arte que já temos (`abertura_teste.tres`, 22/12)
 - [x] Vídeos V5 (ritual) e V6 (queda) do dev, tratados, no lugar das silhuetas (22/12)
@@ -296,7 +297,9 @@ Uma fase por sessão, nesta ordem. Fases 1 e 2: bateria completa antes do commit
 - [x] Cutscenes, parte 3: cenas dentro da sala (aprovada, 23/12), uma por vez: [x] Guardião; [x] entrada da visão das Ruínas; [x] Carrasco; [x] Cristal Vivo; [x] chegada às áreas
 - [x] Dev aprovou a cena do Guardião e o texto novo dele (23/12)
 - [ ] Demo no itch.io: [x] créditos, textos, capa e capturas (`docs/04_production/itch/`); [ ] dev: licenças da ElevenLabs e do Google; [x] fim da demo depois da visão das Cavernas; [x] site animado (`site/`); [ ] dev: publicar o site e pôr o link em `site/config.js`; [x] versão em inglês (falta a leitura do dev e de um falante nativo); [ ] testar o `.exe` em outro computador; [ ] publicar
-- [ ] Testar o recuo de lado ao acertar golpes no ar (ideia da 1.13)
+- [x] Recuo de lado ao acertar golpes no ar (1.13, 23/12): dev, jogar e dizer se fica
+- [x] Silêncio nos segredos (10.4, 23/12): `SecretHush`
+- [ ] Diretrizes HK que ainda pedem uma decisão do dev: sobrecarga de Memórias (1.7), Escuta (1.24), Marta e a afinação das armas (1.15)
 - [ ] Temas musicais que voltam (1.23): tema do Eco-Vagante e tema do Abismo nas músicas das áreas
 - [ ] Dev: revisar os 4 bilhetes do Cálamo (`data/dialog/bilhete_*.tres`)
 - [x] Build mágica, o resto da família (22/12): Fôlego Arcano (K8), Coração de Eco (K6), Promessa do Parry (Cálamo da Vila); Sede Voraz e Eco Transbordante prontas, sem lugar ainda

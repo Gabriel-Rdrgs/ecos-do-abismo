@@ -164,7 +164,7 @@ Os pilares estão em ordem de impacto para o nosso jogo agora.
   também o cavaleiro um pouco para trás). Levar dano congela a tela por um instante e empurra o jogador.
 - **Nós hoje:** já temos hitstop, tremor da tela, faíscas e sons.
 - **Regra:** todo inimigo novo tem som de golpe, som de dano e som de morte próprios, e reage ao golpe (pisca, recua ou
-  perde postura). **Ideia para testar:** recuo do jogador ao acertar golpes no ar (como o pogo, mas de lado).
+  perde postura). Recuo do jogador ao acertar golpes no ar, de lado: feito (23/12, ~13 px; o dev diz se fica).
 
 ### 1.14 Coleções, NPCs e mundo que cresce
 - **HK:** larvas para salvar (com prêmios do pai delas), um diário de caçador com cada inimigo (e a lore dele), estações
@@ -578,6 +578,7 @@ HP = 100
    As teclas aparecem só na tela de "Nova habilidade".
 3. **Respiros:** depois de um trecho difícil vem uma sala calma (lore, vista bonita, Âncora, NPC).
 4. **Silêncio é recurso:** a música da área some em salas de segredo e volta na saída. Chefes têm tema próprio.
+   Feito (23/12): toda parede falsa com `secret_rect` ganha a zona de silêncio sozinha (`SecretHush`).
 5. **Cada área tem uma regra própria** (escuro e Lamparina, vento, água que sobe, cinza que queima...). Não é só
    "a mesma coisa com outra cor".
 6. **Sem perda de progresso injusta:** quedas e perigos nunca mandam o jogador de volta à Âncora. Só a morte manda.

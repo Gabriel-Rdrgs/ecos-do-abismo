@@ -225,6 +225,7 @@ func _physics_process(delta: float) -> void:
 			velocity.x = combat.lunge_velocity() # pesado das Lâminas Gêmeas: avança
 		if claw.is_kicking():
 			velocity.x = claw.kick_velocity() # pulo da parede: o empurrão manda um instante
+		velocity.x += combat.take_recoil(delta) # acertou no ar: um empurrãozinho para trás
 		if parry.is_active:
 			velocity.x = 0.0 # aparando: firme no lugar
 

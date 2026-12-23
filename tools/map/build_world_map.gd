@@ -20,7 +20,7 @@ const PLATFORM_ATLAS := Vector2i(1, 0)
 const CHECKPOINT_SCRIPT := "res://scripts/world/checkpoint.gd"
 ## Travas que entram no mapa: arquivo do script -> ícone. (As paredes falsas são segredo: ficam de fora.)
 const LOCKS := {"one_way_door": "trancada", "vila_gate": "trancada", "cavernas_crystal_gate": "trancada",
-		"sealed_floor": "alcapao", "sealed_hatch": "alcapao", "elevator_console": "elevador"}
+		"sealed_floor": "alcapao", "sealed_hatch": "alcapao", "elevator_console": "elevador", "vila_passage": "alcapao"}
 
 ## Por cena: {limits: Rect2, exits: [{pos, target, entry, side}], entries: {id: pos}, ...}
 var info: Dictionary = {}
@@ -100,7 +100,7 @@ func _read_room(scene: String) -> Dictionary:
 	var exits: Array[Dictionary] = []
 	for e: Node in room.get_node("Exits").get_children():
 		var target := str(e.get("target_scene")) if e.get("target_scene") != null else ""
-		if not target.is_empty():
+		if not target.is_empty() and target != scene: # atalho dentro da própria sala não é porta
 			var pos := (e as Node2D).position
 			exits.append({"pos": pos, "target": target, "entry": str(e.get("target_entry")), "side": _side(pos, limits)})
 	var entries: Dictionary = {}
@@ -135,6 +135,8 @@ func _read_marks(room: Node) -> Array:
 			continue
 		var icon: String = LOCKS.get((n.get_script() as Script).resource_path.get_file().get_basename(), "")
 		if icon.is_empty() or n.get("lock_during_fight") == true: # portão de luta não é trava
+			continue
+		if n.get("verb") != null and (str(n.get("open_flag")).is_empty() or n.get("unlocks") == true): # passagem sempre aberta
 			continue
 		var mark := {"icon": icon, "pos": _in_room(n, room), "path": str(room.get_path_to(n))}
 		if n.get("size") is Vector2: # portão de cristal: a origem é o canto

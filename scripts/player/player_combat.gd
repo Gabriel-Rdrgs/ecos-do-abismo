@@ -44,6 +44,14 @@ signal armor_held
 @export var heavy_shake: float = 6.0
 @export_group("")
 
+@export_group("Recuo no ar")
+## Golpe de lado que acerta uma criatura no ar empurra o player um pouco para trás (o "pogo de lado", diretrizes HK 1.13):
+## começa nesta velocidade (px/s) e some neste tempo (s). ~11 px ao todo. 0 = desligado. O pesado empurra mais.
+@export var air_recoil_speed: float = 190.0
+@export var air_recoil_time: float = 0.12
+@export var air_recoil_heavy: float = 1.4
+@export_group("")
+
 ## Hitboxes de cima e de baixo (a do lado vem da cena: AttackArea/CollisionShape2D, × side_reach da arma).
 ## Posição relativa ao centro do corpo (o corpo tem 20x56, de -28 a +28 no y). Tamanho: da arma.
 const UP_OFFSET := Vector2(0, -50)
@@ -79,6 +87,9 @@ var combo_index: int = 0
 ## O pesado está avançando (arma com heavy_lunge): o player.gd usa lunge_velocity() no lugar do andar.
 var is_lunging: bool = false
 var _lunge_from: float = 0.0
+var _recoil_left: float = 0.0
+var _recoil_velocity: float = 0.0
+var _recoil_used: bool = false
 ## Até quando (ms, Time.get_ticks_msec) o próximo golpe leve continua o combo.
 var _combo_until: int = 0
 var _windup_timer: Timer
@@ -149,6 +160,7 @@ func try_attack() -> void:
     is_heavy = false
     attack_direction = _read_attack_direction()
     _pogo_used = false
+    _recoil_used = false
     _mana_given = false
     var continues := weapon.combo_length > 1 and combo_index < weapon.combo_length - 1 \
         and Time.get_ticks_msec() <= _combo_until
@@ -197,6 +209,7 @@ func try_heavy_attack() -> void:
     _combo_until = 0 # o pesado quebra o combo
     attack_direction = Vector2i(player.facing_direction, 0)
     _pogo_used = true
+    _recoil_used = false
     _mana_given = false
     update_attack_area_direction()
     _windup_timer.start(heavy_windup)
@@ -259,6 +272,25 @@ func lunge_velocity() -> float:
         is_lunging = false
         return 0.0
     return player.facing_direction * weapon.heavy_lunge / maxf(weapon.heavy_active, 0.01)
+
+## Empurrão do recuo no ar neste quadro (px/s): o player.gd soma ao andar. Acaba ao tocar o chão.
+func take_recoil(delta: float) -> float:
+    if _recoil_left <= 0.0:
+        return 0.0
+    if player.is_on_floor():
+        _recoil_left = 0.0
+        return 0.0
+    var push := _recoil_velocity * _recoil_left / maxf(air_recoil_time, 0.01)
+    _recoil_left -= delta
+    return push
+
+## Uma vez por golpe, só no ar, de lado e em criatura; o pesado que avança (Lâminas Gêmeas) não recua.
+func _start_recoil() -> void:
+    if _recoil_used or attack_direction.y != 0 or player.is_on_floor() or is_lunging or air_recoil_speed <= 0.0:
+        return
+    _recoil_used = true
+    _recoil_left = air_recoil_time
+    _recoil_velocity = -player.facing_direction * air_recoil_speed * (air_recoil_heavy if is_heavy else 1.0)
 
 ## O dash começou (PlayerDash avisa). Arma com `dash_cancels_recovery`: a recuperação do golpe acaba já,
 ## e o próximo ataque começa um combo novo.
@@ -344,6 +376,7 @@ func _on_attack_area_area_entered(area: Area2D) -> void:
             if not _mana_given and not area.owner is EcoShade: # Sede da Lâmina; a Sombra não dá mana
                 _mana_given = true
                 (player as Player).gain_melee_mana(weapon.mana_heavy if is_heavy else weapon.mana_light)
+        _start_recoil()
         GameFeel.hitstop(heavy_hit_stop_time if is_heavy else hit_stop_time)
         GameFeel.shake(heavy_shake if is_heavy else hit_shake, 0.18 if is_heavy else 0.12)
     else:

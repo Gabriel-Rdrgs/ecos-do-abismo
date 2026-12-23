@@ -65,7 +65,7 @@ superfície, ao lado da Torre do Sino.
 | V2 Ruas de Lótus | 5 × 3 | 120 × 23 | 5 × 1,7 | três terraços cabem em 1,7 telas; mais alto seria céu vazio |
 | V3 Capela | 3 × 2 | 72 × 20 | 3 × 1,5 | igual na largura; a torre cabe em 1,5 |
 | V4 Porão do Coletor | 3 × 2 | 72 × 16 (+ poço) | 3 × 1,2 | arena de chefe baixa e larga (o arremesso da corrente é horizontal) |
-| V5 Ponte Partida | 13 × 1 | 312 × 13 | 13 × 1 | igual (dev, 17/12), com um desafio a cada 1–2 telas para não ser só andar |
+| V5 Ponte Partida | 13 × 1 | 312 × 13 | 13 × 1 | igual (dev, 17/12), com um desafio a cada 1–2 telas para não ser só andar  + **atalho da ronda** (23/12): alçapões na col. 64 (abre deste lado) e na col. 240 |
 
 ## 2. Inimigos (inimigo → ritmo → resposta)
 
