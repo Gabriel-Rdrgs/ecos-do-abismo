@@ -136,8 +136,9 @@ domina. As salas de teste entram junto com essas áreas.
 - **Feito (23/12):** aparece na K2 depois do Lapidário; a ferramenta é o **Diapasão de Cristal**, no alto da K3. +10% de dano base por nível.
   Preço (dev, 23/12: caro): 1 / 2 / 3 / 4 Lascas e a Pura no +5; Eco 600 / 1500 / 2600 / 4200 / 6500 (uma área rende ~900 em
   inimigos comuns). Uma arma inteira pede 10 Lascas e 1 Pura. Hoje o mundo tem **3 Lascas, uma por área** (Ruínas 02, Vila 03,
-  Cavernas K1), no máximo uma arma +2, e 1 Pura (Golem Espelhado). **Área nova:** 1 ou 2 Lascas, longe umas das outras e em
-  lugares de volta; uma Pura só em chefe opcional.
+  Cavernas K1), no máximo uma arma +2 e nenhuma Pura. **Área nova:** 1 ou 2 Lascas, longe umas das outras e em
+  lugares de volta; a **Lasca Pura só no fim do jogo** (dev, 23/12), em chefe
+  opcional das últimas áreas (Abismo Ígneo em diante; a Fortaleza ainda é cedo, porque pode ser a 3ª área).
 
 ### 1.6 Os chefes com relação a NPCs
 Os chefes deixam de ser só monstros quando alguém os conhecia:

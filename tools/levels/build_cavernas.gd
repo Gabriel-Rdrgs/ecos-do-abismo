@@ -175,11 +175,6 @@ func _run() -> void:
 	# Golem Espelhado (elite; proposta_elites.md, seção 3): guarda o beco. A maça dele também abre a parede.
 	inst(ENEMY + "cavernas_golem_espelhado.tscn", room.get_node("Enemies"), "GolemEspelhado", Vector2(mx(10), fy(14)))
 	memory("SedeDaLamina", "sede_da_lamina", 1, 14)
-	# Lasca Pura (Marta, +5): só sai de chefe opcional. Aparece no posto do Golem Espelhado quando ele cai (ou já caiu, em saves antigos).
-	var pure := echo_shard("LascaPura", mx(8), fy(14))
-	pure.set("item_id", "lasca_pura")
-	pure.set("needs_flag", "golem_espelhado_vencido")
-	pure.set("guard_path", pure.get_path_to(room.get_node("Enemies/GolemEspelhado")))
 	# Coração de Eco (dev, 22/12): no alto da direita. Vigas e lajes até a linha 3, um cristal que cai em cima da última e, no fim,
 	# 6 tiles de vão (só com pulo + dash) até o nicho dentro do bloco do teto espelhado. Quem erra cai no salão.
 	falling_crystal(64, -2)

@@ -6,7 +6,7 @@ extends SceneTree
 ## Confere:
 ## - WeaponTuning: preço, bloqueios, +1..+5 só com o que é pedido, +10% de dano por nível, save e referência intacta;
 ## - as 3 Lascas de Eco (uma por área) e o diapasão: alcançados com a Garra, pulando de verdade; pegos uma vez só;
-## - a Lasca Pura só aparece quando o Golem Espelhado cai (na hora e ao voltar à sala);
+## - a Lasca Pura não existe nas áreas de hoje (dev: só no fim do jogo); guardada por um chefe, aparece quando ele cai (na hora e ao voltar);
 ## - Marta: some até o Lapidário cair, encontro, entrega do diapasão, "Afinar", e muda da Mina para a Praça;
 ## - a tela: o 1º aperto pergunta, o 2º afina; Esc desiste.
 ## Sem tipos do jogo que citam o GameManager (ver room_transition_check.gd).
@@ -143,18 +143,30 @@ func _check_niche(n: Array) -> void:
 	check(ok, "%s: com a Garra se chega e se pega" % n[0])
 	await _frames(40)
 
+## Uma Lasca Pura como as que virão nos chefes opcionais do fim do jogo (aqui, no posto do Golem Espelhado).
+func _guarded_pure() -> Area2D:
+	var pure := (load("res://scenes/world/echo_shard.tscn") as PackedScene).instantiate() as Area2D
+	pure.name = "LascaPuraDeTeste"
+	pure.set("item_id", "lasca_pura")
+	pure.set("needs_flag", "golem_espelhado_vencido")
+	pure.set("guard_path", NodePath("../../Enemies/GolemEspelhado"))
+	pure.position = Vector2(8.5 * 32.0, fy(14) - 28.0)
+	current_scene.get_node("Items").add_child(pure)
+	return pure
+
 func _check_pure() -> void:
 	var room := W + "cavernas/cavernas_06_espelhos.tscn"
 	await _open(room, true)
-	var pure := current_scene.get_node("Items/LascaPura") as Area2D
+	check(current_scene.get_node_or_null("Items/LascaPura") == null, "Golem Espelhado: não guarda Lasca Pura")
+	var pure := _guarded_pure()
 	var golem := current_scene.get_node("Enemies/GolemEspelhado")
-	check(not pure.visible and not pure.monitoring, "Lasca Pura: escondida enquanto o Golem Espelhado vive")
+	check(not pure.visible and not pure.monitoring, "Lasca Pura: escondida enquanto o chefe que a guarda vive")
 	golem.emit_signal("died")
 	await _frames(120)
 	check(pure.visible and pure.monitoring, "ele cai: ela aparece")
 	gm.call("set_flag", "golem_espelhado_vencido")
 	await _open(room)
-	pure = current_scene.get_node("Items/LascaPura")
+	pure = _guarded_pure()
 	check(pure.visible and pure.monitoring, "save antigo, já vencido: ela espera na sala")
 	await _put(pure.global_position)
 	await _frames(40)
