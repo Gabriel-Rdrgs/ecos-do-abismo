@@ -615,7 +615,8 @@ func _on_facing_changed() -> void:
 
 func _die() -> void:
 	super._die()
-	AudioManager.play(&"guardiao_death", global_position)
+	if not (visual as BossGuardiaoVisuals).becomes_statue: # virando estátua, o silêncio é a cena
+		AudioManager.play(&"guardiao_death", global_position)
 	GameFeel.shake(8.0, 0.6)
 
 func _on_died() -> void:

@@ -49,11 +49,15 @@ func _on_mercy_started(_enemy: EnemyBase) -> void:
 func _on_mercy_finished() -> void:
 	_zoom_to(_base_zoom)
 
-func _zoom_to(goal: Vector2) -> void:
+## Cena dentro da sala (ex.: o Guardião vira pedra): aproxima devagar; 1.0 volta ao normal.
+func scene_zoom(factor: float, seconds: float = 2.2) -> void:
+	_zoom_to(_base_zoom * factor, seconds)
+
+func _zoom_to(goal: Vector2, seconds: float = mercy_zoom_time) -> void:
 	if _zoom_tween != null:
 		_zoom_tween.kill()
 	_zoom_tween = create_tween().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
-	_zoom_tween.tween_property(self, "zoom", goal, mercy_zoom_time)
+	_zoom_tween.tween_property(self, "zoom", goal, seconds)
 
 
 func follow(player: Player) -> void:

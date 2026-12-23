@@ -4,7 +4,7 @@ class_name BossMusic
 ## - Acordou: fase 1 (M14 "Oath of the Stone Guard": a introdução grave, depois a parte que cresce em laço).
 ## - Começou a troca de fase: no tempo forte do próximo compasso entra a fase 2 (a parte cheia),
 ##   para ela cair "no tempo" e não no meio de uma batida.
-## - Morreu: a música some devagar e, depois de um silêncio, volta a música da área.
+## - Morreu: a música se corta e, depois do silêncio da cena da estátua, volta a música da área.
 ## - Se a cena sai (o player morreu e renasce na Âncora de outra sala) com a luta ainda tocando,
 ##   a música da área volta.
 
@@ -16,9 +16,9 @@ class_name BossMusic
 @export var bar_offset: float = 0.621
 ## Fade de entrada da fase 2: curto, porque ela começa numa pancada.
 @export var phase2_fade: float = 0.08
-@export var death_fade: float = 4.0
+@export var death_fade: float = 0.6
 ## Silêncio depois da morte do chefe antes de a música da área voltar.
-@export var silence_after_death: float = 6.0
+@export var silence_after_death: float = 11.0
 
 var _phase2_requested := false
 var _bar_timer: Timer

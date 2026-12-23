@@ -5,9 +5,9 @@
 [resource]
 script = ExtResource("1_lore")
 id = "ruinas_glaive_guardiao"
-title = "A Glaive do Guardião"
-text = "Cravada no meio da arena, onde ele esperava.
-A lâmina ainda está morna de eco.
+title = "O Guardião"
+text = "De pedra, com a testa na glaive.
+A haste ainda está morna de eco.
 
 Guardou a porta tanto tempo
 que esqueceu o que havia do outro lado.

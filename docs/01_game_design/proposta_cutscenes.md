@@ -29,13 +29,13 @@
 - Imagens que faltam para as outras, que fazem algo **se mexer** nos quadros principais: `docs/05_ai_handoffs/prompts_arte_cutscenes_v2.md`.
 - Treze sons gravados no lugar dos sintetizados: `docs/05_ai_handoffs/prompts_audio.md`, seção Q.
 
-## 4. Parte 3: cenas dentro do jogo (proposta)
+## 4. Parte 3: cenas dentro do jogo (aprovada, 23/12)
 No Hollow Knight quase todo o peso vem de cenas **na própria sala**, com os personagens que você acabou de enfrentar. Temos os
 bonecos, as salas e a câmera para isso. Proposta, uma por vez:
 
 | Cena | Hoje | Proposta |
 |---|---|---|
-| **Guardião vencido** | desmorona e desaparece aos poucos | silêncio total; ele se ajoelha, encosta a testa na espada e vira pedra, como as estátuas da área |
+| **Guardião vencido** ✅ (23/12) | desmoronava e desaparecia aos poucos | silêncio total; ele se ajoelha, encosta a testa na espada e vira pedra, como as estátuas da área |
 | **Entrada da visão das Ruínas** | clarão branco | a sala escurece, só o altar aceso; as estátuas do fundo viram a cabeça para o Vagante antes do clarão |
 | **Carrasco vencido** | cai e vira cinza | ele solta a corrente, ela arrasta sozinha até parar, e só depois a porta se abre |
 | **Cristal Vivo vencido** | visão | os cristais da sala apagam um a um até ficar escuro; a visão nasce do último |

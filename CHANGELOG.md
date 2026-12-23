@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### Guardião vencido: ele volta a ser estátua (23/12)
+- Primeira cena dentro da sala: silêncio, a arena escurece, ele se ajoelha onde caiu, encosta a testa na glaive e vira pedra dos pés ao elmo; os olhos dos colossos se apagam e o facho de luz entra em cima dele. O jogador continua solto.
+- A estátua fica na arena para sempre, no lugar em que ele caiu, e guarda o texto que era da glaive cravada (as duas primeiras linhas mudaram). A glaive que caía do teto saiu.
+
 ### Visão das Cavernas refeita: a última lição (23/12)
 - Oito planos quase sem palavras (cerca de 1 min): a aprendiz do Lapidário perde o ofício, o cristal que o guardou cresce e a primeira forma dele é a mão dela.
 - Vídeos do dev tratados em `tools/cutscene/grade_licao.py`; sons AC1–AC5. Uma frase só, no fim.

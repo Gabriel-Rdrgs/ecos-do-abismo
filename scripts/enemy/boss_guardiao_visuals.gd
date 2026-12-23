@@ -52,6 +52,8 @@ const ANIMS: Dictionary = {
 	&"hurt": [&"hurt", [0, 1, 2], [], false],
 	&"death_a": [&"death_a", [0, 1, 2, 3, 4], [], false],
 	&"death_b": [&"death_b", [0, 1, 2, 3, 4], [1, 1, 1, 1.5, 2], false],
+	&"last_light": [&"death_a", [0], [], false],
+	&"last_kneel": [&"phase_down", [0, 1, 2, 3], [1.2, 1, 1, 0.6], false],
 	&"stagger": [&"stagger", [0, 1], [1, 1.5], false], # postura quebrada: o tranco
 	&"stagger_loop": [&"stagger", [2, 3], [], true], # apoiado na glaive, cambaleando
 	&"mercy_fall": [&"mercy_fall", [0, 1, 2, 3, 4], [1, 1, 1, 1, 2], false], # golpe de misericórdia: cai de joelhos
@@ -95,6 +97,11 @@ const ARCS: Dictionary = {
 const ARC_TIME: float = 0.3
 var _arc_tween: Tween
 
+## Na arena das Ruínas ele não se desfaz: cambaleia, se ajoelha e vira estátua (GuardiaoArena liga isto e assume no knelt).
+signal knelt
+const LAST_LIGHT_TIME: float = 1.0
+const KNEEL_TIME: float = 0.7
+var becomes_statue: bool = false
 var _boss: BossGuardiao
 ## Dormindo (sala 8): ajoelhado no último quadro do phase_down, cor de pedra, poeira caindo.
 const STONE_TINT := Color(0.6, 0.63, 0.68)
@@ -325,6 +332,10 @@ func _on_animation_finished() -> void:
 		_hurt_playing = false
 	elif sprite.animation == &"stagger" and _boss.state == BossGuardiao.State.STAGGER:
 		_play_loop(&"stagger_loop")
+	elif sprite.animation == &"last_kneel":
+		AudioManager.play(&"guardiao_impact", global_position, -10.0)
+		GameFeel.shake(2.0, 0.2)
+		knelt.emit()
 	elif sprite.animation == &"death_a":
 		play_timed(&"death_b", DEATH_B_TIME)
 	elif sprite.animation == &"death_b":
@@ -334,7 +345,20 @@ func _on_animation_finished() -> void:
 
 func _on_died() -> void:
 	modulate = Color(1, 1, 1, 1)
-	play_timed(&"death_a", DEATH_A_TIME)
+	if not becomes_statue:
+		play_timed(&"death_a", DEATH_A_TIME)
+		return
+	_hurt_playing = false
+	sprite.play(&"last_light") # a cabeça para trás, o eco escapando pelas rachaduras
+	smoke.emitting = false
+	energy_gather.emitting = false
+	var t := create_tween()
+	t.tween_property(sprite, "offset:x", 1.5, 0.05)
+	t.tween_property(sprite, "offset:x", -1.5, 0.05)
+	t.set_loops(int(LAST_LIGHT_TIME / 0.1))
+	t.finished.connect(func() -> void:
+		sprite.offset.x = 0.0
+		play_timed(&"last_kneel", KNEEL_TIME))
 
 ## Ajoelhado como uma estátua: o último quadro do phase_down, parado, na cor de pedra, com poeira caindo.
 func _show_dormant() -> void:

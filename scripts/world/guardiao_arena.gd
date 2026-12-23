@@ -4,9 +4,10 @@ class_name GuardiaoArena
 ## A arena do Guardião (Ruínas, sala 8) reage à luta. Só visual e som: não muda a luta.
 ## - Investida contra a parede: as lajes das correntes tremem e cai poeira do teto daquele lado.
 ## - Fase 2: o céu (Backdrop) escurece, começa a cair cinza e os olhos das duas estátuas acendem teal.
-## - Vitória: a cinza para, o céu clareia, o estandarte do meio cai, um facho de luz entra pela fresta do teto e a
-##   glaive do Guardião desce e se crava no centro da arena (LoreStone: "Ler").
-## - Voltando com a marca `guardiao_vencido`: a arena já aparece assim, quieta.
+## - Vitória (cena de sala, o player continua solto): silêncio; a sala escurece; ele se ajoelha onde caiu, encosta a testa
+##   na glaive e vira pedra (GuardiaoStatue); os olhos dos colossos se apagam; o facho de luz entra em cima dele. O
+##   LoreStone ("Ler") passa para a estátua.
+## - Voltando com a marca `guardiao_vencido`: a estátua está lá, onde ele caiu.
 ## O builder (build_ruinas_v2.gd) cria os nós e liga os caminhos.
 
 @export var boss_path: NodePath
@@ -19,24 +20,39 @@ class_name GuardiaoArena
 @export var eye_positions: Array[Vector2] = []
 ## Retângulo da arena (espaço deste nó): a cinza cai na largura dele, a poeira sai do topo.
 @export var arena_rect: Rect2 = Rect2(0, -320, 1280, 460)
-## Onde a glaive fica cravada e o chão da arena (espaço deste nó).
+## O chão da arena e, em saves antigos, onde a estátua fica (espaço deste nó).
 @export var glaive_spot: Vector2 = Vector2(640, 139)
 
 const DEFEATED_FLAG := "guardiao_vencido"
 const SKY_PHASE2 := Color(0.6, 0.62, 0.74)
 const EYE_COLOR := Color(0.45, 1.0, 0.95, 0.0)
-## A morte do Guardião leva ~4,2 s (duas animações e o fade): a arena muda depois disso.
-const AFTER_DEATH_DELAY := 4.4
+## Onde ele virou pedra e para que lado olha, no save: "guardiao_estatua:<x>:<lado>".
+const STATUE_FLAG_PREFIX := "guardiao_estatua:"
+## Longe das portas (px a partir das bordas da arena).
+const STATUE_MARGIN := 110.0
+const DARK_ALPHA := 0.72
+## A névoa da frente (Foreground) também escurece, senão brilha no meio do escuro.
+const FRONT_DARK := Color(0.22, 0.23, 0.27, 0.55)
+## O facho em cima dele é mais forte que os outros da sala.
+const SHAFT_LIGHT := Color(1.9, 1.85, 1.7)
+## Entre virar pedra e a luz entrar.
+const STILL_TIME := 0.6
+## A luz fica sozinha nele por este tempo antes de a sala clarear.
+const LIGHT_ALONE_TIME := 1.7
+const CAMERA_CLOSER := 1.18
 
 var _boss: Node
 var _ash: CPUParticles2D
 var _eyes: Array[Sprite2D] = []
 var _sky_tween: Tween
+var _statue: GuardiaoStatue
+var _dark: ColorRect
+## O ambiente que se calou para a cena (volta no fim).
+var _quiet_id: StringName = &""
 
 func _ready() -> void:
 	_build_ash()
 	_build_eyes()
-	var glaive := get_node_or_null(glaive_path) as Node2D
 	if GameManager.has_flag(DEFEATED_FLAG):
 		_show_quiet_arena()
 		return
@@ -50,6 +66,10 @@ func _ready() -> void:
 	_boss.connect(&"state_changed", _on_boss_state)
 	_boss.connect(&"phase_changed", _on_phase_changed)
 	_boss.connect(&"died", _on_boss_died)
+	var visuals := _boss.get_node("Visual") as BossGuardiaoVisuals
+	visuals.becomes_statue = true
+	visuals.knelt.connect(_on_boss_knelt)
+	var glaive := get_node_or_null(glaive_path) as Node2D
 	if glaive != null:
 		glaive.visible = false
 
@@ -81,60 +101,137 @@ func _on_phase_changed(phase: int) -> void:
 		pulse.tween_property(eye, "scale", Vector2(1.15, 1.15), 0.9).set_trans(Tween.TRANS_SINE)
 		pulse.tween_property(eye, "scale", Vector2(1.0, 1.0), 0.9).set_trans(Tween.TRANS_SINE)
 
+## O golpe final: o vento da sala se cala, a cinza para e tudo em volta dele escurece.
 func _on_boss_died() -> void:
+	var at := _boss as BossGuardiao
+	var x := _statue_x(to_local(at.global_position).x)
+	GameManager.set_flag("%s%d:%d" % [STATUE_FLAG_PREFIX, roundi(x), signi(at.facing_direction)])
+	_quiet_id = AudioManager.ambience_id()
+	AudioManager.play_ambience(&"", 0.4)
+	_ash.emitting = false
+	_dark = ColorRect.new()
+	_dark.name = "Escuro"
+	_dark.color = Color(0.01, 0.012, 0.02, 0.0)
+	_dark.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_dark.position = arena_rect.position - Vector2(400, 400)
+	_dark.size = arena_rect.size + Vector2(800, 800)
+	_statue_parent().add_child(_dark) # por cima do cenário, por baixo dele e do player
+	_dark.create_tween().tween_property(_dark, "color:a", DARK_ALPHA, 1.6)
+	_tween_front(FRONT_DARK, 1.6)
+
+## Ajoelhou: a estátua toma o lugar do corpo, na mesma pose.
+func _on_boss_knelt() -> void:
+	var b := _boss as BossGuardiao
+	_place_statue(to_local(b.global_position).x, b.facing_direction)
+	_camera_zoom(CAMERA_CLOSER)
+	_statue.turn_to_stone(b.visual.sprite.self_modulate)
+	_statue.turned_to_stone.connect(_on_turned_to_stone)
+	b.visual.visible = false
+	var spot := _statue_x(to_local(b.global_position).x)
+	if not is_equal_approx(spot, _statue.position.x): # morreu colado na porta: desliza para o lugar enquanto escurece
+		_statue.create_tween().tween_property(_statue, "position:x", spot, 0.5)
+
+func _on_turned_to_stone() -> void:
+	_floor_dust(Vector2(_statue.position.x, glaive_spot.y))
+	for eye: Sprite2D in _eyes:
+		eye.create_tween().tween_property(eye, "modulate:a", 0.0, 1.6)
 	var t := create_tween()
-	t.tween_interval(AFTER_DEATH_DELAY)
+	t.tween_interval(STILL_TIME)
 	t.tween_callback(_after_victory)
 
-## A arena depois da luta: a cinza para, o céu volta, os olhos apagam; o estandarte cai, o facho entra,
-## a glaive desce e crava.
+## A luz entra em cima dele, ainda no escuro; depois a sala clareia e o vento volta.
 func _after_victory() -> void:
-	_ash.emitting = false
-	_tween_sky(Color(1, 1, 1), 3.0)
-	for eye: Sprite2D in _eyes:
-		eye.create_tween().tween_property(eye, "modulate:a", 0.0, 2.0)
-	_drop_banner(true)
-	var shaft := get_node_or_null(shaft_path) as CanvasItem
+	var shaft := _shaft_on_statue()
 	if shaft != null:
-		shaft.visible = true
-		shaft.modulate.a = 0.0
-		shaft.create_tween().tween_property(shaft, "modulate:a", 1.0, 2.5)
-	var glaive := get_node_or_null(glaive_path) as Node2D
-	if glaive == null:
-		return
-	glaive.visible = true
-	glaive.position = glaive_spot + Vector2(0, -420)
-	var fall := glaive.create_tween()
-	fall.tween_property(glaive, "position", glaive_spot, 0.45).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
-	fall.tween_callback(_on_glaive_landed)
-
-func _on_glaive_landed() -> void:
-	var glaive := get_node_or_null(glaive_path) as Node2D
-	AudioManager.play(&"wall_break", glaive.global_position)
-	GameFeel.hitstop(0.05)
-	GameFeel.shake(4.0, 0.3)
-	_floor_dust(glaive_spot)
+		shaft.z_index = 1 # por cima do escuro
+		shaft.modulate = Color.BLACK # luz somada: preto = apagado (o LightShaft cuida do alfa)
+		shaft.create_tween().tween_property(shaft, "modulate", SHAFT_LIGHT, 1.4)
+	_statue.catch_light(1.4)
 	_set_glaive_active(true)
+	var t := create_tween()
+	t.tween_interval(LIGHT_ALONE_TIME)
+	t.tween_callback(_clear_room)
+
+func _clear_room() -> void:
+	_tween_sky(Color(1, 1, 1), 3.0)
+	_drop_banner(true)
+	_tween_front(Color.WHITE, 3.2)
+	var out := _dark.create_tween()
+	out.tween_property(_dark, "color:a", 0.0, 3.2).set_trans(Tween.TRANS_SINE)
+	out.tween_callback(_dark.queue_free)
+	_camera_zoom(1.0)
+	if _quiet_id != &"" and AudioManager.ambience_id() == &"":
+		AudioManager.play_ambience(_quiet_id, 3.0)
+	_quiet_id = &""
+
+## Saiu da sala no meio da cena: o vento volta com a próxima sala.
+func _exit_tree() -> void:
+	if _quiet_id != &"" and AudioManager.ambience_id() == &"":
+		AudioManager.play_ambience(_quiet_id, 1.0)
 
 ## Voltando depois da vitória: tudo já no lugar, sem animação.
 func _show_quiet_arena() -> void:
 	_drop_banner(false)
-	var shaft := get_node_or_null(shaft_path) as CanvasItem
-	if shaft != null:
-		shaft.visible = true
-	var glaive := get_node_or_null(glaive_path) as Node2D
-	if glaive != null:
-		glaive.visible = true
-		glaive.position = glaive_spot
+	var x := glaive_spot.x
+	var side := -1
+	for flag: String in GameManager.story_flags:
+		if flag.begins_with(STATUE_FLAG_PREFIX):
+			var parts := flag.trim_prefix(STATUE_FLAG_PREFIX).split(":")
+			x = float(parts[0])
+			side = int(parts[1])
+	_place_statue(x, side)
+	_statue.show_stone()
+	_shaft_on_statue()
 	_set_glaive_active(true)
 
 # ---------------------------------------------------------------- peças
-## A glaive é uma LoreStone ("Ler"): sem colisão enquanto não aparece.
+func _tween_front(color: Color, seconds: float) -> void:
+	var front := get_node_or_null(^"../Foreground") as CanvasItem
+	if front != null:
+		front.create_tween().tween_property(front, "modulate", color, seconds)
+
+func _camera_zoom(factor: float) -> void:
+	var camera := get_viewport().get_camera_2d() as GameCamera
+	if camera != null:
+		camera.scene_zoom(factor)
+
+func _statue_parent() -> Node:
+	var glaive := get_node_or_null(glaive_path)
+	return glaive.get_parent() if glaive != null else self
+
+func _statue_x(x: float) -> float:
+	return clampf(x, arena_rect.position.x + STATUE_MARGIN, arena_rect.end.x - STATUE_MARGIN)
+
+func _place_statue(x: float, side: int) -> void:
+	_statue = GuardiaoStatue.new()
+	_statue.name = "EstatuaDoGuardiao"
+	_statue.position = Vector2(x, glaive_spot.y)
+	_statue.face(side)
+	_statue_parent().add_child(_statue)
+
+## O facho de luz do teto, em cima da estátua.
+func _shaft_on_statue() -> CanvasItem:
+	var shaft := get_node_or_null(shaft_path) as Node2D
+	if shaft == null:
+		return null
+	if shaft is LightShaft: # estreito, do teto até ele
+		(shaft as LightShaft).top_width = 46.0
+		(shaft as LightShaft).bottom_width = 170.0
+	shaft.position.x += _statue_x(_statue.position.x) - glaive_spot.x
+	shaft.visible = true
+	shaft.modulate = SHAFT_LIGHT
+	return shaft
+
+## O texto (LoreStone, "Ler") fica na estátua: sem colisão até ela existir. A arte da glaive solta não aparece mais.
 func _set_glaive_active(active: bool) -> void:
 	var glaive := get_node_or_null(glaive_path) as Area2D
 	if glaive == null:
 		return
 	glaive.set_deferred("monitoring", active)
+	if active:
+		glaive.position.x = _statue_x(_statue.position.x)
+		glaive.visible = true
+		(glaive.get_node("Arte") as CanvasItem).visible = false
 
 ## O estandarte do meio cai e fica deitado no chão (animado na vitória; direto ao voltar).
 func _drop_banner(animated: bool) -> void:
