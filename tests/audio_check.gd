@@ -225,7 +225,7 @@ func _check_mix() -> void:
 	# bíblia de som (21/12): cada inimigo e chefe com sons próprios, nenhum morre com o som do Oco
 	var sounds: Dictionary = audio.get("SOUNDS")
 	var deaths := {}
-	for scene in ["vila_partido", "vila_lanterneiro", "cavernas_eco_retido", "cavernas_prisma", "cavernas_golem",
+	for scene in ["vila_partido", "vila_lanterneiro", "cavernas_eco_retido", "cavernas_prisma", "cavernas_golem", "cavernas_golem_espelhado",
 			"cavernas_reflexo", "cavernas_lapidario", "cavernas_cristal_vivo", "vila_carrasco", "vila_vigilia", "boss_guardiao"]:
 		var e: Node = (load("res://scenes/enemy/%s.tscn" % scene) as PackedScene).instantiate()
 		var d: StringName = e.get("death_sound")

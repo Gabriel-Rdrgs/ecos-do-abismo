@@ -294,6 +294,13 @@ const SOUNDS: Dictionary = {
 	&"golem_slam": { "files": ["rec_golem_slam_1", "rec_golem_slam_2"], "volume": -2.0, "pitch": 0.04 },
 	&"golem_shake": { "files": ["rec_golem_shake_1"], "volume": -3.0, "pitch": 0.04 },
 	&"golem_death": { "files": ["rec_golem_death_1"], "volume": -2.0 },
+	# Golem Espelhado (elite): provisórios com as gravações do Golem, até os EG1–EG5 do dev (prompts_audio.md)
+	&"golem_espelhado_windup": { "files": ["rec_golem_windup_2"], "volume": -3.0, "pitch": 0.04, "with": &"golem_voice" },
+	&"golem_espelhado_slam": { "files": ["rec_golem_slam_2"], "volume": -1.0, "pitch": 0.04 },
+	&"golem_espelhado_fileira_warn": { "files": ["rec_golem_shake_1"], "volume": -5.0, "pitch": 0.04 },
+	&"golem_espelhado_reflete": { "files": ["rec_golem_shake_1"], "volume": -9.0, "pitch": 0.08 },
+	&"golem_espelhado_quebra": { "files": ["rec_golem_death_1"], "volume": -5.0 },
+	&"golem_espelhado_death": { "files": ["rec_golem_death_1"], "volume": -1.0 },
 	&"reflexo_appear": { "files": ["rec_reflexo_appear_1"], "volume": -8.0, "pitch": 0.05 },
 	&"reflexo_cut": { "files": ["rec_reflexo_cut_1", "rec_reflexo_cut_2"], "volume": -5.0, "pitch": 0.06 },
 	&"reflexo_shatter": { "files": ["rec_reflexo_shatter_1", "rec_reflexo_shatter_2"], "volume": -3.0, "pitch": 0.05, "gap": 0.05 },
@@ -347,6 +354,10 @@ var _resume_timer: Timer
 var _pause_tween: Tween
 ## Quanto o jogo (bus "Jogo") baixa com a pausa. O filtro que abafa é o efeito 0 do bus.
 const PAUSE_DUCK_DB := -10.0
+## Silêncio dos segredos: 1 = música normal, 0 = calada (hush_music).
+var _hush: float = 1.0
+var _hush_goal: float = 1.0
+var _hush_tween: Tween
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
@@ -572,7 +583,27 @@ func _fade(player: AudioStreamPlayer, base_db: float, to_gain: float, time: floa
 
 func _apply_gain(gain: float, player: AudioStreamPlayer) -> void:
 	_gain[player] = gain
-	player.volume_db = float(_base_db.get(player, 0.0)) + linear_to_db(maxf(gain, 0.001))
+	var hush := _hush if _music.has(player) else 1.0
+	player.volume_db = float(_base_db.get(player, 0.0)) + linear_to_db(maxf(gain * hush, 0.001))
+
+## Segredo (SecretHush): a música some sem parar, por cima de qualquer troca ou fade, e volta de onde estava.
+func hush_music(on: bool, time: float = 1.5) -> void:
+	var goal := 0.0 if on else 1.0
+	if is_equal_approx(goal, _hush_goal):
+		return
+	_hush_goal = goal
+	if _hush_tween != null:
+		_hush_tween.kill()
+	_hush_tween = create_tween()
+	_hush_tween.tween_method(_set_hush, _hush, goal, maxf(time, 0.01))
+
+func _set_hush(value: float) -> void:
+	_hush = value
+	for player: AudioStreamPlayer in _music:
+		_apply_gain(float(_gain.get(player, 0.0)), player)
+
+func is_music_hushed() -> bool:
+	return _hush_goal < 0.5
 
 ## Pausa: o som do jogo (efeitos, ambiente, música) baixa e fica abafado; os menus não.
 func set_paused_mix(paused: bool, time: float = 0.25) -> void:

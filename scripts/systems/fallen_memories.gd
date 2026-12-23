@@ -77,6 +77,14 @@ const ALL: Dictionary = {
 		"words2": "Os Oráculos diziam que a pedra guarda. Dei a ela os nomes dos meus filhos.",
 		"tip2": "Ele demora a se virar. O golpe pesado pelas costas abala a postura em dobro.",
 	},
+	"golem_espelhado": {
+		"name": "Golem Espelhado", "area": "cavernas", "defeated": "golem_espelhado_vencido",
+		"words": "Cobriram a pedra com espelhos. Quem parava na minha frente só procurava a si.",
+		"tip": "De frente, a magia volta. Dê a volta quando a maça prender no chão.",
+		"goal": {"kind": "hear", "ids": ["golem"], "text": "Ouça a lembrança do Golem de Cristal."},
+		"words2": "Uma criança parou e sorriu. Nunca soube se era para mim.",
+		"tip2": "Na metade da vida as placas caem: a magia entra, mas ele se vira mais rápido.",
+	},
 	"eco_retido": {
 		"name": "Eco Retido", "area": "cavernas",
 		"words": "Eu repetia o golpe até alguém dizer que estava bom. Ninguém disse.",

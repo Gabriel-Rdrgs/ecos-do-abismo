@@ -3352,3 +3352,27 @@ msgstr "   (none)"
 
 msgid "nenhuma"
 msgstr "none"
+
+msgid "Golem Espelhado"
+msgstr "Mirrored Golem"
+
+msgid "Cobriram a pedra com espelhos. Quem parava na minha frente só procurava a si."
+msgstr "They covered the stone in mirrors. Whoever stopped before me was only looking for themselves."
+
+msgid "De frente, a magia volta. Dê a volta quando a maça prender no chão."
+msgstr "From the front, magic comes back. Circle around when the mace sticks in the ground."
+
+msgid "Ouça a lembrança do Golem de Cristal."
+msgstr "Hear the memory of the Crystal Golem."
+
+msgid "Uma criança parou e sorriu. Nunca soube se era para mim."
+msgstr "A child stopped and smiled. I never knew if it was for me."
+
+msgid "Na metade da vida as placas caem: a magia entra, mas ele se vira mais rápido."
+msgstr "At half health the plates fall: magic gets through, but it turns faster."
+
+msgid "Descer"
+msgstr "Go down"
+
+msgid "Abrir o alçapão"
+msgstr "Open the hatch"

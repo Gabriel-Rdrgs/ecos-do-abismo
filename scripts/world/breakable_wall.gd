@@ -79,6 +79,9 @@ func _ready() -> void:
 	_setup_subtle_seam()
 	_setup_ambient_dust()
 	_setup_secret_veil()
+	if secret_rect.has_area():
+		var corner := (get_parent() as Node2D).to_local(terrain.to_global(Vector2(secret_rect.position) * tile))
+		SecretHush.add_to(get_parent(), Rect2(corner, Vector2(secret_rect.size) * tile), "Hush" + name) # i18n-ok
 
 ## Pista arquitetônica sutil (estilo Hollow Knight): junta pintada discreta da própria folha
 ## parede_falsa_quebra.png, sem rabiscos procedurais em código.
@@ -208,6 +211,10 @@ func _on_hurt(_amount: int, source_position: Vector2) -> void:
 		GameFeel.hitstop(0.03)
 		GameFeel.shake(1.8, 0.09)
 		_show_damage_frame(mini(_hits, 2), WallDebris.SHEET_TINT, true)
+
+## Onde a parede está (global).
+func global_rect() -> Rect2:
+	return Rect2(to_global(_rect.position), _rect.size)
 
 ## Os golpes não quebram esta parede: só open_from() (as Três Batidas, KnockingWall).
 func lock_hits() -> void:

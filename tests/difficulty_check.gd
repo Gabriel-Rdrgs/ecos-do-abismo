@@ -24,6 +24,7 @@ const ENEMIES: Array[String] = [
 	"res://scenes/enemy/cavernas_eco_retido.tscn",
 	"res://scenes/enemy/cavernas_prisma.tscn",
 	"res://scenes/enemy/cavernas_golem.tscn",
+	"res://scenes/enemy/cavernas_golem_espelhado.tscn",
 	"res://scenes/enemy/cavernas_reflexo.tscn",
 	"res://scenes/enemy/cavernas_lapidario.tscn",
 	"res://scenes/enemy/cavernas_cristal_vivo.tscn",

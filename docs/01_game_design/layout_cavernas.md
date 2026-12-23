@@ -73,7 +73,7 @@ Detalhe, números e o que cada um pede no código: `inimigos_cavernas.md`. Nomes
 
 | Inimigo | Ritmo | Pune | Resposta principal | Onde |
 |---|---|---|---|---|
-| **Golem de Cristal** | **lento que bate rápido** | ficar colado trocando golpes | **distância**; entrar **depois** do golpe com o pesado | K1, K4, K6 |
+| **Golem de Cristal** | **lento que bate rápido** | ficar colado trocando golpes | **distância**; entrar **depois** do golpe com o pesado | K1, K4 (o K6 agora é do **Golem Espelhado**, a elite: `proposta_elites.md`, seção 3) |
 | **Eco Retido** (o fantasma) | **golpe com eco** (o golpe se repete 0,45 s depois, no mesmo lugar) | esquivar e voltar logo; trocar golpes | **parry** (desfaz o eco e atordoa) | K1, K4, K5 |
 | **Prisma Vigia** (o cristal que reflete magia) | **de longe** (feixe carregado, laranja) | ficar parado; usar magia (ela volta) | **dash** entre os disparos, cobertura, **golpe pesado** de perto | K1, K4, K5, K6 |
 | **Lapidário** (mini-chefe, K2) | sequência quebrada + estocada laranja + corte segurado | apertar no ritmo; pânico | contar os cortes; parry no último; pular a estocada | K2 |
