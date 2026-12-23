@@ -154,11 +154,11 @@ func _refresh() -> void:
 		button.add_theme_color_override("font_color", color)
 		button.add_theme_color_override("font_focus_color", COLOR_FOCUS)
 		button.add_theme_color_override("font_hover_color", COLOR_FOCUS)
-		button.text = ("◆ " if weapon_id == equipped_id else "   ") + Lang.t(WeaponData.find(weapon_id).display_name)
-	var weapon := WeaponData.find(_selected)
+		button.text = ("◆ " if weapon_id == equipped_id else "   ") + _player.weapons.form(weapon_id).title()
+	var weapon := _player.weapons.form(_selected)
 	if weapon == null:
 		return
-	_name_label.text = weapon.display_name
+	_name_label.text = weapon.title()
 	_numbers_label.text = _numbers(weapon)
 	_description_label.text = weapon.description
 	_lore_label.text = weapon.lore

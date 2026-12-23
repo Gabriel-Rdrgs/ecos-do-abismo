@@ -17,11 +17,11 @@ const SHORT_LINE: int = 45
 ## Começo do id da conversa -> voz. O mais específico primeiro. (Os cristais já têm o som deles.)
 const VOICES: Dictionary = {
 	"liriel": "liriel", "elowen": "elowen", "calamo": "calamo",
-	"nara_cristal": "", "nara": "nara",
+	"marta": "marta", "nara_cristal": "", "nara": "nara",
 	"vila_dalia": "dalia", "vila_vigia": "vigia", "vila_familia": "morador", "vila_confessionario": "morador",
 }
 ## Nome na placa -> voz (menus, que não têm conversa).
-const KEEPERS: Dictionary = {"Irmã Liriel": "liriel", "Sábia Elowen": "elowen", "Cálamo": "calamo"}
+const KEEPERS: Dictionary = {"Irmã Liriel": "liriel", "Sábia Elowen": "elowen", "Cálamo": "calamo", "Marta, a Afinadora": "marta"}
 
 ## { voz: [sons, do mais curto ao mais longo] }
 static var _clips: Dictionary = {}

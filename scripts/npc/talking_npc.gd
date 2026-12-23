@@ -16,17 +16,20 @@ class_name TalkingNpc
 signal talked(dialog_id: String)
 ## Abriu a tela de compra (para os testes e para quem quiser reagir).
 signal shop_opened(screen: ShopScreen)
+signal tuning_opened(screen: TuningScreen)
 
 const SHEET_SCALE := 0.5 # a folha tem 2x o tamanho do jogo
 ## O que a Liriel diz ao oferecer o rito pelo menu (a fala longa é "liriel_rito_oferta").
 const RITE_TEXT := "Feche os olhos. Na próxima queda, nada fica para trás."
 
-## "liriel" ou "elowen": acha a folha, a tabela da folha e as conversas.
+## "liriel", "elowen" ou "marta": acha a folha, a tabela da folha e as conversas.
 @export var npc_id: String = "liriel"
 ## Parado, olha para a esquerda (a arte olha para a direita).
 @export var face_left := false
 ## Loja (data/shops/<id>.tres). Vazio = só conversa.
 @export var shop_id: String = ""
+## Afina armas (Marta): marca da história que abre "Afinar" no menu. Vazio = não afina.
+@export var tuning_flag: String = ""
 ## Marcas da história que o NPC comenta uma vez: com a marca e sem ter comentado, falar abre
 ## "<npc>_<marca>" antes de tudo (ex.: Elowen e o pergaminho da Fenda). Marca "<npc>_<marca>" depois.
 @export var reaction_flags: PackedStringArray = []
@@ -89,14 +92,18 @@ func talk() -> void:
 	var reaction := pending_reaction()
 	if reaction != "" and GameManager.has_flag(first_talk_id()):
 		open_dialog(reaction)
-	elif shop_id != "" and GameManager.has_flag(first_talk_id()):
+	elif (shop_id != "" or can_tune()) and GameManager.has_flag(first_talk_id()):
 		open_menu()
 	else:
 		open_dialog()
 
 ## "Conversar / Comprar / Sair", com uma saudação curta em cima (data/dialog/<npc>_saudacao.tres).
 func open_menu() -> void:
-	var options: Array = [[&"talk", "Conversar"], [&"shop", "Comprar"]]
+	var options: Array = [[&"talk", "Conversar"]]
+	if shop_id != "":
+		options.append([&"shop", "Comprar"])
+	if can_tune():
+		options.append([&"tune", "Afinar"])
 	if npc_id == RiteOfRelief.NPC and RiteOfRelief.can_offer():
 		options.append([&"rite", "Rito do Alívio"])
 	var menu := NpcMenu.open(get_tree(), _keeper_name(), options, DialogData.next_line_of("%s_saudacao" % npc_id))
@@ -111,14 +118,30 @@ func _on_menu_chosen(option: StringName) -> void:
 			open_dialog()
 		&"shop":
 			open_shop()
+		&"tune":
+			open_tuning()
 		&"rite":
 			open_rite()
 		_:
 			_on_ui_closed()
 
 func _keeper_name() -> String:
-	var shop := ShopData.find(shop_id)
-	return shop.keeper_name if shop != null else npc_id
+	if shop_id == "":
+		return DialogData.find(first_talk_id()).speaker
+	return ShopData.find(shop_id).keeper_name
+
+func can_tune() -> bool:
+	return tuning_flag != "" and GameManager.has_flag(tuning_flag)
+
+func open_tuning() -> void:
+	if _player == null:
+		_on_ui_closed()
+		return
+	var screen := TuningScreen.open(get_tree(), _keeper_name(), _player as Player)
+	_box = screen
+	screen.closed.connect(_on_ui_closed)
+	_hold_while_open()
+	tuning_opened.emit(screen)
 
 ## Rito do Alívio (só a Liriel; RiteOfRelief): receber ou sair. Ninguém diz que é errado.
 func open_rite() -> void:

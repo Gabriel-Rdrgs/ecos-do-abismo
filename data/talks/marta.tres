@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="NpcTalks" format=3]
+
+[ext_resource type="Script" path="res://scripts/systems/npc_talks.gd" id="1_talks"]
+[ext_resource type="Script" path="res://scripts/systems/talk_phase.gd" id="2_phase"]
+
+[sub_resource type="Resource" id="Phase_mina"]
+script = ExtResource("2_phase")
+talks = PackedStringArray("marta_conversa_1", "marta_conversa_2")
+
+[sub_resource type="Resource" id="Phase_praca"]
+script = ExtResource("2_phase")
+requires = PackedStringArray("marta_diapasao_de_cristal")
+talks = PackedStringArray("marta_fase1_1", "marta_fase1_2", "marta_fase1_3")
+replaces_previous = true
+
+[resource]
+script = ExtResource("1_talks")
+npc_id = "marta"
+phases = Array[ExtResource("2_phase")]([SubResource("Phase_mina"), SubResource("Phase_praca")])

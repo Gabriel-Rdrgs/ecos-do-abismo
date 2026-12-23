@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="DialogData" format=3]
+
+[ext_resource type="Script" path="res://scripts/systems/dialog_data.gd" id="1_dialog"]
+
+[resource]
+script = ExtResource("1_dialog")
+id = "marta_conversa_1"
+speaker = "Marta, a Afinadora"
+lines = PackedStringArray("Toda noite eu varro. De manhã há lascas de novo.", "Não reclamo. São minhas.")

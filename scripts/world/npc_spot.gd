@@ -11,6 +11,10 @@ const GROUP: StringName = &"npc_spot"
 @export var npc_id: StringName = &""
 ## "capela", "leitoril", "banca" ou "" (só a lanterna).
 @export var kind: String = ""
+## O NPC só está aqui com esta marca da história (vazio = sempre) e enquanto não tiver a outra (vazio = para sempre).
+## É assim que um NPC muda de sala (a Marta: Mina -> Praça). Vale ao entrar na sala.
+@export var needs_flag: String = ""
+@export var gone_flag: String = ""
 
 const ART: Dictionary = {
 	"capela": preload("res://assets/sprites/world/santuario/lugar_capela.png"), # altarzinho do Conclave com velas apagadas
@@ -25,19 +29,48 @@ const NPCS: Dictionary = {
 	&"cartografo": "res://scenes/npc/calamo.tscn",
 	&"liriel": "res://scenes/npc/liriel.tscn",
 	&"elowen": "res://scenes/npc/elowen.tscn",
+	&"marta": "res://scenes/npc/marta.tscn",
 }
 const NPC_OFFSET := Vector2(-84, 0)
 ## Quem fica em outro lugar: Elowen à direita do atril (à esquerda há a corrente da lanterna).
 const NPC_OFFSETS: Dictionary = {&"elowen": Vector2(76, 0)}
+const LANTERN_LIGHT := Color(1.0, 0.78, 0.45)
+
+var occupied := false
 
 func _ready() -> void:
 	add_to_group(GROUP)
-	if NPCS.has(npc_id):
+	occupied = NPCS.has(npc_id) and _is_here()
+	if occupied:
 		var npc := (load(NPCS[npc_id]) as PackedScene).instantiate() as Node2D
 		npc.position = NPC_OFFSETS.get(npc_id, NPC_OFFSET)
 		add_child(npc)
 		if kind == "capela": # com a Liriel na Capela, as velas do altar ficam acesas
 			_light_altar()
+		elif kind == "": # a lanterna do poste, enfim acesa
+			add_child(_lantern_light())
+
+func _is_here() -> bool:
+	return (needs_flag == "" or GameManager.has_flag(needs_flag)) and (gone_flag == "" or not GameManager.has_flag(gone_flag))
+
+func _lantern_light() -> PointLight2D:
+	var grad := Gradient.new()
+	grad.colors = PackedColorArray([Color.WHITE, Color(1, 1, 1, 0)])
+	var tex := GradientTexture2D.new()
+	tex.gradient = grad
+	tex.fill = GradientTexture2D.FILL_RADIAL
+	tex.fill_from = Vector2(0.5, 0.5)
+	tex.fill_to = Vector2(0.5, 0.0)
+	tex.width = 128
+	tex.height = 128
+	var light := PointLight2D.new()
+	light.name = "Lanterna"
+	light.texture = tex
+	light.texture_scale = 2.0
+	light.color = LANTERN_LIGHT
+	light.energy = 0.35
+	light.position = Vector2(42, -77)
+	return light
 
 ## As duas velas do altar da Capela (pavios em px da arte, 201 x 120, desenhada com altura 60).
 func _light_altar() -> void:
@@ -60,7 +93,11 @@ func _draw() -> void:
 		var w := h * tex.get_width() / tex.get_height()
 		draw_texture_rect(tex, Rect2(-w / 2.0, 2.0 - h, w, h), false) # 2 px da sombra entram no chão
 		return
-	# lanterna apagada num poste (o sinal de "alguém vai morar aqui")
+	if gone_flag != "" and not occupied: # lugar de passagem: sem ninguém, não sobra nada
+		return
+	# lanterna num poste: apagada, é o sinal de "alguém vai morar aqui"; acesa, alguém mora
 	draw_rect(Rect2(40, -72, 4, 72), IRON)
 	draw_rect(Rect2(34, -84, 16, 14), IRON)
-	draw_rect(Rect2(37, -81, 10, 8), Color(0.12, 0.12, 0.13))
+	draw_rect(Rect2(37, -81, 10, 8), Color(0.62, 0.4, 0.18) if occupied else Color(0.12, 0.12, 0.13))
+	if occupied:
+		draw_circle(Vector2(42, -77), 2.5, LANTERN_LIGHT)

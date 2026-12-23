@@ -2,14 +2,15 @@ extends RefCounted
 class_name CombatCalculator
 
 ## Dano do golpe leve da arma `weapon` (WeaponData; null = a espada, a arma de referência):
-## (FOR × escala de FOR + DES × escala de DES) × multiplicador da arma. Espada: FOR × 1,5 + DES.
+## (FOR × escala de FOR + DES × escala de DES) × multiplicador da arma × afinação (Marta: +10% por nível).
+## Espada: FOR × 1,5 + DES. Pesado, onda e misericórdia partem daqui: a afinação chega a todos.
 static func calculate_physical_damage(stats: PlayerStats, weapon: WeaponData = null) -> int:
 	if stats == null:
 		push_warning("CombatCalculator recebeu stats nulo.")
 		return 1
 	var w := _weapon(weapon)
 	var base_damage := (stats.strength * w.strength_scaling + stats.dexterity * w.dexterity_scaling) \
-		* w.damage_multiplier
+		* w.damage_multiplier * w.tuning_multiplier()
 	return maxi(int(base_damage), 1)
 
 static func _weapon(weapon: WeaponData) -> WeaponData:

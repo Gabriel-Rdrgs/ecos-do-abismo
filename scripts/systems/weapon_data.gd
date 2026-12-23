@@ -21,6 +21,12 @@ const DEFAULT_ID := &"espada_longa_cinzenta"
 ## Arte grande da tela "NOVA ARMA" (o emblema). Vazio = usa `icon`.
 @export var emblem: Texture2D
 
+## Afinação da Marta (0 a WeaponTuning.MAX_LEVEL). Não fica no .tres: a arma empunhada é uma cópia com o nível dela
+## (`tuned`; quem guarda os níveis é o PlayerWeapons).
+var tuning: int = 0
+## Cada nível de afinação soma isto ao dano base (+5 = ×1,5).
+const TUNING_BONUS := 0.10
+
 @export_group("Dano")
 ## Dano do golpe leve = (FOR × strength_scaling + DES × dexterity_scaling) × damage_multiplier.
 @export var strength_scaling: float = 1.5
@@ -142,6 +148,25 @@ const DEFAULT_ID := &"espada_longa_cinzenta"
 ## Preparo (s) do golpe leve naquela direção.
 func windup_for(direction: Vector2i) -> float:
 	return down_windup if direction == Vector2i.DOWN and down_windup >= 0.0 else windup
+
+## Quanto a afinação multiplica o dano base (o CombatCalculator aplica).
+func tuning_multiplier() -> float:
+	return 1.0 + TUNING_BONUS * tuning
+
+
+## Esta arma no nível de afinação `level`: uma cópia, para o recurso do disco (a arma de referência) nunca mudar.
+func tuned(level: int) -> WeaponData:
+	if level <= 0:
+		return self
+	var copy := duplicate() as WeaponData
+	copy.tuning = level
+	return copy
+
+
+## Nome na tela, traduzido, com o nível: "Lâminas Gêmeas +2".
+func title() -> String:
+	return Lang.t(display_name) + (" +%d" % tuning if tuning > 0 else "")
+
 
 ## A arma de id `weapon_id` (data/weapons/<id>.tres), ou null se não existe.
 static func find(weapon_id: StringName) -> WeaponData:
