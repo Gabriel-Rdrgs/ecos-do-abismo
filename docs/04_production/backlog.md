@@ -245,7 +245,7 @@ Itens organizados por prioridade e área. Cada item deve ser pequeno o suficient
 - [x] Inimigos da Vila Cerrada (dev, 16/12): Vagante Partido, Lanterneiro Oco e o Carrasco (`inimigos_vila.md`)
 - [ ] Vila Cerrada: layout sala a sala → salas
 - [ ] Vila: aprovar os números de `inimigos_vila.md` → prompts de arte (Partido, Lanterneiro, Carrasco) — **depois de terminar o Santuário** (dev, 16/12)
-- [ ] Layout do Pântano sala a sala (próxima área)
+- [ ] Layout do Pântano sala a sala (próxima área). Revisão com as diretrizes HK pronta (23/12), **esperando o dev**: `docs/01_game_design/revisao_pantano.md`, no branch `feat/pantano`
 
 ---
 
