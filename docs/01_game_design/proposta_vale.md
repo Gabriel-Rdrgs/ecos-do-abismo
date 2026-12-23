@@ -17,7 +17,7 @@
 - **Emoção:** espaço e cansaço. É a primeira área clara do jogo: céu aberto, vento, capim pálido sobre pedra cinza-esverdeada.
   No horizonte, desde a primeira sala, queima o Fragmento VI.
 
-**As pistas de que ele vive**, todas discretas: a mão que se abre (C2), a batida lenta no peito (C3), o Gorm reclamando que o rosto
+**As pistas de que ele vive**, todas discretas: a mão que se abre (C2), a batida lenta no peito e as medidas do Cálamo (C3), o Gorm reclamando que o rosto
 "muda de lugar" (C5). Quem reparar descobre antes.
 
 ## 2. A regra da área: a Passada
@@ -43,11 +43,11 @@ ela era a C6, e os dois documentos se contradiziam.
 |---|---|---|---|
 | **C1 Pé do Colosso** | C6 | chegada, aula | sobe do Pântano para o céu aberto; a primeira pegada; no alto, o ombro, sem caminho (o atalho) |
 | **C2 Braço Estendido** | C4 | cruzamento | a **Âncora** na dobra do cotovelo; a **mão fechada**, de onde alguém bate três vezes; cristal grosso |
-| **C3 Peito Aberto** | C5 | luta, travessia | entra-se entre as costelas; a batida lenta; uma costela que cai vira ponte (o atalho do chefe) |
+| **C3 Peito Aberto** | C5 | luta, travessia | entra-se entre as costelas; a batida lenta; uma costela que cai vira ponte (o atalho do chefe); o **Cálamo**, numa costela alta, fora do caminho |
 | **C4 Leito do Veloz** | C7 | chefe | uma pista reta entre dois joelhos de pedra; pegadas umas sobre as outras, cada vez mais fundas |
 | **C5 Rosto de Pedra** | C3 | vertical, NPCs | o **Gorm** trabalhando no rosto; a barba, o nariz e a testa são a subida (Garra) |
 | **C6 Ombro** | C2 | luta, elite | capim alto e vento; o **Sedento**; a laje que se empurra e abre a descida para a C1 |
-| **C7 Mirante** | C1 | respiro, saída | o mundo inteiro à vista: Vila, Torre do Sino, Pântano; o **Cálamo** desenhando; a Ponte Partida |
+| **C7 Mirante** | C1 | respiro, saída | o mundo inteiro à vista: Vila, Torre do Sino, Pântano; a Ponte Partida |
 
 **Rotas:** da C2 se escolhe o **peito** (chefe) ou o **rosto** (Gorm, elite, Mirante). Tudo se alcança com Dash e Garra; a ponte, só com a Investida.
 **Até o Veloz:** Âncora na C2, uma sala inteira antes, ~35 s (conta pelas colunas previstas; medir na sala pronta).
@@ -111,7 +111,9 @@ Atrás dele, o **Fragmento da Chama VI**.
   Pede que se leve um recado a ela, "se por acaso passar por lá".
 - **O Titã Remanescente** (C5, depois do chefe). O rosto abre os olhos. Fala pouco e devagar. Dá **+2 de Força** e uma visão da Era dos Colossos
   (proposta própria, depois). O Gorm larga o cinzel.
-- **Cálamo** (C7): "daqui dá para desenhar tudo". Deixa o mapa.
+- **Cálamo** (C3; dev, 23/12: no Mirante ficava longe demais da entrada). Sentado numa costela alta, fora do caminho; as folhas dele começam na
+  C2. É a terceira sala, uma depois da Âncora: longe da porta, como manda a regra dele, e cedo o bastante para o mapa servir nos dois braços.
+  Ele está confuso (rascunho): *"Medi este lugar três vezes. Deu três tamanhos."* É mais uma pista de que o corpo respira.
 - **6º Vagante perdido** (C2): bate **de dentro da mão fechada**. Quando se responde, os dedos do Colosso se abrem.
 
 ## 8. Recompensas
