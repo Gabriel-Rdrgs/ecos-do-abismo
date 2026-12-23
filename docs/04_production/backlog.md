@@ -194,7 +194,7 @@ Itens organizados por prioridade e área. Cada item deve ser pequeno o suficient
 - [ ] Cartógrafo **Cálamo** (nome e história aprovados 16/12: a irmã Lira, e no fim da trilha resta só a lanterna dela) → ✅ arte e presença na banca (`scenes/npc/calamo.tscn`) → ✅ conversa (DialogBox) e os mapas grátis → loja (ainda não existe sistema de NPC nem de loja). Proposta: `mapa_no_jogo.md` seção 3
 - [x] Arte do mapa no jogo (Gemini): papel, traço a tinta (rascunho), pintura (passada a limpo), moldura e ícones
 - [x] Mapa do Cálamo: as salas que ele percorreu aparecem apagadas (`CartographerMaps`, sala de fora em `skip`)
-- [ ] Mapa do Cálamo: portas, travas, Âncoras e as anotações na margem (dicas de segredo)
+- [x] Mapa do Cálamo: passagens ainda não exploradas, travas, Âncoras apagadas e as anotações na margem (23/12)
 - [x] **Santuário das Almas**: layout sala a sala (`layout_santuario.md`) → salas S1–S5 → teste de rota (`tests/santuario_route_check.gd`); a demo acabou (sala 9 sobe para o Santuário)
 - [x] Santuário: arte A1–A7 integrada (tileset próprio, fundo de 6 camadas, elevador, painéis, trava, alçapão, sino, lugares dos NPCs, altar da Âncora principal)
 - [x] Santuário: decoração própria (A8)
@@ -293,7 +293,7 @@ Uma fase por sessão, nesta ordem. Fases 1 e 2: bateria completa antes do commit
 - [x] Intro trocada pela abertura sem texto, com o "Desperte." e o despertar da sala 0 saindo do escuro (22/12)
 - [x] Dev: ver a abertura com os 6 vídeos e os sons novos e decidir se troca a intro (F1–F10 suspensas)
 - [ ] Cutscenes, parte 2: dev gera F1–F10 (arte) e Q1–Q13 (sons); o agente integra
-- [ ] Cutscenes, parte 3: cenas dentro da sala (aprovada, 23/12), uma por vez: [x] Guardião; [x] entrada da visão das Ruínas; [x] Carrasco; [x] Cristal Vivo; [x] chegada às áreas
+- [x] Cutscenes, parte 3: cenas dentro da sala (aprovada, 23/12), uma por vez: [x] Guardião; [x] entrada da visão das Ruínas; [x] Carrasco; [x] Cristal Vivo; [x] chegada às áreas
 - [x] Dev aprovou a cena do Guardião e o texto novo dele (23/12)
 - [ ] Demo no itch.io: [x] créditos, textos, capa e capturas (`docs/04_production/itch/`); [ ] dev: licenças da ElevenLabs e do Google; [x] fim da demo depois da visão das Cavernas; [x] site animado (`site/`); [ ] dev: publicar o site e pôr o link em `site/config.js`; [x] versão em inglês (falta a leitura do dev e de um falante nativo); [ ] testar o `.exe` em outro computador; [ ] publicar
 - [ ] Testar o recuo de lado ao acertar golpes no ar (ideia da 1.13)

@@ -2792,8 +2792,14 @@ msgid "você    "
 msgstr "you    "
 
 #: scripts/ui/map_panel.gd
-msgid "Âncora acesa"
-msgstr "Lit Anchor"
+msgid "Âncora acesa    "
+msgstr "Lit Anchor    "
+
+msgid "trancado"
+msgstr "locked"
+
+msgid "ainda não fui    "
+msgstr "unexplored    "
 
 #: scripts/ui/map_panel.gd
 msgid "zoom: %s    "

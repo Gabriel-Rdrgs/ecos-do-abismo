@@ -65,6 +65,10 @@ static func shows(room: Dictionary) -> bool:
 	var map: Dictionary = MAPS.get(room.get("area", ""), {})
 	return not map.is_empty() and GameManager.has_flag(map["flag"]) and not (map["skip"] as Array).has(room["scene"])
 
+## O jogador tem o mapa desta área?
+static func has_map(area: String) -> bool:
+	return MAPS.has(area) and GameManager.has_flag(MAPS[area]["flag"])
+
 ## O jogador já tem algum mapa do Cálamo? Sem nenhum, a aba Mapa fica em branco (dev, 17/12).
 static func has_any() -> bool:
 	for area: String in MAPS:

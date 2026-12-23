@@ -18,6 +18,9 @@ const PLATFORM_ATLAS := Vector2i(1, 0)
 ## Sem tipos do jogo (RoomExit, Checkpoint): eles usam o GameManager, que ainda não existe quando
 ## este script é compilado (ver room_transition_check.gd).
 const CHECKPOINT_SCRIPT := "res://scripts/world/checkpoint.gd"
+## Travas que entram no mapa: arquivo do script -> ícone. (As paredes falsas são segredo: ficam de fora.)
+const LOCKS := {"one_way_door": "trancada", "vila_gate": "trancada", "cavernas_crystal_gate": "trancada",
+		"sealed_floor": "alcapao", "sealed_hatch": "alcapao", "elevator_console": "elevador"}
 
 ## Por cena: {limits: Rect2, exits: [{pos, target, entry, side}], entries: {id: pos}, ...}
 var info: Dictionary = {}
@@ -61,6 +64,8 @@ func build() -> WorldMapData:
 			"size": r["size"],
 			"cells": r["cells"],
 			"anchors": r["anchors"],
+			"exits": r["exits"].map(func(e: Dictionary) -> Dictionary: return {"pos": e["pos"], "target": e["target"]}),
+			"marks": r["marks"],
 		})
 	_check(rooms, origins)
 	return data
@@ -82,11 +87,13 @@ func _read_room(scene: String) -> Dictionary:
 		var atlas := terrain.get_cell_atlas_coords(cell)
 		var i := (cell.y - used.position.y) * used.size.x + (cell.x - used.position.x)
 		cells[i] = WorldMapData.PLATFORM if atlas == PLATFORM_ATLAS else WorldMapData.SOLID
+	var secrets: Array[Rect2] = []
 	# os vãos secretos (paredes rachadas e Três Batidas) ficam como pedra: o mapa não entrega onde eles estão
 	for wall: Node in room.get_children():
 		if not wall.get("secret_rect") is Rect2i:
 			continue
 		var hidden: Rect2i = (wall.get("secret_rect") as Rect2i).intersection(used)
+		secrets.append(Rect2(terrain.position + Vector2(hidden.position) * WorldMapData.TILE, Vector2(hidden.size) * WorldMapData.TILE).grow(8.0))
 		for y in range(hidden.position.y, hidden.end.y):
 			for x in range(hidden.position.x, hidden.end.x):
 				cells[(y - used.position.y) * used.size.x + (x - used.position.x)] = WorldMapData.SOLID
@@ -103,7 +110,10 @@ func _read_room(scene: String) -> Dictionary:
 	var anchors: Array = []
 	for c: Node in room.find_children("*", "", true, false):
 		if c.get_script() != null and (c.get_script() as Script).resource_path == CHECKPOINT_SCRIPT:
-			anchors.append({"pos": (c as Node2D).position, "path": str(room.get_path_to(c))})
+			var at := (c as Node2D).position
+			anchors.append({"pos": at, "path": str(room.get_path_to(c)),
+				"secret": secrets.any(func(s: Rect2) -> bool: return s.has_point(at + Vector2(0, -8)))})
+	var marks := _read_marks(room)
 	var cell_origin := terrain.position + Vector2(used.position) * WorldMapData.TILE
 	room.free()
 	return {
@@ -114,7 +124,44 @@ func _read_room(scene: String) -> Dictionary:
 		"exits": exits,
 		"entries": entries,
 		"anchors": anchors,
+		"marks": marks,
 	}
+
+func _read_marks(room: Node) -> Array:
+	var marks: Array = []
+	var lifts: Array[Node] = [] # um elevador tem dois painéis: marca uma vez
+	for n: Node in room.find_children("*", "", true, false):
+		if n.get_script() == null:
+			continue
+		var icon: String = LOCKS.get((n.get_script() as Script).resource_path.get_file().get_basename(), "")
+		if icon.is_empty() or n.get("lock_during_fight") == true: # portão de luta não é trava
+			continue
+		var mark := {"icon": icon, "pos": _in_room(n, room), "path": str(room.get_path_to(n))}
+		if n.get("size") is Vector2: # portão de cristal: a origem é o canto
+			mark["pos"] += (n.get("size") as Vector2) * 0.5
+		if str(n.get("open_flag")) != "<null>" and not str(n.get("open_flag")).is_empty():
+			mark["flag"] = str(n.get("open_flag"))
+		if icon == "elevador":
+			var lift := n.get_node_or_null(n.get("platform_path") as NodePath)
+			if lift == null or lifts.has(lift):
+				continue
+			lifts.append(lift)
+			mark["stays"] = true
+			var lock := n.get_node_or_null(n.get("lock_path") as NodePath)
+			mark["path"] = str(room.get_path_to(lock)) if lock != null else ""
+			if not str(n.get("required_ability")).is_empty():
+				mark["ability"] = str(n.get("required_ability"))
+		marks.append(mark)
+	return marks
+
+## Posição no espaço da sala (a cena não está na árvore: soma os pais).
+func _in_room(n: Node, room: Node) -> Vector2:
+	var at := Vector2.ZERO
+	while n != room and n != null:
+		if n is Node2D:
+			at += (n as Node2D).position
+		n = n.get_parent()
+	return at
 
 ## Em que borda da sala a saída está: "left", "right", "top" ou "bottom".
 func _side(pos: Vector2, limits: Rect2) -> String:

@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### O mapa mostra o que falta explorar (23/12)
+- **Mapa do Cálamo completo**: uma porta marca cada passagem por onde você ainda não foi; cadeados, alçapões e elevadores marcam o que está trancado; as Âncoras ainda apagadas aparecem em cinza. Passou ou abriu, a marca some. Segredos não aparecem. Usa os ícones que o dev já tinha gerado.
+- Fundo do mapa em tom de papel no lugar do preto, e as anotações do Cálamo ficam legíveis em cima dos desenhos.
+
 ### A primeira chegada a cada área (23/12)
 - Santuário, Vila e Cavernas (última das 5 cenas de sala): na primeira vez, a música e a HUD somem, ouve-se só o lugar (o sino, o vento, os sussurros) e a **câmera se abre para a paisagem** por 3 s; então vêm o letreiro e a música da área, e a câmera volta. O player anda à vontade; atacar, esquivar ou levar dano encerra na hora.
 - As Ruínas continuam com o despertar, que já é a chegada delas.

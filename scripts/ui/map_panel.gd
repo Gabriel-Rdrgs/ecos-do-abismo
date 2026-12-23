@@ -11,6 +11,9 @@ class_name MapPanel
 ## - passada a limpo (descansou numa Âncora, GameManager.mapped_rooms): o pedaço do mapa pintado;
 ## - só no mapa do Cálamo (comprado/ganho, ainda não visitada): o traço a tinta, mais apagado.
 ## Área sem arte: desenho simples (linhas), mais fraco enquanto não passada a limpo.
+## Marcas do mapa do Cálamo (só na área cujo mapa o jogador tem): Âncoras ainda apagadas, travas fechadas (cadeado, alçapão,
+## elevador) e, nas salas visitadas, as passagens por onde ele ainda não foi (porta). Abriu ou passou: a marca some.
+## Paredes falsas e Âncoras escondidas nunca aparecem antes de achadas.
 ## Marcas: o player (alfinete teal), as Âncoras acesas (altar com chama) e o marco de destino deixado por
 ## uma visão (estrela dourada pulsando, na Âncora da sala ou no meio dela; GameManager.destinations()).
 ## Sem nenhum mapa do Cálamo (CartographerMaps.has_any()), a aba fica em branco, só com um aviso (dev, 17/12).
@@ -36,6 +39,13 @@ const NOTE_FONT_SIZE := 14.0
 const NOTE_MIN_SIZE := 8
 const NOTE_ICON_MIN := 14.0
 const NOTE_TILT := -0.035
+## Altura (px) dos ícones das travas e passagens em cada zoom (no do mundo só ficam as passagens).
+const MARK_SIZES: Array[float] = [28.0, 21.0, 15.0]
+const LOCKED_BADGE := 0.62
+## Mancha de papel atrás dos ícones, para lerem bem por cima da pintura.
+const MARK_PAPER := Color(0.96, 0.92, 0.8, 0.85)
+## A mesa por baixo dos papéis: o mesmo tom, mais escuro (antes, preto).
+const TABLE_COLOR := Color(0.72, 0.64, 0.5)
 const VIEW_RECT := Rect2(96, 124, 960, 404)
 const COLOR_TEXT := Color(0.86, 0.82, 0.7)
 const COLOR_SUB := Color(0.7, 0.66, 0.56)
@@ -131,7 +141,11 @@ func _ready() -> void:
 	legend.add_child(_icon_rect("icone_voce.png", 26.0))
 	legend.add_child(_label("você    ", 16, COLOR_SUB))
 	legend.add_child(_icon_rect("icone_ancora_acesa.png", 26.0))
-	legend.add_child(_label("Âncora acesa", 16, COLOR_SUB))
+	legend.add_child(_label("Âncora acesa    ", 16, COLOR_SUB))
+	legend.add_child(_icon_rect("icone_porta.png", 26.0))
+	legend.add_child(_label("ainda não fui    ", 16, COLOR_SUB))
+	legend.add_child(_icon_rect("icone_trancada.png", 26.0))
+	legend.add_child(_label("trancado", 16, COLOR_SUB))
 
 	_back = Button.new()
 	_back.text = "Voltar"
@@ -262,7 +276,7 @@ func to_view(world: Vector2) -> Vector2:
 	return (world - center) * (map_scale / WorldMapData.TILE) + VIEW_RECT.size / 2.0
 
 func _draw_map() -> void:
-	_view.draw_rect(Rect2(Vector2.ZERO, VIEW_RECT.size), Color(0.02, 0.025, 0.035, 0.92))
+	_view.draw_rect(Rect2(Vector2.ZERO, VIEW_RECT.size), TABLE_COLOR)
 	var rooms := visible_rooms()
 	# papel das áreas com sala visível (a do player por último, por cima)
 	var areas: Array[String] = []
@@ -298,9 +312,8 @@ func _draw_map() -> void:
 			if not mapped:
 				tint.a = SKETCH_ALPHA
 			_view.draw_texture_rect(_room_texture(r), rect, false, tint)
-		for a: Dictionary in r["anchors"]:
-			if GameManager.lit_checkpoints.has(r["scene"] + GameManager.KEY_SEPARATOR + str(a["path"])):
-				_draw_anchor(to_view((r["origin"] as Vector2) + (a["pos"] as Vector2)))
+	for r: Dictionary in rooms: # por cima de todas as salas
+		_draw_marks(r)
 	_draw_notes()
 	for d: Dictionary in marked:
 		_draw_destination(to_view(destination_point(d)))
@@ -315,6 +328,77 @@ func _draw_map() -> void:
 			_view.draw_texture_rect(pin, Rect2(p - Vector2(w / 2.0, h), Vector2(w, h)), false) # a ponta marca o lugar
 		else:
 			_view.draw_circle(p, 4.0, COLOR_PLAYER)
+
+## Âncoras, travas e passagens da sala.
+func _draw_marks(r: Dictionary) -> void:
+	var origin: Vector2 = r["origin"]
+	var has_map := CartographerMaps.has_map(r["area"])
+	var alpha := 1.0 if GameManager.visited_rooms.has(r["scene"]) else BOUGHT_ALPHA + 0.15
+	for a: Dictionary in r["anchors"]:
+		var at := to_view(origin + (a["pos"] as Vector2))
+		if GameManager.lit_checkpoints.has(_key(r, a["path"])):
+			_draw_anchor(at)
+		elif has_map and not a["secret"]:
+			_draw_mark("icone_ancora_apagada.png", at, MARK_SIZES[mini(zoom_level, 1)] * 0.85, alpha, true)
+	if not has_map:
+		return
+	for target: Dictionary in unexplored_exits(r):
+		_draw_mark("icone_porta.png", _inside(r, to_view(origin + (target["pos"] as Vector2))), MARK_SIZES[zoom_level], 1.0)
+	if zoom_level >= 2:
+		return
+	for m: Dictionary in shown_marks(r):
+		var at := to_view(origin + (m["pos"] as Vector2))
+		var h := MARK_SIZES[zoom_level]
+		_draw_mark("icone_%s.png" % m["icon"], at, h, alpha)
+		if m.get("stays", false) and not is_open(r, m): # elevador preso: o cadeado no canto
+			_draw_mark("icone_trancada.png", at + Vector2(h, h) * 0.42, h * LOCKED_BADGE, alpha)
+
+## Passagens da sala (visitada) que dão numa sala onde o player ainda não entrou.
+func unexplored_exits(r: Dictionary) -> Array[Dictionary]:
+	var out: Array[Dictionary] = []
+	if not GameManager.visited_rooms.has(r["scene"]):
+		return out
+	for e: Dictionary in r["exits"]:
+		if not GameManager.visited_rooms.has(e["target"]) and not data.room(e["target"]).is_empty():
+			out.append(e)
+	return out
+
+## Travas da sala que ainda se veem (as abertas somem, menos o elevador).
+func shown_marks(r: Dictionary) -> Array[Dictionary]:
+	var out: Array[Dictionary] = []
+	for m: Dictionary in r["marks"]:
+		if m.get("stays", false) or not is_open(r, m):
+			out.append(m)
+	return out
+
+func is_open(r: Dictionary, mark: Dictionary) -> bool:
+	if mark.has("flag"):
+		return GameManager.has_flag(mark["flag"])
+	if mark.has("ability"):
+		var player := GameManager.current_player()
+		return player != null and player.abilities.has(StringName(mark["ability"]))
+	return str(mark["path"]).is_empty() or GameManager.collected_items.has(_key(r, mark["path"]))
+
+func _key(r: Dictionary, path: String) -> String:
+	return r["scene"] + GameManager.KEY_SEPARATOR + path
+
+## A saída fica logo além da borda da sala: puxa o ícone para dentro do desenho dela.
+func _inside(r: Dictionary, p: Vector2) -> Vector2:
+	var wr := WorldMapData.world_rect(r)
+	var rect := Rect2(to_view(wr.position), wr.size * (map_scale / WorldMapData.TILE))
+	var half := MARK_SIZES[zoom_level] * 0.5
+	return p.clamp(rect.position + Vector2(half, half), rect.end - Vector2(half, half))
+
+## `on_floor`: `p` é o chão (a base do ícone); senão, o meio.
+func _draw_mark(file: String, p: Vector2, h: float, alpha: float, on_floor: bool = false) -> void:
+	var icon: Texture2D = _icon(file)
+	if icon == null:
+		return
+	var size := Vector2(h * icon.get_width() / icon.get_height(), h)
+	var middle := p - Vector2(0, size.y * 0.5 if on_floor else 0.0)
+	_view.draw_circle(middle, h * 0.72, Color(MARK_PAPER, MARK_PAPER.a * 0.35 * alpha), true, -1.0, true)
+	_view.draw_circle(middle, h * 0.6, Color(MARK_PAPER, MARK_PAPER.a * alpha), true, -1.0, true)
+	_view.draw_texture_rect(icon, Rect2(p - Vector2(size.x * 0.5, size.y if on_floor else size.y * 0.5), size), false, Color(1, 1, 1, alpha))
 
 ## Anotações do Cálamo (CartographerMaps.notes): à mão, em tinta escura, um pouco tortas. Diminuem com o
 ## zoom e somem quando ficariam pequenas demais para ler (zoom do mundo).
@@ -334,6 +418,9 @@ func _draw_notes() -> void:
 		if icon != null:
 			var h := maxf(size * 1.6, NOTE_ICON_MIN)
 			_view.draw_texture_rect(icon, Rect2(Vector2(-h - 4.0, 0.0), Vector2(h * icon.get_width() / icon.get_height(), h)), false)
+		if text: # uma tirinha de papel por baixo: a nota se lê mesmo em cima de um desenho
+			var paper := font.get_multiline_string_size(Lang.t(n["text"]), HORIZONTAL_ALIGNMENT_LEFT, -1, size)
+			_view.draw_rect(Rect2(Vector2(-3, -1), paper + Vector2(8, 3)), Color(MARK_PAPER, 0.72))
 		if text: # `at` é o canto de cima do texto (a 1ª linha desce a altura da letra)
 			_view.draw_multiline_string(font, Vector2(0, font.get_ascent(size)), Lang.t(n["text"]), HORIZONTAL_ALIGNMENT_LEFT, -1, size, -1, NOTE_INK)
 	_view.draw_set_transform(Vector2.ZERO)

@@ -20,7 +20,7 @@ FIELDS = {"display_name", "description", "lore", "lines", "lines_before", "lines
           "locked_text", "boss_name", "area_name", "place_name", "message", "screen_text", "verb", "banner_title",
           "banner_subtitle", "hint", "label", "prompt", "words", "name_text", "tooltip_text", "placeholder_text"}
 # Palavras soltas que a busca automática não reconhece como texto.
-EXTRA = ["perto", "área", "mundo", "sagrado", "mágico", "requer ", "Carregando...", "nenhuma", "   (nenhuma)"]
+EXTRA = ["perto", "área", "mundo", "sagrado", "mágico", "trancado", "requer ", "Carregando...", "nenhuma", "   (nenhuma)"]
 # Scripts que não falam com o jogador (relatório do dev, avisos internos).
 SKIP_SCRIPTS = ("play_log.gd", "player_audio.gd", "cutscene_shot.gd")
 # Linhas de script em que a frase é nome de nó, propriedade ou aviso do editor.

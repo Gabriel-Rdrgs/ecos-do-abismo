@@ -13,7 +13,10 @@ class_name WorldMapData
 ##   cell_origin: Vector2 posição (px, no espaço da sala) do canto de cima à esquerda da grade
 ##   size: Vector2i       largura e altura da grade, em tiles
 ##   cells: PackedByteArray  linha por linha: 0 = ar, 1 = pedra, 2 = plataforma
-##   anchors: Array       Âncoras da sala: {pos: Vector2 (no espaço da sala), path: caminho do nó}
+##   anchors: Array       Âncoras da sala: {pos: Vector2 (no espaço da sala), path: caminho do nó, secret: atrás de parede falsa}
+##   exits: Array         passagens: {pos, target: cena do outro lado}
+##   marks: Array         travas: {icon: ícone do mapa, pos, path; opcionais: `flag` ou `ability` que a abre, `stays` =
+##                        o ícone fica depois de aberta (elevador)}
 
 const PATH := "res://data/world_map.tres"
 const TILE := 32.0

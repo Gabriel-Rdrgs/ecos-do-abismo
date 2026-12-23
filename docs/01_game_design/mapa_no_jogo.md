@@ -19,6 +19,9 @@ do fim de cada área, que marca o próximo destino.
 Regras:
 - O que já foi visitado **nunca some** do mapa.
 - Segredos (paredes falsas, nichos) só aparecem depois de achados, mesmo com o mapa comprado.
+- ✅ **Marcas do mapa do Cálamo** (23/12), só na área cujo mapa o jogador tem: a **porta** nas passagens (de salas já visitadas)
+  por onde ele ainda não foi; o **cadeado** nas portas e portões fechados; o **alçapão** nos selos; o **elevador** (com cadeado
+  enquanto preso); a **Âncora apagada**. Passou ou abriu: a marca some. Parede falsa e Âncora escondida não aparecem.
 - O jogador aparece no mapa (marca teal); as Âncoras acesas também.
 - ✅ **Zoom** (dev, 16/12): perto, a área inteira e o mundo (tudo o que está no mapa do jogador).
 - ✅ **Passar a limpo ao descansar** (dev, 16/12): a sala por onde você passou entra no mapa na hora, mas **fraca**
