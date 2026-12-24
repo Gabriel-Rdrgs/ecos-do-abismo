@@ -1,23 +1,34 @@
 extends Node2D
 class_name ValeVelozVisuals
 
-## Visual do Eco do Colosso Veloz. PROVISÓRIO: pé, mão e corpo recortados de artes que já existem
-## (processar_arte.py, veloz_provisorio), até chegarem as VL de prompts_arte_vale.md. Só escuta o ValeVeloz.
+## Visual do Eco do Colosso Veloz (artes VL1 a VL7 do dev; processar_arte.py, passo "veloz"). Só escuta o ValeVeloz.
+## O gigante: uma folha por membro (2x). Do tamanho do Vagante: vale_veloz_peq_sheet.png (3x), uma linha por tira.
 
 const FOOT: Texture2D = preload("res://assets/sprites/world/vale/veloz_pe.png")
 const HAND: Texture2D = preload("res://assets/sprites/world/vale/veloz_mao.png")
 const PALM: Texture2D = preload("res://assets/sprites/world/vale/veloz_palma.png")
-const RUN: Texture2D = preload("res://assets/sprites/world/vale/veloz_corrida.png")
-const STANDING: Texture2D = preload("res://assets/sprites/world/vale/veloz_em_pe.png")
+const SMALL: Texture2D = preload("res://assets/sprites/enemy/vale_veloz_peq_sheet.png")
 const PRINT: Texture2D = preload("res://assets/sprites/world/vale/vale_pegada.png")
 const GLINT_TEX: Texture2D = preload("res://assets/sprites/enemy/lapidario_brilho_aviso.png")
 
 const DANGER := Color(1.0, 0.5, 0.18)
 const PARRY := Color(0.4, 1.0, 0.92)
-const HAND_TINT := Color(0.8, 1.1, 1.08) # a mão recortada é de pedra: puxa para a luz dele
-const RUN_SOLE := 688.0
-const RUN_SCALE := 0.155 # ~100 px de altura
-const STAND_SCALE := 0.36
+const SMALL_COLUMNS := 5
+const SMALL_ROWS := 6
+const SMALL_SCALE := 1.0 / 3.0
+const SMALL_ANCHOR := Vector2(0.5, 114.0 / 122.0)
+## Quadros da folha dele pequeno.
+const STAND_FRAME := 0
+const TIRED_FRAME := 5
+const RUN_FRAMES: Array[int] = [10, 11, 12]
+const CROUCH_FRAME := 15
+const PUNCH_WARN_FRAME := 16
+const PUNCH_FRAME := 17
+const SKID_WARN_FRAME := 18
+const SKID_FRAME := 19
+const CRASH_FRAME := 20
+const DIZZY_FRAMES: Array[int] = [21, 22]
+const CRASH_HOLD := 0.22 # quanto fica esmagado na parede antes de cambalear
 const PALM_HEIGHT := 128.0
 
 var _boss: ValeVeloz
@@ -59,7 +70,10 @@ func _process(delta: float) -> void:
 		return
 	var running := _boss.state in [ValeVeloz.State.RUN, ValeVeloz.State.SKID_RUN]
 	if running:
-		_sprite.frame = int(_time / 0.07) % 3
+		_sprite.frame = RUN_FRAMES[int(_time / 0.07) % 3]
+	elif _boss.state == ValeVeloz.State.CRASH and _time > CRASH_HOLD \
+			or _boss.state == ValeVeloz.State.STAGGER and _boss.limb == ValeVeloz.Limb.BODY:
+		_sprite.frame = DIZZY_FRAMES[int(_time / 0.36) % 2]
 	for i in _ghosts.size():
 		_ghosts[i].visible = running
 		if running:
@@ -69,23 +83,22 @@ func _process(delta: float) -> void:
 
 # ---------------------------------------------------------------- poses
 ## Textura com o pé dela no chão. `anchor` = ponto da textura (0..1) que fica na origem.
-func _pose(texture: Texture2D, size: float, anchor: Vector2, columns: int = 1) -> void:
+func _pose(texture: Texture2D, size: float, anchor: Vector2, columns: int, rows: int = 1) -> void:
 	for s: Sprite2D in _ghosts + ([_sprite] as Array[Sprite2D]):
 		s.texture = texture
-		s.hframes = columns
 		s.frame = 0
+		s.hframes = columns
+		s.vframes = rows
 		s.scale = Vector2(size, size)
 		s.rotation = 0.0
-		s.offset = Vector2((0.5 - anchor.x) * texture.get_width() / columns, (0.5 - anchor.y) * texture.get_height())
+		s.offset = Vector2((0.5 - anchor.x) * texture.get_width() / columns, (0.5 - anchor.y) * texture.get_height() / rows)
 		s.position = Vector2.ZERO
 	_sprite.visible = true
 	_sprite.modulate = Color.WHITE
 
-func _pose_small(running: bool) -> void:
-	if running:
-		_pose(RUN, RUN_SCALE, Vector2(0.52, RUN_SOLE / 700.0), 3)
-	else:
-		_pose(STANDING, STAND_SCALE, Vector2(0.42, 0.985))
+func _pose_small(frame: int) -> void:
+	_pose(SMALL, SMALL_SCALE, SMALL_ANCHOR, SMALL_COLUMNS, SMALL_ROWS)
+	_sprite.frame = frame
 
 func _on_state_changed(state: ValeVeloz.State) -> void:
 	_time = 0.0
@@ -102,13 +115,14 @@ func _on_state_changed(state: ValeVeloz.State) -> void:
 				_limb_tween.tween_property(_sprite, "modulate:a", 0.0, 0.3)
 				_limb_tween.chain().tween_callback(_sprite.hide)
 		ValeVeloz.State.STEP:
-			_pose(FOOT, size * 1.05, Vector2(0.62, 0.985))
+			_pose(FOOT, size, Vector2(0.5, 280.0 / 290.0), 2)
 			_sprite.position.y = -150.0
 			_limb_tween = create_tween()
 			_limb_tween.tween_property(_sprite, "position:y", 0.0, 0.05)
+			_limb_tween.tween_property(_sprite, "frame", 1, 0.0) # o calcanhar toca, o pé assenta
 		ValeVeloz.State.SWEEP_WARN: # pousa e recua
-			_pose(HAND, size * 0.95, Vector2(0.6, 0.97))
-			_sprite.modulate = Color(HAND_TINT, 0.0)
+			_pose(HAND, size, Vector2(0.5, 122.0 / 130.0), 2)
+			_sprite.modulate.a = 0.0
 			_sprite.position = Vector2(24, -70)
 			_limb_tween = create_tween()
 			_limb_tween.tween_property(_sprite, "position", Vector2(24, 0), 0.2)
@@ -117,54 +131,51 @@ func _on_state_changed(state: ValeVeloz.State) -> void:
 			_limb_tween.tween_property(_sprite, "position:x", -30.0, 0.35).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_QUAD)
 		ValeVeloz.State.SWEEP:
 			_sprite.position = Vector2.ZERO
+			_sprite.frame = 1 # a mão abre
 		ValeVeloz.State.PALM_WARN:
-			_pose(PALM, size * 1.05, Vector2(0.55, 0.98))
-			_sprite.modulate = Color(HAND_TINT, 0.0)
+			_pose(PALM, size, Vector2(0.5, 260.0 / 270.0), 3)
+			_sprite.modulate.a = 0.0
 			_sprite.position.y = -PALM_HEIGHT + 50.0
 			_limb_tween = create_tween().set_parallel()
 			_limb_tween.tween_property(_sprite, "modulate:a", 1.0, 0.2)
 			_limb_tween.tween_property(_sprite, "position:y", -PALM_HEIGHT, 0.35).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_QUAD)
 		ValeVeloz.State.PALM:
+			_sprite.frame = 1
 			_limb_tween = create_tween()
 			_limb_tween.tween_property(_sprite, "position:y", 0.0, 0.1)
 		ValeVeloz.State.PALM_STUCK, ValeVeloz.State.STAGGER:
 			_sprite.position.y = 0.0
 			if _boss.limb == ValeVeloz.Limb.BODY:
-				_pose_small(false)
-				_sprite.rotation = -0.16
+				_pose_small(DIZZY_FRAMES[0])
 			else:
+				if _boss.limb == ValeVeloz.Limb.PALM:
+					_sprite.frame = 2 # os dedos afundados no chão
 				_tremble()
 		ValeVeloz.State.SHRINK:
 			_shrink()
-		ValeVeloz.State.STAND, ValeVeloz.State.RUN_REST, ValeVeloz.State.PUNCH_REST, ValeVeloz.State.SKID_REST:
-			_pose_small(false)
-			if state != ValeVeloz.State.STAND:
-				_breathe()
+		ValeVeloz.State.STAND, ValeVeloz.State.PUNCH_REST:
+			_pose_small(STAND_FRAME)
+		ValeVeloz.State.RUN_REST, ValeVeloz.State.SKID_REST: # parar dói: sem fôlego
+			_pose_small(TIRED_FRAME)
+			_breathe()
 		ValeVeloz.State.RUN_WARN: # agacha
-			_pose_small(true)
-			_sprite.frame = 1
-			_sprite.scale.y *= 0.84
+			_pose_small(CROUCH_FRAME)
 		ValeVeloz.State.RUN, ValeVeloz.State.SKID_RUN:
-			_pose_small(true)
+			_pose_small(RUN_FRAMES[0])
 		ValeVeloz.State.RUN_TURN, ValeVeloz.State.SKID_WARN, ValeVeloz.State.SKID:
-			_pose_small(true)
-			_sprite.frame = 1
-			_sprite.rotation = -0.3 # derrapa, com o corpo para trás
+			_pose_small(SKID_FRAME if state == ValeVeloz.State.SKID else SKID_WARN_FRAME)
 			if state == ValeVeloz.State.SKID_WARN:
 				ValeRollingStone.dust(_boss.get_parent(), Vector2(_boss.global_position.x, _boss.floor_y - 6.0), 24, 0.3)
 			elif state == ValeVeloz.State.SKID:
 				ValeRollingStone.dust(_boss.get_parent(), Vector2(_boss.global_position.x, _boss.floor_y - 10.0), 40, 0.0)
 		ValeVeloz.State.CRASH:
-			_pose_small(false)
-			_sprite.rotation = -0.22
-			_breathe()
+			_pose_small(CRASH_FRAME)
 		ValeVeloz.State.PUNCH_WARN:
-			_pose_small(true)
-			_sprite.frame = 1
-			_sprite.position.x = -10.0
+			_pose_small(PUNCH_WARN_FRAME)
+			_sprite.position.x = -8.0
 		ValeVeloz.State.PUNCH:
-			_pose_small(true)
-			_sprite.position.x = 8.0
+			_pose_small(PUNCH_FRAME)
+			_sprite.position.x = 4.0
 
 func _tremble() -> void:
 	_limb_tween = create_tween().set_loops()
@@ -179,13 +190,13 @@ func _breathe() -> void:
 
 ## O gigante para, e a luz dele se junta até ter o seu tamanho.
 func _shrink() -> void:
-	_pose_small(false)
+	_pose_small(STAND_FRAME)
 	_sprite.modulate.a = 0.0
-	_sprite.scale = Vector2(STAND_SCALE, STAND_SCALE) * 3.4
+	_sprite.scale = Vector2(SMALL_SCALE, SMALL_SCALE) * 3.4
 	_limb_tween = create_tween()
 	_limb_tween.tween_property(_sprite, "modulate:a", 0.75, 0.6)
 	_limb_tween.tween_interval(0.5)
-	_limb_tween.tween_property(_sprite, "scale", Vector2(STAND_SCALE, STAND_SCALE), 1.3).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN_OUT)
+	_limb_tween.tween_property(_sprite, "scale", Vector2(SMALL_SCALE, SMALL_SCALE), 1.3).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN_OUT)
 	_limb_tween.parallel().tween_property(_sprite, "modulate:a", 1.0, 1.3)
 
 # ---------------------------------------------------------------- avisos
@@ -202,13 +213,13 @@ func _update_glint() -> void:
 			if _boss.state_timer.time_left > _boss.palm_glint:
 				at = Vector2.ZERO
 		ValeVeloz.State.RUN_WARN:
-			at = Vector2(4, -56)
+			at = Vector2(-38, -8) # no pé que vai empurrar
 		ValeVeloz.State.PUNCH_WARN:
 			color = PARRY
-			at = Vector2(18, -60)
+			at = Vector2(30, -64)
 		ValeVeloz.State.SKID_WARN:
 			color = PARRY
-			at = Vector2(10, -40)
+			at = Vector2(-20, -42)
 	_glint.visible = at != Vector2.ZERO
 	if _glint.visible:
 		var k := absf(sin(_time * 11.0))

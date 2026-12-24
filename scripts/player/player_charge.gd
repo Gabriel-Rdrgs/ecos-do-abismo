@@ -134,6 +134,8 @@ func _end() -> void:
 		_area.set_deferred("monitoring", false)
 		player.is_dashing = false
 		player.velocity.x = 0.0
+		if player.test_move(player.global_transform, Vector2(0, 8)): # corre 3 px acima do chão: volta a pisar
+			player.move_and_collide(Vector2(0, 8))
 		player.dash_cooldown_timer.start()
 	ended.emit()
 

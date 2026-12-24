@@ -156,7 +156,7 @@ func veloz_arena() -> void:
 	var frag := scroll("FragmentoDaChama6", "fragmento_chama_6", j.x, j.y + 1)
 	frag.set("title", "Fragmento da Chama VI")
 	frag.set("subtitle", "Um dos seis Fragmentos da Chama Branca")
-	frag.set("art", load("res://assets/sprites/world/cavernas/fragmento_chama_2.png"))
+	frag.set("art", load("res://assets/sprites/world/vale/fragmento_chama_6.png"))
 	var end := Node2D.new()
 	end.name = "DespedidaDoVeloz"
 	end.set_script(load("res://scripts/world/vale_veloz_farewell.gd"))

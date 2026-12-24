@@ -42,6 +42,7 @@ func _open() -> void:
 	await _walk_to(mx(45))
 	await _wait(0.2)
 	check(int(b.get("state")) == AWAY and not bool(gate.call("is_open")), "entrando na pista: ele passa correndo e o portão fecha")
+	check(bool(current_scene.get_node("Foreground/Ventania").get("_calm")), "a ventania para durante a luta")
 	check(not b.get_node("HurtBox").monitorable, "fora da pista não há onde bater nele")
 
 func _state(value: int, seconds: float) -> bool:
@@ -196,6 +197,7 @@ func _ending() -> void:
 	await create_timer(1.0, true).timeout
 	check(not paused, "a tela da habilidade fecha")
 	await _wait(4.0)
+	check(not bool(current_scene.get_node("Foreground/Ventania").get("_calm")), "a ventania volta")
 	check(end.has_node("DegrauDoJoelho") and current_scene.get_node("Items/FragmentoDaChama6").visible, "o degrau cai e o Fragmento aparece")
 	await _walk_to(mx(8))
 	await _hop("move_left", 14, 4, 5)
@@ -240,6 +242,8 @@ func _charge() -> void:
 	x = p.global_position.x
 	await _hold_charge(0.7)
 	check(bool(p.get("is_dashing")), "carregada, corre com os i-frames do dash")
+	var anim: AnimationPlayer = p.get_node("AnimationPlayer")
+	check(anim.current_animation == "charge_run" and p.get_node("Sprite2D").frame in [134, 135], "com a pose da Investida (%s)" % anim.current_animation)
 	var low: float = p.global_position.y
 	for i in 90:
 		await _tick()
@@ -248,6 +252,10 @@ func _charge() -> void:
 			break
 	var ran: float = (p.global_position.x - x) / 32.0
 	check(p.global_position.x > 50 * 32.0 and low < py(14) + 3.0, "cruza o vão de 10 sem cair e sem pegada (%s, %.0f)" % [p.global_position, low])
+	await _tick()
+	check(anim.current_animation == "charge_stop", "e freia no fim (%s)" % anim.current_animation)
+	await _wait(0.4)
+	check(anim.current_animation == "idle" and not p.get_node("Visuals").call("is_scripted"), "depois volta ao normal (%s)" % anim.current_animation)
 	check(absf(ran - 18.0) < 0.8, "corre 18 tiles (%.1f)" % ran)
 	# atravessa um inimigo
 	for e: Node in current_scene.get_node("Enemies").get_children():

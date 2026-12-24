@@ -7,14 +7,12 @@ class_name ValeVelozFarewell
 ## joelho cai e vira degrau, e o Fragmento da Chama VI aparece lá em cima.
 ## A vitória é salva na hora. Quem sai antes de segurar a mão o encontra ajoelhado, esperando.
 ## Durante a luta, uma parede invisível em cima do joelho impede de lutar de um lugar que ele não alcança.
-## O corpo é PROVISÓRIO (veloz_em_pe.png, VL6 em prompts_arte_vale.md).
+## O corpo: a última linha da folha dele (VL7): corre, tropeça, de quatro, ajoelhado, a mão estendida.
 
 signal finished
 
-const STANDING: Texture2D = preload("res://assets/sprites/world/vale/veloz_em_pe.png")
-const BODY_SCALE := 0.36
-## Ajoelhado: o corpo desce isto (px) e as pernas somem.
-const KNEEL_DROP := 24.0
+const FIRST_FRAME := 25 # corre; depois tropeça, de quatro, ajoelhado
+const OFFER_FRAME := 29
 const STUMBLE := 150.0
 
 @export var boss: ValeVeloz
@@ -38,19 +36,19 @@ func _ready() -> void:
 		return
 	_set_fragment(false)
 	if GameManager.has_flag(ValeVeloz.DEFEATED_FLAG):
-		_make_body((arena_x.x + arena_x.y) / 2.0, 1)
-		_kneel()
+		_make_body((arena_x.x + arena_x.y) / 2.0, 1, OFFER_FRAME)
 		_offer()
 	elif boss != null:
 		_barrier = _make_barrier()
 		boss.died.connect(_on_boss_died)
+		boss.awakened.connect(_set_wind_calm.bind(true))
 
 func _on_boss_died() -> void:
 	boss.death_timer.timeout.disconnect(boss.queue_free)
 	boss.death_timer.stop()
 	var from := boss.global_position.x
 	var side := 1 if from < (arena_x.x + arena_x.y) / 2.0 else -1 # corre para o lado aberto
-	_make_body(from, side)
+	_make_body(from, side, FIRST_FRAME)
 	var camera := get_viewport().get_camera_2d() as GameCamera
 	if camera != null:
 		camera.scene_zoom(1.12)
@@ -58,37 +56,44 @@ func _on_boss_died() -> void:
 	t.tween_interval(1.3)
 	t.tween_callback(AudioManager.play.bind(&"veloz_corre", Vector2(from, floor_y), -8.0))
 	t.tween_property(_body, "position:x", from + side * STUMBLE * 0.7, 0.5).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN)
-	t.tween_property(_body, "rotation", 0.35 * side, 0.16) # tropeça
-	t.parallel().tween_property(_body, "position:x", from + side * STUMBLE, 0.3).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	t.tween_property(_body, "frame", FIRST_FRAME + 1, 0.0) # tropeça
+	t.tween_property(_body, "position:x", from + side * STUMBLE, 0.3).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 	t.tween_callback(func() -> void:
 		AudioManager.play(&"veloz_ajoelha", Vector2(_body.position.x, floor_y))
 		GameFeel.shake(4.0, 0.3)
 		ValeRollingStone.dust(self, Vector2(_body.position.x, floor_y - 6.0), 16, 0.0))
-	t.tween_property(_body, "rotation", 0.0, 0.5).set_trans(Tween.TRANS_SINE)
-	t.parallel().tween_method(_lower, 0.0, 1.0, 0.5)
-	t.tween_interval(0.9)
+	t.tween_property(_body, "frame", FIRST_FRAME + 2, 0.0)
+	t.tween_interval(1.1)
+	t.tween_callback(_look_up) # olha para alguém, pela primeira vez
+	t.tween_interval(1.0)
+	t.tween_property(_body, "frame", OFFER_FRAME, 0.0)
+	t.tween_interval(0.3)
 	t.tween_callback(_offer)
 
+## Na luta o vento é ele: a ventania da sala para, e volta depois que ele vai embora.
+func _set_wind_calm(on: bool) -> void:
+	var wind := get_node_or_null("../Foreground/Ventania") as VilaWindGust
+	if wind != null:
+		wind.set_calm(on)
+
 # ---------------------------------------------------------------- a mão
-func _make_body(x: float, side: int) -> void:
+func _make_body(x: float, side: int, frame: int) -> void:
 	_body = Sprite2D.new()
 	_body.name = "VelozAjoelhado"
-	_body.texture = STANDING
-	_body.region_enabled = true
-	_body.scale = Vector2(BODY_SCALE * side, BODY_SCALE)
+	_body.texture = ValeVelozVisuals.SMALL
+	_body.hframes = ValeVelozVisuals.SMALL_COLUMNS
+	_body.vframes = ValeVelozVisuals.SMALL_ROWS
+	_body.frame = frame
+	_body.scale = Vector2(ValeVelozVisuals.SMALL_SCALE * side, ValeVelozVisuals.SMALL_SCALE)
+	_body.offset.y = (0.5 - ValeVelozVisuals.SMALL_ANCHOR.y) * _body.texture.get_height() / ValeVelozVisuals.SMALL_ROWS
 	_body.position = Vector2(x, floor_y)
 	add_child(_body)
-	_lower(0.0)
 
-## 0 = em pé, 1 = de joelhos (a arte provisória some do joelho para baixo).
-func _lower(amount: float) -> void:
-	var size := STANDING.get_size()
-	var cut := amount * KNEEL_DROP / BODY_SCALE
-	_body.region_rect = Rect2(0, 0, size.x, size.y - cut)
-	_body.offset = Vector2(0, -(size.y - cut) / 2.0)
-
-func _kneel() -> void:
-	_lower(1.0)
+func _look_up() -> void:
+	_body.frame = FIRST_FRAME + 3
+	var player := GameManager.current_player()
+	if player != null:
+		_body.scale.x = absf(_body.scale.x) * (1.0 if player.global_position.x > _body.global_position.x else -1.0)
 
 ## A mão estendida espera o quanto for preciso.
 func _offer() -> void:
@@ -106,7 +111,7 @@ func _offer() -> void:
 	rect.size = Vector2(120, 80)
 	shape.shape = rect
 	_zone.add_child(shape)
-	_zone.position = _body.position + Vector2(signf(_body.scale.x) * 24.0, -40)
+	_zone.position = _body.position + Vector2(signf(_body.scale.x) * 34.0, -52)
 	_zone.body_entered.connect(func(body: Node2D) -> void:
 		if body is Player and not _taking:
 			_near = body as Player
@@ -180,6 +185,7 @@ func _finish() -> void:
 	_set_fragment(true)
 	if boss != null:
 		boss.queue_free()
+	_set_wind_calm(false)
 	finished.emit()
 
 # ---------------------------------------------------------------- peças
@@ -244,7 +250,7 @@ func _make_light() -> Sprite2D:
 	s.texture = tex
 	s.material = mat
 	s.modulate.a = 0.0
-	s.position = _body.position + Vector2(signf(_body.scale.x) * 24.0, -40.0)
+	s.position = _body.position + Vector2(signf(_body.scale.x) * 34.0, -52.0)
 	add_child(s)
 	return s
 

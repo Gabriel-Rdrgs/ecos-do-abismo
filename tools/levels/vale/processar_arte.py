@@ -336,8 +336,9 @@ def _sheet(name: str, cell: tuple, foot: int, rows: list, light: bool = False) -
     cols = max(r[1] for r in rows)
     sheet = np.zeros((ch * len(rows), cw * cols, 4), np.uint8)
     for r, (file, n, scale, body_x, ground) in enumerate(rows):
-        art = cut_character(SRC / f"{name}_{file}_tira.jpg", light)
-        if light:
+        path = SRC / f"{name}_{file}_tira.jpg"
+        art = cut_character(path if path.exists() else SRC / f"{file}_tira.jpg", light)
+        if light and isinstance(ground, int) and name != "veloz_peq":
             art[ground - 3:] = 0                   # a linha do chão que veio pintada
         w = art.shape[1] / n
         lab, num = ndimage.label(art[..., 3] > 40, structure=np.ones((3, 3)))
@@ -355,7 +356,10 @@ def _sheet(name: str, cell: tuple, foot: int, rows: list, light: bool = False) -
             y0, x0 = ys.min(), xs.min()
             crop = fr[y0:ys.max() + 1, x0:xs.max() + 1]
             crop = pa._resized(crop, max(1, round(crop.shape[1] * k)), max(1, round(crop.shape[0] * k)))
-            px = round(cw / 2 + (x0 - f * w - body_x) * k)
+            if body_x == "torso":                  # cada quadro centrado no tronco dele
+                px = round(cw / 2 - pa.anchor_x(crop))
+            else:
+                px = round(cw / 2 + (x0 - f * w - body_x) * k)
             py = round(foot * TEX + (y0 - grounds[f]) * k)
             over = (min(px, 0), min(py, 0), min(cw - px - crop.shape[1], 0), min(ch - py - crop.shape[0], 0))
             if min(over) < -1:
@@ -385,38 +389,58 @@ def inimigos() -> None:
                                             ("morte", 5, e * 1.27, 140, 358)], light=True)
 
 
-def veloz_provisorio() -> None:
-    """Corpos provisórios do chefe Veloz, recortados de artes que já temos (até chegarem as VL): o pé e a mão do gigante, e ele em pé."""
-    def piece(file: str, box: tuple, fade: str, name: str, turn: bool = False, scale: float = 1.0) -> None:
-        art = pa.key_magenta(SRC / file)
-        x0, y0, x1, y1 = box
-        art = art[y0:y1, x0:x1].astype(np.float64)
-        h, w = art.shape[:2]
-        if fade == "top":                          # o corte some em luz
-            art[..., 3] *= np.clip(np.arange(h) / (h * 0.45), 0, 1)[:, None]
-        elif fade == "left":
-            art[..., 3] *= np.clip(np.arange(w) / (w * 0.4), 0, 1)[None, :]
-        elif fade == "bottom":
-            art[..., 3] *= np.clip((h - 1 - np.arange(h)) / (h * 0.4), 0, 1)[:, None]
+def veloz() -> None:
+    """O chefe da C4 (VL1 a VL9): os membros do gigante (2x), a folha dele pequeno, o medalhão e o Fragmento VI."""
+    def limbs(file: str, name: str, scale: float, cells: list, size: tuple, foot: int, fade_top: int = 0) -> None:
+        # cells = (x0, x1, x do eixo, y do chão) em px da pintura; size e foot em px do jogo
+        art = pa.key_magenta(SRC / file).astype(np.float64)
+        if fade_top:                               # o braço veio cortado na borda de cima: some em luz
+            ramp = np.clip((np.arange(art.shape[0]) - 8) / fade_top, 0, 1)
+            art[..., 3] *= (ramp * ramp * (3 - 2 * ramp))[:, None]
         art = art.astype(np.uint8)
-        if turn:
-            art = art[::-1].copy()
+        k = scale * 2
+        cw, ch = size[0] * 2, size[1] * 2
+        sheet = Image.new("RGBA", (cw * len(cells), ch), (0, 0, 0, 0))
+        for i, (x0, x1, axis, ground) in enumerate(cells):
+            crop = pa._resized(art[:, x0:x1], round((x1 - x0) * k), round(art.shape[0] * k))
+            cell = Image.new("RGBA", (cw, ch), (0, 0, 0, 0))
+            cell.paste(Image.fromarray(crop), (round(cw / 2 - (axis - x0) * k), round(foot * 2 - ground * k)))
+            sheet.paste(cell, (i * cw, 0))
+        pa._save_rgba(np.asarray(sheet), SPRITES / name)
+        print(name, sheet.size)
+    limbs("veloz_chefe_pe.jpg", "veloz_pe.png", 0.233, [(0, 1020, 760, 1166), (1020, 2000, 1552, 1180)], (300, 290), 280)
+    limbs("veloz_chefe_varre.jpg", "veloz_mao.png", 0.28, [(0, 960, 535, 512), (990, 2000, 1560, 510)], (320, 130), 122)
+    limbs("veloz_chefe_palma.jpg", "veloz_palma.png", 0.335, [(0, 690, 420, 600), (690, 1360, 1080, 754), (1360, 2000, 1700, 745)],
+          (260, 270), 260, fade_top=260)
+    # ele do tamanho do Vagante: ~100 px em pé. Linhas: corrida (VL4), corrida cansada, corrida da Passada, golpes, tonto, fim
+    _sheet("veloz_peq", (136, 122), 114, [
+        ("corrida", 5, 0.289, "torso", None),
+        ("corrida_cansado", 5, 0.289, "torso", None),
+        ("veloz_corrida_a", 3, 0.146, "torso", None),
+        ("golpes", 5, 0.2128, "torso", 690),
+        ("tonto", 3, 0.173, "torso", [622, 632, 633]),
+        ("fim", 5, 0.289, "torso", 376)], light=True)
+    # o recorte do magenta puxa para o rosa o contorno laranja (agachado) e a barra dourada (mão presa): repõe a cor
+    for path, x0, x1, y0, y1, color in ((ENEMY / "vale_veloz_peq_sheet.png", 0, 408, 1098, 1464, (255, 140, 45)),
+            (SPRITES / "veloz_palma.png", 1040, 1560, 0, 540, (196, 160, 96))):
+        art = np.asarray(Image.open(path).convert("RGBA")).copy()
+        part = art[y0:y1, x0:x1]
+        c = part[..., :3].astype(np.float64)
+        warm = np.clip((c[..., 0] - c[..., 1] - 8) / 50, 0, 1)[..., None]
+        shade = c.max(axis=2, keepdims=True) / max(color)
+        part[..., :3] = (c * (1 - warm) + np.array(color) * shade * warm).clip(0, 255).astype(np.uint8)
+        pa._save_rgba(art, path)
+    for file, name, size in (("habilidade_investida.jpg", "habilidade_investida.png", 512), ("fragmento_chama_6.jpg", "fragmento_chama_6.png", 384)):
+        art = pa.key_magenta(SRC / file) if "habilidade" in file else dry(pa._despill(pa.key_color(SRC / file, pa.TEAL, pa.MAGENTA, solid_core=True)))
         ys, xs = np.nonzero(art[..., 3] > 30)
         art = art[ys.min():ys.max() + 1, xs.min():xs.max() + 1]
-        art = pa._resized(art, round(art.shape[1] * scale), round(art.shape[0] * scale))
-        pa._save_rgba(art, SPRITES / name)
-        print(name, art.shape[1], art.shape[0])
-    piece("veloz_corrida_a_tira.jpg", (425, 480, 640, 760), "top", "veloz_pe.png", scale=1.6)
-    piece("eco_colosso_referencia.jpg", (1290, 730, 1782, 925), "left", "veloz_mao.png")
-    piece("eco_colosso_referencia.jpg", (700, 80, 1010, 440), "bottom", "veloz_palma.png", turn=True)
-    # o medalhão da Investida: ele correndo, num quadrado
-    run = pa.key_magenta(SRC / "veloz_corrida_a_tira.jpg")[:, :666]
-    square = np.zeros((800, 800, 4), np.uint8)
-    square[:, 67:67 + run.shape[1]] = run[:800]
-    pa._save_rgba(pa._resized(square, 512, 512), SPRITES / "habilidade_investida.png")
-    piece("veloz_referencia.jpg", (1450, 100, 1960, 1090), "", "veloz_em_pe.png", scale=0.3)
+        side = max(art.shape[:2])
+        square = np.zeros((side, side, 4), np.uint8)
+        y, x = (side - art.shape[0]) // 2, (side - art.shape[1]) // 2
+        square[y:y + art.shape[0], x:x + art.shape[1]] = art
+        pa._save_rgba(pa._resized(square, size, size), SPRITES / name)
 
 
 if __name__ == "__main__":
-    for step in sys.argv[1:] or ["fundo", "terreno", "pecas", "passada", "peito", "inimigos", "veloz_provisorio"]:
-        {"fundo": fundo, "terreno": terreno, "pecas": pecas, "passada": passada, "peito": peito, "inimigos": inimigos, "veloz_provisorio": veloz_provisorio}[step]()
+    for step in sys.argv[1:] or ["fundo", "terreno", "pecas", "passada", "peito", "inimigos", "veloz"]:
+        {"fundo": fundo, "terreno": terreno, "pecas": pecas, "passada": passada, "peito": peito, "inimigos": inimigos, "veloz": veloz}[step]()

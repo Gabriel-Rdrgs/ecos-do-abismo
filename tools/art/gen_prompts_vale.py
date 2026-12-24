@@ -404,10 +404,23 @@ strip("VL10", "O Eco-Vagante na Investida", "player_investida_tira.png", "1–2 
        "stopping, both feet forward, body leaning back, cloak thrown ahead."], VS,
       "He is about 260 px tall when standing. The feet stand on the SAME ground line in every frame, 40 px above the bottom edge, and the hips stay horizontally centered.", True)
 
+# As tiras da Investida com as outras duas armas (a VL10 veio com a espada)
+for code, arm, file, held in (("VW1", "Machado de Asper", "machado", "the heavy two-handed AXE from the attached sheet, held low behind the body with both hands on the shaft"),
+        ("VW2", "Lâminas Gêmeas", "laminas", "the TWO short TWIN BLADES from the attached sheet, one in each hand, points backwards")):
+    strip(code, "O Eco-Vagante na Investida, com %s" % arm, "ecovagante_%s_investida_tira.png" % file, "1–2 carrega (laço); 3–4 corre (laço); 5 freia",
+          ["assets/source/ecovagante_investida_tira.jpg", "assets/sprites/player/ecovagante_%s_sheet.png" % file],
+          "THE CHARACTER: IMAGE 1 is the exact strip to redo: keep the same five poses, the same proportions, cloak, teal light and frame layout. IMAGE 2 is the same character with his other weapon. Change ONLY the weapon: he now carries %s." % held,
+          ["crouched low, weapon held back, a thin teal light gathering under the feet.",
+           "the same crouch, a little lower, the light brighter, the cloak starting to pull backwards.",
+           "running flat out, body leaning far forward, weapon trailing, cloak stretched straight behind.",
+           "the same run with the legs swapped, the same height (loops with frame 3).",
+           "stopping, both feet forward, body leaning back, cloak thrown ahead."], (400, 400),
+          "He is about 325 px tall when standing. The feet stand on the SAME ground line in every frame, 22 px above the bottom edge.")
+
 # Já chegaram (estão no jogo: tools/levels/vale/processar_arte.py). O texto delas fica aqui e sai do .md, que só mostra o
 # que falta. REDO: chegou, mas vale refazer.
-DONE = ("VZ", "VP", "P", "T", "F", "G", "C", "SG", "EC")
-REDO = {"VZ3": "a mesma perna veio na frente nas duas metades"}
+DONE = ("VZ", "VL", "VP", "P", "T", "F", "G", "C", "SG", "EC")
+REDO = {}
 todo = [i for i in items if i[0] in REDO or not i[0].startswith(DONE)]
 md = ["""# Prompts de arte: Vale dos Colossos (só o que falta)
 
@@ -420,11 +433,7 @@ md = ["""# Prompts de arte: Vale dos Colossos (só o que falta)
 - Um prompt = uma imagem. O bloco já vem completo: copie inteiro e cole.
 - **Anexe as imagens da linha "Anexe", na ordem.** Salve em `assets/source/vale/` com o nome indicado, ou me mande aqui.
 
-**A VZ3** não tem pressa: é para o chefe. A mesma perna veio na frente duas vezes, então **não anexe a VZ2** (o gerador copiava a
-pose dela): só a referência, numa conversa nova.
-
-**As VL** são o chefe da C4. Ele já luta no jogo com recortes das artes dele que você mandou. Comece por **VL7** (a mão estendida) e **VL4 a
-VL6**: ele pequeno hoje só tem a pose da corrida. A **VL10** é o único desenho do jogador.
+**As VW** não têm pressa: enquanto não chegam, com o machado e com as Lâminas a Investida usa a pose do dash.
 
 **Ainda sem prompt:** o Sedento, o Gorm e o Titã. Saem quando a sala de cada um for a próxima.
 

@@ -66,6 +66,13 @@ const PARRY_SPARK_OFFSET := Vector2(20, -16)
 const CLING_GRAB_TIME := 0.12
 const CLING_SLIDE_TIME := 0.3
 
+## Investida: linha 22 da folha (quadros 132–136), por ora só na da espada: 1–2 carrega (laço), 3–4 corre (laço), 5 freia.
+## A folha que não tem a linha (machado, Lâminas) fica com a pose do dash.
+const CHARGE_HOLD_FRAMES: Array[int] = [132, 133]
+const CHARGE_RUN_FRAMES: Array[int] = [134, 135]
+const CHARGE_STOP_FRAMES: Array[int] = [136]
+const CHARGE_STOP_TIME := 0.16
+
 ## Estado do player -> nome da animação no AnimationPlayer.
 const ANIMATION_BY_STATE: Dictionary = {
 	Player.State.IDLE: &"idle",
@@ -97,6 +104,8 @@ var _base_texture: Texture2D
 var _base_vframes: int
 ## A pose agarrada (Garra) está tocando como cena: soltar a parede a encerra.
 var _clinging: bool = false
+## Freando depois da Investida: parado, a pose fica um instante; qualquer outra ação a troca.
+var _charge_stopping: bool = false
 
 func _ready() -> void:
 	player.state_changed.connect(_on_state_changed)
@@ -134,6 +143,16 @@ func _ready() -> void:
 	var claw := player.claw
 	claw.clung.connect(_on_clung)
 	claw.released.connect(_on_claw_released)
+	var charge := player.charge
+	charge.charge_started.connect(_on_charge_started)
+	charge.launched.connect(_on_charge_launched)
+	charge.ended.connect(_on_charge_ended)
+	_add_frames_animation(&"charge_hold", CHARGE_HOLD_FRAMES, 0.24)
+	_add_frames_animation(&"charge_run", CHARGE_RUN_FRAMES, 0.18)
+	_add_frames_animation(&"charge_stop", CHARGE_STOP_FRAMES, CHARGE_STOP_TIME)
+	animation_player.get_animation(&"charge_hold").loop_mode = Animation.LOOP_LINEAR
+	animation_player.get_animation(&"charge_run").loop_mode = Animation.LOOP_LINEAR
+	animation_player.animation_finished.connect(_on_animation_finished)
 	player.landed.connect(_on_landed)
 	player.jumped.connect(_on_jumped)
 	_on_facing_changed(player.facing_direction)
@@ -166,8 +185,12 @@ func _on_state_changed(_previous: Player.State, current: Player.State) -> void:
 	if current == Player.State.DEAD:
 		_scripted = false
 		_clinging = false
+		_charge_stopping = false
 		_spawn_corpse()
 		return
+	if _charge_stopping and current != Player.State.IDLE:
+		_charge_stopping = false
+		_scripted = false
 	if _scripted:
 		return
 	if current == Player.State.HEAL:
@@ -333,6 +356,36 @@ func _on_claw_released() -> void:
 		return
 	_clinging = false
 	if not player.is_dead:
+		end_scripted()
+
+## Investida: agachado carregando (agarrado na parede, fica a pose da Garra), correndo, freando.
+func _has_charge_frames() -> bool:
+	return CHARGE_STOP_FRAMES[0] < sprite.hframes * sprite.vframes
+
+func _on_charge_started() -> void:
+	if _has_charge_frames() and not _clinging:
+		play_scripted(&"charge_hold")
+
+func _on_charge_launched(_direction: int) -> void:
+	_clinging = false
+	if _has_charge_frames():
+		play_scripted(&"charge_run")
+	else:
+		end_scripted()
+		animation_player.play(&"dash")
+
+func _on_charge_ended() -> void:
+	if _clinging or not _scripted or player.is_dead:
+		return
+	if animation_player.current_animation == &"charge_run" and player.test_move(player.global_transform, Vector2(0, 4)):
+		_charge_stopping = true
+		play_scripted(&"charge_stop")
+	else:
+		end_scripted()
+
+func _on_animation_finished(anim_name: StringName) -> void:
+	if _charge_stopping and anim_name == &"charge_stop":
+		_charge_stopping = false
 		end_scripted()
 
 ## Parry: guarda durante a janela; aparou = faísca, clarão e a espada varrendo; errou = desequilibrado.

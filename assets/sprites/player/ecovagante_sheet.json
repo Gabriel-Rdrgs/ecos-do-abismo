@@ -87,6 +87,10 @@
     "mercy_carrasco": {
       "row": 21,
       "frames": 6
+    },
+    "charge": {
+      "row": 22,
+      "frames": 5
     }
   }
 }

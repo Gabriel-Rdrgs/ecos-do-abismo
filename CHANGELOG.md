@@ -9,7 +9,9 @@
 - **O fim:** sem golpe de misericórdia. Ele tropeça, ajoelha e estende a mão. Segurar a mão dá a habilidade, apaga as pegadas do Vale e abre o portão. Quem sai antes o encontra esperando.
 - **Investida do Colosso** (habilidade nova): baixo + segurar dash e soltar. Corre 18 tiles em linha reta, cruza vãos e atravessa inimigos.
 - **Fragmento da Chama VI** em cima do joelho, por um degrau que só cai depois da luta.
-- **Provisório:** o corpo dele é recorte das artes já entregues; medalhão, sons e música são emprestados.
+- **Arte do dev (VL1 a VL10):** o pé, a mão e a palma do gigante; ele pequeno em pé, sem fôlego, correndo, agachado, no punho, na freada e tonto; o fim (tropeça, ajoelha, estende a mão para o lado do jogador); o medalhão da Investida, o Fragmento VI e o Eco-Vagante carregando, correndo e freando (com a espada).
+- A ventania da área para durante a luta: o pó passava na frente dele e escondia os avisos.
+- **Provisório:** sons e música emprestados; com o machado e as Lâminas, a Investida usa a pose do dash.
 
 ### Vale dos Colossos: os quatro inimigos de verdade e a arte do peito (24/12)
 - **Gralha de Cal:** fica pousada, mergulha uma por vez e levanta voo quando uma pegada é pisada, antes de o gigante passar.
