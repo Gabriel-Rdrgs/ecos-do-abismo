@@ -12,7 +12,7 @@
 
 **O que gerar agora:** a sala C3, blocos 7 a 9 (SG, EC e PA). Comece por SG1, SG3, SG4, SG5, PA1 e PA2: com elas o Cerco das costelas fica com a cara dele.
 
-**Vale refazer (♻️):** VZ3 (a mesma perna veio na frente nas duas metades) e C3, o andar do Carniceiro (as patas de trás não se mexem; o prompt foi reescrito).
+**Vale refazer (♻️):** só a VZ3, sem pressa (é para o chefe). A mesma perna veio na frente duas vezes. O prompt mudou: **não anexe mais a VZ2** (o gerador copiava a pose dela), só a referência, e abra uma conversa nova.
 
 **Ainda sem prompt:** o Sedento, o chefe Veloz, o Gorm e o Titã. Saem quando a sala de cada um for a próxima.
 
@@ -50,7 +50,7 @@
 | ✅ | G5 | Dano e morte | 1 dano; 2–5 morte |
 | ✅ | C1 | Referência do Carniceiro de Pedra ⭐ | C2 e C3 |
 | ✅ | C2 | Roendo e parado | laço, antes de notar o jogador |
-| ♻️ | C3 | Andar ⭐ | laço |
+| ✅ | C3 | Andar ⭐ | laço |
 | ✅ | C4 | Duas mordidas rápidas ⭐ | 1 aviso; 2 mordida; 3 aviso; 4 mordida |
 | ✅ | C5 | A pausa: rosna ⭐ | laço de 0,7 s, entre a segunda e a terceira mordida |
 | ✅ | C6 | A terceira mordida ⭐ | 1–2 aviso; 3–4 golpe |
@@ -124,7 +124,7 @@ FRAME RULES: exactly 3 frames, each 640x768 (strip total 1920x768), left to righ
 ### VZ3. Corrida, segunda metade ⭐: `veloz_corrida_b_tira.png`
 
 No jogo: a Passada, quadros 4 a 6.
-**Anexe:** 1. `veloz_referencia.png` · 2. `veloz_corrida_a_tira.png`
+**Anexe:** 1. `veloz_referencia.png`
 
 ```
 STYLE GUIDE — "Ecos do Abismo", a 2D side-scrolling dark fantasy metroidvania (Soulsvania).
@@ -136,9 +136,9 @@ Lighting: soft overcast daylight from the upper left. Seen exactly from the side
 THE CHARACTER (keep identical in every image): "the Swift Colossus", an echo of light, the memory of a giant who runs forever. Same people as the attached stone Colossi (long braided hair, robe with thin gold trim, broad shoulder plates), but built for running: LEAN, long legs, bare feet, the robe torn at the knees and pulled back by the wind, no belt tabard. He is made of translucent pale teal-white light, brighter at the outline and almost empty inside, dissolving into streaks behind him. The face is calm and looking straight ahead, never at the viewer.
 
 Using the attached reference image (same character, same scale, same ground line), create a horizontal sprite strip of 3 frames, pure side view facing RIGHT:
-Frame 1: LEFT heel about to strike the ground far ahead, right leg fully stretched behind, body leaning forward.
-Frame 2: the whole weight falls on the bent left leg, body at its LOWEST, robe hem whipping back.
-Frame 3: passing pose, the right knee swinging forward past the left leg, body rising (loops back to the first strip).
+Frame 1: the FAR leg (the one half hidden behind the robe, darker) stretched far AHEAD, heel about to strike the ground; the NEAR leg (closest to the viewer, in front of the robe hem) stretched far BEHIND; NEAR arm swinging forward, far arm back.
+Frame 2: the whole weight falls on the bent FAR leg, body at its LOWEST; the NEAR leg still behind, knee bent, foot in the air.
+Frame 3: passing pose, the NEAR knee swinging forward in front of the far leg, body rising (loops back to the first strip).
 FRAME RULES: exactly 3 frames, each 640x768 (strip total 1920x768), left to right with no gaps and no borders. He is about 640 px tall. The body stays horizontally centered and the ground line is 40 px above the bottom edge. No part of the character may touch or cross the edge of its frame. Same scale in every frame. Flat solid magenta (#FF00FF) background, perfectly flat, no shadow or glow on it. No text, no labels, no border, no ground shadow, no frame numbers, no motion lines, no slash trails, no dust (the game draws its own).
 ```
 

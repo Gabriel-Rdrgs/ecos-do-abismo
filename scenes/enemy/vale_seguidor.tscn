@@ -1,0 +1,33 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/enemy/enemy_basic.tscn" id="1_base"]
+[ext_resource type="Script" path="res://scripts/enemy/vale_seguidor.gd" id="2_seguidor"]
+[ext_resource type="Script" path="res://scripts/enemy/vale_seguidor_visuals.gd" id="3_visuals"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_longe"]
+size = Vector2(760, 150)
+
+[node name="ValeSeguidor" instance=ExtResource("1_base")]
+script = ExtResource("2_seguidor")
+memory_id = ""
+tier = 2
+threat = 1
+max_hp = 160
+eco_reward = 65
+patrol_speed = 55.0
+chase_speed = 130.0
+windup_time = 0.6
+recover_time = 0.7
+attack_damage = 120
+
+[node name="Visual" parent="."]
+script = ExtResource("3_visuals")
+
+[node name="Sprite2D" parent="Visual"]
+self_modulate = Color(1.18, 1.14, 1.02, 1)
+
+[node name="CollisionShape2D" parent="DetectionArea"]
+shape = SubResource("RectangleShape2D_longe")
+
+[node name="Posture" parent="."]
+max_posture = 40.0

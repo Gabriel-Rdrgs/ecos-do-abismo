@@ -81,10 +81,10 @@ strip("VZ2", "Corrida, primeira metade", "veloz_corrida_a_tira.png", "a Passada,
       ["a giant running stride, RIGHT heel about to strike the ground far ahead, left leg fully stretched behind, body leaning forward.",
        "the whole weight falls on the bent right leg, body at its LOWEST, robe hem whipping back.",
        "passing pose, the left knee swinging forward past the right leg, body rising."], (640, 768), RUN, True)
-strip("VZ3", "Corrida, segunda metade", "veloz_corrida_b_tira.png", "a Passada, quadros 4 a 6", ["veloz_referencia.png", "veloz_corrida_a_tira.png"], VELOZ,
-      ["LEFT heel about to strike the ground far ahead, right leg fully stretched behind, body leaning forward.",
-       "the whole weight falls on the bent left leg, body at its LOWEST, robe hem whipping back.",
-       "passing pose, the right knee swinging forward past the left leg, body rising (loops back to the first strip)."], (640, 768), RUN, True)
+strip("VZ3", "Corrida, segunda metade", "veloz_corrida_b_tira.png", "a Passada, quadros 4 a 6", ["veloz_referencia.png"], VELOZ,
+      ["the FAR leg (the one half hidden behind the robe, darker) stretched far AHEAD, heel about to strike the ground; the NEAR leg (closest to the viewer, in front of the robe hem) stretched far BEHIND; NEAR arm swinging forward, far arm back.",
+       "the whole weight falls on the bent FAR leg, body at its LOWEST; the NEAR leg still behind, knee bent, foot in the air.",
+       "passing pose, the NEAR knee swinging forward in front of the far leg, body rising (loops back to the first strip)."], (640, 768), RUN, True)
 add("VP1", "A pegada", "vale_pegada.png", "C1 e C2, no chão: apagada, acesa e gasta", ["assets/source/ruinas_terreno_01.jpg"], f"""{STYLE}
 
 The attached image shows how the ground of this game is painted (scale and outline only).
@@ -330,7 +330,7 @@ Canvas 2048x768, the painting fills the whole canvas. No text, no border.""", Tr
 
 # Já chegaram (as VZ a F estão no jogo: tools/levels/vale/processar_arte.py). REDO: chegou, mas vale refazer.
 DONE = ("VZ", "VP", "P1", "P2", "P3", "P4", "P5", "T", "F", "G", "C")
-REDO = {"VZ3": "a mesma perna veio na frente nas duas metades", "C3": "as patas de trás não se mexem"}
+REDO = {"VZ3": "a mesma perna veio na frente nas duas metades"}
 GROUPS = [("VZ|VP", "1. A Passada", "É a ideia central da área: estas são as que mais ajudam agora."), ("P1|P2|P3|P4|P5", "2. Peças únicas", "Os moldes saíram do mapa das salas: a mão e o pé precisam preencher exatamente o cinza."),
           ("T", "3. Terreno", "Mesmo processo da Vila e do Santuário. **Não anexe os moldes `_guia`.**"), ("F", "4. Fundo", "Na mesma conversa, na ordem em que estão aqui. Substituem os fundos emprestados da Vila."),
           ("G", "5. Gralha de Cal", "Por enquanto, no jogo, é a Mariposa que faz o papel dela."), ("C", "6. Carniceiro de Pedra", "Por enquanto, no jogo, é o Oco que faz o papel dele."),
@@ -351,7 +351,7 @@ md = ["""# Prompts de arte: Vale dos Colossos, salas C1, C2 e C3
 
 **O que gerar agora:** a sala C3, blocos 7 a 9 (SG, EC e PA). Comece por SG1, SG3, SG4, SG5, PA1 e PA2: com elas o Cerco das costelas fica com a cara dele.
 
-**Vale refazer (♻️):** VZ3 (a mesma perna veio na frente nas duas metades) e C3, o andar do Carniceiro (as patas de trás não se mexem; o prompt foi reescrito).
+**Vale refazer (♻️):** só a VZ3, sem pressa (é para o chefe). A mesma perna veio na frente duas vezes. O prompt mudou: **não anexe mais a VZ2** (o gerador copiava a pose dela), só a referência, e abra uma conversa nova.
 
 **Ainda sem prompt:** o Sedento, o chefe Veloz, o Gorm e o Titã. Saem quando a sala de cada um for a próxima.
 

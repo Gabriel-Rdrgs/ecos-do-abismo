@@ -3214,6 +3214,9 @@ msgid "Pegar"
 msgstr "Take"
 
 #: scripts/world/drop_bridge.gd
+msgid "Soltar a costela"
+msgstr "Release the rib"
+
 msgid "Soltar a ponte"
 msgstr "Release the bridge"
 

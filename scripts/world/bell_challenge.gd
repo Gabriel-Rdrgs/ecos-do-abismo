@@ -51,9 +51,19 @@ func _on_bell_rang() -> void:
 	running = true
 	wave = -1
 	started.emit()
+	_announce()
+	_next_wave_after(first_delay)
+
+## Sobrescreva (Cerco do Vale, ValeRibSiege): as ondas, o anúncio e o som de cada onda.
+func _waves() -> Array:
+	return WAVES
+
+func _announce() -> void:
 	GameFeel.shake(6.0, 0.6)
 	AreaTitle.show_title(self, "O Sino Desperta", "os ecos da torre respondem")
-	_next_wave_after(first_delay)
+
+func _wave_sound(volume: float) -> void:
+	AudioManager.play(&"sino_grande", global_position + reward_point, volume)
 
 func _next_wave_after(delay: float) -> void:
 	get_tree().create_timer(delay, false).timeout.connect(_start_next_wave)
@@ -62,23 +72,29 @@ func _start_next_wave() -> void:
 	if not running or not is_inside_tree():
 		return
 	wave += 1
-	if wave >= WAVES.size():
+	if wave >= _waves().size():
 		_finish()
 		return
 	wave_started.emit(wave)
-	AudioManager.play(&"sino_grande", global_position + reward_point, -6.0)
-	for entry: Array in WAVES[wave]:
+	_wave_sound(-6.0)
+	_spawn_wave(_waves()[wave])
+
+func _spawn_wave(entries: Array) -> void:
+	for entry: Array in entries:
 		var points := ground_points if entry[1] == "g" else air_points
 		if points.is_empty():
 			continue
 		var pos: Vector2 = points[int(entry[2]) % points.size()]
 		_spawn(entry[0], pos)
 
-func _spawn(scene_path: String, pos: Vector2) -> void:
+## `values`: campos do inimigo postos antes de ele entrar na sala (vida, dano, faixa).
+func _spawn(scene_path: String, pos: Vector2, values: Dictionary = {}) -> Node:
 	var enemy := (load(scene_path) as PackedScene).instantiate()
 	enemy.name = "EcoDoSino%d" % (_alive.size() + wave * 10)
 	if &"eco_reward" in enemy:
 		enemy.set(&"eco_reward", 0)
+	for key: String in values:
+		enemy.set(key, values[key])
 	enemy.position = pos
 	var host := get_parent().get_node_or_null("Enemies")
 	if host == null:
@@ -93,6 +109,7 @@ func _spawn(scene_path: String, pos: Vector2) -> void:
 		var ci := enemy as CanvasItem
 		ci.modulate = Color(0.4, 0.5, 0.7, 0.0)
 		ci.create_tween().tween_property(ci, "modulate", Color.WHITE, 0.45)
+	return enemy
 
 func _on_enemy_died(enemy: Node) -> void:
 	if not _alive.has(enemy):
@@ -109,7 +126,7 @@ func _finish() -> void:
 		player.add_eco(reward)
 		GameManager.save_progress()
 	AudioManager.play(&"item_get")
-	AudioManager.play(&"sino_grande", global_position + reward_point)
+	_wave_sound(0.0)
 	GameFeel.shake(4.0, 0.4)
 	_reward_burst(reward_point)
 	completed.emit()

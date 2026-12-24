@@ -138,6 +138,10 @@ func _check_nothing_floats(room: Node) -> void:
 			solid[cell] = true
 	var anchors := {}
 	for d: Node in room.get_node("DecorBack").get_children():
+		if d.name.begins_with("CostelaAoFundo"): # Vale: a costela de pé nasce dentro da pedra que segura
+			var held := Vector2i(floori((d as Node2D).position.x / 32.0), floori(((d as Node2D).position.y - 11.0) / 32.0))
+			check(solid.has(held), "%s: %s entra na pedra de cima" % [room.name, d.name])
+			anchors[held] = true
 		if d.name.begins_with("Sustentacao"):
 			var top_y: float = (d as Node2D).position.y - float(d.get("height"))
 			var cell := Vector2i(floori((d as Node2D).position.x / 32.0), roundi((top_y - 11.0) / 32.0) - 1)

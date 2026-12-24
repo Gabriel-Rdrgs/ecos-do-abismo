@@ -52,7 +52,7 @@ atalho: subir pela esquerda e soltar a costela.
 ### C3 Peito Aberto
 - **Caminho, 1ª vez:** anda-se sobre o esterno até ele se partir (vão de 14, largo demais até para a Passada, e sem pegada). Desce-se para dentro do peito: o primeiro
   **Seguidor** à direita, com chão livre para ele correr e bater na parede; o primeiro **Eco de Colosso** à esquerda, repetindo o gesto. Sobe-se
-  pelas vigas e **solta-se a costela** (col. 37), que cai e vira ponte.
+  pelas vigas da parede esquerda e **solta-se a costela** (col. 37), que cai e vira ponte.
 - **Depois:** reto por cima até o chefe, com um Carniceiro no caminho.
 - **Cálamo** numa costela alta (col. 67), fora do caminho; as folhas dele começam na C2.
 - **Veio de Âmbar** no fundo do peito, atrás do Seguidor. É o **Cerco do Vale: as costelas se fecham** (aprovado pelo dev, 24/12). Ao tocar no âmbar,

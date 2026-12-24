@@ -295,6 +295,11 @@ const SOUNDS: Dictionary = {
 	&"vale_esteira": { "files": ["cine_whoosh"], "volume": -6.0, "pitch": 0.05 },
 	&"vale_pedra_cai": { "files": ["rec_rubble_1", "rec_rubble_2", "rec_rubble_3"], "volume": 0.0, "pitch": 0.06 },
 	&"vale_pedra_quebra": { "files": ["ia_wall_break"], "volume": 2.0, "pitch": 0.06 },
+	&"vale_coracao": { "files": ["cine_heartbeat"], "volume": -9.0, "pitch": 0.0 }, # C3: o Colosso ainda vive
+	&"vale_costela": { "files": ["rec_rubble_1", "rec_rubble_2", "rec_rubble_3"], "volume": 1.0, "pitch": 0.04 },
+	&"seguidor_warn": { "files": ["rec_rubble_2"], "volume": -6.0, "pitch": 0.08 },
+	&"seguidor_corrida": { "files": ["cine_whoosh"], "volume": -5.0, "pitch": 0.08 },
+	&"seguidor_bate": { "files": ["hit_stone"], "volume": 0.0, "pitch": 0.05 },
 	# Cavernas de Cristal (tools/audio/build_rec_enemies.py: cristal, vidro e eco)
 	&"eco_retido_windup": { "files": ["rec_eco_retido_windup_1", "rec_eco_retido_windup_2"], "volume": -6.0, "pitch": 0.05, "with": &"eco_retido_voice" },
 	&"eco_retido_voice": { "files": ["ia_eco_retido_voice"], "volume": -5.5, "pitch": 0.05 },

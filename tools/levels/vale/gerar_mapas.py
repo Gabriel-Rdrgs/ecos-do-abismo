@@ -84,7 +84,7 @@ m.box(0, 95, 1, 21)
 m.box(0, 39, 12, 13, '#'); m.box(54, 95, 12, 13, '#')
 m.box(84, 95, 14, 21, '#')
 m.door_r(12); m.door_l(12)
-m.box(4, 7, 12, 13); m.plat(4, 7, 12); m.plat(4, 7, 15); m.plat(4, 7, 18); m.plat(4, 7, 20)   # a volta para cima
+m.box(0, 3, 12, 13); m.plat(0, 3, 12); m.plat(0, 3, 15); m.plat(0, 3, 18); m.plat(0, 3, 20)   # a volta para cima
 m.plat(40, 53, 12, '~')                                    # a costela caída
 m.box(24, 25, 1, 5, '#'); m.box(24, 31, 6, 6, '#')         # costela quebrada, presa no teto (6 tiles acima)
 m.box(62, 63, 1, 8, '#'); m.plat(64, 69, 6); m.plat(64, 73, 9); m.box(74, 75, 1, 9, '#')     # costelas do Cálamo

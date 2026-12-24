@@ -1,7 +1,7 @@
 extends "res://tools/levels/level_builder.gd"
 
 ## Gera as salas do Vale dos Colossos (layout_vale.md) a partir de tools/levels/vale/*.txt (gerar_mapas.py, com a
-## legenda). Feitas: C1 e C2, com a arte do dev (tools/levels/vale/processar_arte.py). Ainda provisórios: a Mariposa
+## legenda). Feitas: C1, C2 e C3, com a arte do dev (tools/levels/vale/processar_arte.py). Ainda provisórios: a Mariposa
 ## no papel da Gralha de Cal e o Oco no do Carniceiro.
 ## Como rodar (na raiz do projeto):
 ##     godot --headless --path . -s res://tools/levels/build_vale.gd
@@ -9,6 +9,7 @@ extends "res://tools/levels/level_builder.gd"
 
 const MOTH := "res://scenes/enemy/enemy_moth.tscn"
 const OCO := "res://scenes/enemy/enemy_basic.tscn"
+const FOLLOWER := "res://scenes/enemy/vale_seguidor.tscn"
 const ART := "res://assets/sprites/world/vale/"
 
 func _run() -> void:
@@ -54,7 +55,7 @@ func _run() -> void:
 	painting("vale_mao_fechada.png", Rect2i(70, 8, 20, 6))
 	open_sky(16, 89, -8, 2)
 	open_sky(90, 101, -8, 2)
-	close_passage(-6, -1, 10, 13)
+	door_left(14, "vale_03_peito.tscn")
 	close_passage(8, 11, -8, -6)
 	door_right(96, 14, "vale_01_pe.tscn")
 	close_passage(74, 80, 11, 13) # o oco da mão: abre com as Três Batidas (6º Vagante)
@@ -63,12 +64,7 @@ func _run() -> void:
 	room.get_node("KillZone").set("show_haze", false) # céu aberto: o vão já se lê como queda
 	footprints({62: Vector2(cx(68), fy(5))})
 	for c: Vector2i in cells_of("c"):
-		var beast: Node = inst(OCO, room.get_node("Enemies"), "Carniceiro1", Vector2(mx(c.x), fy(c.y + 1) - 26))
-		beast.set("tier", DifficultyTiers.Tier.F3)
-		beast.set("max_hp", 200)
-		beast.set("attack_damage", 120)
-		beast.set("eco_reward", 70)
-		beast.set("patrol_range", 96.0)
+		scavenger(c)
 	grass(13, 17, 14, 1)
 	grass(28, 38, 14, 2, 22.0)
 	grass(51, 57, 14, 3, 20.0)
@@ -78,7 +74,108 @@ func _run() -> void:
 	deco("deco_marco.png", mx(15), fy(14))
 	deco("deco_migalhas.png", mx(54), fy(14))
 	finish("vale_02_braco.tscn", 96, fy(-5), fy(19.5))
+
+	# C3. Peito Aberto: o esterno (chão 12) partido no meio. Cai-se dentro do peito: o primeiro Seguidor, com chão livre para
+	#     correr até a parede, e no fundo o Veio de Âmbar, que é o Cerco das costelas (col. 56-83). Sobe-se pelas vigas da
+	#     esquerda e solta-se a costela, que vira ponte. A porta da esquerda dá na C4 (fechada até ela existir).
+	#     Falta: o Eco de Colosso (30, 21), o Cálamo (67, 5), a Escuta (47, 21) e o Último Eco (28, 5).
+	begin_room("Vale03Peito", "03_peito.txt")
+	open_sky(8, 23, -6, 0)
+	open_sky(32, 61, -6, 0)
+	open_sky(76, 90, -6, 0)
+	close_passage(-6, -1, 8, 11)
+	door_right(96, 12, "vale_02_braco.tscn")
+	for c: Vector2i in cells_of("c"):
+		scavenger(c)
+	for c: Vector2i in cells_of("s"):
+		inst(FOLLOWER, room.get_node("Enemies"), "Seguidor1", Vector2(mx(c.x), fy(c.y + 1) - 26))
+	chest_ribs(0, 83, 14, 22)
+	rib_bridge(37, 12, 40, 53)
+	siege()
+	grass(5, 22, 12, 1)
+	grass(26, 36, 12, 2, 20.0)
+	grass(66, 74, 12, 3, 14.0)
+	grass(84, 94, 12, 4)
+	deco("deco_marco.png", mx(88), fy(12))
+	deco("deco_migalhas.png", mx(78), fy(22))
+	finish("vale_03_peito.tscn", 96, fy(-5), fy(24))
 	quit()
+
+func scavenger(c: Vector2i) -> void:
+	var beast: Node = inst(OCO, room.get_node("Enemies"), "Carniceiro1", Vector2(mx(c.x), fy(c.y + 1) - 26))
+	beast.set("tier", DifficultyTiers.Tier.F3)
+	beast.set("max_hp", 200)
+	beast.set("attack_damage", 120)
+	beast.set("eco_reward", 70)
+	beast.set("patrol_range", 96.0)
+
+## O peito por dentro: penumbra e costelas em pé, ao fundo, até a PA4 chegar.
+func chest_ribs(c0: int, c1: int, top_row: int, floor_row: int) -> void:
+	var back := room.get_node("DecorBack")
+	var dark := Color(0.16, 0.2, 0.21, 0.72)
+	var light := Color(0.16, 0.2, 0.21, 0.38)
+	# [coluna, coluna, força à esquerda, força à direita]: some perto do vão, onde entra a luz
+	for part: Array in [[c0, 30, 1.0, 1.0], [30, 40, 1.0, 0.0], [54, 64, 0.0, 1.0], [64, c1 + 1, 1.0, 1.0]]:
+		var shade := Polygon2D.new()
+		shade.name = "Penumbra%d" % int(part[0])
+		var a := Vector2(cx(part[0]), fy(top_row))
+		var b := Vector2(cx(part[1]), fy(floor_row))
+		shade.polygon = PackedVector2Array([a, Vector2(b.x, a.y), b, Vector2(a.x, b.y)])
+		shade.vertex_colors = PackedColorArray([Color(dark, dark.a * part[2]), Color(dark, dark.a * part[3]),
+			Color(light, light.a * part[3]), Color(light, light.a * part[2])])
+		own(shade, back)
+	for i in range(0, (c1 - c0) / 6 + 1):
+		var c := c0 + 2 + i * 6
+		if c < 4 or (c >= 38 and c <= 54): # a subida, e onde o esterno se partiu
+			continue
+		var rib := Node2D.new()
+		rib.name = "CostelaAoFundo%d" % i
+		rib.set_script(load("res://scripts/world/vale_rib.gd"))
+		rib.position = Vector2(mx(c), fy(top_row) - 14.0) # dentro da pedra do teto: é o que segura o esterno
+		rib.rotation = PI / 2.0
+		own(rib, back)
+		rib.set("flat_top", false)
+		rib.set("length", fy(floor_row) - fy(top_row) + 34.0)
+		rib.set("thickness", 40.0 + 8.0 * (i % 2))
+		rib.set("bend", 46.0 if c < 46 else -46.0)
+		rib.set("tint", Color(0.5, 0.56, 0.57))
+
+## A costela que vira ponte: `c` = onde se solta; cobre as colunas c0..c1 da linha `row`.
+func rib_bridge(c: int, row: int, c0: int, c1: int) -> void:
+	var b := Node2D.new()
+	b.name = "CostelaPonte"
+	b.set_script(load("res://scripts/world/vale_rib_bridge.gd"))
+	b.position = Vector2(mx(c), fy(row))
+	own(b, room)
+	room.move_child(b, layer.get_index()) # atrás da pedra: as pontas entram nela
+	b.set("rib_offset", cx(c0) - mx(c) - 10.0)
+	b.set("rib_length", cx(c1 + 1) - cx(c0) + 20.0)
+
+## O Cerco das costelas em volta do Veio de Âmbar, e a batida do coração.
+func siege() -> void:
+	var heart := Node.new()
+	heart.name = "Coracao"
+	heart.set_script(load("res://scripts/world/vale_heart.gd"))
+	own(heart, room)
+	var s := Node2D.new()
+	s.name = "CercoDasCostelas"
+	s.set_script(load("res://scripts/world/vale_rib_siege.gd"))
+	own(s, room)
+	var vein: Node2D = room.get_node("Items/VeioDeAmbar1")
+	s.set("vein_path", s.get_path_to(vein))
+	s.set("heart_path", s.get_path_to(heart))
+	s.set("reward_point", vein.position)
+	s.set("ceiling_y", fy(14))
+	s.set("floor_y", fy(22))
+	s.set("left_x", cx(56))
+	s.set("right_x", cx(84) - 20.0)
+	var ground: Array[Vector2] = []
+	var air: Array[Vector2] = []
+	for col: int in [59, 65, 71, 77, 81]:
+		ground.append(Vector2(mx(col), fy(22) - 26.0))
+		air.append(Vector2(mx(col), fy(16)))
+	s.set("ground_points", ground)
+	s.set("air_points", air)
 
 func begin_room(node_name: String, map_file: String) -> void:
 	begin(node_name)
@@ -89,6 +186,7 @@ func begin_room(node_name: String, map_file: String) -> void:
 	for ch: String in ["L", "X", "3", "Q", "Y"]: # pedra especial: também é sólida
 		for c: Vector2i in cells_of(ch):
 			layer.set_cell(c, 0, SOLID)
+	marks.erase("~") # a costela que cai (rib_bridge), não uma laje pendurada
 	marks.erase("h") # Último Eco 2: entra com a Investida (a frase dele espera o dev)
 	place_marks()
 	if not cells_of("L").is_empty():

@@ -28,6 +28,7 @@ const ENEMIES: Array[String] = [
 	"res://scenes/enemy/cavernas_reflexo.tscn",
 	"res://scenes/enemy/cavernas_lapidario.tscn",
 	"res://scenes/enemy/cavernas_cristal_vivo.tscn",
+	"res://scenes/enemy/vale_seguidor.tscn",
 ]
 ## Salas da Vila (faixa F2) onde a mariposa das Ruínas aparece.
 const VILA_ROOMS := "res://scenes/world/vila/"

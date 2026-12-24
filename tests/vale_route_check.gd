@@ -7,7 +7,7 @@ extends "res://tests/vila_route_check.gd"
 ## A regra da Passada, a pedra e as salas: vale_passada_check.gd.
 
 const VALE := "res://scenes/world/vale/"
-const VALE_ROOMS := ["vale_01_pe.tscn", "vale_02_braco.tscn"]
+const VALE_ROOMS := ["vale_01_pe.tscn", "vale_02_braco.tscn", "vale_03_peito.tscn"]
 const PE := [
 	["walk", 48],
 	["hop", "move_right", 19, 50, 53, "dedo 1"],
