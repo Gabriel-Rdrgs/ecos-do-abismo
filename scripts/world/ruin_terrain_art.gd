@@ -49,6 +49,12 @@ const SKINS: Dictionary = {
 		"pieces": "res://scripts/world/cavernas_dual_pieces.gd",
 		"bracket": "beiral_suporte",
 	},
+	"vale": { # Vale dos Colossos: tools/levels/vale/processar_arte.py
+		"dir": "res://assets/tilesets/vale/vale_",
+		"pieces": "res://scripts/world/vale_dual_pieces.gd",
+		"strip": "tira",
+		"bracket": "beiral_suporte",
+	},
 }
 
 ## Qual arte usar (chave de SKINS). As Ruínas são o padrão.
@@ -59,8 +65,18 @@ const SKINS: Dictionary = {
 			_load_skin()
 			queue_redraw()
 
+## Células cobertas por uma pintura única (a mão, o pé e a correia do Vale): continuam sólidas, mas a arte e a sombra as
+## tratam como ar, e o chão em volta ganha a borda dele.
+@export var painted_rects: Array[Rect2i] = []
+
 var _dual_tex: Texture2D
 var _tex_size: float
+## Tira contínua da área (opcional), usada na ordem da pintura para as rachaduras seguirem de uma peça para a outra em
+## vez de virar um xadrez. 7 colunas que se emendam; linhas: chão, miolo 1, 2 e 3, pedra lisa do fundo, teto.
+var _strip: Texture2D
+const STRIP_COLS: int = 7
+const STRIP_DEEP: int = 3
+const STRIP_CEILING: int = 5
 var _slab_left: Texture2D
 var _slab_middle: Array[Texture2D] = []
 var _slab_right: Texture2D
@@ -112,6 +128,7 @@ func _load_skin() -> void:
 	var data: Dictionary = SKINS.get(skin, SKINS["ruinas"])
 	var base: String = data["dir"]
 	_dual_tex = load(base + "dual.png")
+	_strip = load(base + data["strip"] + ".png") if data.has("strip") else null
 	_slab_left = load(base + "laje_esq.png")
 	_slab_middle = [load(base + "laje_meio1.png"), load(base + "laje_meio2.png")]
 	_slab_right = load(base + "laje_dir.png")
@@ -149,7 +166,19 @@ func _draw() -> void:
 			_draw_platform(cell)
 	_update_shade()
 
+func _is_painted(cell: Vector2i) -> bool:
+	for rect: Rect2i in painted_rects:
+		if rect.has_point(cell):
+			return true
+	return false
+
+## Pedra de verdade, mesmo coberta por uma pintura (é nela que o beiral se prende).
+func _is_wall(cell: Vector2i) -> bool:
+	return _layer.get_cell_atlas_coords(cell) == SOLID or _is_solid(cell)
+
 func _is_solid(cell: Vector2i) -> bool:
+	if _is_painted(cell):
+		return false
 	if _layer.get_cell_atlas_coords(cell) == SOLID:
 		return true
 	for rect: Rect2i in hidden_rects:
@@ -158,7 +187,7 @@ func _is_solid(cell: Vector2i) -> bool:
 	return false
 
 func _is_platform(cell: Vector2i) -> bool:
-	return _layer.get_cell_atlas_coords(cell) == PLATFORM
+	return _layer.get_cell_atlas_coords(cell) == PLATFORM and not _is_painted(cell)
 
 ## Combinação do canto `corner` (o canto de cima à esquerda da célula de mesmo número).
 func _mask(corner: Vector2i) -> int:
@@ -173,6 +202,9 @@ func _draw_corner(corner: Vector2i) -> void:
 	var mask := _mask(corner)
 	if mask == 0:
 		return
+	if _strip != null and mask in [3, 12, 15]:
+		_draw_strip(corner, mask)
+		return
 	var options: Array = _by_pair.get(Vector2i(mask, _mask(corner + Vector2i.UP)), [])
 	if options.is_empty():
 		options = _by_mask[mask]
@@ -181,6 +213,15 @@ func _draw_corner(corner: Vector2i) -> void:
 	draw_texture_rect_region(_dual_tex,
 		Rect2(Vector2(corner * TILE) - Vector2(HALF, HALF), Vector2(TILE, TILE)),
 		Rect2(column * size, mask * size, size, size))
+
+func _draw_strip(corner: Vector2i, mask: int) -> void:
+	var row := 0 if mask == 3 else STRIP_CEILING
+	if mask == 15:
+		row = 1 # mais uma linha para cada peça de miolo acima desta
+		while row <= STRIP_DEEP and _mask(corner + Vector2i(0, -row)) == 15:
+			row += 1
+	draw_texture_rect_region(_strip, Rect2(Vector2(corner * TILE) - Vector2(HALF, HALF), Vector2(TILE, TILE)),
+		Rect2(Vector2(posmod(corner.x, STRIP_COLS), row) * _tex_size, Vector2(_tex_size, _tex_size)))
 
 ## Número "aleatório" fixo para cada posição (a mesma sala sempre fica igual).
 func _hash(at: Vector2i) -> int:
@@ -211,8 +252,8 @@ func _draw_run(start: Vector2i, ledge_cells: Dictionary) -> void:
 	var length := 1
 	while _is_platform(start + Vector2i(length, 0)):
 		length += 1
-	var wall_left := _is_solid(start + Vector2i.LEFT)
-	var wall_right := _is_solid(start + Vector2i(length, 0))
+	var wall_left := _is_wall(start + Vector2i.LEFT)
+	var wall_right := _is_wall(start + Vector2i(length, 0))
 	if wall_left == wall_right:
 		return # ponte entre duas paredes ou laje solta: desenho comum
 	for i in length:

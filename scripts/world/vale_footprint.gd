@@ -19,7 +19,10 @@ const BOSS_FLAG := "colosso_veloz_vencido"
 const TILE := 32.0
 ## Folga atrás da pegada em que a esteira ainda empurra (px).
 const WAKE_BACK := 64.0
-const LIGHT := Color(0.42, 0.93, 0.87)
+## Folha com 3 estados (adormecida, acesa, gasta), em 2x; ART_FLOOR = a linha do chão nela.
+const ART: Texture2D = preload("res://assets/sprites/world/vale/vale_pegada.png")
+const ART_CELL := Vector2(280, 79)
+const ART_FLOOR := 23.0
 
 @export_enum("Esquerda:-1", "Direita:1") var run_direction: int = 1
 @export var width: float = 112.0
@@ -118,26 +121,17 @@ func _start_wake() -> void:
 func _room() -> Node:
 	return owner if owner != null else get_parent()
 
-## Provisório (VP1): a marca rasa no chão, com o calcanhar e os cinco dedos do lado da corrida.
+## A marca no chão (arte do dev, VP1): gasta por baixo; a adormecida (um fio teal) e a acesa entram por cima.
 func _draw() -> void:
-	var stone := Color(0.16, 0.19, 0.18, 0.85)
-	var light := Color(LIGHT, 0.18 + 0.72 * _glow) if _glow > 0.0 else Color(0.3, 0.34, 0.33, 0.6)
-	var d := float(run_direction)
-	var parts := [[-d * width * 0.36, 17.0], [-d * width * 0.1, 24.0], [d * width * 0.16, 20.0]]
-	for i in 5:
-		parts.append([d * width * (0.33 + 0.045 * i), 4.6 - 0.5 * i])
-	for part: Array in parts:
-		_dent(part[0], part[1], 6.0, stone)
-	for part: Array in parts:
-		_dent(part[0], part[1] * 0.8, 3.2, light)
+	draw_set_transform(Vector2.ZERO, 0.0, Vector2(run_direction, 1.0)) # os dedos apontam para a corrida
+	_draw_state(2, 1.0)
+	_draw_state(0, clampf(_glow / 0.25, 0.0, 1.0))
+	_draw_state(1, clampf((_glow - 0.25) / 0.75, 0.0, 1.0))
 
-## Meia-lua virada para baixo, rente ao chão.
-func _dent(x: float, half: float, depth: float, color: Color) -> void:
-	var points := PackedVector2Array()
-	for i in 9:
-		var a := PI * i / 8.0
-		points.append(Vector2(x + cos(a) * half, sin(a) * depth))
-	draw_colored_polygon(points, color)
+func _draw_state(index: int, alpha: float) -> void:
+	if alpha > 0.0:
+		draw_texture_rect_region(ART, Rect2(-ART_CELL.x / 4.0, -ART_FLOOR / 2.0, ART_CELL.x / 2.0, ART_CELL.y / 2.0),
+			Rect2(ART_CELL.x * index, 0, ART_CELL.x, ART_CELL.y), Color(1, 1, 1, alpha))
 
 ## O vento da esteira: riscos claros atravessando a tela.
 func _make_wind() -> CPUParticles2D:

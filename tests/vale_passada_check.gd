@@ -67,7 +67,7 @@ func _wake() -> void:
 	check(int(mark.get("phase")) == 2, "a esteira começa")
 	var giant := 0
 	for n: Node in current_scene.get_children():
-		if n.has_method("_draw_runner"):
+		if n.has_method("_frame_at"):
 			giant += 1
 	check(giant == 1, "o gigante cruza o fundo")
 	var carried := await _dash_length("move_right")

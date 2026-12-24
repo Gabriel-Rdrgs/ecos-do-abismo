@@ -1,0 +1,13 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/world/vila/vila_foreground.tscn" id="1_base"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/vale/parallax/vale_frente_manto.png" id="2_robe"]
+
+[node name="ValeForeground" instance=ExtResource("1_base")]
+
+; Só na C1, embaixo da perna: a barra do manto, na borda de cima (nada na frente do personagem: dev, 16/12).
+[node name="Manto" type="Sprite2D" parent="Front" index="0"]
+position = Vector2(1500, -100)
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("2_robe")
+centered = false

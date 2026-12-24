@@ -2,10 +2,12 @@
 
 [ext_resource type="Script" path="res://scripts/world/ruin_parallax.gd" id="1_par"]
 [ext_resource type="Shader" path="res://assets/shaders/fog.gdshader" id="3_fog"]
-[ext_resource type="Texture2D" path="res://assets/textures/parallax/santuario_ceu.png" id="4_sky"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/vale/parallax/vale_ceu.png" id="4_sky"]
 [ext_resource type="Texture2D" path="res://assets/vfx/ambiente/nevoa_densa.png" id="8_fogtex"]
-[ext_resource type="Texture2D" path="res://assets/textures/parallax/santuario_muito_longe.png" id="9_veryfar"]
-[ext_resource type="Texture2D" path="res://assets/textures/parallax/santuario_vale.png" id="5_far"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/vale/parallax/vale_muito_longe.png" id="9_veryfar"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/vale/parallax/vale_colossos.png" id="5_far"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/vale/parallax/vale_meio.png" id="6_mid"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/vale/parallax/vale_perto.png" id="7_near"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_fog"]
 shader = ExtResource("3_fog")
@@ -40,8 +42,8 @@ repeat_size = Vector2(680, 0)
 repeat_times = 3
 
 [node name="Art" type="Sprite2D" parent="VeryFar"]
-self_modulate = Color(0.95, 0.96, 0.98, 0.85)
-position = Vector2(0, -20)
+self_modulate = Color(1, 1, 1, 1)
+position = Vector2(0, -110)
 scale = Vector2(0.4, 0.4)
 texture = ExtResource("9_veryfar")
 centered = false
@@ -52,9 +54,22 @@ repeat_size = Vector2(765, 0)
 repeat_times = 3
 
 [node name="Art" type="Sprite2D" parent="Far"]
-position = Vector2(0, 0)
+self_modulate = Color(0.97, 0.98, 1, 1)
+position = Vector2(0, -75)
 scale = Vector2(0.45, 0.45)
 texture = ExtResource("5_far")
+centered = false
+
+[node name="Mid" type="Parallax2D" parent="."]
+scroll_scale = Vector2(0.3, 0.12)
+repeat_size = Vector2(850, 0)
+repeat_times = 3
+
+[node name="Art" type="Sprite2D" parent="Mid"]
+self_modulate = Color(0.9, 0.92, 0.94, 1)
+position = Vector2(0, 5)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("6_mid")
 centered = false
 
 [node name="FogBack" type="Parallax2D" parent="."]
@@ -70,3 +85,14 @@ scale = Vector2(1, 0.75)
 texture = ExtResource("8_fogtex")
 centered = false
 
+[node name="Near" type="Parallax2D" parent="."]
+scroll_scale = Vector2(0.6, 0.15)
+repeat_size = Vector2(680, 0)
+repeat_times = 3
+
+[node name="Art" type="Sprite2D" parent="Near"]
+self_modulate = Color(1, 1, 1, 1)
+position = Vector2(0, -20)
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("7_near")
+centered = false

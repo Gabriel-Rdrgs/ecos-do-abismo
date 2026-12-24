@@ -325,7 +325,8 @@ func listening(id: String, c: float, floor_row: int, needs_flag := "", sound := 
 ## Quanto cada decoração afunda no chão (px do jogo, na escala da frente). Montes de pedra têm
 ## pedrinhas soltas embaixo: com o pé exatamente na linha do chão pareciam flutuar (dev, 15/12).
 const DECO_SINK := {"deco_entulho.png": 6.0, "deco_coluna_caida.png": 4.0, "deco_cristais.png": 2.0,
-	"deco_sino_caido.png": 4.0, "deco_velas.png": 1.0}
+	"deco_sino_caido.png": 4.0, "deco_velas.png": 1.0, "deco_anel.png": 5.0, "deco_dedo.png": 6.0, "deco_marco.png": 5.0,
+	"deco_migalhas.png": 5.0, "deco_ninho.png": 4.0, "deco_sandalias.png": 2.0}
 
 ## Textura de decoração: a da área (`deco_dir`) se existir, senão a das Ruínas.
 func deco_texture(file: String) -> Texture2D:

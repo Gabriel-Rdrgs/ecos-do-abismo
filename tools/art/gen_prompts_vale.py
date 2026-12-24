@@ -256,6 +256,8 @@ strip("C9", "Golpe de misericórdia: cai e levanta", "carniceiro_misericordia_ti
       ["struck in the neck, head thrown back.", "rolling onto its side.", "lying on its side, still.", "lying on its side, one paw scratching the ground.", "pushing up on the front legs.", "standing low, head shaking."], Z, B)
 strip("C10", "Morte", "carniceiro_morte_tira.png", "uma vez", A, SCAV, ["legs folding.", "falling on its side, the stone plates cracking apart.", "a broken heap, small crumbs of dull amber rolling out of the jaw.", "only grey rubble with three crumbs of amber."], Z, B)
 
+# Chegaram em 23/12 e estão no jogo (tools/levels/vale/processar_arte.py)
+DONE = ("VZ", "VP", "P", "T", "F")
 GROUPS = [("VZ|VP", "1. A Passada", "É a ideia central da área: estas são as que mais ajudam agora."), ("P1|P2|P3|P4|P5", "2. Peças únicas", "Os moldes saíram do mapa das salas: a mão e o pé precisam preencher exatamente o cinza."),
           ("T", "3. Terreno", "Mesmo processo da Vila e do Santuário. **Não anexe os moldes `_guia`.**"), ("F", "4. Fundo", "Na mesma conversa, na ordem em que estão aqui. Substituem os fundos emprestados da Vila."),
           ("G", "5. Gralha de Cal", "Por enquanto, no jogo, é a Mariposa que faz o papel dela."), ("C", "6. Carniceiro de Pedra", "Por enquanto, no jogo, é o Oco que faz o papel dele.")]
@@ -272,7 +274,7 @@ md = ["""# Prompts de arte: Vale dos Colossos, salas C1 e C2
 - Salve em `assets/source/vale/` com o nome indicado, ou me mande aqui aos poucos. **⭐ = faça primeiro.**
 - Se vier com o número errado de quadros, gere de novo numa conversa nova.
 
-**Se for fazer poucas hoje:** VZ1, VZ2, VZ3 e VP1 (a Passada), P1 (a mão) e T1 (o terreno).
+**Faltam:** a Gralha (G1 a G5) e o Carniceiro (C1 a C10). Comece pelas referências, G1 e C1.
 
 **Cores que são regra do jogo:** teal = eco, ou o brilho de um golpe que dá para aparar; laranja = não dá para aparar, ou perigo.
 
@@ -283,7 +285,7 @@ md = ["""# Prompts de arte: Vale dos Colossos, salas C1 e C2
 | Feito | Código | Imagem | Onde entra |
 |---|---|---|---|"""]
 for code, title, file, star, where, _, _ in items:
-    md.append("| ☐ | %s | %s%s | %s |" % (code, title, " ⭐" if star else "", where))
+    md.append("| " + ("✅" if code.startswith(DONE) else "☐") + " | %s | %s%s | %s |" % (code, title, " ⭐" if star else "", where))
 for keys, head, note in GROUPS:
     md.append("\n---\n\n## %s\n\n%s" % (head, note))
     for code, title, file, star, where, attach, prompt in items:

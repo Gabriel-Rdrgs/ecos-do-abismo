@@ -10,7 +10,7 @@
 - Salve em `assets/source/vale/` com o nome indicado, ou me mande aqui aos poucos. **⭐ = faça primeiro.**
 - Se vier com o número errado de quadros, gere de novo numa conversa nova.
 
-**Se for fazer poucas hoje:** VZ1, VZ2, VZ3 e VP1 (a Passada), P1 (a mão) e T1 (o terreno).
+**Faltam:** a Gralha (G1 a G5) e o Carniceiro (C1 a C10). Comece pelas referências, G1 e C1.
 
 **Cores que são regra do jogo:** teal = eco, ou o brilho de um golpe que dá para aparar; laranja = não dá para aparar, ou perigo.
 
@@ -20,25 +20,25 @@
 
 | Feito | Código | Imagem | Onde entra |
 |---|---|---|---|
-| ☐ | VZ1 | Referência do Colosso Veloz ⭐ | a corrida que cruza o fundo; depois, o chefe |
-| ☐ | VZ2 | Corrida, primeira metade ⭐ | a Passada, quadros 1 a 3 (laço de 6) |
-| ☐ | VZ3 | Corrida, segunda metade ⭐ | a Passada, quadros 4 a 6 |
-| ☐ | VP1 | A pegada ⭐ | C1 e C2, no chão: apagada, acesa e gasta |
-| ☐ | VP2 | A pedra que rola ⭐ | C2 e C6: o perigo da área |
-| ☐ | P1 | A mão fechada ⭐ | C2: a parede de onde vêm as três batidas |
-| ☐ | P2 | A mão que se abriu | C2, depois de responder às batidas |
-| ☐ | P3 | Os dedos do pé | C1: a escada que dá a volta no pé |
-| ☐ | P4 | A correia da sandália | C1: a ponte de couro onde pousam as Gralhas |
-| ☐ | P5 | Decoração do Vale | todas as salas |
-| ☐ | T1 | Terreno: todas as junções ⭐ | o chão e as paredes de todas as salas |
-| ☐ | T2 | Terreno: variações | para as retas longas não se repetirem |
-| ☐ | T3 | Terreno: beirais | beirais e lajes |
-| ☐ | F1 | Fundo: muito longe ⭐ | a Vila, a Torre do Sino e a Ponte, ao longe |
-| ☐ | F2 | Fundo: longe ⭐ | outros Colossos caídos |
-| ☐ | F3 | Fundo: meio ⭐ | o corpo em que se anda |
-| ☐ | F4 | Fundo: perto | logo atrás do jogador |
-| ☐ | F0 | Céu ⭐ | o primeiro céu aberto do jogo |
-| ☐ | F5 | Frente | silhuetas perto da câmera |
+| ✅ | VZ1 | Referência do Colosso Veloz ⭐ | a corrida que cruza o fundo; depois, o chefe |
+| ✅ | VZ2 | Corrida, primeira metade ⭐ | a Passada, quadros 1 a 3 (laço de 6) |
+| ✅ | VZ3 | Corrida, segunda metade ⭐ | a Passada, quadros 4 a 6 |
+| ✅ | VP1 | A pegada ⭐ | C1 e C2, no chão: apagada, acesa e gasta |
+| ✅ | VP2 | A pedra que rola ⭐ | C2 e C6: o perigo da área |
+| ✅ | P1 | A mão fechada ⭐ | C2: a parede de onde vêm as três batidas |
+| ✅ | P2 | A mão que se abriu | C2, depois de responder às batidas |
+| ✅ | P3 | Os dedos do pé | C1: a escada que dá a volta no pé |
+| ✅ | P4 | A correia da sandália | C1: a ponte de couro onde pousam as Gralhas |
+| ✅ | P5 | Decoração do Vale | todas as salas |
+| ✅ | T1 | Terreno: todas as junções ⭐ | o chão e as paredes de todas as salas |
+| ✅ | T2 | Terreno: variações | para as retas longas não se repetirem |
+| ✅ | T3 | Terreno: beirais | beirais e lajes |
+| ✅ | F1 | Fundo: muito longe ⭐ | a Vila, a Torre do Sino e a Ponte, ao longe |
+| ✅ | F2 | Fundo: longe ⭐ | outros Colossos caídos |
+| ✅ | F3 | Fundo: meio ⭐ | o corpo em que se anda |
+| ✅ | F4 | Fundo: perto | logo atrás do jogador |
+| ✅ | F0 | Céu ⭐ | o primeiro céu aberto do jogo |
+| ✅ | F5 | Frente | silhuetas perto da câmera |
 | ☐ | G1 | Referência da Gralha de Cal ⭐ | C1 e C6 |
 | ☐ | G2 | Pousada | laço, antes de notar o jogador |
 | ☐ | G3 | Voar ⭐ | laço |

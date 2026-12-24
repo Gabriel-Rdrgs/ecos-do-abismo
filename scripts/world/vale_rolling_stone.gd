@@ -4,8 +4,9 @@ class_name ValeRollingStone
 ## Pedra que rola: o perigo do Vale (diretrizes HK, seção 8). A Passada a derruba; ela cai, rola para um lado e se
 ## quebra na primeira parede. Encostou: dano de um golpe comum da faixa e volta ao último chão seguro (PlayerHazard).
 ## Aceita pogo; golpe PESADO quebra. Mata inimigo que estiver na frente (HazardKill): dá para usar de propósito.
-## PROVISÓRIO: desenhada em código até chegar a VP2.
 
+const ART: Texture2D = preload("res://assets/sprites/world/vale/pedra_rola.png")
+const PIECE_COUNT := 9
 const RADIUS := 26.0
 const SPEED := 235.0
 const GRAVITY := 980.0
@@ -104,19 +105,42 @@ func shatter() -> void:
 	AudioManager.play(&"vale_pedra_quebra", global_position)
 	GameFeel.shake(3.0, 0.2)
 	dust(get_parent(), position, 34, 0.0)
+	_scatter()
 	queue_free()
 
 func _draw() -> void:
-	var edge := PackedVector2Array()
-	for i in 14:
-		var wobble: float = [0.0, 2.5, -1.5, 1.0, -2.5, 1.5, -0.5][i % 7]
-		edge.append(Vector2.from_angle(_spin + TAU * i / 14.0) * (RADIUS + wobble))
-	draw_colored_polygon(edge, Color(0.55, 0.59, 0.54))
-	edge.append(edge[0])
-	draw_polyline(edge, Color(0.66, 0.4, 0.24), 3.0) # o contorno de perigo
-	for i in 3: # rachaduras, para se ver que ela gira
-		var a := _spin + TAU * i / 3.0
-		draw_line(Vector2.from_angle(a) * 5.0, Vector2.from_angle(a + 0.35) * (RADIUS - 5.0), Color(0.27, 0.3, 0.28), 2.0)
+	for i in 3: # o halo laranja: perigo
+		draw_arc(Vector2.ZERO, RADIUS + 1.0 + i * 1.6, 0.0, TAU, 40, Color(0.95, 0.5, 0.2, 0.55 - 0.17 * i), 2.0, true)
+	draw_set_transform(Vector2.ZERO, _spin)
+	draw_texture_rect(ART, Rect2(-RADIUS - 1.0, -RADIUS - 1.0, RADIUS * 2.0 + 2.0, RADIUS * 2.0 + 2.0), false)
+
+## Os pedaços pintados (VP2) voando, um de cada, e caindo para fora da vista.
+func _scatter() -> void:
+	for i in PIECE_COUNT:
+		var p := CPUParticles2D.new()
+		p.texture = load("res://assets/sprites/world/vale/pedra_pedaco_%d.png" % (i + 1))
+		p.position = position + Vector2.from_angle(TAU * i / PIECE_COUNT) * 12.0
+		p.z_index = 3
+		p.one_shot = true
+		p.amount = 1
+		p.lifetime = 0.9
+		p.explosiveness = 1.0
+		p.direction = Vector2.from_angle(TAU * i / PIECE_COUNT) + Vector2(0, -0.9)
+		p.spread = 12.0
+		p.gravity = Vector2(0, GRAVITY)
+		p.initial_velocity_min = 130.0
+		p.initial_velocity_max = 230.0
+		p.angular_velocity_min = -420.0
+		p.angular_velocity_max = 420.0
+		p.scale_amount_min = 0.5
+		p.scale_amount_max = 0.5
+		var fade := Gradient.new()
+		fade.colors = PackedColorArray([Color.WHITE, Color.WHITE, Color(1, 1, 1, 0)])
+		fade.offsets = PackedFloat32Array([0.0, 0.7, 1.0])
+		p.color_ramp = fade
+		p.finished.connect(p.queue_free)
+		get_parent().add_child(p)
+		p.emitting = true
 
 ## Poeira e lascas de pedra. `seconds` > 0: cai aos poucos durante esse tempo (o aviso); 0: de uma vez.
 static func dust(parent: Node, at: Vector2, amount: int, seconds: float) -> void:

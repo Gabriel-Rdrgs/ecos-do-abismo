@@ -2,6 +2,11 @@
 
 ## [Unreleased]
 
+### Vale dos Colossos: a arte de verdade da C1 e da C2 (24/12)
+- As 19 pinturas do dev estão no jogo: o Colosso Veloz correndo, a pegada (adormecida, acesa e gasta), a pedra que rola e se parte, a mão fechada, os dedos do pé, a correia da sandália, a decoração, o terreno e as seis camadas do fundo.
+- O chão do Vale agora é pele de pedra contínua: as rachaduras seguem de um bloco para o outro e somem no fundo.
+- O capim é o pintado, e continua deitando quando a Passada vem.
+
 ### Vale dos Colossos: as duas primeiras salas e a Passada (23/12)
 - **C1 Pé do Colosso** e **C2 Braço Estendido** jogáveis, com arte provisória. Ainda não se chega a elas pelo jogo (a entrada é o Pântano): abra `scenes/world/vale/vale_01_pe.tscn` e aperte F6.
 - **A Passada:** pisar numa pegada chama o eco de um Colosso que corre pelo fundo. O vento que ele deixa empurra por 3 s: o dash para aquele lado vai muito mais longe. Na C2 há um vão que só passa assim.
