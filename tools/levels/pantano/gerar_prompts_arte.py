@@ -781,7 +781,8 @@ w('6. Nome do arquivo como indicado, em `assets/source/pantano/`.')
 # ---------------------------------------------------------------------------------------------------------------
 # O que já chegou (24/12): some do arquivo e entra na tabela. Para marcar outra imagem, ponha o código aqui.
 DONE = {
-    'L3': 'pantano_folhas_wake_tira.png', 'P-2': 'pantano_primeira_idle_tira.png',
+    'L3': 'pantano_folhas_wake_tira.png',
+    'P-5': 'pantano_primeira_ruler_strike_tira.png` (o 1º quadro não mostra o corte no meio: o jogo faz o giro entre o P-4 e o 2º quadro)',
     'P-4': 'pantano_primeira_ruler_windup_tira.png', 'R5': 'pantano_rei_teal_tira.png',
     'R20': 'pantano_rei_seated_stun_tira.png', 'P5': 'pantano_monta_cargas.png',
     'I1': 'pulo_duplo_medalhao.png', 'I2': 'fragmento_chama_1.png', 'I3': 'caderno_do_ivo.png',

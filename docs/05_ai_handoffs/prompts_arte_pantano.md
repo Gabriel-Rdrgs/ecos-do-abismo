@@ -39,14 +39,14 @@ Liriel e da Elowen. Se a referência sair genérica, gere de novo antes de fazer
 
 | Arquivo | O quê | Imagens | Códigos |
 |---|---|---|---|
-| [`06_primeira.md`](prompts_arte_pantano/06_primeira.md) | A Primeira da Turma | 1 | P-5 |
+| [`06_primeira.md`](prompts_arte_pantano/06_primeira.md) | A Primeira da Turma | 1 | P-2 |
 
 ## Já chegaram
 
 | # | Arquivo em `assets/source/pantano/` |
 |---|---|
 | L3 | `pantano_folhas_wake_tira.png` |
-| P-2 | `pantano_primeira_idle_tira.png` |
+| P-5 | `pantano_primeira_ruler_strike_tira.png` (o 1º quadro não mostra o corte no meio: o jogo faz o giro entre o P-4 e o 2º quadro) |
 | P-4 | `pantano_primeira_ruler_windup_tira.png` |
 | R5 | `pantano_rei_teal_tira.png` |
 | R20 | `pantano_rei_seated_stun_tira.png` |
