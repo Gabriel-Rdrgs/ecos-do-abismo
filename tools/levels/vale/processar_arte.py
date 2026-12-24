@@ -125,10 +125,28 @@ def _gold_only_on_edges(png: Path, pieces_gd: Path) -> None:
     pieces_gd.write_text(text[:text.index("const PIECES")] + "const PIECES: Array[Vector3i] = [\n" + "\n".join(meta) + "\n]\n")
 
 
+def _soften_into_rock(png: Path) -> None:
+    """Cantos e paredes: o lado que encosta em mais pedra fica transparente aos poucos. Por baixo, o jogo desenha o
+    miolo da tira (RuinTerrainArt), e a emenda entre as duas pinturas some. A beirada da pedra não muda."""
+    atlas, t = np.asarray(Image.open(png).convert("RGBA")).copy(), pa.DUAL_TEX
+    y, x = np.mgrid[0:t, 0:t]
+    border = np.clip(np.minimum.reduce([x, y, t - 1 - x, t - 1 - y]) / 18.0, 0, 1)
+    for mask in set(range(1, 15)) - {3, 12}:
+        solid = np.zeros((t, t), bool)
+        for bit, (qy, qx) in {8: (0, 0), 4: (0, 1), 2: (1, 0), 1: (1, 1)}.items():
+            if mask & bit:
+                solid[qy * t // 2:(qy + 1) * t // 2, qx * t // 2:(qx + 1) * t // 2] = True
+        inner = np.clip((ndimage.distance_transform_edt(solid) - 9) / 9.0, 0, 1)
+        atlas[mask * t:(mask + 1) * t, :, 3] = (atlas[mask * t:(mask + 1) * t, :, 3]
+                                                * np.tile(1 - (1 - border) * inner, (1, atlas.shape[1] // t)))
+    pa._save_rgba(atlas, png)
+
+
 def terreno() -> None:
     pa._build_dual([SRC / "vale_terreno_01.jpg", SRC / "vale_terreno_02.jpg"], TILES / "vale_dual.png",
                    ROOT / "scripts" / "world" / "vale_dual_pieces.gd", "ValeDualPieces")
     _gold_only_on_edges(TILES / "vale_dual.png", ROOT / "scripts" / "world" / "vale_dual_pieces.gd")
+    _soften_into_rock(TILES / "vale_dual.png")
     # Tira contínua, na ordem da pintura (RuinTerrainArt): a laje comprida do T2, sem as pontas com friso, emendada em 7
     # colunas. Linhas: chão, miolo 1, miolo 2, miolo 3 (as rachaduras se apagam), pedra lisa do fundo, teto.
     slab = pa._resized(cut("vale_terreno_02"), *pa.DUAL_MOLD_SIZE)
@@ -167,10 +185,28 @@ DECOR = [("capim_alto", 58), ("capim_baixo", 26), ("dedo", 62), ("anel", 92),
          ("ninho", 38), ("migalhas", 34), ("marco", 62), ("sandalias", 20)]
 
 
+def _broken_edge(rgba: np.ndarray, x0: int) -> np.ndarray:
+    """O antebraço acaba na borda da pintura: em vez de um corte reto, pedra quebrada em lascas, com traço escuro."""
+    out, h = rgba.copy(), rgba.shape[0]
+    rng, ys, xs = np.random.default_rng(5), [0], [6.0]
+    while ys[-1] < h:
+        ys.append(ys[-1] + int(rng.integers(16, 44)))
+        xs.append(float(rng.uniform(0, 7) if len(ys) % 2 else rng.uniform(9, 20)))
+    edge = x0 + np.interp(np.arange(h), ys, xs)[:, None]
+    d = np.arange(rgba.shape[1])[None, :] - edge
+    out[..., 3] = (out[..., 3] * np.clip(d + 0.5, 0, 1)).astype(np.uint8)
+    shade = np.where(d < 4, 0.28, 0.72 + 0.28 * np.clip((d - 4) / 26, 0, 1))
+    out[..., :3] = (out[..., :3] * shade[..., None]).astype(np.uint8)
+    return out
+
+
 def pecas() -> None:
     # Mão e pé: o molde inteiro (com 1 tile de margem), 64 px por tile, para cair em cima das células
     for name, size in (("vale_mao_fechada", (1408, 448)), ("vale_mao_aberta", (1408, 448)), ("vale_pe", (1536, 832))):
-        pa._save_rgba(pa._resized(cut(name), *size), SPRITES / f"{name}.png")
+        piece = pa._resized(cut(name), *size)
+        if "mao" in name:
+            piece = _broken_edge(piece, int(np.argmax((piece[..., 3] > 200).sum(axis=0) > 150)))
+        pa._save_rgba(piece, SPRITES / f"{name}.png")
     strap = cut("vale_correia")
     scale = STRAP_GAME_H * 2 / STRAP_H
     for part, (x0, x1) in STRAP_PIECES.items():

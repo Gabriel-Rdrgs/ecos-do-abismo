@@ -55,7 +55,7 @@ atalho: subir pela esquerda e soltar a costela.
   pelas vigas e **solta-se a costela** (col. 37), que cai e vira ponte.
 - **Depois:** reto por cima até o chefe, com um Carniceiro no caminho.
 - **Cálamo** numa costela alta (col. 67), fora do caminho; as folhas dele começam na C2.
-- **Veio de Âmbar** no fundo do peito, atrás do Seguidor. É o **Cerco do Vale: as costelas se fecham** (proposta, esperando o dev). Ao tocar no âmbar,
+- **Veio de Âmbar** no fundo do peito, atrás do Seguidor. É o **Cerco do Vale: as costelas se fecham** (aprovado pelo dev, 24/12). Ao tocar no âmbar,
   a batida lenta dispara e as costelas descem dos dois lados (col. 56–82). Três ondas:
   1. um Carniceiro e duas Gralhas;
   2. um Seguidor e duas Gralhas (ele corre, bate na costela e fica tonto);

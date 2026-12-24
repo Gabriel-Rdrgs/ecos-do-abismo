@@ -77,6 +77,7 @@ var _strip: Texture2D
 const STRIP_COLS: int = 7
 const STRIP_DEEP: int = 3
 const STRIP_CEILING: int = 5
+const STRIP_INSET: float = 4.0 ## px
 var _slab_left: Texture2D
 var _slab_middle: Array[Texture2D] = []
 var _slab_right: Texture2D
@@ -205,6 +206,8 @@ func _draw_corner(corner: Vector2i) -> void:
 	if _strip != null and mask in [3, 12, 15]:
 		_draw_strip(corner, mask)
 		return
+	if _strip != null:
+		_draw_strip_under(corner, mask)
 	var options: Array = _by_pair.get(Vector2i(mask, _mask(corner + Vector2i.UP)), [])
 	if options.is_empty():
 		options = _by_mask[mask]
@@ -217,11 +220,41 @@ func _draw_corner(corner: Vector2i) -> void:
 func _draw_strip(corner: Vector2i, mask: int) -> void:
 	var row := 0 if mask == 3 else STRIP_CEILING
 	if mask == 15:
-		row = 1 # mais uma linha para cada peça de miolo acima desta
-		while row <= STRIP_DEEP and _mask(corner + Vector2i(0, -row)) == 15:
-			row += 1
+		row = _strip_row(corner)
 	draw_texture_rect_region(_strip, Rect2(Vector2(corner * TILE) - Vector2(HALF, HALF), Vector2(TILE, TILE)),
 		Rect2(Vector2(posmod(corner.x, STRIP_COLS), row) * _tex_size, Vector2(_tex_size, _tex_size)))
+
+## Linha do miolo: uma a mais para cada peça de miolo acima desta.
+func _strip_row(corner: Vector2i) -> int:
+	var row := 1
+	while row <= STRIP_DEEP and _mask(corner + Vector2i(0, -row)) == 15:
+		row += 1
+	return row
+
+## Miolo por baixo de um canto ou parede, só nos quartos que são pedra: a peça de cima fica transparente do lado que
+## encosta em mais pedra (processar_arte.py). A linha é a do vizinho de miolo, para uma continuar a outra.
+func _draw_strip_under(corner: Vector2i, mask: int) -> void:
+	var row := STRIP_DEEP + 1
+	for side: Vector2i in [Vector2i.LEFT, Vector2i.RIGHT]:
+		if _mask(corner + side) == 15:
+			row = mini(row, _strip_row(corner + side))
+	var half_tex := _tex_size / 2.0
+	var from := Vector2(posmod(corner.x, STRIP_COLS), row) * _tex_size
+	for quarter: Vector3i in [Vector3i(0, 0, 8), Vector3i(1, 0, 4), Vector3i(0, 1, 2), Vector3i(1, 1, 1)]:
+		if mask & quarter.z:
+			var at := Vector2(quarter.x, quarter.y)
+			# para dentro: a beirada da peça é irregular e o miolo não pode aparecer fora dela
+			draw_texture_rect_region(_strip, _inset(Rect2(Vector2(corner * TILE) - Vector2(HALF, HALF) + at * HALF, Vector2(HALF, HALF)), mask, quarter),
+				_inset(Rect2(from + at * half_tex, Vector2(half_tex, half_tex)), mask, quarter, half_tex / HALF))
+
+## Encolhe o quarto nos lados que dão para um quarto vazio.
+func _inset(rect: Rect2, mask: int, quarter: Vector3i, unit: float = 1.0) -> Rect2:
+	var bits := [[8, 4], [2, 1]]
+	if not mask & int(bits[quarter.y][1 - quarter.x]):
+		rect = rect.grow_side(SIDE_RIGHT if quarter.x == 0 else SIDE_LEFT, -STRIP_INSET * unit)
+	if not mask & int(bits[1 - quarter.y][quarter.x]):
+		rect = rect.grow_side(SIDE_BOTTOM if quarter.y == 0 else SIDE_TOP, -STRIP_INSET * unit)
+	return rect
 
 ## Número "aleatório" fixo para cada posição (a mesma sala sempre fica igual).
 func _hash(at: Vector2i) -> int:
