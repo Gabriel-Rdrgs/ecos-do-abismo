@@ -816,7 +816,13 @@ DONE = {
     'R18': 'pantano_rei_hurt_tira.png', 'R19': 'pantano_rei_stun_tira.png', 'R21': 'pantano_rei_death1_tira.png',
     'C0': 'pantano_fundo_c0_ceu.jpg', 'C1': 'pantano_fundo_c1_muito_longe.jpg', 'C2': 'pantano_fundo_c2_livro.jpg',
     'C3': 'pantano_fundo_c3_meio.jpg', 'C4': 'pantano_fundo_c4_perto.jpg',
-    'C5': 'pantano_fundo_c5_frente.jpg` (guardada; ainda fora do jogo, esperando o dev decidir se passa na frente do player)',
+    'C5': 'pantano_fundo_c5_frente.jpg` (na frente, só na borda de baixo da tela; some quando passa por cima do player)',
+    'CI1': 'pantano_fundo_ci1_estufa.jpg` (no fundo da M4)', 'CI2': 'pantano_fundo_ci2_torre.jpg',
+    'CI3': 'pantano_fundo_ci3_auditorio.jpg', 'CI4': 'pantano_fundo_ci4_canal.jpg',
+    'P1': 'pantano_fonte.jpg` (na M3)', 'P2': 'pantano_estufa_inteira.jpg` (em volta da Âncora, na M4)',
+    'P3': 'pantano_portao_arena.jpg', 'P4': 'pantano_trono.jpg', 'P6': 'pantano_armario.jpg',
+    'P7': 'pantano_casa_canaleiro.jpg', 'P8': 'pantano_deco.jpg` (a placa veio com letras: o miolo foi apagado)',
+    'P9': 'pantano_tocos.jpg` (os tocos nos lugares altos de 2; as floreiras na M4)',
     'R22': 'pantano_rei_death2_tira.png', 'R23': 'pantano_rei_coroa.png` (duas versões: viva, e seca e rachada)',
 }
 # Chegou, mas vale refazer: o prompt volta com a nota em cima.

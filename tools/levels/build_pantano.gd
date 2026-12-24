@@ -20,6 +20,8 @@ const ENEMY := "res://scenes/enemy/"
 const VALE := "res://scenes/world/vale/vale_01_pe.tscn" # contrato (layout_vale.md, 3): entrada do_pantano lá, do_vale aqui
 ## Verde-musgo por cima das paredes lisas (L), que ainda usam a pedra das Ruínas (provisório).
 const MOSS := Color(0.66, 0.76, 0.58)
+## Peças do cenário (P1–P9), em 2x do jogo: tools/levels/pantano/processar_pecas.py.
+const ART := "res://assets/sprites/world/pantano/"
 ## Letras de inimigo que podem estar dentro de um trecho de água ou de névoa (o trecho não se parte nelas).
 const ENEMY_MARKS := "fsutE"
 
@@ -36,12 +38,18 @@ func _run() -> void:
 	door_left(16, "pantano_02_charco.tscn")
 	door_right(72, 12, SAN + "santuario_03_passagem.tscn") # contrato: a S3 abre a porta da esquerda (chat principal)
 	area_title(62, 71, 12, "Pântano da Podridão", "Margem")
+	_props([["pantano_juncos", 2, 16], ["pantano_cogumelos", 12, 16], ["pantano_juncos", 20, 14, true],
+		["pantano_juncos", 27, 16], ["pantano_livros", 40, 16], ["pantano_cogumelos", 49, 14],
+		["pantano_placa", 58, 12], ["pantano_juncos", 75, 12, true]])
 	finish_room("pantano_01_margem.tscn", 72)
 
 	# M2. Charco Raso: a aula da respiração (uma boca logo depois da porta, sem inimigo) e a travessia dos Sapos.
 	begin_room("Pantano02Charco", "02_charco.txt")
 	door_left(16, "pantano_03_academia.tscn")
 	door_right(96, 16, "pantano_01_margem.tscn")
+	_props([["pantano_juncos", 17, 16], ["pantano_cogumelos", 24, 16], ["pantano_livros", 37, 16],
+		["pantano_juncos", 46, 16, true], ["pantano_cogumelos", 60, 16], ["pantano_juncos", 70, 16],
+		["pantano_juncos", 92, 16, true]])
 	finish_room("pantano_02_charco.tscn", 96)
 
 	# M3. Academia Afundada: o respiro. A fonte (Elowen, etapas 1–2), a biblioteca e a Escuta no banco da fonte.
@@ -51,11 +59,19 @@ func _run() -> void:
 	door_right(96, 15, "pantano_02_charco.tscn")
 	_fountain()
 	listening("pantano_fonte", cells_of("z")[0].x, cells_of("z")[0].y + 1)
+	# a biblioteca afundada: estantes, carteiras e lousas; no alto, a galeria da Primeira da Turma
+	_props([["pantano_estante", 3, 10], ["pantano_estante", 9, 10], ["pantano_lousa", 13, 10, true],
+		["pantano_estante", 24, 23], ["pantano_carteira", 30, 23], ["pantano_estante", 36, 23],
+		["pantano_livros", 42, 23], ["pantano_lousa", 62, 23, true], ["pantano_carteira", 66, 23],
+		["pantano_carteira", 71, 23], ["pantano_cogumelos", 77, 23], ["pantano_estante", 86, 15],
+		["pantano_cama", 92, 15, true]])
 	finish_room("pantano_03_academia.tscn", 96)
 
 	# M4. Estufas de Esporos: o cruzamento e a Âncora (na estufa de vidro inteiro, longe da névoa). À esquerda a
 	#     névoa com duas floreiras de 2 para esperar; o poço do chão desce ao Brejo; a chaminé lisa sobe ao Vale.
+	backdrop_scene = "res://scenes/world/pantano/pantano_estufa_backdrop.tscn" # por dentro: a parede de vidro (CI1)
 	begin_room("Pantano04Estufas", "04_estufas.txt")
+	backdrop_scene = "res://scenes/world/pantano/pantano_backdrop.tscn"
 	_door_left_or_wall(18, "pantano_05_torre.tscn")
 	door_right(72, 18, "pantano_03_academia.tscn")
 	if _exists("pantano_06_brejo.tscn"):
@@ -68,6 +84,12 @@ func _run() -> void:
 		entry("do_vale", Vector2(cx(72) + 78, py(-10)), -1)
 	else:
 		_wall(Rect2i(72, -14, 6, 4))
+	# a estufa de vidro inteiro em volta da Âncora (P2) e floreiras de pedra encostadas na parede
+	var anchor: Vector2i = cells_of("k")[0]
+	_prop("pantano_estufa", anchor.x + 0.5, anchor.y + 1, true)
+	_props([["pantano_floreira", 3, 18, true], ["pantano_cogumelos", 26, 18, true], ["pantano_floreira", 37, 18, true],
+		["pantano_cogumelos", 42, 18], ["pantano_livros", 50, 18], ["pantano_floreira", 54, 18, true],
+		["pantano_cogumelos", 74, 18, true]])
 	finish_room("pantano_04_estufas.tscn", 72)
 	quit()
 
@@ -92,6 +114,7 @@ func begin_room(node_name: String, map_file: String) -> void:
 	_place_mist()
 	_place_rings()
 	_place_enemies()
+	_dress_perches()
 	var breath := Node.new()
 	breath.name = "Respiracao"
 	breath.set_script(load("res://scripts/world/pantano_breath.gd"))
@@ -108,6 +131,10 @@ func finish_room(file: String, w: int) -> void:
 	own(spores, room)
 	spores.set("area", Rect2(0.0, top, cx(w), bottom - top))
 	_place_fringe()
+	var front := CanvasLayer.new()
+	front.name = "Frente"
+	front.set_script(load("res://scripts/world/pantano_front.gd"))
+	own(front, room)
 	finish(file, w, top, bottom)
 
 ## Capim em cima de todo chão exposto e raízes debaixo de todo teto (PantanoFringe). Onde há lodo, água ou boca
@@ -281,10 +308,60 @@ func _smooth_walls() -> void:
 		var start: Vector2i = run[0]
 		smooth_wall(start.y, start.x, start.x + int(run[1]) - 1, MOSS)
 
+## Uma peça do cenário em pé no chão da linha `row` (a linha do chão), centrada na coluna `c`. `back`: atrás do
+## terreno (na camada DecorBack), um pouco mais escura, como coisa mais longe.
+func _prop(file: String, c: float, row: int, back := false, sx := 1.0) -> Sprite2D:
+	var s := Sprite2D.new()
+	var parent := room.get_node("DecorBack" if back else "Decor")
+	s.name = file.trim_prefix("pantano_").to_pascal_case() + str(parent.get_child_count())
+	s.texture = load(ART + file + ".png")
+	s.offset = Vector2(0, -s.texture.get_height() / 2.0)
+	s.position = Vector2(cx(c) + 16.0, fy(row) + 2.0)
+	s.scale = Vector2(0.5 * sx, 0.5)
+	if back:
+		s.modulate = Color(0.78, 0.82, 0.76)
+	own(s, parent)
+	return s
+
+## Várias peças: cada item é [arquivo, coluna, linha do chão, (atrás?)]. Os cogumelos ficam sempre atrás e mais
+## escuros: perto de um Fungo (que também é um cogumelo) não podem parecer outro inimigo.
+func _props(list: Array) -> void:
+	for p: Array in list:
+		_prop(p[0], p[1], p[2], (p.size() > 3 and p[3]) or p[0] == "pantano_cogumelos")
+
+func _solid(c: int, r: int) -> bool:
+	return layer.get_cell_source_id(Vector2i(c, r)) != -1 and layer.get_cell_atlas_coords(Vector2i(c, r)) == SOLID
+
+## Os lugares altos de 2 (bloco 2 x 2 solto no chão, para esperar a névoa) viram um toco de árvore (P9).
+func _dress_perches() -> void:
+	for cell: Vector2i in layer.get_used_cells():
+		var c := cell.x
+		var r := cell.y
+		if not (_solid(c, r) and _solid(c + 1, r) and _solid(c, r + 1) and _solid(c + 1, r + 1)):
+			continue
+		if _solid(c, r - 1) or _solid(c + 1, r - 1) or _solid(c - 1, r) or _solid(c + 2, r):
+			continue
+		if _solid(c - 1, r + 1) or _solid(c + 2, r + 1) or not (_solid(c, r + 2) and _solid(c + 1, r + 2)):
+			continue
+		_prop("pantano_toco", c + 0.5, r + 2, false, 1.12)
+
 ## A fonte do pátio (`F`): a única água limpa do Pântano. A água parada da Elowen vem dela (etapas 1–2).
 func _fountain() -> void:
 	var c: Vector2i = cells_of("F")[0]
-	inst("res://scenes/world/still_water.tscn", room.get_node("Items"), "Fonte", Vector2(mx(c.x), fy(c.y + 1)))
+	# a bacia é o próprio buraco do chão (entre as duas muretas `#`); a fonte fica atrás, do tamanho da bacia
+	var c0 := c.x
+	while not _solid(c0 - 1, c.y):
+		c0 -= 1
+	var c1 := c.x
+	while not _solid(c1 + 1, c.y):
+		c1 += 1
+	var mid := (cx(c0 - 1) + cx(c1 + 2)) / 2.0
+	var bowl := _prop("pantano_fonte", 0, c.y + 1, true)
+	var k := (cx(c1 + 1) - cx(c0)) / float(bowl.texture.get_width())
+	bowl.scale = Vector2(k, k)
+	bowl.position = Vector2(mid, fy(c.y + 1) + 26.0) # a bacia redonda afunda no buraco: só a borda aparece
+	bowl.modulate = Color(0.86, 0.9, 0.86)
+	inst("res://scenes/world/still_water.tscn", room.get_node("Items"), "Fonte", Vector2(mid, fy(c.y + 1)))
 
 ## Inimigos do Pântano: só os que já têm cena (etapa 4 cria um por um).
 func _place_enemies() -> void:

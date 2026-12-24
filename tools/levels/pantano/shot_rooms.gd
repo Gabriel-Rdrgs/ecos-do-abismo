@@ -6,7 +6,7 @@ extends SceneTree
 ## [sala, onde pôr o player, zoom da câmera (opcional; 2 = detalhe)]
 const SHOTS := [
 	["pantano_01_margem", Vector2(1300, 330)], ["pantano_02_charco", Vector2(1500, 470)],
-	["pantano_03_academia", Vector2(1800, 430)], ["pantano_04_estufas", Vector2(1500, 540)],
+	["pantano_03_academia", Vector2(1650, 700), 2.0], ["pantano_03_academia", Vector2(950, 700)], ["pantano_04_estufas", Vector2(1500, 540)],
 	["pantano_04_estufas", Vector2(420, 560), 2.0], ["pantano_04_estufas", Vector2(1840, -100), 2.0],
 	["pantano_02_charco", Vector2(1500, 470), 2.0], ["pantano_01_margem", Vector2(1300, 330), 2.0],
 ]

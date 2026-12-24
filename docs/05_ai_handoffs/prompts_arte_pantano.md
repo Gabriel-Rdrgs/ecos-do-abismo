@@ -42,8 +42,7 @@ Liriel e da Elowen. Se a referência sair genérica, gere de novo antes de fazer
 | [`05_folhas.md`](prompts_arte_pantano/05_folhas.md) | Folhas Soltas | 1 | L3 |
 | [`06_primeira.md`](prompts_arte_pantano/06_primeira.md) | A Primeira da Turma | 3 | P-2, P-4, P-5 |
 | [`07_rei.md`](prompts_arte_pantano/07_rei.md) | Rei dos Esporos | 2 | R5, R20 |
-| [`09_fundos_de_dentro.md`](prompts_arte_pantano/09_fundos_de_dentro.md) | Fundos de dentro | 4 | CI1, CI2, CI3, CI4 |
-| [`10_pecas.md`](prompts_arte_pantano/10_pecas.md) | Peças do cenário | 9 | P1, P2, P3, P4, P5, P6, P7, P8, P9 |
+| [`10_pecas.md`](prompts_arte_pantano/10_pecas.md) | Peças do cenário | 1 | P5 |
 | [`11_icones.md`](prompts_arte_pantano/11_icones.md) | Ícones | 4 | I1, I2, I3, I4 |
 | [`12_efeitos.md`](prompts_arte_pantano/12_efeitos.md) | Efeitos | 2 | E1, E2 |
 | [`13_pulo_duplo.md`](prompts_arte_pantano/13_pulo_duplo.md) | Pulo Duplo do Vagante | 3 | D1, D2, D3 |
@@ -126,7 +125,19 @@ Liriel e da Elowen. Se a referência sair genérica, gere de novo antes de fazer
 | C2 | `pantano_fundo_c2_livro.jpg` |
 | C3 | `pantano_fundo_c3_meio.jpg` |
 | C4 | `pantano_fundo_c4_perto.jpg` |
-| C5 | `pantano_fundo_c5_frente.jpg` (guardada; ainda fora do jogo, esperando o dev decidir se passa na frente do player) |
+| C5 | `pantano_fundo_c5_frente.jpg` (na frente, só na borda de baixo da tela; some quando passa por cima do player) |
+| CI1 | `pantano_fundo_ci1_estufa.jpg` (no fundo da M4) |
+| CI2 | `pantano_fundo_ci2_torre.jpg` |
+| CI3 | `pantano_fundo_ci3_auditorio.jpg` |
+| CI4 | `pantano_fundo_ci4_canal.jpg` |
+| P1 | `pantano_fonte.jpg` (na M3) |
+| P2 | `pantano_estufa_inteira.jpg` (em volta da Âncora, na M4) |
+| P3 | `pantano_portao_arena.jpg` |
+| P4 | `pantano_trono.jpg` |
+| P6 | `pantano_armario.jpg` |
+| P7 | `pantano_casa_canaleiro.jpg` |
+| P8 | `pantano_deco.jpg` (a placa veio com letras: o miolo foi apagado) |
+| P9 | `pantano_tocos.jpg` (os tocos nos lugares altos de 2; as floreiras na M4) |
 | R22 | `pantano_rei_death2_tira.png` |
 | R23 | `pantano_rei_coroa.png` (duas versões: viva, e seca e rachada) |
 
