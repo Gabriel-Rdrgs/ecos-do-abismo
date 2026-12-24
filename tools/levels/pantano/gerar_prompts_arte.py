@@ -781,7 +781,7 @@ w('6. Nome do arquivo como indicado, em `assets/source/pantano/`.')
 # ---------------------------------------------------------------------------------------------------------------
 # O que já chegou (24/12): some do arquivo e entra na tabela. Para marcar outra imagem, ponha o código aqui.
 DONE = {
-    'L3': 'pantano_folhas_wake_tira.png',
+    'L3': 'pantano_folhas_wake_tira.png', 'P-2': 'pantano_primeira_idle_tira.png',
     'P-5': 'pantano_primeira_ruler_strike_tira.png` (o 1º quadro não mostra o corte no meio: o jogo faz o giro entre o P-4 e o 2º quadro)',
     'P-4': 'pantano_primeira_ruler_windup_tira.png', 'R5': 'pantano_rei_teal_tira.png',
     'R20': 'pantano_rei_seated_stun_tira.png', 'P5': 'pantano_monta_cargas.png',
@@ -919,6 +919,7 @@ if __name__ == '__main__':
     # Um documento só com TODOS os prompts que faltam (pedido do dev, 24/12), na ordem dos arquivos.
     falta = sum(i[2] for i in indice)
     unico = ['# Pântano: só os prompts que faltam (%d %s)' % (falta, 'imagem' if falta == 1 else 'imagens'), '',
+              *(['**Tudo entregue.** Se alguma arte precisar ser refeita, o prompt volta para cá.', ''] if falta == 0 else []),
              '> Um bloco = uma imagem: copie o bloco inteiro e cole. Antes de cada bloco está o que anexar. Salve em',
              '> `assets/source/pantano/` com o nome do título e me avise. O que já chegou não aparece aqui.', '']
     for arquivo, nome, n, codigos in indice:
