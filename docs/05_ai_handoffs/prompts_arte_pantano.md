@@ -41,7 +41,7 @@ Liriel e da Elowen. Se a referência sair genérica, gere de novo antes de fazer
 |---|---|---|---|
 | [`05_folhas.md`](prompts_arte_pantano/05_folhas.md) | Folhas Soltas | 1 | L3 |
 | [`06_primeira.md`](prompts_arte_pantano/06_primeira.md) | A Primeira da Turma | 3 | P-2, P-4, P-5 |
-| [`07_rei.md`](prompts_arte_pantano/07_rei.md) | Rei dos Esporos | 22 | R2, R3, R4, R5, R6, R7, R8, R9, R10, R11, R12, R13, R14, R15, R16, R17, R18, R19, R20, R21, R22, R23 |
+| [`07_rei.md`](prompts_arte_pantano/07_rei.md) | Rei dos Esporos | 2 | R5, R20 |
 | [`08_fundo_de_fora.md`](prompts_arte_pantano/08_fundo_de_fora.md) | Fundo de fora (o livro de pedra) | 6 | C1, C2, C3, C4, C0, C5 |
 | [`09_fundos_de_dentro.md`](prompts_arte_pantano/09_fundos_de_dentro.md) | Fundos de dentro | 4 | CI1, CI2, CI3, CI4 |
 | [`10_pecas.md`](prompts_arte_pantano/10_pecas.md) | Peças do cenário | 9 | P1, P2, P3, P4, P5, P6, P7, P8, P9 |
@@ -104,6 +104,26 @@ Liriel e da Elowen. Se a referência sair genérica, gere de novo antes de fazer
 | P-12 | `pantano_primeira_hurt_tira.png` |
 | P-13 | `pantano_primeira_stun_tira.png` |
 | P-14 | `pantano_primeira_death_tira.png` |
+| R2 | `pantano_rei_seated_idle_tira.png` |
+| R3 | `pantano_rei_swell_tira.png` |
+| R4 | `pantano_rei_rain_tira.png` |
+| R6 | `pantano_rei_inhale_tira.png` |
+| R7 | `pantano_rei_exhale_tira.png` |
+| R8 | `pantano_rei_root_call_tira.png` |
+| R9 | `pantano_rei_shake_tira.png` |
+| R10 | `pantano_rei_rise_tira.png` |
+| R11 | `pantano_rei_stand_idle_tira.png` |
+| R12 | `pantano_rei_walk_tira.png` |
+| R13 | `pantano_rei_scepter_raise_tira.png` |
+| R14 | `pantano_rei_scepter_strike_tira.png` |
+| R15 | `pantano_rei_stomp_windup_tira.png` |
+| R16 | `pantano_rei_stomp_tira.png` |
+| R17 | `pantano_rei_jump_tira.png` |
+| R18 | `pantano_rei_hurt_tira.png` |
+| R19 | `pantano_rei_stun_tira.png` |
+| R21 | `pantano_rei_death1_tira.png` |
+| R22 | `pantano_rei_death2_tira.png` |
+| R23 | `pantano_rei_coroa.png` (duas versões: viva, e seca e rachada) |
 
 ## Quando a IA errar (cole na mesma conversa)
 - Personagem mudou: `Keep the character exactly as in the attached reference: same proportions, same colors, same weapon.`

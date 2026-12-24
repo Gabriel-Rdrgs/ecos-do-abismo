@@ -663,7 +663,7 @@ w('nas tiras da fase 1, desenhe **só o Rei sentado, sem o trono**, com as raíz
 w('o trono atrás). Aparáveis em **teal** (esporo teal, raiz, cetro); não aparáveis em **laranja** (chuva, pisão, salto,')
 w('sacudida). O lampejo branco antes do cetro e da raiz o jogo desenha. Células de **768 × 768**.')
 w()
-reference('rei', 'R1', 'Peça uma 4ª vista: ele sentado, de lado, com as raízes (gere de novo pedindo só essa vista, `pantano_rei_referencia_sentado.png`).')
+reference('rei', 'R1')
 strip('rei', 'R2', 'Sentado, respirando (fase 1)', 'seated_idle_tira', 4, 'laço', A1('rei'), [
     'seated (no throne drawn), roots from his legs and back going down to the ground line, the cap relaxed.',
     'chest and cap swelling slowly.', 'at the fullest breath, a few spores drifting up.', 'breathing out (loops with frame 1).'])
@@ -808,6 +808,13 @@ DONE = {
     'P-9': 'pantano_primeira_counter_tira.png', 'P-10': 'pantano_primeira_drop_book_tira.png',
     'P-11': 'pantano_primeira_trip_tira.png', 'P-12': 'pantano_primeira_hurt_tira.png',
     'P-13': 'pantano_primeira_stun_tira.png', 'P-14': 'pantano_primeira_death_tira.png',
+    'R2': 'pantano_rei_seated_idle_tira.png', 'R3': 'pantano_rei_swell_tira.png', 'R4': 'pantano_rei_rain_tira.png',
+    'R6': 'pantano_rei_inhale_tira.png', 'R7': 'pantano_rei_exhale_tira.png', 'R8': 'pantano_rei_root_call_tira.png',
+    'R9': 'pantano_rei_shake_tira.png', 'R10': 'pantano_rei_rise_tira.png', 'R11': 'pantano_rei_stand_idle_tira.png',
+    'R12': 'pantano_rei_walk_tira.png', 'R13': 'pantano_rei_scepter_raise_tira.png', 'R14': 'pantano_rei_scepter_strike_tira.png',
+    'R15': 'pantano_rei_stomp_windup_tira.png', 'R16': 'pantano_rei_stomp_tira.png', 'R17': 'pantano_rei_jump_tira.png',
+    'R18': 'pantano_rei_hurt_tira.png', 'R19': 'pantano_rei_stun_tira.png', 'R21': 'pantano_rei_death1_tira.png',
+    'R22': 'pantano_rei_death2_tira.png', 'R23': 'pantano_rei_coroa.png` (duas versões: viva, e seca e rachada)',
 }
 # Chegou, mas vale refazer: o prompt volta com a nota em cima.
 REDO = {
