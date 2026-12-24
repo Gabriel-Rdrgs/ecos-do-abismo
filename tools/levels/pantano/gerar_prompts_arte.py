@@ -790,8 +790,17 @@ DONE = {
     'F4': 'pantano_fungo_spit_tira.png', 'A1': 'pantano_aluno_referencia.png', 'S1': 'pantano_sapo_referencia.png',
     'L1': 'pantano_folhas_referencia.png (+ _b e _c)', 'P-1': 'pantano_primeira_referencia.png',
     'R1': 'pantano_rei_referencia.png',
+    'F5': 'pantano_fungo_close_tira.png', 'F6': 'pantano_fungo_hurt_tira.png',
+    'F7': 'pantano_fungo_stun_tira.png` (o balanço do 3–4 saiu fraco: o jogo inclina o sprite)',
+    'F8': 'pantano_fungo_death_tira.png', 'A2': 'pantano_aluno_walk_tira.png', 'A5': 'pantano_aluno_reread_tira.png',
+    'A6': 'pantano_aluno_page_tira.png', 'A7': 'pantano_aluno_hurt_tira.png', 'A9': 'pantano_aluno_death_tira.png',
 }
+# Chegou, mas vale refazer: o prompt volta com a nota em cima.
 REDO = {
+    'A3': ('**Refazer (24/12):** a tira que chegou trocou a adaga por uma caneta pequena. A arma do Aluno é a adaga '
+           'comprida da referência (o "estilete"): é a ponta DELA que bate no livro e brilha teal. Ao colar, acrescente: '
+           '"The stylus is the SAME long thin dagger from the reference, held by the grip; its tip taps the page. '
+           'No pen, no quill." A tira atual fica no jogo até a nova chegar.'),
 }
 
 

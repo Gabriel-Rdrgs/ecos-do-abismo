@@ -55,6 +55,11 @@ const SKINS: Dictionary = {
 		"strip": "tira",
 		"bracket": "beiral_suporte",
 	},
+	"pantano": { # Pântano da Podridão (feat/pantano): tools/levels/pantano/processar_arte.py
+		"dir": "res://assets/tilesets/pantano/pantano_",
+		"pieces": "res://scripts/world/pantano_dual_pieces.gd",
+		"bracket": "beiral_suporte",
+	},
 }
 
 ## Qual arte usar (chave de SKINS). As Ruínas são o padrão.

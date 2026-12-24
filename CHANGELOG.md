@@ -3,6 +3,8 @@
 ## [Unreleased]
 
 ### Pântano (feat/pantano)
+- **Chão natural nas salas M1 a M4 (24/12):** a pedra das Ruínas tingida de verde saiu; agora é turfa, raízes e musgo (skin `pantano`, tirada das imagens T1 e T2), com troncos caídos nas plataformas atravessáveis e a estante de madeira nos beirais (T3). Processador: `tools/levels/pantano/processar_arte.py`.
+- **Tiras do Fungo (completo) e do Aluno guardadas (24/12):** fecha o chapéu, levou golpe, atordoado e morte do Fungo; andar, batidas, relendo, vira a página, levou golpe e morte do Aluno. Entram no jogo junto com cada inimigo. Faltam do Aluno: a estocada, o atordoado e refazer as batidas (saíram com caneta em vez da adaga).
 - **Mapas novos com a revisão aprovada (23/12; nada construído ainda):** a Âncora sai da Academia e vai para as Estufas, na única estufa de vidro inteiro; a Academia vira um respiro, com A Primeira da Turma (elite) numa galeria no alto da biblioteca.
 - **O Pântano respira:** bocas de névoa no Charco (a aula, sem inimigo), nas Estufas, no Brejo e na Lagoa, com tocos e floreiras de 2 para esperar no alto.
 - **Lodo e chapéus:** o lodo não aceita pogo; no Brejo, dois chapéus de cogumelo levam pelo lodo largo.

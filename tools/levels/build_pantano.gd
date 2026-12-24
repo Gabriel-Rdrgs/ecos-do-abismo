@@ -18,7 +18,7 @@ extends "res://tools/levels/level_builder.gd"
 const SAN := "res://scenes/world/santuario/"
 const ENEMY := "res://scenes/enemy/"
 const VALE := "res://scenes/world/vale/vale_01_pe.tscn" # contrato (layout_vale.md, 3): entrada do_pantano lá, do_vale aqui
-## Verde-musgo por cima da pedra das Ruínas (provisório).
+## Verde-musgo por cima das paredes lisas (L), que ainda usam a pedra das Ruínas (provisório).
 const MOSS := Color(0.66, 0.76, 0.58)
 ## Letras de inimigo que podem estar dentro de um trecho de água ou de névoa (o trecho não se parte nelas).
 const ENEMY_MARKS := "fsutE"
@@ -27,6 +27,7 @@ func _run() -> void:
 	out_dir = "res://scenes/world/pantano/"
 	maps_dir = "res://tools/levels/pantano/"
 	DirAccess.make_dir_recursive_absolute(out_dir)
+	skin = "pantano" # chão natural: tools/levels/pantano/processar_arte.py
 
 	# M1. Margem: a porta da área. Ensina com calma o Fungo e o primeiro lodo (separados). Sem névoa: só se ouve
 	#     a respiração. Ao fundo, o livro de pedra (a arte C0 ainda não chegou).
@@ -69,13 +70,12 @@ func _run() -> void:
 	finish_room("pantano_04_estufas.tscn", 72)
 	quit()
 
-## Começo de toda sala do Pântano: neblina, som, pedra tingida, o mapa, as letras e a respiração.
+## Começo de toda sala do Pântano: neblina, som, o mapa, as letras e a respiração.
 func begin_room(node_name: String, map_file: String) -> void:
 	begin(node_name)
 	fog_front = 0.7
 	fog_back = 0.85
 	room.set("ambience", &"pantano")
-	layer.modulate = MOSS
 	load_map(map_file)
 	_smooth_walls()
 	# lápide, lugar da Elowen e Último Eco esperam o texto aprovado (ver o cabeçalho)

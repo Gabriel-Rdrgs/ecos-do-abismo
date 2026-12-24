@@ -39,8 +39,7 @@ Liriel e da Elowen. Se a referência sair genérica, gere de novo antes de fazer
 
 | Arquivo | O quê | Imagens | Códigos |
 |---|---|---|---|
-| [`02_fungo.md`](prompts_arte_pantano/02_fungo.md) | Fungo Cuspidor | 4 | F5, F6, F7, F8 |
-| [`03_aluno.md`](prompts_arte_pantano/03_aluno.md) | Aluno Enlouquecido | 8 | A2, A3, A4, A5, A6, A7, A8, A9 |
+| [`03_aluno.md`](prompts_arte_pantano/03_aluno.md) | Aluno Enlouquecido | 3 | A3, A4, A8 |
 | [`04_sapo.md`](prompts_arte_pantano/04_sapo.md) | Sapo Saltador | 11 | S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S12 |
 | [`05_folhas.md`](prompts_arte_pantano/05_folhas.md) | Folhas Soltas | 5 | L2, L3, L4, L5, L6 |
 | [`06_primeira.md`](prompts_arte_pantano/06_primeira.md) | A Primeira da Turma | 13 | P-2, P-3, P-4, P-5, P-6, P-7, P-8, P-9, P-10, P-11, P-12, P-13, P-14 |
@@ -70,6 +69,15 @@ Liriel e da Elowen. Se a referência sair genérica, gere de novo antes de fazer
 | L1 | `pantano_folhas_referencia.png (+ _b e _c)` |
 | P-1 | `pantano_primeira_referencia.png` |
 | R1 | `pantano_rei_referencia.png` |
+| F5 | `pantano_fungo_close_tira.png` |
+| F6 | `pantano_fungo_hurt_tira.png` |
+| F7 | `pantano_fungo_stun_tira.png` (o balanço do 3–4 saiu fraco: o jogo inclina o sprite) |
+| F8 | `pantano_fungo_death_tira.png` |
+| A2 | `pantano_aluno_walk_tira.png` |
+| A5 | `pantano_aluno_reread_tira.png` |
+| A6 | `pantano_aluno_page_tira.png` |
+| A7 | `pantano_aluno_hurt_tira.png` |
+| A9 | `pantano_aluno_death_tira.png` |
 
 ## Quando a IA errar (cole na mesma conversa)
 - Personagem mudou: `Keep the character exactly as in the attached reference: same proportions, same colors, same weapon.`

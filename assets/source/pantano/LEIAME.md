@@ -14,7 +14,17 @@ Salvas aqui a partir das cópias enviadas no chat (2000 px de largura). O agente
 | F2 | pantano_fungo_idle_tira.png | ✅ 4 quadros |
 | F3 | pantano_fungo_windup_tira.png | ✅ 2 quadros |
 | F4 | pantano_fungo_spit_tira.png | ✅ 3 quadros |
+| F5 | pantano_fungo_close_tira.png | ✅ 2 quadros (24/12) |
+| F6 | pantano_fungo_hurt_tira.png | ✅ 2 quadros |
+| F7 | pantano_fungo_stun_tira.png | ✅ 4 quadros (o balanço do 3–4 saiu fraco: o jogo inclina o sprite) |
+| F8 | pantano_fungo_death_tira.png | ✅ 4 quadros |
 | A1 | pantano_aluno_referencia.png | ✅ |
+| A2 | pantano_aluno_walk_tira.png | ✅ 4 quadros (24/12) |
+| A3 | pantano_aluno_taps_tira.png | ⚠️ provisória: trocou a adaga por uma caneta (refazer com a adaga da referência) |
+| A5 | pantano_aluno_reread_tira.png | ✅ 2 quadros |
+| A6 | pantano_aluno_page_tira.png | ✅ 3 quadros |
+| A7 | pantano_aluno_hurt_tira.png | ✅ 2 quadros |
+| A9 | pantano_aluno_death_tira.png | ✅ 4 quadros |
 | S1 | pantano_sapo_referencia.png | ✅ (tem uma linha de chão fina desenhada: sai no recorte) |
 | L1 | pantano_folhas_referencia.png (+ _b, _c) | ✅ (a escrita lembra palavras de verdade; de longe não se lê) |
 | P-1 | pantano_primeira_referencia.png | ✅ (o livro está na mão, não preso ao braço; a régua parece espada) |
