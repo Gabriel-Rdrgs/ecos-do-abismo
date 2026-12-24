@@ -873,11 +873,27 @@ if __name__ == '__main__':
         open(os.path.join(DIR, arquivo), 'w').write('\n'.join(corpo).rstrip() + '\n')
         indice.append((arquivo, nome, n, [ln.split()[1] for ln in sec if ln.startswith('### ') and 'Conferir' not in ln]))
 
+    # Um documento só com TODOS os prompts que faltam (pedido do dev, 24/12), na ordem dos arquivos.
+    unico = ['# Pântano: só os prompts que faltam (%d imagens)' % sum(i[2] for i in indice), '',
+             '> Um bloco = uma imagem: copie o bloco inteiro e cole. Antes de cada bloco está o que anexar. Salve em',
+             '> `assets/source/pantano/` com o nome do título e me avise. O que já chegou não aparece aqui.', '']
+    for arquivo, nome, n, codigos in indice:
+        corpo = open(os.path.join(DIR, arquivo)).read().split('\n')
+        sem_conferir, pula = [], False
+        for ln in corpo[4:]:
+            if ln.startswith('### ') or ln.startswith('## '):
+                pula = 'Conferir' in ln
+            if not pula:
+                sem_conferir.append(ln)
+        unico += ['---', '', '## ' + nome + ' (%d)' % n] + sem_conferir + ['']
+    open(OUT[:-3] + '_faltando.md', 'w').write('\n'.join(unico).rstrip() + '\n')
+
     # O índice (este arquivo): regras, ordem, o que chegou, a lista de arquivos, e o que fazer quando a IA erra.
     final = topo[:]
     final += limpa(secao('Ordem')) + ['']
     final += ['## Os arquivos (um por grupo, na ordem de gerar)', '',
-              'Pasta `docs/05_ai_handoffs/prompts_arte_pantano/`. Cada arquivo tem **só** os prompts que faltam.', '',
+              '**Tudo num documento só:** [`prompts_arte_pantano_faltando.md`](prompts_arte_pantano_faltando.md) (só os '
+              'prompts que faltam, na ordem de gerar). Ou por grupo, na pasta `docs/05_ai_handoffs/prompts_arte_pantano/`:', '',
               '| Arquivo | O quê | Imagens | Códigos |', '|---|---|---|---|']
     for arquivo, nome, n, codigos in indice:
         final.append('| [`%s`](prompts_arte_pantano/%s) | %s | %d | %s |' % (arquivo, arquivo, nome, n, ', '.join(c for c in codigos if c[-1].isdigit())))

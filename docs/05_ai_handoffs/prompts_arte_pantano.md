@@ -35,7 +35,7 @@ Liriel e da Elowen. Se a referência sair genérica, gere de novo antes de fazer
 
 ## Os arquivos (um por grupo, na ordem de gerar)
 
-Pasta `docs/05_ai_handoffs/prompts_arte_pantano/`. Cada arquivo tem **só** os prompts que faltam.
+**Tudo num documento só:** [`prompts_arte_pantano_faltando.md`](prompts_arte_pantano_faltando.md) (só os prompts que faltam, na ordem de gerar). Ou por grupo, na pasta `docs/05_ai_handoffs/prompts_arte_pantano/`:
 
 | Arquivo | O quê | Imagens | Códigos |
 |---|---|---|---|
