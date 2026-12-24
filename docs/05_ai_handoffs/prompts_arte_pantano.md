@@ -39,18 +39,27 @@ Liriel e da Elowen. Se a referência sair genérica, gere de novo antes de fazer
 
 | Arquivo | O quê | Imagens | Códigos |
 |---|---|---|---|
-| [`05_folhas.md`](prompts_arte_pantano/05_folhas.md) | Folhas Soltas | 1 | L3 |
-| [`06_primeira.md`](prompts_arte_pantano/06_primeira.md) | A Primeira da Turma | 3 | P-2, P-4, P-5 |
-| [`07_rei.md`](prompts_arte_pantano/07_rei.md) | Rei dos Esporos | 2 | R5, R20 |
-| [`10_pecas.md`](prompts_arte_pantano/10_pecas.md) | Peças do cenário | 1 | P5 |
-| [`11_icones.md`](prompts_arte_pantano/11_icones.md) | Ícones | 4 | I1, I2, I3, I4 |
-| [`12_efeitos.md`](prompts_arte_pantano/12_efeitos.md) | Efeitos | 2 | E1, E2 |
-| [`13_pulo_duplo.md`](prompts_arte_pantano/13_pulo_duplo.md) | Pulo Duplo do Vagante | 3 | D1, D2, D3 |
+| [`06_primeira.md`](prompts_arte_pantano/06_primeira.md) | A Primeira da Turma | 1 | P-5 |
 
 ## Já chegaram
 
 | # | Arquivo em `assets/source/pantano/` |
 |---|---|
+| L3 | `pantano_folhas_wake_tira.png` |
+| P-2 | `pantano_primeira_idle_tira.png` |
+| P-4 | `pantano_primeira_ruler_windup_tira.png` |
+| R5 | `pantano_rei_teal_tira.png` |
+| R20 | `pantano_rei_seated_stun_tira.png` |
+| P5 | `pantano_monta_cargas.png` |
+| I1 | `pulo_duplo_medalhao.png` |
+| I2 | `fragmento_chama_1.png` |
+| I3 | `caderno_do_ivo.png` |
+| I4 | `licao_decorada.png` |
+| E1 | `pantano_projeteis.png` |
+| E2 | `pantano_raiz_tira.png` |
+| D1 | `ecovagante_pulo_duplo_tira.jpg` |
+| D2 | `ecovagante_machado_pulo_duplo_tira.jpg` |
+| D3 | `ecovagante_laminas_pulo_duplo_tira.jpg` |
 | T1 | `pantano_terreno_01.png` (o chão natural, 24/12; as ilhas pequenas saíram arredondadas: valem a partir de 75%) |
 | T2 | `pantano_terreno_02.png` (vale para chão e parede; os tetos da laje saíram finos e ficam de fora) |
 | T5 | `pantano_boca_nevoa.png` |

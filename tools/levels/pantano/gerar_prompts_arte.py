@@ -781,6 +781,13 @@ w('6. Nome do arquivo como indicado, em `assets/source/pantano/`.')
 # ---------------------------------------------------------------------------------------------------------------
 # O que já chegou (24/12): some do arquivo e entra na tabela. Para marcar outra imagem, ponha o código aqui.
 DONE = {
+    'L3': 'pantano_folhas_wake_tira.png', 'P-2': 'pantano_primeira_idle_tira.png',
+    'P-4': 'pantano_primeira_ruler_windup_tira.png', 'R5': 'pantano_rei_teal_tira.png',
+    'R20': 'pantano_rei_seated_stun_tira.png', 'P5': 'pantano_monta_cargas.png',
+    'I1': 'pulo_duplo_medalhao.png', 'I2': 'fragmento_chama_1.png', 'I3': 'caderno_do_ivo.png',
+    'I4': 'licao_decorada.png', 'E1': 'pantano_projeteis.png', 'E2': 'pantano_raiz_tira.png',
+    'D1': 'ecovagante_pulo_duplo_tira.jpg', 'D2': 'ecovagante_machado_pulo_duplo_tira.jpg',
+    'D3': 'ecovagante_laminas_pulo_duplo_tira.jpg',
     'T1': 'pantano_terreno_01.png` (o chão natural, 24/12; as ilhas pequenas saíram arredondadas: valem a partir de 75%)',
     'T2': 'pantano_terreno_02.png` (vale para chão e parede; os tetos da laje saíram finos e ficam de fora)',
     'T5': 'pantano_boca_nevoa.png',
@@ -909,7 +916,8 @@ if __name__ == '__main__':
         indice.append((arquivo, nome, n, [ln.split()[1] for ln in sec if ln.startswith('### ') and 'Conferir' not in ln]))
 
     # Um documento só com TODOS os prompts que faltam (pedido do dev, 24/12), na ordem dos arquivos.
-    unico = ['# Pântano: só os prompts que faltam (%d imagens)' % sum(i[2] for i in indice), '',
+    falta = sum(i[2] for i in indice)
+    unico = ['# Pântano: só os prompts que faltam (%d %s)' % (falta, 'imagem' if falta == 1 else 'imagens'), '',
              '> Um bloco = uma imagem: copie o bloco inteiro e cole. Antes de cada bloco está o que anexar. Salve em',
              '> `assets/source/pantano/` com o nome do título e me avise. O que já chegou não aparece aqui.', '']
     for arquivo, nome, n, codigos in indice:
