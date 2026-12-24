@@ -455,5 +455,6 @@ Ver `docs/05_ai_handoffs/trabalho_paralelo.md`.
 - [x] Layout, inimigos e proposta do Pulo Duplo (21/12)
 - [x] Revisão do dev (23/12) passada para os mapas, o `layout_pantano.md` e o `inimigos_pantano.md`, com os checklists e o alcance conferido na física de hoje — respostas do dev gravadas (seção 12)
 - [x] Prompts de arte e som (`prompts_arte_pantano.md`, seção PA do `prompts_audio.md`, 23/12) — o dev gera quando puder
-- [ ] Salas M1 a M4 com a respiração, arte provisória — o dev joga antes de seguir
+- [x] Salas M1 a M4 com a respiração, arte provisória (24/12) — **o dev joga antes de seguir**
+- [ ] Textos para aprovar: lápides da M1 (col. 62) e da M3 (col. 4), Último Eco 2 (chaminé da M4)
 - [ ] Inimigos, um por vez; salas M5 a M9; o Rei e o Pulo Duplo; Ivo e Elowen (etapas 1 e 2)

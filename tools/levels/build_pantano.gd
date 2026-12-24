@@ -1,0 +1,273 @@
+extends "res://tools/levels/level_builder.gd"
+
+## Gera as salas do Pântano da Podridão (layout em docs/01_game_design/layout_pantano.md) a partir dos mapas ASCII de
+## tools/levels/pantano/. A legenda comum e os helpers estão em level_builder.gd.
+## Como rodar (na raiz do projeto):
+##     godot --headless --path . -s res://tools/levels/build_pantano.gd
+## ATENÇÃO: reescreve as cenas pantano_01..04 do zero (ajustes feitos à mão no editor se perdem).
+##
+## Letras do Pântano tratadas aqui (sem mexer no level_builder):
+##   W lodo podre (PantanoMud)   w água rasa (PantanoWater, só desenho)   v boca da névoa   , chão coberto pela névoa
+##   2 os dois anéis do Pulo Duplo (PantanoRings)   L parede lisa (só a Garra)   F a fonte (StillWater)   z Escuta
+##   f s u t E K inimigos: entram quando a cena deles existir (etapa 4, um por um)
+##   l lápide · e lugar da Elowen · h Último Eco: esperam o texto aprovado pelo dev (ficam de fora por enquanto)
+## Arte PROVISÓRIA (etapa 3, para o dev jogar): a pedra das Ruínas tingida de verde-musgo, névoa/lodo/água/anéis
+## desenhados em código. A arte do Gemini (assets/source/pantano/) entra depois.
+## Portas para salas que ainda não existem (M5, M6, Vale) ficam fechadas com pedra até a sala existir.
+
+const SAN := "res://scenes/world/santuario/"
+const ENEMY := "res://scenes/enemy/"
+const VALE := "res://scenes/world/vale/vale_01_subida.tscn" # contrato provisório (fechado até o merge)
+## Verde-musgo por cima da pedra das Ruínas (provisório).
+const MOSS := Color(0.66, 0.76, 0.58)
+## Letras de inimigo que podem estar dentro de um trecho de água ou de névoa (o trecho não se parte nelas).
+const ENEMY_MARKS := "fsutE"
+
+func _run() -> void:
+	out_dir = "res://scenes/world/pantano/"
+	maps_dir = "res://tools/levels/pantano/"
+	DirAccess.make_dir_recursive_absolute(out_dir)
+
+	# M1. Margem: a porta da área. Ensina com calma o Fungo e o primeiro lodo (separados). Sem névoa: só se ouve
+	#     a respiração. Ao fundo, o livro de pedra (a arte C0 ainda não chegou).
+	begin_room("Pantano01Margem", "01_margem.txt")
+	door_left(16, "pantano_02_charco.tscn")
+	door_right(72, 12, SAN + "santuario_03_passagem.tscn") # contrato: a S3 abre a porta da esquerda (chat principal)
+	area_title(62, 71, 12, "Pântano da Podridão", "Margem")
+	finish_room("pantano_01_margem.tscn", 72)
+
+	# M2. Charco Raso: a aula da respiração (uma boca logo depois da porta, sem inimigo) e a travessia dos Sapos.
+	begin_room("Pantano02Charco", "02_charco.txt")
+	door_left(16, "pantano_03_academia.tscn")
+	door_right(96, 16, "pantano_01_margem.tscn")
+	finish_room("pantano_02_charco.tscn", 96)
+
+	# M3. Academia Afundada: o respiro. A fonte (Elowen, etapas 1–2), a biblioteca e a Escuta no banco da fonte.
+	#     Sem névoa e sem inimigo no caminho (a Primeira da Turma fica na galeria, etapa 4).
+	begin_room("Pantano03Academia", "03_academia.txt")
+	door_left(19, "pantano_04_estufas.tscn")
+	door_right(96, 15, "pantano_02_charco.tscn")
+	_fountain()
+	listening("pantano_fonte", cells_of("z")[0].x, cells_of("z")[0].y + 1)
+	finish_room("pantano_03_academia.tscn", 96)
+
+	# M4. Estufas de Esporos: o cruzamento e a Âncora (na estufa de vidro inteiro, longe da névoa). À esquerda a
+	#     névoa com duas floreiras de 2 para esperar; o poço do chão desce ao Brejo; a chaminé lisa sobe ao Vale.
+	begin_room("Pantano04Estufas", "04_estufas.txt")
+	_door_left_or_wall(18, "pantano_05_torre.tscn")
+	door_right(72, 18, "pantano_03_academia.tscn")
+	if _exists("pantano_06_brejo.tscn"):
+		shaft_down(30, 33, 18, "pantano_06_brejo.tscn", "da_estufa", "do_brejo", 1)
+	else:
+		_wall(Rect2i(30, 18, 4, 1)) # o poço do Brejo abre quando a M6 existir
+	if not ResourceLoader.exists(VALE):
+		_wall(Rect2i(72, -14, 6, 2)) # a saída do Vale (Garra) fica fechada até o merge
+	finish_room("pantano_04_estufas.tscn", 72)
+	quit()
+
+## Começo de toda sala do Pântano: neblina, som, pedra tingida, o mapa, as letras e a respiração.
+func begin_room(node_name: String, map_file: String) -> void:
+	begin(node_name)
+	fog_front = 0.7
+	fog_back = 0.85
+	room.set("ambience", &"pantano")
+	layer.modulate = MOSS
+	load_map(map_file)
+	_smooth_walls()
+	# lápide, lugar da Elowen e Último Eco esperam o texto aprovado (ver o cabeçalho)
+	for ch: String in ["l", "e", "h"]:
+		if not cells_of(ch).is_empty():
+			print("  (", ch, " fica de fora até o texto ser aprovado: ", cells_of(ch), ")")
+			marks.erase(ch)
+	place_marks()
+	_place_mud()
+	_place_water()
+	_place_mist()
+	_place_rings()
+	_place_enemies()
+	var breath := Node.new()
+	breath.name = "Respiracao"
+	breath.set_script(load("res://scripts/world/pantano_breath.gd"))
+	own(breath, room)
+
+## Fim de toda sala: os esporos do ar (cobrem a sala inteira) e a câmera presa nas bordas do mapa.
+func finish_room(file: String, w: int) -> void:
+	var rows := _row_range()
+	var top := fy(rows.x + 6) - 16.0
+	var bottom := fy(rows.y - 3.5)
+	var spores := CPUParticles2D.new()
+	spores.name = "Esporos"
+	spores.set_script(load("res://scripts/world/pantano_spores.gd"))
+	own(spores, room)
+	spores.set("area", Rect2(0.0, top, cx(w), bottom - top))
+	finish(file, w, top, bottom)
+
+## Primeira e última linha do mapa da sala (lidas do arquivo).
+var _rows := Vector2i.ZERO
+func load_map(file: String) -> void:
+	super.load_map(file)
+	var lines := FileAccess.get_file_as_string(maps_dir + file).split("\n", false)
+	var r0 := int(lines[0].split(" ", false)[4])
+	_rows = Vector2i(r0, r0 + lines.size() - 2)
+
+func _row_range() -> Vector2i:
+	return _rows
+
+func _exists(scene: String) -> bool:
+	return ResourceLoader.exists(scene_path(scene))
+
+## Fecha com pedra as células de `rect` (porta para uma sala que ainda não existe).
+func _wall(rect: Rect2i) -> void:
+	for y in range(rect.position.y, rect.end.y):
+		for x in range(rect.position.x, rect.end.x):
+			layer.set_cell(Vector2i(x, y), 0, SOLID)
+
+## Porta da esquerda (chão na linha f) ou, se a sala de lá ainda não existe, pedra na abertura.
+func _door_left_or_wall(f: int, scene: String) -> void:
+	if _exists(scene):
+		door_left(f, scene)
+	else:
+		_wall(Rect2i(-6, f - 4, 6, 4))
+
+## Agrupa as células em trechos horizontais contínuos: [[início, largura], ...], por linha.
+func _runs(cells: Array) -> Array:
+	var list := cells.duplicate()
+	list.sort_custom(func(a: Vector2i, b: Vector2i) -> bool: return a.y < b.y or (a.y == b.y and a.x < b.x))
+	var runs: Array = []
+	var i := 0
+	while i < list.size():
+		var start: Vector2i = list[i]
+		var width := 1
+		while i + width < list.size() and list[i + width] == start + Vector2i(width, 0):
+			width += 1
+		runs.append([start, width])
+		i += width
+	return runs
+
+## Células de `chars` mais as de inimigo que ficam no meio delas (um Sapo dentro da água não parte o trecho).
+func _cells_with_enemies(chars: String) -> Array:
+	var base: Array = []
+	for ch: String in chars:
+		base.append_array(cells_of(ch))
+	var all := base.duplicate()
+	for ch: String in ENEMY_MARKS:
+		for c: Vector2i in cells_of(ch):
+			if base.has(c + Vector2i.LEFT) or base.has(c + Vector2i.RIGHT):
+				all.append(c)
+	return all
+
+## Lodo (`W`): um PantanoMud por trecho, na superfície (a 1ª linha de W), descendo até o fundo do buraco.
+func _place_mud() -> void:
+	var cells := cells_of("W")
+	var n := 0
+	for run: Array in _runs(cells):
+		var start: Vector2i = run[0]
+		if cells.has(start + Vector2i.UP):
+			continue # linha de baixo do mesmo poço
+		var depth := 1
+		while cells.has(start + Vector2i(0, depth)):
+			depth += 1
+		n += 1
+		var mud := Node2D.new()
+		mud.name = "Lodo%d" % n
+		mud.set_script(load("res://scripts/world/pantano_mud.gd"))
+		mud.position = Vector2(cx(start.x), fy(start.y))
+		own(mud, room)
+		mud.set("width_tiles", run[1])
+		mud.set("depth_tiles", depth)
+
+## Água rasa (`w`): só desenho, por cima do chão.
+func _place_water() -> void:
+	var n := 0
+	for run: Array in _runs(_cells_with_enemies("w")):
+		var start: Vector2i = run[0]
+		n += 1
+		var water := Node2D.new()
+		water.name = "Agua%d" % n
+		water.set_script(load("res://scripts/world/pantano_water.gd"))
+		water.position = Vector2(cx(start.x), fy(start.y + 1))
+		own(water, room.get_node("Decor"))
+		water.set("width_tiles", run[1])
+
+## Névoa (`,` e as bocas `v`): uma PantanoMist por trecho, 2 tiles de altura a partir do chão.
+func _place_mist() -> void:
+	var vents := cells_of("v")
+	var n := 0
+	for run: Array in _runs(_cells_with_enemies(",v")):
+		var start: Vector2i = run[0]
+		n += 1
+		var mist := Area2D.new()
+		mist.name = "Nevoa%d" % n
+		mist.set_script(load("res://scripts/world/pantano_mist.gd"))
+		mist.position = Vector2(cx(start.x), fy(start.y + 1))
+		own(mist, room)
+		mist.set("width_tiles", run[1])
+		var holes := PackedInt32Array()
+		for c: Vector2i in vents:
+			if c.y == start.y and c.x >= start.x and c.x < start.x + int(run[1]):
+				holes.append(c.x - start.x)
+		mist.set("vents", holes)
+
+## Os dois anéis (`2`, duas células uma em cima da outra): uma peça, com a origem no meio da de baixo.
+func _place_rings() -> void:
+	var cells := cells_of("2")
+	var n := 0
+	for c: Vector2i in cells:
+		if cells.has(c + Vector2i.DOWN):
+			continue
+		n += 1
+		var rings := Node2D.new()
+		rings.name = "AneisDoPuloDuplo%d" % n
+		rings.set_script(load("res://scripts/world/pantano_rings.gd"))
+		rings.position = Vector2(mx(c.x), fy(c.y) + 16.0)
+		own(rings, room.get_node("DecorBack"))
+
+## Parede lisa (`L`): sólida, com o mármore riscado por cima (só a Garra sobe). Uma por coluna contínua.
+func _smooth_walls() -> void:
+	var cells := cells_of("L")
+	for c: Vector2i in cells:
+		layer.set_cell(c, 0, SOLID)
+	var by_col: Array = []
+	for c: Vector2i in cells:
+		by_col.append(Vector2i(c.y, c.x)) # troca para agrupar por coluna
+	for run: Array in _runs(by_col):
+		var start: Vector2i = run[0]
+		smooth_wall(start.y, start.x, start.x + int(run[1]) - 1, MOSS)
+
+## A fonte do pátio (`F`): a única água limpa do Pântano. A água parada da Elowen vem dela (etapas 1–2).
+func _fountain() -> void:
+	var c: Vector2i = cells_of("F")[0]
+	inst("res://scenes/world/still_water.tscn", room.get_node("Items"), "Fonte", Vector2(mx(c.x), fy(c.y + 1)))
+
+## Inimigos do Pântano: só os que já têm cena (etapa 4 cria um por um).
+func _place_enemies() -> void:
+	var enemies := room.get_node("Enemies")
+	var kinds := [["f", "pantano_fungo.tscn", "Fungo"], ["s", "pantano_sapo.tscn", "Sapo"],
+		["u", "pantano_aluno.tscn", "Aluno"], ["t", "pantano_folhas.tscn", "Folhas"],
+		["E", "pantano_primeira.tscn", "PrimeiraDaTurma"], ["K", "pantano_rei.tscn", "Rei"]]
+	for k: Array in kinds:
+		var cells := cells_of(k[0])
+		if not ResourceLoader.exists(ENEMY + k[1]):
+			if not cells.is_empty():
+				print("  (", k[1], " ainda não existe: ", k[2], " fica de fora)")
+			continue
+		for i in cells.size():
+			var c: Vector2i = cells[i]
+			var node_name: String = k[2] if cells.size() == 1 else "%s%d" % [k[2], i + 1]
+			inst(ENEMY + k[1], enemies, node_name, Vector2(mx(c.x), fy(c.y + 1)))
+
+## Letreiro da área (AreaTitleTrigger) nas colunas c0..c1, do chão da linha floor_row até 4 acima.
+func area_title(c0: int, c1: int, floor_row: int, title: String, subtitle: String) -> void:
+	var a := Area2D.new()
+	a.name = "Letreiro"
+	a.set_script(load("res://scripts/world/area_title_trigger.gd"))
+	a.position = Vector2((cx(c0) + cx(c1 + 1)) / 2.0, fy(floor_row) - 64.0)
+	own(a, room)
+	a.set("title", title)
+	a.set("subtitle", subtitle)
+	var shape := CollisionShape2D.new()
+	shape.name = "CollisionShape2D"
+	var rect := RectangleShape2D.new()
+	rect.size = Vector2(cx(c1 + 1) - cx(c0), 128.0)
+	shape.shape = rect
+	own(shape, a)

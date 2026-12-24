@@ -9,6 +9,11 @@
 - **Segredos e caminhos:** porta de um lado só da Lagoa para a cripta da Torre (o círculo), Âncora escondida e Lasca de Eco no Canal, Último Eco no nicho da chaminé (Garra) e na cova sob a névoa (depois do Rei), armário das Três Batidas no dormitório, os dois anéis do Pulo Duplo no Charco.
 - `conferir_alcance.py` agora simula o pogo nos chapéus; a física do player é a mesma de 21/12.
 - **Prompts de arte e som:** `prompts_arte_pantano.md` (gerado por `tools/levels/pantano/gerar_prompts_arte.py`: materiais, fundo com o livro de pedra, peças, os seis inimigos com o Rei e a coroa solta, ícones e o Pulo Duplo nas três armas, cada um dizendo o que anexar) e a seção PA do `prompts_audio.md` (respiração, lodo, chapéus, inimigos, Rei e a música M7).
+- **Salas M1 a M4 jogáveis, com arte provisória** (a pedra das Ruínas tingida de musgo; névoa, lodo, água e anéis desenhados em código): Margem (letreiro "Pântano da Podridão / Margem"), Charco Raso, Academia Afundada (a fonte com a água parada da Elowen e a Escuta do banco) e Estufas de Esporos (a Âncora). Geradas por `tools/levels/build_pantano.gd`.
+- **A respiração funciona:** um relógio só para a área inteira (calmo 9 s, inspira 2 s, expira 4 s; não recomeça na porta). Ao inspirar, um som grave e os esporos do ar correm para o oeste; ao expirar, a névoa sobe 2 tiles das bocas. Dentro dela o 1º segundo é de graça e depois dói 46 a cada 1,2 s. Com a marca do Rei (`pantano_respiracao_parada`), para para sempre e os esporos caem como neve.
+- **O lodo podre:** 77 de dano (um golpe comum da F2) e volta ao último chão seguro, como os espinhos; não aceita pogo.
+- Ainda não entram: os inimigos (etapa 4, um por vez), as lápides, o lugar da Elowen e o Último Eco da chaminé (esperam o texto aprovado). As portas para a Torre (M5), o Brejo (M6) e o Vale ficam fechadas com pedra até essas salas existirem. Sons de inspirar, expirar e do lodo são provisórios (PA1–PA3).
+- Teste novo: `tests/pantano_rooms_check.gd`; o `anchor_safe_check` passa a olhar o Pântano.
 
 ### Escuta: parar para ouvir (23/12)
 - Em 11 lugares das quatro áreas, quem fica **parado por 2 segundos** ouve um pedaço de conversa que ficou ali. A música abaixa, entra um sussurro e as falas aparecem uma a uma. Andar, atacar ou apanhar corta; dá para ouvir de novo.

@@ -596,6 +596,15 @@ Roteiro e texto: `docs/01_game_design/roteiro_cutscenes.md`; prompts das artes: 
 - `scenes/world/test_level.tscn`
 - `scripts/world/test_level.gd` — conecta HUD ao player via `hud.connect_to_player(player)`
 
+### Pântano da Podridão (`feat/pantano`)
+- Gerador: `tools/levels/build_pantano.gd` (estende `level_builder.gd`; letras do Pântano tratadas nele: `W` lodo, `w` água, `,`/`v` névoa e bocas, `2` anéis, `L` lisa, `F` fonte, `z` Escuta; inimigos só se a cena existir; portas para salas que ainda não existem viram pedra). Cenas em `scenes/world/pantano/`. Arte provisória: `layer.modulate` musgo sobre a skin das Ruínas.
+- `PantanoBreath` (`scripts/world/pantano_breath.gd`, nó "Respiracao" em toda sala): relógio comum em `static var clock` (calmo 9 s, inspira 2 s, expira 4 s), sinal `phase_changed(phase)`, sons `pantano_inspira`/`pantano_expira`; `stop()` grava `pantano_respiracao_parada` (o Rei chama). `PantanoBreath.of(node)` acha o da sala.
+- `PantanoMist` (Area2D, Mask 1; origem no canto de baixo à esquerda, `width_tiles` × `height_tiles` 2): liga na expiração (ou sempre, com `always_on` até `until_flag`); `GRACE_TIME` 1 s e depois `CombatCalculator.enemy_damage(faixa, COMMON, 0,6)` (46 na F2) a cada 1,2 s, com `take_damage(…, true)` (sem tranco). Desenha as bocas (`vents`) e a névoa.
+- `PantanoMud extends Spikes` (`@tool`): área de dano abaixo da superfície (`depth_tiles`), PogoBox fora do grupo `pogo_obstacle` e sem layer (não aceita pogo); som `pantano_mud`.
+- Desenho só: `PantanoWater`, `PantanoRings` (os anéis do Pulo Duplo), `PantanoSpores` (`CPUParticles2D`: a `gravity` vira vento para o oeste na inspiração e neve com a marca do Rei).
+- `AudioManager.AMBIENCE[&"pantano"]` (provisório: vento das Ruínas + gotas da masmorra, música `pantano`).
+- Teste: `tests/pantano_rooms_check.gd`.
+
 ### Testes automáticos
 - `tests/room_transition_check.gd`: chão de tiles, plataforma one-way, troca de sala (valores do player), morte em outra sala, sombra, veio coletado, Âncora, continuar e save antigo. Rodar na raiz do projeto:
   `godot --headless --path . -s res://tests/room_transition_check.gd` (sai com o número de falhas). Faz backup do save e devolve no fim.

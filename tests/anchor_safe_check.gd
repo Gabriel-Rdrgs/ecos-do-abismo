@@ -5,7 +5,7 @@ extends SceneTree
 ## Em toda sala com Âncora e inimigos: o player fica parado de cada lado dela por 40 s de jogo (acelerado) e nada o acerta nem mira nele.
 ## Sem tipos do jogo que citam o GameManager (ver room_transition_check.gd).
 
-const AREAS := ["ruinas", "santuario", "vila", "cavernas"]
+const AREAS := ["ruinas", "santuario", "vila", "cavernas", "pantano"]
 const SIDE := 80.0
 const STAY := 40.0
 const SPEED := 5 # acelera o relógio e a física juntos: cada passo da física continua com 1/60 s

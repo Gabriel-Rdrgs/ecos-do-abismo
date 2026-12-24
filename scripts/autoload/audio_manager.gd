@@ -63,6 +63,13 @@ const AMBIENCE: Dictionary = {
 		"bed": "res://assets/audio/ambience/masmorra_loop.ogg", "bed_volume": 4.0,
 		"music": &"cavernas",
 	},
+	## Pântano da Podridão (feat/pantano): o vento baixo e as gotas da masmorra por enquanto (o leito do brejo,
+	## PA7, ainda não foi gerado). Música própria (M5, dev): "Beneath the Dripping Bough".
+	&"pantano": {
+		"loop": "amb_ruinas",
+		"bed": "res://assets/audio/ambience/masmorra_loop.ogg", "bed_volume": 2.0,
+		"music": &"pantano",
+	},
 }
 ## Músicas em laço: id -> { file (.ogg), volume (dB), loop_offset (s: para onde o laço volta), loop (falso = uma vez) }.
 ## Origem e licença em CREDITS.md. A das Ruínas fica baixa: o vento e os sons vêm na frente.
@@ -332,6 +339,10 @@ const SOUNDS: Dictionary = {
 	&"axe_heavy_swing": { "files": ["axe_heavy_swing"], "volume": -3.0, "pitch": 0.04 },
 	&"axe_hit": { "files": ["axe_hit_1", "axe_hit_2"], "volume": -2.0, "pitch": 0.06, "gap": 0.04 },
 	&"axe_heavy_hit": { "files": ["axe_heavy_hit"], "volume": -2.0, "pitch": 0.04 },
+	# Pântano (feat/pantano): provisórios até os prompts PA1–PA3 (prompts_audio.md) chegarem
+	&"pantano_inspira": { "files": ["cine_whoosh"], "volume": -12.0, "pitch": 0.03 }, # PA1: a respiração do Rei
+	&"pantano_expira": { "files": ["cine_rumble"], "volume": -18.0, "pitch": 0.03 }, # PA2
+	&"pantano_mud": { "files": ["rec_rubble_1", "rec_rubble_2"], "volume": -8.0, "pitch": 0.1 }, # PA3: caiu no lodo
 }
 
 var _streams: Dictionary = {} # id -> Array[AudioStream]

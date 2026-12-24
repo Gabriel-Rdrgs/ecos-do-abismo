@@ -3643,3 +3643,7 @@ msgstr "Did the canal keeper leave?"
 
 msgid "Mora aí. Do outro lado da pedra."
 msgstr "Still lives there. On the other side of the stone."
+
+# Pântano (feat/pantano): letreiro da M1
+msgid "Margem"
+msgstr "The Shore"
