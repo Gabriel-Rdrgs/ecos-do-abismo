@@ -1,4 +1,4 @@
-# Prompts de arte: Vale dos Colossos, salas C1 e C2
+# Prompts de arte: Vale dos Colossos, salas C1, C2 e C3
 
 > Pedido do dev em 23/12: gerar a arte enquanto as salas são construídas. Este arquivo é **gerado**: para mudar um prompt, edite
 > `tools/art/gen_prompts_vale.py` e rode de novo. Layout: `docs/01_game_design/layout_vale.md`; inimigos: `inimigos_vale.md`.
@@ -10,7 +10,11 @@
 - Salve em `assets/source/vale/` com o nome indicado, ou me mande aqui aos poucos. **⭐ = faça primeiro.**
 - Se vier com o número errado de quadros, gere de novo numa conversa nova.
 
-**Faltam:** a Gralha (G1 a G5) e o Carniceiro (C1 a C10). Comece pelas referências, G1 e C1.
+**O que gerar agora:** a sala C3, blocos 7 a 9 (SG, EC e PA). Comece por SG1, SG3, SG4, SG5, PA1 e PA2: com elas o Cerco das costelas fica com a cara dele.
+
+**Vale refazer (♻️):** VZ3 (a mesma perna veio na frente nas duas metades) e C3, o andar do Carniceiro (as patas de trás não se mexem; o prompt foi reescrito).
+
+**Ainda sem prompt:** o Sedento, o chefe Veloz, o Gorm e o Titã. Saem quando a sala de cada um for a próxima.
 
 **Cores que são regra do jogo:** teal = eco, ou o brilho de um golpe que dá para aparar; laranja = não dá para aparar, ou perigo.
 
@@ -22,7 +26,7 @@
 |---|---|---|---|
 | ✅ | VZ1 | Referência do Colosso Veloz ⭐ | a corrida que cruza o fundo; depois, o chefe |
 | ✅ | VZ2 | Corrida, primeira metade ⭐ | a Passada, quadros 1 a 3 (laço de 6) |
-| ✅ | VZ3 | Corrida, segunda metade ⭐ | a Passada, quadros 4 a 6 |
+| ♻️ | VZ3 | Corrida, segunda metade ⭐ | a Passada, quadros 4 a 6 |
 | ✅ | VP1 | A pegada ⭐ | C1 e C2, no chão: apagada, acesa e gasta |
 | ✅ | VP2 | A pedra que rola ⭐ | C2 e C6: o perigo da área |
 | ✅ | P1 | A mão fechada ⭐ | C2: a parede de onde vêm as três batidas |
@@ -39,21 +43,38 @@
 | ✅ | F4 | Fundo: perto | logo atrás do jogador |
 | ✅ | F0 | Céu ⭐ | o primeiro céu aberto do jogo |
 | ✅ | F5 | Frente | silhuetas perto da câmera |
-| ☐ | G1 | Referência da Gralha de Cal ⭐ | C1 e C6 |
-| ☐ | G2 | Pousada | laço, antes de notar o jogador |
-| ☐ | G3 | Voar ⭐ | laço |
-| ☐ | G4 | Mergulho: aviso e golpe ⭐ | 1–2 aviso (0,5 s), 3–4 mergulho |
-| ☐ | G5 | Dano e morte | 1 dano; 2–5 morte |
-| ☐ | C1 | Referência do Carniceiro de Pedra ⭐ | C2 e C3 |
-| ☐ | C2 | Roendo e parado | laço, antes de notar o jogador |
-| ☐ | C3 | Andar ⭐ | laço |
-| ☐ | C4 | Duas mordidas rápidas ⭐ | 1 aviso; 2 mordida; 3 aviso; 4 mordida |
-| ☐ | C5 | A pausa: rosna ⭐ | laço de 0,7 s, entre a segunda e a terceira mordida |
-| ☐ | C6 | A terceira mordida ⭐ | 1–2 aviso; 3–4 golpe |
-| ☐ | C7 | Levou golpe | uma vez |
-| ☐ | C8 | Postura quebrada | 1–2 uma vez, 3–4 laço |
-| ☐ | C9 | Golpe de misericórdia: cai e levanta | 1–3 cai, 4–6 levanta |
-| ☐ | C10 | Morte | uma vez |
+| ✅ | G1 | Referência da Gralha de Cal ⭐ | C1 e C6 |
+| ✅ | G2 | Pousada | laço, antes de notar o jogador |
+| ✅ | G3 | Voar ⭐ | laço |
+| ✅ | G4 | Mergulho: aviso e golpe ⭐ | 1–2 aviso (0,5 s), 3–4 mergulho |
+| ✅ | G5 | Dano e morte | 1 dano; 2–5 morte |
+| ✅ | C1 | Referência do Carniceiro de Pedra ⭐ | C2 e C3 |
+| ✅ | C2 | Roendo e parado | laço, antes de notar o jogador |
+| ♻️ | C3 | Andar ⭐ | laço |
+| ✅ | C4 | Duas mordidas rápidas ⭐ | 1 aviso; 2 mordida; 3 aviso; 4 mordida |
+| ✅ | C5 | A pausa: rosna ⭐ | laço de 0,7 s, entre a segunda e a terceira mordida |
+| ✅ | C6 | A terceira mordida ⭐ | 1–2 aviso; 3–4 golpe |
+| ✅ | C7 | Levou golpe | uma vez |
+| ✅ | C8 | Postura quebrada | 1–2 uma vez, 3–4 laço |
+| ✅ | C9 | Golpe de misericórdia: cai e levanta | 1–3 cai, 4–6 levanta |
+| ✅ | C10 | Morte | uma vez |
+| ☐ | SG1 | Referência do Seguidor ⭐ | C3 e o Cerco |
+| ☐ | SG2 | Parado | laço, antes de notar o jogador |
+| ☐ | SG3 | Aviso: raspa o pé ⭐ | 0,6 s: 1 agacha; 2–3 raspa três vezes |
+| ☐ | SG4 | Corrida ⭐ | o golpe, laço |
+| ☐ | SG5 | Bate na parede e fica tonto ⭐ | 1–2 uma vez; 3–4 laço de 1,5 s |
+| ☐ | SG6 | Levou golpe | uma vez |
+| ☐ | SG7 | Golpe de misericórdia: cai e levanta | 1–3 cai, 4–6 levanta |
+| ☐ | SG8 | Morte | uma vez |
+| ☐ | EC1 | Referência do Eco de Colosso ⭐ | C3, embaixo, à esquerda |
+| ☐ | EC2 | O gesto ⭐ | laço lento: não ataca até levar um golpe |
+| ☐ | EC3 | O braço ⭐ | 1–2 aviso de 0,9 s; 3–4 golpe |
+| ☐ | EC4 | Postura quebrada | 1–2 uma vez; 3–4 laço |
+| ☐ | EC5 | O fim do gesto | uma vez: solta o teto devagar |
+| ☐ | PA1 | A costela que vira ponte ⭐ | C3: cai e fecha o vão de 14 |
+| ☐ | PA2 | As costelas do Cerco ⭐ | C3: descem e fecham os dois lados durante as ondas |
+| ☐ | PA3 | Decoração do peito | C3, dentro do peito |
+| ☐ | PA4 | Fundo: dentro do peito ⭐ | C3, atrás da parte de baixo |
 
 ---
 
@@ -621,12 +642,12 @@ Lighting: soft overcast daylight from the upper left. Seen exactly from the side
 THE CHARACTER (keep identical in every image): the "Stone Scavenger", a low, WIDE four-legged beast that gnaws the bodies of fallen giants. Silhouette of a hyena crossed with a badger: huge head and jaw, massive shoulders, back sloping down to small hindquarters. Hide of cracked grey-green stone plates over dark sinew, pale dust on its back. Jaw full of broad flat millstone teeth, with small crumbs of dull AMBER stuck between them. Tiny dark eyes with NO glow. Hungry and patient, not a monster from hell, no horns, no spikes.
 
 Using the attached reference image (same character, same scale, same ground line), create a horizontal sprite strip of 6 frames, pure side view facing RIGHT:
-Frame 1: heavy walk, right front paw forward.
-Frame 2: weight moving over it, head low.
-Frame 3: passing pose.
-Frame 4: left front paw forward.
-Frame 5: weight moving over it, head low.
-Frame 6: passing pose (loops with frame 1).
+Frame 1: NEAR front leg reaching far forward, NEAR hind leg stretched far BACK; FAR front leg back, FAR hind leg forward under the belly.
+Frame 2: weight on the near front leg; the FAR hind paw is down, the NEAR hind paw lifts off the ground, knee bent.
+Frame 3: passing pose: near front leg vertical; the NEAR hind leg swings forward under the belly, paw in the air; far front paw in the air.
+Frame 4: the opposite of frame 1: FAR front leg reaching forward, FAR hind leg stretched back; NEAR front leg back, NEAR hind leg forward under the belly.
+Frame 5: the opposite of frame 2: weight on the far front leg, the FAR hind paw lifts off the ground.
+Frame 6: the opposite of frame 3: near front paw in the air, far hind leg swinging forward (loops with frame 1).
 FRAME RULES: exactly 6 frames, each 640x512 (strip total 3840x512), left to right with no gaps and no borders. The beast is about 260 px tall and 420 px long when standing. Its feet stand on the SAME ground line in every frame, 40 px above the bottom edge, and the body stays horizontally centered. No part of the character may touch or cross the edge of its frame. Same scale in every frame. Flat solid magenta (#FF00FF) background, perfectly flat, no shadow or glow on it. No text, no labels, no border, no ground shadow, no frame numbers, no motion lines, no slash trails, no dust (the game draws its own).
 ```
 
@@ -780,4 +801,375 @@ Frame 2: falling on its side, the stone plates cracking apart.
 Frame 3: a broken heap, small crumbs of dull amber rolling out of the jaw.
 Frame 4: only grey rubble with three crumbs of amber.
 FRAME RULES: exactly 4 frames, each 640x512 (strip total 2560x512), left to right with no gaps and no borders. The beast is about 260 px tall and 420 px long when standing. Its feet stand on the SAME ground line in every frame, 40 px above the bottom edge, and the body stays horizontally centered. No part of the character may touch or cross the edge of its frame. Same scale in every frame. Flat solid magenta (#FF00FF) background, perfectly flat, no shadow or glow on it. No text, no labels, no border, no ground shadow, no frame numbers, no motion lines, no slash trails, no dust (the game draws its own).
+```
+
+---
+
+## 7. Seguidor
+
+Sala C3. O nome da perna (NEAR = de perto, FAR = de longe) está em cada quadro da corrida: confira se elas trocam.
+
+### SG1. Referência do Seguidor ⭐: `seguidor_referencia.png`
+
+No jogo: C3 e o Cerco.
+**Anexe:** 1. `assets/source/oco_referencia_01.jpg` · 2. `assets/source/vale/veloz_referencia.jpg`
+
+```
+STYLE GUIDE — "Ecos do Abismo", a 2D side-scrolling dark fantasy metroidvania (Soulsvania).
+Mood: ruin, melancholy, vastness, silence after something enormous fell. NOT clean medieval fantasy, NOT cartoonish, NOT anime.
+Rendering: stylized hand-painted 2D game art, crisp readable silhouettes, soft cel-like shading, subtle texture, thin dark outline. No photorealism, no 3D render look, no pixel art.
+Palette: pale grey-green stone, bone white, dry pale grass, cold greys, worn gold only as thin metal trim. Accent ONLY where asked: spectral teal (echo light).
+Lighting: soft overcast daylight from the upper left. Seen exactly from the side (no perspective, no top view).
+
+THE CHARACTER (keep identical in every image): the "Follower", a hollow apprentice of a running giant, human-sized. VERY thin and tall, the whole body leaning forward as if it were always about to fall into a run; long legs, short torso. Grey dry skin, an old short running robe in pale bone cloth with one thin worn gold trim, torn at the knees and stiff with dust, strips of cloth trailing from the shoulders. The feet are worn down to bare bone. The face is hidden by a plain cracked stone mask with two empty eye holes and NO glow. Exhausted and obedient, not aggressive. No weapon.
+
+IMAGE 1 is another enemy of this game: use it only for rendering style, outline and human scale. IMAGE 2 is the giant he follows: use it only for the cut of the robe and the gold trim. He is NOT made of light.
+Create a 2D game character reference sheet of the "Follower", the SAME character three times side by side, same scale, feet on the same baseline: 1) standing, leaning forward, side view facing RIGHT; 2) full sprint, side view facing RIGHT; 3) the first pose as a flat dark silhouette only.
+Canvas 1920x640, the character about 480 px tall. Flat solid magenta (#FF00FF) background, perfectly flat, no shadow or glow on it. No text, no labels, no border, no ground shadow.
+```
+
+### SG2. Parado: `seguidor_parado_tira.png`
+
+No jogo: laço, antes de notar o jogador.
+**Anexe:** 1. `seguidor_referencia.png` · 2. uma tira já aprovada dele, da 3ª imagem em diante
+
+```
+STYLE GUIDE — "Ecos do Abismo", a 2D side-scrolling dark fantasy metroidvania (Soulsvania).
+Mood: ruin, melancholy, vastness, silence after something enormous fell. NOT clean medieval fantasy, NOT cartoonish, NOT anime.
+Rendering: stylized hand-painted 2D game art, crisp readable silhouettes, soft cel-like shading, subtle texture, thin dark outline. No photorealism, no 3D render look, no pixel art.
+Palette: pale grey-green stone, bone white, dry pale grass, cold greys, worn gold only as thin metal trim. Accent ONLY where asked: spectral teal (echo light).
+Lighting: soft overcast daylight from the upper left. Seen exactly from the side (no perspective, no top view).
+
+THE CHARACTER (keep identical in every image): the "Follower", a hollow apprentice of a running giant, human-sized. VERY thin and tall, the whole body leaning forward as if it were always about to fall into a run; long legs, short torso. Grey dry skin, an old short running robe in pale bone cloth with one thin worn gold trim, torn at the knees and stiff with dust, strips of cloth trailing from the shoulders. The feet are worn down to bare bone. The face is hidden by a plain cracked stone mask with two empty eye holes and NO glow. Exhausted and obedient, not aggressive. No weapon.
+
+Using the attached reference image (same character, same scale, same ground line), create a horizontal sprite strip of 4 frames, pure side view facing RIGHT:
+Frame 1: standing, leaning forward, arms hanging, weight on the near foot.
+Frame 2: the same, chest a little lower as if out of breath.
+Frame 3: the same, weight on the far foot.
+Frame 4: the same as frame 2 on the far foot (loops with frame 1).
+FRAME RULES: exactly 4 frames, each 512x512 (strip total 2048x512), left to right with no gaps and no borders. The character is about 380 px tall. The feet stand on the SAME ground line in every frame, 40 px above the bottom edge, and the hips stay horizontally centered. No part of the character may touch or cross the edge of its frame. Same scale in every frame. Flat solid magenta (#FF00FF) background, perfectly flat, no shadow or glow on it. No text, no labels, no border, no ground shadow, no frame numbers, no motion lines, no slash trails, no dust (the game draws its own).
+```
+
+### SG3. Aviso: raspa o pé ⭐: `seguidor_aviso_tira.png`
+
+No jogo: 0,6 s: 1 agacha; 2–3 raspa três vezes.
+**Anexe:** 1. `seguidor_referencia.png` · 2. uma tira já aprovada dele, da 3ª imagem em diante
+
+```
+STYLE GUIDE — "Ecos do Abismo", a 2D side-scrolling dark fantasy metroidvania (Soulsvania).
+Mood: ruin, melancholy, vastness, silence after something enormous fell. NOT clean medieval fantasy, NOT cartoonish, NOT anime.
+Rendering: stylized hand-painted 2D game art, crisp readable silhouettes, soft cel-like shading, subtle texture, thin dark outline. No photorealism, no 3D render look, no pixel art.
+Palette: pale grey-green stone, bone white, dry pale grass, cold greys, worn gold only as thin metal trim. Accent ONLY where asked: spectral teal (echo light).
+Lighting: soft overcast daylight from the upper left. Seen exactly from the side (no perspective, no top view).
+
+THE CHARACTER (keep identical in every image): the "Follower", a hollow apprentice of a running giant, human-sized. VERY thin and tall, the whole body leaning forward as if it were always about to fall into a run; long legs, short torso. Grey dry skin, an old short running robe in pale bone cloth with one thin worn gold trim, torn at the knees and stiff with dust, strips of cloth trailing from the shoulders. The feet are worn down to bare bone. The face is hidden by a plain cracked stone mask with two empty eye holes and NO glow. Exhausted and obedient, not aggressive. No weapon.
+
+Using the attached reference image (same character, same scale, same ground line), create a horizontal sprite strip of 3 frames, pure side view facing RIGHT:
+Frame 1: crouching low like a sprinter, both hands almost touching the ground, a thin ORANGE rim of light on the bare foot bones (danger cue).
+Frame 2: the same crouch, the NEAR foot scraping BACK along the ground, same orange rim.
+Frame 3: the same crouch, the near foot brought FORWARD again, same orange rim.
+FRAME RULES: exactly 3 frames, each 512x512 (strip total 1536x512), left to right with no gaps and no borders. The character is about 380 px tall. The feet stand on the SAME ground line in every frame, 40 px above the bottom edge, and the hips stay horizontally centered. No part of the character may touch or cross the edge of its frame. Same scale in every frame. Flat solid magenta (#FF00FF) background, perfectly flat, no shadow or glow on it. No text, no labels, no border, no ground shadow, no frame numbers, no motion lines, no slash trails, no dust (the game draws its own).
+```
+
+### SG4. Corrida ⭐: `seguidor_corrida_tira.png`
+
+No jogo: o golpe, laço.
+**Anexe:** 1. `seguidor_referencia.png` · 2. uma tira já aprovada dele, da 3ª imagem em diante
+
+```
+STYLE GUIDE — "Ecos do Abismo", a 2D side-scrolling dark fantasy metroidvania (Soulsvania).
+Mood: ruin, melancholy, vastness, silence after something enormous fell. NOT clean medieval fantasy, NOT cartoonish, NOT anime.
+Rendering: stylized hand-painted 2D game art, crisp readable silhouettes, soft cel-like shading, subtle texture, thin dark outline. No photorealism, no 3D render look, no pixel art.
+Palette: pale grey-green stone, bone white, dry pale grass, cold greys, worn gold only as thin metal trim. Accent ONLY where asked: spectral teal (echo light).
+Lighting: soft overcast daylight from the upper left. Seen exactly from the side (no perspective, no top view).
+
+THE CHARACTER (keep identical in every image): the "Follower", a hollow apprentice of a running giant, human-sized. VERY thin and tall, the whole body leaning forward as if it were always about to fall into a run; long legs, short torso. Grey dry skin, an old short running robe in pale bone cloth with one thin worn gold trim, torn at the knees and stiff with dust, strips of cloth trailing from the shoulders. The feet are worn down to bare bone. The face is hidden by a plain cracked stone mask with two empty eye holes and NO glow. Exhausted and obedient, not aggressive. No weapon.
+
+Using the attached reference image (same character, same scale, same ground line), create a horizontal sprite strip of 6 frames, pure side view facing RIGHT:
+Frame 1: contact: NEAR leg stretched far forward, FAR leg stretched far back, body leaning 45 degrees.
+Frame 2: NEAR leg bent under the body carrying the weight, FAR knee passing it.
+Frame 3: push-off: NEAR leg stretched far back, FAR knee high in front, both feet off the ground.
+Frame 4: the opposite of frame 1: FAR leg stretched far forward, NEAR leg stretched far back.
+Frame 5: the opposite of frame 2: FAR leg carrying the weight, NEAR knee passing it.
+Frame 6: the opposite of frame 3: FAR leg stretched far back, NEAR knee high in front, both feet off the ground (loops with frame 1).
+FRAME RULES: exactly 6 frames, each 512x512 (strip total 3072x512), left to right with no gaps and no borders. The character is about 380 px tall. The feet stand on the SAME ground line in every frame, 40 px above the bottom edge, and the hips stay horizontally centered. Check that the near leg and the far leg really swap places between frames 1-3 and 4-6. No part of the character may touch or cross the edge of its frame. Same scale in every frame. Flat solid magenta (#FF00FF) background, perfectly flat, no shadow or glow on it. No text, no labels, no border, no ground shadow, no frame numbers, no motion lines, no slash trails, no dust (the game draws its own).
+```
+
+### SG5. Bate na parede e fica tonto ⭐: `seguidor_tonto_tira.png`
+
+No jogo: 1–2 uma vez; 3–4 laço de 1,5 s.
+**Anexe:** 1. `seguidor_referencia.png` · 2. uma tira já aprovada dele, da 3ª imagem em diante
+
+```
+STYLE GUIDE — "Ecos do Abismo", a 2D side-scrolling dark fantasy metroidvania (Soulsvania).
+Mood: ruin, melancholy, vastness, silence after something enormous fell. NOT clean medieval fantasy, NOT cartoonish, NOT anime.
+Rendering: stylized hand-painted 2D game art, crisp readable silhouettes, soft cel-like shading, subtle texture, thin dark outline. No photorealism, no 3D render look, no pixel art.
+Palette: pale grey-green stone, bone white, dry pale grass, cold greys, worn gold only as thin metal trim. Accent ONLY where asked: spectral teal (echo light).
+Lighting: soft overcast daylight from the upper left. Seen exactly from the side (no perspective, no top view).
+
+THE CHARACTER (keep identical in every image): the "Follower", a hollow apprentice of a running giant, human-sized. VERY thin and tall, the whole body leaning forward as if it were always about to fall into a run; long legs, short torso. Grey dry skin, an old short running robe in pale bone cloth with one thin worn gold trim, torn at the knees and stiff with dust, strips of cloth trailing from the shoulders. The feet are worn down to bare bone. The face is hidden by a plain cracked stone mask with two empty eye holes and NO glow. Exhausted and obedient, not aggressive. No weapon.
+
+Using the attached reference image (same character, same scale, same ground line), create a horizontal sprite strip of 4 frames, pure side view facing RIGHT:
+Frame 1: body crushed forward against an INVISIBLE vertical wall on his right, mask turned aside, arms flat against it (do not draw the wall).
+Frame 2: thrown one step back, arms open, head back.
+Frame 3: standing bent over, hands on the knees, head swaying to the left.
+Frame 4: the same, head swaying to the right (loops with frame 3).
+FRAME RULES: exactly 4 frames, each 512x512 (strip total 2048x512), left to right with no gaps and no borders. The character is about 380 px tall. The feet stand on the SAME ground line in every frame, 40 px above the bottom edge, and the hips stay horizontally centered. No part of the character may touch or cross the edge of its frame. Same scale in every frame. Flat solid magenta (#FF00FF) background, perfectly flat, no shadow or glow on it. No text, no labels, no border, no ground shadow, no frame numbers, no motion lines, no slash trails, no dust (the game draws its own).
+```
+
+### SG6. Levou golpe: `seguidor_dano_tira.png`
+
+No jogo: uma vez.
+**Anexe:** 1. `seguidor_referencia.png` · 2. uma tira já aprovada dele, da 3ª imagem em diante
+
+```
+STYLE GUIDE — "Ecos do Abismo", a 2D side-scrolling dark fantasy metroidvania (Soulsvania).
+Mood: ruin, melancholy, vastness, silence after something enormous fell. NOT clean medieval fantasy, NOT cartoonish, NOT anime.
+Rendering: stylized hand-painted 2D game art, crisp readable silhouettes, soft cel-like shading, subtle texture, thin dark outline. No photorealism, no 3D render look, no pixel art.
+Palette: pale grey-green stone, bone white, dry pale grass, cold greys, worn gold only as thin metal trim. Accent ONLY where asked: spectral teal (echo light).
+Lighting: soft overcast daylight from the upper left. Seen exactly from the side (no perspective, no top view).
+
+THE CHARACTER (keep identical in every image): the "Follower", a hollow apprentice of a running giant, human-sized. VERY thin and tall, the whole body leaning forward as if it were always about to fall into a run; long legs, short torso. Grey dry skin, an old short running robe in pale bone cloth with one thin worn gold trim, torn at the knees and stiff with dust, strips of cloth trailing from the shoulders. The feet are worn down to bare bone. The face is hidden by a plain cracked stone mask with two empty eye holes and NO glow. Exhausted and obedient, not aggressive. No weapon.
+
+Using the attached reference image (same character, same scale, same ground line), create a horizontal sprite strip of 2 frames, pure side view facing RIGHT:
+Frame 1: shoulder knocked back, head turned aside.
+Frame 2: leaning forward again.
+FRAME RULES: exactly 2 frames, each 512x512 (strip total 1024x512), left to right with no gaps and no borders. The character is about 380 px tall. The feet stand on the SAME ground line in every frame, 40 px above the bottom edge, and the hips stay horizontally centered. No part of the character may touch or cross the edge of its frame. Same scale in every frame. Flat solid magenta (#FF00FF) background, perfectly flat, no shadow or glow on it. No text, no labels, no border, no ground shadow, no frame numbers, no motion lines, no slash trails, no dust (the game draws its own).
+```
+
+### SG7. Golpe de misericórdia: cai e levanta: `seguidor_misericordia_tira.png`
+
+No jogo: 1–3 cai, 4–6 levanta.
+**Anexe:** 1. `seguidor_referencia.png` · 2. uma tira já aprovada dele, da 3ª imagem em diante
+
+```
+STYLE GUIDE — "Ecos do Abismo", a 2D side-scrolling dark fantasy metroidvania (Soulsvania).
+Mood: ruin, melancholy, vastness, silence after something enormous fell. NOT clean medieval fantasy, NOT cartoonish, NOT anime.
+Rendering: stylized hand-painted 2D game art, crisp readable silhouettes, soft cel-like shading, subtle texture, thin dark outline. No photorealism, no 3D render look, no pixel art.
+Palette: pale grey-green stone, bone white, dry pale grass, cold greys, worn gold only as thin metal trim. Accent ONLY where asked: spectral teal (echo light).
+Lighting: soft overcast daylight from the upper left. Seen exactly from the side (no perspective, no top view).
+
+THE CHARACTER (keep identical in every image): the "Follower", a hollow apprentice of a running giant, human-sized. VERY thin and tall, the whole body leaning forward as if it were always about to fall into a run; long legs, short torso. Grey dry skin, an old short running robe in pale bone cloth with one thin worn gold trim, torn at the knees and stiff with dust, strips of cloth trailing from the shoulders. The feet are worn down to bare bone. The face is hidden by a plain cracked stone mask with two empty eye holes and NO glow. Exhausted and obedient, not aggressive. No weapon.
+
+Using the attached reference image (same character, same scale, same ground line), create a horizontal sprite strip of 6 frames, pure side view facing RIGHT:
+Frame 1: struck in the chest, back arched.
+Frame 2: falling to his knees.
+Frame 3: lying on his side, still.
+Frame 4: lying on his side, one foot still moving as if running.
+Frame 5: pushing up on both hands.
+Frame 6: standing low, one hand on the ground.
+FRAME RULES: exactly 6 frames, each 640x512 (strip total 3840x512), left to right with no gaps and no borders. The character is about 380 px tall. The feet stand on the SAME ground line in every frame, 40 px above the bottom edge, and the hips stay horizontally centered. No part of the character may touch or cross the edge of its frame. Same scale in every frame. Flat solid magenta (#FF00FF) background, perfectly flat, no shadow or glow on it. No text, no labels, no border, no ground shadow, no frame numbers, no motion lines, no slash trails, no dust (the game draws its own).
+```
+
+### SG8. Morte: `seguidor_morte_tira.png`
+
+No jogo: uma vez.
+**Anexe:** 1. `seguidor_referencia.png` · 2. uma tira já aprovada dele, da 3ª imagem em diante
+
+```
+STYLE GUIDE — "Ecos do Abismo", a 2D side-scrolling dark fantasy metroidvania (Soulsvania).
+Mood: ruin, melancholy, vastness, silence after something enormous fell. NOT clean medieval fantasy, NOT cartoonish, NOT anime.
+Rendering: stylized hand-painted 2D game art, crisp readable silhouettes, soft cel-like shading, subtle texture, thin dark outline. No photorealism, no 3D render look, no pixel art.
+Palette: pale grey-green stone, bone white, dry pale grass, cold greys, worn gold only as thin metal trim. Accent ONLY where asked: spectral teal (echo light).
+Lighting: soft overcast daylight from the upper left. Seen exactly from the side (no perspective, no top view).
+
+THE CHARACTER (keep identical in every image): the "Follower", a hollow apprentice of a running giant, human-sized. VERY thin and tall, the whole body leaning forward as if it were always about to fall into a run; long legs, short torso. Grey dry skin, an old short running robe in pale bone cloth with one thin worn gold trim, torn at the knees and stiff with dust, strips of cloth trailing from the shoulders. The feet are worn down to bare bone. The face is hidden by a plain cracked stone mask with two empty eye holes and NO glow. Exhausted and obedient, not aggressive. No weapon.
+
+Using the attached reference image (same character, same scale, same ground line), create a horizontal sprite strip of 4 frames, pure side view facing RIGHT:
+Frame 1: one last step, leg giving way.
+Frame 2: falling forward, arms loose.
+Frame 3: lying face down, one arm stretched ahead.
+Frame 4: only the empty robe and the broken stone mask in the dust.
+FRAME RULES: exactly 4 frames, each 640x512 (strip total 2560x512), left to right with no gaps and no borders. The character is about 380 px tall. The feet stand on the SAME ground line in every frame, 40 px above the bottom edge, and the hips stay horizontally centered. No part of the character may touch or cross the edge of its frame. Same scale in every frame. Flat solid magenta (#FF00FF) background, perfectly flat, no shadow or glow on it. No text, no labels, no border, no ground shadow, no frame numbers, no motion lines, no slash trails, no dust (the game draws its own).
+```
+
+---
+
+## 8. Eco de Colosso
+
+Sala C3.
+
+### EC1. Referência do Eco de Colosso ⭐: `eco_colosso_referencia.png`
+
+No jogo: C3, embaixo, à esquerda.
+**Anexe:** 1. `assets/source/vale/vale_fundo_c2_colossos.jpg` · 2. `assets/source/vale/veloz_referencia.jpg`
+
+```
+STYLE GUIDE — "Ecos do Abismo", a 2D side-scrolling dark fantasy metroidvania (Soulsvania).
+Mood: ruin, melancholy, vastness, silence after something enormous fell. NOT clean medieval fantasy, NOT cartoonish, NOT anime.
+Rendering: stylized hand-painted 2D game art, crisp readable silhouettes, soft cel-like shading, subtle texture, thin dark outline. No photorealism, no 3D render look, no pixel art.
+Palette: pale grey-green stone, bone white, dry pale grass, cold greys, worn gold only as thin metal trim. Accent ONLY where asked: spectral teal (echo light).
+Lighting: soft overcast daylight from the upper left. Seen exactly from the side (no perspective, no top view).
+
+THE CHARACTER (keep identical in every image): the "Colossus Echo", the memory of a fallen giant: ONLY a torso, a bowed hooded head and ONE huge arm, rising out of the ground; no legs, no second arm (the other shoulder dissolves into light). Same people as the attached stone Colossi: hooded robe with thin gold trim, broad shoulder plate, big blunt fingers. Made of FADED, tired translucent teal-grey light, brighter at the outline, almost empty inside. The inside of the hood is empty.
+
+IMAGE 1 shows the stone Colossi: use it for the hood, robe, shoulder plate and proportions. IMAGE 2 shows how echoes of light are painted in this game: use it for the light, but this one is older and more faded.
+Create a 2D game character reference sheet of the "Colossus Echo", the SAME character twice side by side, same scale, side view facing RIGHT, same ground line: 1) the arm raised straight up, open palm turned to the sky, holding up a ceiling that is no longer there; 2) the arm resting on the ground, palm down.
+Canvas 1536x768, the echo about 640 px tall in the first pose. Flat solid magenta (#FF00FF) background, perfectly flat, no shadow or glow on it. No text, no labels, no border, no ground shadow.
+```
+
+### EC2. O gesto ⭐: `eco_colosso_gesto_tira.png`
+
+No jogo: laço lento: não ataca até levar um golpe.
+**Anexe:** 1. `eco_colosso_referencia.png` · 2. uma tira já aprovada dele, da 3ª imagem em diante
+
+```
+STYLE GUIDE — "Ecos do Abismo", a 2D side-scrolling dark fantasy metroidvania (Soulsvania).
+Mood: ruin, melancholy, vastness, silence after something enormous fell. NOT clean medieval fantasy, NOT cartoonish, NOT anime.
+Rendering: stylized hand-painted 2D game art, crisp readable silhouettes, soft cel-like shading, subtle texture, thin dark outline. No photorealism, no 3D render look, no pixel art.
+Palette: pale grey-green stone, bone white, dry pale grass, cold greys, worn gold only as thin metal trim. Accent ONLY where asked: spectral teal (echo light).
+Lighting: soft overcast daylight from the upper left. Seen exactly from the side (no perspective, no top view).
+
+THE CHARACTER (keep identical in every image): the "Colossus Echo", the memory of a fallen giant: ONLY a torso, a bowed hooded head and ONE huge arm, rising out of the ground; no legs, no second arm (the other shoulder dissolves into light). Same people as the attached stone Colossi: hooded robe with thin gold trim, broad shoulder plate, big blunt fingers. Made of FADED, tired translucent teal-grey light, brighter at the outline, almost empty inside. The inside of the hood is empty.
+
+Using the attached reference image (same character, same scale, same ground line), create a horizontal sprite strip of 4 frames, pure side view facing RIGHT:
+Frame 1: palm to the sky, arm straight, holding.
+Frame 2: the arm sinks a little, elbow bending, head lower.
+Frame 3: the elbow at its lowest, shoulder trembling.
+Frame 4: pushing up again (loops with frame 1).
+FRAME RULES: exactly 4 frames, each 768x768 (strip total 3072x768), left to right with no gaps and no borders. The echo is about 640 px tall with the arm raised. The torso rises from the SAME ground line in every frame, 40 px above the bottom edge, fading out softly at the waist, and does not move sideways. No part of the character may touch or cross the edge of its frame. Same scale in every frame. Flat solid magenta (#FF00FF) background, perfectly flat, no shadow or glow on it. No text, no labels, no border, no ground shadow, no frame numbers, no motion lines, no slash trails, no dust (the game draws its own).
+```
+
+### EC3. O braço ⭐: `eco_colosso_braco_tira.png`
+
+No jogo: 1–2 aviso de 0,9 s; 3–4 golpe.
+**Anexe:** 1. `eco_colosso_referencia.png` · 2. uma tira já aprovada dele, da 3ª imagem em diante
+
+```
+STYLE GUIDE — "Ecos do Abismo", a 2D side-scrolling dark fantasy metroidvania (Soulsvania).
+Mood: ruin, melancholy, vastness, silence after something enormous fell. NOT clean medieval fantasy, NOT cartoonish, NOT anime.
+Rendering: stylized hand-painted 2D game art, crisp readable silhouettes, soft cel-like shading, subtle texture, thin dark outline. No photorealism, no 3D render look, no pixel art.
+Palette: pale grey-green stone, bone white, dry pale grass, cold greys, worn gold only as thin metal trim. Accent ONLY where asked: spectral teal (echo light).
+Lighting: soft overcast daylight from the upper left. Seen exactly from the side (no perspective, no top view).
+
+THE CHARACTER (keep identical in every image): the "Colossus Echo", the memory of a fallen giant: ONLY a torso, a bowed hooded head and ONE huge arm, rising out of the ground; no legs, no second arm (the other shoulder dissolves into light). Same people as the attached stone Colossi: hooded robe with thin gold trim, broad shoulder plate, big blunt fingers. Made of FADED, tired translucent teal-grey light, brighter at the outline, almost empty inside. The inside of the hood is empty.
+
+Using the attached reference image (same character, same scale, same ground line), create a horizontal sprite strip of 4 frames, pure side view facing RIGHT:
+Frame 1: the head turns down toward the viewer's right, the raised hand closes into a fist.
+Frame 2: the fist pulled back at its highest, a strong ORANGE rim of light on the knuckles (danger cue).
+Frame 3: the arm falling forward to the right.
+Frame 4: the fist flat on the ground in front of him, arm stretched.
+FRAME RULES: exactly 4 frames, each 768x768 (strip total 3072x768), left to right with no gaps and no borders. The echo is about 640 px tall with the arm raised. The torso rises from the SAME ground line in every frame, 40 px above the bottom edge, fading out softly at the waist, and does not move sideways. No part of the character may touch or cross the edge of its frame. Same scale in every frame. Flat solid magenta (#FF00FF) background, perfectly flat, no shadow or glow on it. No text, no labels, no border, no ground shadow, no frame numbers, no motion lines, no slash trails, no dust (the game draws its own).
+```
+
+### EC4. Postura quebrada: `eco_colosso_atordoado_tira.png`
+
+No jogo: 1–2 uma vez; 3–4 laço.
+**Anexe:** 1. `eco_colosso_referencia.png` · 2. uma tira já aprovada dele, da 3ª imagem em diante
+
+```
+STYLE GUIDE — "Ecos do Abismo", a 2D side-scrolling dark fantasy metroidvania (Soulsvania).
+Mood: ruin, melancholy, vastness, silence after something enormous fell. NOT clean medieval fantasy, NOT cartoonish, NOT anime.
+Rendering: stylized hand-painted 2D game art, crisp readable silhouettes, soft cel-like shading, subtle texture, thin dark outline. No photorealism, no 3D render look, no pixel art.
+Palette: pale grey-green stone, bone white, dry pale grass, cold greys, worn gold only as thin metal trim. Accent ONLY where asked: spectral teal (echo light).
+Lighting: soft overcast daylight from the upper left. Seen exactly from the side (no perspective, no top view).
+
+THE CHARACTER (keep identical in every image): the "Colossus Echo", the memory of a fallen giant: ONLY a torso, a bowed hooded head and ONE huge arm, rising out of the ground; no legs, no second arm (the other shoulder dissolves into light). Same people as the attached stone Colossi: hooded robe with thin gold trim, broad shoulder plate, big blunt fingers. Made of FADED, tired translucent teal-grey light, brighter at the outline, almost empty inside. The inside of the hood is empty.
+
+Using the attached reference image (same character, same scale, same ground line), create a horizontal sprite strip of 4 frames, pure side view facing RIGHT:
+Frame 1: head thrown back, light flickering, thin cracks across the chest.
+Frame 2: the arm falls limp to the ground.
+Frame 3: torso bent over the arm, head hanging, swaying left.
+Frame 4: the same, swaying right (loops with frame 3).
+FRAME RULES: exactly 4 frames, each 768x768 (strip total 3072x768), left to right with no gaps and no borders. The echo is about 640 px tall with the arm raised. The torso rises from the SAME ground line in every frame, 40 px above the bottom edge, fading out softly at the waist, and does not move sideways. No part of the character may touch or cross the edge of its frame. Same scale in every frame. Flat solid magenta (#FF00FF) background, perfectly flat, no shadow or glow on it. No text, no labels, no border, no ground shadow, no frame numbers, no motion lines, no slash trails, no dust (the game draws its own).
+```
+
+### EC5. O fim do gesto: `eco_colosso_morte_tira.png`
+
+No jogo: uma vez: solta o teto devagar.
+**Anexe:** 1. `eco_colosso_referencia.png` · 2. uma tira já aprovada dele, da 3ª imagem em diante
+
+```
+STYLE GUIDE — "Ecos do Abismo", a 2D side-scrolling dark fantasy metroidvania (Soulsvania).
+Mood: ruin, melancholy, vastness, silence after something enormous fell. NOT clean medieval fantasy, NOT cartoonish, NOT anime.
+Rendering: stylized hand-painted 2D game art, crisp readable silhouettes, soft cel-like shading, subtle texture, thin dark outline. No photorealism, no 3D render look, no pixel art.
+Palette: pale grey-green stone, bone white, dry pale grass, cold greys, worn gold only as thin metal trim. Accent ONLY where asked: spectral teal (echo light).
+Lighting: soft overcast daylight from the upper left. Seen exactly from the side (no perspective, no top view).
+
+THE CHARACTER (keep identical in every image): the "Colossus Echo", the memory of a fallen giant: ONLY a torso, a bowed hooded head and ONE huge arm, rising out of the ground; no legs, no second arm (the other shoulder dissolves into light). Same people as the attached stone Colossi: hooded robe with thin gold trim, broad shoulder plate, big blunt fingers. Made of FADED, tired translucent teal-grey light, brighter at the outline, almost empty inside. The inside of the hood is empty.
+
+Using the attached reference image (same character, same scale, same ground line), create a horizontal sprite strip of 5 frames, pure side view facing RIGHT:
+Frame 1: palm to the sky one last time.
+Frame 2: the hand opens and lets go, fingers relaxing, head rising.
+Frame 3: the arm lowers gently, the outline breaking into pale motes.
+Frame 4: only the hood and the hand still visible, fading.
+Frame 5: a few pale motes of light above the ground.
+FRAME RULES: exactly 5 frames, each 768x768 (strip total 3840x768), left to right with no gaps and no borders. The echo is about 640 px tall with the arm raised. The torso rises from the SAME ground line in every frame, 40 px above the bottom edge, fading out softly at the waist, and does not move sideways. No part of the character may touch or cross the edge of its frame. Same scale in every frame. Flat solid magenta (#FF00FF) background, perfectly flat, no shadow or glow on it. No text, no labels, no border, no ground shadow, no frame numbers, no motion lines, no slash trails, no dust (the game draws its own).
+```
+
+---
+
+## 9. O peito: peças da sala C3
+
+A PA2 usa a PA1 como anexo: faça a PA1 antes.
+
+### PA1. A costela que vira ponte ⭐: `vale_costela_ponte.png`
+
+No jogo: C3: cai e fecha o vão de 14.
+**Anexe:** 1. `assets/source/vale/vale_terreno_01.jpg` · 2. `assets/source/vale/vale_correia.jpg`
+
+```
+STYLE GUIDE — "Ecos do Abismo", a 2D side-scrolling dark fantasy metroidvania (Soulsvania).
+Mood: ruin, melancholy, vastness, silence after something enormous fell. NOT clean medieval fantasy, NOT cartoonish, NOT anime.
+Rendering: stylized hand-painted 2D game art, crisp readable silhouettes, soft cel-like shading, subtle texture, thin dark outline. No photorealism, no 3D render look, no pixel art.
+Palette: pale grey-green stone, bone white, dry pale grass, cold greys, worn gold only as thin metal trim. Accent ONLY where asked: spectral teal (echo light).
+Lighting: soft overcast daylight from the upper left. Seen exactly from the side (no perspective, no top view).
+
+Use the attached images as reference for the stone and for the size of the detail (same world).
+Create ONE single object: a giant stone RIB of a fallen Colossus, lying horizontally, seen exactly from the side. It is a bridge: the TOP edge is almost perfectly FLAT and straight from end to end (the player walks on it); the underside is gently curved like a real rib, thicker in the middle. Old bone-like stone, a few cracks, dry pale grass in two places, one broken end and one worn joint end.
+Canvas 1920x512. The rib is 1792 px long and about 150 px thick at the middle, centered, touching neither edge of the canvas. Flat solid magenta (#FF00FF) background, perfectly flat, no shadow or glow on it. No text, no labels, no border.
+```
+
+### PA2. As costelas do Cerco ⭐: `vale_costelas_cerco.png`
+
+No jogo: C3: descem e fecham os dois lados durante as ondas.
+**Anexe:** 1. `assets/source/vale/vale_costela_ponte.png`
+
+```
+STYLE GUIDE — "Ecos do Abismo", a 2D side-scrolling dark fantasy metroidvania (Soulsvania).
+Mood: ruin, melancholy, vastness, silence after something enormous fell. NOT clean medieval fantasy, NOT cartoonish, NOT anime.
+Rendering: stylized hand-painted 2D game art, crisp readable silhouettes, soft cel-like shading, subtle texture, thin dark outline. No photorealism, no 3D render look, no pixel art.
+Palette: pale grey-green stone, bone white, dry pale grass, cold greys, worn gold only as thin metal trim. Accent ONLY where asked: spectral teal (echo light).
+Lighting: soft overcast daylight from the upper left. Seen exactly from the side (no perspective, no top view).
+
+The attached image is another rib of the same giant: same stone, same line, same amount of detail.
+Create ONE single object: a GATE made of THREE giant stone ribs side by side, seen exactly from the side, coming down from the ceiling like a closing cage: vertical, slightly curved, each ending in a blunt worn point at the bottom, overlapping enough that nobody could pass between them. Dark sinew-like roots tie them together near the top. The top end is cut straight (it is hidden inside the ceiling).
+Canvas 512x1024. The gate is 960 px tall and about 260 px wide, centered. Flat solid magenta (#FF00FF) background, perfectly flat, no shadow or glow on it. No text, no labels, no border.
+```
+
+### PA3. Decoração do peito: `vale_decoracao_peito.png`
+
+No jogo: C3, dentro do peito.
+**Anexe:** 1. `assets/source/vale/vale_decoracao.jpg`
+
+```
+STYLE GUIDE — "Ecos do Abismo", a 2D side-scrolling dark fantasy metroidvania (Soulsvania).
+Mood: ruin, melancholy, vastness, silence after something enormous fell. NOT clean medieval fantasy, NOT cartoonish, NOT anime.
+Rendering: stylized hand-painted 2D game art, crisp readable silhouettes, soft cel-like shading, subtle texture, thin dark outline. No photorealism, no 3D render look, no pixel art.
+Palette: pale grey-green stone, bone white, dry pale grass, cold greys, worn gold only as thin metal trim. Accent ONLY where asked: spectral teal (echo light).
+Lighting: soft overcast daylight from the upper left. Seen exactly from the side (no perspective, no top view).
+
+The attached image is the prop sheet of the same area: match its scale, line and stone exactly.
+Create a prop sheet of 6 separate objects for the inside of a fallen giant's chest, in 2 rows of 3, side view, bottoms on the row baseline, nothing overlapping:
+Row 1: 1) a broken rib stump rising from the floor; 2) a big fallen piece of a stone shoulder plate with worn gold trim; 3) a hardened puddle of dull amber on the floor, NO glow.
+Row 2: 4) a curtain of dry roots hanging from above; 5) a heap of small ribs and rubble; 6) an old rope ladder hook and a torn strip of cloth left by someone who climbed here.
+Canvas 1920x1024. Flat solid magenta (#FF00FF) background, perfectly flat, no shadow or glow on it. No text, no labels, no border.
+```
+
+### PA4. Fundo: dentro do peito ⭐: `vale_fundo_peito.png`
+
+No jogo: C3, atrás da parte de baixo.
+**Anexe:** 1. `assets/source/vale/vale_fundo_c3_meio.jpg`
+
+```
+STYLE GUIDE — "Ecos do Abismo", a 2D side-scrolling dark fantasy metroidvania (Soulsvania).
+Mood: ruin, melancholy, vastness, silence after something enormous fell. NOT clean medieval fantasy, NOT cartoonish, NOT anime.
+Rendering: stylized hand-painted 2D game art, crisp readable silhouettes, soft cel-like shading, subtle texture, thin dark outline. No photorealism, no 3D render look, no pixel art.
+Palette: pale grey-green stone, bone white, dry pale grass, cold greys, worn gold only as thin metal trim. Accent ONLY where asked: spectral teal (echo light).
+Lighting: soft overcast daylight from the upper left. Seen exactly from the side (no perspective, no top view).
+
+The attached image is the background of the same area seen from outside: same colors, same haze, same painting.
+Create the background of the INSIDE of the giant's chest: a long, low hall made by rows of huge stone ribs curving from the ceiling to the floor, one behind another, fading into cool grey haze. Pale daylight falls through the gaps between the ribs. Far in the middle, very faint, a large dark rounded shape wrapped in roots: the heart. It has a barely visible dull amber tone, NO glow.
+Low contrast and lighter than the playable layer, no strong outlines, no objects that look like platforms, no characters. The left and right edges must match so the image can repeat horizontally.
+Canvas 2048x768, the painting fills the whole canvas. No text, no border.
 ```
