@@ -14,6 +14,7 @@
 - **O lodo podre:** 77 de dano (um golpe comum da F2) e volta ao último chão seguro, como os espinhos; não aceita pogo.
 - Ainda não entram: os inimigos (etapa 4, um por vez), as lápides, o lugar da Elowen e o Último Eco da chaminé (esperam o texto aprovado). As passagens para a Torre (M5) e o Brejo (M6) ficam fechadas com pedra até essas salas existirem. A do Vale (alto da chaminé lisa, só com a Garra) já leva ao `vale_01_pe`, entrada `do_pantano`; o lado de lá ainda está fechado no gerador do Vale. Sons de inspirar, expirar e do lodo são provisórios (PA1–PA3).
 - Teste novo: `tests/pantano_rooms_check.gd`; o `anchor_safe_check` passa a olhar o Pântano.
+- **Prompts de arte reorganizados (24/12):** um arquivo por grupo em `docs/05_ai_handoffs/prompts_arte_pantano/` (terreno, cada inimigo, o Rei, fundos, peças, ícones, efeitos, Pulo Duplo), só com o que falta; o `prompts_arte_pantano.md` virou o índice. **O chão do Pântano passa a ser natural** (dev): turfa, raízes, musgo e lodo, sem a alvenaria das outras áreas. A T1 e a T2 voltam para a fila, e a boca da névoa ganha uma peça própria no chão natural (T5).
 
 ### Vale dos Colossos: a arte de verdade da C1 e da C2 (24/12)
 - As 19 pinturas do dev estão no jogo: o Colosso Veloz correndo, a pegada (adormecida, acesa e gasta), a pedra que rola e se parte, a mão fechada, os dedos do pé, a correia da sandália, a decoração, o terreno e as seis camadas do fundo.

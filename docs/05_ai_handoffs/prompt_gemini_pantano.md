@@ -15,7 +15,7 @@ reescreva**: se um precisar mudar, anote e avise o dev).
 
 ## 1. O teste já foi feito (24/12)
 O dev aprovou o estilo: as referências de todos os inimigos, o Fungo parado/aviso/cuspe, T1, T3 e T4 já estão em
-`assets/source/pantano/`. O `prompts_arte_pantano.md` agora mostra **só o que falta, na ordem de gerar**: siga de cima
+`assets/source/pantano/` (a T1 volta para a fila: o chão agora é natural). Os prompts agora estão **um arquivo por grupo** em `prompts_arte_pantano/` (01, 02, ...), **só com o que falta, na ordem de gerar**: siga de cima
 para baixo. O teste antigo, para referência:
 
 ### Teste (feito)

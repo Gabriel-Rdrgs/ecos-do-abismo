@@ -1,14 +1,14 @@
 # Imagens do Pântano (originais do gerador)
 
-Prompts: `docs/05_ai_handoffs/prompts_arte_pantano.md` (só o que falta). Geradas pelo dev no Gemini (assinatura), 23/12.
+Prompts: `docs/05_ai_handoffs/prompts_arte_pantano.md` (índice) e a pasta `prompts_arte_pantano/` (um arquivo por grupo, só o que falta). Geradas pelo dev no Gemini (assinatura), 23/12.
 Salvas aqui a partir das cópias enviadas no chat (2000 px de largura). O agente de código recorta o magenta e liga no jogo.
 
 | Bloco | Arquivo | Situação |
 |---|---|---|
-| T1 | pantano_terreno_01.png | ✅ bate com o molde |
+| T1 | pantano_terreno_01.png | ❌ refazer (24/12, dev): saiu de tijolos, igual às Ruínas; o chão do Pântano é natural (turfa, raízes, musgo) |
 | T2 | pantano_terreno_02_refazer.png | ❌ laje de cima com 2 fileiras em vez de 3, blocos de baixo nas bordas: refazer |
-| T3 | pantano_plataformas_01.png | ✅ bate com o molde |
-| T4 | pantano_especiais_01.png | ✅ (as 6 peças encostadas; o recorte é à mão) |
+| T3 | pantano_plataformas_01.png | ✅ bate com o molde (só os beirais, a jardineira e o tronco entram; as paredes de tijolo não) |
+| T4 | pantano_especiais_01.png | ✅ (as 6 peças encostadas; o recorte é à mão). A boca da névoa (peça 3) sai num piso de tijolos: troca pela T5 |
 | F1 | pantano_fungo_referencia.png | ✅ |
 | F2 | pantano_fungo_idle_tira.png | ✅ 4 quadros |
 | F3 | pantano_fungo_windup_tira.png | ✅ 2 quadros |
