@@ -4,6 +4,8 @@
 [ext_resource type="Script" path="res://scripts/enemy/vale_seguidor.gd" id="2_seguidor"]
 [ext_resource type="Script" path="res://scripts/enemy/vale_seguidor_visuals.gd" id="3_visuals"]
 
+[ext_resource type="Texture2D" path="res://assets/sprites/enemy/vale_seguidor_sheet.png" id="4_folha"]
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_longe"]
 size = Vector2(760, 150)
 
@@ -12,9 +14,10 @@ script = ExtResource("2_seguidor")
 memory_id = ""
 tier = 2
 threat = 1
+death_sound = &"seguidor_morte"
 max_hp = 160
 eco_reward = 65
-patrol_speed = 55.0
+patrol_speed = 0.0
 chase_speed = 130.0
 windup_time = 0.6
 recover_time = 0.7
@@ -24,7 +27,11 @@ attack_damage = 120
 script = ExtResource("3_visuals")
 
 [node name="Sprite2D" parent="Visual"]
-self_modulate = Color(1.18, 1.14, 1.02, 1)
+position = Vector2(0, -8)
+texture = ExtResource("4_folha")
+offset = Vector2(0, 0)
+hframes = 6
+vframes = 7
 
 [node name="CollisionShape2D" parent="DetectionArea"]
 shape = SubResource("RectangleShape2D_longe")

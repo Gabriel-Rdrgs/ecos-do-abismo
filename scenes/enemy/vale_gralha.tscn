@@ -1,0 +1,28 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/enemy/enemy_moth.tscn" id="1_base"]
+[ext_resource type="Script" path="res://scripts/enemy/vale_gralha.gd" id="2_script"]
+[ext_resource type="Script" path="res://scripts/enemy/vale_gralha_visuals.gd" id="3_visuals"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemy/vale_gralha_sheet.png" id="4_folha"]
+
+[node name="ValeGralha" instance=ExtResource("1_base")]
+script = ExtResource("2_script")
+memory_id = ""
+tier = 2
+threat = 0
+max_hp = 30
+eco_reward = 15
+death_sound = &"gralha_morte"
+attack_damage = 86
+
+[node name="Visual" parent="."]
+script = ExtResource("3_visuals")
+
+[node name="Sprite2D" parent="Visual"]
+position = Vector2(0, -4)
+texture = ExtResource("4_folha")
+hframes = 5
+vframes = 4
+
+[node name="DeathTimer" parent="."]
+wait_time = 2.4

@@ -138,8 +138,11 @@ func _check_nothing_floats(room: Node) -> void:
 			solid[cell] = true
 	var anchors := {}
 	for d: Node in room.get_node("DecorBack").get_children():
-		if d.name.begins_with("CostelaAoFundo"): # Vale: a costela de pé nasce dentro da pedra que segura
-			var held := Vector2i(floori((d as Node2D).position.x / 32.0), floori(((d as Node2D).position.y - 11.0) / 32.0))
+		if d.name.begins_with("PeitoAoFundo"): # Vale: a coluna e as costelas da pintura do fundo seguram o esterno
+			var top: PackedVector2Array = (d as Polygon2D).polygon
+			var held := Vector2i(floori((top[0].x + top[1].x) / 64.0), floori((top[0].y - 11.0) / 32.0) - 1)
+			if held.x >= 38 and held.x <= 54:
+				continue # onde o esterno se partiu
 			check(solid.has(held), "%s: %s entra na pedra de cima" % [room.name, d.name])
 			anchors[held] = true
 		if d.name.begins_with("Sustentacao"):

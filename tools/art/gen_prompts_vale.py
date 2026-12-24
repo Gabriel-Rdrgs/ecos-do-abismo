@@ -81,7 +81,7 @@ strip("VZ2", "Corrida, primeira metade", "veloz_corrida_a_tira.png", "a Passada,
       ["a giant running stride, RIGHT heel about to strike the ground far ahead, left leg fully stretched behind, body leaning forward.",
        "the whole weight falls on the bent right leg, body at its LOWEST, robe hem whipping back.",
        "passing pose, the left knee swinging forward past the right leg, body rising."], (640, 768), RUN, True)
-strip("VZ3", "Corrida, segunda metade", "veloz_corrida_b_tira.png", "a Passada, quadros 4 a 6", ["veloz_referencia.png"], VELOZ,
+strip("VZ3", "Corrida, segunda metade", "veloz_corrida_b_tira.png", "a Passada, quadros 4 a 6", ["assets/source/vale/veloz_referencia.jpg"], VELOZ,
       ["the FAR leg (the one half hidden behind the robe, darker) stretched far AHEAD, heel about to strike the ground; the NEAR leg (closest to the viewer, in front of the robe hem) stretched far BEHIND; NEAR arm swinging forward, far arm back.",
        "the whole weight falls on the bent FAR leg, body at its LOWEST; the NEAR leg still behind, knee bent, foot in the air.",
        "passing pose, the NEAR knee swinging forward in front of the far leg, body rising (loops back to the first strip)."], (640, 768), RUN, True)
@@ -328,50 +328,31 @@ Create the background of the INSIDE of the giant's chest: a long, low hall made 
 Low contrast and lighter than the playable layer, no strong outlines, no objects that look like platforms, no characters. The left and right edges must match so the image can repeat horizontally.
 Canvas 2048x768, the painting fills the whole canvas. No text, no border.""", True)
 
-# Já chegaram (as VZ a F estão no jogo: tools/levels/vale/processar_arte.py). REDO: chegou, mas vale refazer.
-DONE = ("VZ", "VP", "P1", "P2", "P3", "P4", "P5", "T", "F", "G", "C")
+# Já chegaram (estão no jogo: tools/levels/vale/processar_arte.py). O texto delas fica aqui e sai do .md, que só mostra o
+# que falta. REDO: chegou, mas vale refazer.
+DONE = ("VZ", "VP", "P", "T", "F", "G", "C", "SG", "EC")
 REDO = {"VZ3": "a mesma perna veio na frente nas duas metades"}
-GROUPS = [("VZ|VP", "1. A Passada", "É a ideia central da área: estas são as que mais ajudam agora."), ("P1|P2|P3|P4|P5", "2. Peças únicas", "Os moldes saíram do mapa das salas: a mão e o pé precisam preencher exatamente o cinza."),
-          ("T", "3. Terreno", "Mesmo processo da Vila e do Santuário. **Não anexe os moldes `_guia`.**"), ("F", "4. Fundo", "Na mesma conversa, na ordem em que estão aqui. Substituem os fundos emprestados da Vila."),
-          ("G", "5. Gralha de Cal", "Por enquanto, no jogo, é a Mariposa que faz o papel dela."), ("C", "6. Carniceiro de Pedra", "Por enquanto, no jogo, é o Oco que faz o papel dele."),
-          ("SG", "7. Seguidor", "Sala C3. O nome da perna (NEAR = de perto, FAR = de longe) está em cada quadro da corrida: confira se elas trocam."), ("EC", "8. Eco de Colosso", "Sala C3."),
-          ("PA", "9. O peito: peças da sala C3", "A PA2 usa a PA1 como anexo: faça a PA1 antes.")]
+todo = [i for i in items if i[0] in REDO or not i[0].startswith(DONE)]
+md = ["""# Prompts de arte: Vale dos Colossos (só o que falta)
 
-md = ["""# Prompts de arte: Vale dos Colossos, salas C1, C2 e C3
+> Arquivo **gerado** por `tools/art/gen_prompts_vale.py`: para mudar um prompt, edite lá e rode de novo. O que já chegou sai
+> daqui sozinho. Layout: `docs/01_game_design/layout_vale.md`; inimigos: `inimigos_vale.md`.
 
-> Pedido do dev em 23/12: gerar a arte enquanto as salas são construídas. Este arquivo é **gerado**: para mudar um prompt, edite
-> `tools/art/gen_prompts_vale.py` e rode de novo. Layout: `docs/01_game_design/layout_vale.md`; inimigos: `inimigos_vale.md`.
+**Falta: %d.** Já chegaram e estão no jogo: %d.
 
 **Como usar**
-- Um prompt = uma imagem. Cada bloco já vem completo: copie inteiro e cole.
-- **Anexe as imagens da linha "Anexe", na ordem.** As que não têm pasta são as que você acabou de gerar.
-- Faça a **referência** de cada personagem primeiro e só siga quando gostar dela.
-- Salve em `assets/source/vale/` com o nome indicado, ou me mande aqui aos poucos. **⭐ = faça primeiro.**
-- Se vier com o número errado de quadros, gere de novo numa conversa nova.
+- Um prompt = uma imagem. O bloco já vem completo: copie inteiro e cole.
+- **Anexe as imagens da linha "Anexe", na ordem.** Salve em `assets/source/vale/` com o nome indicado, ou me mande aqui.
 
-**O que gerar agora:** a sala C3, blocos 7 a 9 (SG, EC e PA). Comece por SG1, SG3, SG4, SG5, PA1 e PA2: com elas o Cerco das costelas fica com a cara dele.
-
-**Vale refazer (♻️):** só a VZ3, sem pressa (é para o chefe). A mesma perna veio na frente duas vezes. O prompt mudou: **não anexe mais a VZ2** (o gerador copiava a pose dela), só a referência, e abra uma conversa nova.
+**A VZ3** não tem pressa: é para o chefe. A mesma perna veio na frente duas vezes, então **não anexe a VZ2** (o gerador copiava a
+pose dela): só a referência, numa conversa nova.
 
 **Ainda sem prompt:** o Sedento, o chefe Veloz, o Gorm e o Titã. Saem quando a sala de cada um for a próxima.
 
-**Cores que são regra do jogo:** teal = eco, ou o brilho de um golpe que dá para aparar; laranja = não dá para aparar, ou perigo.
-
-**Sons das duas salas:** `prompts_audio.md`, blocos VP, VG e VC.
-
-## Lista
-
-| Feito | Código | Imagem | Onde entra |
-|---|---|---|---|"""]
-for code, title, file, star, where, _, _ in items:
-    md.append("| " + ("♻️" if code in REDO else "✅" if code.startswith(DONE) else "☐") + " | %s | %s%s | %s |" % (code, title, " ⭐" if star else "", where))
-for keys, head, note in GROUPS:
-    md.append("\n---\n\n## %s\n\n%s" % (head, note))
-    for code, title, file, star, where, attach, prompt in items:
-        if not any(code.startswith(k) for k in keys.split("|")):
-            continue
-        att = " · ".join("%d. %s" % (i + 1, "`%s`" % a if a.endswith((".png", ".jpg")) else a) for i, a in enumerate(attach))
-        md.append("\n### %s. %s%s: `%s`\n\nNo jogo: %s.\n**Anexe:** %s\n\n```\n%s\n```" % (code, title, " ⭐" if star else "", file, where, att, prompt))
+**Sons que faltam:** `prompts_audio.md`, blocos VP, VG, VC, VS, VE e VK.""" % (len(todo), len(items) - len(todo))]
+for code, title, file, star, where, attach, prompt in todo:
+    att = " · ".join("%d. %s" % (i + 1, "`%s`" % a if a.endswith((".png", ".jpg")) else a) for i, a in enumerate(attach))
+    md.append("\n---\n\n## %s. %s: `%s`\n\nNo jogo: %s.\n**Anexe:** %s\n\n```\n%s\n```" % (code, title, file, where, att, prompt))
 OUT.write_text("\n".join(md) + "\n")
 missing = [a for i in items for a in i[5] if a.startswith("assets/") and not (ROOT / a).exists()]
 print(len(items), "prompts; anexos que não existem:", missing)

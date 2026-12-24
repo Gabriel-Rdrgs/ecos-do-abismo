@@ -931,3 +931,48 @@ A stone-hided beast struck by a blade: a short deep grunt with a chip of rock br
 ```
 A heavy stone beast collapsing: a long tired breath leaving it, stone plates cracking apart and falling, a few small glassy amber crumbs rolling out at the end. No scream, no music. 2 seconds.
 ```
+
+### VS1. `VS1_seguidor_warn` · **0,6 s** · força 0,7
+```
+A bare bony foot scraping back along dry stone three times, quick and impatient, like a runner about to start, one ragged breath in, unresolved. No impact, no voice, no music. 0.6 seconds.
+```
+
+### VS2. `VS2_seguidor_corrida` · **1,0 s** · força 0,6
+```
+Someone very light sprinting on stone with bare bone feet: fast even clicking footsteps, torn cloth flapping in the wind. No voice, no impact, no music. 1.0 seconds.
+```
+
+### VS3. `VS3_seguidor_bate` · **0,6 s** · força 0,7
+```
+A thin body running straight into a stone wall: one dull bony thud, a stone mask cracking, a short breath knocked out. No scream, no music. 0.6 seconds.
+```
+
+### VS4. `VS4_seguidor_death` · **1,6 s** · força 0,6
+```
+An exhausted runner finally stopping: two last uneven bone footsteps, a long relieved breath, dry cloth falling, a stone mask breaking on the ground. No scream, no music. 1.6 seconds.
+```
+
+### VE1. `VE1_eco_colosso_warn` · **0,9 s** · força 0,6
+```
+An enormous arm made of old light being raised: a deep slow stone groan with an airy glassy shimmer, rising and unresolved. No impact, no voice, no music. 0.9 seconds.
+```
+
+### VE2. `VE2_eco_colosso_braco` · **1,2 s** · força 0,7
+```
+A giant ghostly fist falling flat on stone ground: one massive soft low impact, then a low wave rolling away along the floor. More air than debris. No voice, no music. 1.2 seconds.
+```
+
+### VE3. `VE3_eco_colosso_death` · **2,6 s** · força 0,6
+```
+The memory of a giant letting go at last: a very low tired exhale, a great weight set down gently, light breaking into tiny soft glassy motes that fade to silence. Peaceful. No scream, no melody. 2.6 seconds.
+```
+
+### VK1. `VK1_vale_coracao` · **1,2 s** · força 0,6
+```
+One single heartbeat of a buried stone giant heard from inside its chest: two very low muffled thumps, close together, with a hollow stone resonance. Only one beat. No music. 1.2 seconds.
+```
+
+### VK2. `VK2_vale_costelas` · **1,2 s** · força 0,7
+```
+Giant stone ribs slamming down from a ceiling like a closing cage: a short heavy grinding slide, three hard impacts almost together, dust and pebbles. No voice, no music. 1.2 seconds.
+```

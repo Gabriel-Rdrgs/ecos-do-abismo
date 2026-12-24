@@ -1,14 +1,14 @@
 extends "res://tools/levels/level_builder.gd"
 
 ## Gera as salas do Vale dos Colossos (layout_vale.md) a partir de tools/levels/vale/*.txt (gerar_mapas.py, com a
-## legenda). Feitas: C1, C2 e C3, com a arte do dev (tools/levels/vale/processar_arte.py). Ainda provisórios: a Mariposa
-## no papel da Gralha de Cal e o Oco no do Carniceiro.
+## legenda). Feitas: C1, C2 e C3, com a arte do dev (tools/levels/vale/processar_arte.py).
 ## Como rodar (na raiz do projeto):
 ##     godot --headless --path . -s res://tools/levels/build_vale.gd
 ## ATENÇÃO: reescreve as cenas do zero (ajustes feitos à mão no editor se perdem).
 
-const MOTH := "res://scenes/enemy/enemy_moth.tscn"
-const OCO := "res://scenes/enemy/enemy_basic.tscn"
+const CROW := "res://scenes/enemy/vale_gralha.tscn"
+const SCAVENGER := "res://scenes/enemy/vale_carniceiro.tscn"
+const MEMORY := "res://scenes/enemy/vale_eco_colosso.tscn"
 const FOLLOWER := "res://scenes/enemy/vale_seguidor.tscn"
 const ART := "res://assets/sprites/world/vale/"
 
@@ -78,7 +78,7 @@ func _run() -> void:
 	# C3. Peito Aberto: o esterno (chão 12) partido no meio. Cai-se dentro do peito: o primeiro Seguidor, com chão livre para
 	#     correr até a parede, e no fundo o Veio de Âmbar, que é o Cerco das costelas (col. 56-83). Sobe-se pelas vigas da
 	#     esquerda e solta-se a costela, que vira ponte. A porta da esquerda dá na C4 (fechada até ela existir).
-	#     Falta: o Eco de Colosso (30, 21), o Cálamo (67, 5), a Escuta (47, 21) e o Último Eco (28, 5).
+	#     Falta: o Cálamo (67, 5), a Escuta (47, 21) e o Último Eco (28, 5).
 	begin_room("Vale03Peito", "03_peito.txt")
 	open_sky(8, 23, -6, 0)
 	open_sky(32, 61, -6, 0)
@@ -89,7 +89,9 @@ func _run() -> void:
 		scavenger(c)
 	for c: Vector2i in cells_of("s"):
 		inst(FOLLOWER, room.get_node("Enemies"), "Seguidor1", Vector2(mx(c.x), fy(c.y + 1) - 26))
-	chest_ribs(0, 83, 14, 22)
+	for c: Vector2i in cells_of("e"):
+		inst(MEMORY, room.get_node("Enemies"), "EcoDeColosso1", Vector2(mx(c.x), fy(c.y + 1) - 26))
+	chest(0, 83, 14, 22)
 	rib_bridge(37, 12, 40, 53)
 	siege()
 	grass(5, 22, 12, 1)
@@ -97,48 +99,54 @@ func _run() -> void:
 	grass(66, 74, 12, 3, 14.0)
 	grass(84, 94, 12, 4)
 	deco("deco_marco.png", mx(88), fy(12))
-	deco("deco_migalhas.png", mx(78), fy(22))
+	roots(mx(12), fy(14))
+	deco("deco_peito_toco.png", mx(18), fy(22) + 2.0)
+	deco("deco_peito_ombreira.png", mx(39), fy(22) + 2.0)
+	deco("deco_peito_costelas.png", mx(51), fy(22) + 3.0)
+	roots(mx(67), fy(14))
+	deco("deco_peito_ambar.png", mx(79), fy(22) + 8.0)
 	finish("vale_03_peito.tscn", 96, fy(-5), fy(24))
 	quit()
 
 func scavenger(c: Vector2i) -> void:
-	var beast: Node = inst(OCO, room.get_node("Enemies"), "Carniceiro1", Vector2(mx(c.x), fy(c.y + 1) - 26))
-	beast.set("tier", DifficultyTiers.Tier.F3)
-	beast.set("max_hp", 200)
-	beast.set("attack_damage", 120)
-	beast.set("eco_reward", 70)
-	beast.set("patrol_range", 96.0)
+	inst(SCAVENGER, room.get_node("Enemies"), "Carniceiro1", Vector2(mx(c.x), fy(c.y + 1) - 26))
 
-## O peito por dentro: penumbra e costelas em pé, ao fundo, até a PA4 chegar.
-func chest_ribs(c0: int, c1: int, top_row: int, floor_row: int) -> void:
+## O peito por dentro (PA4), das colunas c0 a c1. A pintura com o coração vai uma vez, no lugar do Cerco; o resto repete a
+## metade sem ele. No vão do esterno (colunas 38 a 54) ela some, e entra a luz de fora.
+func chest(c0: int, c1: int, top_row: int, floor_row: int) -> void:
+	var hall: Texture2D = load(ART + "parallax/vale_peito.png")
+	var heart: Texture2D = load(ART + "parallax/vale_peito_coracao.png")
+	# [textura, coluna, coluna, força à esquerda, força à direita]
+	for part: Array in [[hall, c0, 34, 1.0, 1.0], [hall, 34, 39, 1.0, 0.0], [hall, 53, 57, 0.0, 1.0], [hall, 57, 61, 1.0, 1.0],
+			[heart, 58, 61, 0.0, 1.0], [heart, 61, c1 + 1, 1.0, 1.0]]:
+		var piece := Polygon2D.new()
+		piece.name = "PeitoAoFundo%d" % room.get_node("DecorBack").get_child_count()
+		piece.texture = part[0]
+		piece.texture_repeat = CanvasItem.TEXTURE_REPEAT_ENABLED
+		var a := Vector2(cx(part[1]), fy(top_row))
+		var b := Vector2(cx(part[2]), fy(floor_row))
+		var corners := PackedVector2Array([a, Vector2(b.x, a.y), b, Vector2(a.x, b.y)])
+		piece.polygon = corners
+		var origin := Vector2(cx(58 if part[0] == heart else c0), a.y - 14.0) # o alto da pintura entra na pedra do teto
+		var uv := PackedVector2Array()
+		for p: Vector2 in corners:
+			uv.append((p - origin) / 0.4)
+		piece.uv = uv
+		var tint := Color(0.86, 0.9, 0.9)
+		piece.vertex_colors = PackedColorArray([Color(tint, part[3]), Color(tint, part[4]), Color(tint, part[4]), Color(tint, part[3])])
+		own(piece, room.get_node("DecorBack"))
+
+## Raízes secas penduradas do teto (PA3); atrás de tudo que se mexe.
+func roots(x: float, ceiling: float) -> void:
 	var back := room.get_node("DecorBack")
-	var dark := Color(0.16, 0.2, 0.21, 0.72)
-	var light := Color(0.16, 0.2, 0.21, 0.38)
-	# [coluna, coluna, força à esquerda, força à direita]: some perto do vão, onde entra a luz
-	for part: Array in [[c0, 30, 1.0, 1.0], [30, 40, 1.0, 0.0], [54, 64, 0.0, 1.0], [64, c1 + 1, 1.0, 1.0]]:
-		var shade := Polygon2D.new()
-		shade.name = "Penumbra%d" % int(part[0])
-		var a := Vector2(cx(part[0]), fy(top_row))
-		var b := Vector2(cx(part[1]), fy(floor_row))
-		shade.polygon = PackedVector2Array([a, Vector2(b.x, a.y), b, Vector2(a.x, b.y)])
-		shade.vertex_colors = PackedColorArray([Color(dark, dark.a * part[2]), Color(dark, dark.a * part[3]),
-			Color(light, light.a * part[3]), Color(light, light.a * part[2])])
-		own(shade, back)
-	for i in range(0, (c1 - c0) / 6 + 1):
-		var c := c0 + 2 + i * 6
-		if c < 4 or (c >= 38 and c <= 54): # a subida, e onde o esterno se partiu
-			continue
-		var rib := Node2D.new()
-		rib.name = "CostelaAoFundo%d" % i
-		rib.set_script(load("res://scripts/world/vale_rib.gd"))
-		rib.position = Vector2(mx(c), fy(top_row) - 14.0) # dentro da pedra do teto: é o que segura o esterno
-		rib.rotation = PI / 2.0
-		own(rib, back)
-		rib.set("flat_top", false)
-		rib.set("length", fy(floor_row) - fy(top_row) + 34.0)
-		rib.set("thickness", 40.0 + 8.0 * (i % 2))
-		rib.set("bend", 46.0 if c < 46 else -46.0)
-		rib.set("tint", Color(0.5, 0.56, 0.57))
+	var s := Sprite2D.new()
+	s.name = "PenduradoRaizes%d" % back.get_child_count()
+	s.texture = load(ART + "deco_peito_raizes.png")
+	s.offset = Vector2(0, s.texture.get_height() / 2.0)
+	s.scale = Vector2(0.5, 0.5)
+	s.modulate = Color(0.86, 0.9, 0.9)
+	s.position = Vector2(x, ceiling - 2.0)
+	own(s, back)
 
 ## A costela que vira ponte: `c` = onde se solta; cobre as colunas c0..c1 da linha `row`.
 func rib_bridge(c: int, row: int, c0: int, c1: int) -> void:
@@ -288,11 +296,7 @@ func footprints(stones: Dictionary = {}) -> void:
 
 func crow(c: int, row: int) -> void:
 	var enemies := room.get_node("Enemies")
-	var m := inst(MOTH, enemies, "Gralha%d" % (enemies.get_child_count() + 1), Vector2(mx(c), fy(row)))
-	m.set("tier", DifficultyTiers.Tier.F3)
-	m.set("max_hp", 30)
-	m.set("attack_damage", 86)
-	m.set("eco_reward", 15)
+	inst(CROW, enemies, "Gralha%d" % (enemies.get_child_count() + 1), Vector2(mx(c), fy(row + 2) - 18.0)) # pousada
 
 func grass(c0: int, c1: int, floor_row: int, seed_value: int, height := 16.0) -> void:
 	var g := Node2D.new()

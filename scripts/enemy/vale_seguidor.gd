@@ -5,7 +5,7 @@ class_name ValeSeguidor
 ## - Corrida (laranja, não se apara): agacha e raspa o pé `windup_time` s, corre reto até uma parede e bate: tonto por
 ##   `dizzy_time` s, levando o dobro de postura. Não cai em buraco: freia na beirada.
 ## - Quem estiver na frente é atropelado, até outro inimigo (`trample_damage`).
-## Resposta: pular por cima, pogo nas costas, ou fazê-lo bater. PROVISÓRIO: corpo do Oco até as artes SG1 a SG8.
+## Resposta: pular por cima, pogo nas costas, ou fazê-lo bater.
 
 signal crashed
 

@@ -2,12 +2,20 @@
 
 ## [Unreleased]
 
+### Vale dos Colossos: os quatro inimigos de verdade e a arte do peito (24/12)
+- **Gralha de Cal:** fica pousada, mergulha uma por vez e levanta voo quando uma pegada é pisada, antes de o gigante passar.
+- **Carniceiro de Pedra:** duas mordidas, uma pausa rosnando e a terceira. Aparar a terceira o atordoa na hora.
+- **Seguidor:** agora com o corpo dele.
+- **Eco de Colosso** (novo, C3, embaixo à esquerda): não ataca até apanhar; depois, braço laranja e um tremor que se pula.
+- **C3:** o fundo de costelas com o coração, a costela-ponte, as costelas do Cerco e a decoração, com as artes do dev.
+- O arquivo de prompts de arte do Vale mostra só o que falta (a VZ3). Prompts de som novos: VS, VE e VK.
+
 ### Vale dos Colossos: sala C3, Peito Aberto, e o Cerco das costelas (24/12)
 - **A sala:** o esterno partido no meio, a queda para dentro do peito, a subida pelas vigas da esquerda e a costela pendurada que se solta e vira ponte para sempre. A porta da esquerda da C2 agora leva a ela.
 - **O Cerco:** tocar no Veio de Âmbar faz o coração do Colosso disparar, a música sumir e as costelas fecharem a passagem. Três ondas, 500 de Eco e o Veio no fim. Morrer no meio recomeça.
-- **Seguidor** (inimigo novo): raspa o pé, corre reto até bater na parede e fica tonto. Atropela até os outros inimigos. Corpo provisório: o do Oco.
+- **Seguidor** (inimigo novo): raspa o pé, corre reto até bater na parede e fica tonto. Atropela até os outros inimigos.
 - As vigas da subida mudaram do meio da sala para a parede (nada solto no ar).
-- **Provisório:** sons emprestados, Mariposa no lugar da Gralha, Oco no do Carniceiro, costelas desenhadas pelo jogo até a PA1 e a PA2.
+- **Provisório:** sons emprestados.
 
 ### Vale dos Colossos: a arte de verdade da C1 e da C2 (24/12)
 - As 19 pinturas do dev estão no jogo: o Colosso Veloz correndo, a pegada (adormecida, acesa e gasta), a pedra que rola e se parte, a mão fechada, os dedos do pé, a correia da sandália, a decoração, o terreno e as seis camadas do fundo.

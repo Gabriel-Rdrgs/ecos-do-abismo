@@ -6,20 +6,20 @@ class_name ValeRibSiege
 ## pode ser pego e vêm 500 de Eco. Morreu: tudo volta ao começo. Vencido (`flag`): não acontece de novo.
 ## Regras justas: poeira 0,6 s antes de cada inimigo, a 4 tiles ou mais do jogador; no máximo 2 atacam ao mesmo tempo, e as
 ## Gralhas nunca mergulham juntas.
-## PROVISÓRIO: a Mariposa faz a Gralha e o Oco faz o Carniceiro.
 
 const SEGUIDOR := "res://scenes/enemy/vale_seguidor.tscn"
-const GRALHA_VALUES := {"tier": DifficultyTiers.Tier.F3, "max_hp": 30, "attack_damage": 86}
-const CARNICEIRO_VALUES := {"tier": DifficultyTiers.Tier.F3, "max_hp": 200, "attack_damage": 120}
+const GRALHA := "res://scenes/enemy/vale_gralha.tscn"
+const CARNICEIRO := "res://scenes/enemy/vale_carniceiro.tscn"
+const FLYING := {"starts_perched": false}
 const RIB_WAVES := [
-	[[OCO, "g", CARNICEIRO_VALUES], [MOTH, "a", GRALHA_VALUES], [MOTH, "a", GRALHA_VALUES]],
-	[[SEGUIDOR, "g", {}], [MOTH, "a", GRALHA_VALUES], [MOTH, "a", GRALHA_VALUES]],
-	[[SEGUIDOR, "g", {}], [OCO, "g", CARNICEIRO_VALUES]],
+	[[CARNICEIRO, "g", {}], [GRALHA, "a", FLYING], [GRALHA, "a", FLYING]],
+	[[SEGUIDOR, "g", {}], [GRALHA, "a", FLYING], [GRALHA, "a", FLYING]],
+	[[SEGUIDOR, "g", {}], [CARNICEIRO, "g", {}]],
 ]
+const RIBS: Texture2D = preload("res://assets/sprites/world/vale/vale_costelas_cerco.png")
 const MIN_DISTANCE := 128.0
 const WARNING := 0.6
 const MAX_ATTACKERS := 2
-const CROW_GAP_MSEC := 600
 const RIB_TIME := 0.4
 
 @export var vein_path: NodePath
@@ -31,7 +31,6 @@ const RIB_TIME := 0.4
 
 var _ribs: Array[Node2D] = []
 var _gate: StaticBody2D
-var _last_crow_msec: int = -10000
 
 func _init() -> void:
 	flag = "cerco_vale_vencido"
@@ -85,7 +84,7 @@ func _announce() -> void:
 func _wave_sound(volume: float) -> void:
 	AudioManager.play(&"vale_costela", global_position + reward_point, volume - 2.0)
 
-## Três costelas de cada lado. As da esquerda fecham a passagem; as da direita só encostam na parede.
+## As costelas (PA2) de cada lado. As da esquerda fecham a passagem; as da direita só encostam na parede.
 func _close() -> void:
 	var height := floor_y - ceiling_y
 	# janela que corta o desenho: a costela sai de dentro da pedra do teto, na frente do cenário
@@ -94,29 +93,26 @@ func _close() -> void:
 	window.clip_contents = true
 	window.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	window.position = Vector2(left_x - 80.0, ceiling_y)
-	window.size = Vector2(right_x - left_x + 160.0, height)
+	window.size = Vector2(right_x + 20.0 - left_x + 80.0, height) # até a parede
 	add_child(window)
+	var size := (height + 18.0) / RIBS.get_height() # a ponta de cima fica dentro do teto
 	for side in 2:
-		for i in 3:
-			var rib := ValeRib.new()
-			rib.flat_top = false
-			rib.length = height + 20.0
-			rib.thickness = 34.0
-			rib.bend = 10.0 if side == 0 else -10.0
-			rib.rotation = PI / 2.0
-			rib.tint = Color(0.93, 0.93, 0.9).darkened(0.12 * (i % 2))
-			var x := left_x + (i - 1) * 17.0 if side == 0 else right_x + i * 10.0
-			rib.position = Vector2(x - window.position.x, -16.0 - height)
-			window.add_child(rib)
-			_ribs.append(rib)
-			create_tween().tween_property(rib, "position:y", -16.0, RIB_TIME + 0.06 * i).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+		var ribs := Sprite2D.new()
+		ribs.texture = RIBS
+		ribs.scale = Vector2(size, size)
+		ribs.flip_h = side == 1
+		ribs.offset = Vector2(0, -RIBS.get_height() / 2.0) # a origem é a ponta de baixo
+		ribs.position = Vector2((left_x if side == 0 else right_x + 36.0) - window.position.x, -8.0)
+		window.add_child(ribs)
+		_ribs.append(ribs)
+		create_tween().tween_property(ribs, "position:y", height + 2.0, RIB_TIME).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
 	_gate = StaticBody2D.new()
 	_gate.name = "Costelas"
 	_gate.collision_layer = 16
 	_gate.collision_mask = 0
 	var shape := CollisionShape2D.new()
 	var rect := RectangleShape2D.new()
-	rect.size = Vector2(44, height)
+	rect.size = Vector2(84, height)
 	shape.shape = rect
 	_gate.position = Vector2(left_x, ceiling_y + height / 2.0)
 	_gate.add_child(shape)
@@ -128,7 +124,7 @@ func _open() -> void:
 		_gate.queue_free()
 	for rib: Node2D in _ribs:
 		var tween := create_tween()
-		tween.tween_property(rib, "position:y", -40.0 - (floor_y - ceiling_y), 1.4).set_trans(Tween.TRANS_SINE)
+		tween.tween_property(rib, "position:y", -20.0, 1.4).set_trans(Tween.TRANS_SINE)
 		tween.tween_callback(rib.queue_free)
 	_ribs.clear()
 
@@ -159,17 +155,15 @@ func _far_point(points: Array[Vector2], used: Array[Vector2]) -> Vector2:
 	return free[0] if safe.is_empty() else safe[used.size() % safe.size()]
 
 func _crow_may_attack() -> bool:
-	if Time.get_ticks_msec() - _last_crow_msec < CROW_GAP_MSEC or attackers() >= MAX_ATTACKERS:
-		return false
-	_last_crow_msec = Time.get_ticks_msec()
-	return true
+	return attackers() < MAX_ATTACKERS
 
-## Quantos estão avisando ou golpeando agora.
+## Quantos estão avisando ou golpeando agora (o Carniceiro rosnando está no meio da sequência dele).
 func attackers() -> int:
 	var count := 0
 	for enemy: Node in _alive:
 		if enemy is EnemyBasic:
-			count += int((enemy as EnemyBasic).ai_state in [EnemyBasic.AiState.WINDUP, EnemyBasic.AiState.ATTACK])
+			count += int((enemy as EnemyBasic).ai_state in [EnemyBasic.AiState.WINDUP, EnemyBasic.AiState.ATTACK]
+				or enemy is ValeCarniceiro and (enemy as ValeCarniceiro).is_growling)
 		elif enemy is EnemyMoth:
 			count += int((enemy as EnemyMoth).ai_state in [EnemyMoth.AiState.WINDUP, EnemyMoth.AiState.DIVE])
 	return count

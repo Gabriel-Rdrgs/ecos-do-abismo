@@ -1,12 +1,13 @@
 """Processa a arte do Vale dos Colossos (assets/source/vale/, prompts em docs/05_ai_handoffs/prompts_arte_vale.md).
 
 Uso (na raiz do repositório):
-    python3 tools/levels/vale/processar_arte.py [fundo] [terreno] [pecas] [passada]     (sem nada = tudo)
+    python3 tools/levels/vale/processar_arte.py [fundo] [terreno] [pecas] [passada] [peito] [inimigos]     (sem nada = tudo)
 
 Usa as funções do tools/art/process_art.py. Saídas:
 - fundo: assets/sprites/world/vale/parallax/*.png (vale_backdrop.tscn, vale_foreground.tscn)
 - terreno: assets/tilesets/vale/vale_*.png + scripts/world/vale_dual_pieces.gd (skin "vale")
 - pecas: mão, pé, correia e decoração; passada: o gigante que corre, a pegada e a pedra que rola
+- peito: a sala C3 (fundo, costelas e decoração); inimigos: assets/sprites/enemy/vale_*_sheet.png, em 3x
 Peças do mundo ficam em 2x do jogo (64 px por tile; o Sprite2D usa escala 0,5).
 """
 import re
@@ -288,6 +289,102 @@ def passada() -> None:
         pa._save_rgba(pa._resized(fr, round(fr.shape[1] * scale), round(fr.shape[0] * scale)), SPRITES / f"pedra_pedaco_{i + 1}.png")
 
 
+# --- C3, o peito ------------------------------------------------------------------------------------------------
+PEITO_DECOR = [("toco", 58), ("ombreira", 64), ("ambar", 22), ("raizes", 92), ("costelas", 58), ("gancho", 62)]
+
+
+def peito() -> None:
+    hall = np.asarray(Image.open(SRC / "vale_fundo_peito.jpg").convert("RGBA"))
+    # a pintura inteira, com o coração, vai uma vez (o Cerco); o resto da sala repete só a metade sem ele
+    pa._save_rgba(hall, PARALLAX / "vale_peito_coracao.png")
+    pa._save_rgba(pa.make_tileable(hall[:, 60:1050], 150), PARALLAX / "vale_peito.png")
+    for name, game_w in (("vale_costela_ponte", 560), ("vale_costelas_cerco", 104)):
+        piece = pa.crop_alpha(cut(name), 0)
+        pa._save_rgba(pa._resized(piece, game_w * 2, round(piece.shape[0] * game_w * 2 / piece.shape[1])), SPRITES / f"{name}.png")
+    sheet = cut("vale_decoracao_peito")
+    h, w = sheet.shape[0] / 2, sheet.shape[1] / 3
+    lab, n = ndimage.label(ndimage.binary_dilation(sheet[..., 3] > 40, iterations=10))
+    centers = ndimage.center_of_mass(sheet[..., 3] > 40, lab, range(1, n + 1))
+    for i, (name, game_h) in enumerate(PEITO_DECOR):
+        own = [k + 1 for k, (cy, cx) in enumerate(centers) if int(cy // h) * 3 + int(cx // w) == i]
+        piece = sheet.copy()
+        piece[..., 3] = np.where(np.isin(lab, own), piece[..., 3], 0)
+        piece = pa.crop_alpha(piece, 0)
+        pa._save_rgba(pa._resized(piece, round(piece.shape[1] * game_h * 2 / piece.shape[0]), game_h * 2), SPRITES / f"deco_peito_{name}.png")
+
+
+# --- Inimigos ---------------------------------------------------------------------------------------------------
+ENEMY = ROOT / "assets" / "sprites" / "enemy"
+TEX = 3                                            # px da folha por px do jogo (Sprite2D em escala 1/3)
+
+
+def cut_character(path: Path, light: bool) -> np.ndarray:
+    """Fundo rosa ou magenta (cada tira veio com um). O rosa só é tirado do contorno: a pele dele é arroxeada."""
+    if light:                                      # feito de luz: a transparência é do desenho
+        return pa.key_magenta(path)
+    raw = pa.key_color(path, pa.TEAL, None, solid_core=True)
+    clean = dry(pa._despill(raw))
+    edge = ~ndimage.binary_erosion(raw[..., 3] > 200, iterations=3)
+    return np.where(edge[..., None], clean, raw)
+
+
+def _sheet(name: str, cell: tuple, foot: int, rows: list, light: bool = False) -> None:
+    """Folha com uma linha por tira. rows = (arquivo, quadros, px do jogo por px da pintura, x do corpo dentro do quadro
+    pintado, y do chão na pintura (um só ou um por quadro; None = o ponto mais
+    baixo da tira). `cell` e `foot` (y do chão) em px do jogo."""
+    cw, ch = cell[0] * TEX, cell[1] * TEX
+    cols = max(r[1] for r in rows)
+    sheet = np.zeros((ch * len(rows), cw * cols, 4), np.uint8)
+    for r, (file, n, scale, body_x, ground) in enumerate(rows):
+        art = cut_character(SRC / f"{name}_{file}_tira.jpg", light)
+        if light:
+            art[ground - 3:] = 0                   # a linha do chão que veio pintada
+        w = art.shape[1] / n
+        lab, num = ndimage.label(art[..., 3] > 40, structure=np.ones((3, 3)))
+        mass = ndimage.center_of_mass(art[..., 3] > 40, lab, range(1, num + 1))
+        area = ndimage.sum(art[..., 3] > 40, lab, range(1, num + 1))
+        owner = np.array([-1] + [int(c[1] // w) if a > 6 else -1 for c, a in zip(mass, area)])
+        lowest = int(np.nonzero((art[..., 3] > 128).sum(axis=1) > 2)[0].max())
+        grounds = [g if g is not None else lowest for g in (ground if isinstance(ground, list) else [ground] * n)]
+        k = scale * TEX
+        for f in range(n):
+            near = ndimage.binary_dilation(owner[lab] == f, iterations=5)
+            fr = art.copy()
+            fr[..., 3] = np.where(near, fr[..., 3], 0)
+            ys, xs = np.nonzero(fr[..., 3] > 8)
+            y0, x0 = ys.min(), xs.min()
+            crop = fr[y0:ys.max() + 1, x0:xs.max() + 1]
+            crop = pa._resized(crop, max(1, round(crop.shape[1] * k)), max(1, round(crop.shape[0] * k)))
+            px = round(cw / 2 + (x0 - f * w - body_x) * k)
+            py = round(foot * TEX + (y0 - grounds[f]) * k)
+            over = (min(px, 0), min(py, 0), min(cw - px - crop.shape[1], 0), min(ch - py - crop.shape[0], 0))
+            if min(over) < -1:
+                print("  passou da célula:", name, file, f + 1, over)
+            sx, sy = max(-px, 0), max(-py, 0)
+            crop = crop[sy:sy + ch - max(py, 0), sx:sx + cw - max(px, 0)]
+            at = (r * ch + max(py, 0), f * cw + max(px, 0))
+            sheet[at[0]:at[0] + crop.shape[0], at[1]:at[1] + crop.shape[1]] = crop
+    pa._save_rgba(sheet, ENEMY / f"vale_{name}_sheet.png")
+    print("vale_%s_sheet.png" % name, sheet.shape, "linhas", len(rows), "colunas", cols)
+
+
+def inimigos() -> None:
+    # todas as tiras do Carniceiro têm o corpo com 88% do quadro
+    b = lambda file, n: (file, n, 94.0 * n / 2000, 1000 / n, None)
+    _sheet("carniceiro", (112, 84), 80, [b("parado", 4), b("andar", 6), b("mordida", 4), b("rosna", 2), b("terceira", 4),
+                                         b("dano", 2), b("atordoado", 4), b("misericordia", 6), b("morte", 4)])
+    s = 0.15                                       # Seguidor: 62 px em pé; as tiras vieram em tamanhos diferentes
+    _sheet("seguidor", (100, 76), 72, [("parado", 4, s, 225, None), ("aviso", 3, s / 1.72, 290, None), ("corrida", 6, s / 0.66, 172, None),
+                                       ("tonto", 4, s, 235, None), ("dano", 2, s / 2.0, 470, None),
+                                       ("misericordia", 6, s / 0.545, 165, None), ("morte", 4, s / 0.78, 240, None)])
+    # Gralha: voando, o centro do corpo fica no centro da célula; pousada, o chão fica 18 px abaixo dele
+    _sheet("gralha", (72, 80), 62, [("pousada", 3, 0.077, 330, None), ("voo", 4, 0.12, 260, 435), ("mergulho", 4, 0.1, 250, 620),
+                                    ("morte", 5, 0.15, 190, [550, 610, None, None, None])]) # as 2 primeiras ainda no ar
+    e = 0.32                                       # Eco de Colosso: 4 tiles até a palma
+    _sheet("eco_colosso", (200, 140), 136, [("gesto", 4, e, 170, 448), ("braco", 4, e * 0.632, 180, 772), ("atordoado", 4, e, 180, 448),
+                                            ("morte", 5, e * 1.27, 140, 358)], light=True)
+
+
 if __name__ == "__main__":
-    for step in sys.argv[1:] or ["fundo", "terreno", "pecas", "passada"]:
-        {"fundo": fundo, "terreno": terreno, "pecas": pecas, "passada": passada}[step]()
+    for step in sys.argv[1:] or ["fundo", "terreno", "pecas", "passada", "peito", "inimigos"]:
+        {"fundo": fundo, "terreno": terreno, "pecas": pecas, "passada": passada, "peito": peito, "inimigos": inimigos}[step]()

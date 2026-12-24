@@ -8,6 +8,9 @@ class_name ValeRibBridge
 signal released
 
 const PROMPT: PackedScene = preload("res://scenes/world/world_prompt.tscn")
+const ART: Texture2D = preload("res://assets/sprites/world/vale/vale_costela_ponte.png")
+## A linha em que se anda, a partir do topo da pintura (px do jogo): acima dela só o capim e a cabeça da junta.
+const ART_WALK_Y := 15.0
 const ROOT := Color(0.2, 0.17, 0.14)
 
 @export var flag_id: String = "vale_costela_ponte"
@@ -42,9 +45,12 @@ func _build_rib() -> void:
 	_shape.position = Vector2(rib_length / 2.0, 10.0)
 	_shape.disabled = not is_down
 	_rib.add_child(_shape)
-	var art := ValeRib.new()
+	var art := Sprite2D.new()
 	art.name = "Art"
-	art.length = rib_length
+	art.texture = ART
+	art.centered = false
+	art.scale = Vector2(0.5, 0.5)
+	art.position = Vector2((rib_length - ART.get_width() * 0.5) / 2.0, -ART_WALK_Y)
 	_rib.add_child(art)
 	add_child(_rib)
 

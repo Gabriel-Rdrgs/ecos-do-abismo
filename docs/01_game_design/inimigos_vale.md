@@ -1,6 +1,7 @@
 # Inimigos do Vale dos Colossos (23/12/2026)
 
-> **Estado: esperando o ok do dev.** Faixa F3: fraco 86, comum 120, forte e chefe 133. Pesos entre parênteses. Vida, postura e tempos são ponto de
+> **Estado (24/12):** Gralha, Carniceiro, Seguidor e Eco de Colosso **estão no jogo**, com as artes do dev (seções 1 a 4; teste
+> `vale_inimigos_check`). Sedento e Veloz esperam a sala deles. Faixa F3: fraco 86, comum 120, forte e chefe 133. Pesos entre parênteses. Vida, postura e tempos são ponto de
 > partida. Teal = dá para aparar; laranja = não dá. Todo golpe tem aviso visual e som próprio; cada inimigo tem som de dano e de morte.
 
 ## 1. Gralha de Cal (fraco)
