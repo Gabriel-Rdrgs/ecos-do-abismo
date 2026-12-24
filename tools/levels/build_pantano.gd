@@ -28,7 +28,7 @@ func _run() -> void:
 	maps_dir = "res://tools/levels/pantano/"
 	DirAccess.make_dir_recursive_absolute(out_dir)
 	skin = "pantano" # chão natural: tools/levels/pantano/processar_arte.py
-	backdrop_scene = "res://scenes/world/pantano/pantano_backdrop.tscn" # provisório até o "Fundo de fora"
+	backdrop_scene = "res://scenes/world/pantano/pantano_backdrop.tscn" # o "Fundo de fora" (C0–C4)
 
 	# M1. Margem: a porta da área. Ensina com calma o Fungo e o primeiro lodo (separados). Sem névoa: só se ouve
 	#     a respiração. Ao fundo, o livro de pedra (a arte C0 ainda não chegou).

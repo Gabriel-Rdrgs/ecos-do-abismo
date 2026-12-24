@@ -42,7 +42,6 @@ Liriel e da Elowen. Se a referência sair genérica, gere de novo antes de fazer
 | [`05_folhas.md`](prompts_arte_pantano/05_folhas.md) | Folhas Soltas | 1 | L3 |
 | [`06_primeira.md`](prompts_arte_pantano/06_primeira.md) | A Primeira da Turma | 3 | P-2, P-4, P-5 |
 | [`07_rei.md`](prompts_arte_pantano/07_rei.md) | Rei dos Esporos | 2 | R5, R20 |
-| [`08_fundo_de_fora.md`](prompts_arte_pantano/08_fundo_de_fora.md) | Fundo de fora (o livro de pedra) | 6 | C1, C2, C3, C4, C0, C5 |
 | [`09_fundos_de_dentro.md`](prompts_arte_pantano/09_fundos_de_dentro.md) | Fundos de dentro | 4 | CI1, CI2, CI3, CI4 |
 | [`10_pecas.md`](prompts_arte_pantano/10_pecas.md) | Peças do cenário | 9 | P1, P2, P3, P4, P5, P6, P7, P8, P9 |
 | [`11_icones.md`](prompts_arte_pantano/11_icones.md) | Ícones | 4 | I1, I2, I3, I4 |
@@ -122,6 +121,12 @@ Liriel e da Elowen. Se a referência sair genérica, gere de novo antes de fazer
 | R18 | `pantano_rei_hurt_tira.png` |
 | R19 | `pantano_rei_stun_tira.png` |
 | R21 | `pantano_rei_death1_tira.png` |
+| C0 | `pantano_fundo_c0_ceu.jpg` |
+| C1 | `pantano_fundo_c1_muito_longe.jpg` |
+| C2 | `pantano_fundo_c2_livro.jpg` |
+| C3 | `pantano_fundo_c3_meio.jpg` |
+| C4 | `pantano_fundo_c4_perto.jpg` |
+| C5 | `pantano_fundo_c5_frente.jpg` (guardada; ainda fora do jogo, esperando o dev decidir se passa na frente do player) |
 | R22 | `pantano_rei_death2_tira.png` |
 | R23 | `pantano_rei_coroa.png` (duas versões: viva, e seca e rachada) |
 

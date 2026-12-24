@@ -814,6 +814,9 @@ DONE = {
     'R12': 'pantano_rei_walk_tira.png', 'R13': 'pantano_rei_scepter_raise_tira.png', 'R14': 'pantano_rei_scepter_strike_tira.png',
     'R15': 'pantano_rei_stomp_windup_tira.png', 'R16': 'pantano_rei_stomp_tira.png', 'R17': 'pantano_rei_jump_tira.png',
     'R18': 'pantano_rei_hurt_tira.png', 'R19': 'pantano_rei_stun_tira.png', 'R21': 'pantano_rei_death1_tira.png',
+    'C0': 'pantano_fundo_c0_ceu.jpg', 'C1': 'pantano_fundo_c1_muito_longe.jpg', 'C2': 'pantano_fundo_c2_livro.jpg',
+    'C3': 'pantano_fundo_c3_meio.jpg', 'C4': 'pantano_fundo_c4_perto.jpg',
+    'C5': 'pantano_fundo_c5_frente.jpg` (guardada; ainda fora do jogo, esperando o dev decidir se passa na frente do player)',
     'R22': 'pantano_rei_death2_tira.png', 'R23': 'pantano_rei_coroa.png` (duas versões: viva, e seca e rachada)',
 }
 # Chegou, mas vale refazer: o prompt volta com a nota em cima.
