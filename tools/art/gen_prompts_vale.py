@@ -328,6 +328,82 @@ Create the background of the INSIDE of the giant's chest: a long, low hall made 
 Low contrast and lighter than the playable layer, no strong outlines, no objects that look like platforms, no characters. The left and right edges must match so the image can repeat horizontally.
 Canvas 2048x768, the painting fills the whole canvas. No text, no border.""", True)
 
+# ---- 10. Sala C4, Leito do Veloz (24/12): o chefe, a Investida e o Fragmento VI
+VR = ["assets/source/vale/veloz_referencia.jpg"]
+VT = VR + ["uma tira já aprovada dele pequeno, da 2ª em diante"]
+SMALL = "He is now HUMAN-SIZED: about 380 px tall when standing. The feet stand on the SAME ground line in every frame, 40 px above the bottom edge, and the hips stay horizontally centered."
+VS = (512, 512)
+LIMB = """This is ONE LIMB of a giant about to enter the screen, seen huge and close. Same translucent teal-white light, same worn gold trim. The limb is sharp and bright at the hand or foot and dissolves into loose streaks of light where it leaves the picture, so the cut end never shows a hard edge."""
+add("VL1", "O pé do gigante", "veloz_chefe_pe.png", "C4, fase 1: três passos", VR, f"""{STYLE}
+
+{VELOZ}
+
+{LIMB}
+Paint TWO versions side by side, same size, wide magenta gap, pure side view, toes pointing RIGHT: his bare foot and leg up to the knee.
+1) COMING DOWN: heel first, toes raised.
+2) PLANTED: the whole foot flat on the ground line, the leg straight above it, carrying his weight.
+Canvas 2048x1280, the foot about 620 px long. {FLAT}, no ground, no shadow, no dust.""", True)
+add("VL2", "A mão que varre", "veloz_chefe_varre.png", "C4, fase 1: a mão que varre a pista", VR, f"""{STYLE}
+
+{VELOZ}
+
+{LIMB}
+Paint TWO versions side by side, same size, wide magenta gap, pure side view, fingers pointing RIGHT: his forearm lying along the ground.
+1) READY: the hand rests on its edge, fingers slightly curled, the wrist pulled back.
+2) SWEEPING: the hand flat and open, palm forward like a broom, fingers spread, the forearm stretched low behind it.
+Canvas 2560x768, the hand about 420 px tall. {FLAT}, no ground, no shadow.""", True)
+add("VL3", "A palma", "veloz_chefe_palma.png", "C4, fase 1: a palma, com a mão que fica presa", VR, f"""{STYLE}
+
+{VELOZ}
+
+{LIMB}
+Paint THREE versions side by side, same size, wide magenta gaps: his forearm coming straight DOWN from above, seen from the side.
+1) RAISED: the open hand high, palm facing down, fingers spread.
+2) STRUCK: the palm flat on the ground line, wrist bent.
+3) STUCK: the same hand with the fingers sunk into cracks and curled, the forearm trembling and dimmer.
+Canvas 2560x1024, the hand about 520 px wide. {FLAT}, no ground, no shadow, no debris.""", True)
+strip("VL4", "Pequeno: parado e corrida", "veloz_peq_corrida_tira.png", "C4, fase 2: 1 parado; 2 a 5 corrida (laço)", VR, VELOZ,
+      ["standing still, barely: chest forward, weight on the front foot, arms loose, as if stopping hurt.",
+       "running, contact: the NEAR leg stretched far ahead, the FAR leg stretched far behind.",
+       "running, the NEAR leg bent under the body carrying the weight, the FAR knee passing it.",
+       "the opposite of frame 2: the FAR leg stretched far ahead, the NEAR leg stretched far behind.",
+       "the opposite of frame 3: the FAR leg carrying the weight, the NEAR knee passing it (loops with frame 2)."], VS, SMALL, True)
+strip("VL5", "Pequeno: avisos e golpes", "veloz_peq_golpes_tira.png", "C4, fase 2: 1 agacha; 2–3 punho; 4–5 freada", VT, VELOZ,
+      ["crouched like a sprinter about to start, fingertips on the ground, a thin ORANGE rim of light on the near foot (danger cue).",
+       "one step, the NEAR fist pulled back beside the ribs, a thin bright TEAL glint on the knuckles (parry cue).",
+       "the same fist thrown straight forward, the whole body behind it.",
+       "skidding to a stop, both feet forward, body leaning far back, one arm pulled behind, the same teal glint on that hand.",
+       "still skidding, the arm swept across in front of him at waist height."], VS, SMALL, True)
+strip("VL6", "Pequeno: tonto e atordoado", "veloz_peq_tonto_tira.png", "C4, fase 2: 1 bate na parede; 2–3 tonto (laço)", VT, VELOZ,
+      ["running straight into an invisible wall on the RIGHT: shoulder and cheek crushed against it, one knee up.",
+       "stumbling back, head low, one hand on the forehead, body swaying to the left.",
+       "the same, swaying to the right (loops with frame 2)."], VS, SMALL)
+strip("VL7", "O fim: tropeça, ajoelha, estende a mão", "veloz_peq_fim_tira.png", "C4, depois da luta; o quadro 5 fica esperando o jogador", VT, VELOZ,
+      ["trying to run one more time, the legs weak, the body falling ahead of the feet.",
+       "tripping, both arms forward to catch himself.",
+       "down on both knees, both hands on the ground, head hanging.",
+       "kneeling upright, breathing, looking for the first time at someone in front of him.",
+       "kneeling on one knee, the NEAR arm stretched to the right with the open palm UP, offered. Tired and calm. This frame matters most."], VS, SMALL, True)
+add("VL8", "Medalhão da Investida", "habilidade_investida.png", "tela da habilidade e inventário", ["assets/sprites/world/cavernas/habilidade_garra.png", "assets/source/vale/veloz_referencia.jpg"], f"""{STYLE}
+
+IMAGE 1 is another ability emblem of this game: copy its rendering, its weight and how much of the canvas it fills. IMAGE 2 is only for the light and the gold trim.
+One emblem, centered: a bare foot of pale teal light at the instant it leaves the ground, long straight streaks of light behind it, a broken ring of worn gold around it that the foot has just run through. Readable at 48 px. No text.
+Canvas 1024x1024. {FLAT}.""", True)
+add("VL9", "Fragmento da Chama VI", "fragmento_chama_6.png", "C4, em cima do joelho; inventário", ["assets/sprites/world/cavernas/fragmento_chama_2.png"], f"""{STYLE}
+
+The attached image is another Fragment of the same White Flame: same family, same size, same white-gold core, but a DIFFERENT piece.
+One fragment, centered: a small white-gold flame held inside a chip of pale kneecap stone worn smooth on one side, as if something had run past it for centuries. A few thin teal streaks all lean to the LEFT.
+Canvas 1024x1024. {FLAT}.""")
+PLAYER = ["a folha de sprites do Eco-Vagante que você usou nas outras tiras dele"]
+strip("VL10", "O Eco-Vagante na Investida", "player_investida_tira.png", "1–2 carrega (laço); 3–4 corre (laço); 5 freia", PLAYER,
+      "THE CHARACTER: the player character exactly as in the attached sheet: same proportions, same dark hooded cloak, same blade, same teal light. Do not redesign anything.",
+      ["crouched low, one hand on the ground, blade held back, a thin teal light gathering under the feet.",
+       "the same crouch, a little lower, the light brighter, the cloak starting to pull backwards.",
+       "running flat out, body almost horizontal, blade pointing forward, cloak stretched straight behind.",
+       "the same run with the legs swapped, the same height (loops with frame 3).",
+       "stopping, both feet forward, body leaning back, cloak thrown ahead."], VS,
+      "He is about 260 px tall when standing. The feet stand on the SAME ground line in every frame, 40 px above the bottom edge, and the hips stay horizontally centered.", True)
+
 # Já chegaram (estão no jogo: tools/levels/vale/processar_arte.py). O texto delas fica aqui e sai do .md, que só mostra o
 # que falta. REDO: chegou, mas vale refazer.
 DONE = ("VZ", "VP", "P", "T", "F", "G", "C", "SG", "EC")
@@ -347,9 +423,12 @@ md = ["""# Prompts de arte: Vale dos Colossos (só o que falta)
 **A VZ3** não tem pressa: é para o chefe. A mesma perna veio na frente duas vezes, então **não anexe a VZ2** (o gerador copiava a
 pose dela): só a referência, numa conversa nova.
 
-**Ainda sem prompt:** o Sedento, o chefe Veloz, o Gorm e o Titã. Saem quando a sala de cada um for a próxima.
+**As VL** são o chefe da C4. Ele já luta no jogo com recortes das artes dele que você mandou. Comece por **VL7** (a mão estendida) e **VL4 a
+VL6**: ele pequeno hoje só tem a pose da corrida. A **VL10** é o único desenho do jogador.
 
-**Sons que faltam:** `prompts_audio.md`, blocos VP, VG, VC, VS, VE e VK.""" % (len(todo), len(items) - len(todo))]
+**Ainda sem prompt:** o Sedento, o Gorm e o Titã. Saem quando a sala de cada um for a próxima.
+
+**Sons que faltam:** `prompts_audio.md`, blocos VP, VG, VC, VS, VE, VK, VV e VI.""" % (len(todo), len(items) - len(todo))]
 for code, title, file, star, where, attach, prompt in todo:
     att = " · ".join("%d. %s" % (i + 1, "`%s`" % a if a.endswith((".png", ".jpg")) else a) for i, a in enumerate(attach))
     md.append("\n---\n\n## %s. %s: `%s`\n\nNo jogo: %s.\n**Anexe:** %s\n\n```\n%s\n```" % (code, title, file, where, att, prompt))

@@ -385,6 +385,38 @@ def inimigos() -> None:
                                             ("morte", 5, e * 1.27, 140, 358)], light=True)
 
 
+def veloz_provisorio() -> None:
+    """Corpos provisórios do chefe Veloz, recortados de artes que já temos (até chegarem as VL): o pé e a mão do gigante, e ele em pé."""
+    def piece(file: str, box: tuple, fade: str, name: str, turn: bool = False, scale: float = 1.0) -> None:
+        art = pa.key_magenta(SRC / file)
+        x0, y0, x1, y1 = box
+        art = art[y0:y1, x0:x1].astype(np.float64)
+        h, w = art.shape[:2]
+        if fade == "top":                          # o corte some em luz
+            art[..., 3] *= np.clip(np.arange(h) / (h * 0.45), 0, 1)[:, None]
+        elif fade == "left":
+            art[..., 3] *= np.clip(np.arange(w) / (w * 0.4), 0, 1)[None, :]
+        elif fade == "bottom":
+            art[..., 3] *= np.clip((h - 1 - np.arange(h)) / (h * 0.4), 0, 1)[:, None]
+        art = art.astype(np.uint8)
+        if turn:
+            art = art[::-1].copy()
+        ys, xs = np.nonzero(art[..., 3] > 30)
+        art = art[ys.min():ys.max() + 1, xs.min():xs.max() + 1]
+        art = pa._resized(art, round(art.shape[1] * scale), round(art.shape[0] * scale))
+        pa._save_rgba(art, SPRITES / name)
+        print(name, art.shape[1], art.shape[0])
+    piece("veloz_corrida_a_tira.jpg", (425, 480, 640, 760), "top", "veloz_pe.png", scale=1.6)
+    piece("eco_colosso_referencia.jpg", (1290, 730, 1782, 925), "left", "veloz_mao.png")
+    piece("eco_colosso_referencia.jpg", (700, 80, 1010, 440), "bottom", "veloz_palma.png", turn=True)
+    # o medalhão da Investida: ele correndo, num quadrado
+    run = pa.key_magenta(SRC / "veloz_corrida_a_tira.jpg")[:, :666]
+    square = np.zeros((800, 800, 4), np.uint8)
+    square[:, 67:67 + run.shape[1]] = run[:800]
+    pa._save_rgba(pa._resized(square, 512, 512), SPRITES / "habilidade_investida.png")
+    piece("veloz_referencia.jpg", (1450, 100, 1960, 1090), "", "veloz_em_pe.png", scale=0.3)
+
+
 if __name__ == "__main__":
-    for step in sys.argv[1:] or ["fundo", "terreno", "pecas", "passada", "peito", "inimigos"]:
-        {"fundo": fundo, "terreno": terreno, "pecas": pecas, "passada": passada, "peito": peito, "inimigos": inimigos}[step]()
+    for step in sys.argv[1:] or ["fundo", "terreno", "pecas", "passada", "peito", "inimigos", "veloz_provisorio"]:
+        {"fundo": fundo, "terreno": terreno, "pecas": pecas, "passada": passada, "peito": peito, "inimigos": inimigos, "veloz_provisorio": veloz_provisorio}[step]()

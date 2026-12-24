@@ -976,3 +976,71 @@ One single heartbeat of a buried stone giant heard from inside its chest: two ve
 ```
 Giant stone ribs slamming down from a ceiling like a closing cage: a short heavy grinding slide, three hard impacts almost together, dust and pebbles. No voice, no music. 1.2 seconds.
 ```
+
+## Vale dos Colossos, sala C4: o Veloz e a Investida (24/12)
+Hoje todos usam sons emprestados. A música da luta também é emprestada (a do Guardião do Limiar).
+
+### VV1. `VV1_veloz_mao_warn` · **0,7 s** · força 0,6
+```
+A colossal hand made of old light sliding back over dry stone before a sweep: a long airy scrape that rises and stops, unresolved. No impact, no voice, no music. 0.7 seconds.
+```
+
+### VV2. `VV2_veloz_palma` · **1,2 s** · força 0,7
+```
+A giant ghostly open palm slamming flat on stone ground: one huge dull slap with deep weight, small cracks, a short tail of dust. No voice, no music. 1.2 seconds.
+```
+
+### VV3. `VV3_veloz_agacha` · **0,5 s** · força 0,7
+```
+A runner made of light crouching to start: a tight low hum winding up very fast, fingertips touching stone, one short breath in, unresolved. No impact, no music. 0.5 seconds.
+```
+
+### VV4. `VV4_veloz_corre` · **0,9 s** · força 0,7
+```
+Something human-sized launching into an impossibly fast run on stone: one hard push of a bare foot, then wind tearing past and away. No voice, no music. 0.9 seconds.
+```
+
+### VV5. `VV5_veloz_bate` · **1,0 s** · força 0,7
+```
+A fast body running straight into a wall of rock: one heavy blunt impact, glassy light shaking, pebbles falling. No scream, no music. 1.0 seconds.
+```
+
+### VV6. `VV6_veloz_punho_warn` · **0,4 s** · força 0,7
+```
+A fist closing and pulling back: a very short rising glassy shimmer with a tight dry creak, unresolved. No impact, no music. 0.4 seconds.
+```
+
+### VV7. `VV7_veloz_freada` · **0,8 s** · força 0,7
+```
+Bare feet skidding hard to a stop on dusty stone, a long gritty slide and a sweep of air at the end. No voice, no music. 0.8 seconds.
+```
+
+### VV8. `VV8_veloz_ajoelha` · **1,4 s** · força 0,6
+```
+An exhausted runner tripping: two uneven bare footsteps, then two knees and two hands landing on stone, one long broken breath out. No scream, no music. 1.4 seconds.
+```
+
+### VV9. `VV9_veloz_mao_dada` · **3,0 s** · força 0,5
+```
+Two hands closing around each other: a soft touch, then warm deep light slowly opening like a held breath released, one low stone resonance under it. Tender, not triumphant. No melody, no voice. 3.0 seconds.
+```
+
+### VV10. `VV10_veloz_some` · **3,0 s** · força 0,5
+```
+A being of light finally at rest, dissolving: tiny glassy motes carried away by a gentle wind that slows down until there is silence. No melody, no voice. 3.0 seconds.
+```
+
+### VI1. `VI1_investida_carga` · **0,6 s** · força 0,7
+```
+Light gathering under a crouched runner's feet: a low soft hum rising steadily in pitch, a little grit trembling on stone, unresolved. No impact, no music. 0.6 seconds.
+```
+
+### VI2. `VI2_investida_pronta` · **0,3 s** · força 0,8
+```
+A tiny clear signal that a charge is ready: one short bright glassy tick over one low footstep. No tail, no music. 0.3 seconds.
+```
+
+### VI3. `VI3_investida_corre` · **0,9 s** · força 0,7
+```
+A cloaked figure bursting forward in a straight line: a deep sudden push, then cloth and wind roaring past, fading. No voice, no music. 0.9 seconds.
+```

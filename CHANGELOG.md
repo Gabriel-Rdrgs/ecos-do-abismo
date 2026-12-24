@@ -2,6 +2,15 @@
 
 ## [Unreleased]
 
+### Vale dos Colossos: sala C4, o Eco do Colosso Veloz e a Investida (24/12)
+- **A sala:** uma antessala com pegadas cada vez mais juntas e uma pista de 48 tiles, sem nada onde se esconder. A porta da esquerda da C3 leva a ela.
+- **O chefe, fase 1:** um gigante que corre pelo fundo; só os pés e as mãos entram na pista. Três passos, a mão que varre, a palma (aparada, fica presa 3 s) e as pedras.
+- **Fase 2, na metade da vida:** ele encolhe até o tamanho do Vagante. Arrancada, ida e volta, punho e freada. Atraído para o joelho ou para o portão, bate e fica tonto.
+- **O fim:** sem golpe de misericórdia. Ele tropeça, ajoelha e estende a mão. Segurar a mão dá a habilidade, apaga as pegadas do Vale e abre o portão. Quem sai antes o encontra esperando.
+- **Investida do Colosso** (habilidade nova): baixo + segurar dash e soltar. Corre 18 tiles em linha reta, cruza vãos e atravessa inimigos.
+- **Fragmento da Chama VI** em cima do joelho, por um degrau que só cai depois da luta.
+- **Provisório:** o corpo dele é recorte das artes já entregues; medalhão, sons e música são emprestados.
+
 ### Vale dos Colossos: os quatro inimigos de verdade e a arte do peito (24/12)
 - **Gralha de Cal:** fica pousada, mergulha uma por vez e levanta voo quando uma pegada é pisada, antes de o gigante passar.
 - **Carniceiro de Pedra:** duas mordidas, uma pausa rosnando e a terceira. Aparar a terceira o atordoa na hora.

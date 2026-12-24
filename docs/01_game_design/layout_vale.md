@@ -68,6 +68,7 @@ atalho: subir pela esquerda e soltar a costela.
 ### C4 Leito do Veloz
 - **A porta anuncia:** na antessala, pegadas umas sobre as outras, cada vez mais fundas, todas na mesma direção.
 - **Arena:** 52 tiles retos, sem plataformas. Só há o **joelho de pedra** à esquerda e o portão à direita: são as paredes em que ele bate.
+- **Durante a luta** não se sobe no joelho (seria um lugar seguro). O degrau dele cai só no fim.
 - **Depois:** a Investida na mão dele, no meio da pista; o Fragmento VI em cima do joelho. O caminho de volta já é o primeiro uso da Investida.
 
 ### C5 Rosto de Pedra

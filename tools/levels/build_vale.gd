@@ -1,7 +1,7 @@
 extends "res://tools/levels/level_builder.gd"
 
 ## Gera as salas do Vale dos Colossos (layout_vale.md) a partir de tools/levels/vale/*.txt (gerar_mapas.py, com a
-## legenda). Feitas: C1, C2 e C3, com a arte do dev (tools/levels/vale/processar_arte.py).
+## legenda). Feitas: C1 a C4, com a arte do dev (tools/levels/vale/processar_arte.py).
 ## Como rodar (na raiz do projeto):
 ##     godot --headless --path . -s res://tools/levels/build_vale.gd
 ## ATENÇÃO: reescreve as cenas do zero (ajustes feitos à mão no editor se perdem).
@@ -77,13 +77,13 @@ func _run() -> void:
 
 	# C3. Peito Aberto: o esterno (chão 12) partido no meio. Cai-se dentro do peito: o primeiro Seguidor, com chão livre para
 	#     correr até a parede, e no fundo o Veio de Âmbar, que é o Cerco das costelas (col. 56-83). Sobe-se pelas vigas da
-	#     esquerda e solta-se a costela, que vira ponte. A porta da esquerda dá na C4 (fechada até ela existir).
+	#     esquerda e solta-se a costela, que vira ponte. A porta da esquerda dá na C4.
 	#     Falta: o Cálamo (67, 5), a Escuta (47, 21) e o Último Eco (28, 5).
 	begin_room("Vale03Peito", "03_peito.txt")
 	open_sky(8, 23, -6, 0)
 	open_sky(32, 61, -6, 0)
 	open_sky(76, 90, -6, 0)
-	close_passage(-6, -1, 8, 11)
+	door_left(12, "vale_04_leito.tscn")
 	door_right(96, 12, "vale_02_braco.tscn")
 	for c: Vector2i in cells_of("c"):
 		scavenger(c)
@@ -106,10 +106,67 @@ func _run() -> void:
 	roots(mx(67), fy(14))
 	deco("deco_peito_ambar.png", mx(79), fy(22) + 8.0)
 	finish("vale_03_peito.tscn", 96, fy(-5), fy(24))
+
+	# C4. Leito do Veloz: a antessala (54-63), com pegadas umas sobre as outras, e a pista reta até o joelho de pedra. O portão
+	#     fecha quando ele passa correndo; abre quando se segura a mão dele. O Fragmento VI aparece em cima do joelho.
+	begin_room("Vale04Leito", "04_leito.txt")
+	open_sky(-6, 51, -4, 1) # a antessala é coberta: a verga do portão se prende nessa pedra
+	door_right(64, 16, "vale_03_peito.tscn")
+	veloz_arena()
+	grass(5, 14, 16, 1)
+	grass(20, 27, 16, 2, 12.0)
+	grass(38, 50, 16, 3)
+	grass(0, 3, 12, 4, 12.0)
+	deco("deco_marco.png", mx(62), fy(16))
+	finish("vale_04_leito.tscn", 64, fy(-3), fy(18.5))
 	quit()
 
 func scavenger(c: Vector2i) -> void:
 	inst(SCAVENGER, room.get_node("Enemies"), "Carniceiro1", Vector2(mx(c.x), fy(c.y + 1) - 26))
+
+## O chefe, o portão, as pegadas, o prêmio e a cena do fim (ValeVelozFarewell).
+func veloz_arena() -> void:
+	var floor_y := fy(16)
+	var arena := Vector2(cx(4), cx(52))
+	var trail_ids: Array[NodePath] = []
+	for part: Array in [["PegadasDaAntessala", [62.4, 60.9, 59.6, 58.5, 57.5, 56.6, 55.8, 55.0]], ["PegadasDaPista", [48, 41, 35.5, 31, 27, 23.5, 20, 16, 11]]]:
+		var trail := Node2D.new()
+		trail.name = part[0]
+		trail.set_script(load("res://scripts/world/vale_print_trail.gd"))
+		trail.position = Vector2(0, floor_y)
+		own(trail, room.get_node("Decor"))
+		var marks := PackedFloat32Array()
+		for c: float in part[1]:
+			marks.append(cx(c))
+		trail.set("marks", marks)
+		trail_ids.append(NodePath("../Decor/" + str(part[0])))
+	var c: Vector2i = cells_of("V")[0]
+	var boss: Node = inst("res://scenes/enemy/vale_veloz.tscn", room, "Veloz", Vector2(mx(c.x), floor_y - 1.0))
+	boss.set("arena_left", arena.x)
+	boss.set("arena_right", arena.y)
+	var gate: Node = inst("res://scenes/world/boss_gate.tscn", room, "PortaoDaPista", Vector2(mx(52), floor_y - 64.0))
+	gate.set_script(load("res://scripts/world/vila_arena_gate.gd"))
+	gate.set("boss", boss)
+	gate.set("starts_open", true)
+	gate.set("close_sound", &"vale_pedra_cai")
+	gate.set("lift_sound", &"vale_pedra_quebra")
+	room.set_editable_instance(gate, true)
+	gate.get_node("Pillar/Art").set("skin", "vale")
+	var j: Vector2i = cells_of("j")[0]
+	var frag := scroll("FragmentoDaChama6", "fragmento_chama_6", j.x, j.y + 1)
+	frag.set("title", "Fragmento da Chama VI")
+	frag.set("subtitle", "Um dos seis Fragmentos da Chama Branca")
+	frag.set("art", load("res://assets/sprites/world/cavernas/fragmento_chama_2.png"))
+	var end := Node2D.new()
+	end.name = "DespedidaDoVeloz"
+	end.set_script(load("res://scripts/world/vale_veloz_farewell.gd"))
+	own(end, room)
+	end.set("boss", boss)
+	end.set("fragment", frag)
+	end.set("trails", trail_ids)
+	end.set("floor_y", floor_y)
+	end.set("arena_x", arena)
+	gate.set("farewell", end)
 
 ## O peito por dentro (PA4), das colunas c0 a c1. A pintura com o coração vai uma vez, no lugar do Cerco; o resto repete a
 ## metade sem ele. No vão do esterno (colunas 38 a 54) ela some, e entra a luz de fora.

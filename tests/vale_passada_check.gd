@@ -3,7 +3,7 @@ extends "res://tests/vale_route_check.gd"
 ## A Passada, a pedra que rola e a montagem das salas do Vale. Como rodar (na raiz do projeto):
 ##     godot --headless --path . -s res://tests/vale_passada_check.gd
 ## - Pisar na pegada: tremor de 1 s, o gigante passa, 3 s de esteira; o dash para o lado da corrida vai mais longe,
-##   para o outro lado não; depois ela descansa e volta a valer; com o Veloz vencido, fica apagada.
+##   para o outro lado não; depois ela descansa e volta a valer; com o Veloz em paz, fica apagada.
 ## - A pedra: 120 e volta ao chão seguro; aceita pogo; o pesado quebra; mata o inimigo da frente.
 ## - Aberta sozinha, a sala dá Dash e Garra e grava num arquivo à parte; as saídas levam a entradas que existem.
 
@@ -80,7 +80,7 @@ func _wake() -> void:
 	check(int(mark.get("phase")) >= 3 or int(mark.get("phase")) == 0, "a esteira acaba")
 	await _wait(2.0)
 	check(int(mark.get("phase")) == 0, "a pegada descansa e volta a valer")
-	root.get_node("GameManager").call("set_flag", "colosso_veloz_vencido")
+	root.get_node("GameManager").call("set_flag", "veloz_mao_dada")
 	change_scene_to_file(VALE + "vale_01_pe.tscn")
 	await _settle_room()
 	await _put(22, 21)

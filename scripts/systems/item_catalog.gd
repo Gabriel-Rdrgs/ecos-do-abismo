@@ -19,6 +19,7 @@ const ORDER: Array[String] = [
 	"machado_de_asper", # Vila Cerrada (feat/vila): a pedra atrás do Carrasco
 	"cavalinho_de_madeira", # Vila Cerrada (feat/vila-dalia): arco da Dália, caixa 17 do porão
 	"garra", "fragmento_chama_2", # Cavernas de Cristal (feat/cavernas): habilidade e item-chave
+	"investida", "fragmento_chama_6", # Vale dos Colossos: habilidade e item-chave
 	"laminas_gemeas", # Cavernas de Cristal (feat/cavernas): arma (data/weapons/laminas_gemeas.tres)
 	"mapa_vila", # Vila Cerrada: vendido pelo Cálamo
 	"mapa_cavernas", # Cavernas de Cristal: vendido pelo Cálamo

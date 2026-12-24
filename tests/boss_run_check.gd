@@ -12,7 +12,7 @@ const RUI := "res://scenes/world/ruinas/"
 const CAV := "res://scenes/world/cavernas/"
 const MIN_TIME := 13.0 # com o atalho a corrida pode ficar um pouco abaixo (15-20 s jogando)
 const MAX_TIME := 31.0
-const ARENAS := ["ruinas_08_arena.tscn", "vila_04_porao.tscn", "cavernas_07_coracao.tscn", "cavernas_02_mina.tscn"]
+const ARENAS := ["ruinas_08_arena.tscn", "vila_04_porao.tscn", "cavernas_07_coracao.tscn", "cavernas_02_mina.tscn", "vale_04_leito.tscn"]
 ## Só se chega nela com o chefe já vencido (o portão de cristal da K2 se desfaz): não serve à luta.
 const AFTER_BOSS := ["cavernas_03_poco.tscn"]
 const FLAG := "ponte_ancora_colosso"
@@ -57,6 +57,14 @@ const VILA_RUN := [
 	["land", 20, 54, 59, "antessala"],
 	["walk", 48],
 ]
+const VALE := "res://scenes/world/vale/"
+## Com a costela-ponte já solta (o atalho da 1ª passagem).
+const VELOZ_RUN := [
+	["exit", "move_left", "vale_03_peito.tscn"],
+	["walk", 50],
+	["exit", "move_left", "vale_04_leito.tscn"],
+	["walk", 46],
+]
 const CRISTAL_RUN := [
 	["walk", 57],
 	["hop", "move_right", 19, 58, 61, "degrau da bancada"],
@@ -99,6 +107,11 @@ func _run() -> void:
 	if had_save:
 		DirAccess.copy_absolute(SAVE, BACKUP)
 	_anchors_away_from_arenas()
+	await _vale()
+	if OS.get_environment("ONLY_AREA") == "vale":
+		print("FALHAS: %d" % fails)
+		quit(fails)
+		return
 	await _ruinas()
 	await _timed("Vila: Âncora -> Carrasco", VILA + "vila_01_portoes.tscn", VILA_RUN)
 	await _timed("Cavernas: Âncora -> Cristal Vivo", CAV + "cavernas_04_laboratorio.tscn", CRISTAL_RUN)
@@ -113,7 +126,7 @@ func _run() -> void:
 func _anchors_away_from_arenas() -> void:
 	for arena: String in ARENAS:
 		var bad: Array[String] = []
-		for dir: String in [RUI, VILA, CAV]:
+		for dir: String in [RUI, VILA, CAV, VALE]:
 			for file: String in DirAccess.get_files_at(dir):
 				if not file.ends_with(".tscn") or AFTER_BOSS.has(file):
 					continue
@@ -124,6 +137,12 @@ func _anchors_away_from_arenas() -> void:
 							bad.append(file)
 				room.free()
 		check(bad.is_empty(), "nenhuma Âncora na sala vizinha de %s %s" % [arena, bad])
+
+func _vale() -> void:
+	var gm := root.get_node("GameManager")
+	gm.new_game()
+	gm.call("set_flag", "vale_costela_ponte")
+	await _timed("Vale: Âncora -> Veloz", VALE + "vale_02_braco.tscn", VELOZ_RUN)
 
 func _ruinas() -> void:
 	var gm := root.get_node("GameManager")

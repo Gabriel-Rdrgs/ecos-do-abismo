@@ -49,6 +49,8 @@ enum State { IDLE, RUN, JUMP, FALL, ATTACK, DASH, CAST, HURT, DEAD, HEAL, REST }
 var weapons: PlayerWeapons
 ## Garra: agarrar paredes lisas e pular delas (habilidade "garra"). Criada no _init, como as armas.
 var claw: PlayerClaw
+## Investida do Colosso: baixo + segurar o dash (habilidade "investida").
+var charge: PlayerCharge
 
 @onready var attack_area: Area2D = $AttackArea
 @onready var spell_spawn_point: Marker2D = $SpellSpawnPoint
@@ -127,6 +129,9 @@ func _init() -> void:
 	claw = PlayerClaw.new()
 	claw.name = "Claw"
 	add_child(claw)
+	charge = PlayerCharge.new()
+	charge.name = "Charge"
+	add_child(charge)
 
 func _ready() -> void:
 	if stats == null:
@@ -175,6 +180,7 @@ func _ready() -> void:
 	transition.setup(self)
 	jump.setup(self)
 	claw.setup(self)
+	charge.setup(self)
 	hazard.setup(self)
 
 	defense.setup(
@@ -209,7 +215,7 @@ func _physics_process(delta: float) -> void:
 	elif transition.is_active:
 		direction = float(transition.walk_direction) # passando por uma porta: anda sozinho
 
-	if direction != 0 and not is_dashing and not combat.is_heavy and not parry.is_active \
+	if direction != 0 and not is_dashing and not combat.is_heavy and not parry.is_active and not charge.is_active \
 			and not claw.is_clinging and not claw.is_kicking():
 		var new_facing := int(sign(direction))
 		if new_facing != facing_direction:
@@ -231,7 +237,7 @@ func _physics_process(delta: float) -> void:
 
 	# Curando com o âmbar: nenhuma outra ação até terminar (é o risco de se curar).
 	var busy := amber.is_healing or rester.is_resting or transition.is_active or hazard.is_returning \
-		or parry.is_active
+		or parry.is_active or charge.is_active
 	var wall_jumped := claw.update(direction, not busy) # Garra: agarra, escorrega, pula da parede
 	jump.update(not busy and not wall_jumped)
 	if busy:
@@ -241,6 +247,7 @@ func _physics_process(delta: float) -> void:
 	else:
 		_handle_action_input(direction)
 
+	charge.update(delta) # Investida: parado carregando, ou correndo em linha reta
 	combat.update_attack_area_direction()
 	if hazard.is_returning:
 		velocity = Vector2.ZERO # congelado até reaparecer no chão seguro
@@ -268,7 +275,8 @@ func _handle_action_input(direction: float) -> void:
 			combat.try_heavy_attack()
 
 	if Input.is_action_just_pressed("dash"):
-		dash.try_dash(direction)
+		if not charge.try_start(): # baixo + dash: começa a Investida
+			dash.try_dash(direction)
 
 	if Input.is_action_just_pressed("cast_spell"):
 		magic.try_cast_spell()
@@ -333,6 +341,7 @@ func take_damage(amount: int, armored: bool = false) -> void:
 	amber.interrupt() # apanhou antes da cura: perde a lasca
 	if not armored:
 		combat.interrupt_heavy() # apanhou no preparo do golpe: ele não sai
+	charge.interrupt()
 	parry.interrupt() # apanhou aparando (golpe que não dá para aparar, ou errou a janela)
 	if current_hp <= 0:
 		residual.clear()

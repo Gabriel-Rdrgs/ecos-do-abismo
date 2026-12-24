@@ -63,6 +63,8 @@ A cada 12% de vida perdida ele fica um pouco menor: de 12 tiles até o tamanho d
 
 **O fim:** corre mais uma vez, tropeça, ajoelha e estende a mão. **[E] segura a mão.** Nada de misericórdia com arma: nenhuma das três animações é necessária.
 
+**No jogo desde 24/12.** Na fase 1 ele encolhe sem degraus, conforme apanha, até 72% do tamanho; na metade da vida, encolhe o resto de uma vez.
+
 ## 7. O que cada um pede de arte
 | | Quadros (estimativa) |
 |---|---|
