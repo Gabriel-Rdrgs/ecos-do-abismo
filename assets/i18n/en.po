@@ -3647,3 +3647,9 @@ msgstr "Still lives there. On the other side of the stone."
 # Pântano (feat/pantano): letreiro da M1
 msgid "Margem"
 msgstr "The Shore"
+
+msgid "Vale dos Colossos Caídos"
+msgstr "Vale of the Fallen Colossi"
+
+msgid "Pé do Colosso"
+msgstr "Foot of the Colossus"

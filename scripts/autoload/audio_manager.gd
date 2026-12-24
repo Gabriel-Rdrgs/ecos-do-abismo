@@ -70,6 +70,12 @@ const AMBIENCE: Dictionary = {
 		"bed": "res://assets/audio/ambience/masmorra_loop.ogg", "bed_volume": 2.0,
 		"music": &"pantano",
 	},
+	## Vale dos Colossos: céu aberto. O vento de sempre e o do alto do Santuário por baixo; música própria (M6).
+	&"vale": {
+		"loop": "amb_ruinas",
+		"bed": "res://assets/audio/ambience/santuario_vento.ogg", "bed_volume": -4.0,
+		"music": &"vale",
+	},
 }
 ## Músicas em laço: id -> { file (.ogg), volume (dB), loop_offset (s: para onde o laço volta), loop (falso = uma vez) }.
 ## Origem e licença em CREDITS.md. A das Ruínas fica baixa: o vento e os sons vêm na frente.
@@ -289,6 +295,13 @@ const SOUNDS: Dictionary = {
 	&"carrasco_wake": { "files": ["rec_carrasco_wake_1"], "volume": -2.0 },
 	&"carrasco_death": { "files": ["ia_carrasco_death"], "volume": 0.5 },
 	&"vila_rajada": { "files": ["cine_whoosh"], "volume": -16.0, "pitch": 0.12 }, # ventania da Vila (provisório)
+	# Vale dos Colossos, a Passada (PROVISÓRIO: sons emprestados até chegarem VP1–VP6, prompts_audio.md)
+	&"vale_pegada": { "files": ["hit_stone"], "volume": -8.0, "pitch": 0.03 },
+	&"vale_tremor": { "files": ["cine_rumble"], "volume": -8.0, "pitch": 0.05 },
+	&"vale_passo": { "files": ["ia_visao_passo"], "volume": 1.0, "pitch": 0.06 },
+	&"vale_esteira": { "files": ["cine_whoosh"], "volume": -6.0, "pitch": 0.05 },
+	&"vale_pedra_cai": { "files": ["rec_rubble_1", "rec_rubble_2", "rec_rubble_3"], "volume": 0.0, "pitch": 0.06 },
+	&"vale_pedra_quebra": { "files": ["ia_wall_break"], "volume": 2.0, "pitch": 0.06 },
 	# Cavernas de Cristal (tools/audio/build_rec_enemies.py: cristal, vidro e eco)
 	&"eco_retido_windup": { "files": ["rec_eco_retido_windup_1", "rec_eco_retido_windup_2"], "volume": -6.0, "pitch": 0.05, "with": &"eco_retido_voice" },
 	&"eco_retido_voice": { "files": ["ia_eco_retido_voice"], "volume": -5.5, "pitch": 0.05 },

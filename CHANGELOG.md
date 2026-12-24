@@ -12,8 +12,21 @@
 - **Salas M1 a M4 jogáveis, com arte provisória** (a pedra das Ruínas tingida de musgo; névoa, lodo, água e anéis desenhados em código): Margem (letreiro "Pântano da Podridão / Margem"), Charco Raso, Academia Afundada (a fonte com a água parada da Elowen e a Escuta do banco) e Estufas de Esporos (a Âncora). Geradas por `tools/levels/build_pantano.gd`.
 - **A respiração funciona:** um relógio só para a área inteira (calmo 9 s, inspira 2 s, expira 4 s; não recomeça na porta). Ao inspirar, um som grave e os esporos do ar correm para o oeste; ao expirar, a névoa sobe 2 tiles das bocas. Dentro dela o 1º segundo é de graça e depois dói 46 a cada 1,2 s. Com a marca do Rei (`pantano_respiracao_parada`), para para sempre e os esporos caem como neve.
 - **O lodo podre:** 77 de dano (um golpe comum da F2) e volta ao último chão seguro, como os espinhos; não aceita pogo.
-- Ainda não entram: os inimigos (etapa 4, um por vez), as lápides, o lugar da Elowen e o Último Eco da chaminé (esperam o texto aprovado). As portas para a Torre (M5), o Brejo (M6) e o Vale ficam fechadas com pedra até essas salas existirem. Sons de inspirar, expirar e do lodo são provisórios (PA1–PA3).
+- Ainda não entram: os inimigos (etapa 4, um por vez), as lápides, o lugar da Elowen e o Último Eco da chaminé (esperam o texto aprovado). As passagens para a Torre (M5) e o Brejo (M6) ficam fechadas com pedra até essas salas existirem. A do Vale (alto da chaminé lisa, só com a Garra) já leva ao `vale_01_pe`, entrada `do_pantano`; o lado de lá ainda está fechado no gerador do Vale. Sons de inspirar, expirar e do lodo são provisórios (PA1–PA3).
 - Teste novo: `tests/pantano_rooms_check.gd`; o `anchor_safe_check` passa a olhar o Pântano.
+
+### Vale dos Colossos: a arte de verdade da C1 e da C2 (24/12)
+- As 19 pinturas do dev estão no jogo: o Colosso Veloz correndo, a pegada (adormecida, acesa e gasta), a pedra que rola e se parte, a mão fechada, os dedos do pé, a correia da sandália, a decoração, o terreno e as seis camadas do fundo.
+- O chão do Vale agora é pele de pedra contínua: as rachaduras seguem de um bloco para o outro e somem no fundo.
+- O capim é o pintado, e continua deitando quando a Passada vem.
+
+### Vale dos Colossos: as duas primeiras salas e a Passada (23/12)
+- **C1 Pé do Colosso** e **C2 Braço Estendido** jogáveis, com arte provisória. Ainda não se chega a elas pelo jogo (a entrada é o Pântano): abra `scenes/world/vale/vale_01_pe.tscn` e aperte F6.
+- **A Passada:** pisar numa pegada chama o eco de um Colosso que corre pelo fundo. O vento que ele deixa empurra por 3 s: o dash para aquele lado vai muito mais longe. Na C2 há um vão que só passa assim.
+- **Pedra que rola**, o perigo do Vale: 120 e volta ao chão seguro. Aceita pogo, quebra com o pesado e mata o inimigo que estiver na frente.
+- O capim deita para o lado da corrida.
+- Sala do Vale aberta sozinha no editor já vem com Dash, Garra e atributos dessa altura do jogo, e grava num arquivo à parte: não mexe nos saves de verdade.
+- Regra nova para as próximas áreas: os **Cercos**, salas que se fecham e soltam ondas de inimigos (diretrizes, 8.3).
 
 ### Escuta: parar para ouvir (23/12)
 - Em 11 lugares das quatro áreas, quem fica **parado por 2 segundos** ouve um pedaço de conversa que ficou ali. A música abaixa, entra um sussurro e as falas aparecem uma a uma. Andar, atacar ou apanhar corta; dá para ouvir de novo.

@@ -121,6 +121,10 @@ func save_progress() -> void:
     if is_instance_valid(_level) and is_instance_valid(_player):
         _save(_player)
 
+## Há um save à espera da sala dele (entre "Continuar" e o começo da sala).
+func is_loading_save() -> bool:
+    return not _pending_save.is_empty()
+
 ## "Novo jogo": zera o estado. O save antigo só é sobrescrito no primeiro descanso/morte.
 func new_game() -> void:
     _reset_state()

@@ -5,7 +5,8 @@ extends SceneTree
 ## Em toda sala com Âncora e inimigos: o player fica parado de cada lado dela por 40 s de jogo (acelerado) e nada o acerta nem mira nele.
 ## Sem tipos do jogo que citam o GameManager (ver room_transition_check.gd).
 
-const AREAS := ["ruinas", "santuario", "vila", "cavernas", "pantano"]
+## Só uma área: ONLY_AREA=vale godot ...
+const AREAS := ["ruinas", "santuario", "vila", "cavernas", "vale", "pantano"]
 const SIDE := 80.0
 const STAY := 40.0
 const SPEED := 5 # acelera o relógio e a física juntos: cada passo da física continua com 1/60 s
@@ -24,7 +25,10 @@ func _run() -> void:
 	Engine.max_physics_steps_per_frame = 8 * SPEED
 	Engine.time_scale = SPEED
 	var rooms: Array[String] = []
+	var only := OS.get_environment("ONLY_AREA")
 	for area: String in AREAS:
+		if not only.is_empty() and area != only:
+			continue
 		var dir := "res://scenes/world/%s/" % area
 		for file: String in DirAccess.get_files_at(dir):
 			if not file.ends_with(".tscn"):
@@ -33,7 +37,7 @@ func _run() -> void:
 			if room.has_node("Checkpoint") and room.has_node("Enemies") and room.get_node("Enemies").get_child_count() > 0:
 				rooms.append(dir + file)
 			room.free()
-	check(rooms.size() >= 4, "salas com Âncora e inimigos: %d" % rooms.size())
+	check(rooms.size() >= (4 if only.is_empty() else 1), "salas com Âncora e inimigos: %d" % rooms.size())
 	for path: String in rooms:
 		for side: float in [-SIDE, SIDE]:
 			await _stay(path, side)

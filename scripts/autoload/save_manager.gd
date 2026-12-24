@@ -19,6 +19,8 @@ const OLDEST_LOADABLE_VERSION: int = 2
 
 ## Slot ativo (1..MAX_SLOTS). Padrão 1 para compatibilidade total com save_01.json e testes.
 var current_slot: int = 1
+## Sala aberta sozinha no editor (AreaTestStart): descansar ou morrer grava num arquivo à parte, nunca num save de verdade.
+var sandbox: bool = false
 
 func _ready() -> void:
 	Lang.load_and_apply() # o 1º autoload: antes de qualquer texto aparecer
@@ -29,11 +31,15 @@ func set_slot(slot: int) -> void:
 	_save_last_slot()
 
 func save_path(slot: int = -1) -> String:
+	if sandbox:
+		return SAVE_DIR + "/teste_de_sala.json"
 	var s := current_slot if slot < 1 else clampi(slot, 1, MAX_SLOTS)
 	return "%s/save_%02d.json" % [SAVE_DIR, s]
 
 ## Registro de jogo em texto (PlayLog.report), ao lado do save: é o arquivo que o testador manda para o dev.
 func report_path(slot: int = -1) -> String:
+	if sandbox:
+		return SAVE_DIR + "/teste_de_sala.txt"
 	var s := current_slot if slot < 1 else clampi(slot, 1, MAX_SLOTS)
 	return "%s/relatorio_%02d.txt" % [SAVE_DIR, s]
 

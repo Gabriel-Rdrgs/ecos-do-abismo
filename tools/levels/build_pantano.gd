@@ -17,7 +17,7 @@ extends "res://tools/levels/level_builder.gd"
 
 const SAN := "res://scenes/world/santuario/"
 const ENEMY := "res://scenes/enemy/"
-const VALE := "res://scenes/world/vale/vale_01_subida.tscn" # contrato provisório (fechado até o merge)
+const VALE := "res://scenes/world/vale/vale_01_pe.tscn" # contrato (layout_vale.md, 3): entrada do_pantano lá, do_vale aqui
 ## Verde-musgo por cima da pedra das Ruínas (provisório).
 const MOSS := Color(0.66, 0.76, 0.58)
 ## Letras de inimigo que podem estar dentro de um trecho de água ou de névoa (o trecho não se parte nelas).
@@ -60,8 +60,12 @@ func _run() -> void:
 		shaft_down(30, 33, 18, "pantano_06_brejo.tscn", "da_estufa", "do_brejo", 1)
 	else:
 		_wall(Rect2i(30, 18, 4, 1)) # o poço do Brejo abre quando a M6 existir
-	if not ResourceLoader.exists(VALE):
-		_wall(Rect2i(72, -14, 6, 2)) # a saída do Vale (Garra) fica fechada até o merge
+	# o alto da chaminé lisa (só com a Garra): a porta do Vale, chão na linha -10
+	if ResourceLoader.exists(VALE):
+		exit_to("ParaOVale", Vector2(cx(72) + 44, fy(-10) - 64), VALE, "do_pantano")
+		entry("do_vale", Vector2(cx(72) + 78, py(-10)), -1)
+	else:
+		_wall(Rect2i(72, -14, 6, 4))
 	finish_room("pantano_04_estufas.tscn", 72)
 	quit()
 
