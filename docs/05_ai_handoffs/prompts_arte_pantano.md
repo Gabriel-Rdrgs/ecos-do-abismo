@@ -39,9 +39,7 @@ Liriel e da Elowen. Se a referência sair genérica, gere de novo antes de fazer
 
 | Arquivo | O quê | Imagens | Códigos |
 |---|---|---|---|
-| [`03_aluno.md`](prompts_arte_pantano/03_aluno.md) | Aluno Enlouquecido | 3 | A3, A4, A8 |
-| [`04_sapo.md`](prompts_arte_pantano/04_sapo.md) | Sapo Saltador | 11 | S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S12 |
-| [`05_folhas.md`](prompts_arte_pantano/05_folhas.md) | Folhas Soltas | 5 | L2, L3, L4, L5, L6 |
+| [`05_folhas.md`](prompts_arte_pantano/05_folhas.md) | Folhas Soltas | 1 | L3 |
 | [`06_primeira.md`](prompts_arte_pantano/06_primeira.md) | A Primeira da Turma | 13 | P-2, P-3, P-4, P-5, P-6, P-7, P-8, P-9, P-10, P-11, P-12, P-13, P-14 |
 | [`07_rei.md`](prompts_arte_pantano/07_rei.md) | Rei dos Esporos | 22 | R2, R3, R4, R5, R6, R7, R8, R9, R10, R11, R12, R13, R14, R15, R16, R17, R18, R19, R20, R21, R22, R23 |
 | [`08_fundo_de_fora.md`](prompts_arte_pantano/08_fundo_de_fora.md) | Fundo de fora (o livro de pedra) | 6 | C1, C2, C3, C4, C0, C5 |
@@ -78,6 +76,24 @@ Liriel e da Elowen. Se a referência sair genérica, gere de novo antes de fazer
 | A6 | `pantano_aluno_page_tira.png` |
 | A7 | `pantano_aluno_hurt_tira.png` |
 | A9 | `pantano_aluno_death_tira.png` |
+| A3 | `pantano_aluno_taps_tira.png` (refeita com a adaga, 24/12) |
+| A4 | `pantano_aluno_thrust_tira.png` |
+| A8 | `pantano_aluno_stun_tira.png` |
+| S2 | `pantano_sapo_idle_tira.png` |
+| S3 | `pantano_sapo_crouch_tira.png` |
+| S4 | `pantano_sapo_jump_tira.png` |
+| S5 | `pantano_sapo_land_tira.png` |
+| S6 | `pantano_sapo_sac_tira.png` |
+| S7 | `pantano_sapo_tongue_tira.png` |
+| S8 | `pantano_sapo_stuck_tira.png` |
+| S9 | `pantano_sapo_offbalance_tira.png` |
+| S10 | `pantano_sapo_hurt_tira.png` |
+| S11 | `pantano_sapo_stun_tira.png` |
+| S12 | `pantano_sapo_death_tira.png` (os quadros 3–4 vieram com uma faixa de lodo pintada: o recorte corta na superfície) |
+| L2 | `pantano_folhas_sleep_tira.png` |
+| L4 | `pantano_folhas_fly_tira.png` |
+| L5 | `pantano_folhas_dive_tira.png` |
+| L6 | `pantano_folhas_tear_tira.png` |
 
 ## Quando a IA errar (cole na mesma conversa)
 - Personagem mudou: `Keep the character exactly as in the attached reference: same proportions, same colors, same weapon.`

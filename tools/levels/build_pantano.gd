@@ -28,6 +28,7 @@ func _run() -> void:
 	maps_dir = "res://tools/levels/pantano/"
 	DirAccess.make_dir_recursive_absolute(out_dir)
 	skin = "pantano" # chão natural: tools/levels/pantano/processar_arte.py
+	backdrop_scene = "res://scenes/world/pantano/pantano_backdrop.tscn" # provisório até o "Fundo de fora"
 
 	# M1. Margem: a porta da área. Ensina com calma o Fungo e o primeiro lodo (separados). Sem névoa: só se ouve
 	#     a respiração. Ao fundo, o livro de pedra (a arte C0 ainda não chegou).
@@ -76,6 +77,8 @@ func begin_room(node_name: String, map_file: String) -> void:
 	fog_front = 0.7
 	fog_back = 0.85
 	room.set("ambience", &"pantano")
+	# o atlas da skin "pantano" guarda a forma; quem pinta é este material (faixas tiradas da T2)
+	layer.get_node("Art").material = load("res://assets/tilesets/pantano/pantano_terreno_material.tres")
 	load_map(map_file)
 	_smooth_walls()
 	# lápide, lugar da Elowen e Último Eco esperam o texto aprovado (ver o cabeçalho)
@@ -104,7 +107,46 @@ func finish_room(file: String, w: int) -> void:
 	spores.set_script(load("res://scripts/world/pantano_spores.gd"))
 	own(spores, room)
 	spores.set("area", Rect2(0.0, top, cx(w), bottom - top))
+	_place_fringe()
 	finish(file, w, top, bottom)
+
+## Capim em cima de todo chão exposto e raízes debaixo de todo teto (PantanoFringe). Onde há lodo, água ou boca
+## de névoa por cima o chão fica sem capim (a arte deles cobre a borda).
+func _place_fringe() -> void:
+	var covered := {}
+	for ch: String in ["W", "w", "v"]:
+		for c: Vector2i in cells_of(ch):
+			covered[c] = true
+	var tops: Array[Vector3i] = []
+	var ceilings: Array[Vector3i] = []
+	var solid := func(c: Vector2i) -> bool:
+		return layer.get_cell_source_id(c) != -1 and layer.get_cell_atlas_coords(c) == SOLID
+	var rect := layer.get_used_rect()
+	for y in range(rect.position.y, rect.end.y):
+		var top_start := -1
+		var ceil_start := -1
+		for x in range(rect.position.x, rect.end.x + 1):
+			var c := Vector2i(x, y)
+			var is_top: bool = x < rect.end.x and solid.call(c) and not solid.call(c + Vector2i.UP) \
+				and not covered.has(c + Vector2i.UP) and layer.get_cell_source_id(c + Vector2i.UP) == -1
+			var is_ceil: bool = x < rect.end.x and solid.call(c) and layer.get_cell_source_id(c + Vector2i.DOWN) == -1
+			if is_top and top_start < 0:
+				top_start = x
+			elif not is_top and top_start >= 0:
+				tops.append(Vector3i(top_start, y, x - top_start))
+				top_start = -1
+			if is_ceil and ceil_start < 0:
+				ceil_start = x
+			elif not is_ceil and ceil_start >= 0:
+				ceilings.append(Vector3i(ceil_start, y, x - ceil_start))
+				ceil_start = -1
+	var fringe := Node2D.new()
+	fringe.name = "Franja"
+	fringe.set_script(load("res://scripts/world/pantano_fringe.gd"))
+	fringe.position = layer.position
+	own(fringe, room)
+	fringe.set("tops", tops)
+	fringe.set("ceilings", ceilings)
 
 ## Primeira e última linha do mapa da sala (lidas do arquivo).
 var _rows := Vector2i.ZERO
@@ -204,6 +246,7 @@ func _place_mist() -> void:
 		mist.name = "Nevoa%d" % n
 		mist.set_script(load("res://scripts/world/pantano_mist.gd"))
 		mist.position = Vector2(cx(start.x), fy(start.y + 1))
+		mist.z_index = 2 # a boca (arte da T5) por cima do capim e da faixa de chão do PantanoFringe
 		own(mist, room)
 		mist.set("width_tiles", run[1])
 		var holes := PackedInt32Array()

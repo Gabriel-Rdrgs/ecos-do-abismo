@@ -1,0 +1,131 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/world/ruin_parallax.gd" id="1_par"]
+[ext_resource type="Shader" path="res://assets/shaders/fog.gdshader" id="2_fog"]
+[ext_resource type="Texture2D" path="res://assets/textures/parallax/ceu.png" id="3_sky"]
+[ext_resource type="Texture2D" path="res://assets/vfx/ambiente/nevoa_densa.png" id="4_fogtex"]
+[ext_resource type="Texture2D" path="res://assets/textures/parallax/ruinas_muito_longe.png" id="5_veryfar"]
+[ext_resource type="Texture2D" path="res://assets/textures/parallax/ruinas_longe.png" id="6_far"]
+[ext_resource type="Script" path="res://scripts/world/pantano_silhouettes.gd" id="7_sil"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_fogback"]
+shader = ExtResource("2_fog")
+shader_parameter/tint = Color(0.6, 0.68, 0.58, 1)
+shader_parameter/density = 0.6
+shader_parameter/drift = Vector2(0.004, 0)
+shader_parameter/fade_top = 0.0
+shader_parameter/fade_full = 0.6
+shader_parameter/cut_low = 0.05
+shader_parameter/cut_high = 0.9
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_fogmid"]
+shader = ExtResource("2_fog")
+shader_parameter/tint = Color(0.55, 0.63, 0.52, 1)
+shader_parameter/density = 0.5
+shader_parameter/drift = Vector2(0.007, 0)
+shader_parameter/fade_top = 0.0
+shader_parameter/fade_full = 0.55
+shader_parameter/cut_low = 0.05
+shader_parameter/cut_high = 0.9
+
+[node name="PantanoBackdrop" type="Node2D"]
+script = ExtResource("1_par")
+
+[node name="Sky" type="CanvasLayer" parent="."]
+layer = -20
+
+[node name="Clouds" type="TextureRect" parent="Sky"]
+modulate = Color(0.5, 0.58, 0.5, 1)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("3_sky")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="VeryFar" type="Parallax2D" parent="."]
+scroll_scale = Vector2(0.05, 0.02)
+repeat_size = Vector2(680, 0)
+repeat_times = 3
+
+[node name="Art" type="Sprite2D" parent="VeryFar"]
+self_modulate = Color(0.48, 0.56, 0.5, 0.85)
+position = Vector2(0, -10)
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("5_veryfar")
+centered = false
+
+[node name="Far" type="Parallax2D" parent="."]
+scroll_scale = Vector2(0.12, 0.05)
+repeat_size = Vector2(680, 0)
+repeat_times = 3
+
+[node name="Art" type="Sprite2D" parent="Far"]
+self_modulate = Color(0.42, 0.5, 0.44, 0.9)
+position = Vector2(0, 22)
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("6_far")
+centered = false
+
+[node name="SilFar" type="Parallax2D" parent="."]
+scroll_scale = Vector2(0.25, 0.08)
+repeat_size = Vector2(900, 0)
+repeat_times = 3
+
+[node name="Sil" type="Node2D" parent="SilFar"]
+script = ExtResource("7_sil")
+width = 900.0
+ground_y = 345.0
+color = Color(0.36, 0.43, 0.37, 1)
+seed = 7
+trees = 6
+tree_height = Vector2(90, 150)
+reed_clumps = 14
+reed_height = Vector2(14, 28)
+
+[node name="FogBack" type="Parallax2D" parent="."]
+scroll_scale = Vector2(0.35, 0.1)
+repeat_size = Vector2(1024, 0)
+repeat_times = 3
+
+[node name="Fog" type="Sprite2D" parent="FogBack"]
+texture_repeat = 2
+material = SubResource("ShaderMaterial_fogback")
+position = Vector2(0, 170)
+scale = Vector2(1, 0.75)
+texture = ExtResource("4_fogtex")
+centered = false
+
+[node name="SilNear" type="Parallax2D" parent="."]
+scroll_scale = Vector2(0.5, 0.14)
+repeat_size = Vector2(1100, 0)
+repeat_times = 3
+
+[node name="Sil" type="Node2D" parent="SilNear"]
+script = ExtResource("7_sil")
+width = 1100.0
+ground_y = 372.0
+color = Color(0.2, 0.25, 0.21, 0.9)
+seed = 3
+bank = false
+base_fade = 90.0
+trees = 4
+tree_height = Vector2(170, 260)
+reed_clumps = 12
+reed_height = Vector2(26, 52)
+
+[node name="FogMid" type="Parallax2D" parent="."]
+scroll_scale = Vector2(0.6, 0.15)
+repeat_size = Vector2(1024, 0)
+repeat_times = 3
+
+[node name="Fog" type="Sprite2D" parent="FogMid"]
+texture_repeat = 2
+material = SubResource("ShaderMaterial_fogmid")
+position = Vector2(0, 250)
+scale = Vector2(1, 0.6)
+texture = ExtResource("4_fogtex")
+centered = false

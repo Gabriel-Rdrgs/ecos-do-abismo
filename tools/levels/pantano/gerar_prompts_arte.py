@@ -794,13 +794,18 @@ DONE = {
     'F7': 'pantano_fungo_stun_tira.png` (o balanço do 3–4 saiu fraco: o jogo inclina o sprite)',
     'F8': 'pantano_fungo_death_tira.png', 'A2': 'pantano_aluno_walk_tira.png', 'A5': 'pantano_aluno_reread_tira.png',
     'A6': 'pantano_aluno_page_tira.png', 'A7': 'pantano_aluno_hurt_tira.png', 'A9': 'pantano_aluno_death_tira.png',
+    'A3': 'pantano_aluno_taps_tira.png` (refeita com a adaga, 24/12)', 'A4': 'pantano_aluno_thrust_tira.png',
+    'A8': 'pantano_aluno_stun_tira.png',
+    'S2': 'pantano_sapo_idle_tira.png', 'S3': 'pantano_sapo_crouch_tira.png', 'S4': 'pantano_sapo_jump_tira.png',
+    'S5': 'pantano_sapo_land_tira.png', 'S6': 'pantano_sapo_sac_tira.png', 'S7': 'pantano_sapo_tongue_tira.png',
+    'S8': 'pantano_sapo_stuck_tira.png', 'S9': 'pantano_sapo_offbalance_tira.png', 'S10': 'pantano_sapo_hurt_tira.png',
+    'S11': 'pantano_sapo_stun_tira.png',
+    'S12': 'pantano_sapo_death_tira.png` (os quadros 3–4 vieram com uma faixa de lodo pintada: o recorte corta na superfície)',
+    'L2': 'pantano_folhas_sleep_tira.png', 'L4': 'pantano_folhas_fly_tira.png', 'L5': 'pantano_folhas_dive_tira.png',
+    'L6': 'pantano_folhas_tear_tira.png',
 }
 # Chegou, mas vale refazer: o prompt volta com a nota em cima.
 REDO = {
-    'A3': ('**Refazer (24/12):** a tira que chegou trocou a adaga por uma caneta pequena. A arma do Aluno é a adaga '
-           'comprida da referência (o "estilete"): é a ponta DELA que bate no livro e brilha teal. Ao colar, acrescente: '
-           '"The stylus is the SAME long thin dagger from the reference, held by the grip; its tip taps the page. '
-           'No pen, no quill." A tira atual fica no jogo até a nova chegar.'),
 }
 
 

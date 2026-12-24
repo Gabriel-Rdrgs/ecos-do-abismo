@@ -20,11 +20,15 @@ Salvas aqui a partir das cópias enviadas no chat (2000 px de largura). O agente
 | F8 | pantano_fungo_death_tira.png | ✅ 4 quadros |
 | A1 | pantano_aluno_referencia.png | ✅ |
 | A2 | pantano_aluno_walk_tira.png | ✅ 4 quadros (24/12) |
-| A3 | pantano_aluno_taps_tira.png | ⚠️ provisória: trocou a adaga por uma caneta (refazer com a adaga da referência) |
+| A3 | pantano_aluno_taps_tira.png | ✅ 3 quadros (refeita com a adaga, 24/12) |
+| A4 | pantano_aluno_thrust_tira.png | ✅ 2 quadros |
 | A5 | pantano_aluno_reread_tira.png | ✅ 2 quadros |
 | A6 | pantano_aluno_page_tira.png | ✅ 3 quadros |
 | A7 | pantano_aluno_hurt_tira.png | ✅ 2 quadros |
+| A8 | pantano_aluno_stun_tira.png | ✅ 4 quadros |
 | A9 | pantano_aluno_death_tira.png | ✅ 4 quadros |
+| S2–S12 | pantano_sapo_*_tira.png | ✅ (24/12) idle, crouch, jump, land, sac, tongue, stuck, offbalance, hurt, stun, death. Na morte, os quadros 3–4 vieram com uma faixa de lodo pintada: o recorte corta na superfície |
+| L2, L4–L6 | pantano_folhas_{sleep,fly,dive,tear}_tira.png | ✅ (24/12). O voo saiu com a folha deitada e o mergulho em pé, como asa: o jogo gira o sprite na troca. Falta a L3 (acordando) |
 | S1 | pantano_sapo_referencia.png | ✅ (tem uma linha de chão fina desenhada: sai no recorte) |
 | L1 | pantano_folhas_referencia.png (+ _b, _c) | ✅ (a escrita lembra palavras de verdade; de longe não se lê) |
 | P-1 | pantano_primeira_referencia.png | ✅ (o livro está na mão, não preso ao braço; a régua parece espada) |

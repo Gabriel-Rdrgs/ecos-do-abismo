@@ -20,9 +20,24 @@ func _process(delta: float) -> void:
 
 func _draw() -> void:
 	var w := width_tiles * TILE
-	draw_rect(Rect2(0.0, -depth, w, depth + 3.0), WATER)
-	var x := 6.0
-	while x < w - 6.0:
+	# lâmina turva: mais clara na superfície, some nas duas pontas (encosta no capim sem quina)
+	var top := Color(0.42, 0.5, 0.38, 0.6)
+	var bottom := Color(0.2, 0.26, 0.18, 0.75)
+	var clear_top := Color(top, 0.0)
+	var clear_bottom := Color(bottom, 0.0)
+	var fade := minf(10.0, w * 0.25)
+	var y0 := -depth
+	var y1 := 3.0
+	var xs := [0.0, fade, w - fade, w]
+	var tops := [clear_top, top, top, clear_top]
+	var bottoms := [clear_bottom, bottom, bottom, clear_bottom]
+	for i in 3:
+		draw_polygon(PackedVector2Array([Vector2(xs[i], y0), Vector2(xs[i + 1], y0), Vector2(xs[i + 1], y1), Vector2(xs[i], y1)]),
+			PackedColorArray([tops[i], tops[i + 1], bottoms[i + 1], bottoms[i]]))
+	# reflexos que andam devagar
+	var x := 8.0
+	while x < w - 8.0:
 		var a := 0.5 + 0.5 * sin(_time * 1.5 + x * 0.09)
-		draw_line(Vector2(x, -depth + 2.0), Vector2(x + 10.0, -depth + 2.0), Color(SHINE, SHINE.a * a), 1.0)
-		x += 26.0
+		var len := 6.0 + 6.0 * a
+		draw_line(Vector2(x, y0 + 1.5), Vector2(x + len, y0 + 1.5), Color(SHINE, SHINE.a * a), 1.0)
+		x += 22.0

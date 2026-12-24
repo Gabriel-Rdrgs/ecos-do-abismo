@@ -128,16 +128,18 @@ func _process(delta: float) -> void:
 	if density > 0.0 or not vents.is_empty():
 		queue_redraw()
 
+## A boca da T5 (processar_arte.py): o buraco com os lábios de fungo; o chão dela fica a VENT_FLOOR_TOP px do topo.
+const VENT_ART: Texture2D = preload("res://assets/sprites/world/pantano/pantano_boca_nevoa.png")
+const VENT_FLOOR_TOP := 14.6
+
 func _draw() -> void:
 	var w := width_tiles * TILE
 	var h := height_tiles * TILE
 	# as bocas: buracos no chão com lábio de fungo; soltam um fio de névoa mesmo no calmo (sempre visíveis)
 	for v: int in vents:
 		var x := v * TILE + TILE / 2.0
-		draw_set_transform(Vector2(x, 2.0), 0.0, Vector2(1.0, 0.35))
-		draw_circle(Vector2.ZERO, 15.0, Color(0.78, 0.76, 0.6))
-		draw_circle(Vector2.ZERO, 11.0, Color(0.08, 0.09, 0.06))
-		draw_set_transform(Vector2.ZERO)
+		var size := VENT_ART.get_size() / 2.0
+		draw_texture_rect(VENT_ART, Rect2(Vector2(x - size.x / 2.0, -VENT_FLOOR_TOP), size), false)
 		var wisp := 0.15 + 0.1 * sin(_time * 2.0 + v)
 		draw_circle(Vector2(x + sin(_time + v) * 3.0, -10.0), 7.0, Color(FOG_COLOR, wisp))
 	if density <= 0.0:
