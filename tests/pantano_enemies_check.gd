@@ -10,6 +10,9 @@ extends SceneTree
 ##   dobro de postura; de longe salta e pousa mais perto;
 ## - Aluno: a lição acerta quem fica; parry na estocada atordoa na hora, sem dano; três estocadas no vazio, vira a página;
 ## - Folhas: acordam com o player perto e mergulham; aparada, vira pó; com a área expirando, voltam ao lugar e dormem.
+## - Primeira da Turma: a régua acerta; aparada, tira 1/4 da postura e nada de dano; de longe joga a página (74, não
+##   aparável); o mesmo golpe três vezes é devolvido (sem dano nela, 74 no player); golpes variados passam; abaixo da
+##   metade larga o livro, perde a regra, o aviso cresce 0,1 s e tropeça depois do avanço; vencida, grava a marca.
 ## Sem tipos do jogo nos testes (ver room_transition_check.gd): estados pelo número.
 
 const TEST_LEVEL := "res://scenes/world/test_level.tscn"
@@ -17,6 +20,8 @@ const FUNGO := "res://scenes/enemy/pantano_fungo.tscn"
 const SAPO := "res://scenes/enemy/pantano_sapo.tscn"
 const ALUNO := "res://scenes/enemy/pantano_aluno.tscn"
 const FOLHAS := "res://scenes/enemy/pantano_folhas.tscn"
+const PRIMEIRA := "res://scenes/enemy/pantano_primeira.tscn"
+const PAGINA := "res://scripts/projectiles/pantano_pagina.gd"
 # PantanoFungo.AiState
 const F_CLOSED := 4
 const F_OPENING := 5
@@ -33,6 +38,14 @@ const A_PAGE := 7
 const L_SLEEP := 0
 const L_DIVE := 4
 const L_SETTLE := 7
+# PantanoPrimeira.AiState
+const P_RULER_WINDUP := 2
+const P_PAGE_THROW := 5
+const P_CHARGE := 7
+const P_RECOVER := 8
+const P_COUNTER := 9
+const P_DROP_BOOK := 10
+const P_TRIP := 11
 # PantanoBreath.Phase
 const EXHALE := 2
 var fails := 0
@@ -60,6 +73,7 @@ func _run() -> void:
 	await _check_sapo(p)
 	await _check_aluno(p)
 	await _check_folhas(p)
+	await _check_primeira(p)
 	print("FALHAS: %d" % fails)
 	quit(1 if fails > 0 else 0)
 
@@ -251,3 +265,97 @@ func _check_folhas(p: Node2D) -> void:
 	check(not rest.is_empty() and rest.all(func(l) -> bool: return int(l.get("ai_state")) == L_SLEEP), "Folhas: com a área expirando, voltam ao lugar e dormem")
 	g.queue_free()
 	await wait(0.3)
+
+# ---------------------------------------------------------------- Primeira da Turma
+## Um golpe do jogador direto na HurtBox dela, do tipo pedido (a direção do golpe fica na arma do player).
+func _hit_primeira(e: Node2D, p: Node2D, kind: String) -> void:
+	p.get_node("Combat").set("attack_direction", Vector2i.UP if kind == "cima" else Vector2i(1, 0))
+	var parts := { 1: 20 } if kind == "magia" else { 0: 20 }
+	e.call("_on_hit", parts, p.global_position, 2.0, kind == "pesado")
+
+func _check_primeira(p: Node2D) -> void:
+	_reset(p)
+	await wait(0.2)
+	var e := _spawn(PRIMEIRA, p.global_position + Vector2(-56, 10))
+	var hp0: int = p.get("current_hp")
+	# a régua acerta quem fica
+	await _until(func() -> bool: return int(e.get("ai_state")) == P_RULER_WINDUP, 3.0)
+	await wait(0.7)
+	check(int(p.get("current_hp")) < hp0, "Primeira: a régua acerta quem fica (%d -> %d)" % [hp0, int(p.get("current_hp"))])
+	# aparada: sem dano, 1/4 da postura, e ela se recompõe
+	await wait(0.8)
+	_reset(p)
+	e.global_position = p.global_position + Vector2(-56, 10)
+	await _until(func() -> bool: return int(e.get("ai_state")) == P_RULER_WINDUP and (e.get_node("StateTimer") as Timer).time_left < 0.08, 4.0)
+	var hp1: int = p.get("current_hp")
+	p.call("face", 1 if e.global_position.x > p.global_position.x else -1) # o parry vale de frente para o golpe
+	await _press("parry")
+	await wait(0.3)
+	var posture: Node = e.get_node("Posture")
+	check(int(p.get("current_hp")) == hp1, "Primeira: régua aparada, sem dano")
+	check(not bool(e.get("is_stunned")) and absf(float(posture.get("current")) - 110.0 * 0.75) < 6.0,
+		"Primeira: o parry tira 1/4 da postura (%.0f de 110)" % float(posture.get("current")))
+	check(int(e.get("ai_state")) == P_RECOVER, "Primeira: aparada, recua e se recompõe")
+	# de longe, a página (74, a borda laranja: não se apara)
+	await wait(0.8)
+	_reset(p)
+	e.global_position = p.global_position + Vector2(-220, 10)
+	var thrown := await _until(func() -> bool: return int(e.get("ai_state")) == P_PAGE_THROW, 4.0)
+	var pages := _nodes_of(PAGINA)
+	check(thrown and pages.size() > 0 and int(pages[0].get("damage")) == 74, "Primeira: de longe joga a página (74)")
+	var hp2: int = p.get("current_hp")
+	await wait(1.2)
+	check(int(p.get("current_hp")) < hp2, "Primeira: a página acerta quem fica")
+	# a regra: o mesmo golpe três vezes é devolvido
+	await wait(0.6)
+	_reset(p)
+	e.global_position = p.global_position + Vector2(-40, 10)
+	posture.set("current", 110.0)
+	var hp_e: int = e.get("current_hp")
+	_hit_primeira(e, p, "leve")
+	_hit_primeira(e, p, "leve")
+	var hp_e2: int = e.get("current_hp")
+	var hp_p: int = p.get("current_hp")
+	_hit_primeira(e, p, "leve")
+	check(hp_e2 < hp_e and int(e.get("current_hp")) == hp_e2, "Primeira: o 3º golpe leve igual é aparado (sem dano nela)")
+	check(int(p.get("current_hp")) < hp_p and int(e.get("ai_state")) == P_COUNTER, "Primeira: e devolvido (%d -> %d)" % [hp_p, int(p.get("current_hp"))])
+	var hp_e3: int = e.get("current_hp")
+	var counters := [0]
+	e.connect("countered", func(_k: StringName) -> void: counters[0] += 1)
+	for k: String in ["leve", "pesado", "leve", "cima", "magia", "magia", "cima"]:
+		_hit_primeira(e, p, k)
+		posture.set("current", 110.0)
+	check(counters[0] == 0 and int(e.get("current_hp")) < hp_e3, "Primeira: golpes variados passam todos (%d -> %d)" % [hp_e3, int(e.get("current_hp"))])
+	check(int(e.get("streak")) == 1, "Primeira: a marca de giz conta o golpe atual (1)")
+	# abaixo da metade: larga o livro e perde a regra
+	await wait(0.6)
+	e.call("_on_hurt", int(e.get("current_hp")) - 250, Vector2.INF)
+	check(not bool(e.get("has_book")) and int(e.get("ai_state")) == P_DROP_BOOK, "Primeira: abaixo da metade, larga o livro")
+	var hp_e4: int = e.get("current_hp")
+	for i in 3:
+		_hit_primeira(e, p, "leve")
+		posture.set("current", 110.0)
+	check(int(e.get("current_hp")) <= hp_e4 - 3 * 10, "Primeira: sem o livro, o golpe repetido entra")
+	# o aviso cresce 0,1 s e, depois do avanço, tropeça
+	_reset(p)
+	e.global_position = p.global_position + Vector2(-50, 10)
+	await _until(func() -> bool: return int(e.get("ai_state")) == P_RULER_WINDUP, 4.0)
+	check(absf((e.get_node("StateTimer") as Timer).wait_time - 0.55) < 0.01, "Primeira: sem o livro, o aviso da régua dura 0,55 s")
+	await wait(1.4)
+	_reset(p)
+	e.global_position = p.global_position + Vector2(-115, 10)
+	var tripped := await _until(func() -> bool: return int(e.get("ai_state")) == P_TRIP, 5.0)
+	check(tripped, "Primeira: sem o livro, tropeça depois do avanço")
+	# o prêmio: a Lição Decorada alarga o parry em 40% e tira 15% do golpe da arma
+	var mem: Node = p.get_node("Memories")
+	var w0: float = p.get_node("Parry").get("window")
+	mem.call("learn", "licao_decorada")
+	var equipped: bool = mem.call("equip", "licao_decorada", true)
+	check(equipped and absf(float(p.get_node("Parry").get("window")) - w0 * 1.4) < 0.001 and int(mem.call("melee_damage", 100)) == 85,
+		"Lição Decorada: parry %.3f -> %.3f s; golpe 100 -> %d" % [w0, float(p.get_node("Parry").get("window")), int(mem.call("melee_damage", 100))])
+	mem.call("unequip", "licao_decorada")
+	# vencida: grava a marca
+	e.call("_on_hurt", 9999, Vector2.INF)
+	check(bool(root.get_node("GameManager").call("has_flag", "primeira_da_turma_vencida")), "Primeira: vencida, grava primeira_da_turma_vencida")
+	await wait(0.3)
+	e.queue_free()

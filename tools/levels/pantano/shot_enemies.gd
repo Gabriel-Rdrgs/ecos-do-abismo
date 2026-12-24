@@ -10,6 +10,7 @@ const CASES := {
 	"sapo": ["pantano_02_charco", Vector2(1380, 523), 2.0, 12, 8],
 	"aluno": ["pantano_01_margem", Vector2(1290, 459), 2.0, 16, 6, "res://scenes/enemy/pantano_aluno.tscn", Vector2(1180, 459)],
 	"folhas": ["pantano_01_margem", Vector2(1290, 459), 2.0, 16, 6, "res://scenes/enemy/pantano_folhas.tscn", Vector2(1160, 459)],
+	"primeira": ["pantano_03_academia", Vector2(330, 331), 1.6, 24, 7],
 }
 
 var _case: Array

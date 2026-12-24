@@ -28,4 +28,10 @@ const DATA := {
 		"base": 29,
 		"rows": {"sleep": [0, 2], "fly": [1, 3], "dive": [2, 3], "tear": [3, 3]},
 	},
+	"primeira": {
+		"texture": "res://assets/sprites/enemy/pantano_primeira_sheet.png",
+		"cell": Vector2(176, 152),
+		"base": 148,
+		"rows": {"idle": [0, 4], "walk": [1, 4], "ruler_windup": [2, 2], "ruler_strike": [3, 2], "page_throw": [4, 3], "charge_windup": [5, 2], "charge": [6, 2], "counter": [7, 3], "drop_book": [8, 3], "trip": [9, 2], "hurt": [10, 2], "stun": [11, 4], "death": [12, 4]},
+	},
 }

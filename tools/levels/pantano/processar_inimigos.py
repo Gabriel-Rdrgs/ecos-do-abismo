@@ -38,6 +38,9 @@ ENEMIES = {
     "aluno": (128, [("walk", 4), ("taps", 3), ("thrust", 2), ("reread", 2), ("page", 3), ("hurt", 2), ("stun", 4),
                     ("death", 4)]),
     "folhas": (60, [("sleep", 2), ("fly", 3), ("dive", 3), ("tear", 3)]),
+    "primeira": (140, [("idle", 4), ("walk", 4), ("ruler_windup", 2), ("ruler_strike", 2), ("page_throw", 3),
+                       ("charge_windup", 2), ("charge", 2), ("counter", 3), ("drop_book", 3), ("trip", 2), ("hurt", 2),
+                       ("stun", 4), ("death", 4)]),
 }
 # Correção da escala por área (multiplica), onde o 1º quadro tem bem mais ou menos corpo que a pose de pé.
 REF: dict[tuple[str, str], float] = {}

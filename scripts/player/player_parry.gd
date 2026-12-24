@@ -26,7 +26,9 @@ signal finished
 var window: float:
 	get:
 		var p := get_parent() as Player
-		return p.weapons.current.parry_window if p != null and p.weapons != null else 0.12
+		var base := p.weapons.current.parry_window if p != null and p.weapons != null else 0.12
+		# Lição Decorada (Pântano): a relíquia alarga a janela (MemoryData, efeito parry_window)
+		return base * (p.memories.modifier(&"parry_window") if p != null and p.memories != null else 1.0)
 ## Depois de aparar: tempo (s) ainda aparando, antes de voltar a agir.
 @export var deflect_time: float = 0.2
 ## Errou: tempo (s) parado e vulnerável depois da janela (0,5 s: tentar no chute é perigoso).

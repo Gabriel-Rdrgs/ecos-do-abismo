@@ -376,6 +376,17 @@ const SOUNDS: Dictionary = {
 	&"pantano_folhas_farfalhar": { "files": ["cine_whoosh"], "volume": -14.0, "pitch": 0.15, "gap": 0.1 },
 	&"pantano_folhas_mergulho": { "files": ["rec_moth_dive_1", "rec_moth_dive_2"], "volume": -8.0, "pitch": 0.15, "gap": 0.05 },
 	&"pantano_folhas_rasga": { "files": ["rec_moth_death_1", "rec_moth_death_2"], "volume": -8.0, "pitch": 0.15, "gap": 0.04 },
+	&"pantano_primeira_regua_aviso": { "files": ["ia_vigilia_windup"], "volume": -6.0, "pitch": 0.04 },
+	&"pantano_primeira_regua": { "files": ["ia_vigilia_attack"], "volume": -4.0, "pitch": 0.05 },
+	&"pantano_primeira_rasga": { "files": ["rec_moth_death_1", "rec_moth_death_2"], "volume": -5.0, "pitch": 0.05 },
+	&"pantano_primeira_pagina": { "files": ["cine_whoosh"], "volume": -10.0, "pitch": 0.08 },
+	&"pantano_primeira_pagina_some": { "files": ["cine_whoosh"], "volume": -18.0, "pitch": 0.15, "gap": 0.05 },
+	&"pantano_primeira_livro_aviso": { "files": ["rec_golem_windup_1"], "volume": -6.0, "pitch": 0.06 },
+	&"pantano_primeira_avanco": { "files": ["rec_lapidario_thrust_1"], "volume": -4.0, "pitch": 0.05 },
+	&"pantano_primeira_devolve": { "files": ["ia_parry"], "volume": 0.0, "pitch": 0.03 },
+	&"pantano_primeira_livro_cai": { "files": ["land_heavy"], "volume": -6.0, "pitch": 0.1 },
+	&"pantano_primeira_tropeca": { "files": ["land_heavy"], "volume": -8.0, "pitch": 0.15 },
+	&"pantano_primeira_death": { "files": ["rec_oco_death_1", "rec_oco_death_2"], "volume": -3.0, "pitch": 0.0 },
 }
 
 var _streams: Dictionary = {} # id -> Array[AudioStream]

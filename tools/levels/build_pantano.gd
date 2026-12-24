@@ -58,6 +58,7 @@ func _run() -> void:
 	door_left(19, "pantano_04_estufas.tscn")
 	door_right(96, 15, "pantano_02_charco.tscn")
 	_fountain()
+	_primeira_prize(3)
 	listening("pantano_fonte", cells_of("z")[0].x, cells_of("z")[0].y + 1)
 	# a biblioteca afundada: estantes, carteiras e lousas; no alto, a galeria da Primeira da Turma
 	_props([["pantano_estante", 3, 10], ["pantano_estante", 9, 10], ["pantano_lousa", 13, 10, true],
@@ -362,6 +363,22 @@ func _fountain() -> void:
 	bowl.position = Vector2(mid, fy(c.y + 1) + 26.0) # a bacia redonda afunda no buraco: só a borda aparece
 	bowl.modulate = Color(0.86, 0.9, 0.86)
 	inst("res://scenes/world/still_water.tscn", room.get_node("Items"), "Fonte", Vector2(mid, fy(c.y + 1)))
+
+## O prêmio da Primeira da Turma (elite, `E`): a Memória Lição Decorada, escondida até ela cair e então no lugar onde
+## caiu (VilaBossDrop); quem sair sem pegar a encontra na coluna `prize_c`, no chão da galeria.
+func _primeira_prize(prize_c: int) -> void:
+	if cells_of("E").is_empty() or not ResourceLoader.exists(ENEMY + "pantano_primeira.tscn"):
+		return
+	var e: Vector2i = cells_of("E")[0]
+	memory("LicaoDecorada", "licao_decorada", prize_c, e.y + 1)
+	var drop := Node.new()
+	drop.name = "PremioDaPrimeira"
+	drop.set_script(load("res://scripts/world/vila_boss_drop.gd"))
+	own(drop, room)
+	drop.set("boss", room.get_node("Enemies/PrimeiraDaTurma"))
+	drop.set("pickup", room.get_node("Items/LicaoDecorada"))
+	drop.set("owned_flag", "licao_decorada")
+	drop.set("appear_delay", 3.0)
 
 ## Inimigos do Pântano: só os que já têm cena (etapa 4 cria um por um).
 func _place_enemies() -> void:

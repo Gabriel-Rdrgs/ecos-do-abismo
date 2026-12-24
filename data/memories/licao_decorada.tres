@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="MemoryData" format=3]
+
+[ext_resource type="Script" path="res://scripts/systems/memory_data.gd" id="1_mem"]
+[ext_resource type="Texture2D" path="res://assets/ui/memorias/icone_licao_decorada.png" id="3_icon"]
+
+[resource]
+script = ExtResource("1_mem")
+id = "licao_decorada"
+display_name = "Lição Decorada"
+kind = 1
+icon = ExtResource("3_icon")
+slot_cost = 1
+description = "Relíquia. A janela do parry fica 40% maior, mas os golpes da arma tiram 15% menos."
+lore = "Ela decorou a lição até não precisar mais entendê-la. Quem a carrega acerta o tempo; a força ficou com quem errava."
+effect = &"parry_window"
+effect_value = 1.4
+more_effects = Dictionary[StringName, float]({
+&"melee_damage": 0.85
+})

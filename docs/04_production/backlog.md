@@ -458,6 +458,8 @@ Ver `docs/05_ai_handoffs/trabalho_paralelo.md`.
 - [x] Salas M1 a M4 com a respiração, arte provisória (24/12) — **o dev joga antes de seguir**
 - [ ] Textos para aprovar: lápides da M1 (col. 62) e da M3 (col. 4), Último Eco 2 (chaminé da M4)
 - [x] Inimigos comuns (24/12): Fungo Cuspidor, Sapo Saltador, Aluno Enlouquecido e Folhas Soltas, com a arte do dev e sons provisórios (teste `tests/pantano_enemies_check.gd`); Fungos e Sapos já nas salas M1–M4
-- [ ] A Primeira da Turma (elite; tiras chegando: faltam em guarda, aviso da régua e a régua descendo) e o Rei dos Esporos
+- [x] A Primeira da Turma (24/12): elite na galeria da M3, com a arte do dev, sons provisórios e o prêmio (Memória Lição Decorada); teste em `tests/pantano_enemies_check.gd`
+- [ ] Texto para aprovar: a lore da Lição Decorada (rascunho no `data/memories/licao_decorada.tres`)
+- [ ] O Rei dos Esporos (chefe, M8) e a entrada dele no `tests/boss_run_check.gd`
 - [ ] Entradas de Vestígios dos inimigos do Pântano (os `memory_id` já estão nas cenas; esperam o texto aprovado)
 - [ ] Salas M5 a M9; o Pulo Duplo; Ivo e Elowen (etapas 1 e 2)

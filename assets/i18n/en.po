@@ -3653,3 +3653,16 @@ msgstr "Vale of the Fallen Colossi"
 
 msgid "Pé do Colosso"
 msgstr "Foot of the Colossus"
+
+# Pântano (feat/pantano): a Memória da Primeira da Turma
+#: data/memories/licao_decorada.tres
+msgid "Lição Decorada"
+msgstr "Memorized Lesson"
+
+#: data/memories/licao_decorada.tres
+msgid "Relíquia. A janela do parry fica 40% maior, mas os golpes da arma tiram 15% menos."
+msgstr "Relic. The parry window is 40% wider, but weapon strikes deal 15% less."
+
+#: data/memories/licao_decorada.tres
+msgid "Ela decorou a lição até não precisar mais entendê-la. Quem a carrega acerta o tempo; a força ficou com quem errava."
+msgstr "She memorized the lesson until she no longer needed to understand it. Whoever carries it keeps perfect time; the strength stayed with those who made mistakes."

@@ -12,6 +12,7 @@ const OUT := "res://scenes/enemy/"
 const F2 := 1 # DifficultyTiers.Tier.F2
 const WEAK := 0
 const COMMON := 1
+const STRONG := 2
 var HURT_BOX: Script
 var POSTURE: Script
 var POSTURE_BAR: Script
@@ -27,6 +28,7 @@ func _build() -> void:
 	_sapo()
 	_aluno()
 	_folhas()
+	_primeira()
 	quit()
 
 # ---------------------------------------------------------------- peças
@@ -186,3 +188,16 @@ func _folhas() -> void:
 		_area(r, "AttackHitbox", 32, 4, Vector2(24, 16), Vector2(0, -6))
 		g.add_child(r)
 	_save(g, "pantano_folhas.tscn")
+
+## A Primeira da Turma (elite): alta e reta. A régua desce na frente (2 tiles); o avanço empurra com o livro, colado
+## ao corpo. Vê a galeria inteira (a altura da DetectionArea não chega à biblioteca de baixo). 520 / 110 / 300.
+func _primeira() -> void:
+	var r := _base("PantanoPrimeira", "primeira", Vector2(20, 62), Vector2(28, 68), 520, 300, STRONG)
+	r.set("knockback_speed", 80.0)
+	_area(r, "DetectionArea", 0, 1, Vector2(640, 200), Vector2(0, -60))
+	_area(r, "RulerHitbox", 32, 4, Vector2(62, 56), Vector2(38, -36))
+	_area(r, "ChargeHitbox", 32, 4, Vector2(30, 56), Vector2(18, -30))
+	_ray(r, "WallRay", Vector2(0, -20), Vector2(22, 0))
+	_ray(r, "LedgeRay", Vector2(18, -2), Vector2(0, 40))
+	_posture(r, 110.0, 2.0, -88.0)
+	_save(r, "pantano_primeira.tscn")

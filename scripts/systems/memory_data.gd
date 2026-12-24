@@ -43,6 +43,7 @@ enum Kind { SPELL, RELIC }
 ## spell_damage e spell_size (projéteis de magia), melee_damage (golpes de arma).
 ## melee_mana (Sede da Lâmina): multiplica a mana por golpe da arma; duas não somam, vale a maior.
 ## amber_mana (Âmbar Arcano): mana que cada lasca devolve ao curar (soma, não multiplica).
+## parry_window (Lição Decorada): multiplica a janela do parry.
 ## parry_mana (Promessa do Parry): mana de um parry certo. full_mana_wave (Eco Transbordante): com a mana cheia, o golpe
 ## leve de lado solta uma onda com esta fração do dano dele.
 @export var effect: StringName = &""
