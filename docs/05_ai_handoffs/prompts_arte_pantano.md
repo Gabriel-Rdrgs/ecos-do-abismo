@@ -26,12 +26,10 @@ Pântano é o único verde.
 Liriel e da Elowen. Se a referência sair genérica, gere de novo antes de fazer as tiras.
 
 ## Ordem recomendada (o que falta)
-1. **O chão natural** (`01_terreno.md`): a **T1 de novo** (turfa, raízes e musgo; a 1ª saiu de tijolo), depois a
-   **T2** a partir dela e a **T5** (a boca da névoa no chão natural).
-2. **Aviso e golpe de cada inimigo**, que já tem a referência: Aluno (A2–A4), Sapo (S2–S7), Folhas (L2–L5),
+1. **Aviso e golpe de cada inimigo**, que já tem a referência: Aluno (A2–A4), Sapo (S2–S7), Folhas (L2–L5),
    a Primeira da Turma (P-2–P-8) e o Rei (R2–R9). O Fungo já tem parado, aviso e cuspe: faltam F5–F8.
-3. **Fundo de fora** (C0–C5, com o livro de pedra) e os **fundos de dentro** (CI1–CI4).
-4. O resto das tiras, peças do cenário (P1–P9), ícones (I1–I4), efeitos (E1–E2), o Pulo Duplo (D1–D3) e a coroa (R23).
+2. **Fundo de fora** (C0–C5, com o livro de pedra) e os **fundos de dentro** (CI1–CI4).
+3. O resto das tiras, peças do cenário (P1–P9), ícones (I1–I4), efeitos (E1–E2), o Pulo Duplo (D1–D3) e a coroa (R23).
 
 **Fica para depois, com proposta própria ao dev:** o Ivo (aparência junto das falas), a visão do Pântano e a cena do Rei.
 
@@ -41,7 +39,6 @@ Pasta `docs/05_ai_handoffs/prompts_arte_pantano/`. Cada arquivo tem **só** os p
 
 | Arquivo | O quê | Imagens | Códigos |
 |---|---|---|---|
-| [`01_terreno.md`](prompts_arte_pantano/01_terreno.md) | Terreno (o chão natural) | 3 | T1, T2, T5 |
 | [`02_fungo.md`](prompts_arte_pantano/02_fungo.md) | Fungo Cuspidor | 4 | F5, F6, F7, F8 |
 | [`03_aluno.md`](prompts_arte_pantano/03_aluno.md) | Aluno Enlouquecido | 8 | A2, A3, A4, A5, A6, A7, A8, A9 |
 | [`04_sapo.md`](prompts_arte_pantano/04_sapo.md) | Sapo Saltador | 11 | S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S12 |
@@ -59,6 +56,9 @@ Pasta `docs/05_ai_handoffs/prompts_arte_pantano/`. Cada arquivo tem **só** os p
 
 | # | Arquivo em `assets/source/pantano/` |
 |---|---|
+| T1 | `pantano_terreno_01.png` (o chão natural, 24/12; as ilhas pequenas saíram arredondadas: valem a partir de 75%) |
+| T2 | `pantano_terreno_02.png` (vale para chão e parede; os tetos da laje saíram finos e ficam de fora) |
+| T5 | `pantano_boca_nevoa.png` |
 | T3 | `pantano_plataformas_01.png` (vale: beirais, jardineira e tronco; as paredes de tijolo do molde não entram no jogo) |
 | T4 | `pantano_especiais_01.png` (vale, menos a boca da névoa: vem na T5) |
 | F1 | `pantano_fungo_referencia.png` |

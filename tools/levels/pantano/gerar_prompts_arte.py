@@ -181,12 +181,10 @@ w('**Personagens marcantes** (pedido do dev): a Primeira da Turma e o Rei precis
 w('Liriel e da Elowen. Se a referência sair genérica, gere de novo antes de fazer as tiras.')
 w()
 w('## Ordem recomendada (o que falta)')
-w('1. **O chão natural** (`01_terreno.md`): a **T1 de novo** (turfa, raízes e musgo; a 1ª saiu de tijolo), depois a')
-w('   **T2** a partir dela e a **T5** (a boca da névoa no chão natural).')
-w('2. **Aviso e golpe de cada inimigo**, que já tem a referência: Aluno (A2–A4), Sapo (S2–S7), Folhas (L2–L5),')
+w('1. **Aviso e golpe de cada inimigo**, que já tem a referência: Aluno (A2–A4), Sapo (S2–S7), Folhas (L2–L5),')
 w('   a Primeira da Turma (P-2–P-8) e o Rei (R2–R9). O Fungo já tem parado, aviso e cuspe: faltam F5–F8.')
-w('3. **Fundo de fora** (C0–C5, com o livro de pedra) e os **fundos de dentro** (CI1–CI4).')
-w('4. O resto das tiras, peças do cenário (P1–P9), ícones (I1–I4), efeitos (E1–E2), o Pulo Duplo (D1–D3) e a coroa (R23).')
+w('2. **Fundo de fora** (C0–C5, com o livro de pedra) e os **fundos de dentro** (CI1–CI4).')
+w('3. O resto das tiras, peças do cenário (P1–P9), ícones (I1–I4), efeitos (E1–E2), o Pulo Duplo (D1–D3) e a coroa (R23).')
 w()
 w('**Fica para depois, com proposta própria ao dev:** o Ivo (aparência junto das falas), a visão do Pântano e a cena do Rei.')
 w()
@@ -783,6 +781,9 @@ w('6. Nome do arquivo como indicado, em `assets/source/pantano/`.')
 # ---------------------------------------------------------------------------------------------------------------
 # O que já chegou (24/12): some do arquivo e entra na tabela. Para marcar outra imagem, ponha o código aqui.
 DONE = {
+    'T1': 'pantano_terreno_01.png` (o chão natural, 24/12; as ilhas pequenas saíram arredondadas: valem a partir de 75%)',
+    'T2': 'pantano_terreno_02.png` (vale para chão e parede; os tetos da laje saíram finos e ficam de fora)',
+    'T5': 'pantano_boca_nevoa.png',
     'T3': 'pantano_plataformas_01.png` (vale: beirais, jardineira e tronco; as paredes de tijolo do molde não entram no jogo)',
     'T4': 'pantano_especiais_01.png` (vale, menos a boca da névoa: vem na T5)',
     'F1': 'pantano_fungo_referencia.png', 'F2': 'pantano_fungo_idle_tira.png', 'F3': 'pantano_fungo_windup_tira.png',
@@ -791,12 +792,6 @@ DONE = {
     'R1': 'pantano_rei_referencia.png',
 }
 REDO = {
-    'T1': '**Refazer (24/12, dev).** A 1ª saiu com blocos de pedra, a mesma alvenaria das Ruínas e das outras áreas. O chão '
-          'do Pântano é **natural**: turfa, raízes, musgo e lodo, sem tijolo nem laje. A antiga ficou em '
-          '`pantano_terreno_01.png`: salve a nova por cima, com o mesmo nome.',
-    'T2': '**Refazer (24/12), depois da T1 nova.** Na 1ª tentativa a laje de cima ficou fina demais (ela desce até a '
-          'linha do meio do molde) e o de baixo encostou nas bordas (o molde tem uma faixa magenta dos dois lados). Use a '
-          '**edição de imagem** sobre o próprio molde, não a geração nova, e confira lado a lado com o molde antes de salvar.',
 }
 
 

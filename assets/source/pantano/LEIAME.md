@@ -5,9 +5,10 @@ Salvas aqui a partir das cópias enviadas no chat (2000 px de largura). O agente
 
 | Bloco | Arquivo | Situação |
 |---|---|---|
-| T1 | pantano_terreno_01.png | ❌ refazer (24/12, dev): saiu de tijolos, igual às Ruínas; o chão do Pântano é natural (turfa, raízes, musgo) |
-| T2 | pantano_terreno_02_refazer.png | ❌ laje de cima com 2 fileiras em vez de 3, blocos de baixo nas bordas: refazer |
+| T1 | pantano_terreno_01.png | ✅ chão natural (24/12; a de tijolo foi trocada). 64 peças batem com o molde; as 4 ilhas pequenas saíram arredondadas (77–80%): no processamento do Pântano, aceitar a partir de 0,75, senão faltam as combinações diagonais 0110 e 1001 |
+| T2 | pantano_terreno_02.png | ✅ chão natural (24/12): 52 peças valem (chão e parede); os tetos da laje saíram finos de novo (fora; os da T1 bastam) e as faixas dos lados também |
 | T3 | pantano_plataformas_01.png | ✅ bate com o molde (só os beirais, a jardineira e o tronco entram; as paredes de tijolo não) |
+| T5 | pantano_boca_nevoa.png | ✅ a boca da névoa no chão natural (2000 × 2000; o chão fica mais alto que o pedido: o recorte ajusta) |
 | T4 | pantano_especiais_01.png | ✅ (as 6 peças encostadas; o recorte é à mão). A boca da névoa (peça 3) sai num piso de tijolos: troca pela T5 |
 | F1 | pantano_fungo_referencia.png | ✅ |
 | F2 | pantano_fungo_idle_tira.png | ✅ 4 quadros |
