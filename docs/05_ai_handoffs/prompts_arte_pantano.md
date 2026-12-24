@@ -40,7 +40,7 @@ Liriel e da Elowen. Se a referência sair genérica, gere de novo antes de fazer
 | Arquivo | O quê | Imagens | Códigos |
 |---|---|---|---|
 | [`05_folhas.md`](prompts_arte_pantano/05_folhas.md) | Folhas Soltas | 1 | L3 |
-| [`06_primeira.md`](prompts_arte_pantano/06_primeira.md) | A Primeira da Turma | 13 | P-2, P-3, P-4, P-5, P-6, P-7, P-8, P-9, P-10, P-11, P-12, P-13, P-14 |
+| [`06_primeira.md`](prompts_arte_pantano/06_primeira.md) | A Primeira da Turma | 3 | P-2, P-4, P-5 |
 | [`07_rei.md`](prompts_arte_pantano/07_rei.md) | Rei dos Esporos | 22 | R2, R3, R4, R5, R6, R7, R8, R9, R10, R11, R12, R13, R14, R15, R16, R17, R18, R19, R20, R21, R22, R23 |
 | [`08_fundo_de_fora.md`](prompts_arte_pantano/08_fundo_de_fora.md) | Fundo de fora (o livro de pedra) | 6 | C1, C2, C3, C4, C0, C5 |
 | [`09_fundos_de_dentro.md`](prompts_arte_pantano/09_fundos_de_dentro.md) | Fundos de dentro | 4 | CI1, CI2, CI3, CI4 |
@@ -94,6 +94,16 @@ Liriel e da Elowen. Se a referência sair genérica, gere de novo antes de fazer
 | L4 | `pantano_folhas_fly_tira.png` |
 | L5 | `pantano_folhas_dive_tira.png` |
 | L6 | `pantano_folhas_tear_tira.png` |
+| P-3 | `pantano_primeira_walk_tira.png` |
+| P-6 | `pantano_primeira_page_throw_tira.png` |
+| P-7 | `pantano_primeira_charge_windup_tira.png` |
+| P-8 | `pantano_primeira_charge_tira.png` |
+| P-9 | `pantano_primeira_counter_tira.png` |
+| P-10 | `pantano_primeira_drop_book_tira.png` |
+| P-11 | `pantano_primeira_trip_tira.png` |
+| P-12 | `pantano_primeira_hurt_tira.png` |
+| P-13 | `pantano_primeira_stun_tira.png` |
+| P-14 | `pantano_primeira_death_tira.png` |
 
 ## Quando a IA errar (cole na mesma conversa)
 - Personagem mudou: `Keep the character exactly as in the attached reference: same proportions, same colors, same weapon.`

@@ -803,6 +803,11 @@ DONE = {
     'S12': 'pantano_sapo_death_tira.png` (os quadros 3–4 vieram com uma faixa de lodo pintada: o recorte corta na superfície)',
     'L2': 'pantano_folhas_sleep_tira.png', 'L4': 'pantano_folhas_fly_tira.png', 'L5': 'pantano_folhas_dive_tira.png',
     'L6': 'pantano_folhas_tear_tira.png',
+    'P-3': 'pantano_primeira_walk_tira.png', 'P-6': 'pantano_primeira_page_throw_tira.png',
+    'P-7': 'pantano_primeira_charge_windup_tira.png', 'P-8': 'pantano_primeira_charge_tira.png',
+    'P-9': 'pantano_primeira_counter_tira.png', 'P-10': 'pantano_primeira_drop_book_tira.png',
+    'P-11': 'pantano_primeira_trip_tira.png', 'P-12': 'pantano_primeira_hurt_tira.png',
+    'P-13': 'pantano_primeira_stun_tira.png', 'P-14': 'pantano_primeira_death_tira.png',
 }
 # Chegou, mas vale refazer: o prompt volta com a nota em cima.
 REDO = {
