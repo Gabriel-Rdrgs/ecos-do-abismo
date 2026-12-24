@@ -39,6 +39,7 @@ var _tween: Tween
 var _time: float = 0.0
 
 func _ready() -> void:
+	add_to_group(&"pantano_mist") # o Fungo procura a névoa ligada em cima dele para cuspir mais
 	collision_layer = 0
 	collision_mask = 1
 	monitorable = false
@@ -56,6 +57,11 @@ func _ready() -> void:
 		_set_active(until_flag.is_empty() or not GameManager.has_flag(until_flag), true)
 		return
 	_connect_breath.call_deferred()
+
+## O ponto (global) está dentro da área da névoa (mesmo desligada)?
+func covers(point: Vector2) -> bool:
+	var local := to_local(point)
+	return local.x >= 0.0 and local.x <= width_tiles * TILE and local.y <= 0.0 and local.y >= -height_tiles * TILE
 
 func _make_timer(time: float, one_shot: bool, callback: Callable) -> Timer:
 	var t := Timer.new()

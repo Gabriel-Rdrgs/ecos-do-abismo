@@ -30,11 +30,16 @@ func _ready() -> void:
 	super._ready()
 	if Engine.is_editor_hint():
 		return
+	add_to_group(&"pantano_mud") # o Sapo nunca pousa no lodo (covers_x)
 	# a lâmina afunda: nada de pogo no lodo
 	_pogo_box.remove_from_group(&"pogo_obstacle")
 	_pogo_box.collision_layer = 0
 	_pogo_box.monitorable = false
 	_damage_area.body_entered.connect(_on_splash)
+
+## O x global cai em cima do lodo (com `margin` px de folga dos dois lados)? Para quem procura onde pousar.
+func covers_x(x: float, margin: float = 0.0) -> bool:
+	return x >= global_position.x - margin and x <= global_position.x + width_tiles * TILE + margin
 
 ## A área de dano fica ABAIXO da superfície (os Spikes a põem acima do chão).
 func _rebuild() -> void:
