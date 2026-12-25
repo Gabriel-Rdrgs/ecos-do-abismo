@@ -250,6 +250,11 @@ func _run() -> void:
 	#     O outro lado (col. 0–9) só se vê: a estrada do Vale espera a Investida.
 	outdoor()
 	begin_room("Vila05Ponte", "05_ponte.txt")
+	for r: int in range(5, 9):
+		for c: int in range(-6, 0):
+			layer.erase_cell(Vector2i(c, r))
+	exit_to("ParaVale", Vector2(-44, fy(9) - 64), "res://scenes/world/vale/vale_07_mirante.tscn", "porta_dir")
+	entry("do_vale", Vector2(-78, py(9)), 1)
 	door_right(312, 9, "vila_03_capela.tscn")
 	abyss(cx(-6), cx(318), fy(16))
 	room.get_node("KillZone").set("fire", false) # vale de névoa, sem Fogo do Abismo (18/12)

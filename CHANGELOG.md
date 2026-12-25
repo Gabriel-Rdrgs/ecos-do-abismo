@@ -2,6 +2,13 @@
 
 ## [Unreleased]
 
+### Vale dos Colossos: salas C6 (Ombro), C7 (Mirante), laje-atalho e ligação com a Ponte Partida (25/12)
+- **C6 Ombro (`vale_06_ombro.tscn`):** ligada à testa da C5. Traz um Seguidor, três Gralhas, o segundo vão de 10 com a Passada e pedras rolando, o bolso da **Lasca de Eco** sob piso rachado (Impacto) e a cova da clavícula preparada para o Sedento e a Sede da Lâmina.
+- **Laje-atalho (`ValeDropSlab`):** em cima da laje na C6, `[E]` a empurra para baixo (marca `vale_laje_ombro` salva), abrindo o poço até a **C1 (Pé do Colosso)** e formando lá a escada de pedra até a boca do ombro.
+- **C7 Mirante (`vale_07_mirante.tscn`):** sala de respiro sem inimigos, com o **Fragmento de Memória** no beiral de baixo (vão de 10 com Passada).
+- **Grande laço fechado:** a saída direita da C7 agora liga direto à ponta esquerda da **Ponte Partida** (`vila_05_ponte.tscn`, ida e volta), conectando o Vale dos Colossos à Vila Cerrada.
+- **Teste:** `tests/vale_ombro_mirante_check.gd`.
+
 ### Vale dos Colossos: sala C5, Rosto de Pedra, e Âncora escondida (25/12)
 - **Ligação C2 ↔ C5:** a chaminé de pedra lisa da C2 agora sobe com a Garra para a C5 (`vale_05_rosto.tscn`, com Sopro do Eco), e cair pelo buraco da base devolve à C2.
 - **Subida vertical:** barba e andaime apoiado até a boca (lugar do Gorm), nariz e maçã do rosto com parede lisa (Garra), olho (lugar do Titã) e testa (saída fechada até a C6).

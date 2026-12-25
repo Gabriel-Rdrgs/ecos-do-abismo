@@ -33,6 +33,8 @@ func _run() -> void:
 	close_passage(-6, -1, 17, 20) # até a M4 do Pântano existir
 	entry("do_pantano", spawn_point(), 1)
 	door_left(9, "vale_02_braco.tscn")
+	shaft_up(20, 23, -3, "vale_06_ombro.tscn", "da_c1", "da_c6")
+	drop_slab("EscadaDaLaje", 1, cells_of("S"))
 	area_title(6, 16, 21, "Vale dos Colossos Caídos", "Pé do Colosso", {"view_zoom": 0.66, "view_shift": Vector2(180, -60)})
 	footprints()
 	for c: Vector2i in cells_of("g"):
@@ -128,7 +130,7 @@ func _run() -> void:
 	begin_room("Vale05Rosto", "05_rosto.txt")
 	open_sky(-6, 53, -36, -32)
 	shaft_down(8, 11, 22, "vale_02_braco.tscn", "da_c5", "da_c2", 1)
-	close_passage(48, 53, -29, -26) # saída para a C6 (Ombro) até ela existir
+	door_right(48, -25, "vale_06_ombro.tscn")
 	room.get_node("ParedeRachada1").set("secret_rect", Rect2i(41, -21, 6, 4))
 	one_way_door(24, 22, 1)
 	for r: int in [10, 14, 18]:
@@ -151,6 +153,57 @@ func _run() -> void:
 	deco("deco_migalhas.png", mx(29), fy(10))
 	deco("deco_marco.png", mx(45), fy(-25))
 	finish("vale_05_rosto.tscn", 48, fy(-31), fy(23.5))
+
+	# C6. Ombro: travessia em cima (Seguidor, 3 Gralhas, laje-atalho que cai na C1, vão de 10 com Passada e pedras),
+	#     bolso da Lasca de Eco sob piso rachado (Impacto) e cova da clavícula (fora do caminho: lugar do Sedento e Sede da Lâmina).
+	begin_room("Vale06Ombro", "06_ombro.txt")
+	open_sky(-6, 101, -4, 0)
+	door_left(14, "vale_05_rosto.tscn")
+	door_right(96, 14, "vale_07_mirante.tscn")
+	shaft_down(68, 71, 14, "vale_01_pe.tscn", "da_c6", "da_c1", -1)
+	drop_slab("LajeDoOmbro", 0, cells_of("Y"))
+	cracked_floor(12, 15, 14)
+	for c: Vector2i in cells_of("x"):
+		echo_shard("LascaDeEcoVale", mx(c.x), fy(c.y + 1))
+	abyss(cx(76), cx(86), fy(20))
+	room.get_node("KillZone").set("show_haze", false)
+	footprints({64: Vector2(cx(54), fy(9)), 92: Vector2(cx(94), fy(9))})
+	for c: Vector2i in cells_of("s"):
+		inst(FOLLOWER, room.get_node("Enemies"), "Seguidor1", Vector2(mx(c.x), fy(c.y + 1) - 26))
+	for c: Vector2i in cells_of("g"):
+		crow(c.x, c.y - 1)
+	scaffold(24, 27, 14, 22, [14, 17, 19])
+	for spot: Array in [["LugarSedento", 54, 22], ["LugarSedeDaLamina", 58, 22]]:
+		var m := Marker2D.new()
+		m.name = spot[0]
+		m.position = Vector2(mx(spot[1]), fy(spot[2]))
+		own(m, room.get_node("Decor"))
+	grass(2, 11, 14, 1, 20.0)
+	grass(31, 48, 14, 2, 22.0)
+	grass(52, 62, 14, 3, 20.0)
+	grass(87, 94, 14, 4, 16.0)
+	deco("deco_marco.png", mx(6), fy(14))
+	deco("deco_migalhas.png", mx(45), fy(14))
+	deco("deco_anel.png", mx(89), fy(14))
+	finish("vale_06_ombro.tscn", 96, fy(-3), fy(24))
+
+	# C7. Mirante: sala de respiro sem inimigos; beiral de baixo com vão de 10 (Passada) para o Fragmento de Memória;
+	#     saída da direita liga direto à Ponte Partida (Vila V5), fechando o grande laço do Vale.
+	begin_room("Vale07Mirante", "07_mirante.txt")
+	open_sky(-6, 77, -6, 0)
+	door_left(14, "vale_06_ombro.tscn")
+	door_right(72, 10, "res://scenes/world/vila/vila_05_ponte.tscn", "do_vale")
+	abyss(cx(28), cx(38), fy(22))
+	room.get_node("KillZone").set("show_haze", false)
+	footprints()
+	scaffold(8, 11, 14, 22, [14, 17, 19])
+	grass(1, 7, 14, 1, 16.0)
+	grass(13, 19, 14, 2, 16.0)
+	grass(25, 69, 10, 3, 20.0)
+	grass(13, 26, 22, 4, 14.0)
+	deco("deco_marco.png", mx(35), fy(10))
+	deco("deco_sandalias.png", mx(58), fy(10))
+	finish("vale_07_mirante.tscn", 72, fy(-5), fy(24))
 	quit()
 
 func scavenger(c: Vector2i) -> void:
@@ -286,6 +339,7 @@ func begin_room(node_name: String, map_file: String) -> void:
 	marks.erase("~") # a costela que cai (rib_bridge), não uma laje pendurada
 	marks.erase("h") # Último Eco 2: entra com a Investida (a frase dele espera o dev)
 	marks.erase("D") # porta de um lado só (C5 tem bloco 2x3 de D; uma única OneWayDoor basta)
+	marks.erase("m") # Sede da Lâmina na C6 (senão o level_builder põe uma Mariposa)
 	place_marks()
 	if not cells_of("L").is_empty():
 		tile_art("ParedeLisa", "lisa", cells_of("L"))
@@ -309,8 +363,20 @@ func cracked_floor(c0: int, c1: int, floor_row: int) -> void:
 	f.set("required_ability", &"impacto")
 	f.set("width_tiles", c1 - c0 + 1)
 
-## Postes e travas de madeira do andaime do Gorm (colunas c0..c1, de top_row até floor_row): nada flutua.
-func scaffold(c0: int, c1: int, top_row: int, floor_row: int) -> void:
+## Laje-atalho (ValeDropSlab): mode 0 = laje na C6 que cai com [E]; mode 1 = escada na C1 depois que caiu.
+func drop_slab(node_name: String, mode: int, slab_cells: Array) -> void:
+	var n := Node2D.new()
+	n.name = node_name
+	n.set_script(load("res://scripts/world/vale_drop_slab.gd"))
+	n.position = Vector2(0, 11)
+	own(n, room)
+	n.set("mode", mode)
+	var list: Array[Vector2i] = []
+	list.assign(slab_cells)
+	n.set("cells", list)
+
+## Postes e travas de madeira do andaime/vigas (colunas c0..c1, de top_row até floor_row): nada flutua.
+func scaffold(c0: int, c1: int, top_row: int, floor_row: int, brace_rows: Array = [7, 10, 13, 16, 19]) -> void:
 	var back := room.get_node("DecorBack")
 	var x0 := cx(c0) + 6.0
 	var x1 := cx(c1 + 1) - 6.0
@@ -325,9 +391,9 @@ func scaffold(c0: int, c1: int, top_row: int, floor_row: int) -> void:
 		p.polygon = PackedVector2Array([Vector2(x - 5, y0), Vector2(x + 5, y0), Vector2(x + 5, y1), Vector2(x - 5, y1)])
 		p.color = wood
 		own(p, back)
-	for r: int in [7, 10, 13, 16, 19]:
+	for r: int in brace_rows:
 		var ya := fy(r) + 6.0
-		var yb := fy(r + 3) + 2.0
+		var yb := minf(fy(r + 3) + 2.0, y1)
 		var a := Vector2(x0, ya) if (r % 2 == 1) else Vector2(x1, ya)
 		var b := Vector2(x1, yb) if (r % 2 == 1) else Vector2(x0, yb)
 		var perp := (b - a).normalized().orthogonal() * 3.5
