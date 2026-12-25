@@ -3870,3 +3870,11 @@ msgstr "At the end of the exam I asked what came next. The room was already empt
 #: scripts/systems/fallen_memories.gd
 msgid "Abaixo da metade da vida ela larga o livro, perde o contra-ataque e tropeça depois do avanço."
 msgstr "Below half health she drops the book, loses her counterattack, and stumbles after her charge."
+
+#: data/dialog/elowen_lembrancas_pantano.tres
+msgid "As vozes da antiga academia. Folhas, alunos e quem tirava dez."
+msgstr "The voices of the old academy. Pages, students, and the one who scored full marks."
+
+#: data/dialog/elowen_lembrancas_pantano.tres
+msgid "Apagaram tanto que só sobrou o compasso da régua. Guardei no caderno novo."
+msgstr "They erased so much that only the beat of the ruler remained. I kept it in the new notebook."
