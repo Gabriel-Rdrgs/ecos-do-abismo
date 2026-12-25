@@ -63,6 +63,8 @@ LEDGE_BEAM_BOX = (333, 498, 836, 556)
 LEDGE_BRACKET_BOX = (333, 552, 590, 760)
 # T4 (2000 px de largura, 6 células de 512 no molde): o lodo (peça 1) é a faixa de 160 px no pé da 1ª célula
 MUD_BOX = (0, 405, 667, 668)
+# Chapéu de cogumelo (T4, peça 2): 2 tiles de largura (64 px no jogo = 128 px em 2x)
+CAP_BOX = (667, 250, 1333, 668)
 # T5 (2000 x 2000): o buraco com os lábios; o topo do chão está em y 1367. 8 px da T5 por px do jogo (o musgo dela
 # tem ~80 px de grosso, o da T2 ~52 com 5,2 por px).
 VENT_BOX = (560, 1250, 1460, 1720)
@@ -280,7 +282,22 @@ def hazards() -> None:
     img = img.resize((round(img.width * k), round(img.height * k)), Image.LANCZOS)
     pa._save_rgba(np.asarray(img), SPRITES / "pantano_boca_nevoa.png")
     print("boca: topo do chão a", round((VENT_FLOOR_Y - y0) / VENT_PX_PER_GAME, 1), "px do topo da imagem")
+    cap(t4)
     rings()
+
+
+def cap(t4: np.ndarray | None = None) -> None:
+    """Chapéu de cogumelo (T4, peça 2): 2 tiles de largura (128 px em 2x do jogo), com o pé na borda de baixo."""
+    SPRITES.mkdir(parents=True, exist_ok=True)
+    if t4 is None:
+        t4 = pa._resized(pa.key_magenta(SRC / "pantano_especiais_01.png"), 2000, 1333)
+    x0, y0, x1, y1 = CAP_BOX
+    crop = t4[y0:y1, x0:x1]
+    ys, xs = np.where(crop[..., 3] > 60)
+    crop = crop[ys.min():ys.max() + 1, xs.min():xs.max() + 1]
+    w = 144  # ~72 px no jogo (cobre os 2 tiles com folga de beirada)
+    h = round(crop.shape[0] * w / crop.shape[1])
+    pa._save_rgba(pa._resized(crop, w, h), SPRITES / "pantano_chapeu.png")
 
 
 def rings() -> None:

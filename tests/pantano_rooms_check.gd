@@ -12,8 +12,9 @@ extends SceneTree
 ## Sem tipos do jogo que citam o GameManager (ver room_transition_check.gd).
 
 const DIR := "res://scenes/world/pantano/"
-const ROOMS := ["pantano_01_margem", "pantano_02_charco", "pantano_03_academia", "pantano_04_estufas"]
-const WITH_MIST := ["pantano_02_charco", "pantano_04_estufas"]
+const ROOMS := ["pantano_01_margem", "pantano_02_charco", "pantano_03_academia", "pantano_04_estufas",
+	"pantano_05_torre", "pantano_06_brejo"]
+const WITH_MIST := ["pantano_02_charco", "pantano_04_estufas", "pantano_06_brejo"]
 const BREATH := "res://scripts/world/pantano_breath.gd"
 var fails := 0
 var breath_script: GDScript
@@ -111,7 +112,27 @@ func _run() -> void:
 	var c: float = breath_script.get("clock")
 	check(c >= 5.0 and c < 6.5, "o ciclo não recomeça na porta (%.1f s)" % c)
 
-	# --- o Rei caiu: o Pântano para de respirar ---
+	# --- M6 antes do Rei: chapéus com pogo, névoa da cova ligada e Último Eco 1 escondido ---
+	change_scene_to_file(DIR + "pantano_06_brejo.tscn")
+	await wait(0.6)
+	var cap1 := current_scene.get_node_or_null("Chapeu1")
+	var cap2 := current_scene.get_node_or_null("Chapeu2")
+	check(cap1 != null and cap1.get_node("PogoBox").is_in_group(&"pogo_obstacle"), "M6: Chapeu1 aceita pogo")
+	check(cap2 != null and cap2.get_node("PogoBox").is_in_group(&"pogo_obstacle"), "M6: Chapeu2 aceita pogo")
+	var pit_mist := current_scene.get_node_or_null("NevoaDaCova")
+	check(pit_mist != null and bool(pit_mist.get("active")), "M6: névoa da cova sempre ligada antes do Rei")
+	check(current_scene.get_node_or_null("Items/UltimoEco1") == null, "M6: Último Eco 1 escondido antes do Rei")
+
+	# --- M5 Torre: Alunos, Folhas, monta-cargas travado e porta da cripta ---
+	change_scene_to_file(DIR + "pantano_05_torre.tscn")
+	await wait(0.5)
+	check(current_scene.has_node("Enemies/Aluno1") and current_scene.has_node("Enemies/Aluno2"), "M5: os 2 Alunos")
+	check(current_scene.has_node("Enemies/Folhas"), "M5: grupo de Folhas Soltas no dormitório")
+	check(current_scene.has_node("MontaCargas") and current_scene.has_node("TravaDoMontaCargas"), "M5: monta-cargas travado")
+	check(current_scene.has_node("Decor/Lapide_pantano_cripta"), "M5: lápide da cripta")
+	check(int(current_scene.get_node("PortaTrancada1").get("open_side")) == 1, "M5: porta da cripta abre pela direita (M7)")
+
+	# --- o Rei caiu: o Pântano para de respirar e a cova da M6 se abre ---
 	gm.call("set_flag", "pantano_respiracao_parada")
 	breath_script.set("clock", 11.5)
 	change_scene_to_file(DIR + "pantano_04_estufas.tscn")
@@ -123,6 +144,11 @@ func _run() -> void:
 		if n.name.begins_with("Nevoa") and bool(n.get("active")):
 			any_on = true
 	check(not any_on, "e a névoa não sobe mais")
+	change_scene_to_file(DIR + "pantano_06_brejo.tscn")
+	await wait(0.6)
+	pit_mist = current_scene.get_node_or_null("NevoaDaCova")
+	check(pit_mist != null and not bool(pit_mist.get("active")), "M6: com o Rei morto, a névoa da cova some")
+	check(current_scene.get_node_or_null("Items/UltimoEco1") != null, "M6: com o Rei morto, o Último Eco 1 aparece")
 
 	print("FALHAS: %d" % fails)
 	quit(1 if fails > 0 else 0)

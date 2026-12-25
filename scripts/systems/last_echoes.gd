@@ -31,6 +31,11 @@ const ALL: Dictionary = {
 		"who": "Quem subiu pelo vidro",
 		"words": "Lá em cima o ar não cheira a mofo. Parei só para tomar fôlego.",
 	},
+	"pantano_cova": {
+		"sheet": "ajoelhado",
+		"who": "Quem esperou a névoa baixar",
+		"words": "Esperei o ar limpar para descer. Ele não parou de soprar.",
+	},
 }
 
 const SHEET_PATH: String = "res://assets/sprites/world/ultimos_ecos/%s.png"

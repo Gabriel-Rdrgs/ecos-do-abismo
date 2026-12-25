@@ -462,4 +462,5 @@ Ver `docs/05_ai_handoffs/trabalho_paralelo.md`.
 - [x] Lore da Lição Decorada aprovada pelo dev (24/12)
 - [ ] O Rei dos Esporos (chefe, M8) e a entrada dele no `tests/boss_run_check.gd`
 - [x] Entradas de Vestígios dos 5 inimigos prontos do Pântano (25/12): textos aprovados em `fallen_memories.gd`, retratos em `assets/ui/quem_eles_foram/` e `tests/fallen_memories_check.gd` (falta o Rei quando existir)
-- [ ] Salas M5 a M9; o Pulo Duplo; Ivo e Elowen (etapas 1 e 2)
+- [x] Salas M5 (Torre dos Alunos) e M6 (Brejo Profundo) (25/12): estreia do Aluno e das Folhas Soltas, monta-cargas travado, lápide da cripta, Escuta do dormitório, chapéus de cogumelo com pogo (`PantanoCap`), Sopro do Eco de volta à M4, parede falsa com Fragmento de Memória e cova sob névoa permanente (`pantano_cova`, só depois do Rei)
+- [ ] Salas M7 a M9; o Pulo Duplo; Ivo e Elowen (etapas 1 e 2)

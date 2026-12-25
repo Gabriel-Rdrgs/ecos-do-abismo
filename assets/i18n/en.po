@@ -3878,3 +3878,33 @@ msgstr "The voices of the old academy. Pages, students, and the one who scored f
 #: data/dialog/elowen_lembrancas_pantano.tres
 msgid "Apagaram tanto que só sobrou o compasso da régua. Guardei no caderno novo."
 msgstr "They erased so much that only the beat of the ruler remained. I kept it in the new notebook."
+
+#: data/lore/pantano_cripta.tres
+msgid "Cripta dos Cadernos"
+msgstr "Crypt of Notebooks"
+
+#: data/lore/pantano_cripta.tres
+msgid ""
+"Aqui embaixo ficam os nomes que ninguém quis levar.\n"
+"O reitor fechou a porta da Lagoa por dentro\n"
+"e subiu pelo monta-cargas sem olhar para trás.\n"
+"\n"
+"A tranca ficou do lado de fora."
+msgstr ""
+"Down here lie the names nobody wished to carry.\n"
+"The dean shut the Lagoon door from inside\n"
+"and rode the lift up without looking back.\n"
+"\n"
+"The latch was left on the outside."
+
+#: data/lore/pantano_cripta.tres
+msgid "— nota de quem ficou na cripta"
+msgstr "— note from one who stayed in the crypt"
+
+#: scripts/systems/last_echoes.gd
+msgid "Quem esperou a névoa baixar"
+msgstr "The one who waited for the mist to clear"
+
+#: scripts/systems/last_echoes.gd
+msgid "Esperei o ar limpar para descer. Ele não parou de soprar."
+msgstr "I waited for the air to clear before going down. It never stopped blowing."

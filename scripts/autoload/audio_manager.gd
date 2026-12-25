@@ -389,6 +389,7 @@ const SOUNDS: Dictionary = {
 	&"pantano_inspira": { "files": ["cine_whoosh"], "volume": -12.0, "pitch": 0.03 }, # PA1: a respiração do Rei
 	&"pantano_expira": { "files": ["cine_rumble"], "volume": -18.0, "pitch": 0.03 }, # PA2
 	&"pantano_mud": { "files": ["rec_rubble_1", "rec_rubble_2"], "volume": -8.0, "pitch": 0.1 }, # PA3: caiu no lodo
+	&"pantano_cap": { "files": ["pogo_soft"], "volume": -4.0, "pitch": 0.08 }, # PA4: pogo no chapéu de cogumelo
 	# Inimigos do Pântano (feat/pantano): PROVISÓRIOS, emprestados, cada um com o id dele (prompts_audio.md, seção
 	# do Pântano). Ao chegar o som de verdade, troque só "files".
 	&"pantano_fungo_aviso": { "files": ["rec_lanterneiro_windup_1", "rec_lanterneiro_windup_2"], "volume": -7.0, "pitch": 0.12 },

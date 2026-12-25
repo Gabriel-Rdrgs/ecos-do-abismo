@@ -14,6 +14,8 @@ const PRESENCE: AudioStreamWAV = preload("res://assets/audio/sfx/ia_eco_presenca
 
 ## Qual Vagante (LastEchoes.ALL).
 @export var echo_id: String = ""
+## Se preenchido, o Último Eco só aparece depois que essa marca existir no save (ex.: cova da M6 após o Rei).
+@export var needs_flag: String = ""
 @export_enum("Esquerda:-1", "Direita:1") var facing: int = 1
 @export var breath_time: float = 1.5
 ## Do toque até ficar de pé, e quanto fica de pé antes de virar luz.
@@ -30,6 +32,9 @@ const PRESENCE: AudioStreamWAV = preload("res://assets/audio/sfx/ia_eco_presenca
 var _breath: Tween
 
 func _ready() -> void:
+	if not needs_flag.is_empty() and not GameManager.has_flag(needs_flag):
+		queue_free()
+		return
 	for sprite: Sprite2D in [figure, over]:
 		sprite.texture = LastEchoes.sheet(echo_id)
 		sprite.flip_h = facing < 0
