@@ -2,6 +2,14 @@
 
 ## [Unreleased]
 
+### Vale dos Colossos: cristais quebráveis pela Investida (25/12)
+- **Cristais grossos (`CavernasTileArt` com `kind = "cristal"`):** agora quebram ao atravessar com a **Investida do Colosso** (estilhaços, som `crystal_break`, hitstop, tremor e persistência no save). Golpes comuns continuam sem efeito.
+- **Os 4 lugares da Investida testados e jogáveis (`tests/vale_cristais_check.gd`):**
+  - **C2 Braço Estendido (Vale):** cristal sobre a porta da direita quebra vindo do alto da mão fechada.
+  - **K4 Laboratório (Cavernas):** cristal atrás da Nara abre o nicho do Fragmento de Memória.
+  - **Alcova do Colosso (Ruínas, sala 4):** 3 lajes fixas adicionadas na subida até a linha −12 (col. 48–51) para alcançar o cristal com a Investida de 18 tiles e pegar o Fragmento de Memória.
+  - **Ponte Partida (Vila, V5):** validada a travessia do vão de 14 tiles com a Investida até o outro lado.
+
 ### Vale dos Colossos: sala C4, o Eco do Colosso Veloz e a Investida (24/12)
 - **A sala:** uma antessala com pegadas cada vez mais juntas e uma pista de 48 tiles, sem nada onde se esconder. A porta da esquerda da C3 leva a ela.
 - **O chefe, fase 1:** um gigante que corre pelo fundo; só os pés e as mãos entram na pista. Três passos, a mão que varre, a palma (aparada, fica presa 3 s) e as pedras.

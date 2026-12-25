@@ -214,7 +214,7 @@ func _run() -> void:
 	# 9 linhas acima do chão da passagem; a passagem continua com 4 linhas de altura.
 	smooth_wall(92, -14, -9)
 	# Alcova do Colosso (mapa_mundo.md, seção 8): um bloco pendurado no teto, do outro lado do vão, com um Fragmento de Memória
-	# atrás de cristal grosso. À vista desde a 1ª passagem; só a Investida (Vale) quebra o cristal, vinda da viga da linha -12, na parede esquerda.
+	# atrás de cristal grosso. À vista desde a 1ª passagem; só a Investida (Vale) quebra o cristal, vinda da laje da linha -12 (col. 48–51).
 	crystal_lock(64, -15, -13)
 	# fora do mapa de letras: um "r" ali trocaria o número do Fragmento da Garra, que já está nos saves
 	inst("res://scenes/world/memory_pickup.tscn", room.get_node("Items"), "FragmentoDaAlcova", Vector2(mx(67), fy(-12) - 23))

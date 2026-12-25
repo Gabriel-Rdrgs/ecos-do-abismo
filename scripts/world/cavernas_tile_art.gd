@@ -45,11 +45,16 @@ const STRIP_CELLS := 4
 const STRIP_INNER := 0.45 # fração de cima da faixa (a borda) que as linhas de dentro do bloco não usam
 
 const T := 32.0
+const CRYSTAL_GROUP: StringName = &"cristal_investida"
+
+var _broken: bool = false
 
 func _ready() -> void:
 	z_index = 2
 	if kind == "lisa":
 		add_to_group(&"parede_lisa")
+	elif kind == "cristal":
+		add_to_group(CRYSTAL_GROUP)
 	queue_redraw()
 
 ## Bordas da parede lisa (com arte): onde encosta na rocha, uma sombra que afunda a parede nela; onde dá para
@@ -96,6 +101,71 @@ func _draw_smooth_edges(c: Vector2i, r: Rect2, group: Dictionary) -> void:
 func is_smooth(world_pos: Vector2) -> bool:
 	var local := to_local(world_pos)
 	return cells.has(Vector2i(floori(local.x / T), floori(local.y / T)))
+
+func is_crystal_broken() -> bool:
+	return _broken
+
+## Retângulo do cristal grosso em coordenadas globais (usado pela Investida).
+func crystal_global_rect() -> Rect2:
+	if cells.is_empty():
+		return Rect2()
+	var b := _bounds()
+	return Rect2(to_global(b.position), b.size)
+
+## Quebra o cristal grosso quando a Investida passa por ele (só `kind == "cristal"`).
+func shatter(direction: int, player: Player) -> void:
+	if _broken or kind != "cristal" or cells.is_empty():
+		return
+	var rect := crystal_global_rect()
+	var center := rect.get_center()
+	if player != null:
+		GameManager.register_collected(self, player)
+	_spawn_shards(rect, direction)
+	apply_collected()
+	AudioManager.play(&"crystal_break", center)
+	GameFeel.hitstop(0.06)
+	GameFeel.shake(6.0, 0.28)
+
+## Apaga os tiles sólidos do cristal e esconde a arte (também ao carregar o save).
+func apply_collected() -> void:
+	if _broken or kind != "cristal":
+		return
+	_broken = true
+	remove_from_group(CRYSTAL_GROUP)
+	var terrain := get_parent().get_node_or_null("Terrain") as TileMapLayer
+	if terrain != null:
+		for c: Vector2i in cells:
+			terrain.erase_cell(c)
+		RuinTerrainArt.refresh_for(terrain)
+	visible = false
+	queue_redraw()
+
+func _spawn_shards(rect: Rect2, direction: int) -> void:
+	var p := CPUParticles2D.new()
+	p.name = "CrystalShards"
+	p.one_shot = true
+	p.explosiveness = 0.92
+	p.amount = 34
+	p.lifetime = 0.65
+	p.position = rect.get_center()
+	p.emission_shape = CPUParticles2D.EMISSION_SHAPE_RECTANGLE
+	p.emission_rect_extents = rect.size * 0.45
+	p.direction = Vector2(float(direction), -0.35).normalized()
+	p.spread = 38.0
+	p.gravity = Vector2(0, 620)
+	p.initial_velocity_min = 180.0
+	p.initial_velocity_max = 380.0
+	p.scale_amount_min = 3.0
+	p.scale_amount_max = 7.0
+	p.color = Color(0.42, 0.92, 0.88, 0.95)
+	get_parent().add_child(p)
+	p.emitting = true
+	var timer := Timer.new()
+	timer.one_shot = true
+	timer.wait_time = p.lifetime + 0.2
+	timer.timeout.connect(p.queue_free)
+	p.add_child(timer)
+	timer.start()
 
 ## O retângulo (em px) que cobre todas as células.
 func _bounds() -> Rect2:

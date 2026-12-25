@@ -91,6 +91,7 @@ func update(delta: float) -> void:
 				else:
 					_end()
 		Phase.RUNNING:
+			_break_crystals()
 			var ran := absf(player.global_position.x - _start_x)
 			if ran >= max_tiles * TILE or player.is_dead or player.hazard.is_returning \
 					or (ran > 4.0 and player.is_on_wall()) \
@@ -103,6 +104,16 @@ func update(delta: float) -> void:
 			if ran >= _steps * 64.0:
 				_leave_print()
 				_steps += 1
+
+## Quebra qualquer cristal grosso logo à frente antes do move_and_slide: o player atravessa sem parar.
+func _break_crystals() -> void:
+	var reach := 26.0
+	var x0 := player.global_position.x - 10.0 + (0.0 if _direction > 0 else -reach)
+	var probe := Rect2(x0, player.global_position.y - 26.0, 20.0 + reach, 52.0)
+	for node: Node in player.get_tree().get_nodes_in_group(CavernasTileArt.CRYSTAL_GROUP):
+		if node is CavernasTileArt and not (node as CavernasTileArt).is_crystal_broken():
+			if probe.intersects((node as CavernasTileArt).crystal_global_rect()):
+				(node as CavernasTileArt).shatter(_direction, player)
 
 ## Levou um golpe carregando: a corrida não sai (player.take_damage).
 func interrupt() -> void:
