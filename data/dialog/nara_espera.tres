@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="DialogData" format=3]
+
+[ext_resource type="Script" path="res://scripts/systems/dialog_data.gd" id="1_dialog"]
+
+[resource]
+script = ExtResource("1_dialog")
+id = "nara_espera"
+speaker = "Nara"
+lines = PackedStringArray("Os cristais guardam tudo que cai neles. Mas o eco mais forte vem do alto do poço, onde a pedra é lisa demais para subir.", "Às vezes acho que ouço outra voz lá de cima, misturada com a minha... deve ser só cansaço.")

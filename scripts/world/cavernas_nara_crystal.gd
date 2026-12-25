@@ -6,11 +6,13 @@ class_name CavernasNaraCrystal
 
 const CRYSTAL_FLAG := "nara_cristal_pego"
 const DIALOG_ID := "nara_cristal"
+const ART_PATH := "res://assets/sprites/world/cavernas/cristal_voz_nara.png"
 
 var _player: Player = null
 var _box: DialogBox = null
 var _prompt: WorldPrompt = null
 var _glow: PointLight2D = null
+var _sprite: Sprite2D = null
 var _time: float = 0.0
 
 static func _make_glow_tex() -> GradientTexture2D:
@@ -27,7 +29,7 @@ static func _make_glow_tex() -> GradientTexture2D:
 
 func _ready() -> void:
 	collision_layer = 0
-	collision_mask = 2
+	collision_mask = 1
 	monitoring = true
 	monitorable = false
 	body_entered.connect(_on_body_entered)
@@ -35,10 +37,22 @@ func _ready() -> void:
 
 	var shape := CollisionShape2D.new()
 	var rect := RectangleShape2D.new()
-	rect.size = Vector2(46, 48)
+	rect.size = Vector2(56, 52)
 	shape.shape = rect
-	shape.position = Vector2(0, -24)
+	shape.position = Vector2(0, -26)
 	add_child(shape)
+
+	if ResourceLoader.exists(ART_PATH):
+		var tex := load(ART_PATH) as Texture2D
+		if tex != null:
+			_sprite = Sprite2D.new()
+			_sprite.name = "Sprite"
+			_sprite.texture = tex
+			var s := 28.0 / maxf(float(tex.get_height()), 1.0)
+			_sprite.scale = Vector2(s, s)
+			_sprite.position = Vector2(0, -14)
+			_sprite.z_index = 2
+			add_child(_sprite)
 
 	_glow = PointLight2D.new()
 	_glow.name = "Glow"
@@ -60,12 +74,15 @@ func _process(delta: float) -> void:
 	if not visible:
 		return
 	_time += delta
+	if _sprite != null:
+		_sprite.position.y = -14.0 + sin(_time * 2.5) * 1.8
 	if _glow != null:
 		_glow.energy = 0.58 + sin(_time * 3.1) * 0.14
-	queue_redraw()
+	if _sprite == null:
+		queue_redraw()
 
 func _draw() -> void:
-	if GameManager.has_flag(CRYSTAL_FLAG):
+	if _sprite != null or GameManager.has_flag(CRYSTAL_FLAG):
 		return
 	var bob: float = sin(_time * 2.5) * 1.8
 	# Base de pedra com pequeno cristal ciano brilhante (2 pontas).
@@ -87,6 +104,8 @@ func _refresh_visibility() -> void:
 	monitoring = not taken
 	if _glow != null:
 		_glow.visible = not taken
+	if _sprite != null:
+		_sprite.visible = not taken
 	if taken and _prompt != null:
 		_prompt.hide()
 
@@ -102,13 +121,50 @@ func collect() -> void:
 		return
 	GameManager.set_flag(CRYSTAL_FLAG)
 	GameManager.save_progress()
-	AudioManager.play(&"ui_confirm", global_position)
+	AudioManager.play(&"pickup", global_position)
+	_spawn_pickup_burst()
 	_refresh_visibility()
 	var data := DialogData.find(DIALOG_ID)
 	if data != null:
 		_box = DialogBox.open(get_tree(), data)
 		if _box != null:
-			_box.closed.connect(func() -> void: _box = null)
+			_box.closed.connect(_on_dialog_closed)
+	else:
+		_show_item_banner()
+
+func _on_dialog_closed() -> void:
+	_box = null
+	_show_item_banner()
+
+func _show_item_banner() -> void:
+	get_tree().call_group("rest_menu", "show_banner", "Cristal de Voz",
+		"Uma voz chamando por Nara — entregue a ela no Laboratório")
+
+func _spawn_pickup_burst() -> void:
+	var host := get_parent()
+	if host == null:
+		return
+	var p := CPUParticles2D.new()
+	p.position = position + Vector2(0, -14)
+	p.z_index = 5
+	p.one_shot = true
+	p.explosiveness = 0.9
+	p.amount = 22
+	p.lifetime = 0.9
+	p.direction = Vector2.UP
+	p.spread = 180.0
+	p.initial_velocity_min = 20.0
+	p.initial_velocity_max = 75.0
+	p.gravity = Vector2(0, -24)
+	p.scale_amount_min = 1.5
+	p.scale_amount_max = 3.2
+	var ramp := Gradient.new()
+	ramp.set_color(0, Color(0.6, 0.98, 1.0, 1.0))
+	ramp.set_color(1, Color(0.3, 0.7, 0.9, 0.0))
+	p.color_ramp = ramp
+	host.add_child(p)
+	p.emitting = true
+	get_tree().create_timer(1.4, false).timeout.connect(p.queue_free)
 
 func _on_body_entered(body: Node2D) -> void:
 	if body is Player and not GameManager.has_flag(CRYSTAL_FLAG):

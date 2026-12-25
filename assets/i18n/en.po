@@ -683,6 +683,14 @@ msgstr "It keeps coming back. That I only got in the way. That I was a burden."
 msgid "Às vezes acho que eles só ficaram em silêncio porque eu fui embora."
 msgstr "Sometimes I think they only went quiet because I left."
 
+#: data/dialog/nara_espera.tres
+msgid "Os cristais guardam tudo que cai neles. Mas o eco mais forte vem do alto do poço, onde a pedra é lisa demais para subir."
+msgstr "The crystals keep everything that falls into them. But the loudest echo comes from the top of the shaft, where the stone is too smooth to climb."
+
+#: data/dialog/nara_espera.tres
+msgid "Às vezes acho que ouço outra voz lá de cima, misturada com a minha... deve ser só cansaço."
+msgstr "Sometimes I think I hear another voice up there, mixed in with mine... it must just be exhaustion."
+
 #: data/dialog/vila_confessionario.tres
 msgid "Atrás da grade"
 msgstr "Behind the grate"
@@ -3212,6 +3220,9 @@ msgstr "Give crystal"
 #: scripts/world/cavernas_nara_crystal.gd
 msgid "Pegar"
 msgstr "Take"
+
+msgid "Uma voz chamando por Nara — entregue a ela no Laboratório"
+msgstr "A voice calling for Nara — bring it to her in the Laboratory"
 
 #: scripts/world/drop_bridge.gd
 msgid "Soltar a costela"
