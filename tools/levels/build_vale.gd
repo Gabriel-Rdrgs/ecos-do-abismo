@@ -56,7 +56,8 @@ func _run() -> void:
 	open_sky(16, 89, -8, 2)
 	open_sky(90, 101, -8, 2)
 	door_left(14, "vale_03_peito.tscn")
-	close_passage(8, 11, -8, -6)
+	shaft_up(8, 11, -6, "vale_05_rosto.tscn", "da_c2", "da_c5")
+	echo_draft(8, 11, fy(12), fy(-7))
 	door_right(96, 14, "vale_01_pe.tscn")
 	close_passage(74, 80, 11, 13) # o oco da mão: abre com as Três Batidas (6º Vagante)
 	niche_back(90, 5, 6, 3)
@@ -119,6 +120,37 @@ func _run() -> void:
 	grass(0, 3, 12, 4, 12.0)
 	deco("deco_marco.png", mx(62), fy(16))
 	finish("vale_04_leito.tscn", 64, fy(-3), fy(18.5))
+
+	# C5. Rosto de Pedra: subida vertical pela barba e pelo andaime do Gorm até a boca, depois nariz (Garra), olho (Titã)
+	#     e testa (saída para a C6, fechada até ela existir). Atrás da boca: a garganta (3 pisos rachados para o Impacto e
+	#     um Eco de Colosso no fundo, saindo por uma porta de um lado só). Na testa: dobra da orelha (parede lisa) com
+	#     parede falsa escondendo a Âncora dentro do ouvido.
+	begin_room("Vale05Rosto", "05_rosto.txt")
+	open_sky(-6, 53, -36, -32)
+	shaft_down(8, 11, 22, "vale_02_braco.tscn", "da_c5", "da_c2", 1)
+	close_passage(48, 53, -29, -26) # saída para a C6 (Ombro) até ela existir
+	room.get_node("ParedeRachada1").set("secret_rect", Rect2i(41, -21, 6, 4))
+	one_way_door(24, 22, 1)
+	for r: int in [10, 14, 18]:
+		cracked_floor(33, 36, r)
+	for c: Vector2i in cells_of("e"):
+		inst(MEMORY, room.get_node("Enemies"), "EcoDeColosso1", Vector2(mx(c.x), fy(c.y + 1) - 26))
+	scaffold(16, 21, 7, 22)
+	for spot: Array in [["LugarGorm", 27, 10], ["LugarTita", 31, -9]]:
+		var m := Marker2D.new()
+		m.name = spot[0]
+		m.position = Vector2(mx(spot[1]), fy(spot[2]))
+		own(m, room.get_node("Decor"))
+	grass(0, 6, 22, 1)
+	grass(13, 22, 22, 2, 18.0)
+	grass(25, 32, 10, 3, 14.0)
+	grass(25, 33, -9, 4, 14.0)
+	grass(25, 35, -25, 5, 18.0)
+	grass(41, 47, -25, 6, 16.0)
+	deco("deco_marco.png", mx(3), fy(22))
+	deco("deco_migalhas.png", mx(29), fy(10))
+	deco("deco_marco.png", mx(45), fy(-25))
+	finish("vale_05_rosto.tscn", 48, fy(-31), fy(23.5))
 	quit()
 
 func scavenger(c: Vector2i) -> void:
@@ -253,11 +285,57 @@ func begin_room(node_name: String, map_file: String) -> void:
 			layer.set_cell(c, 0, SOLID)
 	marks.erase("~") # a costela que cai (rib_bridge), não uma laje pendurada
 	marks.erase("h") # Último Eco 2: entra com a Investida (a frase dele espera o dev)
+	marks.erase("D") # porta de um lado só (C5 tem bloco 2x3 de D; uma única OneWayDoor basta)
 	place_marks()
 	if not cells_of("L").is_empty():
 		tile_art("ParedeLisa", "lisa", cells_of("L"))
 	if not cells_of("X").is_empty():
 		tile_art("CristalGrosso", "cristal", cells_of("X"))
+
+## Porta de um lado só com a pedra do Vale (`open_side`: 1 abre pela direita, -1 pela esquerda).
+func one_way_door(c: int, floor_row: int, open_side: int) -> void:
+	var door: Node = inst("res://scenes/world/one_way_door.tscn", room, "PortaTrancada1", Vector2(mx(c), fy(floor_row) - 64.0))
+	door.set("open_side", open_side)
+	room.set_editable_instance(door, true)
+	door.get_node("Pillar/Art").set("skin", "vale")
+
+## Piso rachado da garganta (Q): sólido até a Técnica Impacto (Gorm) existir; usa SealedFloor para o aviso visual.
+func cracked_floor(c0: int, c1: int, floor_row: int) -> void:
+	var f := Area2D.new()
+	f.name = "PisoRachado%d" % floor_row
+	f.set_script(load("res://scripts/world/sealed_floor.gd"))
+	f.position = Vector2((cx(c0) + cx(c1 + 1)) * 0.5, fy(floor_row))
+	own(f, room)
+	f.set("required_ability", &"impacto")
+	f.set("width_tiles", c1 - c0 + 1)
+
+## Postes e travas de madeira do andaime do Gorm (colunas c0..c1, de top_row até floor_row): nada flutua.
+func scaffold(c0: int, c1: int, top_row: int, floor_row: int) -> void:
+	var back := room.get_node("DecorBack")
+	var x0 := cx(c0) + 6.0
+	var x1 := cx(c1 + 1) - 6.0
+	var y0 := fy(top_row) + 4.0
+	var y1 := fy(floor_row) + 4.0
+	var wood := Color(0.28, 0.24, 0.2, 0.92)
+	var brace := Color(0.23, 0.2, 0.17, 0.85)
+	for side: Array in [["PosteEsq", x0], ["PosteDir", x1]]:
+		var p := Polygon2D.new()
+		p.name = "Andaime" + str(side[0])
+		var x: float = side[1]
+		p.polygon = PackedVector2Array([Vector2(x - 5, y0), Vector2(x + 5, y0), Vector2(x + 5, y1), Vector2(x - 5, y1)])
+		p.color = wood
+		own(p, back)
+	for r: int in [7, 10, 13, 16, 19]:
+		var ya := fy(r) + 6.0
+		var yb := fy(r + 3) + 2.0
+		var a := Vector2(x0, ya) if (r % 2 == 1) else Vector2(x1, ya)
+		var b := Vector2(x1, yb) if (r % 2 == 1) else Vector2(x0, yb)
+		var perp := (b - a).normalized().orthogonal() * 3.5
+		var d := Polygon2D.new()
+		d.name = "AndaimeTrava%d" % r
+		d.polygon = PackedVector2Array([a + perp, b + perp, b - perp, a - perp])
+		d.color = brace
+		own(d, back)
 
 ## Último nó da sala: dá Dash, Garra e atributos a quem a abre sozinha no editor (AreaTestStart).
 func _before_pack() -> void:

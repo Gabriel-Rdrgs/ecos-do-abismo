@@ -2,6 +2,13 @@
 
 ## [Unreleased]
 
+### Vale dos Colossos: sala C5, Rosto de Pedra, e Âncora escondida (25/12)
+- **Ligação C2 ↔ C5:** a chaminé de pedra lisa da C2 agora sobe com a Garra para a C5 (`vale_05_rosto.tscn`, com Sopro do Eco), e cair pelo buraco da base devolve à C2.
+- **Subida vertical:** barba e andaime apoiado até a boca (lugar do Gorm), nariz e maçã do rosto com parede lisa (Garra), olho (lugar do Titã) e testa (saída fechada até a C6).
+- **Garganta:** três pisos rachados (`SealedFloor`, aguardando a Técnica Impacto), Eco de Colosso no fundo e porta de um lado só devolvendo ao pé do andaime.
+- **Âncora escondida:** na dobra da orelha (parede lisa para sair), uma parede falsa com véu esconde a câmara do ouvido com a Âncora de Eco.
+- **Teste:** `tests/vale_rosto_check.gd`.
+
 ### Vale dos Colossos: cristais quebráveis pela Investida (25/12)
 - **Cristais grossos (`CavernasTileArt` com `kind = "cristal"`):** agora quebram ao atravessar com a **Investida do Colosso** (estilhaços, som `crystal_break`, hitstop, tremor e persistência no save). Golpes comuns continuam sem efeito.
 - **Os 4 lugares da Investida testados e jogáveis (`tests/vale_cristais_check.gd`):**
