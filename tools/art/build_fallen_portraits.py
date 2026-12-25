@@ -23,6 +23,11 @@ PORTRAITS = {
     "carrasco": ("vila_carrasco_sheet", (430, 325), 0, 0, 0.6),
     "lapidario": ("cavernas_lapidario_sheet", (214, 193), 0, 0, 0.6),
     "cristal_vivo": ("cavernas_cristal_vivo_corpo", None, 0, 0, 1.0),
+    "pantano_fungo": ("pantano_fungo_sheet", (136, 104), 0, 0, 1.0),
+    "pantano_sapo": ("pantano_sapo_sheet", (212, 126), 0, 0, 1.0),
+    "pantano_aluno": ("pantano_aluno_sheet", (156, 137), 0, 0, 0.7),
+    "pantano_folhas": ("pantano_folhas_sheet", (64, 58), 0, 1, 1.0),
+    "pantano_primeira": ("pantano_primeira_sheet", (176, 152), 0, 0, 0.65),
 }
 
 

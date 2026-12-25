@@ -43,6 +43,8 @@
 [ext_resource type="Script" path="res://scripts/ui/pause_menu.gd" id="41_4tenx"]
 [ext_resource type="PackedScene" path="res://scenes/ui/rest_menu.tscn" id="42_ur1yx"]
 [ext_resource type="Script" path="res://scripts/ui/rest_menu.gd" id="43_d30g7"]
+[ext_resource type="PackedScene" path="res://scenes/world/lore_stone.tscn" id="44_lorep"]
+[ext_resource type="Script" path="res://scripts/world/lore_stone.gd" id="45_lores"]
 
 [sub_resource type="Resource" id="Resource_lvxji"]
 script = ExtResource("34_pfalo")
@@ -108,6 +110,13 @@ skin = "pantano"
 [node name="Slabs" type="Node2D" parent="." unique_id=1432025953]
 
 [node name="Decor" type="Node2D" parent="." unique_id=986147474]
+
+[node name="Lapide_pantano_academia" type="Area2D" parent="Decor" unique_id=1942100002 instance=ExtResource("44_lorep")]
+position = Vector2(144, 619)
+collision_layer = 0
+monitorable = false
+script = ExtResource("45_lores")
+lore_id = "pantano_academia"
 
 [node name="Escuta_pantano_fonte" type="Area2D" parent="Decor" unique_id=1675859581]
 position = Vector2(1392, 747)

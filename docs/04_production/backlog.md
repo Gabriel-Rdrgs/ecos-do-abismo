@@ -456,10 +456,10 @@ Ver `docs/05_ai_handoffs/trabalho_paralelo.md`.
 - [x] Revisão do dev (23/12) passada para os mapas, o `layout_pantano.md` e o `inimigos_pantano.md`, com os checklists e o alcance conferido na física de hoje — respostas do dev gravadas (seção 12)
 - [x] Prompts de arte e som (`prompts_arte_pantano.md`, seção PA do `prompts_audio.md`, 23/12) — o dev gera quando puder
 - [x] Salas M1 a M4 com a respiração, arte provisória (24/12) — **o dev joga antes de seguir**
-- [ ] Textos para aprovar: lápides da M1 (col. 62) e da M3 (col. 4), Último Eco 2 (chaminé da M4)
+- [x] Textos aprovados e integrados (25/12): lápides da M1 (`pantano_margem`, col. 62) e da M3 (`pantano_academia`, col. 4), Último Eco 2 (`pantano_chamine`, chaminé da M4)
 - [x] Inimigos comuns (24/12): Fungo Cuspidor, Sapo Saltador, Aluno Enlouquecido e Folhas Soltas, com a arte do dev e sons provisórios (teste `tests/pantano_enemies_check.gd`); Fungos e Sapos já nas salas M1–M4
 - [x] A Primeira da Turma (24/12): elite na galeria da M3, com a arte do dev, sons provisórios e o prêmio (Memória Lição Decorada); teste em `tests/pantano_enemies_check.gd`
 - [x] Lore da Lição Decorada aprovada pelo dev (24/12)
 - [ ] O Rei dos Esporos (chefe, M8) e a entrada dele no `tests/boss_run_check.gd`
-- [ ] Entradas de Vestígios dos inimigos do Pântano (os `memory_id` já estão nas cenas; esperam o texto aprovado)
+- [x] Entradas de Vestígios dos 5 inimigos prontos do Pântano (25/12): textos aprovados em `fallen_memories.gd`, retratos em `assets/ui/quem_eles_foram/` e `tests/fallen_memories_check.gd` (falta o Rei quando existir)
 - [ ] Salas M5 a M9; o Pulo Duplo; Ivo e Elowen (etapas 1 e 2)

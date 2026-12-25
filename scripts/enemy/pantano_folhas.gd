@@ -11,6 +11,7 @@ class_name PantanoFolhas
 ##   desce e dorme.
 ## O EnemyRespawner da sala recria o grupo inteiro (este nó é a cena instanciada).
 
+@export var memory_id: String = "pantano_folhas"
 @export var dive_gap: float = 0.3
 @export var round_pause: float = 1.4
 

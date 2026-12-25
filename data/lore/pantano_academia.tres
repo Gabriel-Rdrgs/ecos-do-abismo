@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="LoreData" format=3]
+
+[ext_resource type="Script" path="res://scripts/systems/lore_data.gd" id="1_lore"]
+
+[resource]
+script = ExtResource("1_lore")
+id = "pantano_academia"
+title = "Regra da Biblioteca"
+text = "Nenhuma página se rasga sem testemunha.
+Lave as mãos na fonte antes de abrir o caderno,
+e não olhe para o que ficou na mesa.
+
+Quem erra duas vezes repete o ano."
+signature = "— edito do reitor"

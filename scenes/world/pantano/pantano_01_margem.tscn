@@ -35,6 +35,8 @@
 [ext_resource type="Script" path="res://scripts/ui/pause_menu.gd" id="33_fgm2c"]
 [ext_resource type="PackedScene" path="res://scenes/ui/rest_menu.tscn" id="34_oktu3"]
 [ext_resource type="Script" path="res://scripts/ui/rest_menu.gd" id="35_gmrt3"]
+[ext_resource type="PackedScene" path="res://scenes/world/lore_stone.tscn" id="36_lorep"]
+[ext_resource type="Script" path="res://scripts/world/lore_stone.gd" id="37_lores"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_c84rk"]
 size = Vector2(320, 128)
@@ -96,6 +98,13 @@ skin = "pantano"
 [node name="Slabs" type="Node2D" parent="." unique_id=566833341]
 
 [node name="Decor" type="Node2D" parent="." unique_id=1007992541]
+
+[node name="Lapide_pantano_margem" type="Area2D" parent="Decor" unique_id=1942100001 instance=ExtResource("36_lorep")]
+position = Vector2(2000, 395)
+collision_layer = 0
+monitorable = false
+script = ExtResource("37_lores")
+lore_id = "pantano_margem"
 
 [node name="Agua1" type="Node2D" parent="Decor" unique_id=934851118]
 position = Vector2(0, 523)

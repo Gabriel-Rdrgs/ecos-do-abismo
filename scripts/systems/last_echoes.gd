@@ -26,6 +26,11 @@ const ALL: Dictionary = {
 		"who": "Quem tentou o salto",
 		"words": "Do outro lado parecia perto. Deixei a corda para quem viesse depois.",
 	},
+	"pantano_chamine": {
+		"sheet": "ajoelhado",
+		"who": "Quem subiu pelo vidro",
+		"words": "Lá em cima o ar não cheira a mofo. Parei só para tomar fôlego.",
+	},
 }
 
 const SHEET_PATH: String = "res://assets/sprites/world/ultimos_ecos/%s.png"

@@ -39,6 +39,8 @@
 [ext_resource type="Script" path="res://scripts/ui/pause_menu.gd" id="37_2nqb8"]
 [ext_resource type="PackedScene" path="res://scenes/ui/rest_menu.tscn" id="38_efeg0"]
 [ext_resource type="Script" path="res://scripts/ui/rest_menu.gd" id="39_gnqx4"]
+[ext_resource type="PackedScene" path="res://scenes/world/last_echo_pickup.tscn" id="40_echop"]
+[ext_resource type="Script" path="res://scripts/world/last_echo_pickup.gd" id="41_echos"]
 
 [sub_resource type="Resource" id="Resource_lvxji"]
 script = ExtResource("30_ofpml")
@@ -140,6 +142,13 @@ offset = Vector2(0, -30)
 [node name="Hints" type="Node2D" parent="." unique_id=1178858774]
 
 [node name="Items" type="Node2D" parent="." unique_id=1024599611]
+
+[node name="UltimoEco1" type="Area2D" parent="Items" unique_id=1942100003 instance=ExtResource("40_echop")]
+position = Vector2(1712, -108)
+collision_layer = 0
+script = ExtResource("41_echos")
+echo_id = "pantano_chamine"
+facing = 1
 
 [node name="Entries" type="Node2D" parent="." unique_id=226162362]
 

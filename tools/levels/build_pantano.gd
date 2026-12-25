@@ -38,6 +38,8 @@ func _run() -> void:
 	door_left(16, "pantano_02_charco.tscn")
 	door_right(72, 12, SAN + "santuario_03_passagem.tscn") # contrato: a S3 abre a porta da esquerda (chat principal)
 	area_title(62, 71, 12, "Pântano da Podridão", "Margem")
+	var l1: Vector2i = cells_of("l")[0]
+	lore_stone("pantano_margem", mx(l1.x), fy(l1.y + 1))
 	_props([["pantano_juncos", 2, 16], ["pantano_cogumelos", 12, 16], ["pantano_juncos", 20, 14, true],
 		["pantano_juncos", 27, 16], ["pantano_livros", 40, 16], ["pantano_cogumelos", 49, 14],
 		["pantano_placa", 58, 12], ["pantano_juncos", 75, 12, true]])
@@ -59,6 +61,8 @@ func _run() -> void:
 	door_right(96, 15, "pantano_02_charco.tscn")
 	_fountain()
 	_primeira_prize(3)
+	var l3: Vector2i = cells_of("l")[0]
+	lore_stone("pantano_academia", mx(l3.x), fy(l3.y + 1))
 	listening("pantano_fonte", cells_of("z")[0].x, cells_of("z")[0].y + 1)
 	# a biblioteca afundada: estantes, carteiras e lousas; no alto, a galeria da Primeira da Turma
 	_props([["pantano_estante", 3, 10], ["pantano_estante", 9, 10], ["pantano_lousa", 13, 10, true],
@@ -85,6 +89,7 @@ func _run() -> void:
 		entry("do_vale", Vector2(cx(72) + 78, py(-10)), -1)
 	else:
 		_wall(Rect2i(72, -14, 6, 4))
+	last_echo("pantano_chamine", 1)
 	# a estufa de vidro inteiro em volta da Âncora (P2) e floreiras de pedra encostadas na parede
 	var anchor: Vector2i = cells_of("k")[0]
 	_prop("pantano_estufa", anchor.x + 0.5, anchor.y + 1, true)
@@ -104,11 +109,10 @@ func begin_room(node_name: String, map_file: String) -> void:
 	layer.get_node("Art").material = load("res://assets/tilesets/pantano/pantano_terreno_material.tres")
 	load_map(map_file)
 	_smooth_walls()
-	# lápide, lugar da Elowen e Último Eco esperam o texto aprovado (ver o cabeçalho)
-	for ch: String in ["l", "e", "h"]:
-		if not cells_of(ch).is_empty():
-			print("  (", ch, " fica de fora até o texto ser aprovado: ", cells_of(ch), ")")
-			marks.erase(ch)
+	# o lugar da Elowen espera a ligação das etapas 1–2 no Pântano
+	if not cells_of("e").is_empty():
+		print("  (e fica de fora até a Elowen entrar: ", cells_of("e"), ")")
+		marks.erase("e")
 	place_marks()
 	_place_mud()
 	_place_water()

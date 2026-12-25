@@ -3697,3 +3697,176 @@ msgstr "Relic. The parry window is 40% wider, but weapon strikes deal 15% less."
 #: data/memories/licao_decorada.tres
 msgid "Ela decorou a lição até não precisar mais entendê-la. Quem a carrega acerta o tempo; a força ficou com quem errava."
 msgstr "She memorized the lesson until she no longer needed to understand it. Whoever carries it keeps perfect time; the strength stayed with those who made mistakes."
+
+# Pântano (feat/pantano): lápides M1 e M3, Último Eco 2 e Vestígios
+#: data/lore/pantano_margem.tres
+msgid "Entrada da Academia"
+msgstr "Academy Gate"
+
+#: data/lore/pantano_margem.tres
+msgid ""
+"Deixe na margem o que pesa demais.\n"
+"Aqui ensinamos a tirar o que sobra,\n"
+"uma folha por vez, até o caderno fechar.\n"
+"\n"
+"A água leva o resto."
+msgstr ""
+"Leave at the bank what weighs too much.\n"
+"Here we teach you to tear out what is left over,\n"
+"one page at a time, until the notebook closes.\n"
+"\n"
+"The water takes the rest."
+
+#: data/lore/pantano_margem.tres
+msgid "— marco da estrada dos Oráculos"
+msgstr "— milestone on the Oracles' road"
+
+#: data/lore/pantano_academia.tres
+msgid "Regra da Biblioteca"
+msgstr "Rule of the Library"
+
+#: data/lore/pantano_academia.tres
+msgid ""
+"Nenhuma página se rasga sem testemunha.\n"
+"Lave as mãos na fonte antes de abrir o caderno,\n"
+"e não olhe para o que ficou na mesa.\n"
+"\n"
+"Quem erra duas vezes repete o ano."
+msgstr ""
+"No page is torn without a witness.\n"
+"Wash your hands at the fountain before opening the notebook,\n"
+"and do not look at what remained on the desk.\n"
+"\n"
+"Whoever errs twice repeats the year."
+
+#: data/lore/pantano_academia.tres
+msgid "— edito do reitor"
+msgstr "— edict of the dean"
+
+#: scripts/systems/last_echoes.gd
+msgid "Quem subiu pelo vidro"
+msgstr "The one who climbed the glass"
+
+#: scripts/systems/last_echoes.gd
+msgid "Lá em cima o ar não cheira a mofo. Parei só para tomar fôlego."
+msgstr "Up there the air does not smell of mold. I stopped only to catch my breath."
+
+#: scripts/systems/fallen_memories.gd
+msgid "Fungo Cuspidor"
+msgstr "Spitting Fungus"
+
+#: scripts/systems/fallen_memories.gd
+msgid "Comecei tirando só o que doía. Quando vi, os pés já não saíam do chão."
+msgstr "I started by taking out only what hurt. By the time I noticed, my feet would no longer leave the ground."
+
+#: scripts/systems/fallen_memories.gd
+msgid "Quando ele fecha o chapéu, golpes de frente tiram metade. Use o golpe pesado ou pogo por cima."
+msgstr "When it closes its cap, frontal strikes deal half damage. Use a heavy strike or pogo from above."
+
+#: scripts/systems/fallen_memories.gd
+msgid "Derrote 15 Fungos Cuspidores."
+msgstr "Defeat 15 Spitting Fungi."
+
+#: scripts/systems/fallen_memories.gd
+msgid "Os colegas passavam e diziam que eu estava em paz. Eu só não conseguia mais andar."
+msgstr "Classmates walked by and said I looked at peace. I just could not walk anymore."
+
+#: scripts/systems/fallen_memories.gd
+msgid "Quando a névoa da área sobe no pé dele, ele cospe mais rápido."
+msgstr "When the area's mist rises at its base, it spits faster."
+
+#: scripts/systems/fallen_memories.gd
+msgid "Sapo Saltador"
+msgstr "Leaping Toad"
+
+#: scripts/systems/fallen_memories.gd
+msgid "Fome, lama morna e o gosto doce dos esporos. Nada além disso."
+msgstr "Hunger, warm mud, and the sweet taste of spores. Nothing else."
+
+#: scripts/systems/fallen_memories.gd
+msgid "A língua não se apara. Saia de perto quando o papo acender em laranja."
+msgstr "Its tongue cannot be parried. Move away when its throat glows orange."
+
+#: scripts/systems/fallen_memories.gd
+msgid "Derrote 15 Sapos Saltadores."
+msgstr "Defeat 15 Leaping Toads."
+
+#: scripts/systems/fallen_memories.gd
+msgid "O chão respira e eu salto antes. Quem fica parado vira raiz."
+msgstr "The ground breathes and I leap before it does. Whoever stands still turns to root."
+
+#: scripts/systems/fallen_memories.gd
+msgid "Quando a língua erra e prende no chão, bater nela tira o dobro de postura. No ar, o pogo o desequilibra."
+msgstr "When its tongue misses and sticks to the ground, hitting it deals double posture damage. In midair, a pogo throws it off balance."
+
+#: scripts/systems/fallen_memories.gd
+msgid "Aluno Enlouquecido"
+msgstr "Maddened Student"
+
+#: scripts/systems/fallen_memories.gd
+msgid "Dois toques na margem, um traço reto. O mestre disse que assim a mão não treme."
+msgstr "Two taps on the margin, one straight stroke. The master said that way the hand does not shake."
+
+#: scripts/systems/fallen_memories.gd
+msgid "O compasso nunca muda: duas batidas no livro, depois a estocada. Apare a estocada para atordoá-lo na hora."
+msgstr "The rhythm never changes: two taps on the book, then the thrust. Parry the thrust to stun him at once."
+
+#: scripts/systems/fallen_memories.gd
+msgid "Apare 15 golpes de Alunos Enlouquecidos."
+msgstr "Parry 15 attacks from Maddened Students."
+
+#: scripts/systems/fallen_memories.gd
+msgid "Já virei esta página mil vezes. Ainda não sei qual palavra eu devia apagar."
+msgstr "I have turned this page a thousand times. I still do not know which word I was meant to erase."
+
+#: scripts/systems/fallen_memories.gd
+msgid "Golpes leves não param a lição. O golpe pesado corta o compasso e tira o dobro de postura."
+msgstr "Light strikes do not interrupt his lesson. A heavy strike breaks the rhythm and deals double posture damage."
+
+#: scripts/systems/fallen_memories.gd
+msgid "Folhas Soltas"
+msgstr "Loose Pages"
+
+#: scripts/systems/fallen_memories.gd
+msgid "Arrancaram a gente do caderno porque doía reler. Mas o papel não esquece a tinta."
+msgstr "They tore us from the notebook because it hurt to reread. Paper does not forget the ink."
+
+#: scripts/systems/fallen_memories.gd
+msgid "Elas mergulham em fila. Um golpe largo pega duas, e aparar desfaz a folha na hora."
+msgstr "They dive in a line. A wide strike catches two, and parrying turns a page to dust at once."
+
+#: scripts/systems/fallen_memories.gd
+msgid "Derrote 18 Folhas Soltas."
+msgstr "Defeat 18 Loose Pages."
+
+#: scripts/systems/fallen_memories.gd
+msgid "Ficamos no chão esperando alguém juntar os pedaços. Ninguém abaixou."
+msgstr "We lay on the floor waiting for someone to gather the pieces. Nobody bent down."
+
+#: scripts/systems/fallen_memories.gd
+msgid "Quando o Pântano expira, o papel pesa e elas voltam ao chão para dormir."
+msgstr "When the Swamp exhales, the paper grows heavy and they drop to the floor to sleep."
+
+#: scripts/systems/fallen_memories.gd
+msgid "A Primeira da Turma"
+msgstr "Top of the Class"
+
+#: scripts/systems/fallen_memories.gd
+msgid "Tirei dez em tudo o que me pediram para esquecer. Só sobrou a régua."
+msgstr "I scored full marks on everything they asked me to forget. Only the ruler was left."
+
+#: scripts/systems/fallen_memories.gd
+msgid "Não repita o mesmo tipo de golpe três vezes seguidas: ela devolve. Misture leve, pesado, para cima, pogo e magia."
+msgstr "Do not repeat the same type of strike three times in a row: she counters it. Mix light, heavy, up, pogo, and magic."
+
+#: scripts/systems/fallen_memories.gd
+msgid "Ouça a lembrança do Aluno Enlouquecido e a das Folhas Soltas."
+msgstr "Hear the memories of the Maddened Student and the Loose Pages."
+
+#: scripts/systems/fallen_memories.gd
+msgid "No fim da prova perguntei o que vinha depois. A sala já estava vazia."
+msgstr "At the end of the exam I asked what came next. The room was already empty."
+
+#: scripts/systems/fallen_memories.gd
+msgid "Abaixo da metade da vida ela larga o livro, perde o contra-ataque e tropeça depois do avanço."
+msgstr "Below half health she drops the book, loses her counterattack, and stumbles after her charge."
