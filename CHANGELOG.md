@@ -2,6 +2,13 @@
 
 ## [Unreleased]
 
+### Vale dos Colossos: elite O Sedento (C6), Sede da Lâmina e guia de prompts faltantes (25/12)
+- **O Sedento (`scenes/enemy/vale_sedento.tscn`, C6 Ombro):** elite opcional da cova da clavícula (faixa F3: 780 de vida, postura 130, 350 de Eco). Mordida dupla com pausa (106 / 133, aparável), bote laranja (133), **farejar o âmbar** (usar Lasca perto dele dispara bote imediato de 106), roubo de vida de 8% em cada acerto, e poças de âmbar abaixo de 50% que ele lambe para curar 5% (bater interrompe).
+- **Prêmio:** vencido, não volta (`vale_sedento_vencido`) e libera a relíquia **Sede da Lâmina** (`VilaBossDrop`).
+- **Visual e sons provisórios:** usa a folha do Carniceiro em escala maior com brilho âmbar e ids próprios `sedento_*` no `AudioManager`.
+- **Guia central de prompts faltantes do Vale:** criado `docs/05_ai_handoffs/prompts_assets_faltantes_vale.md` reunindo todos os prompts de arte (O Sedento `ZS1–ZS8`, Gorm `ZG1–ZG2`, Titã `ZT1`, capa `ZT2`, referência a `VW1–VW2`), SFX (`Z1–Z8` + índice dos blocos de `prompts_audio.md`) e música (`M8` do Veloz).
+- **Teste:** `tests/vale_sedento_check.gd`.
+
 ### Vale dos Colossos: salas C6 (Ombro), C7 (Mirante), laje-atalho e ligação com a Ponte Partida (25/12)
 - **C6 Ombro (`vale_06_ombro.tscn`):** ligada à testa da C5. Traz um Seguidor, três Gralhas, o segundo vão de 10 com a Passada e pedras rolando, o bolso da **Lasca de Eco** sob piso rachado (Impacto) e a cova da clavícula preparada para o Sedento e a Sede da Lâmina.
 - **Laje-atalho (`ValeDropSlab`):** em cima da laje na C6, `[E]` a empurra para baixo (marca `vale_laje_ombro` salva), abrindo o poço até a **C1 (Pé do Colosso)** e formando lá a escada de pedra até a boca do ombro.

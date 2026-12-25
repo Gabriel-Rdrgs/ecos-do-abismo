@@ -10,6 +10,7 @@ const CROW := "res://scenes/enemy/vale_gralha.tscn"
 const SCAVENGER := "res://scenes/enemy/vale_carniceiro.tscn"
 const MEMORY := "res://scenes/enemy/vale_eco_colosso.tscn"
 const FOLLOWER := "res://scenes/enemy/vale_seguidor.tscn"
+const SEDENTO := "res://scenes/enemy/vale_sedento.tscn"
 const ART := "res://assets/sprites/world/vale/"
 
 func _run() -> void:
@@ -173,11 +174,17 @@ func _run() -> void:
 	for c: Vector2i in cells_of("g"):
 		crow(c.x, c.y - 1)
 	scaffold(24, 27, 14, 22, [14, 17, 19])
-	for spot: Array in [["LugarSedento", 54, 22], ["LugarSedeDaLamina", 58, 22]]:
-		var m := Marker2D.new()
-		m.name = spot[0]
-		m.position = Vector2(mx(spot[1]), fy(spot[2]))
-		own(m, room.get_node("Decor"))
+	# Cova da clavícula (fora do caminho obrigatório): elite O Sedento; vencido, deixa a relíquia Sede da Lâmina.
+	var elite: Node = inst(SEDENTO, room, "OSedento", Vector2(mx(54), fy(22) - 34.0))
+	memory("SedeDaLamina", "sede_da_lamina", 58, 22)
+	var drop := Node.new()
+	drop.name = "PremioDoSedento"
+	drop.set_script(load("res://scripts/world/vila_boss_drop.gd"))
+	own(drop, room)
+	drop.set("boss", elite)
+	drop.set("pickup", room.get_node("Items/SedeDaLamina"))
+	drop.set("owned_flag", "vale_sedento_vencido")
+	drop.set("appear_delay", 1.2)
 	grass(2, 11, 14, 1, 20.0)
 	grass(31, 48, 14, 2, 22.0)
 	grass(52, 62, 14, 3, 20.0)

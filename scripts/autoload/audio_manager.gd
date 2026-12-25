@@ -328,6 +328,15 @@ const SOUNDS: Dictionary = {
 	&"investida_pronta": { "files": ["ia_visao_passo"], "volume": -4.0, "pitch": 0.04 },
 	&"investida_corre": { "files": ["cine_whoosh"], "volume": -1.0, "pitch": 0.04 },
 	&"eco_colosso_morte": { "files": ["ia_eco_absorve"], "volume": -3.0, "pitch": 0.0 },
+	# O Sedento (elite da C6; PROVISÓRIO: emprestados até chegarem Z1–Z8 em prompts_assets_faltantes_vale.md)
+	&"sedento_warn": { "files": ["rec_slab_tip_2"], "volume": -1.0, "pitch": 0.04 },
+	&"sedento_mordida": { "files": ["rec_rubble_5"], "volume": 0.0, "pitch": 0.05 },
+	&"sedento_bote_warn": { "files": ["ia_slab_creak"], "volume": -1.0, "pitch": 0.04 },
+	&"sedento_bote": { "files": ["cine_whoosh"], "volume": -2.0, "pitch": 0.06 },
+	&"sedento_farejar_warn": { "files": ["ia_amber_burn"], "volume": -2.0, "pitch": 0.05 },
+	&"sedento_lamber": { "files": ["ia_heal"], "volume": -4.0, "pitch": 0.05 },
+	&"sedento_cura": { "files": ["ia_amber_recharge"], "volume": -4.0, "pitch": 0.04 },
+	&"sedento_morte": { "files": ["ia_visao_desaba"], "volume": -4.0, "pitch": 0.04 },
 	# Cavernas de Cristal (tools/audio/build_rec_enemies.py: cristal, vidro e eco)
 	&"eco_retido_windup": { "files": ["rec_eco_retido_windup_1", "rec_eco_retido_windup_2"], "volume": -6.0, "pitch": 0.05, "with": &"eco_retido_voice" },
 	&"eco_retido_voice": { "files": ["ia_eco_retido_voice"], "volume": -5.5, "pitch": 0.05 },

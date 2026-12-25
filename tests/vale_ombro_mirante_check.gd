@@ -18,8 +18,8 @@ func _c6_contents_and_slab() -> void:
 	await _enter_vale("vale_06_ombro.tscn", "porta_esq")
 	check(current_scene.has_node("PisoRachado14"), "C6: piso rachado do bolso da Lasca existe")
 	check(current_scene.has_node("Items/LascaDeEcoVale"), "C6: Lasca de Eco está no bolso")
-	check(current_scene.has_node("Decor/LugarSedento") and current_scene.has_node("Decor/LugarSedeDaLamina"),
-		"C6: cova da clavícula marca O Sedento e a Sede da Lâmina")
+	check(current_scene.has_node("OSedento") and current_scene.has_node("Items/SedeDaLamina") and current_scene.has_node("PremioDoSedento"),
+		"C6: cova da clavícula tem O Sedento e o prêmio Sede da Lâmina")
 	var slab := current_scene.get_node_or_null("LajeDoOmbro")
 	var terrain := current_scene.get_node("Terrain") as TileMapLayer
 	check(slab != null and not bool(slab.call("is_opened")), "C6: laje-atalho começa fechada")
