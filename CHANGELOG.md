@@ -26,6 +26,32 @@
 - Teste novo: `tests/pantano_rooms_check.gd`; o `anchor_safe_check` passa a olhar o Pântano.
 - **Prompts de arte reorganizados (24/12):** um arquivo por grupo em `docs/05_ai_handoffs/prompts_arte_pantano/` (terreno, cada inimigo, o Rei, fundos, peças, ícones, efeitos, Pulo Duplo), só com o que falta; o `prompts_arte_pantano.md` virou o índice. **O chão do Pântano passa a ser natural** (dev): turfa, raízes, musgo e lodo, sem a alvenaria das outras áreas. A T1 e a T2 voltam para a fila, e a boca da névoa ganha uma peça própria no chão natural (T5).
 
+### Vale dos Colossos: sala C4, o Eco do Colosso Veloz e a Investida (24/12)
+- **A sala:** uma antessala com pegadas cada vez mais juntas e uma pista de 48 tiles, sem nada onde se esconder. A porta da esquerda da C3 leva a ela.
+- **O chefe, fase 1:** um gigante que corre pelo fundo; só os pés e as mãos entram na pista. Três passos, a mão que varre, a palma (aparada, fica presa 3 s) e as pedras.
+- **Fase 2, na metade da vida:** ele encolhe até o tamanho do Vagante. Arrancada, ida e volta, punho e freada. Atraído para o joelho ou para o portão, bate e fica tonto.
+- **O fim:** sem golpe de misericórdia. Ele tropeça, ajoelha e estende a mão. Segurar a mão dá a habilidade, apaga as pegadas do Vale e abre o portão. Quem sai antes o encontra esperando.
+- **Investida do Colosso** (habilidade nova): baixo + segurar dash e soltar. Corre 18 tiles em linha reta, cruza vãos e atravessa inimigos.
+- **Fragmento da Chama VI** em cima do joelho, por um degrau que só cai depois da luta.
+- **Arte do dev (VL1 a VL10):** o pé, a mão e a palma do gigante; ele pequeno em pé, sem fôlego, correndo, agachado, no punho, na freada e tonto; o fim (tropeça, ajoelha, estende a mão para o lado do jogador); o medalhão da Investida, o Fragmento VI e o Eco-Vagante carregando, correndo e freando (com a espada).
+- A ventania da área para durante a luta: o pó passava na frente dele e escondia os avisos.
+- **Provisório:** sons e música emprestados; com o machado e as Lâminas, a Investida usa a pose do dash.
+
+### Vale dos Colossos: os quatro inimigos de verdade e a arte do peito (24/12)
+- **Gralha de Cal:** fica pousada, mergulha uma por vez e levanta voo quando uma pegada é pisada, antes de o gigante passar.
+- **Carniceiro de Pedra:** duas mordidas, uma pausa rosnando e a terceira. Aparar a terceira o atordoa na hora.
+- **Seguidor:** agora com o corpo dele.
+- **Eco de Colosso** (novo, C3, embaixo à esquerda): não ataca até apanhar; depois, braço laranja e um tremor que se pula.
+- **C3:** o fundo de costelas com o coração, a costela-ponte, as costelas do Cerco e a decoração, com as artes do dev.
+- O arquivo de prompts de arte do Vale mostra só o que falta (a VZ3). Prompts de som novos: VS, VE e VK.
+
+### Vale dos Colossos: sala C3, Peito Aberto, e o Cerco das costelas (24/12)
+- **A sala:** o esterno partido no meio, a queda para dentro do peito, a subida pelas vigas da esquerda e a costela pendurada que se solta e vira ponte para sempre. A porta da esquerda da C2 agora leva a ela.
+- **O Cerco:** tocar no Veio de Âmbar faz o coração do Colosso disparar, a música sumir e as costelas fecharem a passagem. Três ondas, 500 de Eco e o Veio no fim. Morrer no meio recomeça.
+- **Seguidor** (inimigo novo): raspa o pé, corre reto até bater na parede e fica tonto. Atropela até os outros inimigos.
+- As vigas da subida mudaram do meio da sala para a parede (nada solto no ar).
+- **Provisório:** sons emprestados.
+
 ### Vale dos Colossos: a arte de verdade da C1 e da C2 (24/12)
 - As 19 pinturas do dev estão no jogo: o Colosso Veloz correndo, a pegada (adormecida, acesa e gasta), a pedra que rola e se parte, a mão fechada, os dedos do pé, a correia da sandália, a decoração, o terreno e as seis camadas do fundo.
 - O chão do Vale agora é pele de pedra contínua: as rachaduras seguem de um bloco para o outro e somem no fundo.

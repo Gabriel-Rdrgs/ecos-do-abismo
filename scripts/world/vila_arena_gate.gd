@@ -16,6 +16,9 @@ class_name VilaArenaGate
 @export var open_art: NodePath
 ## Cena da morte do chefe (CarrascoFarewell): a vitória é salva na hora, mas a grade só sobe no `finished` dela.
 @export var farewell: Node
+## Sons do portão (cada área com o seu).
+@export var close_sound: StringName = &"carrasco_impact"
+@export var lift_sound: StringName = &"carrasco_chain"
 
 ## As barras dentro da arte da grade fechada (o resto é a moldura).
 const BARS := Rect2(53.0, 41.0, 197.0, 211.0)
@@ -50,7 +53,7 @@ func _set_open(open: bool) -> void:
 	_show_open_art(open)
 	($CollisionShape2D as CollisionShape2D).set_deferred("disabled", open)
 	if not open:
-		AudioManager.play(&"carrasco_impact", global_position)
+		AudioManager.play(close_sound, global_position)
 		GameFeel.shake(3.0, 0.2)
 
 func _on_boss_died() -> void:
@@ -65,7 +68,7 @@ func _on_boss_died() -> void:
 func _lift() -> void:
 	_show_open_art(true)
 	($CollisionShape2D as CollisionShape2D).set_deferred("disabled", true)
-	AudioManager.play(&"carrasco_chain", global_position)
+	AudioManager.play(lift_sound, global_position)
 	var bars := get_node_or_null(^"Grade") as Sprite2D
 	if bars == null:
 		queue_free()

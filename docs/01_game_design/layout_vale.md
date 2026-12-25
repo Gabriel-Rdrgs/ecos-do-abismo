@@ -52,7 +52,7 @@ atalho: subir pela esquerda e soltar a costela.
 ### C3 Peito Aberto
 - **Caminho, 1ª vez:** anda-se sobre o esterno até ele se partir (vão de 14, largo demais até para a Passada, e sem pegada). Desce-se para dentro do peito: o primeiro
   **Seguidor** à direita, com chão livre para ele correr e bater na parede; o primeiro **Eco de Colosso** à esquerda, repetindo o gesto. Sobe-se
-  pelas vigas e **solta-se a costela** (col. 37), que cai e vira ponte.
+  pelas vigas da parede esquerda e **solta-se a costela** (col. 37), que cai e vira ponte.
 - **Depois:** reto por cima até o chefe, com um Carniceiro no caminho.
 - **Cálamo** numa costela alta (col. 67), fora do caminho; as folhas dele começam na C2.
 - **Veio de Âmbar** no fundo do peito, atrás do Seguidor. É o **Cerco do Vale: as costelas se fecham** (aprovado pelo dev, 24/12). Ao tocar no âmbar,
@@ -68,6 +68,7 @@ atalho: subir pela esquerda e soltar a costela.
 ### C4 Leito do Veloz
 - **A porta anuncia:** na antessala, pegadas umas sobre as outras, cada vez mais fundas, todas na mesma direção.
 - **Arena:** 52 tiles retos, sem plataformas. Só há o **joelho de pedra** à esquerda e o portão à direita: são as paredes em que ele bate.
+- **Durante a luta** não se sobe no joelho (seria um lugar seguro). O degrau dele cai só no fim.
 - **Depois:** a Investida na mão dele, no meio da pista; o Fragmento VI em cima do joelho. O caminho de volta já é o primeiro uso da Investida.
 
 ### C5 Rosto de Pedra

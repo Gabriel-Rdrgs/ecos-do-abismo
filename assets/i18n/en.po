@@ -3214,6 +3214,9 @@ msgid "Pegar"
 msgstr "Take"
 
 #: scripts/world/drop_bridge.gd
+msgid "Soltar a costela"
+msgstr "Release the rib"
+
 msgid "Soltar a ponte"
 msgstr "Release the bridge"
 
@@ -3653,6 +3656,34 @@ msgstr "Vale of the Fallen Colossi"
 
 msgid "Pé do Colosso"
 msgstr "Foot of the Colossus"
+
+#: data/items/fragmento_chama_6.tres
+msgid "Fragmento da Chama VI"
+msgstr "Flame Fragment VI"
+
+#: data/items/fragmento_chama_6.tres
+msgid "Estava no fim da pista. Ele passava por ela a cada volta e nunca parou para olhar."
+msgstr "It lay at the end of the track. He passed it on every lap and never stopped to look."
+
+#: data/items/investida.tres
+msgid "Investida do Colosso"
+msgstr "Colossus Charge"
+
+#: data/items/investida.tres
+msgid "Segure e solte: corre em linha reta, cruza vãos e atravessa inimigos. Vale também na parede."
+msgstr "Hold, then release: runs in a straight line, over gaps and through enemies. Works from walls too."
+
+#: data/items/investida.tres
+msgid "Ele correu até esquecer por quê. O que faltava era uma mão."
+msgstr "He ran until he forgot why. What was missing was a hand."
+
+#: scenes/enemy/vale_veloz.tscn
+msgid "Eco do Colosso Veloz"
+msgstr "Echo of the Swift Colossus"
+
+#: scripts/world/vale_veloz_farewell.gd
+msgid "Segurar a mão"
+msgstr "Take his hand"
 
 # Pântano (feat/pantano): a Memória da Primeira da Turma
 #: data/memories/licao_decorada.tres

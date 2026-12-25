@@ -26,6 +26,7 @@ var _next: Timer
 var _end: Timer
 var _layers: Array[CPUParticles2D] = []
 var _gusting: bool = false
+var _calm: bool = false
 
 
 func _ready() -> void:
@@ -64,11 +65,24 @@ func start_gust() -> void:
 	gust_started.emit()
 
 
+## Sem rajadas enquanto `on` (luta de chefe: a nuvem de pó passa na frente de tudo e escondia os avisos).
+func set_calm(on: bool) -> void:
+	_calm = on
+	if on:
+		_next.stop()
+		if _gusting:
+			_end.stop()
+			_stop_gust()
+	elif not _gusting:
+		_next.start(first_delay)
+
+
 func _stop_gust() -> void:
 	_gusting = false
 	for p in _layers:
 		p.emitting = false
-	_next.start(randf_range(gap_min, gap_max))
+	if not _calm:
+		_next.start(randf_range(gap_min, gap_max))
 	gust_ended.emit()
 
 

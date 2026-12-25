@@ -84,6 +84,9 @@ var target: Player = null
 ## Direção do mergulho (acompanha o player no aviso e trava no fim).
 var dive_direction: Vector2 = Vector2.DOWN
 
+## Quem luta em bando num Cerco pergunta antes de atacar (função sem argumentos -> bool). Vazio = ataca quando quiser.
+var may_attack: Callable
+
 var _home: Vector2
 var _hover_time: float = 0.0
 var _drift_direction: int = 1
@@ -171,7 +174,8 @@ func _chase(delta: float) -> void:
 
 	var rested := cooldown_timer.is_stopped()
 	var in_place := to_point.length() <= attack_point_radius
-	if rested and (in_place or _chase_time >= max_chase_time) and _can_see_target():
+	if rested and (in_place or _chase_time >= max_chase_time) and _can_see_target() \
+			and (not may_attack.is_valid() or bool(may_attack.call())):
 		_start_windup()
 
 ## Mira no centro do player, até faltar aim_lock_time para o mergulho.

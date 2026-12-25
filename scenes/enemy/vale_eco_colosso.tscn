@@ -1,0 +1,92 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/enemy/vale_eco_colosso.gd" id="1_script"]
+[ext_resource type="Script" path="res://scripts/enemy/vale_eco_colosso_visuals.gd" id="2_visuals"]
+[ext_resource type="Script" path="res://scripts/systems/hurt_box.gd" id="3_hurt"]
+[ext_resource type="Script" path="res://scripts/systems/posture_component.gd" id="4_posture"]
+[ext_resource type="Script" path="res://scripts/ui/posture_bar.gd" id="5_bar"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemy/vale_eco_colosso_sheet.png" id="6_folha"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_corpo"]
+size = Vector2(44, 52)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_dano"]
+size = Vector2(60, 82)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_braco"]
+size = Vector2(76, 70)
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_vazia"]
+
+[node name="ValeEcoColosso" type="CharacterBody2D"]
+collision_layer = 0
+collision_mask = 16
+script = ExtResource("1_script")
+tier = 2
+threat = 2
+max_hp = 380
+eco_reward = 130
+fade_on_death = false
+death_sound = &"eco_colosso_morte"
+mercy_distance = 46.0
+
+[node name="Visual" type="Node2D" parent="."]
+script = ExtResource("2_visuals")
+
+[node name="Sprite2D" type="Sprite2D" parent="Visual"]
+position = Vector2(0, -40)
+scale = Vector2(0.333, 0.333)
+texture = ExtResource("6_folha")
+hframes = 5
+vframes = 4
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Visual"]
+libraries = {
+&"": SubResource("AnimationLibrary_vazia")
+}
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_corpo")
+
+[node name="HurtBox" type="Area2D" parent="."]
+collision_layer = 8
+collision_mask = 2
+monitoring = false
+script = ExtResource("3_hurt")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HurtBox"]
+position = Vector2(0, -15)
+shape = SubResource("RectangleShape2D_dano")
+
+[node name="AttackHitbox" type="Area2D" parent="."]
+collision_layer = 32
+collision_mask = 4
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AttackHitbox"]
+position = Vector2(48, -9)
+shape = SubResource("RectangleShape2D_braco")
+
+[node name="HitFlashTimer" type="Timer" parent="."]
+wait_time = 0.1
+one_shot = true
+
+[node name="KnockbackTimer" type="Timer" parent="."]
+wait_time = 0.15
+one_shot = true
+
+[node name="DeathTimer" type="Timer" parent="."]
+wait_time = 2.6
+one_shot = true
+
+[node name="StateTimer" type="Timer" parent="."]
+one_shot = true
+
+[node name="Posture" type="Node" parent="."]
+script = ExtResource("4_posture")
+max_posture = 120.0
+stun_time = 1.8
+
+[node name="PostureBar" type="Node2D" parent="."]
+position = Vector2(0, -74)
+script = ExtResource("5_bar")

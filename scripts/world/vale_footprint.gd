@@ -7,7 +7,7 @@ class_name ValeFootprint
 ##   3. ESTEIRA (`wake_time`): o vento empurra. O dash para o lado da corrida vai mais longe (PlayerDash.set_wake),
 ##      até `wake_tiles` à frente da pegada.
 ##   4. A pegada descansa (`rest_time`) e volta a valer.
-## Com o Veloz vencido (BOSS_FLAG) ela fica apagada. A origem do nó fica no topo do chão, no meio da pegada.
+## Depois que se segura a mão do Veloz (CALM_FLAG, ValeVelozFarewell) ela fica apagada: quem ficou sem ela tem a Investida. A origem do nó fica no topo do chão, no meio da pegada.
 
 signal called
 signal wake_started
@@ -15,7 +15,7 @@ signal wake_ended
 
 enum Phase { READY, TREMOR, WAKE, REST, SPENT }
 
-const BOSS_FLAG := "colosso_veloz_vencido"
+const CALM_FLAG := "veloz_mao_dada"
 const TILE := 32.0
 ## Folga atrás da pegada em que a esteira ainda empurra (px).
 const WAKE_BACK := 64.0
@@ -59,7 +59,7 @@ func _ready() -> void:
 	add_child(_timer)
 	_wind = _make_wind()
 	add_child(_wind)
-	if GameManager.has_flag(BOSS_FLAG):
+	if GameManager.has_flag(CALM_FLAG):
 		phase = Phase.SPENT
 		_glow = 0.0
 

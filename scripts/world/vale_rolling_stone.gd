@@ -13,7 +13,11 @@ const GRAVITY := 980.0
 const LIFE := 9.0
 const FALL_LIMIT := 640.0 # caiu isto abaixo de onde nasceu: foi embora no vale
 
+## Pedras da luta do Veloz: contam no grupo (uma por vez) e só machucam, sem devolver ao chão seguro.
+const ARENA_GROUP := &"vale_pedra_arena"
+
 var direction: int = -1
+var arena_damage: int = 0
 var _spin: float = 0.0
 var _broken := false
 var _start_y: float = 0.0
@@ -23,6 +27,16 @@ static func spawn(parent: Node, at: Vector2, run_direction: int) -> ValeRollingS
 	stone.name = "PedraQueRola"
 	stone.direction = run_direction
 	stone.position = at
+	parent.add_child(stone)
+	return stone
+
+static func spawn_in_arena(parent: Node, at: Vector2, run_direction: int, damage: int) -> ValeRollingStone:
+	var stone := ValeRollingStone.new()
+	stone.name = "PedraDaArena"
+	stone.direction = run_direction
+	stone.position = at
+	stone.arena_damage = damage
+	stone.add_to_group(ARENA_GROUP)
 	parent.add_child(stone)
 	return stone
 
@@ -91,7 +105,11 @@ func hit_damage() -> int:
 	return CombatCalculator.hazard_tier_damage(DifficultyTiers.tier_of_scene(scene.scene_file_path if scene != null else ""))
 
 func _on_body_entered(body: Node2D) -> void:
-	if body is Player and not _broken:
+	if arena_damage > 0:
+		if body is Player and not _broken and not (body as Player).defense.is_invulnerable():
+			(body as Player).hurt_box.take_damage(CombatCalculator.calculate_enemy_damage(arena_damage), global_position)
+			shatter()
+	elif body is Player and not _broken:
 		(body as Player).hazard.hit(CombatCalculator.calculate_hazard_damage(hit_damage()))
 
 func _on_hit(_parts: Dictionary, _source: Vector2, _posture: float, heavy: bool) -> void:
