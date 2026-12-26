@@ -11,10 +11,16 @@ signal taught_impact
 const TAUGHT_FLAG := "gorm_ensinou_impacto"
 const IMPACT_ABILITY: StringName = &"impacto"
 const PROMPT_SCENE: PackedScene = preload("res://scenes/world/world_prompt.tscn")
+const SHEET: Texture2D = preload("res://assets/sprites/npc/vale_gorm_sheet.png")
+const IDLE_SEQ: Array[int] = [0, 1, 2, 3, 2, 1]
+const DEMO_SEQ: Array[int] = [4, 5, 6, 7]
 
 var _player: Player = null
 var _prompt: WorldPrompt = null
 var _box: DialogBox = null
+var _sprite: Sprite2D = null
+var _anim_t: float = 0.0
+var _demo_index: int = -1
 
 func _ready() -> void:
 	collision_layer = 0
@@ -23,6 +29,16 @@ func _ready() -> void:
 	monitorable = false
 	body_entered.connect(_on_body_entered)
 	body_exited.connect(_on_body_exited)
+
+	_sprite = Sprite2D.new()
+	_sprite.name = "Sprite2D"
+	_sprite.texture = SHEET
+	_sprite.hframes = 4
+	_sprite.vframes = 2
+	_sprite.frame = 0
+	_sprite.scale = Vector2(1.0 / 3.0, 1.0 / 3.0)
+	_sprite.position = Vector2(0, -50)
+	add_child(_sprite)
 
 	var shape := CollisionShape2D.new()
 	var rect := RectangleShape2D.new()
@@ -36,7 +52,24 @@ func _ready() -> void:
 	_prompt.position = Vector2(0, -96)
 	_prompt.visible = false
 	add_child(_prompt)
-	queue_redraw()
+
+func _process(delta: float) -> void:
+	if _sprite == null:
+		return
+	_anim_t += delta
+	if _demo_index >= 0:
+		var step := int(_anim_t / 0.22)
+		if step >= DEMO_SEQ.size():
+			_demo_index = -1
+			_anim_t = 0.0
+			_sprite.frame = 0
+		else:
+			if step == 2 and _demo_index < 2:
+				AudioManager.play(&"vale_pedra_quebra", global_position)
+			_demo_index = step
+			_sprite.frame = DEMO_SEQ[step]
+	else:
+		_sprite.frame = IDLE_SEQ[int(_anim_t / 0.28) % IDLE_SEQ.size()]
 
 func _unhandled_input(event: InputEvent) -> void:
 	if _player == null or _box != null or not _player.can_rest():
@@ -87,6 +120,8 @@ func teach_impact(player: Player) -> void:
 		player.abilities.unlock(IMPACT_ABILITY)
 	GameManager.set_flag(TAUGHT_FLAG)
 	GameManager.save_progress()
+	_demo_index = 0
+	_anim_t = 0.0
 	AudioManager.play(&"pickup", global_position)
 	var menu := get_tree().get_first_node_in_group("rest_menu")
 	if menu != null and menu.has_method("show_banner"):
@@ -118,25 +153,3 @@ func _on_body_exited(body: Node2D) -> void:
 		_player = null
 		if _prompt != null:
 			_prompt.visible = false
-
-## Silhueta provisória do Gorm: entalhador robusto com manto cinza-pedra e marreta apoiada no chão.
-func _draw() -> void:
-	var cloak := Color(0.32, 0.34, 0.32)
-	var cloak_edge := Color(0.18, 0.19, 0.18)
-	var helm := Color(0.48, 0.49, 0.46)
-	var maul_shaft := Color(0.34, 0.28, 0.22)
-	var maul_head := Color(0.42, 0.44, 0.43)
-	# Manto largo
-	draw_colored_polygon(PackedVector2Array([
-		Vector2(-20, 0), Vector2(-18, -52), Vector2(16, -54), Vector2(22, 0)
-	]), cloak)
-	draw_polyline(PackedVector2Array([
-		Vector2(-20, 0), Vector2(-18, -52), Vector2(16, -54), Vector2(22, 0)
-	]), cloak_edge, 2.0)
-	# Elmo com fenda horizontal
-	draw_rect(Rect2(-11, -72, 22, 20), helm)
-	draw_line(Vector2(-8, -62), Vector2(6, -62), Color(0.08, 0.09, 0.1), 3.0)
-	# Marreta pesada apoiada no chão à frente
-	draw_line(Vector2(-24, -6), Vector2(-10, -56), maul_shaft, 4.0)
-	draw_rect(Rect2(-34, -18, 22, 16), maul_head)
-	draw_rect(Rect2(-34, -18, 22, 16), cloak_edge, false, 1.5)

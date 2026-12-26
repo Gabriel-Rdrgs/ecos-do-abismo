@@ -466,8 +466,64 @@ def sedento() -> None:
     print("sedento_retrato.png", portrait.size)
 
 
+def npcs_vale() -> None:
+    """NPCs da C5 (Gorm ZG1–ZG2, Olho do Titã ZT1) e capa definitiva da música M6 (ZT2)."""
+    # Gorm: folha 4x2 em 3x (linha 0 = idle, linha 1 = impacto), salva em assets/sprites/npc/
+    npc_dir = ROOT / "assets" / "sprites" / "npc"
+    npc_dir.mkdir(parents=True, exist_ok=True)
+    cw, ch, foot = 112 * TEX, 108 * TEX, 104 * TEX
+    sheet = np.zeros((ch * 2, cw * 4, 4), np.uint8)
+    s = (80.0 / 410.0) * TEX
+    for r, file in enumerate(("gorm_idle_tira.jpg", "gorm_impacto_tira.jpg")):
+        art = cut_character(SRC / file, light=True)
+        w = art.shape[1] / 4.0
+        for f in range(4):
+            x1, x2 = int(round(f * w)), int(round((f + 1) * w))
+            sub = art[:, x1:x2]
+            ys, xs = np.nonzero(sub[..., 3] > 8)
+            y0, x0 = ys.min(), xs.min()
+            crop = sub[y0:ys.max() + 1, x0:xs.max() + 1]
+            crop = pa._resized(crop, max(1, round(crop.shape[1] * s)), max(1, round(crop.shape[0] * s)))
+            px = round(cw / 2 - crop.shape[1] / 2)
+            py = round(foot + (y0 - 489) * s)
+            sx, sy = max(-px, 0), max(-py, 0)
+            crop = crop[sy:sy + ch - max(py, 0), sx:sx + cw - max(px, 0)]
+            at = (r * ch + max(py, 0), f * cw + max(px, 0))
+            sheet[at[0]:at[0] + crop.shape[0], at[1]:at[1] + crop.shape[1]] = crop
+    pa._save_rgba(sheet, npc_dir / "vale_gorm_sheet.png")
+    print("vale_gorm_sheet.png", sheet.shape)
+
+    # Olho do Titã (ZT1): 4 quadros lado a lado (fechado -> fresta -> meio aberto -> aberto)
+    eye_art = cut_character(SRC / "tita_olho_tira.jpg", light=True)
+    # Limpa o pequeno viajante na base do quadro 4 copiando a borda de pedra limpa do quadro 3
+    fw = eye_art.shape[1] // 4
+    f3 = eye_art[:, fw * 2:fw * 3]
+    f4 = eye_art[:, fw * 3:fw * 4].copy()
+    f4[250:, :] = f3[250:, :]
+    eye_art[:, fw * 3:fw * 4] = f4
+    eye_art[303:, :] = 0
+    ecw, ech = 480, 304
+    eye_sheet = np.zeros((ech, ecw * 4, 4), np.uint8)
+    for f in range(4):
+        sub = eye_art[:, f * fw:(f + 1) * fw]
+        ys, xs = np.nonzero(sub[..., 3] > 8)
+        y0, x0 = ys.min(), xs.min()
+        crop = sub[y0:ys.max() + 1, x0:xs.max() + 1]
+        px = (ecw - crop.shape[1]) // 2
+        py = (ech - crop.shape[0]) // 2
+        eye_sheet[py:py + crop.shape[0], f * ecw + px:f * ecw + px + crop.shape[1]] = crop
+    pa._save_rgba(eye_sheet, SPRITES / "tita_olho_sheet.png")
+    print("tita_olho_sheet.png", eye_sheet.shape)
+
+    # Capa definitiva da música M6 (ZT2): 512x512 em assets/ui/extras/capas/
+    cover_out = ROOT / "assets" / "ui" / "extras" / "capas" / "beneath_withered_crowns.png"
+    cover = Image.open(SRC / "capa_m6_vale.jpg").convert("RGB").resize((512, 512), Image.LANCZOS)
+    cover.save(cover_out, optimize=True)
+    print("beneath_withered_crowns.png", cover.size)
+
+
 if __name__ == "__main__":
     steps = {"fundo": fundo, "terreno": terreno, "pecas": pecas, "passada": passada,
-             "peito": peito, "inimigos": inimigos, "veloz": veloz, "sedento": sedento}
-    for step in sys.argv[1:] or ["fundo", "terreno", "pecas", "passada", "peito", "inimigos", "veloz", "sedento"]:
+             "peito": peito, "inimigos": inimigos, "veloz": veloz, "sedento": sedento, "npcs": npcs_vale}
+    for step in sys.argv[1:] or ["fundo", "terreno", "pecas", "passada", "peito", "inimigos", "veloz", "sedento", "npcs"]:
         steps[step]()

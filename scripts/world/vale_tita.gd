@@ -13,11 +13,14 @@ const WAKE_FLAG := ValeFootprint.CALM_FLAG
 const BLESSING_FLAG := "tita_bencao_str"
 const STR_BONUS: int = 2
 const PROMPT_SCENE: PackedScene = preload("res://scenes/world/world_prompt.tscn")
+const EYE_SHEET: Texture2D = preload("res://assets/sprites/world/vale/tita_olho_sheet.png")
 
 var _player: Player = null
 var _prompt: WorldPrompt = null
 var _box: DialogBox = null
+var _sprite: Sprite2D = null
 var _awake: bool = false
+var _open_t: float = 0.0
 var _pulse: float = 0.0
 
 func _ready() -> void:
@@ -29,6 +32,16 @@ func _ready() -> void:
 	body_entered.connect(_on_body_entered)
 	body_exited.connect(_on_body_exited)
 
+	_sprite = Sprite2D.new()
+	_sprite.name = "Sprite2D"
+	_sprite.texture = EYE_SHEET
+	_sprite.hframes = 4
+	_sprite.vframes = 1
+	_sprite.frame = 0
+	_sprite.scale = Vector2(0.46, 0.46)
+	_sprite.position = Vector2(0, -68)
+	add_child(_sprite)
+
 	var shape := CollisionShape2D.new()
 	var rect := RectangleShape2D.new()
 	rect.size = Vector2(140, 96)
@@ -38,7 +51,7 @@ func _ready() -> void:
 
 	_prompt = PROMPT_SCENE.instantiate() as WorldPrompt
 	_prompt.name = "Prompt"
-	_prompt.position = Vector2(0, -112)
+	_prompt.position = Vector2(0, -138)
 	_prompt.visible = false
 	add_child(_prompt)
 
@@ -48,11 +61,23 @@ func _process(delta: float) -> void:
 	var now_awake := is_awake()
 	if now_awake != _awake:
 		_awake = now_awake
+		_open_t = 0.0
 		_refresh_prompt()
-		queue_redraw()
-	if _awake:
-		_pulse += delta * 1.4
-		queue_redraw()
+	if _sprite == null:
+		return
+	if not _awake:
+		_sprite.frame = 0
+		_sprite.modulate = Color.WHITE
+	else:
+		_open_t += delta
+		var frame := mini(3, 1 + int(_open_t / 0.28))
+		_sprite.frame = frame
+		if frame == 3:
+			_pulse += delta * 1.4
+			var glow := 1.0 + 0.07 * sin(_pulse)
+			_sprite.modulate = Color(glow * 0.98, glow, glow)
+		else:
+			_sprite.modulate = Color.WHITE
 
 ## Retorna true depois que o jogador deu a mão ao Eco do Colosso Veloz.
 func is_awake() -> bool:
@@ -127,8 +152,9 @@ func _on_dialog_closed(player: Player, should_bless: bool) -> void:
 
 func _refresh_state() -> void:
 	_awake = is_awake()
+	if _sprite != null:
+		_sprite.frame = 3 if (_awake and has_blessed()) else (1 if _awake else 0)
 	_refresh_prompt()
-	queue_redraw()
 
 func _refresh_prompt() -> void:
 	if _prompt == null:
@@ -148,49 +174,3 @@ func _on_body_exited(body: Node2D) -> void:
 		_player = null
 		if _prompt != null:
 			_prompt.visible = false
-
-## Visual provisório do olho colossal esculpido na rocha (fechado → aberto com íris teal).
-func _draw() -> void:
-	var center := Vector2(0, -64)
-	var rim_outer := Color(0.24, 0.27, 0.25, 0.95)
-	var rim_stone := Color(0.42, 0.46, 0.42, 0.96)
-	var lid_color := Color(0.35, 0.38, 0.35, 0.98)
-	var crack_color := Color(0.14, 0.16, 0.15, 0.95)
-
-	# Moldura oval de pedra do olho colossal
-	var outer := _almond(center, 74.0, 38.0)
-	draw_colored_polygon(outer, rim_outer)
-	draw_polyline(outer, crack_color, 2.5, true)
-
-	var inner := _almond(center, 62.0, 28.0)
-	if not _awake:
-		# Olho fechado: pálpebra de pedra com fenda horizontal selada
-		draw_colored_polygon(inner, lid_color)
-		draw_polyline(inner, rim_stone, 2.0, true)
-		draw_line(center + Vector2(-56, 2), center + Vector2(56, 2), crack_color, 3.0)
-		draw_line(center + Vector2(-28, -14), center + Vector2(-18, 2), crack_color, 1.5)
-		draw_line(center + Vector2(22, 2), center + Vector2(30, 15), crack_color, 1.5)
-	else:
-		# Olho aberto: cavidade escura + íris teal espectral que respira devagar
-		var breath := 0.85 + 0.15 * sin(_pulse)
-		draw_colored_polygon(inner, Color(0.06, 0.11, 0.12, 0.98))
-		draw_circle(center + Vector2(0, 3), 24.0, Color(0.20, 0.68, 0.68, 0.22 * breath))
-		draw_circle(center + Vector2(0, 3), 17.0, Color(0.36, 0.86, 0.84, 0.82 * breath))
-		draw_circle(center + Vector2(0, 3), 8.0, Color(0.78, 0.98, 0.96, 0.95 * breath))
-		draw_circle(center + Vector2(0, 4), 4.0, Color(0.08, 0.16, 0.18, 0.95))
-		draw_polyline(inner, rim_stone, 2.2, true)
-
-static func _almond(center: Vector2, rx: float, ry: float) -> PackedVector2Array:
-	var pts := PackedVector2Array()
-	var steps := 12
-	for i: int in range(steps + 1):
-		var t := float(i) / float(steps)
-		var x := lerpf(-rx, rx, t)
-		var y := -sin(t * PI) * ry
-		pts.append(center + Vector2(x, y))
-	for i: int in range(steps - 1, 0, -1):
-		var t := float(i) / float(steps)
-		var x := lerpf(-rx, rx, t)
-		var y := sin(t * PI) * ry
-		pts.append(center + Vector2(x, y))
-	return pts

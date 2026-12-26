@@ -16,9 +16,9 @@ Documento central e organizado com **todos os assets pendentes** (arte, efeitos 
 |---|---|---:|---|---|
 | **Arte** | `VW1–VW2` Investida (Machado e Lâminas) | 2 | `[x]` Integrado | Folhas do player (`ecovagante_machado_sheet.png` e `ecovagante_laminas_sheet.png`, linha 22) |
 | **Arte** | `ZS1–ZS8` Elite **O Sedento** | 8 | `[x]` Integrado | Folha 6×6 `vale_sedento_sheet.png`, `sedento_poca_ambar.png` e `sedento_retrato.png` |
-| **Arte** | `ZG1–ZG2` NPC **Gorm** (Mestre do Impacto) | 2 | `[ ]` Pendente | C5 Rosto de Pedra (boca) |
-| **Arte** | `ZT1` NPC **Titã Remanescente** (Olho) | 1 | `[ ]` Pendente | C5 Rosto de Pedra (olho fechado / aberto) |
-| **Arte (UI)** | `ZT2` Capa definitiva da música `M6` (Vale) | 1 | `[ ]` Pendente | Extras → Trilha Sonora |
+| **Arte** | `ZG1–ZG2` NPC **Gorm** (Mestre do Impacto) | 2 | `[x]` Integrado | Folha 4×2 `assets/sprites/npc/vale_gorm_sheet.png` (`ValeGorm`) |
+| **Arte** | `ZT1` NPC **Titã Remanescente** (Olho) | 1 | `[x]` Integrado | Tira 4×1 `assets/sprites/world/vale/tita_olho_sheet.png` (`ValeTita`) |
+| **Arte (UI)** | `ZT2` Capa definitiva da música `M6` (Vale) | 1 | `[x]` Integrado | `assets/ui/extras/capas/beneath_withered_crowns.png` (512×512) |
 | **Som (SFX)** | `Z1–Z8` Elite **O Sedento** | 8 | `[ ]` Pendente | `AudioManager` (`sedento_*`) |
 | **Som (SFX)** | `VP`, `VG`, `VC`, `VS`, `VE`, `VK`, `VV`, `VI` | 38 | `[ ]` Pendente | Prompts prontos em [prompts_audio.md](https://github.com/Gabriel-Rdrgs/ecos-do-abismo/blob/master/docs/05_ai_handoffs/prompts_audio.md) |
 | **Música** | `M8` Chefe **Eco do Colosso Veloz** (2 fases) | 1 | `[ ]` Pendente | C4 Leito do Veloz |
@@ -184,7 +184,7 @@ Portrait bust (512x512 square) of the elite stone beast from the attached refere
 
 ---
 
-### 1.3 NPC — Gorm, o Mestre do Impacto (C5 Rosto de Pedra) — `ZG1–ZG2`
+### 1.3 NPC — Gorm, o Mestre do Impacto (C5 Rosto de Pedra) — `ZG1–ZG2` — ✅ Integrado (26/12)
 
 #### ZG1. Gorm Parado (na boca do Colosso): `gorm_idle_tira.png`
 **Anexe (opcional, para escala e estilo):** `ecovagante_sheet.png` — [Ver no GitHub](https://github.com/Gabriel-Rdrgs/ecos-do-abismo/blob/master/assets/sprites/player/ecovagante_sheet.png) · [Baixar imagem](https://raw.githubusercontent.com/Gabriel-Rdrgs/ecos-do-abismo/master/assets/sprites/player/ecovagante_sheet.png)
@@ -223,7 +223,7 @@ FRAME RULES: exactly 4 frames, each 360x360 (strip total 1440x360), left to righ
 
 ---
 
-### 1.4 NPC — O Titã Remanescente (C5) e Capa M6 — `ZT1–ZT2`
+### 1.4 NPC — O Titã Remanescente (C5) e Capa M6 — `ZT1–ZT2` — ✅ Integrado (26/12)
 
 #### ZT1. Olho do Titã (Fechado e Abrindo): `tita_olho_tira.png`
 **Anexe (opcional, para cor/textura da pedra):** `vale_colossos.png` — [Ver no GitHub](https://github.com/Gabriel-Rdrgs/ecos-do-abismo/blob/master/assets/sprites/world/vale/parallax/vale_colossos.png) · [Baixar imagem](https://raw.githubusercontent.com/Gabriel-Rdrgs/ecos-do-abismo/master/assets/sprites/world/vale/parallax/vale_colossos.png)

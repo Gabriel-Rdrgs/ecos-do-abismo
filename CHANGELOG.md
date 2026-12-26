@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+### Vale dos Colossos: artes definitivas de Gorm (`ZG1–ZG2`), Olho do Titã (`ZT1`) e Capa M6 (`ZT2`) (26/12)
+- **Gorm (`assets/sprites/npc/vale_gorm_sheet.png`, `ValeGorm`):** processadas `ZG1` e `ZG2` (`processar_arte.py npcs`) numa folha 4×2 em 3× (1344×648), ligada em `ValeGorm` com loop de respiração e animação de demonstração do Impacto (martelada com brilho teal + som de pedra) ao ensinar a técnica.
+- **Olho do Titã (`assets/sprites/world/vale/tita_olho_sheet.png`, `ValeTita`):** processada `ZT1` em 4 quadros (1920×304, borda inferior do quadro 4 limpa), ligada em `ValeTita` com abertura animada (fechado → fresta → meio aberto → aberto com brilho teal pulsante) após `veloz_mao_dada`.
+- **Capa definitiva da música M6 (`ZT2`):** substituída a capa provisória em `assets/ui/extras/capas/beneath_withered_crowns.png` (512×512). **Todas as artes visuais do Vale dos Colossos estão 100% integradas.**
+- **Testes:** `tests/vale_gorm_impacto_check.gd`, `tests/vale_tita_check.gd` e `tests/vale_rosto_check.gd`.
+
 ### Vale dos Colossos: arte definitiva do Sedento (`ZS1–ZS8`) (26/12)
 - **Folha 6×6, poça e retrato (`tools/levels/vale/processar_arte.py sedento`):** processadas todas as 8 artes enviadas pelo dev (`ZS1–ZS8`) para `assets/sprites/enemy/vale_sedento_sheet.png` (2880×2304, 6×6 em 3×), `assets/sprites/world/vale/sedento_poca_ambar.png` (192×64) e `assets/sprites/enemy/sedento_retrato.png` (512×512).
 - **Visual definitivo ligado (`vale_sedento.tscn`, `ValeSedentoVisuals`, `ValeSedento`):** trocada a folha provisória do Carniceiro pela folha própria com todas as animações (andar, mordida dupla com pausa e brilho teal nos dentes, bote/farejar, lamber âmbar, dano/atordoado e morte apagando o âmbar) e a poça de âmbar provisória pelo sprite pintado.
