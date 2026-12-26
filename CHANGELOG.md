@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+### Vale dos Colossos: Gorm, o Quebra-Pedra, e Técnica Impacto (25/12)
+- **Gorm (`scripts/world/vale_gorm.gd`, C5 Rosto de Pedra):** na boca do Colosso, ensina a **Técnica Impacto** sem custo de Eco (marca `gorm_ensinou_impacto`), com falas para antes, durante e depois do teste na garganta. Visual provisório em código (prompts `ZG1–ZG2` em `prompts_assets_faltantes_vale.md`).
+- **Técnica Impacto (`PlayerCombat`):** no chão, segurar o golpe pesado (`L` / `RT`) além do preparo carrega o golpe (partículas douradas + som) e soltar desfere o **Impacto** (1,35× dano do pesado, 2× postura e quebra paredes rachadas em 1 golpe). Um toque curto em `L` continua disparando o golpe pesado normal sem atraso.
+- **Pisos rachados quebráveis (`SealedFloor`):** pisos com `required_ability = "impacto"` agora quebram com o Impacto, apagam o chão, soltam entulho e ficam abertos no save — liberando os **3 pisos da garganta da C5** (teste do Eco de Colosso + porta de atalho) e o **bolso da Lasca de Eco na C6**.
+- **Teste:** `tests/vale_gorm_impacto_check.gd`.
+
 ### Vale dos Colossos: elite O Sedento (C6), Sede da Lâmina e guia de prompts faltantes (25/12)
 - **O Sedento (`scenes/enemy/vale_sedento.tscn`, C6 Ombro):** elite opcional da cova da clavícula (faixa F3: 780 de vida, postura 130, 350 de Eco). Mordida dupla com pausa (106 / 133, aparável), bote laranja (133), **farejar o âmbar** (usar Lasca perto dele dispara bote imediato de 106), roubo de vida de 8% em cada acerto, e poças de âmbar abaixo de 50% que ele lambe para curar 5% (bater interrompe).
 - **Prêmio:** vencido, não volta (`vale_sedento_vencido`) e libera a relíquia **Sede da Lâmina** (`VilaBossDrop`).

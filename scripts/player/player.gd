@@ -248,6 +248,7 @@ func _physics_process(delta: float) -> void:
 		_handle_action_input(direction)
 
 	charge.update(delta) # Investida: parado carregando, ou correndo em linha reta
+	combat.update_impact(delta) # Técnica Impacto: segurando o golpe pesado no chão
 	combat.update_attack_area_direction()
 	if hazard.is_returning:
 		velocity = Vector2.ZERO # congelado até reaparecer no chão seguro

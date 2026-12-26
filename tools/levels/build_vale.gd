@@ -139,11 +139,15 @@ func _run() -> void:
 	for c: Vector2i in cells_of("e"):
 		inst(MEMORY, room.get_node("Enemies"), "EcoDeColosso1", Vector2(mx(c.x), fy(c.y + 1) - 26))
 	scaffold(16, 21, 7, 22)
-	for spot: Array in [["LugarGorm", 27, 10], ["LugarTita", 31, -9]]:
-		var m := Marker2D.new()
-		m.name = spot[0]
-		m.position = Vector2(mx(spot[1]), fy(spot[2]))
-		own(m, room.get_node("Decor"))
+	var gorm := Area2D.new()
+	gorm.name = "Gorm"
+	gorm.set_script(load("res://scripts/world/vale_gorm.gd"))
+	gorm.position = Vector2(mx(27), fy(10))
+	own(gorm, room)
+	var tita := Marker2D.new()
+	tita.name = "LugarTita"
+	tita.position = Vector2(mx(31), fy(-9))
+	own(tita, room.get_node("Decor"))
 	grass(0, 6, 22, 1)
 	grass(13, 22, 22, 2, 18.0)
 	grass(25, 32, 10, 3, 14.0)
@@ -360,7 +364,7 @@ func one_way_door(c: int, floor_row: int, open_side: int) -> void:
 	room.set_editable_instance(door, true)
 	door.get_node("Pillar/Art").set("skin", "vale")
 
-## Piso rachado da garganta (Q): sólido até a Técnica Impacto (Gorm) existir; usa SealedFloor para o aviso visual.
+## Piso rachado da garganta/bolso (Q): quebra com a Técnica Impacto do Gorm e salva no GameManager.
 func cracked_floor(c0: int, c1: int, floor_row: int) -> void:
 	var f := Area2D.new()
 	f.name = "PisoRachado%d" % floor_row
@@ -369,6 +373,10 @@ func cracked_floor(c0: int, c1: int, floor_row: int) -> void:
 	own(f, room)
 	f.set("required_ability", &"impacto")
 	f.set("width_tiles", c1 - c0 + 1)
+	var list: Array[Vector2i] = []
+	for c: int in range(c0, c1 + 1):
+		list.append(Vector2i(c, floor_row))
+	f.set("cells", list)
 
 ## Laje-atalho (ValeDropSlab): mode 0 = laje na C6 que cai com [E]; mode 1 = escada na C1 depois que caiu.
 func drop_slab(node_name: String, mode: int, slab_cells: Array) -> void:

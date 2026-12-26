@@ -27,6 +27,12 @@ signal heavy_interrupted
 signal light_windup_started
 ## A armadura do preparo aguentou um golpe (o visual pisca; o golpe continua).
 signal armor_held
+## Técnica Impacto (segurar golpe pesado no chão): começou a carregar, pronto para soltar, acertou o chão.
+signal impact_charge_started
+signal impact_charged
+signal impact_struck(pos: Vector2)
+
+const IMPACT_ABILITY: StringName = &"impacto"
 
 ## Pogo bem executado: o golpe para baixo acertou até este tempo (s) depois de começar,
 ## ou seja, o jogador apertou perto de encostar no alvo. Ver CombatCalculator.calculate_pogo_refund.
@@ -42,6 +48,9 @@ signal armor_held
 @export_group("Golpe pesado")
 @export var heavy_hit_stop_time: float = 0.09
 @export var heavy_shake: float = 6.0
+@export var impact_extra_charge: float = 0.42
+@export var impact_damage_mult: float = 1.35
+@export var impact_posture_mult: float = 2.0
 @export_group("")
 
 @export_group("Recuo no ar")
@@ -93,6 +102,12 @@ var _recoil_used: bool = false
 ## Até quando (ms, Time.get_ticks_msec) o próximo golpe leve continua o combo.
 var _combo_until: int = 0
 var _windup_timer: Timer
+## Técnica Impacto (segurar golpe pesado no chão): carregando, pronto, e se o golpe atual é Impacto.
+var is_impact_charging: bool = false
+var impact_ready: bool = false
+var is_impact_strike: bool = false
+var _impact_held: float = 0.0
+var _impact_glow: CPUParticles2D
 
 ## A arma equipada (atalho para player.weapons.current).
 var weapon: WeaponData:
@@ -145,6 +160,25 @@ func setup(
         _windup_timer.one_shot = true
         _windup_timer.timeout.connect(_on_windup_timeout)
         add_child(_windup_timer)
+
+    if _impact_glow == null:
+        _impact_glow = CPUParticles2D.new()
+        _impact_glow.name = "ImpactGlow"
+        _impact_glow.emitting = false
+        _impact_glow.amount = 20
+        _impact_glow.lifetime = 0.4
+        _impact_glow.position = Vector2(0, 12)
+        _impact_glow.emission_shape = CPUParticles2D.EMISSION_SHAPE_RECTANGLE
+        _impact_glow.emission_rect_extents = Vector2(20, 12)
+        _impact_glow.direction = Vector2.UP
+        _impact_glow.spread = 35.0
+        _impact_glow.gravity = Vector2(0, -110)
+        _impact_glow.initial_velocity_min = 18.0
+        _impact_glow.initial_velocity_max = 55.0
+        _impact_glow.scale_amount_min = 1.6
+        _impact_glow.scale_amount_max = 3.2
+        _impact_glow.color = Color(0.9, 0.82, 0.52, 0.9)
+        player.add_child.call_deferred(_impact_glow)
 
 func try_attack() -> void:
     if not player.can_attack or player.is_dashing:
@@ -221,7 +255,42 @@ func _on_windup_timeout() -> void:
         update_attack_area_direction()
         _release_light()
         return
+    if (player as Player).abilities.has(IMPACT_ABILITY) and player.is_on_floor() and Input.is_action_pressed("heavy_attack"):
+        is_impact_charging = true
+        impact_ready = false
+        _impact_held = 0.0
+        if _impact_glow != null:
+            _impact_glow.emitting = true
+            _impact_glow.speed_scale = 1.0
+        impact_charge_started.emit()
+        return
+    _release_heavy(false)
+
+## Chamado todo quadro de física pelo player.gd: acompanha a carga da Técnica Impacto.
+func update_impact(delta: float) -> void:
+    if not is_impact_charging:
+        return
+    if not player.is_on_floor() or player.is_dead:
+        _release_heavy(impact_ready)
+        return
+    _impact_held += delta
+    if not impact_ready and _impact_held >= impact_extra_charge:
+        impact_ready = true
+        if _impact_glow != null:
+            _impact_glow.speed_scale = 2.2
+        AudioManager.play(&"investida_pronta", player.global_position)
+        impact_charged.emit()
+    if not Input.is_action_pressed("heavy_attack"):
+        _release_heavy(impact_ready)
+
+func _release_heavy(as_impact: bool) -> void:
     is_heavy_windup = false
+    is_impact_charging = false
+    impact_ready = false
+    is_impact_strike = as_impact
+    if _impact_glow != null:
+        _impact_glow.emitting = false
+        _impact_glow.speed_scale = 1.0
     update_attack_area_direction()
     attack_area.monitoring = true
     attack_duration_timer.start(heavy_active)
@@ -231,15 +300,37 @@ func _on_windup_timeout() -> void:
     _lunge_from = player.global_position.x
     if weapon.heavy_ground_wave and player.is_on_floor():
         _spawn_ground_wave()
+    if as_impact:
+        _break_impact_floors()
+        AudioManager.play(&"vale_pedra_quebra", player.global_position)
+        GameFeel.shake(8.0, 0.3)
+        impact_struck.emit(player.global_position)
 
-## Apanhou no preparo: o golpe (pesado, ou leve com preparo) não sai (a stamina já foi gasta: é o risco).
+## Quebra qualquer piso rachado (SealedFloor com required_ability == "impacto") sob os pés ou à frente do player.
+func _break_impact_floors() -> void:
+    var p := player as Player
+    var feet_y := p.global_position.y + 28.0
+    var strike_x := p.global_position.x + float(p.facing_direction) * 28.0
+    for node: Node in p.get_tree().get_nodes_in_group(SealedFloor.IMPACT_GROUP):
+        if node is SealedFloor and not (node as SealedFloor).is_broken():
+            var f := node as SealedFloor
+            if absf(f.global_position.y - feet_y) <= 28.0 and (f.covers_x(p.global_position.x) or f.covers_x(strike_x)):
+                f.shatter(p)
+
+## Apanhou no preparo: o golpe (pesado, Impacto ou leve com preparo) não sai (a stamina já foi gasta: é o risco).
 func interrupt_heavy() -> void:
-    if not is_heavy_windup and not is_light_windup:
+    if not is_heavy_windup and not is_light_windup and not is_impact_charging:
         return
     _windup_timer.stop()
-    var was_heavy := is_heavy_windup
+    var was_heavy := is_heavy_windup or is_impact_charging
     is_heavy_windup = false
     is_light_windup = false
+    is_impact_charging = false
+    impact_ready = false
+    is_impact_strike = false
+    if _impact_glow != null:
+        _impact_glow.emitting = false
+        _impact_glow.speed_scale = 1.0
     is_lunging = false
     player.is_attacking = false
     attack_cooldown_timer.wait_time = heavy_recovery if was_heavy else weapon.recovery
@@ -337,6 +428,7 @@ func _on_attack_duration_timeout() -> void:
 func _on_attack_cooldown_timeout() -> void:
     player.can_attack = true
     is_heavy = false
+    is_impact_strike = false
     is_lunging = false
     _combo_until = Time.get_ticks_msec() + int(weapon.combo_window * 1000.0)
     # Entre golpes a hitbox volta a ser a do lado (é a que o editor mostra).
@@ -347,17 +439,21 @@ func _on_attack_cooldown_timeout() -> void:
 func _on_attack_area_area_entered(area: Area2D) -> void:
     if not area is HurtBox:
         return
-    if weapon.breaks_walls and area.get_parent() is BreakableWall:
+    if (weapon.breaks_walls or is_impact_strike) and area.get_parent() is BreakableWall:
         _crack_open(area.get_parent() as BreakableWall)
     var damage := CombatCalculator.calculate_heavy_damage(player.stats, weapon) if is_heavy \
         else CombatCalculator.calculate_physical_damage(player.stats, weapon)
+    if is_impact_strike:
+        damage = roundi(damage * impact_damage_mult)
     damage = (player as Player).memories.melee_damage(damage)
+    var posture := CombatCalculator.calculate_posture_damage(is_heavy, weapon)
+    if is_impact_strike:
+        posture *= impact_posture_mult
     # o inimigo ajusta pelo atordoamento e pela afinidade (EnemyBase._on_hit); a postura vai junto.
     # Lâmina encantada (rito, sebo): o golpe leva uma parte extra de outro tipo (PlayerBuffs).
     var parts := { Damage.Type.PHYSICAL: damage }
     parts.merge((player as Player).buffs.enchant_parts(damage))
-    (area as HurtBox).take_mixed_damage(parts, player.global_position,
-        CombatCalculator.calculate_posture_damage(is_heavy, weapon), is_heavy)
+    (area as HurtBox).take_mixed_damage(parts, player.global_position, posture, is_heavy)
     # imune a físico: o inimigo toca o "tinido" (EnemyBase), sem o som de carne e sem curar
     var immune := _is_immune(area) and parts.size() == 1
     if not area.is_in_group(BellRing.GROUP) and not immune: # o sino tem o som dele (BellRing)

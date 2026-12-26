@@ -50,8 +50,8 @@ func _scaffold_and_throat() -> void:
 	# Andaime apoiado + boca do Gorm + pisos rachados + porta de um lado só
 	check(current_scene.has_node("DecorBack/AndaimePosteEsq") and current_scene.has_node("DecorBack/AndaimePosteDir"),
 		"C5: andaime tem postes de apoio até o chão")
-	check(current_scene.has_node("Decor/LugarGorm") and current_scene.has_node("Decor/LugarTita"),
-		"C5: lugares do Gorm e do Titã marcados")
+	check(current_scene.has_node("Gorm") and current_scene.has_node("Decor/LugarTita"),
+		"C5: Gorm está na boca e lugar do Titã marcado")
 	for r: int in [10, 14, 18]:
 		check(current_scene.has_node("PisoRachado%d" % r), "C5: piso rachado da linha %d existe" % r)
 	var door := current_scene.get_node_or_null("PortaTrancada1")

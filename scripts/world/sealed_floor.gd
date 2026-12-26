@@ -8,9 +8,15 @@ class_name SealedFloor
 ## Ao pisar ou dar pogo: aparece o aviso e a pedra "responde" (hit_stone), mas nada quebra.
 ## Futuro: com a habilidade `required_ability` (Queda do Colosso) a laje vai abrir. Por enquanto, nunca abre.
 
-## Habilidade que um dia vai abrir a laje (PlayerAbilities). Ainda sem uso: a laje nunca abre.
+signal shattered
+
+const IMPACT_GROUP: StringName = &"piso_impacto"
+
+## Habilidade que abre a laje (PlayerAbilities). "impacto" já quebra com a Técnica do Gorm; "queda_colosso" espera o futuro.
 @export var required_ability: StringName = &"queda_colosso"
 @export var width_tiles: int = 4
+## Células do Terrain (em tiles) que formam a laje e somem quando ela quebra.
+@export var cells: Array[Vector2i] = []
 ## Texto da placa ao pisar ou bater na laje.
 @export var message: String = "Runas firmes: o golpe não basta"
 ## Quanto tempo (s) a placa fica depois de um pogo, se o player não estiver em cima.
@@ -28,6 +34,7 @@ const DEPTH := 14.0
 
 var prompt: WorldPrompt
 var _player_on := false
+var _broken := false
 var _rune_color := RUNE
 var _hide_timer: Timer
 var _hurt_box: HurtBox
@@ -36,6 +43,8 @@ func _ready() -> void:
 	collision_layer = 0
 	collision_mask = 1
 	monitorable = false
+	if required_ability == &"impacto":
+		add_to_group(IMPACT_GROUP)
 	var w := width_tiles * 32.0
 	_add_rect(self, Rect2(-w / 2.0, -40.0, w, 40.0))
 	_hurt_box = HurtBox.new()
@@ -57,9 +66,75 @@ func _ready() -> void:
 	body_entered.connect(_on_body_entered)
 	body_exited.connect(_on_body_exited)
 
-## Ainda não: a laje fica fechada até a Queda do Colosso existir (backtracking futuro).
+## Só abre quando a habilidade existe no jogo (hoje: "impacto").
 func can_open() -> bool:
-	return false
+	return required_ability == &"impacto"
+
+func is_broken() -> bool:
+	return _broken
+
+func covers_x(world_x: float) -> bool:
+	var half := width_tiles * 16.0 + 28.0
+	return absf(world_x - global_position.x) <= half
+
+## Quebra o piso rachado com a Técnica Impacto (salva no GameManager).
+func shatter(player: Player) -> void:
+	if _broken or not can_open():
+		return
+	if player != null:
+		GameManager.register_collected(self, player)
+	_spawn_rubble()
+	apply_collected()
+	AudioManager.play(&"wall_break", global_position)
+	GameFeel.hitstop(0.06)
+	GameFeel.shake(7.0, 0.28)
+	shattered.emit()
+
+## Apaga os tiles do piso e desativa a laje (também ao carregar o save).
+func apply_collected() -> void:
+	if _broken:
+		return
+	_broken = true
+	remove_from_group(IMPACT_GROUP)
+	set_deferred("monitoring", false)
+	if _hurt_box != null:
+		_hurt_box.set_deferred("monitorable", false)
+	if prompt != null:
+		prompt.visible = false
+	var terrain := get_parent().get_node_or_null("Terrain") as TileMapLayer
+	if terrain != null and not cells.is_empty():
+		for c: Vector2i in cells:
+			terrain.erase_cell(c)
+		RuinTerrainArt.refresh_for(terrain)
+	visible = false
+	queue_redraw()
+
+func _spawn_rubble() -> void:
+	var p := CPUParticles2D.new()
+	p.name = "FloorRubble"
+	p.one_shot = true
+	p.explosiveness = 0.9
+	p.amount = 28
+	p.lifetime = 0.65
+	p.position = global_position
+	p.emission_shape = CPUParticles2D.EMISSION_SHAPE_RECTANGLE
+	p.emission_rect_extents = Vector2(width_tiles * 16.0, 8.0)
+	p.direction = Vector2.UP
+	p.spread = 70.0
+	p.gravity = Vector2(0, 680)
+	p.initial_velocity_min = 90.0
+	p.initial_velocity_max = 240.0
+	p.scale_amount_min = 3.0
+	p.scale_amount_max = 7.0
+	p.color = Color(0.55, 0.56, 0.52, 0.95)
+	get_parent().add_child(p)
+	p.emitting = true
+	var timer := Timer.new()
+	timer.one_shot = true
+	timer.wait_time = p.lifetime + 0.2
+	timer.timeout.connect(p.queue_free)
+	p.add_child(timer)
+	timer.start()
 
 func _on_body_entered(body: Node2D) -> void:
 	if body is Player:
