@@ -1,12 +1,11 @@
 extends ValeSheetVisuals
 class_name ValeSedentoVisuals
 
-## Visual provisório do Sedento (reaproveita a folha do Carniceiro em escala maior com brilho âmbar até chegarem as
-## tiras próprias ZS1–ZS7 em docs/05_ai_handoffs/prompts_assets_faltantes_vale.md).
+## Visual definitivo do Sedento (folha própria 6x6 `vale_sedento_sheet.png`, tiras ZS1–ZS6).
 
 const SedentoScript := preload("res://scripts/enemy/vale_sedento.gd")
-const AMBER_TINT := Color(1.18, 0.86, 0.62)
-const UNPARRYABLE_TINT := Color(1.65, 0.72, 0.25)
+const BASE_TINT := Color.WHITE
+const UNPARRYABLE_TINT := Color(1.55, 0.78, 0.35)
 
 func _init() -> void:
 	windup_sound = &"sedento_warn"
@@ -14,35 +13,35 @@ func _init() -> void:
 
 func setup(enemy: EnemyBasic) -> void:
 	super.setup(enemy)
-	sprite.modulate = AMBER_TINT
+	sprite.modulate = BASE_TINT
 	if enemy != null and enemy.has_signal("healed"):
 		enemy.connect("healed", _on_healed)
 
 func _animations() -> Dictionary:
 	return {
-		&"idle": [[0, 1, 0, 1, 2, 3], 2.8, true],
-		&"walk": [[6, 7, 8, 9, 10, 11], 0.85, true],
-		&"windup": [[12], 0.5],
-		&"attack": [[13], 0.16],
-		&"windup2": [[24, 25], 0.25],
-		&"attack2": [[26, 27], 0.16],
-		&"growl": [[18, 19], 0.2, true],
-		&"pounce_warn": [[18, 24], 0.6],
-		&"pounce": [[26, 27], 0.45],
-		&"lick": [[0, 1], 0.4, true],
-		&"recover": [[27, 15], 0.9],
-		&"hurt": [[30, 31], 0.2],
-		&"stun": [[36, 37], 0.3],
-		&"stun_loop": [[38, 39], 0.8, true],
-		&"mercy_fall": [[42, 43, 44], 0.6],
-		&"mercy_getup": [[45, 46, 47], 0.6],
-		&"death": [[48, 49, 50, 51], 0.9],
+		&"idle": [[0, 5], 1.6, true],
+		&"walk": [[0, 1, 2, 3, 4, 5], 0.85, true],
+		&"windup": [[6], 0.5],
+		&"attack": [[7], 0.16],
+		&"growl": [[8, 9], 0.25, true],
+		&"windup2": [[10], 0.25],
+		&"attack2": [[11], 0.16],
+		&"pounce_warn": [[12, 13], 0.6],
+		&"pounce": [[14], 0.45],
+		&"recover": [[15, 5], 0.9],
+		&"lick": [[18, 19, 20, 19], 0.7, true],
+		&"hurt": [[24], 0.2],
+		&"stun": [[25], 0.3],
+		&"stun_loop": [[26, 27], 0.8, true],
+		&"mercy_fall": [[25, 26, 27], 0.6],
+		&"mercy_getup": [[26, 25, 5], 0.6],
+		&"death": [[30, 31, 32, 33], 1.0],
 	}
 
 func _on_ai_state_changed(state: EnemyBasic.AiState) -> void:
 	if _enemy == null:
 		return
-	sprite.modulate = AMBER_TINT
+	sprite.modulate = BASE_TINT
 	var move: int = int(_enemy.get("move"))
 	match state:
 		EnemyBasic.AiState.PATROL:
@@ -80,4 +79,4 @@ func _on_ai_state_changed(state: EnemyBasic.AiState) -> void:
 func _on_healed(_amount: int) -> void:
 	sprite.modulate = Color(1.8, 1.15, 0.45)
 	var tw := create_tween()
-	tw.tween_property(sprite, "modulate", AMBER_TINT, 0.35)
+	tw.tween_property(sprite, "modulate", BASE_TINT, 0.35)

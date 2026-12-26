@@ -441,6 +441,33 @@ def veloz() -> None:
         pa._save_rgba(pa._resized(square, size, size), SPRITES / name)
 
 
+def sedento() -> None:
+    """Elite O Sedento (ZS1–ZS8): folha 6x6 em 3x, poça de âmbar e retrato 512x512 dos Vestígios."""
+    b = lambda file, n: (file, n, 136.0 * n / 1830.0, 1000 / n, None)
+    _sheet("sedento", (160, 128), 122, [
+        b("andar", 6), b("mordida", 6), b("bote", 4),
+        b("lamber", 3), b("atordoado", 4), b("morte", 4),
+    ])
+    # Poça de âmbar (ZS7): recorte magenta preservando o brilho laranja, 192x64 (2x)
+    puddle = cut_character(SRC / "sedento_poca_ambar.jpg", light=False)
+    ys, xs = np.nonzero(puddle[..., 3] > 24)
+    puddle = puddle[ys.min():ys.max() + 1, xs.min():xs.max() + 1]
+    scale = min(184.0 / puddle.shape[1], 56.0 / puddle.shape[0])
+    resized = pa._resized(puddle, max(1, round(puddle.shape[1] * scale)), max(1, round(puddle.shape[0] * scale)))
+    canvas = np.zeros((64, 192, 4), np.uint8)
+    px = (192 - resized.shape[1]) // 2
+    py = 60 - resized.shape[0]
+    canvas[py:py + resized.shape[0], px:px + resized.shape[1]] = resized
+    pa._save_rgba(canvas, SPRITES / "sedento_poca_ambar.png")
+    print("sedento_poca_ambar.png", canvas.shape)
+    # Retrato dos Vestígios (ZS8): 512x512
+    portrait = Image.open(SRC / "sedento_retrato.jpg").convert("RGB").resize((512, 512), Image.LANCZOS)
+    portrait.save(ENEMY / "sedento_retrato.png", optimize=True)
+    print("sedento_retrato.png", portrait.size)
+
+
 if __name__ == "__main__":
-    for step in sys.argv[1:] or ["fundo", "terreno", "pecas", "passada", "peito", "inimigos", "veloz"]:
-        {"fundo": fundo, "terreno": terreno, "pecas": pecas, "passada": passada, "peito": peito, "inimigos": inimigos, "veloz": veloz}[step]()
+    steps = {"fundo": fundo, "terreno": terreno, "pecas": pecas, "passada": passada,
+             "peito": peito, "inimigos": inimigos, "veloz": veloz, "sedento": sedento}
+    for step in sys.argv[1:] or ["fundo", "terreno", "pecas", "passada", "peito", "inimigos", "veloz", "sedento"]:
+        steps[step]()

@@ -2,6 +2,11 @@
 
 ## [Unreleased]
 
+### Vale dos Colossos: arte definitiva do Sedento (`ZS1–ZS8`) (26/12)
+- **Folha 6×6, poça e retrato (`tools/levels/vale/processar_arte.py sedento`):** processadas todas as 8 artes enviadas pelo dev (`ZS1–ZS8`) para `assets/sprites/enemy/vale_sedento_sheet.png` (2880×2304, 6×6 em 3×), `assets/sprites/world/vale/sedento_poca_ambar.png` (192×64) e `assets/sprites/enemy/sedento_retrato.png` (512×512).
+- **Visual definitivo ligado (`vale_sedento.tscn`, `ValeSedentoVisuals`, `ValeSedento`):** trocada a folha provisória do Carniceiro pela folha própria com todas as animações (andar, mordida dupla com pausa e brilho teal nos dentes, bote/farejar, lamber âmbar, dano/atordoado e morte apagando o âmbar) e a poça de âmbar provisória pelo sprite pintado.
+- **Testes:** `tests/vale_sedento_check.gd` e `tests/vale_ombro_mirante_check.gd`.
+
 ### Vale dos Colossos: Cálamo (C3), rastro de folhas (C2) e Mapa do Vale (26/12)
 - **Cálamo na C3 e rastro de folhas (`build_vale.gd`):** folhas do Cálamo (`CalamoPaper`) espalhadas na C2 (`col. 30 e 12`) e entrada da C3 (`col. 86`), levando até o **Cálamo** sentado na costela alta da C3 (`col. 67, linha 6`).
 - **Loja, item e bilhetes:** criados `data/items/mapa_vale.tres`, `data/shops/calamo_vale.tres` (160 Eco no Vale; fallback de 230 Eco na banca do Santuário e demais lojas após `calamo_vale_saiu`), `bilhete_vale.tres` e `bilhete_banca_vale.tres`.

@@ -211,13 +211,11 @@ func _leak_puddle() -> void:
 	puddle.name = "PocaAmbar%d" % _puddles.size()
 	puddle.position = global_position + Vector2(0, 24.0)
 	puddle.z_index = 1
-	var poly := Polygon2D.new()
-	poly.polygon = PackedVector2Array([
-		Vector2(-24, 0), Vector2(-14, -5), Vector2(14, -5), Vector2(24, 0),
-		Vector2(18, 4), Vector2(-18, 4)
-	])
-	poly.color = Color(0.95, 0.52, 0.14, 0.85)
-	puddle.add_child(poly)
+	var spr := Sprite2D.new()
+	spr.texture = preload("res://assets/sprites/world/vale/sedento_poca_ambar.png")
+	spr.scale = Vector2(0.4, 0.4)
+	spr.position = Vector2(0, -10)
+	puddle.add_child(spr)
 	get_parent().add_child(puddle)
 	_puddles.append(puddle)
 	_puddle_timer.start(puddle_cooldown)

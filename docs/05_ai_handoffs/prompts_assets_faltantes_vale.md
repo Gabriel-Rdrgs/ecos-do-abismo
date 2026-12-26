@@ -15,7 +15,7 @@ Documento central e organizado com **todos os assets pendentes** (arte, efeitos 
 | Categoria | Bloco | Qtd. | Status | Onde vai no jogo |
 |---|---|---:|---|---|
 | **Arte** | `VW1–VW2` Investida (Machado e Lâminas) | 2 | `[x]` Integrado | Folhas do player (`ecovagante_machado_sheet.png` e `ecovagante_laminas_sheet.png`, linha 22) |
-| **Arte** | `ZS1–ZS8` Elite **O Sedento** | 8 | `[ ]` Pendente | C6 Ombro (`scenes/enemy/vale_sedento.tscn`) |
+| **Arte** | `ZS1–ZS8` Elite **O Sedento** | 8 | `[x]` Integrado | Folha 6×6 `vale_sedento_sheet.png`, `sedento_poca_ambar.png` e `sedento_retrato.png` |
 | **Arte** | `ZG1–ZG2` NPC **Gorm** (Mestre do Impacto) | 2 | `[ ]` Pendente | C5 Rosto de Pedra (boca) |
 | **Arte** | `ZT1` NPC **Titã Remanescente** (Olho) | 1 | `[ ]` Pendente | C5 Rosto de Pedra (olho fechado / aberto) |
 | **Arte (UI)** | `ZT2` Capa definitiva da música `M6` (Vale) | 1 | `[ ]` Pendente | Extras → Trilha Sonora |
@@ -43,7 +43,7 @@ As tiras `VW1` (`ecovagante_machado_investida_tira.jpg`) e `VW2` (`ecovagante_la
 
 ---
 
-### 1.2 Elite — O Sedento (C6 Ombro) — `ZS1` a `ZS8`
+### 1.2 Elite — O Sedento (C6 Ombro) — `ZS1` a `ZS8` — ✅ Integrado (26/12)
 
 #### ZS1. Parado e Andando: `sedento_andar_tira.png`
 **Anexe:** `vale_carniceiro_sheet.png` — [Ver no GitHub](https://github.com/Gabriel-Rdrgs/ecos-do-abismo/blob/master/assets/sprites/enemy/vale_carniceiro_sheet.png) · [Baixar imagem](https://raw.githubusercontent.com/Gabriel-Rdrgs/ecos-do-abismo/master/assets/sprites/enemy/vale_carniceiro_sheet.png)
