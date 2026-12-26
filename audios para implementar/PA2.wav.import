@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://biiwlui4l6skb"
+path="res://.godot/imported/PA2.wav-d68f0ad7d03094e49daf5ed45032bc77.sample"
+
+[deps]
+
+source_file="res://audios para implementar/PA2.wav"
+dest_files=["res://.godot/imported/PA2.wav-d68f0ad7d03094e49daf5ed45032bc77.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

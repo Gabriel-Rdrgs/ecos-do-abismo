@@ -184,7 +184,7 @@ held cello note and near silence. D minor, about 58 BPM. No drums, no lyrics, no
 ```
 
 ### M7 e M8. Chefes do Pântano e do Vale
-Ficam para quando os chats do Pântano e do Vale tiverem o chefe definido: use o M2 como modelo (o que ele é, a
+O **M7 (Rei dos Esporos)** está na seção **PA**, no fim deste arquivo (23/12). O M8 fica para quando o chat do Vale tiver o chefe definido: use o M2 como modelo (o que ele é, a
 fase contida, a explosão, tom e andamento fixos).
 
 ---
@@ -848,6 +848,256 @@ A huge crystal mace slamming into a stone cave floor and getting stuck: massive 
 ```
 
 ---
+
+## PA. Pântano da Podridão (feat/pantano, 23/12)
+Paleta de som da área (`audio_bible.md`, 2.2): **borbulhas, lama, insetos, água parada**, mais o que é só do Pântano:
+**papel molhado** (a academia afogada) e **a respiração** (o Rei respira pela área inteira). Material novo: **fungo e
+lama**, mole, úmido e abafado; nunca pedra seca nem vidro brilhante. Ids com o prefixo `pantano_`. Layout e golpes:
+`docs/01_game_design/layout_pantano.md` e `inimigos_pantano.md`. Salve em `assets/source/audio_ia/efeitos/pantano/`.
+
+**Sons guardados que sugiro usar (2.4), antes de gerar outros:**
+- **Golpe final no Rei:** o `S3_ability_get_v2_reserva.wav` (baque enorme no golpe, coro na queda). O Rei é o chefe da
+  área e a respiração do Pântano para para sempre ali: é o momento para o qual esse som foi guardado. Se você aprovar,
+  não precisa do PA-R12 (morte do Rei): eu uso o guardado e ponho só o PA-R11 (o fungo caindo como neve) por cima.
+- **Ganhar o Pulo Duplo:** o `ability_get` (S3) que já existe, como em toda habilidade. Nada novo.
+
+### PA-A. A área (PA1–PA7) — **todos integrados (26/12)**
+Os 7 áudios da área (`PA1_pantano_inspira`..`PA6_pantano_monta_cargas` + loop `PA7_pantano_leito`) e a voz do Ivo (`VN10_ivo`) já estão no jogo. Abaixo restam **somente os áudios faltantes do Pântano**.
+
+### PA-F. Fungo Cuspidor (aviso 0,6 s: o chapéu incha)
+
+#### PA-F1. `PAF1_fungo_aviso` · id `pantano_fungo_aviso` · **0,6 s** · força 0,7
+```
+A fungus cap swelling up full of spores: a wet stretching creak, a bubble inflating under thin skin, rising slightly. Unresolved. No voice, no music. 0.6 seconds.
+```
+
+#### PA-F2. `PAF2_fungo_cuspe` · id `pantano_fungo_cuspe` · **0,5 s** · força 0,7
+```
+A fungus spitting a lump of spores: a short wet pop, a gooey spit whoosh, a few spores fizzing. Close, dry. No voice, no music. 0.5 seconds.
+```
+
+#### PA-F3. `PAF3_fungo_poca` · id `pantano_fungo_poca` · **0,6 s** · força 0,7
+```
+A lump of spore goo splattering on muddy ground and spreading into a small toxic puddle, soft acid fizz. Close. No voice, no music. 0.6 seconds.
+```
+
+#### PA-F4. `PAF4_fungo_fecha` · id `pantano_fungo_fecha` · **0,4 s** · força 0,7
+O chapéu fecha como uma concha (o golpe de cima quica nele).
+```
+A thick rubbery mushroom cap snapping shut like a shell: a dull soft clap, a damp thud. Close, dry. No metal, no music. 0.4 seconds.
+```
+
+#### PA-F5. `PAF5_fungo_morte` · id `pantano_fungo_death` · **1,5 s** · força 0,6
+```
+A rooted fungus creature wilting: a long wet sigh of air leaving soft flesh, the cap folding down, a dry rustle as it crumbles into mud. No voice, no music. 1.5 seconds.
+```
+
+### PA-S. Sapo Saltador (agacha 0,35 s; papo 0,35 s)
+
+#### PA-S1. `PAS1_sapo_agacha` · id `pantano_sapo_agacha` · **0,4 s** · força 0,7
+```
+A huge heavy toad crouching to leap: a low wet croak cut short, thick legs squelching into mud as they load. No music. 0.4 seconds.
+```
+
+#### PA-S2. `PAS2_sapo_salto` · id `pantano_sapo_salto` · **0,5 s** · força 0,7
+```
+A heavy toad launching into the air from mud: a big wet suction pop, a short body whoosh. No voice, no music. 0.5 seconds.
+```
+
+#### PA-S3. `PAS3_sapo_pouso` · id `pantano_sapo_pouso` · **0,7 s** · força 0,7
+```
+A huge fat toad landing hard on a muddy floor: a heavy wet body slam, mud splashing out, spore bubbles bursting. No voice, no music. 0.7 seconds.
+```
+
+#### PA-S4. `PAS4_sapo_papo` · id `pantano_sapo_papo` · **0,4 s** · força 0,7
+```
+A giant toad's throat sac inflating fast: a deep rising wet balloon croak, tight and swelling, unresolved. No music. 0.4 seconds.
+```
+
+#### PA-S5. `PAS5_sapo_lingua` · id `pantano_sapo_lingua` · **0,6 s** · força 0,7
+```
+A long sticky toad tongue shooting out and slapping into mud: a fast wet whip, a sticky smack, a stretching squelch. No voice, no music. 0.6 seconds.
+```
+
+#### PA-S6. `PAS6_sapo_morte` · id `pantano_sapo_death` · **1,8 s** · força 0,6
+```
+A big swamp toad dying: a long deflating croak, spore bubbles popping one after another on its back, the body sinking into mud with a slow gulp. No music. 1.8 seconds.
+```
+
+### PA-U. Aluno Enlouquecido (duas batidas no livro, depois a estocada)
+
+#### PA-U1. `PAU1_aluno_batida` · id `pantano_aluno_batida` · **0,3 s** · força 0,7
+**O aviso dele.** O jogo toca duas vezes: tem de soar igual nas duas (é a lição decorada).
+```
+An iron writing stylus tapping once on the open page of a thick damp book: a dull soft paper knock with a faint metal click. Single tap. No music. 0.3 seconds.
+```
+
+#### PA-U2. `PAU2_aluno_estocada` · id `pantano_aluno_estocada` · **0,4 s** · força 0,7
+```
+A thin iron stylus thrust forward fast like a rapier: a sharp short air hiss, cloth snapping, a light metal ring. No voice, no music. 0.4 seconds.
+```
+
+#### PA-U3. `PAU3_aluno_murmurio` · id `pantano_aluno_voz` · **1,5 s** · força 0,6
+Toca de vez em quando enquanto ele anda lendo. Língua inventada (regra 2.5: nunca palavra reconhecível).
+```
+A young man murmuring to himself while reading, very low and fast, unintelligible invented syllables, a tired whisper with a page turning. No real words, no music. 1.5 seconds.
+```
+
+#### PA-U4. `PAU4_aluno_morte` · id `pantano_aluno_death` · **2 s** · força 0,6
+```
+A young scholar collapsing: a short surprised breath, a heavy book falling flat on wet stone, an iron stylus clinking, a soft rustle of fungus spreading. No words, no music. 2 seconds.
+```
+
+### PA-L. Folhas Soltas (farfalhar ao acordar; tremor 0,4 s antes do mergulho)
+
+#### PA-L1. `PAL1_folhas_farfalhar` · id `pantano_folhas_farfalhar` · **0,8 s** · força 0,7
+```
+Several old damp paper pages lifting off a floor and fluttering into the air: a dry-wet rustle rising, flapping like small wings. No voice, no music. 0.8 seconds.
+```
+
+#### PA-L2. `PAL2_folhas_tremor` · id `pantano_folhas_tremor` · **0,4 s** · força 0,7
+```
+A single sheet of paper trembling fast in the air before striking: a tight rapid paper flutter, rising, unresolved. No music. 0.4 seconds.
+```
+
+#### PA-L3. `PAL3_folhas_rasga` · id `pantano_folhas_rasga` · **0,4 s** · força 0,7
+É a morte delas: o golpe rasga a folha.
+```
+An old damp page torn in half in one quick motion: a crisp tearing rip, small scraps fluttering down. Close, dry. No music. 0.4 seconds.
+```
+
+### PA-P. A Primeira da Turma (elite, M3)
+
+#### PA-P1. `PAP1_primeira_regua_aviso` · id `pantano_primeira_regua_aviso` · **0,45 s** · força 0,7
+```
+A long iron ruler raised high and held still: a thin metal shiver, a tense airy ring, a sleeve rustling. Unresolved. No voice, no music. 0.45 seconds.
+```
+
+#### PA-P2. `PAP2_primeira_regua` · id `pantano_primeira_regua` · **0,5 s** · força 0,7
+```
+A long iron ruler slashing down hard like a sword: a sharp whoosh ending in a flat metallic crack. No voice, no music. 0.5 seconds.
+```
+
+#### PA-P3. `PAP3_primeira_pagina` · id `pantano_primeira_pagina` · **0,6 s** · força 0,7
+```
+A page ripped out of a thick book and flung hard: a quick angry tear, then a stiff paper whoosh flying away. No voice, no music. 0.6 seconds.
+```
+
+#### PA-P4. `PAP4_primeira_livro_aviso` · id `pantano_primeira_livro_aviso` · **0,5 s** · força 0,7
+```
+A heavy book slammed shut and braced like a shield: a deep leather thud, straps creaking, a breath held. No voice, no music. 0.5 seconds.
+```
+
+#### PA-P5. `PAP5_primeira_devolve` · id `pantano_primeira_devolve` · **0,6 s** · força 0,7
+Quando ela apara o golpe repetido (a terceira vez): tem de soar **certo**, quase satisfeito.
+```
+A blade blocked by a thick hardcover book and thrown back: a firm leather smack, a bright clean ring, a quick chalk scratch. No voice, no music. 0.6 seconds.
+```
+
+#### PA-P6. `PAP6_primeira_larga` · id `pantano_primeira_larga` · **1 s** · força 0,6
+Abaixo de 50%: a alça arrebenta e o livro cai.
+```
+A leather strap snapping, a heavy book falling and slapping flat on wet stone, pages fanning open. No voice, no music. 1 second.
+```
+
+#### PA-P7. `PAP7_primeira_voz` · id `pantano_primeira_voz` · **0,7 s** · força 0,6
+```
+A young woman's short controlled exhale of effort, precise and cold, almost a whisper. Single breath. No words, no scream, no music. 0.7 seconds.
+```
+
+#### PA-P8. `PAP8_primeira_morte` · id `pantano_primeira_morte` · **3 s** · força 0,5
+```
+A proud young scholar falling at last: a small stunned breath, an iron ruler dropping on stone, a body sinking into mud, one loose page settling softly. No words, no music. 3 seconds.
+```
+
+### PA-R. Rei dos Esporos (chefe, M8)
+Os ids `pantano_rei_incha`, `pantano_rei_raiz_lampejo` e `pantano_rei_pisao_aviso` são os avisos. O lampejo branco
+(0,2 s antes do cetro e da raiz) tem o **mesmo** som nos dois: é a resposta do golpe de tempo sorteado.
+
+#### PA-R1. `PAR1_rei_despertar` · id `pantano_rei_despertar` · **3 s** · força 0,6
+```
+A huge figure fused to a throne waking up: roots creaking and stretching, a long deep wet inhale, a mushroom crown unfolding with a heavy rustle. No words, no music. 3 seconds.
+```
+
+#### PA-R2. `PAR2_rei_incha` · id `pantano_rei_incha` · **0,6 s** · força 0,7
+```
+A giant mushroom crown swelling with spores before a volley: a deep wet stretching groan, pressure building under thick skin. Unresolved. No music. 0.6 seconds.
+```
+
+#### PA-R3. `PAR3_rei_chuva` · id `pantano_rei_chuva` · **1 s** · força 0,7
+```
+A giant fungus bursting a volley of heavy spore balls into the air: a deep wet boom, several gooey pops spreading upward. No voice, no music. 1 second.
+```
+
+#### PA-R4. `PAR4_rei_esporo_teal` · id `pantano_rei_esporo` · **0,6 s** · força 0,6
+O esporo que se apara: soa **mais limpo** que a chuva, com um fio de eco (é teal).
+```
+A single glowing spore launched softly: a round airy pop and a faint glass tone echoing twice, quieter each time. No voice, no music. 0.6 seconds.
+```
+
+#### PA-R5. `PAR5_rei_raiz_lampejo` · id `pantano_rei_raiz_lampejo` · **0,2 s** · força 0,7
+Toca 0,2 s antes da raiz **e** do cetro. Curto e sempre igual: é a deixa do parry.
+```
+A sharp bright short flash tone, like a struck thin glass rod, instant and clean. Single hit. No music. 0.2 seconds.
+```
+
+#### PA-R6. `PAR6_rei_raiz` · id `pantano_rei_raiz` · **0,8 s** · força 0,7
+```
+A thick root bursting up through a muddy stone floor: a violent crack, wet earth exploding, wood groaning. No voice, no music. 0.8 seconds.
+```
+
+#### PA-R7. `PAR7_rei_cetro` · id `pantano_rei_cetro` · **0,9 s** · força 0,7
+```
+A massive wooden staff overgrown with fungus swung down and crashing on stone: a deep heavy whoosh, a thick wooden impact, spores puffing out. No voice, no music. 0.9 seconds.
+```
+
+#### PA-R8. `PAR8_rei_pisao_aviso` · id `pantano_rei_pisao_aviso` · **0,45 s** · força 0,7
+```
+A colossal foot lifted slowly out of thick mud: a long sucking squelch, wet roots tearing, a deep breath held. Unresolved. No music. 0.45 seconds.
+```
+
+#### PA-R9. `PAR9_rei_pisao` · id `pantano_rei_pisao` · **1,2 s** · força 0,7
+```
+A colossal foot stomping into a muddy stone floor: a massive low thump, a wave of mud splashing outward along the ground, stones rattling. No voice, no music. 1.2 seconds.
+```
+
+#### PA-R10. `PAR10_rei_fase` · id `pantano_rei_fase` · **2 s** · força 0,6
+Troca de fase: ele arranca as raízes e o trono racha.
+```
+A giant tearing himself free from a throne: thick roots ripping one after another, stone cracking down the middle, a deep furious exhale. No words, no music. 2 seconds.
+```
+
+#### PA-R11. `PAR11_rei_neve` · id `pantano_rei_neve` · **5 s** · força 0,5
+O fim: o fungo cai como neve e **a respiração do Pântano para para sempre**. O silêncio depois é parte do som.
+```
+A last long breath slowing down and stopping forever, then soft dry flakes falling like snow, a faint rustle fading into total stillness. No music, no voice. 5 seconds.
+```
+
+#### PA-R12. `PAR12_rei_morte` · id `pantano_rei_death` · **3,5 s** · força 0,5
+Só se você **não** aprovar o som guardado (acima).
+```
+A giant fungus king collapsing: the mushroom crown cracking and drying, a heavy body falling to its knees in mud, a gold chain clinking, a final deep sigh. No words, no music. 3.5 seconds.
+```
+
+#### PA-R13. `PAR13_rei_voz` · id `pantano_rei_voz` · **1 s** · força 0,6
+A voz por cima dos golpes grandes (como os outros chefes, seção V).
+```
+An old giant groaning with effort through wet lungs full of spores, a deep tired rasp with a bubbling edge. Single grunt. No words, no scream, no music. 1 second.
+```
+
+### M7. Rei dos Esporos (chefe do Pântano) — `M7_rei_esporos`
+Para o **Gemini** (música), não o ElevenLabs. Mesmo tom da música da área (M5, Fá menor) e o **dobro** do andamento dela
+(66 → 132 BPM), para que a área e a luta conversem. A **respiração** do Rei vira o ritmo: crescendo e descendo a
+cada 15 s. Uma faixa só que cresce: eu corto a fase 1 (contida, ele sentado no trono) e a fase 2 (ele de pé). No fim
+da fase 2, escondido, o tema do Eco (Ré – Fá – Mi – Lá grave), como em todo chefe.
+```
+Boss battle music for a dark fantasy game. The boss is a huge, ancient scholar-king rotting into a mushroom, fused to
+his throne in a flooded lecture hall; the whole swamp breathes with him. First part: heavy and suffocating, low bass
+clarinet and contrabassoon, wet wooden percussion, a deep drone that swells and fades like slow breathing every few
+bars, plucked low strings. Second part: he stands up; full intensity, pounding low drums, driving staccato strings,
+growling low brass, a wordless low male choir, the breathing swells now huge. Near the end, softly, a four-note phrase
+on cello: D, F, E, low A. Grim, tragic, damp, never heroic. F minor, 132 BPM, the same key and tempo in both parts so
+it can be cut into two loopable sections. No vocals with words, no lyrics. About 2 minutes 30 seconds.
 
 ## Vale dos Colossos, salas C1 e C2 (23/12)
 A área é de **vento, pedra e distância**. A Passada é o som mais importante: primeiro o chão, depois os três passos, depois o vento que fica.

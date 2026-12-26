@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://dc2wn70vtjeyh"
+path="res://.godot/imported/VN10.mp3-940866c59b72519bb400dcd93525d455.mp3str"
+
+[deps]
+
+source_file="res://audios para implementar/VN10.mp3"
+dest_files=["res://.godot/imported/VN10.mp3-940866c59b72519bb400dcd93525d455.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

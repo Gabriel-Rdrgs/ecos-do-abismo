@@ -6,6 +6,8 @@
 - Elites: nada. A Vigília (EV) e o Golem Espelhado (EG, 23/12) chegaram inteiros, imagens e sons.
 - Cutscenes: `prompts_arte_cutscenes_v2.md` (**parte C**, visão das Cavernas, e sons **AC** em `prompts_audio.md`; V1–V6 e R1–R4 chegaram, com os sons AB e AR; F1–F10 suspensas) e `prompts_audio.md`, seção Q (Q1–Q13, só se a intro antiga ficar; os AB chegaram).
 
+- **Pântano (feat/pantano, 23/12):** imagens em `prompts_arte_pantano.md` (materiais, fundos, peças, inimigos, o Rei, ícones e o Pulo Duplo) e sons na seção **PA** de `prompts_audio.md` (com a música **M7** do Rei).
+
 **Pendente, aqui:** nada.
 
 ---

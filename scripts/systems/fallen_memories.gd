@@ -125,11 +125,52 @@ const ALL: Dictionary = {
 		"words2": "Falta uma voz no coro. Deixamos o lugar dela vazio.",
 		"tip2": "Bata na mão enquanto ela está presa no chão: isso abala a postura dele.",
 	},
+	"pantano_fungo": {
+		"name": "Fungo Cuspidor", "area": "pantano",
+		"words": "Comecei tirando só o que doía. Quando vi, os pés já não saíam do chão.",
+		"tip": "Quando ele fecha o chapéu, golpes de frente tiram metade. Use o golpe pesado ou pogo por cima.",
+		"goal": {"kind": "defeat", "amount": 15, "text": "Derrote 15 Fungos Cuspidores."},
+		"words2": "Os colegas passavam e diziam que eu estava em paz. Eu só não conseguia mais andar.",
+		"tip2": "Quando a névoa da área sobe no pé dele, ele cospe mais rápido.",
+	},
+	"pantano_sapo": {
+		"name": "Sapo Saltador", "area": "pantano",
+		"words": "Fome, lama morna e o gosto doce dos esporos. Nada além disso.",
+		"tip": "A língua não se apara. Saia de perto quando o papo acender em laranja.",
+		"goal": {"kind": "defeat", "amount": 15, "text": "Derrote 15 Sapos Saltadores."},
+		"words2": "O chão respira e eu salto antes. Quem fica parado vira raiz.",
+		"tip2": "Quando a língua erra e prende no chão, bater nela tira o dobro de postura. No ar, o pogo o desequilibra.",
+	},
+	"pantano_aluno": {
+		"name": "Aluno Enlouquecido", "area": "pantano",
+		"words": "Dois toques na margem, um traço reto. O mestre disse que assim a mão não treme.",
+		"tip": "O compasso nunca muda: duas batidas no livro, depois a estocada. Apare a estocada para atordoá-lo na hora.",
+		"goal": {"kind": "parry", "amount": 15, "text": "Apare 15 golpes de Alunos Enlouquecidos."},
+		"words2": "Já virei esta página mil vezes. Ainda não sei qual palavra eu devia apagar.",
+		"tip2": "Golpes leves não param a lição. O golpe pesado corta o compasso e tira o dobro de postura.",
+	},
+	"pantano_folhas": {
+		"name": "Folhas Soltas", "area": "pantano", "on_victory": true,
+		"words": "Arrancaram a gente do caderno porque doía reler. Mas o papel não esquece a tinta.",
+		"tip": "Elas mergulham em fila. Um golpe largo pega duas, e aparar desfaz a folha na hora.",
+		"goal": {"kind": "defeat", "amount": 18, "text": "Derrote 18 Folhas Soltas."},
+		"words2": "Ficamos no chão esperando alguém juntar os pedaços. Ninguém abaixou.",
+		"tip2": "Quando o Pântano expira, o papel pesa e elas voltam ao chão para dormir.",
+	},
+	"pantano_primeira": {
+		"name": "A Primeira da Turma", "area": "pantano", "defeated": "primeira_da_turma_vencida",
+		"words": "Tirei dez em tudo o que me pediram para esquecer. Só sobrou a régua.",
+		"tip": "Não repita o mesmo tipo de golpe três vezes seguidas: ela devolve. Misture leve, pesado, para cima, pogo e magia.",
+		"goal": {"kind": "hear", "ids": ["pantano_aluno", "pantano_folhas"], "text": "Ouça a lembrança do Aluno Enlouquecido e a das Folhas Soltas."},
+		"words2": "No fim da prova perguntei o que vinha depois. A sala já estava vazia.",
+		"tip2": "Abaixo da metade da vida ela larga o livro, perde o contra-ataque e tropeça depois do avanço.",
+	},
 }
 const AREAS: Dictionary = {
 	"ruinas": "Ruínas Cinzentas",
 	"vila": "Vila Cerrada",
 	"cavernas": "Cavernas de Cristal",
+	"pantano": "Pântano da Podridão",
 }
 const PORTRAIT_PATH: String = "res://assets/ui/quem_eles_foram/%s.png"
 ## Espera antes da frase de um chefe (s): deixa a morte dele acontecer primeiro.

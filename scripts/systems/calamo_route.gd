@@ -18,6 +18,7 @@ const AREAS: Dictionary = {
 	"vila": {"folder": "res://scenes/world/vila/", "map": "mapa_vila", "boss": "carrasco_vencido", "rooms": 4},
 	"cavernas": {"folder": "res://scenes/world/cavernas/", "map": "mapa_cavernas", "boss": "cristal_vivo_vencido", "rooms": 6},
 	"vale": {"folder": "res://scenes/world/vale/", "map": "mapa_vale", "boss": "colosso_veloz_vencido", "rooms": 5},
+	"pantano": {"folder": "res://scenes/world/pantano/", "map": "mapa_pantano", "boss": "pantano_respiracao_parada", "rooms": 6},
 }
 
 ## Área onde ele está agora ("" = na banca do Santuário).

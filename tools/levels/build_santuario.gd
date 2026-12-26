@@ -130,11 +130,10 @@ func _run() -> void:
 
 	# S3. Passagem Oeste (4 x 0,8 telas): colunata que desce para o oeste, rumo ao Pântano. Poça funda no
 	#     meio (com degrau para sair). No teto baixo, o nicho do Fragmento de Memória: 6 tiles acima do chão,
-	#     só com Pulo Duplo. A porta do Pântano (esquerda) está fechada até ele existir.
+	#     só com Pulo Duplo. A porta da esquerda leva ao Pântano da Podridão (M1, Margem).
 	begin_room("Santuario03Passagem", "03_passagem.txt")
 	door_right(96, 8, "santuario_02_praca.tscn")
-	deco("deco_entulho.png", cx(2), fy(10)) # a passagem do Pântano, desmoronada: não quebra (é o que a fecha)
-	room.get_node("Decor/DecoEntulho0/Quebravel").free()
+	door_left(10, "res://scenes/world/pantano/pantano_01_margem.tscn")
 	deco("deco_coluna_caida.png", cx(6), fy(10))
 	lampiao(cx(20), fy(10))
 	deco("deco_peregrino.png", cx(72), fy(8))

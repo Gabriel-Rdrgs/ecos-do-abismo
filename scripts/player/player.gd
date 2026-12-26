@@ -51,6 +51,8 @@ var weapons: PlayerWeapons
 var claw: PlayerClaw
 ## Investida do Colosso: baixo + segurar o dash (habilidade "investida").
 var charge: PlayerCharge
+## Pulo Duplo: segundo salto no ar (habilidade "pulo_duplo", Pântano).
+var double_jump: PlayerDoubleJump
 
 @onready var attack_area: Area2D = $AttackArea
 @onready var spell_spawn_point: Marker2D = $SpellSpawnPoint
@@ -132,6 +134,9 @@ func _init() -> void:
 	charge = PlayerCharge.new()
 	charge.name = "Charge"
 	add_child(charge)
+	double_jump = PlayerDoubleJump.new()
+	double_jump.name = "DoubleJump"
+	add_child(double_jump)
 
 func _ready() -> void:
 	if stats == null:
@@ -181,6 +186,7 @@ func _ready() -> void:
 	jump.setup(self)
 	claw.setup(self)
 	charge.setup(self)
+	double_jump.setup(self)
 	hazard.setup(self)
 
 	defense.setup(
@@ -239,7 +245,8 @@ func _physics_process(delta: float) -> void:
 	var busy := amber.is_healing or rester.is_resting or transition.is_active or hazard.is_returning \
 		or parry.is_active or charge.is_active
 	var wall_jumped := claw.update(direction, not busy) # Garra: agarra, escorrega, pula da parede
-	jump.update(not busy and not wall_jumped)
+	var ground_jumped := jump.update(not busy and not wall_jumped)
+	double_jump.update(not busy and not wall_jumped and not ground_jumped)
 	if busy:
 		pass
 	elif Input.is_action_just_pressed("heal"):
@@ -429,6 +436,7 @@ func respawn() -> void:
 	_set_stamina(max_stamina)
 	_set_mana(max_mana)
 	amber.refill()
+	double_jump.restore()
 
 	visible = true
 	collision_layer = _alive_collision_layer

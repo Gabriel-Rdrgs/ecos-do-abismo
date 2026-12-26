@@ -71,6 +71,17 @@ const MAPS: Dictionary = {
 			{"scene": "res://scenes/world/vale/vale_07_mirante.tscn", "at": Vector2(24, 3), "text": "Daqui se vê a Torre do Sino.\nO mundo é menor do que parecia lá embaixo."},
 		],
 	},
+	"pantano": {
+		"flag": "mapa_pantano",
+		# não entrou no Trono do Rei nem desceu ao Canal
+		"skip": ["res://scenes/world/pantano/pantano_08_trono.tscn", "res://scenes/world/pantano/pantano_09_canal.tscn"],
+		"notes": [
+			{"scene": "res://scenes/world/pantano/pantano_01_margem.tscn", "at": Vector2(36, 4), "text": "O chão aqui respira.\nConte até nove e corra."},
+			{"scene": "res://scenes/world/pantano/pantano_03_academia.tscn", "at": Vector2(44, 6), "text": "A água da fonte é a única limpa.\nO resto virou fungo."},
+			{"scene": "res://scenes/world/pantano/pantano_04_estufas.tscn", "at": Vector2(46, 4), "text": "Uma estufa ainda tem vidro inteiro.\nDescansei ali até o chiado passar."},
+			{"scene": "res://scenes/world/pantano/pantano_07_lagoa.tscn", "at": Vector2(14, 4), "text": "Os sapos pulam o lodo.\nEu parei antes do canal."},
+		],
+	},
 }
 
 ## A sala aparece no mapa comprado (sem ter sido visitada)?

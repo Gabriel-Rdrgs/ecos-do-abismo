@@ -241,11 +241,11 @@ Itens organizados por prioridade e área. Cada item deve ser pequeno o suficient
 - [x] Animação de saída da pausa e do inventário/mapa
 - [x] Ruínas com fundo de 6 camadas (C1b "muito longe": penhascos, o brilho do Abismo e a torre do Santuário)
 - [ ] Santuário S6: viagem do elevador da Fenda (animação) quando a Cidade Afundada e a Chave do Elevador existirem
-- [ ] Abrir as saídas fechadas do Santuário quando as áreas existirem (Pântano na S3). Cavernas na S4 ✅ (19/12), Vila na S5 ✅ (18/12)
+- [x] Abrir as saídas fechadas do Santuário quando as áreas existirem: Pântano na S3 ✅ (26/12), Cavernas na S4 ✅ (19/12), Vila na S5 ✅ (18/12)
 - [x] Inimigos da Vila Cerrada (dev, 16/12): Vagante Partido, Lanterneiro Oco e o Carrasco (`inimigos_vila.md`)
 - [ ] Vila Cerrada: layout sala a sala → salas
 - [ ] Vila: aprovar os números de `inimigos_vila.md` → prompts de arte (Partido, Lanterneiro, Carrasco) — **depois de terminar o Santuário** (dev, 16/12)
-- [ ] **Pântano: em construção no outro chat** (`feat/pantano`; dev, 23/12). As 6 propostas da revisão estão aprovadas: `docs/01_game_design/revisao_pantano.md`, nesse branch. Este chat (`master`) faz outra área ao mesmo tempo
+- [x] **Pântano da Podridão integrado na `master` (26/12):** M1–M9 jogáveis com passagem aberta pela S3 do Santuário (`santuario_03_passagem.tscn` ↔ `pantano_01_margem.tscn`), 4 inimigos comuns, elite A Primeira da Turma, chefe Rei dos Esporos, Pulo Duplo, Fragmento da Chama I, Cálamo (`mapa_pantano`), sons PA1–PA7 + voz/folha do Ivo (detalhes no fim deste arquivo)
 - [ ] **Vale dos Colossos** (este chat, `master`): layout e inimigos em `layout_vale.md` e `inimigos_vale.md`. **C1 a C7 jogáveis** (23–26/12): C1/C2 com a Passada e 19 artes do dev, C3 com o Cerco das costelas e arte do peito, os 4 inimigos comuns no jogo (Gralha, Carniceiro, Seguidor, Eco de Colosso), C4 com o Eco do Colosso Veloz em duas fases, Investida e Fragmento VI (VL1–VL10), **artes `VW1–VW2` da Investida (Machado e Lâminas) integradas na linha 22**, cristais quebráveis pela Investida (C2, K4, Alcova e Ponte Partida; `tests/vale_cristais_check.gd`), C5 Rosto de Pedra com chaminé da C2, Âncora escondida, **Gorm + Técnica Impacto** (`tests/vale_gorm_impacto_check.gd`) e **Titã Remanescente** (`tests/vale_tita_check.gd`), C6 Ombro + C7 Mirante com laje-atalho `ValeDropSlab` caindo na C1, Lasca de Eco, Fragmento de Memória na C7 e saída ligada à Ponte Partida V5 (`tests/vale_ombro_mirante_check.gd`), **elite O Sedento + Sede da Lâmina na cova da C6** (`tests/vale_sedento_check.gd`), e **Cálamo na C3 + folhas na C2 + mapa do Vale no mapa do mundo** (`data/world_map.tres` com 35 salas, `CartographerMaps`, `CalamoRoute`, loja `calamo_vale`, `tests/vale_calamo_check.gd` e `tests/world_map_check.gd`). **Prompts de todos os assets faltantes organizados** em `docs/05_ai_handoffs/prompts_assets_faltantes_vale.md`. Falta: a Escuta e o Último Eco da C3; as Três Batidas da mão, o Último Eco atrás do cristal e a Escuta da C2 (textos esperam o dev); texto dos Vestígios do Veloz e do Sedento; artes/áudios pendentes em `prompts_assets_faltantes_vale.md`. No mapa do mundo (`tools/map/mapa_mundo.json`) as salas ainda têm a numeração antiga
 
 ---
@@ -450,3 +450,21 @@ Ver `docs/05_ai_handoffs/trabalho_paralelo.md`.
 - [ ] Chat A: falas/fases da Nara (K4 + cristal do K3), Elowen etapa 4 (K6, id `elowen_espelhos`), Cálamo no K8 (`calamo_descida`) com a reação à `lira_marca_4`
 - [ ] Depois (fora desta rodada): melhoria da Garra que deixa escalar qualquer parede (dev, 17/12; onde, a decidir)
 
+
+### Pântano (`feat/pantano`)
+- [x] Layout, inimigos e proposta do Pulo Duplo (21/12)
+- [x] Revisão do dev (23/12) passada para os mapas, o `layout_pantano.md` e o `inimigos_pantano.md`, com os checklists e o alcance conferido na física de hoje — respostas do dev gravadas (seção 12)
+- [x] Prompts de arte e som (`prompts_arte_pantano.md`, seção PA do `prompts_audio.md`, 23/12) — o dev gera quando puder
+- [x] Salas M1 a M4 com a respiração, arte provisória (24/12) — **o dev joga antes de seguir**
+- [x] Textos aprovados e integrados (25/12): lápides da M1 (`pantano_margem`, col. 62) e da M3 (`pantano_academia`, col. 4), Último Eco 2 (`pantano_chamine`, chaminé da M4)
+- [x] Inimigos comuns (24/12): Fungo Cuspidor, Sapo Saltador, Aluno Enlouquecido e Folhas Soltas, com a arte do dev e sons provisórios (teste `tests/pantano_enemies_check.gd`); Fungos e Sapos já nas salas M1–M4
+- [x] A Primeira da Turma (24/12): elite na galeria da M3, com a arte do dev, sons provisórios e o prêmio (Memória Lição Decorada); teste em `tests/pantano_enemies_check.gd`
+- [x] Lore da Lição Decorada aprovada pelo dev (24/12)
+- [ ] O Rei dos Esporos (chefe, M8) e a entrada dele no `tests/boss_run_check.gd`
+- [x] Entradas de Vestígios dos 5 inimigos prontos do Pântano (25/12): textos aprovados em `fallen_memories.gd`, retratos em `assets/ui/quem_eles_foram/` e `tests/fallen_memories_check.gd` (falta o Rei quando existir)
+- [x] Salas M5 (Torre dos Alunos) e M6 (Brejo Profundo) (25/12): estreia do Aluno e das Folhas Soltas, monta-cargas travado, lápide da cripta, Escuta do dormitório, chapéus de cogumelo com pogo (`PantanoCap`), Sopro do Eco de volta à M4, parede falsa com Fragmento de Memória e cova sob névoa permanente (`pantano_cova`, só depois do Rei)
+- [x] Salas M7 (Lagoa dos Sapos) e M9 (Canal Velho) (25/12): círculo fechado (M4 → M6 → M7 → cripta da M5 → monta-cargas → M4), Cálamo na M7 com trilha desde a M6 e `mapa_pantano` (`CalamoRoute` + `CartographerMaps`), Âncora escondida atrás da parede falsa + Escuta da comporta e Lasca de Eco no túnel da grade da M9
+- [x] Pulo Duplo (`PlayerDoubleJump`, habilidade `pulo_duplo`, item `data/items/pulo_duplo.tres`, teste `tests/pulo_duplo_check.gd`) e voz do Ivo (`VN10_ivo` → `ivo_1..6.wav` no `NpcVoice`) integrados (26/12)
+- [x] Tiras animadas do Ivo (`IV2` lendo + `IV3` falando → folha 4×3 `assets/sprites/npc/ivo.png` + `IvoSheet`) integradas e documentos de prompts de áudio limpos para listar somente os faltantes (26/12)
+- [x] Sala M8 (Trono dos Esporos) + Rei dos Esporos (`PantanoRei`, `PantanoEsporo`, `pantano_auditorio_backdrop.tscn`, `fragmento_chama_1.tres`, recompensas Pulo Duplo + Fragmento I, teste `tests/pantano_rei_check.gd`) (26/12)
+- [ ] Ivo (M5) e Elowen (M3, etapas 1 e 2) + Vestígios do Rei + `boss_run_check` / visão do Pântano

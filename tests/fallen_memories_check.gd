@@ -12,6 +12,8 @@ const SCENES := {
 	"partido": "vila_partido", "lanterneiro": "vila_lanterneiro", "carrasco": "vila_carrasco", "vigilia": "vila_vigilia",
 	"golem": "cavernas_golem", "golem_espelhado": "cavernas_golem_espelhado", "eco_retido": "cavernas_eco_retido", "prisma": "cavernas_prisma",
 	"reflexo": "cavernas_reflexo", "lapidario": "cavernas_lapidario", "cristal_vivo": "cavernas_cristal_vivo",
+	"pantano_fungo": "pantano_fungo", "pantano_sapo": "pantano_sapo", "pantano_aluno": "pantano_aluno",
+	"pantano_folhas": "pantano_folhas", "pantano_primeira": "pantano_primeira",
 }
 const TAB_FALLEN := 4
 var fails := 0

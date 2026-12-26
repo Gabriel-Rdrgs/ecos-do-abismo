@@ -6,7 +6,7 @@ extends SceneTree
 ## Sem tipos do jogo que citam o GameManager (ver room_transition_check.gd).
 
 ## Só uma área: ONLY_AREA=vale godot ...
-const AREAS := ["ruinas", "santuario", "vila", "cavernas", "vale"]
+const AREAS := ["ruinas", "santuario", "vila", "cavernas", "vale", "pantano"]
 const SIDE := 80.0
 const STAY := 40.0
 const SPEED := 5 # acelera o relógio e a física juntos: cada passo da física continua com 1/60 s
@@ -70,7 +70,7 @@ func _stay(path: String, side: float) -> void:
 		await create_timer(0.1).timeout
 		left -= 0.1
 		for e: Node in current_scene.get_node("Enemies").get_children():
-			if not e is Node2D or bool(e.get("is_dead")):
+			if not e is Node2D or e.get("is_dead") == true:
 				continue
 			var d := (e as Node2D).global_position.distance_to(p.global_position)
 			if d < closest and _in_sight(e as Node2D, p):
