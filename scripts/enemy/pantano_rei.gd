@@ -4,14 +4,16 @@ class_name PantanoRei
 ## Rei dos Esporos — chefe do Pântano da Podridão (sala M8, Trono dos Esporos).
 ## Era o Reitor da academia, o primeiro a apagar a própria memória; é o pulmão do Pântano.
 ## Números e golpes: docs/01_game_design/inimigos_pantano.md (§6).
-## - Fase 1 (100% -> 50%): sentado no trono (não anda). Chuva de 3 esporos (laranja), Esporo teal (aparável,
+## - Fase 1 (100% -> 2/3): sentado no trono (não anda). Chuva de 3 esporos (laranja), Esporo teal (aparável,
 ##   devolve 1/3 da postura), Respirar (inspira 2 s -> expira 4 s de névoa no chão inteiro), Raiz segurada
 ##   (marca teal no chão, segura 0,4–1,0 s, lampejo branco 0,2 s, aparável 1/4 postura) e Sacudida (se o
 ##   jogador colar por > 1 s).
-## - Fase 2 (<= 50%): arranca as raízes (2 s invulnerável), racha o trono, levanta e anda (30 px/s).
+## - Fase 2 (<= 2/3): arranca as raízes (2 s invulnerável), racha o trono, levanta e usa a arena inteira.
 ##   Cetro segurado (0,4–1,1 s + lampejo 0,2 s, aparável 1/2 postura), Pisão + onda de esporos (laranja,
 ##   janela de 1,2 s depois), Salto até a galeria (se ficar > 1,5 s no alto), Respirar curto (3 s) e chuva
 ##   de 1 esporo entre golpes.
+## - Fase 3 (<= 1/3): anda mais rápido, a respiração dura mais, três raízes seguidas e salto pela arena.
+##   O dano não sobe: o mais forte continua 110.
 ## - Vencido: grava `rei_dos_esporos_vencido` e chama `PantanoBreath.of(self).stop()` (`pantano_respiracao_parada`),
 ##   para a música, abre o portão da arena e revela o Pulo Duplo + Fragmento da Chama I.
 
@@ -44,10 +46,13 @@ const RAIN_WEIGHT := 0.8 # 74
 const TEAL_WEIGHT := 0.8 # 74
 const SHAKE_WEIGHT := 0.6 # 55
 
-@export var walk_speed: float = 30.0
+@export var walk_speed: float = 55.0
+@export var walk_speed_p3: float = 90.0
 @export var idle_time_p1: float = 1.2
 @export var idle_time_p2: float = 0.9
-@export var phase2_ratio: float = 0.5
+@export var idle_time_p3: float = 0.55
+@export var phase2_ratio: float = 2.0 / 3.0
+@export var phase3_ratio: float = 1.0 / 3.0
 @export var phase_change_time: float = 2.0
 @export var gate_path: NodePath = NodePath("")
 @export var throne_path: NodePath = NodePath("")
@@ -64,6 +69,8 @@ const SHAKE_WEIGHT := 0.6 # 55
 var ai_state: AiState = AiState.DORMANT
 var target: Player = null
 var in_phase2: bool = false
+var in_phase3: bool = false
+var _roots_left: int = 0
 var rng := RandomNumberGenerator.new()
 
 ## Posição marcada pela Raiz segurada e se ela está ativa (para visual e hitbox).
@@ -122,7 +129,7 @@ func awaken(player: Player) -> void:
 	target = player
 	_set_gate(true)
 	_set_state(AiState.IDLE, 1.0)
-	AudioManager.play(&"pantano_inspira", global_position)
+	AudioManager.play(&"pantano_rei_despertar", global_position)
 	# a música própria do Rei ainda não existe; guardiao_1 é o tema de chefe que o AudioManager já tem
 	AudioManager.play_music(&"guardiao_1")
 	awakened.emit()
@@ -143,7 +150,8 @@ func _ai_process(delta: float) -> void:
 	if in_phase2 and ai_state == AiState.IDLE and target != null:
 		_face_target()
 		var dx := target.global_position.x - global_position.x
-		velocity.x = signf(dx) * walk_speed if absf(dx) > 48.0 else 0.0
+		var speed := walk_speed_p3 if in_phase3 else walk_speed
+		velocity.x = signf(dx) * speed if absf(dx) > 48.0 else 0.0
 	elif ai_state == AiState.JUMP_AIR:
 		velocity.x = clampf((_jump_target_x - global_position.x) * 3.5, -280.0, 280.0)
 		if is_on_floor() and velocity.y >= 0.0:
@@ -166,9 +174,11 @@ func _ai_process(delta: float) -> void:
 			else:
 				_close_time = maxf(_close_time - delta, 0.0)
 		else:
-			if target.global_position.y < global_position.y - 72.0:
+			var high := target.global_position.y < global_position.y - 72.0
+			var far := in_phase3 and absf(target.global_position.x - global_position.x) > 220.0
+			if high or far:
 				_gallery_time += delta
-				if _gallery_time >= 1.5:
+				if _gallery_time >= (1.0 if in_phase3 else 1.5):
 					_gallery_time = 0.0
 					start_jump_to_gallery()
 					return
@@ -188,8 +198,13 @@ func _ai_process(delta: float) -> void:
 				target.hurt_box.take_damage(CombatCalculator.enemy_damage(tier, threat, ROOT_WEIGHT), root_pos)
 
 func _on_health_changed(current: int, maximum: int) -> void:
-	if not in_phase2 and not is_dead and maximum > 0 and float(current) / float(maximum) <= phase2_ratio:
+	if is_dead or current <= 0 or maximum <= 0:
+		return
+	var ratio := float(current) / float(maximum)
+	if not in_phase2 and ratio <= phase2_ratio:
 		_begin_phase2()
+	elif in_phase2 and not in_phase3 and ratio <= phase3_ratio and ai_state != AiState.PHASE_CHANGE:
+		_begin_phase3()
 
 func _begin_phase2() -> void:
 	in_phase2 = true
@@ -200,8 +215,19 @@ func _begin_phase2() -> void:
 	root_active = false
 	_crack_throne()
 	_set_state(AiState.PHASE_CHANGE, phase_change_time)
-	AudioManager.play(&"pantano_expira", global_position)
+	AudioManager.play(&"pantano_rei_fase", global_position)
 	AudioManager.play_music(&"guardiao_2")
+	phase_changed.emit()
+
+func _begin_phase3() -> void:
+	in_phase3 = true
+	_disable_all_hitboxes()
+	_set_arena_mist(false)
+	root_warning = false
+	root_flashing = false
+	root_active = false
+	_set_state(AiState.PHASE_CHANGE, 1.2)
+	AudioManager.play(&"pantano_rei_fase", global_position)
 	phase_changed.emit()
 
 func _ignores_hits() -> bool:
@@ -232,7 +258,7 @@ func start_rain() -> void:
 	_face_target()
 	_last_attack = AiState.RAIN_WINDUP
 	_set_state(AiState.RAIN_WINDUP, 0.6)
-	AudioManager.play(&"pantano_fungo_aviso", global_position)
+	AudioManager.play(&"pantano_rei_incha", global_position)
 
 func start_teal_orb() -> void:
 	_face_target()
@@ -248,6 +274,8 @@ func start_breath() -> void:
 func start_root() -> void:
 	_face_target()
 	_last_attack = AiState.ROOT_HOLD
+	if _roots_left <= 0:
+		_roots_left = 3 if in_phase3 else 1
 	root_pos = target.global_position if target != null else global_position + Vector2(128.0, 0.0)
 	root_warning = true
 	root_flashing = false
@@ -272,6 +300,7 @@ func start_stomp() -> void:
 	_last_attack = AiState.STOMP_WINDUP
 	_hit_this_attack = false
 	_set_state(AiState.STOMP_WINDUP, 0.45)
+	AudioManager.play(&"pantano_rei_pisao_aviso", global_position)
 
 func start_jump_to_gallery() -> void:
 	_face_target()
@@ -290,7 +319,7 @@ func _pick_next_attack() -> void:
 			choices.append(start_rain)
 		if _last_attack != AiState.TEAL_WINDUP:
 			choices.append(start_teal_orb)
-		if _last_attack != AiState.ROOT_HOLD:
+		if _last_attack != AiState.ROOT_HOLD or in_phase3:
 			choices.append(start_root)
 		if _last_attack != AiState.BREATH_INHALE:
 			choices.append(start_breath)
@@ -306,6 +335,8 @@ func _pick_next_attack() -> void:
 			choices.append(start_breath)
 		if _last_attack != AiState.RAIN_WINDUP:
 			choices.append(start_rain)
+		if in_phase3 and _last_attack != AiState.ROOT_HOLD:
+			choices.append(start_root)
 	if choices.is_empty():
 		start_rain()
 	else:
@@ -330,13 +361,13 @@ func _on_state_timeout() -> void:
 		AiState.BREATH_INHALE:
 			_set_arena_mist(true)
 			AudioManager.play(&"pantano_expira", global_position)
-			_set_state(AiState.BREATH_EXHALE, 3.0 if in_phase2 else 4.0)
+			_set_state(AiState.BREATH_EXHALE, 4.5 if in_phase3 else (3.0 if in_phase2 else 4.0))
 		AiState.BREATH_EXHALE:
 			_set_arena_mist(false)
 			_return_idle()
 		AiState.ROOT_HOLD:
 			root_flashing = true
-			AudioManager.play(&"parry", root_pos)
+			AudioManager.play(&"pantano_rei_raiz_lampejo", root_pos)
 			_set_state(AiState.ROOT_FLASH, 0.2)
 		AiState.ROOT_FLASH:
 			root_warning = false
@@ -346,7 +377,11 @@ func _on_state_timeout() -> void:
 			_set_state(AiState.ROOT_STRIKE, 0.28)
 		AiState.ROOT_STRIKE:
 			root_active = false
-			_return_idle()
+			_roots_left -= 1
+			if _roots_left > 0 and not is_dead:
+				start_root()
+			else:
+				_return_idle()
 		AiState.SHAKE_WINDUP:
 			shake_hitbox.monitoring = true
 			_set_state(AiState.SHAKE, 0.28)
@@ -356,7 +391,7 @@ func _on_state_timeout() -> void:
 		AiState.PHASE_CHANGE:
 			_return_idle()
 		AiState.SCEPTER_HOLD:
-			AudioManager.play(&"parry", global_position)
+			AudioManager.play(&"pantano_rei_raiz_lampejo", global_position)
 			_set_state(AiState.SCEPTER_FLASH, 0.2)
 		AiState.SCEPTER_FLASH:
 			_update_scepter_side()
@@ -368,7 +403,7 @@ func _on_state_timeout() -> void:
 			_return_idle()
 		AiState.STOMP_WINDUP:
 			stomp_hitbox.monitoring = true
-			AudioManager.play(&"wall_break", global_position)
+			AudioManager.play(&"pantano_rei_pisao", global_position)
 			_set_state(AiState.STOMP_IMPACT, 0.25)
 		AiState.STOMP_IMPACT:
 			stomp_hitbox.monitoring = false
@@ -383,7 +418,12 @@ func _on_state_timeout() -> void:
 			_return_idle()
 
 func _return_idle() -> void:
-	_set_state(AiState.IDLE, idle_time_p2 if in_phase2 else idle_time_p1)
+	var idle := idle_time_p1
+	if in_phase3:
+		idle = idle_time_p3
+	elif in_phase2:
+		idle = idle_time_p2
+	_set_state(AiState.IDLE, idle)
 
 func _set_state(next: AiState, duration: float) -> void:
 	ai_state = next
@@ -486,7 +526,11 @@ func _set_gate(closed: bool) -> void:
 	if gate.has_method("set_closed"):
 		gate.call("set_closed", closed)
 	else:
-		gate.visible = closed
+		gate.visible = true
+		var sprite := gate.get_node_or_null("Sprite2D") as Sprite2D
+		if sprite != null:
+			var art := "pantano_portao.png" if closed else "pantano_portao_aberto.png"
+			sprite.texture = load("res://assets/sprites/world/pantano/" + art)
 		for c in gate.get_children():
 			if c is CollisionShape2D:
 				(c as CollisionShape2D).set_deferred("disabled", not closed)

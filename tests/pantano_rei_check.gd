@@ -52,13 +52,14 @@ func _run() -> void:
 		return
 
 	check(int(boss.get("ai_state")) == 0, "Rei começa DORMANT no trono")
-	check(not gate.visible, "antes da luta, PortaoDaArena está aberto")
+	var gate_shape: CollisionShape2D = gate.get_node("CollisionShape2D")
+	check(gate.visible and gate_shape.disabled, "antes da luta, o portão aparece aberto e sem colisão")
 	check(not pd.visible and not frag.visible, "antes da vitória, Pulo Duplo e Fragmento I ficam escondidos")
 
 	# Acorda o chefe
 	boss.call("awaken", p)
 	await physics_frame
-	check(int(boss.get("ai_state")) != 0 and gate.visible, "ao acordar, Rei sai de DORMANT e fecha o portão")
+	check(int(boss.get("ai_state")) != 0 and not gate_shape.disabled, "ao acordar, Rei sai de DORMANT e fecha o portão")
 
 	# Fase 1: esporo teal devolvido tira 1/3 da postura
 	boss.connect("teal_orb_spawned", func(o: Node) -> void: orb_ref = o)
@@ -74,25 +75,29 @@ func _run() -> void:
 		check(post_before - post_after >= 40.0 or bool(boss.get("is_stunned")),
 			"esporo teal devolvido tira 1/3 da postura do Rei (%.1f -> %.1f)" % [post_before, post_after])
 
-	# Fase 2: <= 50% de vida -> invulnerável em PHASE_CHANGE e trono rachado
+	# Fase 2: <= 2/3 de vida -> invulnerável em PHASE_CHANGE e trono rachado
 	var hb: Node = boss.get_node("HurtBox")
-	hb.call("take_damage", 700, p.global_position)
+	hb.call("take_damage", 500, p.global_position)
 	await physics_frame
-	check(bool(boss.get("in_phase2")), "a <= 50% da vida, Rei entra na Fase 2")
+	check(bool(boss.get("in_phase2")), "a <= 2/3 da vida, Rei entra na Fase 2 e usa a arena")
 	var hp_during_change: int = int(boss.get("current_hp"))
 	hb.call("take_damage", 100, p.global_position)
 	check(int(boss.get("current_hp")) == hp_during_change, "durante PHASE_CHANGE (2 s), Rei fica invulnerável")
 	check(throne.texture.resource_path.ends_with("pantano_trono_rachado.png"),
 		"na Fase 2, o trono troca para pantano_trono_rachado.png")
 
-	# Espera fim da troca de fase e derrota o Rei
-	boss.call("_set_state", 1, 0.5) # sai de PHASE_CHANGE para poder matar no teste rápido
+	# Fase 3: <= 1/3, ainda invulnerável na troca curta
+	boss.call("_set_state", 1, 0.5)
+	hb.call("take_damage", 500, p.global_position)
+	await physics_frame
+	check(bool(boss.get("in_phase3")), "a <= 1/3 da vida, Rei entra na Fase 3")
+	boss.call("_set_state", 1, 0.5)
 	hb.call("take_damage", 9999, p.global_position)
 	await physics_frame
 	check(bool(boss.get("is_dead")), "Rei morre ao zerar a vida")
 	check(bool(gm.call("has_flag", "rei_dos_esporos_vencido")), "morte grava flag rei_dos_esporos_vencido")
 	check(bool(gm.call("has_flag", "pantano_respiracao_parada")), "morte para a respiração do Pântano para sempre")
-	check(not gate.visible, "após a vitória, o portão da arena reabre")
+	check(gate_shape.disabled, "após a vitória, o portão da arena reabre")
 
 	# Recompensa aparece após reveal_delay
 	await create_timer(2.4).timeout

@@ -14,6 +14,7 @@ const SCENES := {
 	"reflexo": "cavernas_reflexo", "lapidario": "cavernas_lapidario", "cristal_vivo": "cavernas_cristal_vivo",
 	"pantano_fungo": "pantano_fungo", "pantano_sapo": "pantano_sapo", "pantano_aluno": "pantano_aluno",
 	"pantano_folhas": "pantano_folhas", "pantano_primeira": "pantano_primeira",
+	"pantano_rei": "pantano_rei",
 }
 const TAB_FALLEN := 4
 var fails := 0

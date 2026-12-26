@@ -165,6 +165,14 @@ const ALL: Dictionary = {
 		"words2": "No fim da prova perguntei o que vinha depois. A sala já estava vazia.",
 		"tip2": "Abaixo da metade da vida ela larga o livro, perde o contra-ataque e tropeça depois do avanço.",
 	},
+	"pantano_rei": {
+		"name": "Rei dos Esporos", "area": "pantano", "defeated": "rei_dos_esporos_vencido",
+		"words": "Fui o primeiro a tirar de mim o que não queria lembrar. Os outros copiaram o reitor.",
+		"tip": "No trono, devolva o esporo teal. De pé, apare o cetro no lampejo e pule a onda do pisão.",
+		"goal": {"kind": "flag", "flag": "rei_dos_esporos_vencido", "text": "Vença o Rei dos Esporos."},
+		"words2": "O brejo respirava comigo. Quando eu parei, a água também parou de subir.",
+		"tip2": "A partir de dois terços ele anda pela arena. Abaixo de um terço, três raízes seguem o mesmo lampejo.",
+	},
 }
 const AREAS: Dictionary = {
 	"ruinas": "Ruínas Cinzentas",

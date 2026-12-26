@@ -437,6 +437,16 @@ const SOUNDS: Dictionary = {
 	&"pantano_primeira_tropeca": { "files": ["land_heavy"], "volume": -8.0, "pitch": 0.15 },
 	&"pantano_primeira_death": { "files": ["rec_oco_death_1", "rec_oco_death_2"], "volume": -3.0, "pitch": 0.0 },
 	&"pantano_rei_death": { "files": ["ia_ability_get"], "volume": -2.0, "pitch": 0.0 },
+	# ids próprios do Rei: até os WAV PA-R chegarem, o arquivo é um som que já existe
+	&"pantano_rei_despertar": { "files": ["ia_pantano_inspira"], "volume": -6.0, "pitch": 0.02 },
+	&"pantano_rei_incha": { "files": ["rec_lanterneiro_windup_1", "rec_lanterneiro_windup_2"], "volume": -6.0, "pitch": 0.04 },
+	&"pantano_rei_raiz_lampejo": { "files": ["ia_parry"], "volume": -4.0, "pitch": 0.02 },
+	&"pantano_rei_pisao_aviso": { "files": ["rec_golem_windup_1"], "volume": -5.0, "pitch": 0.04 },
+	&"pantano_rei_pisao": { "files": ["wall_break"], "volume": -3.0, "pitch": 0.03 },
+	&"pantano_rei_fase": { "files": ["ia_pantano_expira"], "volume": -6.0, "pitch": 0.02 },
+	&"pantano_libelula_aviso": { "files": ["rec_moth_windup_1", "rec_moth_windup_2"], "volume": -7.0, "pitch": 0.12 },
+	&"pantano_libelula_mergulho": { "files": ["rec_moth_dive_1", "rec_moth_dive_2"], "volume": -6.0, "pitch": 0.1 },
+	&"pantano_libelula_death": { "files": ["rec_moth_death_1", "rec_moth_death_2"], "volume": -5.0, "pitch": 0.08 },
 }
 
 var _streams: Dictionary = {} # id -> Array[AudioStream]
