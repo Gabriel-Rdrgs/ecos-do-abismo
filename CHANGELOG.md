@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### Pântano: a luta do Rei deixa de ficar muda (26/12)
+- A luta chamava `boss_guardiao`, que não existe: a música da área saía e nenhuma entrava. Até a faixa própria chegar, a fase 1 usa `guardiao_1` e a fase 2 usa `guardiao_2`. Na morte, a música da área volta.
+- `AudioManager` não tem `stop_music`: a morte agora chama `resume_area_music`.
+
 ### Pântano: câmera da cova, Sapo fora do toco, peças no chão e véu das paredes falsas (26/12)
 - **M6:** a câmera desce até a cova (`limit_bottom` 571); o Sapo do toco de espera foi para o chão (col. 30); a parede falsa do Fragmento ganhou `secret_rect`.
 - **M7 e M9:** cogumelos e juncos que estavam 34 px dentro da pedra voltaram ao topo do chão.

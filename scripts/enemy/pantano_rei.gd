@@ -123,7 +123,8 @@ func awaken(player: Player) -> void:
 	_set_gate(true)
 	_set_state(AiState.IDLE, 1.0)
 	AudioManager.play(&"pantano_inspira", global_position)
-	AudioManager.play_music(&"boss_guardiao")
+	# a música própria do Rei ainda não existe; guardiao_1 é o tema de chefe que o AudioManager já tem
+	AudioManager.play_music(&"guardiao_1")
 	awakened.emit()
 
 func _ai_process(delta: float) -> void:
@@ -200,6 +201,7 @@ func _begin_phase2() -> void:
 	_crack_throne()
 	_set_state(AiState.PHASE_CHANGE, phase_change_time)
 	AudioManager.play(&"pantano_expira", global_position)
+	AudioManager.play_music(&"guardiao_2")
 	phase_changed.emit()
 
 func _ignores_hits() -> bool:
@@ -518,5 +520,5 @@ func _on_died() -> void:
 		GameManager.set_flag(PantanoBreath.STOP_FLAG)
 	_set_gate(false)
 	_crack_throne()
-	AudioManager.stop_music()
+	AudioManager.resume_area_music(1.5)
 	super._on_died()
