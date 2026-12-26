@@ -5,9 +5,12 @@ class_name PantanoCuspe
 ## tocar: no player (dano `damage`) ou no cenário. Onde estoura, deixa uma poça de esporos no chão logo abaixo
 ## (PantanoNuvem). Esporo amarelo-esverdeado com borda LARANJA: não dá para aparar (HurtBox.take_damage direto).
 ## Monta a própria forma em _ready (crie com `PantanoCuspe.new()` e chame `launch`).
-## Layer 32 (ataque inimigo) / Mask 4 + 16 (HurtBox do player e cenário). Desenho em código.
+## Layer 32 (ataque inimigo) / Mask 4 + 16 (HurtBox do player e cenário). Desenho: `pantano_cuspe.png`; sem o arquivo, círculos em código.
 
 const RADIUS := 6.0
+const ART := "res://assets/sprites/enemy/pantano_cuspe.png"
+static var _art: Texture2D
+static var _art_tried := false
 ## Até onde procura chão embaixo do estouro (px), e de quanto acima o raio sai (o estouro já entrou no chão).
 const FLOOR_SEARCH := 160.0
 const FLOOR_LIFT := 24.0
@@ -93,6 +96,16 @@ func _pop() -> void:
 	queue_free()
 
 func _draw() -> void:
+	if not _art_tried:
+		_art_tried = true
+		if ResourceLoader.exists(ART):
+			_art = load(ART) as Texture2D
+	if _art != null:
+		var ang := velocity.angle() if velocity.length() > 1.0 else 0.0
+		draw_set_transform(Vector2.ZERO, ang, Vector2.ONE)
+		draw_texture_rect(_art, Rect2(Vector2(-10, -8), Vector2(20, 16)), false)
+		draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
+		return
 	var wob := sin(_age * 30.0) * 0.6
 	draw_circle(Vector2.ZERO, RADIUS + 2.5, Color(RIM, 0.35))
 	draw_circle(Vector2.ZERO, RADIUS + 1.0 + wob, RIM)

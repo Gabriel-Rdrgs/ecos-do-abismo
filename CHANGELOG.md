@@ -2,6 +2,11 @@
 
 ## [Unreleased]
 
+### Pântano: arte da Libélula, do cuspe e da poça (26/12)
+- A Libélula do Brejo deixa a silhueta de código: folha com voo, aviso (borda laranja), mergulho e morte. O cuspe do Fungo e a poça de esporos também ganham desenho; sem o arquivo, o código antigo continua.
+- Ela entra nos Vestígios, com retrato. O monta-cargas da Torre já saía no salão; o teste da sala continua conferindo isso.
+- Os sons próprios (PA-B1–B3, Rei, elite e os outros inimigos) seguem na reserva: o ElevenLabs pede a conta Google, e esta máquina ainda não está logada.
+
 ### Pântano: o monta-cargas da Torre deixa sair no salão (26/12)
 - Embaixo, a parede esquerda do poço fechava a saída: quem descia ficava preso na plataforma, e ela só volta depois que o player sai. A parede abre nas duas linhas acima do chão do salão, na altura do corpo.
 - Teste: `tests/pantano_rooms_check.gd` desce o monta-cargas e confere que dá para andar até o salão.

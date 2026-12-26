@@ -2,7 +2,7 @@
 
 O que já chegou não está aqui. Um bloco = uma imagem: copie o bloco inteiro e cole. Salve em `assets/source/pantano/` com o nome do título e avise.
 
-A Libélula do Brejo já está no jogo com desenho de código. Quando a folha chegar, o visual passa a usá-la.
+A folha da Libélula, o cuspe e a poça já estão no jogo (`assets/sprites/enemy/pantano_libelula.png`, `pantano_cuspe.png`, `assets/sprites/world/pantano/pantano_poca.png`). Os blocos abaixo ficam só se for preciso gerar de novo.
 
 ## LB1. `pantano_libelula_referencia.png`
 

@@ -11,6 +11,7 @@ const CASES := {
 	"aluno": ["pantano_01_margem", Vector2(1290, 459), 2.0, 16, 6, "res://scenes/enemy/pantano_aluno.tscn", Vector2(1180, 459)],
 	"folhas": ["pantano_01_margem", Vector2(1290, 459), 2.0, 16, 6, "res://scenes/enemy/pantano_folhas.tscn", Vector2(1160, 459)],
 	"primeira": ["pantano_03_academia", Vector2(330, 331), 1.6, 24, 7],
+	"libelula": ["pantano_02_charco", Vector2(980, 523), 2.0, 10, 8],
 }
 
 var _case: Array
@@ -34,8 +35,9 @@ func _initialize() -> void:
 func _process(_delta: float) -> bool:
 	_frames += 1
 	var player := _room.find_child("Player", true, false) as CharacterBody2D
-	if player != null and _frames < 20:
+	if player != null:
 		player.global_position = _case[1]
+		player.velocity = Vector2.ZERO
 	var cam := root.get_viewport().get_camera_2d()
 	if cam != null:
 		cam.zoom = Vector2.ONE * float(_case[2])

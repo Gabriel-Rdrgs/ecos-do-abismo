@@ -29,6 +29,7 @@ PORTRAITS = {
     "pantano_folhas": ("pantano_folhas_sheet", (64, 58), 0, 1, 1.0),
     "pantano_primeira": ("pantano_primeira_sheet", (176, 152), 0, 0, 0.65),
     "pantano_rei": ("pantano_rei_sheet", (224, 224), 0, 1, 0.7),
+    "pantano_libelula": ("pantano_libelula", (192, 112), 0, 0, 1.0),
 }
 
 

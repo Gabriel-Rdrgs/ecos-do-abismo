@@ -165,6 +165,14 @@ const ALL: Dictionary = {
 		"words2": "No fim da prova perguntei o que vinha depois. A sala já estava vazia.",
 		"tip2": "Abaixo da metade da vida ela larga o livro, perde o contra-ataque e tropeça depois do avanço.",
 	},
+	"pantano_libelula": {
+		"name": "Libélula do Brejo", "area": "pantano",
+		"words": "Asas de vidro molhado. O brejo me inchou, e eu só sei cair em cima do que se mexe.",
+		"tip": "As asas param e a borda fica laranja: saia da linha. O mergulho não se apara. No ar, o golpe para cima acerta.",
+		"goal": {"kind": "defeat", "amount": 9, "text": "Derrote 9 Libélulas do Brejo."},
+		"words2": "Eu não fui aluno. Só bebi a água onde eles jogaram o que não queriam lembrar.",
+		"tip2": "Depois do mergulho ela sobe devagar. É a hora de bater, antes que as asas voltem a zumbir.",
+	},
 	"pantano_rei": {
 		"name": "Rei dos Esporos", "area": "pantano", "defeated": "rei_dos_esporos_vencido",
 		"words": "Fui o primeiro a tirar de mim o que não queria lembrar. Os outros copiaram o reitor.",

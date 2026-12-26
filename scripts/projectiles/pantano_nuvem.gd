@@ -5,11 +5,15 @@ class_name PantanoNuvem
 ## 20 px de altura, dura `duration` s e dói `damage` por tique, a cada `tick_time` s, enquanto o jogador está
 ## dentro (não existe "envenenado": saiu, parou). A origem é o ponto do chão. Esporo amarelo-esverdeado com borda
 ## laranja: zona, não se apara. Monta a própria forma em _ready. Layer 32 / Mask 4 (HurtBox do player).
+## Desenho: `pantano_poca.png`; sem o arquivo, a mancha em código. Os esporos que sobem continuam em código.
 
 const HEIGHT := 20.0
 const SPORE := Color(0.72, 0.78, 0.32)
 const RIM := Color(1.0, 0.56, 0.2)
 const FADE_TIME := 0.4
+const ART := "res://assets/sprites/world/pantano/pantano_poca.png"
+static var _art: Texture2D
+static var _art_tried := false
 
 var damage: int = 22
 var duration: float = 2.0
@@ -76,10 +80,17 @@ func _process(delta: float) -> void:
 func _draw() -> void:
 	var grow := clampf(_time / 0.15, 0.0, 1.0)
 	var half := width * 0.5 * grow
-	# mancha no chão, borda laranja
-	draw_colored_polygon(PackedVector2Array([Vector2(-half, 0), Vector2(-half * 0.8, -3), Vector2(half * 0.8, -3),
-		Vector2(half, 0), Vector2(half * 0.8, 2), Vector2(-half * 0.8, 2)]), Color(SPORE.darkened(0.3), 0.85))
-	draw_line(Vector2(-half, 0), Vector2(half, 0), Color(RIM, 0.7), 1.5)
+	if not _art_tried:
+		_art_tried = true
+		if ResourceLoader.exists(ART):
+			_art = load(ART) as Texture2D
+	if _art != null:
+		draw_texture_rect(_art, Rect2(Vector2(-half, -16.0 * grow), Vector2(half * 2.0, 22.0 * grow)), false)
+	else:
+		# mancha no chão, borda laranja
+		draw_colored_polygon(PackedVector2Array([Vector2(-half, 0), Vector2(-half * 0.8, -3), Vector2(half * 0.8, -3),
+			Vector2(half, 0), Vector2(half * 0.8, 2), Vector2(-half * 0.8, 2)]), Color(SPORE.darkened(0.3), 0.85))
+		draw_line(Vector2(-half, 0), Vector2(half, 0), Color(RIM, 0.7), 1.5)
 	# nuvem baixa que borbulha
 	for p in _puffs:
 		var rise := fmod(_time * 0.8 + p.y, 1.0)

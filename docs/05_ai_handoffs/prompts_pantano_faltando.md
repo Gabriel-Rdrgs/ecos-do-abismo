@@ -7,6 +7,8 @@
 
 ## 1. Assets Visuais — **0 faltando (100% concluído)**
 
+A Libélula do Brejo, o cuspe e a poça de esporos também já estão integrados (26/12).
+
 Todas as artes do Pântano já foram entregues e integradas no repositório:
 - Terreno, franjas, lodo, boca de névoa, chapéu de cogumelo, anéis do Pulo Duplo, grade do canal (`assets/sprites/world/pantano/`).
 - Fundos externos (C0–C5) e internos (CI1–CI4), peças de cenário e decorações.
@@ -30,6 +32,7 @@ Todos os prompts restantes (já com duração exata) estão limpos na seção **
 | **3. Polimento** | **Sapo Saltador** | **PA-S1** até **PA-S5** | `assets/source/audio_ia/efeitos/pantano/` |
 | **3. Polimento** | **Aluno Enlouquecido** | **PA-A1** até **PA-A5** | `assets/source/audio_ia/efeitos/pantano/` |
 | **3. Polimento** | **Folhas Soltas** | **PA-L1** até **PA-L4** | `assets/source/audio_ia/efeitos/pantano/` |
+| **3. Polimento** | **Libélula do Brejo** | **PA-B1** até **PA-B3** | `assets/source/audio_ia/efeitos/pantano/` |
 
 ---
 

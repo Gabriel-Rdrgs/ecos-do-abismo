@@ -5,7 +5,7 @@ class_name PantanoLibelula
 ## Comum da F2: mergulho 77 (peso 1,0). Aviso: as asas param 0,5 s, brilho laranja, som próprio.
 ## O mergulho não se apara: sair da linha. No ar, o golpe de cima (pogo) acerta.
 ## Primeiro encontro: uma só, no Charco (M2), à vista antes de chegar perto.
-## Visual: PantanoLibelulaVisuals (desenho de código até a folha chegar).
+## Visual: PantanoLibelulaVisuals (folha `pantano_libelula.png`; sem ela, silhueta em código).
 
 signal ai_state_changed(state: AiState)
 
