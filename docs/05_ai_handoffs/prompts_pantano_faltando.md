@@ -1,11 +1,12 @@
 # Pântano da Podridão — Inventário Consolidado de Prompts de Assets Faltantes
 
-> **Branch:** `feat/pantano` · **Atualizado em:** 25/12/2026
-> Documento central que reúne **tudo o que ainda falta gerar** para o Pântano, separado por **Visual**, **Áudio (Efeitos e Música)** e **Vídeo / Cutscene**.
+> **Branch:** `feat/pantano` · **Atualizado em:** 26/12/2026
+> Documento central que reúne **tudo o que ainda falta gerar** para o Pântano, separado por **Visual**, **Áudio (Efeitos, Voz e Música)** e **Vídeo / Cutscene**.
 >
-> **Regras de ouro:**
-> - Prompts de **arte/vídeo** sempre em **inglês**, na paleta do Pântano (cinzas frios, verde-musgo podre, turfa escura, acento teal espectral para eco e laranja para perigo).
-> - Prompts de **som** sempre com a **duração no título e no fim** (ex.: `0.6 seconds.`).
+> **Como usar:**
+> - **Todos os prompts abaixo já trazem o Style Guide completo embutido** — basta copiar o bloco inteiro e colar na IA geradora.
+> - Quando um prompt pedir **imagens de referência**, use os links diretos do GitHub (`Ver no GitHub` / `Baixar direto`) logo acima do bloco.
+> - Todo prompt de **som** já termina com a duração exata.
 
 ---
 
@@ -18,57 +19,114 @@
 | Peças de cenário e decorações | **Concluído (0 faltando)** | `assets/source/pantano/` | Trono e Portão da arena esperam M8. |
 | Inimigos comuns (4) e Elite (Primeira da Turma) | **Concluído (0 faltando)** | `assets/source/pantano/` | Todos no jogo com folhas processadas e retratos de Vestígios. |
 | Chefe (Rei dos Esporos) + Coroa + Pulo Duplo (3 armas) | **Concluído (0 faltando)** | `assets/source/pantano/` | Brutos entregues; serão processados na etapa da M8 + Pulo Duplo. |
-| **NPC Ivo** (retrato/sprite sentado na sala de aula da M5) | **Pendente (etapa NPCs)** | `assets/source/pantano/pantano_ivo.png` | Prompt pronto abaixo para gerar quando for fazer o Ivo. |
+| **NPC Ivo** (sprite sentado na sala de aula da M5) | **Pendente (etapa NPCs)** | `assets/source/pantano/pantano_ivo.png` | Prompt completo com Style Guide + referências abaixo. |
 
-### Prompt Visual Pendente — IV1. `pantano_ivo.png` (NPC Ivo sentado na carteira da M5)
-> **Onde salvar:** `assets/source/pantano/pantano_ivo.png`
-> **Fundo:** sólido magenta `#FF00FF` para recorte limpo.
+---
+
+### IV1. `pantano_ivo.png` — NPC Ivo sentado na sala de aula da M5
+* **Onde salvar:** `assets/source/pantano/pantano_ivo.png`
+* **Anexar estas imagens de referência (clique para abrir ou baixar direto pelo GitHub):**
+  1. **Elowen (proporção e traço de NPC do jogo):** [Ver no GitHub](https://github.com/Gabriel-Rdrgs/ecos-do-abismo/blob/feat/pantano/assets/source/elowen/elowen_referencia.jpg) · [Baixar direto](https://raw.githubusercontent.com/Gabriel-Rdrgs/ecos-do-abismo/feat/pantano/assets/source/elowen/elowen_referencia.jpg)
+  2. **Liriel (estilo e escala de NPC):** [Ver no GitHub](https://github.com/Gabriel-Rdrgs/ecos-do-abismo/blob/feat/pantano/assets/sprites/npc/liriel.png) · [Baixar direto](https://raw.githubusercontent.com/Gabriel-Rdrgs/ecos-do-abismo/feat/pantano/assets/sprites/npc/liriel.png)
+  3. **Aluno Enlouquecido (manto da academia do Pântano):** [Ver no GitHub](https://github.com/Gabriel-Rdrgs/ecos-do-abismo/blob/feat/pantano/assets/source/pantano/pantano_aluno_referencia.png) · [Baixar direto](https://raw.githubusercontent.com/Gabriel-Rdrgs/ecos-do-abismo/feat/pantano/assets/source/pantano/pantano_aluno_referencia.png)
+  4. **Carteira da academia (móvel onde ele está sentado):** [Ver no GitHub](https://github.com/Gabriel-Rdrgs/ecos-do-abismo/blob/feat/pantano/assets/sprites/world/pantano/pantano_carteira.png) · [Baixar direto](https://raw.githubusercontent.com/Gabriel-Rdrgs/ecos-do-abismo/feat/pantano/assets/sprites/world/pantano/pantano_carteira.png)
 
 ```text
-2D dark hand-painted gothic metroidvania character sprite, side view facing right, full body seated on a weathered wooden academy desk. An older melancholic scholar oracle named Ivo in a tattered faded charcoal-grey and moss-stained student robe, thin hunched posture, holding an open damp notebook on his lap and a worn stylus in one hand, small pale lichen growing gently on his shoulder, dim hooded face with tired calm eyes, no bright neon, muted cold grey, rotten olive moss, aged off-white paper and tarnished bronze palette, crisp silhouette readable at 64px game height, solid flat magenta background #FF00FF, no ground shadow, no text.
+STYLE GUIDE — "Ecos do Abismo", a 2D side-scrolling dark fantasy metroidvania. Area: THE ROTTING MARSH, a drowned academy of Oracles sunk into a bog, where young Oracles learned to edit memories and the most devoted tried it on themselves: where a memory was taken out, fungus grew.
+Mood: stifling and pitiful: everything is damp, slow and half alive, and every monster was a student who wanted to get it right. Ruin, melancholy, mystery. NOT clean medieval fantasy, NOT cartoonish, NOT anime, NOT a cute mushroom forest.
+Rendering: stylized hand-painted 2D game art, crisp readable silhouette, soft cel-like shading, subtle texture, clean edges suitable for a game sprite. No photorealism, no 3D render look.
+Palette (base): desaturated moss-olive and peat brown (the dominant color of the area), cold grey academy stone, faded black, aged off-white paper and robes, worn gold only on old fittings. Accents only where asked: a sickly pale yellow-green for spores, spectral TEAL for echoes and parryable attacks, igneous ORANGE only for attacks that cannot be parried.
+Lighting: neutral, even, from upper left.
+Readability over detail. The silhouette must read clearly at small size in pure side view.
+
+MATCH THE ATTACHED REFERENCES: keep the exact NPC art style, line weight, shading and proportions of Elowen and Liriel, wearing the same faded Oracle academy robe design as the attached Maddened Student, seated at the same weathered wooden desk from the attached desk reference.
+
+THE CHARACTER: Ivo, an older melancholic scholar Oracle who stayed behind in the flooded classroom repeating the same lesson. Thin hunched posture, wearing a tattered charcoal-grey and moss-stained academy student robe with small pale lichen growing gently on his shoulder, dim hooded face with tired calm eyes (still lucid, not monstrous). He sits in pure side view facing right at the weathered wooden academy desk, holding an open damp off-white notebook in one hand and a worn metal scribe stylus in the other, head tilted down toward the page.
+
+Framing: single full-body standing/seated character + desk prop, centered with comfortable margin, readable at 64px game height. Flat solid magenta (#FF00FF) background. No ground shadow, no text, no frame numbers, no motion lines, no sparks or effects (the game draws its own).
 ```
 
 ---
 
-## 2. Assets Sonoros (Efeitos PA + Música M7)
+## 2. Assets Sonoros (Efeitos PA, Voz e Música M7)
 
-Todos os IDs `pantano_*` já estão ligados no `AudioManager` com **sons provisórios/emprestados**. Conforme você gerar os arquivos abaixo, salve em `assets/source/audio_ia/efeitos/pantano/` (efeitos) e `assets/source/audio_ia/musica/` (música M7) para trocarmos apenas a fonte no `AudioManager`.
+Todos os IDs `pantano_*` já estão ligados no `AudioManager` com **sons provisórios/emprestados**. Conforme você gerar os arquivos abaixo, salve em `assets/source/audio_ia/efeitos/pantano/` (efeitos), `assets/source/audio_ia/vozes/` (voz do Ivo) e `assets/source/audio_ia/musica/` (música M7).
 
-> **Prompts detalhados completos (com parâmetros de força):** ver também `docs/05_ai_handoffs/prompts_audio.md` (seção **PA**, a partir da linha 852).
+> **Lista completa de inimigos e chefe (PA-F, PA-S, PA-A, PA-L, PA-P, PA-R e música M7):** [Abrir `prompts_audio.md` (seção PA) no GitHub](https://github.com/Gabriel-Rdrgs/ecos-do-abismo/blob/feat/pantano/docs/05_ai_handoffs/prompts_audio.md)
 
-### 2.1 Área e Ambiente (PA1–PA7)
+### 2.1 Área e Ambiente (PA1–PA7) — Style Guide Sonoro embutido em cada bloco
 
-| ID | Arquivo alvo | Duração | Status |
-|---|---|---|---|
-| `pantano_inspira` | `PA1_pantano_inspira` | 2.0 s | Provisório (`cine_whoosh`) |
-| `pantano_expira` | `PA2_pantano_expira` | 4.0 s | Provisório (`cine_rumble`) |
-| `pantano_mud` | `PA3_pantano_lodo` | 0.8 s | Provisório (`rec_rubble`) |
-| `pantano_cap` | `PA4_pantano_chapeu` | 0.5 s | Provisório (`pogo_soft`) |
-| `pantano_aneis` | `PA5_pantano_aneis` | 1.2 s | Aguardando Pulo Duplo |
-| `pantano_lift` | `PA6_pantano_monta_cargas` | 2.5 s | Provisório (elevador padrão) |
-| Loop ambiente | `PA7_pantano_leito` | 20.0 s (loop) | Provisório (vento + gotas) |
+| ID | Arquivo alvo | Duração | Força | Status |
+|---|---|---|---|---|
+| `pantano_inspira` | `PA1_pantano_inspira` | 2,0 s | 0,6 | Provisório (`cine_whoosh`) |
+| `pantano_expira` | `PA2_pantano_expira` | 4,0 s | 0,6 | Provisório (`cine_rumble`) |
+| `pantano_mud` | `PA3_pantano_lodo` | 0,8 s | 0,7 | Provisório (`rec_rubble`) |
+| `pantano_cap` | `PA4_pantano_chapeu` | 0,5 s | 0,7 | Provisório (`pogo_soft`) |
+| `pantano_aneis` | `PA5_pantano_aneis` | 1,2 s | 0,5 | Aguardando Pulo Duplo |
+| `pantano_lift` | `PA6_pantano_monta_cargas` | 2,5 s | 0,7 | Provisório (elevador padrão) |
+| Loop ambiente | `PA7_pantano_leito` | 20,0 s (laço) | 0,5 | Provisório (vento + gotas) |
 
-* **PA1 — Respiração: Inspira (2.0 s):**
-  `Deep hollow subterranean inhale through damp stone vents, distant wet air pulling inward across a fungal swamp, ominous low resonance, dark atmospheric foley, no music, 2.0 seconds.`
-* **PA2 — Respiração: Expira (4.0 s):**
-  `Heavy wet exhale of spore mist hissing out of mossy stone floor vents, low damp rumble fading into soft bubbling haze, dark gothic swamp foley, no music, 4.0 seconds.`
-* **PA3 — Lodo Podre (0.8 s):**
-  `Thick heavy mud splash and wet suction squelch as a body sinks into rotten bog mire, dark organic foley, no cartoon sound, 0.8 seconds.`
-* **PA4 — Chapéu de Cogumelo / Pogo (0.5 s):**
-  `Elastic hollow damp mushroom cap bounce with a soft woody thump and light spore puff when struck by a blade, organic dark fantasy foley, 0.5 seconds.`
+#### PA1. `PA1_pantano_inspira` · id `pantano_inspira` · **2,0 s** · força 0,6
+```text
+AUDIO STYLE GUIDE — "Ecos do Abismo" (dark gothic 2D metroidvania, Rotting Marsh). Physical organic foley: damp stone, mud, wet wood, hollow fungal resonance. Melancholic, grounded, no video-game beeps, no cartoon sounds, no sci-fi synths, no music, no voice.
+SOUND: Deep hollow subterranean inhale through damp mossy stone vents, distant wet air pulling inward across a fungal swamp, ominous low resonance, dark atmospheric foley. 2.0 seconds.
+```
 
-### 2.2 Inimigos Comuns e Elite (PA-F, PA-S, PA-A, PA-L, PA-P)
-* **Status:** Todos os 27 IDs de inimigos já estão ativos no `AudioManager` com sons emprestados. Os prompts completos de cada golpe (Fungo, Sapo, Aluno, Folhas Soltas e Primeira da Turma) estão organizados na seção **PA** de `docs/05_ai_handoffs/prompts_audio.md` — todos terminam com a duração exata.
+#### PA2. `PA2_pantano_expira` · id `pantano_expira` · **4,0 s** · força 0,6
+```text
+AUDIO STYLE GUIDE — "Ecos do Abismo" (dark gothic 2D metroidvania, Rotting Marsh). Physical organic foley: damp stone, mud, wet wood, hollow fungal resonance. Melancholic, grounded, no video-game beeps, no cartoon sounds, no sci-fi synths, no music, no voice.
+SOUND: Heavy wet exhale of spore mist hissing out of mossy stone floor vents, low damp rumble fading into soft bubbling haze, dark gothic swamp foley. 4.0 seconds.
+```
 
-### 2.3 Chefe: Rei dos Esporos — Música M7 (2 fases) e Efeitos (PA-R)
+#### PA3. `PA3_pantano_lodo` · id `pantano_mud` · **0,8 s** · força 0,7
+```text
+AUDIO STYLE GUIDE — "Ecos do Abismo" (dark gothic 2D metroidvania, Rotting Marsh). Physical organic foley: damp stone, mud, wet wood, hollow fungal resonance. Melancholic, grounded, no video-game beeps, no cartoon sounds, no sci-fi synths, no music, no voice.
+SOUND: A body plunging into thick toxic bog sludge: a heavy wet slap, a sucking gulp, angry bubbles bursting with a faint acid sizzle. Close, dry. 0.8 seconds.
+```
+
+#### PA4. `PA4_pantano_chapeu` · id `pantano_cap` · **0,5 s** · força 0,7
+```text
+AUDIO STYLE GUIDE — "Ecos do Abismo" (dark gothic 2D metroidvania, Rotting Marsh). Physical organic foley: damp stone, mud, wet wood, hollow fungal resonance. Melancholic, grounded, no video-game beeps, no cartoon sounds, no sci-fi synths, no music, no voice.
+SOUND: A boot bouncing off a big springy mushroom cap: a soft rubbery thump, a short elastic wobble, a puff of spores. Close, dry, light. No cartoon boing. 0.5 seconds.
+```
+
+#### PA5. `PA5_pantano_aneis` · id `pantano_aneis` · **1,2 s** · força 0,5
+```text
+AUDIO STYLE GUIDE — "Ecos do Abismo" (dark gothic 2D metroidvania, Rotting Marsh). Physical organic foley + spectral echo resonance (soft glass bell echoing faintly). Melancholic, grounded, no video-game beeps, no music, no voice.
+SOUND: Two soft glowing mushroom rings humming one after the other, the second a little higher: a faint airy glass tone echoing twice, damp and gentle. Very quiet. 1.2 seconds.
+```
+
+#### PA6. `PA6_pantano_monta_cargas` · id `pantano_lift` · **2,5 s** · força 0,7
+```text
+AUDIO STYLE GUIDE — "Ecos do Abismo" (dark gothic 2D metroidvania, Rotting Marsh). Physical organic foley: rusty iron, old chains, wet creaking timber. Melancholic, grounded, no video-game beeps, no music, no voice.
+SOUND: A rusty iron lever forced down, a jammed chain snapping free, then a heavy wooden lift rattling down a damp stone tower shaft on old chains, creaking. 2.5 seconds.
+```
+
+#### PA7. `PA7_pantano_leito` · loop da área · **20,0 s** (**ligar opção Loop**) · força 0,5
+```text
+AUDIO STYLE GUIDE — "Ecos do Abismo" (dark gothic 2D metroidvania, Rotting Marsh). Physical organic ambient bed: damp stillness, slow water, wet wood, subtle bog life. Melancholic, grounded, no music, no voice.
+SOUND: Still swamp at dusk, seamless loop: slow bubbles rising in thick water, distant frogs, insects buzzing low, a drip from leaves, a far creak of wet wood. Calm, heavy, humid. 20.0 seconds.
+```
+
+---
+
+### 2.2 Voz do NPC Ivo (Voice Design — ElevenLabs)
+* **Onde salvar:** `assets/source/audio_ia/vozes/VN9_ivo.mp3` (ou `.wav`)
+* **Referência de tom (vozes já aprovadas no GitHub):**
+  * [Elowen (`VN2_elowen.mp3`)](https://github.com/Gabriel-Rdrgs/ecos-do-abismo/blob/feat/pantano/assets/source/audio_ia/vozes/VN2_elowen.mp3) · [Cálamo (`VN3_calamo.mp3`)](https://github.com/Gabriel-Rdrgs/ecos-do-abismo/blob/feat/pantano/assets/source/audio_ia/vozes/VN3_calamo.mp3)
+
+#### VOZ_ivo · **12,0 s**
+```text
+VOICE STYLE GUIDE — "Ecos do Abismo" (dark gothic 2D metroidvania). Not dubbing: short murmurs in a calm invented language with no recognizable real words, matching the hushed melancholic tone of Elowen and Cálamo. Quiet, natural, no music, no sound effects.
+VOICE: Quiet tired middle-aged male scholar murmuring six short unintelligible softly-spoken phrases in a calm invented language, dry raspy voice of someone reading alone in a damp library, brief pauses between phrases, melancholic, no real words, no music. 12.0 seconds.
+```
+
+---
+
+### 2.3 Inimigos, Chefe (PA-F..PA-R) e Música do Rei (M7)
 * **Música da área (M5 — "Beneath the Dripping Bough"):** **Concluída e no jogo.**
-* **Música do chefe (M7 — Rei dos Esporos):** **Faltando gerar** (prompt completo em `docs/05_ai_handoffs/prompts_audio.md`, seção PA-M7 — 2 fases no mesmo tom e andamento: fase 1 lenta e litúrgica no trono; fase 2 pesada e opressiva quando ele levanta).
-* **Efeitos do Rei (PA-R):** prompts completos em `docs/05_ai_handoffs/prompts_audio.md` (seção PA-R: inchar, chuva, esporo teal, raiz + lampejo, cetro, pisão, troca de fase e morte).
-
-### 2.4 Voz do NPC Ivo (Voice Design — ElevenLabs)
-* **Status:** **Faltando gerar** (1 geração contínua com ~6 murmúrios curtos e longos em língua inventada, sem palavras reconhecíveis, como os outros NPCs em `audio_bible.md` 2.5).
-* **Prompt — `VOZ_ivo` (12.0 s):**
-  `Quiet tired middle-aged male scholar murmuring six short unintelligible softly-spoken phrases in a calm invented language, dry raspy voice of someone reading alone in a damp library, brief pauses between phrases, melancholic, no real words, no music, 12.0 seconds.`
+* **Música do chefe (M7 — Rei dos Esporos):** **Faltando gerar** (2 fases no mesmo tom e andamento — prompt completo em [prompts_audio.md](https://github.com/Gabriel-Rdrgs/ecos-do-abismo/blob/feat/pantano/docs/05_ai_handoffs/prompts_audio.md)).
+* **Efeitos dos inimigos e do Rei (PA-F, PA-S, PA-A, PA-L, PA-P, PA-R):** todos os 27 IDs de inimigos já rodam com sons emprestados; prompts individuais com duração em [prompts_audio.md](https://github.com/Gabriel-Rdrgs/ecos-do-abismo/blob/feat/pantano/docs/05_ai_handoffs/prompts_audio.md).
 
 ---
 
@@ -84,4 +142,4 @@ Todos os IDs `pantano_*` já estão ligados no `AudioManager` com **sons provis�
 ## Resumo Rápido de Prioridade para o Dev
 1. **Curto prazo (já melhora M1–M7 e M9 agora):** Efeitos **PA1–PA4** (respiração, lodo, chapéu) e **PA7** (ambiente do Pântano).
 2. **Médio prazo (para a próxima etapa, M8 + Rei):** Música **M7** (Rei dos Esporos) e efeitos **PA-R**.
-3. **Quando entrar o Ivo (M5):** Arte **IV1** (`pantano_ivo.png`) e voz **VOZ_ivo**.
+3. **Quando entrar o Ivo (M5):** Arte **IV1** (`pantano_ivo.png`, anexando as 4 referências acima) e voz **VOZ_ivo**.
