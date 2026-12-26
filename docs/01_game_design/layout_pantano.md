@@ -367,7 +367,8 @@ Checklist de cada sala (diretrizes 11.1): **Papel** · **Queda** (quem cai volta
   Batidas** na parede da esquerda (o Vagante perdido, 5º de 12) → vão à direita → sala do **Ivo** (chão 16) → vão à
   esquerda → **salão de baixo** (chão 24) → porta da esquerda → **M8**.
 - **O monta-cargas:** no poço das col. 24–27, **preso no andar da entrada**; a trava fica no salão de baixo. Solto, liga
-  a entrada ao salão sem passar pelos andares (a corrida da seção 4.3) e traz de volta quem vem da cripta.
+  a entrada ao salão sem passar pelos andares (a corrida da seção 4.3) e traz de volta quem vem da cripta. Embaixo, a
+  parede esquerda do poço abre nas linhas 22–23: sem isso o player (56 px) não sai da plataforma.
 - **A cripta** (chão 30, embaixo do salão; sobe-se por um degrau de pedra e uma tábua, col. 12–15): o 2º **Aluno**, um
   **Veio de Âmbar** no túnel da esquerda, a lápide, a **parede escura** (Ninhal, fechada) e, à direita, a **porta de um
   lado só** (`D`, col. 29): da cripta ela está fechada; quem chega da **Lagoa** (M7) abre, e o círculo fecha.

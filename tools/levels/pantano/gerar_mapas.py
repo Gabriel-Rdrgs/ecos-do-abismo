@@ -161,6 +161,7 @@ m.box(8, 31, 0, 0, '#')                                   # andar da entrada (ch
 m.box(24, 27, 0, 0, '.'); m.put(25, 0, 'y')               # o monta-cargas, preso no andar da entrada
 m.plat(19, 22, -2, '='); m.plat(14, 17, -4, '='); m.plat(9, 12, -6, '=')   # lajes penduradas por correntes
 m.box(23, 23, 1, 23, '#'); m.box(28, 31, 1, 23, '#')      # paredes do poço do monta-cargas
+m.box(23, 23, 22, 23, '.')                                 # porta do salão: o player (56 px) sai do monta-cargas embaixo
 m.box(0, 16, 8, 8, '#')                                   # 1º andar (chão 8), o dormitório; vão à direita (17-22)
 m.box(-4, -2, 6, 7); m.put(-1, 6, '3'); m.put(-1, 7, '3')  # o armário das Três Batidas (o Vagante perdido dentro)
 m.box(6, 22, 16, 16, '#')                                 # 2º andar (chão 16): a sala do Ivo; vão à esquerda (0-5)

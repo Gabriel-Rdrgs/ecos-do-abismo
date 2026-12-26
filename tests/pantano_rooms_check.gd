@@ -131,6 +131,7 @@ func _run() -> void:
 	check(current_scene.has_node("MontaCargas") and current_scene.has_node("TravaDoMontaCargas"), "M5: monta-cargas travado")
 	check(current_scene.has_node("Decor/Lapide_pantano_cripta"), "M5: lápide da cripta")
 	check(int(current_scene.get_node("PortaTrancada1").get("open_side")) == 1, "M5: porta da cripta abre pela direita (M7)")
+	await _check_lift()
 
 	# --- M7 Lagoa e M9 Canal: Cálamo, Lasca de Eco, Âncora escondida e Escuta ---
 	change_scene_to_file(DIR + "pantano_07_lagoa.tscn")
@@ -164,3 +165,28 @@ func _run() -> void:
 
 	print("FALHAS: %d" % fails)
 	quit(1 if fails > 0 else 0)
+
+## O monta-cargas desce ao salão e o player consegue sair para a esquerda. Sem a porta, a parede do poço prende quem chegou.
+func _check_lift() -> void:
+	var lift: Node2D = current_scene.get_node("MontaCargas")
+	var player: CharacterBody2D = current_scene.get_node("Player")
+	current_scene.get_node("PainelDeBaixo").call("use")
+	await wait(0.8)
+	check(not bool(lift.call("is_locked")), "M5: a trava do salão solta o monta-cargas")
+	player.velocity = Vector2.ZERO
+	player.global_position = lift.global_position + Vector2(0, -28)
+	for i in 20:
+		await physics_frame
+	for i in 900:
+		if not bool(lift.get("is_moving")) and int(lift.get("stop")) == 1:
+			break
+		await physics_frame
+	check(int(lift.get("stop")) == 1 and not bool(lift.get("is_moving")), "M5: monta-cargas chega no salão")
+	Input.action_press("move_left")
+	for i in 36:
+		await physics_frame
+	Input.action_release("move_left")
+	for i in 8:
+		await physics_frame
+	check(player.global_position.x < 736.0 and player.is_on_floor() and player.global_position.y > 700.0,
+		"M5: dá para sair do monta-cargas para o salão (x %.0f)" % player.global_position.x)

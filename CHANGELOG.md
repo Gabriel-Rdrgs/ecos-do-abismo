@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### Pântano: o monta-cargas da Torre deixa sair no salão (26/12)
+- Embaixo, a parede esquerda do poço fechava a saída: quem descia ficava preso na plataforma, e ela só volta depois que o player sai. A parede abre nas duas linhas acima do chão do salão, na altura do corpo.
+- Teste: `tests/pantano_rooms_check.gd` desce o monta-cargas e confere que dá para andar até o salão.
+
 ### Pântano: Ivo, Libélula, Rei em três fases e mapa do mundo (26/12)
 - **Ivo** está no 2º andar da Torre (M5). O caderno dele é um objeto: devolver abre a conversa de depois. A Elowen, no Santuário, passa a pedir o frasco agora que o Pântano existe; a fonte da Academia já enche a água parada.
 - **Libélula do Brejo:** inimigo comum que voa (mergulho 77, aviso de 0,5 s). Uma no Charco, uma no Brejo e uma na Lagoa. Sem a folha ainda, o desenho é a silhueta em código. Prompts LB1–LB5 e sons PA-B1–B3.

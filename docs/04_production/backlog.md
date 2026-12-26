@@ -471,4 +471,5 @@ Ver `docs/05_ai_handoffs/trabalho_paralelo.md`.
 - [x] Ivo na M5, com o caderno, e pedido do frasco da Elowen no Santuário (26/12). A Elowen da etapa 3 continua reservada na mesa da M3
 - [x] Libélula do Brejo no Charco, no Brejo e na Lagoa, com prompts de arte e som (26/12)
 - [x] Mapa do mundo com as 9 salas do Pântano (26/12; `tests/world_map_check.gd`)
+- [x] Monta-cargas da M5: porta no salão para sair da plataforma (26/12; `tests/pantano_rooms_check.gd`)
 - [ ] `boss_run_check` do Rei. A visão do Pântano continua para depois, com proposta própria
