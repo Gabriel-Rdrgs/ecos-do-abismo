@@ -150,7 +150,7 @@ def reference(key, num, extra=''):
 
 
 A1 = lambda key: '`%s_referencia.png`' % CHARS[key]['prefix']
-A2 = lambda key: '`%s_referencia.png` + uma tira já aprovada deste personagem' % CHARS[key]['prefix']
+A2 = lambda key: '`%s_referencia.png` + uma tira já aprovada deste personagem (se já houver)' % CHARS[key]['prefix']
 
 # ---------------------------------------------------------------------------------------------------------------
 w('# Prompts de arte: Pântano da Podridão (cenário, peças, inimigos, chefe, ícones e o Pulo Duplo)')
@@ -158,8 +158,10 @@ w()
 w('> Gerado por `tools/levels/pantano/gerar_prompts_arte.py` (mude lá e gere de novo). Layout e mapas:')
 w('> `docs/01_game_design/layout_pantano.md`; inimigos: `docs/01_game_design/inimigos_pantano.md`.')
 w()
-w('**Status (23/12):** a gerar. As salas ainda não existem; vão entrar com arte provisória (peças desenhadas em código e o')
-w('tileset das Ruínas tingido), e cada imagem daqui substitui uma peça provisória. Pode mandar aos poucos.')
+w('**Status (24/12):** os prompts estão **separados por grupo** na pasta `prompts_arte_pantano/` (tabela "Os arquivos",')
+w('abaixo), cada arquivo **só com o que falta gerar**. Este aqui é o índice: regras, ordem, o que já chegou e o que fazer')
+w('quando a IA errar. O que chegou fica em `assets/source/pantano/` (registro em `LEIAME.md` dessa pasta). Pode mandar')
+w('aos poucos: cada imagem substitui uma peça provisória do jogo.')
 w()
 w('**Um prompt = uma imagem.** Cada bloco já está **completo** (guia de estilo + descrição + o que desenhar + regras de')
 w('tamanho): copie o bloco inteiro e cole. Os prompts estão em **inglês** (o gerador segue melhor); as explicações, em')
@@ -178,12 +180,11 @@ w()
 w('**Personagens marcantes** (pedido do dev): a Primeira da Turma e o Rei precisam parecer **alguém**, com o cuidado da')
 w('Liriel e da Elowen. Se a referência sair genérica, gere de novo antes de fazer as tiras.')
 w()
-w('## Ordem recomendada')
-w('1. **Inimigos** (o que o jogador mais olha): referência + aviso + golpe de cada um já bastam para começar.')
-w('   Fungo (F) e Aluno (A) primeiro; depois Sapo (S), Folhas (L), a Primeira da Turma (P) e o Rei (R).')
-w('2. **Materiais** (T1–T3) e as **peças especiais** (T4: lodo, chapéu, boca da névoa, os dois anéis).')
-w('3. **Fundo de fora** (C0–C5, com o livro de pedra) e os **fundos de dentro** (CI1–CI4).')
-w('4. Peças do cenário (P1–P9), ícones (I1–I4), efeitos (E1–E2) e o Pulo Duplo do Vagante (D1–D3).')
+w('## Ordem recomendada (o que falta)')
+w('1. **Aviso e golpe de cada inimigo**, que já tem a referência: Aluno (A2–A4), Sapo (S2–S7), Folhas (L2–L5),')
+w('   a Primeira da Turma (P-2–P-8) e o Rei (R2–R9). O Fungo já tem parado, aviso e cuspe: faltam F5–F8.')
+w('2. **Fundo de fora** (C0–C5, com o livro de pedra) e os **fundos de dentro** (CI1–CI4).')
+w('3. O resto das tiras, peças do cenário (P1–P9), ícones (I1–I4), efeitos (E1–E2), o Pulo Duplo (D1–D3) e a coroa (R23).')
 w()
 w('**Fica para depois, com proposta própria ao dev:** o Ivo (aparência junto das falas), a visão do Pântano e a cena do Rei.')
 w()
@@ -194,7 +195,7 @@ w()
 w('| # | Asset | Onde entra |')
 w('|---|---|---|')
 for row in [
-    ('T1–T3', 'Materiais: a pedra da academia afundada no lodo', 'terreno de todas as salas (skin `"pantano"`)'),
+    ('T1–T3', 'Materiais: o chão natural do brejo (turfa, raízes, musgo)', 'terreno de todas as salas (skin `"pantano"`)'),
     ('T4', 'Peças especiais: lodo podre, chapéu de cogumelo, boca da névoa, os dois anéis, parede escura, grade', 'M2, M4, M5, M6, M7, M9'),
     ('C0–C5', 'Fundo de fora (6 camadas), com o **livro de pedra** gigante', 'M1, M2, M3, M6, M7'),
     ('CI1–CI4', 'Fundos de dentro: estufa, torre, auditório, canal', 'M4, M5, M8, M9'),
@@ -218,29 +219,34 @@ w()
 w('## Materiais (T1–T4)')
 w()
 w('Mesmo processo da Vila e do Santuário: a IA recebe o **molde** e pinta as peças já encaixando. Mesmos moldes; só muda')
-w('o material. **Não anexe os arquivos `_guia`.** A academia é **construída** (blocos de pedra, como as Ruínas), mas')
-w('afundada: o lodo, o musgo e o fungo tomaram as bordas.')
+w('o material. **Não anexe os arquivos `_guia`.**')
 w()
-MATERIAL = '''Floor, wall and ceiling must look clearly DIFFERENT:
-- FLOOR (the top surface of every shape, where a character walks): a thick cap of old academy flagstones, worn and slightly sunk, half covered by a layer of dark wet peat mud and flat moss, with a few small pale mushrooms in the joints. Peat brown, moss olive and cold grey. The top line is perfectly straight and level, exactly at the top of the grey shape.
-- WALLS (the left and right sides of every shape): cut academy stone blocks of cold grey, stained dark green-brown up to a damp water line, with moss in the joints, thin hanging roots and a few shelf fungi growing out of the cracks.
-- CEILINGS (the underside of every shape): dark damp stone with dripping roots and small pale fungus hanging down, staying INSIDE the grey area.
-- OUTER CORNERS: one big rounded cornerstone wrapping both faces, softened by moss.
-- INNER CORNERS (floor meeting a wall that goes up): a line of mud, dead leaves and small mushrooms along the bottom of the wall.
-- DEEP INSIDE the big shapes: the stone gets darker the farther it is from the air, down to a dark green-black in the middle. Only the faces next to the air are light.
-- Same block size, same light and same style everywhere in the image.'''
+w('**O chão do Pântano é NATURAL** (dev, 24/12): turfa, raízes, musgo e lodo, sem blocos, lajes nem tijolos. A 1ª T1 saiu')
+w('com a alvenaria das Ruínas e repetia o chão das outras áreas. A academia afundada aparece nas **peças** e nos **fundos**')
+w('(arcos, estantes, a fonte, o trono), nunca no chão que se pisa. No máximo uma pedra solta, redonda e meio enterrada.')
+w()
+MATERIAL = '''The ground is NATURAL bog earth, NOT masonry: absolutely no bricks, no cut blocks, no flagstones, no tiles, no carved stone, no grid pattern of any kind.
+Floor, wall and ceiling must look clearly DIFFERENT:
+- FLOOR (the top surface of every shape, where a character walks): a thick cap of dark wet PEAT EARTH, packed and slightly lumpy, covered by a mat of flat olive moss and short wet grass, with a few small pale mushrooms and fallen dead leaves. Peat brown and moss olive. The top line is straight and level overall (small soft bumps of a few pixels are fine), exactly at the top of the grey shape.
+- WALLS (the left and right sides of every shape): a cut bank of layered peat and dark mud, with thick tangled ROOTS running through it, wet streaks, moss hanging over the top edge, a few shelf fungi, and here and there ONE half-buried round grey boulder (natural, never cut).
+- CEILINGS (the underside of every shape): overhanging dark earth held together by a mass of dangling roots and strands of pale fungus, dripping, staying INSIDE the grey area.
+- OUTER CORNERS: rounded, the moss mat folding over the edge, roots poking out.
+- INNER CORNERS (floor meeting a wall that goes up): a soft slope of mud, dead leaves and small mushrooms along the bottom of the wall.
+- DEEP INSIDE the big shapes: the earth gets darker the farther it is from the air, down to a dark green-black in the middle, with faint root shapes. Only the faces next to the air are light.
+- Same texture scale, same light and same style everywhere in the image.'''
 
 w('### T1 Todas as junções (a principal): `pantano_terreno_01.png`')
 w()
-w('Anexe, nesta ordem: 1) `assets/source/moldes/molde_terreno_01.png` 2) `assets/source/ruinas_terreno_01.jpg`.')
+w('Anexe, nesta ordem: 1) `assets/source/moldes/molde_terreno_01.png` 2) `assets/source/cavernas/cavernas_terreno_01.jpg`')
+w('(só como exemplo de material **natural** pintado num molde; o molde dela é outro e as cores e cristais não entram).')
 w()
 block(STYLE_SCENE + '''
 
 I am attaching 2 images:
 - IMAGE 1 is a LAYOUT MASK for a side-view game terrain. Grey = solid ground. Magenta = empty air.
-- IMAGE 2 is a terrain that was already painted on this exact mask for another level. Copy HOW it is built: the same scale of blocks, the thick cap on every top, the blocks interlocking around the corners, every grey shape filled exactly. Do NOT copy its colors: this level is a drowned academy in a marsh.
+- IMAGE 2 is only an EXAMPLE of a natural ground material painted on another mask for another level: see how a natural material wraps every shape, with a thick cap on the tops and the faces fitting around the corners. Do NOT copy its shapes, its colors or its crystals.
 
-Task: paint IMAGE 1 again, filling every grey area with the material of the drowned academy, built the same way as IMAGE 2.
+Task: paint IMAGE 1, filling every grey area with the natural ground of the marsh described below.
 Every grey shape must stay exactly where it is, with exactly the same size and outline. Do not add, remove, move or resize anything. The magenta stays perfectly flat #FF00FF, with no shadow, glow or texture on it.
 
 ''' + MATERIAL + '''
@@ -255,14 +261,14 @@ block(STYLE_SCENE + '''
 
 I am attaching 2 images:
 - IMAGE 1 is a LAYOUT MASK (grey = solid ground, magenta = air): a wide horizontal slab at the top and a U shape at the bottom.
-- IMAGE 2 is the approved terrain painting of this level. Use EXACTLY its material: same mud-covered flagstones on the floor, same grey academy blocks with moss and a damp line on the walls, same dripping roots under the ceilings, same block size and colors.
+- IMAGE 2 is the approved terrain painting of this level. Use EXACTLY its material: same moss-covered peat earth on the floor, same root-filled banks of layered peat on the walls, same dangling roots under the ceilings, same texture scale and colors. Natural ground only: no bricks, no blocks, no flagstones.
 
 Task: paint IMAGE 1, filling every grey area with that same material. Every grey shape stays exactly where it is, with the same size and outline. The magenta stays perfectly flat #FF00FF.
 The long straight edges are the important part here. Along their length, make them VARIED, but always at the same height and thickness, so any piece fits next to any other:
-- floors: a sunken flagstone full of dark water, a carved slab with faded letters (illegible), a patch of flat moss, a cluster of tiny pale mushrooms;
-- walls: a block with a carved academic seal worn smooth, a big shelf fungus, a crack with hanging roots, a rusty iron ring;
+- floors: a shallow puddle of dark water sunk into the moss, a patch of reeds cut short, a cluster of tiny pale mushrooms, a half-buried rotten branch;
+- walls: a thick knot of roots, a big shelf fungus, a half-buried round boulder, a seam of wet clay with a trickle of water;
 - ceilings: a dripping root, a hanging strand of pale fungus.
-Deep inside the big shapes the stone fades to dark green-black.
+Deep inside the big shapes the earth fades to dark green-black.
 
 Output: same size and proportions as IMAGE 1 (3:2). No text, no grid lines, no border, no characters.''')
 
@@ -301,6 +307,15 @@ Paint a sheet of 6 special pieces, each in its own 512x512 cell, two rows of thr
 5) DARK CRACKED WALL (bottom middle): a 128x512 vertical strip of academy wall, but BLACK, deeply cracked, with a thin dark mist seeping out of the cracks. Its top and bottom edges must match so it can be stacked.
 6) CANAL GRATE (bottom right): a 128x512 vertical iron GRATE with thick bars, covered in slime and green rust, with a cold blue-white light behind it (a sunken city far away). Its top and bottom edges must match.
 No text, no characters.''')
+
+w('### T5 Boca da névoa, no chão natural: `pantano_boca_nevoa.png`')
+w()
+w('Substitui só a peça 3 da T4 (a boca saiu num piso de tijolos). Anexe a sua T1 **nova** aprovada.')
+w()
+block(STYLE_SCENE + '''
+
+The attached image is the approved terrain of this level (natural peat ground): match its material and brushwork.
+Paint ONE piece, 512x512, pure side view: a MIST VENT in the marsh ground. A strip of the same moss-covered peat floor, 512 wide, its flat top surface 120 px above the bottom edge and its left and right edges matching so it continues the floor. In the middle, a hole about 200 px wide sunk into the earth, ringed by pale swollen fungus lips and roots, a faint sickly yellow-green stain on the moss around it. No mist drawn (the game draws the mist). No bricks, no stones. Flat solid magenta (#FF00FF) above the floor. No text, no characters.''')
 
 # ---------------------------------------------------------------------------------------------------------------
 w('---')
@@ -648,7 +663,7 @@ w('nas tiras da fase 1, desenhe **só o Rei sentado, sem o trono**, com as raíz
 w('o trono atrás). Aparáveis em **teal** (esporo teal, raiz, cetro); não aparáveis em **laranja** (chuva, pisão, salto,')
 w('sacudida). O lampejo branco antes do cetro e da raiz o jogo desenha. Células de **768 × 768**.')
 w()
-reference('rei', 'R1', 'Peça uma 4ª vista: ele sentado, de lado, com as raízes (gere de novo pedindo só essa vista, `pantano_rei_referencia_sentado.png`).')
+reference('rei', 'R1')
 strip('rei', 'R2', 'Sentado, respirando (fase 1)', 'seated_idle_tira', 4, 'laço', A1('rei'), [
     'seated (no throne drawn), roots from his legs and back going down to the ground line, the cap relaxed.',
     'chest and cap swelling slowly.', 'at the fullest breath, a few spores drifting up.', 'breathing out (loops with frame 1).'])
@@ -763,6 +778,174 @@ w('4. Laranja **só** em golpe que não se apara e no lodo; teal **só** em golp
 w('5. Nada de letra de verdade (livros, lousas e placas com linhas ilegíveis).')
 w('6. Nome do arquivo como indicado, em `assets/source/pantano/`.')
 
+# ---------------------------------------------------------------------------------------------------------------
+# O que já chegou (24/12): some do arquivo e entra na tabela. Para marcar outra imagem, ponha o código aqui.
+DONE = {
+    'L3': 'pantano_folhas_wake_tira.png', 'P-2': 'pantano_primeira_idle_tira.png',
+    'P-5': 'pantano_primeira_ruler_strike_tira.png` (o 1º quadro não mostra o corte no meio: o jogo faz o giro entre o P-4 e o 2º quadro)',
+    'P-4': 'pantano_primeira_ruler_windup_tira.png', 'R5': 'pantano_rei_teal_tira.png',
+    'R20': 'pantano_rei_seated_stun_tira.png', 'P5': 'pantano_monta_cargas.png',
+    'I1': 'pulo_duplo_medalhao.png', 'I2': 'fragmento_chama_1.png', 'I3': 'caderno_do_ivo.png',
+    'I4': 'licao_decorada.png', 'E1': 'pantano_projeteis.png', 'E2': 'pantano_raiz_tira.png',
+    'D1': 'ecovagante_pulo_duplo_tira.jpg', 'D2': 'ecovagante_machado_pulo_duplo_tira.jpg',
+    'D3': 'ecovagante_laminas_pulo_duplo_tira.jpg',
+    'T1': 'pantano_terreno_01.png` (o chão natural, 24/12; as ilhas pequenas saíram arredondadas: valem a partir de 75%)',
+    'T2': 'pantano_terreno_02.png` (vale para chão e parede; os tetos da laje saíram finos e ficam de fora)',
+    'T5': 'pantano_boca_nevoa.png',
+    'T3': 'pantano_plataformas_01.png` (vale: beirais, jardineira e tronco; as paredes de tijolo do molde não entram no jogo)',
+    'T4': 'pantano_especiais_01.png` (vale, menos a boca da névoa: vem na T5)',
+    'F1': 'pantano_fungo_referencia.png', 'F2': 'pantano_fungo_idle_tira.png', 'F3': 'pantano_fungo_windup_tira.png',
+    'F4': 'pantano_fungo_spit_tira.png', 'A1': 'pantano_aluno_referencia.png', 'S1': 'pantano_sapo_referencia.png',
+    'L1': 'pantano_folhas_referencia.png (+ _b e _c)', 'P-1': 'pantano_primeira_referencia.png',
+    'R1': 'pantano_rei_referencia.png',
+    'F5': 'pantano_fungo_close_tira.png', 'F6': 'pantano_fungo_hurt_tira.png',
+    'F7': 'pantano_fungo_stun_tira.png` (o balanço do 3–4 saiu fraco: o jogo inclina o sprite)',
+    'F8': 'pantano_fungo_death_tira.png', 'A2': 'pantano_aluno_walk_tira.png', 'A5': 'pantano_aluno_reread_tira.png',
+    'A6': 'pantano_aluno_page_tira.png', 'A7': 'pantano_aluno_hurt_tira.png', 'A9': 'pantano_aluno_death_tira.png',
+    'A3': 'pantano_aluno_taps_tira.png` (refeita com a adaga, 24/12)', 'A4': 'pantano_aluno_thrust_tira.png',
+    'A8': 'pantano_aluno_stun_tira.png',
+    'S2': 'pantano_sapo_idle_tira.png', 'S3': 'pantano_sapo_crouch_tira.png', 'S4': 'pantano_sapo_jump_tira.png',
+    'S5': 'pantano_sapo_land_tira.png', 'S6': 'pantano_sapo_sac_tira.png', 'S7': 'pantano_sapo_tongue_tira.png',
+    'S8': 'pantano_sapo_stuck_tira.png', 'S9': 'pantano_sapo_offbalance_tira.png', 'S10': 'pantano_sapo_hurt_tira.png',
+    'S11': 'pantano_sapo_stun_tira.png',
+    'S12': 'pantano_sapo_death_tira.png` (os quadros 3–4 vieram com uma faixa de lodo pintada: o recorte corta na superfície)',
+    'L2': 'pantano_folhas_sleep_tira.png', 'L4': 'pantano_folhas_fly_tira.png', 'L5': 'pantano_folhas_dive_tira.png',
+    'L6': 'pantano_folhas_tear_tira.png',
+    'P-3': 'pantano_primeira_walk_tira.png', 'P-6': 'pantano_primeira_page_throw_tira.png',
+    'P-7': 'pantano_primeira_charge_windup_tira.png', 'P-8': 'pantano_primeira_charge_tira.png',
+    'P-9': 'pantano_primeira_counter_tira.png', 'P-10': 'pantano_primeira_drop_book_tira.png',
+    'P-11': 'pantano_primeira_trip_tira.png', 'P-12': 'pantano_primeira_hurt_tira.png',
+    'P-13': 'pantano_primeira_stun_tira.png', 'P-14': 'pantano_primeira_death_tira.png',
+    'R2': 'pantano_rei_seated_idle_tira.png', 'R3': 'pantano_rei_swell_tira.png', 'R4': 'pantano_rei_rain_tira.png',
+    'R6': 'pantano_rei_inhale_tira.png', 'R7': 'pantano_rei_exhale_tira.png', 'R8': 'pantano_rei_root_call_tira.png',
+    'R9': 'pantano_rei_shake_tira.png', 'R10': 'pantano_rei_rise_tira.png', 'R11': 'pantano_rei_stand_idle_tira.png',
+    'R12': 'pantano_rei_walk_tira.png', 'R13': 'pantano_rei_scepter_raise_tira.png', 'R14': 'pantano_rei_scepter_strike_tira.png',
+    'R15': 'pantano_rei_stomp_windup_tira.png', 'R16': 'pantano_rei_stomp_tira.png', 'R17': 'pantano_rei_jump_tira.png',
+    'R18': 'pantano_rei_hurt_tira.png', 'R19': 'pantano_rei_stun_tira.png', 'R21': 'pantano_rei_death1_tira.png',
+    'C0': 'pantano_fundo_c0_ceu.jpg', 'C1': 'pantano_fundo_c1_muito_longe.jpg', 'C2': 'pantano_fundo_c2_livro.jpg',
+    'C3': 'pantano_fundo_c3_meio.jpg', 'C4': 'pantano_fundo_c4_perto.jpg',
+    'C5': 'pantano_fundo_c5_frente.jpg` (na frente, só na borda de baixo da tela; some quando passa por cima do player)',
+    'CI1': 'pantano_fundo_ci1_estufa.jpg` (no fundo da M4)', 'CI2': 'pantano_fundo_ci2_torre.jpg',
+    'CI3': 'pantano_fundo_ci3_auditorio.jpg', 'CI4': 'pantano_fundo_ci4_canal.jpg',
+    'P1': 'pantano_fonte.jpg` (na M3)', 'P2': 'pantano_estufa_inteira.jpg` (em volta da Âncora, na M4)',
+    'P3': 'pantano_portao_arena.jpg', 'P4': 'pantano_trono.jpg', 'P6': 'pantano_armario.jpg',
+    'P7': 'pantano_casa_canaleiro.jpg', 'P8': 'pantano_deco.jpg` (a placa veio com letras: o miolo foi apagado)',
+    'P9': 'pantano_tocos.jpg` (os tocos nos lugares altos de 2; as floreiras na M4)',
+    'R22': 'pantano_rei_death2_tira.png', 'R23': 'pantano_rei_coroa.png` (duas versões: viva, e seca e rachada)',
+}
+# Chegou, mas vale refazer: o prompt volta com a nota em cima.
+REDO = {
+}
+
+
+def filtrar(lines):
+    res, skip = [], False
+    for ln in lines:
+        if ln.startswith('### '):
+            code = ln.split()[1]
+            skip = code in DONE
+            if skip:
+                continue
+            res.append(ln)
+            if code in REDO:
+                res.append('')
+                res.append(REDO[code])
+            continue
+        if ln.startswith('## ') or ln.startswith('---'):
+            skip = False
+        if not skip:
+            res.append(ln)
+    return res
+
+
+# Um arquivo por grupo, na ordem de gerar: (começo do título da seção, arquivo, nome curto)
+GRUPOS = [
+    ('Materiais', '01_terreno.md', 'Terreno (o chão natural)'),
+    ('Fungo', '02_fungo.md', 'Fungo Cuspidor'),
+    ('Aluno', '03_aluno.md', 'Aluno Enlouquecido'),
+    ('Sapo', '04_sapo.md', 'Sapo Saltador'),
+    ('Folhas', '05_folhas.md', 'Folhas Soltas'),
+    ('A Primeira', '06_primeira.md', 'A Primeira da Turma'),
+    ('Rei', '07_rei.md', 'Rei dos Esporos'),
+    ('Fundo de fora', '08_fundo_de_fora.md', 'Fundo de fora (o livro de pedra)'),
+    ('Fundos de dentro', '09_fundos_de_dentro.md', 'Fundos de dentro'),
+    ('Peças', '10_pecas.md', 'Peças do cenário'),
+    ('Ícones', '11_icones.md', 'Ícones'),
+    ('Efeitos', '12_efeitos.md', 'Efeitos'),
+    ('Pulo Duplo', '13_pulo_duplo.md', 'Pulo Duplo do Vagante'),
+]
+DIR = OUT[:-3] # docs/05_ai_handoffs/prompts_arte_pantano/
+
+LEMBRETE = ('> Só o que **falta** gerar. **Um bloco = uma imagem:** copie o bloco inteiro e cole. Antes de cada bloco está '
+            'o que anexar.\n> Salve em `assets/source/pantano/` com o nome do título e me avise. Regras, ordem e '
+            'checklist: `../prompts_arte_pantano.md`.')
+
+
 if __name__ == '__main__':
-    open(OUT, 'w').write('\n'.join(out) + '\n')
-    print(os.path.normpath(OUT), len(out), 'linhas')
+    lines = filtrar('\n'.join(out).split('\n'))
+    topo, secoes = [], []
+    for ln in lines:
+        if ln.startswith('## '):
+            secoes.append([ln])
+        elif secoes:
+            secoes[-1].append(ln)
+        else:
+            topo.append(ln)
+    por_titulo = {sec[0][3:]: sec for sec in secoes}
+
+    def secao(inicio):
+        return next(sec for t, sec in por_titulo.items() if t.startswith(inicio))
+
+    def limpa(sec):
+        sec = sec[:]
+        while sec and sec[-1] in ('', '---'):
+            sec.pop()
+        return sec
+
+    os.makedirs(DIR, exist_ok=True)
+    for f in os.listdir(DIR):
+        if f.endswith('.md'):
+            os.remove(os.path.join(DIR, f))
+    indice = []
+    for inicio, arquivo, nome in GRUPOS:
+        sec = limpa(secao(inicio))
+        n = sum(1 for ln in sec if ln.startswith('### ') and not 'Conferir' in ln)
+        if n == 0:
+            continue
+        corpo = ['# Pântano: ' + nome, '', LEMBRETE, ''] + sec[1:]
+        open(os.path.join(DIR, arquivo), 'w').write('\n'.join(corpo).rstrip() + '\n')
+        indice.append((arquivo, nome, n, [ln.split()[1] for ln in sec if ln.startswith('### ') and 'Conferir' not in ln]))
+
+    # Um documento só com TODOS os prompts que faltam (pedido do dev, 24/12), na ordem dos arquivos.
+    falta = sum(i[2] for i in indice)
+    unico = ['# Pântano: só os prompts que faltam (%d %s)' % (falta, 'imagem' if falta == 1 else 'imagens'), '',
+              *(['**Tudo entregue.** Se alguma arte precisar ser refeita, o prompt volta para cá.', ''] if falta == 0 else []),
+             '> Um bloco = uma imagem: copie o bloco inteiro e cole. Antes de cada bloco está o que anexar. Salve em',
+             '> `assets/source/pantano/` com o nome do título e me avise. O que já chegou não aparece aqui.', '']
+    for arquivo, nome, n, codigos in indice:
+        corpo = open(os.path.join(DIR, arquivo)).read().split('\n')
+        sem_conferir, pula = [], False
+        for ln in corpo[4:]:
+            if ln.startswith('### ') or ln.startswith('## '):
+                pula = 'Conferir' in ln
+            if not pula:
+                sem_conferir.append(ln)
+        unico += ['---', '', '## ' + nome + ' (%d)' % n] + sem_conferir + ['']
+    open(OUT[:-3] + '_faltando.md', 'w').write('\n'.join(unico).rstrip() + '\n')
+
+    # O índice (este arquivo): regras, ordem, o que chegou, a lista de arquivos, e o que fazer quando a IA erra.
+    final = topo[:]
+    final += limpa(secao('Ordem')) + ['']
+    final += ['## Os arquivos (um por grupo, na ordem de gerar)', '',
+              '**Tudo num documento só:** [`prompts_arte_pantano_faltando.md`](prompts_arte_pantano_faltando.md) (só os '
+              'prompts que faltam, na ordem de gerar). Ou por grupo, na pasta `docs/05_ai_handoffs/prompts_arte_pantano/`:', '',
+              '| Arquivo | O quê | Imagens | Códigos |', '|---|---|---|---|']
+    for arquivo, nome, n, codigos in indice:
+        final.append('| [`%s`](prompts_arte_pantano/%s) | %s | %d | %s |' % (arquivo, arquivo, nome, n, ', '.join(c for c in codigos if c[-1].isdigit())))
+    final += ['', '## Já chegaram', '', '| # | Arquivo em `assets/source/pantano/` |', '|---|---|']
+    final += ['| %s | `%s%s |' % (k, v, '' if '`' in v else '`') for k, v in DONE.items()]
+    final += ['']
+    for t in ('Quando', 'Checklist'):
+        final += limpa(secao(t)) + ['']
+    open(OUT, 'w').write('\n'.join(final).rstrip() + '\n')
+    print(os.path.normpath(OUT), sum(i[2] for i in indice), 'imagens em', len(indice), 'arquivos')

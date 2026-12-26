@@ -25,6 +25,18 @@ static func add(player: AnimationPlayer, anim_name: StringName, frames: Array[in
 		library.remove_animation(anim_name)
 	library.add_animation(anim_name, _frames(frames, length, loop))
 
+## Troca TODAS as animações do inimigo pelas de `table`: nome -> [quadros, duração, laço?]. Para quem tem folha própria
+## e herda a cena de outro. A biblioteca é nova, só deste inimigo (a da cena é dividida entre todos).
+static func replace_all(player: AnimationPlayer, table: Dictionary) -> void:
+	var library := AnimationLibrary.new()
+	for anim_name: StringName in table:
+		var entry: Array = table[anim_name]
+		var frames: Array[int] = []
+		frames.assign(entry[0])
+		library.add_animation(anim_name, _frames(frames, entry[1], entry.size() > 2 and bool(entry[2])))
+	player.remove_animation_library(&"")
+	player.add_animation_library(&"", library)
+
 static func _frames(frames: Array[int], length: float, loop: bool) -> Animation:
 	var a := Animation.new()
 	a.length = length

@@ -246,7 +246,7 @@ Itens organizados por prioridade e área. Cada item deve ser pequeno o suficient
 - [ ] Vila Cerrada: layout sala a sala → salas
 - [ ] Vila: aprovar os números de `inimigos_vila.md` → prompts de arte (Partido, Lanterneiro, Carrasco) — **depois de terminar o Santuário** (dev, 16/12)
 - [ ] **Pântano: em construção no outro chat** (`feat/pantano`; dev, 23/12). As 6 propostas da revisão estão aprovadas: `docs/01_game_design/revisao_pantano.md`, nesse branch. Este chat (`master`) faz outra área ao mesmo tempo
-- [ ] **Vale dos Colossos** (este chat, `master`): layout das 7 salas e inimigos no papel (23/12), alcance conferido por script, **esperando o dev** antes de construir: `layout_vale.md`, `inimigos_vale.md`. No mapa do mundo (`tools/map/mapa_mundo.json`) as salas ainda têm a numeração antiga: trocar ao construir
+- [ ] **Vale dos Colossos** (este chat, `master`): layout e inimigos em `layout_vale.md` e `inimigos_vale.md`. **C1 e C2 jogáveis** com a Passada (23/12) e com as 19 artes do dev (24/12), e a **C3 com o Cerco das costelas** (24/12), esperando o dev jogar. **Os quatro inimigos estão no jogo com as artes do dev** (Gralha, Carniceiro, Seguidor e Eco de Colosso; 24/12), e também as costelas, o fundo e a decoração do peito. **A C4 está jogável**: o Eco do Colosso Veloz nas duas fases, o fim da mão estendida, a Investida e o Fragmento VI (24/12), com as artes do dev (VL1 a VL10); sons e música provisórios (VV e VI em `prompts_audio.md`); faltam as tiras da Investida com o machado e as Lâminas (VW em `prompts_arte_vale.md`), esperando o dev jogar. Falta: os cristais que a Investida quebra (C2, K4, Alcova e Ponte Partida); a música do Veloz; o texto dos Vestígios dele; o Cálamo, a Escuta e o Último Eco da C3; as Três Batidas da mão, o Último Eco atrás do cristal e a Escuta da C2 (textos esperam o dev). Sons emprestados até chegarem os de `prompts_audio.md` (VP, VG, VC, VS, VE e VK). Depois: C5 a C7. No mapa do mundo (`tools/map/mapa_mundo.json`) as salas ainda têm a numeração antiga: trocar ao construir
 
 ---
 
@@ -455,5 +455,13 @@ Ver `docs/05_ai_handoffs/trabalho_paralelo.md`.
 - [x] Layout, inimigos e proposta do Pulo Duplo (21/12)
 - [x] Revisão do dev (23/12) passada para os mapas, o `layout_pantano.md` e o `inimigos_pantano.md`, com os checklists e o alcance conferido na física de hoje — respostas do dev gravadas (seção 12)
 - [x] Prompts de arte e som (`prompts_arte_pantano.md`, seção PA do `prompts_audio.md`, 23/12) — o dev gera quando puder
-- [ ] Salas M1 a M4 com a respiração, arte provisória — o dev joga antes de seguir
-- [ ] Inimigos, um por vez; salas M5 a M9; o Rei e o Pulo Duplo; Ivo e Elowen (etapas 1 e 2)
+- [x] Salas M1 a M4 com a respiração, arte provisória (24/12) — **o dev joga antes de seguir**
+- [x] Textos aprovados e integrados (25/12): lápides da M1 (`pantano_margem`, col. 62) e da M3 (`pantano_academia`, col. 4), Último Eco 2 (`pantano_chamine`, chaminé da M4)
+- [x] Inimigos comuns (24/12): Fungo Cuspidor, Sapo Saltador, Aluno Enlouquecido e Folhas Soltas, com a arte do dev e sons provisórios (teste `tests/pantano_enemies_check.gd`); Fungos e Sapos já nas salas M1–M4
+- [x] A Primeira da Turma (24/12): elite na galeria da M3, com a arte do dev, sons provisórios e o prêmio (Memória Lição Decorada); teste em `tests/pantano_enemies_check.gd`
+- [x] Lore da Lição Decorada aprovada pelo dev (24/12)
+- [ ] O Rei dos Esporos (chefe, M8) e a entrada dele no `tests/boss_run_check.gd`
+- [x] Entradas de Vestígios dos 5 inimigos prontos do Pântano (25/12): textos aprovados em `fallen_memories.gd`, retratos em `assets/ui/quem_eles_foram/` e `tests/fallen_memories_check.gd` (falta o Rei quando existir)
+- [x] Salas M5 (Torre dos Alunos) e M6 (Brejo Profundo) (25/12): estreia do Aluno e das Folhas Soltas, monta-cargas travado, lápide da cripta, Escuta do dormitório, chapéus de cogumelo com pogo (`PantanoCap`), Sopro do Eco de volta à M4, parede falsa com Fragmento de Memória e cova sob névoa permanente (`pantano_cova`, só depois do Rei)
+- [x] Salas M7 (Lagoa dos Sapos) e M9 (Canal Velho) (25/12): círculo fechado (M4 → M6 → M7 → cripta da M5 → monta-cargas → M4), Cálamo na M7 com trilha desde a M6 e `mapa_pantano` (`CalamoRoute` + `CartographerMaps`), Âncora escondida atrás da parede falsa + Escuta da comporta e Lasca de Eco no túnel da grade da M9
+- [ ] Sala M8 (Trono dos Esporos) + Rei dos Esporos + Pulo Duplo; Ivo e Elowen (etapas 1 e 2)

@@ -1,0 +1,109 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/enemy/pantano_primeira.gd" id="1_52p6g"]
+[ext_resource type="Script" path="res://scripts/enemy/pantano_primeira_visuals.gd" id="2_xa6vw"]
+[ext_resource type="Script" path="res://scripts/systems/hurt_box.gd" id="3_bevte"]
+[ext_resource type="Script" path="res://scripts/systems/posture_component.gd" id="4_8ctsx"]
+[ext_resource type="Script" path="res://scripts/ui/posture_bar.gd" id="5_r60xm"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_dapi6"]
+size = Vector2(20, 62)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6ayfj"]
+size = Vector2(28, 68)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ov20d"]
+size = Vector2(640, 200)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_26y0o"]
+size = Vector2(62, 56)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_argnm"]
+size = Vector2(30, 56)
+
+[node name="PantanoPrimeira" type="CharacterBody2D" unique_id=205268511]
+collision_layer = 0
+collision_mask = 16
+script = ExtResource("1_52p6g")
+max_hp = 520
+knockback_speed = 80.0
+eco_reward = 300
+death_sound = &"pantano_primeira_death"
+tier = 1
+threat = 2
+memory_id = "pantano_primeira"
+
+[node name="Visual" type="Node2D" parent="." unique_id=2076695494]
+script = ExtResource("2_xa6vw")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2071569272]
+position = Vector2(0, -31)
+shape = SubResource("RectangleShape2D_dapi6")
+
+[node name="HurtBox" type="Area2D" parent="." unique_id=2063943828]
+collision_layer = 8
+collision_mask = 2
+monitoring = false
+script = ExtResource("3_bevte")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HurtBox" unique_id=180324900]
+position = Vector2(0, -34)
+shape = SubResource("RectangleShape2D_6ayfj")
+
+[node name="HitFlashTimer" type="Timer" parent="." unique_id=468797011]
+wait_time = 0.1
+one_shot = true
+
+[node name="KnockbackTimer" type="Timer" parent="." unique_id=568722835]
+wait_time = 0.15
+one_shot = true
+
+[node name="DeathTimer" type="Timer" parent="." unique_id=793931162]
+wait_time = 1.6
+one_shot = true
+
+[node name="StateTimer" type="Timer" parent="." unique_id=1654427662]
+one_shot = true
+
+[node name="DetectionArea" type="Area2D" parent="." unique_id=2047734497]
+collision_layer = 0
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DetectionArea" unique_id=1016072960]
+position = Vector2(0, -60)
+shape = SubResource("RectangleShape2D_ov20d")
+
+[node name="RulerHitbox" type="Area2D" parent="." unique_id=741047039]
+collision_layer = 32
+collision_mask = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RulerHitbox" unique_id=953178830]
+position = Vector2(38, -36)
+shape = SubResource("RectangleShape2D_26y0o")
+
+[node name="ChargeHitbox" type="Area2D" parent="." unique_id=1760485193]
+collision_layer = 32
+collision_mask = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ChargeHitbox" unique_id=1298453472]
+position = Vector2(18, -30)
+shape = SubResource("RectangleShape2D_argnm")
+
+[node name="WallRay" type="RayCast2D" parent="." unique_id=1401759186]
+position = Vector2(0, -20)
+target_position = Vector2(22, 0)
+collision_mask = 16
+
+[node name="LedgeRay" type="RayCast2D" parent="." unique_id=2015654406]
+position = Vector2(18, -2)
+target_position = Vector2(0, 40)
+collision_mask = 16
+
+[node name="Posture" type="Node" parent="." unique_id=1637495610]
+script = ExtResource("4_8ctsx")
+max_posture = 110.0
+stun_time = 2.0
+
+[node name="PostureBar" type="Node2D" parent="." unique_id=2012796990]
+position = Vector2(0, -88)
+script = ExtResource("5_r60xm")

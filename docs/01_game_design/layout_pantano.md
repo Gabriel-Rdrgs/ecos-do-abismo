@@ -746,7 +746,8 @@ logo depois do `jump.update`. A volta no pogo e na Garra escuta os sinais que j�
 3. **Ruínas, sala 3:** o Pulo Duplo não chega à sacada (seção 4.2).
 4. A **janela do 5º Vagante** na Vila (o do armário da M5).
 5. Tirar o nó do `demo_ending.gd` que encerra a demo antes do Pântano (se ainda estiver lá).
-6. A ligação com o **Vale** (porta da chaminé da M4, entrada `do_pantano` / `do_vale`) quando o Vale existir.
+6. A ligação com o **Vale**: o lado do Pântano está pronto (24/12: a M4 leva a `vale_01_pe.tscn`, entrada `do_pantano`, e
+   recebe pela `do_vale`); falta tirar o `close_passage(-6, -1, 17, 20)` da C1 no `build_vale.gd`.
 7. Incluir `res://scenes/world/pantano/` no mapa do jogo (`tools/map/build_world_map.gd`) quando a porta da S3 abrir.
 8. O **merge**, só com o ok do dev.
 

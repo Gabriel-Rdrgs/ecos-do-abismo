@@ -47,6 +47,7 @@ var _pending_delete_slot: int = 0
 var _language_button: Button
 
 func _ready() -> void:
+	SaveManager.sandbox = false # saiu de uma sala de teste: daqui em diante, os saves de verdade
 	_slots_button = Button.new()
 	_slots_button.name = "SlotsButton"
 	_slots_button.text = Lang.t("Selecionar Save")

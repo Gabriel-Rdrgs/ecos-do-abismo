@@ -537,6 +537,20 @@ escurecida, com transparência.
 | Abismo Ígneo | **Cinza ardente** | chão que esquenta (fica laranja) e queima depois de 1 s parado |
 | Trilha dos Penitentes | todos os anteriores, combinados | o desafio mais difícil de plataforma, com prêmio de final secreto |
 
+### 8.3 Cercos: a sala se fecha (pedido do dev, 23/12)
+Uma sala que tranca e solta inimigos em ondas. O Desafio do Sino (`BellChallenge`) já é um, e continua sendo o único do Santuário.
+**Um por área, da próxima em diante** (Pântano, Vale, Fortaleza, Cidade...).
+
+- **Quem fecha é o lugar**, não um portão genérico: costelas, raízes, água, lanças. Cada área tem o seu motivo.
+- **O jogador é quem começa**, tocando em algo que quer. Nunca ao só atravessar uma sala. Fica **fora do caminho obrigatório**.
+- **3 ondas, 60 a 90 s ao todo.** Só com inimigos que ele já enfrentou sozinhos. A 1ª é fácil, a 2ª junta dois tipos, a 3ª obriga a usar
+  um contra o outro (ou contra o cenário).
+- **Justo:** todo inimigo surge com 0,6 s de aviso (poeira e som) e a 4 tiles ou mais do jogador; no máximo 2 atacam ao mesmo tempo; entre as ondas,
+  1,5 s de respiro.
+- **Morreu:** recomeça do zero, com a Âncora a até 1 sala. Os inimigos de dentro não dão Eco (não vira farm): só o prêmio conta.
+- **Prêmio à altura e à vista** antes de começar. Vencido, não volta.
+- **Som:** a música some quando a sala fecha, entra só percussão, e o silêncio volta no fim, antes do prêmio.
+
 ---
 
 ## 9. Vida: Vigor com retorno menor e Últimos Ecos
@@ -622,6 +636,7 @@ HP = 100
 - [ ] Cálamo escondido na área (mapa não é de graça).
 - [ ] Uma visão, várias pistas pequenas, NPCs que reaparecem.
 - [ ] Pelo menos 3 lugares que se abrem com habilidades futuras.
+- [ ] Um Cerco (seção 8.3), fora do caminho obrigatório.
 
 ---
 

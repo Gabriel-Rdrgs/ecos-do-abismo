@@ -1,0 +1,122 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/world/ruin_parallax.gd" id="1_par"]
+[ext_resource type="Shader" path="res://assets/shaders/fog.gdshader" id="2_fog"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/pantano/parallax/pantano_ceu.png" id="3_sky"]
+[ext_resource type="Texture2D" path="res://assets/vfx/ambiente/nevoa_densa.png" id="4_fogtex"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/pantano/parallax/pantano_muito_longe.png" id="5_veryfar"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/pantano/parallax/pantano_livro.png" id="6_far"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/pantano/parallax/pantano_meio.png" id="7_mid"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/pantano/parallax/pantano_perto.png" id="8_near"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_fogback"]
+shader = ExtResource("2_fog")
+shader_parameter/tint = Color(0.72, 0.78, 0.72, 1)
+shader_parameter/density = 0.55
+shader_parameter/drift = Vector2(0.004, 0)
+shader_parameter/fade_top = 0.0
+shader_parameter/fade_full = 0.6
+shader_parameter/cut_low = 0.05
+shader_parameter/cut_high = 0.9
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_fogmid"]
+shader = ExtResource("2_fog")
+shader_parameter/tint = Color(0.55, 0.62, 0.53, 1)
+shader_parameter/density = 0.5
+shader_parameter/drift = Vector2(0.007, 0)
+shader_parameter/fade_top = 0.0
+shader_parameter/fade_full = 0.55
+shader_parameter/cut_low = 0.05
+shader_parameter/cut_high = 0.9
+
+; Fundo de fora do Pântano (arte do dev, C0–C4; tools/levels/pantano/processar_fundo.py). O livro de pedra fica na C1
+; (com a torre da academia) e na C2, maior; a C3 são os arcos afundados e a C4 os troncos.
+[node name="PantanoBackdrop" type="Node2D"]
+script = ExtResource("1_par")
+
+[node name="Sky" type="CanvasLayer" parent="."]
+layer = -20
+
+[node name="Clouds" type="TextureRect" parent="Sky"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("3_sky")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="VeryFar" type="Parallax2D" parent="."]
+scroll_scale = Vector2(0.05, 0.02)
+repeat_size = Vector2(660.4, 0)
+repeat_times = 3
+
+[node name="Art" type="Sprite2D" parent="VeryFar"]
+self_modulate = Color(0.92, 0.96, 0.92, 1)
+position = Vector2(0, 10)
+scale = Vector2(0.26, 0.26)
+texture = ExtResource("5_veryfar")
+centered = false
+
+[node name="Far" type="Parallax2D" parent="."]
+scroll_scale = Vector2(0.15, 0.05)
+repeat_size = Vector2(1009.8, 0)
+repeat_times = 3
+
+[node name="Art" type="Sprite2D" parent="Far"]
+self_modulate = Color(0.88, 0.93, 0.88, 1)
+position = Vector2(0, 10)
+scale = Vector2(0.33, 0.33)
+texture = ExtResource("6_far")
+centered = false
+
+[node name="FogBack" type="Parallax2D" parent="."]
+scroll_scale = Vector2(0.22, 0.08)
+repeat_size = Vector2(1024, 0)
+repeat_times = 3
+
+[node name="Fog" type="Sprite2D" parent="FogBack"]
+texture_repeat = 2
+material = SubResource("ShaderMaterial_fogback")
+position = Vector2(0, 150)
+scale = Vector2(1, 0.75)
+texture = ExtResource("4_fogtex")
+centered = false
+
+[node name="Mid" type="Parallax2D" parent="."]
+scroll_scale = Vector2(0.3, 0.12)
+repeat_size = Vector2(612, 0)
+repeat_times = 3
+
+[node name="Art" type="Sprite2D" parent="Mid"]
+self_modulate = Color(0.86, 0.9, 0.86, 1)
+position = Vector2(0, 60)
+scale = Vector2(0.36, 0.36)
+texture = ExtResource("7_mid")
+centered = false
+
+[node name="Near" type="Parallax2D" parent="."]
+scroll_scale = Vector2(0.6, 0.15)
+repeat_size = Vector2(646, 0)
+repeat_times = 3
+
+[node name="Art" type="Sprite2D" parent="Near"]
+position = Vector2(0, 120)
+scale = Vector2(0.38, 0.38)
+texture = ExtResource("8_near")
+centered = false
+
+[node name="FogMid" type="Parallax2D" parent="."]
+scroll_scale = Vector2(0.65, 0.15)
+repeat_size = Vector2(1024, 0)
+repeat_times = 3
+
+[node name="Fog" type="Sprite2D" parent="FogMid"]
+texture_repeat = 2
+material = SubResource("ShaderMaterial_fogmid")
+position = Vector2(0, 260)
+scale = Vector2(1, 0.6)
+texture = ExtResource("4_fogtex")
+centered = false

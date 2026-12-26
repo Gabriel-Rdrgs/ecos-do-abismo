@@ -1,0 +1,166 @@
+extends SceneTree
+
+## Teste automático das salas M1–M4 do Pântano (layout_pantano.md, seções 2 e 5; etapa 3).
+## Como rodar (na raiz do projeto):
+##     godot --headless --path . -s res://tests/pantano_rooms_check.gd
+## Confere:
+## - as quatro salas abrem, têm a respiração e o som do Pântano, e toda porta leva a uma sala que existe;
+## - névoa só na M2 e na M4 (nunca na M1 nem na M3), e longe da Âncora da M4;
+## - lodo (M1): um golpe comum da F2 (77), volta ao chão seguro, sem pogo;
+## - névoa (M2): nada no calmo; na expiração, o 1º segundo é de graça e depois 46 a cada 1,2 s; saiu, parou;
+## - o relógio é um só (não recomeça na porta) e para para sempre com a marca do Rei.
+## Sem tipos do jogo que citam o GameManager (ver room_transition_check.gd).
+
+const DIR := "res://scenes/world/pantano/"
+const ROOMS := ["pantano_01_margem", "pantano_02_charco", "pantano_03_academia", "pantano_04_estufas",
+	"pantano_05_torre", "pantano_06_brejo", "pantano_07_lagoa", "pantano_09_canal"]
+const WITH_MIST := ["pantano_02_charco", "pantano_04_estufas", "pantano_06_brejo", "pantano_07_lagoa"]
+const BREATH := "res://scripts/world/pantano_breath.gd"
+var fails := 0
+var breath_script: GDScript
+
+func check(cond: bool, msg: String) -> void:
+	print(("OK   " if cond else "FAIL ") + msg)
+	if not cond:
+		fails += 1
+
+func wait(sec: float) -> void:
+	await create_timer(sec).timeout
+
+func _initialize() -> void:
+	_run.call_deferred()
+
+func _run() -> void:
+	breath_script = load(BREATH)
+	var gm := root.get_node("GameManager")
+	gm.new_game()
+
+	# --- as salas ---
+	for r: String in ROOMS:
+		var room: Node = (load(DIR + r + ".tscn") as PackedScene).instantiate()
+		check(room.has_node("Respiracao"), "%s: tem a respiração" % r)
+		check(room.get("ambience") == &"pantano", "%s: som do Pântano" % r)
+		for x: Node in room.get_node("Exits").get_children():
+			var target := str(x.get("target_scene"))
+			check(ResourceLoader.exists(target), "%s: %s leva a %s" % [r, x.name, target.get_file()])
+		var mists := room.get_children().filter(func(n: Node) -> bool: return n.name.begins_with("Nevoa"))
+		check(mists.is_empty() != WITH_MIST.has(r), "%s: névoa %s" % [r, "sim" if WITH_MIST.has(r) else "não"])
+		if room.has_node("Checkpoint"):
+			var anchor := (room.get_node("Checkpoint") as Node2D).position
+			for m: Node2D in mists:
+				var w := float(m.get("width_tiles")) * 32.0
+				var gap := maxf(m.position.x - anchor.x, anchor.x - (m.position.x + w))
+				check(gap > 320.0, "%s: Âncora longe da névoa (%.0f px)" % [r, gap])
+		room.free()
+
+	# --- lodo (M1) ---
+	change_scene_to_file(DIR + "pantano_01_margem.tscn")
+	await wait(0.8)
+	var p: CharacterBody2D = current_scene.get_node("Player")
+	var mud: Node2D = current_scene.get_node("Lodo1")
+	check(not mud.get_node("PogoBox").is_in_group(&"pogo_obstacle"), "lodo: não aceita pogo")
+	check(int(mud.call("hit_damage")) == 77, "lodo: golpe comum da F2 (%d)" % int(mud.call("hit_damage")))
+	var mud_mid := mud.global_position + Vector2(float(mud.get("width_tiles")) * 16.0, 0.0)
+	p.global_position = mud_mid + Vector2(120.0, -28.0) # no chão, ao lado do poço
+	await wait(0.6)
+	var hp: int = p.get("current_hp")
+	p.global_position = mud_mid + Vector2(0.0, -40.0)
+	await wait(0.4)
+	check(int(p.get("current_hp")) == hp - 77, "caiu no lodo: %d → %d" % [hp, int(p.get("current_hp"))])
+	await wait(1.5)
+	check(p.global_position.y < mud.global_position.y and absf(p.global_position.x - mud_mid.x) > 60.0,
+		"voltou ao chão seguro (%.0f, %.0f)" % [p.global_position.x, p.global_position.y])
+
+	# --- névoa (M2) ---
+	breath_script.set("clock", 0.0)
+	change_scene_to_file(DIR + "pantano_02_charco.tscn")
+	await wait(0.8)
+	p = current_scene.get_node("Player")
+	var mist: Area2D
+	for n: Node in current_scene.get_children():
+		if n.name.begins_with("Nevoa") and not (n.get("vents") as PackedInt32Array).is_empty():
+			mist = n
+	check(mist != null, "M2: o trecho com a boca")
+	var inside := mist.global_position + Vector2(float(mist.get("vents")[0]) * 32.0 + 16.0, -28.0)
+	p.global_position = inside
+	await wait(0.3)
+	check(not bool(mist.get("active")), "no calmo, sem névoa")
+	hp = p.get("current_hp")
+	await wait(0.5)
+	check(int(p.get("current_hp")) == hp, "no calmo, não dói")
+	breath_script.set("clock", 10.9) # a 0,1 s do fim da inspiração: a névoa sobe 0,1 s depois daqui
+	hp = p.get("current_hp")
+	await wait(0.3)
+	check(bool(mist.get("active")), "expirou: a névoa sobe")
+	await wait(0.6) # 0,8 s dentro da névoa
+	check(int(p.get("current_hp")) == hp, "1º segundo de graça")
+	await wait(0.35) # 1,15 s
+	var tick := hp - int(p.get("current_hp"))
+	check(tick == 46, "depois do 1º segundo: 46 (%d)" % tick)
+	await wait(1.25)
+	check(hp - int(p.get("current_hp")) == 92, "a cada 1,2 s: 46 de novo (%d)" % (hp - int(p.get("current_hp"))))
+	p.global_position = Vector2(mist.global_position.x + float(mist.get("width_tiles")) * 32.0 + 160.0, inside.y) # fora
+	await wait(0.2)
+	hp = p.get("current_hp")
+	await wait(1.5)
+	check(int(p.get("current_hp")) == hp, "saiu da névoa: parou de doer")
+
+	# --- o relógio é um só ---
+	breath_script.set("clock", 5.0)
+	change_scene_to_file(DIR + "pantano_03_academia.tscn")
+	await wait(0.5)
+	var c: float = breath_script.get("clock")
+	check(c >= 5.0 and c < 6.5, "o ciclo não recomeça na porta (%.1f s)" % c)
+
+	# --- M6 antes do Rei: chapéus com pogo, névoa da cova ligada e Último Eco 1 escondido ---
+	change_scene_to_file(DIR + "pantano_06_brejo.tscn")
+	await wait(0.6)
+	var cap1 := current_scene.get_node_or_null("Chapeu1")
+	var cap2 := current_scene.get_node_or_null("Chapeu2")
+	check(cap1 != null and cap1.get_node("PogoBox").is_in_group(&"pogo_obstacle"), "M6: Chapeu1 aceita pogo")
+	check(cap2 != null and cap2.get_node("PogoBox").is_in_group(&"pogo_obstacle"), "M6: Chapeu2 aceita pogo")
+	var pit_mist := current_scene.get_node_or_null("NevoaDaCova")
+	check(pit_mist != null and bool(pit_mist.get("active")), "M6: névoa da cova sempre ligada antes do Rei")
+	check(current_scene.get_node_or_null("Items/UltimoEco1") == null, "M6: Último Eco 1 escondido antes do Rei")
+
+	# --- M5 Torre: Alunos, Folhas, monta-cargas travado e porta da cripta ---
+	change_scene_to_file(DIR + "pantano_05_torre.tscn")
+	await wait(0.5)
+	check(current_scene.has_node("Enemies/Aluno1") and current_scene.has_node("Enemies/Aluno2"), "M5: os 2 Alunos")
+	check(current_scene.has_node("Enemies/Folhas"), "M5: grupo de Folhas Soltas no dormitório")
+	check(current_scene.has_node("MontaCargas") and current_scene.has_node("TravaDoMontaCargas"), "M5: monta-cargas travado")
+	check(current_scene.has_node("Decor/Lapide_pantano_cripta"), "M5: lápide da cripta")
+	check(int(current_scene.get_node("PortaTrancada1").get("open_side")) == 1, "M5: porta da cripta abre pela direita (M7)")
+
+	# --- M7 Lagoa e M9 Canal: Cálamo, Lasca de Eco, Âncora escondida e Escuta ---
+	change_scene_to_file(DIR + "pantano_07_lagoa.tscn")
+	await wait(0.5)
+	check(current_scene.has_node("Calamo"), "M7: Cálamo na margem oeste")
+	check(current_scene.has_node("Exits/ParaCripta"), "M7: saída para a cripta da M5 (fecha o círculo)")
+	change_scene_to_file(DIR + "pantano_09_canal.tscn")
+	await wait(0.5)
+	check(current_scene.has_node("Items/LascaDeEco"), "M9: Lasca de Eco no túnel da grade")
+	check(current_scene.has_node("Checkpoint"), "M9: Âncora escondida atrás da parede falsa")
+	check(current_scene.has_node("Decor/Escuta_pantano_comporta"), "M9: Escuta da comporta")
+	check(current_scene.has_node("Enemies/Folhas"), "M9: Folhas Soltas na passarela")
+
+	# --- o Rei caiu: o Pântano para de respirar e a cova da M6 se abre ---
+	gm.call("set_flag", "pantano_respiracao_parada")
+	breath_script.set("clock", 11.5)
+	change_scene_to_file(DIR + "pantano_04_estufas.tscn")
+	await wait(0.8)
+	var b: Node = current_scene.get_node("Respiracao")
+	check(bool(b.get("stopped")), "com a marca do Rei, parou")
+	var any_on := false
+	for n: Node in current_scene.get_children():
+		if n.name.begins_with("Nevoa") and bool(n.get("active")):
+			any_on = true
+	check(not any_on, "e a névoa não sobe mais")
+	change_scene_to_file(DIR + "pantano_06_brejo.tscn")
+	await wait(0.6)
+	pit_mist = current_scene.get_node_or_null("NevoaDaCova")
+	check(pit_mist != null and not bool(pit_mist.get("active")), "M6: com o Rei morto, a névoa da cova some")
+	check(current_scene.get_node_or_null("Items/UltimoEco1") != null, "M6: com o Rei morto, o Último Eco 1 aparece")
+
+	print("FALHAS: %d" % fails)
+	quit(1 if fails > 0 else 0)

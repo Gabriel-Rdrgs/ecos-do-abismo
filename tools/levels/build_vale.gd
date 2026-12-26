@@ -1,0 +1,384 @@
+extends "res://tools/levels/level_builder.gd"
+
+## Gera as salas do Vale dos Colossos (layout_vale.md) a partir de tools/levels/vale/*.txt (gerar_mapas.py, com a
+## legenda). Feitas: C1 a C4, com a arte do dev (tools/levels/vale/processar_arte.py).
+## Como rodar (na raiz do projeto):
+##     godot --headless --path . -s res://tools/levels/build_vale.gd
+## ATENÇÃO: reescreve as cenas do zero (ajustes feitos à mão no editor se perdem).
+
+const CROW := "res://scenes/enemy/vale_gralha.tscn"
+const SCAVENGER := "res://scenes/enemy/vale_carniceiro.tscn"
+const MEMORY := "res://scenes/enemy/vale_eco_colosso.tscn"
+const FOLLOWER := "res://scenes/enemy/vale_seguidor.tscn"
+const ART := "res://assets/sprites/world/vale/"
+
+func _run() -> void:
+	out_dir = "res://scenes/world/vale/"
+	maps_dir = "res://tools/levels/vale/"
+	DirAccess.make_dir_recursive_absolute(out_dir)
+	deco_dir = ART
+	skin = "vale"
+	backdrop_scene = "res://scenes/world/vale/vale_backdrop.tscn"
+
+	# C1. Pé do Colosso: entra-se embaixo (Pântano), a primeira pegada em chão largo e vazio, a volta pelos dedos,
+	#     a correia da sandália com as Gralhas, e sai-se por cima, do mesmo lado. No alto (col. 20), a boca do
+	#     ombro (C6): vê-se e não se alcança.
+	foreground_scene = "res://scenes/world/vale/vale_foreground.tscn"
+	begin_room("Vale01Pe", "01_pe.txt")
+	painting("vale_pe.png", Rect2i(50, 9, 22, 12))
+	strap(44, 67, 9)
+	open_sky(0, 13, -6, 0)
+	open_sky(30, 77, -6, 0)
+	open_sky(72, 77, 1, 4)
+	close_passage(-6, -1, 17, 20) # até a M4 do Pântano existir
+	entry("do_pantano", spawn_point(), 1)
+	door_left(9, "vale_02_braco.tscn")
+	area_title(6, 16, 21, "Vale dos Colossos Caídos", "Pé do Colosso", {"view_zoom": 0.66, "view_shift": Vector2(180, -60)})
+	footprints()
+	for c: Vector2i in cells_of("g"):
+		crow(c.x, c.y - 1)
+	grass(6, 20, 21, 1)
+	grass(26, 48, 21, 2, 22.0)
+	deco("deco_sandalias.png", mx(15), fy(21)) # de gente: alguém as tirou para correr aqui
+	deco("deco_marco.png", mx(36), fy(21))
+	deco("deco_dedo.png", mx(45), fy(21))
+	deco("deco_ninho.png", mx(50), fy(9))
+	grass(0, 19, 9, 5, 20.0)
+	grass(32, 43, 9, 6)
+	finish("vale_01_pe.tscn", 72, fy(-5), fy(24))
+
+	# C2. Braço Estendido: a mão fechada (sobe-se pelos nós dos dedos), o Carniceiro sozinho em chão plano e o vão de
+	#     10, que só passa com a Passada. A pegada da direita solta uma pedra do alto da mão, que cai no vão. Âncora no
+	#     cotovelo. A chaminé de pedra lisa sobe para a C5; a porta da esquerda dá na C3 (fechadas até elas existirem).
+	foreground_scene = "res://scenes/world/vila/vila_foreground.tscn" # vento e poeira, céu limpo
+	begin_room("Vale02Braco", "02_braco.txt")
+	painting("vale_mao_fechada.png", Rect2i(70, 8, 20, 6))
+	open_sky(16, 89, -8, 2)
+	open_sky(90, 101, -8, 2)
+	door_left(14, "vale_03_peito.tscn")
+	close_passage(8, 11, -8, -6)
+	door_right(96, 14, "vale_01_pe.tscn")
+	close_passage(74, 80, 11, 13) # o oco da mão: abre com as Três Batidas (6º Vagante)
+	niche_back(90, 5, 6, 3)
+	abyss(cx(38), cx(52), fy(19))
+	room.get_node("KillZone").set("show_haze", false) # céu aberto: o vão já se lê como queda
+	footprints({62: Vector2(cx(68), fy(5))})
+	for c: Vector2i in cells_of("c"):
+		scavenger(c)
+	grass(13, 17, 14, 1)
+	grass(28, 38, 14, 2, 22.0)
+	grass(51, 57, 14, 3, 20.0)
+	grass(62, 65, 14, 4)
+	grass(74, 82, 8, 5, 12.0)
+	deco("deco_anel.png", mx(31), fy(14))
+	deco("deco_marco.png", mx(15), fy(14))
+	deco("deco_migalhas.png", mx(54), fy(14))
+	finish("vale_02_braco.tscn", 96, fy(-5), fy(19.5))
+
+	# C3. Peito Aberto: o esterno (chão 12) partido no meio. Cai-se dentro do peito: o primeiro Seguidor, com chão livre para
+	#     correr até a parede, e no fundo o Veio de Âmbar, que é o Cerco das costelas (col. 56-83). Sobe-se pelas vigas da
+	#     esquerda e solta-se a costela, que vira ponte. A porta da esquerda dá na C4.
+	#     Falta: o Cálamo (67, 5), a Escuta (47, 21) e o Último Eco (28, 5).
+	begin_room("Vale03Peito", "03_peito.txt")
+	open_sky(8, 23, -6, 0)
+	open_sky(32, 61, -6, 0)
+	open_sky(76, 90, -6, 0)
+	door_left(12, "vale_04_leito.tscn")
+	door_right(96, 12, "vale_02_braco.tscn")
+	for c: Vector2i in cells_of("c"):
+		scavenger(c)
+	for c: Vector2i in cells_of("s"):
+		inst(FOLLOWER, room.get_node("Enemies"), "Seguidor1", Vector2(mx(c.x), fy(c.y + 1) - 26))
+	for c: Vector2i in cells_of("e"):
+		inst(MEMORY, room.get_node("Enemies"), "EcoDeColosso1", Vector2(mx(c.x), fy(c.y + 1) - 26))
+	chest(0, 83, 14, 22)
+	rib_bridge(37, 12, 40, 53)
+	siege()
+	grass(5, 22, 12, 1)
+	grass(26, 36, 12, 2, 20.0)
+	grass(66, 74, 12, 3, 14.0)
+	grass(84, 94, 12, 4)
+	deco("deco_marco.png", mx(88), fy(12))
+	roots(mx(12), fy(14))
+	deco("deco_peito_toco.png", mx(18), fy(22) + 2.0)
+	deco("deco_peito_ombreira.png", mx(39), fy(22) + 2.0)
+	deco("deco_peito_costelas.png", mx(51), fy(22) + 3.0)
+	roots(mx(67), fy(14))
+	deco("deco_peito_ambar.png", mx(79), fy(22) + 8.0)
+	finish("vale_03_peito.tscn", 96, fy(-5), fy(24))
+
+	# C4. Leito do Veloz: a antessala (54-63), com pegadas umas sobre as outras, e a pista reta até o joelho de pedra. O portão
+	#     fecha quando ele passa correndo; abre quando se segura a mão dele. O Fragmento VI aparece em cima do joelho.
+	begin_room("Vale04Leito", "04_leito.txt")
+	open_sky(-6, 51, -4, 1) # a antessala é coberta: a verga do portão se prende nessa pedra
+	door_right(64, 16, "vale_03_peito.tscn")
+	veloz_arena()
+	grass(5, 14, 16, 1)
+	grass(20, 27, 16, 2, 12.0)
+	grass(38, 50, 16, 3)
+	grass(0, 3, 12, 4, 12.0)
+	deco("deco_marco.png", mx(62), fy(16))
+	finish("vale_04_leito.tscn", 64, fy(-3), fy(18.5))
+	quit()
+
+func scavenger(c: Vector2i) -> void:
+	inst(SCAVENGER, room.get_node("Enemies"), "Carniceiro1", Vector2(mx(c.x), fy(c.y + 1) - 26))
+
+## O chefe, o portão, as pegadas, o prêmio e a cena do fim (ValeVelozFarewell).
+func veloz_arena() -> void:
+	var floor_y := fy(16)
+	var arena := Vector2(cx(4), cx(52))
+	var trail_ids: Array[NodePath] = []
+	for part: Array in [["PegadasDaAntessala", [62.4, 60.9, 59.6, 58.5, 57.5, 56.6, 55.8, 55.0]], ["PegadasDaPista", [48, 41, 35.5, 31, 27, 23.5, 20, 16, 11]]]:
+		var trail := Node2D.new()
+		trail.name = part[0]
+		trail.set_script(load("res://scripts/world/vale_print_trail.gd"))
+		trail.position = Vector2(0, floor_y)
+		own(trail, room.get_node("Decor"))
+		var marks := PackedFloat32Array()
+		for c: float in part[1]:
+			marks.append(cx(c))
+		trail.set("marks", marks)
+		trail_ids.append(NodePath("../Decor/" + str(part[0])))
+	var c: Vector2i = cells_of("V")[0]
+	var boss: Node = inst("res://scenes/enemy/vale_veloz.tscn", room, "Veloz", Vector2(mx(c.x), floor_y - 1.0))
+	boss.set("arena_left", arena.x)
+	boss.set("arena_right", arena.y)
+	var gate: Node = inst("res://scenes/world/boss_gate.tscn", room, "PortaoDaPista", Vector2(mx(52), floor_y - 64.0))
+	gate.set_script(load("res://scripts/world/vila_arena_gate.gd"))
+	gate.set("boss", boss)
+	gate.set("starts_open", true)
+	gate.set("close_sound", &"vale_pedra_cai")
+	gate.set("lift_sound", &"vale_pedra_quebra")
+	room.set_editable_instance(gate, true)
+	gate.get_node("Pillar/Art").set("skin", "vale")
+	var j: Vector2i = cells_of("j")[0]
+	var frag := scroll("FragmentoDaChama6", "fragmento_chama_6", j.x, j.y + 1)
+	frag.set("title", "Fragmento da Chama VI")
+	frag.set("subtitle", "Um dos seis Fragmentos da Chama Branca")
+	frag.set("art", load("res://assets/sprites/world/vale/fragmento_chama_6.png"))
+	var end := Node2D.new()
+	end.name = "DespedidaDoVeloz"
+	end.set_script(load("res://scripts/world/vale_veloz_farewell.gd"))
+	own(end, room)
+	end.set("boss", boss)
+	end.set("fragment", frag)
+	end.set("trails", trail_ids)
+	end.set("floor_y", floor_y)
+	end.set("arena_x", arena)
+	gate.set("farewell", end)
+
+## O peito por dentro (PA4), das colunas c0 a c1. A pintura com o coração vai uma vez, no lugar do Cerco; o resto repete a
+## metade sem ele. No vão do esterno (colunas 38 a 54) ela some, e entra a luz de fora.
+func chest(c0: int, c1: int, top_row: int, floor_row: int) -> void:
+	var hall: Texture2D = load(ART + "parallax/vale_peito.png")
+	var heart: Texture2D = load(ART + "parallax/vale_peito_coracao.png")
+	# [textura, coluna, coluna, força à esquerda, força à direita]
+	for part: Array in [[hall, c0, 34, 1.0, 1.0], [hall, 34, 39, 1.0, 0.0], [hall, 53, 57, 0.0, 1.0], [hall, 57, 61, 1.0, 1.0],
+			[heart, 58, 61, 0.0, 1.0], [heart, 61, c1 + 1, 1.0, 1.0]]:
+		var piece := Polygon2D.new()
+		piece.name = "PeitoAoFundo%d" % room.get_node("DecorBack").get_child_count()
+		piece.texture = part[0]
+		piece.texture_repeat = CanvasItem.TEXTURE_REPEAT_ENABLED
+		var a := Vector2(cx(part[1]), fy(top_row))
+		var b := Vector2(cx(part[2]), fy(floor_row))
+		var corners := PackedVector2Array([a, Vector2(b.x, a.y), b, Vector2(a.x, b.y)])
+		piece.polygon = corners
+		var origin := Vector2(cx(58 if part[0] == heart else c0), a.y - 14.0) # o alto da pintura entra na pedra do teto
+		var uv := PackedVector2Array()
+		for p: Vector2 in corners:
+			uv.append((p - origin) / 0.4)
+		piece.uv = uv
+		var tint := Color(0.86, 0.9, 0.9)
+		piece.vertex_colors = PackedColorArray([Color(tint, part[3]), Color(tint, part[4]), Color(tint, part[4]), Color(tint, part[3])])
+		own(piece, room.get_node("DecorBack"))
+
+## Raízes secas penduradas do teto (PA3); atrás de tudo que se mexe.
+func roots(x: float, ceiling: float) -> void:
+	var back := room.get_node("DecorBack")
+	var s := Sprite2D.new()
+	s.name = "PenduradoRaizes%d" % back.get_child_count()
+	s.texture = load(ART + "deco_peito_raizes.png")
+	s.offset = Vector2(0, s.texture.get_height() / 2.0)
+	s.scale = Vector2(0.5, 0.5)
+	s.modulate = Color(0.86, 0.9, 0.9)
+	s.position = Vector2(x, ceiling - 2.0)
+	own(s, back)
+
+## A costela que vira ponte: `c` = onde se solta; cobre as colunas c0..c1 da linha `row`.
+func rib_bridge(c: int, row: int, c0: int, c1: int) -> void:
+	var b := Node2D.new()
+	b.name = "CostelaPonte"
+	b.set_script(load("res://scripts/world/vale_rib_bridge.gd"))
+	b.position = Vector2(mx(c), fy(row))
+	own(b, room)
+	room.move_child(b, layer.get_index()) # atrás da pedra: as pontas entram nela
+	b.set("rib_offset", cx(c0) - mx(c) - 10.0)
+	b.set("rib_length", cx(c1 + 1) - cx(c0) + 20.0)
+
+## O Cerco das costelas em volta do Veio de Âmbar, e a batida do coração.
+func siege() -> void:
+	var heart := Node.new()
+	heart.name = "Coracao"
+	heart.set_script(load("res://scripts/world/vale_heart.gd"))
+	own(heart, room)
+	var s := Node2D.new()
+	s.name = "CercoDasCostelas"
+	s.set_script(load("res://scripts/world/vale_rib_siege.gd"))
+	own(s, room)
+	var vein: Node2D = room.get_node("Items/VeioDeAmbar1")
+	s.set("vein_path", s.get_path_to(vein))
+	s.set("heart_path", s.get_path_to(heart))
+	s.set("reward_point", vein.position)
+	s.set("ceiling_y", fy(14))
+	s.set("floor_y", fy(22))
+	s.set("left_x", cx(56))
+	s.set("right_x", cx(84) - 20.0)
+	var ground: Array[Vector2] = []
+	var air: Array[Vector2] = []
+	for col: int in [59, 65, 71, 77, 81]:
+		ground.append(Vector2(mx(col), fy(22) - 26.0))
+		air.append(Vector2(mx(col), fy(16)))
+	s.set("ground_points", ground)
+	s.set("air_points", air)
+
+func begin_room(node_name: String, map_file: String) -> void:
+	begin(node_name)
+	fog_front = 0.5
+	fog_back = 0.7
+	room.set("ambience", &"vale")
+	load_map(map_file)
+	for ch: String in ["L", "X", "3", "Q", "Y"]: # pedra especial: também é sólida
+		for c: Vector2i in cells_of(ch):
+			layer.set_cell(c, 0, SOLID)
+	marks.erase("~") # a costela que cai (rib_bridge), não uma laje pendurada
+	marks.erase("h") # Último Eco 2: entra com a Investida (a frase dele espera o dev)
+	place_marks()
+	if not cells_of("L").is_empty():
+		tile_art("ParedeLisa", "lisa", cells_of("L"))
+	if not cells_of("X").is_empty():
+		tile_art("CristalGrosso", "cristal", cells_of("X"))
+
+## Último nó da sala: dá Dash, Garra e atributos a quem a abre sozinha no editor (AreaTestStart).
+func _before_pack() -> void:
+	var start := Node.new()
+	start.name = "InicioDeTeste"
+	start.set_script(load("res://scripts/world/area_test_start.gd"))
+	own(start, room)
+
+## Pintura única que cobre as células de `cells` (elas continuam sólidas; a arte do terreno as deixa em branco). A imagem
+## tem 1 tile de margem em volta, como no molde.
+func painting(file: String, cells: Rect2i) -> void:
+	cover(cells)
+	picture(file, Vector2(cx(cells.position.x - 1), fy(cells.position.y - 1)))
+
+func cover(cells: Rect2i) -> void:
+	var art := layer.get_node("Art")
+	var rects: Array[Rect2i] = []
+	rects.assign(art.get("painted_rects"))
+	rects.append(cells)
+	art.set("painted_rects", rects)
+
+func picture(file: String, at: Vector2, size := Vector2(0.5, 0.5), flip := false) -> void:
+	var parent := room.get_node_or_null("Pinturas")
+	if parent == null:
+		parent = node2d("Pinturas")
+		room.move_child(parent, layer.get_index() + 1) # na frente da pedra, atrás do capim, dos inimigos e do player
+	var s := Sprite2D.new()
+	s.name = file.get_basename().to_pascal_case() + str(parent.get_child_count())
+	s.texture = load(ART + file)
+	s.centered = false
+	s.position = at
+	s.scale = size
+	s.flip_h = flip
+	own(s, parent)
+
+## A correia da sandália em cima da plataforma das colunas c0..c1: ponta presa na perna, meios e a fivela. Um meio sim,
+## outro não, vai espelhado: a emenda fica perfeita e a repetição não aparece.
+func strap(c0: int, c1: int, row: int) -> void:
+	cover(Rect2i(c0, row, c1 - c0 + 1, 1))
+	var left: Texture2D = load(ART + "vale_correia_esq.png")
+	var middle: Texture2D = load(ART + "vale_correia_meio.png")
+	var right: Texture2D = load(ART + "vale_correia_dir.png")
+	var x0 := cx(c0) - 24.0 # o encaixe de pedra entra na perna
+	var x1 := cx(c1 + 1) + 6.0
+	var a := x0 + left.get_width() * 0.5
+	var b := x1 - right.get_width() * 0.5
+	var count := roundi((b - a) / (middle.get_width() * 0.5))
+	var step := (b - a) / count
+	for i in count:
+		picture("vale_correia_meio.png", Vector2(a + step * i, fy(row)), Vector2(step / middle.get_width(), 0.5), i % 2 == 1)
+	picture("vale_correia_esq.png", Vector2(x0, fy(row)))
+	picture("vale_correia_dir.png", Vector2(b, fy(row) - 7.0)) # a fivela passa 7 px da linha
+
+func tile_art(node_name: String, kind: String, cells: Array) -> void:
+	var art := Node2D.new()
+	art.name = node_name
+	art.set_script(load("res://scripts/world/cavernas_tile_art.gd"))
+	art.position = Vector2(0, 11)
+	own(art, room)
+	art.set("kind", kind)
+	if kind == "lisa":
+		art.set("smooth_sheet", load("res://assets/tilesets/ruinas/ruinas_parede_lisa.png"))
+		art.set("smooth_scratches", load("res://assets/tilesets/ruinas/ruinas_parede_lisa_riscos.png"))
+		art.set("smooth_tint", Color(0.7, 0.76, 0.7))
+	var list: Array[Vector2i] = []
+	list.assign(cells)
+	art.set("cells", list)
+
+## O céu do mapa: apaga a pedra que só marcava a borda do desenho.
+func open_sky(c0: int, c1: int, r0: int, r1: int) -> void:
+	for r in range(r0, r1 + 1):
+		for c in range(c0, c1 + 1):
+			layer.erase_cell(Vector2i(c, r))
+
+## Passagem para uma sala que ainda não existe: fechada com pedra.
+func close_passage(c0: int, c1: int, r0: int, r1: int) -> void:
+	for r in range(r0, r1 + 1):
+		for c in range(c0, c1 + 1):
+			layer.set_cell(Vector2i(c, r), 0, SOLID)
+
+## As pegadas do mapa (> e <). `stones` = {coluna da pegada: de onde cai a pedra}.
+func footprints(stones: Dictionary = {}) -> void:
+	for ch: String in [">", "<"]:
+		for c: Vector2i in cells_of(ch):
+			var f := Area2D.new()
+			f.name = "Pegada%d" % c.x
+			f.set_script(load("res://scripts/world/vale_footprint.gd"))
+			f.position = Vector2(mx(c.x), fy(c.y + 1))
+			own(f, room)
+			f.set("run_direction", 1 if ch == ">" else -1)
+			if stones.has(c.x):
+				f.set("stone_from", stones[c.x])
+
+func crow(c: int, row: int) -> void:
+	var enemies := room.get_node("Enemies")
+	inst(CROW, enemies, "Gralha%d" % (enemies.get_child_count() + 1), Vector2(mx(c), fy(row + 2) - 18.0)) # pousada
+
+func grass(c0: int, c1: int, floor_row: int, seed_value: int, height := 16.0) -> void:
+	var g := Node2D.new()
+	g.name = "Capim%d" % room.get_node("Decor").get_child_count()
+	g.set_script(load("res://scripts/world/vale_grass.gd"))
+	g.position = Vector2(cx(c0), fy(floor_row))
+	own(g, room.get_node("Decor"))
+	g.set("length", cx(c1 + 1) - cx(c0))
+	g.set("height", height)
+	g.set("seed_value", seed_value)
+
+## Letreiro da área (AreaTitleTrigger); `arrival` = os campos da chegada, com a câmera aberta.
+func area_title(c0: int, c1: int, floor_row: int, title: String, subtitle: String, arrival: Dictionary = {}) -> void:
+	var a := Area2D.new()
+	a.name = "Letreiro"
+	a.set_script(load("res://scripts/world/area_title_trigger.gd"))
+	a.position = Vector2((cx(c0) + cx(c1 + 1)) / 2.0, fy(floor_row) - 64.0)
+	own(a, room)
+	a.set("title", title)
+	a.set("subtitle", subtitle)
+	for key: String in arrival:
+		a.set(key, arrival[key])
+	var shape := CollisionShape2D.new()
+	shape.name = "CollisionShape2D"
+	var rect := RectangleShape2D.new()
+	rect.size = Vector2(cx(c1 + 1) - cx(c0), 128.0)
+	shape.shape = rect
+	own(shape, a)

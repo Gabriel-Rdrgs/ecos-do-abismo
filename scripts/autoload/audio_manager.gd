@@ -63,6 +63,19 @@ const AMBIENCE: Dictionary = {
 		"bed": "res://assets/audio/ambience/masmorra_loop.ogg", "bed_volume": 4.0,
 		"music": &"cavernas",
 	},
+	## Pântano da Podridão (feat/pantano): o vento baixo e as gotas da masmorra por enquanto (o leito do brejo,
+	## PA7, ainda não foi gerado). Música própria (M5, dev): "Beneath the Dripping Bough".
+	&"pantano": {
+		"loop": "amb_ruinas",
+		"bed": "res://assets/audio/ambience/masmorra_loop.ogg", "bed_volume": 2.0,
+		"music": &"pantano",
+	},
+	## Vale dos Colossos: céu aberto. O vento de sempre e o do alto do Santuário por baixo; música própria (M6).
+	&"vale": {
+		"loop": "amb_ruinas",
+		"bed": "res://assets/audio/ambience/santuario_vento.ogg", "bed_volume": -4.0,
+		"music": &"vale",
+	},
 }
 ## Músicas em laço: id -> { file (.ogg), volume (dB), loop_offset (s: para onde o laço volta), loop (falso = uma vez) }.
 ## Origem e licença em CREDITS.md. A das Ruínas fica baixa: o vento e os sons vêm na frente.
@@ -282,6 +295,46 @@ const SOUNDS: Dictionary = {
 	&"carrasco_wake": { "files": ["rec_carrasco_wake_1"], "volume": -2.0 },
 	&"carrasco_death": { "files": ["ia_carrasco_death"], "volume": 0.5 },
 	&"vila_rajada": { "files": ["cine_whoosh"], "volume": -16.0, "pitch": 0.12 }, # ventania da Vila (provisório)
+	# Vale dos Colossos, a Passada (PROVISÓRIO: sons emprestados até chegarem VP1–VP6, prompts_audio.md)
+	&"vale_pegada": { "files": ["hit_stone"], "volume": -8.0, "pitch": 0.03 },
+	&"vale_tremor": { "files": ["cine_rumble"], "volume": -8.0, "pitch": 0.05 },
+	&"vale_passo": { "files": ["ia_visao_passo"], "volume": 1.0, "pitch": 0.06 },
+	&"vale_esteira": { "files": ["cine_whoosh"], "volume": -6.0, "pitch": 0.05 },
+	&"vale_pedra_cai": { "files": ["rec_rubble_1", "rec_rubble_2", "rec_rubble_3"], "volume": 0.0, "pitch": 0.06 },
+	&"vale_pedra_quebra": { "files": ["ia_wall_break"], "volume": 2.0, "pitch": 0.06 },
+	&"vale_coracao": { "files": ["cine_heartbeat"], "volume": -9.0, "pitch": 0.0 }, # C3: o Colosso ainda vive
+	&"vale_costela": { "files": ["rec_rubble_1", "rec_rubble_2", "rec_rubble_3"], "volume": 1.0, "pitch": 0.04 },
+	&"seguidor_warn": { "files": ["rec_rubble_2"], "volume": -6.0, "pitch": 0.08 },
+	&"seguidor_corrida": { "files": ["cine_whoosh"], "volume": -5.0, "pitch": 0.08 },
+	&"seguidor_bate": { "files": ["hit_stone"], "volume": 0.0, "pitch": 0.05 },
+	&"seguidor_morte": { "files": ["ia_visao_folego"], "volume": -5.0, "pitch": 0.1 },
+	# Gralha, Carniceiro e Eco de Colosso (PROVISÓRIO: emprestados até chegarem os VG, VC e VE)
+	&"gralha_voz": { "files": ["rec_rock_hit_1"], "volume": -12.0, "pitch": 0.15, "gap": 0.08 },
+	&"gralha_mergulho_warn": { "files": ["rec_slab_tip_1"], "volume": -5.0, "pitch": 0.1 },
+	&"gralha_mergulho": { "files": ["cine_whoosh"], "volume": -8.0, "pitch": 0.08 },
+	&"gralha_morte": { "files": ["rec_rubble_4"], "volume": -2.0, "pitch": 0.1 },
+	&"carniceiro_warn": { "files": ["rec_slab_tip_2"], "volume": -2.0, "pitch": 0.06 },
+	&"carniceiro_mordida": { "files": ["rec_rock_hit_2"], "volume": -3.0, "pitch": 0.06 },
+	&"carniceiro_rosna": { "files": ["ia_slab_creak"], "volume": -4.0, "pitch": 0.04 },
+	&"carniceiro_terceira": { "files": ["rec_rubble_5"], "volume": 0.0, "pitch": 0.06 },
+	&"carniceiro_morte": { "files": ["ia_visao_desaba"], "volume": -8.0, "pitch": 0.05 },
+	&"eco_colosso_warn": { "files": ["cine_rumble"], "volume": -5.0, "pitch": 0.04 },
+	&"eco_colosso_braco": { "files": ["ia_wall_break"], "volume": -1.0, "pitch": 0.04 },
+	# Eco do Colosso Veloz e a Investida: emprestados até chegarem os VV (prompts_audio.md)
+	&"veloz_mao_warn": { "files": ["cine_whoosh"], "volume": -4.0, "pitch": 0.05 },
+	&"veloz_palma": { "files": ["ia_wall_break"], "volume": -3.0, "pitch": 0.05 },
+	&"veloz_agacha": { "files": ["cine_rumble"], "volume": -7.0, "pitch": 0.05 },
+	&"veloz_corre": { "files": ["cine_whoosh"], "volume": 0.0, "pitch": 0.05 },
+	&"veloz_bate": { "files": ["ia_wall_break"], "volume": 1.0, "pitch": 0.04 },
+	&"veloz_punho_warn": { "files": ["ia_visao_folego"], "volume": -2.0, "pitch": 0.04 },
+	&"veloz_freada": { "files": ["rec_rubble_5"], "volume": 1.0, "pitch": 0.05 },
+	&"veloz_ajoelha": { "files": ["ia_visao_passo"], "volume": 2.0, "pitch": 0.0 },
+	&"veloz_mao_dada": { "files": ["ia_eco_absorve"], "volume": -2.0, "pitch": 0.0 },
+	&"veloz_some": { "files": ["ia_visao_folego"], "volume": 0.0, "pitch": 0.0 },
+	&"investida_carga": { "files": ["cine_rumble"], "volume": -10.0, "pitch": 0.04 },
+	&"investida_pronta": { "files": ["ia_visao_passo"], "volume": -4.0, "pitch": 0.04 },
+	&"investida_corre": { "files": ["cine_whoosh"], "volume": -1.0, "pitch": 0.04 },
+	&"eco_colosso_morte": { "files": ["ia_eco_absorve"], "volume": -3.0, "pitch": 0.0 },
 	# Cavernas de Cristal (tools/audio/build_rec_enemies.py: cristal, vidro e eco)
 	&"eco_retido_windup": { "files": ["rec_eco_retido_windup_1", "rec_eco_retido_windup_2"], "volume": -6.0, "pitch": 0.05, "with": &"eco_retido_voice" },
 	&"eco_retido_voice": { "files": ["ia_eco_retido_voice"], "volume": -5.5, "pitch": 0.05 },
@@ -332,6 +385,42 @@ const SOUNDS: Dictionary = {
 	&"axe_heavy_swing": { "files": ["axe_heavy_swing"], "volume": -3.0, "pitch": 0.04 },
 	&"axe_hit": { "files": ["axe_hit_1", "axe_hit_2"], "volume": -2.0, "pitch": 0.06, "gap": 0.04 },
 	&"axe_heavy_hit": { "files": ["axe_heavy_hit"], "volume": -2.0, "pitch": 0.04 },
+	# Pântano (feat/pantano): provisórios até os prompts PA1–PA3 (prompts_audio.md) chegarem
+	&"pantano_inspira": { "files": ["cine_whoosh"], "volume": -12.0, "pitch": 0.03 }, # PA1: a respiração do Rei
+	&"pantano_expira": { "files": ["cine_rumble"], "volume": -18.0, "pitch": 0.03 }, # PA2
+	&"pantano_mud": { "files": ["rec_rubble_1", "rec_rubble_2"], "volume": -8.0, "pitch": 0.1 }, # PA3: caiu no lodo
+	&"pantano_cap": { "files": ["pogo_soft"], "volume": -4.0, "pitch": 0.08 }, # PA4: pogo no chapéu de cogumelo
+	# Inimigos do Pântano (feat/pantano): PROVISÓRIOS, emprestados, cada um com o id dele (prompts_audio.md, seção
+	# do Pântano). Ao chegar o som de verdade, troque só "files".
+	&"pantano_fungo_aviso": { "files": ["rec_lanterneiro_windup_1", "rec_lanterneiro_windup_2"], "volume": -7.0, "pitch": 0.12 },
+	&"pantano_fungo_cuspe": { "files": ["rec_lanterneiro_throw_1", "rec_lanterneiro_throw_2"], "volume": -7.0, "pitch": 0.1 },
+	&"pantano_fungo_poca": { "files": ["rec_lanterneiro_flask_1", "rec_lanterneiro_flask_2"], "volume": -9.0, "pitch": 0.12, "gap": 0.05 },
+	&"pantano_fungo_fecha": { "files": ["pogo_soft"], "volume": -6.0, "pitch": 0.08 },
+	&"pantano_fungo_death": { "files": ["rec_rubble_1", "rec_rubble_2"], "volume": -5.0, "pitch": 0.08 },
+	&"pantano_sapo_agacha": { "files": ["rec_golem_windup_1"], "volume": -8.0, "pitch": 0.1 },
+	&"pantano_sapo_salto": { "files": ["jump"], "volume": -6.0, "pitch": 0.1 },
+	&"pantano_sapo_pouso": { "files": ["land_heavy"], "volume": -3.0, "pitch": 0.08 },
+	&"pantano_sapo_papo": { "files": ["rec_moth_windup_1", "rec_moth_windup_2"], "volume": -6.0, "pitch": 0.1 },
+	&"pantano_sapo_lingua": { "files": ["rec_moth_dive_1", "rec_moth_dive_2"], "volume": -5.0, "pitch": 0.08 },
+	&"pantano_sapo_death": { "files": ["rec_moth_death_1", "rec_moth_death_2"], "volume": -4.0, "pitch": 0.06 },
+	&"pantano_aluno_batida": { "files": ["pickup"], "volume": -6.0, "pitch": 0.04, "gap": 0.05 },
+	&"pantano_aluno_estocada": { "files": ["rec_lapidario_thrust_1"], "volume": -4.0, "pitch": 0.06 },
+	&"pantano_aluno_pagina": { "files": ["cine_whoosh"], "volume": -18.0, "pitch": 0.1 },
+	&"pantano_aluno_death": { "files": ["rec_oco_death_1", "rec_oco_death_2"], "volume": -4.0, "pitch": 0.05 },
+	&"pantano_folhas_farfalhar": { "files": ["cine_whoosh"], "volume": -14.0, "pitch": 0.15, "gap": 0.1 },
+	&"pantano_folhas_mergulho": { "files": ["rec_moth_dive_1", "rec_moth_dive_2"], "volume": -8.0, "pitch": 0.15, "gap": 0.05 },
+	&"pantano_folhas_rasga": { "files": ["rec_moth_death_1", "rec_moth_death_2"], "volume": -8.0, "pitch": 0.15, "gap": 0.04 },
+	&"pantano_primeira_regua_aviso": { "files": ["ia_vigilia_windup"], "volume": -6.0, "pitch": 0.04 },
+	&"pantano_primeira_regua": { "files": ["ia_vigilia_attack"], "volume": -4.0, "pitch": 0.05 },
+	&"pantano_primeira_rasga": { "files": ["rec_moth_death_1", "rec_moth_death_2"], "volume": -5.0, "pitch": 0.05 },
+	&"pantano_primeira_pagina": { "files": ["cine_whoosh"], "volume": -10.0, "pitch": 0.08 },
+	&"pantano_primeira_pagina_some": { "files": ["cine_whoosh"], "volume": -18.0, "pitch": 0.15, "gap": 0.05 },
+	&"pantano_primeira_livro_aviso": { "files": ["rec_golem_windup_1"], "volume": -6.0, "pitch": 0.06 },
+	&"pantano_primeira_avanco": { "files": ["rec_lapidario_thrust_1"], "volume": -4.0, "pitch": 0.05 },
+	&"pantano_primeira_devolve": { "files": ["ia_parry"], "volume": 0.0, "pitch": 0.03 },
+	&"pantano_primeira_livro_cai": { "files": ["land_heavy"], "volume": -6.0, "pitch": 0.1 },
+	&"pantano_primeira_tropeca": { "files": ["land_heavy"], "volume": -8.0, "pitch": 0.15 },
+	&"pantano_primeira_death": { "files": ["rec_oco_death_1", "rec_oco_death_2"], "volume": -3.0, "pitch": 0.0 },
 }
 
 var _streams: Dictionary = {} # id -> Array[AudioStream]

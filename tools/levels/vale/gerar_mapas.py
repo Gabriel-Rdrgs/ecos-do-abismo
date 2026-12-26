@@ -84,7 +84,7 @@ m.box(0, 95, 1, 21)
 m.box(0, 39, 12, 13, '#'); m.box(54, 95, 12, 13, '#')
 m.box(84, 95, 14, 21, '#')
 m.door_r(12); m.door_l(12)
-m.box(4, 7, 12, 13); m.plat(4, 7, 12); m.plat(4, 7, 15); m.plat(4, 7, 18); m.plat(4, 7, 20)   # a volta para cima
+m.box(0, 3, 12, 13); m.plat(0, 3, 12); m.plat(0, 3, 15); m.plat(0, 3, 18); m.plat(0, 3, 20)   # a volta para cima
 m.plat(40, 53, 12, '~')                                    # a costela caída
 m.box(24, 25, 1, 5, '#'); m.box(24, 31, 6, 6, '#')         # costela quebrada, presa no teto (6 tiles acima)
 m.box(62, 63, 1, 8, '#'); m.plat(64, 69, 6); m.plat(64, 73, 9); m.box(74, 75, 1, 9, '#')     # costelas do Cálamo
@@ -96,10 +96,10 @@ maps['03_peito'] = m
 # C4 Leito do Veloz, 64 x 14: a pista (0..51) e a antessala (54..63)
 m = M(64, -4, 22)
 m.box(0, 63, 2, 15)
-m.box(52, 53, 2, 11, '#')
+m.box(52, 63, 2, 9, '#'); m.box(52, 53, 10, 11, '#')        # a antessala é uma passagem baixa; a verga do portão
 m.door_r(16)
-m.box(0, 3, 12, 15, '#'); m.box(4, 5, 14, 15, '#')         # o joelho de pedra e o degrau dele
-for c, r, ch in ((61, 15, 'p'), (12, 15, 'V'), (26, 15, 'I'), (1, 11, 'j')):
+m.box(0, 3, 12, 15, '#')                                   # o joelho de pedra (o degrau, col. 4-5, cai dele depois da luta)
+for c, r, ch in ((61, 15, 'p'), (12, 15, 'V'), (26, 15, 'I'), (2, 11, 'j')):
     m.put(c, r, ch)
 maps['04_leito'] = m
 

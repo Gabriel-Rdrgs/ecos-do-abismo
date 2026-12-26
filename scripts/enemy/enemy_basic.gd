@@ -65,7 +65,7 @@ func _ai_process(delta: float) -> void:
 			if target != null:
 				_set_ai_state(AiState.CHASE)
 				return
-			if _blocked_ahead() or _patrol_ended():
+			if patrol_speed > 0.0 and (_blocked_ahead() or _patrol_ended()): # 0 = fica parado, esperando
 				set_facing(-facing_direction)
 			velocity.x = patrol_speed * facing_direction
 

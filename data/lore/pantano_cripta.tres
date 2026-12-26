@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="LoreData" format=3]
+
+[ext_resource type="Script" path="res://scripts/systems/lore_data.gd" id="1_lore"]
+
+[resource]
+script = ExtResource("1_lore")
+id = "pantano_cripta"
+title = "Cripta dos Cadernos"
+text = "Aqui embaixo ficam os nomes que ninguém quis levar.
+O reitor fechou a porta da Lagoa por dentro
+e subiu pelo monta-cargas sem olhar para trás.
+
+A tranca ficou do lado de fora."
+signature = "— nota de quem ficou na cripta"
