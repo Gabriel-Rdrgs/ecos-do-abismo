@@ -54,71 +54,52 @@ Todos os IDs `pantano_*` já estão ligados no `AudioManager` com **sons provis�
 
 > **Lista completa de inimigos e chefe (PA-F, PA-S, PA-A, PA-L, PA-P, PA-R e música M7):** [Abrir `prompts_audio.md` (seção PA) no GitHub](https://github.com/Gabriel-Rdrgs/ecos-do-abismo/blob/feat/pantano/docs/05_ai_handoffs/prompts_audio.md)
 
-### 2.1 Área e Ambiente (PA1–PA7) — Style Guide Sonoro embutido em cada bloco
+### 2.1 Área e Ambiente (PA1–PA7) — **CONCLUÍDOS E INTEGRADOS (26/12)**
 
-| ID | Arquivo alvo | Duração | Força | Status |
-|---|---|---|---|---|
-| `pantano_inspira` | `PA1_pantano_inspira` | 2,0 s | 0,6 | Provisório (`cine_whoosh`) |
-| `pantano_expira` | `PA2_pantano_expira` | 4,0 s | 0,6 | Provisório (`cine_rumble`) |
-| `pantano_mud` | `PA3_pantano_lodo` | 0,8 s | 0,7 | Provisório (`rec_rubble`) |
-| `pantano_cap` | `PA4_pantano_chapeu` | 0,5 s | 0,7 | Provisório (`pogo_soft`) |
-| `pantano_aneis` | `PA5_pantano_aneis` | 1,2 s | 0,5 | Aguardando Pulo Duplo |
-| `pantano_lift` | `PA6_pantano_monta_cargas` | 2,5 s | 0,7 | Provisório (elevador padrão) |
-| Loop ambiente | `PA7_pantano_leito` | 20,0 s (laço) | 0,5 | Provisório (vento + gotas) |
-
-#### PA1. `PA1_pantano_inspira` · id `pantano_inspira` · **2,0 s** · força 0,6
-```text
-AUDIO STYLE GUIDE — "Ecos do Abismo" (dark gothic 2D metroidvania, Rotting Marsh). Physical organic foley: damp stone, mud, wet wood, hollow fungal resonance. Melancholic, grounded, no video-game beeps, no cartoon sounds, no sci-fi synths, no music, no voice.
-SOUND: Deep hollow subterranean inhale through damp mossy stone vents, distant wet air pulling inward across a fungal swamp, ominous low resonance, dark atmospheric foley. 2.0 seconds.
-```
-
-#### PA2. `PA2_pantano_expira` · id `pantano_expira` · **4,0 s** · força 0,6
-```text
-AUDIO STYLE GUIDE — "Ecos do Abismo" (dark gothic 2D metroidvania, Rotting Marsh). Physical organic foley: damp stone, mud, wet wood, hollow fungal resonance. Melancholic, grounded, no video-game beeps, no cartoon sounds, no sci-fi synths, no music, no voice.
-SOUND: Heavy wet exhale of spore mist hissing out of mossy stone floor vents, low damp rumble fading into soft bubbling haze, dark gothic swamp foley. 4.0 seconds.
-```
-
-#### PA3. `PA3_pantano_lodo` · id `pantano_mud` · **0,8 s** · força 0,7
-```text
-AUDIO STYLE GUIDE — "Ecos do Abismo" (dark gothic 2D metroidvania, Rotting Marsh). Physical organic foley: damp stone, mud, wet wood, hollow fungal resonance. Melancholic, grounded, no video-game beeps, no cartoon sounds, no sci-fi synths, no music, no voice.
-SOUND: A body plunging into thick toxic bog sludge: a heavy wet slap, a sucking gulp, angry bubbles bursting with a faint acid sizzle. Close, dry. 0.8 seconds.
-```
-
-#### PA4. `PA4_pantano_chapeu` · id `pantano_cap` · **0,5 s** · força 0,7
-```text
-AUDIO STYLE GUIDE — "Ecos do Abismo" (dark gothic 2D metroidvania, Rotting Marsh). Physical organic foley: damp stone, mud, wet wood, hollow fungal resonance. Melancholic, grounded, no video-game beeps, no cartoon sounds, no sci-fi synths, no music, no voice.
-SOUND: A boot bouncing off a big springy mushroom cap: a soft rubbery thump, a short elastic wobble, a puff of spores. Close, dry, light. No cartoon boing. 0.5 seconds.
-```
-
-#### PA5. `PA5_pantano_aneis` · id `pantano_aneis` · **1,2 s** · força 0,5
-```text
-AUDIO STYLE GUIDE — "Ecos do Abismo" (dark gothic 2D metroidvania, Rotting Marsh). Physical organic foley + spectral echo resonance (soft glass bell echoing faintly). Melancholic, grounded, no video-game beeps, no music, no voice.
-SOUND: Two soft glowing mushroom rings humming one after the other, the second a little higher: a faint airy glass tone echoing twice, damp and gentle. Very quiet. 1.2 seconds.
-```
-
-#### PA6. `PA6_pantano_monta_cargas` · id `pantano_lift` · **2,5 s** · força 0,7
-```text
-AUDIO STYLE GUIDE — "Ecos do Abismo" (dark gothic 2D metroidvania, Rotting Marsh). Physical organic foley: rusty iron, old chains, wet creaking timber. Melancholic, grounded, no video-game beeps, no music, no voice.
-SOUND: A rusty iron lever forced down, a jammed chain snapping free, then a heavy wooden lift rattling down a damp stone tower shaft on old chains, creaking. 2.5 seconds.
-```
-
-#### PA7. `PA7_pantano_leito` · loop da área · **20,0 s** (**ligar opção Loop**) · força 0,5
-```text
-AUDIO STYLE GUIDE — "Ecos do Abismo" (dark gothic 2D metroidvania, Rotting Marsh). Physical organic ambient bed: damp stillness, slow water, wet wood, subtle bog life. Melancholic, grounded, no music, no voice.
-SOUND: Still swamp at dusk, seamless loop: slow bubbles rising in thick water, distant frogs, insects buzzing low, a drip from leaves, a far creak of wet wood. Calm, heavy, humid. 20.0 seconds.
-```
+| ID | Arquivo integrado | Duração | Status |
+|---|---|---|---|
+| `pantano_inspira` | `assets/audio/sfx/ia_pantano_inspira.wav` (PA1) | 2,0 s | **Integrado** |
+| `pantano_expira` | `assets/audio/sfx/ia_pantano_expira.wav` (PA2) | 4,0 s | **Integrado** |
+| `pantano_mud` | `assets/audio/sfx/ia_pantano_mud.wav` (PA3) | 0,8 s | **Integrado** |
+| `pantano_cap` | `assets/audio/sfx/ia_pantano_cap.wav` (PA4) | 0,5 s | **Integrado** |
+| `pantano_aneis` | `assets/audio/sfx/ia_pantano_aneis.wav` (PA5) | 1,2 s | **Integrado** |
+| `pantano_lift` | `assets/audio/sfx/ia_pantano_lift.wav` (PA6) | 2,5 s | **Integrado** |
+| Loop ambiente | `assets/audio/ambience/pantano_leito.wav` (PA7) | 20,0 s (laço) | **Integrado** |
 
 ---
 
-### 2.2 Voz do NPC Ivo (Voice Design — ElevenLabs)
-* **Onde salvar:** `assets/source/audio_ia/vozes/VN9_ivo.mp3` (ou `.wav`)
-* **Referência de tom (vozes já aprovadas no GitHub):**
-  * [Elowen (`VN2_elowen.mp3`)](https://github.com/Gabriel-Rdrgs/ecos-do-abismo/blob/feat/pantano/assets/source/audio_ia/vozes/VN2_elowen.mp3) · [Cálamo (`VN3_calamo.mp3`)](https://github.com/Gabriel-Rdrgs/ecos-do-abismo/blob/feat/pantano/assets/source/audio_ia/vozes/VN3_calamo.mp3)
+### 2.2 Quadro de Vozes de NPCs do Pântano (ElevenLabs — **Voice Design → Text to Speech**)
 
-#### VOZ_ivo · **12,0 s**
+> **Como gerar (igual a Liriel, Elowen, Cálamo e Marta):**
+> 1. **Primeiro, crie a voz** no **Voice Design** do ElevenLabs colando o **Bloco 1 (Descrição)** e salve a voz com o nome do NPC.
+> 2. **Depois, gere as falas** em **Text to Speech** usando a voz salva e colando o **Bloco 2 (Texto em língua inventada — 3 falas curtas + 3 falas longas, separadas por linha em branco)**. Sem duração fixa: aqui quem manda é o texto.
+> 3. **Salve o áudio final** em `assets/source/audio_ia/vozes/` com o nome da tabela abaixo (`build_npc_voices.py` corta automaticamente as 6 falas nas pausas).
+
+| Código | NPC | Onde fica | Arquivo alvo | Referências de tom (GitHub) | Status |
+|---|---|---|---|---|---|
+| **VN10** | **Ivo** | M5 — Torre dos Alunos (sala de aula) | `assets/source/audio_ia/vozes/VN10_ivo.mp3` | [Elowen (`VN2`)](https://github.com/Gabriel-Rdrgs/ecos-do-abismo/blob/feat/pantano/assets/source/audio_ia/vozes/VN2_elowen.mp3) · [Cálamo (`VN3`)](https://github.com/Gabriel-Rdrgs/ecos-do-abismo/blob/feat/pantano/assets/source/audio_ia/vozes/VN3_calamo.mp3) · [Marta (`VN9`)](https://github.com/Gabriel-Rdrgs/ecos-do-abismo/blob/feat/pantano/assets/source/audio_ia/vozes/VN9_marta.mp3) | **Faltando gerar** |
+
+#### VN10. Voz do Ivo (`VN10_ivo.mp3`)
+
+1. **Passo 1 — Descrição (ElevenLabs → Voice Design):**
 ```text
-VOICE STYLE GUIDE — "Ecos do Abismo" (dark gothic 2D metroidvania). Not dubbing: short murmurs in a calm invented language with no recognizable real words, matching the hushed melancholic tone of Elowen and Cálamo. Quiet, natural, no music, no sound effects.
-VOICE: Quiet tired middle-aged male scholar murmuring six short unintelligible softly-spoken phrases in a calm invented language, dry raspy voice of someone reading alone in a damp library, brief pauses between phrases, melancholic, no real words, no music. 12.0 seconds.
+VOICE STYLE GUIDE — "Ecos do Abismo" (dark gothic 2D metroidvania). Hushed, grounded, melancholic, dry studio recording, no music, no reverb, perfect audio quality.
+A quiet, tired middle-aged male scholar in his late forties with a dry, slightly raspy, softly-spoken voice. He speaks slowly and evenly, as if reading aloud to himself in an empty damp library, weary yet calm and gentle, with small pauses between thoughts.
+```
+
+2. **Passo 2 — Texto das 6 falas (ElevenLabs → Text to Speech, usando a voz salva acima):**
+```text
+Hm. Selva.
+
+Tori, nen.
+
+Kela morn?
+
+Vendo saril, lom teppa narun.
+
+Ah, melor dan, silta kove daren poldo.
+
+Taren, nom veldi sar, lena moru, hm, kalen.
 ```
 
 ---
@@ -140,6 +121,6 @@ VOICE: Quiet tired middle-aged male scholar murmuring six short unintelligible s
 ---
 
 ## Resumo Rápido de Prioridade para o Dev
-1. **Curto prazo (já melhora M1–M7 e M9 agora):** Efeitos **PA1–PA4** (respiração, lodo, chapéu) e **PA7** (ambiente do Pântano).
-2. **Médio prazo (para a próxima etapa, M8 + Rei):** Música **M7** (Rei dos Esporos) e efeitos **PA-R**.
-3. **Quando entrar o Ivo (M5):** Arte **IV1** (`pantano_ivo.png`, anexando as 4 referências acima) e voz **VOZ_ivo**.
+1. **Curto prazo (para a próxima etapa, M8 + Rei):** Música **M7** (Rei dos Esporos) e efeitos **PA-R**.
+2. **Quando entrar o Ivo (M5):** Arte **IV1** (`pantano_ivo.png`, anexando as 4 referências acima) e voz **VN10** (`VN10_ivo.mp3`, usando o quadro de 2 passos acima).
+3. **Polimento de combate:** efeitos individuais dos inimigos **PA-F, PA-S, PA-A, PA-L, PA-P** (em [prompts_audio.md](https://github.com/Gabriel-Rdrgs/ecos-do-abismo/blob/feat/pantano/docs/05_ai_handoffs/prompts_audio.md)).

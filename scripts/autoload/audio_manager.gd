@@ -63,11 +63,11 @@ const AMBIENCE: Dictionary = {
 		"bed": "res://assets/audio/ambience/masmorra_loop.ogg", "bed_volume": 4.0,
 		"music": &"cavernas",
 	},
-	## Pântano da Podridão (feat/pantano): o vento baixo e as gotas da masmorra por enquanto (o leito do brejo,
-	## PA7, ainda não foi gerado). Música própria (M5, dev): "Beneath the Dripping Bough".
+	## Pântano da Podridão (feat/pantano): vento baixo + leito do brejo (PA7, dev, 26/12).
+	## Música própria (M5, dev): "Beneath the Dripping Bough".
 	&"pantano": {
 		"loop": "amb_ruinas",
-		"bed": "res://assets/audio/ambience/masmorra_loop.ogg", "bed_volume": 2.0,
+		"bed": "res://assets/audio/ambience/pantano_leito.wav", "bed_volume": -4.0,
 		"music": &"pantano",
 	},
 	## Vale dos Colossos: céu aberto. O vento de sempre e o do alto do Santuário por baixo; música própria (M6).
@@ -385,11 +385,13 @@ const SOUNDS: Dictionary = {
 	&"axe_heavy_swing": { "files": ["axe_heavy_swing"], "volume": -3.0, "pitch": 0.04 },
 	&"axe_hit": { "files": ["axe_hit_1", "axe_hit_2"], "volume": -2.0, "pitch": 0.06, "gap": 0.04 },
 	&"axe_heavy_hit": { "files": ["axe_heavy_hit"], "volume": -2.0, "pitch": 0.04 },
-	# Pântano (feat/pantano): provisórios até os prompts PA1–PA3 (prompts_audio.md) chegarem
-	&"pantano_inspira": { "files": ["cine_whoosh"], "volume": -12.0, "pitch": 0.03 }, # PA1: a respiração do Rei
-	&"pantano_expira": { "files": ["cine_rumble"], "volume": -18.0, "pitch": 0.03 }, # PA2
-	&"pantano_mud": { "files": ["rec_rubble_1", "rec_rubble_2"], "volume": -8.0, "pitch": 0.1 }, # PA3: caiu no lodo
-	&"pantano_cap": { "files": ["pogo_soft"], "volume": -4.0, "pitch": 0.08 }, # PA4: pogo no chapéu de cogumelo
+	# Pântano (feat/pantano): sons da área integrados (PA1–PA6, dev, 26/12)
+	&"pantano_inspira": { "files": ["ia_pantano_inspira"], "volume": -8.0, "pitch": 0.03 }, # PA1: a respiração do Rei
+	&"pantano_expira": { "files": ["ia_pantano_expira"], "volume": -10.0, "pitch": 0.03 }, # PA2
+	&"pantano_mud": { "files": ["ia_pantano_mud"], "volume": -6.0, "pitch": 0.08 }, # PA3: caiu no lodo
+	&"pantano_cap": { "files": ["ia_pantano_cap"], "volume": -4.0, "pitch": 0.08 }, # PA4: pogo no chapéu de cogumelo
+	&"pantano_aneis": { "files": ["ia_pantano_aneis"], "volume": -10.0, "pitch": 0.04 }, # PA5: dois anéis do Pulo Duplo
+	&"pantano_lift": { "files": ["ia_pantano_lift"], "volume": -5.0, "pitch": 0.04 }, # PA6: monta-cargas da Torre
 	# Inimigos do Pântano (feat/pantano): PROVISÓRIOS, emprestados, cada um com o id dele (prompts_audio.md, seção
 	# do Pântano). Ao chegar o som de verdade, troque só "files".
 	&"pantano_fungo_aviso": { "files": ["rec_lanterneiro_windup_1", "rec_lanterneiro_windup_2"], "volume": -7.0, "pitch": 0.12 },
