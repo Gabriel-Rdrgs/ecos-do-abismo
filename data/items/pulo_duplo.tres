@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Script" path="res://scripts/systems/item_data.gd" id="1_item"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/pantano/habilidade_pulo_duplo.png" id="2_icon"]
+
+[resource]
+script = ExtResource("1_item")
+id = "pulo_duplo"
+display_name = "Pulo Duplo"
+icon = ExtResource("2_icon")
+description = "No ar, pule de novo. O pogo e a Garra devolvem o segundo salto."
+lore = "Os alunos chamavam de segunda tentativa. Errar o primeiro salto já não era cair."
+category = 3

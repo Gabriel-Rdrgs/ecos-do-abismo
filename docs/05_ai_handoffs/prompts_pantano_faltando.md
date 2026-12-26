@@ -19,15 +19,64 @@
 | Peças de cenário e decorações | **Concluído (0 faltando)** | `assets/source/pantano/` | Trono e Portão da arena esperam M8. |
 | Inimigos comuns (4) e Elite (Primeira da Turma) | **Concluído (0 faltando)** | `assets/source/pantano/` | Todos no jogo com folhas processadas e retratos de Vestígios. |
 | Chefe (Rei dos Esporos) + Coroa + Pulo Duplo (3 armas) | **Concluído (0 faltando)** | `assets/source/pantano/` | Brutos entregues; serão processados na etapa da M8 + Pulo Duplo. |
-| **NPC Ivo** (sprite sentado na sala de aula da M5) | **Concluído (26/12)** | `assets/source/pantano/pantano_ivo.jpg` → `assets/sprites/npc/ivo.png` | Sprite recortado e importado no Godot; pronto para a etapa do Ivo na M5. |
+| **NPC Ivo — referência (`IV1`)** | **Concluído (26/12)** | `assets/source/pantano/pantano_ivo.jpg` → `assets/sprites/npc/ivo.png` | Referência aprovada e sprite estático recortado. |
+| **NPC Ivo — tiras animadas (`IV2`–`IV3`)** | **Pendente** | `assets/source/pantano/pantano_ivo_*_tira.jpg` | 2 tiras de 4 quadros (lendo e falando), prompts completos abaixo. |
 
-> **Status Visual do Pântano: 0 imagens faltando!** Todas as artes do Pântano (terreno, fundos, peças, 4 comuns, elite, chefe, Pulo Duplo e Ivo) já foram entregues.
+---
+
+### IV2. `pantano_ivo_lendo_tira.jpg` — Ivo escrevendo/lendo (4 quadros, idle em laço)
+* **Onde salvar:** `assets/source/pantano/pantano_ivo_lendo_tira.jpg`
+* **Anexar estas imagens de referência (clique para abrir ou baixar direto pelo GitHub):**
+  1. **Ivo (referência oficial — manter idêntico!):** [Ver no GitHub](https://github.com/Gabriel-Rdrgs/ecos-do-abismo/blob/feat/pantano/assets/source/pantano/pantano_ivo.jpg) · [Baixar direto](https://raw.githubusercontent.com/Gabriel-Rdrgs/ecos-do-abismo/feat/pantano/assets/source/pantano/pantano_ivo.jpg)
+  2. **Elowen lendo (exemplo de tira 4 quadros de NPC):** [Ver no GitHub](https://github.com/Gabriel-Rdrgs/ecos-do-abismo/blob/feat/pantano/assets/source/elowen/elowen_lendo_tira.jpg) · [Baixar direto](https://raw.githubusercontent.com/Gabriel-Rdrgs/ecos-do-abismo/feat/pantano/assets/source/elowen/elowen_lendo_tira.jpg)
+
+```text
+STYLE GUIDE — "Ecos do Abismo", a 2D side-scrolling dark fantasy metroidvania. Area: THE ROTTING MARSH, a drowned academy of Oracles sunk into a bog, where young Oracles learned to edit memories and the most devoted tried it on themselves: where a memory was taken out, fungus grew.
+Mood: stifling and pitiful: everything is damp, slow and half alive, and every monster was a student who wanted to get it right. Ruin, melancholy, mystery. NOT clean medieval fantasy, NOT cartoonish, NOT anime, NOT a cute mushroom forest.
+Rendering: stylized hand-painted 2D game art, crisp readable silhouette, soft cel-like shading, subtle texture, clean edges suitable for a game sprite. No photorealism, no 3D render look.
+Palette (base): desaturated moss-olive and peat brown, cold grey academy stone, faded black, aged off-white paper and robes, worn tarnished brass/gold on fittings.
+Lighting: neutral, even, from upper left. Readability over detail.
+
+FRAME RULES: horizontal 4-frame sprite strip (2048x512), 4 equal 512x512 frames left to right with no gaps or borders. Pure side view facing RIGHT. Same character, chair, and desk scale and exact same ground line (40px above bottom edge) in EVERY frame. Keep the chair and desk completely still across all 4 frames — only Ivo moves subtly. Flat solid magenta (#FF00FF) background. No ground shadow, no text, no frame numbers, no motion lines.
+
+THE CHARACTER (keep 100% identical to the attached Ivo reference — same hood with small moss/lichen, white braid, tired bearded face, tattered charcoal robe with scrolls and brass astrolabe at belt, wooden chair, wooden desk with open ink-stained notebooks and inkwell):
+ANIMATION — Idle reading/writing loop (4 frames):
+Frame 1: hunched over the open notebook, stylus touching the page, breathing in slightly.
+Frame 2: stylus glides smoothly a short stroke across the page, head tilted slightly lower.
+Frame 3: pauses writing, lifts stylus slightly off the paper to dip or hesitate, shoulders settle gently.
+Frame 4: lowers stylus back onto the page, returning smoothly toward Frame 1 for a seamless loop.
+```
+
+---
+
+### IV3. `pantano_ivo_falando_tira.jpg` — Ivo falando com o jogador (4 quadros, em laço)
+* **Onde salvar:** `assets/source/pantano/pantano_ivo_falando_tira.jpg`
+* **Anexar estas imagens de referência (clique para abrir ou baixar direto pelo GitHub):**
+  1. **Ivo (referência oficial — manter idêntico!):** [Ver no GitHub](https://github.com/Gabriel-Rdrgs/ecos-do-abismo/blob/feat/pantano/assets/source/pantano/pantano_ivo.jpg) · [Baixar direto](https://raw.githubusercontent.com/Gabriel-Rdrgs/ecos-do-abismo/feat/pantano/assets/source/pantano/pantano_ivo.jpg)
+  2. **Elowen falando (exemplo de tira 4 quadros de NPC):** [Ver no GitHub](https://github.com/Gabriel-Rdrgs/ecos-do-abismo/blob/feat/pantano/assets/source/elowen/elowen_falando_tira.jpg) · [Baixar direto](https://raw.githubusercontent.com/Gabriel-Rdrgs/ecos-do-abismo/feat/pantano/assets/source/elowen/elowen_falando_tira.jpg)
+
+```text
+STYLE GUIDE — "Ecos do Abismo", a 2D side-scrolling dark fantasy metroidvania. Area: THE ROTTING MARSH, a drowned academy of Oracles sunk into a bog, where young Oracles learned to edit memories and the most devoted tried it on themselves: where a memory was taken out, fungus grew.
+Mood: stifling and pitiful: everything is damp, slow and half alive, and every monster was a student who wanted to get it right. Ruin, melancholy, mystery. NOT clean medieval fantasy, NOT cartoonish, NOT anime, NOT a cute mushroom forest.
+Rendering: stylized hand-painted 2D game art, crisp readable silhouette, soft cel-like shading, subtle texture, clean edges suitable for a game sprite. No photorealism, no 3D render look.
+Palette (base): desaturated moss-olive and peat brown, cold grey academy stone, faded black, aged off-white paper and robes, worn tarnished brass/gold on fittings.
+Lighting: neutral, even, from upper left. Readability over detail.
+
+FRAME RULES: horizontal 4-frame sprite strip (2048x512), 4 equal 512x512 frames left to right with no gaps or borders. Pure side view facing RIGHT. Same character, chair, and desk scale and exact same ground line (40px above bottom edge) in EVERY frame. Keep the chair and desk completely still across all 4 frames — only Ivo moves. Flat solid magenta (#FF00FF) background. No ground shadow, no text, no frame numbers, no motion lines.
+
+THE CHARACTER (keep 100% identical to the attached Ivo reference — same hood with small moss/lichen, white braid, tired bearded face, tattered charcoal robe with scrolls and brass astrolabe at belt, wooden chair, wooden desk with open ink-stained notebooks and inkwell):
+ANIMATION — Talking calmly while seated (4 frames):
+Frame 1: lifts his head gently from the notebook looking forward to the right, calm tired expression, hand resting near the page.
+Frame 2: speaks softly, mouth slightly open, gestures modestly with the hand holding the stylus.
+Frame 3: nods slowly while speaking, stylus hand lowers slightly toward the open book.
+Frame 4: mouth closes gently in a weary half-sigh, head still raised, looping smoothly back to Frame 1.
+```
 
 ---
 
 ## 2. Assets Sonoros (Efeitos PA, Voz e Música M7)
 
-Todos os IDs `pantano_*` já estão ligados no `AudioManager` com **sons provisórios/emprestados**. Conforme você gerar os arquivos abaixo, salve em `assets/source/audio_ia/efeitos/pantano/` (efeitos), `assets/source/audio_ia/vozes/` (voz do Ivo) e `assets/source/audio_ia/musica/` (música M7).
+Todos os IDs `pantano_*` já estão ligados no `AudioManager`. Conforme você gerar os arquivos restantes abaixo, salve em `assets/source/audio_ia/efeitos/pantano/` (efeitos) e `assets/source/audio_ia/musica/` (música M7).
 
 > **Lista completa de inimigos e chefe (PA-F, PA-S, PA-A, PA-L, PA-P, PA-R e música M7):** [Abrir `prompts_audio.md` (seção PA) no GitHub](https://github.com/Gabriel-Rdrgs/ecos-do-abismo/blob/feat/pantano/docs/05_ai_handoffs/prompts_audio.md)
 
@@ -45,39 +94,11 @@ Todos os IDs `pantano_*` já estão ligados no `AudioManager` com **sons provis�
 
 ---
 
-### 2.2 Quadro de Vozes de NPCs do Pântano (ElevenLabs — **Voice Design → Text to Speech**)
+### 2.2 Quadro de Vozes de NPCs do Pântano — **CONCLUÍDO E INTEGRADO (26/12)**
 
-> **Como gerar (igual a Liriel, Elowen, Cálamo e Marta):**
-> 1. **Primeiro, crie a voz** no **Voice Design** do ElevenLabs colando o **Bloco 1 (Descrição)** e salve a voz com o nome do NPC.
-> 2. **Depois, gere as falas** em **Text to Speech** usando a voz salva e colando o **Bloco 2 (Texto em língua inventada — 3 falas curtas + 3 falas longas, separadas por linha em branco)**. Sem duração fixa: aqui quem manda é o texto.
-> 3. **Salve o áudio final** em `assets/source/audio_ia/vozes/` com o nome da tabela abaixo (`build_npc_voices.py` corta automaticamente as 6 falas nas pausas).
-
-| Código | NPC | Onde fica | Arquivo alvo | Referências de tom (GitHub) | Status |
-|---|---|---|---|---|---|
-| **VN10** | **Ivo** | M5 — Torre dos Alunos (sala de aula) | `assets/source/audio_ia/vozes/VN10_ivo.mp3` | [Elowen (`VN2`)](https://github.com/Gabriel-Rdrgs/ecos-do-abismo/blob/feat/pantano/assets/source/audio_ia/vozes/VN2_elowen.mp3) · [Cálamo (`VN3`)](https://github.com/Gabriel-Rdrgs/ecos-do-abismo/blob/feat/pantano/assets/source/audio_ia/vozes/VN3_calamo.mp3) · [Marta (`VN9`)](https://github.com/Gabriel-Rdrgs/ecos-do-abismo/blob/feat/pantano/assets/source/audio_ia/vozes/VN9_marta.mp3) | **Faltando gerar** |
-
-#### VN10. Voz do Ivo (`VN10_ivo.mp3`)
-
-1. **Passo 1 — Descrição (ElevenLabs → Voice Design):**
-```text
-VOICE STYLE GUIDE — "Ecos do Abismo" (dark gothic 2D metroidvania). Hushed, grounded, melancholic, dry studio recording, no music, no reverb, perfect audio quality.
-A quiet, tired middle-aged male scholar in his late forties with a dry, slightly raspy, softly-spoken voice. He speaks slowly and evenly, as if reading aloud to himself in an empty damp library, weary yet calm and gentle, with small pauses between thoughts.
-```
-
-2. **Passo 2 — Texto das 6 falas (ElevenLabs → Text to Speech, usando a voz salva acima):**
-```text
-Hm. Selva.
-
-Tori, nen.
-
-Kela morn?
-
-Vendo saril, lom teppa narun.
-
-Ah, melor dan, silta kove daren poldo.
-
-Taren, nom veldi sar, lena moru, hm, kalen.
-```
+| Código | NPC | Onde fica | Arquivos integrados | Status |
+|---|---|---|---|---|
+| **VN10** | **Ivo** | M5 — Torre dos Alunos (sala de aula) | `assets/audio/voz/ivo_1.wav` .. `ivo_6.wav` (`NpcVoice`) | **Integrado (26/12)** |
 
 ---
 
@@ -98,6 +119,6 @@ Taren, nom veldi sar, lena moru, hm, kalen.
 ---
 
 ## Resumo Rápido de Prioridade para o Dev
-1. **Curto prazo (para a próxima etapa, M8 + Rei):** Música **M7** (Rei dos Esporos) e efeitos **PA-R**.
-2. **Quando entrar o Ivo (M5):** Voz **VN10** (`VN10_ivo.mp3`, usando o quadro de 2 passos acima — arte já entregue e recortada!).
+1. **Curto prazo (fechar o Ivo):** Tiras animadas **IV2** (`pantano_ivo_lendo_tira.jpg`) e **IV3** (`pantano_ivo_falando_tira.jpg`) acima (anexando `pantano_ivo.jpg` + exemplo da Elowen).
+2. **Para o chefe (M8 + Rei dos Esporos):** Música **M7** (2 fases) e efeitos **PA-R** (em [prompts_audio.md](https://github.com/Gabriel-Rdrgs/ecos-do-abismo/blob/feat/pantano/docs/05_ai_handoffs/prompts_audio.md)).
 3. **Polimento de combate:** efeitos individuais dos inimigos **PA-F, PA-S, PA-A, PA-L, PA-P** (em [prompts_audio.md](https://github.com/Gabriel-Rdrgs/ecos-do-abismo/blob/feat/pantano/docs/05_ai_handoffs/prompts_audio.md)).

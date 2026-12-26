@@ -30,32 +30,35 @@ func setup(p_player: Player) -> void:
 
 ## Chamado pelo player a cada quadro de física, antes do move_and_slide.
 ## can_act = false enquanto cura, descansa ou passa por porta (o pulo não começa).
-func update(can_act: bool) -> void:
+func update(can_act: bool) -> bool:
 	var on_floor := player.is_on_floor()
 	if _was_on_floor and not on_floor and not _rising_from_jump:
 		coyote_timer.start() # saiu da beirada sem pular
 	_was_on_floor = on_floor
 
+	var jumped_now := false
 	if can_act and Input.is_action_just_pressed("jump"):
 		buffer_timer.start()
 	if can_act and not buffer_timer.is_stopped() and (on_floor or not coyote_timer.is_stopped()):
-		_try_jump()
+		jumped_now = _try_jump()
 
 	if _rising_from_jump:
 		if player.velocity.y >= 0.0:
 			_rising_from_jump = false # chegou no alto
 		elif not Input.is_action_pressed("jump"):
 			_cut()
+	return jumped_now
 
-func _try_jump() -> void:
+func _try_jump() -> bool:
 	if player.is_dashing or player.current_stamina < player.jump_stamina_cost:
-		return
+		return false
 	buffer_timer.stop()
 	coyote_timer.stop()
 	player.velocity.y = player.jump_velocity
 	player._set_stamina(player.current_stamina - player.jump_stamina_cost)
 	_rising_from_jump = true
 	_was_on_floor = false
+	return true
 
 ## Soltou o pulo na subida: corta a velocidade (uma vez só).
 func _cut() -> void:

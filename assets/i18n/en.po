@@ -3972,3 +3972,19 @@ msgid ""
 msgstr ""
 "The toads leap over the mire.\n"
 "I stopped before the canal."
+
+#: data/items/pulo_duplo.tres
+msgid "Pulo Duplo"
+msgstr "Double Jump"
+
+#: data/items/pulo_duplo.tres
+msgid "No ar, pule de novo. O pogo e a Garra devolvem o segundo salto."
+msgstr "Jump again in midair. Pogo strikes and the Claw restore the second jump."
+
+#: data/items/pulo_duplo.tres
+msgid "Os alunos chamavam de segunda tentativa. Errar o primeiro salto já não era cair."
+msgstr "The students called it a second attempt. Missing the first leap no longer meant falling."
+
+#: scripts/systems/npc_voice.gd
+msgid "Ivo"
+msgstr "Ivo"

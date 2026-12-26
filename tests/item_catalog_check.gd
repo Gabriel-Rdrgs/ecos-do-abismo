@@ -49,7 +49,7 @@ func _run() -> void:
 		"machado_de_asper", "cavalinho_de_madeira", "fragmento_chama_2", "fragmento_chama_6", "laminas_gemeas", "mapa_vila", "mapa_cavernas", "mapa_pantano",
 		"lasca_de_eco", "lasca_pura", "diapasao_de_cristal", "cristal_da_nara"],
 		"Objetos: mapas, pergaminho, frascos, cinza, Âmbar de Colosso, itens da Vila e das Cavernas (%s)" % [_ids(catalog, [KEY, MATERIAL])])
-	check(_ids(catalog, [ABILITY]) == ["dash", "garra", "investida"], "Habilidades: o Dash, a Garra e a Investida")
+	check(_ids(catalog, [ABILITY]) == ["dash", "garra", "investida", "pulo_duplo"], "Habilidades: o Dash, a Garra, a Investida e o Pulo Duplo")
 	check(_ids(catalog, [RESOURCE]) == ["eco", "fragmento_de_memoria", "ultimo_eco"], "Recursos (fora da grade): Eco, Fragmento e Último Eco")
 
 	var needles: Resource = catalog.call("find", "agulhas_de_cristal")
