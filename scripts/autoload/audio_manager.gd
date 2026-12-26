@@ -423,6 +423,7 @@ const SOUNDS: Dictionary = {
 	&"pantano_primeira_livro_cai": { "files": ["land_heavy"], "volume": -6.0, "pitch": 0.1 },
 	&"pantano_primeira_tropeca": { "files": ["land_heavy"], "volume": -8.0, "pitch": 0.15 },
 	&"pantano_primeira_death": { "files": ["rec_oco_death_1", "rec_oco_death_2"], "volume": -3.0, "pitch": 0.0 },
+	&"pantano_rei_death": { "files": ["ia_ability_get"], "volume": -2.0, "pitch": 0.0 },
 }
 
 var _streams: Dictionary = {} # id -> Array[AudioStream]

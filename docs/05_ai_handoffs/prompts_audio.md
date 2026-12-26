@@ -861,48 +861,8 @@ lama**, mole, úmido e abafado; nunca pedra seca nem vidro brilhante. Ids com o 
   não precisa do PA-R12 (morte do Rei): eu uso o guardado e ponho só o PA-R11 (o fungo caindo como neve) por cima.
 - **Ganhar o Pulo Duplo:** o `ability_get` (S3) que já existe, como em toda habilidade. Nada novo.
 
-### PA-A. A área: respiração, lodo, chapéus, névoa
-
-#### PA1. `PA1_pantano_inspira` · id `pantano_inspira` · **2 s** · força 0,6
-O aviso que toca em **todas as salas** antes da névoa: tem que ser reconhecível de olhos fechados.
-```
-A giant slow inhale heard from far away through a swamp: a deep wet airy suction rising in pitch, reeds rustling toward it, bubbles drawn in. Huge, organic, unresolved. No voice, no music. 2 seconds.
-```
-
-#### PA2. `PA2_pantano_expira` · id `pantano_expira` · **4 s** · força 0,6
-```
-A giant heavy exhale rolling across a swamp: a low warm damp breath, mist hissing out of holes in mud, spores pattering softly, fading slowly. Organic, tired. No voice, no music. 4 seconds.
-```
-
-#### PA3. `PA3_pantano_lodo` · id `pantano_mud` · **0,8 s** · força 0,7
-Toca quando o Vagante cai no lodo (77 de dano): tem de doer, não só molhar.
-```
-A body plunging into thick toxic bog sludge: a heavy wet slap, a sucking gulp, angry bubbles bursting with a faint acid sizzle. Close, dry. No voice, no music. 0.8 seconds.
-```
-
-#### PA4. `PA4_pantano_chapeu` · id `pantano_cap` · **0,5 s** · força 0,7
-O pogo no chapéu de cogumelo: um quique **macio e alegre** no meio de tanta coisa ruim.
-```
-A boot bouncing off a big springy mushroom cap: a soft rubbery thump, a short elastic wobble, a puff of spores. Close, dry, light. No cartoon boing, no music. 0.5 seconds.
-```
-
-#### PA5. `PA5_pantano_aneis` · id `pantano_aneis` · **1,2 s** · força 0,5
-Quando o Vagante passa perto dos **dois anéis** de cogumelo (o sinal do Pulo Duplo). Baixinho, uma pista, não um alarme.
-```
-Two soft glowing mushroom rings humming one after the other, the second a little higher: a faint airy glass tone echoing twice, damp and gentle. Very quiet. No music, no voice. 1.2 seconds.
-```
-
-#### PA6. `PA6_pantano_monta_cargas` · id `pantano_lift` · **2,5 s** · força 0,7
-A trava do monta-cargas da Torre solta (o atalho) e a plataforma desce.
-```
-A rusty iron lever forced down, a jammed chain snapping free, then a heavy wooden lift rattling down a tower shaft on old chains, creaking. No voice, no music. 2.5 seconds.
-```
-
-#### PA7. `PA7_pantano_leito` · loop da área · **20 s**, **laço ligado** · força 0,5
-A camada de fundo do Pântano (o `bed` do `AMBIENCE`), por baixo da música. **Este é em laço:** ligue a opção.
-```
-Still swamp at dusk, seamless loop: slow bubbles rising in thick water, distant frogs, insects buzzing low, a drip from leaves, a far creak of wet wood. Calm, heavy, humid. No music, no voice. 20 seconds.
-```
+### PA-A. A área (PA1–PA7) — **todos integrados (26/12)**
+Os 7 áudios da área (`PA1_pantano_inspira`..`PA6_pantano_monta_cargas` + loop `PA7_pantano_leito`) e a voz do Ivo (`VN10_ivo`) já estão no jogo. Abaixo restam **somente os áudios faltantes do Pântano**.
 
 ### PA-F. Fungo Cuspidor (aviso 0,6 s: o chapéu incha)
 

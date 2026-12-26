@@ -29,6 +29,7 @@ func _build() -> void:
 	_aluno()
 	_folhas()
 	_primeira()
+	_rei()
 	quit()
 
 # ---------------------------------------------------------------- peças
@@ -201,3 +202,20 @@ func _primeira() -> void:
 	_ray(r, "LedgeRay", Vector2(18, -2), Vector2(0, 40))
 	_posture(r, 110.0, 2.0, -88.0)
 	_save(r, "pantano_primeira.tscn")
+
+## Rei dos Esporos (chefe da M8): 1300 / 150 / 700, F2 STRONG.
+## Sentado no trono na Fase 1; arranca as raízes e levanta na Fase 2 (50% da vida).
+func _rei() -> void:
+	var r := _base("PantanoRei", "rei", Vector2(56, 92), Vector2(72, 100), 1300, 700, STRONG)
+	r.set("knockback_speed", 0.0)
+	_area(r, "DetectionArea", 0, 1, Vector2(1500, 420), Vector2(720, -100))
+	_area(r, "ScepterHitbox", 32, 4, Vector2(96, 62), Vector2(60, -44))
+	_area(r, "ShakeHitbox", 32, 4, Vector2(140, 104), Vector2(0, -52))
+	_area(r, "StompHitbox", 32, 4, Vector2(84, 36), Vector2(0, -18))
+	_posture(r, 150.0, 2.2, -118.0)
+	var bar := CanvasLayer.new()
+	bar.name = "HealthBar"
+	bar.set_script(load("res://scripts/ui/boss_health_bar.gd"))
+	bar.set("boss_name", "Rei dos Esporos")
+	r.add_child(bar)
+	_save(r, "pantano_rei.tscn")

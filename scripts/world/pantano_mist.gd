@@ -24,6 +24,8 @@ signal activated(on: bool)
 ## Sempre ligada (não segue a respiração) até `until_flag` existir no save.
 @export var always_on: bool = false
 @export var until_flag: String = ""
+## Controlada pelo chefe da arena (M8), não pelo relógio global da área.
+@export var manual_control: bool = false
 
 var active: bool = false
 ## 0 = sem névoa, 1 = cheia (anima a entrada e a saída).
@@ -53,10 +55,16 @@ func _ready() -> void:
 	_tick = _make_timer(TICK_TIME, false, _hurt)
 	body_entered.connect(_on_body_entered)
 	body_exited.connect(_on_body_exited)
+	if manual_control:
+		_set_active(false, true)
+		return
 	if always_on:
 		_set_active(until_flag.is_empty() or not GameManager.has_flag(until_flag), true)
 		return
 	_connect_breath.call_deferred()
+
+func set_boss_active(on: bool) -> void:
+	_set_active(on, false)
 
 ## O ponto (global) está dentro da área da névoa (mesmo desligada)?
 func covers(point: Vector2) -> bool:

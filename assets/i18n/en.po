@@ -3988,3 +3988,19 @@ msgstr "The students called it a second attempt. Missing the first leap no longe
 #: scripts/systems/npc_voice.gd
 msgid "Ivo"
 msgstr "Ivo"
+
+#: data/items/fragmento_chama_1.tres
+msgid "Fragmento da Chama I"
+msgstr "Flame Shard I"
+
+#: data/items/fragmento_chama_1.tres
+msgid "Preso sob as raízes do trono. Ainda arde baixo, mesmo onde nada mais respira."
+msgstr "Trapped beneath the roots of the throne. It still burns low, even where nothing breathes anymore."
+
+#: scenes/enemy/pantano_rei.tscn
+msgid "Rei dos Esporos"
+msgstr "Spore King"
+
+#: scenes/world/pantano/pantano_08_trono.tscn
+msgid "Pule de novo no ar."
+msgstr "Jump again in midair."

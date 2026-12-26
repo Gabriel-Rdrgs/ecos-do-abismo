@@ -189,6 +189,83 @@ func _run() -> void:
 	_props([["pantano_cogumelos", 6, 34], ["pantano_juncos", 12, 34], ["pantano_livros", 20, 34],
 		["pantano_juncos", 27, 34, true]])
 	finish_room("pantano_09_canal.tscn", 32)
+
+	# M8. Trono dos Esporos: arena do Rei dos Esporos (chefe). Antessala curta, portão da arena nas col. 52–53,
+	#     três galerias a 3 tiles e uma a 6, trono à esquerda. Vencido: respiração para para sempre, Pulo Duplo + Fragmento I.
+	backdrop_scene = "res://scenes/world/pantano/pantano_auditorio_backdrop.tscn"
+	begin_room("Pantano08Trono", "08_trono.txt")
+	backdrop_scene = "res://scenes/world/pantano/pantano_backdrop.tscn"
+	door_right(64, 16, "pantano_05_torre.tscn")
+	# Trono à esquerda (troca para rachado na Fase 2 / após a vitória)
+	var throne := _prop("pantano_trono", 2.5, 12, true)
+	throne.name = "Trono"
+	# Portão da arena (col. 52–53, fecha quando a luta começa e abre quando o Rei cai)
+	var gate := StaticBody2D.new()
+	gate.name = "PortaoDaArena"
+	gate.collision_layer = 16
+	gate.collision_mask = 0
+	gate.position = Vector2(cx(53), fy(16))
+	gate.visible = false
+	own(gate, room)
+	var gate_shape := CollisionShape2D.new()
+	gate_shape.name = "CollisionShape2D"
+	var gate_rect := RectangleShape2D.new()
+	gate_rect.size = Vector2(64.0, 128.0)
+	gate_shape.shape = gate_rect
+	gate_shape.position = Vector2(0.0, -64.0)
+	gate_shape.disabled = true
+	own(gate_shape, gate)
+	var gate_sprite := Sprite2D.new()
+	gate_sprite.name = "Sprite2D"
+	gate_sprite.texture = load("res://assets/sprites/world/pantano/pantano_portao.png")
+	gate_sprite.scale = Vector2(0.5, 0.5)
+	gate_sprite.position = Vector2(0.0, -72.0)
+	own(gate_sprite, gate)
+	# Névoa controlada pelo Rei (chão inteiro da arena, col. 5..51, altura 2 tiles)
+	var arena_mist := Area2D.new()
+	arena_mist.name = "NevoaDaArena"
+	arena_mist.set_script(load("res://scripts/world/pantano_mist.gd"))
+	arena_mist.position = Vector2(cx(5), fy(16))
+	arena_mist.z_index = 2
+	own(arena_mist, room)
+	arena_mist.set("width_tiles", 47)
+	arena_mist.set("height_tiles", 2)
+	arena_mist.set("manual_control", true)
+	# Recompensas do chefe: Pulo Duplo (`d`) + Fragmento da Chama I (`j`), reveladas após a vitória
+	var items := room.get_node("Items")
+	var d_cell: Vector2i = cells_of("d")[0]
+	var pd := inst("res://scenes/world/ability_pickup.tscn", items, "PuloDuplo", Vector2(mx(d_cell.x), fy(d_cell.y + 1) - 36.0))
+	pd.set("ability_id", &"pulo_duplo")
+	pd.set("title", "Pulo Duplo")
+	pd.set("subtitle", "Pule de novo no ar.")
+	pd.set("art", load("res://assets/sprites/world/pantano/habilidade_pulo_duplo.png"))
+	var pd_acts: Array[StringName] = [&"jump"]
+	pd.set("actions", pd_acts)
+	var j_cell: Vector2i = cells_of("j")[0]
+	scroll("FragmentoDaChama1", "fragmento_chama_1", j_cell.x, j_cell.y + 1)
+	var frag1 := items.get_node("FragmentoDaChama1")
+	frag1.set("title", "Fragmento da Chama I")
+	frag1.set("subtitle", "Um dos seis Fragmentos da Chama Branca")
+	var frag1_sp := frag1.get_node("Visual/Sprite2D") as Sprite2D
+	frag1_sp.texture = load("res://assets/sprites/world/pantano/fragmento_chama_1.png")
+	frag1_sp.scale = Vector2(0.08, 0.08)
+	room.set_editable_instance(frag1, true)
+	var reward := Node2D.new()
+	reward.name = "Recompensa"
+	reward.set_script(load("res://scripts/world/cavernas_reward.gd"))
+	own(reward, room)
+	reward.set("defeated_flag", "rei_dos_esporos_vencido")
+	reward.set("boss_path", NodePath("../Enemies/Rei"))
+	reward.set("after_ability", &"pulo_duplo")
+	var rpaths: Array[NodePath] = [NodePath("../Items/PuloDuplo"), NodePath("../Items/FragmentoDaChama1")]
+	reward.set("reward_paths", rpaths)
+	# Liga o Rei aos nós da arena
+	var boss := room.get_node_or_null("Enemies/Rei")
+	if boss != null:
+		boss.set("gate_path", boss.get_path_to(gate))
+		boss.set("throne_path", boss.get_path_to(throne))
+		boss.set("arena_mist_path", boss.get_path_to(arena_mist))
+	finish_room("pantano_08_trono.tscn", 64)
 	quit()
 
 ## Começo de toda sala do Pântano: neblina, som, o mapa, as letras e a respiração.

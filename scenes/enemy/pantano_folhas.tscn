@@ -35,18 +35,18 @@ size = Vector2(26, 18)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_pvtrv"]
 size = Vector2(24, 16)
 
-[node name="PantanoFolhas" type="Node2D" unique_id=1728167629]
+[node name="PantanoFolhas" type="Node2D" unique_id=557863535]
 script = ExtResource("1_cn4hp")
 
-[node name="WakeArea" type="Area2D" parent="." unique_id=423814645]
+[node name="WakeArea" type="Area2D" parent="." unique_id=705292206]
 collision_layer = 0
 monitorable = false
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="WakeArea" unique_id=677281785]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WakeArea" unique_id=954243451]
 position = Vector2(0, -60)
 shape = SubResource("RectangleShape2D_kn4fl")
 
-[node name="Folha1" type="CharacterBody2D" parent="." unique_id=116448462]
+[node name="Folha1" type="CharacterBody2D" parent="." unique_id=1667310965]
 position = Vector2(-34, 0)
 collision_layer = 0
 collision_mask = 16
@@ -60,47 +60,47 @@ tier = 1
 threat = 0
 memory_id = "pantano_folhas"
 
-[node name="Visual" type="Node2D" parent="Folha1" unique_id=171217281]
+[node name="Visual" type="Node2D" parent="Folha1" unique_id=595726450]
 script = ExtResource("3_8wo0o")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Folha1" unique_id=773657105]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Folha1" unique_id=1834008279]
 position = Vector2(0, -3)
 shape = SubResource("RectangleShape2D_kpf2a")
 
-[node name="HurtBox" type="Area2D" parent="Folha1" unique_id=1011814143]
+[node name="HurtBox" type="Area2D" parent="Folha1" unique_id=1853138496]
 collision_layer = 8
 collision_mask = 2
 monitoring = false
 script = ExtResource("4_8x12l")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Folha1/HurtBox" unique_id=1215915919]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Folha1/HurtBox" unique_id=881095440]
 position = Vector2(0, -8)
 shape = SubResource("RectangleShape2D_iufww")
 
-[node name="HitFlashTimer" type="Timer" parent="Folha1" unique_id=1720250261]
+[node name="HitFlashTimer" type="Timer" parent="Folha1" unique_id=163378329]
 wait_time = 0.1
 one_shot = true
 
-[node name="KnockbackTimer" type="Timer" parent="Folha1" unique_id=371612378]
+[node name="KnockbackTimer" type="Timer" parent="Folha1" unique_id=1506394632]
 wait_time = 0.15
 one_shot = true
 
-[node name="DeathTimer" type="Timer" parent="Folha1" unique_id=1392429052]
+[node name="DeathTimer" type="Timer" parent="Folha1" unique_id=1422751647]
 wait_time = 1.6
 one_shot = true
 
-[node name="StateTimer" type="Timer" parent="Folha1" unique_id=1958774452]
+[node name="StateTimer" type="Timer" parent="Folha1" unique_id=381290683]
 one_shot = true
 
-[node name="AttackHitbox" type="Area2D" parent="Folha1" unique_id=693195431]
+[node name="AttackHitbox" type="Area2D" parent="Folha1" unique_id=1380044508]
 collision_layer = 32
 collision_mask = 4
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Folha1/AttackHitbox" unique_id=1789674746]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Folha1/AttackHitbox" unique_id=1488833213]
 position = Vector2(0, -6)
 shape = SubResource("RectangleShape2D_hx50g")
 
-[node name="Folha2" type="CharacterBody2D" parent="." unique_id=1695735601]
+[node name="Folha2" type="CharacterBody2D" parent="." unique_id=1497116524]
 collision_layer = 0
 collision_mask = 16
 script = ExtResource("2_rgknf")
@@ -113,47 +113,47 @@ tier = 1
 threat = 0
 memory_id = "pantano_folhas"
 
-[node name="Visual" type="Node2D" parent="Folha2" unique_id=897648453]
+[node name="Visual" type="Node2D" parent="Folha2" unique_id=1691064839]
 script = ExtResource("3_8wo0o")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Folha2" unique_id=1232206372]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Folha2" unique_id=1739212184]
 position = Vector2(0, -3)
 shape = SubResource("RectangleShape2D_v5f15")
 
-[node name="HurtBox" type="Area2D" parent="Folha2" unique_id=1981666693]
+[node name="HurtBox" type="Area2D" parent="Folha2" unique_id=1631946297]
 collision_layer = 8
 collision_mask = 2
 monitoring = false
 script = ExtResource("4_8x12l")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Folha2/HurtBox" unique_id=1579785264]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Folha2/HurtBox" unique_id=1781656603]
 position = Vector2(0, -8)
 shape = SubResource("RectangleShape2D_vjs57")
 
-[node name="HitFlashTimer" type="Timer" parent="Folha2" unique_id=344446552]
+[node name="HitFlashTimer" type="Timer" parent="Folha2" unique_id=1418272321]
 wait_time = 0.1
 one_shot = true
 
-[node name="KnockbackTimer" type="Timer" parent="Folha2" unique_id=662601213]
+[node name="KnockbackTimer" type="Timer" parent="Folha2" unique_id=1707401221]
 wait_time = 0.15
 one_shot = true
 
-[node name="DeathTimer" type="Timer" parent="Folha2" unique_id=801296226]
+[node name="DeathTimer" type="Timer" parent="Folha2" unique_id=672526856]
 wait_time = 1.6
 one_shot = true
 
-[node name="StateTimer" type="Timer" parent="Folha2" unique_id=1869660714]
+[node name="StateTimer" type="Timer" parent="Folha2" unique_id=1343783188]
 one_shot = true
 
-[node name="AttackHitbox" type="Area2D" parent="Folha2" unique_id=1912411904]
+[node name="AttackHitbox" type="Area2D" parent="Folha2" unique_id=1223498780]
 collision_layer = 32
 collision_mask = 4
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Folha2/AttackHitbox" unique_id=497272666]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Folha2/AttackHitbox" unique_id=492572248]
 position = Vector2(0, -6)
 shape = SubResource("RectangleShape2D_52nak")
 
-[node name="Folha3" type="CharacterBody2D" parent="." unique_id=1943494204]
+[node name="Folha3" type="CharacterBody2D" parent="." unique_id=1929881952]
 position = Vector2(34, 0)
 collision_layer = 0
 collision_mask = 16
@@ -167,42 +167,42 @@ tier = 1
 threat = 0
 memory_id = "pantano_folhas"
 
-[node name="Visual" type="Node2D" parent="Folha3" unique_id=1180993037]
+[node name="Visual" type="Node2D" parent="Folha3" unique_id=896930781]
 script = ExtResource("3_8wo0o")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Folha3" unique_id=1979630822]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Folha3" unique_id=392588532]
 position = Vector2(0, -3)
 shape = SubResource("RectangleShape2D_d7fwu")
 
-[node name="HurtBox" type="Area2D" parent="Folha3" unique_id=1652608663]
+[node name="HurtBox" type="Area2D" parent="Folha3" unique_id=607919689]
 collision_layer = 8
 collision_mask = 2
 monitoring = false
 script = ExtResource("4_8x12l")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Folha3/HurtBox" unique_id=1304503796]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Folha3/HurtBox" unique_id=50990320]
 position = Vector2(0, -8)
 shape = SubResource("RectangleShape2D_flb42")
 
-[node name="HitFlashTimer" type="Timer" parent="Folha3" unique_id=900526621]
+[node name="HitFlashTimer" type="Timer" parent="Folha3" unique_id=546758944]
 wait_time = 0.1
 one_shot = true
 
-[node name="KnockbackTimer" type="Timer" parent="Folha3" unique_id=374067055]
+[node name="KnockbackTimer" type="Timer" parent="Folha3" unique_id=304182728]
 wait_time = 0.15
 one_shot = true
 
-[node name="DeathTimer" type="Timer" parent="Folha3" unique_id=1155543279]
+[node name="DeathTimer" type="Timer" parent="Folha3" unique_id=348023212]
 wait_time = 1.6
 one_shot = true
 
-[node name="StateTimer" type="Timer" parent="Folha3" unique_id=1229867616]
+[node name="StateTimer" type="Timer" parent="Folha3" unique_id=332453950]
 one_shot = true
 
-[node name="AttackHitbox" type="Area2D" parent="Folha3" unique_id=1609803135]
+[node name="AttackHitbox" type="Area2D" parent="Folha3" unique_id=925980871]
 collision_layer = 32
 collision_mask = 4
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Folha3/AttackHitbox" unique_id=1893732430]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Folha3/AttackHitbox" unique_id=1922178274]
 position = Vector2(0, -6)
 shape = SubResource("RectangleShape2D_pvtrv")

@@ -34,4 +34,10 @@ const DATA := {
 		"base": 148,
 		"rows": {"idle": [0, 4], "walk": [1, 4], "ruler_windup": [2, 2], "ruler_strike": [3, 2], "page_throw": [4, 3], "charge_windup": [5, 2], "charge": [6, 2], "counter": [7, 3], "drop_book": [8, 3], "trip": [9, 2], "hurt": [10, 2], "stun": [11, 4], "death": [12, 4]},
 	},
+	"rei": {
+		"texture": "res://assets/sprites/enemy/pantano_rei_sheet.png",
+		"cell": Vector2(224, 224),
+		"base": 218,
+		"rows": {"stand_idle": [0, 4], "seated_idle": [1, 4], "swell": [2, 2], "rain": [3, 3], "teal": [4, 3], "inhale": [5, 2], "exhale": [6, 3], "root_call": [7, 2], "shake": [8, 3], "seated_stun": [9, 2], "rise": [10, 4], "walk": [11, 4], "scepter_raise": [12, 2], "scepter_strike": [13, 3], "stomp_windup": [14, 2], "stomp": [15, 3], "jump": [16, 4], "hurt": [17, 2], "stun": [18, 4], "death1": [19, 4], "death2": [20, 4]},
+	},
 }
