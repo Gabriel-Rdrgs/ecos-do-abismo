@@ -40,9 +40,9 @@ func _run() -> void:
 	area_title(62, 71, 12, "Pântano da Podridão", "Margem")
 	var l1: Vector2i = cells_of("l")[0]
 	lore_stone("pantano_margem", mx(l1.x), fy(l1.y + 1))
-	_props([["pantano_juncos", 2, 16], ["pantano_cogumelos", 8, 16], ["pantano_livros", 16, 16, true],
+	_props([["pantano_juncos", 2, 16], ["pantano_cogumelos", 8, 16], ["pantano_livros", 14, 16, true],
 		["pantano_juncos", 20, 14, true], ["pantano_cogumelos", 24, 16], ["pantano_juncos", 27, 16],
-		["pantano_toco", 33, 16], ["pantano_livros", 40, 16], ["pantano_juncos", 45, 14, true],
+		["pantano_toco", 29, 16], ["pantano_livros", 40, 16], ["pantano_juncos", 45, 14, true],
 		["pantano_cogumelos", 49, 14], ["pantano_placa", 58, 12], ["pantano_juncos", 66, 12],
 		["pantano_cogumelos", 70, 12, true], ["pantano_juncos", 75, 12, true]])
 	finish_room("pantano_01_margem.tscn", 72)
@@ -52,8 +52,8 @@ func _run() -> void:
 	door_left(16, "pantano_03_academia.tscn")
 	door_right(96, 16, "pantano_01_margem.tscn")
 	_props([["pantano_juncos", 17, 16], ["pantano_cogumelos", 24, 16], ["pantano_livros", 37, 16],
-		["pantano_juncos", 46, 16, true], ["pantano_toco", 52, 16], ["pantano_cogumelos", 60, 16],
-		["pantano_livros", 66, 16, true], ["pantano_juncos", 70, 16], ["pantano_cogumelos", 84, 16],
+		["pantano_juncos", 46, 16, true], ["pantano_toco", 58, 16], ["pantano_cogumelos", 60, 16],
+		["pantano_livros", 66, 16, true], ["pantano_juncos", 70, 16], ["pantano_cogumelos", 82, 16],
 		["pantano_juncos", 92, 16, true]])
 	finish_room("pantano_02_charco.tscn", 96)
 
@@ -70,9 +70,9 @@ func _run() -> void:
 	# a biblioteca afundada: estantes, carteiras e lousas; no alto, a galeria da Primeira da Turma
 	_props([["pantano_estante", 3, 10], ["pantano_estante", 9, 10], ["pantano_lousa", 13, 10, true],
 		["pantano_estante", 24, 23], ["pantano_carteira", 30, 23], ["pantano_estante", 36, 23],
-		["pantano_livros", 42, 23], ["pantano_carteira", 48, 23, true], ["pantano_juncos", 54, 23],
+		["pantano_livros", 42, 23], ["pantano_carteira", 44, 23, true], ["pantano_juncos", 57, 23],
 		["pantano_lousa", 62, 23, true], ["pantano_carteira", 66, 23], ["pantano_livros", 69, 23],
-		["pantano_carteira", 71, 23], ["pantano_cogumelos", 77, 23], ["pantano_juncos", 82, 23, true],
+		["pantano_carteira", 71, 23], ["pantano_juncos", 74, 23, true], ["pantano_cogumelos", 77, 23],
 		["pantano_estante", 86, 15], ["pantano_cama", 92, 15, true]])
 	finish_room("pantano_03_academia.tscn", 96)
 
@@ -99,7 +99,7 @@ func _run() -> void:
 	_prop("pantano_estufa", anchor.x + 0.5, anchor.y + 1, true)
 	lore_stone("pantano_estufas", mx(46), fy(18))
 	_prop("pantano_placa", 44, 18, true)
-	_props([["pantano_floreira", 3, 18, true], ["pantano_cogumelos", 12, 18], ["pantano_juncos", 22, 18, true],
+	_props([["pantano_floreira", 3, 18, true], ["pantano_cogumelos", 12, 18], ["pantano_juncos", 20, 18, true],
 		["pantano_cogumelos", 26, 18, true], ["pantano_floreira", 37, 18, true],
 		["pantano_cogumelos", 42, 18], ["pantano_livros", 50, 18], ["pantano_floreira", 54, 18, true],
 		["pantano_carteira", 60, 18], ["pantano_livros", 66, 18, true],
@@ -134,9 +134,9 @@ func _run() -> void:
 	_prop("pantano_armario", -1.5, 8, true)
 	# decoração da torre: estantes, carteiras, camas no dormitório e livros na cripta
 	_props([["pantano_estante", 15, 0, true], ["pantano_lousa", 19, 0, true],
-		["pantano_livros", 22, 0], ["pantano_cama", 13, 8, true], ["pantano_cama", 18, 8, true],
+		["pantano_livros", 22, 0], ["pantano_cama", 10, 8, true], ["pantano_cama", 13, 8, true],
 		["pantano_carteira", 8, 16, true], ["pantano_estante", 16, 16, true],
-		["pantano_lousa", 20, 16], ["pantano_livros", 4, 24, true], ["pantano_carteira", 14, 24, true],
+		["pantano_lousa", 20, 16], ["pantano_livros", 4, 24, true], ["pantano_carteira", 10, 24, true],
 		["pantano_cogumelos", 10, 30], ["pantano_livros", 18, 30, true]])
 	finish_room("pantano_05_torre.tscn", 32)
 
@@ -181,7 +181,7 @@ func _run() -> void:
 	calamo.set("unlock_flag", "calamo_pantano_encontrado")
 	calamo.set("shop_id", "calamo_pantano")
 	# cols. 20 e 36 ficam em cima das pedras (topo na linha 15); o resto, na margem (linha 16)
-	_props([["pantano_juncos", 1, 16], ["pantano_livros", 13, 16], ["pantano_cogumelos", 20, 15],
+	_props([["pantano_juncos", 1, 16], ["pantano_livros", 12, 16], ["pantano_cogumelos", 19, 15],
 		["pantano_juncos", 36, 15, true], ["pantano_cogumelos", 62, 16], ["pantano_juncos", 69, 16, true]])
 	finish_room("pantano_07_lagoa.tscn", 72)
 

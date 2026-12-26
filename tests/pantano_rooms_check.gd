@@ -8,12 +8,17 @@ extends SceneTree
 ## - névoa só na M2 e na M4 (nunca na M1 nem na M3), e longe da Âncora da M4;
 ## - lodo (M1): um golpe comum da F2 (77), volta ao chão seguro, sem pogo;
 ## - névoa (M2): nada no calmo; na expiração, o 1º segundo é de graça e depois 46 a cada 1,2 s; saiu, parou;
-## - o relógio é um só (não recomeça na porta) e para para sempre com a marca do Rei.
+## - o relógio é um só (não recomeça na porta) e para para sempre com a marca do Rei;
+## - a decoração das 9 salas fica apoiada no chão (toco de espera, fonte, grade e armário são as exceções).
 ## Sem tipos do jogo que citam o GameManager (ver room_transition_check.gd).
 
 const DIR := "res://scenes/world/pantano/"
 const ROOMS := ["pantano_01_margem", "pantano_02_charco", "pantano_03_academia", "pantano_04_estufas",
 	"pantano_05_torre", "pantano_06_brejo", "pantano_07_lagoa", "pantano_09_canal"]
+const DECOR_ROOMS := ["pantano_01_margem", "pantano_02_charco", "pantano_03_academia", "pantano_04_estufas",
+	"pantano_05_torre", "pantano_06_brejo", "pantano_07_lagoa", "pantano_08_trono", "pantano_09_canal"]
+## Peças presas na parede ou na bacia: o pé não fica no chão livre, de propósito.
+const DECOR_ANCHORED := ["Fonte", "Grade", "Armario"]
 const WITH_MIST := ["pantano_02_charco", "pantano_04_estufas", "pantano_06_brejo", "pantano_07_lagoa"]
 const BREATH := "res://scripts/world/pantano_breath.gd"
 var fails := 0
@@ -52,6 +57,9 @@ func _run() -> void:
 				var gap := maxf(m.position.x - anchor.x, anchor.x - (m.position.x + w))
 				check(gap > 320.0, "%s: Âncora longe da névoa (%.0f px)" % [r, gap])
 		room.free()
+
+	for r: String in DECOR_ROOMS:
+		_check_decor_grounded((load(DIR + r + ".tscn") as PackedScene).instantiate())
 
 	# --- lodo (M1) ---
 	change_scene_to_file(DIR + "pantano_01_margem.tscn")
@@ -165,6 +173,40 @@ func _run() -> void:
 
 	print("FALHAS: %d" % fails)
 	quit(1 if fails > 0 else 0)
+
+## Nada de decoração flutuando: o pé (o meio de 60% da largura) tem que estar inteiro em cima de chão,
+## e o espaço logo acima do pé tem que estar livre. Mesma regra de tests/ruinas_v2_route_check.gd.
+## O toco dos lugares altos de 2 fica no chão, com o bloco 2x2 em cima: só o chão é cobrado.
+func _check_decor_grounded(room: Node) -> void:
+	var terrain: TileMapLayer = room.get_node("Terrain")
+	var floating: Array[String] = []
+	for group in ["Decor", "DecorBack"]:
+		var parent := room.get_node_or_null(group)
+		if parent == null:
+			continue
+		for d: Node in parent.get_children():
+			var sprite := d as Sprite2D
+			if sprite == null or sprite.texture == null:
+				continue
+			var anchored := false
+			for prefix: String in DECOR_ANCHORED:
+				if sprite.name.begins_with(prefix):
+					anchored = true
+			if anchored:
+				continue
+			var row := roundi((sprite.position.y - 2.0 - 11.0) / 32.0)
+			var half := sprite.texture.get_width() * sprite.scale.x * 0.3
+			var perch := sprite.name.begins_with("Toco")
+			var ok := perch or terrain.get_cell_source_id(Vector2i(floori(sprite.position.x / 32.0), row - 1)) == -1
+			var x := sprite.position.x - half
+			while x <= sprite.position.x + half:
+				if terrain.get_cell_source_id(Vector2i(floori(x / 32.0), row)) == -1:
+					ok = false
+				x += 8.0
+			if not ok:
+				floating.append("%s (%.0f, %.0f)" % [sprite.name, sprite.position.x, sprite.position.y])
+	check(floating.is_empty(), "%s: decoração toda apoiada no chão %s" % [room.name, floating])
+	room.free()
 
 ## O monta-cargas desce ao salão e o player consegue sair para a esquerda. Sem a porta, a parede do poço prende quem chegou.
 func _check_lift() -> void:

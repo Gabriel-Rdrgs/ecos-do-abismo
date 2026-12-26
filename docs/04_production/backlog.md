@@ -473,4 +473,5 @@ Ver `docs/05_ai_handoffs/trabalho_paralelo.md`.
 - [x] Arte da Libélula (voo, aviso, mergulho, morte), do cuspe e da poça, e o Vestígio dela (26/12). Sons próprios ainda na reserva
 - [x] Mapa do mundo com as 9 salas do Pântano (26/12; `tests/world_map_check.gd`)
 - [x] Monta-cargas da M5: porta no salão para sair da plataforma (26/12; `tests/pantano_rooms_check.gd`)
+- [x] Pântano: decoração apoiada no chão nas 9 salas (26/12; `tests/pantano_rooms_check.gd`)
 - [ ] `boss_run_check` do Rei. A visão do Pântano continua para depois, com proposta própria

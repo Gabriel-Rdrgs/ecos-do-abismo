@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### Pântano: decoração apoiada no chão (26/12)
+- Varredura nas 9 salas: livros, tocos, juncos, cogumelos, camas e carteiras que estavam no lodo, no vão do monta-cargas, dentro do degrau ou na bacia da fonte voltaram para o chão livre.
+- Teste: `tests/pantano_rooms_check.gd` confere o pé de cada peça (mesma regra das Ruínas).
+
 ### Pântano: arte da Libélula, do cuspe e da poça (26/12)
 - A Libélula do Brejo deixa a silhueta de código: folha com voo, aviso (borda laranja), mergulho e morte. O cuspe do Fungo e a poça de esporos também ganham desenho; sem o arquivo, o código antigo continua.
 - Ela entra nos Vestígios, com retrato. O monta-cargas da Torre já saía no salão; o teste da sala continua conferindo isso.
