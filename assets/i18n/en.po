@@ -3908,3 +3908,67 @@ msgstr "The one who waited for the mist to clear"
 #: scripts/systems/last_echoes.gd
 msgid "Esperei o ar limpar para descer. Ele não parou de soprar."
 msgstr "I waited for the air to clear before going down. It never stopped blowing."
+
+#: data/dialog/bilhete_pantano.tres
+msgid "Fiquei tempo demais contando as respirações do brejo. A tinta começou a borrar."
+msgstr "I stayed too long counting the swamp's breaths. The ink started to smear."
+
+#: data/dialog/bilhete_pantano.tres
+msgid "Voltei para a banca no Santuário. O mapa do Pântano está comigo lá."
+msgstr "I went back to my stall at the Sanctuary. I have the Swamp map with me there."
+
+#: data/items/mapa_pantano.tres
+msgid "Mapa do Pântano da Podridão"
+msgstr "Map of the Swamp of Decay"
+
+#: data/items/mapa_pantano.tres
+msgid "Desenhado pelo Cálamo. Abra o inventário (aba Mapa) para ver o pântano, a academia e as anotações na margem."
+msgstr "Drawn by Cálamo. Open the inventory (Map tab) to see the swamp, the academy, and his margin notes."
+
+#: data/items/mapa_pantano.tres
+msgid "O papel enrugou com a névoa. Na borda, o tempo entre uma respiração e outra anotado a lápis."
+msgstr "The paper wrinkled in the mist. Along the edge, the seconds between breaths jotted down in pencil."
+
+#: data/shops/calamo_pantano.tres
+msgid "O papel quase derreteu na névoa, mas deu para desenhar o brejo. Quer levar o mapa?"
+msgstr "The paper nearly melted in the mist, but I managed to sketch the bog. Want to take the map?"
+
+#: data/shops/calamo_pantano.tres
+msgid "Guarde bem. Quando o chão puxar o ar, suba num toco."
+msgstr "Keep it safe. When the ground draws breath, climb onto a stump."
+
+#: data/shops/calamo_pantano.tres
+msgid "Nem no meio da lama eu dou papel de graça. Volte com mais Eco."
+msgstr "Not even knee-deep in mud do I give paper away for free. Come back with more Echo."
+
+#: scripts/systems/cartographer_maps.gd
+msgid ""
+"O chão aqui respira.\n"
+"Conte até nove e corra."
+msgstr ""
+"The ground breathes here.\n"
+"Count to nine and run."
+
+#: scripts/systems/cartographer_maps.gd
+msgid ""
+"A água da fonte é a única limpa.\n"
+"O resto virou fungo."
+msgstr ""
+"The fountain water is the only clean water left.\n"
+"Everything else turned to fungus."
+
+#: scripts/systems/cartographer_maps.gd
+msgid ""
+"Uma estufa ainda tem vidro inteiro.\n"
+"Descansei ali até o chiado passar."
+msgstr ""
+"One greenhouse still has intact glass.\n"
+"I rested there until the hiss passed."
+
+#: scripts/systems/cartographer_maps.gd
+msgid ""
+"Os sapos pulam o lodo.\n"
+"Eu parei antes do canal."
+msgstr ""
+"The toads leap over the mire.\n"
+"I stopped before the canal."

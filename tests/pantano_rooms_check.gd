@@ -13,8 +13,8 @@ extends SceneTree
 
 const DIR := "res://scenes/world/pantano/"
 const ROOMS := ["pantano_01_margem", "pantano_02_charco", "pantano_03_academia", "pantano_04_estufas",
-	"pantano_05_torre", "pantano_06_brejo"]
-const WITH_MIST := ["pantano_02_charco", "pantano_04_estufas", "pantano_06_brejo"]
+	"pantano_05_torre", "pantano_06_brejo", "pantano_07_lagoa", "pantano_09_canal"]
+const WITH_MIST := ["pantano_02_charco", "pantano_04_estufas", "pantano_06_brejo", "pantano_07_lagoa"]
 const BREATH := "res://scripts/world/pantano_breath.gd"
 var fails := 0
 var breath_script: GDScript
@@ -131,6 +131,18 @@ func _run() -> void:
 	check(current_scene.has_node("MontaCargas") and current_scene.has_node("TravaDoMontaCargas"), "M5: monta-cargas travado")
 	check(current_scene.has_node("Decor/Lapide_pantano_cripta"), "M5: lápide da cripta")
 	check(int(current_scene.get_node("PortaTrancada1").get("open_side")) == 1, "M5: porta da cripta abre pela direita (M7)")
+
+	# --- M7 Lagoa e M9 Canal: Cálamo, Lasca de Eco, Âncora escondida e Escuta ---
+	change_scene_to_file(DIR + "pantano_07_lagoa.tscn")
+	await wait(0.5)
+	check(current_scene.has_node("Calamo"), "M7: Cálamo na margem oeste")
+	check(current_scene.has_node("Exits/ParaCripta"), "M7: saída para a cripta da M5 (fecha o círculo)")
+	change_scene_to_file(DIR + "pantano_09_canal.tscn")
+	await wait(0.5)
+	check(current_scene.has_node("Items/LascaDeEco"), "M9: Lasca de Eco no túnel da grade")
+	check(current_scene.has_node("Checkpoint"), "M9: Âncora escondida atrás da parede falsa")
+	check(current_scene.has_node("Decor/Escuta_pantano_comporta"), "M9: Escuta da comporta")
+	check(current_scene.has_node("Enemies/Folhas"), "M9: Folhas Soltas na passarela")
 
 	# --- o Rei caiu: o Pântano para de respirar e a cova da M6 se abre ---
 	gm.call("set_flag", "pantano_respiracao_parada")

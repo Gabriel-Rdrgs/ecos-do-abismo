@@ -105,7 +105,12 @@ func _run() -> void:
 	backdrop_scene = "res://scenes/world/pantano/pantano_backdrop.tscn"
 	door_right(32, 0, "pantano_04_estufas.tscn")
 	_door_left_or_wall(24, "pantano_08_trono.tscn")
-	_door_right_or_wall(32, 30, "pantano_07_lagoa.tscn")
+	# saída da cripta (chão 30, direita) → M7 Lagoa (nomes próprios para não colidir com a porta de cima da M4)
+	if _exists("pantano_07_lagoa.tscn"):
+		exit_to("ParaLagoa", Vector2(cx(32) + 44, fy(30) - 64), "pantano_07_lagoa.tscn", "da_cripta")
+		entry("da_lagoa", Vector2(cx(32) + 78, py(30)), -1)
+	else:
+		_wall(Rect2i(32, 26, 6, 4))
 	# a porta de um lado só da cripta (`D`) abre de quem chega da Lagoa (direita)
 	var crypt_door := room.get_node_or_null("PortaTrancada1")
 	if crypt_door != null:
@@ -135,12 +140,55 @@ func _run() -> void:
 		shaft_down(64, 67, 16, "pantano_07_lagoa.tscn", "do_brejo", "da_lagoa", -1)
 	else:
 		_wall(Rect2i(64, 16, 4, 1)) # o poço da Lagoa abre quando a M7 existir
+	# trilha de folhas do Cálamo (M6 -> M7)
+	calamo_paper("pantano", 58, 14)
 	# Último Eco 1 na cova: só aparece depois de vencer o Rei (quando a névoa permanente some)
 	last_echo("pantano_cova", -1)
 	room.get_node("Items/UltimoEco1").set("needs_flag", "pantano_respiracao_parada")
 	_props([["pantano_juncos", 3, 14], ["pantano_cogumelos", 11, 14], ["pantano_livros", 21, 14],
 		["pantano_juncos", 34, 14, true], ["pantano_juncos", 51, 14], ["pantano_cogumelos", 61, 14]])
 	finish_room("pantano_06_brejo.tscn", 72)
+
+	# M7. Lagoa dos Sapos: a lagoa de lodo com 4 pedras, Cálamo na margem oeste (trilha desde a M6),
+	#     descida para o Canal (M9) e porta esquerda fechando o círculo para a cripta da Torre (M5).
+	begin_room("Pantano07Lagoa", "07_lagoa.txt")
+	# queda de mão única vinda da M6 (col. 64–67)
+	entry("do_brejo", Vector2(mx(65), py(-3)), -1, 0.0)
+	# porta esquerda (chão 16) → cripta da Torre (M5), fecha o círculo
+	exit_to("ParaCripta", Vector2(-44, fy(16) - 64), "pantano_05_torre.tscn", "da_lagoa")
+	entry("da_cripta", Vector2(-78, py(16)), 1)
+	# descida para o Canal Velho (M9, col. 4–7)
+	if _exists("pantano_09_canal.tscn"):
+		shaft_down(4, 7, 16, "pantano_09_canal.tscn", "da_lagoa", "do_canal", 1)
+	else:
+		_wall(Rect2i(4, 16, 4, 1))
+	calamo_paper("pantano", 46, 16)
+	var cal_cell: Vector2i = cells_of("C")[0]
+	var calamo := inst("res://scenes/npc/calamo.tscn", room, "Calamo", Vector2(mx(cal_cell.x), fy(cal_cell.y + 1)))
+	calamo.set("area", "pantano")
+	calamo.set("unlock_flag", "calamo_pantano_encontrado")
+	calamo.set("shop_id", "calamo_pantano")
+	_props([["pantano_juncos", 1, 16], ["pantano_livros", 13, 16], ["pantano_cogumelos", 20, 16],
+		["pantano_juncos", 36, 16, true], ["pantano_cogumelos", 62, 16], ["pantano_juncos", 69, 16, true]])
+	finish_room("pantano_07_lagoa.tscn", 72)
+
+	# M9. Canal Velho: passarelas em zigue-zague (Folhas Soltas no meio), túnel da grade (Cidade Afundada, fechada)
+	#     com a única Lasca de Eco da área (só Pulo Duplo), Escuta da comporta e Âncora escondida atrás da parede falsa.
+	backdrop_scene = "res://scenes/world/pantano/pantano_canal_backdrop.tscn"
+	begin_room("Pantano09Canal", "09_canal.txt")
+	backdrop_scene = "res://scenes/world/pantano/pantano_backdrop.tscn"
+	shaft_up(4, 7, 0, "pantano_07_lagoa.tscn", "do_canal", "da_lagoa")
+	echo_draft(4, 7, fy(4), fy(-2))
+	var shard_cell: Vector2i = cells_of("x")[0]
+	echo_shard("LascaDeEco", mx(shard_cell.x), fy(shard_cell.y + 1))
+	listening("pantano_comporta", cells_of("z")[0].x, cells_of("z")[0].y + 1)
+	# casa do canaleiro em volta da Âncora escondida (atrás da parede falsa) e grade da Cidade Afundada (fechada)
+	var k9: Vector2i = cells_of("k")[0]
+	_prop("pantano_casa_canaleiro", k9.x, k9.y + 1, true)
+	_prop("pantano_grade", -5.2, 28, false)
+	_props([["pantano_cogumelos", 6, 34], ["pantano_juncos", 12, 34], ["pantano_livros", 20, 34],
+		["pantano_juncos", 27, 34, true]])
+	finish_room("pantano_09_canal.tscn", 32)
 	quit()
 
 ## Começo de toda sala do Pântano: neblina, som, o mapa, as letras e a respiração.
@@ -153,7 +201,7 @@ func begin_room(node_name: String, map_file: String) -> void:
 	layer.get_node("Art").material = load("res://assets/tilesets/pantano/pantano_terreno_material.tres")
 	load_map(map_file)
 	_smooth_walls()
-	_solid_marks("N3") # parede escura do Ninhal (N) e armário das Três Batidas (3, até o merge com a Vila)
+	_solid_marks("N3G") # parede escura do Ninhal (N), armário (3) e grade da Cidade Afundada (G)
 	# lugar da Elowen (e), Ivo (i) e caderno do Ivo (c) esperam a etapa dos NPCs
 	for ch: String in ["e", "i", "c"]:
 		if not cells_of(ch).is_empty():

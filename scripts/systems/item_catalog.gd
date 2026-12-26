@@ -23,6 +23,7 @@ const ORDER: Array[String] = [
 	"laminas_gemeas", # Cavernas de Cristal (feat/cavernas): arma (data/weapons/laminas_gemeas.tres)
 	"mapa_vila", # Vila Cerrada: vendido pelo Cálamo
 	"mapa_cavernas", # Cavernas de Cristal: vendido pelo Cálamo
+	"mapa_pantano", # Pântano da Podridão: vendido pelo Cálamo na Lagoa (M7)
 	"lasca_de_eco", "lasca_pura", "diapasao_de_cristal", # Marta, a Afinadora (WeaponTuning)
 	"cristal_da_nara", # Cavernas de Cristal: arco da Nara (K3 → K4)
 ]

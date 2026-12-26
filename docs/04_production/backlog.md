@@ -463,4 +463,5 @@ Ver `docs/05_ai_handoffs/trabalho_paralelo.md`.
 - [ ] O Rei dos Esporos (chefe, M8) e a entrada dele no `tests/boss_run_check.gd`
 - [x] Entradas de Vestígios dos 5 inimigos prontos do Pântano (25/12): textos aprovados em `fallen_memories.gd`, retratos em `assets/ui/quem_eles_foram/` e `tests/fallen_memories_check.gd` (falta o Rei quando existir)
 - [x] Salas M5 (Torre dos Alunos) e M6 (Brejo Profundo) (25/12): estreia do Aluno e das Folhas Soltas, monta-cargas travado, lápide da cripta, Escuta do dormitório, chapéus de cogumelo com pogo (`PantanoCap`), Sopro do Eco de volta à M4, parede falsa com Fragmento de Memória e cova sob névoa permanente (`pantano_cova`, só depois do Rei)
-- [ ] Salas M7 a M9; o Pulo Duplo; Ivo e Elowen (etapas 1 e 2)
+- [x] Salas M7 (Lagoa dos Sapos) e M9 (Canal Velho) (25/12): círculo fechado (M4 → M6 → M7 → cripta da M5 → monta-cargas → M4), Cálamo na M7 com trilha desde a M6 e `mapa_pantano` (`CalamoRoute` + `CartographerMaps`), Âncora escondida atrás da parede falsa + Escuta da comporta e Lasca de Eco no túnel da grade da M9
+- [ ] Sala M8 (Trono dos Esporos) + Rei dos Esporos + Pulo Duplo; Ivo e Elowen (etapas 1 e 2)
