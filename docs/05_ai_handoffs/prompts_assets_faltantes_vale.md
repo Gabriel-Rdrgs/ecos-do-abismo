@@ -19,9 +19,9 @@ Documento central e organizado com **todos os assets pendentes** (arte, efeitos 
 | **Arte** | `ZG1–ZG2` NPC **Gorm** (Mestre do Impacto) | 2 | `[x]` Integrado | Folha 4×2 `assets/sprites/npc/vale_gorm_sheet.png` (`ValeGorm`) |
 | **Arte** | `ZT1` NPC **Titã Remanescente** (Olho) | 1 | `[x]` Integrado | Tira 4×1 `assets/sprites/world/vale/tita_olho_sheet.png` (`ValeTita`) |
 | **Arte (UI)** | `ZT2` Capa definitiva da música `M6` (Vale) | 1 | `[x]` Integrado | `assets/ui/extras/capas/beneath_withered_crowns.png` (512×512) |
-| **Som (SFX)** | `Z1–Z8` Elite **O Sedento** | 8 | `[ ]` Pendente | `AudioManager` (`sedento_*`) |
+| **Som (SFX)** | `Z1–Z8` Elite **O Sedento** | 8 | `[x]` Integrado | `AudioManager` (`ia_sedento_*.wav`) |
 | **Som (SFX)** | `VP`, `VG`, `VC`, `VS`, `VE`, `VK`, `VV`, `VI` | 38 | `[ ]` Pendente | Prompts prontos em [prompts_audio.md](https://github.com/Gabriel-Rdrgs/ecos-do-abismo/blob/master/docs/05_ai_handoffs/prompts_audio.md) |
-| **Música** | `M8` Chefe **Eco do Colosso Veloz** (2 fases) | 1 | `[ ]` Pendente | C4 Leito do Veloz |
+| **Música** | `M8` Chefe **Eco do Colosso Veloz** (2 fases) | 1 | `[x]` Integrado | `veloz_fase1.ogg` / `veloz_fase2.ogg` (128 BPM) + `extras/veloz.ogg` |
 | **Vídeo** | Cutscenes / Visões do Vale | 0 | `—` Sem pendência | Nenhum vídeo obrigatório pendente no Vale hoje |
 
 ---

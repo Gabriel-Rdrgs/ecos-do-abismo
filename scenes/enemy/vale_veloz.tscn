@@ -99,4 +99,7 @@ regen_rate = 25.0
 
 [node name="Music" type="Node" parent="."]
 script = ExtResource("6_music")
+phase1 = &"veloz_1"
+phase2 = &"veloz_2"
+bar_seconds = 1.875
 silence_after_death = 10.0

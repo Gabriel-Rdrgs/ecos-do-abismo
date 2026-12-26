@@ -62,6 +62,11 @@ TRACKS: dict[str, dict] = {
     # pontas com o mesmo ritmo e timbre. O final que some (132 s em diante) fica só nos Extras.
     "vale_coroas_murchas": {"src": "M6_vale_beneath_withered_crowns.mp3", "end": 121.1, "loop": 41.1,
                             "xfade": 3.0, "mode": "head"},
+    # M8 Eco do Colosso Veloz, 128 BPM (compasso 1,875 s). Fase 1: introdução + parte monumental em laço
+    # (18,75 → 71,25: 28 compassos, logo antes da queda de transição em 71,75 s). Fase 2: da entrada intensa
+    # (78,75 s) até 153,75 s (40 compassos), volta para a entrada.
+    "veloz_fase1": {"src": "M8_veloz.mp3", "end": 71.25, "loop": 18.75, "xfade": 0.25, "mode": "pre"},
+    "veloz_fase2": {"src": "M8_veloz.mp3", "start": 78.73, "end": 153.75, "loop": 78.75, "xfade": 0.25, "mode": "pre"},
     # M9 Tela inicial, 60 BPM (batida de 1 s, frases de 16 s): a introdução (0 → 38 s) toca uma vez; o trecho em
     # 102 s é o mais parecido com o de 38 s (64 batidas depois), e o final que some (111 s em diante) fica nos Extras.
     "titulo_sino_de_ferro": {"src": "M9_titulo_Iron_Toll_in_the_Twilight.mp3", "end": 102.0, "loop": 38.0,
@@ -106,6 +111,7 @@ EXTRAS: dict[str, str] = {
     "carrasco": "M4_carrasco_the_chainbound_king.mp3",
     "pantano": "M5_pantano_beneath_the_dripping_bough.mp3",
     "vale": "M6_vale_beneath_withered_crowns.mp3",
+    "veloz": "M8_veloz.mp3",
     "titulo": "M9_titulo_Iron_Toll_in_the_Twilight.mp3",
     "visao_ruinas": "M10_visao_ruinas_Letters_to_a_Buried_King.mp3",
     "ruinas": "M12_ruinas_Where_Giants_Slept.mp3",

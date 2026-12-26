@@ -113,6 +113,10 @@ const MUSIC: Dictionary = {
 	# M6 (IA, dev) "Beneath Withered Crowns": música do Vale dos Colossos, pronta antes da área.
 	# Quem criar o AMBIENCE &"vale" usa "music": &"vale". Introdução 0–41 s uma vez; laço 44,1–121,1 s.
 	&"vale": { "file": "res://assets/audio/music/vale_coroas_murchas.ogg", "volume": -21.0, "loop_offset": 44.1 },
+	# M8 (IA, dev) Eco do Colosso Veloz, 128 BPM: fase 1 = introdução + laço monumental (18,75–71,25 s);
+	# fase 2 = da entrada intensa em 78,75 s até 153,75 s em laço (tools/audio/build_music.py).
+	&"veloz_1": { "file": "res://assets/audio/music/veloz_fase1.ogg", "volume": -5.0, "loop_offset": 18.75 },
+	&"veloz_2": { "file": "res://assets/audio/music/veloz_fase2.ogg", "volume": -5.0, "loop_offset": 0.02 },
 }
 ## Canais simultâneos. Se todos estiverem ocupados, o som mais antigo é cortado.
 const WORLD_VOICES := 24
@@ -328,15 +332,15 @@ const SOUNDS: Dictionary = {
 	&"investida_pronta": { "files": ["ia_visao_passo"], "volume": -4.0, "pitch": 0.04 },
 	&"investida_corre": { "files": ["cine_whoosh"], "volume": -1.0, "pitch": 0.04 },
 	&"eco_colosso_morte": { "files": ["ia_eco_absorve"], "volume": -3.0, "pitch": 0.0 },
-	# O Sedento (elite da C6; PROVISÓRIO: emprestados até chegarem Z1–Z8 em prompts_assets_faltantes_vale.md)
-	&"sedento_warn": { "files": ["rec_slab_tip_2"], "volume": -1.0, "pitch": 0.04 },
-	&"sedento_mordida": { "files": ["rec_rubble_5"], "volume": 0.0, "pitch": 0.05 },
-	&"sedento_bote_warn": { "files": ["ia_slab_creak"], "volume": -1.0, "pitch": 0.04 },
-	&"sedento_bote": { "files": ["cine_whoosh"], "volume": -2.0, "pitch": 0.06 },
-	&"sedento_farejar_warn": { "files": ["ia_amber_burn"], "volume": -2.0, "pitch": 0.05 },
-	&"sedento_lamber": { "files": ["ia_heal"], "volume": -4.0, "pitch": 0.05 },
-	&"sedento_cura": { "files": ["ia_amber_recharge"], "volume": -4.0, "pitch": 0.04 },
-	&"sedento_morte": { "files": ["ia_visao_desaba"], "volume": -4.0, "pitch": 0.04 },
+	# O Sedento (elite da C6; Z1–Z8 do ElevenLabs, normalizados em assets/audio/sfx/ia_sedento_*.wav)
+	&"sedento_warn": { "files": ["ia_sedento_warn"], "volume": -2.0, "pitch": 0.04 },
+	&"sedento_mordida": { "files": ["ia_sedento_mordida"], "volume": -1.0, "pitch": 0.05 },
+	&"sedento_bote_warn": { "files": ["ia_sedento_bote_warn"], "volume": -2.0, "pitch": 0.04 },
+	&"sedento_bote": { "files": ["ia_sedento_bote"], "volume": -1.0, "pitch": 0.05 },
+	&"sedento_farejar_warn": { "files": ["ia_sedento_farejar_warn"], "volume": -2.0, "pitch": 0.04 },
+	&"sedento_lamber": { "files": ["ia_sedento_lamber"], "volume": -3.0, "pitch": 0.04 },
+	&"sedento_cura": { "files": ["ia_sedento_cura"], "volume": -2.0, "pitch": 0.04 },
+	&"sedento_morte": { "files": ["ia_sedento_morte"], "volume": -1.0, "pitch": 0.02 },
 	# Cavernas de Cristal (tools/audio/build_rec_enemies.py: cristal, vidro e eco)
 	&"eco_retido_windup": { "files": ["rec_eco_retido_windup_1", "rec_eco_retido_windup_2"], "volume": -6.0, "pitch": 0.05, "with": &"eco_retido_voice" },
 	&"eco_retido_voice": { "files": ["ia_eco_retido_voice"], "volume": -5.5, "pitch": 0.05 },

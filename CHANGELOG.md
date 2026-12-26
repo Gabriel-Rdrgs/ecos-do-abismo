@@ -2,6 +2,11 @@
 
 ## [Unreleased]
 
+### Vale dos Colossos: sons do Sedento (`Z1–Z8`) e música do Colosso Veloz (`M8`) (26/12)
+- **Sons definitivos do Sedento (`assets/audio/sfx/ia_sedento_*.wav`):** normalizados os 8 efeitos `Z1–Z8` (mono 44,1 kHz; `Z5` aparado em 0,65 s para o aviso de farejar e `Z6` normalizado para igualar o volume) e ligados em `AudioManager.SOUNDS` (`sedento_warn`, `sedento_mordida`, `sedento_bote_warn`, `sedento_bote`, `sedento_farejar_warn`, `sedento_lamber`, `sedento_cura`, `sedento_morte`).
+- **Música do Eco do Colosso Veloz (`M8`, 128 BPM):** cortada em duas fases com laço em compasso inteiro por `tools/audio/build_music.py` (`veloz_fase1.ogg` 71,25 s, laço em 18,75 s; `veloz_fase2.ogg` 75,02 s a partir da entrada intensa em 78,75 s) + versão completa em `assets/audio/music/extras/veloz.ogg`, ligada em `AudioManager.MUSIC` (`veloz_1` / `veloz_2`) e na cena `scenes/enemy/vale_veloz.tscn` (`bar_seconds = 1,875`).
+- **Testes:** `tests/audio_check.gd` e `tests/vale_sedento_check.gd`.
+
 ### Vale dos Colossos: artes definitivas de Gorm (`ZG1–ZG2`), Olho do Titã (`ZT1`) e Capa M6 (`ZT2`) (26/12)
 - **Gorm (`assets/sprites/npc/vale_gorm_sheet.png`, `ValeGorm`):** processadas `ZG1` e `ZG2` (`processar_arte.py npcs`) numa folha 4×2 em 3× (1344×648), ligada em `ValeGorm` com loop de respiração e animação de demonstração do Impacto (martelada com brilho teal + som de pedra) ao ensinar a técnica.
 - **Olho do Titã (`assets/sprites/world/vale/tita_olho_sheet.png`, `ValeTita`):** processada `ZT1` em 4 quadros (1920×304, borda inferior do quadro 4 limpa), ligada em `ValeTita` com abertura animada (fechado → fresta → meio aberto → aberto com brilho teal pulsante) após `veloz_mao_dada`.
