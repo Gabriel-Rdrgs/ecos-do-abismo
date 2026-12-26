@@ -89,8 +89,8 @@ func _check_combo(p: Node2D) -> void:
 	var cooldown: Timer = p.get_node("AttackCooldownTimer")
 	var anim: AnimationPlayer = p.get_node("AnimationPlayer")
 	var sprite: Sprite2D = p.get_node("Sprite2D")
-	check(sprite.texture.resource_path.ends_with("ecovagante_laminas_sheet.png") and sprite.vframes == 21,
-		"a folha das Lâminas (21 linhas)")
+	check(sprite.texture.resource_path.ends_with("ecovagante_laminas_sheet.png") and sprite.vframes == 23,
+		"a folha das Lâminas (23 linhas)")
 	p.call("restore_vitals", 9999, 9999.0, 9999)
 	await wait(1.0)
 	var anims: Array[String] = []

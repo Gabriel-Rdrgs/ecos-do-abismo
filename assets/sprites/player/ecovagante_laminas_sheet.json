@@ -87,6 +87,10 @@
     "cling": {
       "row": 20,
       "frames": 3
+    },
+    "charge": {
+      "row": 22,
+      "frames": 5
     }
   }
 }

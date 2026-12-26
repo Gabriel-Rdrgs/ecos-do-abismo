@@ -20,23 +20,25 @@ from PIL import Image  # noqa: E402
 
 OUT = ROOT / "assets" / "sprites" / "player"
 ROW = 22
-STAND_H = 325.0   # altura dele em pé, na escala da tira
-GROUND = 378      # y do chão na tira
-SHEETS = [("ecovagante_sheet", "ecovagante_investida_tira.jpg")]
+SHEETS = [
+    ("ecovagante_sheet", "ecovagante_investida_tira.jpg", 325.0, 378),
+    ("ecovagante_machado_sheet", "ecovagante_machado_investida_tira.jpg", 358.0, 638),
+    ("ecovagante_laminas_sheet", "ecovagante_laminas_investida_tira.jpg", 332.0, 770),
+]
 
 
-def build(sheet_name: str, strip: str) -> None:
+def build(sheet_name: str, strip: str, stand_h: float, ground: int) -> None:
     meta_path = OUT / (sheet_name + ".json")
     meta = json.loads(meta_path.read_text())
     cw, ch, base = meta["cell_w"], meta["cell_h"], meta["baseline_y"]
     old = Image.open(OUT / (sheet_name + ".png")).convert("RGBA")
     sheet = Image.new("RGBA", (cw * COLUMNS, ch * (ROW + 1)), (0, 0, 0, 0))
     sheet.alpha_composite(old.crop((0, 0, cw * COLUMNS, min(old.height, ch * ROW))), (0, 0))
-    s = STAND_PX / STAND_H
+    s = STAND_PX / stand_h
     for c, (crop, top) in enumerate(split_frames(key_color(SRC / strip, TEAL, MAGENTA), 5, keep_y=True)):
         fr = np.asarray(Image.fromarray(crop).resize((round(crop.shape[1] * s), round(crop.shape[0] * s)), Image.LANCZOS))
         x = round(cw / 2 - _body_x(fr))
-        y = round(base - (GROUND - top) * s)
+        y = round(base - (ground - top) * s)
         if x < 0 or x + fr.shape[1] > cw or y < 0:
             print("  aviso: %s quadro %d passa da célula (x %d..%d de %d)" % (sheet_name, c + 1, x, x + fr.shape[1], cw))
         cell = Image.new("RGBA", (cw, ch), (0, 0, 0, 0))
@@ -49,5 +51,5 @@ def build(sheet_name: str, strip: str) -> None:
 
 
 if __name__ == "__main__":
-    for name, file in SHEETS:
-        build(name, file)
+    for name, file, stand_h, ground in SHEETS:
+        build(name, file, stand_h, ground)

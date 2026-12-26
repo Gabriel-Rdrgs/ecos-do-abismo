@@ -13,7 +13,7 @@ Documento central e organizado com **todos os assets pendentes** (arte, efeitos 
 
 | Categoria | Bloco | Qtd. | Status | Onde vai no jogo |
 |---|---|---:|---|---|
-| **Arte** | `VW1–VW2` Investida (Machado e Lâminas) | 2 | `[ ]` Pendente | Folhas do player (já detalhados em `prompts_arte_vale.md`) |
+| **Arte** | `VW1–VW2` Investida (Machado e Lâminas) | 2 | `[x]` Integrado | Folhas do player (`ecovagante_machado_sheet.png` e `ecovagante_laminas_sheet.png`, linha 22) |
 | **Arte** | `ZS1–ZS8` Elite **O Sedento** | 8 | `[ ]` Pendente | C6 Ombro (`scenes/enemy/vale_sedento.tscn`) |
 | **Arte** | `ZG1–ZG2` NPC **Gorm** (Mestre do Impacto) | 2 | `[ ]` Pendente | C5 Rosto de Pedra (boca) |
 | **Arte** | `ZT1–ZT2` NPC **Titã Remanescente** | 2 | `[ ]` Pendente | C5 Rosto de Pedra (olho fechado / aberto) |
@@ -32,8 +32,8 @@ Paleta do Vale: pedra cinza-esverdeada pálida, osso gasto, capim seco, cinzas f
 
 ---
 
-### 1.1 Eco-Vagante — Investida com Machado e Lâminas (`VW1–VW2`)
-Os prompts completos de `VW1` (`ecovagante_machado_investida_tira.png`) e `VW2` (`ecovagante_laminas_investida_tira.png`) já estão gerados e prontos para copiar em [`docs/05_ai_handoffs/prompts_arte_vale.md`](prompts_arte_vale.md). Enquanto não chegam, essas duas armas usam a pose do dash.
+### 1.1 Eco-Vagante — Investida com Machado e Lâminas (`VW1–VW2`) — ✅ Integrado (26/12)
+As tiras `VW1` (`ecovagante_machado_investida_tira.jpg`) e `VW2` (`ecovagante_laminas_investida_tira.jpg`) foram processadas por `tools/levels/vale/processar_investida.py` na linha 22 das folhas `ecovagante_machado_sheet.png` e `ecovagante_laminas_sheet.png` (`sheet_rows = 23`).
 
 ---
 

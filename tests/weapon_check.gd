@@ -228,8 +228,8 @@ func _check_axe_play(p: Node2D) -> void:
 	var anim: AnimationPlayer = p.get_node("AnimationPlayer")
 	check(anim.current_animation == "axe_attack", "machado: animação do 1º golpe (%s)" % anim.current_animation)
 	var sprite: Sprite2D = p.get_node("Sprite2D")
-	check(sprite.texture.resource_path.ends_with("ecovagante_machado_sheet.png") and sprite.vframes == 21,
-		"machado: a folha do machado (21 linhas)")
+	check(sprite.texture.resource_path.ends_with("ecovagante_machado_sheet.png") and sprite.vframes == 23,
+		"machado: a folha do machado (23 linhas)")
 	# armadura: golpe leve no preparo tira vida mas não cancela nem empurra
 	var hp: int = p.get("current_hp")
 	(p.get_node("HurtBox") as Area2D).call("take_damage", 30, p.global_position + Vector2(40, 0))

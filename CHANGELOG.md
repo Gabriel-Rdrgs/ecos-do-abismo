@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### Vale dos Colossos: arte da Investida com Machado e Lâminas (`VW1–VW2`) (26/12)
+- **Tiras integradas (`tools/levels/vale/processar_investida.py`):** as artes da Investida do **Machado de Ásper** (`ecovagante_machado_investida_tira.jpg`) e das **Lâminas Gêmeas** (`ecovagante_laminas_investida_tira.jpg`) foram recortadas e inseridas na linha 22 de `ecovagante_machado_sheet.png` e `ecovagante_laminas_sheet.png` (`sheet_rows = 23` nos `.tres` das duas armas). Agora todas as três armas têm a animação própria de carga, corrida e freada na Investida.
+- **Testes:** `tests/weapon_check.gd` e `tests/laminas_check.gd`.
+
 ### Vale dos Colossos: O Titã Remanescente (C5) (26/12)
 - **Titã Remanescente (`scripts/world/vale_tita.gd`, nó `TitaRemanescente` na C5):** o olho colossal na altura da col. 31 começa fechado (`[E] Olhar`, pedra morna em silêncio) e desperta com íris teal pulsante depois que o jogador segura a mão do Eco do Colosso Veloz (`veloz_mao_dada`).
 - **Recompensa:** na primeira conversa desperto (`[E] Falar`), concede **+2 de Força (`STR`) permanente** em `PlayerStats`, exibe banner, toca som de conquista e grava `tita_bencao_str` no save. Visual provisório em `_draw()` até chegar `ZT1` (`tita_olho_tira.png`, em `prompts_assets_faltantes_vale.md`).
