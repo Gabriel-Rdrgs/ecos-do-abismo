@@ -19,32 +19,9 @@
 | Peças de cenário e decorações | **Concluído (0 faltando)** | `assets/source/pantano/` | Trono e Portão da arena esperam M8. |
 | Inimigos comuns (4) e Elite (Primeira da Turma) | **Concluído (0 faltando)** | `assets/source/pantano/` | Todos no jogo com folhas processadas e retratos de Vestígios. |
 | Chefe (Rei dos Esporos) + Coroa + Pulo Duplo (3 armas) | **Concluído (0 faltando)** | `assets/source/pantano/` | Brutos entregues; serão processados na etapa da M8 + Pulo Duplo. |
-| **NPC Ivo** (sprite sentado na sala de aula da M5) | **Pendente (etapa NPCs)** | `assets/source/pantano/pantano_ivo.png` | Prompt completo com Style Guide + referências abaixo. |
+| **NPC Ivo** (sprite sentado na sala de aula da M5) | **Concluído (26/12)** | `assets/source/pantano/pantano_ivo.jpg` → `assets/sprites/npc/ivo.png` | Sprite recortado e importado no Godot; pronto para a etapa do Ivo na M5. |
 
----
-
-### IV1. `pantano_ivo.png` — NPC Ivo sentado na sala de aula da M5
-* **Onde salvar:** `assets/source/pantano/pantano_ivo.png`
-* **Anexar estas imagens de referência (clique para abrir ou baixar direto pelo GitHub):**
-  1. **Elowen (proporção e traço de NPC do jogo):** [Ver no GitHub](https://github.com/Gabriel-Rdrgs/ecos-do-abismo/blob/feat/pantano/assets/source/elowen/elowen_referencia.jpg) · [Baixar direto](https://raw.githubusercontent.com/Gabriel-Rdrgs/ecos-do-abismo/feat/pantano/assets/source/elowen/elowen_referencia.jpg)
-  2. **Liriel (estilo e escala de NPC):** [Ver no GitHub](https://github.com/Gabriel-Rdrgs/ecos-do-abismo/blob/feat/pantano/assets/sprites/npc/liriel.png) · [Baixar direto](https://raw.githubusercontent.com/Gabriel-Rdrgs/ecos-do-abismo/feat/pantano/assets/sprites/npc/liriel.png)
-  3. **Aluno Enlouquecido (manto da academia do Pântano):** [Ver no GitHub](https://github.com/Gabriel-Rdrgs/ecos-do-abismo/blob/feat/pantano/assets/source/pantano/pantano_aluno_referencia.png) · [Baixar direto](https://raw.githubusercontent.com/Gabriel-Rdrgs/ecos-do-abismo/feat/pantano/assets/source/pantano/pantano_aluno_referencia.png)
-  4. **Carteira da academia (móvel onde ele está sentado):** [Ver no GitHub](https://github.com/Gabriel-Rdrgs/ecos-do-abismo/blob/feat/pantano/assets/sprites/world/pantano/pantano_carteira.png) · [Baixar direto](https://raw.githubusercontent.com/Gabriel-Rdrgs/ecos-do-abismo/feat/pantano/assets/sprites/world/pantano/pantano_carteira.png)
-
-```text
-STYLE GUIDE — "Ecos do Abismo", a 2D side-scrolling dark fantasy metroidvania. Area: THE ROTTING MARSH, a drowned academy of Oracles sunk into a bog, where young Oracles learned to edit memories and the most devoted tried it on themselves: where a memory was taken out, fungus grew.
-Mood: stifling and pitiful: everything is damp, slow and half alive, and every monster was a student who wanted to get it right. Ruin, melancholy, mystery. NOT clean medieval fantasy, NOT cartoonish, NOT anime, NOT a cute mushroom forest.
-Rendering: stylized hand-painted 2D game art, crisp readable silhouette, soft cel-like shading, subtle texture, clean edges suitable for a game sprite. No photorealism, no 3D render look.
-Palette (base): desaturated moss-olive and peat brown (the dominant color of the area), cold grey academy stone, faded black, aged off-white paper and robes, worn gold only on old fittings. Accents only where asked: a sickly pale yellow-green for spores, spectral TEAL for echoes and parryable attacks, igneous ORANGE only for attacks that cannot be parried.
-Lighting: neutral, even, from upper left.
-Readability over detail. The silhouette must read clearly at small size in pure side view.
-
-MATCH THE ATTACHED REFERENCES: keep the exact NPC art style, line weight, shading and proportions of Elowen and Liriel, wearing the same faded Oracle academy robe design as the attached Maddened Student, seated at the same weathered wooden desk from the attached desk reference.
-
-THE CHARACTER: Ivo, an older melancholic scholar Oracle who stayed behind in the flooded classroom repeating the same lesson. Thin hunched posture, wearing a tattered charcoal-grey and moss-stained academy student robe with small pale lichen growing gently on his shoulder, dim hooded face with tired calm eyes (still lucid, not monstrous). He sits in pure side view facing right at the weathered wooden academy desk, holding an open damp off-white notebook in one hand and a worn metal scribe stylus in the other, head tilted down toward the page.
-
-Framing: single full-body standing/seated character + desk prop, centered with comfortable margin, readable at 64px game height. Flat solid magenta (#FF00FF) background. No ground shadow, no text, no frame numbers, no motion lines, no sparks or effects (the game draws its own).
-```
+> **Status Visual do Pântano: 0 imagens faltando!** Todas as artes do Pântano (terreno, fundos, peças, 4 comuns, elite, chefe, Pulo Duplo e Ivo) já foram entregues.
 
 ---
 
@@ -122,5 +99,5 @@ Taren, nom veldi sar, lena moru, hm, kalen.
 
 ## Resumo Rápido de Prioridade para o Dev
 1. **Curto prazo (para a próxima etapa, M8 + Rei):** Música **M7** (Rei dos Esporos) e efeitos **PA-R**.
-2. **Quando entrar o Ivo (M5):** Arte **IV1** (`pantano_ivo.png`, anexando as 4 referências acima) e voz **VN10** (`VN10_ivo.mp3`, usando o quadro de 2 passos acima).
+2. **Quando entrar o Ivo (M5):** Voz **VN10** (`VN10_ivo.mp3`, usando o quadro de 2 passos acima — arte já entregue e recortada!).
 3. **Polimento de combate:** efeitos individuais dos inimigos **PA-F, PA-S, PA-A, PA-L, PA-P** (em [prompts_audio.md](https://github.com/Gabriel-Rdrgs/ecos-do-abismo/blob/feat/pantano/docs/05_ai_handoffs/prompts_audio.md)).
