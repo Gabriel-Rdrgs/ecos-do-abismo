@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+### Vale dos Colossos: O Titã Remanescente (C5) (26/12)
+- **Titã Remanescente (`scripts/world/vale_tita.gd`, nó `TitaRemanescente` na C5):** o olho colossal na altura da col. 31 começa fechado (`[E] Olhar`, pedra morna em silêncio) e desperta com íris teal pulsante depois que o jogador segura a mão do Eco do Colosso Veloz (`veloz_mao_dada`).
+- **Recompensa:** na primeira conversa desperto (`[E] Falar`), concede **+2 de Força (`STR`) permanente** em `PlayerStats`, exibe banner, toca som de conquista e grava `tita_bencao_str` no save. Visual provisório em `_draw()` até chegar `ZT1` (`tita_olho_tira.png`, em `prompts_assets_faltantes_vale.md`).
+- **Reação do Gorm (`scripts/world/vale_gorm.gd`):** quando o Titã desperta (e o jogador já aprendeu o Impacto), o Gorm larga o cinzel e comenta o olho aberto acima dele.
+- **Teste:** `tests/vale_tita_check.gd`.
+
 ### Vale dos Colossos: Gorm, o Quebra-Pedra, e Técnica Impacto (25/12)
 - **Gorm (`scripts/world/vale_gorm.gd`, C5 Rosto de Pedra):** na boca do Colosso, ensina a **Técnica Impacto** sem custo de Eco (marca `gorm_ensinou_impacto`), com falas para antes, durante e depois do teste na garganta. Visual provisório em código (prompts `ZG1–ZG2` em `prompts_assets_faltantes_vale.md`).
 - **Técnica Impacto (`PlayerCombat`):** no chão, segurar o golpe pesado (`L` / `RT`) além do preparo carrega o golpe (partículas douradas + som) e soltar desfere o **Impacto** (1,35× dano do pesado, 2× postura e quebra paredes rachadas em 1 golpe). Um toque curto em `L` continua disparando o golpe pesado normal sem atraso.

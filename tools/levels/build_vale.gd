@@ -144,10 +144,11 @@ func _run() -> void:
 	gorm.set_script(load("res://scripts/world/vale_gorm.gd"))
 	gorm.position = Vector2(mx(27), fy(10))
 	own(gorm, room)
-	var tita := Marker2D.new()
-	tita.name = "LugarTita"
+	var tita := Area2D.new()
+	tita.name = "TitaRemanescente"
+	tita.set_script(load("res://scripts/world/vale_tita.gd"))
 	tita.position = Vector2(mx(31), fy(-9))
-	own(tita, room.get_node("Decor"))
+	own(tita, room)
 	grass(0, 6, 22, 1)
 	grass(13, 22, 22, 2, 18.0)
 	grass(25, 32, 10, 3, 14.0)

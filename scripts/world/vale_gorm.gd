@@ -60,6 +60,11 @@ func talk(player: Player) -> void:
 			"Pedra velha não cede a pressa. Segure o golpe pesado no chão até a lâmina responder — e solte.",
 			"A garganta atrás de mim tem três pisos rachados. Desça por eles e veja se o golpe firma."
 		])
+	elif GameManager.has_flag(ValeFootprint.CALM_FLAG):
+		data.lines = PackedStringArray([
+			"Ele abriu o olho lá em cima... Passei anos batendo cinzel num rosto vivo.",
+			"Larguei a ferramenta no chão. Vá falar com ele antes que eu perca a coragem de ficar aqui."
+		])
 	elif _throat_cleared():
 		data.lines = PackedStringArray([
 			"Ouvi daqui. A pedra abriu inteira.",
