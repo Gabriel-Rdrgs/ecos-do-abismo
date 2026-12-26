@@ -1,6 +1,122 @@
-# Pântano: só os prompts que faltam (0 imagens)
+# Pântano: só os prompts que faltam
 
-**Tudo entregue.** Se alguma arte precisar ser refeita, o prompt volta para cá.
+O que já chegou não está aqui. Um bloco = uma imagem: copie o bloco inteiro e cole. Salve em `assets/source/pantano/` com o nome do título e avise.
 
-> Um bloco = uma imagem: copie o bloco inteiro e cole. Antes de cada bloco está o que anexar. Salve em
-> `assets/source/pantano/` com o nome do título e me avise. O que já chegou não aparece aqui.
+A Libélula do Brejo já está no jogo com desenho de código. Quando a folha chegar, o visual passa a usá-la.
+
+## LB1. `pantano_libelula_referencia.png`
+
+Anexe: nada.
+
+```
+STYLE GUIDE — "Ecos do Abismo", a 2D side-scrolling dark fantasy metroidvania. Area: THE ROTTING MARSH, a drowned academy of Oracles sunk into a bog, where young Oracles learned to edit memories and the most devoted tried it on themselves: where a memory was taken out, fungus grew.
+Mood: stifling and pitiful: everything is damp, slow and half alive, and every monster was a student who wanted to get it right. Ruin, melancholy, mystery. NOT clean medieval fantasy, NOT cartoonish, NOT anime, NOT a cute mushroom forest.
+Rendering: stylized hand-painted 2D game art, crisp readable silhouette, soft cel-like shading, subtle texture, clean edges suitable for a game sprite. No photorealism, no 3D render look.
+Palette (base): desaturated moss-olive and peat brown (the dominant color of the area), cold grey academy stone, faded black, aged off-white paper and robes, worn gold only on old fittings. Accents only where asked: a sickly pale yellow-green for spores, spectral TEAL for echoes and parryable attacks, igneous ORANGE only for attacks that cannot be parried.
+Lighting: neutral, even, from upper left.
+Readability over detail. The silhouette must read clearly at small size in pure side view.
+
+Create a CHARACTER REFERENCE of one creature, full body, pure side view, facing RIGHT, centered, generous empty margin:
+A LARGE marsh dragonfly, about twice the length of a person, an animal of the bog, not a student and not a person. Long segmented abdomen, four narrow wings like wet glass with torn edges, huge dull compound eyes, thin legs tucked under the body. Moss-olive and peat brown, a little sickly yellow-green dust on the wing edges. Sad, heavy, half rotten. No smile, no cute face, no saddle, no rider.
+Flat solid magenta (#FF00FF) background. No ground shadow, no text, no frame.
+```
+
+## LB2. `pantano_libelula_voo_tira.png`
+
+Anexe: `pantano_libelula_referencia.png`.
+
+```
+STYLE GUIDE — "Ecos do Abismo", a 2D side-scrolling dark fantasy metroidvania. Area: THE ROTTING MARSH, a drowned academy of Oracles sunk into a bog, where young Oracles learned to edit memories and the most devoted tried it on themselves: where a memory was taken out, fungus grew.
+Mood: stifling and pitiful: everything is damp, slow and half alive. Ruin, melancholy, mystery. NOT clean medieval fantasy, NOT cartoonish, NOT anime, NOT a cute mushroom forest.
+Rendering: stylized hand-painted 2D game art, crisp readable silhouette, soft cel-like shading, subtle texture, clean edges suitable for a game sprite. No photorealism, no 3D render look.
+Palette (base): desaturated moss-olive and peat brown, cold grey academy stone, faded black, aged off-white. Accents only where asked: sickly pale yellow-green for spores, spectral TEAL for echoes and parryable attacks, igneous ORANGE only for attacks that cannot be parried.
+Lighting: neutral, even, from upper left.
+Readability over detail. The silhouette must read clearly at small size in pure side view.
+
+The attached image is the approved reference: keep the same dragonfly, same proportions, same colors.
+Animation strip of 4 frames in one row, each frame 320x192 (total 1280x192), pure side view, facing RIGHT, hovering in place. Wings beat: up, middle, down, middle. Body stays at the same height in every frame.
+Same scale in every frame. Flat solid magenta (#FF00FF) background. No ground shadow, no text, no frame numbers, no motion lines.
+```
+
+## LB3. `pantano_libelula_aviso_tira.png`
+
+Anexe: `pantano_libelula_referencia.png`.
+
+```
+STYLE GUIDE — "Ecos do Abismo", a 2D side-scrolling dark fantasy metroidvania. Area: THE ROTTING MARSH, a drowned academy of Oracles sunk into a bog, where young Oracles learned to edit memories and the most devoted tried it on themselves: where a memory was taken out, fungus grew.
+Mood: stifling and pitiful: everything is damp, slow and half alive. Ruin, melancholy, mystery. NOT clean medieval fantasy, NOT cartoonish, NOT anime, NOT a cute mushroom forest.
+Rendering: stylized hand-painted 2D game art, crisp readable silhouette, soft cel-like shading, subtle texture, clean edges suitable for a game sprite. No photorealism, no 3D render look.
+Palette (base): desaturated moss-olive and peat brown, cold grey academy stone, faded black, aged off-white. Accents only where asked: sickly pale yellow-green for spores, spectral TEAL for echoes and parryable attacks, igneous ORANGE only for attacks that cannot be parried.
+Lighting: neutral, even, from upper left.
+Readability over detail. The silhouette must read clearly at small size in pure side view.
+
+The attached image is the approved reference: keep the same dragonfly, same proportions, same colors.
+Animation strip of 2 frames in one row, each frame 320x192 (total 640x192), pure side view, facing RIGHT. The attack telegraph: wings stop dead and fold back, the body curls, a thin igneous ORANGE edge along the head and the front of the body. This dive cannot be parried, so the warning is ORANGE, never teal.
+Same scale in every frame. Flat solid magenta (#FF00FF) background. No ground shadow, no text, no frame numbers, no motion lines.
+```
+
+## LB4. `pantano_libelula_mergulho_tira.png`
+
+Anexe: `pantano_libelula_referencia.png`.
+
+```
+STYLE GUIDE — "Ecos do Abismo", a 2D side-scrolling dark fantasy metroidvania. Area: THE ROTTING MARSH, a drowned academy of Oracles sunk into a bog, where young Oracles learned to edit memories and the most devoted tried it on themselves: where a memory was taken out, fungus grew.
+Mood: stifling and pitiful: everything is damp, slow and half alive. Ruin, melancholy, mystery. NOT clean medieval fantasy, NOT cartoonish, NOT anime, NOT a cute mushroom forest.
+Rendering: stylized hand-painted 2D game art, crisp readable silhouette, soft cel-like shading, subtle texture, clean edges suitable for a game sprite. No photorealism, no 3D render look.
+Palette (base): desaturated moss-olive and peat brown, cold grey academy stone, faded black, aged off-white. Accents only where asked: sickly pale yellow-green for spores, spectral TEAL for echoes and parryable attacks, igneous ORANGE only for attacks that cannot be parried.
+Lighting: neutral, even, from upper left.
+Readability over detail. The silhouette must read clearly at small size in pure side view.
+
+The attached image is the approved reference: keep the same dragonfly, same proportions, same colors.
+Animation strip of 3 frames in one row, each frame 320x192 (total 960x192), pure side view, facing RIGHT. The dive: body tilted down and forward, wings swept back, legs pointed ahead. The orange edge from the telegraph stays visible.
+Same scale in every frame. Flat solid magenta (#FF00FF) background. No ground shadow, no text, no frame numbers, no motion lines.
+```
+
+## LB5. `pantano_libelula_morte_tira.png`
+
+Anexe: `pantano_libelula_referencia.png`.
+
+```
+STYLE GUIDE — "Ecos do Abismo", a 2D side-scrolling dark fantasy metroidvania. Area: THE ROTTING MARSH, a drowned academy of Oracles sunk into a bog, where young Oracles learned to edit memories and the most devoted tried it on themselves: where a memory was taken out, fungus grew.
+Mood: stifling and pitiful: everything is damp, slow and half alive. Ruin, melancholy, mystery. NOT clean medieval fantasy, NOT cartoonish, NOT anime, NOT a cute mushroom forest.
+Rendering: stylized hand-painted 2D game art, crisp readable silhouette, soft cel-like shading, subtle texture, clean edges suitable for a game sprite. No photorealism, no 3D render look.
+Palette (base): desaturated moss-olive and peat brown, cold grey academy stone, faded black, aged off-white. Accents only where asked: sickly pale yellow-green for spores, spectral TEAL for echoes and parryable attacks, igneous ORANGE only for attacks that cannot be parried.
+Lighting: neutral, even, from upper left.
+Readability over detail. The silhouette must read clearly at small size in pure side view.
+
+The attached image is the approved reference: keep the same dragonfly, same proportions, same colors.
+Animation strip of 4 frames in one row, each frame 320x192 (total 1280x192), pure side view, facing RIGHT. Death: the wings tear, the body drops and curls, then only a wet husk remains. No blood spray.
+Same scale in every frame. Flat solid magenta (#FF00FF) background. No ground shadow, no text, no frame numbers, no motion lines.
+```
+
+## E3. `pantano_cuspe.png`
+
+Anexe: nada. Hoje o cuspe do Fungo e a chuva do Rei ainda são desenho de código.
+
+```
+STYLE GUIDE — "Ecos do Abismo", a 2D side-scrolling dark fantasy metroidvania. Area: THE ROTTING MARSH, a drowned academy of Oracles sunk into a bog, where young Oracles learned to edit memories and the most devoted tried it on themselves: where a memory was taken out, fungus grew.
+Mood: stifling and pitiful: everything is damp, slow and half alive. Ruin, melancholy, mystery. NOT clean medieval fantasy, NOT cartoonish, NOT anime, NOT a cute mushroom forest.
+Rendering: stylized hand-painted 2D game art, crisp readable silhouette, soft cel-like shading, subtle texture, clean edges suitable for a game sprite. No photorealism, no 3D render look.
+Palette (base): desaturated moss-olive and peat brown, cold grey academy stone, faded black, aged off-white. Accents only where asked: sickly pale yellow-green for spores, spectral TEAL for echoes and parryable attacks, igneous ORANGE only for attacks that cannot be parried.
+Lighting: neutral, even, from upper left.
+Readability over detail. The silhouette must read clearly at small size in pure side view.
+
+Paint one spore lump, about 48x48, seen from the side: a wet yellow-green gob with a thin igneous ORANGE rim, because this shot cannot be parried. No teal.
+Flat solid magenta (#FF00FF) background. No ground shadow, no text.
+```
+
+## E4. `pantano_poca.png`
+
+Anexe: nada.
+
+```
+STYLE GUIDE — "Ecos do Abismo", a 2D side-scrolling dark fantasy metroidvania. Area: THE ROTTING MARSH, a drowned academy of Oracles sunk into a bog, where young Oracles learned to edit memories and the most devoted tried it on themselves: where a memory was taken out, fungus grew.
+Mood: stifling and pitiful: everything is damp, slow and half alive. Ruin, melancholy, mystery. NOT clean medieval fantasy, NOT cartoonish, NOT anime, NOT a cute mushroom forest.
+Rendering: stylized hand-painted 2D game art, crisp readable silhouette, soft cel-like shading, subtle texture, clean edges suitable for a game sprite. No photorealism, no 3D render look.
+Palette (base): desaturated moss-olive and peat brown, cold grey academy stone, faded black, aged off-white. Accents only where asked: sickly pale yellow-green for spores, spectral TEAL for echoes and parryable attacks, igneous ORANGE only for attacks that cannot be parried.
+Lighting: neutral, even, from upper left.
+Readability over detail. The silhouette must read clearly at small size in pure side view.
+
+Paint one small toxic puddle, about 96x32, seen from the side, sitting on the ground line: peat brown mud with a sickly yellow-green surface and a thin igneous ORANGE rim. No teal.
+Flat solid magenta (#FF00FF) background. No text.
+```

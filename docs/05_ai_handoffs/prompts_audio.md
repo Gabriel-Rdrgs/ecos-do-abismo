@@ -1088,16 +1088,28 @@ An old giant groaning with effort through wet lungs full of spores, a deep tired
 ### M7. Rei dos Esporos (chefe do Pântano) — `M7_rei_esporos`
 Para o **Gemini** (música), não o ElevenLabs. Mesmo tom da música da área (M5, Fá menor) e o **dobro** do andamento dela
 (66 → 132 BPM), para que a área e a luta conversem. A **respiração** do Rei vira o ritmo: crescendo e descendo a
-cada 15 s. Uma faixa só que cresce: eu corto a fase 1 (contida, ele sentado no trono) e a fase 2 (ele de pé). No fim
-da fase 2, escondido, o tema do Eco (Ré – Fá – Mi – Lá grave), como em todo chefe.
+cada 15 s. Uma faixa só que cresce: eu corto a fase 1 (sentado, até 2/3 da vida), a fase 2 (de pé, arena inteira) e a fase 3 (abaixo de 1/3, mais rápido). No fim, escondido, o tema do Eco (Ré – Fá – Mi – Lá grave), como em todo chefe.
 ```
-Boss battle music for a dark fantasy game. The boss is a huge, ancient scholar-king rotting into a mushroom, fused to
-his throne in a flooded lecture hall; the whole swamp breathes with him. First part: heavy and suffocating, low bass
-clarinet and contrabassoon, wet wooden percussion, a deep drone that swells and fades like slow breathing every few
-bars, plucked low strings. Second part: he stands up; full intensity, pounding low drums, driving staccato strings,
-growling low brass, a wordless low male choir, the breathing swells now huge. Near the end, softly, a four-note phrase
-on cello: D, F, E, low A. Grim, tragic, damp, never heroic. F minor, 132 BPM, the same key and tempo in both parts so
-it can be cut into two loopable sections. No vocals with words, no lyrics. About 2 minutes 30 seconds.
+Boss battle music for a dark fantasy game. The boss is a huge, ancient scholar-king rotting into a mushroom, fused to his throne in a flooded lecture hall; the whole swamp breathes with him. First part: heavy and suffocating, low bass clarinet and contrabassoon, wet wooden percussion, a deep drone that swells and fades like slow breathing every few bars, plucked low strings. Second part: he stands up and uses the whole hall; full intensity, pounding low drums, driving staccato strings, growling low brass, a wordless low male choir, the breathing swells now huge. Third part: faster and more desperate, the same instruments, shorter breaths, roots cracking under the drums. Near the end, softly, a four-note phrase on cello: D, F, E, low A. Grim, tragic, damp, never heroic. F minor, 132 BPM, the same key and tempo in all three parts so it can be cut into three loopable sections. No vocals with words, no lyrics. About 3 minutes.
+```
+
+### PA-B. Libélula do Brejo (comum, voa)
+
+#### PA-B1. `PAB1_libelula_aviso` · id `pantano_libelula_aviso` · **0,5 s** · força 0,7
+As asas param. É o aviso do mergulho.
+```
+A huge dragonfly suddenly stopping its wings: the buzz cuts off, a dry glassy rattle of wet wing membranes, a short held silence. Unresolved. No voice, no music. 0.5 seconds.
+```
+
+#### PA-B2. `PAB2_libelula_mergulho` · id `pantano_libelula_mergulho` · **0,45 s** · força 0,7
+```
+A huge dragonfly diving: a fast dry wing buzz dropping in pitch, a thin air cut. No voice, no music. 0.45 seconds.
+```
+
+#### PA-B3. `PAB3_libelula_morte` · id `pantano_libelula_death` · **1,2 s** · força 0,6
+```
+A huge dragonfly dying: wings tearing like wet paper, a short falling buzz, a light husk hitting mud. No voice, no music. 1.2 seconds.
+```
 
 ## Vale dos Colossos, salas C1 e C2 (23/12)
 A área é de **vento, pedra e distância**. A Passada é o som mais importante: primeiro o chão, depois os três passos, depois o vento que fica.

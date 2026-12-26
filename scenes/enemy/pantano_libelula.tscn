@@ -1,0 +1,87 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/enemy/pantano_libelula.gd" id="1_lib"]
+[ext_resource type="Script" path="res://scripts/enemy/pantano_libelula_visuals.gd" id="2_vis"]
+[ext_resource type="Script" path="res://scripts/systems/hurt_box.gd" id="3_hurt"]
+[ext_resource type="Script" path="res://scripts/systems/posture_component.gd" id="4_post"]
+[ext_resource type="Script" path="res://scripts/ui/posture_bar.gd" id="5_bar"]
+
+[sub_resource type="RectangleShape2D" id="body"]
+size = Vector2(56, 22)
+
+[sub_resource type="RectangleShape2D" id="hurt"]
+size = Vector2(64, 28)
+
+[sub_resource type="RectangleShape2D" id="detect"]
+size = Vector2(280, 180)
+
+[sub_resource type="RectangleShape2D" id="dive"]
+size = Vector2(52, 36)
+
+[node name="PantanoLibelula" type="CharacterBody2D"]
+collision_layer = 0
+collision_mask = 16
+script = ExtResource("1_lib")
+max_hp = 120
+eco_reward = 50
+death_sound = &"pantano_libelula_death"
+tier = 1
+memory_id = "pantano_libelula"
+
+[node name="Visual" type="Node2D" parent="."]
+script = ExtResource("2_vis")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -28)
+shape = SubResource("body")
+
+[node name="HurtBox" type="Area2D" parent="."]
+collision_layer = 8
+collision_mask = 2
+monitoring = false
+script = ExtResource("3_hurt")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HurtBox"]
+position = Vector2(0, -28)
+shape = SubResource("hurt")
+
+[node name="HitFlashTimer" type="Timer" parent="."]
+wait_time = 0.1
+one_shot = true
+
+[node name="KnockbackTimer" type="Timer" parent="."]
+wait_time = 0.15
+one_shot = true
+
+[node name="DeathTimer" type="Timer" parent="."]
+wait_time = 1.4
+one_shot = true
+
+[node name="StateTimer" type="Timer" parent="."]
+one_shot = true
+
+[node name="DetectionArea" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 1
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DetectionArea"]
+position = Vector2(0, -40)
+shape = SubResource("detect")
+
+[node name="AttackHitbox" type="Area2D" parent="."]
+collision_layer = 32
+collision_mask = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AttackHitbox"]
+position = Vector2(14, -6)
+shape = SubResource("dive")
+
+[node name="Posture" type="Node" parent="."]
+script = ExtResource("4_post")
+max_posture = 40.0
+stun_time = 1.4
+
+[node name="PostureBar" type="Node2D" parent="."]
+position = Vector2(0, -64)
+script = ExtResource("5_bar")
