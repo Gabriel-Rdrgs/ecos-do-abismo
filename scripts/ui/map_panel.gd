@@ -59,12 +59,13 @@ const AREA_COLORS := {
 	"vila": [Color(0.78, 0.66, 0.52), Color(0.3, 0.24, 0.2, 0.7)],
 	"cavernas": [Color(0.55, 0.82, 0.84), Color(0.16, 0.28, 0.31, 0.7)],
 	"vale": [Color(0.72, 0.77, 0.66), Color(0.24, 0.28, 0.22, 0.7)],
+	"pantano": [Color(0.55, 0.68, 0.42), Color(0.16, 0.22, 0.14, 0.7)],
 	"default": [Color(0.75, 0.75, 0.75), Color(0.25, 0.25, 0.25, 0.7)],
 }
 const EMPTY_TEXT := "Nada explorado ainda."
 const NO_MAP_TEXT := "Você ainda não tem nenhum mapa."
 const AREA_NAMES := {"ruinas": "Ruínas", "santuario": "Santuário das Almas", "vila": "Vila Cerrada",
-		"cavernas": "Cavernas de Cristal", "vale": "Vale dos Colossos"}
+		"cavernas": "Cavernas de Cristal", "vale": "Vale dos Colossos", "pantano": "Pântano da Podridão"}
 
 var data: WorldMapData
 ## Centro da vista, em px do mundo.

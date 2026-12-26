@@ -98,6 +98,7 @@ O fungo do Rei é o pulmão do brejo inteiro. Um relógio **só**, para todas as
 | **Aluno Enlouquecido** | comum | **parry** no compasso | M5: o 1º sozinho no andar da entrada (sem chegar ao monta-cargas); o 2º na cripta |
 | **Folhas Soltas** | fraco, grupo de 3 | golpe largo; dash por dentro | M5 (dormitório, sozinhas), M9 (Canal) |
 | **A Primeira da Turma** | elite | variar os golpes | M3, galeria da biblioteca |
+| **Libélula do Brejo** | comum | sair da linha; pogo no ar | M2 (1), M6 (1), M7 (1) |
 | **Rei dos Esporos** | chefe | lutar no alto; parry no esporo, na raiz e no cetro | M8 |
 
 ## 4. Medidas e conferência
@@ -748,7 +749,7 @@ logo depois do `jump.update`. A volta no pogo e na Garra escuta os sinais que j�
 5. Tirar o nó do `demo_ending.gd` que encerra a demo antes do Pântano (se ainda estiver lá).
 6. A ligação com o **Vale**: o lado do Pântano está pronto (24/12: a M4 leva a `vale_01_pe.tscn`, entrada `do_pantano`, e
    recebe pela `do_vale`); falta tirar o `close_passage(-6, -1, 17, 20)` da C1 no `build_vale.gd`.
-7. Incluir `res://scenes/world/pantano/` no mapa do jogo (`tools/map/build_world_map.gd`) quando a porta da S3 abrir.
+7. ~~Incluir o Pântano no mapa do jogo.~~ Feito em 26/12: as 9 salas entram em `data/world_map.tres`.
 8. O **merge**, só com o ok do dev.
 
 ## 12. Decisões do dev (23/12, respostas da 1ª passada)

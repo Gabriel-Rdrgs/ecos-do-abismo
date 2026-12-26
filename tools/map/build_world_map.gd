@@ -11,7 +11,7 @@ extends SceneTree
 ## No fim confere: toda porta encaixa (erro em px) e nenhuma sala fica por cima de outra.
 
 const AREAS := ["res://scenes/world/ruinas/", "res://scenes/world/santuario/", "res://scenes/world/vila/",
-		"res://scenes/world/cavernas/", "res://scenes/world/vale/"]
+		"res://scenes/world/cavernas/", "res://scenes/world/vale/", "res://scenes/world/pantano/"]
 const FIRST := "res://scenes/world/ruinas/ruinas_00_leito.tscn"
 const SOLID_ATLAS := Vector2i(0, 0)
 const PLATFORM_ATLAS := Vector2i(1, 0)
@@ -81,6 +81,9 @@ func _read_room(scene: String) -> Dictionary:
 	var limits := Rect2(cam.limit_left, cam.limit_top, cam.limit_right - cam.limit_left, cam.limit_bottom - cam.limit_top)
 	var trim: Vector2 = room.get_meta("map_trim", Vector2.ZERO) # (esquerda, direita): um nicho que não entra no desenho do mapa
 	limits = limits.grow_individual(-trim.x, 0, -trim.y, 0)
+	# (cima, baixo): a câmera vê além do retângulo que o mapa usa para encaixar a sala
+	var trim_y: Vector2 = room.get_meta("map_trim_y", Vector2.ZERO)
+	limits = limits.grow_individual(0, -trim_y.x, 0, -trim_y.y)
 	var terrain := room.get_node("Terrain") as TileMapLayer
 	var used := terrain.get_used_rect()
 	var cells := PackedByteArray()
@@ -223,6 +226,12 @@ func _target_origin(rooms: Dictionary, from: String, from_origin: Vector2, exit:
 const LONG_SHAFTS := {
 	"vale_06_ombro.tscn->vale_01_pe.tscn": true,
 	"vale_01_pe.tscn->vale_06_ombro.tscn": true,
+	# a chaminé da M4 sobe até o Pé do Vale: o Vale já está encaixado pelas próprias portas
+	"pantano_04_estufas.tscn->vale_01_pe.tscn": true,
+	"vale_01_pe.tscn->pantano_04_estufas.tscn": true,
+	# a cova da M6 desce a câmera; a Lagoa já entra pela porta da Torre, e o poço não empilha as duas
+	"pantano_06_brejo.tscn->pantano_07_lagoa.tscn": true,
+	"pantano_07_lagoa.tscn->pantano_06_brejo.tscn": true,
 }
 
 static func _is_long_shaft(from: String, to: String) -> bool:

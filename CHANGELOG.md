@@ -2,6 +2,13 @@
 
 ## [Unreleased]
 
+### Pântano: Ivo, Libélula, Rei em três fases e mapa do mundo (26/12)
+- **Ivo** está no 2º andar da Torre (M5). O caderno dele é um objeto: devolver abre a conversa de depois. A Elowen, no Santuário, passa a pedir o frasco agora que o Pântano existe; a fonte da Academia já enche a água parada.
+- **Libélula do Brejo:** inimigo comum que voa (mergulho 77, aviso de 0,5 s). Uma no Charco, uma no Brejo e uma na Lagoa. Sem a folha ainda, o desenho é a silhueta em código. Prompts LB1–LB5 e sons PA-B1–B3.
+- **Rei:** fase 1 no trono até 2/3 da vida; daí anda pela arena inteira; abaixo de 1/3 fica mais rápido, com três raízes no mesmo lampejo. O portão da arena fica visível, fechado ou aberto. Sons próprios com reserva nos efeitos que já existem. Vestígios do Rei entram no inventário.
+- **Salas:** peças a mais nas salas vazias, letreiro das Estufas, juncos na fronteira da S3. O mapa do mundo inclui as 9 salas (44 no total). A chaminé da M4 e o poço M6→M7 não empurram as salas vizinhas; a câmera da cova e a do Canal continuam inteiras no jogo.
+- **Testes:** `pantano_rei_check`, `pantano_libelula_check`, `pantano_rooms_check`, `world_map_check`, `npc_talks_check`, `item_catalog_check`, `fallen_memories_check` (0 falhas).
+
 ### Pântano: a luta do Rei deixa de ficar muda (26/12)
 - A luta chamava `boss_guardiao`, que não existe: a música da área saía e nenhuma entrava. Até a faixa própria chegar, a fase 1 usa `guardiao_1` e a fase 2 usa `guardiao_2`. Na morte, a música da área volta.
 - `AudioManager` não tem `stop_music`: a morte agora chama `resume_area_music`.

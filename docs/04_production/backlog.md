@@ -224,7 +224,7 @@ Itens organizados por prioridade e área. Cada item deve ser pequeno o suficient
 - [x] Condições do aprofundamento (4.2, passo 2): marca `guardiao_vencido` (com migração de saves antigos), marco de cada NPC na fase 1, itens Frasco de Cristal (vazio e cheio) e Cinza do Incensário (17/12)
 - [x] Arcos longos de Elowen, Liriel e Cálamo (roteiro, 3.8): aprovados pelo dev (17/12)
 - [x] Arco da Elowen, etapas 1–2, preparado (17/12): falas, itens e a água parada (`StillWater`) prontos; a água fica no **Pântano** (fonte da academia dos Oráculos) e o pedido só entra na roda quando o Pântano existir
-- [ ] Pântano: ligar o pedido da Elowen e pôr a `StillWater` na fonte da academia
+- [x] Pântano: ligar o pedido da Elowen e pôr a `StillWater` na fonte da academia (26/12)
 - [x] Fenda Leste revisada (17/12): o pergaminho foi para a Torre do Sino (lance D, depois do vão do Dash), o alçapão aparece (a câmera sobe embaixo dele), a Fenda ganhou beiradas quebradas e vento
 - [ ] Arte: o frasco fechado ao lado dos livros da Elowen depois da entrega
 - [x] Arco da Liriel, etapas 1–2 (ver a seção da branch `feat/santuario-polish` no fim)
@@ -460,11 +460,15 @@ Ver `docs/05_ai_handoffs/trabalho_paralelo.md`.
 - [x] Inimigos comuns (24/12): Fungo Cuspidor, Sapo Saltador, Aluno Enlouquecido e Folhas Soltas, com a arte do dev e sons provisórios (teste `tests/pantano_enemies_check.gd`); Fungos e Sapos já nas salas M1–M4
 - [x] A Primeira da Turma (24/12): elite na galeria da M3, com a arte do dev, sons provisórios e o prêmio (Memória Lição Decorada); teste em `tests/pantano_enemies_check.gd`
 - [x] Lore da Lição Decorada aprovada pelo dev (24/12)
-- [ ] O Rei dos Esporos (chefe, M8) e a entrada dele no `tests/boss_run_check.gd`
-- [x] Entradas de Vestígios dos 5 inimigos prontos do Pântano (25/12): textos aprovados em `fallen_memories.gd`, retratos em `assets/ui/quem_eles_foram/` e `tests/fallen_memories_check.gd` (falta o Rei quando existir)
+- [x] O Rei dos Esporos (chefe, M8): três fases, arena inteira a partir de 2/3 da vida (26/12). Falta a corrida no `tests/boss_run_check.gd`
+- [ ] Corrida da Âncora da M4 até o Rei no `tests/boss_run_check.gd`
+- [x] Entradas de Vestígios dos 5 inimigos prontos do Pântano (25/12) e do Rei (26/12): textos em `fallen_memories.gd`, retratos em `assets/ui/quem_eles_foram/` e `tests/fallen_memories_check.gd`
 - [x] Salas M5 (Torre dos Alunos) e M6 (Brejo Profundo) (25/12): estreia do Aluno e das Folhas Soltas, monta-cargas travado, lápide da cripta, Escuta do dormitório, chapéus de cogumelo com pogo (`PantanoCap`), Sopro do Eco de volta à M4, parede falsa com Fragmento de Memória e cova sob névoa permanente (`pantano_cova`, só depois do Rei)
 - [x] Salas M7 (Lagoa dos Sapos) e M9 (Canal Velho) (25/12): círculo fechado (M4 → M6 → M7 → cripta da M5 → monta-cargas → M4), Cálamo na M7 com trilha desde a M6 e `mapa_pantano` (`CalamoRoute` + `CartographerMaps`), Âncora escondida atrás da parede falsa + Escuta da comporta e Lasca de Eco no túnel da grade da M9
 - [x] Pulo Duplo (`PlayerDoubleJump`, habilidade `pulo_duplo`, item `data/items/pulo_duplo.tres`, teste `tests/pulo_duplo_check.gd`) e voz do Ivo (`VN10_ivo` → `ivo_1..6.wav` no `NpcVoice`) integrados (26/12)
 - [x] Tiras animadas do Ivo (`IV2` lendo + `IV3` falando → folha 4×3 `assets/sprites/npc/ivo.png` + `IvoSheet`) integradas e documentos de prompts de áudio limpos para listar somente os faltantes (26/12)
 - [x] Sala M8 (Trono dos Esporos) + Rei dos Esporos (`PantanoRei`, `PantanoEsporo`, `pantano_auditorio_backdrop.tscn`, `fragmento_chama_1.tres`, recompensas Pulo Duplo + Fragmento I, teste `tests/pantano_rei_check.gd`) (26/12)
-- [ ] Ivo (M5) e Elowen (M3, etapas 1 e 2) + Vestígios do Rei + `boss_run_check` / visão do Pântano
+- [x] Ivo na M5, com o caderno, e pedido do frasco da Elowen no Santuário (26/12). A Elowen da etapa 3 continua reservada na mesa da M3
+- [x] Libélula do Brejo no Charco, no Brejo e na Lagoa, com prompts de arte e som (26/12)
+- [x] Mapa do mundo com as 9 salas do Pântano (26/12; `tests/world_map_check.gd`)
+- [ ] `boss_run_check` do Rei. A visão do Pântano continua para depois, com proposta própria

@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="LoreData" format=3]
+
+[ext_resource type="Script" path="res://scripts/systems/lore_data.gd" id="1_lore"]
+
+[resource]
+script = ExtResource("1_lore")
+id = "pantano_estufas"
+title = "Cruzamento das Estufas"
+text = "À esquerda, a Torre. Embaixo dela, o auditório.
+O poço desce ao Brejo.
+A chaminé é parede lisa: a mão não agarra."
+signature = "— placa gasta, sem nome"

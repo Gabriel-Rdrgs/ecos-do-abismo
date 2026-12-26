@@ -134,6 +134,8 @@ func _run() -> void:
 	begin_room("Santuario03Passagem", "03_passagem.txt")
 	door_right(96, 8, "santuario_02_praca.tscn")
 	door_left(10, "res://scenes/world/pantano/pantano_01_margem.tscn")
+	# fronteira: o Pântano aparece antes da porta (juncos e cogumelos da Margem)
+	_pantano_edge()
 	deco("deco_coluna_caida.png", cx(6), fy(10))
 	lampiao(cx(20), fy(10))
 	deco("deco_peregrino.png", cx(72), fy(8))
@@ -547,5 +549,18 @@ func _cavernas_portal(node_name: String, x: float, floor_y: float, near_side: in
 	light.set("radius", 115.0)
 	light.set("flicker", 0.08)
 	own(light, room.get_node("Decor"))
+
+## Juncos e cogumelos do Pântano nas últimas colunas da S3, antes da porta da Margem.
+func _pantano_edge() -> void:
+	var spots := [["pantano_juncos", 2, 10], ["pantano_cogumelos", 4, 10], ["pantano_juncos", 7, 10]]
+	for spot: Array in spots:
+		var spr := Sprite2D.new()
+		spr.name = "BordaPantano" + str(spot[1])
+		spr.texture = load("res://assets/sprites/world/pantano/%s.png" % spot[0])
+		spr.scale = Vector2(0.5, 0.5)
+		spr.position = Vector2(mx(int(spot[1])), fy(float(spot[2])) + 2.0)
+		if spr.texture != null:
+			spr.offset = Vector2(0, -spr.texture.get_height() / 2.0)
+		own(spr, room.get_node("Decor"))
 
 

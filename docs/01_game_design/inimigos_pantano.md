@@ -27,6 +27,7 @@ forte de um chefe; 0,5–0,7 golpes de apoio.
 | **Aluno Enlouquecido** | comum | 160 / 50 / 60 | estocada **77** (1,0) | lento que bate rápido, sempre no mesmo compasso | **parry** no compasso: batida, batida, estocada |
 | **Folhas Soltas** (novo) | fraco, grupo de 3 | 25 / — / 8 cada | mergulho **58** (1,0) | emboscada em fila | um golpe largo, ou dash por dentro da fila |
 | **A Primeira da Turma** (elite) | forte | 520 / 110 / 300 | golpes **92** (1,0); de longe **74** (0,8) | pune a repetição | **variar os golpes** |
+| **Libélula do Brejo** | comum | 120 / 40 / 50 | mergulho **77** (1,0) | voa; aviso 0,5 s | sair da linha; pogo no ar |
 | **Rei dos Esporos** | chefe | 1300 / 150 / 700 | cetro **110** (1,2); raiz e pisão **92**; salto **83** (0,9); chuva e esporo teal **74** (0,8); sacudida **55** (0,6); névoa **46** (0,5) por tique | de longe + zona + segurado + lento que bate rápido | **lutar no alto**; parry no esporo, na raiz e no cetro |
 
 Para comparar (F2): Eco Retido 140 / 45 / 60 Eco; Carrasco 850 / 125 / 300; Cristal Vivo 1800 / 180 / 900; Golem 320.
@@ -164,11 +165,12 @@ respira com ele. Na fase 2 arranca as raízes e levanta: fica alto (~3 tiles), l
 |---|---|
 | Vida / postura / Eco | 1300 / 150 / 700 |
 | Dano | cetro 110; raiz 92; pisão 92; salto 83; chuva 74 (+ poça 22 por toque); esporo teal 74; sacudida 55; névoa 46 a cada 1,2 s |
-| Fase 2 | a 50% da vida |
+| Fase 2 | a 2/3 da vida (arena inteira) |
+| Fase 3 | abaixo de 1/3 da vida |
 | Testa | **lutar no alto** (pulo e, depois, o pogo) e o **parry com tempo sorteado** (raiz, cetro) |
 | Iniciativa | **reativo** (diretrizes 1.21: chefe do começo da rota): a posição do jogador chama os golpes |
 
-### Fase 1 (100% → 50%): de longe, do trono
+### Fase 1 (100% → 2/3): de longe, do trono
 Ele **não sai do trono** (col. 0–4). Entre os golpes, ~1,2 s.
 1. **Chuva de esporos (laranja):** o chapéu incha (0,6 s, som `pantano_rei_incha`) e ele lança **3 bolas** em arco: onde
    o jogador está, à frente e atrás. Deixam **poças** por 3 s.
@@ -185,8 +187,8 @@ Ele **não sai do trono** (col. 0–4). Entre os golpes, ~1,2 s.
   raio de 2 tiles, empurra). Ficar colado batendo não é de graça.
 - **Magia:** normal no corpo.
 
-### Fase 2 (50% → 0): de perto, no chão
-- **Troca de fase:** arranca as raízes (2 s, não toma dano); o trono **racha**; ele **levanta** e anda (30 px/s) atrás do jogador.
+### Fase 2 (2/3 → 1/3): de perto, na arena inteira
+- **Troca de fase:** arranca as raízes (2 s, não toma dano); o trono **racha**; ele **levanta** e anda (55 px/s) pela arena inteira.
 1. **Cetro segurado (aparável, teal):** ergue o bastão e **segura 0,4 a 1,1 s**; **lampejo branco 0,2 s** antes de
    descer, num golpe largo de 3 tiles. Parry tira **1/2 da postura**.
 2. **Pisão (laranja):** **aviso de 0,45 s** (o pé sobe devagar e o chapéu pisca em laranja, som `pantano_rei_pisao_aviso`)
@@ -195,13 +197,16 @@ Ele **não sai do trono** (col. 0–4). Entre os golpes, ~1,2 s.
 3. **Salto até a galeria (laranja):** com o jogador mais de 1,5 s numa galeria, ele **agacha 0,5 s** e salta até
    embaixo dela, com uma onda como a do pisão.
 4. **Respirar** continua, mais curto (**expira 3 s**), e a chuva volta, uma bola por vez, entre os golpes.
+
+### Fase 3 (abaixo de 1/3): o mesmo chão, mais rápido
+- Anda a 90 px/s, pausa 0,55 s entre golpes, a expiração dura 4,5 s e três raízes sobem no mesmo lampejo. Se o jogador está longe ou no alto, o salto entra mais cedo.
 - **Postura quebrada** (parry no cetro e na raiz, pesado na janela do pisão): cai de joelhos → **golpe de misericórdia**
   de chefe (por enquanto o do Guardião, `mercy_guardiao`, como o Carrasco).
 
 **Mistura:** de longe (chuva), zona (névoa, poças), segurado (raiz, cetro), lento que bate rápido (pisão),
 anti-esconderijo (salto). **Aparáveis:** esporo teal, raiz, cetro. **Não aparáveis:** chuva, névoa, pisão e onda,
-salto, sacudida. **Música:** a do chefe ainda não existe (prompt em `prompts_audio.md`, duas fases); até lá, a do
-Guardião. Entra quando a luta começa e para na morte. **Vencido:** **o Pântano para de respirar, para sempre** (grava
+salto, sacudida. **Música:** a do chefe ainda não existe (prompt em `prompts_audio.md`, três fases); até lá, a do
+Guardião (`guardiao_1` na fase 1, `guardiao_2` a partir da fase 2). Entra quando a luta começa e para na morte. **Vencido:** **o Pântano para de respirar, para sempre** (grava
 `pantano_respiracao_parada` junto do `DEFEATED_FLAG := "rei_dos_esporos_vencido"`); o fungo da arena cai como neve;
 **Pulo Duplo** + **Fragmento da Chama I** + Eco (cerimônia: `layout_pantano.md` 8).
 

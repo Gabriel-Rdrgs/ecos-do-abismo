@@ -9,8 +9,8 @@ extends "res://tools/levels/level_builder.gd"
 ## Letras do Pântano tratadas aqui (sem mexer no level_builder):
 ##   W lodo podre (PantanoMud)   w água rasa (PantanoWater, só desenho)   v boca da névoa   , chão coberto pela névoa
 ##   2 os dois anéis do Pulo Duplo (PantanoRings)   L parede lisa (só a Garra)   F a fonte (StillWater)   z Escuta
-##   f s u t E K inimigos: entram quando a cena deles existir (etapa 4, um por um)
-##   l lápide · e lugar da Elowen · h Último Eco: esperam o texto aprovado pelo dev (ficam de fora por enquanto)
+##   f s u t E K b inimigos (b = Libélula do Brejo, voa)
+##   l lápide · i Ivo · c caderno do Ivo · e mesa da Elowen (etapa 3, ainda vazia) · h Último Eco
 ## Arte PROVISÓRIA (etapa 3, para o dev jogar): a pedra das Ruínas tingida de verde-musgo, névoa/lodo/água/anéis
 ## desenhados em código. A arte do Gemini (assets/source/pantano/) entra depois.
 ## Portas para salas que ainda não existem (M5, M6, Vale) ficam fechadas com pedra até a sala existir.
@@ -23,7 +23,7 @@ const MOSS := Color(0.66, 0.76, 0.58)
 ## Peças do cenário (P1–P9), em 2x do jogo: tools/levels/pantano/processar_pecas.py.
 const ART := "res://assets/sprites/world/pantano/"
 ## Letras de inimigo que podem estar dentro de um trecho de água ou de névoa (o trecho não se parte nelas).
-const ENEMY_MARKS := "fsutE"
+const ENEMY_MARKS := "fsutEb"
 
 func _run() -> void:
 	out_dir = "res://scenes/world/pantano/"
@@ -40,9 +40,11 @@ func _run() -> void:
 	area_title(62, 71, 12, "Pântano da Podridão", "Margem")
 	var l1: Vector2i = cells_of("l")[0]
 	lore_stone("pantano_margem", mx(l1.x), fy(l1.y + 1))
-	_props([["pantano_juncos", 2, 16], ["pantano_cogumelos", 12, 16], ["pantano_juncos", 20, 14, true],
-		["pantano_juncos", 27, 16], ["pantano_livros", 40, 16], ["pantano_cogumelos", 49, 14],
-		["pantano_placa", 58, 12], ["pantano_juncos", 75, 12, true]])
+	_props([["pantano_juncos", 2, 16], ["pantano_cogumelos", 8, 16], ["pantano_livros", 16, 16, true],
+		["pantano_juncos", 20, 14, true], ["pantano_cogumelos", 24, 16], ["pantano_juncos", 27, 16],
+		["pantano_toco", 33, 16], ["pantano_livros", 40, 16], ["pantano_juncos", 45, 14, true],
+		["pantano_cogumelos", 49, 14], ["pantano_placa", 58, 12], ["pantano_juncos", 66, 12],
+		["pantano_cogumelos", 70, 12, true], ["pantano_juncos", 75, 12, true]])
 	finish_room("pantano_01_margem.tscn", 72)
 
 	# M2. Charco Raso: a aula da respiração (uma boca logo depois da porta, sem inimigo) e a travessia dos Sapos.
@@ -50,7 +52,8 @@ func _run() -> void:
 	door_left(16, "pantano_03_academia.tscn")
 	door_right(96, 16, "pantano_01_margem.tscn")
 	_props([["pantano_juncos", 17, 16], ["pantano_cogumelos", 24, 16], ["pantano_livros", 37, 16],
-		["pantano_juncos", 46, 16, true], ["pantano_cogumelos", 60, 16], ["pantano_juncos", 70, 16],
+		["pantano_juncos", 46, 16, true], ["pantano_toco", 52, 16], ["pantano_cogumelos", 60, 16],
+		["pantano_livros", 66, 16, true], ["pantano_juncos", 70, 16], ["pantano_cogumelos", 84, 16],
 		["pantano_juncos", 92, 16, true]])
 	finish_room("pantano_02_charco.tscn", 96)
 
@@ -67,9 +70,10 @@ func _run() -> void:
 	# a biblioteca afundada: estantes, carteiras e lousas; no alto, a galeria da Primeira da Turma
 	_props([["pantano_estante", 3, 10], ["pantano_estante", 9, 10], ["pantano_lousa", 13, 10, true],
 		["pantano_estante", 24, 23], ["pantano_carteira", 30, 23], ["pantano_estante", 36, 23],
-		["pantano_livros", 42, 23], ["pantano_lousa", 62, 23, true], ["pantano_carteira", 66, 23],
-		["pantano_carteira", 71, 23], ["pantano_cogumelos", 77, 23], ["pantano_estante", 86, 15],
-		["pantano_cama", 92, 15, true]])
+		["pantano_livros", 42, 23], ["pantano_carteira", 48, 23, true], ["pantano_juncos", 54, 23],
+		["pantano_lousa", 62, 23, true], ["pantano_carteira", 66, 23], ["pantano_livros", 69, 23],
+		["pantano_carteira", 71, 23], ["pantano_cogumelos", 77, 23], ["pantano_juncos", 82, 23, true],
+		["pantano_estante", 86, 15], ["pantano_cama", 92, 15, true]])
 	finish_room("pantano_03_academia.tscn", 96)
 
 	# M4. Estufas de Esporos: o cruzamento e a Âncora (na estufa de vidro inteiro, longe da névoa). À esquerda a
@@ -93,8 +97,12 @@ func _run() -> void:
 	# a estufa de vidro inteiro em volta da Âncora (P2) e floreiras de pedra encostadas na parede
 	var anchor: Vector2i = cells_of("k")[0]
 	_prop("pantano_estufa", anchor.x + 0.5, anchor.y + 1, true)
-	_props([["pantano_floreira", 3, 18, true], ["pantano_cogumelos", 26, 18, true], ["pantano_floreira", 37, 18, true],
+	lore_stone("pantano_estufas", mx(46), fy(18))
+	_prop("pantano_placa", 44, 18, true)
+	_props([["pantano_floreira", 3, 18, true], ["pantano_cogumelos", 12, 18], ["pantano_juncos", 22, 18, true],
+		["pantano_cogumelos", 26, 18, true], ["pantano_floreira", 37, 18, true],
 		["pantano_cogumelos", 42, 18], ["pantano_livros", 50, 18], ["pantano_floreira", 54, 18, true],
+		["pantano_carteira", 60, 18], ["pantano_livros", 66, 18, true],
 		["pantano_cogumelos", 74, 18, true]])
 	finish_room("pantano_04_estufas.tscn", 72)
 
@@ -126,9 +134,10 @@ func _run() -> void:
 	_prop("pantano_armario", -1.5, 8, true)
 	# decoração da torre: estantes, carteiras, camas no dormitório e livros na cripta
 	_props([["pantano_estante", 15, 0, true], ["pantano_lousa", 19, 0, true],
-		["pantano_cama", 13, 8, true], ["pantano_cama", 18, 8, true],
+		["pantano_livros", 22, 0], ["pantano_cama", 13, 8, true], ["pantano_cama", 18, 8, true],
 		["pantano_carteira", 8, 16, true], ["pantano_estante", 16, 16, true],
-		["pantano_livros", 4, 24, true], ["pantano_cogumelos", 10, 30]])
+		["pantano_lousa", 20, 16], ["pantano_livros", 4, 24, true], ["pantano_carteira", 14, 24, true],
+		["pantano_cogumelos", 10, 30], ["pantano_livros", 18, 30, true]])
 	finish_room("pantano_05_torre.tscn", 32)
 
 	# M6. Brejo Profundo: travessia no ritmo da respiração, dois chapéus de cogumelo (pogo) sobre o lodo largo,
@@ -155,7 +164,8 @@ func _run() -> void:
 	#     descida para o Canal (M9) e porta esquerda fechando o círculo para a cripta da Torre (M5).
 	begin_room("Pantano07Lagoa", "07_lagoa.txt")
 	# queda de mão única vinda da M6 (col. 64–67)
-	entry("do_brejo", Vector2(mx(65), py(-3)), -1, 0.0)
+	# o x acompanha a queda da M6 (col. 64–67, centro 2112), para o mapa do mundo encaixar
+	entry("do_brejo", Vector2(2112, py(-3)), -1, 0.0)
 	# porta esquerda (chão 16) → cripta da Torre (M5), fecha o círculo
 	exit_to("ParaCripta", Vector2(-44, fy(16) - 64), "pantano_05_torre.tscn", "da_lagoa")
 	entry("da_cripta", Vector2(-78, py(16)), 1)
@@ -210,7 +220,7 @@ func _run() -> void:
 	gate.collision_layer = 16
 	gate.collision_mask = 0
 	gate.position = Vector2(cx(53), fy(16))
-	gate.visible = false
+	gate.visible = true
 	own(gate, room)
 	var gate_shape := CollisionShape2D.new()
 	gate_shape.name = "CollisionShape2D"
@@ -222,7 +232,7 @@ func _run() -> void:
 	own(gate_shape, gate)
 	var gate_sprite := Sprite2D.new()
 	gate_sprite.name = "Sprite2D"
-	gate_sprite.texture = load("res://assets/sprites/world/pantano/pantano_portao.png")
+	gate_sprite.texture = load("res://assets/sprites/world/pantano/pantano_portao_aberto.png")
 	gate_sprite.scale = Vector2(0.5, 0.5)
 	gate_sprite.position = Vector2(0.0, -72.0)
 	own(gate_sprite, gate)
@@ -264,6 +274,7 @@ func _run() -> void:
 	reward.set("after_ability", &"pulo_duplo")
 	var rpaths: Array[NodePath] = [NodePath("../Items/PuloDuplo"), NodePath("../Items/FragmentoDaChama1")]
 	reward.set("reward_paths", rpaths)
+	_props([["pantano_carteira", 56, 16], ["pantano_livros", 60, 16, true], ["pantano_estante", 62, 16]])
 	# Liga o Rei aos nós da arena
 	var boss := room.get_node_or_null("Enemies/Rei")
 	if boss != null:
@@ -284,11 +295,11 @@ func begin_room(node_name: String, map_file: String) -> void:
 	load_map(map_file)
 	_smooth_walls()
 	_solid_marks("N3G") # parede escura do Ninhal (N), armário (3) e grade da Cidade Afundada (G)
-	# lugar da Elowen (e), Ivo (i) e caderno do Ivo (c) esperam a etapa dos NPCs
-	for ch: String in ["e", "i", "c"]:
-		if not cells_of(ch).is_empty():
-			print("  (", ch, " fica de fora até a etapa dos NPCs: ", cells_of(ch), ")")
-			marks.erase(ch)
+	# a mesa da Elowen (e) fica para a etapa 3 do arco dela; Ivo e o caderno entram abaixo
+	if not cells_of("e").is_empty():
+		print("  (e fica de fora até a etapa 3 da Elowen: ", cells_of("e"), ")")
+		marks.erase("e")
+	_place_ivo()
 	place_marks()
 	_place_mud()
 	_place_caps()
@@ -311,6 +322,11 @@ func finish_room(file: String, w: int) -> void:
 	# a cova da M6 fica abaixo do chão principal; sem isto a câmera corta o Último Eco
 	if file == "pantano_06_brejo.tscn":
 		bottom = maxf(bottom, 571.0)
+		# a câmera desce 256 px além do retângulo do mapa: a Lagoa encosta embaixo, sem cobrir o Brejo
+		room.set_meta("map_trim_y", Vector2(0, 256))
+	# o Canal é fundo; sem este corte o retângulo da câmera entra na sala 1 das Ruínas
+	if file == "pantano_09_canal.tscn":
+		room.set_meta("map_trim_y", Vector2(0, 280))
 	var spores := CPUParticles2D.new()
 	spores.name = "Esporos"
 	spores.set_script(load("res://scripts/world/pantano_spores.gd"))
@@ -578,12 +594,30 @@ func _primeira_prize(prize_c: int) -> void:
 	drop.set("owned_flag", "licao_decorada")
 	drop.set("appear_delay", 3.0)
 
+## Ivo na sala de aula (letra i) e o caderno no quarto alto (letra c), só com Pulo Duplo.
+func _place_ivo() -> void:
+	var seats := cells_of("i")
+	if not seats.is_empty() and ResourceLoader.exists("res://scenes/npc/ivo.tscn"):
+		var c: Vector2i = seats[0]
+		inst("res://scenes/npc/ivo.tscn", room, "Ivo", Vector2(mx(c.x), fy(c.y + 1)))
+		marks.erase("i")
+	var books := cells_of("c")
+	if not books.is_empty():
+		var b: Vector2i = books[0]
+		var note := scroll("CadernoDoIvo", "caderno_do_ivo", b.x, b.y + 1)
+		note.set("title", "Caderno do Ivo")
+		note.set("subtitle", "Leve até o Ivo, na Torre")
+		var art := load("res://assets/sprites/world/pantano/caderno_do_ivo.png") as Texture2D
+		if art != null:
+			note.set("art", art)
+		marks.erase("c")
+
 ## Inimigos do Pântano: só os que já têm cena (etapa 4 cria um por um).
 func _place_enemies() -> void:
 	var enemies := room.get_node("Enemies")
 	var kinds := [["f", "pantano_fungo.tscn", "Fungo"], ["s", "pantano_sapo.tscn", "Sapo"],
 		["u", "pantano_aluno.tscn", "Aluno"], ["E", "pantano_primeira.tscn", "PrimeiraDaTurma"],
-		["K", "pantano_rei.tscn", "Rei"]]
+		["K", "pantano_rei.tscn", "Rei"], ["b", "pantano_libelula.tscn", "Libelula"]]
 	for k: Array in kinds:
 		var cells := cells_of(k[0])
 		if not ResourceLoader.exists(ENEMY + k[1]):
@@ -593,7 +627,8 @@ func _place_enemies() -> void:
 		for i in cells.size():
 			var c: Vector2i = cells[i]
 			var node_name: String = k[2] if cells.size() == 1 else "%s%d" % [k[2], i + 1]
-			inst(ENEMY + k[1], enemies, node_name, Vector2(mx(c.x), fy(c.y + 1)))
+			var lift := 56.0 if k[0] == "b" else 0.0
+			inst(ENEMY + k[1], enemies, node_name, Vector2(mx(c.x), fy(c.y + 1) - lift))
 	# Folhas Soltas (`t`): a cena já traz 3 folhas lado a lado; agrupa `t.t.t` próximos na mesma linha num nó só.
 	var leaf_cells := cells_of("t")
 	if not leaf_cells.is_empty() and ResourceLoader.exists(ENEMY + "pantano_folhas.tscn"):
