@@ -2,9 +2,10 @@
 
 Documento central e organizado com **todos os assets pendentes** (arte, efeitos sonoros, música e vídeo) para concluir o **Vale dos Colossos Caídos** (salas C1 a C7).
 
-> **Regras seguidas:**
-> - **Arte:** prompts em **inglês**, visão lateral pura, fundo liso `#FF00FF`, sem texto/bordas/sombras no chão (`art_bible.md`).
-> - **Sons (ElevenLabs):** prompts em **inglês**, sempre **terminando com a duração** (ex.: `0.6 seconds.`), com duração também no título (`audio_bible.md`).
+> **Como usar:**
+> - **Arte:** cada bloco já traz o **STYLE GUIDE completo** dentro dele — é só copiar e colar direto na IA.
+> - **Referências com link direto:** clique em **Baixar imagem** (ou **Ver no GitHub**) para pegar a referência sem precisar procurar nas pastas.
+> - **Sons (ElevenLabs):** prompts em inglês, sempre **terminando com a duração** (ex.: `0.6 seconds.`), conforme `audio_bible.md`.
 > - **Pasta de destino:** salve as artes geradas em `assets/source/vale/` e os áudios em `assets/source/audio_ia/efeitos/` (ou `musica/`).
 
 ---
@@ -16,21 +17,26 @@ Documento central e organizado com **todos os assets pendentes** (arte, efeitos 
 | **Arte** | `VW1–VW2` Investida (Machado e Lâminas) | 2 | `[x]` Integrado | Folhas do player (`ecovagante_machado_sheet.png` e `ecovagante_laminas_sheet.png`, linha 22) |
 | **Arte** | `ZS1–ZS8` Elite **O Sedento** | 8 | `[ ]` Pendente | C6 Ombro (`scenes/enemy/vale_sedento.tscn`) |
 | **Arte** | `ZG1–ZG2` NPC **Gorm** (Mestre do Impacto) | 2 | `[ ]` Pendente | C5 Rosto de Pedra (boca) |
-| **Arte** | `ZT1–ZT2` NPC **Titã Remanescente** | 2 | `[ ]` Pendente | C5 Rosto de Pedra (olho fechado / aberto) |
+| **Arte** | `ZT1` NPC **Titã Remanescente** (Olho) | 1 | `[ ]` Pendente | C5 Rosto de Pedra (olho fechado / aberto) |
+| **Arte (UI)** | `ZT2` Capa definitiva da música `M6` (Vale) | 1 | `[ ]` Pendente | Extras → Trilha Sonora |
 | **Som (SFX)** | `Z1–Z8` Elite **O Sedento** | 8 | `[ ]` Pendente | `AudioManager` (`sedento_*`) |
-| **Som (SFX)** | `VP`, `VG`, `VC`, `VS`, `VE`, `VK`, `VV`, `VI` | 38 | `[ ]` Pendente | Prompts prontos em `docs/05_ai_handoffs/prompts_audio.md` |
+| **Som (SFX)** | `VP`, `VG`, `VC`, `VS`, `VE`, `VK`, `VV`, `VI` | 38 | `[ ]` Pendente | Prompts prontos em [prompts_audio.md](https://github.com/Gabriel-Rdrgs/ecos-do-abismo/blob/master/docs/05_ai_handoffs/prompts_audio.md) |
 | **Música** | `M8` Chefe **Eco do Colosso Veloz** (2 fases) | 1 | `[ ]` Pendente | C4 Leito do Veloz |
-| **Arte (UI)** | `CM6` Capa definitiva da música `M6` (Vale) | 1 | `[ ]` Pendente | Extras → Trilha Sonora |
 | **Vídeo** | Cutscenes / Visões do Vale | 0 | `—` Sem pendência | Nenhum vídeo obrigatório pendente no Vale hoje |
 
 ---
 
-## Parte 1 — Arte (Sprites e Cenário)
+## Downloads Rápidos das Imagens de Referência (GitHub)
 
-### Guia de Estilo Comum (incluído em cada bloco)
-Paleta do Vale: pedra cinza-esverdeada pálida, osso gasto, capim seco, cinzas frios, dourado velho apenas em detalhes finos. Acento **teal espectral** apenas para Eco; **laranja-âmbar ígneo** apenas para o âmbar aceso do Sedento.
+| Referência | Para quais prompts | GitHub | Download direto |
+|---|---|---|---|
+| **Carniceiro de Pedra** (`vale_carniceiro_sheet.png`) | `ZS1` (O Sedento) | [Ver no GitHub](https://github.com/Gabriel-Rdrgs/ecos-do-abismo/blob/master/assets/sprites/enemy/vale_carniceiro_sheet.png) | [Baixar imagem](https://raw.githubusercontent.com/Gabriel-Rdrgs/ecos-do-abismo/master/assets/sprites/enemy/vale_carniceiro_sheet.png) |
+| **Eco-Vagante** (`ecovagante_sheet.png`) | `ZG1` (Gorm — proporção/estilo) | [Ver no GitHub](https://github.com/Gabriel-Rdrgs/ecos-do-abismo/blob/master/assets/sprites/player/ecovagante_sheet.png) | [Baixar imagem](https://raw.githubusercontent.com/Gabriel-Rdrgs/ecos-do-abismo/master/assets/sprites/player/ecovagante_sheet.png) |
+| **Colossos do Vale** (`vale_colossos.png`) | `ZT1` (Olho do Titã) e `ZT2` (Capa M6) | [Ver no GitHub](https://github.com/Gabriel-Rdrgs/ecos-do-abismo/blob/master/assets/sprites/world/vale/parallax/vale_colossos.png) | [Baixar imagem](https://raw.githubusercontent.com/Gabriel-Rdrgs/ecos-do-abismo/master/assets/sprites/world/vale/parallax/vale_colossos.png) |
 
 ---
+
+## Parte 1 — Arte (Sprites e Cenário)
 
 ### 1.1 Eco-Vagante — Investida com Machado e Lâminas (`VW1–VW2`) — ✅ Integrado (26/12)
 As tiras `VW1` (`ecovagante_machado_investida_tira.jpg`) e `VW2` (`ecovagante_laminas_investida_tira.jpg`) foram processadas por `tools/levels/vale/processar_investida.py` na linha 22 das folhas `ecovagante_machado_sheet.png` e `ecovagante_laminas_sheet.png` (`sheet_rows = 23`).
@@ -38,101 +44,142 @@ As tiras `VW1` (`ecovagante_machado_investida_tira.jpg`) e `VW2` (`ecovagante_la
 ---
 
 ### 1.2 Elite — O Sedento (C6 Ombro) — `ZS1` a `ZS8`
-> **Referência visual:** anexe `assets/sprites/enemy/vale_carniceiro_sheet.png` para manter a mesma família anatômica (quadrúpede de pedra), mas **muito maior (tamanho de um boi)**, pele de pedra rachada com **âmbar laranja brilhante vazando pelas fendas e escorrendo da mandíbula**.
 
 #### ZS1. Parado e Andando: `sedento_andar_tira.png`
-**Anexe:** `assets/sprites/enemy/vale_carniceiro_sheet.png`
+**Anexe:** `vale_carniceiro_sheet.png` — [Ver no GitHub](https://github.com/Gabriel-Rdrgs/ecos-do-abismo/blob/master/assets/sprites/enemy/vale_carniceiro_sheet.png) · [Baixar imagem](https://raw.githubusercontent.com/Gabriel-Rdrgs/ecos-do-abismo/master/assets/sprites/enemy/vale_carniceiro_sheet.png)
 ```text
 STYLE GUIDE — "Ecos do Abismo", a 2D side-scrolling dark fantasy metroidvania (Soulsvania).
 Mood: ruin, melancholy, corrupted vitality, heavy predatory weight. NOT clean medieval fantasy, NOT cartoonish, NOT anime.
 Rendering: stylized hand-painted 2D game art, crisp readable silhouettes, soft cel-like shading, subtle stone texture, thin dark outline. No photorealism, no 3D render look, no pixel art.
-Palette: pale grey-green cracked stone, bone white, cold dark greys. Strong accent: glowing fiery amber-orange light bleeding through deep cracks in the hide and dripping from the jaws.
-Lighting: soft overcast daylight from the upper left, warm amber internal glow from the cracks. Pure side view facing RIGHT.
+Palette: pale grey-green cracked stone, bone white, dry pale grass tones, cold dark greys, worn gold only as thin trim. Strong accent: glowing fiery amber-orange light bleeding through deep cracks in the hide and dripping from the jaws.
+Lighting: soft overcast daylight from the upper left, warm amber internal glow from the cracks. Pure side view facing RIGHT (no perspective, no top view).
 
 THE CREATURE: An elite, ox-sized mutated version of the quadruped stone beast in the attached reference. Much heavier shoulders, jagged cracked stone carapace, molten amber glowing inside the fissures and drooling from its heavy grinding jaws.
 
 Create a horizontal sprite strip of 6 frames, pure side view facing RIGHT:
 Frames 1 to 6: heavy, prowling quadruped walk cycle (6-frame loop), head lowered, jaw slightly open with faint amber glow, shoulders shifting with massive weight.
-FRAME RULES: exactly 6 frames, each 480x360 (strip total 2880x360), left to right with no gaps and no borders. All feet stand on the SAME ground line 20 px above the bottom edge. No part touches the frame edges. Flat solid magenta (#FF00FF) background, perfectly flat, no shadow or glow on the magenta. No text, no labels, no borders, no ground shadow.
+FRAME RULES: exactly 6 frames, each 480x360 (strip total 2880x360), left to right with no gaps and no borders. All feet stand on the SAME ground line 20 px above the bottom edge. No part touches the frame edges. Same scale in every frame. Flat solid magenta (#FF00FF) background, perfectly flat, no shadow or glow on the magenta. No text, no labels, no borders, no ground shadow.
 ```
 
 #### ZS2. Mordida Dupla (com pausa): `sedento_mordida_tira.png`
-**Anexe:** `ZS1` (`sedento_andar_tira.png`)
+**Anexe:** a imagem gerada em **`ZS1`** (`sedento_andar_tira.png`)
 ```text
-STYLE GUIDE — "Ecos do Abismo", 2D hand-painted dark fantasy metroidvania, pure side view facing RIGHT, matching the exact creature, proportions, cracked stone hide and glowing amber fissures from the attached reference.
+STYLE GUIDE — "Ecos do Abismo", a 2D side-scrolling dark fantasy metroidvania (Soulsvania).
+Mood: ruin, melancholy, corrupted vitality, heavy predatory weight. NOT clean medieval fantasy, NOT cartoonish, NOT anime.
+Rendering: stylized hand-painted 2D game art, crisp readable silhouettes, soft cel-like shading, subtle stone texture, thin dark outline. No photorealism, no 3D render look, no pixel art.
+Palette: pale grey-green cracked stone, bone white, cold dark greys. Strong accent: glowing fiery amber-orange light inside deep cracks in the hide, plus brief pale spectral-teal glint on the fangs only where asked.
+Lighting: soft overcast daylight from the upper left, warm amber internal glow from the cracks. Pure side view facing RIGHT (no perspective, no top view).
 
-Create a horizontal sprite strip of 6 frames (each 480x360, strip total 2880x360):
+THE CREATURE: Match the exact ox-sized quadruped stone beast, proportions, cracked stone hide, and glowing amber fissures from the attached reference (ZS1).
+
+Create a horizontal sprite strip of 6 frames (each 480x360, strip total 2880x360), pure side view facing RIGHT:
 Frame 1: first bite windup — head pulled back, jaws wide open, brief pale spectral-teal glint on the fangs.
 Frame 2: first bite snap — lunging forward, jaws clamping shut.
 Frame 3: tense hold/growl — crouched low, body trembling, amber cracks pulsing brighter, jaws half-open.
 Frame 4: hold frame 2 — slightly lower, coiled to strike (loops with frame 3).
-Frame 5: second heavy bite windup — rearing shoulders up, wide ferocious gape, teal glint on the fangs.
+Frame 5: second heavy bite windup — rearing shoulders up, wide ferocious gape, pale spectral-teal glint on the fangs.
 Frame 6: second heavy bite slam — full-body forward lunge, jaws snapping shut violently.
-FRAME RULES: exact 480x360 per frame, same ground line 20 px above bottom, flat solid magenta (#FF00FF) background, no shadows, no text, no borders, no effects bleeding onto magenta.
+FRAME RULES: exactly 6 frames, each 480x360 (strip total 2880x360), left to right with no gaps and no borders. Same ground line 20 px above bottom, same scale in every frame. Flat solid magenta (#FF00FF) background, perfectly flat, no shadows, no text, no borders, no effects bleeding onto magenta.
 ```
 
 #### ZS3. Bote e Farejar Âmbar (não aparável): `sedento_bote_tira.png`
-**Anexe:** `ZS1` (`sedento_andar_tira.png`)
+**Anexe:** a imagem gerada em **`ZS1`** (`sedento_andar_tira.png`)
 ```text
-STYLE GUIDE — "Ecos do Abismo", 2D hand-painted dark fantasy metroidvania, pure side view facing RIGHT, matching the exact creature from the attached reference.
+STYLE GUIDE — "Ecos do Abismo", a 2D side-scrolling dark fantasy metroidvania (Soulsvania).
+Mood: ruin, melancholy, corrupted vitality, heavy predatory weight. NOT clean medieval fantasy, NOT cartoonish, NOT anime.
+Rendering: stylized hand-painted 2D game art, crisp readable silhouettes, soft cel-like shading, subtle stone texture, thin dark outline. No photorealism, no 3D render look, no pixel art.
+Palette: pale grey-green cracked stone, bone white, cold dark greys. Strong accent: intense fiery orange-amber glow flaring through the cracked spine and jaws.
+Lighting: soft overcast daylight from the upper left, warm amber internal glow from the cracks. Pure side view facing RIGHT (no perspective, no top view).
 
-Create a horizontal sprite strip of 4 frames (each 480x360, strip total 1920x360):
+THE CREATURE: Match the exact ox-sized quadruped stone beast, proportions, cracked stone hide, and glowing amber fissures from the attached reference (ZS1).
+
+Create a horizontal sprite strip of 4 frames (each 480x360, strip total 1920x360), pure side view facing RIGHT:
 Frame 1: sniffing/coiling warning — snout raised briefly sensing amber, body compressed low, fiery orange-amber glow flaring intensely along the spine cracks.
 Frame 2: deep crouch — haunches coiled tight, claws digging in, intense orange glow.
 Frame 3: mid-air pounce — body stretched horizontally leaping forward, jaws wide, front claws extended.
 Frame 4: landing impact — front paws slamming down, heavy hunched recovery posture.
-FRAME RULES: exact 480x360 per frame, ground line 20 px above bottom (frame 3 slightly lifted mid-leap), flat solid magenta (#FF00FF) background, no text, no borders, no ground shadow.
+FRAME RULES: exactly 4 frames, each 480x360 (strip total 1920x360), left to right with no gaps and no borders. Ground line 20 px above bottom (frame 3 slightly lifted mid-leap), same scale in every frame. Flat solid magenta (#FF00FF) background, perfectly flat, no text, no borders, no ground shadow, no glow bleeding onto magenta.
 ```
 
 #### ZS4. Lamber Poça de Âmbar: `sedento_lamber_tira.png`
-**Anexe:** `ZS1` (`sedento_andar_tira.png`)
+**Anexe:** a imagem gerada em **`ZS1`** (`sedento_andar_tira.png`)
 ```text
-STYLE GUIDE — "Ecos do Abismo", 2D hand-painted dark fantasy metroidvania, pure side view facing RIGHT, matching the exact creature from the attached reference.
+STYLE GUIDE — "Ecos do Abismo", a 2D side-scrolling dark fantasy metroidvania (Soulsvania).
+Mood: ruin, melancholy, corrupted vitality, heavy predatory weight. NOT clean medieval fantasy, NOT cartoonish, NOT anime.
+Rendering: stylized hand-painted 2D game art, crisp readable silhouettes, soft cel-like shading, subtle stone texture, thin dark outline. No photorealism, no 3D render look, no pixel art.
+Palette: pale grey-green cracked stone, bone white, cold dark greys. Strong accent: warm fiery amber-orange glow inside the throat and cracked hide.
+Lighting: soft overcast daylight from the upper left, warm amber internal glow from the cracks. Pure side view facing RIGHT (no perspective, no top view).
 
-Create a horizontal sprite strip of 3 frames (each 480x360, strip total 1440x360):
+THE CREATURE: Match the exact ox-sized quadruped stone beast, proportions, cracked stone hide, and glowing amber fissures from the attached reference (ZS1).
+
+Create a horizontal sprite strip of 3 frames (each 480x360, strip total 1440x360), pure side view facing RIGHT:
 Frame 1: lowering head all the way to the ground, neck exposed and vulnerable.
 Frame 2: lapping amber off the ground line, throat glowing warm amber (loops with frame 3).
 Frame 3: swallowing, amber pulse travelling along the neck fissures toward the shoulders.
-FRAME RULES: exact 480x360 per frame, same ground line 20 px above bottom, flat solid magenta (#FF00FF) background, no text, no borders, no puddle drawn on ground.
+FRAME RULES: exactly 3 frames, each 480x360 (strip total 1440x360), left to right with no gaps and no borders. Same ground line 20 px above bottom, same scale in every frame. Flat solid magenta (#FF00FF) background, perfectly flat, no text, no borders, no puddle drawn on ground, no ground shadow.
 ```
 
 #### ZS5. Dano e Atordoado: `sedento_atordoado_tira.png`
-**Anexe:** `ZS1` (`sedento_andar_tira.png`)
+**Anexe:** a imagem gerada em **`ZS1`** (`sedento_andar_tira.png`)
 ```text
-STYLE GUIDE — "Ecos do Abismo", 2D hand-painted dark fantasy metroidvania, pure side view facing RIGHT, matching the exact creature from the attached reference.
+STYLE GUIDE — "Ecos do Abismo", a 2D side-scrolling dark fantasy metroidvania (Soulsvania).
+Mood: ruin, melancholy, corrupted vitality, heavy predatory weight. NOT clean medieval fantasy, NOT cartoonish, NOT anime.
+Rendering: stylized hand-painted 2D game art, crisp readable silhouettes, soft cel-like shading, subtle stone texture, thin dark outline. No photorealism, no 3D render look, no pixel art.
+Palette: pale grey-green cracked stone, bone white, cold dark greys. Accent: dim, weakened fiery amber-orange glow inside the cracks.
+Lighting: soft overcast daylight from the upper left. Pure side view facing RIGHT (no perspective, no top view).
 
-Create a horizontal sprite strip of 4 frames (each 480x360, strip total 1920x360):
+THE CREATURE: Match the exact ox-sized quadruped stone beast, proportions, cracked stone hide, and glowing amber fissures from the attached reference (ZS1).
+
+Create a horizontal sprite strip of 4 frames (each 480x360, strip total 1920x360), pure side view facing RIGHT:
 Frame 1: hurt recoil — head thrown back, stone chips loosening.
 Frame 2: posture broken — collapsing onto front knees, jaw slack.
 Frame 3: stunned loop 1 — slumped heavy on front elbows, head hanging low, amber glow dimmed.
 Frame 4: stunned loop 2 — heavy ragged breath while slumped (loops with frame 3).
-FRAME RULES: exact 480x360 per frame, ground line 20 px above bottom, flat solid magenta (#FF00FF) background, no text, no borders.
+FRAME RULES: exactly 4 frames, each 480x360 (strip total 1920x360), left to right with no gaps and no borders. Ground line 20 px above bottom, same scale in every frame. Flat solid magenta (#FF00FF) background, perfectly flat, no text, no borders, no ground shadow.
 ```
 
 #### ZS6. Morte: `sedento_morte_tira.png`
-**Anexe:** `ZS1` (`sedento_andar_tira.png`)
+**Anexe:** a imagem gerada em **`ZS1`** (`sedento_andar_tira.png`)
 ```text
-STYLE GUIDE — "Ecos do Abismo", 2D hand-painted dark fantasy metroidvania, pure side view facing RIGHT, matching the exact creature from the attached reference.
+STYLE GUIDE — "Ecos do Abismo", a 2D side-scrolling dark fantasy metroidvania (Soulsvania).
+Mood: ruin, melancholy, stillness after collapse. NOT clean medieval fantasy, NOT cartoonish, NOT anime.
+Rendering: stylized hand-painted 2D game art, crisp readable silhouettes, soft cel-like shading, subtle stone texture, thin dark outline. No photorealism, no 3D render look, no pixel art.
+Palette: pale grey-green cracked stone, bone white, cold dark greys, ash. Accent: fiery amber-orange light flaring once in frame 1 then extinguishing completely into cold rock by frame 4.
+Lighting: soft overcast daylight from the upper left. Pure side view facing RIGHT (no perspective, no top view).
 
-Create a horizontal sprite strip of 4 frames (each 480x360, strip total 1920x360):
+THE CREATURE: Match the exact ox-sized quadruped stone beast, proportions, cracked stone hide, and glowing amber fissures from the attached reference (ZS1).
+
+Create a horizontal sprite strip of 4 frames (each 480x360, strip total 1920x360), pure side view facing RIGHT:
 Frame 1: collapsing sideways, amber cracks over-brightening as the stone carapace splits.
 Frame 2: falling heavily onto its flank, chunks of grey stone detaching.
 Frame 3: amber light extinguishing into dark ash and dull cooled rock.
 Frame 4: lifeless cracked stone carcass resting flat on the ground line.
-FRAME RULES: exact 480x360 per frame, ground line 20 px above bottom, flat solid magenta (#FF00FF) background, no text, no borders.
+FRAME RULES: exactly 4 frames, each 480x360 (strip total 1920x360), left to right with no gaps and no borders. Ground line 20 px above bottom, same scale in every frame. Flat solid magenta (#FF00FF) background, perfectly flat, no text, no borders, no ground shadow.
 ```
 
 #### ZS7. Poça de Âmbar: `sedento_poca_ambar.png`
+**Anexe:** nenhuma imagem obrigatória (opcional: `ZS1` para combinar o tom do âmbar).
 ```text
-STYLE GUIDE — "Ecos do Abismo", 2D hand-painted dark fantasy metroidvania, pure side view.
-Create a single wide flat puddle of glowing molten amber resin seen from the side (192x64 px): thick viscous orange-gold liquid with a bright warm core, dark crusted rim, and two tiny rising bubbles. Flat solid magenta (#FF00FF) background, no glow bleeding into magenta, no text, no borders.
+STYLE GUIDE — "Ecos do Abismo", a 2D side-scrolling dark fantasy metroidvania (Soulsvania).
+Mood: ruin, melancholy, corrupted vitality. NOT clean medieval fantasy, NOT cartoonish, NOT anime.
+Rendering: stylized hand-painted 2D game art, crisp readable silhouette, soft cel-like shading, subtle texture, thin dark outline. No photorealism, no 3D render look, no pixel art.
+Palette: molten fiery amber-orange and warm gold core, dark crusted charcoal-stone rim.
+Lighting: soft overcast daylight from the upper left plus warm internal amber glow. Pure side view (no perspective, no top view).
+
+Create a single wide flat puddle of glowing molten amber resin seen from the side (192x64 px): thick viscous orange-gold liquid with a bright warm core, dark crusted rim, and two tiny rising bubbles.
+FRAME RULES: single sprite 192x64 px, flat bottom resting on the ground line, flat solid magenta (#FF00FF) background, perfectly flat, no glow bleeding into magenta, no text, no borders, no ground shadow.
 ```
 
 #### ZS8. Retrato dos Vestígios: `sedento_retrato.png`
-**Anexe:** `ZS1` (`sedento_andar_tira.png`)
+**Anexe:** a imagem gerada em **`ZS1`** (`sedento_andar_tira.png`)
 ```text
-STYLE GUIDE — "Ecos do Abismo", dark fantasy oil-and-ink codex illustration, melancholic tone.
-Portrait bust (512x512) of the elite stone beast from the attached reference, three-quarter side view: massive cracked pale-stone snout and horned brow, warm amber light weeping from its hollow eyes and stone jaws, emerging from deep charcoal shadow. No text, no frame, no watermark.
+STYLE GUIDE — "Ecos do Abismo", dark fantasy oil-and-ink codex illustration for a Soulsvania bestiary.
+Mood: ruin, melancholy, solemn tragedy, corrupted hunger. NOT clean medieval fantasy, NOT cartoonish, NOT anime.
+Rendering: painterly hand-painted 2D illustration with textured brushwork, dramatic chiaroscuro, crisp ink-like accents. No photorealism, no 3D render look, no pixel art.
+Palette: pale grey-green cracked stone, bone white, deep charcoal shadows, warm glowing amber-orange light weeping from hollow eyes and stone jaws.
+Lighting: moody directional rim light from upper left and warm amber glow from within the cracks.
+
+Portrait bust (512x512 square) of the elite stone beast from the attached reference (ZS1), three-quarter side view: massive cracked pale-stone snout and horned brow, warm amber light weeping from its hollow eyes and stone jaws, emerging from deep charcoal shadow. No text, no frame, no border, no watermark.
 ```
 
 ---
@@ -140,50 +187,71 @@ Portrait bust (512x512) of the elite stone beast from the attached reference, th
 ### 1.3 NPC — Gorm, o Mestre do Impacto (C5 Rosto de Pedra) — `ZG1–ZG2`
 
 #### ZG1. Gorm Parado (na boca do Colosso): `gorm_idle_tira.png`
+**Anexe (opcional, para escala e estilo):** `ecovagante_sheet.png` — [Ver no GitHub](https://github.com/Gabriel-Rdrgs/ecos-do-abismo/blob/master/assets/sprites/player/ecovagante_sheet.png) · [Baixar imagem](https://raw.githubusercontent.com/Gabriel-Rdrgs/ecos-do-abismo/master/assets/sprites/player/ecovagante_sheet.png)
 ```text
-STYLE GUIDE — "Ecos do Abismo", 2D hand-painted dark fantasy metroidvania (Soulsvania), pure side view facing LEFT.
-Palette: pale grey-green stone, weathered bone, worn dark leather, dull oxidized bronze trim. No bright saturated colors.
-THE CHARACTER: Gorm, an old stocky master warrior of the Valley, slightly taller than the player (~80 px in-game), broad shoulders, draped in a heavy tattered stone-grey cloak, carrying a massive blunt stone-breaking maul resting on the ground beside him, weathered masked helm with a single horizontal visor slit.
+STYLE GUIDE — "Ecos do Abismo", a 2D side-scrolling dark fantasy metroidvania (Soulsvania).
+Mood: ruin, melancholy, vastness, quiet endurance. NOT clean medieval fantasy, NOT cartoonish, NOT anime.
+Rendering: stylized hand-painted 2D game art, crisp readable silhouettes, soft cel-like shading, subtle stone and cloth texture, thin dark outline. No photorealism, no 3D render look, no pixel art.
+Palette: pale grey-green stone, weathered bone, worn dark leather, cold greys, dull oxidized bronze trim. No bright saturated colors.
+Lighting: soft overcast daylight from the upper left. Pure side view facing LEFT (no perspective, no top view).
 
-Create a horizontal sprite strip of 4 frames (each 360x360, strip total 1440x360):
+THE CHARACTER: Gorm, an old stocky master warrior and stone-carver of the Valley, slightly taller and broader than the player in the reference (~80 px in-game), broad shoulders, draped in a heavy tattered stone-grey cloak, carrying a massive blunt stone-breaking maul resting on the ground beside him, weathered masked helm with a single horizontal visor slit.
+
+Create a horizontal sprite strip of 4 frames (each 360x360, strip total 1440x360), pure side view facing LEFT:
 Frames 1 to 4: calm idle breathing loop, leaning slightly on his heavy stone maul, tattered cloak gently stirring in the valley wind.
-FRAME RULES: exact 360x360 per frame, feet on the same ground line 20 px above bottom, flat solid magenta (#FF00FF) background, no text, no borders, no ground shadow.
+FRAME RULES: exactly 4 frames, each 360x360 (strip total 1440x360), left to right with no gaps and no borders. All feet stand on the SAME ground line 20 px above the bottom edge. No part touches the frame edges. Same scale in every frame. Flat solid magenta (#FF00FF) background, perfectly flat, no text, no labels, no borders, no ground shadow.
 ```
 
 #### ZG2. Gorm Demonstrando o Impacto: `gorm_impacto_tira.png`
-**Anexe:** `ZG1` (`gorm_idle_tira.png`)
+**Anexe:** a imagem gerada em **`ZG1`** (`gorm_idle_tira.png`)
 ```text
-STYLE GUIDE — "Ecos do Abismo", 2D hand-painted dark fantasy metroidvania, pure side view facing LEFT, matching Gorm from the attached reference.
+STYLE GUIDE — "Ecos do Abismo", a 2D side-scrolling dark fantasy metroidvania (Soulsvania).
+Mood: ruin, melancholy, heavy grounded strength. NOT clean medieval fantasy, NOT cartoonish, NOT anime.
+Rendering: stylized hand-painted 2D game art, crisp readable silhouettes, soft cel-like shading, subtle texture, thin dark outline. No photorealism, no 3D render look, no pixel art.
+Palette: pale grey-green stone, weathered bone, worn dark leather, cold greys, dull oxidized bronze trim. Accent ONLY in frame 2: faint pale spectral-teal resonance around the maul head.
+Lighting: soft overcast daylight from the upper left. Pure side view facing LEFT (no perspective, no top view).
 
-Create a horizontal sprite strip of 4 frames (each 360x360, strip total 1440x360):
+THE CHARACTER: Match Gorm's exact design, proportions, tattered stone-grey cloak, masked helm, and heavy stone maul from the attached reference (ZG1).
+
+Create a horizontal sprite strip of 4 frames (each 360x360, strip total 1440x360), pure side view facing LEFT:
 Frame 1: raising the heavy stone maul high overhead with both hands, knees bent.
 Frame 2: peak hold, faint pale spectral-teal resonance gathering around the maul head.
 Frame 3: smashing the maul straight down onto the ground line with full body weight.
 Frame 4: grounded follow-through, cloak settling after the heavy slam.
-FRAME RULES: exact 360x360 per frame, ground line 20 px above bottom, flat solid magenta (#FF00FF) background, no ground cracks or dust (the game draws its own), no text, no borders.
+FRAME RULES: exactly 4 frames, each 360x360 (strip total 1440x360), left to right with no gaps and no borders. Same ground line 20 px above bottom, same scale in every frame. Flat solid magenta (#FF00FF) background, perfectly flat, no ground cracks or dust (the game draws its own), no text, no borders, no ground shadow.
 ```
 
 ---
 
-### 1.4 NPC — O Titã Remanescente (C5 Rosto de Pedra) — `ZT1–ZT2`
+### 1.4 NPC — O Titã Remanescente (C5) e Capa M6 — `ZT1–ZT2`
 
 #### ZT1. Olho do Titã (Fechado e Abrindo): `tita_olho_tira.png`
+**Anexe (opcional, para cor/textura da pedra):** `vale_colossos.png` — [Ver no GitHub](https://github.com/Gabriel-Rdrgs/ecos-do-abismo/blob/master/assets/sprites/world/vale/parallax/vale_colossos.png) · [Baixar imagem](https://raw.githubusercontent.com/Gabriel-Rdrgs/ecos-do-abismo/master/assets/sprites/world/vale/parallax/vale_colossos.png)
 ```text
-STYLE GUIDE — "Ecos do Abismo", 2D hand-painted dark fantasy metroidvania, pure side/front-cavern view for an enormous fallen stone colossus embedded in a cliff face.
-Palette: pale weathered grey-green stone, ancient moss cracks, deep shadow, and soft spectral-teal light ONLY inside the iris when open.
+STYLE GUIDE — "Ecos do Abismo", a 2D side-scrolling dark fantasy metroidvania (Soulsvania).
+Mood: ruin, melancholy, vastness, ancient solemn stillness. NOT clean medieval fantasy, NOT cartoonish, NOT anime.
+Rendering: stylized hand-painted 2D game art, crisp readable silhouettes, soft cel-like shading, subtle weathered stone texture, thin dark outline. No photorealism, no 3D render look, no pixel art.
+Palette: pale weathered grey-green stone, bone white dust, ancient moss cracks, deep cold shadow. Accent ONLY inside the iris when open: soft spectral-teal light.
+Lighting: soft overcast daylight from the upper left, gentle spectral-teal glow from within the opened eye. Flat orthographic 2D wall-embedded view (no perspective distortion).
 
-Create a horizontal sprite strip of 4 frames (each 512x320, strip total 2048x320) showing a colossal ancient stone eye carved into a giant weathered face:
+Create a horizontal sprite strip of 4 frames (each 512x320, strip total 2048x320) showing a colossal ancient stone eye carved into a giant weathered cliff face:
 Frame 1: stone eyelid completely closed and sealed with dust and fine cracks, dormant.
 Frame 2: eyelid cracking slightly open, a thin sliver of dim spectral-teal light peeking through.
-Frame 3: eye half-open, pale ancient stone iris glowing softly teal, melancholic and tired.
-Frame 4: eye fully open, serene melancholic spectral-teal gaze looking slightly downward toward the tiny traveler.
-FRAME RULES: exact 512x320 per frame, flat solid magenta (#FF00FF) background around the outer stone rim, no text, no borders.
+Frame 3: eye half-open, pale ancient stone iris glowing softly spectral-teal, melancholic and tired.
+Frame 4: eye fully open, serene melancholic spectral-teal gaze looking slightly downward toward a tiny traveler.
+FRAME RULES: exactly 4 frames, each 512x320 (strip total 2048x320), left to right with no gaps and no borders. Same exact position and scale of the stone eye rim in all 4 frames. Flat solid magenta (#FF00FF) background around the outer stone rim, perfectly flat, no glow bleeding onto magenta, no text, no borders.
 ```
 
 #### ZT2. Capa Definitiva da Música do Vale (`M6`): `capa_m6_vale.png`
+**Anexe (opcional, para paleta do Vale):** `vale_colossos.png` — [Ver no GitHub](https://github.com/Gabriel-Rdrgs/ecos-do-abismo/blob/master/assets/sprites/world/vale/parallax/vale_colossos.png) · [Baixar imagem](https://raw.githubusercontent.com/Gabriel-Rdrgs/ecos-do-abismo/master/assets/sprites/world/vale/parallax/vale_colossos.png)
 ```text
-STYLE GUIDE — "Ecos do Abismo", dark fantasy painted album cover (1024x1024 square).
-A vast silent valley under pale overcast skies where the weathered stone heads and hands of fallen colossi lie half-buried in dry pale grass, tiny spectral-teal footprints fading across a broken stone arm, distant mist and wind. Melancholic, monumental, painterly brushwork. No text, no title, no logo, no borders.
+STYLE GUIDE — "Ecos do Abismo", dark fantasy hand-painted soundtrack album cover (1024x1024 square).
+Mood: ruin, melancholy, vastness, silence after something enormous fell. NOT clean medieval fantasy, NOT cartoonish, NOT anime.
+Rendering: stylized hand-painted 2D illustration, rich painterly brushwork, atmospheric mist, crisp monumental silhouettes. No photorealism, no 3D render look, no pixel art.
+Palette: pale grey-green weathered stone, bone white, dry pale grass, cold overcast greys, faint worn gold dust, and a delicate spectral-teal accent only on tiny fading footprints.
+Lighting: soft overcast daylight filtering through high pale clouds from the upper left.
+
+SCENE: A vast silent valley under pale overcast skies where the weathered stone heads and hands of fallen colossi lie half-buried in dry pale grass, tiny spectral-teal footprints fading across a broken stone arm, distant mist and wind sweeping across the horizon. Melancholic, monumental, painterly brushwork. No text, no title, no logo, no borders, no watermark.
 ```
 
 ---
@@ -237,7 +305,7 @@ Massive stone beast collapsing heavily onto rock floor, outer stone shell cracki
 ---
 
 ### 2.2 Demais blocos de efeitos do Vale (já escritos em `prompts_audio.md`)
-Os prompts completos abaixo já existem em [`docs/05_ai_handoffs/prompts_audio.md`](prompts_audio.md) (linhas 852–1030), prontos para geração:
+Os prompts completos abaixo já existem em [prompts_audio.md (no GitHub)](https://github.com/Gabriel-Rdrgs/ecos-do-abismo/blob/master/docs/05_ai_handoffs/prompts_audio.md) (linhas 852–1030), prontos para geração:
 - `[ ]` **Passada e pedras (`VP1`–`VP6`):** pegada, tremor, passo, esteira, pedra rolando, pedra quebrando.
 - `[ ]` **Gralha de Cal (`VG1`–`VG4`):** voz, aviso mergulho, mergulho, morte.
 - `[ ]` **Carniceiro de Pedra (`VC1`–`VC6`):** aviso, mordida, rosnado, terceira mordida, dano, morte.
@@ -263,7 +331,7 @@ Mood: melancholy, ancient grandeur, tragic speed, NOT heroic fantasy, NOT electr
 
 ### 3.2 Sugestão de Som Guardado (`audio_bible.md` §2.4)
 Antes de gerar som novo para o **despertar do olho do Titã** na C5 (quando o Veloz para), temos na reserva:
-- **`assets/source/audio_ia/efeitos/reserva/S3_ability_get_v2_reserva.wav`** (15 s: inspiração curta, baque sub-grave enorme em 1,0 s e coro/vidro crescendo até 13 s). Ele encaixa perfeitamente no momento em que o Titã abre o olho! Me avise se aprova usar este som quando montarmos o Titã.
+- **`S3_ability_get_v2_reserva.wav`** — [Ver no GitHub](https://github.com/Gabriel-Rdrgs/ecos-do-abismo/blob/master/assets/source/audio_ia/efeitos/reserva/S3_ability_get_v2_reserva.wav) (15 s: inspiração curta, baque sub-grave enorme em 1,0 s e coro/vidro crescendo até 13 s). Ele encaixa perfeitamente no momento em que o Titã abre o olho!
 
 ---
 
