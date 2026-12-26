@@ -132,7 +132,7 @@ func _run() -> void:
 	var pool_now := {}
 	for i in 12:
 		pool_now[elowen.call("next")] = true
-	check(not pool_now.has("elowen_pedido_frasco"), "Elowen: o pedido do frasco fica fora da roda até o Pântano existir")
+	check(pool_now.has("elowen_pedido_frasco"), "Elowen: com o Pântano aberto, o pedido do frasco entra na roda")
 	check(not empty_flask.call("owned_by_flags"), "sem o pedido, nada de frasco")
 	gm.call("set_flag", "elowen_pedido_frasco") # como se a conversa do pedido tivesse sido ouvida
 	check(empty_flask.call("owned_by_flags") and not full_flask.call("owned_by_flags"), "o pedido dá o Frasco de Cristal (vazio)")

@@ -12,7 +12,12 @@ script = ExtResource("2_phase")
 requires = PackedStringArray("elowen_conversa_1", "elowen_conversa_2", "elowen_conversa_3", "elowen_pergaminho_dardo_errante")
 talks = PackedStringArray("elowen_fase1_1", "elowen_fase1_2")
 
+[sub_resource type="Resource" id="Phase_pedido"]
+script = ExtResource("2_phase")
+requires = PackedStringArray("elowen_fase1_1", "elowen_fase1_2")
+talks = PackedStringArray("elowen_pedido_frasco")
+
 [resource]
 script = ExtResource("1_talks")
 npc_id = "elowen"
-phases = Array[ExtResource("2_phase")]([SubResource("Phase_encontro"), SubResource("Phase_aprofundamento")])
+phases = Array[ExtResource("2_phase")]([SubResource("Phase_encontro"), SubResource("Phase_aprofundamento"), SubResource("Phase_pedido")])

@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Script" path="res://scripts/systems/item_data.gd" id="1_item"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/pantano/caderno_do_ivo.png" id="2_icon"]
+
+[resource]
+script = ExtResource("1_item")
+id = "caderno_do_ivo"
+display_name = "Caderno do Ivo"
+icon = ExtResource("2_icon")
+description = "Um caderno antigo, com a letra do Ivo. Leve até ele, na Torre."
+lore = "As contas estão riscadas. Embaixo de cada risco, o mesmo erro de novo."
+category = 1
+owned_flag = "caderno_do_ivo"

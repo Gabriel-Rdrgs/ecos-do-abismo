@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="NpcTalks" format=3]
+
+[ext_resource type="Script" path="res://scripts/systems/npc_talks.gd" id="1_talks"]
+[ext_resource type="Script" path="res://scripts/systems/talk_phase.gd" id="2_phase"]
+
+[sub_resource type="Resource" id="Phase_encontro"]
+script = ExtResource("2_phase")
+talks = PackedStringArray("ivo_conversa_1", "ivo_conversa_2")
+
+[sub_resource type="Resource" id="Phase_caderno"]
+script = ExtResource("2_phase")
+requires = PackedStringArray("ivo_caderno_do_ivo")
+talks = PackedStringArray("ivo_depois")
+replaces_previous = true
+
+[resource]
+script = ExtResource("1_talks")
+npc_id = "ivo"
+phases = Array[ExtResource("2_phase")]([SubResource("Phase_encontro"), SubResource("Phase_caderno")])

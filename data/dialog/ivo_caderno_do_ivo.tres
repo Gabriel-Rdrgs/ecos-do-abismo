@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="DialogData" format=3]
+
+[ext_resource type="Script" path="res://scripts/systems/dialog_data.gd" id="1_dialog"]
+
+[resource]
+script = ExtResource("1_dialog")
+id = "ivo_caderno_do_ivo"
+speaker = "Ivo"
+lines = PackedStringArray("Esta letra é minha. Eu não lembro de ter escrito isto.", "Aqui eu errei a conta. Aqui de novo. Aqui eu risquei e errei outra vez.", "Hoje eu errei um erro que não está em nenhuma destas páginas.", "> Ivo leu o próprio caderno.")
