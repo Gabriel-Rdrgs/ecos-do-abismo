@@ -145,6 +145,8 @@ func _run() -> void:
 	# Último Eco 1 na cova: só aparece depois de vencer o Rei (quando a névoa permanente some)
 	last_echo("pantano_cova", -1)
 	room.get_node("Items/UltimoEco1").set("needs_flag", "pantano_respiracao_parada")
+	# véu e silêncio da parede falsa (o Fragmento fica no nicho da esquerda)
+	room.get_node("ParedeRachada1").set("secret_rect", Rect2i(-5, 10, 4, 4))
 	_props([["pantano_juncos", 3, 14], ["pantano_cogumelos", 11, 14], ["pantano_livros", 21, 14],
 		["pantano_juncos", 34, 14, true], ["pantano_juncos", 51, 14], ["pantano_cogumelos", 61, 14]])
 	finish_room("pantano_06_brejo.tscn", 72)
@@ -168,8 +170,9 @@ func _run() -> void:
 	calamo.set("area", "pantano")
 	calamo.set("unlock_flag", "calamo_pantano_encontrado")
 	calamo.set("shop_id", "calamo_pantano")
-	_props([["pantano_juncos", 1, 16], ["pantano_livros", 13, 16], ["pantano_cogumelos", 20, 16],
-		["pantano_juncos", 36, 16, true], ["pantano_cogumelos", 62, 16], ["pantano_juncos", 69, 16, true]])
+	# cols. 20 e 36 ficam em cima das pedras (topo na linha 15); o resto, na margem (linha 16)
+	_props([["pantano_juncos", 1, 16], ["pantano_livros", 13, 16], ["pantano_cogumelos", 20, 15],
+		["pantano_juncos", 36, 15, true], ["pantano_cogumelos", 62, 16], ["pantano_juncos", 69, 16, true]])
 	finish_room("pantano_07_lagoa.tscn", 72)
 
 	# M9. Canal Velho: passarelas em zigue-zague (Folhas Soltas no meio), túnel da grade (Cidade Afundada, fechada)
@@ -186,8 +189,10 @@ func _run() -> void:
 	var k9: Vector2i = cells_of("k")[0]
 	_prop("pantano_casa_canaleiro", k9.x, k9.y + 1, true)
 	_prop("pantano_grade", -5.2, 28, false)
-	_props([["pantano_cogumelos", 6, 34], ["pantano_juncos", 12, 34], ["pantano_livros", 20, 34],
-		["pantano_juncos", 27, 34, true]])
+	# o chão pisável do fundo é a linha 33; a 34 já é miolo e enterrava as peças
+	_props([["pantano_cogumelos", 6, 33], ["pantano_juncos", 12, 33], ["pantano_livros", 20, 33],
+		["pantano_juncos", 27, 33, true]])
+	room.get_node("ParedeRachada1").set("secret_rect", Rect2i(-5, 29, 4, 4))
 	finish_room("pantano_09_canal.tscn", 32)
 
 	# M8. Trono dos Esporos: arena do Rei dos Esporos (chefe). Antessala curta, portão da arena nas col. 52–53,
@@ -303,6 +308,9 @@ func finish_room(file: String, w: int) -> void:
 	var rows := _row_range()
 	var top := fy(rows.x + 6) - 16.0
 	var bottom := fy(rows.y - 3.5)
+	# a cova da M6 fica abaixo do chão principal; sem isto a câmera corta o Último Eco
+	if file == "pantano_06_brejo.tscn":
+		bottom = maxf(bottom, 571.0)
 	var spores := CPUParticles2D.new()
 	spores.name = "Esporos"
 	spores.set_script(load("res://scripts/world/pantano_spores.gd"))

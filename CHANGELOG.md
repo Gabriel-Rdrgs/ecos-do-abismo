@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+### Pântano: câmera da cova, Sapo fora do toco, peças no chão e véu das paredes falsas (26/12)
+- **M6:** a câmera desce até a cova (`limit_bottom` 571); o Sapo do toco de espera foi para o chão (col. 30); a parede falsa do Fragmento ganhou `secret_rect`.
+- **M7 e M9:** cogumelos e juncos que estavam 34 px dentro da pedra voltaram ao topo do chão.
+- **M9:** a parede falsa da Âncora escondida ganhou `secret_rect` (véu e silêncio).
+- **Teste:** `tests/pantano_rooms_check.gd` (0 falhas).
+
 ### Vale dos Colossos: sons do Sedento (`Z1–Z8`) e música do Colosso Veloz (`M8`) (26/12)
 - **Sons definitivos do Sedento (`assets/audio/sfx/ia_sedento_*.wav`):** normalizados os 8 efeitos `Z1–Z8` (mono 44,1 kHz; `Z5` aparado em 0,65 s para o aviso de farejar e `Z6` normalizado para igualar o volume) e ligados em `AudioManager.SOUNDS` (`sedento_warn`, `sedento_mordida`, `sedento_bote_warn`, `sedento_bote`, `sedento_farejar_warn`, `sedento_lamber`, `sedento_cura`, `sedento_morte`).
 - **Música do Eco do Colosso Veloz (`M8`, 128 BPM):** cortada em duas fases com laço em compasso inteiro por `tools/audio/build_music.py` (`veloz_fase1.ogg` 71,25 s, laço em 18,75 s; `veloz_fase2.ogg` 75,02 s a partir da entrada intensa em 78,75 s) + versão completa em `assets/audio/music/extras/veloz.ogg`, ligada em `AudioManager.MUSIC` (`veloz_1` / `veloz_2`) e na cena `scenes/enemy/vale_veloz.tscn` (`bar_seconds = 1,875`).
