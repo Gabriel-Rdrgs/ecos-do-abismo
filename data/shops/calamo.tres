@@ -17,6 +17,13 @@ item_id = "mapa_cavernas"
 price = 215
 required_flag = "calamo_cavernas_saiu"
 
+[sub_resource type="Resource" id="Item_mapa_vale"]
+script = ExtResource("2_item")
+kind = 2
+item_id = "mapa_vale"
+price = 230
+required_flag = "calamo_vale_saiu"
+
 [sub_resource type="Resource" id="Item_promessa"]
 script = ExtResource("2_item")
 item_id = "promessa_do_parry"
@@ -28,7 +35,7 @@ shop_lore = "Achei no chão, entre dois mortos que não se feriram. Desenhei o l
 script = ExtResource("1_shop")
 id = "calamo"
 keeper_name = "Cálamo"
-stock = Array[ExtResource("2_item")]([SubResource("Item_mapa_vila"), SubResource("Item_mapa_cavernas"), SubResource("Item_promessa")])
+stock = Array[ExtResource("2_item")]([SubResource("Item_mapa_vila"), SubResource("Item_mapa_cavernas"), SubResource("Item_mapa_vale"), SubResource("Item_promessa")])
 greeting = "Rascunhei até onde a perna deu. Se o papel ajudar, é seu por um pouco de Eco."
 bought_line = "Tome cuidado com as dobras. E com o que eu não desenhei."
 poor_line = "O papel está caro lá em cima. Volte quando juntar um pouco mais de Eco."

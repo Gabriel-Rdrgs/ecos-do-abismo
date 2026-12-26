@@ -77,12 +77,14 @@ func _run() -> void:
 	deco("deco_anel.png", mx(31), fy(14))
 	deco("deco_marco.png", mx(15), fy(14))
 	deco("deco_migalhas.png", mx(54), fy(14))
+	calamo_paper("vale", 30, 14) # o rastro do Cálamo começa na C2 e entra na C3
+	calamo_paper("vale", 12, 14)
 	finish("vale_02_braco.tscn", 96, fy(-5), fy(19.5))
 
 	# C3. Peito Aberto: o esterno (chão 12) partido no meio. Cai-se dentro do peito: o primeiro Seguidor, com chão livre para
 	#     correr até a parede, e no fundo o Veio de Âmbar, que é o Cerco das costelas (col. 56-83). Sobe-se pelas vigas da
 	#     esquerda e solta-se a costela, que vira ponte. A porta da esquerda dá na C4.
-	#     Falta: o Cálamo (67, 5), a Escuta (47, 21) e o Último Eco (28, 5).
+	#     Cálamo na costela alta (67, 6); faltam a Escuta (47, 21) e o Último Eco (28, 5).
 	begin_room("Vale03Peito", "03_peito.txt")
 	open_sky(8, 23, -6, 0)
 	open_sky(32, 61, -6, 0)
@@ -98,6 +100,11 @@ func _run() -> void:
 	chest(0, 83, 14, 22)
 	rib_bridge(37, 12, 40, 53)
 	siege()
+	calamo_paper("vale", 86, 12)
+	var calamo_c3 := inst("res://scenes/npc/calamo.tscn", room, "Calamo", Vector2(mx(67), fy(6)))
+	calamo_c3.set("area", "vale")
+	calamo_c3.set("unlock_flag", "calamo_vale_encontrado")
+	calamo_c3.set("shop_id", "calamo_vale")
 	grass(5, 22, 12, 1)
 	grass(26, 36, 12, 2, 20.0)
 	grass(66, 74, 12, 3, 14.0)

@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+### Vale dos Colossos: Cálamo (C3), rastro de folhas (C2) e Mapa do Vale (26/12)
+- **Cálamo na C3 e rastro de folhas (`build_vale.gd`):** folhas do Cálamo (`CalamoPaper`) espalhadas na C2 (`col. 30 e 12`) e entrada da C3 (`col. 86`), levando até o **Cálamo** sentado na costela alta da C3 (`col. 67, linha 6`).
+- **Loja, item e bilhetes:** criados `data/items/mapa_vale.tres`, `data/shops/calamo_vale.tres` (160 Eco no Vale; fallback de 230 Eco na banca do Santuário e demais lojas após `calamo_vale_saiu`), `bilhete_vale.tres` e `bilhete_banca_vale.tres`.
+- **Mapa do mundo com o Vale (`CartographerMaps`, `CalamoRoute`, `MapPanel`, `build_world_map.gd`):** todas as 7 salas do Vale agora entram em `data/world_map.tres` (35 salas no total, sem sobreposições; poço longo `C6 ↔ C1` tratado em `LONG_SHAFTS`), com cor e nome próprios na aba Mapa, 6 anotações do Cálamo e a pista do Veloz (`C4`) oculta até ser visitada.
+- **Testes:** `tests/vale_calamo_check.gd` e `tests/world_map_check.gd`.
+
 ### Vale dos Colossos: arte da Investida com Machado e Lâminas (`VW1–VW2`) (26/12)
 - **Tiras integradas (`tools/levels/vale/processar_investida.py`):** as artes da Investida do **Machado de Ásper** (`ecovagante_machado_investida_tira.jpg`) e das **Lâminas Gêmeas** (`ecovagante_laminas_investida_tira.jpg`) foram recortadas e inseridas na linha 22 de `ecovagante_machado_sheet.png` e `ecovagante_laminas_sheet.png` (`sheet_rows = 23` nos `.tres` das duas armas). Agora todas as três armas têm a animação própria de carga, corrida e freada na Investida.
 - **Testes:** `tests/weapon_check.gd` e `tests/laminas_check.gd`.

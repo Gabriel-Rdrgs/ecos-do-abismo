@@ -58,6 +58,19 @@ const MAPS: Dictionary = {
 			{"scene": "res://scenes/world/cavernas/cavernas_06_espelhos.tscn", "at": Vector2(18, 22), "text": "Não olhe tempo demais para o cristal.\nEle devolve o que você esqueceu."},
 		],
 	},
+	"vale": {
+		"flag": "mapa_vale",
+		# não entrou na pista do Eco do Colosso Veloz
+		"skip": ["res://scenes/world/vale/vale_04_leito.tscn"],
+		"notes": [
+			{"scene": "res://scenes/world/vale/vale_01_pe.tscn", "at": Vector2(18, 4), "text": "Céu aberto. Vento seco.\nO chão inteiro tem o formato de um pé."},
+			{"scene": "res://scenes/world/vale/vale_02_braco.tscn", "at": Vector2(22, 4), "text": "A mão na ponta do braço está fechada.\nAlguém bateu lá de dentro."},
+			{"scene": "res://scenes/world/vale/vale_03_peito.tscn", "at": Vector2(56, 3), "text": "Medi este lugar três vezes.\nDeu três tamanhos."},
+			{"scene": "res://scenes/world/vale/vale_05_rosto.tscn", "at": Vector2(12, 18), "text": "Um velho limpa o rosto a cinzel.\nNinguém avisou a ele que a pedra é morna."},
+			{"scene": "res://scenes/world/vale/vale_06_ombro.tscn", "at": Vector2(36, 4), "text": "O capim deita antes do vento chegar.\nEscute o chão."},
+			{"scene": "res://scenes/world/vale/vale_07_mirante.tscn", "at": Vector2(24, 3), "text": "Daqui se vê a Torre do Sino.\nO mundo é menor do que parecia lá embaixo."},
+		],
+	},
 }
 
 ## A sala aparece no mapa comprado (sem ter sido visitada)?

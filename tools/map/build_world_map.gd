@@ -11,7 +11,7 @@ extends SceneTree
 ## No fim confere: toda porta encaixa (erro em px) e nenhuma sala fica por cima de outra.
 
 const AREAS := ["res://scenes/world/ruinas/", "res://scenes/world/santuario/", "res://scenes/world/vila/",
-		"res://scenes/world/cavernas/"]
+		"res://scenes/world/cavernas/", "res://scenes/world/vale/"]
 const FIRST := "res://scenes/world/ruinas/ruinas_00_leito.tscn"
 const SOLID_ATLAS := Vector2i(0, 0)
 const PLATFORM_ATLAS := Vector2i(1, 0)
@@ -218,6 +218,16 @@ func _target_origin(rooms: Dictionary, from: String, from_origin: Vector2, exit:
 		_:
 			return from_origin + Vector2(p.x - q.x, a.position.y - b.end.y)
 
+## Poços verticais longos que ligam o alto e a base de uma área (ex.: a laje do Ombro C6 cai até o Pé C1
+## pelo corpo do Colosso): não forçam as duas salas a encostar na vertical.
+const LONG_SHAFTS := {
+	"vale_06_ombro.tscn->vale_01_pe.tscn": true,
+	"vale_01_pe.tscn->vale_06_ombro.tscn": true,
+}
+
+static func _is_long_shaft(from: String, to: String) -> bool:
+	return LONG_SHAFTS.has("%s->%s" % [from.get_file(), to.get_file()])
+
 func _place(rooms: Dictionary) -> Dictionary:
 	var origins: Dictionary = {FIRST: Vector2.ZERO}
 	var queue: Array[String] = [FIRST]
@@ -225,7 +235,7 @@ func _place(rooms: Dictionary) -> Dictionary:
 		var scene: String = queue.pop_front()
 		for exit: Dictionary in rooms[scene]["exits"]:
 			var target: String = exit["target"]
-			if origins.has(target) or not rooms.has(target):
+			if origins.has(target) or not rooms.has(target) or _is_long_shaft(scene, target):
 				continue
 			var origin: Variant = _target_origin(rooms, scene, origins[scene], exit)
 			if origin == null:
@@ -237,7 +247,7 @@ func _place(rooms: Dictionary) -> Dictionary:
 func _check(rooms: Dictionary, origins: Dictionary) -> void:
 	for scene: String in origins:
 		for exit: Dictionary in rooms[scene]["exits"]:
-			if not origins.has(exit["target"]):
+			if not origins.has(exit["target"]) or _is_long_shaft(scene, exit["target"]):
 				continue
 			var expected: Variant = _target_origin(rooms, scene, origins[scene], exit)
 			if expected != null and (expected as Vector2).distance_to(origins[exit["target"]]) > 1.0:

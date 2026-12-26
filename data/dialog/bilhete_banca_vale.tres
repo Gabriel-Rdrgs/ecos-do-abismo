@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="DialogData" format=3]
+
+[ext_resource type="Script" path="res://scripts/systems/dialog_data.gd" id="1_dialog"]
+
+[resource]
+script = ExtResource("1_dialog")
+id = "bilhete_banca_vale"
+speaker = "Bilhete do Cálamo"
+lines = PackedStringArray("Subi para o Vale dos Colossos. O céu lá em cima é aberto, e eu precisava ver longe pelo menos uma vez.", "Se achar folhas soltas perto do cotovelo de pedra, são minhas.")

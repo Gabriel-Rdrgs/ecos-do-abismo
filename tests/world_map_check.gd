@@ -146,4 +146,4 @@ func _check_marks(gm: Node, map: Node) -> void:
 	for r: Dictionary in data.get("rooms"):
 		for a: Dictionary in r["anchors"]:
 			secret += int(a["secret"])
-	check(secret == 1, "a Âncora escondida da Capela não é entregue pelo mapa")
+	check(secret == 2, "as Âncoras escondidas (Capela e ouvido da C5) não são entregues pelo mapa")
