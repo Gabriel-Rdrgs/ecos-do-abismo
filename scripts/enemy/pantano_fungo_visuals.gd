@@ -17,20 +17,20 @@ func _pick() -> Array:
 	var f := enemy as PantanoFungo
 	match state:
 		S.WINDUP:
-			return ["windup", 0 if state_time < f.windup_time * 0.35 else 1]
+			return ["windup", spread("windup", state_time, f.windup_time), false]
 		S.SPIT:
-			return ["spit", spread("spit", state_time, f.spit_time)]
+			return ["spit", spread("spit", state_time, f.spit_time), false]
 		S.CLOSING:
-			return ["close", spread("close", state_time, f.close_time)]
+			return ["close", spread("close", state_time, f.close_time), false]
 		S.CLOSED:
-			return ["close", 1]
+			return ["close", 1, false]
 		S.OPENING:
-			return ["close", 1 - spread("close", state_time, f.open_time)]
-	return ["idle", loop("idle", time, 4.0)]
+			return ["close", 1.0 - spread("close", state_time, f.open_time), false]
+	return ["idle", loop("idle", time, 4.0), true]
 
-func stun_frame(t: float) -> int:
+func stun_frame(t: float) -> float:
 	var i := super.stun_frame(t)
-	if i >= 2:
+	if i >= 2.0:
 		draw_rotation = sin(t * 6.0) * 0.08 # a tira balança pouco: o jogo inclina o sprite
 	return i
 

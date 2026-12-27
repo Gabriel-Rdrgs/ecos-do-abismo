@@ -46,56 +46,55 @@ func can_flinch() -> bool:
 
 func _pick() -> Array:
 	if _boss == null:
-		return ["seated_idle", 0]
+		return ["seated_idle", 0, false]
 	match _boss.ai_state:
 		PantanoRei.AiState.DORMANT, PantanoRei.AiState.IDLE:
 			if not _boss.in_phase2:
-				return ["seated_idle", _loop("seated_idle", 3.5)]
+				return ["seated_idle", _loop("seated_idle", 3.5), true]
 			if absf(_boss.velocity.x) > 4.0:
-				return ["walk", _loop("walk", 5.0)]
-			return ["stand_idle", _loop("stand_idle", 4.0)]
+				return ["walk", _loop("walk", 5.0), true]
+			return ["stand_idle", _loop("stand_idle", 4.0), true]
 		PantanoRei.AiState.RAIN_WINDUP:
-			return ["swell", _loop("swell", 4.0)]
+			return ["swell", _loop("swell", 4.0), true]
 		PantanoRei.AiState.RAIN_CAST:
-			return ["rain", once("rain", _state_t, 7.0)]
+			return ["rain", once("rain", _state_t, 7.0), false]
 		PantanoRei.AiState.TEAL_WINDUP, PantanoRei.AiState.TEAL_CAST:
-			return ["teal", once("teal", _state_t, 6.0)]
+			return ["teal", once("teal", _state_t, 6.0), false]
 		PantanoRei.AiState.BREATH_INHALE:
-			return ["inhale", _loop("inhale", 4.0)]
+			return ["inhale", _loop("inhale", 4.0), true]
 		PantanoRei.AiState.BREATH_EXHALE:
-			return ["exhale", _loop("exhale", 5.0)]
+			return ["exhale", _loop("exhale", 5.0), true]
 		PantanoRei.AiState.ROOT_HOLD, PantanoRei.AiState.ROOT_FLASH, PantanoRei.AiState.ROOT_STRIKE:
-			return ["root_call", _loop("root_call", 5.0)]
+			return ["root_call", _loop("root_call", 5.0), true]
 		PantanoRei.AiState.SHAKE_WINDUP, PantanoRei.AiState.SHAKE:
-			return ["shake", _loop("shake", 8.0)]
+			return ["shake", _loop("shake", 8.0), true]
 		PantanoRei.AiState.PHASE_CHANGE:
-			return ["rise", once("rise", _state_t, 2.2)]
+			return ["rise", once("rise", _state_t, 2.2), false]
 		PantanoRei.AiState.SCEPTER_HOLD, PantanoRei.AiState.SCEPTER_FLASH:
-			return ["scepter_raise", once("scepter_raise", _state_t, 4.0)]
+			return ["scepter_raise", once("scepter_raise", _state_t, 4.0), false]
 		PantanoRei.AiState.SCEPTER_STRIKE:
-			return ["scepter_strike", once("scepter_strike", _state_t, 12.0)]
+			return ["scepter_strike", once("scepter_strike", _state_t, 12.0), false]
 		PantanoRei.AiState.STOMP_WINDUP:
-			return ["stomp_windup", once("stomp_windup", _state_t, 5.0)]
+			return ["stomp_windup", once("stomp_windup", _state_t, 5.0), false]
 		PantanoRei.AiState.STOMP_IMPACT, PantanoRei.AiState.STOMP_RECOVER:
-			return ["stomp", once("stomp", _state_t, 8.0)]
+			return ["stomp", once("stomp", _state_t, 8.0), false]
 		PantanoRei.AiState.JUMP_WINDUP, PantanoRei.AiState.JUMP_AIR:
-			return ["jump", once("jump", _state_t, 7.0)]
-	return ["seated_idle", 0]
+			return ["jump", once("jump", _state_t, 7.0), false]
+	return ["seated_idle", 0, false]
 
-func _loop(anim: String, fps: float) -> int:
-	var n := frames(anim)
-	return 0 if n <= 0 else int(floor(_state_t * fps)) % n
+func _loop(anim: String, fps: float) -> float:
+	return loop(anim, _state_t, fps)
 
 func _draw_effects() -> void:
 	if _boss == null:
 		return
 	match _boss.ai_state:
 		PantanoRei.AiState.RAIN_WINDUP, PantanoRei.AiState.SHAKE_WINDUP, PantanoRei.AiState.STOMP_WINDUP, PantanoRei.AiState.JUMP_WINDUP:
-			draw_circle(Vector2(0.0, -82.0), 14.0, Color(ORANGE.r, ORANGE.g, ORANGE.b, 0.55))
+			glow(Vector2(0.0, -82.0), 18.0, ORANGE, 1.3)
 		PantanoRei.AiState.TEAL_WINDUP, PantanoRei.AiState.SCEPTER_HOLD:
-			draw_circle(Vector2(0.0, -82.0), 14.0, Color(TEAL.r, TEAL.g, TEAL.b, 0.6))
+			glow(Vector2(0.0, -82.0), 18.0, TEAL, 1.4)
 		PantanoRei.AiState.SCEPTER_FLASH:
-			draw_circle(Vector2(0.0, -82.0), 20.0, WHITE)
+			glow(Vector2(0.0, -82.0), 22.0, WHITE, 1.8)
 	if _boss.root_warning or _boss.root_flashing or _boss.root_active:
 		_draw_root(to_local(_boss.root_pos))
 	if _boss.wave_active:

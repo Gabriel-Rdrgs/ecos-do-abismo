@@ -13,6 +13,8 @@ const LIFT := Vector2(0, -5)
 const DIVE_ART_ANGLE := PI / 4.0
 const EDGE := Color(0.85, 1.0, 0.96)
 
+var _dive_rot: float = 0.0
+
 func _init() -> void:
 	sheet_id = "folhas"
 
@@ -24,23 +26,28 @@ func _pick() -> Array:
 	draw_offset = LIFT
 	match state:
 		S.SLEEP:
-			return ["sleep", 1 if fmod(time + leaf.slot * 1.3, 3.0) > 2.4 else 0]
+			var wake := fposmod(time + leaf.slot * 1.3, 3.0)
+			var lift := 0.0 if wake < 2.2 else clampf((wake - 2.2) / 0.35, 0.0, 1.0)
+			return ["sleep", lift, false]
 		S.WAKE, S.RISE:
-			return ["fly", loop("fly", state_time, 8.0)]
+			return ["fly", loop("fly", state_time, 8.0), true]
 		S.HOVER:
-			return ["fly", loop("fly", time + leaf.slot * 0.2, 6.0)]
+			return ["fly", loop("fly", time + leaf.slot * 0.2, 6.0), true]
 		S.TREMBLE:
-			draw_offset = LIFT + Vector2(sin(state_time * 90.0) * 1.2, 0)
-			return ["dive", int(state_time * 20.0) % 2]
+			draw_offset = LIFT + Vector2(sin(state_time * 26.0) * 1.5, sin(state_time * 18.0) * 0.7)
+			var flap := fposmod(state_time * 6.0, 2.0)
+			return ["dive", flap if flap <= 1.0 else 2.0 - flap, false]
 		S.DIVE:
 			var d := leaf.dive_direction
-			draw_rotation = Vector2(absf(d.x), d.y).angle() - DIVE_ART_ANGLE
-			return ["dive", 2]
+			var want := Vector2(absf(d.x), d.y).angle() - DIVE_ART_ANGLE
+			_dive_rot = lerp_angle(_dive_rot, want, 0.28)
+			draw_rotation = _dive_rot
+			return ["dive", 2, false]
 		S.SLIDE:
-			return ["sleep", 0]
+			return ["sleep", 0, false]
 		S.SETTLE:
-			return ["fly", 1]
-	return ["fly", 0]
+			return ["fly", loop("fly", time + leaf.slot * 0.2, 5.0), true]
+	return ["fly", 0, false]
 
 func _draw_effects() -> void:
 	if state == S.TREMBLE:

@@ -150,7 +150,8 @@ func _ai_process(delta: float) -> void:
 		_face_target()
 		var dx := target.global_position.x - global_position.x
 		var speed := walk_speed_p3 if in_phase3 else walk_speed
-		velocity.x = signf(dx) * speed if absf(dx) > 48.0 else 0.0
+		var want := signf(dx) * speed if absf(dx) > 48.0 else 0.0
+		velocity.x = move_toward(velocity.x, want, 420.0 * delta)
 	elif ai_state == AiState.JUMP_AIR:
 		velocity.x = clampf((_jump_target_x - global_position.x) * 3.5, -280.0, 280.0)
 		if is_on_floor() and velocity.y >= 0.0:
@@ -159,7 +160,7 @@ func _ai_process(delta: float) -> void:
 			_set_state(AiState.STOMP_RECOVER, 1.0)
 			return
 	else:
-		velocity.x = 0.0
+		velocity.x = move_toward(velocity.x, 0.0, 420.0 * delta)
 
 	# Contadores reativos (sacudida na fase 1; salto até galeria na fase 2)
 	if target != null and ai_state == AiState.IDLE:

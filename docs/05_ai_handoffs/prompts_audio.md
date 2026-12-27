@@ -948,6 +948,18 @@ A young man murmuring to himself while reading, very low and fast, unintelligibl
 A young scholar collapsing: a short surprised breath, a heavy book falling flat on wet stone, an iron stylus clinking, a soft rustle of fungus spreading. No words, no music. 2 seconds.
 ```
 
+#### PA-U5. `PAU5_aluno_magia_aviso` · id `pantano_aluno_magia_aviso` · **0,5 s** · força 0,7
+Ainda provisório no jogo (usa o murmúrio). O livro acende antes da faísca.
+```
+A damp schoolbook opening and a thin glass note rising from the page, held and unresolved. No voice, no music. 0.5 seconds.
+```
+
+#### PA-U6. `PAU6_aluno_magia` · id `pantano_aluno_magia` · **0,4 s** · força 0,7
+Ainda provisório no jogo (usa a página da Primeira).
+```
+A small spark of pale light leaving a book: a short paper flick and a soft glassy whoosh. No voice, no music. 0.4 seconds.
+```
+
 ### PA-L. Folhas Soltas (farfalhar ao acordar; tremor 0,4 s antes do mergulho)
 
 #### PA-L1. `PAL1_folhas_farfalhar` · id `pantano_folhas_farfalhar` · **0,8 s** · força 0,7

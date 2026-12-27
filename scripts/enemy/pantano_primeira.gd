@@ -133,7 +133,7 @@ func _ai_process(delta: float) -> void:
 			if _blocked(_walk_dir) or absf(global_position.x + _walk_dir * 4.0 - _home.x) > leash:
 				_walk_dir = -_walk_dir
 			set_facing(_walk_dir)
-			velocity.x = walk_speed * _walk_dir
+			_ease_x(walk_speed * float(_walk_dir), delta)
 		AiState.CHASE:
 			if not _sees_target():
 				_set_state(AiState.PATROL)
@@ -142,17 +142,17 @@ func _ai_process(delta: float) -> void:
 			set_facing(1 if to.x > 0.0 else -1)
 			var dist := absf(to.x)
 			if dist <= ruler_range:
-				_attack(AiState.RULER_WINDUP)
+				_attack(AiState.RULER_WINDUP, delta)
 			elif dist >= page_min_range:
-				_attack(AiState.PAGE_WINDUP)
+				_attack(AiState.PAGE_WINDUP, delta)
 			elif dist <= charge_distance + ruler_range and not _blocked(facing_direction):
-				_attack(AiState.CHARGE_WINDUP)
+				_attack(AiState.CHARGE_WINDUP, delta)
 			elif _blocked(facing_direction) or absf(global_position.x + facing_direction * 4.0 - _home.x) > leash:
-				velocity.x = 0.0
+				_ease_x(0.0, delta)
 				if dist > ruler_range:
-					_attack(AiState.PAGE_WINDUP)
+					_attack(AiState.PAGE_WINDUP, delta)
 			else:
-				velocity.x = chase_speed * facing_direction
+				_ease_x(chase_speed * float(facing_direction), delta)
 		AiState.CHARGE:
 			var step := charge_speed * delta
 			if _charge_left <= 0.0 or _blocked(facing_direction):
@@ -161,7 +161,11 @@ func _ai_process(delta: float) -> void:
 			_charge_left -= step
 			velocity.x = charge_speed * facing_direction
 		_:
-			velocity.x = 0.0
+			_ease_x(0.0, delta)
+
+## O passo entra e sai com inércia. O avanço com o livro continua seco: é o golpe.
+func _ease_x(want: float, delta: float) -> void:
+	velocity.x = move_toward(velocity.x, want, 520.0 * delta)
 
 ## Parede na frente ou buraco no próximo passo.
 func _blocked(dir: int) -> bool:
@@ -172,8 +176,8 @@ func _blocked(dir: int) -> bool:
 	return wall_ray.is_colliding() or (is_on_floor() and not ledge_ray.is_colliding())
 
 ## Começa um golpe pelo aviso (sem o livro, o aviso dura `clumsy_extra` s a mais).
-func _attack(windup: AiState) -> void:
-	velocity.x = 0.0
+func _attack(windup: AiState, delta: float) -> void:
+	_ease_x(0.0, delta)
 	var time: float = { AiState.RULER_WINDUP: ruler_windup, AiState.PAGE_WINDUP: page_windup,
 		AiState.CHARGE_WINDUP: charge_windup }[windup]
 	_start(windup, time + (0.0 if has_book else clumsy_extra))

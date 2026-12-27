@@ -2,6 +2,14 @@
 
 ## [Unreleased]
 
+### Pântano: animações mais contínuas e a faísca do Aluno (27/12)
+- Fungo, Sapo, Aluno, Folhas, Primeira, Rei e Libélula misturam um quadro no seguinte. Quando a ação muda, a pose antiga some em 0,12 s enquanto a nova entra.
+- Aluno, Primeira e o Rei na fase 2 entram e saem do passo com inércia. O avanço da Primeira continua seco: é o golpe.
+- O aviso do Rei deixa o círculo chapado e vira o mesmo brilho dos outros. O agachar do Sapo também: fica o brilho no chão, sem a linha.
+- O tremor das Folhas ficou mais lento, e elas aceleram no ar, no mergulho e na volta ao chão. O desequilíbrio do Sapo balança mais devagar. As duas batidas do Aluno percorrem a tira inteira.
+- O Aluno, de longe, abre o livro (brilho teal, 0,5 s) e solta uma faísca de 61, com um rastro curto. Dá para aparar ou sair da linha. Perto, a lição da estocada continua igual. O aviso e o disparo ainda usam som provisório (prompts PA-U5 e PA-U6).
+- Teste: `pantano_enemies_check`.
+
 ### Pântano: a Libélula voa de verdade (27/12)
 - Sem ver o jogador, ela faz um oito em volta de onde nasceu, uns 128 px para cada lado, e nunca fica parada no ar. Vê o jogador de mais longe (até 320 px) e passa a circular acima dele.
 - A velocidade entra com inércia: o corpo inclina na direção do voo, o mergulho ganha velocidade aos poucos e, na morte, ela cai.

@@ -45,6 +45,7 @@ var _rest_point: Vector2
 var _settle_pending: bool = false
 var _from: Vector2
 var _goal: Vector2
+var _dive_age: float = 0.0
 
 func _ready() -> void:
 	super._ready()
@@ -114,17 +115,21 @@ func _ai_process(delta: float) -> void:
 			velocity = (want - global_position) / maxf(delta, 0.001)
 		AiState.HOVER:
 			if target == null or not is_instance_valid(target):
-				velocity = Vector2.ZERO
+				velocity = velocity.move_toward(Vector2.ZERO, 420.0 * delta)
 				return
 			var spot := target.global_position + Vector2(slot * slot_gap, -hover_height + sin(Time.get_ticks_msec() / 400.0 + slot) * 4.0)
-			velocity = (spot - global_position).limit_length(hover_speed)
+			var want := (spot - global_position).limit_length(hover_speed)
+			velocity = velocity.move_toward(want, 520.0 * delta)
 			set_facing(1 if target.global_position.x >= global_position.x else -1)
 		AiState.DIVE:
-			velocity = dive_direction * dive_speed
+			_dive_age += delta
+			var ramp := clampf(_dive_age / 0.1, 0.0, 1.0)
+			velocity = velocity.move_toward(dive_direction * dive_speed * ramp, 2400.0 * delta)
 			if get_slide_collision_count() > 0:
 				_end_dive()
 		AiState.SLIDE:
-			velocity = Vector2(dive_direction.x, 0).normalized() * slide_distance / slide_time
+			var slide := Vector2(dive_direction.x, 0).normalized() * slide_distance / slide_time
+			velocity = velocity.move_toward(slide, 900.0 * delta)
 		AiState.SETTLE:
 			var to := _rest_point - global_position
 			if to.length() < 3.0:
@@ -133,7 +138,8 @@ func _ai_process(delta: float) -> void:
 				collision_mask = 16
 				_set_state(AiState.SLEEP)
 			else:
-				velocity = to.normalized() * minf(settle_speed, to.length() / maxf(delta, 0.001))
+				var want := to.normalized() * minf(settle_speed, to.length() / maxf(delta, 0.001))
+				velocity = velocity.move_toward(want, 480.0 * delta)
 
 func _set_state(state: AiState) -> void:
 	if state == ai_state:
@@ -157,6 +163,7 @@ func _on_state_timer_timeout() -> void:
 				dive_direction = Vector2.DOWN
 			set_facing(1 if dive_direction.x >= 0.0 else -1)
 			attack_hitbox.monitoring = true
+			_dive_age = 0.0
 			_start(AiState.DIVE, max_dive_time)
 		AiState.DIVE:
 			_end_dive()

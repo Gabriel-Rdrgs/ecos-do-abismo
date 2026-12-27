@@ -29,31 +29,31 @@ func _pick() -> Array:
 	var sapo := enemy as PantanoSapo
 	match state:
 		S.CROUCH:
-			return ["crouch", spread("crouch", state_time, sapo.crouch_time * 0.6)]
+			return ["crouch", spread("crouch", state_time, sapo.crouch_time * 0.6), false]
 		S.JUMP:
-			if state_time < 0.08:
-				return ["jump", 0]
-			return ["jump", 1 if sapo.velocity.y < 0.0 else 2]
+			if state_time < 0.1:
+				return ["jump", state_time / 0.1, false]
+			var fall := clampf(inverse_lerp(-90.0, 90.0, sapo.velocity.y), 0.0, 1.0)
+			return ["jump", 1.0 + fall, false]
 		S.LAND:
-			return ["land", spread("land", state_time, sapo.land_time)]
+			return ["land", spread("land", state_time, sapo.land_time), false]
 		S.OFFBALANCE:
-			draw_offset = Vector2(sin(state_time * 40.0) * 1.0, 0)
-			return ["offbalance", 0 if state_time < sapo.offbalance_time * 0.6 else 1]
+			draw_offset = Vector2(sin(state_time * 16.0) * 1.4, 0)
+			return ["offbalance", spread("offbalance", state_time, sapo.offbalance_time), false]
 		S.SAC:
-			return ["sac", 0 if state_time < sapo.sac_time * 0.3 else 1]
+			return ["sac", spread("sac", state_time, sapo.sac_time), false]
 		S.TONGUE, S.GRAB:
-			return ["tongue", 2]
+			return ["tongue", 2, false]
 		S.STUCK:
-			return ["stuck", loop("stuck", time, 4.0)]
-	return ["idle", loop("idle", time, 3.0)]
+			return ["stuck", loop("stuck", time, 4.0), true]
+	return ["idle", loop("idle", time, 3.0), true]
 
 func _draw_effects() -> void:
 	var sapo := enemy as PantanoSapo
 	match state:
 		S.CROUCH:
 			var k := clampf(state_time / sapo.crouch_time, 0.0, 1.0)
-			draw_line(Vector2(-26, 0), Vector2(26, 0), Color(ORANGE, 0.3 + 0.5 * k), 2.0)
-			glow(Vector2(0, -2), 18.0 + 8.0 * k, ORANGE, 0.5 + k)
+			glow(Vector2(0, -2), 18.0 + 8.0 * k, ORANGE, 0.7 + k)
 		S.SAC:
 			var k := clampf(state_time / sapo.sac_time, 0.0, 1.0)
 			glow(SAC, 10.0 + 8.0 * k, ORANGE, 0.8 + k)

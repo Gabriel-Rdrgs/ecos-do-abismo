@@ -425,6 +425,10 @@ const SOUNDS: Dictionary = {
 	&"pantano_aluno_pagina": { "files": ["ia_pantano_primeira_pagina"], "volume": -8.0, "pitch": 0.06 },
 	&"pantano_aluno_voz": { "files": ["ia_pantano_aluno_voz"], "volume": -10.0, "pitch": 0.03 },
 	&"pantano_aluno_death": { "files": ["ia_pantano_aluno_death"], "volume": -3.0, "pitch": 0.02 },
+	# Provisório: o aviso usa o murmúrio, o disparo e o sumiço usam a página. Os sons próprios estão no prompt PA-U5/U6.
+	&"pantano_aluno_magia_aviso": { "files": ["ia_pantano_aluno_voz"], "volume": -6.0, "pitch": 0.04 },
+	&"pantano_aluno_magia": { "files": ["ia_pantano_primeira_pagina"], "volume": -5.0, "pitch": 0.08 },
+	&"pantano_aluno_magia_some": { "files": ["ia_pantano_primeira_pagina"], "volume": -14.0, "pitch": 0.1 },
 	&"pantano_folhas_farfalhar": { "files": ["ia_pantano_folhas_farfalhar"], "volume": -8.0, "pitch": 0.05, "gap": 0.1 },
 	&"pantano_folhas_tremor": { "files": ["ia_pantano_folhas_tremor"], "volume": -6.0, "pitch": 0.04, "gap": 0.04 },
 	&"pantano_folhas_mergulho": { "files": ["ia_pantano_folhas_farfalhar"], "volume": -7.0, "pitch": 0.1, "gap": 0.05 },

@@ -24,7 +24,7 @@ forte de um chefe; 0,5–0,7 golpes de apoio.
 |---|---|---|---|---|---|
 | **Fungo Cuspidor** | comum | 90 / 30 / 40 | cuspe **61** (0,8); poça **22** por toque | de longe + zona pequena | **dash** para chegar; **pogo** no chapéu; magia |
 | **Sapo Saltador** | comum | 130 / 45 / 55 | língua **77** (1,0); pouso **61** (0,8) | agarrão + salto em arco | sair de perto; bater na língua presa; pogo no salto |
-| **Aluno Enlouquecido** | comum | 160 / 50 / 60 | estocada **77** (1,0) | lento que bate rápido, sempre no mesmo compasso | **parry** no compasso: batida, batida, estocada |
+| **Aluno Enlouquecido** | comum | 160 / 50 / 60 | estocada **77** (1,0); faísca **61** (0,8) | lento que bate rápido, sempre no mesmo compasso; de longe solta o livro | **parry** no compasso: batida, batida, estocada; a faísca também se apara |
 | **Folhas Soltas** (novo) | fraco, grupo de 3 | 25 / — / 8 cada | mergulho **58** (1,0) | emboscada em fila | um golpe largo, ou dash por dentro da fila |
 | **A Primeira da Turma** (elite) | forte | 520 / 110 / 300 | golpes **92** (1,0); de longe **74** (0,8) | pune a repetição | **variar os golpes** |
 | **Libélula do Brejo** | comum | 120 / 40 / 50 | mergulho **77** (1,0) | voa em volta, sem parar; aviso 0,5 s | sair da linha; pogo no ar |
@@ -93,12 +93,15 @@ e um **estilete de escriba** comprido na outra. Anda devagar, lendo, murmurando.
 | | Valor |
 |---|---|
 | Vida / postura / Eco | 160 / 50 / 60 |
-| Dano | estocada 77 |
+| Dano | estocada 77; faísca do livro **61** (0,8, de longe) |
 | Velocidade | anda 40, persegue 60 |
-| Alcance | 2 tiles na frente |
+| Alcance | 2 tiles na frente; a faísca sai até uns 240 px |
 
 - **"A lição decorada", sempre igual:** **duas batidas no livro** (0,25 s cada, som de papel `pantano_aluno_batida` e
   brilho **teal** no estilete) e, **0,15 s** depois, a **estocada**. Depois fica **0,9 s** relendo (a janela).
+- **De longe:** se o jogador está fora dos 2 tiles e a até ~240 px, ele para, o livro acende em **teal** (0,5 s) e
+  solta uma faísca. Dá para **aparar** (a faísca apaga e ele perde postura) ou sair da linha. Depois ele relê e,
+  se o jogador chegou perto, começa a lição.
 - O aviso real é curto, mas o compasso **nunca muda**: quem aprende **apara na estocada** e o parry **atordoa na hora**
   (ele deixa cair o livro) → golpe de misericórdia. Sem parry: sair dos 2 tiles na 1ª batida e entrar na releitura.
   Golpes leves não interrompem a lição; o pesado interrompe e tira o dobro de postura.

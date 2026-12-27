@@ -9,6 +9,7 @@ extends SceneTree
 ## - Sapo: a língua NÃO é aparável, agarra e prende o player e solta depois; errou, fica presa e o golpe nela tira o
 ##   dobro de postura; de longe salta e pousa mais perto;
 ## - Aluno: a lição acerta quem fica; parry na estocada atordoa na hora, sem dano; três estocadas no vazio, vira a página;
+##   de longe solta uma faísca do livro (61, aparável);
 ## - Folhas: acordam com o player perto e mergulham; aparada, vira pó; com a área expirando, voltam ao lugar e dormem.
 ## - Primeira da Turma: a régua acerta; aparada, tira 1/4 da postura e nada de dano; de longe joga a página (74, não
 ##   aparável); o mesmo golpe três vezes é devolvido (sem dano nela, 74 no player); golpes variados passam; abaixo da
@@ -34,6 +35,7 @@ const S_STUCK := 7
 const A_TAP1 := 2
 const A_GAP := 4
 const A_PAGE := 7
+const A_CAST := 8
 # PantanoFolha.AiState
 const L_SLEEP := 0
 const L_DIVE := 4
@@ -112,6 +114,10 @@ func _until(cond: Callable, max_sec: float) -> bool:
 		await physics_frame
 		t += 1.0 / 60.0
 	return false
+
+func _clear_sparks() -> void:
+	for spark in _nodes_of("res://scripts/projectiles/pantano_aluno_faisca.gd"):
+		spark.queue_free()
 
 func _nodes_of(script_path: String) -> Array:
 	var out := []
@@ -210,11 +216,18 @@ func _check_aluno(p: Node2D) -> void:
 	check(int(p.get("current_hp")) < hp0, "Aluno: batida, batida, estocada: acerta quem fica (%d -> %d)" % [hp0, int(p.get("current_hp"))])
 	# parry na estocada: atordoa, sem dano
 	await wait(1.2)
+	_clear_sparks()
+	a.queue_free()
+	await wait(0.2)
 	_reset(p)
+	await _until(func() -> bool: return bool(p.call("is_on_floor")), 1.0)
 	p.call("face", -1) # o parry vale de frente para o golpe
-	a.global_position = p.global_position + Vector2(-56, 10)
-	await _until(func() -> bool: return int(a.get("ai_state")) == A_GAP and (a.get_node("StateTimer") as Timer).time_left < 0.08, 4.0)
+	a = _spawn(ALUNO, p.global_position + Vector2(-56, 0))
+	var gap := await _until(func() -> bool:
+		return int(a.get("ai_state")) == A_GAP and (a.get_node("StateTimer") as Timer).time_left < 0.08, 4.0)
+	check(gap, "Aluno: a estocada chega para o parry")
 	var hp1: int = p.get("current_hp")
+	p.call("face", -1)
 	await _press("parry")
 	await wait(0.4)
 	check(bool(a.get("is_stunned")), "Aluno: parry na estocada atordoa na hora")
@@ -224,13 +237,68 @@ func _check_aluno(p: Node2D) -> void:
 	var paged := false
 	for i in 4:
 		_reset(p)
-		p.global_position = a.global_position + Vector2(50 * int(a.get("facing_direction")), -10)
-		await _until(func() -> bool: return int(a.get("ai_state")) == A_TAP1, 3.0)
-		p.global_position = a.global_position + Vector2(-140 * int(a.get("facing_direction")), -10)
-		paged = await _until(func() -> bool: return int(a.get("ai_state")) == A_PAGE, 2.2)
+		await wait(0.15)
+		var close := Vector2(a.global_position.x + 50.0 * float(a.get("facing_direction")), p.global_position.y)
+		var tapped := false
+		var tap_wait := 0.0
+		while tap_wait < 4.0:
+			p.global_position = close
+			p.set("velocity", Vector2.ZERO)
+			if int(a.get("ai_state")) == A_TAP1:
+				tapped = true
+				break
+			await physics_frame
+			tap_wait += 1.0 / 60.0
+		if not tapped:
+			continue
+		var away := Vector2(a.global_position.x - 140.0 * float(a.get("facing_direction")), p.global_position.y)
+		var miss_wait := 0.0
+		while miss_wait < 2.2:
+			p.global_position = away
+			p.set("velocity", Vector2.ZERO)
+			if int(a.get("ai_state")) == A_PAGE:
+				paged = true
+				break
+			await physics_frame
+			miss_wait += 1.0 / 60.0
 		if paged:
 			break
 	check(paged and int(a.get("misses")) == 0, "Aluno: três estocadas no vazio, vira a página")
+	# de longe: faísca do livro, 61, e o parry apaga
+	_reset(p)
+	await wait(0.2)
+	a.global_position = Vector2(p.global_position.x - 170.0, p.global_position.y)
+	var casted := await _until(func() -> bool: return int(a.get("ai_state")) == A_CAST, 3.0)
+	check(casted, "Aluno: de longe, abre o livro para a faísca")
+	var hp2: int = int(p.get("current_hp"))
+	await wait(1.5)
+	var lost: int = hp2 - int(p.get("current_hp"))
+	check(lost == 61, "Aluno: a faísca tira o golpe de longe, 61 (tirou %d)" % lost)
+	_clear_sparks()
+	_reset(p)
+	await _until(func() -> bool: return bool(p.call("is_on_floor")), 1.0)
+	p.call("face", -1)
+	a.global_position = Vector2(p.global_position.x - 170.0, p.global_position.y)
+	await _until(func() -> bool: return int(a.get("ai_state")) == A_CAST, 3.0)
+	var spark: Node2D = null
+	var saw_spark := false
+	for _i in 80:
+		p.call("face", -1)
+		spark = null
+		for node in _nodes_of("res://scripts/projectiles/pantano_aluno_faisca.gd"):
+			if is_instance_valid(node):
+				spark = node
+				break
+		if spark != null:
+			saw_spark = true
+			if spark.global_position.distance_to(p.global_position) < 36.0:
+				break
+		await physics_frame
+	var hp3: int = int(p.get("current_hp"))
+	await _press("parry")
+	await wait(0.4)
+	# A faísca aparada some: o que importa é ela ter saído e a vida não ter caído.
+	check(saw_spark and int(p.get("current_hp")) == hp3, "Aluno: parry na faísca, sem dano")
 	a.queue_free()
 	await wait(0.3)
 

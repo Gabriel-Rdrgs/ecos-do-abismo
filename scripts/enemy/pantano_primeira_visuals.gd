@@ -38,7 +38,7 @@ func _process(delta: float) -> void:
 func _bookless(speed: float) -> Array:
 	draw_offset = Vector2(0, -absf(sin(time * speed)) * 1.5)
 	draw_rotation = sin(time * speed * 0.5) * 0.03
-	return ["drop_book", 2]
+	return ["drop_book", 2, false]
 
 func _pick() -> Array:
 	var p := enemy as PantanoPrimeira
@@ -48,35 +48,35 @@ func _pick() -> Array:
 			if not p.has_book:
 				return _bookless(9.0 if moving else 2.0)
 			if moving:
-				return ["walk", loop("walk", time, 7.0 if state == S.CHASE else 5.0)]
-			return ["idle", loop("idle", time, 3.0)]
+				return ["walk", loop("walk", time, 7.0 if state == S.CHASE else 5.0), true]
+			return ["idle", loop("idle", time, 3.0), true]
 		S.RULER_WINDUP:
-			return ["ruler_windup", 0 if state_time < 0.18 else 1]
+			return ["ruler_windup", spread("ruler_windup", state_time, p.ruler_windup), false]
 		S.RULER_STRIKE:
-			return ["ruler_strike", 0]
+			return ["ruler_strike", 0, false]
 		S.PAGE_WINDUP:
-			return ["page_throw", 0 if state_time < p.page_windup * 0.5 else 1]
+			return ["page_throw", spread("page_throw", state_time, p.page_windup) * 0.5, false]
 		S.PAGE_THROW:
-			return ["page_throw", 2]
+			return ["page_throw", 2, false]
 		S.CHARGE_WINDUP:
-			return ["charge_windup", 0 if state_time < 0.15 else 1]
+			return ["charge_windup", spread("charge_windup", state_time, p.charge_windup), false]
 		S.CHARGE:
-			return ["charge", loop("charge", state_time, 10.0)]
+			return ["charge", loop("charge", state_time, 10.0), true]
 		S.RECOVER:
 			if _prev == S.RULER_STRIKE:
-				return ["ruler_strike", 1]
+				return ["ruler_strike", 1, false]
 			if _prev == S.PAGE_THROW:
-				return ["page_throw", 2]
+				return ["page_throw", 2, false]
 			if not p.has_book:
 				return _bookless(2.0)
-			return ["idle", loop("idle", time, 3.0)]
+			return ["idle", loop("idle", time, 3.0), true]
 		S.COUNTER:
-			return ["counter", spread("counter", state_time, p.counter_time)]
+			return ["counter", spread("counter", state_time, p.counter_time), false]
 		S.DROP_BOOK:
-			return ["drop_book", spread("drop_book", state_time, p.drop_book_time * 0.7)]
+			return ["drop_book", spread("drop_book", state_time, p.drop_book_time * 0.7), false]
 		S.TRIP:
-			return ["trip", 0 if state_time < 0.15 else 1]
-	return ["idle", loop("idle", time, 3.0)]
+			return ["trip", spread("trip", state_time, 0.3), false]
+	return ["idle", loop("idle", time, 3.0), true]
 
 func _draw_effects() -> void:
 	var p := enemy as PantanoPrimeira

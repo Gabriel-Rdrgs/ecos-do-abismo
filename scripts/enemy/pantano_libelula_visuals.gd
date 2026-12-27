@@ -25,6 +25,12 @@ const EYE: Array[Vector2] = [
 
 var _sheet: Texture2D
 var _dead_t: float = -1.0
+var _shown_row: int = -1
+var _shown_cycle: float = 0.0
+var _prev_row: int = 0
+var _prev_cycle: float = 0.0
+var _row_fade: float = 0.0
+const ROW_FADE := 0.12
 
 func setup(owner_enemy: EnemyBase) -> void:
 	super.setup(owner_enemy)
@@ -35,6 +41,7 @@ func _process(delta: float) -> void:
 	super._process(delta)
 	if enemy != null and enemy.is_dead:
 		_dead_t = 0.0 if _dead_t < 0.0 else _dead_t + delta
+	_row_fade = maxf(_row_fade - delta, 0.0)
 	_bank(delta)
 
 ## Inclina o desenho na direção do voo. A hitbox não gira junto.
@@ -67,6 +74,12 @@ func _draw() -> void:
 		var frame := int(cycle) % frames
 		if not loop:
 			frame = mini(int(cycle), frames - 1)
+		if _shown_row >= 0 and row != _shown_row:
+			_prev_row = _shown_row
+			_prev_cycle = _shown_cycle
+			_row_fade = ROW_FADE
+		_shown_row = row
+		_shown_cycle = cycle
 		var size := CELL * DRAW
 		# Uma batida por volta dos 4 quadros: o corpo sobe na descida da asa.
 		var beat := 0.0 if _dead_t >= 0.0 else sin(cycle / float(frames) * TAU)
@@ -82,8 +95,8 @@ func _draw() -> void:
 			heat = _windup_heat()
 			var eye: Vector2 = EYE[frame] + Vector2(0.0, bob)
 			_glow(eye, 9.0 + 7.0 * heat, ORANGE, 0.55 + 0.75 * heat)
-		_draw_smear(row, frame, dest)
-		_blit(row, frame, dest, 1.0, _body_tint(heat))
+		_draw_smear(row, frame, dest, cycle, frames, loop)
+		_draw_row(row, frame, cycle, frames, loop, dest, _body_tint(heat))
 		if windup:
 			_draw_eye_glint(EYE[frame] + Vector2(0.0, bob), heat)
 		return
@@ -93,7 +106,7 @@ func dive_stretch_speed() -> float:
 	return 340.0
 
 ## Rastro curto atrás do corpo, só quando o voo está rápido. O quadro da frente continua opaco.
-func _draw_smear(row: int, frame: int, dest: Rect2) -> void:
+func _draw_smear(row: int, frame: int, dest: Rect2, cycle: float, frames: int, loop: bool) -> void:
 	if enemy == null or _dead_t >= 0.0:
 		return
 	var speed := enemy.velocity.length()
@@ -107,7 +120,36 @@ func _draw_smear(row: int, frame: int, dest: Rect2) -> void:
 	for i in range(1, 4):
 		var fade := (0.16 - float(i) * 0.04) * strength
 		var shifted := Rect2(dest.position + back * float(i) * 4.5, dest.size)
-		_blit(row, frame, shifted, fade)
+		_blit_blend(row, frame, cycle, frames, loop, shifted, Color.WHITE, fade)
+
+## Troca de voo, aviso, mergulho ou morte: a linha antiga some enquanto a nova entra.
+func _draw_row(row: int, frame: int, cycle: float, frames: int, loop: bool, dest: Rect2, tint: Color) -> void:
+	if _row_fade > 0.0:
+		var k := 1.0 - _row_fade / ROW_FADE
+		k = k * k * (3.0 - 2.0 * k)
+		var prev_frames := 4
+		var prev_loop := _prev_row != 3
+		var prev_frame := int(_prev_cycle) % prev_frames
+		if not prev_loop:
+			prev_frame = mini(int(_prev_cycle), prev_frames - 1)
+		_blit_blend(_prev_row, prev_frame, _prev_cycle, prev_frames, prev_loop, dest, Color.WHITE, 1.0 - k)
+		_blit_blend(row, frame, cycle, frames, loop, dest, tint, k)
+		return
+	_blit_blend(row, frame, cycle, frames, loop, dest, tint)
+
+## Mistura o quadro atual com o seguinte no fim de cada pose, para a asa não saltar.
+func _blit_blend(row: int, frame: int, cycle: float, frames: int, loop: bool, dest: Rect2, tint: Color, alpha: float = 1.0) -> void:
+	var frac := cycle - floorf(cycle)
+	var next := frame + 1
+	if next >= frames:
+		next = 0 if loop else frame
+	var blend := 0.0
+	if next != frame and frac > 0.42:
+		blend = (frac - 0.42) / 0.58
+		blend = blend * blend * (3.0 - 2.0 * blend)
+	_blit(row, frame, dest, alpha * (1.0 - blend), tint)
+	if blend > 0.02:
+		_blit(row, next, dest, alpha * blend, tint)
 
 func _blit(row: int, frame: int, dest: Rect2, alpha: float, tint: Color = Color.WHITE) -> void:
 	var src := Rect2(Vector2(frame * CELL.x, row * CELL.y), CELL)

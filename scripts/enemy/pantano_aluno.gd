@@ -14,7 +14,7 @@ class_name PantanoAluno
 
 signal ai_state_changed(state: AiState)
 
-enum AiState { WALK, CHASE, TAP1, TAP2, GAP, THRUST, REREAD, PAGE }
+enum AiState { WALK, CHASE, TAP1, TAP2, GAP, THRUST, REREAD, PAGE, CAST }
 
 @export var walk_speed: float = 40.0
 @export var chase_speed: float = 60.0
@@ -26,8 +26,16 @@ enum AiState { WALK, CHASE, TAP1, TAP2, GAP, THRUST, REREAD, PAGE }
 @export var reread_time: float = 0.9
 @export var page_time: float = 0.6
 @export var misses_to_page: int = 3
+## De longe ele solta uma faísca do livro. Perto, continua a lição da estocada.
+@export var spell_range: float = 240.0
+@export var spell_windup: float = 0.5
+@export var spell_cooldown: float = 1.6
 ## Peso do golpe (DifficultyTiers 4.6): estocada 1,0 (77 na F2).
 const THRUST_WEIGHT := 1.0
+## Magia de longe: 0,8 de um comum (61 na F2).
+const SPELL_WEIGHT := 0.8
+## Lido pelo teste de faixa. O valor real sai da tabela no _ready.
+var spell_damage: int = 61
 const LESSON := [AiState.TAP1, AiState.TAP2, AiState.GAP, AiState.THRUST]
 
 @onready var detection_area: Area2D = $DetectionArea
@@ -46,13 +54,17 @@ var _hit_this_thrust: bool = false
 var _attack_offset: Vector2
 var _wall_offset: Vector2
 var _ledge_offset: Vector2
+var _spell_cd: float = 0.0
+var _spell_fired: bool = false
 
 func _ready() -> void:
 	super._ready()
 	tier = DifficultyTiers.Tier.F2
+	threat = DifficultyTiers.Threat.COMMON
+	spell_damage = CombatCalculator.enemy_damage(tier, threat, SPELL_WEIGHT)
 	state_sounds = { AiState.TAP1: &"pantano_aluno_batida", AiState.TAP2: &"pantano_aluno_batida",
 		AiState.THRUST: &"pantano_aluno_estocada", AiState.PAGE: &"pantano_aluno_pagina",
-		AiState.REREAD: &"pantano_aluno_voz" }
+		AiState.REREAD: &"pantano_aluno_voz", AiState.CAST: &"pantano_aluno_magia_aviso" }
 	_home = global_position
 	_attack_offset = attack_shape.position
 	_wall_offset = wall_ray.target_position
@@ -66,7 +78,8 @@ func _ready() -> void:
 		visual.call("setup", self)
 	_on_facing_changed()
 
-func _ai_process(_delta: float) -> void:
+func _ai_process(delta: float) -> void:
+	_spell_cd = maxf(_spell_cd - delta, 0.0)
 	match ai_state:
 		AiState.WALK:
 			if target != null:
@@ -75,7 +88,7 @@ func _ai_process(_delta: float) -> void:
 			if _blocked(_walk_dir) or absf(global_position.x + _walk_dir * 4.0 - _home.x) > leash:
 				_walk_dir = -_walk_dir
 			set_facing(_walk_dir)
-			velocity.x = walk_speed * _walk_dir
+			_ease_x(walk_speed * float(_walk_dir), delta)
 		AiState.CHASE:
 			if target == null:
 				_set_state(AiState.WALK)
@@ -83,14 +96,42 @@ func _ai_process(_delta: float) -> void:
 			var to := target.global_position - global_position
 			set_facing(1 if to.x > 0.0 else -1)
 			if absf(to.x) <= attack_range and absf(to.y) < 48.0:
-				velocity.x = 0.0
+				_ease_x(0.0, delta)
 				_start(AiState.TAP1, tap_time)
+			elif _can_cast(to):
+				_ease_x(0.0, delta)
+				_spell_fired = false
+				_start(AiState.CAST, spell_windup)
 			elif _blocked(facing_direction) or absf(global_position.x + facing_direction * 4.0 - _home.x) > leash:
-				velocity.x = 0.0
+				_ease_x(0.0, delta)
 			else:
-				velocity.x = chase_speed * facing_direction
+				_ease_x(chase_speed * float(facing_direction), delta)
+		AiState.CAST:
+			_ease_x(0.0, delta)
+			if target != null:
+				set_facing(1 if target.global_position.x > global_position.x else -1)
+			if not _spell_fired and state_timer.time_left <= 0.08:
+				_fire_spell()
 		_:
-			velocity.x = 0.0
+			_ease_x(0.0, delta)
+
+## Entra e sai do passo sem cortar a velocidade de uma vez.
+func _ease_x(want: float, delta: float) -> void:
+	velocity.x = move_toward(velocity.x, want, 480.0 * delta)
+
+func _can_cast(to: Vector2) -> bool:
+	return _spell_cd <= 0.0 and absf(to.x) <= spell_range and absf(to.x) > attack_range and absf(to.y) < 64.0
+
+func _fire_spell() -> void:
+	_spell_fired = true
+	_spell_cd = spell_cooldown
+	if target == null or target.is_dead:
+		return
+	var spark: Node = (preload("res://scripts/projectiles/pantano_aluno_faisca.gd") as GDScript).new()
+	spark.set("damage", spell_damage)
+	var from := global_position + Vector2(18.0 * float(facing_direction), -40.0)
+	spark.call("launch", get_parent(), from, target.global_position + Vector2(0.0, -28.0), self)
+	AudioManager.play(&"pantano_aluno_magia", global_position)
 
 ## Parede na frente ou buraco no próximo passo.
 func _blocked(dir: int) -> bool:
@@ -129,6 +170,10 @@ func _on_state_timer_timeout() -> void:
 				_start(AiState.PAGE, page_time)
 			else:
 				_start(AiState.REREAD, reread_time)
+		AiState.CAST:
+			if not _spell_fired:
+				_fire_spell()
+			_start(AiState.REREAD, reread_time)
 		AiState.REREAD, AiState.PAGE:
 			_set_state(AiState.CHASE if target != null else AiState.WALK)
 
@@ -137,6 +182,12 @@ func _on_attack_area_entered(area: Area2D) -> void:
 		return
 	_hit_this_thrust = true
 	strike(area, CombatCalculator.enemy_damage(tier, threat, THRUST_WEIGHT))
+
+## Parry na faísca: ela apaga e ele perde postura. A estocada continua sendo o parry que atordoa.
+func receive_spell_parry() -> void:
+	if is_dead or posture == null:
+		return
+	posture.take(posture.max_posture * 0.35)
 
 ## Parry na estocada: atordoa na hora (deixa cair o livro).
 func receive_parry() -> void:
@@ -154,7 +205,7 @@ func receive_parry() -> void:
 
 ## O pesado interrompe a lição e tira o dobro de postura; os leves não interrompem.
 func _on_hit(parts: Dictionary, source_position: Vector2, posture_damage: float, heavy: bool) -> void:
-	if heavy and not is_dead and ai_state in LESSON:
+	if heavy and not is_dead and (ai_state in LESSON or ai_state == AiState.CAST):
 		posture_damage *= 2.0
 		state_timer.stop()
 		attack_hitbox.set_deferred("monitoring", false)
@@ -163,7 +214,7 @@ func _on_hit(parts: Dictionary, source_position: Vector2, posture_damage: float,
 
 ## Na lição não recua (segue o compasso); fora dela, o recuo normal.
 func _apply_knockback(source_position: Vector2) -> void:
-	if not ai_state in LESSON:
+	if not ai_state in LESSON and ai_state != AiState.CAST:
 		super._apply_knockback(source_position)
 
 func _on_damaged(source_position: Vector2) -> void:
