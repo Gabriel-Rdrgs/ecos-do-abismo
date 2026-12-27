@@ -478,8 +478,13 @@ func _on_attack_area_area_entered(area: Area2D) -> void:
     else:
         # pedra (parede rachada, espinhos): só treme
         GameFeel.shake((heavy_shake if is_heavy else hit_shake) * 0.5, 0.08)
-    if attack_direction == Vector2i.DOWN:
+    if attack_direction == Vector2i.DOWN and _allows_pogo(area):
         _pogo(area)
+
+## O Aluno não deixa o pogo virar atalho: o golpe para baixo ainda acerta, mas não quica.
+func _allows_pogo(target: Area2D) -> bool:
+    var host := target.owner if target.owner != null else target.get_parent()
+    return host == null or not host.has_method("allows_pogo") or bool(host.call("allows_pogo"))
 
 ## Quique do golpe para baixo: sobe de novo e recupera o dash (como se tivesse tocado o chão).
 ## Se foi bem executado, devolve parte da stamina do golpe (o cálculo fica no CombatCalculator).

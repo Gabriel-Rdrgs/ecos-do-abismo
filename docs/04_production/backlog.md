@@ -488,5 +488,6 @@ Ver `docs/05_ai_handoffs/trabalho_paralelo.md`.
 - [x] Playtest 27/12: mais encontros e um Veio no quarto do alto; sugestões do que falta em `sugestoes_pantano.md`
 - [x] Pântano: as 8 sugestões do playtest entraram (fôlego de 6 s, Ivo procura o caderno, Escuta da biblioteca, Fungo com o Sapo, anéis mais claros, volta quieta depois do Rei)
 - [x] Pântano: as sugestões novas entraram, e a galeria da Primeira pede o Pulo Duplo (`sugestoes_pantano.md`)
+- [x] Playtest 27/12: chaminé alcançável, Fungo cospe de cima, reservatório de Eco, Aluno sem pogo, gaiola nas Estufas e as 8 sugestões (`notas_playtest_pantano.md`)
 - [ ] Dev: jogar o Pântano de novo e dizer quais sugestões seguintes de `sugestoes_pantano.md` entram
 - [ ] `boss_run_check` do Rei. A visão do Pântano continua para depois, com proposta própria

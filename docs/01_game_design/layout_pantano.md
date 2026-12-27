@@ -120,9 +120,9 @@ O fungo do Rei é o pulmão do brejo inteiro. Um relógio **só**, para todas as
   lado da Lagoa), todas as portas de saída. A elite da M3 fica à vista, na galeria, e só se alcança com o Pulo Duplo. **Atravessar o lodo largo da M6 pede o pogo nos chapéus** (sem dash: um
   jeito só; com dash: cinco). Quem não consegue volta pelo **Sopro do Eco** da M6 (a boca da chegada) para a M4: o script
   confere que as prateleiras de raiz levam até a boca.
-- **Só com Pulo Duplo:** a galeria da Primeira (M3), o Veio de Âmbar do beiral dos anéis (M2), o Veio do quarto do alto (M5), o caderno do Ivo e a
+- **Só com Pulo Duplo:** a galeria da Primeira (M3), o reservatório de Eco do beiral dos anéis (M2), o reservatório do quarto do alto (M5), o caderno do Ivo e a
   Lasca de Eco do túnel (M9). Esses lugares têm os **dois anéis** de cogumelo claro (o sinal). No beiral da
-  M2 e no quarto da M5 um Fungo cospe de cima.
+  M2 e no quarto da M5 um Fungo cospe de cima. O Veio de Âmbar da área fica só na cripta.
 - **Nunca sem a Garra:** o Último Eco do nicho da chaminé (M4) e a saída do Vale (M4).
 - **Atrás de parede falsa** (rodando com `--quebra`): o Fragmento de Memória (M6) e a Âncora escondida (M9).
 - **Depois do Rei:** a cova da M6 se alcança (o script não sabe da névoa; o Último Eco só aparece com a marca do Rei).
@@ -204,7 +204,7 @@ Checklist de cada sala (diretrizes 11.1): **Papel** · **Queda** (quem cai volta
   **tronco deitado** (col. 75–77), os dois **Sapos** (col. 64 e 38) e, no fim, o **Fungo** no toco da saída (col. 8–13).
 - **Os dois anéis:** um **pilar quebrado** desce do teto (col. 47, até a linha 9) com **dois anéis de cogumelo claro**,
   um acima do outro (o sinal do Pulo Duplo); preso a ele, um **beiral** 6 acima do chão (col. 43–46, linha 10) com um
-  **Veio de Âmbar**, e um **Fungo** que cospe em quem passa embaixo (dev, 27/12).
+  **reservatório de Eco** (320, uma vez), e um **Fungo** que cospe em quem passa embaixo (dev, 27/12).
 - **Saídas:** direita → M1; esquerda → M3.
 - **Checklist:** Papel ✓ · Queda: lodos devolvem ✓ · Novo em lugar seguro: a névoa sem inimigo; o 1º Sapo em chão
   plano ✓ · Olho: o beiral com os anéis (visível e inalcançável) ✓ · Véu: — · Números ☐.
@@ -226,7 +226,7 @@ Checklist de cada sala (diretrizes 11.1): **Papel** · **Queda** (quem cai volta
 ######...............................................#................................................######
 ######...............................................#................................................######
 ######...............................................2................................................######
-######............................................a..2................................................######
+######.............................................f.2................................................######
 ######...........................................----.................................................######
 ######................................................................................................######
 ............................................................................................................
@@ -303,9 +303,12 @@ Checklist de cada sala (diretrizes 11.1): **Papel** · **Queda** (quem cai volta
 - **Papel:** o **cruzamento**: a Torre (o Rei) ou o Brejo (o Canal); a subida do Vale (Garra). A Âncora.
 - **A Âncora (`k`, col. 64):** na **única estufa de vidro inteiro**, à direita, perto da porta da M3. Serve ao Rei (2 salas)
   e ao Canal. Longe da névoa e de inimigo (`anchor_safe_check`).
-- **Caminho:** floreiras penduradas no meio (col. 44–51); o **poço** no chão (col. 30–33) → M6; à esquerda, a **névoa**
+- **Caminho:** floreiras penduradas no meio (col. 44–51) e mais duas, nas linhas 9 e 6 (col. 51–54), para chegar à boca
+  da chaminé. O alto continua pedindo a Garra. O **poço** no chão (col. 30–33) → M6; à esquerda, a **névoa**
   (col. 3–28, bocas nas col. 7 e 18) com duas **floreiras de 2** para esperar (col. 10–11 e 22–23) e o **Fungo** no chão
   (col. 16), que cospe mais dentro dela. Porta da esquerda → M5.
+- **Gaiola de desafio** (opcional, col. 39, chão 18): pisar no círculo fecha as raízes. Três ondas de Sapo, Fungo, Aluno
+  e Libélula. No fim, 400 de Eco, uma vez. Fica longe da Âncora e não tranca o caminho do Rei.
 - **A chaminé lisa:** col. 56–59, paredes lisas (`L`); no alto, a passagem (chão −10) → Vale (porta do contrato, fechada
   até o merge). **No meio da chaminé**, um nicho na parede da esquerda (col. 52–55, linhas −5 e −4) com o **Último Eco 2**:
   só com a Garra.
@@ -337,10 +340,10 @@ Checklist de cada sala (diretrizes 11.1): **Papel** · **Queda** (quem cai volta
 #############################################################L....L#################
 ######........................................................................######
 ######........................................................................######
+######...................................................----.................######
 ######........................................................................######
 ######........................................................................######
-######........................................................................######
-######........................................................................######
+######...................................................----.................######
 ######........................................................................######
 ######........................................................................######
 ######................................................----....................######
@@ -348,7 +351,7 @@ Checklist de cada sala (diretrizes 11.1): **Papel** · **Queda** (quem cai volta
 ....................................................................................
 ..................................................----..............................
 ................##..........##......................................................
-.........,,,,v,,##,,,,f,v,,,##,,,,,...................................k...p.........
+.........,,,,v,,##,,,,f,v,,,##,,,,,...........f.......................k...p.........
 ####################################....############################################
 ####################################....############################################
 ####################################....############################################
@@ -362,7 +365,7 @@ Checklist de cada sala (diretrizes 11.1): **Papel** · **Queda** (quem cai volta
 ### M5 — Torre dos Alunos (1,3 × 3,5 telas, desce)
 - **Papel:** a descida até o Trono; o Ivo; as Três Batidas; o atalho (monta-cargas); o quarto do alto (Pulo Duplo).
 - **O que se vê:** entra-se **no meio** (direita, chão 0). Olhando para cima: **lajes penduradas por correntes** (linhas
-  −2, −4, −6) e, **6 tiles acima da mais alta**, um **quarto com uma vela acesa** (um Fungo e um Veio de Âmbar; o
+  −2, −4, −6) e, **6 tiles acima da mais alta**, um **quarto com uma vela acesa** (um Fungo e um reservatório de Eco de 320; o
   caderno do Ivo não fica mais aqui). A mísula de pedra sob a ponta do quarto (col. 7) tem os **dois anéis**.
 - **Caminho, 1ª vez (desce):** andar da entrada: o **1º Aluno, sozinho** (col. 9; anda só nas col. 8–18, sem chegar ao
   monta-cargas): a aula do parry, em chão plano → vão à esquerda → **dormitório** (chão 8): só as **Folhas Soltas** (a
@@ -648,8 +651,9 @@ Gc.x..................................######
 | **Lasca de Eco** (a única) | M9, túnel da grade | Pulo Duplo | arma |
 | Memória Lição Decorada | M3, galeria da biblioteca | a elite | build |
 | Veio de Âmbar | M5, cripta | descer | cura |
-| Veio de Âmbar | M2, beiral dos anéis | Pulo Duplo | cura |
-| Veio de Âmbar | M5, quarto do alto | Pulo Duplo | cura |
+| Reservatório de Eco (320) | M2, beiral dos anéis | Pulo Duplo | Eco |
+| Reservatório de Eco (320) | M5, quarto do alto | Pulo Duplo | Eco |
+| Gaiola de desafio (400 de Eco) | M4, chão das estufas | opcional | Eco |
 | Vagante perdido (5º de 12) | M5, armário do dormitório | ouvir as batidas | história |
 | Âncora escondida | M9, casa do canaleiro | achar | mundo |
 | Mapa | M7, Cálamo | seguir as folhas | mundo |

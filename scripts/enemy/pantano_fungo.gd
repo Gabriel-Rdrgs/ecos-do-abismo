@@ -47,9 +47,17 @@ var target: Player = null
 func _ready() -> void:
 	super._ready()
 	tier = DifficultyTiers.Tier.F2
+	sight_range = maxf(sight_range, 420.0)
 	state_sounds = { AiState.WINDUP: &"pantano_fungo_aviso", AiState.CLOSING: &"pantano_fungo_fecha" }
 	detection_area.body_entered.connect(func(b: Node2D) -> void: if b is Player: target = b as Player)
 	detection_area.body_exited.connect(func(b: Node2D) -> void: if b == target: target = null)
+	# Do alto ele precisa ver o jogador embaixo. A área antiga só descia ~70 px.
+	var sight_shape := detection_area.get_node_or_null("CollisionShape2D") as CollisionShape2D
+	if sight_shape != null and sight_shape.shape is RectangleShape2D:
+		var box := (sight_shape.shape as RectangleShape2D).duplicate() as RectangleShape2D
+		box.size = Vector2(660, 560)
+		sight_shape.shape = box
+		sight_shape.position = Vector2(0, 40)
 	state_timer.timeout.connect(_on_state_timer_timeout)
 	spit_timer.one_shot = true
 	if visual.has_method("setup"):
@@ -81,7 +89,10 @@ func _can_see(p: Player) -> bool:
 		return false
 	sight.target_position = to
 	sight.force_raycast_update()
-	return not sight.is_colliding()
+	if not sight.is_colliding():
+		return true
+	# A própria plataforma tapa o raio. Se o jogador está embaixo, o cuspe sai pela beira.
+	return p.global_position.y > global_position.y + 24.0
 
 func _set_state(state: AiState) -> void:
 	if state == ai_state:
@@ -131,6 +142,10 @@ func is_closed() -> bool:
 ## Fechado: golpe de frente não entra. Por cima (pogo, golpe para cima), o dano é normal.
 ## O pesado de frente só abre o chapéu.
 func _on_hit(parts: Dictionary, source_position: Vector2, posture_damage: float, heavy: bool) -> void:
+	# No alto, golpe de quem está embaixo (pulo + seta para cima) não alcança. A vingança pede subir.
+	var player := GameManager.current_player()
+	if player != null and player.global_position.y > global_position.y + 36.0:
+		return
 	if is_closed() and not is_dead and not _from_above(source_position):
 		if heavy:
 			_start(AiState.OPENING, open_time)

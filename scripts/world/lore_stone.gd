@@ -11,6 +11,9 @@ signal read
 
 ## Id do texto (arquivo data/lore/<id>.tres).
 @export var lore_id: String = ""
+## Depois desta marca, a leitura usa `after_lore_id` (o verso da página).
+@export var after_flag: String = ""
+@export var after_lore_id: String = ""
 
 @onready var prompt: Node2D = $Prompt
 @onready var rune: Sprite2D = $Rune
@@ -35,7 +38,10 @@ func _unhandled_input(event: InputEvent) -> void:
 
 ## Abre a tela de leitura (também usado pelos testes).
 func open_text() -> void:
-	var data := LoreData.find(lore_id)
+	var id := lore_id
+	if after_flag != "" and after_lore_id != "" and GameManager.has_flag(after_flag):
+		id = after_lore_id
+	var data := LoreData.find(id)
 	if data == null:
 		return
 	prompt.visible = false

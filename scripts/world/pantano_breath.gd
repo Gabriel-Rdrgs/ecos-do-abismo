@@ -54,8 +54,28 @@ func _breath_volume() -> float:
 	if file.contains("academia") or file.contains("margem"):
 		return -7.0
 	if file.contains("torre") or file.contains("canal") or file.contains("trono"):
-		return -4.0
+		return -4.0 + _near_king()
+	if file.contains("brejo"):
+		return _near_king()
 	return 0.0
+
+## Na Torre e no Brejo o fôlego fica mais perto conforme o jogador chega à porta do Rei.
+func _near_king() -> float:
+	var player := GameManager.current_player()
+	var scene := get_tree().current_scene
+	if player == null or scene == null:
+		return 0.0
+	var file := scene.scene_file_path.get_file()
+	var closeness := 0.0
+	if file.contains("torre"):
+		# a porta do Trono fica à esquerda, no salão de baixo
+		closeness = clampf(1.0 - player.global_position.x / 700.0, 0.0, 1.0)
+		if player.global_position.y < 400.0:
+			closeness *= 0.35
+	elif file.contains("brejo"):
+		# o caminho do Rei segue à direita, para a Lagoa
+		closeness = clampf((player.global_position.x - 900.0) / 1100.0, 0.0, 1.0)
+	return closeness * 4.0
 
 ## Fase do ciclo no tempo t (0 ≤ t < CYCLE).
 static func phase_at(t: float) -> Phase:

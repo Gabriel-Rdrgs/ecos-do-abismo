@@ -203,6 +203,10 @@ func receive_parry() -> void:
 	attack_hitbox.set_deferred("monitoring", false)
 	posture.take(posture.max_posture * 2.0)
 
+## Pogo não quica nele: a lição se resolve no parry, não pulando em cima.
+func allows_pogo() -> bool:
+	return false
+
 ## O pesado interrompe a lição e tira o dobro de postura; os leves não interrompem.
 func _on_hit(parts: Dictionary, source_position: Vector2, posture_damage: float, heavy: bool) -> void:
 	if heavy and not is_dead and (ai_state in LESSON or ai_state == AiState.CAST):

@@ -147,6 +147,8 @@ func _look_down(delta: float) -> void:
 		return
 	looking = true
 	_set_state(AiState.LOOK)
+	if not GameManager.has_flag("pantano_viu_primeira"):
+		GameManager.set_flag("pantano_viu_primeira")
 	var player := GameManager.current_player()
 	if player != null:
 		set_facing(1 if player.global_position.x >= global_position.x else -1)
@@ -172,6 +174,9 @@ func _ai_process(delta: float) -> void:
 		AiState.LOOK:
 			if _sees_target():
 				looking = false
+				var arrived := GameManager.current_player()
+				if arrived != null:
+					set_facing(1 if arrived.global_position.x >= global_position.x else -1)
 				_set_state(AiState.CHASE)
 				return
 			if not _player_below():

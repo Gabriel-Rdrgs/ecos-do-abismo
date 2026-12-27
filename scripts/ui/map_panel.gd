@@ -523,8 +523,10 @@ func _add_frame() -> void:
 ## mais fraca; vão = preenchimento escuro; pedra maciça = nada.
 func _room_texture(r: Dictionary) -> Texture2D:
 	var scene: String = r["scene"]
-	if _textures.has(scene):
-		return _textures[scene]
+	var hide_gallery := scene.ends_with("pantano_03_academia.tscn") and not GameManager.has_flag("pantano_viu_primeira")
+	var cache_key := scene + ("|sem_galeria" if hide_gallery else "")
+	if _textures.has(cache_key):
+		return _textures[cache_key]
 	var size: Vector2i = r["size"]
 	var cells: PackedByteArray = r["cells"]
 	var colors: Array = AREA_COLORS.get(r["area"], AREA_COLORS["default"])
@@ -535,6 +537,10 @@ func _room_texture(r: Dictionary) -> Texture2D:
 		for x in size.x:
 			var v := cells[y * size.x + x]
 			var c := Color(0, 0, 0, 0)
+			# A galeria da biblioteca só entra no desenho depois de vista de baixo.
+			if hide_gallery and y < 20 and x < 28:
+				img.set_pixel(x, y, c)
+				continue
 			if v == WorldMapData.AIR:
 				c = fill
 			elif v == WorldMapData.PLATFORM:
@@ -543,7 +549,7 @@ func _room_texture(r: Dictionary) -> Texture2D:
 				c = line
 			img.set_pixel(x, y, c)
 	var tex := ImageTexture.create_from_image(img)
-	_textures[scene] = tex
+	_textures[cache_key] = tex
 	return tex
 
 func _touches_air(cells: PackedByteArray, size: Vector2i, x: int, y: int) -> bool:

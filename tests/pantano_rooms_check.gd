@@ -120,6 +120,9 @@ func _run() -> void:
 	var c: float = breath_script.get("clock")
 	check(c >= 5.0 and c < 6.5, "o ciclo não recomeça na porta (%.1f s)" % c)
 	check(current_scene.has_node("DecorBack/AneisDoPuloDuplo1"), "M3: anéis na beira da galeria")
+	check(current_scene.has_node("DecorBack/Fonte1"), "M3: a fonte tem a pintura")
+	var biblio := current_scene.get_node_or_null("Decor/Escuta_pantano_biblioteca")
+	check(biblio != null and str(biblio.get("after_flag")) == "primeira_da_turma_vencida", "M3: a biblioteca muda a Escuta depois da Primeira")
 	var fonte := current_scene.get_node_or_null("Decor/Escuta_pantano_fonte")
 	check(fonte != null and str(fonte.get("after_flag")) == "elowen_agua_parada", "M3: a fonte muda a Escuta depois da água entregue")
 
@@ -157,6 +160,18 @@ func _run() -> void:
 	check(current_scene.has_node("Decor/Escuta_pantano_comporta"), "M9: Escuta da comporta")
 	check(current_scene.has_node("Enemies/Folhas"), "M9: Folhas Soltas na passarela")
 	check(current_scene.has_node("Enemies/Fungo2"), "M9: segundo Fungo na passarela do alto")
+	check(current_scene.has_node("PingoDaGrade"), "M9: a grade pinga enquanto o brejo respira")
+	change_scene_to_file(DIR + "pantano_02_charco.tscn")
+	await wait(0.4)
+	check(current_scene.has_node("Items/ReservatorioDeEco"), "M2: reservatório de Eco no beiral")
+	check(current_scene.get_node_or_null("Items/VeioDeAmbar1") == null, "M2: o beiral não paga Veio de Âmbar")
+	change_scene_to_file(DIR + "pantano_04_estufas.tscn")
+	await wait(0.4)
+	check(current_scene.has_node("GaiolaDeDesafio"), "M4: gaiola de desafio no chão das estufas")
+	change_scene_to_file(DIR + "pantano_05_torre.tscn")
+	await wait(0.4)
+	check(current_scene.has_node("Items/ReservatorioDeEco"), "M5: reservatório de Eco no quarto do alto")
+	check(current_scene.has_node("Items/VeioDeAmbar1"), "M5: o Veio da cripta ficou")
 
 	# --- o Rei caiu: o Pântano para de respirar e a cova da M6 se abre ---
 	gm.call("set_flag", "pantano_respiracao_parada")

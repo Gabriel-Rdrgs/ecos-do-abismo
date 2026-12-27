@@ -12,3 +12,13 @@ O desenvolvedor pediu em 27/12 para aplicar estes pontos. O que entrou está mar
 6. **Mapa sem a pintura.** Feito: a pintura entrou no jogo (`MAP_AREAS` e `assets/ui/mapa/mapa_pantano_*`).
 7. **Área vazia e fácil.** O seguimento inteiro parecia vazio e fácil: faltava dificuldade e prêmio por superar. Feito neste passo: mais Fungos, Sapos e um Aluno nos trechos longos; Fungo cuspindo no beiral da M2, no quarto do alto da M5 e na passarela do Canal; Veio de Âmbar no quarto do alto. A Academia continua sem luta no caminho. O dano dos inimigos não mudou.
 8. **Galeria só com Pulo Duplo.** Feito: a tábua do meio saiu. A Primeira fica à vista e só se alcança depois do Rei. Ela olha para baixo quando o jogador passa no pátio.
+
+## 27/12/2026, segundo playtest
+
+9. **Chaminé sem subida.** Feito: duas floreiras (linhas 9 e 6) levam até a boca. O alto continua pedindo a Garra.
+10. **Cogumelo que não ataca.** Feito: o Fungo vê quem está embaixo e cospe. A plataforma não tapa mais o olhar.
+11. **Vingança pelo pulo com a seta para cima.** Feito: golpe de quem está abaixo não entra. No mesmo andar, o pogo vale.
+12. **Âmbar nos lugares altos.** Feito: o beiral da M2 e o quarto do alto da M5 pagam um reservatório de Eco (320). O Veio da cripta ficou.
+13. **Aluno fácil no pogo.** Feito: o golpe para baixo acerta, mas não quica.
+14. **Área ainda fácil.** Feito: gaiola opcional nas Estufas, três ondas, 400 de Eco.
+15. **As 8 sugestões.** Feito: fonte, caderno, Primeira de frente, grade, mapa da galeria, fôlego do Rei, Escuta da biblioteca e verso da página.

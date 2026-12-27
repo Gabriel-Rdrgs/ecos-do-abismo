@@ -122,6 +122,9 @@ func _drop_page() -> void:
 	var stone: Node = (load("res://scenes/world/lore_stone.tscn") as PackedScene).instantiate()
 	stone.name = "Lapide_" + page_lore
 	stone.set("lore_id", page_lore)
+	if page_lore == "pantano_pagina_dormitorio":
+		stone.set("after_flag", "pantano_respiracao_parada")
+		stone.set("after_lore_id", "pantano_pagina_dormitorio_verso")
 	var decor := room.get_node_or_null("Decor") if room != null else null
 	if decor == null:
 		stone.queue_free()

@@ -6,4 +6,4 @@
 script = ExtResource("1_dialog")
 id = "ivo_caderno_do_ivo"
 speaker = "Ivo"
-lines = PackedStringArray("Esta letra é minha. Eu não lembro de ter escrito isto.", "Aqui eu errei a conta. Aqui de novo. Aqui eu risquei e errei outra vez.", "Hoje eu errei um erro que não está em nenhuma destas páginas.", "> Ivo leu o próprio caderno.")
+lines = PackedStringArray("Esta letra é minha. Eu não lembro de ter escrito isto.", "Aqui eu errei a conta. Aqui de novo. Aqui eu risquei e errei outra vez.", "A melhor aluna olhava de cima. A galeria ainda espera.", "Hoje eu errei um erro que não está em nenhuma destas páginas.", "> Ivo leu o próprio caderno.")

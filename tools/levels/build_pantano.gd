@@ -55,6 +55,7 @@ func _run() -> void:
 		["pantano_juncos", 46, 16, true], ["pantano_toco", 58, 16], ["pantano_cogumelos", 60, 16],
 		["pantano_livros", 66, 16, true], ["pantano_juncos", 70, 16], ["pantano_cogumelos", 82, 16],
 		["pantano_juncos", 92, 16, true]])
+	_echo_reservoir("eco_charco_beiral", 44, 10, 320)
 	finish_room("pantano_02_charco.tscn", 96)
 
 	# M3. Academia Afundada: o respiro. A fonte (Elowen, etapas 1–2), a biblioteca e a Escuta no banco da fonte.
@@ -71,6 +72,12 @@ func _run() -> void:
 	fonte_escuta.set("after_flag", "elowen_agua_parada")
 	fonte_escuta.set("after_dialog", load("res://data/dialog/escuta_pantano_fonte_depois.tres"))
 	listening("pantano_biblioteca", 12, 19) # a lousa da biblioteca: Escuta quieta, sem combate
+	var biblio := room.get_node("Decor/Escuta_pantano_biblioteca")
+	biblio.set("after_flag", "primeira_da_turma_vencida")
+	biblio.set("after_dialog", load("res://data/dialog/escuta_pantano_biblioteca_depois.tres"))
+	var fonte_arte := room.get_node_or_null("DecorBack/Fonte1") as Sprite2D
+	if fonte_arte != null:
+		fonte_arte.set_script(load("res://scripts/world/pantano_fonte_nivel.gd"))
 	# a biblioteca afundada: estantes, carteiras e lousas; no alto, a galeria da Primeira da Turma
 	_props([["pantano_estante", 3, 10], ["pantano_estante", 9, 10], ["pantano_lousa", 13, 10, true],
 		["pantano_estante", 24, 23], ["pantano_carteira", 30, 23], ["pantano_estante", 36, 23],
@@ -101,6 +108,7 @@ func _run() -> void:
 	var anchor: Vector2i = cells_of("k")[0]
 	_prop("pantano_estufa", anchor.x + 0.5, anchor.y + 1, true)
 	lore_stone("pantano_estufas", mx(46), fy(18))
+	_place_cage()
 	_prop("pantano_placa", 44, 18, true)
 	_props([["pantano_floreira", 3, 18, true], ["pantano_cogumelos", 12, 18], ["pantano_juncos", 20, 18, true],
 		["pantano_cogumelos", 26, 18, true], ["pantano_floreira", 37, 18, true],
@@ -142,6 +150,7 @@ func _run() -> void:
 		["pantano_carteira", 8, 16, true], ["pantano_estante", 16, 16, true],
 		["pantano_lousa", 20, 16], ["pantano_livros", 4, 24, true], ["pantano_carteira", 10, 24, true],
 		["pantano_cogumelos", 10, 30], ["pantano_livros", 18, 30, true]])
+	_echo_reservoir("eco_torre_alto", 2, -12, 320)
 	finish_room("pantano_05_torre.tscn", 32)
 
 	# M6. Brejo Profundo: travessia no ritmo da respiração, dois chapéus de cogumelo (pogo) sobre o lodo largo,
@@ -204,6 +213,11 @@ func _run() -> void:
 	var k9: Vector2i = cells_of("k")[0]
 	_prop("pantano_casa_canaleiro", k9.x, k9.y + 1, true)
 	_prop("pantano_grade", -5.2, 28, false)
+	var pingo := Node2D.new()
+	pingo.name = "PingoDaGrade"
+	pingo.set_script(load("res://scripts/world/pantano_grade_pingo.gd"))
+	pingo.position = Vector2(mx(-5), fy(28))
+	own(pingo, room)
 	# o chão pisável do fundo é a linha 33; a 34 já é miolo e enterrava as peças
 	_props([["pantano_cogumelos", 6, 33], ["pantano_juncos", 12, 33], ["pantano_livros", 20, 33],
 		["pantano_juncos", 27, 33, true]])
@@ -564,6 +578,30 @@ func _dress_perches() -> void:
 		if _solid(c - 1, r + 1) or _solid(c + 2, r + 1) or not (_solid(c, r + 2) and _solid(c + 1, r + 2)):
 			continue
 		_prop("pantano_toco", c + 0.5, r + 2, false, 1.12)
+
+## Reservatório de Eco no lugar do Veio alto: o desvio paga Eco, não uma cura permanente.
+func _echo_reservoir(flag_id: String, col: int, floor_row: int, amount: int) -> void:
+	var pool := Area2D.new()
+	pool.name = "ReservatorioDeEco"
+	pool.set_script(load("res://scripts/world/echo_reservoir.gd"))
+	pool.position = Vector2(mx(col), fy(floor_row))
+	pool.set("flag_id", flag_id)
+	pool.set("amount", amount)
+	own(pool, room.get_node("Items"))
+
+## Gaiola opcional nas Estufas: fora da Âncora e fora do caminho da névoa.
+func _place_cage() -> void:
+	var cage := Node2D.new()
+	cage.name = "GaiolaDeDesafio"
+	cage.set_script(load("res://scripts/world/pantano_cage.gd"))
+	cage.position = Vector2(mx(39), fy(18))
+	own(cage, room)
+	cage.set("left_x", cx(35))
+	cage.set("right_x", cx(44))
+	cage.set("floor_y", fy(18))
+	cage.set("ground_points", [Vector2(mx(37), fy(18)), Vector2(mx(41), fy(18))])
+	cage.set("air_points", [Vector2(mx(38), fy(18) - 70.0), Vector2(mx(41), fy(18) - 90.0)])
+	cage.set("reward_point", Vector2.ZERO)
 
 ## A fonte do pátio (`F`): a única água limpa do Pântano. A água parada da Elowen vem dela (etapas 1–2).
 func _fountain() -> void:

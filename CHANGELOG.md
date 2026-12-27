@@ -2,6 +2,15 @@
 
 ## [Unreleased]
 
+### Pântano: a chaminé se alcança e a escola cobra a subida (27/12)
+- Nas Estufas, duas floreiras sobem até a boca da chaminé. O nicho e a saída do Vale continuam pedindo a Garra.
+- O Fungo no alto vê quem está embaixo e cospe. Golpe de quem está no chão de baixo não alcança; no mesmo andar, o pogo vale.
+- O beiral do Charco e o quarto do alto da Torre pagam um reservatório de Eco (320 cada), no lugar do Veio de Âmbar. O Veio da cripta ficou.
+- O Aluno não deixa o pogo quicar. A lição continua sendo o parry.
+- Nas Estufas há uma gaiola opcional: três ondas e 400 de Eco. Longe da Âncora e fora do caminho do Rei.
+- Entraram as 8 sugestões: fonte baixa depois da Elowen, caderno cita a galeria, a Primeira já está de frente, a grade pinga só com o brejo respirando, o mapa esconde a galeria até vê-la de baixo, o fôlego do Rei chega mais perto na Torre e no Brejo, a Escuta da biblioteca muda depois da Primeira, e a página do dormitório tem verso depois do Rei.
+- Testes: `pantano_rooms_check`, `pantano_enemies_check` e `world_map_check` (0 falhas). O mapa do mundo foi gerado de novo porque a chaminé mudou.
+
 ### Pântano: a galeria espera o Pulo Duplo (27/12)
 - A Primeira da Turma só se alcança com o Pulo Duplo. A tábua do meio da biblioteca saiu; os dois anéis ficaram na beira da galeria. De baixo, ela vai até a beira e olha quando o jogador passa.
 - Se o caderno chega antes da primeira fala, o Ivo reconhece a letra na hora.

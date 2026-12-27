@@ -70,15 +70,27 @@ conte depois.
 8. O mapa do Cálamo ganha uma nota no túnel do Canal só com o Pulo Duplo, sem marcar o caderno.
 9. A galeria da Primeira só se alcança com o Pulo Duplo. A tábua do meio saiu; os dois anéis ficaram na beira.
 
+## O que entrou do segundo playtest (27/12)
+1. A fonte baixa depois que a Elowen recebe a água.
+2. O caderno diz que a melhor aluna olhava de cima.
+3. A Primeira já está de frente quando o jogador chega na galeria.
+4. A grade do Canal pinga só enquanto o brejo respira.
+5. O mapa não desenha a galeria até o jogador ver a Primeira de baixo.
+6. Na Torre e no Brejo, o fôlego fica mais perto conforme a porta do Rei.
+7. Depois da Primeira, a Escuta da biblioteca diz que a aula acabou.
+8. Depois do Rei, a página do dormitório mostra o verso, sem a palavra "apague".
+9. A chaminé ganhou floreiras até a boca. A Garra continua sendo a chave do alto.
+10. O Fungo do alto cospe em quem passa embaixo, e não se acerta do chão de baixo.
+11. Os lugares altos do Pulo Duplo pagam Eco, não Âmbar.
+12. O Aluno não quica no pogo.
+13. As Estufas têm uma gaiola opcional, no mesmo tipo de prova do Cerco do Vale.
+
 ## Sugestões novas, ainda fora do jogo
-1. **A fonte esvazia de verdade.** Depois da Elowen, a pintura da água baixa. Hoje só a Escuta muda.
-2. **O caderno cita a galeria.** Uma linha do Ivo, lida no túnel, diz que a melhor aluna olhava de cima. A busca aponta a volta.
-3. **A Primeira já está de frente** quando o jogador sobe com o Pulo Duplo. O olhar de baixo vira o começo da luta.
-4. **A grade do Canal pinga só enquanto o brejo respira.** Depois do Rei, o túnel fica seco.
-5. **O Cálamo não desenha a galeria** até o jogador ter visto a Primeira de baixo.
-6. **O Rei se ouve uma sala antes.** Na Torre e no Brejo, o fôlego dele fica mais perto conforme a porta da arena.
-7. **Depois da Primeira, a Escuta da biblioteca muda.** A lousa continua apagada, e alguém diz que a aula acabou.
-8. **A página do dormitório tem verso.** Ler de novo depois do Rei mostra a mesma frase, agora sem a palavra "apague".
+1. **A gaiola deixa uma marca no chão depois de vencida.** Hoje o círculo some. Uma raiz seca no lugar conta que a aula foi feita.
+2. **O reservatório faz um som baixo antes de ser pego.** O brilho teal já aparece; falta o ouvido achar o desvio.
+3. **O Fungo do alto fecha o chapéu quando o jogador chega no mesmo andar.** Hoje ele cospe até ficar perto na mesma altura. Fechar na chegada dá o tempo da vingança.
+4. **A chaminé mostra a Garra antes da parede lisa.** Um risco na pedra, na última floreira, diz que dali só se sobe agarrado.
+5. **O Ivo comenta a gaiola se o jogador venceu.** Uma frase, sem prêmio novo: "Alguém ainda fecha a sala quando a lição começa."
 
 ## O que eu não faria agora
 - Encher a Academia de inimigo. Ela é o descanso entre o Charco e a Torre.

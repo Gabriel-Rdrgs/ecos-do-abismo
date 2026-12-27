@@ -88,7 +88,7 @@ m.put(62, 11, 'l'); m.put(66, 11, 'p')
 maps['01_margem'] = m
 
 # M2 Charco Raso: 96 x 18. Entra-se pela direita. A aula da respiração vem antes do primeiro Sapo: uma boca só,
-# sem inimigo, e um toco de 2 (a névoa sobe 2: em cima dele não chega). Beiral com os dois anéis: Veio de Âmbar.
+# sem inimigo, e um toco de 2 (a névoa sobe 2: em cima dele não chega). Beiral com os dois anéis: reservatório de Eco.
 m = M(96, -6, 21)
 m.box(0, 95, 0, 17)
 m.ground(0, 95, 16)
@@ -100,7 +100,7 @@ m.ground(83, 84, 14)                                      # toco da aula: espera
 mist(m, 80, 90, 16, bocas=(88,))
 m.box(47, 47, 0, 9, '#'); m.put(47, 8, '2'); m.put(47, 9, '2')   # pilar quebrado que desce do teto, com os anéis
 m.plat(43, 46, 10)                                        # beiral preso ao pilar: 6 acima do chão (Pulo Duplo)
-m.put(44, 9, 'a'); m.put(45, 9, 'f')                       # o Fungo no beiral: cospe em quem passa embaixo
+m.put(45, 9, 'f')                                          # o Fungo no beiral: cospe em quem passa embaixo. O prêmio é um reservatório de Eco
 m.box(14, 27, 15, 15, 'w'); m.box(36, 42, 15, 15, 'w'); m.box(60, 71, 15, 15, 'w')
 m.door_r(16); m.door_l(16)
 m.put(10, 13, 'f'); m.put(38, 15, 's'); m.put(48, 15, 'f'); m.put(50, 15, 's'); m.put(64, 15, 's')
@@ -146,6 +146,7 @@ m.box(30, 33, 18, 25)                                     # poço no chão → M
 m.ground(10, 11, 16); m.ground(22, 23, 16)                # floreiras de 2: em cima delas a névoa não chega
 mist(m, 3, 28, 18, bocas=(7, 18))
 m.plat(44, 47, 15); m.plat(48, 51, 12)                    # floreiras penduradas
+m.plat(51, 54, 9); m.plat(51, 54, 6)                      # sobe até a boca da chaminé; o alto continua pedindo a Garra
 m.put(16, 17, 'f'); m.put(40, 17, 'f')
 m.put(64, 17, 'k')
 m.put(68, 17, 'p')
@@ -157,7 +158,7 @@ maps['04_estufas'] = m
 # O 1º Aluno fica sozinho no andar da entrada, sem chegar ao monta-cargas; o 2º, na cripta. O dormitório só tem Folhas. Na cripta, a porta de um lado só que vem da M7.
 m = M(32, -22, 37)
 m.box(0, 31, -17, 29)
-m.box(0, 7, -12, -12, '#'); m.put(5, -13, 'f'); m.put(2, -13, 'a')  # quarto do alto: Fungo e Veio (o caderno saiu)
+m.box(0, 7, -12, -12, '#'); m.put(5, -13, 'f')  # quarto do alto: Fungo. O prêmio é um reservatório de Eco
 m.put(7, -11, '2'); m.put(7, -10, '2')                    # mísula sob a ponta do quarto, com os dois anéis
 m.box(8, 31, 0, 0, '#')                                   # andar da entrada (chão 0); vão à esquerda (0-7)
 m.box(24, 27, 0, 0, '.'); m.put(25, 0, 'y')               # o monta-cargas, preso no andar da entrada
