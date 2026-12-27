@@ -130,8 +130,7 @@ func awaken(player: Player) -> void:
 	_set_gate(true)
 	_set_state(AiState.IDLE, 1.0)
 	AudioManager.play(&"pantano_rei_despertar", global_position)
-	# a música própria do Rei ainda não existe; guardiao_1 é o tema de chefe que o AudioManager já tem
-	AudioManager.play_music(&"guardiao_1")
+	AudioManager.play_music(&"rei_esporos_1")
 	awakened.emit()
 
 func _ai_process(delta: float) -> void:
@@ -216,7 +215,7 @@ func _begin_phase2() -> void:
 	_crack_throne()
 	_set_state(AiState.PHASE_CHANGE, phase_change_time)
 	AudioManager.play(&"pantano_rei_fase", global_position)
-	AudioManager.play_music(&"guardiao_2")
+	AudioManager.play_music(&"rei_esporos_2")
 	phase_changed.emit()
 
 func _begin_phase3() -> void:
@@ -374,6 +373,7 @@ func _on_state_timeout() -> void:
 			root_flashing = false
 			root_active = true
 			root_struck.emit(root_pos)
+			AudioManager.play(&"pantano_rei_raiz", root_pos)
 			_set_state(AiState.ROOT_STRIKE, 0.28)
 		AiState.ROOT_STRIKE:
 			root_active = false
@@ -396,7 +396,7 @@ func _on_state_timeout() -> void:
 		AiState.SCEPTER_FLASH:
 			_update_scepter_side()
 			scepter_hitbox.monitoring = true
-			AudioManager.play(&"swing", global_position)
+			AudioManager.play(&"pantano_rei_cetro", global_position)
 			_set_state(AiState.SCEPTER_STRIKE, 0.22)
 		AiState.SCEPTER_STRIKE:
 			scepter_hitbox.monitoring = false
@@ -439,6 +439,7 @@ func _spawn_rain() -> void:
 	var base_target := target.global_position if target != null else global_position + Vector2(220.0, 0.0)
 	var offsets: Array = [0.0] if in_phase2 else [-96.0, 0.0, 96.0]
 	var origin := global_position + Vector2(facing_direction * 20.0, -76.0)
+	AudioManager.play(&"pantano_rei_chuva", origin)
 	for off: float in offsets:
 		var cuspe := PantanoCuspe.new()
 		cuspe.damage = CombatCalculator.enemy_damage(tier, threat, RAIN_WEIGHT)
@@ -454,6 +455,7 @@ func _spawn_teal_orb() -> void:
 	var origin := global_position + Vector2(facing_direction * 28.0, -52.0)
 	var goal := target.global_position + Vector2(0.0, -24.0) if target != null else origin + Vector2(200.0, 0.0)
 	orb.launch(get_parent(), origin, goal, self)
+	AudioManager.play(&"pantano_rei_esporo", origin)
 	teal_orb_spawned.emit(orb)
 
 func _spawn_wave(origin: Vector2) -> void:

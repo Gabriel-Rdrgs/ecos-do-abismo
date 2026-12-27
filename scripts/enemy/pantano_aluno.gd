@@ -51,7 +51,8 @@ func _ready() -> void:
 	super._ready()
 	tier = DifficultyTiers.Tier.F2
 	state_sounds = { AiState.TAP1: &"pantano_aluno_batida", AiState.TAP2: &"pantano_aluno_batida",
-		AiState.THRUST: &"pantano_aluno_estocada", AiState.PAGE: &"pantano_aluno_pagina" }
+		AiState.THRUST: &"pantano_aluno_estocada", AiState.PAGE: &"pantano_aluno_pagina",
+		AiState.REREAD: &"pantano_aluno_voz" }
 	_home = global_position
 	_attack_offset = attack_shape.position
 	_wall_offset = wall_ray.target_position

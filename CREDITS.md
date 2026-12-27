@@ -21,6 +21,7 @@ Músicas geradas pelo dev com IA (prompts em `docs/05_ai_handoffs/prompts_audio.
 - **"Liturgy of the Pierced Light"** (M3, 21/12) — música e capa geradas pelo dev; ferramenta: _a anotar_. No jogo: luta do Cristal Vivo (`cristal_vivo_fase1.ogg` e `cristal_vivo_fase2.ogg`) e Extras.
 - **"The Chainbound King"** (M4, 21/12) — música e capa geradas pelo dev; ferramenta: _a anotar_. No jogo: luta do Carrasco (`carrasco_fase1.ogg` e `carrasco_fase2.ogg`) e Extras.
 - **"Beneath the Dripping Bough"** (M5, 21/12) — música e capa geradas pelo dev; ferramenta: _a anotar_. No jogo: música do Pântano (`pantano_galho_que_goteja.ogg`, quando a área entrar) e Extras.
+- **"Weeping Beneath the Vault"** (M7, 26/12) — Gemini; plano Pro. No jogo: luta do Rei dos Esporos (`rei_esporos_fase1.ogg` e `rei_esporos_fase2.ogg`) e Extras, com a capa do Pântano até haver capa própria.
 - **"Beneath Withered Crowns"** (M6, 21/12) — música gerada pelo dev; ferramenta: _a anotar_. No jogo: música do Vale dos Colossos (`vale_coroas_murchas.ogg`, quando a área entrar) e Extras.
 - **"Iron Toll in the Twilight"** (M9, 21/12) — música e capa geradas pelo dev; ferramenta: _a anotar_. No jogo: tela inicial (`titulo_sino_de_ferro.ogg`) e Extras.
 - **"Letters to a Buried King"** (M10, 21/12) — música e capa geradas pelo dev; ferramenta: _a anotar_. No jogo: visão das Ruínas (`visao_ruinas.ogg`) e Extras.
@@ -48,6 +49,7 @@ Efeitos gerados pelo dev com IA (originais em `assets/source/audio_ia/efeitos/`)
 - **V1–V6 vozes** — ElevenLabs Sound Effects (21/12); plano: _a anotar_. No jogo: `ia_carrasco_voice`, `ia_carrasco_death`, `ia_lapidario_voice`, `ia_cristal_vivo_wake_voice`, `ia_cristal_vivo_phase_voice`, `ia_eco_retido_voice`, `ia_golem_voice`; guardados para a Sombra: `ia_sombra_voice`, `ia_sombra_dissolve`.
 - **C20 batida na parede** — ElevenLabs Sound Effects (22/12); plano: _a anotar_. No jogo: `assets/audio/sfx/ia_batida_1.wav` a `_5.wav`.
 - **VN1–VN8 vozes dos NPCs** — ElevenLabs Voice Design + Text to Speech (22/12); plano: _a anotar_. No jogo: `assets/audio/voz/<voz>_1.wav` a `_6.wav` (liriel, elowen, calamo, nara, dalia, vigia, morador, vagante_perdido).
+- **Pântano, inimigos e Rei** (PA-F, PA-S, PA-U, PA-L, PA-P, PA-R, PA-B, 26/12) — ElevenLabs Sound Effects, modelo SFX v2. No jogo: `assets/audio/sfx/ia_pantano_*.wav`. Originais em `assets/source/audio_ia/efeitos/pantano/`.
 
 ## Direção, criação e design
 - Gabriel Rodrigues (dev, 23/12: em geral, os desenhos de referência e as melodias são dele; o Gemini gera os sprites, as animações e a trilha a partir deles)

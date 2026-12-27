@@ -58,6 +58,13 @@ TRACKS: dict[str, dict] = {
     # 96 batidas depois dele. O final que some (101 s em diante) fica só nos Extras.
     "pantano_galho_que_goteja": {"src": "M5_pantano_beneath_the_dripping_bough.mp3", "end": 87.57, "loop": 0.3,
                                  "xfade": 3.0, "mode": "head"},
+    # M7 Rei dos Esporos, 132 BPM (compasso 1,818 s). Fase 1: introdução até 13,64 s, depois o trecho sentado
+    # em laço até 40,46 s (o fim casa com 13,64 s). Fase 2: da parte cheia (44,55 s) até 109,55 s, antes do fim
+    # que some. O corte cai no tempo, modo "pre".
+    "rei_esporos_fase1": {"src": "M7_rei_esporos.mp3", "end": 40.455, "loop": 13.636,
+                          "xfade": 0.25, "mode": "pre"},
+    "rei_esporos_fase2": {"src": "M7_rei_esporos.mp3", "start": 44.520, "end": 109.545, "loop": 44.545,
+                          "xfade": 0.25, "mode": "pre"},
     # M6 Vale, 72 BPM: a introdução (0 → 41 s) cresce uma vez; o laço 41,1 → 121,1 tem 96 batidas e as duas
     # pontas com o mesmo ritmo e timbre. O final que some (132 s em diante) fica só nos Extras.
     "vale_coroas_murchas": {"src": "M6_vale_beneath_withered_crowns.mp3", "end": 121.1, "loop": 41.1,
@@ -110,6 +117,7 @@ EXTRAS: dict[str, str] = {
     "cristal_vivo": "M3_cristal_vivo_liturgy_of_the_pierced_light.mp3",
     "carrasco": "M4_carrasco_the_chainbound_king.mp3",
     "pantano": "M5_pantano_beneath_the_dripping_bough.mp3",
+    "rei_esporos": "M7_rei_esporos.mp3",
     "vale": "M6_vale_beneath_withered_crowns.mp3",
     "veloz": "M8_veloz.mp3",
     "titulo": "M9_titulo_Iron_Toll_in_the_Twilight.mp3",

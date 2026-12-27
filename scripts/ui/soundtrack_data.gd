@@ -92,6 +92,12 @@ const TRACKS: Array[Dictionary] = [
 		"cover": "res://assets/ui/extras/capas/beneath_the_dripping_bough.png",
 	},
 	{
+		"title": "Weeping Beneath the Vault",
+		"where": "O Rei dos Esporos (chefe do Pântano)",
+		"file": "res://assets/audio/music/extras/rei_esporos.ogg",
+		"cover": "res://assets/ui/extras/capas/beneath_the_dripping_bough.png", # provisória: a faixa ainda não tem capa
+	},
+	{
 		"title": "Beneath Withered Crowns",
 		"where": "O Vale dos Colossos",
 		"file": "res://assets/audio/music/extras/vale.ogg",

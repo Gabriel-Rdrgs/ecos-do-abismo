@@ -862,7 +862,7 @@ lama**, mole, úmido e abafado; nunca pedra seca nem vidro brilhante. Ids com o 
 - **Ganhar o Pulo Duplo:** o `ability_get` (S3) que já existe, como em toda habilidade. Nada novo.
 
 ### PA-A. A área (PA1–PA7) — **todos integrados (26/12)**
-Os 7 áudios da área (`PA1_pantano_inspira`..`PA6_pantano_monta_cargas` + loop `PA7_pantano_leito`) e a voz do Ivo (`VN10_ivo`) já estão no jogo. Abaixo restam **somente os áudios faltantes do Pântano**.
+Os 7 áudios da área (`PA1_pantano_inspira`..`PA6_pantano_monta_cargas` + loop `PA7_pantano_leito`) e a voz do Ivo (`VN10_ivo`) já estão no jogo. Os efeitos abaixo e a música M7 também entraram em 26/12. Os prompts ficam aqui para o dev ouvir e pedir outra tomada. A morte do Rei (PA-R12) espera a escolha do som guardado.
 
 ### PA-F. Fungo Cuspidor (aviso 0,6 s: o chapéu incha)
 

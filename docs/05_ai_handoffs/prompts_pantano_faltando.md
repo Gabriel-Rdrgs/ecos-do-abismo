@@ -17,22 +17,11 @@ Todas as artes do Pântano já foram entregues e integradas no repositório:
 
 ---
 
-## 2. Assets Sonoros Faltantes (Efeitos e Música)
+## 2. Assets Sonoros — **integrados (26/12)**
 
-Já integrados (removidos da fila): **PA1–PA7** (área e loop ambiente), **M5** (música da área) e **VN10** (6 murmúrios da voz do Ivo em `assets/audio/voz/ivo_1..6.wav`).
+Já no jogo: **PA1–PA7**, **M5**, **VN10**, os efeitos **PA-F**, **PA-S**, **PA-U**, **PA-L**, **PA-P**, **PA-R1–R11 e R13**, **PA-B**, e a música **M7** em duas fases.
 
-Todos os prompts restantes (já com duração exata) estão limpos na seção **PA** de [`prompts_audio.md` (abrir no GitHub)](https://github.com/Gabriel-Rdrgs/ecos-do-abismo/blob/feat/pantano/docs/05_ai_handoffs/prompts_audio.md#pa-p%C3%A2ntano-da-podrid%C3%A3o-featpantano-2312):
-
-| Prioridade | Grupo | Códigos faltando | Onde salvar |
-|---|---|---|---|
-| **1. Alta (Chefe)** | **Música do Rei dos Esporos** | **M7** (`M7_rei_esporos`, 2 fases no mesmo tom/andamento) | `assets/source/audio_ia/musica/` |
-| **1. Alta (Chefe)** | **Efeitos do Rei dos Esporos** | **PA-R1** até **PA-R11** (despertar, respiração, raiz, chuva, cetro, pisão, salto, fase 2, neve de esporos) | `assets/source/audio_ia/efeitos/pantano/` |
-| **2. Média (Elite)** | **A Primeira da Turma** | **PA-P1** até **PA-P5** (régua, página, avanço, contra-ataque, livro caindo) | `assets/source/audio_ia/efeitos/pantano/` |
-| **3. Polimento** | **Fungo Cuspidor** | **PA-F1** até **PA-F5** | `assets/source/audio_ia/efeitos/pantano/` |
-| **3. Polimento** | **Sapo Saltador** | **PA-S1** até **PA-S5** | `assets/source/audio_ia/efeitos/pantano/` |
-| **3. Polimento** | **Aluno Enlouquecido** | **PA-A1** até **PA-A5** | `assets/source/audio_ia/efeitos/pantano/` |
-| **3. Polimento** | **Folhas Soltas** | **PA-L1** até **PA-L4** | `assets/source/audio_ia/efeitos/pantano/` |
-| **3. Polimento** | **Libélula do Brejo** | **PA-B1** até **PA-B3** | `assets/source/audio_ia/efeitos/pantano/` |
+Falta só a decisão do dev sobre a morte do Rei: usar o som guardado `S3_ability_get_v2_reserva.wav` (e não gerar o PA-R12) ou pedir o PA-R12. Até lá, a morte toca a neve de esporos (PA-R11).
 
 ---
 

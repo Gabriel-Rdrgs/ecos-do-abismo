@@ -52,7 +52,7 @@ func _ready() -> void:
 	threat = DifficultyTiers.Threat.WEAK
 	gravity = 0.0
 	immune_to_hazards = true
-	state_sounds = { AiState.DIVE: &"pantano_folhas_mergulho" }
+	state_sounds = { AiState.TREMBLE: &"pantano_folhas_tremor", AiState.DIVE: &"pantano_folhas_mergulho" }
 	attack_hitbox.monitoring = false
 	attack_hitbox.area_entered.connect(func(a: Area2D) -> void:
 		if ai_state == AiState.DIVE: strike(a, CombatCalculator.enemy_damage(tier, threat, DIVE_WEIGHT)))

@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+### Pântano: sons próprios e música do Rei (26/12)
+- Fungo, Sapo, Aluno, Folhas, Libélula, A Primeira da Turma e o Rei deixam os sons emprestados. Cada golpe continua com o aviso, e cada um morre com o som dele. Originais em `assets/source/audio_ia/efeitos/pantano/` (duas tomadas de cada; o jogo usa uma).
+- O Rei ganha chuva, esporo teal, raiz, cetro, voz e a neve de esporos na morte. A morte ainda não usa o som guardado `S3_ability_get_v2_reserva.wav`: isso espera o ok do dev.
+- Música do Rei (Gemini, `M7_rei_esporos`): fase 1 sentado, fase 2 quando ele levanta. Cortes em `tools/audio/build_music.py`. A faixa inteira entra nos Extras com a capa do Pântano, provisória.
+- O ElevenLabs não desce de 0,5 s: os avisos pedidos mais curtos foram gerados em 0,5 s e cortados no jogo.
+
 ### Pântano: decoração apoiada no chão (26/12)
 - Varredura nas 9 salas: livros, tocos, juncos, cogumelos, camas e carteiras que estavam no lodo, no vão do monta-cargas, dentro do degrau ou na bacia da fonte voltaram para o chão livre.
 - Teste: `tests/pantano_rooms_check.gd` confere o pé de cada peça (mesma regra das Ruínas).
@@ -9,7 +15,7 @@
 ### Pântano: arte da Libélula, do cuspe e da poça (26/12)
 - A Libélula do Brejo deixa a silhueta de código: folha com voo, aviso (borda laranja), mergulho e morte. O cuspe do Fungo e a poça de esporos também ganham desenho; sem o arquivo, o código antigo continua.
 - Ela entra nos Vestígios, com retrato. O monta-cargas da Torre já saía no salão; o teste da sala continua conferindo isso.
-- Os sons próprios (PA-B1–B3, Rei, elite e os outros inimigos) seguem na reserva: o ElevenLabs pede a conta Google, e esta máquina ainda não está logada.
+- Os sons próprios entraram depois, no lote de 26/12.
 
 ### Pântano: o monta-cargas da Torre deixa sair no salão (26/12)
 - Embaixo, a parede esquerda do poço fechava a saída: quem descia ficava preso na plataforma, e ela só volta depois que o player sai. A parede abre nas duas linhas acima do chão do salão, na altura do corpo.
