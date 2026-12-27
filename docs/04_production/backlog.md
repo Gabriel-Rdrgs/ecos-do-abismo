@@ -476,4 +476,6 @@ Ver `docs/05_ai_handoffs/trabalho_paralelo.md`.
 - [x] Monta-cargas da M5: porta no salão para sair da plataforma (26/12; `tests/pantano_rooms_check.gd`)
 - [x] Pântano: decoração apoiada no chão nas 9 salas (26/12; `tests/pantano_rooms_check.gd`)
 - [x] Pântano: raiz, onda do Rei e língua do Sapo com arte, no lugar do retângulo e da linha (27/12)
+- [x] Pântano: a Libélula voa em volta, com as asas batendo em todas as ações (27/12; `tests/pantano_libelula_check.gd`)
+- [x] Pântano: o aviso da Libélula é o brilho nos olhos, sem o anel laranja (27/12)
 - [ ] `boss_run_check` do Rei. A visão do Pântano continua para depois, com proposta própria

@@ -80,8 +80,8 @@ def fit_row(frames: list[Image.Image]) -> list[Image.Image]:
 def main() -> None:
 	strips = [
 		("voo", SRC / "pantano_libelula_voo_tira.png", 4, False),
-		("aviso", SRC / "pantano_libelula_aviso_tira.png", 2, True),
-		("mergulho", SRC / "pantano_libelula_mergulho_tira.png", 3, True),
+		("aviso", SRC / "pantano_libelula_aviso_tira.png", 4, True),
+		("mergulho", SRC / "pantano_libelula_mergulho_tira.png", 4, True),
 		("morte", SRC / "pantano_libelula_morte_tira.png", 4, True),
 	]
 	sheet = Image.new("RGBA", (CELL[0] * 4, CELL[1] * 4), (0, 0, 0, 0))

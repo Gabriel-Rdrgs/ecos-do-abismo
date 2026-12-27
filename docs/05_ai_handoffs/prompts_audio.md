@@ -1096,7 +1096,7 @@ Boss battle music for a dark fantasy game. The boss is a huge, ancient scholar-k
 ### PA-B. Libélula do Brejo (comum, voa)
 
 #### PA-B1. `PAB1_libelula_aviso` · id `pantano_libelula_aviso` · **0,5 s** · força 0,7
-As asas param. É o aviso do mergulho.
+O zumbido falha e o corpo segura no ar. É o aviso do mergulho. As asas continuam batendo no desenho.
 ```
 A huge dragonfly suddenly stopping its wings: the buzz cuts off, a dry glassy rattle of wet wing membranes, a short held silence. Unresolved. No voice, no music. 0.5 seconds.
 ```

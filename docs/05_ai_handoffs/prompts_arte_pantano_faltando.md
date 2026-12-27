@@ -51,7 +51,7 @@ Lighting: neutral, even, from upper left.
 Readability over detail. The silhouette must read clearly at small size in pure side view.
 
 The attached image is the approved reference: keep the same dragonfly, same proportions, same colors.
-Animation strip of 2 frames in one row, each frame 320x192 (total 640x192), pure side view, facing RIGHT. The attack telegraph: wings stop dead and fold back, the body curls, a thin igneous ORANGE edge along the head and the front of the body. This dive cannot be parried, so the warning is ORANGE, never teal.
+Animation strip of 4 frames in one row, each frame 320x192 (total 1280x192), pure side view, facing RIGHT. The attack telegraph: the body holds and a thin igneous ORANGE edge runs along the head, but the wings KEEP BEATING, a different wing position in every frame (up, back, down, rising). This dive cannot be parried, so the warning is ORANGE, never teal.
 Same scale in every frame. Flat solid magenta (#FF00FF) background. No ground shadow, no text, no frame numbers, no motion lines.
 ```
 
@@ -68,7 +68,7 @@ Lighting: neutral, even, from upper left.
 Readability over detail. The silhouette must read clearly at small size in pure side view.
 
 The attached image is the approved reference: keep the same dragonfly, same proportions, same colors.
-Animation strip of 3 frames in one row, each frame 320x192 (total 960x192), pure side view, facing RIGHT. The dive: body tilted down and forward, wings swept back, legs pointed ahead. The orange edge from the telegraph stays visible.
+Animation strip of 4 frames in one row, each frame 320x192 (total 1280x192), pure side view, facing RIGHT. The dive: body tilted down and forward, legs pointed ahead, and the wings KEEP BEATING, a different wing position in every frame. The orange edge from the telegraph stays visible.
 Same scale in every frame. Flat solid magenta (#FF00FF) background. No ground shadow, no text, no frame numbers, no motion lines.
 ```
 

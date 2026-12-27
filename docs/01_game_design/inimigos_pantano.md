@@ -27,7 +27,7 @@ forte de um chefe; 0,5–0,7 golpes de apoio.
 | **Aluno Enlouquecido** | comum | 160 / 50 / 60 | estocada **77** (1,0) | lento que bate rápido, sempre no mesmo compasso | **parry** no compasso: batida, batida, estocada |
 | **Folhas Soltas** (novo) | fraco, grupo de 3 | 25 / — / 8 cada | mergulho **58** (1,0) | emboscada em fila | um golpe largo, ou dash por dentro da fila |
 | **A Primeira da Turma** (elite) | forte | 520 / 110 / 300 | golpes **92** (1,0); de longe **74** (0,8) | pune a repetição | **variar os golpes** |
-| **Libélula do Brejo** | comum | 120 / 40 / 50 | mergulho **77** (1,0) | voa; aviso 0,5 s | sair da linha; pogo no ar |
+| **Libélula do Brejo** | comum | 120 / 40 / 50 | mergulho **77** (1,0) | voa em volta, sem parar; aviso 0,5 s | sair da linha; pogo no ar |
 | **Rei dos Esporos** | chefe | 1300 / 150 / 700 | cetro **110** (1,2); raiz e pisão **92**; salto **83** (0,9); chuva e esporo teal **74** (0,8); sacudida **55** (0,6); névoa **46** (0,5) por tique | de longe + zona + segurado + lento que bate rápido | **lutar no alto**; parry no esporo, na raiz e no cetro |
 
 Para comparar (F2): Eco Retido 140 / 45 / 60 Eco; Carrasco 850 / 125 / 300; Cristal Vivo 1800 / 180 / 900; Golem 320.

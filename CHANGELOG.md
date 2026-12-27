@@ -2,6 +2,13 @@
 
 ## [Unreleased]
 
+### Pântano: a Libélula voa de verdade (27/12)
+- Sem ver o jogador, ela faz um oito em volta de onde nasceu, uns 128 px para cada lado, e nunca fica parada no ar. Vê o jogador de mais longe (até 320 px) e passa a circular acima dele.
+- A velocidade entra com inércia: o corpo inclina na direção do voo, o mergulho ganha velocidade aos poucos e, na morte, ela cai.
+- As asas batem no voo, no aviso, no mergulho e na morte. O dano do mergulho continua 77.
+- O aviso do mergulho deixa o anel laranja. O corpo esquenta, os olhos acendem e um brilho cresce na cabeça, no mesmo laranja dos golpes que não se aparam. O som do aviso continua.
+- Teste: `pantano_libelula_check` (0 falhas).
+
 ### Pântano: raiz, onda e língua deixam o desenho de código (27/12)
 - A raiz do Rei avisa com uma rachadura teal no chão, o lampejo clareia a rachadura e o golpe sobe a raiz pintada. A onda do pisão é uma crista de esporos laranja para os dois lados. A língua do Sapo é a língua pintada, esticada até onde chegou.
 - As hitboxes não mudaram. Sem o PNG, o retângulo e a linha antigos continuam. Originais em `assets/source/pantano/`; recorte em `tools/art/process_pantano_golpes.py`.
