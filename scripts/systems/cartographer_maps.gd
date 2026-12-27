@@ -76,10 +76,11 @@ const MAPS: Dictionary = {
 		# não entrou no Trono do Rei nem desceu ao Canal
 		"skip": ["res://scenes/world/pantano/pantano_08_trono.tscn", "res://scenes/world/pantano/pantano_09_canal.tscn"],
 		"notes": [
-			{"scene": "res://scenes/world/pantano/pantano_01_margem.tscn", "at": Vector2(36, 4), "text": "O chão aqui respira.\nConte até nove e corra."},
+			{"scene": "res://scenes/world/pantano/pantano_01_margem.tscn", "at": Vector2(36, 4), "text": "O chão aqui respira.\nConte até seis e corra."},
 			{"scene": "res://scenes/world/pantano/pantano_03_academia.tscn", "at": Vector2(44, 6), "text": "A água da fonte é a única limpa.\nO resto virou fungo."},
 			{"scene": "res://scenes/world/pantano/pantano_04_estufas.tscn", "at": Vector2(46, 4), "text": "Uma estufa ainda tem vidro inteiro.\nDescansei ali até o chiado passar."},
 			{"scene": "res://scenes/world/pantano/pantano_07_lagoa.tscn", "at": Vector2(14, 4), "text": "Os sapos pulam o lodo.\nEu parei antes do canal."},
+			{"scene": "res://scenes/world/pantano/pantano_09_canal.tscn", "at": Vector2(1, 28), "text": "A grade não é o único vão.\nO túnel fica acima do fundo.", "requires_ability": "pulo_duplo"},
 		],
 	},
 }
@@ -107,9 +108,17 @@ static func notes() -> Array[Dictionary]:
 	for area: String in MAPS:
 		if GameManager.has_flag(MAPS[area]["flag"]):
 			for n: Dictionary in MAPS[area].get("notes", []):
-				if GameManager.has_flag(str(n.get("requires", ""))) or not n.has("requires"):
-					out.append(n)
+				if n.has("requires") and not GameManager.has_flag(str(n["requires"])):
+					continue
+				if n.has("requires_ability") and not _has_ability(str(n["requires_ability"])):
+					continue
+				out.append(n)
 	return out
+
+## A habilidade está com o jogador agora (o mapa abre durante o jogo).
+static func _has_ability(id: String) -> bool:
+	var player := GameManager.current_player()
+	return player != null and player.abilities.has(StringName(id))
 
 ## Dá o mapa da área (marca da história).
 static func give(area: String) -> void:

@@ -77,6 +77,9 @@ func _ready() -> void:
 	_update_prompt()
 
 func first_talk_id() -> String:
+	# O Ivo, se o caderno chega antes da primeira fala, reconhece a letra na hora.
+	if npc_id == "ivo" and GameManager.has_flag("caderno_do_ivo"):
+		return "ivo_caderno_do_ivo"
 	return npc_id + "_encontro"
 
 func play(anim_name: String, loop: bool, backwards: bool = false) -> void:

@@ -28,7 +28,7 @@ signal book_dropped
 signal page_thrown(page: PantanoPagina)
 
 enum AiState { PATROL, CHASE, RULER_WINDUP, RULER_STRIKE, PAGE_WINDUP, PAGE_THROW, CHARGE_WINDUP, CHARGE, RECOVER,
-	COUNTER, DROP_BOOK, TRIP }
+	COUNTER, DROP_BOOK, TRIP, LOOK }
 
 const DEFEATED_FLAG := "primeira_da_turma_vencida"
 ## Tipos de golpe do jogador que ela conta.
@@ -83,6 +83,10 @@ var last_kind: StringName = &""
 var streak: int = 0
 var _home: Vector2
 var _walk_dir: int = 1
+## Parada na beira, olhando o jogador lá embaixo. O visual lê isto.
+var looking: bool = false
+## Beira da galeria, à direita de onde ela nasce (a ponta de tábuas).
+const LOOK_EDGE := 250.0
 var _charge_left: float = 0.0
 var _ruler_offset: Vector2
 var _charge_offset: Vector2
@@ -124,16 +128,57 @@ func _ready() -> void:
 func _sees_target() -> bool:
 	return target != null and absf(target.global_position.y - global_position.y) <= sight_height
 
+## O jogador está no pátio ou na biblioteca, abaixo da galeria, perto o bastante para ela notar.
+func _player_below() -> bool:
+	var player := GameManager.current_player()
+	if player == null:
+		return false
+	var dy := player.global_position.y - global_position.y
+	return dy > sight_height and dy < 520.0 and absf(player.global_position.x - global_position.x) < 420.0
+
+## Vai até a beira e para, olhando para baixo. Sem fala e sem golpe.
+func _look_down(delta: float) -> void:
+	var edge := _home.x + LOOK_EDGE
+	if global_position.x < edge - 8.0 and not _blocked(1):
+		looking = false
+		_set_state(AiState.PATROL)
+		set_facing(1)
+		_ease_x(walk_speed, delta)
+		return
+	looking = true
+	_set_state(AiState.LOOK)
+	var player := GameManager.current_player()
+	if player != null:
+		set_facing(1 if player.global_position.x >= global_position.x else -1)
+	_ease_x(0.0, delta)
+
 func _ai_process(delta: float) -> void:
 	match ai_state:
 		AiState.PATROL:
 			if _sees_target():
+				looking = false
 				_set_state(AiState.CHASE)
 				return
+			if _player_below():
+				_look_down(delta)
+				return
+			looking = false
+			if ai_state == AiState.LOOK:
+				_set_state(AiState.PATROL)
 			if _blocked(_walk_dir) or absf(global_position.x + _walk_dir * 4.0 - _home.x) > leash:
 				_walk_dir = -_walk_dir
 			set_facing(_walk_dir)
 			_ease_x(walk_speed * float(_walk_dir), delta)
+		AiState.LOOK:
+			if _sees_target():
+				looking = false
+				_set_state(AiState.CHASE)
+				return
+			if not _player_below():
+				looking = false
+				_set_state(AiState.PATROL)
+				return
+			_look_down(delta)
 		AiState.CHASE:
 			if not _sees_target():
 				_set_state(AiState.PATROL)

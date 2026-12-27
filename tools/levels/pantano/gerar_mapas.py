@@ -120,8 +120,9 @@ m.ground(16, 19, 21)                                      # degrau (chão 21)
 m.ground(0, 15, 19)                                       # piso da biblioteca (chão 19)
 m.ground(47, 47, 21); m.ground(54, 54, 21)                # a borda da fonte
 m.ground(48, 53, 22)                                      # o fundo da fonte (água parada)
-m.box(0, 15, 10, 10, '#'); m.plat(16, 19, 10)             # a galeria (chão 10); a ponta de tábuas deixa subir por baixo
-m.plat(8, 11, 16); m.plat(14, 17, 13)                     # tábuas das estantes (o builder desenha a estante embaixo)
+m.box(0, 11, 10, 10, '#'); m.plat(12, 19, 10)             # a galeria (chão 10); a ponta larga deixa subir por baixo
+m.plat(8, 15, 16)                                         # tábua da estante, embaixo da ponta; o vão é de 6 tiles (Pulo Duplo)
+m.put(10, 8, '2'); m.put(10, 9, '2')                      # os dois anéis na beira da galeria, vistos de baixo
 m.door_r(15); m.door_l(19)
 m.put(50, 21, 'F'); m.put(43, 22, 'z')
 m.put(6, 9, 'E')
@@ -255,6 +256,7 @@ m.plat(14, 21, 15); m.plat(6, 13, 12); m.plat(0, 7, 9); m.plat(6, 13, 6); m.plat
 m.box(8, 31, 32, 32, 'w')
 m.put(-3, 26, 'x'); m.put(-5, 26, 'c'); m.put(2, 32, 'z')  # o caderno do Ivo, no túnel (Pulo Duplo)
 m.put(27, 20, 'f')                                        # Fungo na passarela, cospe no poço
+m.put(3, 2, 'f')                                          # segundo Fungo na passarela do alto, junto do teto
 m.put(8, 11, 't'); m.put(10, 11, 't'); m.put(12, 11, 't')
 m.put(20, 32, 'p')
 maps['09_canal'] = m

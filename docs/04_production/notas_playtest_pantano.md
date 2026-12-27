@@ -11,3 +11,4 @@ O desenvolvedor pediu em 27/12 para aplicar estes pontos. O que entrou está mar
 5. **Caderno do Ivo.** Feito: saiu do quarto do alto e foi para o túnel do Canal, junto da Lasca, só com Pulo Duplo.
 6. **Mapa sem a pintura.** Feito: a pintura entrou no jogo (`MAP_AREAS` e `assets/ui/mapa/mapa_pantano_*`).
 7. **Área vazia e fácil.** O seguimento inteiro parecia vazio e fácil: faltava dificuldade e prêmio por superar. Feito neste passo: mais Fungos, Sapos e um Aluno nos trechos longos; Fungo cuspindo no beiral da M2, no quarto do alto da M5 e na passarela do Canal; Veio de Âmbar no quarto do alto. A Academia continua sem luta no caminho. O dano dos inimigos não mudou.
+8. **Galeria só com Pulo Duplo.** Feito: a tábua do meio saiu. A Primeira fica à vista e só se alcança depois do Rei. Ela olha para baixo quando o jogador passa no pátio.

@@ -14,6 +14,9 @@ signal heard
 @export var dialog: DialogData
 @export var whisper: AudioStream
 @export var needs_flag: String = ""
+## Com esta marca, a Escuta passa a usar `after_dialog` (ex.: a fonte depois da água entregue).
+@export var after_flag: String = ""
+@export var after_dialog: DialogData
 ## Distância (px) para cada lado em que se ouve.
 @export var radius: float = 96.0
 @export var still_time: float = 2.0
@@ -109,8 +112,13 @@ func _on_player_state(_previous: Player.State, current: Player.State) -> void:
 	else:
 		_stop()
 
+func _spoken() -> DialogData:
+	if after_flag != "" and after_dialog != null and GameManager.has_flag(after_flag):
+		return after_dialog
+	return dialog
+
 func _exists() -> bool:
-	return dialog != null and (needs_flag == "" or GameManager.has_flag(needs_flag))
+	return _spoken() != null and (needs_flag == "" or GameManager.has_flag(needs_flag))
 
 func _on_still() -> void:
 	if is_playing or _player == null:
@@ -137,11 +145,12 @@ func _play() -> void:
 	_tween = create_tween()
 	_tween.tween_interval(VOICE_DELAY)
 	_tween.tween_callback(_voice.play)
-	for i in dialog.lines.size():
+	var spoken := _spoken()
+	for i in spoken.lines.size():
 		var label := _build_label(i)
 		_tween.tween_property(label, "modulate:a", 1.0, FADE_IN)
-		if i < dialog.lines.size() - 1:
-			_tween.tween_interval(LINE_TIME + LETTER_TIME * dialog.lines[i].length())
+		if i < spoken.lines.size() - 1:
+			_tween.tween_interval(LINE_TIME + LETTER_TIME * spoken.lines[i].length())
 	_tween.tween_callback(heard.emit)
 	_tween.tween_interval(LAST_HOLD)
 	_tween.tween_callback(_stop)
@@ -183,7 +192,7 @@ func _set_hush(on: bool) -> void:
 func _build_label(index: int) -> Label:
 	var label := Label.new()
 	label.theme = load("res://assets/ui/tema_padrao.tres") as Theme
-	label.text = dialog.lines[index]
+	label.text = _spoken().lines[index]
 	label.add_theme_font_size_override("font_size", 66)
 	label.add_theme_color_override("font_color", COLOR_WORDS)
 	label.add_theme_color_override("font_outline_color", Color(0.02, 0.06, 0.07, 0.9))

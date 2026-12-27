@@ -1,7 +1,7 @@
 # Sugestões para o Pântano ficar memorável
 
 > Playtest de 27/12/2026. O que o dev pediu já entrou no jogo (notas em `docs/04_production/notas_playtest_pantano.md`).
-> As 8 propostas abaixo entraram no jogo em 27/12, quando o dev pediu para aplicar. As sugestões novas estão no fim.
+> As 8 propostas e as sugestões seguintes entraram no jogo em 27/12, quando o dev pediu para aplicar. A galeria da Primeira passou a pedir o Pulo Duplo. As sugestões novas estão no fim.
 
 O Pântano já tem uma ideia forte: a escola que apagou a própria memória, e o chão que respira. O que falta para
 ficar na cabeça não é mais um inimigo igual. É cada sala deixar uma imagem, um risco e um prêmio que o jogador
@@ -59,15 +59,26 @@ conte depois.
 8. **Som próprio da respiração em cada sala.** O mesmo fôlego, mais perto na névoa, mais longe na Academia, seco
    na Torre. Quando o Rei cai, o silêncio é o prêmio. Isso não pede sala nova.
 
+## O que entrou das sugestões novas (27/12)
+1. A Primeira vai até a beira da galeria e olha para baixo quando o jogador passa no pátio. Sem fala.
+2. Se o caderno chega antes da primeira fala, o Ivo reconhece a letra na hora.
+3. O monta-cargas toca o som dele na Torre inteira quando destrava.
+4. Depois da água entregue à Elowen, a Escuta do banco da fonte muda de frase.
+5. Um segundo Fungo ficou na passarela do alto do Canal.
+6. A cova da M6 toca um aviso quando a névoa some. O som grande da reserva continua sugerido, ainda não usado.
+7. As Folhas do dormitório deixam uma página legível, com uma linha de aula.
+8. O mapa do Cálamo ganha uma nota no túnel do Canal só com o Pulo Duplo, sem marcar o caderno.
+9. A galeria da Primeira só se alcança com o Pulo Duplo. A tábua do meio saiu; os dois anéis ficaram na beira.
+
 ## Sugestões novas, ainda fora do jogo
-1. **A Primeira olha para baixo.** Antes da luta, ela para na beira da galeria quando o jogador passa no pátio. Um olhar, sem fala. A elite deixa de ser só um nome no alto.
-2. **O Ivo muda se o caderno chega antes da fala.** Se o jogador já tem o caderno, ele não procura: reconhece a letra na hora. A ordem da busca passa a importar.
-3. **O monta-cargas faz barulho na Torre inteira** quando destrava. Quem está no dormitório ouve o atalho abrir.
-4. **A fonte responde depois da Elowen.** Com a água entregue, a Escuta do banco muda de frase. O lugar lembra o que o jogador fez.
-5. **Um Fungo no teto do Canal**, acima da última passarela, para o poço ter um segundo cuspe depois do primeiro.
-6. **A cova da M6 tem um som próprio** quando a névoa some. Hoje o Último Eco aparece; falta o lugar avisar que abriu.
-7. **As Folhas do dormitório deixam uma página no chão** depois de mortas, com uma linha de aula. Lore sem NPC.
-8. **O mapa do Cálamo ganha uma nota no túnel do Canal** só depois do Pulo Duplo, sem marcar o caderno. A nota diz que a grade não é o único vão.
+1. **A fonte esvazia de verdade.** Depois da Elowen, a pintura da água baixa. Hoje só a Escuta muda.
+2. **O caderno cita a galeria.** Uma linha do Ivo, lida no túnel, diz que a melhor aluna olhava de cima. A busca aponta a volta.
+3. **A Primeira já está de frente** quando o jogador sobe com o Pulo Duplo. O olhar de baixo vira o começo da luta.
+4. **A grade do Canal pinga só enquanto o brejo respira.** Depois do Rei, o túnel fica seco.
+5. **O Cálamo não desenha a galeria** até o jogador ter visto a Primeira de baixo.
+6. **O Rei se ouve uma sala antes.** Na Torre e no Brejo, o fôlego dele fica mais perto conforme a porta da arena.
+7. **Depois da Primeira, a Escuta da biblioteca muda.** A lousa continua apagada, e alguém diz que a aula acabou.
+8. **A página do dormitório tem verso.** Ler de novo depois do Rei mostra a mesma frase, agora sem a palavra "apague".
 
 ## O que eu não faria agora
 - Encher a Academia de inimigo. Ela é o descanso entre o Charco e a Torre.

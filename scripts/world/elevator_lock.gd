@@ -8,6 +8,10 @@ class_name ElevatorLock
 
 signal released
 
+## Som ao soltar. O monta-cargas da Torre usa o som dele, ouvido na sala inteira.
+@export var release_sound: StringName = &"door_open"
+@export var release_everywhere: bool = false
+
 const ART: Texture2D = preload("res://assets/sprites/world/santuario/elevador_trava.png")
 const ART_HEIGHT := 48.0
 
@@ -20,7 +24,7 @@ func release() -> void:
 	var player := GameManager.current_player()
 	if player != null:
 		GameManager.register_collected(self, player)
-	AudioManager.play(&"door_open", global_position)
+	AudioManager.play(release_sound, Vector2.INF if release_everywhere else global_position)
 	released.emit()
 	var tween := create_tween()
 	tween.tween_property(self, "modulate:a", 0.0, 0.5)

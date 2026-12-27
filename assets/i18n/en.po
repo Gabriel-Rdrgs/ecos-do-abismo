@@ -3646,6 +3646,15 @@ msgstr "I don't remember."
 msgid "Então funcionou."
 msgstr "Then it worked."
 
+msgid "A água foi embora."
+msgstr "The water is gone."
+
+msgid "A fonte ficou."
+msgstr "The fountain stayed."
+
+msgid "Alguém levou o que a gente guardava."
+msgstr "Someone took what we were keeping."
+
 msgid "Quem dorme nessa cama?"
 msgstr "Who sleeps in that bed?"
 
@@ -3753,6 +3762,24 @@ msgstr ""
 #: data/lore/pantano_academia.tres
 msgid "— edito do reitor"
 msgstr "— edict of the dean"
+
+#: data/lore/pantano_pagina_dormitorio.tres
+msgid "Página do dormitório"
+msgstr "Dormitory page"
+
+#: data/lore/pantano_pagina_dormitorio.tres
+msgid ""
+"A aula de hoje: apague o que doeu.\n"
+"Não apague o que aprendeu.\n"
+"Quem riscou as duas linhas não voltou para a cama."
+msgstr ""
+"Today's lesson: erase what hurt.\n"
+"Do not erase what you learned.\n"
+"Whoever crossed out both lines did not return to bed."
+
+#: data/lore/pantano_pagina_dormitorio.tres
+msgid "— letra de aluno, sem nome"
+msgstr "— a student's hand, unnamed"
 
 #: scripts/systems/last_echoes.gd
 msgid "Quem subiu pelo vidro"
@@ -3955,10 +3982,10 @@ msgstr "Not even knee-deep in mud do I give paper away for free. Come back with 
 #: scripts/systems/cartographer_maps.gd
 msgid ""
 "O chão aqui respira.\n"
-"Conte até nove e corra."
+"Conte até seis e corra."
 msgstr ""
 "The ground breathes here.\n"
-"Count to nine and run."
+"Count to six and run."
 
 #: scripts/systems/cartographer_maps.gd
 msgid ""
@@ -3983,6 +4010,14 @@ msgid ""
 msgstr ""
 "The toads leap over the mire.\n"
 "I stopped before the canal."
+
+#: scripts/systems/cartographer_maps.gd
+msgid ""
+"A grade não é o único vão.\n"
+"O túnel fica acima do fundo."
+msgstr ""
+"The grate is not the only gap.\n"
+"The tunnel sits above the bottom."
 
 #: data/items/pulo_duplo.tres
 msgid "Pulo Duplo"

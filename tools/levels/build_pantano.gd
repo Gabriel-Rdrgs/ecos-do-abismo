@@ -67,6 +67,9 @@ func _run() -> void:
 	var l3: Vector2i = cells_of("l")[0]
 	lore_stone("pantano_academia", mx(l3.x), fy(l3.y + 1))
 	listening("pantano_fonte", cells_of("z")[0].x, cells_of("z")[0].y + 1)
+	var fonte_escuta := room.get_node("Decor/Escuta_pantano_fonte")
+	fonte_escuta.set("after_flag", "elowen_agua_parada")
+	fonte_escuta.set("after_dialog", load("res://data/dialog/escuta_pantano_fonte_depois.tres"))
 	listening("pantano_biblioteca", 12, 19) # a lousa da biblioteca: Escuta quieta, sem combate
 	# a biblioteca afundada: estantes, carteiras e lousas; no alto, a galeria da Primeira da Turma
 	_props([["pantano_estante", 3, 10], ["pantano_estante", 9, 10], ["pantano_lousa", 13, 10, true],
@@ -155,6 +158,7 @@ func _run() -> void:
 	# Último Eco 1 na cova: só aparece depois de vencer o Rei (quando a névoa permanente some)
 	last_echo("pantano_cova", -1)
 	room.get_node("Items/UltimoEco1").set("needs_flag", "pantano_respiracao_parada")
+	_cova_notice()
 	# véu e silêncio da parede falsa (o Fragmento fica no nicho da esquerda)
 	room.get_node("ParedeRachada1").set("secret_rect", Rect2i(-5, 10, 4, 4))
 	_props([["pantano_juncos", 3, 14], ["pantano_cogumelos", 11, 14], ["pantano_livros", 21, 14],
@@ -651,7 +655,10 @@ func _place_enemies() -> void:
 			var mid_x := sum_x / float(grp.size())
 			var row: int = (grp[0] as Vector2i).y
 			var node_name: String = "Folhas" if groups.size() == 1 else "Folhas%d" % (i + 1)
-			inst(ENEMY + "pantano_folhas.tscn", enemies, node_name, Vector2(mid_x, fy(row + 1)))
+			var folhas := inst(ENEMY + "pantano_folhas.tscn", enemies, node_name, Vector2(mid_x, fy(row + 1)))
+			if room.name == "Pantano05Torre":
+				folhas.set("page_lore", "pantano_pagina_dormitorio")
+				folhas.set("page_flag", "pantano_pagina_dormitorio")
 
 ## Chapéus de cogumelo (`O`): aceitam pogo com qualquer arma sobre o lodo.
 func _place_caps() -> void:
@@ -692,6 +699,13 @@ func _place_pit_mist() -> void:
 	mist.set("always_on", true)
 	mist.set("until_flag", "pantano_respiracao_parada")
 
+## A cova avisa quando a névoa some: um som no lugar, uma vez.
+func _cova_notice() -> void:
+	var notice := Node.new()
+	notice.name = "AvisoDaCova"
+	notice.set_script(load("res://scripts/world/pantano_cova_aviso.gd"))
+	own(notice, room)
+
 ## Monta-cargas da Torre (M5): poço nas colunas 24..27, preso no andar da entrada (linha 0) e destravado no
 ## salão de baixo (linha 24). Solto, vira o atalho entre a entrada e a porta do Rei.
 func _place_torre_lift() -> void:
@@ -709,6 +723,8 @@ func _place_torre_lift() -> void:
 	lock.position = Vector2(cx(28) - 8.0, fy(24) - 2.0)
 	own(lock, room)
 	lift.set("lock_path", lift.get_path_to(lock))
+	lock.set("release_sound", &"pantano_lift")
+	lock.set("release_everywhere", true)
 	_lift_console("PainelDeCima", 22, 0, 21, 27, lift, 0, false, lock)
 	_lift_console("PainelDeBaixo", 22, 24, 21, 27, lift, 1, true, lock)
 

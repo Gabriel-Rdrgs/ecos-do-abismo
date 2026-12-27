@@ -43,6 +43,11 @@ func _bookless(speed: float) -> Array:
 func _pick() -> Array:
 	var p := enemy as PantanoPrimeira
 	match state:
+		S.LOOK:
+			draw_rotation = 0.12
+			if not p.has_book:
+				return _bookless(2.0)
+			return ["idle", loop("idle", time, 2.0), true]
 		S.PATROL, S.CHASE:
 			var moving := absf(p.velocity.x) > 1.0
 			if not p.has_book:

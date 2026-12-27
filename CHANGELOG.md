@@ -2,6 +2,14 @@
 
 ## [Unreleased]
 
+### Pântano: a galeria espera o Pulo Duplo (27/12)
+- A Primeira da Turma só se alcança com o Pulo Duplo. A tábua do meio da biblioteca saiu; os dois anéis ficaram na beira da galeria. De baixo, ela vai até a beira e olha quando o jogador passa.
+- Se o caderno chega antes da primeira fala, o Ivo reconhece a letra na hora.
+- O monta-cargas soa na Torre inteira ao destravar. A Escuta da fonte muda depois da água entregue à Elowen.
+- O Canal ganhou um Fungo na passarela do alto. A cova da M6 avisa quando a névoa some. As Folhas do dormitório deixam uma página de aula.
+- O mapa do Cálamo mostra uma nota no túnel do Canal só com o Pulo Duplo. A nota da Margem agora diz para contar até seis.
+- Testes: `pantano_rooms_check`, `pantano_enemies_check` e `world_map_check` (0 falhas). O mapa do mundo foi gerado de novo porque a galeria mudou.
+
 ### Pântano: o fôlego aperta e a escola fala baixo (27/12)
 - O calmo da respiração caiu de 9 s para 6 s. O maior trecho de névoa ainda se cruza, sem folga.
 - O Ivo procura um caderno e desconfia que a letra era dele. A fala antiga da vela saiu: o caderno não está mais no quarto de cima.

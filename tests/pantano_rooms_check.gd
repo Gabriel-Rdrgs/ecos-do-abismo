@@ -119,6 +119,9 @@ func _run() -> void:
 	await wait(0.5)
 	var c: float = breath_script.get("clock")
 	check(c >= 5.0 and c < 6.5, "o ciclo não recomeça na porta (%.1f s)" % c)
+	check(current_scene.has_node("DecorBack/AneisDoPuloDuplo1"), "M3: anéis na beira da galeria")
+	var fonte := current_scene.get_node_or_null("Decor/Escuta_pantano_fonte")
+	check(fonte != null and str(fonte.get("after_flag")) == "elowen_agua_parada", "M3: a fonte muda a Escuta depois da água entregue")
 
 	# --- M6 antes do Rei: chapéus com pogo, névoa da cova ligada e Último Eco 1 escondido ---
 	change_scene_to_file(DIR + "pantano_06_brejo.tscn")
@@ -136,6 +139,7 @@ func _run() -> void:
 	await wait(0.5)
 	check(current_scene.has_node("Enemies/Aluno1") and current_scene.has_node("Enemies/Aluno2"), "M5: os 2 Alunos")
 	check(current_scene.has_node("Enemies/Folhas"), "M5: grupo de Folhas Soltas no dormitório")
+	check(str(current_scene.get_node("Enemies/Folhas").get("page_lore")) == "pantano_pagina_dormitorio", "M5: as Folhas deixam a página da aula")
 	check(current_scene.has_node("MontaCargas") and current_scene.has_node("TravaDoMontaCargas"), "M5: monta-cargas travado")
 	check(current_scene.has_node("Decor/Lapide_pantano_cripta"), "M5: lápide da cripta")
 	check(int(current_scene.get_node("PortaTrancada1").get("open_side")) == 1, "M5: porta da cripta abre pela direita (M7)")
@@ -152,6 +156,7 @@ func _run() -> void:
 	check(current_scene.has_node("Checkpoint"), "M9: Âncora escondida atrás da parede falsa")
 	check(current_scene.has_node("Decor/Escuta_pantano_comporta"), "M9: Escuta da comporta")
 	check(current_scene.has_node("Enemies/Folhas"), "M9: Folhas Soltas na passarela")
+	check(current_scene.has_node("Enemies/Fungo2"), "M9: segundo Fungo na passarela do alto")
 
 	# --- o Rei caiu: o Pântano para de respirar e a cova da M6 se abre ---
 	gm.call("set_flag", "pantano_respiracao_parada")

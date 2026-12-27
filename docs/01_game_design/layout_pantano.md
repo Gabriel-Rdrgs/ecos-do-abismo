@@ -115,13 +115,13 @@ O fungo do Rei é o pulmão do brejo inteiro. Um relógio **só**, para todas as
   Torre ficam penduradas por correntes. O beiral dos anéis (M2) é preso a um pilar quebrado que desce do teto.
 
 ### 4.2 O que o script diz (mapas de 23/12)
-- **Sem Pulo Duplo** se alcança: todos os inimigos, a fonte, o Ivo, o Cálamo, o lugar da Elowen, a elite (M3), a
+- **Sem Pulo Duplo** se alcança: os inimigos do caminho, a fonte, o Ivo, o Cálamo, o lugar da Elowen, a
   Âncora da M4, a Escuta das três salas, o armário das Três Batidas, o Veio da cripta (M5), a porta de um lado só (do
-  lado da Lagoa), todas as portas de saída. **Atravessar o lodo largo da M6 pede o pogo nos chapéus** (sem dash: um
+  lado da Lagoa), todas as portas de saída. A elite da M3 fica à vista, na galeria, e só se alcança com o Pulo Duplo. **Atravessar o lodo largo da M6 pede o pogo nos chapéus** (sem dash: um
   jeito só; com dash: cinco). Quem não consegue volta pelo **Sopro do Eco** da M6 (a boca da chegada) para a M4: o script
   confere que as prateleiras de raiz levam até a boca.
-- **Só com Pulo Duplo:** o Veio de Âmbar do beiral dos anéis (M2), o Veio do quarto do alto (M5), o caderno do Ivo e a
-  Lasca de Eco do túnel (M9). Os três lugares têm os **dois anéis** de cogumelo claro na pedra (o sinal). No beiral da
+- **Só com Pulo Duplo:** a galeria da Primeira (M3), o Veio de Âmbar do beiral dos anéis (M2), o Veio do quarto do alto (M5), o caderno do Ivo e a
+  Lasca de Eco do túnel (M9). Esses lugares têm os **dois anéis** de cogumelo claro (o sinal). No beiral da
   M2 e no quarto da M5 um Fungo cospe de cima.
 - **Nunca sem a Garra:** o Último Eco do nicho da chaminé (M4) e a saída do Vale (M4).
 - **Atrás de parede falsa** (rodando com `--quebra`): o Fragmento de Memória (M6) e a Âncora escondida (M9).
@@ -246,8 +246,9 @@ Checklist de cada sala (diretrizes 11.1): **Papel** · **Queda** (quem cai volta
 - **O que se vê:** entra por um terraço alto (direita, chão 15) e vê o **pátio** (chão 23) com a **fonte** no meio, a
   única água limpa do Pântano. À esquerda, a **biblioteca** (chão 19) e, **lá em cima**, a **galeria** (chão 10), onde
   **A Primeira da Turma** anda de um lado para o outro, vista de baixo.
-- **A galeria (elite, fora do caminho):** sobe-se pelas **tábuas das estantes** (col. 8–11 na linha 16, col. 14–17 na 13)
-  até a ponta de tábua da galeria (col. 16–19, linha 10). Arena de 20 × 14 tiles. Prêmio: a Memória **Lição Decorada**.
+- **A galeria (elite, fora do caminho):** a tábua da estante (col. 8–15, linha 16) fica 6 tiles abaixo da ponta
+  da galeria (col. 12–19, linha 10). Sem Pulo Duplo ela é vista de baixo; com ele, sobe-se. Os dois anéis estão na beira.
+  Antes da luta, se o jogador passa embaixo, ela vai até a beira e olha. Arena de 20 × 14 tiles. Prêmio: a Memória **Lição Decorada**.
 - **A fonte (Elowen, etapas 1–2):** a `StillWater` (`F`) na água; com o Frasco de Cristal vazio aparece "Encher".
   A água que se vê é a da pintura da fonte; o retângulo do `StillWater` fica desligado (dev, 27/12).
   **Escuta** no banco da fonte (`z`, col. 43). O terraço da entrada não tem cama: as camas ficam no dormitório da Torre.
@@ -276,15 +277,15 @@ Checklist de cada sala (diretrizes 11.1): **Papel** · **Queda** (quem cai volta
 ######................................................................................................######
 ######................................................................................................######
 ######................................................................................................######
-######................................................................................................######
-######......E.........................................................................................######
-######################----............................................................................######
+######..........2.....................................................................................######
+######......E...2.....................................................................................######
+##################--------............................................................................######
 ######......................................................................................................
 ######......................................................................................................
-######..............----....................................................................................
+######......................................................................................................
 ######........................................................................................p.............
 ......................................................................................######################
-..............----....................................................................######################
+..............--------................................................................######################
 ..................................................................................----######################
 ..........l...e.......................................................................######################
 ######################................................................................######################
@@ -580,7 +581,7 @@ N..a........l.......##....u........D........
 - **Caminho:** desce pelas passarelas dos canaleiros em zigue-zague (as **Folhas Soltas** na do meio) até o fundo de água rasa.
 - **A Lasca de Eco** (a única da área) e o **caderno do Ivo**: no **túnel da grade** (chão 27), 6 tiles acima do fundo,
   sob a laje da comporta: só com o **Pulo Duplo**; os **dois anéis** estão na cara da laje, vistos do fundo. A grade não
-  abre (Cidade, depois: trava `P`). Um Fungo na passarela de cima cospe no poço.
+  abre (Cidade, depois: trava `P`). Um Fungo na passarela do meio cospe no poço, e outro na passarela do alto, junto do teto.
 - **A Âncora escondida:** no fundo, à esquerda, a **casa do canaleiro**, dentro da parede de pedra do canal, atrás de uma
   **parede falsa** (col. −1, a pedra do canal, sem rachadura). A pista é a **Escuta da comporta** (`z`, col. 2): *"O
   canaleiro foi embora?" / "Mora aí. Do outro lado da pedra."* Servirá à Cidade Afundada.
@@ -598,7 +599,7 @@ N..a........l.......##....u........D........
 ##########....##############################
 ##########....##############################
 ######................................######
-######................................######
+######...f............................######
 ######--------........................######
 ######................................######
 ######................................######
@@ -616,13 +617,13 @@ N..a........l.......##....u........D........
 ######................................######
 ######........................--------######
 ##############........................######
-##############........................######
+##############...................f....######
 #############2................--------######
 #############2........................######
 G.....................................######
 G.............................--------######
 G.....................................######
-G..x..................................######
+Gc.x..................................######
 ######........................--------######
 ######................................######
 #....B................................######
@@ -657,6 +658,7 @@ G..x..................................######
 **Escuta** (gravadas, aprovadas pelo dev em 23/12: `data/dialog/escuta_pantano_fonte`, `_dormitorio`, `_comporta`, com o
 inglês no `en.po`; entram na sala com `listening()`):
 - M3, banco da fonte: "Qual você apagou?" / "Não lembro." / "Então funcionou."
+  Depois da água entregue à Elowen: "A água foi embora." / "A fonte ficou." / "Alguém levou o que a gente guardava."
 - M3, biblioteca (col. 12, chão 19): "A lousa foi apagada." / "A frase ficou no pó." / "Ninguém leu em voz alta."
 - M5, corredor do dormitório: "Quem dorme nessa cama?" / "Ninguém. Está sempre feita."
 - M9, comporta: "O canaleiro foi embora?" / "Mora aí. Do outro lado da pedra." (pista da Âncora escondida)
@@ -675,7 +677,7 @@ inglês no `en.po`; entram na sala com `listening()`):
   M9), **Garra** (chaminé da M4: Vale e Último Eco), **Ninhal** (parede escura da M5), **Cidade** (grade da M9).
 - [x] Âncora escondida (M9); Âncora fora da porta do chefe (M4, a 2 salas).
 - **Se o jogador travar no Rei, pode:** ir à Vila ou às Cavernas (F2 também); fazer o Brejo e o Canal (Fragmento, Âncora
-  escondida); vencer a elite (Lição Decorada); buscar o Veio da cripta; falar com o Ivo; ouvir as Três Batidas.
+  escondida); buscar o Veio da cripta; falar com o Ivo; ouvir as Três Batidas. A elite e a Lição Decorada ficam para depois do Pulo Duplo, que o Rei entrega.
 - **Salas de fronteira:** a S3 (do chat principal) ganha raízes, água e esporos; a M1 só ouve a respiração.
 - **Fechaduras que mostram a chave:** os dois anéis (Pulo Duplo: M2, o quarto do Ivo e o túnel do Canal), os riscos de
   garra na chaminé (Garra), a parede escura com névoa (Ninhal), a grade com luz fria (Cidade).

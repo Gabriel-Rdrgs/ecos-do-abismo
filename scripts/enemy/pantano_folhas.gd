@@ -14,6 +14,9 @@ class_name PantanoFolhas
 @export var memory_id: String = "pantano_folhas"
 @export var dive_gap: float = 0.3
 @export var round_pause: float = 1.4
+## Se preenchido, a última folha deixa uma página legível (lore) no chão. Só o dormitório usa.
+@export var page_lore: String = ""
+@export var page_flag: String = ""
 
 var _leaves: Array[PantanoFolha] = []
 var _player: Player = null
@@ -31,6 +34,9 @@ func _ready() -> void:
 			_leaves.append(leaf)
 			leaf.slot = _leaves.size() - 2
 			leaf.health_changed.connect(func(_hp: int, _max: int) -> void: _wake_all())
+			leaf.died.connect(_on_leaf_died)
+	if page_flag != "" and GameManager.has_flag(page_flag):
+		_drop_page.call_deferred()
 	var area := get_node_or_null("WakeArea") as Area2D
 	if area != null:
 		area.body_entered.connect(_on_wake_area_body_entered)
@@ -98,6 +104,30 @@ func _start_round() -> void:
 	_queue.sort_custom(func(a: PantanoFolha, b: PantanoFolha) -> bool:
 		return absf(a.global_position.x - _player.global_position.x) < absf(b.global_position.x - _player.global_position.x))
 	_next_dive()
+
+func _on_leaf_died() -> void:
+	if page_lore == "" or not _alive().is_empty():
+		return
+	if page_flag != "":
+		GameManager.set_flag(page_flag)
+	_drop_page()
+
+## A página fica no chão, legível. Não é item: é uma linha de aula.
+func _drop_page() -> void:
+	if page_lore == "" or get_parent() == null:
+		return
+	var room := get_parent().get_parent()
+	if room != null and room.get_node_or_null("Decor/Lapide_" + page_lore) != null:
+		return
+	var stone: Node = (load("res://scenes/world/lore_stone.tscn") as PackedScene).instantiate()
+	stone.name = "Lapide_" + page_lore
+	stone.set("lore_id", page_lore)
+	var decor := room.get_node_or_null("Decor") if room != null else null
+	if decor == null:
+		stone.queue_free()
+		return
+	decor.add_child(stone)
+	stone.global_position = global_position
 
 func _next_dive() -> void:
 	while not _queue.is_empty():
