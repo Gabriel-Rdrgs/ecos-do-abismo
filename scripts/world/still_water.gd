@@ -6,7 +6,9 @@ class_name StillWater
 ## Com o Frasco de Cristal (marca `needs_flag`) e ainda sem a água (marca `fill_flag`), o player perto vê
 ## "Encher" e, apertando "interact", marca `fill_flag` na história (vai no save) e vê o letreiro do item.
 ## Sem o frasco, é só água: não mostra nada. Origem embaixo, no meio da bacia; a água cobre os pés do player.
-## Nós: Water (Polygon2D), Surface (Line2D, brilha devagar), CollisionShape2D, Prompt (WorldPrompt).
+## Nós: Water (Polygon2D), Surface (Line2D), CollisionShape2D, Prompt (WorldPrompt).
+## Na fonte do Pântano a água que se vê é a da pintura (`pantano_fonte.png`). O retângulo e a linha ficam
+## desligados: vazavam da bacia (dev, 27/12). A área continua valendo para "Encher".
 ## Layer 0 / Mask 1: só detecta o player.
 
 signal filled

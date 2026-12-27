@@ -2,6 +2,15 @@
 
 ## [Unreleased]
 
+### Pântano: playtest, mapa pintado e mais risco (27/12)
+- O Fungo com o chapéu fechado não leva golpe de frente. Por cima, o pogo continua valendo. O pesado de frente só abre o chapéu.
+- O beiral do Pulo Duplo no Charco e o quarto do alto da Torre têm um Fungo cuspindo. O quarto paga um Veio de Âmbar. O caderno do Ivo foi para o túnel do Canal, junto da Lasca.
+- A cama e a estante saíram do terraço da Academia. O dormitório da Torre ficou com três camas.
+- A fonte mostra a água da pintura. O retângulo do `StillWater` ficou desligado; "Encher" continua no mesmo lugar.
+- A aba Mapa usa a pintura do Pântano, como as outras áreas.
+- Mais Fungos, Sapos e um Aluno nos trechos longos. A Academia segue sem luta no caminho. O dano não mudou.
+- Testes: `pantano_enemies_check`, `pantano_rooms_check`, `world_map_check` (0 falhas). Alcance conferido com `conferir_alcance.py`.
+
 ### Pântano: animações mais contínuas e a faísca do Aluno (27/12)
 - Fungo, Sapo, Aluno, Folhas, Primeira, Rei e Libélula misturam um quadro no seguinte. Quando a ação muda, a pose antiga some em 0,12 s enquanto a nova entra.
 - Aluno, Primeira e o Rei na fase 2 entram e saem do passo com inércia. O avanço da Primeira continua seco: é o golpe.

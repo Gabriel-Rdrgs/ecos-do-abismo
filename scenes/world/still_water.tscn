@@ -12,11 +12,13 @@ collision_mask = 1
 script = ExtResource("1_water")
 
 [node name="Water" type="Polygon2D" parent="."]
+visible = false
 z_index = 1
 color = Color(0.09, 0.17, 0.19, 0.88)
 polygon = PackedVector2Array(-64, -27, 64, -27, 64, 0, -64, 0)
 
 [node name="Surface" type="Line2D" parent="."]
+visible = false
 z_index = 1
 points = PackedVector2Array(-63, -27, 63, -27)
 width = 2.0

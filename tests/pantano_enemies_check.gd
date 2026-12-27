@@ -5,7 +5,7 @@ extends SceneTree
 ##     godot --headless --path . -s res://tests/pantano_enemies_check.gd
 ## Confere (docs/01_game_design/inimigos_pantano.md, 8):
 ## - Fungo: cospe quem ele vê; o cuspe NÃO é aparável e deixa uma poça; de perto fecha o chapéu: golpe de frente
-##   tira metade, de cima o normal, e o pesado abre;
+##   não tira vida, de cima o normal, e o pesado abre;
 ## - Sapo: a língua NÃO é aparável, agarra e prende o player e solta depois; errou, fica presa e o golpe nela tira o
 ##   dobro de postura; de longe salta e pousa mais perto;
 ## - Aluno: a lição acerta quem fica; parry na estocada atordoa na hora, sem dano; três estocadas no vazio, vira a página;
@@ -155,7 +155,7 @@ func _check_fungo(p: Node2D) -> void:
 	a = f.get("current_hp")
 	hb.call("take_damage", 20, f.global_position + Vector2(0, -70), 0.0, false)
 	var above: int = a - int(f.get("current_hp"))
-	check(front * 2 <= above + 1 and front > 0, "Fungo: fechado, de frente tira metade e de cima o normal (%d x %d)" % [front, above])
+	check(front == 0 and above > 0, "Fungo: fechado, de frente não tira vida e de cima o normal (%d x %d)" % [front, above])
 	hb.call("take_damage", 1, f.global_position + Vector2(40, -10), 4.0, true)
 	check(int(f.get("ai_state")) == F_OPENING, "Fungo: o pesado abre o chapéu")
 	f.queue_free()

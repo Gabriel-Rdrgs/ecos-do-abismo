@@ -120,8 +120,9 @@ O fungo do Rei é o pulmão do brejo inteiro. Um relógio **só**, para todas as
   lado da Lagoa), todas as portas de saída. **Atravessar o lodo largo da M6 pede o pogo nos chapéus** (sem dash: um
   jeito só; com dash: cinco). Quem não consegue volta pelo **Sopro do Eco** da M6 (a boca da chegada) para a M4: o script
   confere que as prateleiras de raiz levam até a boca.
-- **Só com Pulo Duplo:** o Veio de Âmbar do beiral dos anéis (M2), o caderno do Ivo (M5), a Lasca de Eco do túnel (M9);
-  os três têm os **dois anéis** de cogumelo claro na pedra (o sinal).
+- **Só com Pulo Duplo:** o Veio de Âmbar do beiral dos anéis (M2), o Veio do quarto do alto (M5), o caderno do Ivo e a
+  Lasca de Eco do túnel (M9). Os três lugares têm os **dois anéis** de cogumelo claro na pedra (o sinal). No beiral da
+  M2 e no quarto da M5 um Fungo cospe de cima.
 - **Nunca sem a Garra:** o Último Eco do nicho da chaminé (M4) e a saída do Vale (M4).
 - **Atrás de parede falsa** (rodando com `--quebra`): o Fragmento de Memória (M6) e a Âncora escondida (M9).
 - **Depois do Rei:** a cova da M6 se alcança (o script não sabe da névoa; o Último Eco só aparece com a marca do Rei).
@@ -203,7 +204,7 @@ Checklist de cada sala (diretrizes 11.1): **Papel** · **Queda** (quem cai volta
   **tronco deitado** (col. 75–77), os dois **Sapos** (col. 64 e 38) e, no fim, o **Fungo** no toco da saída (col. 8–13).
 - **Os dois anéis:** um **pilar quebrado** desce do teto (col. 47, até a linha 9) com **dois anéis de cogumelo claro**,
   um acima do outro (o sinal do Pulo Duplo); preso a ele, um **beiral** 6 acima do chão (col. 43–46, linha 10) com um
-  **Veio de Âmbar** (dev, 23/12: a área tem dois, este e o da cripta).
+  **Veio de Âmbar**, e um **Fungo** que cospe em quem passa embaixo (dev, 27/12).
 - **Saídas:** direita → M1; esquerda → M3.
 - **Checklist:** Papel ✓ · Queda: lodos devolvem ✓ · Novo em lugar seguro: a névoa sem inimigo; o 1º Sapo em chão
   plano ✓ · Olho: o beiral com os anéis (visível e inalcançável) ✓ · Véu: — · Números ☐.
@@ -248,7 +249,8 @@ Checklist de cada sala (diretrizes 11.1): **Papel** · **Queda** (quem cai volta
 - **A galeria (elite, fora do caminho):** sobe-se pelas **tábuas das estantes** (col. 8–11 na linha 16, col. 14–17 na 13)
   até a ponta de tábua da galeria (col. 16–19, linha 10). Arena de 20 × 14 tiles. Prêmio: a Memória **Lição Decorada**.
 - **A fonte (Elowen, etapas 1–2):** a `StillWater` (`F`) na água; com o Frasco de Cristal vazio aparece "Encher".
-  **Escuta** no banco da fonte (`z`, col. 43).
+  A água que se vê é a da pintura da fonte; o retângulo do `StillWater` fica desligado (dev, 27/12).
+  **Escuta** no banco da fonte (`z`, col. 43). O terraço da entrada não tem cama: as camas ficam no dormitório da Torre.
 - **Lugar reservado (`e`):** mesa de estudante na biblioteca (Caderno de Aluna da Elowen, etapa 3). Lápide na col. 4.
 - **Saídas:** direita → M2; esquerda (piso da biblioteca) → M4.
 - **Checklist:** Papel ✓ · Queda: os beirais do terraço (col. 76–79) devolvem ao alto ✓ · Novo em lugar seguro: a
@@ -359,8 +361,8 @@ Checklist de cada sala (diretrizes 11.1): **Papel** · **Queda** (quem cai volta
 ### M5 — Torre dos Alunos (1,3 × 3,5 telas, desce)
 - **Papel:** a descida até o Trono; o Ivo; as Três Batidas; o atalho (monta-cargas); o quarto do alto (Pulo Duplo).
 - **O que se vê:** entra-se **no meio** (direita, chão 0). Olhando para cima: **lajes penduradas por correntes** (linhas
-  −2, −4, −6) e, **6 tiles acima da mais alta**, um **quarto com uma vela acesa** (o caderno do Ivo). A mísula de pedra
-  sob a ponta do quarto (col. 7) tem os **dois anéis**.
+  −2, −4, −6) e, **6 tiles acima da mais alta**, um **quarto com uma vela acesa** (um Fungo e um Veio de Âmbar; o
+  caderno do Ivo não fica mais aqui). A mísula de pedra sob a ponta do quarto (col. 7) tem os **dois anéis**.
 - **Caminho, 1ª vez (desce):** andar da entrada: o **1º Aluno, sozinho** (col. 9; anda só nas col. 8–18, sem chegar ao
   monta-cargas): a aula do parry, em chão plano → vão à esquerda → **dormitório** (chão 8): só as **Folhas Soltas** (a
   estreia delas, sem o Aluno junto), a **Escuta** do corredor e o **armário das Três
@@ -576,8 +578,9 @@ N..a........l.......##....u........D........
 ### M9 — Canal Velho (1,3 × 2,4 telas, desce)
 - **Papel:** o caminho da Cidade Afundada (fechado); segredos: a Âncora escondida e a Lasca de Eco.
 - **Caminho:** desce pelas passarelas dos canaleiros em zigue-zague (as **Folhas Soltas** na do meio) até o fundo de água rasa.
-- **A Lasca de Eco** (a única da área): no **túnel da grade** (chão 27), 6 tiles acima do fundo, sob a laje da comporta:
-  só com o **Pulo Duplo**; os **dois anéis** estão na cara da laje, vistos do fundo. A grade não abre (Cidade, depois: trava `P`).
+- **A Lasca de Eco** (a única da área) e o **caderno do Ivo**: no **túnel da grade** (chão 27), 6 tiles acima do fundo,
+  sob a laje da comporta: só com o **Pulo Duplo**; os **dois anéis** estão na cara da laje, vistos do fundo. A grade não
+  abre (Cidade, depois: trava `P`). Um Fungo na passarela de cima cospe no poço.
 - **A Âncora escondida:** no fundo, à esquerda, a **casa do canaleiro**, dentro da parede de pedra do canal, atrás de uma
   **parede falsa** (col. −1, a pedra do canal, sem rachadura). A pista é a **Escuta da comporta** (`z`, col. 2): *"O
   canaleiro foi embora?" / "Mora aí. Do outro lado da pedra."* Servirá à Cidade Afundada.
@@ -645,10 +648,11 @@ G..x..................................######
 | Memória Lição Decorada | M3, galeria da biblioteca | a elite | build |
 | Veio de Âmbar | M5, cripta | descer | cura |
 | Veio de Âmbar | M2, beiral dos anéis | Pulo Duplo | cura |
+| Veio de Âmbar | M5, quarto do alto | Pulo Duplo | cura |
 | Vagante perdido (5º de 12) | M5, armário do dormitório | ouvir as batidas | história |
 | Âncora escondida | M9, casa do canaleiro | achar | mundo |
 | Mapa | M7, Cálamo | seguir as folhas | mundo |
-| Caderno do Ivo | M5, quarto do alto | Pulo Duplo | história |
+| Caderno do Ivo | M9, túnel da grade | Pulo Duplo | história |
 
 **Escuta** (gravadas, aprovadas pelo dev em 23/12: `data/dialog/escuta_pantano_fonte`, `_dormitorio`, `_comporta`, com o
 inglês no `en.po`; entram na sala com `listening()`):

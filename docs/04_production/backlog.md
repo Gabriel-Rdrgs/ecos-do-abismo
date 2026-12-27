@@ -479,10 +479,12 @@ Ver `docs/05_ai_handoffs/trabalho_paralelo.md`.
 - [x] Pântano: a Libélula voa em volta, com as asas batendo em todas as ações (27/12; `tests/pantano_libelula_check.gd`)
 - [x] Pântano: o aviso da Libélula é o brilho nos olhos, sem o anel laranja (27/12)
 - [x] Pântano: animações misturam os quadros e as poses, e o Aluno solta uma faísca de longe (27/12; `tests/pantano_enemies_check.gd`)
-- [ ] Playtest 27/12: Fungo com o chapéu fechado fica invulnerável (`notas_playtest_pantano.md`)
-- [ ] Playtest 27/12: inimigo atirando das plataformas que só o Pulo Duplo alcança (`notas_playtest_pantano.md`)
-- [ ] Playtest 27/12: tirar a cama do terraço da Academia e pôr as camas num dormitório (`notas_playtest_pantano.md`)
-- [ ] Playtest 27/12: a água da fonte do pátio deixa o retângulo duro; fica só a água da pintura (`notas_playtest_pantano.md`)
-- [ ] Playtest 27/12: o caderno do Ivo está perto demais dele e num lugar óbvio (`notas_playtest_pantano.md`)
-- [ ] Playtest 27/12: o mapa do Pântano ainda é o desenho verde; a pintura está em `assets/source/mapa/` e não entrou no jogo (`notas_playtest_pantano.md`)
+- [x] Playtest 27/12: Fungo com o chapéu fechado fica invulnerável de frente (`notas_playtest_pantano.md`)
+- [x] Playtest 27/12: Fungo cuspindo no beiral da M2 e no quarto do alto da M5 (`notas_playtest_pantano.md`)
+- [x] Playtest 27/12: cama e estante saíram do terraço da Academia; a terceira cama foi para o dormitório da Torre (`notas_playtest_pantano.md`)
+- [x] Playtest 27/12: a fonte mostra só a água da pintura (`notas_playtest_pantano.md`)
+- [x] Playtest 27/12: caderno do Ivo no túnel do Canal, longe dele (`notas_playtest_pantano.md`)
+- [x] Playtest 27/12: mapa do Pântano com a pintura (`notas_playtest_pantano.md`)
+- [x] Playtest 27/12: mais encontros e um Veio no quarto do alto; sugestões do que falta em `sugestoes_pantano.md`
+- [ ] Dev: jogar o Pântano de novo e dizer quais sugestões de `sugestoes_pantano.md` entram
 - [ ] `boss_run_check` do Rei. A visão do Pântano continua para depois, com proposta própria

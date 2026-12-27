@@ -72,8 +72,7 @@ func _run() -> void:
 		["pantano_estante", 24, 23], ["pantano_carteira", 30, 23], ["pantano_estante", 36, 23],
 		["pantano_livros", 42, 23], ["pantano_carteira", 44, 23, true], ["pantano_juncos", 57, 23],
 		["pantano_lousa", 62, 23, true], ["pantano_carteira", 66, 23], ["pantano_livros", 69, 23],
-		["pantano_carteira", 71, 23], ["pantano_juncos", 74, 23, true], ["pantano_cogumelos", 77, 23],
-		["pantano_estante", 86, 15], ["pantano_cama", 92, 15, true]])
+		["pantano_carteira", 71, 23], ["pantano_juncos", 74, 23, true], ["pantano_cogumelos", 77, 23]])
 	finish_room("pantano_03_academia.tscn", 96)
 
 	# M4. Estufas de Esporos: o cruzamento e a Âncora (na estufa de vidro inteiro, longe da névoa). À esquerda a
@@ -135,6 +134,7 @@ func _run() -> void:
 	# decoração da torre: estantes, carteiras, camas no dormitório e livros na cripta
 	_props([["pantano_estante", 15, 0, true], ["pantano_lousa", 19, 0, true],
 		["pantano_livros", 22, 0], ["pantano_cama", 10, 8, true], ["pantano_cama", 13, 8, true],
+		["pantano_cama", 16, 8, true],
 		["pantano_carteira", 8, 16, true], ["pantano_estante", 16, 16, true],
 		["pantano_lousa", 20, 16], ["pantano_livros", 4, 24, true], ["pantano_carteira", 10, 24, true],
 		["pantano_cogumelos", 10, 30], ["pantano_livros", 18, 30, true]])

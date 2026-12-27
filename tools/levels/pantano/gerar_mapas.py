@@ -83,7 +83,7 @@ m.ground(16, 21, 14)                      # monte de raízes (o Fungo em cima)
 m.box(32, 36, 16, 17, 'W')                # o primeiro lodo (5 tiles: pula-se), sem inimigo perto: lugar seguro para ver
 m.box(0, 15, 15, 15, 'w'); m.box(22, 31, 15, 15, 'w'); m.box(37, 43, 15, 15, 'w')
 m.door_r(12); m.door_l(16)
-m.put(18, 13, 'f')
+m.put(18, 13, 'f'); m.put(48, 13, 'f')
 m.put(62, 11, 'l'); m.put(66, 11, 'p')
 maps['01_margem'] = m
 
@@ -100,10 +100,11 @@ m.ground(83, 84, 14)                                      # toco da aula: espera
 mist(m, 80, 90, 16, bocas=(88,))
 m.box(47, 47, 0, 9, '#'); m.put(47, 8, '2'); m.put(47, 9, '2')   # pilar quebrado que desce do teto, com os anéis
 m.plat(43, 46, 10)                                        # beiral preso ao pilar: 6 acima do chão (Pulo Duplo)
-m.put(44, 9, 'a')
+m.put(44, 9, 'a'); m.put(45, 9, 'f')                       # o Fungo no beiral: cospe em quem passa embaixo
 m.box(14, 27, 15, 15, 'w'); m.box(36, 42, 15, 15, 'w'); m.box(60, 71, 15, 15, 'w')
 m.door_r(16); m.door_l(16)
-m.put(10, 13, 'f'); m.put(38, 15, 's'); m.put(64, 15, 's')
+m.put(10, 13, 'f'); m.put(38, 15, 's'); m.put(50, 15, 's'); m.put(64, 15, 's')
+m.put(32, 12, 'b')
 m.put(93, 15, 'p')
 maps['02_charco'] = m
 
@@ -144,7 +145,7 @@ m.box(30, 33, 18, 25)                                     # poço no chão → M
 m.ground(10, 11, 16); m.ground(22, 23, 16)                # floreiras de 2: em cima delas a névoa não chega
 mist(m, 3, 28, 18, bocas=(7, 18))
 m.plat(44, 47, 15); m.plat(48, 51, 12)                    # floreiras penduradas
-m.put(16, 17, 'f')
+m.put(16, 17, 'f'); m.put(40, 17, 'f')
 m.put(64, 17, 'k')
 m.put(68, 17, 'p')
 maps['04_estufas'] = m
@@ -155,7 +156,7 @@ maps['04_estufas'] = m
 # O 1º Aluno fica sozinho no andar da entrada, sem chegar ao monta-cargas; o 2º, na cripta. O dormitório só tem Folhas. Na cripta, a porta de um lado só que vem da M7.
 m = M(32, -22, 37)
 m.box(0, 31, -17, 29)
-m.box(0, 7, -12, -12, '#'); m.put(3, -13, 'c')            # o quarto do alto, com o caderno
+m.box(0, 7, -12, -12, '#'); m.put(5, -13, 'f'); m.put(2, -13, 'a')  # quarto do alto: Fungo e Veio (o caderno saiu)
 m.put(7, -11, '2'); m.put(7, -10, '2')                    # mísula sob a ponta do quarto, com os dois anéis
 m.box(8, 31, 0, 0, '#')                                   # andar da entrada (chão 0); vão à esquerda (0-7)
 m.box(24, 27, 0, 0, '.'); m.put(25, 0, 'y')               # o monta-cargas, preso no andar da entrada
@@ -178,6 +179,7 @@ m.put(4, 7, 't'); m.put(6, 7, 't'); m.put(8, 7, 't'); m.put(14, 7, 'z')
 m.put(9, -1, 'u')                                         # o 1º Aluno, sozinho (anda só nas col. 8-18)
 m.put(20, 29, 'u')
 m.put(12, 15, 'i'); m.put(-3, 29, 'a'); m.put(6, 29, 'l')
+m.put(8, 23, 'u')                                         # Aluno no salão de baixo
 m.put(30, -1, 'p')
 maps['05_torre'] = m
 
@@ -198,7 +200,8 @@ m.box(54, 57, 14, 16); m.box(52, 59, 12, 13, ':'); m.box(54, 57, 14, 16, ':')   
 m.put(55, 16, 'h')
 m.box(64, 67, 14, 19)                                     # poço → M7
 m.box(-5, -2, 10, 13); m.box(-1, -1, 10, 13, 'B'); m.put(-4, 13, 'r')   # parede falsa → nicho
-m.put(26, 11, 's'); m.put(61, 13, 's'); m.put(8, 13, 'f')
+m.put(30, 13, 's'); m.put(61, 13, 's'); m.put(8, 13, 'f'); m.put(12, 13, 'f')
+m.put(30, 9, 'b')
 m.put(35, 13, 'p')
 maps['06_brejo'] = m
 
@@ -215,7 +218,8 @@ m.door_l(16)                                              # → cripta da Torre 
 m.ground(58, 59, 14)                                      # toco
 mist(m, 53, 62, 16, bocas=(55,))
 m.put(10, 15, 'C')
-m.put(27, 14, 's'); m.put(45, 14, 's')
+m.put(27, 14, 's'); m.put(45, 14, 's'); m.put(2, 15, 's')
+m.put(36, 13, 'b')
 m.put(66, 15, 'p')
 maps['07_lagoa'] = m
 
@@ -249,7 +253,8 @@ m.put(-3, 32, 'k')
 for r in (30, 27, 24, 21, 18): m.plat(24, 31, r)          # subida pela direita
 m.plat(14, 21, 15); m.plat(6, 13, 12); m.plat(0, 7, 9); m.plat(6, 13, 6); m.plat(0, 7, 3)
 m.box(8, 31, 32, 32, 'w')
-m.put(-3, 26, 'x'); m.put(2, 32, 'z')
+m.put(-3, 26, 'x'); m.put(-5, 26, 'c'); m.put(2, 32, 'z')  # o caderno do Ivo, no túnel (Pulo Duplo)
+m.put(27, 20, 'f')                                        # Fungo na passarela, cospe no poço
 m.put(8, 11, 't'); m.put(10, 11, 't'); m.put(12, 11, 't')
 m.put(20, 32, 'p')
 maps['09_canal'] = m

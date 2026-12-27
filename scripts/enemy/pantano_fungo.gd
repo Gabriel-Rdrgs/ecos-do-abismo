@@ -8,8 +8,9 @@ class_name PantanoFungo
 ##   de esporos em arco onde o jogador ESTÁ (PantanoCuspe); ela estoura numa poça de 2 tiles por 2 s (PantanoNuvem).
 ## - Intervalo entre cuspes: `spit_interval` s; `mist_interval` s quando uma névoa do Pântano (PantanoMist) que
 ##   cobre o pé dele está ligada (a respiração da área).
-## - De perto (`close_range` px): fecha o chapéu (`close_time` s). Fechado não cospe, e golpes de FRENTE tiram
-##   metade; por CIMA (golpe para cima, pogo) o dano é normal. O ataque pesado ABRE o chapéu (2× de postura).
+## - De perto (`close_range` px): fecha o chapéu (`close_time` s). Fechado não cospe e fica invulnerável a golpe
+##   de FRENTE (nem vida, nem postura); por CIMA (golpe para cima, pogo) o dano é normal. O ataque pesado ABRE
+##   o chapéu, sem tirar vida enquanto ele está fechado.
 ## Visual: PantanoFungoVisuals. Nós extras: DetectionArea, Sight (RayCast2D), StateTimer, SpitTimer.
 
 signal ai_state_changed(state: AiState)
@@ -28,8 +29,7 @@ enum AiState { IDLE, WINDUP, SPIT, CLOSING, CLOSED, OPENING }
 @export var close_range: float = 64.0
 @export var close_time: float = 0.2
 @export var open_time: float = 0.25
-## Golpes de frente com o chapéu fechado: multiplica o dano.
-@export var closed_damage_ratio: float = 0.5
+## Golpes de frente com o chapéu fechado não tiram vida (dev, 27/12).
 ## Peso dos golpes (DifficultyTiers 4.6): cuspe de longe 0,8; poça por tique ~0,29 (22 na F2).
 const SPIT_WEIGHT := 0.8
 const POOL_WEIGHT := 0.285
@@ -128,17 +128,13 @@ func _spit() -> void:
 func is_closed() -> bool:
 	return ai_state in [AiState.CLOSING, AiState.CLOSED]
 
-## Fechado: golpe de frente tira `closed_damage_ratio`; por cima (pogo, golpe para cima), o normal.
-## O pesado abre o chapéu e tira o dobro de postura.
+## Fechado: golpe de frente não entra. Por cima (pogo, golpe para cima), o dano é normal.
+## O pesado de frente só abre o chapéu.
 func _on_hit(parts: Dictionary, source_position: Vector2, posture_damage: float, heavy: bool) -> void:
-	if is_closed() and not is_dead:
+	if is_closed() and not is_dead and not _from_above(source_position):
 		if heavy:
-			posture_damage *= 2.0
 			_start(AiState.OPENING, open_time)
-		elif not _from_above(source_position):
-			parts = parts.duplicate()
-			for k: int in parts:
-				parts[k] = maxi(roundi(float(parts[k]) * closed_damage_ratio), 1)
+		return
 	super._on_hit(parts, source_position, posture_damage, heavy)
 
 func _from_above(source_position: Vector2) -> bool:

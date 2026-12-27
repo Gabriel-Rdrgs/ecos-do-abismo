@@ -59,9 +59,9 @@ que **anuncia o chefe**: o mesmo chapéu, a mesma chuva de esporos, em pequeno.
 - **Cuspe em arco (laranja, não aparável):** o chapéu **incha 0,6 s** com um som de bolha (o aviso, `pantano_fungo_aviso`)
   e ele cospe uma bola de esporos em arco, mirando onde o jogador **está**. Ela estoura e deixa uma **poça** de 2 tiles
   por 2 s. Quem corre não leva; quem fica parado, sim.
-- **De perto:** com o jogador a menos de 2 tiles, ele **fecha o chapéu** (0,2 s): golpes de frente tiram metade.
-  Por cima (golpe para cima, ou **pogo** no chapéu) o dano é normal e o pogo quica sempre. O **pesado** abre o chapéu
-  (2× de postura). Fechado, não cospe.
+- **De perto:** com o jogador a menos de 2 tiles, ele **fecha o chapéu** (0,2 s). Fechado, golpe de frente **não tira
+  vida** (dev, 27/12). Por cima (golpe para cima, ou **pogo** no chapéu) o dano é normal e o pogo quica sempre. O
+  **pesado** de frente só abre o chapéu. Fechado, não cospe.
 - **Magia:** normal (ele não anda nem desvia). Golpe de misericórdia: o "de chão".
 - **Onde:** M1 (a aula, no monte de raízes, sem perigo por perto), M2 (no toco da saída), M4 (na névoa), M6.
 
