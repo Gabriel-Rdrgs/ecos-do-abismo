@@ -595,12 +595,12 @@ Papel sim · Queda pelas passarelas com volta ao alto · Folhas no meio, não na
 | Bolhas do lodo | `pantano_mud.gd` | círculos pequenos | o corpo do lodo já usa `pantano_lodo.png` |
 | Névoa | `pantano_mist.gd` | bolhas + textura de névoa | a boca já usa `pantano_boca_nevoa.png` |
 | Brilho dos anéis | `pantano_rings.gd` | círculo em volta | a arte `pantano_aneis.png` (73×136) já é desenhada |
-| Língua do Sapo | `pantano_sapo_visuals.gd` | reta até o alcance | o corpo é a folha |
-| Raiz e onda do Rei | `pantano_rei_visuals.gd` | retângulo 32×64 e faixa 192×28 | aviso e golpe |
+| Língua do Sapo | `pantano_sapo_visuals.gd` | `pantano_sapo_lingua.png` esticada até o alcance (27/12) | o corpo é a folha |
+| Raiz e onda do Rei | `pantano_rei_visuals.gd` | rachadura, raiz e onda em PNG (27/12) | aviso e golpe |
 | Água parada | `still_water.gd` | polígonos | fonte da Elowen |
 | Silhuetas antigas | `pantano_silhouettes.gd` | — | **sem uso**; o fundo já é PNG |
 
-Troca sugerida, depois do ok: primeiro cuspe, poça, língua, raiz e onda (o jogador olha para eles na luta). Água, bolhas e brilho depois, no polimento.
+Cuspe, poça, língua, raiz e onda já têm arte. Ainda em código: água rasa, bolhas do lodo, brilho dos anéis e a água parada.
 
 O agente não gera imagem. Os prompts em inglês ficam para a Tarefa 2e, depois do ok.
 

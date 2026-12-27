@@ -3,17 +3,32 @@ class_name PantanoReiVisuals
 
 ## Visual do Rei dos Esporos (PantanoRei): escolhe a animação da folha `pantano_rei_sheet.png`
 ## e desenha os avisos de cor (laranja/teal/lampejo branco), a raiz no chão e a onda de esporos.
+## A raiz, o aviso e a onda usam PNG (`process_pantano_golpes.py`). Sem o arquivo, o retângulo antigo fica.
 
 const WHITE := Color(1.0, 1.0, 1.0, 0.95)
+const TEX_ROOT := "res://assets/sprites/enemy/pantano_rei_raiz.png"
+const TEX_WARN := "res://assets/sprites/enemy/pantano_rei_raiz_aviso.png"
+const TEX_WAVE := "res://assets/sprites/enemy/pantano_rei_onda.png"
+## O ponto marcado é o centro do player; os pés ficam ~28 px abaixo.
+const FEET := 28.0
 
 var _boss: PantanoRei = null
 var _state_t: float = 0.0
 var _last_state: int = -1
+var _tex_root: Texture2D
+var _tex_warn: Texture2D
+var _tex_wave: Texture2D
 
 func setup(owner_enemy: EnemyBase) -> void:
 	sheet_id = "rei"
 	_boss = owner_enemy as PantanoRei
+	_tex_root = _load_tex(TEX_ROOT)
+	_tex_warn = _load_tex(TEX_WARN)
+	_tex_wave = _load_tex(TEX_WAVE)
 	super.setup(owner_enemy)
+
+func _load_tex(path: String) -> Texture2D:
+	return load(path) as Texture2D
 
 func _process(delta: float) -> void:
 	if _boss != null and int(_boss.ai_state) != _last_state:
@@ -82,14 +97,44 @@ func _draw_effects() -> void:
 		PantanoRei.AiState.SCEPTER_FLASH:
 			draw_circle(Vector2(0.0, -82.0), 20.0, WHITE)
 	if _boss.root_warning or _boss.root_flashing or _boss.root_active:
-		var p := to_local(_boss.root_pos)
-		if _boss.root_active:
+		_draw_root(to_local(_boss.root_pos))
+	if _boss.wave_active:
+		_draw_wave(to_local(_boss.wave_origin))
+
+## Raiz aparável: o aviso é a rachadura teal no chão, o lampejo pinta a rachadura de branco
+## e o golpe sobe a raiz. A hitbox continua a mesma (48×68 em volta do ponto marcado).
+func _draw_root(p: Vector2) -> void:
+	var floor_y := p.y + FEET
+	if _boss.root_active:
+		if _tex_root != null:
+			draw_texture_rect(_tex_root, Rect2(p.x - 26.0, floor_y - 96.0, 52.0, 96.0), false)
+			glow(Vector2(p.x, floor_y - 4.0), 22.0, TEAL, 0.8)
+		else:
 			draw_rect(Rect2(p.x - 16.0, p.y - 64.0, 32.0, 64.0), Color(0.22, 0.45, 0.34, 0.92))
 			draw_rect(Rect2(p.x - 16.0, p.y - 64.0, 32.0, 64.0), TEAL, false, 2.0)
-		elif _boss.root_flashing:
-			draw_rect(Rect2(p.x - 22.0, p.y - 10.0, 44.0, 10.0), WHITE)
+		return
+	if _tex_warn != null:
+		# O lampejo clareia a rachadura: o modulate multiplica, então passa de 1 para estourar o branco.
+		var tint := Color(2.4, 2.4, 2.2, 1.0) if _boss.root_flashing else Color.WHITE
+		var h := 20.0 if _boss.root_flashing else 16.0
+		draw_texture_rect(_tex_warn, Rect2(p.x - 32.0, floor_y - h, 64.0, h), false, tint)
+		if _boss.root_flashing:
+			glow(Vector2(p.x, floor_y - 4.0), 20.0, WHITE, 1.1)
 		else:
-			draw_rect(Rect2(p.x - 18.0, p.y - 6.0, 36.0, 6.0), TEAL)
-	if _boss.wave_active:
-		var o := to_local(_boss.wave_origin)
+			glow(Vector2(p.x, floor_y - 4.0), 18.0, TEAL, 0.85)
+		return
+	if _boss.root_flashing:
+		draw_rect(Rect2(p.x - 22.0, p.y - 10.0, 44.0, 10.0), WHITE)
+	else:
+		draw_rect(Rect2(p.x - 18.0, p.y - 6.0, 36.0, 6.0), TEAL)
+
+## Onda laranja para os dois lados. A arte vai para a direita; a metade esquerda é espelhada.
+func _draw_wave(o: Vector2) -> void:
+	if _tex_wave == null:
 		draw_rect(Rect2(o.x - 96.0, o.y - 28.0, 192.0, 28.0), Color(ORANGE.r, ORANGE.g, ORANGE.b, 0.45))
+		return
+	var size := Vector2(96.0, 36.0)
+	draw_texture_rect(_tex_wave, Rect2(o.x, o.y - size.y, size.x, size.y), false)
+	draw_set_transform(o, 0.0, Vector2(-1.0, 1.0))
+	draw_texture_rect(_tex_wave, Rect2(0.0, -size.y, size.x, size.y), false)
+	draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)

@@ -2,6 +2,11 @@
 
 ## [Unreleased]
 
+### Pântano: raiz, onda e língua deixam o desenho de código (27/12)
+- A raiz do Rei avisa com uma rachadura teal no chão, o lampejo clareia a rachadura e o golpe sobe a raiz pintada. A onda do pisão é uma crista de esporos laranja para os dois lados. A língua do Sapo é a língua pintada, esticada até onde chegou.
+- As hitboxes não mudaram. Sem o PNG, o retângulo e a linha antigos continuam. Originais em `assets/source/pantano/`; recorte em `tools/art/process_pantano_golpes.py`.
+- Testes: `pantano_rei_check` e `pantano_enemies_check` (0 falhas).
+
 ### Pântano: sons próprios e música do Rei (26/12)
 - Fungo, Sapo, Aluno, Folhas, Libélula, A Primeira da Turma e o Rei deixam os sons emprestados. Cada golpe continua com o aviso, e cada um morre com o som dele. Originais em `assets/source/audio_ia/efeitos/pantano/` (duas tomadas de cada; o jogo usa uma).
 - O Rei ganha chuva, esporo teal, raiz, cetro, voz e a neve de esporos na morte. A morte ainda não usa o som guardado `S3_ability_get_v2_reserva.wav`: isso espera o ok do dev.
