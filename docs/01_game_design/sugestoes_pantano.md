@@ -97,6 +97,18 @@ conte depois.
 9. O Rei chama o ritual em 2/3 e em 1/3 da vida. Cortar o ritual impede a cura.
 10. O fundo do Canal ganhou a lápide do canaleiro. A grade continua fechada.
 
+## Sugestões novas (27/12), ainda fora do jogo
+O que os melhores cenários do Hollow Knight fazem, trazido para a escola: o prêmio aparece antes, o atalho muda a volta, o lugar quieto vale a visita, e a área muda depois do chefe. Sem copiar sala, nome ou chefe.
+
+1. **O Veio do Pátio aparece da porta.** Hoje o âmbar fica no alto, mas quem entra não vê o prêmio. Um brilho fraco no teto, visto do chão da entrada, faz a subida ser uma promessa.
+2. **O Pátio devolve o jogador à Lagoa por cima.** Depois do veio, uma porta de um lado só no alto evita descer o mesmo caminho. A volta vira atalho.
+3. **Um segundo lance, mais duro, paga um Último Eco.** O veio pode ficar no primeiro alto. Acima dele, chapéus mais separados, sem beiral de descanso, guardam vida. Desafio difícil não deve pagar só Eco solto.
+4. **A Margem e o Charco mudam depois do Rei.** A cova já abre. Falta o começo da área ficar quieto: sapos parados, esporos caindo devagar, o livro de pedra sem o chiado. O jogador vê o que desligou.
+5. **O Ivo vai até a grade do Canal depois do caderno.** Uma vez só, sem prêmio. Ele não lembra o caminho, mas fica olhando a grade. O mundo anda.
+6. **Uma sala quieta, sem luta e sem item.** A Academia já é o respiro. Falta um canto, talvez atrás da fonte ou no alto da Torre, onde só se escuta. Nem todo desvio precisa pagar.
+7. **O mapa do Cálamo ganha uma nota no Pátio.** Só depois de ver o veio de baixo: "O âmbar fica onde o chão acaba."
+8. **A corrida até o Rei entra no teste de tempo.** A conta existe no layout. Falta medir na sala pronta, com o monta-cargas solto e com a primeira descida.
+
 ## O que eu não faria agora
 - Encher a Academia de inimigo. Ela é o descanso entre o Charco e a Torre.
 - Subir o dano fora da tabela da F2. A área fica difícil com mais encontros, aviso claro e prêmio, não com golpe
