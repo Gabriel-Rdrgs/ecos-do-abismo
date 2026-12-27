@@ -228,7 +228,7 @@ func _run() -> void:
 
 	# M10. Pátio dos Chapéus: desafio de pogo. O único Veio de Âmbar da área fica no alto.
 	begin_room("Pantano10Patio", "10_patio.txt")
-	door_left(20, "pantano_06_brejo.tscn")
+	door_left(20, "pantano_07_lagoa.tscn")
 	_props([["pantano_cogumelos", 2, 20], ["pantano_juncos", 26, 20, true], ["pantano_livros", 20, 3]])
 	lore_stone("pantano_patio", mx(3), fy(20))
 	finish_room("pantano_10_patio.tscn", 28)
@@ -588,9 +588,9 @@ func _dress_perches() -> void:
 			continue
 		_prop("pantano_toco", c + 0.5, r + 2, false, 1.12)
 
-## Reservatório de Eco no lugar do Veio alto: o desvio paga Eco, não uma cura permanente.
+## Reservatório de Eco no lugar do Veio alto: bate-se nele e o Eco sai aos poucos.
 func _echo_reservoir(flag_id: String, col: int, floor_row: int, amount: int) -> void:
-	var pool := Area2D.new()
+	var pool := Node2D.new()
 	pool.name = "ReservatorioDeEco"
 	pool.set_script(load("res://scripts/world/echo_reservoir.gd"))
 	pool.position = Vector2(mx(col), fy(floor_row))
@@ -598,18 +598,24 @@ func _echo_reservoir(flag_id: String, col: int, floor_row: int, amount: int) -> 
 	pool.set("amount", amount)
 	own(pool, room.get_node("Items"))
 
-## Gaiola opcional nas Estufas: fora da Âncora e fora do caminho da névoa.
+## Gaiola opcional nas Estufas: a prova fecha o chão largo, do poço até antes da Âncora.
 func _place_cage() -> void:
 	var cage := Node2D.new()
 	cage.name = "GaiolaDeDesafio"
 	cage.set_script(load("res://scripts/world/pantano_cage.gd"))
-	cage.position = Vector2(mx(39), fy(18))
+	cage.position = Vector2(mx(48), fy(18))
 	own(cage, room)
-	cage.set("left_x", cx(35))
-	cage.set("right_x", cx(44))
+	cage.set("left_x", cx(34))
+	cage.set("right_x", cx(62))
 	cage.set("floor_y", fy(18))
-	cage.set("ground_points", [Vector2(mx(37), fy(18)), Vector2(mx(41), fy(18))])
-	cage.set("air_points", [Vector2(mx(38), fy(18) - 70.0), Vector2(mx(41), fy(18) - 90.0)])
+	cage.set("bar_height", fy(18) - fy(0) + 16.0)
+	cage.set("ground_points", [
+		Vector2(mx(38), fy(18)), Vector2(mx(44), fy(18)),
+		Vector2(mx(52), fy(18)), Vector2(mx(58), fy(18)),
+	])
+	cage.set("air_points", [
+		Vector2(mx(40), fy(18) - 80.0), Vector2(mx(50), fy(18) - 96.0), Vector2(mx(57), fy(18) - 72.0),
+	])
 	cage.set("reward_point", Vector2.ZERO)
 
 ## A fonte do pátio (`F`): a única água limpa do Pântano. A água parada da Elowen vem dela (etapas 1–2).

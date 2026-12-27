@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+### Pântano: a porta do Pátio, o cofre e a prova larga (27/12)
+- A porta da esquerda do Pátio dos Chapéus volta para a Lagoa. Antes ela abria o Brejo, e a sala dos dois chapéus parecia a continuação.
+- O reservatório de Eco é um cofre: cada golpe solta uma parte, e o último abre o resto. A arte é própria.
+- A gaiola das Estufas tem selo e raízes próprios. E começa a prova. As raízes fecham do poço até antes da Âncora, e as ondas misturam Sapo, Fungo, Folhas, Libélula e Aluno.
+- Testes: `pantano_rooms_check` e `world_map_check`.
+
 ### Pântano: pogo, prova fechada e a aula do Rei (27/12)
 - O pogo volta a quicar no Aluno uma vez. O segundo seguido não quica, e ele responde com a estocada. A vida dele subiu de 160 para 220. O dano continua o da F2.
 - A gaiola das Estufas fecha a sala, traz quatro ondas e, vencida, deixa a raiz seca no chão. O Ivo comenta se o jogador venceu.
