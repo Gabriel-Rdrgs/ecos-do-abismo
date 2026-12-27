@@ -104,6 +104,7 @@ func _run() -> void:
 	else:
 		_wall(Rect2i(72, -14, 6, 4))
 	last_echo("pantano_chamine", 1)
+	_claw_mark(50, 12)
 	# a estufa de vidro inteiro em volta da Âncora (P2) e floreiras de pedra encostadas na parede
 	var anchor: Vector2i = cells_of("k")[0]
 	_prop("pantano_estufa", anchor.x + 0.5, anchor.y + 1, true)
@@ -131,9 +132,7 @@ func _run() -> void:
 	else:
 		_wall(Rect2i(32, 26, 6, 4))
 	# a porta de um lado só da cripta (`D`) abre de quem chega da Lagoa (direita)
-	var crypt_door := room.get_node_or_null("PortaTrancada1")
-	if crypt_door != null:
-		crypt_door.set("open_side", 1)
+	_dress_crypt_door()
 	# lápide da cripta
 	var l5: Vector2i = cells_of("l")[0]
 	lore_stone("pantano_cripta", mx(l5.x), fy(l5.y + 1))
@@ -197,6 +196,7 @@ func _run() -> void:
 	# cols. 20 e 36 ficam em cima das pedras (topo na linha 15); o resto, na margem (linha 16)
 	_props([["pantano_juncos", 1, 16], ["pantano_livros", 12, 16], ["pantano_cogumelos", 19, 15],
 		["pantano_juncos", 36, 15, true], ["pantano_cogumelos", 62, 16], ["pantano_juncos", 69, 16, true]])
+	door_right(72, 16, "pantano_10_patio.tscn")
 	finish_room("pantano_07_lagoa.tscn", 72)
 
 	# M9. Canal Velho: passarelas em zigue-zague (Folhas Soltas no meio), túnel da grade (Cidade Afundada, fechada)
@@ -220,9 +220,18 @@ func _run() -> void:
 	own(pingo, room)
 	# o chão pisável do fundo é a linha 33; a 34 já é miolo e enterrava as peças
 	_props([["pantano_cogumelos", 6, 33], ["pantano_juncos", 12, 33], ["pantano_livros", 20, 33],
-		["pantano_juncos", 27, 33, true]])
+		["pantano_juncos", 27, 33, true], ["pantano_carteira", 16, 33, true], ["pantano_livros", 24, 33],
+		["pantano_cogumelos", 30, 33, true]])
+	lore_stone("pantano_canal_fundo", mx(18), fy(33))
 	room.get_node("ParedeRachada1").set("secret_rect", Rect2i(-5, 29, 4, 4))
 	finish_room("pantano_09_canal.tscn", 32)
+
+	# M10. Pátio dos Chapéus: desafio de pogo. O único Veio de Âmbar da área fica no alto.
+	begin_room("Pantano10Patio", "10_patio.txt")
+	door_left(20, "pantano_06_brejo.tscn")
+	_props([["pantano_cogumelos", 2, 20], ["pantano_juncos", 26, 20, true], ["pantano_livros", 20, 3]])
+	lore_stone("pantano_patio", mx(3), fy(20))
+	finish_room("pantano_10_patio.tscn", 28)
 
 	# M8. Trono dos Esporos: arena do Rei dos Esporos (chefe). Antessala curta, portão da arena nas col. 52–53,
 	#     três galerias a 3 tiles e uma a 6, trono à esquerda. Vencido: respiração para para sempre, Pulo Duplo + Fragmento I.
@@ -746,6 +755,22 @@ func _cova_notice() -> void:
 
 ## Monta-cargas da Torre (M5): poço nas colunas 24..27, preso no andar da entrada (linha 0) e destravado no
 ## salão de baixo (linha 24). Solto, vira o atalho entre a entrada e a porta do Rei.
+func _dress_crypt_door() -> void:
+	var crypt_door := room.get_node_or_null("PortaTrancada1")
+	if crypt_door == null:
+		return
+	crypt_door.set("open_side", 1)
+	crypt_door.set("swamp_look", true)
+	crypt_door.queue_redraw()
+
+## Risco na última floreira: daqui a parede só sobe com a Garra.
+func _claw_mark(col: int, floor_row: int) -> void:
+	var mark := Node2D.new()
+	mark.name = "RiscoDaGarra"
+	mark.position = Vector2(mx(col), fy(floor_row) - 28.0)
+	mark.set_script(load("res://scripts/world/pantano_claw_mark.gd"))
+	own(mark, room)
+
 func _place_torre_lift() -> void:
 	var lift := AnimatableBody2D.new()
 	lift.name = "MontaCargas"
@@ -754,7 +779,14 @@ func _place_torre_lift() -> void:
 	own(lift, room)
 	lift.set("width_tiles", 4)
 	lift.set("travel", fy(24) - fy(0))
-	lift.set("chain_height", 160.0)
+	# A roldana sobe até o teto do poço. Antes ela parava no ar, 160 px acima da parada.
+	var ceiling_gap := 48.0
+	var probe := -1
+	while probe > -20 and not _solid(25, probe):
+		ceiling_gap += 32.0
+		probe -= 1
+	lift.set("chain_height", ceiling_gap)
+	lift.set("bracket_height", 36.0)
 	var lock := Node2D.new()
 	lock.name = "TravaDoMontaCargas"
 	lock.set_script(load("res://scripts/world/elevator_lock.gd"))

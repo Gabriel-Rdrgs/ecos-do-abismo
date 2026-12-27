@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="LoreData" format=3]
+
+[ext_resource type="Script" path="res://scripts/systems/lore_data.gd" id="1_lore"]
+
+[resource]
+script = ExtResource("1_lore")
+id = "pantano_patio"
+title = "Pátio dos Chapéus"
+text = "A aula de salto não tinha chão.
+Quem errava o chapéu caía no espinho.
+O âmbar ficava no alto, para quem não parava de quicar."
+signature = "— regra riscada na parede"

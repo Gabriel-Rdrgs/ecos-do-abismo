@@ -20,6 +20,8 @@ signal arrived(stop: int)
 @export var accel: float = 320.0
 ## Altura da roldana acima da parada mais alta (px).
 @export var chain_height: float = 320.0
+## Quanto o suporte da roldana sobe até o teto (px).
+@export var bracket_height: float = 40.0
 ## Partir sozinho quando o player sobe (elevador de uma viagem).
 @export var auto_ride: bool = true
 ## Segundos com o player em cima até partir.
@@ -179,7 +181,7 @@ func _draw_chain(bottom: Vector2, top_y: float) -> void:
 
 ## Roldana de ferro com o suporte subindo para o teto.
 func _draw_pulley(center: Vector2) -> void:
-	draw_rect(Rect2(center.x - 3.0, center.y - 40.0, 6.0, 40.0), IRON_DARK)
+	draw_rect(Rect2(center.x - 3.0, center.y - bracket_height, 6.0, bracket_height), IRON_DARK)
 	draw_circle(center, 8.0, IRON_DARK)
 	draw_circle(center, 6.0, IRON)
 	draw_circle(center, 2.0, IRON_LIGHT)

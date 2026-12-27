@@ -56,6 +56,8 @@ var _wall_offset: Vector2
 var _ledge_offset: Vector2
 var _spell_cd: float = 0.0
 var _spell_fired: bool = false
+## Depois de um pogo, o chapéu do golpe não quica de novo por um instante. O dano continua.
+var _pogo_lock: float = 0.0
 
 func _ready() -> void:
 	super._ready()
@@ -80,6 +82,7 @@ func _ready() -> void:
 
 func _ai_process(delta: float) -> void:
 	_spell_cd = maxf(_spell_cd - delta, 0.0)
+	_pogo_lock = maxf(_pogo_lock - delta, 0.0)
 	match ai_state:
 		AiState.WALK:
 			if target != null:
@@ -203,12 +206,24 @@ func receive_parry() -> void:
 	attack_hitbox.set_deferred("monitoring", false)
 	posture.take(posture.max_posture * 2.0)
 
-## Pogo não quica nele: a lição se resolve no parry, não pulando em cima.
+## O pogo quica uma vez. O segundo seguido não quica. A trava entra neste quique,
+## porque o golpe chama isto depois de `_on_hit`.
 func allows_pogo() -> bool:
-	return false
+	if _pogo_lock > 0.0:
+		return false
+	_pogo_lock = 0.85
+	return true
 
 ## O pesado interrompe a lição e tira o dobro de postura; os leves não interrompem.
 func _on_hit(parts: Dictionary, source_position: Vector2, posture_damage: float, heavy: bool) -> void:
+	var player := GameManager.current_player()
+	if player != null and player.combat != null and player.combat.attack_direction == Vector2i.DOWN:
+		var first := _pogo_lock <= 0.0
+		_pogo_lock = 0.85
+		if first and not is_dead and not is_stunned and target != null:
+			state_timer.stop()
+			attack_hitbox.set_deferred("monitoring", false)
+			_start(AiState.THRUST, thrust_time)
 	if heavy and not is_dead and (ai_state in LESSON or ai_state == AiState.CAST):
 		posture_damage *= 2.0
 		state_timer.stop()

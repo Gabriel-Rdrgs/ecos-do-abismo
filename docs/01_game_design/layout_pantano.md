@@ -27,7 +27,7 @@ dos Oráculos; o Pântano é a sala de aula. A emoção é **abafamento e pena**
   dormitório: Três Batidas          ▼                 elite no alto)    respiração)      ao fundo)
   Ivo (2º andar)               [M6] Brejo (chapéus; Fragmento; Último Eco sob a névoa)
   monta-cargas (atalho)             │ poço
-  cripta ◄─(porta de um lado só)── [M7] Lagoa (Cálamo)
+  cripta ◄─(porta de um lado só)── [M7] Lagoa (Cálamo) ──► [M10] Pátio dos Chapéus (pogo, espinho, Veio de Âmbar no alto)
     │ porta                         │ descida
     ▼                               ▼
  [M8] Trono dos Esporos         [M9] Canal Velho (⚓ escondida; túnel: Lasca de Eco, Pulo Duplo)

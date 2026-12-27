@@ -70,7 +70,11 @@ func _ai_process(_delta: float) -> void:
 			_start(AiState.OPENING, open_time)
 		return
 	var to := target.global_position - global_position
+	# No mesmo andar, fecha o chapéu assim que o jogador chega: sobra tempo para a vingança.
+	var same_floor := absf(to.y) < 40.0
 	var near := absf(to.x) <= close_range and absf(to.y) < 56.0
+	if same_floor and absf(to.x) <= close_range + 36.0:
+		near = true
 	match ai_state:
 		AiState.IDLE:
 			set_facing(1 if to.x > 0.0 else -1)

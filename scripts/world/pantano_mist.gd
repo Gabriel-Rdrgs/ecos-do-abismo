@@ -66,6 +66,16 @@ func _ready() -> void:
 func set_boss_active(on: bool) -> void:
 	_set_active(on, false)
 
+## A névoa do Rei sobe um tile na fase 3: a galeria baixa deixa de ser abrigo inteiro.
+func set_height_tiles(tiles: int) -> void:
+	height_tiles = tiles
+	var shape := get_node_or_null("CollisionShape2D") as CollisionShape2D
+	if shape != null and shape.shape is RectangleShape2D:
+		var rect := shape.shape as RectangleShape2D
+		rect.size = Vector2(width_tiles * TILE - 8.0, height_tiles * TILE)
+		shape.position = Vector2(width_tiles * TILE / 2.0, -height_tiles * TILE / 2.0)
+	queue_redraw()
+
 ## O ponto (global) está dentro da área da névoa (mesmo desligada)?
 func covers(point: Vector2) -> bool:
 	var local := to_local(point)

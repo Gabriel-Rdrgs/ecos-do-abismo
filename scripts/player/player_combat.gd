@@ -481,7 +481,7 @@ func _on_attack_area_area_entered(area: Area2D) -> void:
     if attack_direction == Vector2i.DOWN and _allows_pogo(area):
         _pogo(area)
 
-## O Aluno não deixa o pogo virar atalho: o golpe para baixo ainda acerta, mas não quica.
+## Alguns inimigos recusam o quique (o Aluno, logo depois de um pogo). O golpe ainda acerta.
 func _allows_pogo(target: Area2D) -> bool:
     var host := target.owner if target.owner != null else target.get_parent()
     return host == null or not host.has_method("allows_pogo") or bool(host.call("allows_pogo"))

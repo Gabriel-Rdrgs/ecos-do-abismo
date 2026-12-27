@@ -32,6 +32,7 @@ enum AiState {
 	ROOT_HOLD, ROOT_FLASH, ROOT_STRIKE,
 	SHAKE_WINDUP, SHAKE,
 	PHASE_CHANGE,
+	RITUAL,
 	SCEPTER_HOLD, SCEPTER_FLASH, SCEPTER_STRIKE,
 	STOMP_WINDUP, STOMP_IMPACT, STOMP_RECOVER,
 	JUMP_WINDUP, JUMP_AIR,
@@ -91,6 +92,15 @@ var _last_attack: AiState = AiState.IDLE
 var _hit_this_attack: bool = false
 var _scepter_offset: Vector2
 var _jump_target_x: float = 0.0
+var _pending_ritual: int = 0
+var _ritual_next: int = 0
+var _ritual_cut: bool = false
+var _throne_open: float = 0.0
+var _repeat_dir: int = 0
+var _repeat_count: int = 0
+var _scepter_again: bool = false
+var _ritual_spit: float = 0.0
+var _gallery_dropped: bool = false
 
 func _ready() -> void:
 	if GameManager.has_flag(DEFEATED_FLAG):
@@ -118,6 +128,7 @@ func _ready() -> void:
 	health_changed.connect(_on_health_changed)
 	if visual != null and visual.has_method("setup"):
 		visual.call("setup", self)
+	_make_throne_root()
 
 func _on_detection(body: Node2D) -> void:
 	if body is Player:
@@ -141,6 +152,15 @@ func _ai_process(delta: float) -> void:
 		target = GameManager.current_player()
 
 	_update_wave(delta)
+	_throne_open = maxf(_throne_open - delta, 0.0)
+	if _pending_ritual > 0 and ai_state != AiState.PHASE_CHANGE and ai_state != AiState.RITUAL and not is_dead:
+		_start_ritual(_pending_ritual)
+	if ai_state == AiState.RITUAL:
+		_ritual_spit -= delta
+		if _ritual_spit <= 0.0:
+			_ritual_spit = 0.7
+			_ritual_wall_spit()
+	_drag_player(delta)
 
 	if ai_state == AiState.PHASE_CHANGE:
 		velocity.x = 0.0
@@ -196,15 +216,19 @@ func _ai_process(delta: float) -> void:
 				root_active = false
 			else:
 				target.hurt_box.take_damage(CombatCalculator.enemy_damage(tier, threat, ROOT_WEIGHT), root_pos)
+				# Na galeria, a raiz puxa de volta ao chão.
+				if target.global_position.y < global_position.y - 48.0:
+					target.velocity.y = 420.0
+					target.global_position.y += 28.0
 
 func _on_health_changed(current: int, maximum: int) -> void:
 	if is_dead or current <= 0 or maximum <= 0:
 		return
 	var ratio := float(current) / float(maximum)
-	if not in_phase2 and ratio <= phase2_ratio:
-		_begin_phase2()
-	elif in_phase2 and not in_phase3 and ratio <= phase3_ratio and ai_state != AiState.PHASE_CHANGE:
-		_begin_phase3()
+	if not in_phase2 and ratio <= phase2_ratio and _pending_ritual == 0 and ai_state != AiState.RITUAL:
+		_start_ritual(2)
+	elif in_phase2 and not in_phase3 and ratio <= phase3_ratio and _pending_ritual == 0 and ai_state != AiState.RITUAL and ai_state != AiState.PHASE_CHANGE:
+		_start_ritual(3)
 
 func _begin_phase2() -> void:
 	in_phase2 = true
@@ -214,6 +238,8 @@ func _begin_phase2() -> void:
 	root_flashing = false
 	root_active = false
 	_crack_throne()
+	_drop_gallery()
+	_darken_arena(true)
 	_set_state(AiState.PHASE_CHANGE, phase_change_time)
 	AudioManager.play(&"pantano_rei_fase", global_position)
 	AudioManager.play_music(&"rei_esporos_2")
@@ -226,12 +252,17 @@ func _begin_phase3() -> void:
 	root_warning = false
 	root_flashing = false
 	root_active = false
+	_raise_mist()
+	_darken_arena(true)
 	_set_state(AiState.PHASE_CHANGE, 1.2)
 	AudioManager.play(&"pantano_rei_fase", global_position)
 	phase_changed.emit()
 
 func _ignores_hits() -> bool:
 	return in_mercy or ai_state == AiState.PHASE_CHANGE
+
+func allows_mercy() -> bool:
+	return _ritual_cut
 
 ## Chamado pelo PantanoEsporo quando o jogador devolve o esporo teal com parry.
 func on_teal_orb_reflected(ratio: float) -> void:
@@ -291,6 +322,7 @@ func start_shake() -> void:
 func start_scepter() -> void:
 	_face_target()
 	_last_attack = AiState.SCEPTER_HOLD
+	_scepter_again = false
 	_hit_this_attack = false
 	parry_posture_ratio = 0.5
 	_set_state(AiState.SCEPTER_HOLD, rng.randf_range(0.4, 1.1))
@@ -390,7 +422,11 @@ func _on_state_timeout() -> void:
 			shake_hitbox.monitoring = false
 			_return_idle()
 		AiState.PHASE_CHANGE:
+			_darken_arena(false)
+			AudioManager.play(&"pantano_rei_incha", global_position)
 			_return_idle()
+		AiState.RITUAL:
+			_finish_ritual()
 		AiState.SCEPTER_HOLD:
 			AudioManager.play(&"pantano_rei_raiz_lampejo", global_position)
 			_set_state(AiState.SCEPTER_FLASH, 0.2)
@@ -401,7 +437,13 @@ func _on_state_timeout() -> void:
 			_set_state(AiState.SCEPTER_STRIKE, 0.22)
 		AiState.SCEPTER_STRIKE:
 			scepter_hitbox.monitoring = false
-			_return_idle()
+			if not _scepter_again:
+				_scepter_again = true
+				_hit_this_attack = false
+				_set_state(AiState.SCEPTER_HOLD, 0.35)
+			else:
+				_scepter_again = false
+				_return_idle()
 		AiState.STOMP_WINDUP:
 			stomp_hitbox.monitoring = true
 			AudioManager.play(&"pantano_rei_pisao", global_position)
@@ -447,6 +489,13 @@ func _spawn_rain() -> void:
 		cuspe.pool_damage = 22
 		cuspe.pool_time = 3.0
 		cuspe.launch(get_parent(), origin, base_target + Vector2(off, 0.0), 0.75)
+	# Fase 3: a chuva também cai na galeria, se o jogador estiver no alto.
+	if in_phase3 and target != null and target.global_position.y < global_position.y - 48.0:
+		var high := PantanoCuspe.new()
+		high.damage = CombatCalculator.enemy_damage(tier, threat, RAIN_WEIGHT)
+		high.pool_damage = 22
+		high.pool_time = 2.4
+		high.launch(get_parent(), origin, target.global_position, 0.7)
 
 func _spawn_teal_orb() -> void:
 	if get_parent() == null:
@@ -551,6 +600,143 @@ func _set_arena_mist(active: bool) -> void:
 	var mist := get_node_or_null(arena_mist_path)
 	if mist != null and mist.has_method("set_boss_active"):
 		mist.call("set_boss_active", active)
+
+func _on_hurt(amount: int, source_position: Vector2) -> void:
+	var ritual_was_on := ai_state == AiState.RITUAL
+	if not in_phase2 and _throne_open <= 0.0:
+		amount = maxi(1, int(round(amount * 0.5)))
+	if ai_state == AiState.BREATH_EXHALE:
+		amount = maxi(1, int(round(amount * 0.35)))
+	super._on_hurt(amount, source_position)
+	_note_repeat()
+	if ritual_was_on and not is_dead:
+		_interrupt_ritual()
+
+func _note_repeat() -> void:
+	var player := GameManager.current_player()
+	if player == null or player.combat == null:
+		return
+	var dir := int(player.combat.attack_direction.x) + int(player.combat.attack_direction.y) * 3
+	if dir == _repeat_dir:
+		_repeat_count += 1
+	else:
+		_repeat_dir = dir
+		_repeat_count = 1
+	if _repeat_count >= 3 and ai_state == AiState.IDLE and not is_dead and not in_mercy:
+		_repeat_count = 0
+		start_root()
+
+func _start_ritual(which: int) -> void:
+	_pending_ritual = 0
+	_disable_all_hitboxes()
+	_set_arena_mist(false)
+	velocity.x = 0.0
+	AreaTitle.show_title(self, "Ele chama a aula", "o ritual só fecha se ninguém cortar")
+	AudioManager.play(&"pantano_rei_incha", global_position)
+	_ritual_spit = 0.2
+	_ritual_next = which
+	_set_state(AiState.RITUAL, 3.2)
+
+func _interrupt_ritual() -> void:
+	var which := _ritual_next
+	_ritual_next = 0
+	_ritual_cut = true
+	state_timer.stop()
+	if which == 3:
+		_begin_phase3()
+	else:
+		_begin_phase2()
+
+func _finish_ritual() -> void:
+	var which := _ritual_next
+	_ritual_next = 0
+	# A cura só fecha com o jogador no chão. Na galeria, o ritual falha sozinho.
+	if target != null and target.is_on_floor() and target.global_position.y >= global_position.y - 40.0:
+		current_hp = mini(max_hp, current_hp + int(round(max_hp * 0.08)))
+		health_changed.emit(current_hp, max_hp)
+	if which == 3:
+		_begin_phase3()
+	else:
+		_begin_phase2()
+
+func _ritual_wall_spit() -> void:
+	if get_parent() == null or target == null:
+		return
+	for side: float in [-1.0, 1.0]:
+		var cuspe := PantanoCuspe.new()
+		cuspe.damage = CombatCalculator.enemy_damage(tier, threat, RAIN_WEIGHT)
+		cuspe.pool_damage = 22
+		cuspe.pool_time = 2.0
+		var origin := global_position + Vector2(side * 280.0, -40.0)
+		cuspe.launch(get_parent(), origin, target.global_position, 0.8)
+	AudioManager.play(&"pantano_fungo_cuspe", global_position, -4.0)
+
+func _drag_player(delta: float) -> void:
+	if target == null or not target.is_on_floor():
+		return
+	if ai_state != AiState.BREATH_INHALE and ai_state != AiState.RITUAL:
+		return
+	var pull := signf(global_position.x - target.global_position.x) * 70.0 * delta
+	target.global_position.x += pull
+
+func _make_throne_root() -> void:
+	var root := Area2D.new()
+	root.name = "RaizDoTrono"
+	root.collision_layer = 8
+	root.collision_mask = 0
+	var shape := CollisionShape2D.new()
+	var rect := RectangleShape2D.new()
+	rect.size = Vector2(36, 28)
+	shape.shape = rect
+	shape.position = Vector2(28, -16)
+	root.add_child(shape)
+	add_child(root)
+	root.area_entered.connect(_on_throne_root_hit)
+
+func _on_throne_root_hit(area: Area2D) -> void:
+	if in_phase2 or is_dead:
+		return
+	if area.get_parent() is Player or (area.owner is Player):
+		_throne_open = 3.5
+		AudioManager.play(&"pantano_rei_raiz", global_position, -6.0)
+
+func _drop_gallery() -> void:
+	if _gallery_dropped or get_parent() == null:
+		return
+	_gallery_dropped = true
+	var room := get_parent().get_parent()
+	if room == null:
+		return
+	for node in room.find_children("*", "StaticBody2D", true, false):
+		var body := node as StaticBody2D
+		if body == null or body == self:
+			continue
+			pass
+	# As galerias são o próprio terreno. A do meio, cols 22–29, cai na fase 2.
+	var terrain := room.get_node_or_null("Terrain") as TileMapLayer
+	if terrain == null:
+		return
+	for c in range(22, 30):
+		terrain.erase_cell(Vector2i(c, 13))
+	AudioManager.play(&"queda_cristal_fall", global_position)
+
+func _raise_mist() -> void:
+	if arena_mist_path.is_empty():
+		return
+	var mist := get_node_or_null(arena_mist_path)
+	if mist != null and mist.has_method("set_height_tiles"):
+		mist.call("set_height_tiles", 3)
+
+func _darken_arena(on: bool) -> void:
+	var room := get_parent().get_parent() if get_parent() != null else null
+	if room == null:
+		return
+	var shade := room.get_node_or_null("EscuroDaFase") as CanvasModulate
+	if shade == null:
+		shade = CanvasModulate.new()
+		shade.name = "EscuroDaFase"
+		room.add_child(shade)
+	shade.color = Color(0.45, 0.5, 0.48) if on else Color.WHITE
 
 func _on_died() -> void:
 	_disable_all_hitboxes()

@@ -77,9 +77,12 @@ func _run() -> void:
 
 	# Fase 2: <= 2/3 de vida -> invulnerável em PHASE_CHANGE e trono rachado
 	var hb: Node = boss.get_node("HurtBox")
-	hb.call("take_damage", 500, p.global_position)
+	hb.call("take_damage", 900, p.global_position)
 	await physics_frame
-	check(bool(boss.get("in_phase2")), "a <= 2/3 da vida, Rei entra na Fase 2 e usa a arena")
+	check(int(boss.get("ai_state")) == 14, "a <= 2/3 da vida, Rei começa o ritual antes da Fase 2")
+	hb.call("take_damage", 20, p.global_position)
+	await physics_frame
+	check(bool(boss.get("in_phase2")), "cortar o ritual leva o Rei à Fase 2")
 	var hp_during_change: int = int(boss.get("current_hp"))
 	hb.call("take_damage", 100, p.global_position)
 	check(int(boss.get("current_hp")) == hp_during_change, "durante PHASE_CHANGE (2 s), Rei fica invulnerável")
@@ -88,9 +91,12 @@ func _run() -> void:
 
 	# Fase 3: <= 1/3, ainda invulnerável na troca curta
 	boss.call("_set_state", 1, 0.5)
-	hb.call("take_damage", 500, p.global_position)
+	hb.call("take_damage", 460, p.global_position)
 	await physics_frame
-	check(bool(boss.get("in_phase3")), "a <= 1/3 da vida, Rei entra na Fase 3")
+	await physics_frame
+	hb.call("take_damage", 20, p.global_position)
+	await physics_frame
+	check(bool(boss.get("in_phase3")), "a <= 1/3 da vida, cortar o ritual leva o Rei à Fase 3")
 	boss.call("_set_state", 1, 0.5)
 	hb.call("take_damage", 9999, p.global_position)
 	await physics_frame

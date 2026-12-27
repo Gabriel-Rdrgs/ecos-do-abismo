@@ -42,7 +42,7 @@ func find_target() -> EnemyBase:
 	var best_dist := INF
 	for node in get_tree().get_nodes_in_group(EnemyBase.STUNNED_GROUP):
 		var enemy := node as EnemyBase
-		if enemy == null or enemy.is_dead or not enemy.is_stunned:
+		if enemy == null or enemy.is_dead or not enemy.is_stunned or not enemy.allows_mercy():
 			continue
 		var d := enemy.global_position - player.global_position
 		var ahead := d.x * player.facing_direction

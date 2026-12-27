@@ -24,6 +24,19 @@ func _ready() -> void:
 	add_child(shape)
 	body_entered.connect(_on_body_entered)
 	queue_redraw()
+	set_process(true)
+
+var _hummed: bool = false
+
+func _process(_delta: float) -> void:
+	if _hummed:
+		return
+	var player := GameManager.current_player()
+	if player == null:
+		return
+	if player.global_position.distance_to(global_position) <= 200.0:
+		_hummed = true
+		AudioManager.play(&"pantano_inspira", global_position, -10.0)
 
 func _draw() -> void:
 	draw_circle(Vector2(0, -16), 14.0, Color(COLOR, 0.35))

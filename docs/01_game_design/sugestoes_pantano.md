@@ -85,12 +85,17 @@ conte depois.
 12. O Aluno não quica no pogo.
 13. As Estufas têm uma gaiola opcional, no mesmo tipo de prova do Cerco do Vale.
 
-## Sugestões novas, ainda fora do jogo
-1. **A gaiola deixa uma marca no chão depois de vencida.** Hoje o círculo some. Uma raiz seca no lugar conta que a aula foi feita.
-2. **O reservatório faz um som baixo antes de ser pego.** O brilho teal já aparece; falta o ouvido achar o desvio.
-3. **O Fungo do alto fecha o chapéu quando o jogador chega no mesmo andar.** Hoje ele cospe até ficar perto na mesma altura. Fechar na chegada dá o tempo da vingança.
-4. **A chaminé mostra a Garra antes da parede lisa.** Um risco na pedra, na última floreira, diz que dali só se sobe agarrado.
-5. **O Ivo comenta a gaiola se o jogador venceu.** Uma frase, sem prêmio novo: "Alguém ainda fecha a sala quando a lição começa."
+## O que entrou em 27/12, depois do pedido de aplicar tudo
+1. A gaiola vencida deixa a raiz seca no chão.
+2. O reservatório de Eco soa baixo quando o jogador chega perto.
+3. O Fungo fecha o chapéu quando o jogador chega no mesmo andar.
+4. A última floreira da chaminé tem o risco da Garra.
+5. O Ivo comenta a gaiola vencida.
+6. O pogo quica no Aluno uma vez e trava o segundo seguido. A vida dele foi a 220.
+7. A Lagoa abre o Pátio dos Chapéus. O único Veio de Âmbar da área fica no alto.
+8. A porta da cripta, as correntes do monta-cargas e o ícone do Pulo Duplo foram corrigidos.
+9. O Rei chama o ritual em 2/3 e em 1/3 da vida. Cortar o ritual impede a cura.
+10. O fundo do Canal ganhou a lápide do canaleiro. A grade continua fechada.
 
 ## O que eu não faria agora
 - Encher a Academia de inimigo. Ela é o descanso entre o Charco e a Torre.

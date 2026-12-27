@@ -2,6 +2,15 @@
 
 ## [Unreleased]
 
+### Pântano: pogo, prova fechada e a aula do Rei (27/12)
+- O pogo volta a quicar no Aluno uma vez. O segundo seguido não quica, e ele responde com a estocada. A vida dele subiu de 160 para 220. O dano continua o da F2.
+- A gaiola das Estufas fecha a sala, traz quatro ondas e, vencida, deixa a raiz seca no chão. O Ivo comenta se o jogador venceu.
+- A Lagoa abre o Pátio dos Chapéus: chapéus para quicar, espinho, lodo, Libélula e Fungo. No alto fica o único Veio de Âmbar da área. A cripta não guarda mais o Veio.
+- O Rei, em 2/3 e em 1/3 da vida, chama o ritual. Cortar o ritual impede a cura. Sentado, a raiz do trono abre o dano. A luta ganhou o segundo tempo do cetro, a galeria que cai e a névoa mais alta na fase 3.
+- A porta da cripta usa raiz do Pântano. As correntes do monta-cargas sobem até o teto. O ícone do Pulo Duplo perdeu o fundo preto.
+- O reservatório de Eco soa baixo antes de ser pego. O Fungo fecha o chapéu quando o jogador chega no mesmo andar. A chaminé ganhou o risco da Garra. O fundo do Canal ganhou a lápide do canaleiro.
+- Testes: `pantano_rooms_check`, `pantano_enemies_check`, `pantano_rei_check` e `world_map_check`. O mapa do mundo passou a ter 45 salas.
+
 ### Pântano: a chaminé se alcança e a escola cobra a subida (27/12)
 - Nas Estufas, duas floreiras sobem até a boca da chaminé. O nicho e a saída do Vale continuam pedindo a Garra.
 - O Fungo no alto vê quem está embaixo e cospe. Golpe de quem está no chão de baixo não alcança; no mesmo andar, o pogo vale.

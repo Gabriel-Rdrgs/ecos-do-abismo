@@ -14,9 +14,10 @@ extends SceneTree
 
 const DIR := "res://scenes/world/pantano/"
 const ROOMS := ["pantano_01_margem", "pantano_02_charco", "pantano_03_academia", "pantano_04_estufas",
-	"pantano_05_torre", "pantano_06_brejo", "pantano_07_lagoa", "pantano_09_canal"]
+	"pantano_05_torre", "pantano_06_brejo", "pantano_07_lagoa", "pantano_09_canal", "pantano_10_patio"]
 const DECOR_ROOMS := ["pantano_01_margem", "pantano_02_charco", "pantano_03_academia", "pantano_04_estufas",
-	"pantano_05_torre", "pantano_06_brejo", "pantano_07_lagoa", "pantano_08_trono", "pantano_09_canal"]
+	"pantano_05_torre", "pantano_06_brejo", "pantano_07_lagoa", "pantano_08_trono", "pantano_09_canal",
+	"pantano_10_patio"]
 ## Peças presas na parede ou na bacia: o pé não fica no chão livre, de propósito.
 const DECOR_ANCHORED := ["Fonte", "Grade", "Armario"]
 const WITH_MIST := ["pantano_02_charco", "pantano_04_estufas", "pantano_06_brejo", "pantano_07_lagoa"]
@@ -171,7 +172,11 @@ func _run() -> void:
 	change_scene_to_file(DIR + "pantano_05_torre.tscn")
 	await wait(0.4)
 	check(current_scene.has_node("Items/ReservatorioDeEco"), "M5: reservatório de Eco no quarto do alto")
-	check(current_scene.has_node("Items/VeioDeAmbar1"), "M5: o Veio da cripta ficou")
+	check(current_scene.get_node_or_null("Items/VeioDeAmbar1") == null, "M5: o Veio saiu da cripta")
+	change_scene_to_file(DIR + "pantano_10_patio.tscn")
+	await wait(0.4)
+	check(current_scene.has_node("Items/VeioDeAmbar1"), "M10: o Veio de Âmbar fica no alto do pátio")
+	check(current_scene.has_node("Exits/ParaEsquerda"), "M10: volta para a Lagoa")
 
 	# --- o Rei caiu: o Pântano para de respirar e a cova da M6 se abre ---
 	gm.call("set_flag", "pantano_respiracao_parada")

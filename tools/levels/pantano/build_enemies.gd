@@ -160,9 +160,9 @@ func _sapo() -> void:
 	_save(r, "pantano_sapo.tscn")
 
 ## Aluno Enlouquecido: alto e magro; estocada de 2 tiles na frente. Raios de parede e de beirada (não cai).
-## 160 / 50 / 60.
+## 220 / 50 / 60. A vida subiu no playtest de 27/12; o dano continua o da F2.
 func _aluno() -> void:
-	var r := _base("PantanoAluno", "aluno", Vector2(20, 58), Vector2(26, 64), 160, 60)
+	var r := _base("PantanoAluno", "aluno", Vector2(20, 58), Vector2(26, 64), 220, 60)
 	_area(r, "DetectionArea", 0, 1, Vector2(400, 160), Vector2(0, -50))
 	_area(r, "AttackHitbox", 32, 4, Vector2(56, 22), Vector2(36, -38))
 	_ray(r, "WallRay", Vector2(0, -20), Vector2(20, 0))

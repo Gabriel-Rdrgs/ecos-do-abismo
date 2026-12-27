@@ -19,6 +19,11 @@ O desenvolvedor pediu em 27/12 para aplicar estes pontos. O que entrou está mar
 10. **Cogumelo que não ataca.** Feito: o Fungo vê quem está embaixo e cospe. A plataforma não tapa mais o olhar.
 11. **Vingança pelo pulo com a seta para cima.** Feito: golpe de quem está abaixo não entra. No mesmo andar, o pogo vale.
 12. **Âmbar nos lugares altos.** Feito: o beiral da M2 e o quarto do alto da M5 pagam um reservatório de Eco (320). O Veio da cripta ficou.
-13. **Aluno fácil no pogo.** Feito: o golpe para baixo acerta, mas não quica.
+13. **Aluno fácil no pogo.** Feito de novo: o pogo quica uma vez; o segundo seguido não quica. A vida subiu para 220.
 14. **Área ainda fácil.** Feito: gaiola opcional nas Estufas, três ondas, 400 de Eco.
 15. **As 8 sugestões.** Feito: fonte, caderno, Primeira de frente, grade, mapa da galeria, fôlego do Rei, Escuta da biblioteca e verso da página.
+
+## 27/12/2026, terceiro pedido
+
+16. **Pogo, gaiola e sala de chapéus.** Feito: pogo no Aluno sem spam, gaiola com quatro ondas e raiz seca, Pátio dos Chapéus na Lagoa com o Veio de Âmbar no alto.
+17. **Porta, correntes, ícone, Rei e Canal.** Feito: porta de raiz na cripta, correntes até o teto, ícone sem fundo preto, ritual do Rei que se corta, lápide no fundo do Canal.

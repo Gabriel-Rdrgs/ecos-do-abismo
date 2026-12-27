@@ -196,6 +196,10 @@ func _on_hit(parts: Dictionary, source_position: Vector2, posture_damage: float,
 func _ignores_hits() -> bool:
 	return in_mercy
 
+## O golpe de misericórdia vale. O Rei só deixa depois que um ritual foi cortado.
+func allows_mercy() -> bool:
+	return true
+
 func _on_hurt(amount: int, source_position: Vector2) -> void:
 	if is_dead:
 		return

@@ -9,6 +9,7 @@ Legenda (as letras comuns do level_builder, mais as do Pântano). Revisão de 23
   =  laje pendurada por correntes (fixa)   D  porta de um lado só (o builder diz de que lado abre)
   p  onde o player nasce (testar a sala sozinha)   a  Veio de Âmbar   r  Fragmento de Memória   k  Âncora   l  lápide
   h  Último Eco (+10 de vida)   x  Lasca de Eco (a única da área)
+  ^  espinhos (um golpe comum da F2 e volta ao último chão seguro; aceitam pogo)
   W  lodo podre (77 de dano, F2, e volta ao último chão seguro; NÃO aceita pogo: a lâmina afunda)
   w  água rasa (só o desenho; anda-se por dentro)
   O  chapéu de cogumelo sobre o lodo (aceita pogo com qualquer arma; não se pisa: quem cai sem golpe passa e afunda)
@@ -173,6 +174,7 @@ m.ground(0, 31, 30)                                       # a cripta (chão 30),
 m.ground(14, 15, 28); m.plat(12, 13, 26)                   # degrau de pedra e tábua: cripta → salão de baixo
 m.box(-5, -1, 26, 29); m.box(-6, -6, 26, 29, 'N')         # a parede rachada escura (o Ninhal), no fundo da cripta
 m.door_r(0); m.door_l(24); m.door_r(30)                   # entrada (da M4), porta → Trono, porta ← Lagoa (M7)
+# o Veio de Âmbar saiu da cripta: agora fecha o pátio de pogo (M10)
 m.put(29, 29, 'D')                                        # porta de um lado só: abre pelo lado da Lagoa
 m.plat(0, 3, 5); m.plat(0, 3, 2)                          # beirais de volta: 8 → 0
 m.plat(19, 22, 13); m.plat(19, 22, 10)                    # 16 → 8
@@ -180,7 +182,7 @@ m.plat(0, 3, 21); m.plat(0, 3, 18)                        # 24 → 16
 m.put(4, 7, 't'); m.put(6, 7, 't'); m.put(8, 7, 't'); m.put(14, 7, 'z')
 m.put(9, -1, 'u')                                         # o 1º Aluno, sozinho (anda só nas col. 8-18)
 m.put(20, 29, 'u')
-m.put(12, 15, 'i'); m.put(-3, 29, 'a'); m.put(6, 29, 'l')
+m.put(12, 15, 'i'); m.put(6, 29, 'l')
 m.put(8, 23, 'u')                                         # Aluno no salão de baixo
 m.put(30, -1, 'p')
 maps['05_torre'] = m
@@ -217,6 +219,7 @@ m.box(14, 51, 16, 18, 'W')                                # a lagoa de lodo
 for c0 in (17, 26, 35, 44): m.box(c0, c0 + 3, 15, 18, '#')  # pedras (1 acima da margem; vãos de 5)
 m.box(4, 7, 16, 21)                                       # a descida para o Canal Velho
 m.door_l(16)                                              # → cripta da Torre (M5)
+m.door_r(16)                                              # → M10, o pátio de pogo
 m.ground(58, 59, 14)                                      # toco
 mist(m, 53, 62, 16, bocas=(55,))
 m.put(10, 15, 'C')
@@ -261,6 +264,26 @@ m.put(3, 2, 'f')                                          # segundo Fungo na pas
 m.put(8, 11, 't'); m.put(10, 11, 't'); m.put(12, 11, 't')
 m.put(20, 32, 'p')
 maps['09_canal'] = m
+
+# M10 Pátio dos Chapéus: sala de pogo. O chão é lodo e espinho. Sobe-se quicando nos chapéus.
+# No alto, o único Veio de Âmbar da área. Libélula e Fungo atrapalham a corrente.
+m = M(28, -8, 24)
+m.box(0, 27, -8, 20)
+m.ground(0, 27, 20)
+m.door_l(20)
+m.box(5, 24, 20, 21, 'W')
+for c in range(6, 24):
+    m.put(c, 19, '^')
+# Cada chapéu fica um degrau acima do beiral anterior: o quique sobe, o erro cai no espinho.
+m.plat(6, 7, 18, 'O'); m.plat(10, 12, 15); m.plat(8, 9, 14, 'O')
+m.plat(12, 14, 12); m.plat(10, 11, 11, 'O'); m.plat(15, 17, 9)
+m.plat(13, 14, 8, 'O'); m.plat(18, 20, 6); m.plat(16, 17, 5, 'O')
+m.plat(2, 4, 16); m.plat(21, 24, 12); m.plat(2, 5, 8)
+m.plat(17, 25, 3)
+m.put(22, 2, 'a')
+m.put(11, 14, 'b'); m.put(22, 11, 'f'); m.put(16, 8, 'b')
+m.put(2, 19, 'p')
+maps['10_patio'] = m
 
 if __name__ == '__main__':
     os.makedirs(OUT, exist_ok=True)

@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="LoreData" format=3]
+
+[ext_resource type="Script" path="res://scripts/systems/lore_data.gd" id="1_lore"]
+
+[resource]
+script = ExtResource("1_lore")
+id = "pantano_canal_fundo"
+title = "Fundo do Canal"
+text = "O canaleiro amarrou o barco e não voltou.
+A grade segura a água da Cidade Afundada.
+Do outro lado ainda se ouve o casco bater, quando o brejo expira."
+signature = "— risco na pedra molhada"

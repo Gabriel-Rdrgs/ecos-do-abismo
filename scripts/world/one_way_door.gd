@@ -14,6 +14,8 @@ const ZONE_WIDTH: float = 72.0
 
 @export_enum("Esquerda:-1", "Direita:1") var open_side: int = 1
 @export var open_time: float = 0.7
+## No Pântano a porta é raiz e madeira molhada, no vão da parede, não o pilar cinza das Ruínas.
+@export var swamp_look: bool = false
 
 @onready var shape: CollisionShape2D = $CollisionShape2D
 @onready var pillar: TileMapLayer = $Pillar
@@ -28,8 +30,12 @@ var _player: Player = null
 var _opening: bool = false
 
 func _ready() -> void:
-	for y: int in PILLAR_TILES:
-		pillar.set_cell(Vector2i(0, y), 0, RuinTerrainArt.SOLID)
+	if swamp_look:
+		pillar.visible = false
+		queue_redraw()
+	else:
+		for y: int in PILLAR_TILES:
+			pillar.set_cell(Vector2i(0, y), 0, RuinTerrainArt.SOLID)
 	var offset := 16.0 + ZONE_WIDTH / 2.0
 	open_zone.position.x = offset * open_side
 	locked_zone.position.x = -offset * open_side
@@ -59,8 +65,11 @@ func open() -> void:
 	dust.restart()
 	AudioManager.play(&"door_open", global_position)
 	var tween := create_tween().set_parallel()
-	tween.tween_property(pillar, "modulate:a", 0.0, open_time)
-	tween.tween_property(pillar, "position:y", pillar.position.y - 24.0, open_time)
+	if swamp_look:
+		tween.tween_property(self, "modulate:a", 0.0, open_time)
+	else:
+		tween.tween_property(pillar, "modulate:a", 0.0, open_time)
+		tween.tween_property(pillar, "position:y", pillar.position.y - 24.0, open_time)
 	tween.chain().tween_callback(queue_free)
 
 func _on_open_zone_entered(body: Node2D) -> void:
@@ -82,6 +91,17 @@ func _on_open_zone_exited(body: Node2D) -> void:
 func _on_locked_zone_exited(body: Node2D) -> void:
 	if body is Player and _player == null:
 		prompt.visible = false
+
+func _draw() -> void:
+	if not swamp_look:
+		return
+	# O vão da porta tem 4 tiles. A raiz enche o vão e encosta na pedra dos dois lados.
+	draw_rect(Rect2(-16, -64, 32, 128), Color(0.16, 0.2, 0.14))
+	draw_rect(Rect2(-14, -62, 28, 124), Color(0.28, 0.24, 0.16))
+	for i in 5:
+		var y := -52.0 + i * 24.0
+		draw_line(Vector2(-12, y), Vector2(12, y + 8), Color(0.38, 0.46, 0.28), 3.0)
+		draw_circle(Vector2(-6 + (i % 2) * 12, y + 4), 3.0, Color(0.45, 0.72, 0.62, 0.8))
 
 func _show_prompt(can_open: bool) -> void:
 	prompt_key.visible = can_open
