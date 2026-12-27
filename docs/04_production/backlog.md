@@ -479,4 +479,7 @@ Ver `docs/05_ai_handoffs/trabalho_paralelo.md`.
 - [x] Pântano: a Libélula voa em volta, com as asas batendo em todas as ações (27/12; `tests/pantano_libelula_check.gd`)
 - [x] Pântano: o aviso da Libélula é o brilho nos olhos, sem o anel laranja (27/12)
 - [x] Pântano: animações misturam os quadros e as poses, e o Aluno solta uma faísca de longe (27/12; `tests/pantano_enemies_check.gd`)
+- [ ] Playtest 27/12: Fungo com o chapéu fechado fica invulnerável (`notas_playtest_pantano.md`)
+- [ ] Playtest 27/12: inimigo atirando das plataformas que só o Pulo Duplo alcança (`notas_playtest_pantano.md`)
+- [ ] Playtest 27/12: tirar a cama do terraço da Academia e pôr as camas num dormitório (`notas_playtest_pantano.md`)
 - [ ] `boss_run_check` do Rei. A visão do Pântano continua para depois, com proposta própria
