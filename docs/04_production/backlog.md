@@ -483,4 +483,5 @@ Ver `docs/05_ai_handoffs/trabalho_paralelo.md`.
 - [ ] Playtest 27/12: inimigo atirando das plataformas que só o Pulo Duplo alcança (`notas_playtest_pantano.md`)
 - [ ] Playtest 27/12: tirar a cama do terraço da Academia e pôr as camas num dormitório (`notas_playtest_pantano.md`)
 - [ ] Playtest 27/12: a água da fonte do pátio deixa o retângulo duro; fica só a água da pintura (`notas_playtest_pantano.md`)
+- [ ] Playtest 27/12: o caderno do Ivo está perto demais dele e num lugar óbvio (`notas_playtest_pantano.md`)
 - [ ] `boss_run_check` do Rei. A visão do Pântano continua para depois, com proposta própria
