@@ -103,7 +103,7 @@ m.plat(43, 46, 10)                                        # beiral preso ao pila
 m.put(44, 9, 'a'); m.put(45, 9, 'f')                       # o Fungo no beiral: cospe em quem passa embaixo
 m.box(14, 27, 15, 15, 'w'); m.box(36, 42, 15, 15, 'w'); m.box(60, 71, 15, 15, 'w')
 m.door_r(16); m.door_l(16)
-m.put(10, 13, 'f'); m.put(38, 15, 's'); m.put(50, 15, 's'); m.put(64, 15, 's')
+m.put(10, 13, 'f'); m.put(38, 15, 's'); m.put(48, 15, 'f'); m.put(50, 15, 's'); m.put(64, 15, 's')
 m.put(32, 12, 'b')
 m.put(93, 15, 'p')
 maps['02_charco'] = m

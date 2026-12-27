@@ -1,7 +1,7 @@
 # Sugestões para o Pântano ficar memorável
 
 > Playtest de 27/12/2026. O que o dev pediu já entrou no jogo (notas em `docs/04_production/notas_playtest_pantano.md`).
-> Isto aqui **não está feito**. São propostas. Nada muda de lugar, de número ou de história sem o dev escolher.
+> As 8 propostas abaixo entraram no jogo em 27/12, quando o dev pediu para aplicar. As sugestões novas estão no fim.
 
 O Pântano já tem uma ideia forte: a escola que apagou a própria memória, e o chão que respira. O que falta para
 ficar na cabeça não é mais um inimigo igual. É cada sala deixar uma imagem, um risco e um prêmio que o jogador
@@ -15,6 +15,16 @@ conte depois.
 - A fonte mostra só a água da pintura.
 - O mapa usa a pintura do Pântano.
 - Mais Fungos, Sapos e um Aluno nos trechos longos. A M3 continua sendo o respiro, sem luta no caminho.
+
+## O que entrou das propostas
+1. O calmo da respiração caiu de 9 s para 6 s. O maior trecho de névoa ainda se cruza no calmo, sem folga.
+2. O Ivo procura um caderno e diz que a letra "acho que era minha", sem dizer onde está.
+3. Na biblioteca da Academia há uma Escuta na lousa apagada. A sala continua sem luta no caminho.
+4. No Charco, um Fungo ficou ao lado do Sapo do meio. O primeiro Sapo continua sozinho.
+5. O brilho dos dois anéis do Pulo Duplo ficou mais forte.
+6. Com o Rei morto, os esporos caem mais ralos e o leito do brejo baixa.
+7. A Escuta da biblioteca é o segredo quieto, sem parede falsa.
+8. O som da respiração é mais baixo na Margem e na Academia, médio na Torre e no Canal, e cheio onde a névoa mora.
 
 ## Propostas, da que mais muda a memória para a menor
 
@@ -48,6 +58,16 @@ conte depois.
 
 8. **Som próprio da respiração em cada sala.** O mesmo fôlego, mais perto na névoa, mais longe na Academia, seco
    na Torre. Quando o Rei cai, o silêncio é o prêmio. Isso não pede sala nova.
+
+## Sugestões novas, ainda fora do jogo
+1. **A Primeira olha para baixo.** Antes da luta, ela para na beira da galeria quando o jogador passa no pátio. Um olhar, sem fala. A elite deixa de ser só um nome no alto.
+2. **O Ivo muda se o caderno chega antes da fala.** Se o jogador já tem o caderno, ele não procura: reconhece a letra na hora. A ordem da busca passa a importar.
+3. **O monta-cargas faz barulho na Torre inteira** quando destrava. Quem está no dormitório ouve o atalho abrir.
+4. **A fonte responde depois da Elowen.** Com a água entregue, a Escuta do banco muda de frase. O lugar lembra o que o jogador fez.
+5. **Um Fungo no teto do Canal**, acima da última passarela, para o poço ter um segundo cuspe depois do primeiro.
+6. **A cova da M6 tem um som próprio** quando a névoa some. Hoje o Último Eco aparece; falta o lugar avisar que abriu.
+7. **As Folhas do dormitório deixam uma página no chão** depois de mortas, com uma linha de aula. Lore sem NPC.
+8. **O mapa do Cálamo ganha uma nota no túnel do Canal** só depois do Pulo Duplo, sem marcar o caderno. A nota diz que a grade não é o único vão.
 
 ## O que eu não faria agora
 - Encher a Academia de inimigo. Ela é o descanso entre o Charco e a Torre.

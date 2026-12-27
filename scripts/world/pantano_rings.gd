@@ -9,7 +9,7 @@ class_name PantanoRings
 ## ART_ORIGIN px do canto da imagem. Um brilho calmo pulsa atrás deles.
 const ART: Texture2D = preload("res://assets/sprites/world/pantano/pantano_aneis.png")
 const ART_ORIGIN := Vector2(19.4, 48.5)
-const GLOW := Color(0.55, 0.95, 0.85, 0.16)
+const GLOW := Color(0.55, 0.95, 0.85, 0.34)
 
 @export var radius: float = 11.0
 ## Distância entre os dois anéis (px): uma célula.

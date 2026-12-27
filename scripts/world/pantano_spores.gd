@@ -37,6 +37,8 @@ func _connect_breath() -> void:
 		return
 	if breath.stopped:
 		gravity = SNOW_WIND
+		amount = maxi(amount / 3, 8)
+		color = Color(0.78, 0.8, 0.74, 0.28)
 		return
 	breath.phase_changed.connect(_on_phase_changed)
 	if breath.phase == PantanoBreath.Phase.INHALE:
@@ -47,6 +49,8 @@ func _on_phase_changed(phase: PantanoBreath.Phase) -> void:
 	var target := CALM_WIND
 	if breath != null and breath.stopped:
 		target = SNOW_WIND
+		amount = maxi(amount / 3, 8)
+		color = Color(0.78, 0.8, 0.74, 0.28)
 	elif phase == PantanoBreath.Phase.INHALE:
 		target = INHALE_WIND
 	if _tween != null:

@@ -67,6 +67,7 @@ func _run() -> void:
 	var l3: Vector2i = cells_of("l")[0]
 	lore_stone("pantano_academia", mx(l3.x), fy(l3.y + 1))
 	listening("pantano_fonte", cells_of("z")[0].x, cells_of("z")[0].y + 1)
+	listening("pantano_biblioteca", 12, 19) # a lousa da biblioteca: Escuta quieta, sem combate
 	# a biblioteca afundada: estantes, carteiras e lousas; no alto, a galeria da Primeira da Turma
 	_props([["pantano_estante", 3, 10], ["pantano_estante", 9, 10], ["pantano_lousa", 13, 10, true],
 		["pantano_estante", 24, 23], ["pantano_carteira", 30, 23], ["pantano_estante", 36, 23],
@@ -594,7 +595,7 @@ func _primeira_prize(prize_c: int) -> void:
 	drop.set("owned_flag", "licao_decorada")
 	drop.set("appear_delay", 3.0)
 
-## Ivo na sala de aula (letra i) e o caderno no quarto alto (letra c), só com Pulo Duplo.
+## Ivo na sala de aula (letra i) e o caderno no túnel do Canal (letra c), só com Pulo Duplo.
 func _place_ivo() -> void:
 	var seats := cells_of("i")
 	if not seats.is_empty() and ResourceLoader.exists("res://scenes/npc/ivo.tscn"):

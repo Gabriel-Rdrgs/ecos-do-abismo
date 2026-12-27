@@ -2,13 +2,15 @@ extends Node
 class_name PantanoBreath
 
 ## O Pântano respira (layout_pantano.md, 2.1): o fungo do Rei é o pulmão do brejo inteiro.
-## Um relógio SÓ para a área (o ciclo não recomeça a cada porta): calmo 9 s, inspira 2 s, expira 4 s.
+## Um relógio SÓ para a área (o ciclo não recomeça a cada porta): calmo 6 s, inspira 2 s, expira 4 s.
+## O calmo era 9 s (dev, 23/12). Em 27/12 ficou 6 s: o maior trecho de névoa leva uns 5 s, então ainda dá
+## para cruzar no calmo, mas sem folga. Quem não olha o fôlego encontra a névoa.
 ## Cada sala do Pântano tem um destes; as névoas (PantanoMist) e os esporos do ar (PantanoSpores) da sala
 ## escutam o sinal `phase_changed`. Com o Rei morto (marca `pantano_respiracao_parada`), para para sempre.
 
 enum Phase { CALM, INHALE, EXHALE }
 
-const CALM_TIME := 9.0
+const CALM_TIME := 6.0
 const INHALE_TIME := 2.0
 const EXHALE_TIME := 4.0
 const CYCLE := CALM_TIME + INHALE_TIME + EXHALE_TIME
@@ -28,6 +30,8 @@ func _ready() -> void:
 	add_to_group(&"pantano_breath")
 	stopped = GameManager.has_flag(STOP_FLAG)
 	phase = Phase.CALM if stopped else phase_at(clock)
+	if stopped:
+		_quiet_after_king.call_deferred()
 
 func _process(delta: float) -> void:
 	if stopped:
@@ -39,9 +43,19 @@ func _process(delta: float) -> void:
 	phase = now
 	phase_changed.emit(phase)
 	if phase == Phase.INHALE:
-		AudioManager.play(&"pantano_inspira")
+		AudioManager.play(&"pantano_inspira", Vector2.INF, _breath_volume())
 	elif phase == Phase.EXHALE:
-		AudioManager.play(&"pantano_expira")
+		AudioManager.play(&"pantano_expira", Vector2.INF, _breath_volume())
+
+## O mesmo fôlego, mais perto onde a névoa mora e mais longe no respiro e na Torre.
+func _breath_volume() -> float:
+	var scene := get_tree().current_scene
+	var file := scene.scene_file_path.get_file() if scene != null else ""
+	if file.contains("academia") or file.contains("margem"):
+		return -7.0
+	if file.contains("torre") or file.contains("canal") or file.contains("trono"):
+		return -4.0
+	return 0.0
 
 ## Fase do ciclo no tempo t (0 ≤ t < CYCLE).
 static func phase_at(t: float) -> Phase:
@@ -68,6 +82,11 @@ func stop() -> void:
 	GameManager.set_flag(STOP_FLAG)
 	phase = Phase.CALM
 	phase_changed.emit(phase)
+	_quiet_after_king.call_deferred()
+
+## Com o Rei morto, o leito do brejo baixa. O silêncio é o que muda na volta.
+func _quiet_after_king() -> void:
+	AudioManager.set_bed_volume(-12.0)
 
 ## O relógio da sala (o primeiro do grupo), ou null fora do Pântano.
 static func of(node: Node) -> PantanoBreath:

@@ -96,7 +96,7 @@ func _run() -> void:
 	hp = p.get("current_hp")
 	await wait(0.5)
 	check(int(p.get("current_hp")) == hp, "no calmo, não dói")
-	breath_script.set("clock", 10.9) # a 0,1 s do fim da inspiração: a névoa sobe 0,1 s depois daqui
+	breath_script.set("clock", 7.9) # calmo 6 s + inspiração 2 s: a névoa sobe 0,1 s depois daqui
 	hp = p.get("current_hp")
 	await wait(0.3)
 	check(bool(mist.get("active")), "expirou: a névoa sobe")

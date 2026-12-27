@@ -593,6 +593,12 @@ func _start(p: Node, stream: AudioStream, volume: float, pitch: float) -> void:
 ## Trocar de área MISTURA (dev, 17/12): a música nova entra enquanto a velha sai, em `fade * 2` s, com
 ## volume constante na soma (curvas de potência igual, `_fade`); uma camada que é o mesmo arquivo nas
 ## duas áreas (o vento) continua sem recomeçar; a que muda sai devagar e a nova entra devagar.
+## Baixa ou sobe o leito que já está tocando, sem trocar o ambiente. Usado quando o Pântano para de respirar.
+func set_bed_volume(volume_db: float, fade: float = 1.5) -> void:
+	if _bed == null or not _bed.playing:
+		return
+	_fade(_bed, volume_db, 1.0, fade, false)
+
 func play_ambience(id: StringName, fade: float = 3.0) -> void:
 	if id == _ambience_id:
 		return

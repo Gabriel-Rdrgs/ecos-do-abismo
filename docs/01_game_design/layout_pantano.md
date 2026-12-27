@@ -66,7 +66,7 @@ dos Oráculos; o Pântano é a sala de aula. A emoção é **abafamento e pena**
 ## 2. A regra da área e o perigo
 ### 2.1 O Pântano respira (revisão 3)
 O fungo do Rei é o pulmão do brejo inteiro. Um relógio **só**, para todas as salas (o ciclo não recomeça a cada porta):
-1. **Calmo, 9 s.** Anda-se em qualquer lugar.
+1. **Calmo, 6 s** (era 9 s; dev, 27/12: o fôlego passou a apertar). Anda-se em qualquer lugar.
 2. **Inspira, 2 s.** Um som grave; os esporos do ar correm para o **oeste**, para o Rei. É o aviso, igual em todas as salas.
 3. **Expira, 4 s.** A névoa sai das **bocas** (`v`, sempre visíveis no chão) e cobre os trechos marcados (`,` no mapa)
    até **2 tiles** de altura. No alto (um toco ou floreira de 2), não chega.
@@ -78,7 +78,7 @@ O fungo do Rei é o pulmão do brejo inteiro. Um relógio **só**, para todas as
 - **Com o Rei morto, o Pântano para de respirar, para sempre** (marca `pantano_respiracao_parada` no save): silêncio, os
   esporos caem como neve, e onde a névoa nunca baixava aparece um lugar novo (a cova da M6).
 - **Medidas:** cada trecho com névoa tem um lugar alto de **2 tiles** (um toco, uma floreira) a no máximo 6 tiles de
-  qualquer ponto dele, para esperar. Atravessar um trecho inteiro no calmo (9 s) é fácil: o maior tem 26 tiles (~5 s).
+  qualquer ponto dele, para esperar. O maior trecho tem 26 tiles (~5 s): no calmo de 6 s ainda se cruza, sem folga.
 
 ### 2.2 O perigo: lodo podre, e os chapéus
 - **Lodo podre** (`W`): **77** (um golpe comum da F2) e volta ao **último chão seguro**, como os espinhos. Não mata na
@@ -657,6 +657,7 @@ G..x..................................######
 **Escuta** (gravadas, aprovadas pelo dev em 23/12: `data/dialog/escuta_pantano_fonte`, `_dormitorio`, `_comporta`, com o
 inglês no `en.po`; entram na sala com `listening()`):
 - M3, banco da fonte: "Qual você apagou?" / "Não lembro." / "Então funcionou."
+- M3, biblioteca (col. 12, chão 19): "A lousa foi apagada." / "A frase ficou no pó." / "Ninguém leu em voz alta."
 - M5, corredor do dormitório: "Quem dorme nessa cama?" / "Ninguém. Está sempre feita."
 - M9, comporta: "O canaleiro foi embora?" / "Mora aí. Do outro lado da pedra." (pista da Âncora escondida)
 
@@ -740,7 +741,7 @@ logo depois do `jump.update`. A volta no pogo e na Garra escuta os sinais que j�
 - **O livro de pedra** (M1): o livro da academia, do tamanho de um monte, afundado até a metade.
 - **A fonte** do pátio é a única água sem fungo: os alunos lavavam as mãos nela antes de mexer numa memória. Por isso a
   água parada da Elowen vem dela.
-- **Ivo** (roteiro 3.6) mora na sala de aula do 2º andar e repete a mesma lição. As falas vêm com proposta própria.
+- **Ivo** (roteiro 3.6) mora na sala de aula do 2º andar e repete a mesma lição. Em 27/12 ele passou a procurar um caderno cuja letra "era minha", sem dizer onde está. O caderno continua no túnel do Canal.
 - Textos (lápides, placas, Escutas, a linha do Pulo Duplo): pelo `guia_de_escrita.md`, com `Lang.t` e inglês, mostrados
   ao dev antes de gravar.
 

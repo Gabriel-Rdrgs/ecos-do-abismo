@@ -2,6 +2,14 @@
 
 ## [Unreleased]
 
+### Pântano: o fôlego aperta e a escola fala baixo (27/12)
+- O calmo da respiração caiu de 9 s para 6 s. O maior trecho de névoa ainda se cruza, sem folga.
+- O Ivo procura um caderno e desconfia que a letra era dele. A fala antiga da vela saiu: o caderno não está mais no quarto de cima.
+- A biblioteca da Academia ganhou uma Escuta na lousa. No Charco, um Fungo ficou ao lado do Sapo do meio.
+- Os anéis do Pulo Duplo brilham mais. A respiração soa mais longe na Margem e na Academia.
+- Com o Rei morto, os esporos rareiam e o leito do brejo baixa.
+- Teste: `pantano_rooms_check` (0 falhas).
+
 ### Pântano: playtest, mapa pintado e mais risco (27/12)
 - O Fungo com o chapéu fechado não leva golpe de frente. Por cima, o pogo continua valendo. O pesado de frente só abre o chapéu.
 - O beiral do Pulo Duplo no Charco e o quarto do alto da Torre têm um Fungo cuspindo. O quarto paga um Veio de Âmbar. O caderno do Ivo foi para o túnel do Canal, junto da Lasca.
