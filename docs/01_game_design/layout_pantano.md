@@ -86,7 +86,8 @@ O fungo do Rei é o pulmão do brejo inteiro. Um relógio **só**, para todas as
 - **Não aceita pogo** (a única exceção, dev): a lâmina afunda. Com o Pulo Duplo voltando a cada pogo, daria para
   atravessar a área quicando.
 - **Chapéus de cogumelo** (`O`) sobre o lodo **aceitam pogo, com qualquer arma**: fazem o jogador quicar e mostram o
-  caminho. Não se pisa neles: quem cai sem golpear passa pelo chapéu e afunda.
+  caminho. Não se pisa neles: quem cai sem golpear passa pelo chapéu e afunda. O chapéu e o caule mudam de um
+  cogumelo para o outro; no vão, o caule desce até o apoio.
 - **Mostrar antes** (diretrizes 10.1): o primeiro lodo é o da M1 (sem inimigo perto); o primeiro chapéu é o da M6, num
   lodo largo sem inimigo em cima (o Sapo fica do outro lado).
 

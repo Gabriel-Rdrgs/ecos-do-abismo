@@ -2,6 +2,11 @@
 
 ## [Unreleased]
 
+### Pântano: cogumelos no chão, com chapéu e caule diferentes (27/12)
+- Os cogumelos de cenário deixaram um desenho só. Agora há chapéu baixo, alto, sino, prateleira, torto, pintado e o grupo, e o pé entra no chão.
+- Os chapéus de pogo do Brejo e do Pátio ganharam caule. No Pátio o caule desce até a plataforma, o chão ou o lodo, então o chapéu não fica solto no ar.
+- Teste: `pantano_rooms_check`.
+
 ### Pântano: a porta do Pátio, o cofre e a prova larga (27/12)
 - A porta da esquerda do Pátio dos Chapéus volta para a Lagoa. Antes ela abria o Brejo, e a sala dos dois chapéus parecia a continuação.
 - O reservatório de Eco é um cofre: cada golpe solta uma parte, e o último abre o resto. A arte é própria.

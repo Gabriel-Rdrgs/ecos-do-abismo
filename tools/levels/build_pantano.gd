@@ -22,6 +22,16 @@ const VALE := "res://scenes/world/vale/vale_01_pe.tscn" # contrato (layout_vale.
 const MOSS := Color(0.66, 0.76, 0.58)
 ## Peças do cenário (P1–P9), em 2x do jogo: tools/levels/pantano/processar_pecas.py.
 const ART := "res://assets/sprites/world/pantano/"
+## Cogumelos de cenário: chapéu, caule e tipo mudam de um para o outro.
+const MUSHROOMS: Array[String] = [
+	"pantano_cogumelo_baixo", "pantano_cogumelo_alto", "pantano_cogumelo_grupo",
+	"pantano_cogumelo_sino", "pantano_cogumelo_prateleira", "pantano_cogumelo_torto",
+	"pantano_cogumelo_pintado", "pantano_cogumelos",
+]
+## Chapéus de pogo, na ordem em que o gerador os planta.
+const CAP_ARTS: Array[String] = ["chapeu", "baixo", "sino", "pintado", "torto", "alto"]
+var _mushroom_i := 0
+var _cap_i := 0
 ## Letras de inimigo que podem estar dentro de um trecho de água ou de névoa (o trecho não se parte nelas).
 const ENEMY_MARKS := "fsutEb"
 
@@ -559,6 +569,9 @@ func _prop(file: String, c: float, row: int, back := false, sx := 1.0) -> Sprite
 	s.name = file.trim_prefix("pantano_").to_pascal_case() + str(parent.get_child_count())
 	s.texture = load(ART + file + ".png")
 	s.offset = Vector2(0, -s.texture.get_height() / 2.0)
+	# o pé afunda 3 px: o caule entra no chão e o cogumelo não parece flutuar
+	if file.begins_with("pantano_cogumelo"):
+		s.offset.y += 6.0
 	s.position = Vector2(cx(c) + 16.0, fy(row) + 2.0)
 	s.scale = Vector2(0.5 * sx, 0.5)
 	if back:
@@ -568,9 +581,16 @@ func _prop(file: String, c: float, row: int, back := false, sx := 1.0) -> Sprite
 
 ## Várias peças: cada item é [arquivo, coluna, linha do chão, (atrás?)]. Os cogumelos ficam sempre atrás e mais
 ## escuros: perto de um Fungo (que também é um cogumelo) não podem parecer outro inimigo.
+## `pantano_cogumelos` no pedido vira um dos desenhos de MUSHROOMS, em sequência.
 func _props(list: Array) -> void:
 	for p: Array in list:
-		_prop(p[0], p[1], p[2], (p.size() > 3 and p[3]) or p[0] == "pantano_cogumelos")
+		var file: String = p[0]
+		var flip := 1.0
+		if file == "pantano_cogumelos" or file.begins_with("pantano_cogumelo"):
+			file = MUSHROOMS[_mushroom_i % MUSHROOMS.size()]
+			flip = -1.0 if _mushroom_i % 2 == 1 else 1.0
+			_mushroom_i += 1
+		_prop(file, p[1], p[2], (p.size() > 3 and p[3]) or file.begins_with("pantano_cogumelo"), flip)
 
 func _solid(c: int, r: int) -> bool:
 	return layer.get_cell_source_id(Vector2i(c, r)) != -1 and layer.get_cell_atlas_coords(Vector2i(c, r)) == SOLID
@@ -723,9 +743,30 @@ func _place_caps() -> void:
 		var cap := Node2D.new()
 		cap.name = "Chapeu%d" % n
 		cap.set_script(load("res://scripts/world/pantano_cap.gd"))
-		cap.position = Vector2(cx(start.x) + w * 16.0, fy(start.y + 1))
+		cap.position = Vector2(cx(start.x) + w * 16.0, fy(start.y + 1) + 2.0)
 		own(cap, room)
 		cap.set("width_tiles", w)
+		cap.set("art_id", CAP_ARTS[_cap_i % CAP_ARTS.size()])
+		cap.set("stem_drop", _cap_support_drop(cap.position.x, cap.position.y))
+		_cap_i += 1
+
+## Distância do pé do chapéu até o primeiro apoio embaixo (chão, plataforma ou lodo).
+func _cap_support_drop(x: float, from_y: float) -> float:
+	var col := floori(x / 32.0)
+	var row := floori((from_y - 11.0) / 32.0)
+	var mud: Array = cells_of("W")
+	for r in range(row, row + 28):
+		var cell := Vector2i(col, r)
+		var atlas := layer.get_cell_atlas_coords(cell)
+		var solid := layer.get_cell_source_id(cell) != -1 and (atlas == SOLID or atlas == PLAT)
+		var wet := false
+		for w: Vector2i in mud:
+			if w == cell:
+				wet = true
+				break
+		if solid or wet:
+			return maxf(0.0, fy(r) - from_y + 3.0)
+	return 0.0
 
 ## Névoa permanente (`:`): cobre a cova da M6 até a marca do Rei (`pantano_respiracao_parada`).
 func _place_pit_mist() -> void:
