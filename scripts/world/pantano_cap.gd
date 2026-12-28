@@ -7,6 +7,8 @@ class_name PantanoCap
 
 const TILE := 32.0
 const ART: Texture2D = preload("res://assets/sprites/world/pantano/pantano_chapeu.png")
+const STALK_FALLBACK: Texture2D = preload("res://assets/sprites/world/pantano/pantano_gaiola_raiz.png")
+const STALK_CUSTOM_PATH := "res://assets/sprites/world/pantano/pantano_chapeu_caule.png"
 
 @export_range(1, 6) var width_tiles: int = 2
 ## Ponto local (relativo à origem do chapéu) onde o caule se prende na parede ou no chão firme.
@@ -15,7 +17,7 @@ const ART: Texture2D = preload("res://assets/sprites/world/pantano/pantano_chape
 @export var stem_normal: Vector2 = Vector2.UP
 
 var _sprite: Sprite2D
-var _stalk: Node2D
+var _stalk: Line2D
 var _base_scale := Vector2(0.5, 0.5)
 var _breath_scale := 1.0
 var _bounce_tween: Tween
@@ -23,12 +25,26 @@ var _flex: float = 0.0
 
 func _ready() -> void:
 	if stem_anchor.length_squared() > 4.0:
-		_stalk = Node2D.new()
+		_stalk = Line2D.new()
 		_stalk.name = "Caule"
 		_stalk.z_index = -1
-		_stalk.draw.connect(_draw_stalk)
+		_stalk.antialiased = true
+		_stalk.joint_mode = Line2D.LINE_JOINT_ROUND
+		_stalk.begin_cap_mode = Line2D.LINE_CAP_ROUND
+		_stalk.end_cap_mode = Line2D.LINE_CAP_ROUND
+		var has_custom := ResourceLoader.exists(STALK_CUSTOM_PATH)
+		_stalk.texture = load(STALK_CUSTOM_PATH) if has_custom else STALK_FALLBACK
+		_stalk.texture_mode = Line2D.LINE_TEXTURE_TILE
+		_stalk.texture_repeat = CanvasItem.TEXTURE_REPEAT_ENABLED
+		_stalk.default_color = Color.WHITE if has_custom else Color(1.05, 0.98, 0.84, 1.0)
+		_stalk.width = 22.0
+		var wcurve := Curve.new()
+		wcurve.add_point(Vector2(0.0, 0.65))
+		wcurve.add_point(Vector2(0.65, 0.85))
+		wcurve.add_point(Vector2(1.0, 1.25))
+		_stalk.width_curve = wcurve
 		add_child(_stalk)
-		_stalk.queue_redraw()
+		_update_stalk_points()
 
 	_sprite = Sprite2D.new()
 	_sprite.name = "Sprite"
@@ -99,74 +115,31 @@ func _on_pogo_hit(_amount: int, _source: Vector2) -> void:
 
 func _set_flex(v: float) -> void:
 	_flex = v
-	if _stalk != null:
-		_stalk.queue_redraw()
+	_update_stalk_points()
 
-## Desenha um caule fúngico curvo e orgânico (estilo Ermos Fúngicos de Hollow Knight),
-## saindo da base do chapéu até a parede ou chão firme onde está enraizado.
-func _draw_stalk() -> void:
+## Atualiza os pontos Bézier do caule texturizado (Line2D), saindo da base do chapéu até a parede/chão firme.
+func _update_stalk_points() -> void:
 	if _stalk == null:
 		return
 	var p0 := Vector2(0.0, -6.0)
 	var p3 := stem_anchor
 	var dist := p0.distance_to(p3)
 	if dist < 4.0:
+		_stalk.clear_points()
 		return
-
 	var n := stem_normal.normalized() if stem_normal.length_squared() > 0.01 else Vector2.UP
 	var handle := minf(dist * 0.38, 95.0)
-	# Sai reto para baixo do caule pintado do chapéu, com leve curva orgânica
-	var sway := sin(global_position.x * 0.03 + global_position.y * 0.02) * minf(dist * 0.10, 16.0)
+	var sway := sin(global_position.x * 0.03 + global_position.y * 0.02) * minf(dist * 0.10, 14.0)
 	var p1 := p0 + Vector2(sway * 0.35, handle * 0.85 + _flex * 8.0)
 	var p2 := p3 + n * handle + Vector2(-sway * 0.45, _flex * 5.0)
 
 	const SEGS := 16
-	var pts: PackedVector2Array = []
-	var widths: PackedFloat32Array = []
-	var shade_pts: PackedVector2Array = []
-	var hi_pts: PackedVector2Array = []
-
+	var pts := PackedVector2Array()
 	for i in range(SEGS + 1):
 		var t := float(i) / float(SEGS)
 		var u := 1.0 - t
-		var pt := (u * u * u) * p0 + (3.0 * u * u * t) * p1 + (3.0 * u * t * t) * p2 + (t * t * t) * p3
-		var tan_v := (3.0 * u * u) * (p1 - p0) + (6.0 * u * t) * (p2 - p1) + (3.0 * t * t) * (p3 - p2)
-		if tan_v.length_squared() < 0.001:
-			tan_v = (p3 - p0).normalized()
-		else:
-			tan_v = tan_v.normalized()
-		var perp := Vector2(-tan_v.y, tan_v.x)
-		# Largura acompanha o caule pintado do sprite (~13 px) e alarga suavemente até a raiz
-		var w := lerpf(13.0, 18.5, t) + pow(t, 3.0) * 9.0
-		pts.append(pt)
-		widths.append(w)
-		shade_pts.append(pt + perp * (w * 0.22))
-		hi_pts.append(pt - perp * (w * 0.22))
-
-	# Contorno escuro pintado, corpo bege-oliva, sombra lateral e brilho sutil (paleta do pantano_chapeu.png)
-	var col_out := Color(0.18, 0.16, 0.13, 1.0)
-	var col_in := Color(0.65, 0.59, 0.49, 1.0)
-	var col_shade := Color(0.46, 0.41, 0.33, 0.68)
-	for i in range(SEGS):
-		var w_out := (widths[i] + widths[i + 1]) * 0.5 + 4.0
-		_stalk.draw_line(pts[i], pts[i + 1], col_out, w_out, true)
-		_stalk.draw_circle(pts[i], w_out * 0.5, col_out)
-	_stalk.draw_circle(pts[SEGS], (widths[SEGS] + 4.0) * 0.5, col_out)
-	for i in range(SEGS):
-		var w_in := (widths[i] + widths[i + 1]) * 0.5
-		_stalk.draw_line(pts[i], pts[i + 1], col_in, w_in, true)
-		_stalk.draw_circle(pts[i], w_in * 0.5, col_in)
-	_stalk.draw_circle(pts[SEGS], widths[SEGS] * 0.5, col_in)
-	for i in range(SEGS):
-		var w_sh := (widths[i] + widths[i + 1]) * 0.24
-		_stalk.draw_line(shade_pts[i], shade_pts[i + 1], col_shade, w_sh, true)
-	_stalk.draw_polyline(hi_pts, Color(0.81, 0.76, 0.65, 0.62), 2.4, true)
-
-	# Base enraizada na pedra/lodo (pequeno bulbo musgoso para nunca parecer cortado)
-	var base_dir := Vector2(-n.y, n.x)
-	_stalk.draw_circle(p3 - n * 2.0, 12.0, Color(0.22, 0.22, 0.17, 0.92))
-	_stalk.draw_circle(p3 - n * 3.0 + base_dir * 7.0, 6.5, Color(0.32, 0.34, 0.24, 0.88))
-	_stalk.draw_circle(p3 - n * 3.0 - base_dir * 7.0, 6.5, Color(0.32, 0.34, 0.24, 0.88))
+		pts.append((u * u * u) * p0 + (3.0 * u * u * t) * p1 + (3.0 * u * t * t) * p2 + (t * t * t) * p3)
+	_stalk.points = pts
 
 func _spawn_spores() -> void:
 	var burst := CPUParticles2D.new()

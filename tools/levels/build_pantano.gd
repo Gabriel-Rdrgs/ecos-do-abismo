@@ -627,11 +627,11 @@ func _place_cage() -> void:
 	cage.set("floor_y", fy(18))
 	cage.set("bar_height", fy(18) - fy(0) + 16.0)
 	var gpts: Array[Vector2] = [
-		Vector2(mx(38), fy(18)), Vector2(mx(44), fy(18)),
-		Vector2(mx(52), fy(18)), Vector2(mx(58), fy(18)),
+		Vector2(mx(42), fy(18)), Vector2(mx(46), fy(18)),
+		Vector2(mx(50), fy(18)), Vector2(mx(54), fy(18)),
 	]
 	var apts: Array[Vector2] = [
-		Vector2(mx(40), fy(18) - 80.0), Vector2(mx(50), fy(18) - 96.0), Vector2(mx(57), fy(18) - 72.0),
+		Vector2(mx(43), fy(18) - 80.0), Vector2(mx(48), fy(18) - 96.0), Vector2(mx(53), fy(18) - 76.0),
 	]
 	cage.set("ground_points", gpts)
 	cage.set("air_points", apts)
@@ -771,13 +771,13 @@ func _cap_stem_anchor(start: Vector2i, w: int, origin: Vector2) -> Dictionary:
 	if best_floor_d <= 96.0:
 		return {"anchor": best_floor, "normal": Vector2.UP}
 
-	# Para chapéus no alto, procura parede lateral (esquerda/direita) estilo Hollow Knight
+	# Para chapéus no alto, procura parede lateral ou quina de pedra próxima (até 7 tiles)
 	var best_wall_d := INF
 	var best_wall := Vector2.ZERO
 	var best_wall_n := Vector2.LEFT
-	for r_off: int in [1, 2, 0, 3]:
+	for r_off: int in [1, 2, 0, 3, 4]:
 		var r: int = start.y + r_off
-		for dx in range(1, 11):
+		for dx in range(1, 8):
 			var c_r := start.x + w - 1 + dx
 			if _solid(c_r, r):
 				var pt := Vector2(cx(c_r) + 12.0, fy(r) + 16.0) - origin
@@ -785,9 +785,9 @@ func _cap_stem_anchor(start: Vector2i, w: int, origin: Vector2) -> Dictionary:
 				if d < best_wall_d:
 					best_wall_d = d
 					best_wall = pt
-					best_wall_n = Vector2.LEFT
+					best_wall_n = Vector2.LEFT if r_off <= 2 else Vector2(-0.6, -0.8).normalized()
 				break
-		for dx in range(1, 11):
+		for dx in range(1, 8):
 			var c_l := start.x - dx
 			if _solid(c_l, r):
 				var pt := Vector2(cx(c_l + 1) - 12.0, fy(r) + 16.0) - origin
@@ -795,10 +795,10 @@ func _cap_stem_anchor(start: Vector2i, w: int, origin: Vector2) -> Dictionary:
 				if d < best_wall_d:
 					best_wall_d = d
 					best_wall = pt
-					best_wall_n = Vector2.RIGHT
+					best_wall_n = Vector2.RIGHT if r_off <= 2 else Vector2(0.6, -0.8).normalized()
 				break
 
-	# Prefere parede quando está próxima (até ~8 tiles e não muito mais longe que o chão)
+	# Prefere parede quando está próxima (até ~7 tiles e não muito mais longe que o chão)
 	if best_wall_d < INF and (best_wall_d <= best_floor_d * 1.15 or best_floor_d == INF):
 		return {"anchor": best_wall, "normal": best_wall_n}
 	if best_floor_d < INF:

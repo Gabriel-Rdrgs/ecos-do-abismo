@@ -13,11 +13,11 @@ const ALUNO := "res://scenes/enemy/pantano_aluno.tscn"
 const LIBELULA := "res://scenes/enemy/pantano_libelula.tscn"
 const FOLHAS := "res://scenes/enemy/pantano_folhas.tscn"
 const WAVES_PANTANO := [
-	[[SAPO, "g", 1]], # Onda 1: abertura solo limpa
-	[[FUNGO, "g", 3], [LIBELULA, "a", 0]], # Onda 2: combo zona (cuspe) + ar (mergulho)
-	[[SAPO, "g", 0], [FOLHAS, "g", 2]], # Onda 3: combo língua + enxame aéreo
-	[[ALUNO, "g", 2], [FUNGO, "g", 0]], # Onda 4: combo duelo de parry + pressão à distância
-	[[ALUNO, "g", 3], [LIBELULA, "a", 1], [SAPO, "g", 0]], # Onda 5: clímax da escola
+	[[SAPO, "g", 1], [LIBELULA, "a", 1]], # Onda 1: chão + ar logo de cara
+	[[FUNGO, "g", 3], [FOLHAS, "g", 0], [SAPO, "g", 2]], # Onda 2: cuspe + enxame + língua
+	[[ALUNO, "g", 2], [LIBELULA, "a", 0]], # Onda 3: duelo de parry + mergulho aéreo
+	[[ALUNO, "g", 0], [FUNGO, "g", 3], [SAPO, "g", 2]], # Onda 4: pressão tripla coordenada
+	[[ALUNO, "g", 0], [ALUNO, "g", 3], [LIBELULA, "a", 1]], # Onda 5: clímax da escola (2 Alunos + Libélula)
 ]
 const SEAL := "res://assets/sprites/world/pantano/pantano_gaiola_selo.png"
 const ROOT := "res://assets/sprites/world/pantano/pantano_gaiola_raiz.png"
@@ -35,8 +35,8 @@ var _wisp: CPUParticles2D
 func _init() -> void:
 	flag = "pantano_gaiola_vencida"
 	reward = 400
-	first_delay = 0.55
-	wave_gap = 0.75
+	first_delay = 0.35
+	wave_gap = 0.45
 
 func _ready() -> void:
 	super._ready()
@@ -124,11 +124,16 @@ func _spawn(scene_path: String, pos: Vector2, values: Dictionary = {}) -> Node:
 	if scene_path == ALUNO:
 		spawn_vals["force_hostile"] = true
 	var enemy := super._spawn(scene_path, pos, spawn_vals)
+	var player := GameManager.current_player()
 	if enemy is PantanoFolhas:
 		for child in enemy.get_children():
 			if child is PantanoFolha:
 				child.set("eco_reward", 0)
+				if player != null:
+					child.set("target", player)
 				child.died.connect(_on_leaf_died.bind(enemy))
+	elif player != null and &"target" in enemy:
+		enemy.set(&"target", player)
 	return enemy
 
 func _on_leaf_died(group: Node) -> void:
