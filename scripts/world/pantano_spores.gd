@@ -36,9 +36,7 @@ func _connect_breath() -> void:
 	if breath == null:
 		return
 	if breath.stopped:
-		gravity = SNOW_WIND
-		amount = maxi(amount / 3, 8)
-		color = Color(0.78, 0.8, 0.74, 0.28)
+		_fall_quiet()
 		return
 	breath.phase_changed.connect(_on_phase_changed)
 	if breath.phase == PantanoBreath.Phase.INHALE:
@@ -48,12 +46,20 @@ func _on_phase_changed(phase: PantanoBreath.Phase) -> void:
 	var breath := PantanoBreath.of(self)
 	var target := CALM_WIND
 	if breath != null and breath.stopped:
-		target = SNOW_WIND
-		amount = maxi(amount / 3, 8)
-		color = Color(0.78, 0.8, 0.74, 0.28)
+		_fall_quiet()
+		target = gravity
 	elif phase == PantanoBreath.Phase.INHALE:
 		target = INHALE_WIND
 	if _tween != null:
 		_tween.kill()
 	_tween = create_tween()
 	_tween.tween_property(self, "gravity", target, 0.4 if phase == PantanoBreath.Phase.INHALE else 1.2)
+
+## Depois do Rei os esporos caem. Na Margem e no Charco caem mais devagar: o começo da área ficou quieto.
+func _fall_quiet() -> void:
+	var scene := get_tree().current_scene
+	var file := scene.scene_file_path if scene != null else ""
+	var slow := file.contains("margem") or file.contains("charco")
+	gravity = Vector2(0.0, 10.0) if slow else SNOW_WIND
+	amount = maxi(amount / (5 if slow else 3), 6)
+	color = Color(0.78, 0.8, 0.74, 0.22 if slow else 0.28)

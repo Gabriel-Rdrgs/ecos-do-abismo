@@ -552,7 +552,7 @@ func _cavernas_portal(node_name: String, x: float, floor_y: float, near_side: in
 
 ## Juncos e cogumelos do Pântano nas últimas colunas da S3, antes da porta da Margem.
 func _pantano_edge() -> void:
-	var spots := [["pantano_juncos", 2, 10], ["pantano_cogumelos", 4, 10], ["pantano_juncos", 7, 10]]
+	var spots := [["pantano_juncos", 2, 10], ["pantano_cogumelo_grupo", 4, 10], ["pantano_juncos", 7, 10]]
 	for spot: Array in spots:
 		var spr := Sprite2D.new()
 		spr.name = "BordaPantano" + str(spot[1])
@@ -561,6 +561,8 @@ func _pantano_edge() -> void:
 		spr.position = Vector2(mx(int(spot[1])), fy(float(spot[2])) + 2.0)
 		if spr.texture != null:
 			spr.offset = Vector2(0, -spr.texture.get_height() / 2.0)
+			if str(spot[0]).begins_with("pantano_cogumelo"):
+				spr.offset.y += 6.0 # o pé entra no chão, como no Pântano
 		own(spr, room.get_node("Decor"))
 
 

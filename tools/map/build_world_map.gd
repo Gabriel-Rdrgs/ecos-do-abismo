@@ -189,10 +189,15 @@ func _back_exit(rooms: Dictionary, from: String, exit: Dictionary) -> Dictionary
 	var to: String = exit["target"]
 	if not rooms.has(to):
 		return {}
+	var best: Dictionary = {}
+	var best_d := INF
 	for e: Dictionary in rooms[to]["exits"]:
 		if e["target"] == from and e["side"] == OPPOSITE[exit["side"]]:
-			return e
-	return {}
+			var d := absf(float(e["pos"].y) - float(exit["pos"].y))
+			if d < best_d:
+				best_d = d
+				best = e
+	return best
 
 ## Onde fica a origem da sala de destino, dada a origem da sala de saída.
 func _target_origin(rooms: Dictionary, from: String, from_origin: Vector2, exit: Dictionary) -> Variant:

@@ -10,7 +10,7 @@
 [ext_resource type="Material" path="res://assets/shaders/santuario_pedra_gasta.tres" id="8_lfuxj"]
 [ext_resource type="Script" path="res://scripts/world/ruin_terrain_art.gd" id="9_ra2pu"]
 [ext_resource type="Texture2D" path="res://assets/sprites/world/pantano/pantano_juncos.png" id="10_s1jhs"]
-[ext_resource type="Texture2D" path="res://assets/sprites/world/pantano/pantano_cogumelos.png" id="11_gn516"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/pantano/pantano_cogumelo_grupo.png" id="11_gn516"]
 [ext_resource type="Texture2D" path="res://assets/sprites/world/ruinas/deco_coluna_caida.png" id="12_hwkiv"]
 [ext_resource type="Texture2D" path="res://assets/sprites/world/santuario/deco_lampiao.png" id="13_tawga"]
 [ext_resource type="Script" path="res://scripts/world/candle_flames.gd" id="14_mwy1f"]
@@ -132,7 +132,7 @@ offset = Vector2(0, -58)
 position = Vector2(144, 333)
 scale = Vector2(0.5, 0.5)
 texture = ExtResource("11_gn516")
-offset = Vector2(0, -56)
+offset = Vector2(0, -40)
 
 [node name="BordaPantano7" type="Sprite2D" parent="Decor" unique_id=130012221]
 position = Vector2(240, 333)

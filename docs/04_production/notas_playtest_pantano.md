@@ -31,3 +31,7 @@ O desenvolvedor pediu em 27/12 para aplicar estes pontos. O que entrou está mar
 ## 27/12/2026, quarto pedido
 
 18. **Pátio, cofre e gaiola.** Feito: a porta do Pátio volta à Lagoa; o reservatório solta Eco aos golpes e tem arte própria; a gaiola ficou larga, com selo e raízes próprios, e mistura os bichos da escola.
+
+## 27/12/2026, quinto pedido
+
+19. **Cogumelos e o que faltava.** Feito: chapéus e caules novos, sem esticar o desenho. Entraram também o brilho do veio, o atalho alto do Pátio, o Último Eco acima do âmbar, a Margem e o Charco quietos depois do Rei, o Ivo na grade, o canto atrás da fonte, a nota do mapa e a corrida até o Rei com o monta-cargas solto.

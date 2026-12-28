@@ -179,6 +179,32 @@ func _run() -> void:
 	check(current_scene.has_node("Exits/ParaEsquerda"), "M10: volta para a Lagoa")
 	check(str(current_scene.get_node("Exits/ParaEsquerda").get("target_scene")).ends_with("pantano_07_lagoa.tscn"),
 		"M10: a porta da esquerda leva à Lagoa, não ao Brejo")
+	var cap_arts: Dictionary = {}
+	var floating_caps: Array[String] = []
+	for cap: Node in current_scene.get_children():
+		if not str(cap.name).begins_with("Chapeu"):
+			continue
+		var art := cap.get_node_or_null("Sprite") as Sprite2D
+		if art != null and art.texture != null:
+			cap_arts[art.texture.resource_path] = true
+		var drop := float(cap.get("stem_drop"))
+		var stem := cap.get_node_or_null("Caule") as Sprite2D
+		if drop >= 12.0 and (stem == null or not stem.visible):
+			floating_caps.append(str(cap.name))
+		elif drop >= 12.0 and float(cap.call("stem_bottom_y")) < cap.global_position.y + drop - 6.0:
+			floating_caps.append(str(cap.name))
+	check(cap_arts.size() >= 3, "M10: os chapéus de pogo usam desenhos diferentes %s" % [cap_arts.keys()])
+	check(floating_caps.is_empty(), "M10: o caule de cada chapéu desce até o apoio %s" % [floating_caps])
+	change_scene_to_file(DIR + "pantano_01_margem.tscn")
+	await wait(0.4)
+	var mush_arts: Dictionary = {}
+	for d: Node in current_scene.get_node("DecorBack").get_children():
+		var spr := d as Sprite2D
+		if spr == null or spr.texture == null:
+			continue
+		if spr.texture.resource_path.contains("cogumelo"):
+			mush_arts[spr.texture.resource_path] = true
+	check(mush_arts.size() >= 3, "M1: os cogumelos do cenário têm chapéu e caule diferentes %s" % [mush_arts.keys()])
 	change_scene_to_file(DIR + "pantano_04_estufas.tscn")
 	await wait(0.4)
 	var cage: Node2D = current_scene.get_node("GaiolaDeDesafio")

@@ -78,9 +78,16 @@ func _ready() -> void:
 
 func first_talk_id() -> String:
 	# O Ivo, se o caderno chega antes da primeira fala, reconhece a letra na hora.
+	if npc_id == "ivo" and _ivo_na_grade():
+		return "ivo_grade"
 	if npc_id == "ivo" and GameManager.has_flag("caderno_do_ivo"):
 		return "ivo_caderno_do_ivo"
 	return npc_id + "_encontro"
+
+## Depois de ler o caderno, o Ivo fica na grade do Canal.
+func _ivo_na_grade() -> bool:
+	var scene := get_tree().current_scene
+	return scene != null and scene.scene_file_path.contains("pantano_09_canal")
 
 func play(anim_name: String, loop: bool, backwards: bool = false) -> void:
 	anim = anim_name

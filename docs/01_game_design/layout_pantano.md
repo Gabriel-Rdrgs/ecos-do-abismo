@@ -86,7 +86,8 @@ O fungo do Rei é o pulmão do brejo inteiro. Um relógio **só**, para todas as
 - **Não aceita pogo** (a única exceção, dev): a lâmina afunda. Com o Pulo Duplo voltando a cada pogo, daria para
   atravessar a área quicando.
 - **Chapéus de cogumelo** (`O`) sobre o lodo **aceitam pogo, com qualquer arma**: fazem o jogador quicar e mostram o
-  caminho. Não se pisa neles: quem cai sem golpear passa pelo chapéu e afunda.
+  caminho. Não se pisa neles: quem cai sem golpear passa pelo chapéu e afunda. O chapéu e o caule mudam de um
+  cogumelo para o outro; no vão, o caule desce até o apoio.
 - **Mostrar antes** (diretrizes 10.1): o primeiro lodo é o da M1 (sem inimigo perto); o primeiro chapéu é o da M6, num
   lodo largo sem inimigo em cima (o Sapo fica do outro lado).
 
@@ -138,7 +139,7 @@ a partida e a chegada) e o salão até a porta do Trono, 25 tiles (~4,4 s) → M
 portas (~1,5 s). **Total ~25 s do robô** (o `boss_run_check` pede 13–31 s); uma pessoa, ~33 s. Se pegar a expiração na
 névoa da M4, espera até 6 s (em média ~1,5 s). Inimigos no caminho: **1** (o Fungo da M4). Sem o monta-cargas (1ª vez,
 pelos andares): ~25 s também, mas com o Aluno do andar da entrada e as Folhas do dormitório. **Fica assim** (dev,
-23/12): o ganho do atalho é pular os inimigos. **Medir na sala pronta:** pôr o Rei no `tests/boss_run_check.gd`.
+23/12): o ganho do atalho é pular os inimigos. **Medido em 27/12**, com o monta-cargas solto: 23,9 s do robô (~31 s jogando), dentro de 13–31 s. A primeira descida, sem o atalho, ainda não foi medida.
 
 ## 5. As salas
 Legenda (a do `level_builder` mais as do Pântano; também no topo do `gerar_mapas.py`):
@@ -649,6 +650,7 @@ Gc.x..................................######
 | Fragmento de Memória | M6, parede falsa | achar | build |
 | **Último Eco 1** | M6, a cova sob a névoa | o Rei vencido | vida |
 | **Último Eco 2** | M4, nicho no meio da chaminé | Garra | vida |
+| **Último Eco 3** | M10, acima do Veio | pogo no segundo lance | vida |
 | **Lasca de Eco** (a única) | M9, túnel da grade | Pulo Duplo | arma |
 | Memória Lição Decorada | M3, galeria da biblioteca | a elite | build |
 | Veio de Âmbar | M5, cripta | descer | cura |

@@ -126,6 +126,9 @@ m.plat(8, 15, 16)                                         # tábua da estante, e
 m.put(10, 8, '2'); m.put(10, 9, '2')                      # os dois anéis na beira da galeria, vistos de baixo
 m.door_r(15); m.door_l(19)
 m.put(50, 21, 'F'); m.put(43, 22, 'z')
+m.box(56, 60, 24, 26)                                      # canto quieto atrás da fonte, sem item
+m.ground(56, 60, 27)
+m.box(57, 58, 23, 23)                                     # a boca do canto, no chão do pátio
 m.put(6, 9, 'E')
 m.put(8, 18, 'e'); m.put(4, 18, 'l')
 m.put(88, 14, 'p')
@@ -220,6 +223,9 @@ for c0 in (17, 26, 35, 44): m.box(c0, c0 + 3, 15, 18, '#')  # pedras (1 acima da
 m.box(4, 7, 16, 21)                                       # a descida para o Canal Velho
 m.door_l(16)                                              # → cripta da Torre (M5)
 m.door_r(16)                                              # → M10, o pátio de pogo
+m.door_r(-1)                                              # volta alta do Pátio, depois do veio
+m.box(68, 71, -5, -2)
+m.plat(68, 71, -1, '#')                                   # beiral de chegada, sem descer parede até o chão
 m.ground(58, 59, 14)                                      # toco
 mist(m, 53, 62, 16, bocas=(55,))
 m.put(10, 15, 'C')
@@ -267,10 +273,12 @@ maps['09_canal'] = m
 
 # M10 Pátio dos Chapéus: sala de pogo. O chão é lodo e espinho. Sobe-se quicando nos chapéus.
 # No alto, o único Veio de Âmbar da área. Libélula e Fungo atrapalham a corrente.
-m = M(28, -8, 24)
-m.box(0, 27, -8, 20)
+m = M(28, -16, 24)
+m.box(0, 27, -16, 20)
 m.ground(0, 27, 20)
 m.door_l(20)
+m.door_l(3)                                               # atalho de volta à Lagoa, no alto do veio
+m.put(-3, 3, 'D')
 m.box(5, 24, 20, 21, 'W')
 for c in range(6, 24):
     m.put(c, 19, '^')
@@ -281,6 +289,10 @@ m.plat(13, 14, 8, 'O'); m.plat(18, 20, 6); m.plat(16, 17, 5, 'O')
 m.plat(2, 4, 16); m.plat(21, 24, 12); m.plat(2, 5, 8)
 m.plat(17, 25, 3)
 m.put(22, 2, 'a')
+# segundo lance, mais duro: chapéus a 4 tiles, sem beiral de descanso. Paga o Último Eco.
+m.plat(16, 17, -1, 'O'); m.plat(10, 11, -5, 'O'); m.plat(16, 17, -9, 'O')
+m.plat(20, 23, -13)
+m.put(21, -14, 'h')
 m.put(11, 14, 'b'); m.put(22, 11, 'f'); m.put(16, 8, 'b')
 m.put(2, 19, 'p')
 maps['10_patio'] = m

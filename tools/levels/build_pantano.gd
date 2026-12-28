@@ -22,6 +22,16 @@ const VALE := "res://scenes/world/vale/vale_01_pe.tscn" # contrato (layout_vale.
 const MOSS := Color(0.66, 0.76, 0.58)
 ## Peças do cenário (P1–P9), em 2x do jogo: tools/levels/pantano/processar_pecas.py.
 const ART := "res://assets/sprites/world/pantano/"
+## Cogumelos de cenário: chapéu, caule e tipo mudam de um para o outro.
+const MUSHROOMS: Array[String] = [
+	"pantano_cogumelo_baixo", "pantano_cogumelo_alto", "pantano_cogumelo_grupo",
+	"pantano_cogumelo_sino", "pantano_cogumelo_prateleira", "pantano_cogumelo_torto",
+	"pantano_cogumelo_pintado", "pantano_cogumelos",
+]
+## Chapéus de pogo, na ordem em que o gerador os planta.
+const CAP_ARTS: Array[String] = ["chapeu", "baixo", "sino", "pintado", "torto", "alto"]
+var _mushroom_i := 0
+var _cap_i := 0
 ## Letras de inimigo que podem estar dentro de um trecho de água ou de névoa (o trecho não se parte nelas).
 const ENEMY_MARKS := "fsutEb"
 
@@ -81,9 +91,11 @@ func _run() -> void:
 	# a biblioteca afundada: estantes, carteiras e lousas; no alto, a galeria da Primeira da Turma
 	_props([["pantano_estante", 3, 10], ["pantano_estante", 9, 10], ["pantano_lousa", 13, 10, true],
 		["pantano_estante", 24, 23], ["pantano_carteira", 30, 23], ["pantano_estante", 36, 23],
-		["pantano_livros", 42, 23], ["pantano_carteira", 44, 23, true], ["pantano_juncos", 57, 23],
+		["pantano_livros", 42, 23], ["pantano_carteira", 44, 23, true], ["pantano_juncos", 63, 23],
 		["pantano_lousa", 62, 23, true], ["pantano_carteira", 66, 23], ["pantano_livros", 69, 23],
 		["pantano_carteira", 71, 23], ["pantano_juncos", 74, 23, true], ["pantano_cogumelos", 77, 23]])
+	# canto atrás da fonte: só se escuta, sem item e sem luta
+	listening("pantano_fonte_atras", 58, 27)
 	finish_room("pantano_03_academia.tscn", 96)
 
 	# M4. Estufas de Esporos: o cruzamento e a Âncora (na estufa de vidro inteiro, longe da névoa). À esquerda a
@@ -197,6 +209,9 @@ func _run() -> void:
 	_props([["pantano_juncos", 1, 16], ["pantano_livros", 12, 16], ["pantano_cogumelos", 19, 15],
 		["pantano_juncos", 36, 15, true], ["pantano_cogumelos", 62, 16], ["pantano_juncos", 69, 16, true]])
 	door_right(72, 16, "pantano_10_patio.tscn")
+	# volta alta do Pátio: o atalho chega neste beiral
+	exit_to("ParaPatioAlto", Vector2(cx(72) + 44, fy(-1) - 64), "pantano_10_patio.tscn", "do_patio_alto")
+	entry("do_patio_alto", Vector2(cx(72) + 78, py(-1)), -1)
 	finish_room("pantano_07_lagoa.tscn", 72)
 
 	# M9. Canal Velho: passarelas em zigue-zague (Folhas Soltas no meio), túnel da grade (Cidade Afundada, fechada)
@@ -209,6 +224,7 @@ func _run() -> void:
 	var shard_cell: Vector2i = cells_of("x")[0]
 	echo_shard("LascaDeEco", mx(shard_cell.x), fy(shard_cell.y + 1))
 	listening("pantano_comporta", cells_of("z")[0].x, cells_of("z")[0].y + 1)
+	_place_ivo_na_grade()
 	# casa do canaleiro em volta da Âncora escondida (atrás da parede falsa) e grade da Cidade Afundada (fechada)
 	var k9: Vector2i = cells_of("k")[0]
 	_prop("pantano_casa_canaleiro", k9.x, k9.y + 1, true)
@@ -229,8 +245,21 @@ func _run() -> void:
 	# M10. Pátio dos Chapéus: desafio de pogo. O único Veio de Âmbar da área fica no alto.
 	begin_room("Pantano10Patio", "10_patio.txt")
 	door_left(20, "pantano_07_lagoa.tscn")
+	# porta de um lado só no alto: abre de dentro do Pátio e devolve à Lagoa
+	exit_to("ParaLagoaAlto", Vector2(-44, fy(3) - 64), "pantano_07_lagoa.tscn", "do_patio_alto")
+	entry("do_patio_alto", Vector2(-78, py(3)), 1)
+	var patio_door := room.get_node_or_null("PortaTrancada1")
+	if patio_door != null:
+		patio_door.set("open_side", 1)
+		patio_door.set("swamp_look", true)
+		patio_door.queue_redraw()
+	last_echo("pantano_patio", 1)
 	_props([["pantano_cogumelos", 2, 20], ["pantano_juncos", 26, 20, true], ["pantano_livros", 20, 3]])
 	lore_stone("pantano_patio", mx(3), fy(20))
+	var vista := Node.new()
+	vista.name = "VistaDoVeio"
+	vista.set_script(load("res://scripts/world/pantano_patio_vista.gd"))
+	own(vista, room)
 	finish_room("pantano_10_patio.tscn", 28)
 
 	# M8. Trono dos Esporos: arena do Rei dos Esporos (chefe). Antessala curta, portão da arena nas col. 52–53,
@@ -355,6 +384,9 @@ func finish_room(file: String, w: int) -> void:
 	# o Canal é fundo; sem este corte o retângulo da câmera entra na sala 1 das Ruínas
 	if file == "pantano_09_canal.tscn":
 		room.set_meta("map_trim_y", Vector2(0, 280))
+	# o segundo lance sobe o retângulo do Pátio; sem este corte ele entra na Academia no mapa
+	if file == "pantano_10_patio.tscn":
+		room.set_meta("map_trim_y", Vector2(224, 0))
 	var spores := CPUParticles2D.new()
 	spores.name = "Esporos"
 	spores.set_script(load("res://scripts/world/pantano_spores.gd"))
@@ -559,6 +591,9 @@ func _prop(file: String, c: float, row: int, back := false, sx := 1.0) -> Sprite
 	s.name = file.trim_prefix("pantano_").to_pascal_case() + str(parent.get_child_count())
 	s.texture = load(ART + file + ".png")
 	s.offset = Vector2(0, -s.texture.get_height() / 2.0)
+	# o pé afunda 3 px: o caule entra no chão e o cogumelo não parece flutuar
+	if file.begins_with("pantano_cogumelo"):
+		s.offset.y += 6.0
 	s.position = Vector2(cx(c) + 16.0, fy(row) + 2.0)
 	s.scale = Vector2(0.5 * sx, 0.5)
 	if back:
@@ -568,9 +603,16 @@ func _prop(file: String, c: float, row: int, back := false, sx := 1.0) -> Sprite
 
 ## Várias peças: cada item é [arquivo, coluna, linha do chão, (atrás?)]. Os cogumelos ficam sempre atrás e mais
 ## escuros: perto de um Fungo (que também é um cogumelo) não podem parecer outro inimigo.
+## `pantano_cogumelos` no pedido vira um dos desenhos de MUSHROOMS, em sequência.
 func _props(list: Array) -> void:
 	for p: Array in list:
-		_prop(p[0], p[1], p[2], (p.size() > 3 and p[3]) or p[0] == "pantano_cogumelos")
+		var file: String = p[0]
+		var flip := 1.0
+		if file == "pantano_cogumelos" or file.begins_with("pantano_cogumelo"):
+			file = MUSHROOMS[_mushroom_i % MUSHROOMS.size()]
+			flip = -1.0 if _mushroom_i % 2 == 1 else 1.0
+			_mushroom_i += 1
+		_prop(file, p[1], p[2], (p.size() > 3 and p[3]) or file.begins_with("pantano_cogumelo"), flip)
 
 func _solid(c: int, r: int) -> bool:
 	return layer.get_cell_source_id(Vector2i(c, r)) != -1 and layer.get_cell_atlas_coords(Vector2i(c, r)) == SOLID
@@ -652,12 +694,29 @@ func _primeira_prize(prize_c: int) -> void:
 	drop.set("owned_flag", "licao_decorada")
 	drop.set("appear_delay", 3.0)
 
+## Depois do caderno, o Ivo espera na grade do Canal.
+func _place_ivo_na_grade() -> void:
+	if not ResourceLoader.exists("res://scenes/npc/ivo.tscn"):
+		return
+	var ivo := inst("res://scenes/npc/ivo.tscn", room, "Ivo", Vector2(mx(-3), fy(28)))
+	ivo.set("face_left", true)
+	_ivo_lugar(ivo, true)
+
+func _ivo_lugar(ivo: Node, na_grade: bool) -> void:
+	var lugar := Node.new()
+	lugar.name = "Lugar"
+	lugar.set_script(load("res://scripts/world/pantano_ivo_lugar.gd"))
+	lugar.set("na_grade", na_grade)
+	ivo.add_child(lugar)
+	lugar.owner = room
+
 ## Ivo na sala de aula (letra i) e o caderno no túnel do Canal (letra c), só com Pulo Duplo.
 func _place_ivo() -> void:
 	var seats := cells_of("i")
 	if not seats.is_empty() and ResourceLoader.exists("res://scenes/npc/ivo.tscn"):
 		var c: Vector2i = seats[0]
-		inst("res://scenes/npc/ivo.tscn", room, "Ivo", Vector2(mx(c.x), fy(c.y + 1)))
+		var ivo := inst("res://scenes/npc/ivo.tscn", room, "Ivo", Vector2(mx(c.x), fy(c.y + 1)))
+		_ivo_lugar(ivo, false)
 		marks.erase("i")
 	var books := cells_of("c")
 	if not books.is_empty():
@@ -723,9 +782,30 @@ func _place_caps() -> void:
 		var cap := Node2D.new()
 		cap.name = "Chapeu%d" % n
 		cap.set_script(load("res://scripts/world/pantano_cap.gd"))
-		cap.position = Vector2(cx(start.x) + w * 16.0, fy(start.y + 1))
+		cap.position = Vector2(cx(start.x) + w * 16.0, fy(start.y + 1) + 2.0)
 		own(cap, room)
 		cap.set("width_tiles", w)
+		cap.set("art_id", CAP_ARTS[_cap_i % CAP_ARTS.size()])
+		cap.set("stem_drop", _cap_support_drop(cap.position.x, cap.position.y))
+		_cap_i += 1
+
+## Distância do pé do chapéu até o primeiro apoio embaixo (chão, plataforma ou lodo).
+func _cap_support_drop(x: float, from_y: float) -> float:
+	var col := floori(x / 32.0)
+	var row := floori((from_y - 11.0) / 32.0)
+	var mud: Array = cells_of("W")
+	for r in range(row, row + 28):
+		var cell := Vector2i(col, r)
+		var atlas := layer.get_cell_atlas_coords(cell)
+		var solid := layer.get_cell_source_id(cell) != -1 and (atlas == SOLID or atlas == PLAT)
+		var wet := false
+		for w: Vector2i in mud:
+			if w == cell:
+				wet = true
+				break
+		if solid or wet:
+			return maxf(0.0, fy(r) - from_y + 3.0)
+	return 0.0
 
 ## Névoa permanente (`:`): cobre a cova da M6 até a marca do Rei (`pantano_respiracao_parada`).
 func _place_pit_mist() -> void:
