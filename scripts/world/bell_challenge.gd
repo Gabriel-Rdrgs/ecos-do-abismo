@@ -36,11 +36,39 @@ const WAVES := [
 var running: bool = false
 var wave: int = -1
 var _alive: Array[Node] = []
+var _run_id: int = 0
 
 func _ready() -> void:
 	var bell := get_node_or_null(bell_path)
 	if bell != null and bell.has_signal(&"rang"):
 		bell.connect(&"rang", _on_bell_rang)
+	if not GameManager.player_respawned.is_connected(_on_player_respawned):
+		GameManager.player_respawned.connect(_on_player_respawned)
+
+func _exit_tree() -> void:
+	if GameManager.player_respawned.is_connected(_on_player_respawned):
+		GameManager.player_respawned.disconnect(_on_player_respawned)
+
+func _on_player_respawned(_player: Player) -> void:
+	reset_challenge()
+
+## Cancela o desafio em andamento (ex.: jogador morreu e renasceu na mesma sala), limpa inimigos e libera para tentar de novo.
+func reset_challenge() -> void:
+	if not running:
+		return
+	running = false
+	wave = -1
+	_run_id += 1
+	var to_clear := _alive.duplicate()
+	_alive.clear()
+	for enemy in to_clear:
+		if is_instance_valid(enemy):
+			enemy.queue_free()
+	_on_reset()
+
+## Hook para subclasses (ex.: PantanoCage recolher raízes e voltar a música ambiente).
+func _on_reset() -> void:
+	pass
 
 func is_done() -> bool:
 	return GameManager.has_flag(flag)
@@ -50,6 +78,7 @@ func _on_bell_rang() -> void:
 		return
 	running = true
 	wave = -1
+	_run_id += 1
 	started.emit()
 	_announce()
 	_next_wave_after(first_delay)
@@ -66,7 +95,10 @@ func _wave_sound(volume: float) -> void:
 	AudioManager.play(&"sino_grande", global_position + reward_point, volume)
 
 func _next_wave_after(delay: float) -> void:
-	get_tree().create_timer(delay, false).timeout.connect(_start_next_wave)
+	var expected_run := _run_id
+	get_tree().create_timer(delay, false).timeout.connect(func() -> void:
+		if _run_id == expected_run:
+			_start_next_wave())
 
 func _start_next_wave() -> void:
 	if not running or not is_inside_tree():

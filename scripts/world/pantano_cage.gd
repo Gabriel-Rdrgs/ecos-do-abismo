@@ -147,7 +147,16 @@ func _finish() -> void:
 	if seal != null:
 		seal.modulate = Color(0.55, 0.5, 0.42)
 
+func _on_reset() -> void:
+	_set_bars(false)
+	AudioManager.play_music(&"pantano")
+	if _wisp != null:
+		_wisp.emitting = true
+	if _near:
+		_show_prompt(true)
+
 func _exit_tree() -> void:
+	super._exit_tree()
 	if running:
 		_set_bars(false)
 		AudioManager.play_music(&"pantano")
