@@ -108,7 +108,6 @@ func _run() -> void:
 	# a estufa de vidro inteiro em volta da Âncora (P2) e floreiras de pedra encostadas na parede
 	var anchor: Vector2i = cells_of("k")[0]
 	_prop("pantano_estufa", anchor.x + 0.5, anchor.y + 1, true)
-	lore_stone("pantano_estufas", mx(46), fy(18))
 	_place_cage()
 	_prop("pantano_placa", 44, 18, true)
 	_props([["pantano_floreira", 3, 18, true], ["pantano_cogumelos", 12, 18], ["pantano_juncos", 20, 18, true],

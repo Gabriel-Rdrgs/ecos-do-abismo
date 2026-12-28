@@ -482,6 +482,7 @@ func colosso_antechamber() -> void:
 		Color(0.55, 0.55, 0.58, 0.4), Color(0.55, 0.55, 0.58, 0.0)])
 	ash.color_ramp = grad
 	own(ash, room.get_node("Decor"))
+	deco("ruinas_portico_chefe.png", cx(63.2), floor_y, true)
 	deco("deco_entulho.png", cx(59), floor_y)
 	var weapons := Node2D.new()
 	weapons.name = "ArmasQuebradas"

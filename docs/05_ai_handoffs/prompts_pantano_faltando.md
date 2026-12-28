@@ -28,37 +28,36 @@ Falta só a decisão do dev sobre a morte do Rei: usar o som guardado `S3_abilit
 
 ---
 
-## 4. Arte extra pedida no playtest — Entrada do Chefe (Ruínas / Guardião)
+## 4. Artes extras do playtest — Antessala do Chefe das Ruínas (Piso com Runas + Armas Quebradas)
 
-### PORTAL_CHEFE_RUINAS.png — Pórtico ornamentado da entrada da arena do Guardião
-* **Onde salvar:** `assets/source/ruinas_portico_chefe.png` (substituirá o arco simples da entrada do chefe das Ruínas)
-* **Objetivo:** dar peso monumental à porta da arena (estilo portão de chefe de Hollow Knight), com arco de pedra esculpida, correntes partidas, brasão rachado do Colosso e leve névoa/brilho teal saindo por dentro.
+*(Já integrados: `PORTAL_CHEFE_RUINAS.png` → `assets/sprites/world/ruinas/ruinas_portico_chefe.png` e `CAULE_COGUMELO.png` → `assets/sprites/world/pantano/pantano_chapeu_caule.png`.)*
 
-```text
-STYLE GUIDE — "Ecos do Abismo", a 2D side-scrolling dark fantasy metroidvania. Area: THE ASHEN RUINS, ancient monolithic grey stone ruins under an overcast pale-teal sky, with colossal fallen statues, iron chains, and faded teal-cyan echoes.
-Mood: solemn, monumental, ominous anticipation before a major boss fight. NOT cartoonish, NOT anime, NOT bright high-fantasy.
-Rendering: stylized hand-painted 2D game art, crisp readable silhouette, detailed carved stone masonry, subtle cracks and moss, clean edges suitable for a game prop. No photorealism, no 3D render look.
-Palette: weathered cold grey and charcoal stone, dark iron chains, faint pale teal-cyan runes engraved around the arch, deep shadowed archway interior.
-Lighting: soft overcast top-left light, subtle dim teal glow emanating from deep inside the shadowed doorway.
-
-COMPOSITION: pure front-facing 2D side-scroller architectural boss doorway/archway prop (1024x1024), centered horizontally, base resting flat on a straight horizontal ground line at the bottom. Ornate towering stone boss gate with stepped carved pillars on left and right, a weathered cracked crest/medallion at the keystone top, a broken iron chain hanging from one side, and faint glowing teal runes carved along the inner arch frame. The doorway opening in the center is dark shadowed stone depth. Flat solid magenta (#FF00FF) background outside the archway silhouette. No characters, no floor extending past the pillars, no text.
-```
-
----
-
-## 5. Arte extra pedida no playtest — Caule orgânico pintado dos Cogumelos de Pogo
-
-### CAULE_COGUMELO.png — Textura pintada e contínua de caule fúngico para prender os chapéus em paredes e chão
-* **Referência obrigatória (baixar e anexar junto ao prompt):** [pantano_chapeu.png](https://github.com/Gabriel-Rdrgs/ecos-do-abismo/blob/master/assets/sprites/world/pantano/pantano_chapeu.png)
-* **Onde salvar:** `assets/sprites/world/pantano/pantano_chapeu_caule.png` (o `PantanoCap` já detecta esse arquivo automaticamente no `Line2D` curvo assim que existir!)
-* **Objetivo:** substituir o fallback de textura por um caule orgânico pintado na exata paleta bege-oliva fibrosa do chapéu de cogumelo, que se repete perfeitamente (`seamless`) ao longo de curvas de qualquer comprimento.
+### PISO_SELADO_RUNAS.png — Laje de pedra selada com runas entalhadas (`SealedFloor`)
+* **Referência obrigatória (baixar e anexar junto ao prompt):** [ruinas_portico_chefe.png](https://github.com/Gabriel-Rdrgs/ecos-do-abismo/blob/master/assets/sprites/world/ruinas/ruinas_portico_chefe.png)
+* **Onde salvar:** `assets/sprites/world/ruinas/ruinas_piso_selado.png`
+* **Objetivo:** substituir o retângulo geométrico de código por uma tampa/laje de pedra antiga pintada à mão, chanfrada, rachada e com runas dourado-gasto / teal entalhadas no topo, combinando com o pórtico do chefe.
 
 ```text
-STYLE GUIDE — "Ecos do Abismo", a 2D side-scrolling dark fantasy metroidvania (Hollow Knight Fungal Wastes inspired). Area: THE ROT SWAMP (Pântano da Podridão), a damp mossy sunken academy overgrown with pale cream-olive giant mushrooms, fibrous fungal stalks, hanging roots, and faint bioluminescent teal spore edges.
-Mood: organic, melancholic, lush dark-fantasy decay. NOT cartoonish, NOT anime, NOT neon, NOT 3D render.
-Rendering: stylized hand-painted 2D game art with crisp dark ink outlines (#2E2921), painterly fibrous brushstrokes, subtle moss flecks, and warm cream-to-olive-brown shading matching the attached reference mushroom cap (pantano_chapeu.png).
-Palette: pale bone-beige lit side (#D4C8AE), warm olive-tan midtone (#A6967C), deep umber shadow edge (#5C5140), dark hand-inked outline, tiny muted moss-green specks (#4A573B) and faint pale-teal rim highlight (#7DD8C8).
+STYLE GUIDE — "Ecos do Abismo", a 2D side-scrolling dark fantasy metroidvania (Hollow Knight inspired). Area: THE ASHEN RUINS, ancient monolithic grey stone ruins under an overcast pale-teal sky, with colossal fallen statues, iron chains, and faded teal-cyan echoes.
+Mood: solemn, weathered, ancient sealed stone trapdoor. NOT cartoonish, NOT anime, NOT neon, NOT 3D render.
+Rendering: stylized hand-painted 2D game art with crisp dark ink outlines (#1C1E22), painterly chiseled stone brushwork, fine cracks, subtle moss in crevices, matching the exact stone material and ink weight of the attached reference boss archway (ruinas_portico_chefe.png).
+Palette: cold weathered slate-grey stone (#4A4F57 to #6B717A), deep charcoal bevel shadows (#25282E), worn antique muted gold and faint pale-teal carved runes (#8C784C / #72B8B0).
 
-COMPOSITION: a single HORIZONTAL seamless-tiling 2D game sprite strip (1024x256) of a thick organic mushroom stalk lying straight horizontally from the far left edge to the far right edge, so the left and right ends connect seamlessly when tiled along a curved Line2D in Godot. Include subtle fibrous vertical-grain striations along the stalk length, slight organic knots/ridges, and tiny delicate moss tufts hugging the lower shadowed edge, matching the exact stalk texture and ink weight of the attached reference mushroom (pantano_chapeu.png). Flat solid magenta (#FF00FF) background above and below the stalk, with the stalk touching cleanly from the left border to the right border. No mushroom cap, no text, no drop shadow.
+COMPOSITION: a single HORIZONTAL 2D side-scroller stone floor slab / sealed hatch prop (1024x256), viewed strictly from the side (edge-on platform slab, slightly beveled top surface visible), centered horizontally and spanning cleanly left-to-right. Heavy ancient monolithic stone cover with chiseled beveled edges, subtle hairline fractures, iron corner clasps, and ancient mystical runes carved in a neat row across the front face of the slab. Flat solid magenta (#FF00FF) background all around the slab. No characters, no ground extending beyond the slab, no text, no drop shadow.
 ```
+
+### ARMAS_QUEBRADAS_ANTESSALA.png — Pilha de armas quebradas e escudo rachado na antessala do chefe (`BrokenWeapons`)
+* **Referência obrigatória (baixar e anexar junto ao prompt):** [ruinas_portico_chefe.png](https://github.com/Gabriel-Rdrgs/ecos-do-abismo/blob/master/assets/sprites/world/ruinas/ruinas_portico_chefe.png)
+* **Onde salvar:** `assets/sprites/world/ruinas/ruinas_armas_quebradas.png`
+* **Objetivo:** substituir as linhas geométricas de `BrokenWeapons` por um prop pintado à mão de espadas partidas cravadas na pedra, cabo caído e escudo rachado de guerreiros derrotados antes da entrada do Guardião.
+
+```text
+STYLE GUIDE — "Ecos do Abismo", a 2D side-scrolling dark fantasy metroidvania (Hollow Knight inspired). Area: THE ASHEN RUINS, ancient monolithic grey stone ruins under an overcast pale-teal sky, with weathered steel, cracked stone, and solemn battlefield remnants.
+Mood: somber, atmospheric warning before a boss fight (fallen warriors' weapons). NOT cartoonish, NOT anime, NOT bright high-fantasy, NOT 3D render.
+Rendering: stylized hand-painted 2D game art with crisp dark ink outlines (#1C1E22), painterly brushed cold steel, chipped blades, weathered leather hilts, subtle dust and stone pebbles at the base, matching the exact dark-fantasy rendering and ink weight of the attached reference archway (ruinas_portico_chefe.png).
+Palette: cold tarnished steel (#7E848E and #484C54), dark mineral-brown leather grips (#4A3A2B), worn antique brass crossguards (#87724A), cold grey rubble pebbles.
+
+COMPOSITION: a single 2D side-scroller horizontal floor decoration cluster (1024x512), resting flat on a straight invisible ground line at the bottom: two broken medieval broadswords embedded at contrasting angles in small stone rubble (one taller tilted blade snapped mid-way, one shorter stub), a snapped sword lying flat on the ground in two pieces, and a dented, cracked metal heater shield leaning half-buried on the right side. Compact, readable silhouette suitable to sit on a flat stone floor in front of a boss gate. Flat solid magenta (#FF00FF) background all around. No characters, no floor slab extending underneath, no text, no drop shadow.
+```
+
 
