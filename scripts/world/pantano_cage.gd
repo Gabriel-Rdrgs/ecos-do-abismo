@@ -120,7 +120,10 @@ func _announce() -> void:
 	AudioManager.play_music(&"rei_esporos_1")
 
 func _spawn(scene_path: String, pos: Vector2, values: Dictionary = {}) -> Node:
-	var enemy := super._spawn(scene_path, pos, values)
+	var spawn_vals := values.duplicate()
+	if scene_path == ALUNO:
+		spawn_vals["force_hostile"] = true
+	var enemy := super._spawn(scene_path, pos, spawn_vals)
 	if enemy is PantanoFolhas:
 		for child in enemy.get_children():
 			if child is PantanoFolha:

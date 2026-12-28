@@ -59,12 +59,14 @@ var _spell_fired: bool = false
 ## Depois de um pogo, o chapéu do golpe não quica de novo por um instante. O dano continua.
 var _pogo_lock: float = 0.0
 ## Após a queda do Rei (pantano_respiracao_parada), os cogumelos caem e o Aluno volta a estudar em paz.
+## Ecos invocados por arenas de desafio (PantanoCage) marcam `force_hostile = true` para sempre duelarem.
+@export var force_hostile: bool = false
 var is_freed: bool = false
 var is_studying: bool = false
 var _study_timer: float = 3.0
 
 func _ready() -> void:
-	is_freed = GameManager.has_flag(PantanoBreath.STOP_FLAG)
+	is_freed = not force_hostile and GameManager.has_flag(PantanoBreath.STOP_FLAG)
 	super._ready()
 	tier = DifficultyTiers.Tier.F2
 	threat = DifficultyTiers.Threat.COMMON
