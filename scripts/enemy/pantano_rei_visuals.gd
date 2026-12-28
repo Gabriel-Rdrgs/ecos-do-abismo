@@ -127,13 +127,15 @@ func _draw_root(p: Vector2) -> void:
 	else:
 		draw_rect(Rect2(p.x - 18.0, p.y - 6.0, 36.0, 6.0), TEAL)
 
-## Onda laranja para os dois lados. A arte vai para a direita; a metade esquerda é espelhada.
+## Onda laranja expandindo para os dois lados (acompanha `_boss.wave_radius`).
 func _draw_wave(o: Vector2) -> void:
+	var r := maxf(_boss.wave_radius, 24.0)
 	if _tex_wave == null:
-		draw_rect(Rect2(o.x - 96.0, o.y - 28.0, 192.0, 28.0), Color(ORANGE.r, ORANGE.g, ORANGE.b, 0.45))
+		draw_rect(Rect2(o.x + r - 32.0, o.y - 28.0, 64.0, 28.0), Color(ORANGE.r, ORANGE.g, ORANGE.b, 0.55))
+		draw_rect(Rect2(o.x - r - 32.0, o.y - 28.0, 64.0, 28.0), Color(ORANGE.r, ORANGE.g, ORANGE.b, 0.55))
 		return
-	var size := Vector2(96.0, 36.0)
-	draw_texture_rect(_tex_wave, Rect2(o.x, o.y - size.y, size.x, size.y), false)
-	draw_set_transform(o, 0.0, Vector2(-1.0, 1.0))
+	var size := Vector2(84.0, 36.0)
+	draw_texture_rect(_tex_wave, Rect2(o.x + r - size.x * 0.5, o.y - size.y, size.x, size.y), false)
+	draw_set_transform(Vector2(o.x - r + size.x * 0.5, o.y), 0.0, Vector2(-1.0, 1.0))
 	draw_texture_rect(_tex_wave, Rect2(0.0, -size.y, size.x, size.y), false)
 	draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)

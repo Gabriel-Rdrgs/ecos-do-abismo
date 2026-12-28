@@ -47,11 +47,11 @@ const RAIN_WEIGHT := 0.8 # 74
 const TEAL_WEIGHT := 0.8 # 74
 const SHAKE_WEIGHT := 0.6 # 55
 
-@export var walk_speed: float = 55.0
-@export var walk_speed_p3: float = 90.0
-@export var idle_time_p1: float = 1.2
-@export var idle_time_p2: float = 0.9
-@export var idle_time_p3: float = 0.55
+@export var walk_speed: float = 85.0
+@export var walk_speed_p3: float = 135.0
+@export var idle_time_p1: float = 0.85
+@export var idle_time_p2: float = 0.6
+@export var idle_time_p3: float = 0.35
 @export var phase2_ratio: float = 2.0 / 3.0
 @export var phase3_ratio: float = 1.0 / 3.0
 @export var phase_change_time: float = 2.0
@@ -80,9 +80,10 @@ var root_active: bool = false
 var root_warning: bool = false
 var root_flashing: bool = false
 
-## Onda de esporos do Pisão / Salto (para visual e dano temporário).
+## Onda de esporos do Pisão / Salto (se expande pela arena para obrigar a pular).
 var wave_active: bool = false
 var wave_origin: Vector2 = Vector2.ZERO
+var wave_radius: float = 0.0
 var wave_timer: float = 0.0
 var _wave_hit_done: bool = false
 
@@ -101,6 +102,7 @@ var _repeat_count: int = 0
 var _scepter_again: bool = false
 var _ritual_spit: float = 0.0
 var _gallery_dropped: bool = false
+var _breath_pressured: bool = false
 
 func _ready() -> void:
 	if GameManager.has_flag(DEFEATED_FLAG):
@@ -160,6 +162,9 @@ func _ai_process(delta: float) -> void:
 		if _ritual_spit <= 0.0:
 			_ritual_spit = 0.7
 			_ritual_wall_spit()
+	elif ai_state == AiState.BREATH_EXHALE and in_phase2 and not _breath_pressured and state_timer.time_left <= 1.8:
+		_breath_pressured = true
+		_spawn_teal_orb()
 	_drag_player(delta)
 
 	if ai_state == AiState.PHASE_CHANGE:
@@ -299,7 +304,8 @@ func start_teal_orb() -> void:
 func start_breath() -> void:
 	_face_target()
 	_last_attack = AiState.BREATH_INHALE
-	_set_state(AiState.BREATH_INHALE, 2.0)
+	_breath_pressured = false
+	_set_state(AiState.BREATH_INHALE, 1.8 if in_phase3 else 2.0)
 	AudioManager.play(&"pantano_inspira", global_position)
 
 func start_root() -> void:
@@ -312,7 +318,7 @@ func start_root() -> void:
 	root_flashing = false
 	root_active = false
 	_hit_this_attack = false
-	_set_state(AiState.ROOT_HOLD, rng.randf_range(0.4, 1.0))
+	_set_state(AiState.ROOT_HOLD, rng.randf_range(0.35, 0.85 if in_phase3 else 1.0))
 
 func start_shake() -> void:
 	_last_attack = AiState.SHAKE_WINDUP
@@ -325,13 +331,13 @@ func start_scepter() -> void:
 	_scepter_again = false
 	_hit_this_attack = false
 	parry_posture_ratio = 0.5
-	_set_state(AiState.SCEPTER_HOLD, rng.randf_range(0.4, 1.1))
+	_set_state(AiState.SCEPTER_HOLD, rng.randf_range(0.35, 0.85 if in_phase3 else 1.0))
 
 func start_stomp() -> void:
 	_face_target()
 	_last_attack = AiState.STOMP_WINDUP
 	_hit_this_attack = false
-	_set_state(AiState.STOMP_WINDUP, 0.45)
+	_set_state(AiState.STOMP_WINDUP, 0.4 if in_phase3 else 0.45)
 	AudioManager.play(&"pantano_rei_pisao_aviso", global_position)
 
 func start_jump_to_gallery() -> void:
@@ -339,7 +345,7 @@ func start_jump_to_gallery() -> void:
 	_last_attack = AiState.JUMP_WINDUP
 	_hit_this_attack = false
 	_jump_target_x = target.global_position.x if target != null else global_position.x + 160.0
-	_set_state(AiState.JUMP_WINDUP, 0.5)
+	_set_state(AiState.JUMP_WINDUP, 0.42 if in_phase3 else 0.5)
 
 func _pick_next_attack() -> void:
 	if target == null:
@@ -357,12 +363,15 @@ func _pick_next_attack() -> void:
 			choices.append(start_breath)
 	else:
 		var dist := absf(target.global_position.x - global_position.x)
-		if dist <= 130.0 and _last_attack != AiState.SCEPTER_HOLD:
+		if dist <= 140.0 and _last_attack != AiState.SCEPTER_HOLD:
 			choices.append(start_scepter)
+			choices.append(start_scepter)
+		if dist > 180.0 and _last_attack != AiState.JUMP_WINDUP:
+			choices.append(start_jump_to_gallery)
+		if dist > 150.0 and _last_attack != AiState.TEAL_WINDUP:
+			choices.append(start_teal_orb)
 		if _last_attack != AiState.STOMP_WINDUP:
 			choices.append(start_stomp)
-		if _last_attack != AiState.SCEPTER_HOLD:
-			choices.append(start_scepter)
 		if _last_attack != AiState.BREATH_INHALE:
 			choices.append(start_breath)
 		if _last_attack != AiState.RAIN_WINDUP:
@@ -440,7 +449,10 @@ func _on_state_timeout() -> void:
 			if not _scepter_again:
 				_scepter_again = true
 				_hit_this_attack = false
-				_set_state(AiState.SCEPTER_HOLD, 0.35)
+				_set_state(AiState.SCEPTER_HOLD, 0.28 if in_phase3 else 0.35)
+			elif in_phase3:
+				_scepter_again = false
+				start_stomp() # Fase 3: fecha o combo do cetro com pisão e onda expansiva
 			else:
 				_scepter_again = false
 				_return_idle()
@@ -451,11 +463,11 @@ func _on_state_timeout() -> void:
 		AiState.STOMP_IMPACT:
 			stomp_hitbox.monitoring = false
 			_spawn_wave(global_position)
-			_set_state(AiState.STOMP_RECOVER, 1.2)
+			_set_state(AiState.STOMP_RECOVER, 0.55 if in_phase3 else 0.85)
 		AiState.STOMP_RECOVER:
 			_return_idle()
 		AiState.JUMP_WINDUP:
-			velocity.y = -520.0
+			velocity.y = -540.0
 			_set_state(AiState.JUMP_AIR, 2.0)
 		AiState.JUMP_AIR:
 			_return_idle()
@@ -480,7 +492,7 @@ func _spawn_rain() -> void:
 	if get_parent() == null:
 		return
 	var base_target := target.global_position if target != null else global_position + Vector2(220.0, 0.0)
-	var offsets: Array = [0.0] if in_phase2 else [-96.0, 0.0, 96.0]
+	var offsets: Array = [-96.0, 0.0, 96.0] if (not in_phase2 or in_phase3) else [-56.0, 56.0]
 	var origin := global_position + Vector2(facing_direction * 20.0, -76.0)
 	AudioManager.play(&"pantano_rei_chuva", origin)
 	for off: float in offsets:
@@ -488,16 +500,23 @@ func _spawn_rain() -> void:
 		cuspe.damage = CombatCalculator.enemy_damage(tier, threat, RAIN_WEIGHT)
 		cuspe.pool_damage = 22
 		cuspe.pool_time = 3.0
-		cuspe.launch(get_parent(), origin, base_target + Vector2(off, 0.0), 0.75)
+		cuspe.launch(get_parent(), origin, base_target + Vector2(off, 0.0), 0.72)
 	# Fase 3: a chuva também cai na galeria, se o jogador estiver no alto.
 	if in_phase3 and target != null and target.global_position.y < global_position.y - 48.0:
 		var high := PantanoCuspe.new()
 		high.damage = CombatCalculator.enemy_damage(tier, threat, RAIN_WEIGHT)
 		high.pool_damage = 22
 		high.pool_time = 2.4
-		high.launch(get_parent(), origin, target.global_position, 0.7)
+		high.launch(get_parent(), origin, target.global_position, 0.68)
 
 func _spawn_teal_orb() -> void:
+	_fire_single_teal_orb()
+	if in_phase3 and not is_dead:
+		get_tree().create_timer(0.28).timeout.connect(func() -> void:
+			if is_instance_valid(self) and not is_dead and not is_stunned:
+				_fire_single_teal_orb())
+
+func _fire_single_teal_orb() -> void:
 	if get_parent() == null:
 		return
 	var orb := PantanoEsporo.new()
@@ -511,7 +530,8 @@ func _spawn_teal_orb() -> void:
 func _spawn_wave(origin: Vector2) -> void:
 	wave_active = true
 	wave_origin = origin
-	wave_timer = 0.35
+	wave_radius = 28.0
+	wave_timer = 0.88 if in_phase3 else 0.72
 	_wave_hit_done = false
 	stomp_wave_spawned.emit(origin)
 
@@ -519,10 +539,11 @@ func _update_wave(delta: float) -> void:
 	if not wave_active:
 		return
 	wave_timer -= delta
+	wave_radius += (380.0 if in_phase3 else 310.0) * delta
 	if not _wave_hit_done and target != null:
 		var dx := absf(target.global_position.x - wave_origin.x)
 		var dy := wave_origin.y - target.global_position.y
-		if dx <= 96.0 and dy >= -16.0 and dy <= 34.0:
+		if absf(dx - wave_radius) <= 32.0 and dy >= -16.0 and dy <= 34.0:
 			_wave_hit_done = true
 			var w := STOMP_WEIGHT if ai_state != AiState.JUMP_AIR else JUMP_WEIGHT
 			target.hurt_box.take_damage(CombatCalculator.enemy_damage(tier, threat, w), wave_origin)
