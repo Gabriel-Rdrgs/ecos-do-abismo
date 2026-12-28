@@ -626,13 +626,15 @@ func _place_cage() -> void:
 	cage.set("right_x", cx(62))
 	cage.set("floor_y", fy(18))
 	cage.set("bar_height", fy(18) - fy(0) + 16.0)
-	cage.set("ground_points", [
+	var gpts: Array[Vector2] = [
 		Vector2(mx(38), fy(18)), Vector2(mx(44), fy(18)),
 		Vector2(mx(52), fy(18)), Vector2(mx(58), fy(18)),
-	])
-	cage.set("air_points", [
+	]
+	var apts: Array[Vector2] = [
 		Vector2(mx(40), fy(18) - 80.0), Vector2(mx(50), fy(18) - 96.0), Vector2(mx(57), fy(18) - 72.0),
-	])
+	]
+	cage.set("ground_points", gpts)
+	cage.set("air_points", apts)
 	cage.set("reward_point", Vector2.ZERO)
 
 ## A fonte do pátio (`F`): a única água limpa do Pântano. A água parada da Elowen vem dela (etapas 1–2).

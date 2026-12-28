@@ -40,14 +40,29 @@ func _init() -> void:
 
 func _ready() -> void:
 	super._ready()
+	if ground_points.is_empty():
+		var w := right_x - left_x
+		ground_points = [
+			Vector2(left_x + w * 0.14, floor_y),
+			Vector2(left_x + w * 0.36, floor_y),
+			Vector2(left_x + w * 0.64, floor_y),
+			Vector2(left_x + w * 0.86, floor_y),
+		]
+	if air_points.is_empty():
+		var w := right_x - left_x
+		air_points = [
+			Vector2(left_x + w * 0.22, floor_y - 80.0),
+			Vector2(left_x + w * 0.50, floor_y - 96.0),
+			Vector2(left_x + w * 0.78, floor_y - 72.0),
+		]
 	var seal := Sprite2D.new()
 	seal.name = "Selo"
 	seal.texture = load(SEAL)
 	seal.centered = true
-	# Encaixa rente na grama (+4 px abaixo da linha do chão)
+	# Encaixa rente na grama (+4 px abaixo da linha do chão), na frente do fundo da estufa
 	seal.offset = Vector2(0, -seal.texture.get_height() / 2.0 + 4.0)
 	seal.scale = Vector2(0.62, 0.62)
-	seal.z_index = -1
+	seal.z_index = 1
 	if is_done():
 		seal.modulate = Color(0.55, 0.5, 0.42)
 	add_child(seal)
@@ -183,7 +198,7 @@ func _bar(x: float) -> StaticBody2D:
 	vis.scale = Vector2(0.36, target_sy)
 	vis.set_meta("target_sy", target_sy)
 	vis.modulate = Color(0.84, 0.88, 0.82, 1.0)
-	vis.z_index = -1
+	vis.z_index = 1
 	bar.add_child(vis)
 	get_parent().add_child(bar)
 	# Enterra a base 20 px no chão firme para nunca parecer cortada ou flutuando
