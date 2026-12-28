@@ -12,7 +12,7 @@ const RUI := "res://scenes/world/ruinas/"
 const CAV := "res://scenes/world/cavernas/"
 const MIN_TIME := 13.0 # com o atalho a corrida pode ficar um pouco abaixo (15-20 s jogando)
 const MAX_TIME := 31.0
-const ARENAS := ["ruinas_08_arena.tscn", "vila_04_porao.tscn", "cavernas_07_coracao.tscn", "cavernas_02_mina.tscn", "vale_04_leito.tscn"]
+const ARENAS := ["ruinas_08_arena.tscn", "vila_04_porao.tscn", "cavernas_07_coracao.tscn", "cavernas_02_mina.tscn", "vale_04_leito.tscn", "pantano_08_trono.tscn"]
 ## Só se chega nela com o chefe já vencido (o portão de cristal da K2 se desfaz): não serve à luta.
 const AFTER_BOSS := ["cavernas_03_poco.tscn"]
 const FLAG := "ponte_ancora_colosso"
@@ -58,6 +58,28 @@ const VILA_RUN := [
 	["walk", 48],
 ]
 const VALE := "res://scenes/world/vale/"
+const PAN := "res://scenes/world/pantano/"
+## Com o monta-cargas já solto: Estufas, Torre, descida e a antessala do Trono.
+const REI_RUN := [
+	["walk", 36],
+	["edge", 34],
+	["hop", "move_left", 18, 26, 29, "poço do Brejo"],
+	["walk", 25],
+	["hop", "move_left", 16, 22, 23, "floreira da névoa"],
+	["hop", "move_left", 18, 16, 21, "chão depois da floreira"],
+	["walk", 13],
+	["hop", "move_left", 16, 10, 11, "segunda floreira"],
+	["hop", "move_left", 18, 4, 9, "chão depois da segunda"],
+	["walk", 2],
+	["exit", "move_left", "pantano_05_torre.tscn"],
+	["walk", 26],
+	["ride"],
+	["walk", 17],
+	["hop", "move_left", 24, 8, 12, "vão do salão"],
+	["walk", 2],
+	["exit", "move_left", "pantano_08_trono.tscn"],
+	["walk", 56],
+]
 ## Com a costela-ponte já solta (o atalho da 1ª passagem).
 const VELOZ_RUN := [
 	["exit", "move_left", "vale_03_peito.tscn"],
@@ -107,6 +129,11 @@ func _run() -> void:
 	if had_save:
 		DirAccess.copy_absolute(SAVE, BACKUP)
 	_anchors_away_from_arenas()
+	if OS.get_environment("ONLY_AREA") == "pantano":
+		await _pantano()
+		print("FALHAS: %d" % fails)
+		quit(fails)
+		return
 	await _vale()
 	if OS.get_environment("ONLY_AREA") == "vale":
 		print("FALHAS: %d" % fails)
@@ -116,6 +143,7 @@ func _run() -> void:
 	await _timed("Vila: Âncora -> Carrasco", VILA + "vila_01_portoes.tscn", VILA_RUN)
 	await _timed("Cavernas: Âncora -> Cristal Vivo", CAV + "cavernas_04_laboratorio.tscn", CRISTAL_RUN)
 	await _timed("Cavernas: Âncora -> Lapidário", CAV + "cavernas_04_laboratorio.tscn", LAPIDARIO_RUN)
+	await _pantano()
 	root.get_node("SaveManager").delete_save()
 	if had_save:
 		DirAccess.rename_absolute(BACKUP, SAVE)
@@ -126,7 +154,7 @@ func _run() -> void:
 func _anchors_away_from_arenas() -> void:
 	for arena: String in ARENAS:
 		var bad: Array[String] = []
-		for dir: String in [RUI, VILA, CAV, VALE]:
+		for dir: String in [RUI, VILA, CAV, VALE, PAN]:
 			for file: String in DirAccess.get_files_at(dir):
 				if not file.ends_with(".tscn") or AFTER_BOSS.has(file):
 					continue
@@ -137,6 +165,11 @@ func _anchors_away_from_arenas() -> void:
 							bad.append(file)
 				room.free()
 		check(bad.is_empty(), "nenhuma Âncora na sala vizinha de %s %s" % [arena, bad])
+
+func _pantano() -> void:
+	var gm := root.get_node("GameManager")
+	gm.new_game()
+	await _timed("Pântano: Âncora -> Rei, com o monta-cargas", PAN + "pantano_04_estufas.tscn", REI_RUN)
 
 func _vale() -> void:
 	var gm := root.get_node("GameManager")
@@ -198,6 +231,27 @@ func _tick() -> void:
 func _route(label: String, steps: Array) -> bool:
 	for s: Array in steps:
 		match s[0]:
+			"ride":
+				# o monta-cargas já solto: sobe, espera a descida e sai no salão
+				var lift: Node2D = current_scene.get_node_or_null("MontaCargas")
+				var lock: Node = current_scene.get_node_or_null("TravaDoMontaCargas")
+				if lock != null and lock.has_method("release"):
+					lock.call("release")
+					await _wait(0.6)
+				check(lift != null, "%s: o monta-cargas está na Torre" % label)
+				if lift == null:
+					return false
+				p.global_position = lift.global_position + Vector2(0, -28)
+				p.velocity = Vector2.ZERO
+				var arrived := false
+				for i in 900:
+					await _tick()
+					if int(lift.get("stop")) == 1 and not bool(lift.get("is_moving")):
+						arrived = true
+						break
+				check(arrived, "%s: o monta-cargas desce ao salão" % label)
+				if not arrived:
+					return false
 			"up":
 				await _until_floor()
 				Input.action_press("jump")

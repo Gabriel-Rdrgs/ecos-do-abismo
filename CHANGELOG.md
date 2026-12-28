@@ -2,6 +2,14 @@
 
 ## [Unreleased]
 
+### Pântano: cogumelos com caule inteiro, e o que faltava na área (27/12)
+- Os chapéus de pogo deixaram o caule esticado. O chapéu é um desenho largo, e o caule é uma peça própria, repetida sem achatar, até o apoio.
+- Os cogumelos de cenário ganharam desenho novo: chapéu baixo, sino, pintado, torto, prateleira e o grupo.
+- O veio do Pátio brilha da porta. No alto, uma porta de um lado só volta à Lagoa. Acima do veio, um lance mais duro paga um Último Eco.
+- Depois do Rei, o Charco fica com os sapos parados e os esporos caem devagar na Margem e no Charco. O Ivo, depois do caderno, vai à grade. Atrás da fonte há um canto só de escuta. O mapa ganha a nota do veio.
+- A corrida da Âncora das Estufas até o Trono, com o monta-cargas solto, entrou no `boss_run_check`: 23,9 s.
+- Testes: `pantano_rooms_check`, `world_map_check` e `boss_run_check` (só o Pântano).
+
 ### Pântano: cogumelos no chão, com chapéu e caule diferentes (27/12)
 - Os cogumelos de cenário deixaram um desenho só. Agora há chapéu baixo, alto, sino, prateleira, torto, pintado e o grupo, e o pé entra no chão.
 - Os chapéus de pogo do Brejo e do Pátio ganharam caule. No Pátio o caule desce até a plataforma, o chão ou o lodo, então o chapéu não fica solto no ar.

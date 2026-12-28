@@ -9,12 +9,23 @@ class_name PantanoCap
 const TILE := 32.0
 const ARTS := {
 	"chapeu": preload("res://assets/sprites/world/pantano/pantano_chapeu.png"),
-	"baixo": preload("res://assets/sprites/world/pantano/pantano_cogumelo_baixo.png"),
-	"alto": preload("res://assets/sprites/world/pantano/pantano_cogumelo_alto.png"),
-	"sino": preload("res://assets/sprites/world/pantano/pantano_cogumelo_sino.png"),
-	"torto": preload("res://assets/sprites/world/pantano/pantano_cogumelo_torto.png"),
-	"pintado": preload("res://assets/sprites/world/pantano/pantano_cogumelo_pintado.png"),
-	"prateleira": preload("res://assets/sprites/world/pantano/pantano_cogumelo_prateleira.png"),
+	"baixo": preload("res://assets/sprites/world/pantano/pantano_chapeu_sino.png"),
+	"alto": preload("res://assets/sprites/world/pantano/pantano_chapeu_sino.png"),
+	"sino": preload("res://assets/sprites/world/pantano/pantano_chapeu_sino.png"),
+	"torto": preload("res://assets/sprites/world/pantano/pantano_chapeu_escuro.png"),
+	"pintado": preload("res://assets/sprites/world/pantano/pantano_chapeu_pintado.png"),
+	"prateleira": preload("res://assets/sprites/world/pantano/pantano_chapeu_escuro.png"),
+}
+const STEM := preload("res://assets/sprites/world/pantano/pantano_caule.png")
+## Cor do caule, para o chapéu e o pé não parecerem de cogumelos diferentes.
+const STEM_TINT := {
+	"chapeu": Color(0.92, 0.9, 0.84),
+	"baixo": Color(0.86, 0.74, 0.52),
+	"alto": Color(0.86, 0.74, 0.52),
+	"sino": Color(0.86, 0.74, 0.52),
+	"torto": Color(0.62, 0.6, 0.58),
+	"pintado": Color(0.9, 0.88, 0.82),
+	"prateleira": Color(0.62, 0.6, 0.58),
 }
 
 @export_range(1, 6) var width_tiles: int = 2
@@ -86,56 +97,48 @@ func _plant_stem() -> void:
 	_stem.visible = true
 	for child in _stem_bits.get_children():
 		child.queue_free()
-	# um caule só, tirado do próprio desenho e esticado até o apoio
-	var piece := AtlasTexture.new()
-	piece.atlas = _art
-	piece.region = _stem_region()
-	var seg := Sprite2D.new()
-	seg.texture = piece
-	var shown := stem_drop + 12.0
-	var stem_scale := Vector2(_base_scale.x, shown / piece.region.size.y)
-	var shown_w := piece.region.size.x * stem_scale.x
-	if shown_w < 14.0 and shown_w > 0.0:
-		stem_scale.x *= 14.0 / shown_w
-	seg.scale = stem_scale
-	seg.position = Vector2(0.0, -8.0 + shown * 0.5)
-	_stem_bits.add_child(seg)
+	# caule pintado, na proporção do desenho. Não estica: o miolo se repete até o apoio.
+	var want_w := clampf(float(width_tiles) * 11.0, 16.0, 28.0)
+	var stem_scale := want_w / float(STEM.get_width())
+	var tint: Color = STEM_TINT.get(art_id, Color.WHITE)
+	var src_h := float(STEM.get_height())
+	var src_w := float(STEM.get_width())
+	# o desenho tem tampo em cima e musgo no pé; o miolo é o que se repete
+	var shaft := Rect2(0.0, src_h * 0.12, src_w, src_h * 0.62)
+	var root := Rect2(0.0, src_h * 0.70, src_w, src_h * 0.30)
+	var shaft_h := shaft.size.y * stem_scale
+	var root_h := root.size.y * stem_scale
+	var y := 2.0
+	var bottom := stem_drop + 4.0
+	var guard := 0
+	while bottom - y > root_h + 8.0 and guard < 40:
+		guard += 1
+		_stem_piece(shaft, stem_scale, tint, y, shaft_h)
+		y += shaft_h - 5.0
+	var left := maxf(12.0, bottom - y)
+	var use := root
+	if left < root_h:
+		var src_left := left / stem_scale
+		use = Rect2(0.0, src_h - src_left, src_w, src_left)
+	_stem_piece(use, stem_scale, tint, y, use.size.y * stem_scale)
 
-## Faixa estreita do caule, sem o chapéu e sem a base larga do pé.
-func _stem_region() -> Rect2:
-	var img := _art.get_image()
-	var w := img.get_width()
-	var h := img.get_height()
-	var best_y := int(float(h) * 0.72)
-	var best_w := w
-	var best_x0 := 0
-	var best_x1 := w - 1
-	for y in range(int(float(h) * 0.55), int(float(h) * 0.88)):
-		var x0 := w
-		var x1 := -1
-		for x in range(w):
-			if img.get_pixel(x, y).a > 0.35:
-				x0 = mini(x0, x)
-				x1 = maxi(x1, x)
-		if x1 < x0:
-			continue
-		var width := x1 - x0 + 1
-		if width < best_w:
-			best_w = width
-			best_y = y
-			best_x0 = x0
-			best_x1 = x1
-	var y0 := clampi(best_y - 2, 0, h - 8)
-	var pad := 2
-	var x0 := maxi(0, best_x0 - pad)
-	var x1 := mini(w - 1, best_x1 + pad)
-	return Rect2(float(x0), float(y0), float(x1 - x0 + 1), float(h - y0))
+func _stem_piece(region: Rect2, stem_scale: float, tint: Color, top: float, piece_h: float) -> void:
+	var atlas := AtlasTexture.new()
+	atlas.atlas = STEM
+	atlas.region = region
+	var seg := Sprite2D.new()
+	seg.texture = atlas
+	seg.scale = Vector2(stem_scale, stem_scale)
+	seg.modulate = tint
+	seg.position = Vector2(0.0, top + piece_h * 0.5)
+	_stem_bits.add_child(seg)
 
 func stem_bottom_y() -> float:
 	if _stem == null or not _stem.visible or _stem_bits == null or _stem_bits.get_child_count() == 0:
 		return global_position.y
 	var last := _stem_bits.get_child(_stem_bits.get_child_count() - 1) as Sprite2D
-	return global_position.y + last.position.y + last.texture.get_height() * last.scale.y * 0.5
+	var tex_h := float(last.texture.get_height())
+	return global_position.y + last.position.y + tex_h * last.scale.y * 0.5
 
 func _drop_below() -> float:
 	var best := 100000.0

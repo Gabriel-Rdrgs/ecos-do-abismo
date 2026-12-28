@@ -94,6 +94,9 @@ func _ai_process(delta: float) -> void:
 	if ai_state == AiState.JUMP:
 		return # o arco segue sozinho
 	velocity.x = 0.0
+	# Depois do Rei, a Margem e o Charco ficam quietos: o sapo não salta.
+	if GameManager.has_flag("pantano_respiracao_parada") and _quiet_room():
+		return
 	if ai_state != AiState.IDLE or target == null:
 		return
 	var to := target.global_position - global_position
@@ -257,6 +260,13 @@ func _on_stunned() -> void:
 
 func _on_stun_ended() -> void:
 	_back_to_idle()
+
+func _quiet_room() -> bool:
+	var scene := get_tree().current_scene
+	if scene == null:
+		return false
+	var file := scene.scene_file_path
+	return file.contains("pantano_01_margem") or file.contains("pantano_02_charco")
 
 func _on_died() -> void:
 	_cancel()

@@ -492,5 +492,6 @@ Ver `docs/05_ai_handoffs/trabalho_paralelo.md`.
 - [x] Playtest 27/12: pogo no Aluno sem spam, pátio de pogo com o Veio, gaiola como prova fechada, luta do Rei e as correções de porta, corrente e ícone
 - [x] Playtest 27/12: porta do Pátio volta à Lagoa, reservatório de Eco aos golpes e gaiola larga com arte própria
 - [x] Pântano: cogumelos com chapéu e caule diferentes, e o pé no chão (27/12; `tests/pantano_rooms_check.gd`)
+- [x] Pântano: caule sem esticar, atalho alto do Pátio, Último Eco acima do veio e as sugestões que faltavam (27/12)
 - [ ] Dev: jogar o Pântano de novo, inclusive o Pátio dos Chapéus e a luta do Rei
-- [ ] `boss_run_check` do Rei. A visão do Pântano continua para depois, com proposta própria
+- [ ] `boss_run_check` do Rei na primeira descida, sem o monta-cargas. A corrida com o atalho mediu 23,9 s. A visão do Pântano continua para depois, com proposta própria

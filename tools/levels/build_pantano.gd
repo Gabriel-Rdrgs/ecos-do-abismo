@@ -91,9 +91,11 @@ func _run() -> void:
 	# a biblioteca afundada: estantes, carteiras e lousas; no alto, a galeria da Primeira da Turma
 	_props([["pantano_estante", 3, 10], ["pantano_estante", 9, 10], ["pantano_lousa", 13, 10, true],
 		["pantano_estante", 24, 23], ["pantano_carteira", 30, 23], ["pantano_estante", 36, 23],
-		["pantano_livros", 42, 23], ["pantano_carteira", 44, 23, true], ["pantano_juncos", 57, 23],
+		["pantano_livros", 42, 23], ["pantano_carteira", 44, 23, true], ["pantano_juncos", 63, 23],
 		["pantano_lousa", 62, 23, true], ["pantano_carteira", 66, 23], ["pantano_livros", 69, 23],
 		["pantano_carteira", 71, 23], ["pantano_juncos", 74, 23, true], ["pantano_cogumelos", 77, 23]])
+	# canto atrás da fonte: só se escuta, sem item e sem luta
+	listening("pantano_fonte_atras", 58, 27)
 	finish_room("pantano_03_academia.tscn", 96)
 
 	# M4. Estufas de Esporos: o cruzamento e a Âncora (na estufa de vidro inteiro, longe da névoa). À esquerda a
@@ -207,6 +209,9 @@ func _run() -> void:
 	_props([["pantano_juncos", 1, 16], ["pantano_livros", 12, 16], ["pantano_cogumelos", 19, 15],
 		["pantano_juncos", 36, 15, true], ["pantano_cogumelos", 62, 16], ["pantano_juncos", 69, 16, true]])
 	door_right(72, 16, "pantano_10_patio.tscn")
+	# volta alta do Pátio: o atalho chega neste beiral
+	exit_to("ParaPatioAlto", Vector2(cx(72) + 44, fy(-1) - 64), "pantano_10_patio.tscn", "do_patio_alto")
+	entry("do_patio_alto", Vector2(cx(72) + 78, py(-1)), -1)
 	finish_room("pantano_07_lagoa.tscn", 72)
 
 	# M9. Canal Velho: passarelas em zigue-zague (Folhas Soltas no meio), túnel da grade (Cidade Afundada, fechada)
@@ -219,6 +224,7 @@ func _run() -> void:
 	var shard_cell: Vector2i = cells_of("x")[0]
 	echo_shard("LascaDeEco", mx(shard_cell.x), fy(shard_cell.y + 1))
 	listening("pantano_comporta", cells_of("z")[0].x, cells_of("z")[0].y + 1)
+	_place_ivo_na_grade()
 	# casa do canaleiro em volta da Âncora escondida (atrás da parede falsa) e grade da Cidade Afundada (fechada)
 	var k9: Vector2i = cells_of("k")[0]
 	_prop("pantano_casa_canaleiro", k9.x, k9.y + 1, true)
@@ -239,8 +245,21 @@ func _run() -> void:
 	# M10. Pátio dos Chapéus: desafio de pogo. O único Veio de Âmbar da área fica no alto.
 	begin_room("Pantano10Patio", "10_patio.txt")
 	door_left(20, "pantano_07_lagoa.tscn")
+	# porta de um lado só no alto: abre de dentro do Pátio e devolve à Lagoa
+	exit_to("ParaLagoaAlto", Vector2(-44, fy(3) - 64), "pantano_07_lagoa.tscn", "do_patio_alto")
+	entry("do_patio_alto", Vector2(-78, py(3)), 1)
+	var patio_door := room.get_node_or_null("PortaTrancada1")
+	if patio_door != null:
+		patio_door.set("open_side", 1)
+		patio_door.set("swamp_look", true)
+		patio_door.queue_redraw()
+	last_echo("pantano_patio", 1)
 	_props([["pantano_cogumelos", 2, 20], ["pantano_juncos", 26, 20, true], ["pantano_livros", 20, 3]])
 	lore_stone("pantano_patio", mx(3), fy(20))
+	var vista := Node.new()
+	vista.name = "VistaDoVeio"
+	vista.set_script(load("res://scripts/world/pantano_patio_vista.gd"))
+	own(vista, room)
 	finish_room("pantano_10_patio.tscn", 28)
 
 	# M8. Trono dos Esporos: arena do Rei dos Esporos (chefe). Antessala curta, portão da arena nas col. 52–53,
@@ -365,6 +384,9 @@ func finish_room(file: String, w: int) -> void:
 	# o Canal é fundo; sem este corte o retângulo da câmera entra na sala 1 das Ruínas
 	if file == "pantano_09_canal.tscn":
 		room.set_meta("map_trim_y", Vector2(0, 280))
+	# o segundo lance sobe o retângulo do Pátio; sem este corte ele entra na Academia no mapa
+	if file == "pantano_10_patio.tscn":
+		room.set_meta("map_trim_y", Vector2(224, 0))
 	var spores := CPUParticles2D.new()
 	spores.name = "Esporos"
 	spores.set_script(load("res://scripts/world/pantano_spores.gd"))
@@ -672,12 +694,29 @@ func _primeira_prize(prize_c: int) -> void:
 	drop.set("owned_flag", "licao_decorada")
 	drop.set("appear_delay", 3.0)
 
+## Depois do caderno, o Ivo espera na grade do Canal.
+func _place_ivo_na_grade() -> void:
+	if not ResourceLoader.exists("res://scenes/npc/ivo.tscn"):
+		return
+	var ivo := inst("res://scenes/npc/ivo.tscn", room, "Ivo", Vector2(mx(-3), fy(28)))
+	ivo.set("face_left", true)
+	_ivo_lugar(ivo, true)
+
+func _ivo_lugar(ivo: Node, na_grade: bool) -> void:
+	var lugar := Node.new()
+	lugar.name = "Lugar"
+	lugar.set_script(load("res://scripts/world/pantano_ivo_lugar.gd"))
+	lugar.set("na_grade", na_grade)
+	ivo.add_child(lugar)
+	lugar.owner = room
+
 ## Ivo na sala de aula (letra i) e o caderno no túnel do Canal (letra c), só com Pulo Duplo.
 func _place_ivo() -> void:
 	var seats := cells_of("i")
 	if not seats.is_empty() and ResourceLoader.exists("res://scenes/npc/ivo.tscn"):
 		var c: Vector2i = seats[0]
-		inst("res://scenes/npc/ivo.tscn", room, "Ivo", Vector2(mx(c.x), fy(c.y + 1)))
+		var ivo := inst("res://scenes/npc/ivo.tscn", room, "Ivo", Vector2(mx(c.x), fy(c.y + 1)))
+		_ivo_lugar(ivo, false)
 		marks.erase("i")
 	var books := cells_of("c")
 	if not books.is_empty():

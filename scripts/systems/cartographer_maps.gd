@@ -81,6 +81,7 @@ const MAPS: Dictionary = {
 			{"scene": "res://scenes/world/pantano/pantano_04_estufas.tscn", "at": Vector2(46, 4), "text": "Uma estufa ainda tem vidro inteiro.\nDescansei ali até o chiado passar."},
 			{"scene": "res://scenes/world/pantano/pantano_07_lagoa.tscn", "at": Vector2(14, 4), "text": "Os sapos pulam o lodo.\nEu parei antes do canal."},
 			{"scene": "res://scenes/world/pantano/pantano_09_canal.tscn", "at": Vector2(1, 28), "text": "A grade não é o único vão.\nO túnel fica acima do fundo.", "requires_ability": "pulo_duplo"},
+			{"scene": "res://scenes/world/pantano/pantano_10_patio.tscn", "at": Vector2(8, 2), "text": "O âmbar fica onde o chão acaba.", "requires": "pantano_viu_veio_patio"},
 		],
 	},
 }

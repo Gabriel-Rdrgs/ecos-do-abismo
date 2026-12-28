@@ -106,7 +106,25 @@ func stop() -> void:
 
 ## Com o Rei morto, o leito do brejo baixa. O silêncio é o que muda na volta.
 func _quiet_after_king() -> void:
-	AudioManager.set_bed_volume(-12.0)
+	var scene := get_tree().current_scene
+	var file := scene.scene_file_path.get_file() if scene != null else ""
+	# a Margem e o Charco ficam mais quietos que o resto: o jogador ouve o que desligou
+	var start := file.contains("margem") or file.contains("charco")
+	AudioManager.set_bed_volume(-20.0 if start else -12.0)
+	if start:
+		_silence_margem_stone()
+
+## O livro de pedra da Margem para de chiar depois do Rei. A lápide da entrada perde o pulso.
+func _silence_margem_stone() -> void:
+	var scene := get_tree().current_scene
+	if scene == null or not scene.scene_file_path.contains("margem"):
+		return
+	var stone := scene.get_node_or_null("Decor/Lapide_pantano_margem")
+	if stone == null:
+		return
+	var rune := stone.get_node_or_null("Rune") as CanvasItem
+	if rune != null:
+		rune.modulate.a = 0.05
 
 ## O relógio da sala (o primeiro do grupo), ou null fora do Pântano.
 static func of(node: Node) -> PantanoBreath:
