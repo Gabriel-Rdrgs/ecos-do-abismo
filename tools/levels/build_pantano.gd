@@ -622,7 +622,7 @@ func _place_cage() -> void:
 	cage.set_script(load("res://scripts/world/pantano_cage.gd"))
 	cage.position = Vector2(mx(48), fy(18))
 	own(cage, room)
-	cage.set("left_x", cx(34))
+	cage.set("left_x", cx(36))
 	cage.set("right_x", cx(62))
 	cage.set("floor_y", fy(18))
 	cage.set("bar_height", fy(18) - fy(0) + 16.0)

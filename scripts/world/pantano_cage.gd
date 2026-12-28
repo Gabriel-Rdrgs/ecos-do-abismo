@@ -1,9 +1,11 @@
 extends BellChallenge
 class_name PantanoCage
 
-## Gaiola de desafio do Pântano: o jogador aperta E no selo, as raízes fecham o chão largo
-## e vêm ondas com os bichos da escola. Andar por cima não começa a prova.
-## Morreu ou saiu: a gaiola volta. Vencida, não fecha de novo.
+## Gaiola de desafio do Pântano (estilo salas fechadas de Hollow Knight):
+## - O jogador aperta E no selo no chão (integrado à grama, sem caixa de fundo).
+## - As raízes brotam do chão firme (nunca flutuando sobre o poço), a música de batalha começa na hora
+##   e surgem 5 ondas em ritmo contínuo — começando com 1 inimigo e combinando duplas/trios da escola.
+## - Morreu ou saiu: a gaiola volta e a música ambiente retorna. Vencida: 400 de Eco e não fecha de novo.
 
 const SAPO := "res://scenes/enemy/pantano_sapo.tscn"
 const FUNGO := "res://scenes/enemy/pantano_fungo.tscn"
@@ -11,10 +13,11 @@ const ALUNO := "res://scenes/enemy/pantano_aluno.tscn"
 const LIBELULA := "res://scenes/enemy/pantano_libelula.tscn"
 const FOLHAS := "res://scenes/enemy/pantano_folhas.tscn"
 const WAVES_PANTANO := [
-	[[SAPO, "g", 0], [FUNGO, "g", 2]],
-	[[FOLHAS, "g", 1], [LIBELULA, "a", 0]],
-	[[ALUNO, "g", 3], [SAPO, "g", 0], [LIBELULA, "a", 2]],
-	[[ALUNO, "g", 1], [FUNGO, "g", 2], [FOLHAS, "g", 3], [LIBELULA, "a", 1]],
+	[[SAPO, "g", 1]], # Onda 1: abertura solo limpa
+	[[FUNGO, "g", 3], [LIBELULA, "a", 0]], # Onda 2: combo zona (cuspe) + ar (mergulho)
+	[[SAPO, "g", 0], [FOLHAS, "g", 2]], # Onda 3: combo língua + enxame aéreo
+	[[ALUNO, "g", 2], [FUNGO, "g", 0]], # Onda 4: combo duelo de parry + pressão à distância
+	[[ALUNO, "g", 3], [LIBELULA, "a", 1], [SAPO, "g", 0]], # Onda 5: clímax da escola
 ]
 const SEAL := "res://assets/sprites/world/pantano/pantano_gaiola_selo.png"
 const ROOT := "res://assets/sprites/world/pantano/pantano_gaiola_raiz.png"
@@ -27,12 +30,13 @@ const ROOT := "res://assets/sprites/world/pantano/pantano_gaiola_raiz.png"
 var _bars: Array[StaticBody2D] = []
 var _near: bool = false
 var _prompt: WorldPrompt
+var _wisp: CPUParticles2D
 
 func _init() -> void:
 	flag = "pantano_gaiola_vencida"
 	reward = 400
-	first_delay = 1.2
-	wave_gap = 1.5
+	first_delay = 0.55
+	wave_gap = 0.75
 
 func _ready() -> void:
 	super._ready()
@@ -40,13 +44,17 @@ func _ready() -> void:
 	seal.name = "Selo"
 	seal.texture = load(SEAL)
 	seal.centered = true
-	seal.offset = Vector2(0, -seal.texture.get_height() / 2.0)
-	seal.scale = Vector2(0.55, 0.55)
+	# Encaixa rente na grama (+4 px abaixo da linha do chão)
+	seal.offset = Vector2(0, -seal.texture.get_height() / 2.0 + 4.0)
+	seal.scale = Vector2(0.62, 0.62)
+	seal.z_index = -1
 	if is_done():
 		seal.modulate = Color(0.55, 0.5, 0.42)
 	add_child(seal)
 	if is_done():
 		return
+	_wisp = _make_seal_wisp()
+	add_child(_wisp)
 	var touch := Area2D.new()
 	touch.name = "Toque"
 	touch.collision_layer = 0
@@ -68,7 +76,7 @@ func _ready() -> void:
 			_near = false
 			_show_prompt(false))
 	_prompt = (load("res://scenes/world/world_prompt.tscn") as PackedScene).instantiate()
-	_prompt.position = Vector2(0, -78)
+	_prompt.position = Vector2(0, -70)
 	add_child(_prompt)
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -89,9 +97,12 @@ func _wave_sound(_volume: float) -> void:
 	AudioManager.play(&"pantano_fungo_aviso", global_position, -4.0)
 
 func _announce() -> void:
-	GameFeel.shake(5.0, 0.4)
+	GameFeel.shake(5.5, 0.45)
 	AreaTitle.show_title(self, "A sala fecha", "os alunos voltam para a prova")
+	if _wisp != null:
+		_wisp.emitting = false
 	_set_bars(true)
+	AudioManager.play_music(&"rei_esporos_1")
 
 func _spawn(scene_path: String, pos: Vector2, values: Dictionary = {}) -> Node:
 	var enemy := super._spawn(scene_path, pos, values)
@@ -112,6 +123,7 @@ func _on_leaf_died(group: Node) -> void:
 
 func _finish() -> void:
 	_set_bars(false)
+	AudioManager.play_music(&"pantano")
 	super._finish()
 	var seal := get_node_or_null("Selo") as Sprite2D
 	if seal != null:
@@ -120,6 +132,7 @@ func _finish() -> void:
 func _exit_tree() -> void:
 	if running:
 		_set_bars(false)
+		AudioManager.play_music(&"pantano")
 
 func _show_prompt(on: bool) -> void:
 	if _prompt == null:
@@ -134,8 +147,22 @@ func _set_bars(on: bool) -> void:
 		_bars.append(_bar(left_x))
 		_bars.append(_bar(right_x))
 	for bar in _bars:
-		bar.visible = on
 		bar.set_collision_layer_value(5, on)
+		var vis := bar.get_node_or_null("Raiz") as Sprite2D
+		if on:
+			bar.visible = true
+			_root_dust(bar.global_position)
+			if vis != null:
+				var target_y := float(vis.get_meta("target_sy"))
+				vis.scale.y = 0.05
+				vis.create_tween().tween_property(vis, "scale:y", target_y, 0.35).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+		else:
+			if vis != null and bar.is_inside_tree():
+				var tw := vis.create_tween()
+				tw.tween_property(vis, "scale:y", 0.02, 0.3).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+				tw.tween_callback(func() -> void: if is_instance_valid(bar): bar.visible = false)
+			else:
+				bar.visible = false
 
 func _bar(x: float) -> StaticBody2D:
 	var bar := StaticBody2D.new()
@@ -148,12 +175,56 @@ func _bar(x: float) -> StaticBody2D:
 	shape.position = Vector2(0, -bar_height * 0.5)
 	bar.add_child(shape)
 	var vis := Sprite2D.new()
+	vis.name = "Raiz"
 	vis.texture = load(ROOT)
 	vis.centered = true
 	vis.offset = Vector2(0, -vis.texture.get_height() / 2.0)
-	var tall := bar_height / (vis.texture.get_height() * 0.5)
-	vis.scale = Vector2(0.42, tall * 0.5)
+	var target_sy := (bar_height + 24.0) / float(vis.texture.get_height())
+	vis.scale = Vector2(0.36, target_sy)
+	vis.set_meta("target_sy", target_sy)
+	vis.modulate = Color(0.84, 0.88, 0.82, 1.0)
+	vis.z_index = -1
 	bar.add_child(vis)
 	get_parent().add_child(bar)
-	bar.global_position = Vector2(x, floor_y)
+	# Enterra a base 20 px no chão firme para nunca parecer cortada ou flutuando
+	bar.global_position = Vector2(x, floor_y + 20.0)
 	return bar
+
+func _make_seal_wisp() -> CPUParticles2D:
+	var p := CPUParticles2D.new()
+	p.position = Vector2(0, -10)
+	p.z_index = 1
+	p.amount = 8
+	p.lifetime = 1.6
+	p.direction = Vector2.UP
+	p.spread = 22.0
+	p.initial_velocity_min = 12.0
+	p.initial_velocity_max = 28.0
+	p.gravity = Vector2(0, -6)
+	p.scale_amount_min = 1.8
+	p.scale_amount_max = 3.2
+	p.color = Color(0.35, 0.92, 0.84, 0.55)
+	return p
+
+func _root_dust(at: Vector2) -> void:
+	if not is_inside_tree():
+		return
+	var p := CPUParticles2D.new()
+	p.top_level = true
+	p.global_position = Vector2(at.x, floor_y - 4.0)
+	p.z_index = 4
+	p.one_shot = true
+	p.explosiveness = 0.9
+	p.amount = 18
+	p.lifetime = 0.65
+	p.direction = Vector2.UP
+	p.spread = 65.0
+	p.initial_velocity_min = 45.0
+	p.initial_velocity_max = 125.0
+	p.gravity = Vector2(0, 180)
+	p.scale_amount_min = 2.0
+	p.scale_amount_max = 4.5
+	p.color = Color(0.45, 0.52, 0.36, 0.85)
+	get_parent().add_child(p)
+	p.emitting = true
+	get_tree().create_timer(0.8, false).timeout.connect(func() -> void: if is_instance_valid(p): p.queue_free())
