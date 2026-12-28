@@ -307,8 +307,9 @@ Checklist de cada sala (diretrizes 11.1): **Papel** · **Queda** (quem cai volta
   da chaminé. O alto continua pedindo a Garra. O **poço** no chão (col. 30–33) → M6; à esquerda, a **névoa**
   (col. 3–28, bocas nas col. 7 e 18) com duas **floreiras de 2** para esperar (col. 10–11 e 22–23) e o **Fungo** no chão
   (col. 16), que cospe mais dentro dela. Porta da esquerda → M5.
-- **Gaiola de desafio** (opcional, col. 39, chão 18): pisar no círculo fecha as raízes. Três ondas de Sapo, Fungo, Aluno
-  e Libélula. No fim, 400 de Eco, uma vez. Fica longe da Âncora e não tranca o caminho do Rei.
+- **Gaiola de desafio** (opcional, selo na col. 48, chão 18): E no selo fecha as raízes da col. 34 à 62, do poço até
+  antes da Âncora. Quatro ondas com Sapo, Fungo, Folhas, Libélula e Aluno. No fim, 400 de Eco, uma vez. Andar pelo
+  chão não começa a prova.
 - **A chaminé lisa:** col. 56–59, paredes lisas (`L`); no alto, a passagem (chão −10) → Vale (porta do contrato, fechada
   até o merge). **No meio da chaminé**, um nicho na parede da esquerda (col. 52–55, linhas −5 e −4) com o **Último Eco 2**:
   só com a Garra.
@@ -651,8 +652,8 @@ Gc.x..................................######
 | **Lasca de Eco** (a única) | M9, túnel da grade | Pulo Duplo | arma |
 | Memória Lição Decorada | M3, galeria da biblioteca | a elite | build |
 | Veio de Âmbar | M5, cripta | descer | cura |
-| Reservatório de Eco (320) | M2, beiral dos anéis | Pulo Duplo | Eco |
-| Reservatório de Eco (320) | M5, quarto do alto | Pulo Duplo | Eco |
+| Reservatório de Eco (320, aos golpes) | M2, beiral dos anéis | Pulo Duplo | Eco |
+| Reservatório de Eco (320, aos golpes) | M5, quarto do alto | Pulo Duplo | Eco |
 | Gaiola de desafio (400 de Eco) | M4, chão das estufas | opcional | Eco |
 | Vagante perdido (5º de 12) | M5, armário do dormitório | ouvir as batidas | história |
 | Âncora escondida | M9, casa do canaleiro | achar | mundo |

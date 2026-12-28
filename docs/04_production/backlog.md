@@ -490,5 +490,6 @@ Ver `docs/05_ai_handoffs/trabalho_paralelo.md`.
 - [x] Pântano: as sugestões novas entraram, e a galeria da Primeira pede o Pulo Duplo (`sugestoes_pantano.md`)
 - [x] Playtest 27/12: chaminé alcançável, Fungo cospe de cima, reservatório de Eco, Aluno sem pogo, gaiola nas Estufas e as 8 sugestões (`notas_playtest_pantano.md`)
 - [x] Playtest 27/12: pogo no Aluno sem spam, pátio de pogo com o Veio, gaiola como prova fechada, luta do Rei e as correções de porta, corrente e ícone
+- [x] Playtest 27/12: porta do Pátio volta à Lagoa, reservatório de Eco aos golpes e gaiola larga com arte própria
 - [ ] Dev: jogar o Pântano de novo, inclusive o Pátio dos Chapéus e a luta do Rei
 - [ ] `boss_run_check` do Rei. A visão do Pântano continua para depois, com proposta própria

@@ -27,3 +27,7 @@ O desenvolvedor pediu em 27/12 para aplicar estes pontos. O que entrou está mar
 
 16. **Pogo, gaiola e sala de chapéus.** Feito: pogo no Aluno sem spam, gaiola com quatro ondas e raiz seca, Pátio dos Chapéus na Lagoa com o Veio de Âmbar no alto.
 17. **Porta, correntes, ícone, Rei e Canal.** Feito: porta de raiz na cripta, correntes até o teto, ícone sem fundo preto, ritual do Rei que se corta, lápide no fundo do Canal.
+
+## 27/12/2026, quarto pedido
+
+18. **Pátio, cofre e gaiola.** Feito: a porta do Pátio volta à Lagoa; o reservatório solta Eco aos golpes e tem arte própria; a gaiola ficou larga, com selo e raízes próprios, e mistura os bichos da escola.

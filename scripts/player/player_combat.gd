@@ -493,7 +493,11 @@ func _pogo(target: Area2D) -> void:
     if _pogo_used or weapon.pogo_velocity >= 0.0:
         return
     _pogo_used = true
-    player.velocity.y = weapon.pogo_velocity
+    var host := target.owner if target.owner != null else target.get_parent()
+    var bounce_vel := weapon.pogo_velocity
+    if host != null and host.has_method("pogo_bounce_velocity"):
+        bounce_vel = minf(bounce_vel, float(host.call("pogo_bounce_velocity")))
+    player.velocity.y = bounce_vel
     player.can_dash = true
     (player as Player).jump.end_jump() # soltar o espaço não corta o quique
 
@@ -503,9 +507,13 @@ func _pogo(target: Area2D) -> void:
     var repeated := is_enemy and target.get_instance_id() == _last_pogo_enemy
     if is_enemy:
         _last_pogo_enemy = target.get_instance_id()
-    var ratio := pogo_enemy_refund if is_enemy else pogo_obstacle_refund
-    var refund := CombatCalculator.calculate_pogo_refund(
-        weapon.stamina_cost, precise, ratio, repeated)
+    var refund := 0.0
+    if host != null and host.has_method("pogo_stamina_refund"):
+        refund = weapon.stamina_cost * float(host.call("pogo_stamina_refund"))
+    else:
+        var ratio := pogo_enemy_refund if is_enemy else pogo_obstacle_refund
+        refund = CombatCalculator.calculate_pogo_refund(
+            weapon.stamina_cost, precise, ratio, repeated)
     if refund > 0.0:
         player._set_stamina(player.current_stamina + refund)
     pogo_bounced.emit(player.global_position + DOWN_OFFSET, precise)

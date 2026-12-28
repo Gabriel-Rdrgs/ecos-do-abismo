@@ -2,6 +2,19 @@
 
 ## [Unreleased]
 
+### Pântano: ritmo e diversão estilo Ermos Fúngicos (28/12)
+- **Chapéus de cogumelo como brinquedo elástico (`PantanoCap` + `PlayerCombat`):** quicar no chapéu agora dá **super-quique (`-490`)**, devolve **100% da stamina do golpe**, reseta dash/pulo duplo e solta uma explosão de esporos luminosos com esmaga-e-estica. Um chapéu antecipado entrou sobre o lodo do meio do **Charco (M2)** para o jogador descobrir a diversão do quique logo no começo da área.
+- **Fim do acúmulo superficial de inimigos (M2, M6, M7, M10):** removidos os amontoados que misturavam 3–4 inimigos no mesmo trecho (`f.s` no Charco, Fungo duplicado lado a lado e Sapo colado na cova no Brejo, Sapo ao lado do Cálamo e Libélula sobreposta às pedras na Lagoa, Libélula inferior no Pátio). O canto do Cálamo na Lagoa agora é um oásis pacífico.
+- **Reação pós-chefe (estilo Vila dos Louva-a-Deus):** depois de derrotar o Rei dos Esporos (`pantano_respiracao_parada`), os **Alunos Enlouquecidos** deixam de atacar à vista e continuam lendo em paz — só duelam se forem golpeados primeiro.
+- **Promessa visível no Pátio dos Chapéus (M10):** brilho dourado de partículas (`BrilhoDoVeio`) descendo do alto para mostrar a promessa do Veio de Âmbar já da entrada.
+- **Testes:** `pantano_rooms_check`, `pantano_enemies_check`, `pantano_rei_check` e `pogo_stamina_check`.
+
+### Pântano: a porta do Pátio, o cofre e a prova larga (27/12)
+- A porta da esquerda do Pátio dos Chapéus volta para a Lagoa. Antes ela abria o Brejo, e a sala dos dois chapéus parecia a continuação.
+- O reservatório de Eco é um cofre: cada golpe solta uma parte, e o último abre o resto. A arte é própria.
+- A gaiola das Estufas tem selo e raízes próprios. E começa a prova. As raízes fecham do poço até antes da Âncora, e as ondas misturam Sapo, Fungo, Folhas, Libélula e Aluno.
+- Testes: `pantano_rooms_check` e `world_map_check`.
+
 ### Pântano: pogo, prova fechada e a aula do Rei (27/12)
 - O pogo volta a quicar no Aluno uma vez. O segundo seguido não quica, e ele responde com a estocada. A vida dele subiu de 160 para 220. O dano continua o da F2.
 - A gaiola das Estufas fecha a sala, traz quatro ondas e, vencida, deixa a raiz seca no chão. O Ivo comenta se o jogador venceu.

@@ -58,6 +58,8 @@ var _spell_cd: float = 0.0
 var _spell_fired: bool = false
 ## Depois de um pogo, o chapéu do golpe não quica de novo por um instante. O dano continua.
 var _pogo_lock: float = 0.0
+## Após a queda do Rei (pantano_respiracao_parada), os Alunos deixam de atacar à vista até serem provocados.
+var _provoked: bool = false
 
 func _ready() -> void:
 	super._ready()
@@ -80,12 +82,15 @@ func _ready() -> void:
 		visual.call("setup", self)
 	_on_facing_changed()
 
+func _is_peaceful() -> bool:
+	return not _provoked and GameManager.has_flag(PantanoBreath.STOP_FLAG)
+
 func _ai_process(delta: float) -> void:
 	_spell_cd = maxf(_spell_cd - delta, 0.0)
 	_pogo_lock = maxf(_pogo_lock - delta, 0.0)
 	match ai_state:
 		AiState.WALK:
-			if target != null:
+			if target != null and not _is_peaceful():
 				_set_state(AiState.CHASE)
 				return
 			if _blocked(_walk_dir) or absf(global_position.x + _walk_dir * 4.0 - _home.x) > leash:
@@ -237,6 +242,9 @@ func _apply_knockback(source_position: Vector2) -> void:
 		super._apply_knockback(source_position)
 
 func _on_damaged(source_position: Vector2) -> void:
+	_provoked = true
+	if target == null:
+		target = GameManager.current_player()
 	if ai_state in [AiState.WALK, AiState.CHASE] and source_position != Vector2.INF:
 		set_facing(1 if source_position.x > global_position.x else -1)
 
