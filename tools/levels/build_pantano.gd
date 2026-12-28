@@ -226,29 +226,29 @@ func _run() -> void:
 	room.get_node("ParedeRachada1").set("secret_rect", Rect2i(-5, 29, 4, 4))
 	finish_room("pantano_09_canal.tscn", 32)
 
-	# M10. Pátio dos Chapéus: desafio de pogo. O único Veio de Âmbar da área fica no alto.
+	# M10. Pátio dos Chapéus: desafio de pogo em 3 trechos (sem plataformas de descanso no meio). O único Veio de Âmbar da área fica no alto à esquerda.
 	begin_room("Pantano10Patio", "10_patio.txt")
 	door_left(20, "pantano_07_lagoa.tscn")
-	_props([["pantano_cogumelos", 2, 20], ["pantano_juncos", 26, 20, true], ["pantano_livros", 20, 3]])
+	_props([["pantano_cogumelos", 2, 20], ["pantano_juncos", 46, 15, true], ["pantano_livros", 7, 3]])
 	lore_stone("pantano_patio", mx(3), fy(20))
-	# Brilho suave do Veio de Âmbar descendo do alto (promessa vista já da porta, como nos Ermos Fúngicos)
+	# Brilho suave do Veio de Âmbar descendo do alto à esquerda (promessa vista já da porta, como nos Ermos Fúngicos)
 	var glint := CPUParticles2D.new()
 	glint.name = "BrilhoDoVeio"
-	glint.position = Vector2(mx(22), fy(4))
+	glint.position = Vector2(mx(4), fy(3))
 	glint.emission_shape = CPUParticles2D.EMISSION_SHAPE_RECTANGLE
-	glint.emission_rect_extents = Vector2(64.0, 24.0)
-	glint.amount = 18
-	glint.lifetime = 3.8
-	glint.direction = Vector2(-0.15, 1.0)
-	glint.spread = 18.0
-	glint.initial_velocity_min = 28.0
-	glint.initial_velocity_max = 65.0
-	glint.gravity = Vector2(0.0, 12.0)
+	glint.emission_rect_extents = Vector2(56.0, 20.0)
+	glint.amount = 20
+	glint.lifetime = 4.2
+	glint.direction = Vector2(0.0, 1.0)
+	glint.spread = 16.0
+	glint.initial_velocity_min = 32.0
+	glint.initial_velocity_max = 75.0
+	glint.gravity = Vector2(0.0, 16.0)
 	glint.scale_amount_min = 2.0
-	glint.scale_amount_max = 4.0
-	glint.color = Color(1.0, 0.78, 0.32, 0.65)
+	glint.scale_amount_max = 4.2
+	glint.color = Color(1.0, 0.78, 0.32, 0.70)
 	own(glint, room)
-	finish_room("pantano_10_patio.tscn", 28)
+	finish_room("pantano_10_patio.tscn", 48)
 
 	# M8. Trono dos Esporos: arena do Rei dos Esporos (chefe). Antessala curta, portão da arena nas col. 52–53,
 	#     três galerias a 3 tiles e uma a 6, trono à esquerda. Vencido: respiração para para sempre, Pulo Duplo + Fragmento I.
