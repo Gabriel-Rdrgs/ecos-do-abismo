@@ -730,7 +730,8 @@ func _place_enemies() -> void:
 				folhas.set("page_lore", "pantano_pagina_dormitorio")
 				folhas.set("page_flag", "pantano_pagina_dormitorio")
 
-## Chapéus de cogumelo (`O`): aceitam pogo com qualquer arma sobre o lodo.
+## Chapéus de cogumelo (`O`): aceitam pogo com qualquer arma sobre o lodo e sempre crescem presos
+## em uma parede ou chão firme por um caule orgânico de tamanho variado (nunca flutuando).
 func _place_caps() -> void:
 	var n := 0
 	for run: Array in _runs(cells_of("O")):
@@ -740,9 +741,67 @@ func _place_caps() -> void:
 		var cap := Node2D.new()
 		cap.name = "Chapeu%d" % n
 		cap.set_script(load("res://scripts/world/pantano_cap.gd"))
-		cap.position = Vector2(cx(start.x) + w * 16.0, fy(start.y + 1))
+		var origin := Vector2(cx(start.x) + w * 16.0, fy(start.y + 1))
+		cap.position = origin
 		own(cap, room)
 		cap.set("width_tiles", w)
+		var stem := _cap_stem_anchor(start, w, origin)
+		cap.set("stem_anchor", stem["anchor"])
+		cap.set("stem_normal", stem["normal"])
+
+## Procura a superfície sólida mais próxima (chão/fundo do lodo ou parede lateral) para prender o caule.
+func _cap_stem_anchor(start: Vector2i, w: int, origin: Vector2) -> Dictionary:
+	var best_floor_d := INF
+	var best_floor := Vector2(0.0, 96.0)
+	for dy in range(1, 16):
+		var r := start.y + dy
+		var hit := false
+		for dx in range(w):
+			if _solid(start.x + dx, r):
+				hit = true
+				break
+		if hit:
+			best_floor_d = fy(r) - origin.y
+			best_floor = Vector2(0.0, best_floor_d + 14.0)
+			break
+
+	# Se está pertinho do chão/leito do lodo (até 3 tiles), enraíza direto para baixo
+	if best_floor_d <= 96.0:
+		return {"anchor": best_floor, "normal": Vector2.UP}
+
+	# Para chapéus no alto, procura parede lateral (esquerda/direita) estilo Hollow Knight
+	var best_wall_d := INF
+	var best_wall := Vector2.ZERO
+	var best_wall_n := Vector2.LEFT
+	for r_off: int in [1, 2, 0, 3]:
+		var r: int = start.y + r_off
+		for dx in range(1, 11):
+			var c_r := start.x + w - 1 + dx
+			if _solid(c_r, r):
+				var pt := Vector2(cx(c_r) + 12.0, fy(r) + 16.0) - origin
+				var d := pt.length()
+				if d < best_wall_d:
+					best_wall_d = d
+					best_wall = pt
+					best_wall_n = Vector2.LEFT
+				break
+		for dx in range(1, 11):
+			var c_l := start.x - dx
+			if _solid(c_l, r):
+				var pt := Vector2(cx(c_l + 1) - 12.0, fy(r) + 16.0) - origin
+				var d := pt.length()
+				if d < best_wall_d:
+					best_wall_d = d
+					best_wall = pt
+					best_wall_n = Vector2.RIGHT
+				break
+
+	# Prefere parede quando está próxima (até ~8 tiles e não muito mais longe que o chão)
+	if best_wall_d < INF and (best_wall_d <= best_floor_d * 1.15 or best_floor_d == INF):
+		return {"anchor": best_wall, "normal": best_wall_n}
+	if best_floor_d < INF:
+		return {"anchor": best_floor, "normal": Vector2.UP}
+	return {"anchor": Vector2(0.0, 220.0), "normal": Vector2.UP}
 
 ## Névoa permanente (`:`): cobre a cova da M6 até a marca do Rei (`pantano_respiracao_parada`).
 func _place_pit_mist() -> void:
