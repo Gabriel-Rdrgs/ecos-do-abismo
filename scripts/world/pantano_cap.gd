@@ -56,11 +56,42 @@ func _set_breath_scale(v: float) -> void:
 	if _bounce_tween == null or not _bounce_tween.is_running():
 		_sprite.scale = _base_scale * Vector2(v, v)
 
+## Velocidade vertical do super-quique no chapéu (mais alto que o pogo comum, estilo cogumelos elásticos).
+func pogo_bounce_velocity() -> float:
+	return -490.0
+
+## Devolve 100% da stamina do golpe ao quicar no chapéu para manter o fluxo divertido.
+func pogo_stamina_refund() -> float:
+	return 1.0
+
 func _on_pogo_hit(_amount: int, _source: Vector2) -> void:
 	AudioManager.play(&"pantano_cap", global_position)
+	_spawn_spores()
 	if _bounce_tween != null:
 		_bounce_tween.kill()
+	_sprite.modulate = Color(1.22, 1.32, 1.08, 1.0)
 	_bounce_tween = create_tween()
-	_bounce_tween.tween_property(_sprite, "scale", _base_scale * Vector2(1.22, 0.72), 0.06).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
-	_bounce_tween.tween_property(_sprite, "scale", _base_scale * Vector2(0.92, 1.12), 0.10).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
-	_bounce_tween.tween_property(_sprite, "scale", _base_scale * Vector2(_breath_scale, _breath_scale), 0.12).set_trans(Tween.TRANS_SINE)
+	_bounce_tween.set_parallel(true)
+	_bounce_tween.tween_property(_sprite, "scale", _base_scale * Vector2(1.28, 0.66), 0.05).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	_bounce_tween.tween_property(_sprite, "modulate", Color.WHITE, 0.22)
+	_bounce_tween.chain().tween_property(_sprite, "scale", _base_scale * Vector2(0.88, 1.18), 0.10).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	_bounce_tween.chain().tween_property(_sprite, "scale", _base_scale * Vector2(_breath_scale, _breath_scale), 0.14).set_trans(Tween.TRANS_SINE)
+
+func _spawn_spores() -> void:
+	var burst := CPUParticles2D.new()
+	burst.emitting = true
+	burst.one_shot = true
+	burst.explosiveness = 0.9
+	burst.amount = 14
+	burst.lifetime = 0.55
+	burst.position = Vector2(0.0, -34.0)
+	burst.direction = Vector2(0.0, -1.0)
+	burst.spread = 72.0
+	burst.initial_velocity_min = 45.0
+	burst.initial_velocity_max = 120.0
+	burst.gravity = Vector2(0.0, 90.0)
+	burst.scale_amount_min = 2.0
+	burst.scale_amount_max = 4.0
+	burst.color = Color(0.84, 0.92, 0.56, 0.85)
+	add_child(burst)
+	get_tree().create_timer(0.7).timeout.connect(func() -> void: if is_instance_valid(burst): burst.queue_free())

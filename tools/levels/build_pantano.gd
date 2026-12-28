@@ -231,6 +231,23 @@ func _run() -> void:
 	door_left(20, "pantano_07_lagoa.tscn")
 	_props([["pantano_cogumelos", 2, 20], ["pantano_juncos", 26, 20, true], ["pantano_livros", 20, 3]])
 	lore_stone("pantano_patio", mx(3), fy(20))
+	# Brilho suave do Veio de Âmbar descendo do alto (promessa vista já da porta, como nos Ermos Fúngicos)
+	var glint := CPUParticles2D.new()
+	glint.name = "BrilhoDoVeio"
+	glint.position = Vector2(mx(22), fy(4))
+	glint.emission_shape = CPUParticles2D.EMISSION_SHAPE_RECTANGLE
+	glint.emission_rect_extents = Vector2(64.0, 24.0)
+	glint.amount = 18
+	glint.lifetime = 3.8
+	glint.direction = Vector2(-0.15, 1.0)
+	glint.spread = 18.0
+	glint.initial_velocity_min = 28.0
+	glint.initial_velocity_max = 65.0
+	glint.gravity = Vector2(0.0, 12.0)
+	glint.scale_amount_min = 2.0
+	glint.scale_amount_max = 4.0
+	glint.color = Color(1.0, 0.78, 0.32, 0.65)
+	own(glint, room)
 	finish_room("pantano_10_patio.tscn", 28)
 
 	# M8. Trono dos Esporos: arena do Rei dos Esporos (chefe). Antessala curta, portão da arena nas col. 52–53,

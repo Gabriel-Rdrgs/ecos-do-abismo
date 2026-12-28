@@ -109,6 +109,12 @@ O que os melhores cenários do Hollow Knight fazem, trazido para a escola: o pr�
 7. **O mapa do Cálamo ganha uma nota no Pátio.** Só depois de ver o veio de baixo: "O âmbar fica onde o chão acaba."
 8. **A corrida até o Rei entra no teste de tempo.** A conta existe no layout. Falta medir na sala pronta, com o monta-cargas solto e com a primeira descida.
 
+## O que entrou em 28/12 (ritmo e diversão estilo Ermos Fúngicos)
+1. **Super-quique nos chapéus (`PantanoCap`):** impulso maior (`-490`), 100% da stamina devolvida, explosão de esporos e um chapéu antecipado já no Charco (M2).
+2. **Despoluição de inimigos acumulados:** M2 (Charco), M6 (Brejo), M7 (Lagoa — canto do Cálamo agora pacífico) e M10 (Pátio) ajustados para encontros limpos e bem espaçados, sem amontoar inimigos.
+3. **Alunos em paz depois do Rei (`PantanoAluno`):** vencido o Rei (`pantano_respiracao_parada`), os Alunos não atacam à vista e só duelam se provocados.
+4. **Promessa visível no Pátio (M10):** brilho âmbar descendo do alto (`BrilhoDoVeio`) visível já da entrada.
+
 ## O que eu não faria agora
 - Encher a Academia de inimigo. Ela é o descanso entre o Charco e a Torre.
 - Subir o dano fora da tabela da F2. A área fica difícil com mais encontros, aviso claro e prêmio, não com golpe
