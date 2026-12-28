@@ -19,12 +19,21 @@ var _prev: int = -1
 func _init() -> void:
 	sheet_id = "aluno"
 
+func setup(owner_enemy: EnemyBase) -> void:
+	var a := owner_enemy as PantanoAluno
+	sheet_id = "aluno_livre" if (a != null and a.is_freed) else "aluno"
+	super.setup(owner_enemy)
+
 func _on_state_changed(new_state: int) -> void:
 	_prev = state
 	super._on_state_changed(new_state)
 
 func _pick() -> Array:
 	var a := enemy as PantanoAluno
+	if a != null and a.is_freed:
+		if a.is_studying:
+			return ["study", loop("study", time, 2.5), true]
+		return ["walk", loop("walk", time, 4.2), true]
 	match state:
 		S.TAP1:
 			return ["taps", spread("taps", state_time, a.tap_time), false]
@@ -49,6 +58,8 @@ func _pick() -> Array:
 
 func _draw_effects() -> void:
 	var a := enemy as PantanoAluno
+	if a != null and a.is_freed:
+		return
 	match state:
 		S.TAP1, S.TAP2:
 			# a batida: um pulso teal no estilete

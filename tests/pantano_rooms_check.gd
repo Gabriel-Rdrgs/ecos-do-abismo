@@ -213,6 +213,11 @@ func _run() -> void:
 	pit_mist = current_scene.get_node_or_null("NevoaDaCova")
 	check(pit_mist != null and not bool(pit_mist.get("active")), "M6: com o Rei morto, a névoa da cova some")
 	check(current_scene.get_node_or_null("Items/UltimoEco1") != null, "M6: com o Rei morto, o Último Eco 1 aparece")
+	change_scene_to_file(DIR + "pantano_05_torre.tscn")
+	await wait(0.5)
+	var freed_aluno: Node = current_scene.get_node_or_null("Enemies/Aluno1")
+	check(freed_aluno != null and bool(freed_aluno.get("is_freed")) and str(freed_aluno.get_node("Visual").get("sheet_id")) == "aluno_livre",
+		"M5: com o Rei morto, Aluno perde os cogumelos e usa a folha aluno_livre")
 
 	print("FALHAS: %d" % fails)
 	quit(1 if fails > 0 else 0)

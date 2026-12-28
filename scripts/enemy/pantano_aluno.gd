@@ -58,10 +58,13 @@ var _spell_cd: float = 0.0
 var _spell_fired: bool = false
 ## Depois de um pogo, o chapéu do golpe não quica de novo por um instante. O dano continua.
 var _pogo_lock: float = 0.0
-## Após a queda do Rei (pantano_respiracao_parada), os Alunos deixam de atacar à vista até serem provocados.
-var _provoked: bool = false
+## Após a queda do Rei (pantano_respiracao_parada), os cogumelos caem e o Aluno volta a estudar em paz.
+var is_freed: bool = false
+var is_studying: bool = false
+var _study_timer: float = 3.0
 
 func _ready() -> void:
+	is_freed = GameManager.has_flag(PantanoBreath.STOP_FLAG)
 	super._ready()
 	tier = DifficultyTiers.Tier.F2
 	threat = DifficultyTiers.Threat.COMMON
@@ -78,19 +81,36 @@ func _ready() -> void:
 	detection_area.body_exited.connect(func(b: Node2D) -> void: if b == target: target = null)
 	attack_hitbox.area_entered.connect(_on_attack_area_entered)
 	state_timer.timeout.connect(_on_state_timer_timeout)
+	if is_freed:
+		hurt_box.set_deferred("monitoring", false)
+		hurt_box.set_deferred("monitorable", false)
+		var bar := get_node_or_null("PostureBar") as CanvasItem
+		if bar != null:
+			bar.visible = false
+		_study_timer = randf_range(2.2, 4.2)
 	if visual.has_method("setup"):
 		visual.call("setup", self)
 	_on_facing_changed()
 
-func _is_peaceful() -> bool:
-	return not _provoked and GameManager.has_flag(PantanoBreath.STOP_FLAG)
-
 func _ai_process(delta: float) -> void:
+	if is_freed:
+		_study_timer -= delta
+		if _study_timer <= 0.0:
+			is_studying = not is_studying
+			_study_timer = randf_range(2.6, 4.4) if is_studying else randf_range(2.4, 4.0)
+		if is_studying:
+			_ease_x(0.0, delta)
+		else:
+			if _blocked(_walk_dir) or absf(global_position.x + _walk_dir * 4.0 - _home.x) > leash:
+				_walk_dir = -_walk_dir
+			set_facing(_walk_dir)
+			_ease_x(walk_speed * 0.65 * float(_walk_dir), delta)
+		return
 	_spell_cd = maxf(_spell_cd - delta, 0.0)
 	_pogo_lock = maxf(_pogo_lock - delta, 0.0)
 	match ai_state:
 		AiState.WALK:
-			if target != null and not _is_peaceful():
+			if target != null:
 				_set_state(AiState.CHASE)
 				return
 			if _blocked(_walk_dir) or absf(global_position.x + _walk_dir * 4.0 - _home.x) > leash:
@@ -242,9 +262,6 @@ func _apply_knockback(source_position: Vector2) -> void:
 		super._apply_knockback(source_position)
 
 func _on_damaged(source_position: Vector2) -> void:
-	_provoked = true
-	if target == null:
-		target = GameManager.current_player()
 	if ai_state in [AiState.WALK, AiState.CHASE] and source_position != Vector2.INF:
 		set_facing(1 if source_position.x > global_position.x else -1)
 

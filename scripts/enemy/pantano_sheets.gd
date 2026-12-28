@@ -22,6 +22,12 @@ const DATA := {
 		"base": 134,
 		"rows": {"walk": [0, 4], "taps": [1, 3], "thrust": [2, 2], "reread": [3, 2], "page": [4, 3], "hurt": [5, 2], "stun": [6, 4], "death": [7, 4]},
 	},
+	"aluno_livre": {
+		"texture": "res://assets/sprites/enemy/pantano_aluno_livre_sheet.png",
+		"cell": Vector2(74, 136),
+		"base": 132,
+		"rows": {"walk": [0, 4], "study": [1, 4]},
+	},
 	"folhas": {
 		"texture": "res://assets/sprites/enemy/pantano_folhas_sheet.png",
 		"cell": Vector2(64, 58),
