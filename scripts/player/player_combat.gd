@@ -181,11 +181,15 @@ func setup(
         player.add_child.call_deferred(_impact_glow)
 
 func try_attack() -> void:
-    if not player.can_attack or player.is_dashing:
+    if not player.can_attack:
         return
 
     if player.current_stamina < weapon.stamina_cost:
         return
+
+    # Estilo Hollow Knight: atacar (ou dar pogo) no meio do dash cancela o dash na hora
+    if player.is_dashing:
+        (player as Player).dash.cancel(Input.get_axis("move_left", "move_right"))
 
     player.can_attack = false
     player.is_attacking = true
@@ -338,6 +342,22 @@ func interrupt_heavy() -> void:
     _combo_until = 0
     if was_heavy:
         heavy_interrupted.emit()
+
+## Estilo Hollow Knight: apertar dash no meio de um golpe leve cancela o golpe imediatamente.
+func cancel_light_for_dash() -> void:
+    if not player.is_attacking or is_heavy:
+        return
+    _windup_timer.stop()
+    attack_duration_timer.stop()
+    is_light_windup = false
+    attack_area.monitoring = false
+    player.is_attacking = false
+    if weapon.dash_cancels_recovery:
+        attack_cooldown_timer.stop()
+        player.can_attack = true
+    else:
+        attack_cooldown_timer.wait_time = weapon.recovery
+        attack_cooldown_timer.start()
 
 ## Armadura do preparo: arma com `windup_armor`, no preparo (leve ou pesado), golpe de até armor_max_damage.
 ## O PlayerDefense pergunta antes de empurrar o player.
@@ -498,7 +518,7 @@ func _pogo(target: Area2D) -> void:
     if host != null and host.has_method("pogo_bounce_velocity"):
         bounce_vel = minf(bounce_vel, float(host.call("pogo_bounce_velocity")))
     player.velocity.y = bounce_vel
-    player.can_dash = true
+    (player as Player).dash.restore()
     (player as Player).jump.end_jump() # soltar o espaço não corta o quique
 
     var hit_delay := attack_duration_timer.wait_time - attack_duration_timer.time_left

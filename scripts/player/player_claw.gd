@@ -60,7 +60,7 @@ func kick_velocity() -> float:
 ## direction = o eixo esquerda/direita; can_act = false quando outra coisa trava as ações.
 ## Devolve true se pulou da parede neste quadro (o pulo normal não roda).
 func update(direction: float, can_act: bool) -> bool:
-	if not player.abilities.has(ABILITY) or player.is_on_floor() or player.is_dashing \
+	if not player.abilities.has(ABILITY) or player.is_on_floor() \
 			or player.is_knocked_back or player.is_dead or not can_act:
 		_release(false)
 		return false
@@ -75,9 +75,13 @@ func update(direction: float, can_act: bool) -> bool:
 			player.velocity.x = wall_dir * 30.0 # encostado: continua tocando a parede
 			return false
 	if Input.is_action_just_pressed("jump") and not _coyote_timer.is_stopped():
+		if player.is_dashing:
+			player.dash.cancel(direction)
 		return _wall_jump(wall_dir)
 	if not is_kicking() and dir != 0 and player.is_on_wall() \
 			and int(-signf(player.get_wall_normal().x)) == dir and _touches_smooth(dir):
+		if player.is_dashing:
+			player.dash.cancel(direction)
 		_grab(dir)
 	return false
 

@@ -41,13 +41,16 @@ func update(can_act: bool) -> bool:
 		return false
 	if not player.abilities.has(ABILITY):
 		return false
-	if player.is_dashing or player.claw.is_clinging:
+	if player.claw.is_clinging:
 		return false
 	if not Input.is_action_just_pressed("jump"):
 		return false
 	if player.current_stamina < player.jump_stamina_cost:
 		return false
 
+	# Estilo Hollow Knight: apertar pulo duplo no meio do dash cancela o dash na hora
+	if player.is_dashing:
+		player.dash.cancel(Input.get_axis("move_left", "move_right"))
 	has_air_jump = false
 	player.velocity.y = player.jump_velocity
 	player._set_stamina(player.current_stamina - player.jump_stamina_cost)

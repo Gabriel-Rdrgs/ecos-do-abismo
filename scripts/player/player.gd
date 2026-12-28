@@ -202,13 +202,14 @@ func _ready() -> void:
 	eco_changed.emit(eco)
 
 func _physics_process(delta: float) -> void:
-	if not is_on_floor():
+	if is_dashing:
+		velocity.y = 0.0 # dash reto sem cair (estilo Hollow Knight)
+	elif not is_on_floor():
 		velocity.y += gravity * delta
 	else:
 		if velocity.y > 0:
 			velocity.y = 0
-		if not is_dashing:
-			current_stamina = minf(current_stamina + stamina_recover_rate * memories.modifier(&"stamina_regen") * delta, max_stamina)
+		current_stamina = minf(current_stamina + stamina_recover_rate * memories.modifier(&"stamina_regen") * delta, max_stamina)
 
 	var stamina_rounded := snappedf(current_stamina, 0.5)
 	if stamina_rounded != _prev_stamina:
@@ -253,6 +254,7 @@ func _physics_process(delta: float) -> void:
 		belt.use_selected() # âmbar (cura) ou o consumível escolhido no cinto
 	else:
 		_handle_action_input(direction)
+	dash.update_buffer(delta, direction, not busy)
 
 	charge.update(delta) # Investida: parado carregando, ou correndo em linha reta
 	combat.update_impact(delta) # Técnica Impacto: segurando o golpe pesado no chão

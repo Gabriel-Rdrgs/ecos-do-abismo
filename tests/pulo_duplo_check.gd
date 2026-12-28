@@ -121,6 +121,55 @@ func _run() -> void:
 	await _put_on_floor()
 	check(bool(dj.get("has_air_jump")), "pousar no chão devolve o 2º salto")
 
+	# 8b. Cancelamentos imediatos estilo Hollow Knight (dash ↔ pulo duplo e dash ↔ ataque leve)
+	p.call("_set_stamina", float(p.get("max_stamina")))
+	p.get("dash").call("restore")
+	await _press_jump(4)
+	await _step(8) # no ar
+	Input.action_release("jump")
+	await _step(1)
+	# Dash no ar -> Pulo duplo no meio do dash cancela o dash na hora
+	Input.action_press("move_right")
+	Input.action_press("dash")
+	await _step(2)
+	Input.action_release("dash")
+	check(bool(p.get("is_dashing")), "no ar, dash começa ativo")
+	var dj_before := dj_count
+	Input.action_press("jump")
+	await _step(2)
+	Input.action_release("jump")
+	Input.action_release("move_right")
+	check(not bool(p.get("is_dashing")) and dj_count == dj_before + 1,
+		"pulo duplo no meio do dash cancela o dash imediatamente (dashing=%s, dj=%d)" % [str(p.get("is_dashing")), dj_count])
+
+	# Pulo duplo -> Dash no meio da subida cancela o pulo e sai reto (vy == 0)
+	p.call("_set_stamina", float(p.get("max_stamina")))
+	p.get("dash").call("restore")
+	Input.action_press("move_right")
+	Input.action_press("dash")
+	await _step(2)
+	Input.action_release("dash")
+	Input.action_release("move_right")
+	check(bool(p.get("is_dashing")) and is_equal_approx(float(p.get("velocity").y), 0.0),
+		"dash no meio do pulo duplo cancela a subida e voa reto (dashing=%s, vy=%.1f)" % [str(p.get("is_dashing")), float(p.get("velocity").y)])
+
+	# Dash -> Golpe leve cancela o dash na hora
+	Input.action_press("attack")
+	await _step(2)
+	Input.action_release("attack")
+	check(not bool(p.get("is_dashing")) and bool(p.get("is_attacking")),
+		"ataque no meio do dash cancela o dash imediatamente (dashing=%s, attacking=%s)" % [str(p.get("is_dashing")), str(p.get("is_attacking"))])
+
+	# Golpe leve -> Dash cancela o golpe leve na hora
+	p.call("_set_stamina", float(p.get("max_stamina")))
+	p.get("dash").call("restore")
+	Input.action_press("dash")
+	await _step(2)
+	Input.action_release("dash")
+	check(bool(p.get("is_dashing")) and not bool(p.get("is_attacking")),
+		"dash no meio do golpe leve cancela o golpe imediatamente (dashing=%s, attacking=%s)" % [str(p.get("is_dashing")), str(p.get("is_attacking"))])
+	await _put_on_floor()
+
 	# 9. Persistência no save
 	var gm: Node = root.get_node("GameManager")
 	var sm: Node = root.get_node("SaveManager")

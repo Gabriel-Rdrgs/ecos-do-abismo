@@ -50,8 +50,11 @@ func update(can_act: bool) -> bool:
 	return jumped_now
 
 func _try_jump() -> bool:
-	if player.is_dashing or player.current_stamina < player.jump_stamina_cost:
+	if player.current_stamina < player.jump_stamina_cost:
 		return false
+	# Estilo Hollow Knight: apertar pulo no meio do dash cancela o dash na hora
+	if player.is_dashing:
+		player.dash.cancel(Input.get_axis("move_left", "move_right"))
 	buffer_timer.stop()
 	coyote_timer.stop()
 	player.velocity.y = player.jump_velocity
