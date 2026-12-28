@@ -10,17 +10,32 @@ const STEEL_DARK := Color(0.3, 0.31, 0.34, 1.0)
 const GRIP := Color(0.33, 0.25, 0.18, 1.0)
 const GOLD := Color(0.55, 0.47, 0.3, 1.0)
 
+const ART_PATH := "res://assets/sprites/world/ruinas/ruinas_armas_quebradas.png"
+
+var _sprite: Sprite2D
+
+func _ready() -> void:
+	if ResourceLoader.exists(ART_PATH):
+		var tex := load(ART_PATH) as Texture2D
+		if tex != null:
+			_sprite = Sprite2D.new()
+			_sprite.name = "Sprite"
+			_sprite.texture = tex
+			_sprite.scale = Vector2(0.70, 0.70)
+			_sprite.offset = Vector2(0.0, -tex.get_height() / 2.0 + 6.0)
+			add_child(_sprite)
+			return
+
 func _draw() -> void:
-	# lâmina cravada, inclinada, partida no meio (cabo para cima)
+	if _sprite != null:
+		return
+	# Fallback caso o sprite pintado não exista
 	_blade(Vector2(-46, 0), -0.32, 30.0)
-	# lâmina cravada quase em pé, só o toco
 	_blade(Vector2(38, 0), 0.18, 18.0)
-	# espada caída deitada no chão, partida em dois pedaços
 	draw_line(Vector2(-14, -2), Vector2(14, -3), STEEL, 3.0)
 	draw_line(Vector2(19, -2), Vector2(29, -2), STEEL, 3.0)
 	draw_line(Vector2(-14, -6), Vector2(-14, 2), GOLD, 2.0) # guarda
 	draw_line(Vector2(-22, -2), Vector2(-15, -2), GRIP, 3.0)
-	# escudo rachado, meio deitado
 	var shield := PackedVector2Array([Vector2(52, 0), Vector2(58, -14), Vector2(70, -16), Vector2(74, -4), Vector2(70, 0)])
 	draw_colored_polygon(shield, STEEL_DARK)
 	draw_polyline(shield, STEEL, 1.5)

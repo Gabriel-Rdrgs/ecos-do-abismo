@@ -32,12 +32,15 @@ const RUNE_FLASH := Color(0.86, 0.76, 0.5, 0.9)
 ## Profundidade do desenho da laje para dentro do chão (px).
 const DEPTH := 14.0
 
+const ART_PATH := "res://assets/sprites/world/ruinas/ruinas_piso_selado.png"
+
 var prompt: WorldPrompt
 var _player_on := false
 var _broken := false
 var _rune_color := RUNE
 var _hide_timer: Timer
 var _hurt_box: HurtBox
+var _sprite: Sprite2D
 
 func _ready() -> void:
 	collision_layer = 0
@@ -46,6 +49,17 @@ func _ready() -> void:
 	if required_ability == &"impacto":
 		add_to_group(IMPACT_GROUP)
 	var w := width_tiles * 32.0
+	if ResourceLoader.exists(ART_PATH):
+		var tex := load(ART_PATH) as Texture2D
+		if tex != null:
+			_sprite = Sprite2D.new()
+			_sprite.name = "Sprite"
+			_sprite.texture = tex
+			var sx := (w + 12.0) / float(tex.get_width())
+			_sprite.scale = Vector2(sx, sx)
+			# Alinha o topo da laje rente à linha do chão (y = 0) com leve relevo de 4 px
+			_sprite.position = Vector2(0.0, (tex.get_height() * sx) * 0.5 - 4.0)
+			add_child(_sprite)
 	_add_rect(self, Rect2(-w / 2.0, -40.0, w, 40.0))
 	_hurt_box = HurtBox.new()
 	_hurt_box.name = "HurtBox"
@@ -157,10 +171,14 @@ func _answer(from_hit: bool) -> void:
 	_hide_timer.start(prompt_time)
 	if not from_hit:
 		AudioManager.play(&"hit_stone", global_position, -6.0)
-	_rune_color = RUNE_FLASH
-	queue_redraw()
-	var tw := create_tween()
-	tw.tween_method(_set_rune_color, RUNE_FLASH, RUNE, 0.5)
+	if _sprite != null:
+		_sprite.modulate = Color(1.38, 1.32, 1.15, 1.0)
+		create_tween().tween_property(_sprite, "modulate", Color.WHITE, 0.5)
+	else:
+		_rune_color = RUNE_FLASH
+		queue_redraw()
+		var tw := create_tween()
+		tw.tween_method(_set_rune_color, RUNE_FLASH, RUNE, 0.5)
 
 func _on_hide_timeout() -> void:
 	if not _player_on:
@@ -180,6 +198,8 @@ func _add_rect(area: Area2D, r: Rect2) -> void:
 
 ## Laje de pedra mais escura que o chão, com a borda chanfrada e um círculo de runas entalhadas.
 func _draw() -> void:
+	if _sprite != null:
+		return
 	var w := width_tiles * 32.0
 	var slab := Rect2(-w / 2.0, -2.0, w, DEPTH + 2.0)
 	draw_rect(slab, STONE)

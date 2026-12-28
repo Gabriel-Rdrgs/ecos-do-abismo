@@ -27,11 +27,13 @@ func _ready() -> void:
 	if stem_anchor.length_squared() > 4.0:
 		_stalk = Line2D.new()
 		_stalk.name = "Caule"
-		_stalk.z_index = -1
+		# z_index 0 (mesmo nível do chapéu, adicionado antes do Sprite): fica SEMPRE atrás do chapéu
+		# e SEMPRE na frente do parallax/DecorBack, nunca sumindo quando a câmera sobe/desce.
+		_stalk.z_index = 0
 		_stalk.antialiased = true
 		_stalk.joint_mode = Line2D.LINE_JOINT_ROUND
-		_stalk.begin_cap_mode = Line2D.LINE_CAP_ROUND
-		_stalk.end_cap_mode = Line2D.LINE_CAP_ROUND
+		_stalk.begin_cap_mode = Line2D.LINE_CAP_NONE
+		_stalk.end_cap_mode = Line2D.LINE_CAP_NONE
 		var has_custom := ResourceLoader.exists(STALK_CUSTOM_PATH)
 		_stalk.texture = load(STALK_CUSTOM_PATH) if has_custom else STALK_FALLBACK
 		_stalk.texture_mode = Line2D.LINE_TEXTURE_TILE
@@ -39,9 +41,9 @@ func _ready() -> void:
 		_stalk.default_color = Color.WHITE if has_custom else Color(1.05, 0.98, 0.84, 1.0)
 		_stalk.width = 22.0
 		var wcurve := Curve.new()
-		wcurve.add_point(Vector2(0.0, 0.65))
-		wcurve.add_point(Vector2(0.65, 0.85))
-		wcurve.add_point(Vector2(1.0, 1.25))
+		wcurve.add_point(Vector2(0.0, 0.78))
+		wcurve.add_point(Vector2(0.65, 0.92))
+		wcurve.add_point(Vector2(1.0, 1.18))
 		_stalk.width_curve = wcurve
 		add_child(_stalk)
 		_update_stalk_points()
@@ -117,21 +119,21 @@ func _set_flex(v: float) -> void:
 	_flex = v
 	_update_stalk_points()
 
-## Atualiza os pontos Bézier do caule texturizado (Line2D), saindo da base do chapéu até a parede/chão firme.
+## Atualiza os pontos Bézier do caule texturizado (Line2D), saindo verticalmente de trás do colarinho do chapéu até a parede/chão firme.
 func _update_stalk_points() -> void:
 	if _stalk == null:
 		return
-	var p0 := Vector2(0.0, -6.0)
+	var p0 := Vector2(0.0, -16.0)
 	var p3 := stem_anchor
 	var dist := p0.distance_to(p3)
 	if dist < 4.0:
 		_stalk.clear_points()
 		return
 	var n := stem_normal.normalized() if stem_normal.length_squared() > 0.01 else Vector2.UP
-	var handle := minf(dist * 0.38, 95.0)
-	var sway := sin(global_position.x * 0.03 + global_position.y * 0.02) * minf(dist * 0.10, 14.0)
-	var p1 := p0 + Vector2(sway * 0.35, handle * 0.85 + _flex * 8.0)
-	var p2 := p3 + n * handle + Vector2(-sway * 0.45, _flex * 5.0)
+	var handle := clampf(dist * 0.42, 24.0, 85.0)
+	# Sai estritamente na vertical para continuar o caule pintado de pantano_chapeu.png sem costura
+	var p1 := p0 + Vector2(0.0, handle + _flex * 6.0)
+	var p2 := p3 + n * minf(dist * 0.40, 80.0) + Vector2(0.0, _flex * 4.0)
 
 	const SEGS := 16
 	var pts := PackedVector2Array()
