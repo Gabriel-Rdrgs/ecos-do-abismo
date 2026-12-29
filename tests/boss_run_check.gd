@@ -10,9 +10,10 @@ extends "res://tests/vila_route_check.gd"
 
 const RUI := "res://scenes/world/ruinas/"
 const CAV := "res://scenes/world/cavernas/"
+const PAN := "res://scenes/world/pantano/"
 const MIN_TIME := 13.0 # com o atalho a corrida pode ficar um pouco abaixo (15-20 s jogando)
 const MAX_TIME := 31.0
-const ARENAS := ["ruinas_08_arena.tscn", "vila_04_porao.tscn", "cavernas_07_coracao.tscn", "cavernas_02_mina.tscn", "vale_04_leito.tscn"]
+const ARENAS := ["ruinas_08_arena.tscn", "vila_04_porao.tscn", "cavernas_07_coracao.tscn", "cavernas_02_mina.tscn", "vale_04_leito.tscn", "pantano_08_trono.tscn"]
 ## Só se chega nela com o chefe já vencido (o portão de cristal da K2 se desfaz): não serve à luta.
 const AFTER_BOSS := ["cavernas_03_poco.tscn"]
 const FLAG := "ponte_ancora_colosso"
@@ -107,11 +108,17 @@ func _run() -> void:
 	if had_save:
 		DirAccess.copy_absolute(SAVE, BACKUP)
 	_anchors_away_from_arenas()
+	if OS.get_environment("ONLY_AREA") == "pantano":
+		await _pantano()
+		print("FALHAS: %d" % fails)
+		quit(fails)
+		return
 	await _vale()
 	if OS.get_environment("ONLY_AREA") == "vale":
 		print("FALHAS: %d" % fails)
 		quit(fails)
 		return
+	await _pantano()
 	await _ruinas()
 	await _timed("Vila: Âncora -> Carrasco", VILA + "vila_01_portoes.tscn", VILA_RUN)
 	await _timed("Cavernas: Âncora -> Cristal Vivo", CAV + "cavernas_04_laboratorio.tscn", CRISTAL_RUN)
@@ -126,7 +133,7 @@ func _run() -> void:
 func _anchors_away_from_arenas() -> void:
 	for arena: String in ARENAS:
 		var bad: Array[String] = []
-		for dir: String in [RUI, VILA, CAV, VALE]:
+		for dir: String in [RUI, VILA, CAV, VALE, PAN]:
 			for file: String in DirAccess.get_files_at(dir):
 				if not file.ends_with(".tscn") or AFTER_BOSS.has(file):
 					continue
@@ -137,6 +144,45 @@ func _anchors_away_from_arenas() -> void:
 							bad.append(file)
 				room.free()
 		check(bad.is_empty(), "nenhuma Âncora na sala vizinha de %s %s" % [arena, bad])
+
+## Pântano: corrida da Âncora da M4 até o Trono (M8) com o monta-cargas da M5 já destravado.
+func _pantano() -> void:
+	var gm := root.get_node("GameManager")
+	gm.new_game()
+	gm.call("set_flag", "pantano_monta_cargas_destravado")
+	await _at_anchor(PAN + "pantano_04_estufas.tscn", true)
+	_moving = 0
+	_timing = true
+	_last = p.global_position
+	var ok := await _route("Pântano: Âncora -> Rei", [
+		["walk", 34.1],
+		["hop", "move_left", 18, 25, 29.8, "pula o poço do Brejo"],
+		["walk", 25],
+		["hop", "move_left", 16, 22, 24, "sobe floreira 1"],
+		["walk", 13],
+		["hop", "move_left", 16, 10, 12, "sobe floreira 2"],
+		["exit", "move_left", "pantano_05_torre.tscn"],
+		["walk", 26],
+	])
+	if ok:
+		# Simula o atalho do monta-cargas já destravado e desce até o salão de baixo (chão 24)
+		var lift: Node2D = current_scene.get_node("MontaCargas")
+		current_scene.get_node("PainelDeBaixo").call("use")
+		for _i in 20:
+			await physics_frame
+		for _i in 900:
+			if not bool(lift.get("is_moving")) and int(lift.get("stop")) == 1:
+				break
+			await physics_frame
+		ok = await _route("Pântano: salão -> Trono", [
+			["walk", 16.1],
+			["hop", "move_left", 24, 7, 11.8, "pula o poço da cripta"],
+			["exit", "move_left", "pantano_08_trono.tscn"],
+		])
+	_timing = false
+	var sec := _moving / 60.0
+	check(ok and sec >= 6.0 and sec <= MAX_TIME,
+		"Pântano: Âncora -> Rei dos Esporos em %.1f s (meta <= %.0f s com atalho)" % [sec, MAX_TIME])
 
 func _vale() -> void:
 	var gm := root.get_node("GameManager")

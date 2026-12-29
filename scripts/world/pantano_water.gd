@@ -13,10 +13,49 @@ const SHINE := Color(0.75, 0.82, 0.68, 0.35)
 @export var depth: float = 10.0
 
 var _time: float = 0.0
+var _splash_cd: float = 0.0
+var _was_in_water: bool = false
 
 func _process(delta: float) -> void:
 	_time += delta
+	_splash_cd = maxf(_splash_cd - delta, 0.0)
+	_check_player_splash()
 	queue_redraw()
+
+func _check_player_splash() -> void:
+	var player := GameManager.current_player()
+	if player == null or player.is_dead:
+		_was_in_water = false
+		return
+	var local := to_local(player.global_position + Vector2(0.0, 26.0))
+	var w := width_tiles * TILE
+	var inside := local.x >= 4.0 and local.x <= w - 4.0 and local.y >= -depth - 14.0 and local.y <= 14.0
+	if inside:
+		var moving := absf(player.velocity.x) > 45.0
+		if (not _was_in_water and absf(player.velocity.y) > 40.0) or (moving and _splash_cd <= 0.0):
+			_spawn_splash(Vector2(local.x, -depth * 0.5), 10 if not _was_in_water else 5)
+			_splash_cd = 0.22
+	_was_in_water = inside
+
+func _spawn_splash(at: Vector2, count: int) -> void:
+	var p := CPUParticles2D.new()
+	p.position = at
+	p.z_index = 3
+	p.one_shot = true
+	p.explosiveness = 0.85
+	p.amount = count
+	p.lifetime = 0.35
+	p.direction = Vector2.UP
+	p.spread = 58.0
+	p.initial_velocity_min = 38.0
+	p.initial_velocity_max = 92.0
+	p.gravity = Vector2(0.0, 260.0)
+	p.scale_amount_min = 1.4
+	p.scale_amount_max = 2.6
+	p.color = Color(0.68, 0.78, 0.62, 0.78)
+	add_child(p)
+	p.emitting = true
+	get_tree().create_timer(0.45, false).timeout.connect(func() -> void: if is_instance_valid(p): p.queue_free())
 
 func _draw() -> void:
 	var w := width_tiles * TILE

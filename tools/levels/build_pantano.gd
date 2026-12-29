@@ -56,15 +56,21 @@ func _run() -> void:
 		["pantano_livros", 66, 16, true], ["pantano_juncos", 70, 16], ["pantano_cogumelos", 82, 16],
 		["pantano_juncos", 92, 16, true]])
 	_echo_reservoir("eco_charco_beiral", 44, 10, 320)
+	calamo_paper("pantano", 8, 16) # trilha do Cálamo levando para a Academia (M3)
 	finish_room("pantano_02_charco.tscn", 96)
 
-	# M3. Academia Afundada: o respiro. A fonte (Elowen, etapas 1–2), a biblioteca e a Escuta no banco da fonte.
-	#     Sem névoa e sem inimigo no caminho (a Primeira da Turma fica na galeria, etapa 4).
+	# M3. Academia Afundada: o respiro. A fonte (Elowen, etapas 1–2), o Cálamo (perto da entrada do Pântano),
+	#     a biblioteca e a Escuta no banco da fonte. Sem névoa e sem inimigo no caminho (Primeira na galeria).
 	begin_room("Pantano03Academia", "03_academia.txt")
 	door_left(19, "pantano_04_estufas.tscn")
 	door_right(96, 15, "pantano_02_charco.tscn")
 	_fountain()
 	_primeira_prize(3)
+	calamo_paper("pantano", 86, 15)
+	var calamo := inst("res://scenes/npc/calamo.tscn", room, "Calamo", Vector2(mx(73), fy(23)))
+	calamo.set("area", "pantano")
+	calamo.set("unlock_flag", "calamo_pantano_encontrado")
+	calamo.set("shop_id", "calamo_pantano")
 	var l3: Vector2i = cells_of("l")[0]
 	lore_stone("pantano_academia", mx(l3.x), fy(l3.y + 1))
 	listening("pantano_fonte", cells_of("z")[0].x, cells_of("z")[0].y + 1)
@@ -84,6 +90,9 @@ func _run() -> void:
 		["pantano_livros", 42, 23], ["pantano_carteira", 44, 23, true], ["pantano_juncos", 57, 23],
 		["pantano_lousa", 62, 23, true], ["pantano_carteira", 66, 23], ["pantano_livros", 69, 23],
 		["pantano_carteira", 71, 23], ["pantano_juncos", 74, 23, true], ["pantano_cogumelos", 77, 23]])
+	light_shaft(cx(50), fy(2), fy(23)) # facho de luz caindo sobre a fonte limpa
+	_pantano_light(Vector2(mx(50), fy(21)), Color(0.52, 0.88, 0.92), 0.36, 170.0, 0.06)
+	_pantano_light(Vector2(mx(73), fy(21)), Color(0.95, 0.82, 0.56), 0.30, 140.0, 0.08) # canto acolhedor do Cálamo
 	finish_room("pantano_03_academia.tscn", 96)
 
 	# M4. Estufas de Esporos: o cruzamento e a Âncora (na estufa de vidro inteiro, longe da névoa). À esquerda a
@@ -108,6 +117,8 @@ func _run() -> void:
 	# a estufa de vidro inteiro em volta da Âncora (P2) e floreiras de pedra encostadas na parede
 	var anchor: Vector2i = cells_of("k")[0]
 	_prop("pantano_estufa", anchor.x + 0.5, anchor.y + 1, true)
+	light_shaft(mx(anchor.x), fy(0), fy(anchor.y + 1)) # luz filtrando pelo vidro da estufa na Âncora
+	_pantano_light(Vector2(mx(anchor.x), fy(anchor.y)), Color(0.55, 0.90, 0.92), 0.38, 175.0, 0.06)
 	_place_cage()
 	_prop("pantano_placa", 44, 18, true)
 	_props([["pantano_floreira", 3, 18, true], ["pantano_cogumelos", 12, 18], ["pantano_juncos", 20, 18, true],
@@ -149,6 +160,27 @@ func _run() -> void:
 		["pantano_lousa", 20, 16], ["pantano_livros", 4, 24, true], ["pantano_carteira", 10, 24, true],
 		["pantano_cogumelos", 10, 30], ["pantano_livros", 18, 30, true]])
 	_echo_reservoir("eco_torre_alto", 2, -12, 320)
+	# Luz acolhedora na sala do Ivo e antecipação dramática vazando da porta do Trono do Rei (esquerda, chão 24)
+	var ivo_cells := cells_of("i")
+	if not ivo_cells.is_empty():
+		_pantano_light(Vector2(mx(ivo_cells[0].x), fy(ivo_cells[0].y)), Color(0.95, 0.80, 0.52), 0.32, 145.0, 0.08)
+	_pantano_light(Vector2(cx(1), fy(22)), Color(0.45, 0.92, 0.78), 0.44, 185.0, 0.12)
+	var throne_spores := CPUParticles2D.new()
+	throne_spores.name = "EsporosDaPortaDoTrono"
+	throne_spores.position = Vector2(cx(0), fy(22))
+	throne_spores.emission_shape = CPUParticles2D.EMISSION_SHAPE_RECTANGLE
+	throne_spores.emission_rect_extents = Vector2(18.0, 48.0)
+	throne_spores.amount = 16
+	throne_spores.lifetime = 2.6
+	throne_spores.direction = Vector2(1.0, -0.2)
+	throne_spores.spread = 28.0
+	throne_spores.initial_velocity_min = 18.0
+	throne_spores.initial_velocity_max = 46.0
+	throne_spores.gravity = Vector2(0.0, -6.0)
+	throne_spores.scale_amount_min = 1.8
+	throne_spores.scale_amount_max = 3.6
+	throne_spores.color = Color(0.55, 0.95, 0.78, 0.65)
+	own(throne_spores, room.get_node("Decor"))
 	finish_room("pantano_05_torre.tscn", 32)
 
 	# M6. Brejo Profundo: travessia no ritmo da respiração, dois chapéus de cogumelo (pogo) sobre o lodo largo,
@@ -160,8 +192,6 @@ func _run() -> void:
 		shaft_down(64, 67, 16, "pantano_07_lagoa.tscn", "do_brejo", "da_lagoa", -1)
 	else:
 		_wall(Rect2i(64, 16, 4, 1)) # o poço da Lagoa abre quando a M7 existir
-	# trilha de folhas do Cálamo (M6 -> M7)
-	calamo_paper("pantano", 58, 14)
 	# Último Eco 1 na cova: só aparece depois de vencer o Rei (quando a névoa permanente some)
 	last_echo("pantano_cova", -1)
 	room.get_node("Items/UltimoEco1").set("needs_flag", "pantano_respiracao_parada")
@@ -172,8 +202,8 @@ func _run() -> void:
 		["pantano_juncos", 34, 14, true], ["pantano_juncos", 51, 14], ["pantano_cogumelos", 61, 14]])
 	finish_room("pantano_06_brejo.tscn", 72)
 
-	# M7. Lagoa dos Sapos: a lagoa de lodo com 4 pedras, Cálamo na margem oeste (trilha desde a M6),
-	#     descida para o Canal (M9) e porta esquerda fechando o círculo para a cripta da Torre (M5).
+	# M7. Lagoa dos Sapos: a lagoa de lodo com 4 pedras, descida para o Canal (M9) e porta esquerda
+	#     fechando o círculo para a cripta da Torre (M5).
 	begin_room("Pantano07Lagoa", "07_lagoa.txt")
 	# queda de mão única vinda da M6 (col. 64–67)
 	# o x acompanha a queda da M6 (col. 64–67, centro 2112), para o mapa do mundo encaixar
@@ -186,12 +216,6 @@ func _run() -> void:
 		shaft_down(4, 7, 16, "pantano_09_canal.tscn", "da_lagoa", "do_canal", 1)
 	else:
 		_wall(Rect2i(4, 16, 4, 1))
-	calamo_paper("pantano", 46, 16)
-	var cal_cell: Vector2i = cells_of("C")[0]
-	var calamo := inst("res://scenes/npc/calamo.tscn", room, "Calamo", Vector2(mx(cal_cell.x), fy(cal_cell.y + 1)))
-	calamo.set("area", "pantano")
-	calamo.set("unlock_flag", "calamo_pantano_encontrado")
-	calamo.set("shop_id", "calamo_pantano")
 	# cols. 20 e 36 ficam em cima das pedras (topo na linha 15); o resto, na margem (linha 16)
 	_props([["pantano_juncos", 1, 16], ["pantano_livros", 12, 16], ["pantano_cogumelos", 19, 15],
 		["pantano_juncos", 36, 15, true], ["pantano_cogumelos", 62, 16], ["pantano_juncos", 69, 16, true]])
@@ -247,6 +271,8 @@ func _run() -> void:
 	glint.scale_amount_max = 4.2
 	glint.color = Color(1.0, 0.78, 0.32, 0.70)
 	own(glint, room)
+	light_shaft(mx(4), fy(-5), fy(3))
+	_pantano_light(Vector2(mx(4), fy(2)), Color(1.0, 0.80, 0.38), 0.42, 165.0, 0.08)
 	finish_room("pantano_10_patio.tscn", 48)
 
 	# M8. Trono dos Esporos: arena do Rei dos Esporos (chefe). Antessala curta, portão da arena nas col. 52–53,
@@ -258,6 +284,8 @@ func _run() -> void:
 	# Trono à esquerda (troca para rachado na Fase 2 / após a vitória)
 	var throne := _prop("pantano_trono", 2.5, 12, true)
 	throne.name = "Trono"
+	light_shaft(cx(4), fy(-2), fy(12))
+	_pantano_light(Vector2(cx(4), fy(10)), Color(0.55, 0.94, 0.78), 0.46, 210.0, 0.10)
 	# Portão da arena (col. 52–53, fecha quando a luta começa e abre quando o Rei cai)
 	var gate := StaticBody2D.new()
 	gate.name = "PortaoDaArena"
@@ -580,7 +608,45 @@ func _prop(file: String, c: float, row: int, back := false, sx := 1.0) -> Sprite
 	if back:
 		s.modulate = Color(0.78, 0.82, 0.76)
 	own(s, parent)
+	# Mundo vivo estilo Hollow Knight: juncos e cogumelos balançam ao passar/golpear; pilhas de livros na frente estilhaçam
+	if file == "pantano_juncos" and not back:
+		var rp := Node.new()
+		rp.name = "Reativo"
+		rp.set_script(load("res://scripts/world/reactive_prop.gd"))
+		rp.set("kind", "banner")
+		rp.set("strength", 0.22)
+		rp.set("swing_time", 0.34)
+		own(rp, s)
+	elif file == "pantano_cogumelos":
+		var rp := Node.new()
+		rp.name = "Reativo"
+		rp.set_script(load("res://scripts/world/reactive_prop.gd"))
+		rp.set("kind", "banner")
+		rp.set("strength", 0.14)
+		rp.set("swing_time", 0.28)
+		rp.set("sound", &"pantano_cap")
+		own(rp, s)
+	elif file == "pantano_livros" and not back:
+		var bp := Node.new()
+		bp.name = "Quebravel"
+		bp.set_script(load("res://scripts/world/breakable_prop.gd"))
+		bp.set("material_kind", "wood")
+		bp.set("hits_to_break", 1)
+		bp.set("eco_drop", 1)
+		own(bp, s)
 	return s
+
+## Luz pontual suave do Pântano (reaproveita santuario_warm_light.gd com cintilação leve).
+func _pantano_light(pos: Vector2, col: Color, energy: float, radius: float, flicker := 0.08) -> void:
+	var light := PointLight2D.new()
+	light.name = "LuzPantano%d" % room.get_node("Decor").get_child_count()
+	light.set_script(load("res://scripts/world/santuario_warm_light.gd"))
+	light.position = pos
+	light.color = col
+	light.set("base_energy", energy)
+	light.set("radius", radius)
+	light.set("flicker", flicker)
+	own(light, room.get_node("Decor"))
 
 ## Várias peças: cada item é [arquivo, coluna, linha do chão, (atrás?)]. Os cogumelos ficam sempre atrás e mais
 ## escuros: perto de um Fungo (que também é um cogumelo) não podem parecer outro inimigo.

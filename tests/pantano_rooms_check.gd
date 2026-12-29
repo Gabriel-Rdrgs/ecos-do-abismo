@@ -126,6 +126,7 @@ func _run() -> void:
 	check(biblio != null and str(biblio.get("after_flag")) == "primeira_da_turma_vencida", "M3: a biblioteca muda a Escuta depois da Primeira")
 	var fonte := current_scene.get_node_or_null("Decor/Escuta_pantano_fonte")
 	check(fonte != null and str(fonte.get("after_flag")) == "elowen_agua_parada", "M3: a fonte muda a Escuta depois da água entregue")
+	check(current_scene.has_node("Calamo"), "M3: Cálamo na Academia Afundada (perto da entrada)")
 
 	# --- M6 antes do Rei: chapéus com pogo, névoa da cova ligada e Último Eco 1 escondido ---
 	change_scene_to_file(DIR + "pantano_06_brejo.tscn")
@@ -149,10 +150,9 @@ func _run() -> void:
 	check(int(current_scene.get_node("PortaTrancada1").get("open_side")) == 1, "M5: porta da cripta abre pela direita (M7)")
 	await _check_lift()
 
-	# --- M7 Lagoa e M9 Canal: Cálamo, Lasca de Eco, Âncora escondida e Escuta ---
+	# --- M7 Lagoa e M9 Canal: fecha o círculo, Lasca de Eco, Âncora escondida e Escuta ---
 	change_scene_to_file(DIR + "pantano_07_lagoa.tscn")
 	await wait(0.5)
-	check(current_scene.has_node("Calamo"), "M7: Cálamo na margem oeste")
 	check(current_scene.has_node("Exits/ParaCripta"), "M7: saída para a cripta da M5 (fecha o círculo)")
 	change_scene_to_file(DIR + "pantano_09_canal.tscn")
 	await wait(0.5)

@@ -159,13 +159,15 @@ const VENT_FLOOR_TOP := 14.6
 func _draw() -> void:
 	var w := width_tiles * TILE
 	var h := height_tiles * TILE
-	# as bocas: buracos no chão com lábio de fungo; soltam um fio de névoa mesmo no calmo (sempre visíveis)
+	# as bocas: buracos no chão com lábio de fungo; soltam um fio de névoa enquanto o brejo respira
+	var quiet := GameManager.has_flag(PantanoBreath.STOP_FLAG)
 	for v: int in vents:
 		var x := v * TILE + TILE / 2.0
 		var size := VENT_ART.get_size() / 2.0
 		draw_texture_rect(VENT_ART, Rect2(Vector2(x - size.x / 2.0, -VENT_FLOOR_TOP), size), false)
-		var wisp := 0.15 + 0.1 * sin(_time * 2.0 + v)
-		draw_circle(Vector2(x + sin(_time + v) * 3.0, -10.0), 7.0, Color(FOG_COLOR, wisp))
+		if not quiet:
+			var wisp := 0.15 + 0.1 * sin(_time * 2.0 + v)
+			draw_circle(Vector2(x + sin(_time + v) * 3.0, -10.0), 7.0, Color(FOG_COLOR, wisp))
 	if density <= 0.0:
 		return
 	# a névoa: manchas macias que sobem e descem devagar, mais densas embaixo, com topo irregular

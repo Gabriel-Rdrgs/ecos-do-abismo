@@ -491,5 +491,5 @@ Ver `docs/05_ai_handoffs/trabalho_paralelo.md`.
 - [x] Playtest 27/12: chaminé alcançável, Fungo cospe de cima, reservatório de Eco, Aluno sem pogo, gaiola nas Estufas e as 8 sugestões (`notas_playtest_pantano.md`)
 - [x] Playtest 27/12: pogo no Aluno sem spam, pátio de pogo com o Veio, gaiola como prova fechada, luta do Rei e as correções de porta, corrente e ícone
 - [x] Playtest 27/12: porta do Pátio volta à Lagoa, reservatório de Eco aos golpes e gaiola larga com arte própria
-- [ ] Dev: jogar o Pântano de novo, inclusive o Pátio dos Chapéus e a luta do Rei
-- [ ] `boss_run_check` do Rei. A visão do Pântano continua para depois, com proposta própria
+- [x] Corrida da Âncora da M4 até o Rei no `tests/boss_run_check.gd` (18,1 s com atalho do monta-cargas, 0 falhas — 29/12)
+- [x] Pente-fino final Hollow Knight do Pântano (29/12): névoa pós-Rei limpa em todas as salas (parallax + bocas), Cálamo aproximado para a M3 Academia (trilha desde M2), props reativos/destrutíveis (`ReactiveProp`/`BreakableProp`), iluminação atmosférica (`light_shaft` + `PointLight2D`), esporos/luz na porta do Trono, respingos na água rasa (`PantanoWater`) e prompts dos 3 SFX únicos (`PA-R12`, `PA-AGUA`, `PA-PROP`) em `prompts_pantano_faltando.md`. A visão do Pântano continua para depois, com proposta própria.

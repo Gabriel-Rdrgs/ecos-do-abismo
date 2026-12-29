@@ -11,11 +11,29 @@ Todas as artes do Pântano — incluindo a Libélula do Brejo, o Ivo (`IV1–IV3
 
 ---
 
-## 2. Assets Sonoros — **integrados (26/12)**
+## 2. Assets Sonoros — **3 efeitos únicos para gerar (ElevenLabs Sound Effects)**
 
 Já no jogo: **PA1–PA7**, **M5**, **VN10**, os efeitos **PA-F**, **PA-S**, **PA-U**, **PA-L**, **PA-P**, **PA-R1–R11 e R13**, **PA-B**, e a música **M7** em duas fases.
 
-Falta só a decisão do dev sobre a morte do Rei: usar o som guardado `S3_ability_get_v2_reserva.wav` (e não gerar o PA-R12) ou pedir o PA-R12. Até lá, a morte toca a neve de esporos (PA-R11).
+Faltam gerar apenas estes **3 efeitos únicos** de acabamento (salvar em `assets/source/audio_ia/efeitos/`):
+
+### PA-R12 — Morte do Rei dos Esporos (`PA-R12_rei_morte.wav`)
+* **Onde toca:** na derrota do Rei dos Esporos (M8), quando a respiração do Pântano para para sempre e a coroa cai.
+```text
+Dark fantasy boss defeat sound effect: a giant ancient fungal king exhaling one final deep, hollow sigh that slowly collapses into eerie stillness, followed by a brittle woody crown cracking and settling onto damp stone, with a faint melancholic resonant chime like freed spores drifting like snow. No voices, no music, clean reverb tail. Duration: 3.5 seconds.
+```
+
+### PA-AGUA — Passos e respingos na água rasa (`PA-AGUA_passo.wav`)
+* **Onde toca:** ao correr ou pousar nos trechos de água rasa do Pântano (`PantanoWater`).
+```text
+Subtle 2D platformer footstep splash in shallow mossy swamp water, soft damp water droplets and light ripple, quiet and organic, not loud or cartoonish, clean dry recording for game SFX. Duration: 0.6 seconds.
+```
+
+### PA-PROP — Pilha de livros / folhagem fúngica quebrando (`PA-PROP_quebra.wav`)
+* **Onde toca:** ao golpear pilhas de livros úmidos (`BreakableProp`) espalhadas pela Academia e Estufas.
+```text
+Short tactile 2D metroidvania prop break sound effect: a small stack of damp old parchment books slashed apart by a sword, crisp fluttering paper pages scattering with a soft muffled wooden thud and mossy dust puff. Clean game SFX, no reverb tail. Duration: 0.8 seconds.
+```
 
 ---
 

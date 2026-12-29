@@ -104,9 +104,17 @@ func stop() -> void:
 	phase_changed.emit(phase)
 	_quiet_after_king.call_deferred()
 
-## Com o Rei morto, o leito do brejo baixa. O silêncio é o que muda na volta.
+## Com o Rei morto, o leito do brejo baixa e a névoa espessa do fundo se dissipa em todas as salas.
 func _quiet_after_king() -> void:
 	AudioManager.set_bed_volume(-12.0)
+	var scene := get_tree().current_scene
+	if scene == null:
+		return
+	for node in scene.find_children("*", "Parallax2D", true, false):
+		if node.name == "FogMid":
+			(node as CanvasItem).visible = false
+		elif node.name == "FogBack":
+			(node as CanvasItem).modulate.a = 0.16
 
 ## O relógio da sala (o primeiro do grupo), ou null fora do Pântano.
 static func of(node: Node) -> PantanoBreath:

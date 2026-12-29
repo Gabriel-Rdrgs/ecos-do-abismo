@@ -2,6 +2,16 @@
 
 ## [Unreleased]
 
+### Pântano: pente-fino final estilo Hollow Knight (29/12)
+- **Névoa pós-Rei 100% limpa (`PantanoBreath` + `PantanoMist`):** após derrotar o Rei dos Esporos (`pantano_respiracao_parada`), os fios de névoa das bocas no chão param completamente e as camadas de névoa espessa do parallax (`FogMid` oculto e `FogBack` suavizado) se dissipam em todas as salas do Pântano.
+- **Cálamo mais perto da entrada (M3 Academia):** movido da Lagoa (M7) para o canto leste da Academia Afundada (`col 73`, área segura logo no começo do bioma), com trilha de papéis desde a saída do Charco (`M2`) até a entrada da `M3` (estilo Cornifer).
+- **Mundo vivo (`ReactiveProp` + `BreakableProp` em `build_pantano.gd`):** todos os `pantano_juncos` da frente e `pantano_cogumelos` balançam ao passar/golpear, e as pilhas de `pantano_livros` da frente se desfazem em partículas ao golpear.
+- **Iluminação atmosférica + antecipação do Trono:** fachos de luz (`light_shaft`) e `PointLight2D` na Fonte limpa e no Cálamo (`M3`), na Âncora dentro da estufa (`M4`), no canto do Ivo e na porta do Trono (`M5`, com esporos vazando para o salão), sobre o Trono do Rei (`M8`) e sobre o Veio de Âmbar (`M10`).
+- **Água rasa com respingos (`PantanoWater`):** correr ou pousar na água rasa solta gotículas leves.
+- **Corrida do chefe validada (`tests/boss_run_check.gd`):** adicionada a corrida do Rei dos Esporos (`M4 Âncora → M5 monta-cargas → M8 Trono`, **18,1 s**, meta ≤ 31 s, 0 falhas) e checagem de nenhuma Âncora vizinha à `M8`.
+- **Prompts dos 3 efeitos sonoros únicos:** adicionados `PA-R12` (morte do Rei), `PA-AGUA` (respingos na água rasa) e `PA-PROP` (livros/folhagem quebrando) em `docs/05_ai_handoffs/prompts_pantano_faltando.md`.
+- **Testes:** `pantano_rooms_check` e `ONLY_AREA=pantano boss_run_check` (0 falhas).
+
 ### Pântano: ritmo e diversão estilo Ermos Fúngicos (28/12)
 - **Controle e cancelamento imediato estilo Hollow Knight (`Player`, `PlayerDash`, `PlayerJump`, `PlayerDoubleJump`, `PlayerClaw`, `PlayerCombat`):**
   - **Dash → Pulo / Pulo Duplo / Parede / Golpe leve (e Pogo):** apertar pulo, pulo duplo, agarrar parede lisa ou atacar no meio do dash cancela o dash na hora (`dash.cancel()`), devolve o controle horizontal imediato e executa a nova ação sem esperar a animação acabar.
