@@ -112,6 +112,7 @@ var current_mana: int
 var eco: int = 0
 
 var _prev_stamina: float = -1.0
+var _last_recoil_vx: float = 0.0
 
 var is_attacking: bool = false
 var can_attack: bool = true
@@ -246,6 +247,9 @@ func _physics_process(delta: float) -> void:
 			facing_changed.emit(facing_direction)
 
 	if not is_dashing and not is_knocked_back:
+		if _last_recoil_vx != 0.0 and not is_on_wall():
+			velocity.x -= _last_recoil_vx
+		_last_recoil_vx = 0.0
 		var target_vx := direction * move_speed
 		if amber.is_healing:
 			target_vx *= amber.heal_move_factor # curando: anda bem devagar
@@ -269,7 +273,10 @@ func _physics_process(delta: float) -> void:
 			else:
 				rate = ground_accel if on_floor else air_accel
 			velocity.x = move_toward(velocity.x, target_vx, rate * delta)
-		velocity.x += combat.take_recoil(delta) # acertou no ar: um empurrãozinho para trás
+		_last_recoil_vx = combat.take_recoil(delta) # acertou no ar: empurrãozinho para trás sem acumular
+		velocity.x += _last_recoil_vx
+	else:
+		_last_recoil_vx = 0.0
 
 	# Curando com o âmbar: nenhuma outra ação até terminar (é o risco de se curar).
 	var busy := amber.is_healing or rester.is_resting or transition.is_active or hazard.is_returning \
