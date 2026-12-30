@@ -4,9 +4,12 @@ class_name GolemCrystalShard
 ## Estilhaço de cristal disparado para cima em leque pelo Golem de Cristal (anti-pogo real).
 ## Não aparável; acerta o player acima do Golem e estilhaça ao bater em parede/teto ou expirar.
 
+const TEX_SPARK: Texture2D = preload("res://assets/vfx/vfx_faisca_pintada.png")
+
 @export var speed: float = 460.0
 @export var damage: int = 55
 @export var lifetime: float = 0.75
+@export var tint: Color = Color(1.0, 0.52, 0.22, 0.96)
 
 var direction: Vector2 = Vector2.UP
 var _age: float = 0.0
@@ -37,15 +40,12 @@ func _physics_process(delta: float) -> void:
 	queue_redraw()
 
 func _draw() -> void:
-	# Estilhaço cristalino afiado laranja/avermelhado (aviso não aparável).
-	var pts := PackedVector2Array([
-		Vector2(14, 0),
-		Vector2(0, -6),
-		Vector2(-10, 0),
-		Vector2(0, 6),
-	])
-	draw_colored_polygon(pts, Color(1.0, 0.48, 0.22, 0.95))
-	draw_polyline(pts + PackedVector2Array([pts[0]]), Color(1.0, 0.88, 0.62, 0.95), 1.6)
+	# Estilhaço pintado à mão (laranja/âmbar não aparável, zero polígono geométrico)
+	var fade := clampf(1.0 - (_age / maxf(lifetime, 0.01)) * 0.45, 0.0, 1.0)
+	var col := tint
+	col.a *= fade
+	draw_texture_rect(TEX_SPARK, Rect2(-22.0, -11.0, 44.0, 22.0), false, col)
+	draw_texture_rect(TEX_SPARK, Rect2(-12.0, -5.5, 24.0, 11.0), false, Color(1.0, 0.94, 0.78, 0.85 * fade))
 
 func _on_area_entered(area: Area2D) -> void:
 	if _hit or not (area is HurtBox):
