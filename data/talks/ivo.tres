@@ -13,7 +13,12 @@ requires = PackedStringArray("ivo_caderno_do_ivo")
 talks = PackedStringArray("ivo_depois")
 replaces_previous = true
 
+[sub_resource type="Resource" id="Phase_pos_rei"]
+script = ExtResource("2_phase")
+requires = PackedStringArray("rei_dos_esporos_vencido")
+talks = PackedStringArray("ivo_pos_rei")
+
 [resource]
 script = ExtResource("1_talks")
 npc_id = "ivo"
-phases = Array[ExtResource("2_phase")]([SubResource("Phase_encontro"), SubResource("Phase_caderno")])
+phases = Array[ExtResource("2_phase")]([SubResource("Phase_encontro"), SubResource("Phase_caderno"), SubResource("Phase_pos_rei")])

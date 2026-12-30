@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="DialogData" format=3]
+
+[ext_resource type="Script" path="res://scripts/systems/dialog_data.gd" id="1_dialog"]
+
+[resource]
+script = ExtResource("1_dialog")
+id = "escuta_pantano_carteira_elowen"
+lines = PackedStringArray("Uma carteira no canto, limpa de esporos.", "Na madeira, a marca seca de um tinteiro e um caderno fechado com fio.", "Nenhuma página foi arrancada daqui. Quem sentou nesta mesa levou tudo consigo — até o que doía.")

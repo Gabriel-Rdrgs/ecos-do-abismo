@@ -10,6 +10,7 @@
 - **Água rasa com respingos (`PantanoWater`):** correr ou pousar na água rasa solta gotículas leves.
 - **Corrida do chefe validada (`tests/boss_run_check.gd`):** adicionada a corrida do Rei dos Esporos (`M4 Âncora → M5 monta-cargas → M8 Trono`, **18,1 s**, meta ≤ 31 s, 0 falhas) e checagem de nenhuma Âncora vizinha à `M8`.
 - **3 efeitos sonoros finais integrados (`AudioManager`, `PantanoWater`, `BreakableProp`):** sintetizados e integrados `ia_pantano_rei_morte.wav` (`pantano_rei_death`, morte do Rei dos Esporos), `ia_pantano_agua_passo.wav` (`pantano_agua_passo`, respingos leves na água rasa) e `ia_pantano_prop_quebra.wav` (`pantano_prop_quebra`, pilhas de livros úmidos quebrando com material `"books"` e partículas de pergaminho/musgo).
+- **História do Pântano + Visão ("O Primeiro Edito"):** criada a proposta aprovada em `docs/01_game_design/proposta_visao_pantano.md` (frase final: *"Quem salta sobre o que pesa, sobe mais alto."*) e os prompts de imagem/vídeo/áudio (`VP1–VP5`, `VPV1–VPV5`, `VPA1–VPA5`) em `docs/05_ai_handoffs/prompts_pantano_faltando.md`; adicionadas a **Carteira da Elowen** em `M3` (`escuta_pantano_carteira_elowen.tres`) e a **fala pós-Rei do Ivo** (`ivo_pos_rei.tres` em `data/talks/ivo.tres`).
 - **Testes:** `pantano_rooms_check`, `pantano_enemies_check`, `pantano_rei_check`, `pantano_libelula_check`, `pulo_duplo_check` e `ONLY_AREA=pantano boss_run_check` (0 falhas).
 
 ### Pântano: ritmo e diversão estilo Ermos Fúngicos (28/12)

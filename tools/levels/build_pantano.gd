@@ -81,16 +81,19 @@ func _run() -> void:
 	var biblio := room.get_node("Decor/Escuta_pantano_biblioteca")
 	biblio.set("after_flag", "primeira_da_turma_vencida")
 	biblio.set("after_dialog", load("res://data/dialog/escuta_pantano_biblioteca_depois.tres"))
+	listening("pantano_carteira_elowen", 8, 19) # carteira antiga da Elowen (nenhuma página arrancada)
 	var fonte_arte := room.get_node_or_null("DecorBack/Fonte1") as Sprite2D
 	if fonte_arte != null:
 		fonte_arte.set_script(load("res://scripts/world/pantano_fonte_nivel.gd"))
 	# a biblioteca afundada: estantes, carteiras e lousas; no alto, a galeria da Primeira da Turma
 	_props([["pantano_estante", 3, 10], ["pantano_estante", 9, 10], ["pantano_lousa", 13, 10, true],
+		["pantano_carteira", 8, 19],
 		["pantano_estante", 24, 23], ["pantano_carteira", 30, 23], ["pantano_estante", 36, 23],
 		["pantano_livros", 42, 23], ["pantano_carteira", 44, 23, true], ["pantano_juncos", 57, 23],
 		["pantano_lousa", 62, 23, true], ["pantano_carteira", 66, 23], ["pantano_livros", 69, 23],
 		["pantano_carteira", 71, 23], ["pantano_juncos", 74, 23, true], ["pantano_cogumelos", 77, 23]])
 	light_shaft(cx(50), fy(2), fy(23)) # facho de luz caindo sobre a fonte limpa
+	_pantano_light(Vector2(mx(8), fy(17)), Color(0.76, 0.90, 0.94), 0.24, 110.0, 0.05) # carteira limpa da Elowen
 	_pantano_light(Vector2(mx(50), fy(21)), Color(0.52, 0.88, 0.92), 0.36, 170.0, 0.06)
 	_pantano_light(Vector2(mx(73), fy(21)), Color(0.95, 0.82, 0.56), 0.30, 140.0, 0.08) # canto acolhedor do Cálamo
 	finish_room("pantano_03_academia.tscn", 96)
