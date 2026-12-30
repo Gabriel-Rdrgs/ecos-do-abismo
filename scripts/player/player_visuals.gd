@@ -125,8 +125,11 @@ var _ori_spark_cd: float = 0.0
 var _attack_rot: float = 0.0
 var _aura_light: PointLight2D
 var _aura_boost: float = 0.0
+var _run12_sprite: Sprite2D
+var _run12_t: float = 0.0
+var _last_tex: Texture2D
 var _rng := RandomNumberGenerator.new()
-## Compensação fina de altura por quadro da linha `run` (f6..f11) para nivelar os dois passos e eliminar a mancada.
+## Compensação fina de altura por quadro da linha `run` (f6..f11) para armas secundárias (6 quadros).
 const RUN_FRAME_Y_COMP: Dictionary = {
 	6: 0.0,
 	7: -2.6,  # f7 era 11 px mais baixo na folha
@@ -194,14 +197,17 @@ func _ready() -> void:
 	_base_vframes = sprite.vframes
 	_on_weapon_changed((player.get_node("Weapons") as PlayerWeapons).current)
 	_setup_blend_sprite()
+	_setup_run12_sprite()
 	_setup_ori_fx()
 	_setup_aura_light()
 	_last_frame = sprite.frame
 	_last_flip_h = sprite.flip_h
+	_last_tex = sprite.texture
 
 const TEX_RING: Texture2D = preload("res://assets/vfx/vfx_onda_pintada.png")
 const TEX_SPARK: Texture2D = preload("res://assets/vfx/vfx_faisca_pintada.png")
 const TEX_MIST: Texture2D = preload("res://assets/vfx/vfx_nevoa_rastro.png")
+const TEX_RUN_12: Texture2D = preload("res://assets/sprites/player/ecovagante_run_12.png")
 
 func _setup_blend_sprite() -> void:
 	_blend_sprite = Sprite2D.new()
@@ -213,6 +219,20 @@ func _setup_blend_sprite() -> void:
 	_blend_sprite.z_index = sprite.z_index + 1
 	_blend_sprite.visible = false
 	player.add_child.call_deferred(_blend_sprite)
+
+func _setup_run12_sprite() -> void:
+	_run12_sprite = Sprite2D.new()
+	_run12_sprite.name = "Run12Sprite"
+	_run12_sprite.texture = TEX_RUN_12
+	_run12_sprite.hframes = 6
+	_run12_sprite.vframes = 2
+	_run12_sprite.centered = sprite.centered
+	_run12_sprite.offset = sprite.offset
+	_run12_sprite.position = sprite.position
+	_run12_sprite.scale = sprite.scale
+	_run12_sprite.z_index = sprite.z_index
+	_run12_sprite.visible = false
+	player.add_child.call_deferred(_run12_sprite)
 
 func _setup_ori_fx() -> void:
 	_ori_fx = Node2D.new()
@@ -247,30 +267,11 @@ func _process(delta: float) -> void:
 	if player == null or player.is_dead:
 		if _blend_sprite != null:
 			_blend_sprite.visible = false
+		if _run12_sprite != null:
+			_run12_sprite.visible = false
+			sprite.visible = true
 		return
 	_fluid_time += delta
-
-	# Suavização sutil entre quadros (frame-blending): elimina o salto seco da sprite sheet
-	if _blend_sprite != null and _blend_sprite.is_inside_tree():
-		if _last_frame >= 0 and (sprite.frame != _last_frame or sprite.flip_h != _last_flip_h) and sprite.visible and sprite.self_modulate.a > 0.5:
-			_blend_sprite.texture = sprite.texture
-			_blend_sprite.hframes = sprite.hframes
-			_blend_sprite.vframes = sprite.vframes
-			_blend_sprite.frame = _last_frame
-			_blend_sprite.flip_h = _last_flip_h
-			_blend_sprite.position = sprite.position
-			_blend_sprite.rotation = sprite.rotation
-			_blend_sprite.scale = sprite.scale
-			_blend_alpha = 0.34
-			_blend_sprite.visible = true
-		_last_frame = sprite.frame
-		_last_flip_h = sprite.flip_h
-		if _blend_alpha > 0.0:
-			_blend_alpha = maxf(_blend_alpha - delta * 5.2, 0.0)
-			_blend_sprite.modulate = Color(0.92, 0.98, 1.0, _blend_alpha * sprite.modulate.a)
-			_blend_sprite.position = sprite.position
-			if _blend_alpha <= 0.01:
-				_blend_sprite.visible = false
 
 	# Inclinação dinâmica suave (corrida, arco aéreo, dash, dano e arco de ataque)
 	_attack_rot = lerpf(_attack_rot, 0.0, minf(delta * 14.0, 1.0))
@@ -287,16 +288,24 @@ func _process(delta: float) -> void:
 				target_rot = -0.15 * player.facing_direction
 	sprite.rotation = lerpf(sprite.rotation, target_rot, minf(delta * 16.0, 1.0))
 
-	# Corrida simétrica e ágil: calibrada para move_speed=180, compensando desnível de f7/f9 e sincronizando 2 passos/ciclo
+	# Corrida 12 quadros (espada padrão) ou 6 quadros compensada (Machado / Lâminas Gêmeas)
+	var use_run12 := _run12_sprite != null and _run12_sprite.is_inside_tree() \
+		and not _scripted and player.state == Player.State.RUN and player.is_on_floor() \
+		and sprite.texture == _base_texture and sprite.self_modulate.a > 0.5
 	var run_bob_y := 0.0
 	if not _scripted and player.state == Player.State.RUN and player.is_on_floor():
-		var spd_ratio := clampf(absf(player.velocity.x) / 148.0, 0.85, 1.32)
-		if animation_player.current_animation == &"run":
-			animation_player.speed_scale = spd_ratio
-			var len_run := maxf(animation_player.current_animation_length, 0.1)
-			var phase := fposmod(animation_player.current_animation_position / len_run, 1.0)
-			# Dois ciclos perfeitamente simétricos de passo por loop de 6 quadros
-			run_bob_y = -absf(sin(phase * TAU)) * 2.4 + float(RUN_FRAME_Y_COMP.get(sprite.frame, 0.0))
+		if use_run12:
+			_run12_t = fposmod(_run12_t + delta * 15.5 * clampf(absf(player.velocity.x) / 180.0, 0.55, 1.25), 12.0)
+			_run12_sprite.frame = int(_run12_t) % 12
+			var phase12 := _run12_t / 12.0
+			run_bob_y = -absf(sin(phase12 * TAU)) * 2.2
+		else:
+			var spd_ratio := clampf(absf(player.velocity.x) / 148.0, 0.85, 1.32)
+			if animation_player.current_animation == &"run":
+				animation_player.speed_scale = spd_ratio
+				var len_run := maxf(animation_player.current_animation_length, 0.1)
+				var phase := fposmod(animation_player.current_animation_position / len_run, 1.0)
+				run_bob_y = -absf(sin(phase * TAU)) * 2.4 + float(RUN_FRAME_Y_COMP.get(sprite.frame, 0.0))
 		_run_dust_cd -= delta
 		if _run_dust_cd <= 0.0 and absf(player.velocity.x) > 110.0:
 			_run_dust_cd = 0.24
@@ -330,6 +339,42 @@ func _process(delta: float) -> void:
 				var k := clampf((vy - 120.0) / 600.0, 0.0, 1.0)
 				target_scale = Vector2(_base_scale.x * (1.0 - 0.10 * k), _base_scale.y * (1.0 + 0.12 * k))
 		sprite.scale = sprite.scale.lerp(target_scale, minf(delta * 14.0, 1.0))
+
+	# Sincroniza o sprite de 12 quadros com o sprite principal
+	if _run12_sprite != null and _run12_sprite.is_inside_tree():
+		_run12_sprite.visible = use_run12
+		sprite.visible = not use_run12
+		if use_run12:
+			_run12_sprite.position = sprite.position
+			_run12_sprite.rotation = sprite.rotation
+			_run12_sprite.scale = sprite.scale
+			_run12_sprite.flip_h = sprite.flip_h
+			_run12_sprite.modulate = sprite.modulate
+			_run12_sprite.self_modulate = sprite.self_modulate
+
+	# Suavização sutil entre quadros (frame-blending) acompanhando o sprite ativo (sprite ou Run12Sprite)
+	var active_sp: Sprite2D = _run12_sprite if use_run12 else sprite
+	if _blend_sprite != null and _blend_sprite.is_inside_tree():
+		if _last_frame >= 0 and (active_sp.frame != _last_frame or active_sp.flip_h != _last_flip_h or active_sp.texture != _last_tex) and active_sp.self_modulate.a > 0.5:
+			_blend_sprite.texture = _last_tex if _last_tex != null else active_sp.texture
+			_blend_sprite.hframes = 6
+			_blend_sprite.vframes = 2 if _blend_sprite.texture == TEX_RUN_12 else sprite.vframes
+			_blend_sprite.frame = _last_frame
+			_blend_sprite.flip_h = _last_flip_h
+			_blend_sprite.position = active_sp.position
+			_blend_sprite.rotation = active_sp.rotation
+			_blend_sprite.scale = active_sp.scale
+			_blend_alpha = 0.28 if use_run12 else 0.34
+			_blend_sprite.visible = true
+		_last_frame = active_sp.frame
+		_last_flip_h = active_sp.flip_h
+		_last_tex = active_sp.texture
+		if _blend_alpha > 0.0:
+			_blend_alpha = maxf(_blend_alpha - delta * 6.0, 0.0)
+			_blend_sprite.modulate = Color(0.92, 0.98, 1.0, _blend_alpha * sprite.modulate.a)
+			_blend_sprite.position = active_sp.position
+			if _blend_alpha <= 0.01:
+				_blend_sprite.visible = false
 
 	# Poeira contínua ao escorregar na parede com a Garra
 	if _clinging and player.velocity.y > 25.0:
