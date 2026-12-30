@@ -17,6 +17,8 @@ signal heard
 ## Com esta marca, a Escuta passa a usar `after_dialog` (ex.: a fonte depois da água entregue).
 @export var after_flag: String = ""
 @export var after_dialog: DialogData
+## Marca opcional da história gravada quando o player ouve a Escuta até o fim (investigação por pistas).
+@export var mark_flag: String = ""
 ## Distância (px) para cada lado em que se ouve.
 @export var radius: float = 96.0
 @export var still_time: float = 2.0
@@ -151,9 +153,15 @@ func _play() -> void:
 		_tween.tween_property(label, "modulate:a", 1.0, FADE_IN)
 		if i < spoken.lines.size() - 1:
 			_tween.tween_interval(LINE_TIME + LETTER_TIME * spoken.lines[i].length())
-	_tween.tween_callback(heard.emit)
+	_tween.tween_callback(_on_heard)
 	_tween.tween_interval(LAST_HOLD)
 	_tween.tween_callback(_stop)
+
+func _on_heard() -> void:
+	if mark_flag != "" and not GameManager.has_flag(mark_flag):
+		GameManager.set_flag(mark_flag)
+		GameManager.save_progress()
+	heard.emit()
 
 ## Acabou ou foi interrompida: as falas somem e a música volta.
 func _stop() -> void:

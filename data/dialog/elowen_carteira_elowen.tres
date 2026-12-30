@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="DialogData" format=3]
+
+[ext_resource type="Script" path="res://scripts/systems/dialog_data.gd" id="1_dialog"]
+
+[resource]
+script = ExtResource("1_dialog")
+id = "elowen_carteira_elowen"
+speaker = "Sábia Elowen"
+lines = PackedStringArray("A terceira carteira, perto da janela... Você a ouviu.", "Todos diziam que eu rasgava o que doía lembrar. Não rasguei nenhuma folha.", "Eu só fechei o caderno antes de a água subir. Talvez um dia eu precise olhar no espelho de cristal para saber o que deixei ali.")
