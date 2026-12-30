@@ -19,6 +19,10 @@ signal awakened
 signal phase_changed
 signal core_opened
 signal core_closed
+signal beam_fired(origin: Vector2, dir: Vector2)
+signal core_damaged(heavy: bool)
+signal reflection_energy_sent(from_pos: Vector2, by_parry: bool)
+signal reflection_summoned(at_pos: Vector2)
 
 const DEFEATED_FLAG := "cristal_vivo_vencido"
 const REFLEXO := "res://scenes/enemy/cavernas_reflexo.tscn"
@@ -29,6 +33,8 @@ enum AiState { DORMANT, IDLE, HAND, REFLECTION, SPIKES, BEAM_CHARGE, PHASE_CHANG
 @export var idle_time_phase2: float = 0.55
 @export var core_open_time: float = 3.0
 @export var core_open_short_time: float = 1.6
+@export var core_open_tween_time: float = 0.36
+@export var core_close_tween_time: float = 0.38
 @export var follow_time: float = 1.75
 @export var spike_damage: int = 74
 @export var spike_warn: float = 0.75
@@ -56,6 +62,7 @@ var core_open: bool = false
 var rng := RandomNumberGenerator.new()
 var reflections: Array[Node] = []
 var _core_timer: Timer
+var _core_tween: Tween
 var _last_attack: AiState = AiState.IDLE
 var _since_reflection: int = 0
 var _beam_dir: Vector2 = Vector2.LEFT
@@ -68,7 +75,7 @@ func _ready() -> void:
 	rng.randomize()
 	gravity = 0.0
 	immune_to_hazards = true
-	_set_core(false)
+	_set_core(false, true)
 	health_bar.setup(self)
 	hand.setup(self)
 	hand.hurt_box.hit.connect(_on_hand_hit)
@@ -100,6 +107,12 @@ func _ai_process(_delta: float) -> void:
 func core_position() -> Vector2:
 	return hurt_box.global_position
 
+## Tempo restante do núcleo aberto (0.0 se fechado ou atordoado). Usado pelos visuais para aviso de fechamento.
+func core_time_left() -> float:
+	if not core_open or _core_timer == null or _core_timer.is_stopped():
+		return 0.0
+	return _core_timer.time_left
+
 ## De onde sai o feixe: fase 1 rente ao chão (os pilares cobrem); fase 2 do núcleo.
 func beam_origin() -> Vector2:
 	return core_position() if in_phase2 else global_position + Vector2(0, -26)
@@ -127,10 +140,11 @@ func start_reflection() -> void:
 			r.set("hold_time", holds[i])
 		get_parent().add_child(r)
 		r.global_position = Vector2(px + sides[i] * 110.0, global_position.y)
-		r.connect("shattered_by_parry", open_core)
-		r.connect("died", _on_reflection_killed)
+		r.connect("shattered_by_parry", _on_reflection_parried.bind(r))
+		r.connect("died", _on_reflection_killed.bind(r))
 		r.tree_exited.connect(_on_reflection_gone.bind(r))
 		reflections.append(r)
+		reflection_summoned.emit(r.global_position + Vector2(0.0, -32.0))
 	_start(AiState.REFLECTION, 0.9)
 
 func start_spikes() -> void:
@@ -158,7 +172,7 @@ func start_beam() -> void:
 	_beam_dir = _aim_at_player()
 	_start(AiState.BEAM_CHARGE, beam_charge_phase2 if in_phase2 else beam_charge)
 
-## Núcleo aberto por `duration` s (3,5 s no parry do reflexo; 1,6 s ao destruir reflexo normalmente).
+## Núcleo aberto por `duration` s (3,0 s no parry do reflexo; 1,6 s ao destruir reflexo normalmente).
 func open_core(duration: float = -1.0) -> void:
 	if is_dead:
 		return
@@ -167,9 +181,18 @@ func open_core(duration: float = -1.0) -> void:
 	_core_timer.start(open_dur)
 	AudioManager.play(&"cristal_vivo_core", core_position())
 
-func _on_reflection_killed() -> void:
+func _on_reflection_parried(r: Node2D) -> void:
+	if is_dead:
+		return
+	if is_instance_valid(r):
+		reflection_energy_sent.emit(r.global_position + Vector2(0.0, -34.0), true)
+	open_core()
+
+func _on_reflection_killed(r: Node2D = null) -> void:
 	if is_dead or core_open:
 		return
+	if is_instance_valid(r):
+		reflection_energy_sent.emit(r.global_position + Vector2(0.0, -34.0), false)
 	if posture != null and not is_stunned:
 		posture.take(45.0)
 	open_core(core_open_short_time)
@@ -189,15 +212,29 @@ func _aim_at_player() -> Vector2:
 		return Vector2(signf(to.x) if to.x != 0.0 else -1.0, 0.0)
 	return to.normalized()
 
-func _set_core(open: bool) -> void:
+func _set_core(open: bool, instant: bool = false) -> void:
+	var changed := core_open != open
 	core_open = open
 	mirror.active = not open
 	affinity_physical = Damage.Affinity.NORMAL if open else Damage.Affinity.RESISTANT
 	affinity_magic = Damage.Affinity.NORMAL if open else Damage.Affinity.IMMUNE
-	hurt_box.position.y = -(core_height_open if open else core_height)
-	mirror.position.y = hurt_box.position.y
+	var target_y := -(core_height_open if open else core_height)
+	if _core_tween != null and _core_tween.is_valid():
+		_core_tween.kill()
+	if instant or not is_inside_tree():
+		hurt_box.position.y = target_y
+		mirror.position.y = target_y
+	else:
+		_core_tween = create_tween().set_parallel(true)
+		var dur := core_open_tween_time if open else core_close_tween_time
+		var trans := Tween.TRANS_BACK if open else Tween.TRANS_CUBIC
+		var ease_mode := Tween.EASE_OUT if open else Tween.EASE_IN_OUT
+		_core_tween.tween_property(hurt_box, "position:y", target_y, dur).set_trans(trans).set_ease(ease_mode)
+		_core_tween.tween_property(mirror, "position:y", target_y, dur).set_trans(trans).set_ease(ease_mode)
 	if open:
 		core_opened.emit()
+		if changed and not instant:
+			GameFeel.shake(3.5, 0.16)
 	else:
 		core_closed.emit()
 
@@ -214,8 +251,11 @@ func _on_state_timer_timeout() -> void:
 		AiState.IDLE:
 			_choose_attack()
 		AiState.BEAM_CHARGE:
-			beam.fire(beam_origin(), _beam_dir, beam_damage)
+			var orig := beam_origin()
+			beam.fire(orig, _beam_dir, beam_damage)
+			beam_fired.emit(orig, _beam_dir)
 			AudioManager.play(&"cristal_vivo_beam", core_position())
+			GameFeel.shake(4.5, 0.2)
 			_rest()
 		AiState.SPIKES, AiState.REFLECTION:
 			_rest()
@@ -262,6 +302,8 @@ func _on_hand_hit(parts: Dictionary, _source_position: Vector2, posture_damage: 
 	for t: int in parts:
 		total += float(parts[t])
 	posture.take(maxf(posture_damage, total * 0.5) * hand_posture_ratio)
+	if hand.has_method("on_hit_feedback"):
+		hand.on_hit_feedback()
 	_spawn_hit_vfx(0.8)
 
 ## Núcleo aberto: o dobro. (A resistência física e a imunidade à magia do corpo estão nas afinidades.)
@@ -275,6 +317,7 @@ func _on_hit(parts: Dictionary, source_position: Vector2, posture_damage: float,
 		for t: int in parts:
 			doubled[t] = int(parts[t]) * 2
 		parts = doubled
+	core_damaged.emit(heavy or core_open)
 	super._on_hit(parts, source_position, posture_damage, heavy)
 
 func _on_damaged(_source_position: Vector2) -> void:
