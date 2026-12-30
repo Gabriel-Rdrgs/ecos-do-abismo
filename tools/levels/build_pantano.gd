@@ -630,7 +630,7 @@ func _prop(file: String, c: float, row: int, back := false, sx := 1.0) -> Sprite
 		var bp := Node.new()
 		bp.name = "Quebravel"
 		bp.set_script(load("res://scripts/world/breakable_prop.gd"))
-		bp.set("material_kind", "wood")
+		bp.set("material_kind", "books")
 		bp.set("hits_to_break", 1)
 		bp.set("eco_drop", 1)
 		own(bp, s)

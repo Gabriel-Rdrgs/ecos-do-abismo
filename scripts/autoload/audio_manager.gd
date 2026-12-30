@@ -408,6 +408,8 @@ const SOUNDS: Dictionary = {
 	&"pantano_cap": { "files": ["ia_pantano_cap"], "volume": -4.0, "pitch": 0.08 }, # PA4: pogo no chapéu de cogumelo
 	&"pantano_aneis": { "files": ["ia_pantano_aneis"], "volume": -10.0, "pitch": 0.04 }, # PA5: dois anéis do Pulo Duplo
 	&"pantano_lift": { "files": ["ia_pantano_lift"], "volume": -5.0, "pitch": 0.04 }, # PA6: monta-cargas da Torre
+	&"pantano_agua_passo": { "files": ["ia_pantano_agua_passo"], "volume": -10.0, "pitch": 0.10, "gap": 0.16 }, # PA-AGUA: passos/respingos na água rasa
+	&"pantano_prop_quebra": { "files": ["ia_pantano_prop_quebra"], "volume": -5.0, "pitch": 0.08 }, # PA-PROP: pilha de livros/folhagem quebrando
 	# Inimigos do Pântano (ElevenLabs, 26/12). Cada id tem o arquivo dele.
 	&"pantano_fungo_aviso": { "files": ["ia_pantano_fungo_aviso"], "volume": -6.0, "pitch": 0.04 },
 	&"pantano_fungo_cuspe": { "files": ["ia_pantano_fungo_cuspe"], "volume": -5.0, "pitch": 0.04 },
@@ -445,8 +447,8 @@ const SOUNDS: Dictionary = {
 	&"pantano_primeira_tropeca": { "files": ["ia_pantano_primeira_livro_cai"], "volume": -7.0, "pitch": 0.06 },
 	&"pantano_primeira_voz": { "files": ["ia_pantano_primeira_voz"], "volume": -8.0, "pitch": 0.02 },
 	&"pantano_primeira_death": { "files": ["ia_pantano_primeira_death"], "volume": -3.0, "pitch": 0.0 },
-	# Morte do Rei: o som guardado (baque + coro) fica sugerido; até o dev escolher, toca a neve de esporos.
-	&"pantano_rei_death": { "files": ["ia_pantano_rei_neve"], "volume": -3.0, "pitch": 0.0 },
+	# Morte do Rei (PA-R12): expiração final que colapsa + coroa + neve de esporos.
+	&"pantano_rei_death": { "files": ["ia_pantano_rei_morte"], "volume": -2.0, "pitch": 0.0 },
 	&"pantano_rei_despertar": { "files": ["ia_pantano_rei_despertar"], "volume": -4.0, "pitch": 0.02 },
 	&"pantano_rei_incha": { "files": ["ia_pantano_rei_incha"], "volume": -5.0, "pitch": 0.03 },
 	&"pantano_rei_chuva": { "files": ["ia_pantano_rei_chuva"], "volume": -4.0, "pitch": 0.03 },

@@ -13,6 +13,7 @@ const MATERIAL_COLORS: Dictionary = {
 	"stone": [Color(0.56, 0.55, 0.52, 0.95), Color(0.36, 0.35, 0.34, 0.0)],
 	"crystal": [Color(0.45, 0.92, 0.98, 1.0), Color(0.22, 0.65, 0.85, 0.0)],
 	"wood": [Color(0.54, 0.38, 0.24, 0.95), Color(0.32, 0.22, 0.14, 0.0)],
+	"books": [Color(0.84, 0.78, 0.62, 0.95), Color(0.48, 0.52, 0.38, 0.0)],
 	"pottery": [Color(0.68, 0.44, 0.32, 0.95), Color(0.42, 0.26, 0.18, 0.0)],
 	"glass": [Color(0.76, 0.9, 0.96, 0.95), Color(0.45, 0.68, 0.78, 0.0)],
 }
@@ -21,6 +22,7 @@ const MATERIAL_HIT_SFX: Dictionary = {
 	"stone": &"hit_stone",
 	"crystal": &"hit_stone",
 	"wood": &"axe_hit",
+	"books": &"pantano_prop_quebra",
 	"pottery": &"vila_frasco",
 	"glass": &"vila_frasco",
 }
@@ -29,6 +31,7 @@ const MATERIAL_BREAK_SFX: Dictionary = {
 	"stone": &"hit_stone",
 	"crystal": &"crystal_break",
 	"wood": &"axe_heavy_hit",
+	"books": &"pantano_prop_quebra",
 	"pottery": &"vila_frasco",
 	"glass": &"vila_frasco",
 }

@@ -38,6 +38,7 @@ func _check_player_splash() -> void:
 	_was_in_water = inside
 
 func _spawn_splash(at: Vector2, count: int) -> void:
+	AudioManager.play(&"pantano_agua_passo", global_position + at)
 	var p := CPUParticles2D.new()
 	p.position = at
 	p.z_index = 3

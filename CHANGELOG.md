@@ -9,8 +9,8 @@
 - **Iluminação atmosférica + antecipação do Trono:** fachos de luz (`light_shaft`) e `PointLight2D` na Fonte limpa e no Cálamo (`M3`), na Âncora dentro da estufa (`M4`), no canto do Ivo e na porta do Trono (`M5`, com esporos vazando para o salão), sobre o Trono do Rei (`M8`) e sobre o Veio de Âmbar (`M10`).
 - **Água rasa com respingos (`PantanoWater`):** correr ou pousar na água rasa solta gotículas leves.
 - **Corrida do chefe validada (`tests/boss_run_check.gd`):** adicionada a corrida do Rei dos Esporos (`M4 Âncora → M5 monta-cargas → M8 Trono`, **18,1 s**, meta ≤ 31 s, 0 falhas) e checagem de nenhuma Âncora vizinha à `M8`.
-- **Prompts dos 3 efeitos sonoros únicos:** adicionados `PA-R12` (morte do Rei), `PA-AGUA` (respingos na água rasa) e `PA-PROP` (livros/folhagem quebrando) em `docs/05_ai_handoffs/prompts_pantano_faltando.md`.
-- **Testes:** `pantano_rooms_check` e `ONLY_AREA=pantano boss_run_check` (0 falhas).
+- **3 efeitos sonoros finais integrados (`AudioManager`, `PantanoWater`, `BreakableProp`):** sintetizados e integrados `ia_pantano_rei_morte.wav` (`pantano_rei_death`, morte do Rei dos Esporos), `ia_pantano_agua_passo.wav` (`pantano_agua_passo`, respingos leves na água rasa) e `ia_pantano_prop_quebra.wav` (`pantano_prop_quebra`, pilhas de livros úmidos quebrando com material `"books"` e partículas de pergaminho/musgo).
+- **Testes:** `pantano_rooms_check`, `pantano_enemies_check`, `pantano_rei_check`, `pantano_libelula_check`, `pulo_duplo_check` e `ONLY_AREA=pantano boss_run_check` (0 falhas).
 
 ### Pântano: ritmo e diversão estilo Ermos Fúngicos (28/12)
 - **Controle e cancelamento imediato estilo Hollow Knight (`Player`, `PlayerDash`, `PlayerJump`, `PlayerDoubleJump`, `PlayerClaw`, `PlayerCombat`):**

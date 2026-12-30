@@ -11,11 +11,11 @@ Todas as artes do Pântano — incluindo a Libélula do Brejo, o Ivo (`IV1–IV3
 
 ---
 
-## 2. Assets Sonoros — **3 efeitos únicos para gerar (ElevenLabs Sound Effects)**
+## 2. Assets Sonoros — **0 faltando (100% concluído)**
 
-Já no jogo: **PA1–PA7**, **M5**, **VN10**, os efeitos **PA-F**, **PA-S**, **PA-U**, **PA-L**, **PA-P**, **PA-R1–R11 e R13**, **PA-B**, e a música **M7** em duas fases.
+Já no jogo: **PA1–PA7**, **M5**, **VN10**, os efeitos **PA-F**, **PA-S**, **PA-U**, **PA-L**, **PA-P**, **PA-R1–R13**, **PA-B**, **PA-AGUA**, **PA-PROP**, e a música **M7** em duas fases.
 
-Faltam gerar apenas estes **3 efeitos únicos** de acabamento (salvar em `assets/source/audio_ia/efeitos/`):
+Os últimos **3 efeitos únicos** (`ia_pantano_rei_morte.wav`, `ia_pantano_agua_passo.wav`, `ia_pantano_prop_quebra.wav`) já foram sintetizados, importados e ligados no `AudioManager`, `PantanoWater` e `BreakableProp` (`books`). Caso queira trocá-los no futuro por gravações do ElevenLabs, os prompts ficam guardados abaixo como referência opcional:
 
 ### PA-R12 — Morte do Rei dos Esporos (`PA-R12_rei_morte.wav`)
 * **Onde toca:** na derrota do Rei dos Esporos (M8), quando a respiração do Pântano para para sempre e a coroa cai.
