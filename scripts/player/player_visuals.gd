@@ -123,6 +123,8 @@ var _sparks: Array[Dictionary] = []
 var _rings: Array[Dictionary] = []
 var _ori_spark_cd: float = 0.0
 var _attack_rot: float = 0.0
+var _aura_light: PointLight2D
+var _aura_boost: float = 0.0
 var _rng := RandomNumberGenerator.new()
 ## Compensação fina de altura por quadro da linha `run` (f6..f11) para nivelar os dois passos e eliminar a mancada.
 const RUN_FRAME_Y_COMP: Dictionary = {
@@ -193,6 +195,7 @@ func _ready() -> void:
 	_on_weapon_changed((player.get_node("Weapons") as PlayerWeapons).current)
 	_setup_blend_sprite()
 	_setup_ori_fx()
+	_setup_aura_light()
 	_last_frame = sprite.frame
 	_last_flip_h = sprite.flip_h
 
@@ -219,6 +222,26 @@ func _setup_ori_fx() -> void:
 	_ori_fx.z_index = player.z_index - 1
 	_ori_fx.draw.connect(_draw_ori_fx)
 	player.add_child.call_deferred(_ori_fx)
+
+func _setup_aura_light() -> void:
+	_aura_light = PointLight2D.new()
+	_aura_light.name = "EcoAuraLight"
+	_aura_light.position = Vector2(0.0, -4.0)
+	_aura_light.color = Color(0.62, 0.94, 0.96, 1.0)
+	_aura_light.energy = 0.24
+	_aura_light.texture_scale = 2.6
+	var grad := Gradient.new()
+	grad.offsets = PackedFloat32Array([0.0, 0.42, 1.0])
+	grad.colors = PackedColorArray([Color(1.0, 1.0, 1.0, 1.0), Color(0.75, 0.92, 0.95, 0.35), Color(0.0, 0.0, 0.0, 0.0)])
+	var tex := GradientTexture2D.new()
+	tex.fill = GradientTexture2D.FILL_RADIAL
+	tex.fill_from = Vector2(0.5, 0.5)
+	tex.fill_to = Vector2(1.0, 0.5)
+	tex.width = 128
+	tex.height = 128
+	tex.gradient = grad
+	_aura_light.texture = tex
+	player.add_child.call_deferred(_aura_light)
 
 func _process(delta: float) -> void:
 	if player == null or player.is_dead:
@@ -372,6 +395,13 @@ func _update_ori_fx(delta: float) -> void:
 		_rings[i]["t"] = float(_rings[i]["t"]) + delta
 		if float(_rings[i]["t"]) >= float(_rings[i]["dur"]):
 			_rings.remove_at(i)
+
+	_aura_boost = lerpf(_aura_boost, 1.0 if dashing else 0.0, minf(delta * 8.0, 1.0))
+	if _aura_light != null and _aura_light.is_inside_tree():
+		var breath_l := 0.5 + 0.5 * sin(_fluid_time * 2.8)
+		var speed_k := clampf(speed / 320.0, 0.0, 1.0)
+		_aura_light.energy = 0.22 + 0.05 * breath_l + 0.12 * speed_k + 0.22 * _aura_boost
+		_aura_light.texture_scale = 2.45 + 0.2 * breath_l + 0.55 * _aura_boost
 
 	if not _ribbon.is_empty() or not _sparks.is_empty() or not _rings.is_empty():
 		_ori_fx.queue_redraw()
@@ -854,9 +884,10 @@ func _on_jumped() -> void:
 	_squash(Vector2(0.88, 1.12), 0.14)
 	_emit_ori_ring(player.global_position + Vector2(0.0, 26.0), 6.0, 26.0, 0.2, Color(0.65, 0.96, 0.96), 2.0, 0.3)
 
-## Pulo duplo: impulso vertical elástico + rastro translúcido + anel e fagulhas no ar.
+## Pulo duplo: impulso vertical elástico + rastro translúcido + onda e fagulhas pintadas no ar.
 func _on_double_jumped() -> void:
-	_squash(Vector2(0.84, 1.18), 0.16)
+	_aura_boost = 0.9
+	_squash(Vector2(0.84, 1.18), 0.18)
 	_spawn_afterimage(Color(0.55, 0.96, 1.0, 0.4), 0.2)
 	var feet := player.global_position + Vector2(0.0, 22.0)
 	_emit_ori_ring(feet, 10.0, 46.0, 0.28, Color(0.58, 0.98, 0.96), 3.0, 0.32)
@@ -866,7 +897,7 @@ func _squash(amount: Vector2, time: float) -> void:
 	if _squash_tween != null:
 		_squash_tween.kill()
 	sprite.scale = _base_scale * amount
-	_squash_tween = create_tween().set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	_squash_tween = create_tween().set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 	_squash_tween.tween_property(sprite, "scale", _base_scale, time)
 
 ## Rastro translúcido no mundo (fica parado no ponto onde o corpo passou e desvanece).

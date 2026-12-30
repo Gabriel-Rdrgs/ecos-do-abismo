@@ -1,33 +1,39 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://scripts/vfx/dust_puff.gd" id="1_dust"]
+[ext_resource type="Texture2D" path="res://assets/vfx/vfx_nevoa_rastro.png" id="2_tex"]
 
 [sub_resource type="Gradient" id="Gradient_dust"]
-offsets = PackedFloat32Array(0, 0.25, 1)
-colors = PackedColorArray(0.66, 0.65, 0.62, 0, 0.62, 0.61, 0.58, 0.75, 0.5, 0.5, 0.49, 0)
+offsets = PackedFloat32Array(0, 0.22, 1)
+colors = PackedColorArray(0.76, 0.78, 0.78, 0, 0.7, 0.72, 0.71, 0.62, 0.52, 0.54, 0.55, 0)
 
 [sub_resource type="Curve" id="Curve_size"]
-_data = [Vector2(0, 0.5), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
-point_count = 2
+_data = [Vector2(0, 0.45), 0.0, 0.0, 0, 0, Vector2(0.4, 0.9), 0.0, 0.0, 0, 0, Vector2(1, 1.25), 0.0, 0.0, 0, 0]
+point_count = 3
 
 [node name="VfxDust" type="CPUParticles2D"]
 z_index = 1
 emitting = false
-amount = 10
-lifetime = 0.55
+amount = 8
+texture = ExtResource("2_tex")
+lifetime = 0.52
 one_shot = true
-explosiveness = 0.95
+explosiveness = 0.92
 emission_shape = 3
 emission_rect_extents = Vector2(10, 2)
 direction = Vector2(0, -1)
-spread = 80.0
-gravity = Vector2(0, -20)
-initial_velocity_min = 25.0
-initial_velocity_max = 70.0
-damping_min = 60.0
-damping_max = 90.0
-scale_amount_min = 3.0
-scale_amount_max = 6.0
+spread = 82.0
+gravity = Vector2(0, -24)
+initial_velocity_min = 22.0
+initial_velocity_max = 62.0
+angular_velocity_min = -55.0
+angular_velocity_max = 55.0
+damping_min = 55.0
+damping_max = 88.0
+angle_min = -180.0
+angle_max = 180.0
+scale_amount_min = 0.055
+scale_amount_max = 0.115
 scale_amount_curve = SubResource("Curve_size")
 color_ramp = SubResource("Gradient_dust")
 script = ExtResource("1_dust")
