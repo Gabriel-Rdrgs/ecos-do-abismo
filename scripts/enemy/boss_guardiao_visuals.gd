@@ -109,13 +109,41 @@ const WAKE_FLASH := Color(0.75, 1.4, 1.35)
 var _dormant: bool = false
 var _dormant_dust: CPUParticles2D
 var _hurt_playing: bool = false
+var _fluid_time: float = 0.0
+var _base_scale: Vector2 = Vector2.ONE
+var _sx: float = 1.0
+var _sy: float = 1.0
+var _ghost_cd: float = 0.0
+var _blend_sprite: Sprite2D
+var _blend_alpha: float = 0.0
+var _last_tex: Texture2D
+var _fx_layer: Node2D
+var _rings: Array[Dictionary] = []
+var _sparks: Array[Dictionary] = []
+var _rng := RandomNumberGenerator.new()
 
 func _ready() -> void:
+	_rng.randomize()
 	sprite.sprite_frames = build_frames()
 	sprite.centered = true
 	sprite.offset = Vector2(0.0, CELL.y / 2.0 - BASELINE_Y)
+	_base_scale = sprite.scale
 	smoke.emitting = false
 	energy_gather.emitting = false
+	_blend_sprite = Sprite2D.new()
+	_blend_sprite.name = "FrameBlend"
+	_blend_sprite.centered = sprite.centered
+	_blend_sprite.offset = sprite.offset
+	_blend_sprite.position = sprite.position
+	_blend_sprite.scale = sprite.scale
+	_blend_sprite.z_index = sprite.z_index - 1
+	_blend_sprite.visible = false
+	add_child(_blend_sprite)
+	_fx_layer = Node2D.new()
+	_fx_layer.name = "FluidFX"
+	_fx_layer.z_index = 3
+	_fx_layer.draw.connect(_draw_fluid_fx)
+	add_child(_fx_layer)
 
 ## SpriteFrames com todas as animações de ANIMS (AtlasTexture de cada quadro da folha).
 static func build_frames() -> SpriteFrames:
@@ -152,14 +180,125 @@ func setup(boss: BossGuardiao) -> void:
 	sprite.animation_finished.connect(_on_animation_finished)
 	_on_state_changed(boss.state)
 
-func _process(_delta: float) -> void:
-	if _boss == null or _boss.is_dead or _hurt_playing:
+func _process(delta: float) -> void:
+	_fluid_time += delta
+	_update_fluid_fx(delta)
+	if _boss == null:
 		return
-	if _boss.state == BossGuardiao.State.WALK:
+	# Frame-blending sutil entre quadros do AnimatedSprite2D
+	if _blend_sprite != null and sprite.sprite_frames != null and sprite.sprite_frames.has_animation(sprite.animation):
+		var cur_tex := sprite.sprite_frames.get_frame_texture(sprite.animation, sprite.frame)
+		if _last_tex != null and cur_tex != _last_tex and not _dormant and not _boss.is_dead:
+			_blend_sprite.texture = _last_tex
+			_blend_sprite.position = sprite.position
+			_blend_sprite.rotation = sprite.rotation
+			_blend_sprite.scale = sprite.scale
+			_blend_alpha = 0.32
+			_blend_sprite.visible = true
+		_last_tex = cur_tex
+		if _blend_alpha > 0.0:
+			_blend_alpha = maxf(_blend_alpha - delta * 5.0, 0.0)
+			_blend_sprite.modulate = Color(0.86, 0.98, 1.0, _blend_alpha * sprite.modulate.a)
+			if _blend_alpha <= 0.01:
+				_blend_sprite.visible = false
+
+	if _boss.is_dead or _dormant:
+		sprite.rotation = lerpf(sprite.rotation, 0.0, minf(delta * 8.0, 1.0))
+		sprite.scale = sprite.scale.lerp(_base_scale, minf(delta * 8.0, 1.0))
+		return
+
+	if not _hurt_playing and _boss.state == BossGuardiao.State.WALK:
 		var moving := absf(_boss.velocity.x) > 1.0
 		_play_loop(&"walk" if moving else &"idle")
 		if moving:
 			sprite.speed_scale = _loop_scale() * clampf(absf(_boss.velocity.x) / walk_reference_speed, 0.5, 2.0)
+
+	# Inclinação dinâmica + respiração pesada de armadura
+	var target_rot := 0.0
+	match _boss.state:
+		BossGuardiao.State.WALK:
+			target_rot = clampf(_boss.velocity.x * float(_boss.facing_direction) * 0.00045, -0.07, 0.09)
+		BossGuardiao.State.CHARGE:
+			target_rot = 0.12
+			_ghost_cd -= delta
+			if _ghost_cd <= 0.0:
+				_ghost_cd = 0.042
+				_spawn_ghost(Color(0.55, 0.94, 0.96, 0.36), 0.2)
+		BossGuardiao.State.SWEEP_WINDUP, BossGuardiao.State.ENERGY_WINDUP, BossGuardiao.State.CHARGE_WINDUP:
+			target_rot = -0.08
+		BossGuardiao.State.SWEEP, BossGuardiao.State.ENERGY, BossGuardiao.State.RISE:
+			target_rot = 0.10
+		_:
+			_ghost_cd = 0.0
+	sprite.rotation = lerpf(sprite.rotation, target_rot, minf(delta * 11.0, 1.0))
+	_sx = lerpf(_sx, 1.0, minf(delta * 9.0, 1.0))
+	_sy = lerpf(_sy, 1.0, minf(delta * 9.0, 1.0))
+	var b := sin(_fluid_time * (2.6 if _boss.phase == 2 else 1.8)) * 0.015
+	sprite.scale = Vector2(_base_scale.x * _sx * (1.0 - b * 0.55), _base_scale.y * _sy * (1.0 + b))
+
+func _spawn_ghost(tint_col: Color, dur: float = 0.18) -> void:
+	var scene := get_tree().current_scene if is_inside_tree() else null
+	if scene == null or sprite.sprite_frames == null or not sprite.sprite_frames.has_animation(sprite.animation):
+		return
+	var g := Sprite2D.new()
+	g.texture = sprite.sprite_frames.get_frame_texture(sprite.animation, sprite.frame)
+	g.centered = sprite.centered
+	g.offset = sprite.offset
+	g.global_position = sprite.global_position
+	g.global_rotation = sprite.global_rotation
+	g.scale = sprite.global_scale
+	g.z_index = z_index - 1
+	g.modulate = tint_col
+	scene.add_child(g)
+	var tw := g.create_tween()
+	tw.tween_property(g, "modulate:a", 0.0, dur).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	tw.tween_callback(g.queue_free)
+
+func _emit_ring(pos: Vector2, r0: float, r1: float, dur: float, col: Color, w: float = 3.2, sy: float = 1.0) -> void:
+	_rings.append({"pos": pos, "r0": r0, "r1": r1, "t": 0.0, "dur": dur, "col": col, "w": w, "sy": sy})
+
+func _emit_sparks(pos: Vector2, count: int, col: Color, spd_min: float, spd_max: float) -> void:
+	for i in count:
+		var ang := _rng.randf_range(0.0, TAU)
+		var spd := _rng.randf_range(spd_min, spd_max)
+		_sparks.append({"pos": pos, "vel": Vector2(cos(ang), sin(ang)) * spd, "sz": _rng.randf_range(2.2, 4.8), "t": 0.0, "dur": _rng.randf_range(0.24, 0.46), "col": col})
+
+func _update_fluid_fx(delta: float) -> void:
+	for i in range(_rings.size() - 1, -1, -1):
+		_rings[i]["t"] = float(_rings[i]["t"]) + delta
+		if float(_rings[i]["t"]) >= float(_rings[i]["dur"]):
+			_rings.remove_at(i)
+	for i in range(_sparks.size() - 1, -1, -1):
+		var s := _sparks[i]
+		s["t"] = float(s["t"]) + delta
+		if float(s["t"]) >= float(s["dur"]):
+			_sparks.remove_at(i)
+			continue
+		var v: Vector2 = s["vel"]
+		v *= maxf(1.0 - delta * 3.8, 0.0)
+		v.y += 120.0 * delta
+		s["vel"] = v
+		s["pos"] = (s["pos"] as Vector2) + v * delta
+	if _fx_layer != null:
+		_fx_layer.queue_redraw()
+
+func _draw_fluid_fx() -> void:
+	for r in _rings:
+		var u := clampf(float(r["t"]) / maxf(float(r["dur"]), 0.01), 0.0, 1.0)
+		var ue := 1.0 - pow(1.0 - u, 3.0)
+		var rad := lerpf(float(r["r0"]), float(r["r1"]), ue)
+		var col: Color = r["col"]
+		_fx_layer.draw_set_transform(r["pos"] as Vector2, 0.0, Vector2(1.0, float(r["sy"])))
+		_fx_layer.draw_arc(Vector2.ZERO, rad, 0.0, TAU, 32, Color(col, (1.0 - u) * 0.82), float(r["w"]) * (1.0 - 0.5 * u), true)
+		_fx_layer.draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
+	for s in _sparks:
+		var u := clampf(float(s["t"]) / maxf(float(s["dur"]), 0.01), 0.0, 1.0)
+		var pos: Vector2 = s["pos"]
+		var vel: Vector2 = s["vel"]
+		var col: Color = s["col"]
+		var sz := float(s["sz"]) * (1.0 - 0.5 * u)
+		_fx_layer.draw_line(pos - vel * 0.03, pos, Color(col, (1.0 - u) * 0.7), maxf(sz * 0.9, 1.0), true)
+		_fx_layer.draw_circle(pos, sz * 0.8, Color(1.0, 1.0, 1.0, (1.0 - u) * 0.9))
 
 ## Toca `anim` para durar `seconds` no total (avisos: só WINDUP_PLAY dele, depois segura).
 func play_timed(anim: StringName, seconds: float) -> void:
@@ -195,17 +334,31 @@ func _on_state_changed(state: BossGuardiao.State) -> void:
 		BossGuardiao.State.TURN:
 			play_timed(&"turn", b.turn_time)
 		BossGuardiao.State.SWEEP_WINDUP:
+			_sx = 0.92
+			_sy = 1.08
 			play_timed(&"sweep_windup", (b.sweep_windup_phase2 if p2 else b.sweep_windup) * WINDUP_PLAY)
 			AudioManager.play(&"guardiao_windup", b.global_position)
 		BossGuardiao.State.SWEEP:
+			_sx = 1.16
+			_sy = 0.88
+			_spawn_ghost(Color(0.85, 0.95, 1.0, 0.34), 0.18)
+			_emit_sparks(Vector2(65.0, -30.0), 8, Color(0.7, 0.96, 0.96), 80.0, 190.0)
 			play_timed(&"sweep", b.sweep_active)
 			show_arc(&"sweep")
 		BossGuardiao.State.ENERGY_WINDUP:
+			_sx = 0.9
+			_sy = 1.1
 			var t := b.energy_windup_phase2 if p2 else b.energy_windup
 			play_timed(&"sweep_windup", t * WINDUP_PLAY)
 			_start_glow(t)
+			_emit_ring(Vector2(18.0, -56.0), 75.0, 14.0, t * 0.85, Color(0.45, 0.96, 0.94), 3.0)
 			AudioManager.play(&"guardiao_energy", b.global_position)
 		BossGuardiao.State.ENERGY:
+			_sx = 1.2
+			_sy = 0.84
+			_spawn_ghost(Color(0.5, 0.98, 0.96, 0.42), 0.22)
+			_emit_ring(Vector2(70.0, -36.0), 16.0, 110.0, 0.34, Color(0.48, 0.98, 0.95), 4.0)
+			_emit_sparks(Vector2(70.0, -36.0), 14, Color(0.55, 0.98, 0.96), 100.0, 240.0)
 			play_timed(&"sweep", b.energy_active)
 			show_arc(&"sweep", ARC_TEAL)
 		BossGuardiao.State.SWEEP_RECOVER:
@@ -214,36 +367,62 @@ func _on_state_changed(state: BossGuardiao.State) -> void:
 			if not b.backhand_hitbox.monitoring: # começo do revés (antes do golpe ligar)
 				play_timed(&"backhand", b.backhand_active + 0.18)
 			else:
+				_sx = 1.14
+				_sy = 0.9
+				_spawn_ghost(Color(0.85, 0.95, 1.0, 0.32), 0.16)
 				show_arc(&"backhand")
 		BossGuardiao.State.BACKHAND_RECOVER:
 			play_timed(&"sweep_recover", b.backhand_recover)
 		BossGuardiao.State.CHARGE_WINDUP:
+			_sx = 1.12
+			_sy = 0.88
 			play_timed(&"charge_windup", b.charge_windup * WINDUP_PLAY)
 			AudioManager.play(&"guardiao_windup", b.global_position, 0.0)
 		BossGuardiao.State.CHARGE:
+			_sx = 1.18
+			_sy = 0.86
+			_emit_ring(Vector2(-12.0, -40.0), 12.0, 65.0, 0.28, Color(1.0, 0.62, 0.24), 3.2)
 			_play_loop(&"charge")
 		BossGuardiao.State.CHARGE_STOP:
+			_sx = 1.14
+			_sy = 0.88
+			_emit_ring(Vector2(24.0, -4.0), 12.0, 75.0, 0.3, Color(0.75, 0.92, 0.94), 3.0, 0.28)
 			play_timed(&"charge_stop", b.charge_stop_time)
 		BossGuardiao.State.RISE_WINDUP:
+			_sx = 1.14
+			_sy = 0.86
 			play_timed(&"rise_windup", b.rise_windup * WINDUP_PLAY)
 			AudioManager.play(&"guardiao_windup", b.global_position, 2.0)
 		BossGuardiao.State.RISE:
+			_sx = 0.86
+			_sy = 1.2
+			_spawn_ghost(Color(1.0, 0.72, 0.38, 0.36), 0.2)
+			_emit_sparks(Vector2(30.0, -90.0), 10, Color(1.0, 0.68, 0.32), 90.0, 210.0)
 			play_timed(&"rise", b.rise_active)
 			show_arc(&"rise")
 		BossGuardiao.State.RISE_RECOVER:
 			play_timed(&"rise_recover", b.rise_recover)
 		BossGuardiao.State.SINK:
+			_emit_ring(Vector2(0.0, -4.0), 18.0, 82.0, 0.4, Color(0.45, 0.94, 0.94), 3.0, 0.28)
 			play_timed(&"sink", b.sink_time)
 		BossGuardiao.State.HIDDEN:
 			play_timed(&"pool", b.hidden_time)
 		BossGuardiao.State.EMERGE:
+			_sx = 0.86
+			_sy = 1.18
+			_emit_ring(Vector2(0.0, -4.0), 14.0, 96.0, 0.38, Color(0.55, 0.98, 0.96), 3.5, 0.28)
+			_emit_sparks(Vector2(0.0, -18.0), 10, Color(0.55, 0.98, 0.96), 75.0, 190.0)
 			play_timed(&"emerge", b.emerge_time)
 		BossGuardiao.State.PHASE_DOWN:
+			_emit_ring(Vector2(0.0, -48.0), 20.0, 180.0, 0.55, Color(0.48, 0.98, 0.96), 4.5)
+			_emit_sparks(Vector2(0.0, -48.0), 16, Color(0.55, 0.98, 0.96), 100.0, 260.0)
 			play_timed(&"phase_down", b.phase_down_time)
 		BossGuardiao.State.PHASE_UP:
 			if _dormant:
+				_emit_ring(Vector2(0.0, -48.0), 16.0, 150.0, 0.55, Color(0.55, 0.98, 0.96), 3.8)
 				_wake_up(b.wake_time)
 			else:
+				_emit_ring(Vector2(0.0, -54.0), 24.0, 210.0, 0.6, Color(0.55, 0.98, 0.96), 4.5)
 				play_timed(&"phase_up", b.phase_up_time)
 		BossGuardiao.State.STAGGER:
 			# postura quebrada: o tranco (0,35 s) e depois apoiado na glaive, em laço

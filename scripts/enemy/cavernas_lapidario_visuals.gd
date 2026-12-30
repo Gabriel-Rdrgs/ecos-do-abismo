@@ -2,9 +2,9 @@ extends CavernasSpriteVisuals
 class_name CavernasLapidarioVisuals
 
 ## Lapidário com a arte das tiras (folha cavernas_lapidario_sheet.png): alto e magro, manto de oficina,
-## lente de lapidar, duas lâminas curtas de cristal. Aviso dos cortes: lâminas erguidas (teal). Cortes: a
-## lâmina da frente, a de trás e o 4º mais pesado. Estocada: lâminas LARANJA à frente. X: lâminas cruzadas
-## na frente do rosto, tremendo. De costas depois da estocada: "exposed". Origem = pés, virado à direita.
+## lente de lapidar, duas lâminas curtas de cristal.
+## Fluidez 60 FPS: rastros translúcidos na estocada/recuo/X, anéis convergentes nos avisos (parry X e
+## estocada laranja), ondas de choque e estilhaços de cristal voando das lâminas em cada golpe.
 
 const S := CavernasLapidario.AiState
 const CUT_ANIMS := ["cut_a", "cut_b", "cut_a", "cut_final"]
@@ -24,9 +24,32 @@ var _cut_anim: String = "cut_a"
 var _cut_t: float = 99.0
 var _trail_kind: String = ""
 var _trail_t: float = 99.0
+var _ghosts: Array[Dictionary] = []
+var _ghost_cd: float = 0.0
+var _rings: Array[Dictionary] = []
+var _shards: Array[Dictionary] = []
+var _rng := RandomNumberGenerator.new()
 
 func _init() -> void:
 	sheet_id = "lapidario"
+	_rng.randomize()
+
+func _emit_ring(pos: Vector2, r0: float, r1: float, dur: float, col: Color, w: float = 2.8) -> void:
+	_rings.append({"pos": pos, "r0": r0, "r1": r1, "t": 0.0, "dur": dur, "col": col, "w": w})
+
+func _emit_shards(pos: Vector2, count: int, col: Color, spd_min: float, spd_max: float) -> void:
+	for i in count:
+		var ang := _rng.randf_range(0.0, TAU)
+		var spd := _rng.randf_range(spd_min, spd_max)
+		_shards.append({
+			"pos": pos + Vector2(_rng.randf_range(-8.0, 8.0), _rng.randf_range(-8.0, 8.0)),
+			"vel": Vector2(cos(ang), sin(ang)) * spd,
+			"rot": ang,
+			"sz": _rng.randf_range(3.2, 6.8),
+			"t": 0.0,
+			"dur": _rng.randf_range(0.22, 0.42),
+			"col": col,
+		})
 
 func _on_state_changed(new_state: int) -> void:
 	if new_state == S.CUT:
@@ -35,17 +58,61 @@ func _on_state_changed(new_state: int) -> void:
 		_cut_t = 0.0
 		_trail_kind = _cut_anim
 		_trail_t = 0.0
+		var heavy := lap.cut_index == 3
+		_emit_shards(Vector2(48.0, -34.0), 10 if heavy else 5, TEAL_LIGHT, 85.0, 210.0)
+		if heavy:
+			_emit_ring(Vector2(48.0, -34.0), 10.0, 72.0, 0.28, TEAL_CORE, 3.2)
+	elif new_state == S.X_HOLD:
+		_emit_ring(Vector2(20.0, -42.0), 54.0, 10.0, 0.42, TEAL_LIGHT, 2.6)
 	elif new_state == S.X_CUT:
 		_trail_kind = "x_cut"
 		_trail_t = 0.0
+		_emit_ring(Vector2(48.0, -34.0), 12.0, 92.0, 0.32, TEAL_LIGHT, 3.6)
+		_emit_shards(Vector2(48.0, -34.0), 12, TEAL_LIGHT, 100.0, 240.0)
+	elif new_state == S.THRUST_WINDUP:
+		_emit_ring(Vector2(26.0, -34.0), 48.0, 10.0, 0.34, ORANGE_CORE, 2.8)
 	elif new_state == S.THRUST:
 		_trail_kind = "thrust"
 		_trail_t = 0.0
+		_emit_ring(Vector2(26.0, -34.0), 10.0, 78.0, 0.28, ORANGE_CORE, 3.5)
+		_emit_shards(Vector2(34.0, -34.0), 10, ORANGE_LIGHT, 90.0, 220.0)
+	elif new_state == S.CARVE:
+		_emit_ring(Vector2(0.0, -44.0), 16.0, 145.0, 0.48, ORANGE_CORE, 4.0)
+		_emit_shards(Vector2(0.0, -44.0), 14, ORANGE_LIGHT, 95.0, 240.0)
 	super._on_state_changed(new_state)
 
 func _process(delta: float) -> void:
 	_cut_t += delta
 	_trail_t += delta
+	if enemy != null and not enemy.is_dead and state in [S.THRUST, S.BACKSTEP, S.X_CUT]:
+		_ghost_cd -= delta
+		if _ghost_cd <= 0.0:
+			_ghost_cd = 0.038
+			var anim := "thrust" if state == S.THRUST else ("backstep" if state == S.BACKSTEP else "x_cut")
+			var col := ORANGE_CORE if state == S.THRUST else TEAL_CORE
+			_ghosts.append({"gpos": enemy.global_position, "anim": anim, "t": 0.0, "dur": 0.16, "col": col})
+	else:
+		_ghost_cd = 0.0
+	for i in range(_ghosts.size() - 1, -1, -1):
+		_ghosts[i]["t"] = float(_ghosts[i]["t"]) + delta
+		if float(_ghosts[i]["t"]) >= float(_ghosts[i]["dur"]):
+			_ghosts.remove_at(i)
+	for i in range(_rings.size() - 1, -1, -1):
+		_rings[i]["t"] = float(_rings[i]["t"]) + delta
+		if float(_rings[i]["t"]) >= float(_rings[i]["dur"]):
+			_rings.remove_at(i)
+	for i in range(_shards.size() - 1, -1, -1):
+		var sh := _shards[i]
+		sh["t"] = float(sh["t"]) + delta
+		if float(sh["t"]) >= float(sh["dur"]):
+			_shards.remove_at(i)
+			continue
+		var v: Vector2 = sh["vel"]
+		v *= maxf(1.0 - delta * 4.0, 0.0)
+		v.y += 130.0 * delta
+		sh["vel"] = v
+		sh["pos"] = (sh["pos"] as Vector2) + v * delta
+		sh["rot"] = float(sh["rot"]) + delta * 7.5
 	super._process(delta)
 
 func _pick() -> Array:
@@ -91,6 +158,34 @@ func _pick() -> Array:
 	return ["walk", loop("walk", time, 7.0)]
 
 func _draw_effects() -> void:
+	# Rastros translúcidos na estocada, recuo e corte em X
+	var saved_off := draw_offset
+	for g in _ghosts:
+		var u := clampf(float(g["t"]) / maxf(float(g["dur"]), 0.01), 0.0, 1.0)
+		var col: Color = g["col"]
+		draw_offset = to_local(g["gpos"] as Vector2)
+		draw_frame(String(g["anim"]), 0, Color(col, (1.0 - u) * 0.30))
+	draw_offset = saved_off
+
+	# Anéis convergentes/expansivos 60 FPS
+	for r in _rings:
+		var u := clampf(float(r["t"]) / maxf(float(r["dur"]), 0.01), 0.0, 1.0)
+		var ue := 1.0 - pow(1.0 - u, 3.0)
+		var rad := lerpf(float(r["r0"]), float(r["r1"]), ue)
+		var col: Color = r["col"]
+		draw_arc(r["pos"] as Vector2, rad, 0.0, TAU, 28, Color(col, (1.0 - u) * 0.85), float(r["w"]) * (1.0 - 0.5 * u), true)
+
+	# Estilhaços cristalinos 60 FPS
+	for sh in _shards:
+		var u := clampf(float(sh["t"]) / maxf(float(sh["dur"]), 0.01), 0.0, 1.0)
+		var pos: Vector2 = sh["pos"]
+		var rot := float(sh["rot"])
+		var sz := float(sh["sz"]) * (1.0 - 0.5 * u)
+		var col: Color = sh["col"]
+		var fwd := Vector2(cos(rot), sin(rot)) * sz
+		var side := Vector2(-sin(rot), cos(rot)) * (sz * 0.42)
+		draw_colored_polygon(PackedVector2Array([pos + fwd, pos + side, pos - fwd * 0.8, pos - side]), Color(col, (1.0 - u) * 0.92))
+
 	# Brilho sutil de aviso (telegraph) nas lâminas antes dos cortes
 	if state == S.CUT_WINDUP and _cut_t >= 0.12:
 		var pulse := 0.55 + 0.45 * sin(state_time * 24.0)

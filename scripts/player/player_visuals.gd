@@ -116,8 +116,16 @@ var _blend_sprite: Sprite2D
 var _blend_alpha: float = 0.0
 var _last_frame: int = -1
 var _last_flip_h: bool = false
+## Camada 60 FPS estilo Ori: fita luminosa contínua, fagulhas com física e anéis expansivos.
+var _ori_fx: Node2D
+var _ribbon: Array[Dictionary] = []
+var _sparks: Array[Dictionary] = []
+var _rings: Array[Dictionary] = []
+var _ori_spark_cd: float = 0.0
+var _rng := RandomNumberGenerator.new()
 
 func _ready() -> void:
+	_rng.randomize()
 	player.state_changed.connect(_on_state_changed)
 	player.facing_changed.connect(_on_facing_changed)
 	player.get_node("Defense").invulnerability_changed.connect(_on_invulnerability_changed)
@@ -174,6 +182,7 @@ func _ready() -> void:
 	_base_vframes = sprite.vframes
 	_on_weapon_changed((player.get_node("Weapons") as PlayerWeapons).current)
 	_setup_blend_sprite()
+	_setup_ori_fx()
 	_last_frame = sprite.frame
 	_last_flip_h = sprite.flip_h
 
@@ -187,6 +196,15 @@ func _setup_blend_sprite() -> void:
 	_blend_sprite.z_index = sprite.z_index - 1
 	_blend_sprite.visible = false
 	player.add_child.call_deferred(_blend_sprite)
+
+func _setup_ori_fx() -> void:
+	_ori_fx = Node2D.new()
+	_ori_fx.name = "OriTrailFX"
+	_ori_fx.top_level = true
+	_ori_fx.global_position = Vector2.ZERO
+	_ori_fx.z_index = player.z_index - 1
+	_ori_fx.draw.connect(_draw_ori_fx)
+	player.add_child.call_deferred(_ori_fx)
 
 func _process(delta: float) -> void:
 	if player == null or player.is_dead:
@@ -292,6 +310,110 @@ func _process(delta: float) -> void:
 	else:
 		_ghost_cd = 0.0
 
+	_update_ori_fx(delta)
+
+func _update_ori_fx(delta: float) -> void:
+	if _ori_fx == null or not _ori_fx.is_inside_tree():
+		return
+	var speed := player.velocity.length()
+	var dashing := player.state == Player.State.DASH or (_scripted and animation_player.current_animation == &"charge_run")
+	# Fita luminosa contínua seguindo o manto sempre que o player está rápido ou no ar
+	if (speed > 135.0 or dashing or not player.is_on_floor()) and not _scripted:
+		var anchor := player.global_position + Vector2(-4.0 * player.facing_direction, -4.0)
+		var col := Color(0.48, 0.96, 0.95) if not dashing else Color(0.72, 1.0, 0.98)
+		if _ribbon.is_empty() or (anchor.distance_to(_ribbon[_ribbon.size() - 1]["pos"] as Vector2) > 4.0):
+			_ribbon.append({"pos": anchor, "t": 0.0, "dur": 0.22 if dashing else 0.16, "w": 9.5 if dashing else 5.5, "col": col})
+			if _ribbon.size() > 16:
+				_ribbon.remove_at(0)
+	for i in range(_ribbon.size() - 1, -1, -1):
+		_ribbon[i]["t"] = float(_ribbon[i]["t"]) + delta
+		if float(_ribbon[i]["t"]) >= float(_ribbon[i]["dur"]):
+			_ribbon.remove_at(i)
+
+	# Fagulhas sutis de luz soltando durante corrida rápida, dash e pulo
+	if (speed > 210.0 or dashing) and not _scripted:
+		_ori_spark_cd -= delta
+		if _ori_spark_cd <= 0.0:
+			_ori_spark_cd = 0.028 if dashing else 0.075
+			_emit_ori_sparks(player.global_position + Vector2(_rng.randf_range(-8.0, 8.0), _rng.randf_range(-16.0, 14.0)),
+				1, Color(0.55, 0.98, 0.95), 25.0, 75.0, -player.velocity.normalized() * 0.6)
+
+	for i in range(_sparks.size() - 1, -1, -1):
+		var s := _sparks[i]
+		s["t"] = float(s["t"]) + delta
+		if float(s["t"]) >= float(s["dur"]):
+			_sparks.remove_at(i)
+			continue
+		var v: Vector2 = s["vel"]
+		v *= maxf(1.0 - delta * 4.2, 0.0)
+		v.y += 65.0 * delta
+		s["vel"] = v
+		s["pos"] = (s["pos"] as Vector2) + v * delta
+
+	for i in range(_rings.size() - 1, -1, -1):
+		_rings[i]["t"] = float(_rings[i]["t"]) + delta
+		if float(_rings[i]["t"]) >= float(_rings[i]["dur"]):
+			_rings.remove_at(i)
+
+	if not _ribbon.is_empty() or not _sparks.is_empty() or not _rings.is_empty():
+		_ori_fx.queue_redraw()
+	else:
+		_ori_fx.queue_redraw()
+
+func _draw_ori_fx() -> void:
+	# Fita luminosa afunilada em 60 FPS
+	if _ribbon.size() >= 2:
+		for i in range(_ribbon.size() - 1):
+			var a := _ribbon[i]
+			var b := _ribbon[i + 1]
+			var frac := float(i + 1) / float(_ribbon.size())
+			var life := 1.0 - clampf(float(b["t"]) / maxf(float(b["dur"]), 0.01), 0.0, 1.0)
+			var w := float(b["w"]) * frac * life
+			var col: Color = b["col"]
+			if w > 0.4:
+				_ori_fx.draw_line(a["pos"] as Vector2, b["pos"] as Vector2, Color(col, 0.24 * frac * life), w * 1.9, true)
+				_ori_fx.draw_line(a["pos"] as Vector2, b["pos"] as Vector2, Color(1.0, 1.0, 1.0, 0.42 * frac * life), w * 0.55, true)
+
+	# Anéis expansivos suaves
+	for r in _rings:
+		var u := clampf(float(r["t"]) / maxf(float(r["dur"]), 0.01), 0.0, 1.0)
+		var ue := 1.0 - pow(1.0 - u, 3.0)
+		var rad := lerpf(float(r["r0"]), float(r["r1"]), ue)
+		var col: Color = r["col"]
+		var sy := float(r["sy"])
+		_ori_fx.draw_set_transform(r["pos"] as Vector2, 0.0, Vector2(1.0, sy))
+		_ori_fx.draw_arc(Vector2.ZERO, rad, 0.0, TAU, 28, Color(col, (1.0 - u) * 0.78), float(r["w"]) * (1.0 - 0.5 * u), true)
+		_ori_fx.draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
+
+	# Fagulhas com cauda luminosa
+	for s in _sparks:
+		var u := clampf(float(s["t"]) / maxf(float(s["dur"]), 0.01), 0.0, 1.0)
+		var pos: Vector2 = s["pos"]
+		var vel: Vector2 = s["vel"]
+		var col: Color = s["col"]
+		var sz := float(s["sz"]) * (1.0 - 0.55 * u)
+		var tail := pos - vel * 0.032
+		_ori_fx.draw_line(tail, pos, Color(col, (1.0 - u) * 0.65), maxf(sz * 0.9, 1.0), true)
+		_ori_fx.draw_circle(pos, sz * 1.35, Color(col, (1.0 - u) * 0.3))
+		_ori_fx.draw_circle(pos, sz * 0.7, Color(1.0, 1.0, 1.0, (1.0 - u) * 0.9))
+
+func _emit_ori_sparks(pos: Vector2, count: int, col: Color, spd_min: float, spd_max: float, bias: Vector2 = Vector2.ZERO) -> void:
+	for i in count:
+		var ang := _rng.randf_range(0.0, TAU)
+		var dir := (Vector2(cos(ang), sin(ang)) + bias).normalized()
+		var spd := _rng.randf_range(spd_min, spd_max)
+		_sparks.append({
+			"pos": pos + Vector2(_rng.randf_range(-5.0, 5.0), _rng.randf_range(-5.0, 5.0)),
+			"vel": dir * spd,
+			"sz": _rng.randf_range(2.0, 4.2),
+			"t": 0.0,
+			"dur": _rng.randf_range(0.22, 0.42),
+			"col": col,
+		})
+
+func _emit_ori_ring(pos: Vector2, r0: float, r1: float, dur: float, col: Color, w: float = 2.8, sy: float = 1.0) -> void:
+	_rings.append({"pos": pos, "r0": r0, "r1": r1, "t": 0.0, "dur": dur, "col": col, "w": w, "sy": sy})
+
 ## Arma nova (só na Âncora): a folha dela (caminho B: as mesmas linhas) e as animações que dependem dos
 ## tempos dela (golpe pesado, guarda do parry).
 func _on_weapon_changed(weapon: WeaponData) -> void:
@@ -339,11 +461,14 @@ func _on_state_changed(previous: Player.State, current: Player.State) -> void:
 	if current == Player.State.DASH:
 		_spawn_dash_trail()
 		_squash(Vector2(1.2, 0.84), 0.14)
+		_emit_ori_sparks(player.global_position, 8, Color(0.55, 0.98, 0.96), 70.0, 175.0, Vector2(-player.facing_direction * 1.1, 0.0))
+		_emit_ori_ring(player.global_position, 8.0, 34.0, 0.22, Color(0.6, 0.98, 0.96), 2.5)
 	elif current == Player.State.HURT:
 		_squash(Vector2(1.18, 0.84), 0.18)
 	elif current == Player.State.CAST:
 		_lunge_offset = Vector2(-5.5 * player.facing_direction, 0.0)
 		_squash(Vector2(0.92, 1.1), 0.14)
+		_emit_ori_sparks(player.global_position + Vector2(12.0 * player.facing_direction, -8.0), 6, Color(0.5, 0.95, 1.0), 55.0, 130.0)
 	elif previous == Player.State.IDLE and current == Player.State.RUN and player.is_on_floor():
 		_squash(Vector2(1.08, 0.93), 0.11)
 		_spawn_dust(0.28)
@@ -558,11 +683,14 @@ func _on_parry_started() -> void:
 
 func _on_parry_succeeded(_attacker: Node2D) -> void:
 	animation_player.play(&"parry_deflect")
+	var spark_pos := player.global_position + Vector2(PARRY_SPARK_OFFSET.x * player.facing_direction, PARRY_SPARK_OFFSET.y)
 	var spark := PARRY_SPARK.new() as Node2D
-	spark.global_position = player.global_position + Vector2(PARRY_SPARK_OFFSET.x * player.facing_direction, PARRY_SPARK_OFFSET.y)
+	spark.global_position = spark_pos
 	player.get_parent().add_child(spark)
 	_squash(Vector2(1.16, 0.88), 0.16)
 	_spawn_afterimage(Color(1.0, 0.94, 0.68, 0.42), 0.18)
+	_emit_ori_ring(spark_pos, 8.0, 52.0, 0.28, Color(1.0, 0.92, 0.62), 3.4)
+	_emit_ori_sparks(spark_pos, 12, Color(1.0, 0.94, 0.68), 80.0, 210.0)
 	sprite.self_modulate = Color(1.7, 1.6, 1.3)
 	var tween := create_tween()
 	tween.tween_property(sprite, "self_modulate", Color(1, 1, 1), 0.2)
@@ -673,18 +801,25 @@ func _on_landed(fall_speed: float) -> void:
 	var k := clampf((fall_speed - LAND_MIN_SPEED) / (LAND_HARD_SPEED - LAND_MIN_SPEED), 0.0, 1.0)
 	_spawn_dust(0.6 + k * 0.9)
 	_squash(Vector2(1.0 + 0.18 * (0.4 + k), 1.0 - 0.16 * (0.4 + k)), 0.16)
+	var feet := player.global_position + Vector2(0.0, 26.0)
+	_emit_ori_ring(feet, 8.0, 34.0 + 28.0 * k, 0.24, Color(0.75, 0.95, 0.96), 2.4, 0.28)
 	if fall_speed >= LAND_HARD_SPEED:
 		GameFeel.shake(3.0, 0.15)
+		_emit_ori_sparks(feet, 8, Color(0.75, 0.95, 0.96), 55.0, 145.0, Vector2(0.0, -0.7))
 
 ## Pulo: o corpo estica um pouco e levanta poeira fina.
 func _on_jumped() -> void:
 	_spawn_dust(0.45)
 	_squash(Vector2(0.88, 1.12), 0.14)
+	_emit_ori_ring(player.global_position + Vector2(0.0, 26.0), 6.0, 26.0, 0.2, Color(0.65, 0.96, 0.96), 2.0, 0.3)
 
-## Pulo duplo: impulso vertical elástico + rastro translúcido no ar.
+## Pulo duplo: impulso vertical elástico + rastro translúcido + anel e fagulhas no ar.
 func _on_double_jumped() -> void:
 	_squash(Vector2(0.84, 1.18), 0.16)
 	_spawn_afterimage(Color(0.55, 0.96, 1.0, 0.4), 0.2)
+	var feet := player.global_position + Vector2(0.0, 22.0)
+	_emit_ori_ring(feet, 10.0, 46.0, 0.28, Color(0.58, 0.98, 0.96), 3.0, 0.32)
+	_emit_ori_sparks(feet, 10, Color(0.62, 0.98, 0.96), 65.0, 165.0, Vector2(0.0, 0.25))
 
 func _squash(amount: Vector2, time: float) -> void:
 	if _squash_tween != null:

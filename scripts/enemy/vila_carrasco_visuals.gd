@@ -42,6 +42,12 @@ const AXE_OUT := 104.0
 
 var _boss: VilaCarrasco
 var _sprite: Sprite2D
+var _blend_sprite: Sprite2D
+var _blend_alpha: float = 0.0
+var _last_frame: int = -1
+var _sx: float = 1.0
+var _sy: float = 1.0
+var _rings: Array[Dictionary] = []
 var _axe: Sprite2D
 var _embers: CPUParticles2D
 var _fx_layer: Node2D
@@ -65,6 +71,15 @@ var waits_farewell: bool = false
 
 func setup(boss: VilaCarrasco) -> void:
 	_boss = boss
+	_blend_sprite = Sprite2D.new()
+	_blend_sprite.name = "FrameBlend"
+	_blend_sprite.texture = SHEET
+	_blend_sprite.hframes = COLUMNS
+	_blend_sprite.vframes = ROWS
+	_blend_sprite.scale = Vector2(SCALE, SCALE)
+	_blend_sprite.offset = Vector2(0, OFFSET_Y)
+	_blend_sprite.visible = false
+	add_child(_blend_sprite)
 	_sprite = Sprite2D.new()
 	_sprite.name = "Sprite2D"
 	_sprite.texture = SHEET
@@ -94,6 +109,7 @@ func setup(boss: VilaCarrasco) -> void:
 	boss.got_up.connect(_on_got_up)
 	boss.died.connect(_on_died)
 	_on_state_changed(boss.state)
+	_last_frame = _sprite.frame
 
 
 func _make_ember_particles() -> CPUParticles2D:
@@ -164,6 +180,10 @@ func _spawn_dust(local_x: float) -> void:
 	_boss.get_parent().add_child(d)
 
 
+func _emit_ring(pos: Vector2, r0: float, r1: float, dur: float, col: Color, w: float = 3.6, sy: float = 1.0) -> void:
+	_rings.append({"pos": pos, "r0": r0, "r1": r1, "t": 0.0, "dur": dur, "col": col, "w": w, "sy": sy})
+
+
 func _on_state_changed(state: VilaCarrasco.State) -> void:
 	var b := _boss
 	_state_time = 0.0
@@ -177,18 +197,30 @@ func _on_state_changed(state: VilaCarrasco.State) -> void:
 		VilaCarrasco.State.TURN:
 			_play(_frames(Row.TURN, [0, 1, 2], b.turn_time / 3.0))
 		VilaCarrasco.State.CHOP_WINDUP:
+			_sx = 0.9
+			_sy = 1.12
 			_play(_frames(Row.CHOP_RAISE, [0, 1, 2, 3], 0.08), false, _frames(Row.CHOP_HOLD, [0, 1], 0.12))
 		VilaCarrasco.State.CHOP:
+			_sx = 1.18
+			_sy = 0.85
 			_play(_frames(Row.CHOP, [0, 1], b.chop_active / 2.0))
 			_start_smear(Smear.CHOP, b.chop_active + 0.08)
 		VilaCarrasco.State.CHOP_STUCK:
 			# cravado (a janela de bater) e, no fim, arranca o machado do chão e volta ao ombro
+			_sx = 1.22
+			_sy = 0.82
+			_emit_ring(Vector2(44.0, -4.0), 14.0, 125.0, 0.36, ORANGE, 4.2, 0.28)
 			var stuck := b.chop_stuck
 			_play(_frames(Row.CHOP, [2, 3], stuck * 0.3) + _frames(Row.PULL, [0, 1, 2], stuck * 0.4 / 3.0))
 			_spawn_dust(44.0)
 		VilaCarrasco.State.SWEEP_WINDUP:
+			_sx = 0.92
+			_sy = 1.08
 			_play(_frames(Row.SWEEP_WINDUP, [0, 1], b.sweep_windup / 2.0))
 		VilaCarrasco.State.SWEEP:
+			_sx = 1.16
+			_sy = 0.88
+			_emit_ring(Vector2(34.0, -34.0), 16.0, 95.0, 0.3, STEEL, 3.2, 0.45)
 			_play(_frames(Row.SWEEP, [0, 1, 2], b.sweep_active / 3.0))
 			_start_smear(Smear.SWEEP, b.sweep_active + 0.07)
 			_spawn_dust(34.0)
@@ -196,16 +228,23 @@ func _on_state_changed(state: VilaCarrasco.State) -> void:
 			_play(_frames(Row.SWEEP, [3], b.sweep_recover * 0.6), false, _idle())
 		VilaCarrasco.State.GRAB_WINDUP:
 			# preparo: mão fechada/recuada antes de avançar
+			_sx = 0.9
+			_sy = 1.1
 			_play(_frames(Row.GRAB, [0], b.grab_windup))
 			_embers.position = Vector2(18.0, -52.0)
 			_embers.emitting = true
 		VilaCarrasco.State.GRAB:
 			# mão e corrente estendidas para a frente durante toda a janela ativa da GrabHitbox
+			_sx = 1.2
+			_sy = 0.86
+			_emit_ring(Vector2(28.0, -52.0), 12.0, 78.0, 0.28, ORANGE, 3.5)
 			_play(_frames(Row.GRAB, [1, 2], b.grab_active * 0.35))
 			_start_smear(Smear.GRAB, b.grab_active + 0.06)
 		VilaCarrasco.State.GRAB_RECOVER:
 			_play(_frames(Row.GRAB_THROW, [0, 1, 2, 3], b.grab_recover / 4.0), false, _idle())
 		VilaCarrasco.State.CHAIN_WINDUP:
+			_sx = 0.92
+			_sy = 1.08
 			_play(_frames(Row.CHAIN_WINDUP, [0, 1, 2, 3], b.chain_windup / 4.0))
 			_embers.position = Vector2(-10.0, -64.0)
 			_embers.emitting = true
@@ -222,6 +261,10 @@ func _on_state_changed(state: VilaCarrasco.State) -> void:
 			_smear = Smear.NONE
 			_play(_frames(Row.STUN, [0, 1, 2, 3, 2, 1], 0.18), true)
 		VilaCarrasco.State.PHASE:
+			_sx = 1.15
+			_sy = 0.88
+			_emit_ring(Vector2(0.0, -56.0), 20.0, 200.0, 0.58, ORANGE, 4.8)
+			_emit_ring(Vector2(0.0, -56.0), 12.0, 130.0, 0.42, EMBER_HOT, 3.0)
 			_play(_frames(Row.PHASE, [0, 1, 2, 3, 4], b.phase_time / 5.0))
 		VilaCarrasco.State.DEAD:
 			_smear = Smear.NONE
@@ -300,6 +343,44 @@ func _process(delta: float) -> void:
 		_sprite.self_modulate = Color(1.0 + 0.28 * pulse, 1.0 - 0.04 * pulse, 1.0 - 0.22 * pulse, 1.0)
 	else:
 		_sprite.self_modulate = Color.WHITE
+
+	# Frame-blending sutil, respiração pesada e inclinação dinâmica
+	if _blend_sprite != null:
+		if _last_frame >= 0 and _sprite.frame != _last_frame and not _boss.is_dead:
+			_blend_sprite.frame = _last_frame
+			_blend_sprite.rotation = _sprite.rotation
+			_blend_sprite.scale = _sprite.scale
+			_blend_alpha = 0.30
+			_blend_sprite.visible = true
+		_last_frame = _sprite.frame
+		if _blend_alpha > 0.0:
+			_blend_alpha = maxf(_blend_alpha - delta * 5.0, 0.0)
+			_blend_sprite.modulate = Color(1.0, 0.9, 0.82, _blend_alpha)
+			if _blend_alpha <= 0.01:
+				_blend_sprite.visible = false
+	if not _boss.is_dead:
+		var target_rot := 0.0
+		match _boss.state:
+			VilaCarrasco.State.WALK:
+				target_rot = clampf(_boss.velocity.x * float(_boss.facing_direction) * 0.00042, -0.07, 0.08)
+			VilaCarrasco.State.CHOP_WINDUP, VilaCarrasco.State.SWEEP_WINDUP, VilaCarrasco.State.GRAB_WINDUP:
+				target_rot = -0.075
+			VilaCarrasco.State.CHOP, VilaCarrasco.State.SWEEP, VilaCarrasco.State.GRAB:
+				target_rot = 0.095
+		_sprite.rotation = lerpf(_sprite.rotation, target_rot, minf(delta * 11.0, 1.0))
+		_sx = lerpf(_sx, 1.0, minf(delta * 9.0, 1.0))
+		_sy = lerpf(_sy, 1.0, minf(delta * 9.0, 1.0))
+		var b := sin(_time * 1.9) * 0.015
+		_sprite.scale = Vector2(SCALE * _sx * (1.0 - b * 0.55), SCALE * _sy * (1.0 + b))
+	else:
+		_sprite.rotation = lerpf(_sprite.rotation, 0.0, minf(delta * 8.0, 1.0))
+		_sprite.scale = _sprite.scale.lerp(Vector2(SCALE, SCALE), minf(delta * 8.0, 1.0))
+
+	for i in range(_rings.size() - 1, -1, -1):
+		_rings[i]["t"] = float(_rings[i]["t"]) + delta
+		if float(_rings[i]["t"]) >= float(_rings[i]["dur"]):
+			_rings.remove_at(i)
+
 	queue_redraw()
 	_fx_layer.queue_redraw()
 
@@ -343,6 +424,14 @@ func _draw() -> void:
 func _draw_fx() -> void:
 	if _boss == null or _boss.is_dead:
 		return
+	for r in _rings:
+		var u := clampf(float(r["t"]) / maxf(float(r["dur"]), 0.01), 0.0, 1.0)
+		var ue := 1.0 - pow(1.0 - u, 3.0)
+		var rad := lerpf(float(r["r0"]), float(r["r1"]), ue)
+		var col: Color = r["col"]
+		_fx_layer.draw_set_transform(r["pos"] as Vector2, 0.0, Vector2(1.0, float(r["sy"])))
+		_fx_layer.draw_arc(Vector2.ZERO, rad, 0.0, TAU, 32, Color(col, (1.0 - u) * 0.82), float(r["w"]) * (1.0 - 0.5 * u), true)
+		_fx_layer.draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
 	_draw_telegraph_glints()
 	if _smear != Smear.NONE:
 		_draw_smear()
