@@ -58,6 +58,9 @@ var _player: Node2D = null
 ## Tela aberta por este NPC (conversa, menu ou loja); null = nenhuma.
 var _box: Node = null
 var _sheet: Dictionary = {} # constantes da folha (CELL, ANCHOR, ROWS, IDLE, NOTICE, TALK)
+var _fluid_time: float = 0.0
+var _pop_x: float = 1.0
+var _pop_y: float = 1.0
 
 func _ready() -> void:
 	_sheet = (load("res://scripts/npc/%s_sheet.gd" % npc_id) as GDScript).get_script_constant_map()
@@ -75,6 +78,19 @@ func _ready() -> void:
 	_apply_flip()
 	play(_sheet["IDLE"], true)
 	_update_prompt()
+
+func _process(delta: float) -> void:
+	_fluid_time += delta
+	_pop_x = lerpf(_pop_x, 1.0, minf(delta * 10.0, 1.0))
+	_pop_y = lerpf(_pop_y, 1.0, minf(delta * 10.0, 1.0))
+	var rate := 3.0 if _box != null else 1.9
+	var amp := 0.018 if _box != null else 0.013
+	var b := sin(_fluid_time * rate) * amp
+	sprite.scale = Vector2((1.0 - b * 0.55) * _pop_x, (1.0 + b) * _pop_y) * SHEET_SCALE
+
+func _pop(sx: float, sy: float) -> void:
+	_pop_x = sx
+	_pop_y = sy
 
 func first_talk_id() -> String:
 	# O Ivo, se o caderno chega antes da primeira fala, reconhece a letra na hora.
@@ -99,6 +115,7 @@ func _unhandled_input(event: InputEvent) -> void:
 
 ## Falar (E / Y): com loja e depois do encontro, abre o menu; senão, a conversa (também nos testes).
 func talk() -> void:
+	_pop(0.95, 1.06)
 	var reaction := pending_reaction()
 	if reaction != "" and GameManager.has_flag(first_talk_id()):
 		open_dialog(reaction)
@@ -236,6 +253,7 @@ func _cols() -> int:
 func _strike() -> void:
 	var at := to_global(Vector2(-work_point.x if sprite.flip_h else work_point.x, work_point.y))
 	AudioManager.play(work_sound, at)
+	_pop(1.07, 0.94)
 	worked.emit(at)
 
 func _count() -> int:
@@ -279,6 +297,7 @@ func _on_body_entered(body: Node2D) -> void:
 	_player = body
 	_face_player()
 	if anim == _sheet["IDLE"] or (anim == _sheet["NOTICE"] and _step < 0):
+		_pop(0.94, 1.07)
 		play(_sheet["NOTICE"], false)
 	_update_prompt()
 

@@ -3,6 +3,9 @@
 ## [Unreleased]
 
 ### Balanceamento de Curas + Chefe Cristal Vivo + Sistema de Quests (30/12)
+- **Padrão Global de Fluidez — Onda 1 (`PlayerVisuals`, `TalkingNpc`, `Calamo`):**
+  - **Eco-Vagante:** respiração sutil no `IDLE`, inclinação dinâmica suave ao correr/pular/levar golpe, *squash & stretch* direcional em golpes leves/pesados, dash, pulo duplo, pogo, parry, dano e troca de direção correndo, além de rastros translúcidos contínuos no dash e na Investida (e rastros pontuais no pulo duplo, pogo, golpe pesado e parry).
+  - **NPCs (`TalkingNpc` e `Calamo`):** respiração orgânica ancorada nos pés (mais viva durante conversas) e *pop* elástico ao notar o jogador, levar susto, falar e bater na bigorna (Marta).
 - **Cutscenes e Visões em tinta a óleo (`assets/shaders/oil_paint.gdshader` + `CutscenePlayer`):** adicionado filtro Kuwahara + impasto + trama sutil de tela a óleo acima do palco de todas as cutscenes e visões (mantendo legendas nítidas).
 - **Ruínas Sala 9 e Santuário S1 (`09_visao.txt`, `build_ruinas_v2.gd`, `01_escada.txt`):** removida a parede quebrável sem saída no alto à esquerda da Sala 9 e fechado o buraco sem sentido no topo da parede direita da `S1` Escada (onde ficava o Veio removido).
 - **Cavernas — Anti-pogo real e Cristais do Teto (`CavernasGolem`, `CavernasEcoRetido`, `GolemCrystalShard`, `FallingCrystal`, `build_cavernas.gd`):**

@@ -106,6 +106,9 @@ var _base_vframes: int
 var _clinging: bool = false
 ## Freando depois da Investida: parado, a pose fica um instante; qualquer outra ação a troca.
 var _charge_stopping: bool = false
+## Fluidez procedural: tempo acumulado, cooldown de rastro fantasma e direção anterior.
+var _fluid_time: float = 0.0
+var _ghost_cd: float = 0.0
 
 func _ready() -> void:
 	player.state_changed.connect(_on_state_changed)
@@ -147,6 +150,9 @@ func _ready() -> void:
 	charge.charge_started.connect(_on_charge_started)
 	charge.launched.connect(_on_charge_launched)
 	charge.ended.connect(_on_charge_ended)
+	var dj := player.get_node_or_null("DoubleJump")
+	if dj != null and dj.has_signal("double_jumped"):
+		dj.connect("double_jumped", _on_double_jumped)
 	_add_frames_animation(&"charge_hold", CHARGE_HOLD_FRAMES, 0.24)
 	_add_frames_animation(&"charge_run", CHARGE_RUN_FRAMES, 0.18)
 	_add_frames_animation(&"charge_stop", CHARGE_STOP_FRAMES, CHARGE_STOP_TIME)
@@ -160,6 +166,43 @@ func _ready() -> void:
 	_base_texture = sprite.texture
 	_base_vframes = sprite.vframes
 	_on_weapon_changed((player.get_node("Weapons") as PlayerWeapons).current)
+
+func _process(delta: float) -> void:
+	if player == null or player.is_dead:
+		return
+	_fluid_time += delta
+	# Inclinação dinâmica suave (corrida, pulo/queda e recuo)
+	var target_rot := 0.0
+	if not _scripted and not _clinging:
+		match player.state:
+			Player.State.RUN:
+				target_rot = clampf(player.velocity.x * 0.00032, -0.085, 0.085)
+			Player.State.JUMP, Player.State.FALL:
+				target_rot = clampf(player.velocity.x * 0.00028, -0.095, 0.095)
+			Player.State.DASH:
+				target_rot = 0.09 * player.facing_direction
+			Player.State.HURT:
+				target_rot = -0.14 * player.facing_direction
+	sprite.rotation = lerpf(sprite.rotation, target_rot, minf(delta * 14.0, 1.0))
+
+	# Respiração viva sutil no IDLE (sem competir com _squash_tween)
+	var squash_active := _squash_tween != null and _squash_tween.is_valid() and _squash_tween.is_running()
+	if not squash_active and not _scripted and player.state == Player.State.IDLE:
+		var b := sin(_fluid_time * 2.5) * 0.016
+		sprite.scale = Vector2(_base_scale.x * (1.0 - b * 0.6), _base_scale.y * (1.0 + b))
+	elif not squash_active and sprite.scale.distance_to(_base_scale) > 0.001:
+		sprite.scale = sprite.scale.lerp(_base_scale, minf(delta * 12.0, 1.0))
+
+	# Rastros translúcidos contínuos no Dash e na Investida
+	var trail_active := player.state == Player.State.DASH or (_scripted and animation_player.current_animation == &"charge_run")
+	if trail_active:
+		_ghost_cd -= delta
+		if _ghost_cd <= 0.0:
+			_ghost_cd = 0.036 if player.state == Player.State.DASH else 0.045
+			var col := Color(0.55, 0.96, 1.0, 0.38) if player.state == Player.State.DASH else Color(0.95, 0.86, 0.62, 0.38)
+			_spawn_afterimage(col, 0.17)
+	else:
+		_ghost_cd = 0.0
 
 ## Arma nova (só na Âncora): a folha dela (caminho B: as mesmas linhas) e as animações que dependem dos
 ## tempos dela (golpe pesado, guarda do parry).
@@ -207,6 +250,9 @@ func _on_state_changed(_previous: Player.State, current: Player.State) -> void:
 
 	if current == Player.State.DASH:
 		_spawn_dash_trail()
+		_squash(Vector2(1.18, 0.85), 0.14)
+	elif current == Player.State.HURT:
+		_squash(Vector2(1.18, 0.84), 0.18)
 
 func _weapon() -> WeaponData:
 	return (player.get_node("Weapons") as PlayerWeapons).current
@@ -256,7 +302,17 @@ func _animation_for(current: Player.State) -> StringName:
 	return ANIMATION_BY_STATE[current]
 
 func _on_attack_started(direction: Vector2i) -> void:
-	_spawn_slash(direction, bool(player.get_node("Combat").is_heavy))
+	var heavy := bool(player.get_node("Combat").is_heavy)
+	_spawn_slash(direction, heavy)
+	if heavy:
+		_squash(Vector2(1.16, 0.88), 0.16)
+		_spawn_afterimage(Color(0.85, 0.96, 1.0, 0.34), 0.16)
+	elif direction == Vector2i.UP:
+		_squash(Vector2(0.92, 1.1), 0.12)
+	elif direction == Vector2i.DOWN:
+		_squash(Vector2(0.94, 1.08), 0.12)
+	else:
+		_squash(Vector2(1.09, 0.93), 0.12)
 
 ## Preparo do golpe pesado: o corpo recua um pouco (espada erguida) e a lâmina acende em teal.
 func _on_heavy_windup_started() -> void:
@@ -397,6 +453,8 @@ func _on_parry_succeeded(_attacker: Node2D) -> void:
 	var spark := PARRY_SPARK.new() as Node2D
 	spark.global_position = player.global_position + Vector2(PARRY_SPARK_OFFSET.x * player.facing_direction, PARRY_SPARK_OFFSET.y)
 	player.get_parent().add_child(spark)
+	_squash(Vector2(1.16, 0.88), 0.16)
+	_spawn_afterimage(Color(1.0, 0.94, 0.68, 0.42), 0.18)
 	sprite.self_modulate = Color(1.7, 1.6, 1.3)
 	var tween := create_tween()
 	tween.tween_property(sprite, "self_modulate", Color(1, 1, 1), 0.2)
@@ -470,6 +528,8 @@ func _on_pogo_bounced(point: Vector2, precise: bool) -> void:
 		ring.scale *= 0.7
 		ring.modulate.a = 0.45
 	player.get_tree().current_scene.add_child(ring)
+	_squash(Vector2(0.84, 1.2), 0.16)
+	_spawn_afterimage(Color(0.55, 0.96, 1.0, 0.36), 0.16)
 	sprite.self_modulate = Color(1.5, 1.5, 1.5)
 	var tween := create_tween()
 	tween.tween_property(sprite, "self_modulate", Color(1, 1, 1), 0.15)
@@ -513,12 +573,40 @@ func _on_jumped() -> void:
 	_spawn_dust(0.45)
 	_squash(Vector2(0.88, 1.12), 0.14)
 
+## Pulo duplo: impulso vertical elástico + rastro translúcido no ar.
+func _on_double_jumped() -> void:
+	_squash(Vector2(0.84, 1.18), 0.16)
+	_spawn_afterimage(Color(0.55, 0.96, 1.0, 0.4), 0.2)
+
 func _squash(amount: Vector2, time: float) -> void:
 	if _squash_tween != null:
 		_squash_tween.kill()
 	sprite.scale = _base_scale * amount
 	_squash_tween = create_tween().set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 	_squash_tween.tween_property(sprite, "scale", _base_scale, time)
+
+## Rastro translúcido no mundo (fica parado no ponto onde o corpo passou e desvanece).
+func _spawn_afterimage(tint_col: Color, duration: float = 0.18) -> void:
+	var scene := player.get_tree().current_scene
+	if scene == null or sprite.texture == null:
+		return
+	var ghost := Sprite2D.new()
+	ghost.texture = sprite.texture
+	ghost.hframes = sprite.hframes
+	ghost.vframes = sprite.vframes
+	ghost.frame = sprite.frame
+	ghost.flip_h = sprite.flip_h
+	ghost.centered = sprite.centered
+	ghost.offset = sprite.offset
+	ghost.global_position = sprite.global_position
+	ghost.global_rotation = sprite.global_rotation
+	ghost.scale = sprite.global_scale
+	ghost.z_index = player.z_index - 1
+	ghost.modulate = tint_col
+	scene.add_child(ghost)
+	var tw := ghost.create_tween()
+	tw.tween_property(ghost, "modulate:a", 0.0, duration).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	tw.tween_callback(ghost.queue_free)
 
 ## Poeira nos pés, no mundo (fica no lugar).
 func _spawn_dust(strength: float) -> void:
@@ -529,6 +617,9 @@ func _spawn_dust(strength: float) -> void:
 
 func _on_facing_changed(direction: int) -> void:
 	sprite.flip_h = direction < 0
+	if _base_scale != Vector2.ZERO and player.is_on_floor() and absf(player.velocity.x) > 80.0 and not _scripted:
+		_squash(Vector2(0.93, 1.06), 0.1)
+		_spawn_dust(0.32)
 
 ## Pisca enquanto o player está invulnerável depois de levar dano.
 func _on_invulnerability_changed(active: bool) -> void:

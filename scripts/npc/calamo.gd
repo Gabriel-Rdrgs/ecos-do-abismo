@@ -47,6 +47,9 @@ var _player: Node2D = null
 var _box: CanvasLayer = null # DialogBox ou NpcMenu aberto
 var is_present := true ## ele está aqui agora
 var _note: CalamoPaper = null
+var _fluid_time: float = 0.0
+var _pop_x: float = 1.0
+var _pop_y: float = 1.0
 
 func _ready() -> void:
 	sprite.hframes = 4
@@ -69,6 +72,21 @@ func _ready() -> void:
 	add_child(_note)
 	add_to_group(CalamoRoute.GROUP)
 	refresh_route()
+
+func _process(delta: float) -> void:
+	if not is_present:
+		return
+	_fluid_time += delta
+	_pop_x = lerpf(_pop_x, 1.0, minf(delta * 10.0, 1.0))
+	_pop_y = lerpf(_pop_y, 1.0, minf(delta * 10.0, 1.0))
+	var rate := 3.2 if _box != null else 2.0
+	var amp := 0.019 if _box != null else 0.014
+	var b := sin(_fluid_time * rate) * amp
+	sprite.scale = Vector2((1.0 - b * 0.55) * _pop_x, (1.0 + b) * _pop_y) * SHEET_SCALE
+
+func _pop(sx: float, sy: float) -> void:
+	_pop_x = sx
+	_pop_y = sy
 
 ## Ele está aqui? (GameManager avisa a cada sala nova e a cada descanso.)
 func refresh_route() -> void:
@@ -223,10 +241,12 @@ func _on_body_entered(body: Node2D) -> void:
 		GameManager.set_flag(unlock_flag)
 	if anim == "desenhando":
 		GameManager.set_flag(FLAG)
+		_pop(0.88, 1.15)
 		play("susto", false)
 		met.emit()
 	elif anim == "falando":
 		_face_player()
+		_pop(0.95, 1.06)
 		play("falando", true)
 	_update_prompt()
 
