@@ -1,18 +1,18 @@
-[gd_resource type="Resource" script_class="CutsceneData" format=3]
+[gd_resource type="Resource" script_class="CutsceneData" format=3 uid="uid://c0eixej1dwp4g"]
 
-[ext_resource type="Script" path="res://scripts/cutscene/cutscene_data.gd" id="1_hjlxm"]
-[ext_resource type="Script" path="res://scripts/cutscene/cutscene_shot.gd" id="2_clme3"]
-[ext_resource type="Script" path="res://scripts/cutscene/cutscene_cue.gd" id="3_rg6a4"]
-[ext_resource type="Script" path="res://scripts/cutscene/cutscene_layer.gd" id="4_rgsc1"]
-[ext_resource type="Texture2D" path="res://assets/cutscenes/abertura/palma_escura.jpg" id="5_6oarb"]
-[ext_resource type="VideoStream" path="res://assets/cutscenes/visao/video/c1_licao.ogv" id="6_q5om0"]
-[ext_resource type="VideoStream" path="res://assets/cutscenes/visao/video/c7_fio.ogv" id="7_yxf7e"]
-[ext_resource type="VideoStream" path="res://assets/cutscenes/visao/video/c2_esqueceu.ogv" id="8_b3noi"]
-[ext_resource type="VideoStream" path="res://assets/cutscenes/visao/video/c3_prateleira.ogv" id="9_fr4ao"]
-[ext_resource type="VideoStream" path="res://assets/cutscenes/visao/video/c4_lapidario.ogv" id="10_mw836"]
-[ext_resource type="VideoStream" path="res://assets/cutscenes/visao/video/c8_cresce.ogv" id="11_fq8v5"]
-[ext_resource type="VideoStream" path="res://assets/cutscenes/visao/video/c5_mao.ogv" id="12_xd3je"]
-[ext_resource type="VideoStream" path="res://assets/cutscenes/visao/video/c6_riscos.ogv" id="13_b825x"]
+[ext_resource type="Script" uid="uid://dlj3ajcfx2o8r" path="res://scripts/cutscene/cutscene_data.gd" id="1_hjlxm"]
+[ext_resource type="Script" uid="uid://jg3jgbkoo6r1" path="res://scripts/cutscene/cutscene_shot.gd" id="2_clme3"]
+[ext_resource type="Script" uid="uid://bcs14rfu1cj81" path="res://scripts/cutscene/cutscene_cue.gd" id="3_rg6a4"]
+[ext_resource type="Script" uid="uid://d1grg6thpccxb" path="res://scripts/cutscene/cutscene_layer.gd" id="4_rgsc1"]
+[ext_resource type="Texture2D" uid="uid://cu0ekv01x030e" path="res://assets/cutscenes/abertura/palma_escura.jpg" id="5_6oarb"]
+[ext_resource type="VideoStream" uid="uid://wrffyrqwong6" path="res://assets/cutscenes/visao/video/c1_licao.ogv" id="6_q5om0"]
+[ext_resource type="VideoStream" uid="uid://crsvi667rnt5o" path="res://assets/cutscenes/visao/video/c7_fio.ogv" id="7_yxf7e"]
+[ext_resource type="VideoStream" uid="uid://vxh0gkl6cl1b" path="res://assets/cutscenes/visao/video/c2_esqueceu.ogv" id="8_b3noi"]
+[ext_resource type="VideoStream" uid="uid://dc0yyrk65vvfr" path="res://assets/cutscenes/visao/video/c3_prateleira.ogv" id="9_fr4ao"]
+[ext_resource type="VideoStream" uid="uid://ce77pgy2gawj" path="res://assets/cutscenes/visao/video/c4_lapidario.ogv" id="10_mw836"]
+[ext_resource type="VideoStream" uid="uid://bjtdd2rlig1ox" path="res://assets/cutscenes/visao/video/c8_cresce.ogv" id="11_fq8v5"]
+[ext_resource type="VideoStream" uid="uid://b1o5tksisvf7b" path="res://assets/cutscenes/visao/video/c5_mao.ogv" id="12_xd3je"]
+[ext_resource type="VideoStream" uid="uid://0f3a6fakodxp" path="res://assets/cutscenes/visao/video/c6_riscos.ogv" id="13_b825x"]
 
 [sub_resource type="Resource" id="Resource_oky7b"]
 script = ExtResource("3_rg6a4")
@@ -41,7 +41,6 @@ video = ExtResource("6_q5om0")
 script = ExtResource("2_clme3")
 layers = Array[ExtResource("4_rgsc1")]([SubResource("Resource_cpkir")])
 duration = 6.0
-line_times = PackedFloat32Array()
 zoom_to = 1.03
 parallax = 0.0
 transition = 0
@@ -65,7 +64,6 @@ video = ExtResource("7_yxf7e")
 script = ExtResource("2_clme3")
 layers = Array[ExtResource("4_rgsc1")]([SubResource("Resource_wu2e3")])
 duration = 3.0
-line_times = PackedFloat32Array()
 zoom_to = 1.03
 parallax = 0.0
 transition = 0
@@ -89,7 +87,6 @@ video = ExtResource("8_b3noi")
 script = ExtResource("2_clme3")
 layers = Array[ExtResource("4_rgsc1")]([SubResource("Resource_sva8j")])
 duration = 7.6
-line_times = PackedFloat32Array()
 zoom_to = 1.03
 parallax = 0.0
 transition = 0
@@ -138,7 +135,6 @@ video = ExtResource("9_fr4ao")
 script = ExtResource("2_clme3")
 layers = Array[ExtResource("4_rgsc1")]([SubResource("Resource_2f7p0")])
 duration = 9.2
-line_times = PackedFloat32Array()
 zoom_to = 1.03
 parallax = 0.0
 transition = 0
@@ -186,7 +182,6 @@ video = ExtResource("10_mw836")
 script = ExtResource("2_clme3")
 layers = Array[ExtResource("4_rgsc1")]([SubResource("Resource_6vti8")])
 duration = 9.2
-line_times = PackedFloat32Array()
 zoom_to = 1.03
 parallax = 0.0
 transition = 0
@@ -264,7 +259,6 @@ video = ExtResource("11_fq8v5")
 script = ExtResource("2_clme3")
 layers = Array[ExtResource("4_rgsc1")]([SubResource("Resource_nn0me")])
 duration = 5.0
-line_times = PackedFloat32Array()
 zoom_to = 1.03
 parallax = 0.0
 transition = 0
@@ -299,7 +293,6 @@ video = ExtResource("12_xd3je")
 script = ExtResource("2_clme3")
 layers = Array[ExtResource("4_rgsc1")]([SubResource("Resource_ctbc6")])
 duration = 4.8
-line_times = PackedFloat32Array()
 zoom_to = 1.03
 parallax = 0.0
 transition = 0
@@ -344,7 +337,6 @@ text = "A pedra não esquece.
 Só pesa."
 text_centered = true
 text_at = 8.8
-line_times = PackedFloat32Array(8.8, 10.8)
 zoom_to = 1.03
 parallax = 0.0
 transition = 0

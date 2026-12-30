@@ -1,6 +1,6 @@
-[gd_resource type="TileSet" format=3]
+[gd_resource type="TileSet" format=3 uid="uid://sofcuh3wjjmv"]
 
-[ext_resource type="Texture2D" path="res://assets/tilesets/ruinas/ruinas_tiles_editor.png" id="1_tex"]
+[ext_resource type="Texture2D" uid="uid://bxpqg8twnbc8k" path="res://assets/tilesets/ruinas/ruinas_tiles_editor.png" id="1_tex"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ruinas"]
 resource_name = "Ruínas"
