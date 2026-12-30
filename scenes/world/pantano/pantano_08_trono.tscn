@@ -1,48 +1,41 @@
-[gd_scene format=4]
+[gd_scene format=4 uid="uid://b6vhe187u1b2n"]
 
-[ext_resource type="Script" path="res://scripts/world/room.gd" id="1_e7eyj"]
+[ext_resource type="Script" uid="uid://dt6cvinhai8ko" path="res://scripts/world/room.gd" id="1_e7eyj"]
 [ext_resource type="PackedScene" path="res://scenes/world/pantano/pantano_auditorio_backdrop.tscn" id="2_wmtt3"]
-[ext_resource type="Script" path="res://scripts/world/ruin_parallax.gd" id="3_b77me"]
-[ext_resource type="Texture2D" path="res://assets/sprites/world/pantano/pantano_trono.png" id="4_orech"]
-[ext_resource type="Script" path="res://scripts/world/light_shaft.gd" id="5_3jwvb"]
-[ext_resource type="Texture2D" path="res://assets/sprites/world/pantano/pantano_livros.png" id="6_lu2is"]
-[ext_resource type="TileSet" path="res://assets/tilesets/ruinas_tileset.tres" id="7_dm40m"]
+[ext_resource type="Texture2D" uid="uid://qig25iwuwx37" path="res://assets/sprites/world/pantano/pantano_trono.png" id="4_orech"]
+[ext_resource type="Script" uid="uid://bvkcvb1bcy0wd" path="res://scripts/world/light_shaft.gd" id="5_3jwvb"]
+[ext_resource type="Texture2D" uid="uid://cunnikocdnyvc" path="res://assets/sprites/world/pantano/pantano_livros.png" id="6_lu2is"]
+[ext_resource type="TileSet" uid="uid://sofcuh3wjjmv" path="res://assets/tilesets/ruinas_tileset.tres" id="7_dm40m"]
 [ext_resource type="Material" path="res://assets/tilesets/pantano/pantano_terreno_material.tres" id="8_2kcr3"]
-[ext_resource type="Script" path="res://scripts/world/ruin_terrain_art.gd" id="9_t1tln"]
-[ext_resource type="Script" path="res://scripts/world/santuario_warm_light.gd" id="10_7o05h"]
-[ext_resource type="Texture2D" path="res://assets/sprites/world/pantano/pantano_carteira.png" id="11_l5o4h"]
-[ext_resource type="Texture2D" path="res://assets/sprites/world/pantano/pantano_estante.png" id="12_iw5yq"]
+[ext_resource type="Script" uid="uid://ccs5are8ln8ro" path="res://scripts/world/ruin_terrain_art.gd" id="9_t1tln"]
+[ext_resource type="Script" uid="uid://cwurpymfl8dhe" path="res://scripts/world/santuario_warm_light.gd" id="10_7o05h"]
+[ext_resource type="Texture2D" uid="uid://b70q1dki7a3jo" path="res://assets/sprites/world/pantano/pantano_carteira.png" id="11_l5o4h"]
+[ext_resource type="Texture2D" uid="uid://dtd3x550wjki" path="res://assets/sprites/world/pantano/pantano_estante.png" id="12_iw5yq"]
 [ext_resource type="PackedScene" path="res://scenes/world/ability_pickup.tscn" id="13_dghim"]
-[ext_resource type="Script" path="res://scripts/world/ability_pickup.gd" id="14_by8hf"]
-[ext_resource type="Texture2D" path="res://assets/sprites/world/pantano/habilidade_pulo_duplo.png" id="15_td4yb"]
+[ext_resource type="Texture2D" uid="uid://dpki7k22ebwe0" path="res://assets/sprites/world/pantano/habilidade_pulo_duplo.png" id="15_td4yb"]
 [ext_resource type="PackedScene" path="res://scenes/world/scroll_pickup.tscn" id="16_0u6jt"]
-[ext_resource type="Script" path="res://scripts/world/scroll_pickup.gd" id="17_5axff"]
-[ext_resource type="Texture2D" path="res://assets/sprites/world/pantano/fragmento_chama_1.png" id="18_0kelu"]
-[ext_resource type="Script" path="res://scripts/world/room_entry.gd" id="19_bsmyt"]
+[ext_resource type="Texture2D" uid="uid://cbm8fjedv2fdj" path="res://assets/sprites/world/pantano/fragmento_chama_1.png" id="18_0kelu"]
+[ext_resource type="Script" uid="uid://bfa48bi5f376h" path="res://scripts/world/room_entry.gd" id="19_bsmyt"]
 [ext_resource type="PackedScene" path="res://scenes/world/room_exit.tscn" id="20_rnxv5"]
-[ext_resource type="Script" path="res://scripts/world/room_exit.gd" id="21_pbd24"]
-[ext_resource type="Script" path="res://scripts/world/enemy_respawner.gd" id="22_5nqdp"]
+[ext_resource type="Script" uid="uid://bm80dbur0pptm" path="res://scripts/world/enemy_respawner.gd" id="22_5nqdp"]
 [ext_resource type="PackedScene" path="res://scenes/enemy/pantano_rei.tscn" id="23_g8tx6"]
-[ext_resource type="Script" path="res://scripts/enemy/pantano_rei.gd" id="24_n5dig"]
-[ext_resource type="Script" path="res://scripts/world/pantano_breath.gd" id="25_6f0d1"]
-[ext_resource type="Texture2D" path="res://assets/sprites/world/pantano/pantano_portao_aberto.png" id="26_5427i"]
-[ext_resource type="Script" path="res://scripts/world/pantano_mist.gd" id="27_cjk5r"]
-[ext_resource type="Script" path="res://scripts/world/cavernas_reward.gd" id="28_3egx8"]
-[ext_resource type="Script" path="res://scripts/world/pantano_spores.gd" id="29_sbs87"]
-[ext_resource type="Script" path="res://scripts/world/pantano_fringe.gd" id="30_d2t7g"]
-[ext_resource type="Script" path="res://scripts/world/pantano_front.gd" id="31_uecja"]
-[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="32_as363"]
-[ext_resource type="Script" path="res://scripts/player/player.gd" id="33_8rurg"]
-[ext_resource type="Script" path="res://scripts/player/player_stats.gd" id="34_3y3nw"]
+[ext_resource type="Script" uid="uid://ofq3jgbtvecv" path="res://scripts/world/pantano_breath.gd" id="25_6f0d1"]
+[ext_resource type="Texture2D" uid="uid://bw7kj2eexs2to" path="res://assets/sprites/world/pantano/pantano_portao_aberto.png" id="26_5427i"]
+[ext_resource type="Script" uid="uid://chomqde7wv2rq" path="res://scripts/world/pantano_mist.gd" id="27_cjk5r"]
+[ext_resource type="Script" uid="uid://cge1hd616vbjb" path="res://scripts/world/cavernas_reward.gd" id="28_3egx8"]
+[ext_resource type="Script" uid="uid://b5mng5aemp50q" path="res://scripts/world/pantano_spores.gd" id="29_sbs87"]
+[ext_resource type="Script" uid="uid://br3k6altslayg" path="res://scripts/world/pantano_fringe.gd" id="30_d2t7g"]
+[ext_resource type="Script" uid="uid://bjfq36em7nxbf" path="res://scripts/world/pantano_front.gd" id="31_uecja"]
+[ext_resource type="PackedScene" uid="uid://c2c1oyql8u55g" path="res://scenes/player/player.tscn" id="32_as363"]
+[ext_resource type="Script" uid="uid://bu62kxb7qjpk6" path="res://scripts/player/player_stats.gd" id="34_3y3nw"]
 [ext_resource type="PackedScene" path="res://scenes/world/ruin_foreground.tscn" id="35_dtwm4"]
-[ext_resource type="PackedScene" path="res://scenes/ui/hud.tscn" id="36_cjuaj"]
-[ext_resource type="Script" path="res://scripts/ui/hud.gd" id="37_hjpej"]
+[ext_resource type="PackedScene" uid="uid://ci5g83fom0rw8" path="res://scenes/ui/hud.tscn" id="36_cjuaj"]
 [ext_resource type="PackedScene" path="res://scenes/world/game_camera.tscn" id="38_layyq"]
-[ext_resource type="Script" path="res://scripts/world/game_camera.gd" id="39_1th4f"]
 [ext_resource type="PackedScene" path="res://scenes/ui/pause_menu.tscn" id="40_4lbwr"]
-[ext_resource type="Script" path="res://scripts/ui/pause_menu.gd" id="41_eyryi"]
 [ext_resource type="PackedScene" path="res://scenes/ui/rest_menu.tscn" id="42_cllh2"]
-[ext_resource type="Script" path="res://scripts/ui/rest_menu.gd" id="43_wvb6m"]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_ahwf0"]
+blend_mode = 1
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_pick"]
 radius = 16.0
@@ -56,14 +49,16 @@ size = Vector2(64, 128)
 
 [sub_resource type="Resource" id="Resource_lvxji"]
 script = ExtResource("34_3y3nw")
+vigor = 30
+strength = 30
+level = 18
 metadata/_custom_type_script = "uid://bu62kxb7qjpk6"
 
 [node name="Pantano08Trono" type="Node2D" unique_id=1122815995]
 script = ExtResource("1_e7eyj")
 ambience = &"pantano"
 
-[node name="Backdrop" type="Node2D" parent="." unique_id=369541697 instance=ExtResource("2_wmtt3")]
-script = ExtResource("3_b77me")
+[node name="Backdrop" parent="." unique_id=369541697 instance=ExtResource("2_wmtt3")]
 fog_amount = 0.85
 
 [node name="DecorBack" type="Node2D" parent="." unique_id=1312460291]
@@ -76,6 +71,8 @@ texture = ExtResource("4_orech")
 offset = Vector2(0, -150)
 
 [node name="FachoDeLuz1" type="Node2D" parent="DecorBack" unique_id=393709345]
+modulate = Color(1, 1, 1, 0.9668324)
+material = SubResource("CanvasItemMaterial_ahwf0")
 position = Vector2(128, -53)
 script = ExtResource("5_3jwvb")
 length = 488.0
@@ -127,10 +124,8 @@ offset = Vector2(0, -86)
 
 [node name="Items" type="Node2D" parent="." unique_id=126623278]
 
-[node name="PuloDuplo" type="Area2D" parent="Items" unique_id=44061306 instance=ExtResource("13_dghim")]
+[node name="PuloDuplo" parent="Items" unique_id=44061306 instance=ExtResource("13_dghim")]
 position = Vector2(656, 487)
-collision_layer = 0
-script = ExtResource("14_by8hf")
 ability_id = &"pulo_duplo"
 title = "Pulo Duplo"
 subtitle = "Pule de novo no ar."
@@ -139,8 +134,6 @@ actions = Array[StringName]([&"jump"])
 
 [node name="FragmentoDaChama1" parent="Items" unique_id=136723110 instance=ExtResource("16_0u6jt")]
 position = Vector2(848, 507)
-collision_layer = 0
-script = ExtResource("17_5axff")
 flag_id = "fragmento_chama_1"
 title = "Fragmento da Chama I"
 subtitle = "Um dos seis Fragmentos da Chama Branca"
@@ -149,16 +142,6 @@ subtitle = "Um dos seis Fragmentos da Chama Branca"
 shape = SubResource("CircleShape2D_pick")
 
 [node name="Glow" parent="Items/FragmentoDaChama1/Visual" index="0"]
-lifetime = 1.6
-emission_shape = 1
-emission_sphere_radius = 12.0
-direction = Vector2(0, -1)
-spread = 30.0
-gravity = Vector2(0, -10)
-initial_velocity_min = 3.0
-initial_velocity_max = 9.0
-scale_amount_min = 1.5
-scale_amount_max = 2.5
 color_ramp = SubResource("Gradient_glow")
 
 [node name="Sprite2D" parent="Items/FragmentoDaChama1/Visual" index="1"]
@@ -176,32 +159,19 @@ walk_in_time = 0.7
 
 [node name="Exits" type="Node2D" parent="." unique_id=1244594871]
 
-[node name="ParaDireita" type="Area2D" parent="Exits" unique_id=1754730722 instance=ExtResource("20_rnxv5")]
+[node name="ParaDireita" parent="Exits" unique_id=1754730722 instance=ExtResource("20_rnxv5")]
 position = Vector2(2092, 459)
-collision_layer = 0
-monitorable = false
-script = ExtResource("21_pbd24")
 target_scene = "res://scenes/world/pantano/pantano_05_torre.tscn"
 target_entry = &"porta_esq"
 
 [node name="Enemies" type="Node2D" parent="." unique_id=1107007669]
 script = ExtResource("22_5nqdp")
 
-[node name="Rei" type="CharacterBody2D" parent="Enemies" unique_id=1967153453 instance=ExtResource("23_g8tx6")]
+[node name="Rei" parent="Enemies" unique_id=1967153453 instance=ExtResource("23_g8tx6")]
 position = Vector2(80, 395)
-collision_layer = 0
-collision_mask = 16
-script = ExtResource("24_n5dig")
 gate_path = NodePath("../../PortaoDaArena")
 throne_path = NodePath("../../DecorBack/Trono")
 arena_mist_path = NodePath("../../NevoaDaArena")
-max_hp = 1300
-knockback_speed = 0.0
-eco_reward = 700
-death_sound = &"pantano_rei_death"
-tier = 1
-threat = 2
-memory_id = "pantano_rei"
 
 [node name="Respiracao" type="Node" parent="." unique_id=2007452837]
 script = ExtResource("25_6f0d1")
@@ -241,6 +211,7 @@ script = ExtResource("29_sbs87")
 area = Rect2(0, -5, 2048, 576)
 
 [node name="Franja" type="Node2D" parent="." unique_id=590357308]
+z_index = 1
 position = Vector2(0, 11)
 script = ExtResource("30_d2t7g")
 tops = Array[Vector3i]([Vector3i(0, -6, 70), Vector3i(0, 12, 5), Vector3i(5, 16, 65)])
@@ -252,40 +223,24 @@ script = ExtResource("31_uecja")
 [node name="PlayerSpawn" type="Marker2D" parent="." unique_id=973266892]
 position = Vector2(1872, 495)
 
-[node name="Player" type="CharacterBody2D" parent="." unique_id=1697551249 instance=ExtResource("32_as363")]
+[node name="Player" parent="." unique_id=1697551249 instance=ExtResource("32_as363")]
 position = Vector2(1872, 495)
-collision_mask = 16
-script = ExtResource("33_8rurg")
-jump_velocity = -460.0
 stats = SubResource("Resource_lvxji")
 
-[node name="Foreground" type="Node2D" parent="." unique_id=254447462 instance=ExtResource("35_dtwm4")]
-script = ExtResource("3_b77me")
+[node name="Foreground" parent="." unique_id=254447462 instance=ExtResource("35_dtwm4")]
 fog_amount = 0.7
 
-[node name="HUD" type="CanvasLayer" parent="." unique_id=47098250 instance=ExtResource("36_cjuaj")]
-process_mode = 3
-script = ExtResource("37_hjpej")
+[node name="HUD" parent="." unique_id=47098250 instance=ExtResource("36_cjuaj")]
 
-[node name="GameCamera" type="Camera2D" parent="." unique_id=1946611157 instance=ExtResource("38_layyq")]
+[node name="GameCamera" parent="." unique_id=1946611157 instance=ExtResource("38_layyq")]
 position = Vector2(1872, 495)
-zoom = Vector2(1.5, 1.5)
 limit_left = -32
 limit_top = -5
 limit_right = 2080
 limit_bottom = 571
-position_smoothing_enabled = true
-position_smoothing_speed = 6.0
-script = ExtResource("39_1th4f")
 
-[node name="PauseMenu" type="CanvasLayer" parent="." unique_id=767954600 instance=ExtResource("40_4lbwr")]
-process_mode = 3
-layer = 10
-script = ExtResource("41_eyryi")
+[node name="PauseMenu" parent="." unique_id=767954600 instance=ExtResource("40_4lbwr")]
 
-[node name="RestMenu" type="CanvasLayer" parent="." unique_id=1241968018 groups=["rest_menu"] instance=ExtResource("42_cllh2")]
-process_mode = 3
-layer = 11
-script = ExtResource("43_wvb6m")
+[node name="RestMenu" parent="." unique_id=1241968018 instance=ExtResource("42_cllh2")]
 
 [editable path="Items/FragmentoDaChama1"]
