@@ -21,7 +21,16 @@ class_name RuinParallax
 func _ready() -> void:
 	if not is_equal_approx(fog_amount, 1.0):
 		_scale_fog(fog_amount)
+	_unshade_fog()
 	_align.call_deferred() # a câmera é adicionada depois desta cena na sala
+
+
+## Névoas e partículas de ambiente não devem receber PointLight2D (evita cintilação sobre player e inimigos).
+func _unshade_fog() -> void:
+	for node: Node in find_children("*", "CanvasItem", true, false):
+		var item := node as CanvasItem
+		if item is CPUParticles2D or item.name.begins_with("Fog") or (item.get_parent() != null and item.get_parent().name.begins_with("Fog")):
+			item.light_mask = 0
 
 
 func _align() -> void:

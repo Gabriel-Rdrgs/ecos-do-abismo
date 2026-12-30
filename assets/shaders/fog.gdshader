@@ -1,4 +1,5 @@
 shader_type canvas_item;
+render_mode unshaded;
 // Névoa das Ruínas. A textura do Sprite2D é um ruído "seamless" (NoiseTexture2D) ou uma
 // névoa pintada que emenda na horizontal (ex.: assets/vfx/ambiente/nevoa_densa.png):
 // duas cópias dele escorrem em velocidades diferentes e se misturam, e a névoa

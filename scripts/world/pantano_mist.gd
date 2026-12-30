@@ -41,6 +41,11 @@ var _tween: Tween
 var _time: float = 0.0
 
 func _ready() -> void:
+	# Névoa não deve receber PointLight2D (evita cintilação sobre o Eco-Vagante e inimigos)
+	light_mask = 0
+	var unshaded := CanvasItemMaterial.new()
+	unshaded.light_mode = CanvasItemMaterial.LIGHT_MODE_UNSHADED
+	material = unshaded
 	add_to_group(&"pantano_mist") # o Fungo procura a névoa ligada em cima dele para cuspir mais
 	collision_layer = 0
 	collision_mask = 1
