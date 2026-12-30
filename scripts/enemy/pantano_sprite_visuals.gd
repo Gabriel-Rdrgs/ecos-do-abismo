@@ -40,6 +40,7 @@ var _fade_loop: bool = false
 var _fade_offset: Vector2 = Vector2.ZERO
 var _fade_rot: float = 0.0
 var _fade_left: float = 0.0
+var _lean: float = 0.0
 
 func setup(owner_enemy: EnemyBase) -> void:
 	super.setup(owner_enemy)
@@ -61,6 +62,11 @@ func _process(delta: float) -> void:
 	if enemy != null:
 		if enemy.is_dead:
 			_dead_t = 0.0 if _dead_t < 0.0 else _dead_t + delta
+			_lean = lerpf(_lean, 0.0, minf(delta * 10.0, 1.0))
+		else:
+			var forward_v := enemy.velocity.x * float(enemy.facing_direction)
+			var target_lean := clampf(forward_v * 0.00042, -0.09, 0.11)
+			_lean = lerpf(_lean, target_lean, minf(delta * 10.0, 1.0))
 		if enemy.is_stunned:
 			_stun_t = 0.0 if _stun_t < 0.0 else _stun_t + delta
 		else:
@@ -185,8 +191,11 @@ func draw_frame(anim: String, frame: float, color: Color = Color.WHITE, looping:
 func _draw_cell(anim: String, frame: int, color: Color) -> void:
 	var row: int = int(_rows[anim][0])
 	var src := Rect2(Vector2(_cell.x * float(frame), _cell.y * float(row)), _cell)
-	if draw_rotation != 0.0:
-		draw_set_transform(draw_offset, draw_rotation, Vector2.ONE)
+	var rot := draw_rotation + (_lean if draw_rotation == 0.0 else 0.0)
+	var breath := sin(time * 2.3) * 0.015 if _dead_t < 0.0 else 0.0
+	var sc := Vector2(1.0 - breath * 0.55, 1.0 + breath)
+	if absf(rot) > 0.002 or absf(breath) > 0.001:
+		draw_set_transform(draw_offset, rot, sc)
 		draw_texture_rect_region(_texture, Rect2(Vector2(-_cell.x * 0.5, -_base) * 0.5, _cell * 0.5), src, color)
 		draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
 		return

@@ -26,10 +26,15 @@ var _frames: Array[int] = WALK
 var _fps: float = 8.0
 var _loop: bool = true
 var _time: float = 0.0
+var _fluid_time: float = 0.0
 var _hurt_left: float = 0.0
+var _base_scale: Vector2 = Vector2.ONE
+var _sx: float = 1.0
+var _sy: float = 1.0
 
 func setup(enemy: VilaLanterneiro) -> void:
 	_enemy = enemy
+	_base_scale = sprite.scale
 	enemy.ai_state_changed.connect(_on_ai_state_changed)
 	enemy.health_changed.connect(_on_health_changed)
 	enemy.died.connect(_play.bind(DEATH, 5.0, false))
@@ -61,12 +66,20 @@ func _on_ai_state_changed(state: VilaLanterneiro.AiState) -> void:
 		VilaLanterneiro.AiState.WALK:
 			_play(WALK, 7.0, true)
 		VilaLanterneiro.AiState.THROW_WINDUP:
+			_sx = 0.92
+			_sy = 1.08
 			_play_in(THROW_WINDUP, _enemy.throw_windup)
 		VilaLanterneiro.AiState.THROW_RECOVER:
+			_sx = 1.14
+			_sy = 0.89
 			_play_in(THROW, _enemy.throw_recover)
 		VilaLanterneiro.AiState.SWING_WINDUP:
+			_sx = 0.9
+			_sy = 1.1
 			_play(SWING_WINDUP, 12.0, true) # os dois quadros alternando: o tremor
 		VilaLanterneiro.AiState.SWING:
+			_sx = 1.18
+			_sy = 0.86
 			_play_in(SWING, _enemy.swing_active)
 		VilaLanterneiro.AiState.RECOVER:
 			_play_in(RECOVER, _enemy.swing_recover)
@@ -79,6 +92,7 @@ func _process(delta: float) -> void:
 	if _enemy == null:
 		return
 	_time += delta
+	_fluid_time += delta
 	var i := int(_time * _fps)
 	i = i % _frames.size() if _loop else mini(i, _frames.size() - 1)
 	var frame := _frames[i]
@@ -86,3 +100,22 @@ func _process(delta: float) -> void:
 		_hurt_left -= delta
 		frame = HURT[0] if _hurt_left > 0.12 else HURT[1]
 	sprite.frame = frame
+
+	if _enemy.is_dead:
+		sprite.rotation = lerpf(sprite.rotation, 0.0, minf(delta * 10.0, 1.0))
+		sprite.scale = sprite.scale.lerp(_base_scale, minf(delta * 10.0, 1.0))
+		return
+	var target_rot := 0.0
+	if not _enemy.is_stunned and not _enemy.in_mercy:
+		match _enemy.ai_state:
+			VilaLanterneiro.AiState.WALK:
+				target_rot = clampf(_enemy.velocity.x * float(_enemy.facing_direction) * 0.0005, -0.08, 0.10)
+			VilaLanterneiro.AiState.THROW_WINDUP, VilaLanterneiro.AiState.SWING_WINDUP:
+				target_rot = -0.09
+			VilaLanterneiro.AiState.THROW_RECOVER, VilaLanterneiro.AiState.SWING:
+				target_rot = 0.11
+	sprite.rotation = lerpf(sprite.rotation, target_rot, minf(delta * 12.0, 1.0))
+	_sx = lerpf(_sx, 1.0, minf(delta * 10.0, 1.0))
+	_sy = lerpf(_sy, 1.0, minf(delta * 10.0, 1.0))
+	var b := sin(_fluid_time * 2.3) * 0.015
+	sprite.scale = Vector2(_base_scale.x * _sx * (1.0 - b * 0.55), _base_scale.y * _sy * (1.0 + b))

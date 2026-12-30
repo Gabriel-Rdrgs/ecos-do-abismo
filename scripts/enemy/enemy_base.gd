@@ -105,10 +105,18 @@ var is_knocked_down: bool = false
 var _mercy_timer: Timer
 ## MercyTimer: primeiro conta o tempo caído, depois o tempo levantando.
 var _getting_up: bool = false
+## Fluidez global (squash & stretch de impacto, parry, pouso e virada) preservando o espelho de `facing_direction`.
+var _fluid_base_scale: Vector2 = Vector2.ONE
+var _fluid_sx: float = 1.0
+var _fluid_sy: float = 1.0
+var _fluid_was_on_floor: bool = true
+var _fluid_fall_vy: float = 0.0
 
 func _ready() -> void:
 	add_to_group(GROUP)
 	current_hp = max_hp
+	if visual != null:
+		_fluid_base_scale = Vector2(maxf(absf(visual.scale.x), 0.01), maxf(absf(visual.scale.y), 0.01))
 	hurt_box.hit.connect(_on_hit)
 	if posture != null:
 		posture.broken.connect(_on_posture_broken)
@@ -125,6 +133,7 @@ func _ready() -> void:
 func _physics_process(delta: float) -> void:
 	if not is_on_floor():
 		velocity.y += gravity * delta
+		_fluid_fall_vy = maxf(_fluid_fall_vy, velocity.y)
 
 	if is_dead:
 		velocity.x = 0.0
@@ -136,6 +145,34 @@ func _physics_process(delta: float) -> void:
 		_ai_process(delta)
 
 	move_and_slide()
+
+	# Squash suave ao pousar de queda/salto
+	var on_floor_now := is_on_floor()
+	if on_floor_now and not _fluid_was_on_floor and gravity > 0.0 and _fluid_fall_vy > 180.0 and not is_dead:
+		var k := clampf((_fluid_fall_vy - 180.0) / 420.0, 0.25, 1.0)
+		_fluid_pulse(1.0 + 0.14 * k, 1.0 - 0.12 * k)
+	if on_floor_now:
+		_fluid_fall_vy = 0.0
+	_fluid_was_on_floor = on_floor_now
+
+	# Relaxamento elástico da escala do visual
+	if visual != null and (absf(_fluid_sx - 1.0) > 0.002 or absf(_fluid_sy - 1.0) > 0.002):
+		_fluid_sx = lerpf(_fluid_sx, 1.0, minf(delta * 12.0, 1.0))
+		_fluid_sy = lerpf(_fluid_sy, 1.0, minf(delta * 12.0, 1.0))
+		if absf(_fluid_sx - 1.0) <= 0.002:
+			_fluid_sx = 1.0
+		if absf(_fluid_sy - 1.0) <= 0.002:
+			_fluid_sy = 1.0
+		_apply_fluid_scale()
+
+func _fluid_pulse(sx: float, sy: float) -> void:
+	_fluid_sx = sx
+	_fluid_sy = sy
+	_apply_fluid_scale()
+
+func _apply_fluid_scale() -> void:
+	if visual != null:
+		visual.scale = Vector2(_fluid_base_scale.x * facing_direction * _fluid_sx, _fluid_base_scale.y * _fluid_sy)
 
 ## Sobrescreva nas classes filhas: decide velocity.x e ataques.
 func _ai_process(_delta: float) -> void:
@@ -149,7 +186,10 @@ func set_facing(direction: int) -> void:
 	if direction == 0 or direction == facing_direction:
 		return
 	facing_direction = direction
-	visual.scale.x = facing_direction
+	if not is_dead and not in_mercy:
+		_fluid_sx = 0.94
+		_fluid_sy = 1.05
+	_apply_fluid_scale()
 	_on_facing_changed()
 
 ## Sobrescreva para espelhar hitboxes/raycasts.
@@ -207,6 +247,8 @@ func _on_hurt(amount: int, source_position: Vector2) -> void:
 	current_hp = maxi(current_hp - amount, 0)
 	health_changed.emit(current_hp, max_hp)
 	_flash()
+	if not in_mercy:
+		_fluid_pulse(1.16, 0.86)
 	_spawn_hit_vfx(_hit_vfx_size)
 	_hit_vfx_size = 1.0
 
@@ -271,6 +313,7 @@ func strike(area: Area2D, damage: int, parryable: bool = true) -> void:
 func receive_parry() -> void:
 	if is_dead or _ignores_hits():
 		return
+	_fluid_pulse(0.84, 1.18)
 	parried.emit()
 	FallenMemories.on_parried(memory_id)
 	if posture == null:
@@ -288,6 +331,7 @@ func _on_parried() -> void:
 func _on_posture_broken() -> void:
 	add_to_group(STUNNED_GROUP)
 	is_knocked_back = false
+	_fluid_pulse(1.22, 0.8)
 	_on_stunned()
 	_restore_tint()
 	stunned.emit()

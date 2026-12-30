@@ -5,12 +5,15 @@ class_name CavernasSpriteVisuals
 ## tools/levels/cavernas/processar_inimigos.py (índice em CavernasSheets). A folha tem 2 px por px do jogo,
 ## então o quadro é desenhado a 0,5, com os pés na origem do nó (o EnemyBase espelha o nó ao virar).
 ## Cada subclasse diz qual folha usar (sheet_id) e escolhe o quadro do estado da IA em _pick().
-## Morte, atordoamento e "levou golpe" são iguais para todos e ficam aqui.
+## Fluidez global: crossfade suave entre poses (POSE_FADE), respiração orgânica ancorada nos pés e
+## inclinação dinâmica proporcional à velocidade horizontal.
 
 const HURT_TIME := 0.22
 ## Tempo que o corpo some no fim da morte (o DeathTimer do EnemyBase tira o nó em 1,6 s).
 const DEATH_FADE_START := 1.1
 const DEATH_FADE_TIME := 0.4
+## Troca de uma tira para outra: a pose antiga desvanece enquanto a nova entra.
+const POSE_FADE := 0.10
 
 var sheet_id: String = ""
 var _texture: Texture2D
@@ -24,6 +27,15 @@ var _last_hp: int = -1
 ## Deslocamento extra do desenho (ex.: o Eco Retido flutuando) e cor/alfa do quadro.
 var draw_offset: Vector2 = Vector2.ZERO
 var tint: Color = Color.WHITE
+
+var _lean: float = 0.0
+var _pose_anim: String = ""
+var _pose_frame: int = 0
+var _pose_offset: Vector2 = Vector2.ZERO
+var _fade_anim: String = ""
+var _fade_frame: int = 0
+var _fade_offset: Vector2 = Vector2.ZERO
+var _fade_left: float = 0.0
 
 func setup(owner_enemy: EnemyBase) -> void:
 	super.setup(owner_enemy)
@@ -41,9 +53,15 @@ func _on_health_changed(current: int, _maximum: int) -> void:
 
 func _process(delta: float) -> void:
 	_hurt_t += delta
+	_fade_left = maxf(_fade_left - delta, 0.0)
 	if enemy != null:
 		if enemy.is_dead:
 			_dead_t = 0.0 if _dead_t < 0.0 else _dead_t + delta
+			_lean = lerpf(_lean, 0.0, minf(delta * 10.0, 1.0))
+		else:
+			var forward_v := enemy.velocity.x * float(enemy.facing_direction)
+			var target_lean := clampf(forward_v * 0.00045, -0.10, 0.12)
+			_lean = lerpf(_lean, target_lean, minf(delta * 10.0, 1.0))
 		if enemy.is_stunned:
 			_stun_t = 0.0 if _stun_t < 0.0 else _stun_t + delta
 		else:
@@ -64,8 +82,28 @@ func _draw() -> void:
 		pick = ["hurt", once("hurt", _hurt_t, 2.0 / HURT_TIME)]
 	else:
 		pick = _pick()
-	draw_frame(String(pick[0]), int(pick[1]), Color(tint, tint.a * alpha))
+	_draw_pose(String(pick[0]), int(pick[1]), Color(tint, tint.a * alpha))
 	_draw_effects()
+
+func _draw_pose(anim: String, frame: int, color: Color) -> void:
+	if _pose_anim != "" and anim != _pose_anim:
+		_fade_anim = _pose_anim
+		_fade_frame = _pose_frame
+		_fade_offset = _pose_offset
+		_fade_left = POSE_FADE
+	_pose_anim = anim
+	_pose_frame = frame
+	_pose_offset = draw_offset
+	if _fade_left > 0.0 and _fade_anim != "":
+		var k := 1.0 - _fade_left / POSE_FADE
+		k = k * k * (3.0 - 2.0 * k)
+		var now_offset := draw_offset
+		draw_offset = _fade_offset
+		draw_frame(_fade_anim, _fade_frame, Color(color, color.a * (1.0 - k)))
+		draw_offset = now_offset
+		draw_frame(anim, frame, Color(color, color.a * k))
+		return
+	draw_frame(anim, frame, color)
 
 ## Animação e quadro do estado atual da IA: [nome, quadro]. Sobrescreva.
 func _pick() -> Array:
@@ -107,5 +145,12 @@ func stun_frame(t: float) -> int:
 func draw_frame(anim: String, frame: int, color: Color = Color.WHITE) -> void:
 	var row: int = int(_rows[anim][0])
 	var src := Rect2(Vector2(_cell.x * frame, _cell.y * row), _cell)
+	var breath := sin(time * 2.4) * 0.015 if _dead_t < 0.0 else 0.0
+	var sc := Vector2(1.0 - breath * 0.55, 1.0 + breath)
+	if absf(_lean) > 0.002 or absf(breath) > 0.001:
+		draw_set_transform(draw_offset, _lean, sc)
+		draw_texture_rect_region(_texture, Rect2(Vector2(-_cell.x * 0.5, -_base) * 0.5, _cell * 0.5), src, color)
+		draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
+		return
 	var dest := Rect2(Vector2(-_cell.x * 0.5, -_base) * 0.5 + draw_offset, _cell * 0.5)
 	draw_texture_rect_region(_texture, dest, src, color)
