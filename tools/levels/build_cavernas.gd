@@ -46,7 +46,8 @@ func _run() -> void:
 	falling_crystal(7, 1) # o 1º da área, no degrau da entrada: sem inimigo nem queda por perto (HK, 10.1)
 	crystals([[58, 22, false], [86, 14, false], [36, 1, true], [70, 1, true], [6, -9, false]])
 	eco_deposit("DepositoEcoK1", mx(64), fy(22), "cristal_pequeno.png")
-	_nara_echo("CristalDissonante1", "nara_eco_1", 72, 22, "\"Eu só atrapalhava...\"")
+	_nara_echo("CristalDissonante1", "nara_eco_1", 21, 22, "\"Eu só atrapalhava...\"") # escondido no canto esquerdo atrás do Golem
+	calamo_paper("cavernas", 42, 22) # trilha do Cálamo descendo para a K4
 	_entrance_portal("PortalDoSantuario", -56.0, fy(10), -1)
 	# Lasca de Eco (Marta): nicho em cima da porta da Mina, guardado pelo Prisma. Só com a Garra.
 	echo_shard_niche("LascaDeEco", 96, 2, 3, 2)
@@ -110,7 +111,11 @@ func _run() -> void:
 	echo_draft(44, 47, fy(14), fy(2))
 	shaft_down(20, 23, 20, "cavernas_06_espelhos.tscn", "do_laboratorio", "dos_espelhos", 1)
 	door_right(96, 20, "cavernas_05_criptas.tscn")
-	calamo_paper("cavernas", 29, 20) # o rastro do Cálamo: K4 -> K6 -> K8
+	calamo_paper("cavernas", 48, 20) # trilha do Cálamo logo ao descer da K1
+	var calamo_k4 := inst("res://scenes/npc/calamo.tscn", room, "Calamo", Vector2(mx(58), fy(20)))
+	calamo_k4.set("area", "cavernas")
+	calamo_k4.set("unlock_flag", "calamo_cavernas_encontrado")
+	calamo_k4.set("shop_id", "calamo_cavernas")
 	npc_spot("LugarNara", &"nara", "cristais", 8, 20, true)
 	var nara := Area2D.new()
 	nara.name = "Nara"
@@ -156,8 +161,8 @@ func _run() -> void:
 	fork.set("title", "Diapasão de Cristal")
 	fork.set("subtitle", "No cabo, um nome riscado: Marta")
 	fork.set("art", load("res://assets/ui/objetos/icone_diapasao_de_cristal.png"))
-	# 2º Cristal Dissonante da Nara: na galeria alta das Criptas (subindo pelas criptas empilhadas).
-	_nara_echo("CristalDissonante2", "nara_eco_2", 48, 9, "\"Eles ficaram melhor sem mim...\"")
+	# 2º Cristal Dissonante da Nara: escondido na ponta extrema da galeria alta, na beira do escuro.
+	_nara_echo("CristalDissonante2", "nara_eco_2", 56, 9, "\"Eles ficaram melhor sem mim...\"")
 	finish("cavernas_05_criptas.tscn", 72, fy(-0.5), fy(22))
 
 	# K6. Salão dos Espelhos: o lugar da Elowen (etapa 4), diante do corredor de teto espelhado, e a descida
@@ -169,7 +174,8 @@ func _run() -> void:
 	# id próprio: com "elowen" o NpcSpot punha a Elowen do Santuário aqui desde o começo; a etapa 4 usa este
 	npc_spot("LugarElowen", &"elowen_espelhos", "espelho", 36, 14)
 	echo_crystal("k6", 60, 14)
-	_nara_echo("CristalDissonante3", "nara_eco_3", 46, 14, "\"Era melhor nem voltar...\"")
+	# 3º Cristal Dissonante da Nara: escondido no fundo do beco da esquerda, guardado pelo Golem Espelhado.
+	_nara_echo("CristalDissonante3", "nara_eco_3", 5, 14, "\"Era melhor nem voltar...\"")
 	calamo_paper("cavernas", 62, 14)
 	cutting_crystals(56, 14, 2) # logo depois do teto espelhado: embaixo dele o pulo bate no teto e não passa
 	# Último Eco (Fase 6, dev 22/12): prateleira na parede esquerda; pulo + dash da viga da linha 5
@@ -210,10 +216,7 @@ func _run() -> void:
 	lore_stone("estela_cavernas_descida", mx(6), fy(46))
 	echo_crystal("k8", 28, 31)
 	npc_spot("LugarCalamoDescida", &"calamo_descida", "borda", 13, 4, true)
-	var calamo_k8 := inst("res://scenes/npc/calamo.tscn", room, "Calamo", Vector2(mx(13), fy(4)))
-	calamo_k8.set("area", "cavernas")
-	calamo_k8.set("unlock_flag", "calamo_cavernas_encontrado")
-	calamo_k8.set("shop_id", "calamo_cavernas")
+	# (Cálamo das Cavernas movido para K4 Laboratório para o mapa ficar acessível logo no início da área.)
 	lira_mark("lira_marca_4", mx(22), fy(47), 165.0, 40.0, 80.0)
 	# Fôlego Arcano (dev, 22/12): atrás da parede rachada do patamar da linha 25 (quebra com golpes).
 	room.get_node("ParedeRachada1").set("secret_rect", Rect2i(29, 22, 3, 3))

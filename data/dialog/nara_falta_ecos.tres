@@ -6,4 +6,4 @@
 script = ExtResource("1_dialog")
 id = "nara_falta_ecos"
 speaker = "Nara"
-lines = PackedStringArray("Você achou a voz lá do alto do Poço... eu sinto o brilho dela na sua mão.", "Mas os cristais pela caverna ainda repetem o que eu disse de mim, alto demais. Não consigo ouvir enquanto os três ecos cruéis não forem quebrados.")
+lines = PackedStringArray("Você achou a voz lá do alto do Poço... eu sinto o brilho dela na sua mão.", "Mas alguns cristais escondidos pela caverna ainda repetem as minhas palavras, alto demais. Enquanto eles continuarem falando, eu não consigo escutar.")

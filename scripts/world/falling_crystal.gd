@@ -26,12 +26,15 @@ const CRYSTAL_CYAN := Color(0.42, 0.88, 0.96)
 const CAMO_SHADER_CODE := """shader_type canvas_item;
 void fragment() {
 	vec4 c = texture(TEXTURE, UV);
-	float lum = dot(c.rgb, vec3(0.32, 0.56, 0.12));
-	// Remapeia tons quentes/vermelhos da textura para o azul-ciano dos cristais das Cavernas.
-	vec3 cyan_tint = mix(vec3(0.14, 0.34, 0.44), vec3(0.54, 0.92, 0.98), clamp(lum * 1.25, 0.0, 1.0));
-	float warmth = clamp((c.r - c.b) * 1.6, 0.0, 1.0);
-	c.rgb = mix(c.rgb, cyan_tint, warmth * 0.92);
-	COLOR = c * COLOR;
+	float lum = dot(c.rgb, vec3(0.30, 0.58, 0.12));
+	// Remapeia completamente tons quentes/vermelhos/marrons para azul-ardósia e ciano cristalino das Cavernas.
+	vec3 dark_slate = vec3(0.07, 0.13, 0.19);
+	vec3 mid_cyan = vec3(0.20, 0.48, 0.58);
+	vec3 bright_cyan = vec3(0.62, 0.94, 0.99);
+	vec3 mapped = lum < 0.45
+		? mix(dark_slate, mid_cyan, lum / 0.45)
+		: mix(mid_cyan, bright_cyan, (lum - 0.45) / 0.55);
+	COLOR = vec4(mapped, c.a) * COLOR;
 }
 """
 
@@ -70,6 +73,11 @@ func _ready() -> void:
 		gm.player_rested.connect(_on_player_rested)
 
 func _build() -> void:
+	var sh := Shader.new()
+	sh.code = CAMO_SHADER_CODE
+	var camo_mat := ShaderMaterial.new()
+	camo_mat.shader = sh
+
 	var base := Sprite2D.new()
 	base.name = "Base"
 	base.texture = BASE_ART
@@ -77,6 +85,7 @@ func _build() -> void:
 	base.centered = false
 	base.position = Vector2(-BASE_ART.get_width() * ART_SCALE / 2.0, -2.0) # o topo plano encosta no teto
 	base.z_index = 1 # na frente do topo do cristal
+	base.material = camo_mat
 	add_child(base)
 
 	_crystal = Sprite2D.new()
@@ -85,11 +94,7 @@ func _build() -> void:
 	_crystal.scale = Vector2.ONE * ART_SCALE
 	_crystal.centered = false
 	_crystal.offset = Vector2(-CRYSTAL_ART.get_width() / 2.0, CRYSTAL_TOP / ART_SCALE)
-	var sh := Shader.new()
-	sh.code = CAMO_SHADER_CODE
-	var mat := ShaderMaterial.new()
-	mat.shader = sh
-	_crystal.material = mat
+	_crystal.material = camo_mat
 	add_child(_crystal)
 
 	_trigger = _area("Trigger", 0, 1)

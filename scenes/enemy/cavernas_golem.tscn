@@ -13,7 +13,7 @@ size = Vector2(48, 50)
 size = Vector2(54, 56)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ya33y"]
-size = Vector2(420, 100)
+size = Vector2(760, 220)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_haq1p"]
 size = Vector2(44, 40)
