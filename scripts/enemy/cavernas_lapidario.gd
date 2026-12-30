@@ -241,17 +241,42 @@ func _on_parried() -> void:
 		attack_hitbox.set_deferred("monitoring", false)
 		_start(AiState.PARRIED, 0.6)
 
-func _on_damaged(_source_position: Vector2) -> void:
+func _on_damaged(source_position: Vector2) -> void:
 	if ai_state == AiState.DORMANT:
 		awaken(GameManager.current_player())
 	_hits_taken += 1
-	if _hits_taken >= hits_to_backstep and ai_state in [AiState.CHASE, AiState.RECOVER, AiState.EXPOSED]:
-		_hits_taken = 0
-		_start(AiState.BACKSTEP, backstep_time)
 	if not in_phase2 and current_hp <= max_hp / 2:
 		in_phase2 = true
 		_attacks_since_carve = 2 # o próximo golpe já lapida a sala
 		phase_changed.emit()
+	# Anti-pogo: golpe vindo de cima dispara um corte ascendente em leque de 3 lascas de cristal + recuo.
+	var from_above := source_position != Vector2.INF and source_position.y < global_position.y - 24.0
+	if from_above and not is_stunned:
+		_trigger_anti_pogo()
+		if ai_state in [AiState.CHASE, AiState.RECOVER, AiState.EXPOSED]:
+			_hits_taken = 0
+			_start(AiState.BACKSTEP, backstep_time)
+			return
+	if _hits_taken >= hits_to_backstep and ai_state in [AiState.CHASE, AiState.RECOVER, AiState.EXPOSED]:
+		_hits_taken = 0
+		_start(AiState.BACKSTEP, backstep_time)
+
+## Corte ascendente não aparável (3 estilhaços para cima) que impede matar o Lapidário só no pogo.
+func _trigger_anti_pogo() -> void:
+	var parent := get_parent()
+	if parent == null:
+		return
+	var origin := global_position + Vector2(0, -44.0)
+	AudioManager.play(&"lapidario_cut", origin)
+	for deg: float in [-118.0, -90.0, -62.0]:
+		var shard := Area2D.new()
+		shard.set_script(preload("res://scripts/projectiles/golem_crystal_shard.gd"))
+		shard.set("damage", shard_damage)
+		shard.set("speed", 440.0)
+		shard.set("lifetime", 0.5)
+		shard.set("direction", Vector2.RIGHT.rotated(deg_to_rad(deg)))
+		shard.global_position = origin
+		parent.add_child(shard)
 
 ## Mini-chefe: não é empurrado.
 func _apply_knockback(_source_position: Vector2) -> void:
