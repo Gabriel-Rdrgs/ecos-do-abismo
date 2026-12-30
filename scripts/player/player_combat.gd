@@ -164,6 +164,7 @@ func setup(
     if _impact_glow == null:
         _impact_glow = CPUParticles2D.new()
         _impact_glow.name = "ImpactGlow"
+        _impact_glow.texture = preload("res://assets/vfx/vfx_faisca_pintada.png")
         _impact_glow.emitting = false
         _impact_glow.amount = 20
         _impact_glow.lifetime = 0.4
@@ -175,9 +176,10 @@ func setup(
         _impact_glow.gravity = Vector2(0, -110)
         _impact_glow.initial_velocity_min = 18.0
         _impact_glow.initial_velocity_max = 55.0
-        _impact_glow.scale_amount_min = 1.6
-        _impact_glow.scale_amount_max = 3.2
-        _impact_glow.color = Color(0.9, 0.82, 0.52, 0.9)
+        _impact_glow.angle_max = 360.0
+        _impact_glow.scale_amount_min = 0.04
+        _impact_glow.scale_amount_max = 0.09
+        _impact_glow.color = Color(0.95, 0.84, 0.50, 0.9)
         player.add_child.call_deferred(_impact_glow)
 
 func try_attack() -> void:
@@ -308,6 +310,7 @@ func _release_heavy(as_impact: bool) -> void:
         _break_impact_floors()
         AudioManager.play(&"vale_pedra_quebra", player.global_position)
         GameFeel.shake(8.0, 0.3)
+        GameFeel.punch_zoom(0.05, 0.22)
         impact_struck.emit(player.global_position)
 
 ## Quebra qualquer piso rachado (SealedFloor com required_ability == "impacto") sob os pés ou à frente do player.
@@ -495,6 +498,8 @@ func _on_attack_area_area_entered(area: Area2D) -> void:
         _start_recoil()
         GameFeel.hitstop(heavy_hit_stop_time if is_heavy else hit_stop_time)
         GameFeel.shake(heavy_shake if is_heavy else hit_shake, 0.18 if is_heavy else 0.12)
+        if is_heavy:
+            GameFeel.punch_zoom(0.028, 0.16)
     else:
         # pedra (parede rachada, espinhos): só treme
         GameFeel.shake((heavy_shake if is_heavy else hit_shake) * 0.5, 0.08)

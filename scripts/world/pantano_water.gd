@@ -40,6 +40,7 @@ func _check_player_splash() -> void:
 func _spawn_splash(at: Vector2, count: int) -> void:
 	AudioManager.play(&"pantano_agua_passo", global_position + at)
 	var p := CPUParticles2D.new()
+	p.texture = preload("res://assets/vfx/vfx_nevoa_rastro.png")
 	p.position = at
 	p.z_index = 3
 	p.one_shot = true
@@ -51,9 +52,10 @@ func _spawn_splash(at: Vector2, count: int) -> void:
 	p.initial_velocity_min = 38.0
 	p.initial_velocity_max = 92.0
 	p.gravity = Vector2(0.0, 260.0)
-	p.scale_amount_min = 1.4
-	p.scale_amount_max = 2.6
-	p.color = Color(0.68, 0.78, 0.62, 0.78)
+	p.angle_max = 360.0
+	p.scale_amount_min = 0.03
+	p.scale_amount_max = 0.065
+	p.color = Color(0.72, 0.84, 0.68, 0.78)
 	add_child(p)
 	p.emitting = true
 	get_tree().create_timer(0.45, false).timeout.connect(func() -> void: if is_instance_valid(p): p.queue_free())

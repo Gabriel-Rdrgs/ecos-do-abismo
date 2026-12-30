@@ -29,6 +29,7 @@ func _ready() -> void:
 func _add_dust() -> void:
 	var p := CPUParticles2D.new()
 	p.name = "Poeira"
+	p.texture = preload("res://assets/vfx/vfx_nevoa_rastro.png")
 	p.use_parent_material = true
 	p.amount = dust
 	p.lifetime = 9.0
@@ -41,11 +42,12 @@ func _add_dust() -> void:
 	p.gravity = Vector2(0, 2.5)
 	p.initial_velocity_min = 1.0
 	p.initial_velocity_max = 5.0
+	p.angle_max = 360.0
 	p.angular_velocity_min = -20.0
 	p.angular_velocity_max = 20.0
-	p.scale_amount_min = 1.2
-	p.scale_amount_max = 2.4
-	p.color = Color(1.0, 0.95, 0.82, 0.8)
+	p.scale_amount_min = 0.025
+	p.scale_amount_max = 0.055
+	p.color = Color(1.0, 0.95, 0.82, 0.75)
 	var ramp := Gradient.new()
 	ramp.set_color(0, Color(1, 1, 1, 0))
 	ramp.add_point(0.25, Color(1, 1, 1, 1))

@@ -228,6 +228,7 @@ func _shift_into_room(center: float, width: float) -> float:
 ## A pista: poeira mais lenta que a do ar da sala, levemente teal, só com o player por perto.
 func _build_motes() -> void:
 	_motes = CPUParticles2D.new()
+	_motes.texture = preload("res://assets/vfx/vfx_nevoa_rastro.png")
 	_motes.amount = MOTES
 	_motes.lifetime = 7.0
 	_motes.preprocess = 7.0
@@ -239,8 +240,9 @@ func _build_motes() -> void:
 	_motes.gravity = Vector2.ZERO
 	_motes.initial_velocity_min = 1.0
 	_motes.initial_velocity_max = 3.0
-	_motes.scale_amount_min = 0.8
-	_motes.scale_amount_max = 1.6
+	_motes.angle_max = 360.0
+	_motes.scale_amount_min = 0.025
+	_motes.scale_amount_max = 0.06
 	_motes.color = Color(0.55, 0.92, 0.88)
 	var ramp := Gradient.new()
 	ramp.offsets = PackedFloat32Array([0.0, 0.3, 0.7, 1.0])

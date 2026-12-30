@@ -92,6 +92,7 @@ func _try_deflect(attacker: Node2D) -> bool:
 	_recovery_timer.start(deflect_time) # desvio: ainda apara; depois volta a agir
 	GameFeel.hitstop(0.11)
 	GameFeel.shake(4.0, 0.18)
+	GameFeel.punch_zoom(0.045, 0.20)
 	succeeded.emit(attacker)
 	return true
 

@@ -428,6 +428,7 @@ func _mercy_feedback() -> void:
 	AudioManager.play(&"mercy_strike", global_position)
 	GameFeel.hitstop(0.18)
 	GameFeel.shake(9.0, 0.35)
+	GameFeel.punch_zoom(0.065, 0.34)
 	_spawn_hit_vfx(1.8)
 
 ## Morre: para de receber dano e se apaga quando o DeathTimer acaba.
