@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="DialogData" format=3]
+
+[ext_resource type="Script" path="res://scripts/systems/dialog_data.gd" id="1_dialog"]
+
+[resource]
+script = ExtResource("1_dialog")
+id = "nara_falta_ecos"
+speaker = "Nara"
+lines = PackedStringArray("Você achou a voz lá do alto do Poço... eu sinto o brilho dela na sua mão.", "Mas os cristais pela caverna ainda repetem o que eu disse de mim, alto demais. Não consigo ouvir enquanto os três ecos cruéis não forem quebrados.")

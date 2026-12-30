@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="DialogData" format=3]
+
+[ext_resource type="Script" path="res://scripts/systems/dialog_data.gd" id="1_dialog"]
+
+[resource]
+script = ExtResource("1_dialog")
+id = "nara_falta_cristal"
+speaker = "Nara"
+lines = PackedStringArray("Ficou quieto... os três ecos cruéis calaram de vez.", "Agora eu tenho certeza: há outra voz lá no alto do Poço Cristalino, onde a pedra é lisa. Se você trouxer esse cristal, eu vou conseguir ouvir.")

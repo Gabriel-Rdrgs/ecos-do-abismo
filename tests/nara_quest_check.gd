@@ -12,8 +12,11 @@ extends SceneTree
 ##   6. Conversa seguinte: nara_depois, sem dar Eco extra (não é farm).
 ## Sem tipos do jogo que citam o GameManager (ver room_transition_check.gd).
 
+const K1 := "res://scenes/world/cavernas/cavernas_01_galeria.tscn"
 const K3 := "res://scenes/world/cavernas/cavernas_03_poco.tscn"
 const K4 := "res://scenes/world/cavernas/cavernas_04_laboratorio.tscn"
+const K5 := "res://scenes/world/cavernas/cavernas_05_criptas.tscn"
+const K6 := "res://scenes/world/cavernas/cavernas_06_espelhos.tscn"
 const SAVE := "user://save.json"
 const BACKUP := "user://save_nara_test_backup.json"
 
@@ -66,16 +69,17 @@ func _run() -> void:
 	await wait(0.15)
 	check(bool(gm.call("has_flag", "nara_encontro")), "K4: flag nara_encontro gravada")
 
-	# 2. Aprofundamento antes do cristal
-	check(String(nara.call("current_dialog_id")) == "nara_espera", "K4: 2ª conversa antes do cristal é nara_espera")
+	# 2. Aprofundamento antes do cristal e dos ecos
+	check(String(nara.call("current_dialog_id")) == "nara_espera", "K4: 2ª conversa é nara_espera")
 	nara.call("talk")
 	await wait(0.15)
 	await _close_dialog()
 	await wait(0.15)
 
-	# 3. K3: Cristal de Voz da Nara
+	# 3. K3: Cristal Gentil da Nara (sozinho na K3, sem Diapasão da Marta)
 	change_scene_to_file(K3)
 	await wait(0.5)
+	check(current_scene.get_node_or_null("Items/DiapasaoDaMarta") == null, "K3 não tem mais o DiapasaoDaMarta")
 	var crystal := current_scene.get_node_or_null("CristalNara") as Node2D
 	p = current_scene.get_node_or_null("Player") as Node2D
 	check(crystal != null and p != null, "K3 tem CristalNara e Player")
@@ -92,7 +96,25 @@ func _run() -> void:
 	check(bool(gm.call("has_flag", "nara_cristal_pego")), "K3: flag nara_cristal_pego gravada")
 	check(not bool(crystal.get("visible")), "K3: cristal some após coleta")
 
-	# 4. Volta a K4: entregar cristal -> desfecho + 250 Eco
+	# 4. Volta a K4 só com o cristal gentil (sem quebrar os 3 ecos): ainda falta silenciar os ecos
+	change_scene_to_file(K4)
+	await wait(0.5)
+	nara = current_scene.get_node_or_null("Nara") as Node2D
+	check(String(nara.call("prompt_verb")) == "Falar", "K4: sem quebrar os 3 ecos, ainda não entrega o cristal")
+	check(String(nara.call("current_dialog_id")) == "nara_falta_ecos", "K4: conversa intermediária é nara_falta_ecos")
+
+	# 5. Quebra os 3 Cristais Dissonantes espalhados em K1, K5 e K6
+	for spec: Array in [[K1, "CristalDissonante1", "nara_eco_1"], [K5, "CristalDissonante2", "nara_eco_2"], [K6, "CristalDissonante3", "nara_eco_3"]]:
+		change_scene_to_file(String(spec[0]))
+		await wait(0.5)
+		var echo := current_scene.get_node_or_null(String(spec[1])) as Node2D
+		check(echo != null, "%s tem %s" % [String(spec[0]).get_file(), String(spec[1])])
+		if echo != null:
+			echo.call("break_echo")
+			await wait(0.1)
+			check(bool(gm.call("has_flag", String(spec[2]))), "flag %s gravada" % String(spec[2]))
+
+	# 6. Volta a K4: com os 3 ecos silenciados + cristal gentil -> desfecho + 250 Eco
 	change_scene_to_file(K4)
 	await wait(0.5)
 	nara = current_scene.get_node_or_null("Nara") as Node2D
@@ -110,7 +132,7 @@ func _run() -> void:
 	var eco_after: int = int(p.get("eco"))
 	check(eco_after - eco_before == 250, "K4: recompensa única de +250 Eco (%d)" % (eco_after - eco_before))
 
-	# 5. Depois do desfecho: nara_depois e sem farm
+	# 7. Depois do desfecho: nara_depois e sem farm
 	check(String(nara.call("prompt_verb")) == "Falar", "K4: verbo volta para 'Falar'")
 	check(String(nara.call("current_dialog_id")) == "nara_depois", "K4: conversa final é nara_depois")
 	nara.call("talk")

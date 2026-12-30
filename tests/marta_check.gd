@@ -204,12 +204,18 @@ func _check_marta() -> void:
 	check(await _talk(marta) == "marta_encontro", "primeiro o encontro")
 	check(await _talk(marta) == "marta_lasca_pura", "ela repara na Lasca Pura")
 	check(await _talk(marta) == "marta_conversa_1", "sem o diapasão, só conversa")
-	await _open(W + "cavernas/cavernas_03_poco.tscn")
-	p.get("abilities").call("unlock", &"garra")
-	await _put(Vector2(31.0 * 32.0, fy(-38) - 28.0))
+	await _open(W + "cavernas/cavernas_05_criptas.tscn")
+	var fork_node := current_scene.get_node_or_null("Items/DiapasaoDaMarta") as Node2D
+	check(fork_node != null, "Criptas (K5): DiapasaoDaMarta está no fundo direito")
+	await _put(fork_node.global_position + Vector2(-48.0, -24.0))
 	var got := func() -> bool: return gm.call("has_flag", "diapasao_de_cristal")
-	check(await _climb("move_right", got, 20.0), "Poço: com a Garra se chega ao diapasão")
+	Input.action_press("move_right")
+	var t := 0.0
+	while t < 3.0 and not got.call():
+		await _frames(2)
+		t += 2.0 / 60.0
 	_release_all()
+	check(got.call(), "Criptas (K5): player coleta o Diapasão de Cristal")
 	check(bool(inv.call("owns", "diapasao_de_cristal")), "ele aparece no inventário")
 	await create_timer(3.0).timeout
 	paused = false

@@ -46,6 +46,7 @@ func _run() -> void:
 	falling_crystal(7, 1) # o 1º da área, no degrau da entrada: sem inimigo nem queda por perto (HK, 10.1)
 	crystals([[58, 22, false], [86, 14, false], [36, 1, true], [70, 1, true], [6, -9, false]])
 	eco_deposit("DepositoEcoK1", mx(64), fy(22), "cristal_pequeno.png")
+	_nara_echo("CristalDissonante1", "nara_eco_1", 72, 22, "\"Eu só atrapalhava...\"")
 	_entrance_portal("PortalDoSantuario", -56.0, fy(10), -1)
 	# Lasca de Eco (Marta): nicho em cima da porta da Mina, guardado pelo Prisma. Só com a Garra.
 	echo_shard_niche("LascaDeEco", 96, 2, 3, 2)
@@ -98,12 +99,7 @@ func _run() -> void:
 	# Três Batidas (Fase 7D): na parede da prateleira alta (linha -38, só com a Garra). A câmera mostra mais rocha à
 	# direita para o nicho caber na tela
 	knocking_wall("cavernas_poco", Rect2i(32, -41, 1, 3), Rect2i(33, -41, 3, 3), -1)
-	# O diapasão da Marta (npcs_interativos.md 1.5): nicho no alto da parede direita, ao lado da boca do Arquivo. Só com a Garra.
-	niche_back(32, -50, 4, 3)
-	var fork := scroll("DiapasaoDaMarta", "diapasao_de_cristal", 34, -47)
-	fork.set("title", "Diapasão de Cristal")
-	fork.set("subtitle", "No cabo, um nome riscado: Marta")
-	fork.set("art", load("res://assets/ui/objetos/icone_diapasao_de_cristal.png"))
+	# (O Diapasão da Marta foi movido para K5 Criptas Cristalinas para separar as quests e incentivar exploração.)
 	finish("cavernas_03_poco.tscn", 32, fy(-50.5), fy(9.5), cx(37))
 
 	# K4. Laboratório: o cruzamento do braço de baixo, com a Âncora (dev, 22/12) que serve aos dois chefes.
@@ -153,6 +149,13 @@ func _run() -> void:
 	eco_deposit("DepositoEcoK5", mx(22), fy(14), "cristal_pequeno.png") # em cima da cripta 2
 	# Três Batidas (Fase 7D): dentro da parede grossa que o Prisma guarda (cols. 68-71)
 	knocking_wall("cavernas_criptas", Rect2i(68, 15, 1, 3), Rect2i(69, 15, 3, 3), -1)
+	# O Diapasão da Marta: movido da K3 para o fundo direito das Criptas (atrás dos cristais cortantes e do Prisma).
+	var fork := scroll("DiapasaoDaMarta", "diapasao_de_cristal", 67, 18)
+	fork.set("title", "Diapasão de Cristal")
+	fork.set("subtitle", "No cabo, um nome riscado: Marta")
+	fork.set("art", load("res://assets/ui/objetos/icone_diapasao_de_cristal.png"))
+	# 2º Cristal Dissonante da Nara: na galeria alta das Criptas (subindo pelas criptas empilhadas).
+	_nara_echo("CristalDissonante2", "nara_eco_2", 48, 9, "\"Eles ficaram melhor sem mim...\"")
 	finish("cavernas_05_criptas.tscn", 72, fy(-0.5), fy(22))
 
 	# K6. Salão dos Espelhos: o lugar da Elowen (etapa 4), diante do corredor de teto espelhado, e a descida
@@ -164,6 +167,7 @@ func _run() -> void:
 	# id próprio: com "elowen" o NpcSpot punha a Elowen do Santuário aqui desde o começo; a etapa 4 usa este
 	npc_spot("LugarElowen", &"elowen_espelhos", "espelho", 36, 14)
 	echo_crystal("k6", 60, 14)
+	_nara_echo("CristalDissonante3", "nara_eco_3", 46, 14, "\"Era melhor nem voltar...\"")
 	calamo_paper("cavernas", 62, 14)
 	cutting_crystals(56, 14, 2) # logo depois do teto espelhado: embaixo dele o pulo bate no teto e não passa
 	# Último Eco (Fase 6, dev 22/12): prateleira na parede esquerda; pulo + dash da viga da linha 5
@@ -518,4 +522,15 @@ func _entrance_portal(node_name: String, x: float, floor_y: float, near_side: in
 	light.set("radius", 115.0)
 	light.set("flicker", 0.08)
 	own(light, room.get_node("Decor"))
+
+## Cristal dissonante da Nara (quebrável com golpes; 3 espalhados em K1, K5 e K6).
+func _nara_echo(node_name: String, flag_name: String, col: int, floor_row: int, whisper: String) -> void:
+	var e := Node2D.new()
+	e.name = node_name
+	e.set_script(load("res://scripts/world/cavernas_nara_echo.gd"))
+	e.position = Vector2(mx(col), fy(floor_row))
+	e.set("flag_name", flag_name)
+	e.set("whisper_text", whisper)
+	own(e, room)
+
 

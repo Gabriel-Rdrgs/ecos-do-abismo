@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+### Sistema de Quests + Cavernas (Marta e Nara) (30/12)
+- **Sistema de Quests (`docs/01_game_design/sistema_quests.md`):** catalogados 8 padrões não-repetitivos de quests (NPC viajante, ação física no mundo, silêncio/presença, investigação, prova de habilidade, entrega com restrição, escolha e rede de NPCs) e regras de espaçamento de exploração.
+- **Marta (Ferreira, `K2`):** `DiapasaoDaMarta` removido da `K3` (que ficava na sala ao lado da Marta e dividia sala com o Cristal da Nara) e movido para o fundo direito das **Criptas Cristalinas (`K5`, atrás dos cristais cortantes e do Prisma)**; fala de `marta_encontro.tres` atualizada.
+- **Nara (`K4`):** redesenhada com mecânica mista — quebrar os **3 Cristais Dissonantes** (`CavernasNaraEcho`, com ondas sônicas pulsantes e sussurros cruéis) espalhados em `K1` (Galeria), `K5` (galeria alta das Criptas) e `K6` (Salão dos Espelhos) **+** encontrar o único **Cristal Gentil** sozinho no alto do Poço (`K3`, atrás da parede lisa da Garra). Diálogos intermediários (`nara_falta_ecos.tres`, `nara_falta_cristal.tres`) adicionados.
+- **Testes:** `nara_quest_check`, `marta_check` e `cavernas_rooms_check` (0 falhas).
+
 ### Pântano: pente-fino final estilo Hollow Knight (29/12)
 - **Névoa pós-Rei 100% limpa (`PantanoBreath` + `PantanoMist`):** após derrotar o Rei dos Esporos (`pantano_respiracao_parada`), os fios de névoa das bocas no chão param completamente e as camadas de névoa espessa do parallax (`FogMid` oculto e `FogBack` suavizado) se dissipam em todas as salas do Pântano.
 - **Cálamo mais perto da entrada (M3 Academia):** movido da Lagoa (M7) para o canto leste da Academia Afundada (`col 73`, área segura logo no começo do bioma), com trilha de papéis desde a saída do Charco (`M2`) até a entrada da `M3` (estilo Cornifer).

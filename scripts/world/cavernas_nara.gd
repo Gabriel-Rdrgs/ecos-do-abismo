@@ -144,7 +144,7 @@ func _step_sheet_anim(delta: float) -> void:
 	_apply_sheet_frame(_sheet.get("CELL"))
 
 func can_deliver_crystal() -> bool:
-	return GameManager.has_flag(CRYSTAL_FLAG) and not GameManager.has_flag(ENDING_FLAG)
+	return GameManager.has_flag(CRYSTAL_FLAG) and CavernasNaraEcho.all_silenced() and not GameManager.has_flag(ENDING_FLAG)
 
 func prompt_verb() -> String:
 	return "Entregar cristal" if can_deliver_crystal() else "Falar"
@@ -154,6 +154,10 @@ func current_dialog_id() -> String:
 		return "nara_depois"
 	if can_deliver_crystal():
 		return "nara_desfecho"
+	if GameManager.has_flag(CRYSTAL_FLAG):
+		return "nara_falta_ecos"
+	if CavernasNaraEcho.all_silenced():
+		return "nara_falta_cristal"
 	if GameManager.has_flag(ENCOUNTER_FLAG):
 		return "nara_espera"
 	return "nara_encontro"
