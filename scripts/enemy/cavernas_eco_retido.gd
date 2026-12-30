@@ -159,12 +159,33 @@ func _on_parried() -> void:
 		attack_hitbox.set_deferred("monitoring", false)
 		_start(AiState.RECOVER, recover_time)
 
-func _on_damaged(_source_position: Vector2) -> void:
+func _on_damaged(source_position: Vector2) -> void:
 	var now := Time.get_ticks_msec() / 1000.0
 	_hits_in_row = _hits_in_row + 1 if now - _last_hit_time <= combo_window else 1
 	_last_hit_time = now
+	# Anti-pogo: golpe vindo de cima dispara um pulso ascendente de eco acima do fantasma.
+	var from_above := source_position != Vector2.INF and source_position.y < global_position.y - 18.0
+	if from_above and not is_stunned and ai_state != AiState.FADE:
+		_trigger_anti_pogo()
 	if _hits_in_row >= hits_to_fade and not is_stunned and ai_state != AiState.FADE:
 		_start_fade()
+
+## Pulso ascendente não aparável que pune quem tenta matar o Eco Retido só no pogo.
+func _trigger_anti_pogo() -> void:
+	var parent := get_parent()
+	if parent == null:
+		return
+	var origin := global_position + Vector2(0, -34.0)
+	AudioManager.play(&"eco_retido_echo", origin)
+	for deg: float in [-115.0, -90.0, -65.0]:
+		var shard := Area2D.new()
+		shard.set_script(preload("res://scripts/projectiles/golem_crystal_shard.gd"))
+		shard.set("damage", echo_damage)
+		shard.set("speed", 390.0)
+		shard.set("lifetime", 0.45)
+		shard.set("direction", Vector2.RIGHT.rotated(deg_to_rad(deg)))
+		shard.global_position = origin
+		parent.add_child(shard)
 
 func _on_fade_timer_timeout() -> void:
 	if ai_state == AiState.CHASE and not is_stunned:

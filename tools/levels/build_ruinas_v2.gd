@@ -400,12 +400,6 @@ func _run() -> void:
 	lira_mark("lira_marca_1", cx(11) + 16, fy(4), -50.0, 30.0)
 	hang("deco_estandarte.png", cx(6), fy(-6))
 	hang("deco_estandarte.png", cx(14), fy(-6))
-	var w_s9 := room.get_node_or_null("ParedeRachada1")
-	if w_s9 != null:
-		w_s9.set("secret_rect", Rect2i(-4, -4, 3, 2))
-	var lore_s9: Node = inst("res://scenes/world/lore_stone.tscn", room.get_node("Decor"), "Lapide_ruinas_corrida_colosso",
-		Vector2(mx(-3), fy(-2)))
-	lore_s9.set("lore_id", "ruinas_corrida_colosso")
 	var altar := Node2D.new()
 	altar.name = "AltarDoColosso"
 	altar.set_script(load("res://scripts/world/colosso_altar.gd"))

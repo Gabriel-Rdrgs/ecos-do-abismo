@@ -30,7 +30,9 @@ enum AiState { PATROL, CHASE, TURN, WINDUP, SLAM, STUCK, SHAKE_WINDUP, SHAKE }
 @export var shake_active_time: float = 0.12
 @export var shake_damage: int = 55
 ## Abaixo disto (px acima dos pés) o golpe conta como vindo de cima (pogo).
-@export var pogo_height: float = 44.0
+@export var pogo_height: float = 28.0
+
+const SHARD_SCRIPT := preload("res://scripts/projectiles/golem_crystal_shard.gd")
 
 @onready var detection_area: Area2D = $DetectionArea
 @onready var attack_hitbox: Area2D = $AttackHitbox
@@ -128,6 +130,7 @@ func _on_state_timer_timeout() -> void:
 			_start(AiState.STUCK, stuck_time)
 		AiState.SHAKE_WINDUP:
 			shake_hitbox.monitoring = true
+			_fire_upward_shards()
 			_start(AiState.SHAKE, shake_active_time)
 		AiState.SHAKE:
 			shake_hitbox.set_deferred("monitoring", false)
@@ -135,6 +138,19 @@ func _on_state_timer_timeout() -> void:
 			_set_state(AiState.CHASE if target != null else AiState.PATROL)
 		AiState.STUCK:
 			_set_state(AiState.CHASE if target != null else AiState.PATROL)
+
+## Dispara 3 estilhaços de cristal em leque para cima (anti-pogo real: impede pogo infinito nas costas).
+func _fire_upward_shards() -> void:
+	var parent := get_parent()
+	if parent == null:
+		return
+	for deg: float in [-120.0, -90.0, -60.0]:
+		var shard := Area2D.new()
+		shard.set_script(SHARD_SCRIPT)
+		shard.set("damage", shake_damage)
+		shard.set("direction", Vector2.RIGHT.rotated(deg_to_rad(deg)))
+		shard.global_position = global_position + Vector2(0, -48.0)
+		parent.add_child(shard)
 
 ## Golpe pesado pelas costas ou com a maça presa: o dobro de postura. Conta os quiques (pogo).
 func _on_hit(parts: Dictionary, source_position: Vector2, posture_damage: float, heavy: bool) -> void:

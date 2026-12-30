@@ -119,6 +119,7 @@ func _run() -> void:
 	own(nara, room)
 	echo_crystal("k4", 76, 20)
 	falling_crystal(30, 12) # em cima do Golem: dá para derrubar nele
+	falling_crystal(54, 12) # meio do corredor do Laboratório
 	falling_crystal(78, 12) # no caminho para as Criptas
 	crystals([[4, 20, false], [12, 20, false], [34, 20, false], [60, 12, true], [88, 12, true]])
 	# o laboratório: bancada caída, prateleira de frascos (quebrável), a lente, a cuba
@@ -139,6 +140,7 @@ func _run() -> void:
 	darkness()
 	echo_crystal("k5", 47, 18)
 	cutting_crystals(58, 18, 4) # antes do Prisma do chão da direita (fora do caminho do chefe)
+	falling_crystal(42, 0) # entrada da galeria alta (sobre as plataformas)
 	falling_crystal(54, 0) # na galeria alta, antes do escuro
 	crystals([[56, 18, false], [16, 16, false], [40, 9, false], [50, 0, true]])
 	# as criptas: caixões de cristal (um partido), um vaso de flores secas e um atril (atrás: não é lápide)

@@ -22,14 +22,25 @@ const CRYSTAL_ART: Texture2D = preload("res://assets/sprites/world/cavernas/cris
 const ART_SCALE := 0.5
 ## Quanto o topo do cristal fica abaixo do teto (px): escondido atrás da pedra da base.
 const CRYSTAL_TOP := 12.0
-const DANGER := Color(0.95, 0.42, 0.22)
+const CRYSTAL_CYAN := Color(0.42, 0.88, 0.96)
+const CAMO_SHADER_CODE := """shader_type canvas_item;
+void fragment() {
+	vec4 c = texture(TEXTURE, UV);
+	float lum = dot(c.rgb, vec3(0.32, 0.56, 0.12));
+	// Remapeia tons quentes/vermelhos da textura para o azul-ciano dos cristais das Cavernas.
+	vec3 cyan_tint = mix(vec3(0.14, 0.34, 0.44), vec3(0.54, 0.92, 0.98), clamp(lum * 1.25, 0.0, 1.0));
+	float warmth = clamp((c.r - c.b) * 1.6, 0.0, 1.0);
+	c.rgb = mix(c.rgb, cyan_tint, warmth * 0.92);
+	COLOR = c * COLOR;
+}
+"""
 
-## Aviso antes de cair (diretrizes: 0,6 s).
-@export var warn_time: float = 0.6
-## Meia largura da faixa embaixo do cristal que o dispara.
-@export var trigger_half_width: float = 22.0
-@export var gravity: float = 1600.0
-@export var max_fall_speed: float = 900.0
+## Aviso antes de cair (rápido e reativo: 0,38 s com poeira e estalo).
+@export var warn_time: float = 0.38
+## Meia largura da faixa embaixo do cristal que o dispara (pega quem vem correndo).
+@export var trigger_half_width: float = 42.0
+@export var gravity: float = 2400.0
+@export var max_fall_speed: float = 1200.0
 ## Dano à mão; 0 = um golpe comum da faixa da sala (o mesmo dos espinhos).
 @export var hazard_damage: int = 0
 ## Distância máxima procurada até o chão.
@@ -74,6 +85,11 @@ func _build() -> void:
 	_crystal.scale = Vector2.ONE * ART_SCALE
 	_crystal.centered = false
 	_crystal.offset = Vector2(-CRYSTAL_ART.get_width() / 2.0, CRYSTAL_TOP / ART_SCALE)
+	var sh := Shader.new()
+	sh.code = CAMO_SHADER_CODE
+	var mat := ShaderMaterial.new()
+	mat.shader = sh
+	_crystal.material = mat
 	add_child(_crystal)
 
 	_trigger = _area("Trigger", 0, 1)
@@ -103,14 +119,14 @@ func _build() -> void:
 	_warn_timer.timeout.connect(_start_fall)
 	add_child(_warn_timer)
 
-	_dust = _particles("Dust", Color(0.55, 0.52, 0.5, 0.8), 14, 0.9)
+	_dust = _particles("Dust", Color(0.68, 0.90, 0.96, 0.85), 16, 0.75)
 	_dust.position = Vector2(0, 2)
 	_dust.emission_shape = CPUParticles2D.EMISSION_SHAPE_RECTANGLE
 	_dust.emission_rect_extents = Vector2(16, 2)
-	_dust.gravity = Vector2(0, 160)
-	_dust.initial_velocity_max = 20.0
+	_dust.gravity = Vector2(0, 220)
+	_dust.initial_velocity_max = 26.0
 
-	_shards = _particles("Shards", DANGER, 18, 0.7)
+	_shards = _particles("Shards", CRYSTAL_CYAN, 18, 0.7)
 	_shards.direction = Vector2.UP
 	_shards.spread = 70.0
 	_shards.initial_velocity_min = 90.0

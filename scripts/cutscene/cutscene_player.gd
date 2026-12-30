@@ -42,6 +42,7 @@ const AMBIENCE_FADE := 1.6
 const DEPTH_DIR := "res://assets/cutscenes/profundidade/"
 const PAINTING_SHADER: Shader = preload("res://assets/shaders/cutscene_painting.gdshader")
 const FOG_SHADER: Shader = preload("res://assets/shaders/cutscene_fog.gdshader")
+const OIL_PAINT_SHADER: Shader = preload("res://assets/shaders/oil_paint.gdshader")
 ## A arte cobre a tela com esta folga (o deslize não mostra a borda).
 const COVER_MARGIN := 1.06
 const SKIP_HOLD := 1.0
@@ -80,6 +81,7 @@ var _fade_out: float = 1.0
 var _root: Control
 var _bg: ColorRect
 var _stage: Node2D
+var _oil_paint: ColorRect
 var _vignette: TextureRect
 var _bottom_shade: TextureRect
 var _grain: ColorRect
@@ -126,6 +128,12 @@ func _build() -> void:
 	_stage.name = "Stage"
 	_stage.position = SCREEN / 2.0
 	_root.add_child(_stage)
+
+	_oil_paint = _rect(Color.WHITE)
+	_oil_paint.name = "OilPaint"
+	var oil_mat := ShaderMaterial.new()
+	oil_mat.shader = OIL_PAINT_SHADER
+	_oil_paint.material = oil_mat
 
 	_vignette = TextureRect.new()
 	_vignette.texture = _radial_texture()
@@ -693,7 +701,7 @@ func _finish() -> void:
 	# a tela some (o fundo preto também) e o jogo aparece por baixo
 	for child: Node in _stage.get_children():
 		child.queue_free()
-	for item: CanvasItem in [_bg, _vignette, _bottom_shade, _grain, _flash, _text_box, _skip_label, _skip_bar, _missing_label]:
+	for item: CanvasItem in [_bg, _oil_paint, _vignette, _bottom_shade, _grain, _flash, _text_box, _skip_label, _skip_bar, _missing_label]:
 		item.visible = false
 	var tween := create_tween()
 	tween.tween_property(_black, "color:a", 0.0, RETURN_FADE)

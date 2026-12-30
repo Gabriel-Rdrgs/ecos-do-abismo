@@ -67,8 +67,8 @@ func _run() -> void:
 	p.global_position = Vector2(x, ground_y - 28.0)
 	await wait(0.15)
 	check(int(crystal.get("state")) == WARNING, "o jogador passa embaixo: treme (aviso)")
-	await wait(0.3)
-	check(int(crystal.get("state")) == WARNING, "ainda não caiu (aviso de 0,6 s)")
+	await wait(0.15)
+	check(int(crystal.get("state")) == WARNING, "ainda não caiu (aviso de 0,38 s)")
 	await _until(func() -> bool: return int(crystal.get("state")) == BROKEN, 2.0)
 	var dmg: int = crystal.call("hit_damage")
 	check(dmg == 49, "dano: golpe comum da faixa (F1 49)")
@@ -102,7 +102,7 @@ func _run() -> void:
 
 const CAV := "res://scenes/world/cavernas/"
 ## Sala -> [quantos cristais que caem, quantos trechos de cortantes].
-const ROOMS := {"cavernas_01_galeria": [1, 0], "cavernas_04_laboratorio": [2, 0], "cavernas_05_criptas": [1, 1],
+const ROOMS := {"cavernas_01_galeria": [1, 0], "cavernas_04_laboratorio": [3, 0], "cavernas_05_criptas": [2, 1],
 	"cavernas_06_espelhos": [1, 2]}
 
 func _check_rooms() -> void:
