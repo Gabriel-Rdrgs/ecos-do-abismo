@@ -122,7 +122,17 @@ var _ribbon: Array[Dictionary] = []
 var _sparks: Array[Dictionary] = []
 var _rings: Array[Dictionary] = []
 var _ori_spark_cd: float = 0.0
+var _attack_rot: float = 0.0
 var _rng := RandomNumberGenerator.new()
+## Compensação fina de altura por quadro da linha `run` (f6..f11) para nivelar os dois passos e eliminar a mancada.
+const RUN_FRAME_Y_COMP: Dictionary = {
+	6: 0.0,
+	7: -2.6,  # f7 era 11 px mais baixo na folha
+	8: 0.4,
+	9: 2.2,   # f9 era 7 px mais alto na folha
+	10: 0.0,
+	11: -1.0,
+}
 
 func _ready() -> void:
 	_rng.randomize()
@@ -239,30 +249,34 @@ func _process(delta: float) -> void:
 			if _blend_alpha <= 0.01:
 				_blend_sprite.visible = false
 
-	# Inclinação dinâmica suave (corrida, arco aéreo, dash, dano)
-	var target_rot := 0.0
+	# Inclinação dinâmica suave (corrida, arco aéreo, dash, dano e arco de ataque)
+	_attack_rot = lerpf(_attack_rot, 0.0, minf(delta * 14.0, 1.0))
+	var target_rot := _attack_rot
 	if not _scripted and not _clinging:
 		match player.state:
 			Player.State.RUN:
-				target_rot = clampf(player.velocity.x * 0.00036, -0.095, 0.095)
+				target_rot += clampf(player.velocity.x * 0.00046, -0.105, 0.105)
 			Player.State.JUMP, Player.State.FALL:
-				target_rot = clampf(player.velocity.x * 0.00032, -0.105, 0.105)
+				target_rot += clampf(player.velocity.x * 0.00034, -0.105, 0.105)
 			Player.State.DASH:
-				target_rot = 0.10 * player.facing_direction
+				target_rot = 0.11 * player.facing_direction
 			Player.State.HURT:
 				target_rot = -0.15 * player.facing_direction
-	sprite.rotation = lerpf(sprite.rotation, target_rot, minf(delta * 15.0, 1.0))
+	sprite.rotation = lerpf(sprite.rotation, target_rot, minf(delta * 16.0, 1.0))
 
-	# Velocidade da animação de corrida acompanha a velocidade real + balanço de passos + poeira
+	# Corrida simétrica e ágil: calibrada para move_speed=180, compensando desnível de f7/f9 e sincronizando 2 passos/ciclo
 	var run_bob_y := 0.0
 	if not _scripted and player.state == Player.State.RUN and player.is_on_floor():
-		var spd_ratio := clampf(absf(player.velocity.x) / 260.0, 0.72, 1.25)
+		var spd_ratio := clampf(absf(player.velocity.x) / 148.0, 0.85, 1.32)
 		if animation_player.current_animation == &"run":
 			animation_player.speed_scale = spd_ratio
-		run_bob_y = -absf(sin(_fluid_time * 14.5)) * 2.2
+			var len_run := maxf(animation_player.current_animation_length, 0.1)
+			var phase := fposmod(animation_player.current_animation_position / len_run, 1.0)
+			# Dois ciclos perfeitamente simétricos de passo por loop de 6 quadros
+			run_bob_y = -absf(sin(phase * TAU)) * 2.4 + float(RUN_FRAME_Y_COMP.get(sprite.frame, 0.0))
 		_run_dust_cd -= delta
-		if _run_dust_cd <= 0.0 and absf(player.velocity.x) > 130.0:
-			_run_dust_cd = 0.23
+		if _run_dust_cd <= 0.0 and absf(player.velocity.x) > 110.0:
+			_run_dust_cd = 0.24
 			_spawn_dust(0.22)
 	else:
 		_run_dust_cd = 0.08
@@ -535,21 +549,37 @@ func _animation_for(current: Player.State) -> StringName:
 	return ANIMATION_BY_STATE[current]
 
 func _on_attack_started(direction: Vector2i) -> void:
-	var heavy := bool(player.get_node("Combat").is_heavy)
+	var combat := player.get_node("Combat")
+	var heavy := bool(combat.is_heavy)
+	var second_hit := int(combat.combo_index) % 2 == 1
 	_spawn_slash(direction, heavy)
+	var f := float(player.facing_direction)
 	if heavy:
-		_lunge_offset = Vector2(9.0 * player.facing_direction, 0.0)
-		_squash(Vector2(1.16, 0.88), 0.16)
-		_spawn_afterimage(Color(0.85, 0.96, 1.0, 0.34), 0.16)
+		_lunge_offset = Vector2(10.0 * f, 0.0)
+		_attack_rot = 0.19 * f
+		_squash(Vector2(1.2, 0.85), 0.18)
+		_spawn_afterimage(Color(0.82, 0.96, 1.0, 0.38), 0.18)
+		var tip := player.global_position + Vector2(HEAVY_SLASH_OFFSET.x * f, HEAVY_SLASH_OFFSET.y)
+		_emit_ori_sparks(tip, 10, Color(0.68, 0.98, 0.98), 85.0, 210.0, Vector2(f * 0.9, -0.2))
+		_emit_ori_ring(tip, 10.0, 56.0, 0.26, Color(0.62, 0.96, 0.98), 3.0)
 	elif direction == Vector2i.UP:
-		_lunge_offset = Vector2(0.0, -4.5)
-		_squash(Vector2(0.92, 1.1), 0.12)
+		_lunge_offset = Vector2(0.0, -5.5)
+		_attack_rot = -0.14 * f
+		_squash(Vector2(0.9, 1.13), 0.13)
+		var tip := player.global_position + SLASH_OFFSET_UP
+		_emit_ori_sparks(tip, 5, Color(0.72, 0.98, 0.98), 65.0, 150.0, Vector2(0.0, -0.9))
 	elif direction == Vector2i.DOWN:
-		_lunge_offset = Vector2(0.0, 4.0)
-		_squash(Vector2(0.94, 1.08), 0.12)
+		_lunge_offset = Vector2(0.0, 4.5)
+		_attack_rot = 0.15 * f
+		_squash(Vector2(0.93, 1.1), 0.13)
+		var tip := player.global_position + SLASH_OFFSET_DOWN
+		_emit_ori_sparks(tip, 5, Color(0.72, 0.98, 0.98), 65.0, 150.0, Vector2(0.0, 0.9))
 	else:
-		_lunge_offset = Vector2(5.5 * player.facing_direction, 0.0)
-		_squash(Vector2(1.09, 0.93), 0.12)
+		_lunge_offset = Vector2((7.0 if second_hit else 6.0) * f, -1.5 if second_hit else 1.0)
+		_attack_rot = (0.11 if not second_hit else -0.09) * f
+		_squash(Vector2(1.12, 0.91) if not second_hit else Vector2(1.08, 0.95), 0.13)
+		var tip := player.global_position + Vector2(SLASH_OFFSET.x * f, SLASH_OFFSET.y)
+		_emit_ori_sparks(tip, 5, Color(0.72, 0.98, 0.98), 60.0, 150.0, Vector2(f * 0.85, -0.35 if second_hit else 0.35))
 
 ## Preparo do golpe pesado: o corpo recua um pouco (espada erguida) e a lâmina acende em teal.
 func _on_heavy_windup_started() -> void:
@@ -910,7 +940,12 @@ func _spawn_slash(direction: Vector2i, heavy: bool = false) -> void:
 		slash.position = Vector2(SLASH_OFFSET.x * player.facing_direction, SLASH_OFFSET.y)
 		slash.flip_h = player.facing_direction > 0
 		slash.flip_v = int(combat.combo_index) % 2 == 1 # o 2º golpe do combo volta pelo outro lado
+	var target_scale := slash.scale
+	slash.scale = target_scale * Vector2(0.76, 0.86)
 	player.add_child(slash)
+	var tw := slash.create_tween().set_parallel(true)
+	tw.tween_property(slash, "scale", target_scale * Vector2(1.08, 1.04), 0.07).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	tw.tween_property(slash, "modulate:a", 0.0, 0.11).set_delay(0.07).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
 
 ## O rastro fica no mundo, onde o dash começou (atrás do player).
 func _spawn_dash_trail() -> void:
