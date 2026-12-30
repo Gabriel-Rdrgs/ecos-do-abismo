@@ -13,15 +13,15 @@ signal shattered_by_parry
 
 enum AiState { APPEAR, WALK, WINDUP, CUT, RECOVER }
 
-@export var walk_speed: float = 120.0
+@export var walk_speed: float = 165.0
 @export var attack_range: float = 44.0
 @export var windups: Array[float] = [0.35, 0.22]
 @export var hold_min: float = 0.4
 @export var hold_max: float = 1.0
 @export var cut_active_time: float = 0.1
-@export var recover_time: float = 0.9
+@export var recover_time: float = 0.8
 @export var damage: int = 77
-@export var appear_time: float = 0.5
+@export var appear_time: float = 0.45
 
 @onready var attack_hitbox: Area2D = $AttackHitbox
 @onready var attack_shape: CollisionShape2D = $AttackHitbox/CollisionShape2D
@@ -43,6 +43,10 @@ func _ready() -> void:
 	attack_hitbox.monitoring = false
 	attack_hitbox.area_entered.connect(func(a: Area2D) -> void: strike(a, damage))
 	state_timer.timeout.connect(_on_state_timer_timeout)
+	# O reflexo é feito do mesmo cristal dos pilares: atravessa pilares sem travar (acaba com o cheese).
+	for pillar: Node in get_tree().get_nodes_in_group(CavernasCrystalPillar.GROUP):
+		if pillar is PhysicsBody2D:
+			add_collision_exception_with(pillar)
 	if visual.has_method("setup"):
 		visual.call("setup", self)
 	_start(AiState.APPEAR, appear_time)

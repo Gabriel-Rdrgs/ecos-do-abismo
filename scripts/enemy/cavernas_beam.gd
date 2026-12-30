@@ -21,6 +21,7 @@ const CORE_COLOR := Color(1.0, 0.93, 0.78)
 signal hit_player
 
 var path: PackedVector2Array = PackedVector2Array()
+var _hit_pillars: Array[Node] = []
 var _aiming: bool = false
 var _alpha: float = 0.0
 var _tween: Tween
@@ -33,6 +34,7 @@ func _ready() -> void:
 ## Calcula o caminho da luz: de `origin` na direção `dir`, parando (ou quicando) em parede/pilar.
 func trace(origin: Vector2, dir: Vector2) -> PackedVector2Array:
 	var pts := PackedVector2Array([origin])
+	_hit_pillars.clear()
 	var space := get_world_2d().direct_space_state
 	var from := origin
 	var d := dir.normalized()
@@ -42,6 +44,9 @@ func trace(origin: Vector2, dir: Vector2) -> PackedVector2Array:
 		if res.is_empty():
 			pts.append(from + d * max_length)
 			break
+		var col: Object = res.get("collider")
+		if col is Node and col.has_method("hit_by_beam") and not _hit_pillars.has(col):
+			_hit_pillars.append(col)
 		var p: Vector2 = res.position
 		pts.append(p)
 		var n: Vector2 = res.normal
@@ -67,6 +72,9 @@ func fire(origin: Vector2, dir: Vector2, damage: int) -> bool:
 	_aiming = false
 	path = trace(origin, dir)
 	var hit := _hurt_player_on_path(damage)
+	for pillar: Node in _hit_pillars:
+		if is_instance_valid(pillar):
+			pillar.call("hit_by_beam")
 	_alpha = 1.0
 	queue_redraw()
 	_tween = create_tween()

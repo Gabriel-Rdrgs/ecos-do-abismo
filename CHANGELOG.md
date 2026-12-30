@@ -2,11 +2,15 @@
 
 ## [Unreleased]
 
-### Sistema de Quests + Cavernas (Marta e Nara) (30/12)
+### Balanceamento de Curas + Chefe Cristal Vivo + Sistema de Quests (30/12)
+- **Teto global de 15 curas + máx. 1 Veio de Âmbar por área (`PlayerAmber` + `build_cavernas` / `build_vila` / `build_santuario`):** adicionado `MAX_SHARDS = 15` em `PlayerAmber`; removidos os 6 Veios duplicados/excedentes (`S1`, `S5` no Santuário; `V4`, `V5` na Vila; `K3`, `K8` nas Cavernas), deixando **5 Veios nas 6 áreas atuais** (`Ruínas 1`, `Vila 1`, `Cavernas 1`, `Pântano 1`, `Vale 1`, `Santuário 0` → `3 + 5 = 8` curas agora, sobrando 7 para fechar 15 no fim do jogo).
+- **Rework do chefe Cristal Vivo (`CavernasCristalVivo`, `CavernasReflexo`, `CavernasCrystalPillar`, `CavernasBeam`):**
+  - **Fim do cheese atrás dos pilares:** `CavernasReflexo` agora atravessa os pilares de cristal da arena sem travar (velocidade `120 → 165`), e cada pilar **trinca com fissura quente no 1º feixe bloqueado e estoura no 2º** (cobertura temporária, não bunker infinito).
+  - **Luta menos esponja e mais ritmada:** `max_hp` ajustado de `1800 → 1250`, pausas menores (`0.78 s` F1 / `0.55 s` F2), **onda progressiva de espinhos em cascata** (4 na F1, 5 na F2, atravessa pilares) e **abertura curta do núcleo (`1.6 s` + 45 postura)** mesmo quando o jogador derrota o Reflexo sem parry (`3.5 s` no parry perfeito).
 - **Sistema de Quests (`docs/01_game_design/sistema_quests.md`):** catalogados 8 padrões não-repetitivos de quests (NPC viajante, ação física no mundo, silêncio/presença, investigação, prova de habilidade, entrega com restrição, escolha e rede de NPCs) e regras de espaçamento de exploração.
 - **Marta (Ferreira, `K2`):** `DiapasaoDaMarta` removido da `K3` (que ficava na sala ao lado da Marta e dividia sala com o Cristal da Nara) e movido para o fundo direito das **Criptas Cristalinas (`K5`, atrás dos cristais cortantes e do Prisma)**; fala de `marta_encontro.tres` atualizada.
 - **Nara (`K4`):** redesenhada com mecânica mista — quebrar os **3 Cristais Dissonantes** (`CavernasNaraEcho`, com ondas sônicas pulsantes e sussurros cruéis) espalhados em `K1` (Galeria), `K5` (galeria alta das Criptas) e `K6` (Salão dos Espelhos) **+** encontrar o único **Cristal Gentil** sozinho no alto do Poço (`K3`, atrás da parede lisa da Garra). Diálogos intermediários (`nara_falta_ecos.tres`, `nara_falta_cristal.tres`) adicionados.
-- **Testes:** `nara_quest_check`, `marta_check` e `cavernas_rooms_check` (0 falhas).
+- **Testes:** `cavernas_bosses_check`, `nara_quest_check`, `marta_check`, `cavernas_rooms_check` e `santuario_route_check` (0 falhas).
 
 ### Pântano: pente-fino final estilo Hollow Knight (29/12)
 - **Névoa pós-Rei 100% limpa (`PantanoBreath` + `PantanoMist`):** após derrotar o Rei dos Esporos (`pantano_respiracao_parada`), os fios de névoa das bocas no chão param completamente e as camadas de névoa espessa do parallax (`FogMid` oculto e `FogBack` suavizado) se dissipam em todas as salas do Pântano.

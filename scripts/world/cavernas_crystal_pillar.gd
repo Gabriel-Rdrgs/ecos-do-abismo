@@ -18,6 +18,7 @@ const ART_BODY := 0.42 # fração da largura da arte que é o corpo do cristal (
 const ART_SINK := 4.0
 
 var is_broken := false
+var beam_hits := 0
 
 func _ready() -> void:
 	add_to_group(GROUP)
@@ -31,13 +32,25 @@ func _ready() -> void:
 	shape.position = Vector2(0, -size.y / 2.0)
 	add_child(shape)
 
+## O feixe do Cristal Vivo trinca o pilar no 1º impacto e estoura no 2º (cobertura temporária, sem bunker infinito).
+func hit_by_beam() -> void:
+	if is_broken:
+		return
+	beam_hits += 1
+	if beam_hits >= 2:
+		shatter()
+		return
+	AudioManager.play(&"hit_stone", global_position)
+	GameFeel.shake(3.0, 0.14)
+	queue_redraw()
+
 func shatter() -> void:
 	if is_broken:
 		return
 	is_broken = true
 	(get_node("CollisionShape2D") as CollisionShape2D).set_deferred("disabled", true)
-	AudioManager.play(&"hit_stone", global_position)
-	GameFeel.shake(4.0, 0.2)
+	AudioManager.play(&"crystal_break", global_position)
+	GameFeel.shake(4.5, 0.22)
 	shattered.emit()
 	queue_redraw()
 
@@ -47,7 +60,16 @@ func _draw() -> void:
 		var tex := whole_art.get_size()
 		var scale := Vector2(size.x / (tex.x * ART_BODY), (size.y + ART_SINK) / tex.y)
 		var drawn := art.get_size() * scale
-		draw_texture_rect(art, Rect2(Vector2(-drawn.x / 2.0, -drawn.y + ART_SINK), drawn), false)
+		var tint := Color(1.0, 0.78, 0.62, 1.0) if (not is_broken and beam_hits > 0) else Color.WHITE
+		draw_texture_rect(art, Rect2(Vector2(-drawn.x / 2.0, -drawn.y + ART_SINK), drawn), false, tint)
+		if not is_broken and beam_hits > 0:
+			# Fissura quente visível avisando que o próximo feixe quebra o pilar.
+			draw_polyline(PackedVector2Array([
+				Vector2(-size.x * 0.22, -size.y * 0.78),
+				Vector2(size.x * 0.08, -size.y * 0.52),
+				Vector2(-size.x * 0.12, -size.y * 0.28),
+				Vector2(size.x * 0.18, -size.y * 0.08),
+			]), Color(1.0, 0.62, 0.25, 0.92), 2.2)
 		return
 	var w := size.x
 	var h := size.y

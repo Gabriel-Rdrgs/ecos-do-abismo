@@ -25,16 +25,17 @@ const REFLEXO := "res://scenes/enemy/cavernas_reflexo.tscn"
 
 enum AiState { DORMANT, IDLE, HAND, REFLECTION, SPIKES, BEAM_CHARGE, PHASE_CHANGE }
 
-@export var idle_time: float = 1.1
-@export var idle_time_phase2: float = 0.8
+@export var idle_time: float = 0.78
+@export var idle_time_phase2: float = 0.55
 @export var core_open_time: float = 3.0
-@export var follow_time: float = 2.0
+@export var core_open_short_time: float = 1.6
+@export var follow_time: float = 1.75
 @export var spike_damage: int = 74
-@export var spike_warn: float = 0.8
-@export var spike_spacing: float = 96.0
+@export var spike_warn: float = 0.75
+@export var spike_spacing: float = 88.0
 @export var beam_damage: int = 74
-@export var beam_charge: float = 0.8
-@export var beam_charge_phase2: float = 0.6
+@export var beam_charge: float = 0.75
+@export var beam_charge_phase2: float = 0.55
 @export var phase_change_time: float = 1.4
 @export var hand_posture_ratio: float = 1.0
 ## Núcleo (o ponto do corpo que leva dano): altura acima do chão fechado e aberto (cai ao alcance).
@@ -85,7 +86,7 @@ func awaken(player: Player) -> void:
 	if ai_state != AiState.DORMANT or is_dead:
 		return
 	target = player
-	_start(AiState.IDLE, 1.2)
+	_start(AiState.IDLE, 1.0)
 	awakened.emit()
 	AudioManager.play(&"cristal_vivo_wake", global_position)
 
@@ -108,7 +109,7 @@ func start_hand() -> void:
 	_attack(AiState.HAND)
 	var follows: Array[float] = [follow_time]
 	if in_phase2:
-		follows = [0.8, 0.25, 0.9] # rápido, rápido, PAUSA
+		follows = [0.75, 0.25, 0.85] # rápido, rápido, PAUSA
 	hand.slam_sequence(follows)
 
 func start_reflection() -> void:
@@ -127,18 +128,29 @@ func start_reflection() -> void:
 		get_parent().add_child(r)
 		r.global_position = Vector2(px + sides[i] * 110.0, global_position.y)
 		r.connect("shattered_by_parry", open_core)
+		r.connect("died", _on_reflection_killed)
 		r.tree_exited.connect(_on_reflection_gone.bind(r))
 		reflections.append(r)
-	_start(AiState.REFLECTION, 1.0)
+	_start(AiState.REFLECTION, 0.9)
 
 func start_spikes() -> void:
 	_attack(AiState.SPIKES)
 	var px := target.global_position.x if target != null else global_position.x
 	var room: Node = get_tree().current_scene if get_tree().current_scene != null else get_parent()
-	for i in 3:
-		CavernasGroundHazard.spawn(room, Vector2(px + (i - 1) * spike_spacing, global_position.y), spike_damage,
-			spike_warn, false)
-	_start(AiState.SPIKES, spike_warn + 0.4)
+	# Onda progressiva de espinhos (4 na Fase 1, 5 na Fase 2) que avança pelo chão — atravessa pilares!
+	var count := 5 if in_phase2 else 4
+	var dir := 1.0 if px >= global_position.x else -1.0
+	var start_x := px - dir * spike_spacing * 1.2
+	for i in count:
+		var pos := Vector2(start_x + dir * i * spike_spacing, global_position.y)
+		var delay := i * 0.13
+		if delay <= 0.0:
+			CavernasGroundHazard.spawn(room, pos, spike_damage, spike_warn, false)
+		else:
+			get_tree().create_timer(delay).timeout.connect(func() -> void:
+				if not is_dead and is_instance_valid(room):
+					CavernasGroundHazard.spawn(room, pos, spike_damage, spike_warn, false))
+	_start(AiState.SPIKES, spike_warn + (count - 1) * 0.13 + 0.3)
 
 func start_beam() -> void:
 	_attack(AiState.BEAM_CHARGE)
@@ -146,13 +158,21 @@ func start_beam() -> void:
 	_beam_dir = _aim_at_player()
 	_start(AiState.BEAM_CHARGE, beam_charge_phase2 if in_phase2 else beam_charge)
 
-## Núcleo aberto por `core_open_time` s (o reflexo estilhaçou com o parry).
-func open_core() -> void:
+## Núcleo aberto por `duration` s (3,5 s no parry do reflexo; 1,6 s ao destruir reflexo normalmente).
+func open_core(duration: float = -1.0) -> void:
 	if is_dead:
 		return
+	var open_dur := duration if duration > 0.0 else core_open_time
 	_set_core(true)
-	_core_timer.start(core_open_time)
+	_core_timer.start(open_dur)
 	AudioManager.play(&"cristal_vivo_core", core_position())
+
+func _on_reflection_killed() -> void:
+	if is_dead or core_open:
+		return
+	if posture != null and not is_stunned:
+		posture.take(45.0)
+	open_core(core_open_short_time)
 
 func _attack(s: AiState) -> void:
 	_last_attack = s

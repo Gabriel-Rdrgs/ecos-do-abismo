@@ -227,7 +227,7 @@ func _run() -> void:
 	carrasco_arena(50, 53, 6, 9, 28, 20)
 	if ResourceLoader.exists(WEAPON_STONE):
 		inst(WEAPON_STONE, room, "PedraDoMachado", Vector2(mx(2), fy(20)))
-	inst("res://scenes/world/amber_vein.tscn", room.get_node("Items"), "VeioDeAmbarDoNicho", Vector2(mx(66), fy(20) - 20))
+	# (Veio de Âmbar duplicado removido: Vila mantém apenas 1 Veio na V2; teto global = 15 curas.)
 	lore_stone("vila_livro_coletor", cx(68), fy(20))
 	# Parede falsa no padrão das Ruínas (véu de tijolos): o nicho (col. 65–69, linhas 17–19) parece rocha maciça
 	# até a parede da col. 64 quebrar; só a costura sutil e a poeira da fresta denunciam.
@@ -265,7 +265,7 @@ func _run() -> void:
 	watch_hatch("AlcapaoDaGuarita", 240, 9, "da_guarita", "da_ronda", false)
 	lore_stone("vila_estela_ponte", cx(31), fy(9))
 	lore_stone("vila_carta_coletor", cx(229), fy(2)) # última folha do Coletor, no topo da guarita no meio da ponte
-	inst("res://scenes/world/amber_vein.tscn", room.get_node("Items"), "VeioDeAmbarDaPonte", Vector2(mx(28), fy(5) - 20))
+	# (Veio de Âmbar duplicado removido: Vila mantém apenas 1 Veio na V2; teto global = 15 curas.)
 	add_sway(hang_prop("correntes_ganchos", cx(14), fy(0)), 2.2, 1.1)
 	add_sway(hang_prop("correntes_ganchos", cx(20), fy(0)), 2.6, 0.95)
 	# Face pintada da guarita sobre o bloco de tijolos (col. 226–233, chão 9)

@@ -68,11 +68,10 @@ const S1_TOP_B := [
 	["walk", 5],
 	["up", "", "santuario_02_praca.tscn"],
 ]
-const S1_NICHE := [ # desvio: nicho da parede direita (Veio de Âmbar)
+const S1_NICHE := [ # desvio: nicho da parede direita (Santuário não tem mais Veio de Âmbar; teto global = 15)
 	["walk", 22],
 	["hop", "", -35, 21, 23, "beiral curto do desvio"],
 	["hop", "move_right", -38, 24, 26, "nicho na parede"],
-	["got", "VeioDeAmbar1", "Veio de Âmbar no nicho da S1"],
 ]
 const S2_TO_S3 := [ # da Âncora: beirais da parede esquerda até o terraço e a porta da S3
 	["land", 24, 56, 63, "sai do poço ao lado da Âncora"],

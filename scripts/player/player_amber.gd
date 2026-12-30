@@ -157,10 +157,14 @@ func set_charge(value: float) -> void:
 	charge = maxf(value, 0.0) if current_shards < max_shards else 0.0
 	charge_changed.emit(charge_ratio())
 
-## Veio de Âmbar coletado: +1 no máximo e uma lasca a mais agora.
+## Limite global de curas no jogo completo (3 iniciais + até 12 Veios de Âmbar).
+const MAX_SHARDS: int = 15
+
+## Veio de Âmbar coletado: +1 no máximo (até MAX_SHARDS = 15) e uma lasca a mais agora.
 func add_upgrade() -> void:
-	upgrades += 1
-	max_shards = base_shards + upgrades
+	var cap_upgrades := maxi(MAX_SHARDS - base_shards, 0)
+	upgrades = mini(upgrades + 1, cap_upgrades)
+	max_shards = mini(base_shards + upgrades, MAX_SHARDS)
 	_set_current(current_shards + 1)
 
 ## Pegou um Veio de Âmbar: mais um Âmbar de Colosso para queimar na Âncora.
@@ -174,9 +178,9 @@ func _on_inventory_changed(item_id: String) -> void:
 	if item_id == Inventory.AMBER_RAW or item_id.is_empty():
 		raw_changed.emit(raw)
 
-## Queimou um Âmbar de Colosso na Âncora: vira +1 lasca máxima. false se não tinha nenhum.
+## Queimou um Âmbar de Colosso na Âncora: vira +1 lasca máxima. false se não tinha nenhum ou já está no teto.
 func offer() -> bool:
-	if raw <= 0:
+	if raw <= 0 or max_shards >= MAX_SHARDS:
 		return false
 	set_raw(raw - 1)
 	add_upgrade()
@@ -184,8 +188,9 @@ func offer() -> bool:
 
 ## Usado ao carregar o save.
 func set_upgrades(amount: int) -> void:
-	upgrades = maxi(amount, 0)
-	max_shards = base_shards + upgrades
+	var cap_upgrades := maxi(MAX_SHARDS - base_shards, 0)
+	upgrades = clampi(amount, 0, cap_upgrades)
+	max_shards = mini(base_shards + upgrades, MAX_SHARDS)
 	_set_current(max_shards)
 
 ## Usado ao trocar de sala: o player novo fica com as lascas que tinha na sala anterior.
