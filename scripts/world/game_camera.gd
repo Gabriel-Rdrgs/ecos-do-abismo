@@ -41,8 +41,12 @@ var _zoom_tween: Tween
 var _view_shift: Vector2 = Vector2.ZERO
 var _view_tween: Tween
 
+var _vel_lead: Vector2 = Vector2.ZERO
+
 func _ready() -> void:
 	_base_zoom = zoom
+	position_smoothing_enabled = true
+	position_smoothing_speed = 7.5
 	GameFeel.shake_requested.connect(_on_shake_requested)
 
 ## Golpe de misericórdia: aproxima um pouco e volta no fim da cena.
@@ -97,9 +101,14 @@ func _process(delta: float) -> void:
 	offset = _shake_offset(delta) # o tremor continua mesmo com o player morto (e zera no fim)
 	if _target == null or _target.is_dead:
 		return # morto: a câmera fica parada onde ele morreu
-	_look_ahead = move_toward(_look_ahead, _look_ahead_goal, look_ahead_speed * delta)
-	_look_vertical = move_toward(_look_vertical, _vertical_look_goal(delta), look_speed * delta)
-	global_position = _target.global_position + Vector2(_look_ahead, vertical_offset + _look_vertical) + _view_shift
+	# Suavização exponencial estilo Ori: desacelera como seda sem parada seca
+	var kx := 1.0 - exp(-4.8 * delta)
+	var ky := 1.0 - exp(-6.2 * delta)
+	_look_ahead = lerpf(_look_ahead, _look_ahead_goal, kx)
+	_look_vertical = lerpf(_look_vertical, _vertical_look_goal(delta), ky)
+	var desired_lead := Vector2(clampf(_target.velocity.x * 0.08, -28.0, 28.0), clampf(_target.velocity.y * 0.045, -18.0, 24.0))
+	_vel_lead = _vel_lead.lerp(desired_lead, 1.0 - exp(-5.5 * delta))
+	global_position = _target.global_position + Vector2(_look_ahead, vertical_offset + _look_vertical) + _vel_lead + _view_shift
 	# o tremor vai no `offset` (acima): não passa pela suavização, senão viraria uma ondulação
 	# lenta; são poucos pixels, então ignorar os limites ali não mostra nada fora da sala
 
