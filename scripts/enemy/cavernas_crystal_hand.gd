@@ -232,12 +232,13 @@ func _draw() -> void:
 		var alpha := 0.84 if state == HandState.WARN else 0.42
 		draw_texture_rect(WARN_TEX, Rect2(-ww * 0.5, wy - wh + 6.0, ww, wh), false, Color(1.0, 1.0, 1.0, alpha))
 
-	# Onda de impacto achatada no chão ao cravar
+	# Onda pintada achatada no chão ao cravar
 	if _impact_ring > 0.01:
+		const TEX_RING: Texture2D = preload("res://assets/vfx/vfx_onda_pintada.png")
 		var u := 1.0 - _impact_ring
-		var rx := lerpf(24.0, 118.0, u)
-		draw_set_transform(Vector2(0.0, -4.0), 0.0, Vector2(1.0, 0.28))
-		draw_arc(Vector2.ZERO, rx, 0.0, TAU, 28, Color(0.75, 0.96, 0.98, _impact_ring * 0.78), 4.0 * _impact_ring)
+		var d := lerpf(24.0, 118.0, u) * 2.35
+		draw_set_transform(Vector2(0.0, -4.0), u * 0.4, Vector2(1.0, 0.28))
+		draw_texture_rect(TEX_RING, Rect2(Vector2(-d, -d) * 0.5, Vector2(d, d)), false, Color(0.75, 0.96, 0.98, _impact_ring * 0.84))
 		draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
 
 	# Rastros fantasmas durante o SLAM

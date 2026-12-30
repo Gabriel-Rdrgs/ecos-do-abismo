@@ -363,18 +363,24 @@ func _draw() -> void:
 		draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
 
 	# Clarão breve na carga do feixe
+	const TEX_RING: Texture2D = preload("res://assets/vfx/vfx_onda_pintada.png")
+	const TEX_SPARK: Texture2D = preload("res://assets/vfx/vfx_faisca_pintada.png")
 	if state == S.BEAM_CHARGE:
 		var o := boss.beam_origin() - boss.global_position
 		var charge_t := clampf(state_time / maxf(boss.beam_charge_phase2 if boss.in_phase2 else boss.beam_charge, 0.1), 0.0, 1.0)
 		var bs := 28.0 + charge_t * 36.0 + pulse * 14.0
 		draw_texture_rect(TEX_GLINT, Rect2(o - Vector2(bs, bs) * 0.5, Vector2(bs, bs)), false, Color(1.0, 0.62, 0.22, 0.75 + 0.25 * charge_t))
-		var ring_r := lerpf(42.0, 10.0, charge_t)
-		draw_arc(o, ring_r, 0.0, TAU, 24, Color(1.0, 0.78, 0.42, 0.65 * charge_t), 2.0)
+		var rd := lerpf(42.0, 10.0, charge_t) * 2.35
+		draw_set_transform(o, charge_t * 1.1, Vector2.ONE)
+		draw_texture_rect(TEX_RING, Rect2(Vector2(-rd, -rd) * 0.5, Vector2(rd, rd)), false, Color(1.0, 0.72, 0.34, 0.72 * charge_t))
+		draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
 
 	_draw_fx(core)
 
 func _draw_fx(core_pos: Vector2) -> void:
-	# Orbes de energia em curva Bézier (Reflexo <-> Núcleo e carga do Feixe)
+	const TEX_RING: Texture2D = preload("res://assets/vfx/vfx_onda_pintada.png")
+	const TEX_SPARK: Texture2D = preload("res://assets/vfx/vfx_faisca_pintada.png")
+	# Orbes de energia pintados em curva Bézier (Reflexo <-> Núcleo e carga do Feixe)
 	for o in _orbs:
 		var ot := float(o["t"])
 		if ot < 0.0:
@@ -388,19 +394,22 @@ func _draw_fx(core_pos: Vector2) -> void:
 		var prev := _quad_bezier(p0, p1, p2, maxf(ue - 0.12, 0.0))
 		var col: Color = o["color"]
 		var a := sin(u * PI)
-		var sz := float(o["size"]) * (0.65 + 0.45 * a)
-		draw_line(prev, pos, Color(col, 0.45 * a), sz * 0.9)
-		draw_circle(pos, sz * 1.45, Color(col, 0.28 * a))
-		draw_circle(pos, sz * 0.75, Color(1.0, 1.0, 1.0, 0.9 * a))
+		var sz := float(o["size"]) * 5.2 * (0.65 + 0.45 * a)
+		var ang := (pos - prev).angle() + PI * 0.5
+		draw_set_transform(pos, ang, Vector2(0.85, 1.3))
+		draw_texture_rect(TEX_SPARK, Rect2(Vector2(-sz, -sz) * 0.5, Vector2(sz, sz)), false, Color(col, 0.92 * a))
+		draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
 
-	# Anéis de choque expansivos/contrativos
+	# Ondas pintadas expansivas/contrativas
 	for r in _rings:
 		var u := clampf(float(r["t"]) / maxf(float(r["dur"]), 0.01), 0.0, 1.0)
 		var ue := 1.0 - pow(1.0 - u, 3.0)
 		var rad := lerpf(float(r["r0"]), float(r["r1"]), ue)
 		var col: Color = r["color"]
-		var alpha := (1.0 - u) * 0.85
-		draw_arc(r["pos"] as Vector2, rad, 0.0, TAU, 36, Color(col, alpha), float(r["width"]) * (1.0 - 0.5 * u))
+		var d := rad * 2.35
+		draw_set_transform(r["pos"] as Vector2, u * 0.5, Vector2.ONE)
+		draw_texture_rect(TEX_RING, Rect2(Vector2(-d, -d) * 0.5, Vector2(d, d)), false, Color(col, (1.0 - u) * 0.86))
+		draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
 
 	# Estilhaços cristalinos
 	for sh in _shards:

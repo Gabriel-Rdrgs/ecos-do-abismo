@@ -72,14 +72,15 @@ func _draw() -> void:
 		var gdst := Rect2(local_p + Vector2(-gw * 0.5 + float(g["x_shift"]), -gh), Vector2(gw, gh))
 		draw_texture_rect(gtex, gdst, false, Color(0.55, 0.96, 1.0, (1.0 - u) * 0.28))
 
+	const TEX_RING: Texture2D = preload("res://assets/vfx/vfx_onda_pintada.png")
 	var rise := 1.0
 	if state == S.APPEAR:
 		var raw := clampf(state_time / maxf(r.appear_time, 0.01), 0.0, 1.0)
 		rise = 1.0 - pow(1.0 - raw, 3.0)
-		# Anel teal no chão enquanto o reflexo emerge
-		var ring_r := lerpf(10.0, 38.0, rise)
-		draw_set_transform(Vector2(0.0, -2.0), 0.0, Vector2(1.0, 0.32))
-		draw_arc(Vector2.ZERO, ring_r, 0.0, TAU, 24, Color(TEAL, (1.0 - raw) * 0.85), 3.0)
+		# Onda pintada teal no chão enquanto o reflexo emerge
+		var d := lerpf(10.0, 38.0, rise) * 2.35
+		draw_set_transform(Vector2(0.0, -2.0), raw * 0.45, Vector2(1.0, 0.32))
+		draw_texture_rect(TEX_RING, Rect2(Vector2(-d, -d) * 0.5, Vector2(d, d)), false, Color(TEAL, (1.0 - raw) * 0.85))
 		draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
 
 	var alpha := 0.88 * rise
@@ -128,8 +129,10 @@ func _draw() -> void:
 		draw_texture_rect(TEX_GLINT, Rect2(gpos - gsz * 0.5, gsz), false, Color(0.65, 0.98, 1.0, 0.92))
 		if holding:
 			var hold_u := clampf(state_time / maxf(r.hold_time if r.hold_time > 0.0 else 0.7, 0.1), 0.0, 1.0)
-			var cr := lerpf(32.0, 8.0, hold_u)
-			draw_arc(gpos, cr, 0.0, TAU, 20, Color(0.65, 1.0, 0.98, 0.4 + 0.55 * hold_u), 2.0)
+			var rd := lerpf(32.0, 8.0, hold_u) * 2.35
+			draw_set_transform(gpos, hold_u * 0.9, Vector2.ONE)
+			draw_texture_rect(TEX_RING, Rect2(Vector2(-rd, -rd) * 0.5, Vector2(rd, rd)), false, Color(0.65, 1.0, 0.98, 0.4 + 0.55 * hold_u))
+			draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
 	elif state == S.CUT:
 		var cut_u := clampf(state_time / maxf(r.cut_active_time, 0.01), 0.0, 1.0)
 		var center := Vector2(36.0, -30.0)
