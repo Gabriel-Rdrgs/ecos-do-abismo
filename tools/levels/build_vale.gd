@@ -31,7 +31,7 @@ func _run() -> void:
 	open_sky(0, 13, -6, 0)
 	open_sky(30, 77, -6, 0)
 	open_sky(72, 77, 1, 4)
-	close_passage(-6, -1, 17, 20) # até a M4 do Pântano existir
+	exit_to("ParaOPantano", Vector2(-44, fy(21) - 64), "res://scenes/world/pantano/pantano_04_estufas.tscn", "do_vale")
 	entry("do_pantano", spawn_point(), 1)
 	door_left(9, "vale_02_braco.tscn")
 	shaft_up(20, 23, -3, "vale_06_ombro.tscn", "da_c1", "da_c6")
@@ -48,6 +48,11 @@ func _run() -> void:
 	deco("deco_ninho.png", mx(50), fy(9))
 	grass(0, 19, 9, 5, 20.0)
 	grass(32, 43, 9, 6)
+	# Iluminação atmosférica: boca do poço do Ombro (atiça curiosidade) e chegada ensolarada no Pé
+	light_shaft(cx(21.5), fy(-4), fy(9))
+	light_shaft(cx(46), fy(1), fy(21))
+	_vale_light(Vector2(mx(3), fy(19)), Color(0.74, 0.88, 0.78), 0.24, 150.0, 0.05) # transição vinda do Pântano
+	_vale_light(Vector2(mx(21.5), fy(7)), Color(0.96, 0.88, 0.70), 0.26, 155.0, 0.04) # boca do poço C6
 	finish("vale_01_pe.tscn", 72, fy(-5), fy(24))
 
 	# C2. Braço Estendido: a mão fechada (sobe-se pelos nós dos dedos), o Carniceiro sozinho em chão plano e o vão de
@@ -79,6 +84,12 @@ func _run() -> void:
 	deco("deco_migalhas.png", mx(54), fy(14))
 	calamo_paper("vale", 30, 14) # o rastro do Cálamo começa na C2 e entra na C3
 	calamo_paper("vale", 12, 14)
+	light_shaft(cx(9.5), fy(-6), fy(14)) # chaminé lisa para o Rosto de Pedra
+	light_shaft(cx(45), fy(-3), fy(14)) # sol aberto sobre o vão da Passada
+	var anchor_c2 := cells_of("k")
+	if not anchor_c2.is_empty():
+		_vale_light(Vector2(mx(anchor_c2[0].x), fy(anchor_c2[0].y)), Color(0.56, 0.90, 0.92), 0.34, 165.0, 0.06)
+	_vale_light(Vector2(mx(9.5), fy(10)), Color(0.72, 0.92, 0.90), 0.26, 150.0, 0.05) # corrente de eco na chaminé
 	finish("vale_02_braco.tscn", 96, fy(-5), fy(19.5))
 
 	# C3. Peito Aberto: o esterno (chão 12) partido no meio. Cai-se dentro do peito: o primeiro Seguidor, com chão livre para
@@ -116,6 +127,11 @@ func _run() -> void:
 	deco("deco_peito_costelas.png", mx(51), fy(22) + 3.0)
 	roots(mx(67), fy(14))
 	deco("deco_peito_ambar.png", mx(79), fy(22) + 8.0)
+	# Fachos de luz caindo pelo esterno partido + canto acolhedor do Cálamo + brilho quente do Veio/Coração
+	light_shaft(cx(46), fy(-4), fy(22))
+	light_shaft(cx(51), fy(-4), fy(22))
+	_vale_light(Vector2(mx(67), fy(5)), Color(0.95, 0.82, 0.56), 0.30, 145.0, 0.08) # Cálamo na costela alta
+	_vale_light(Vector2(mx(78), fy(20)), Color(1.0, 0.76, 0.34), 0.42, 185.0, 0.09) # Veio de Âmbar / Coração do Cerco
 	finish("vale_03_peito.tscn", 96, fy(-5), fy(24))
 
 	# C4. Leito do Veloz: a antessala (54-63), com pegadas umas sobre as outras, e a pista reta até o joelho de pedra. O portão
@@ -129,6 +145,10 @@ func _run() -> void:
 	grass(38, 50, 16, 3)
 	grass(0, 3, 12, 4, 12.0)
 	deco("deco_marco.png", mx(62), fy(16))
+	light_shaft(cx(28), fy(-2), fy(16))
+	light_shaft(cx(12), fy(-2), fy(16))
+	_vale_light(Vector2(mx(54), fy(14)), Color(0.98, 0.72, 0.42), 0.30, 160.0, 0.08) # antecipação no portão da pista
+	_vale_light(Vector2(mx(2), fy(11)), Color(0.55, 0.92, 0.95), 0.30, 155.0, 0.06) # joelho do Fragmento VI
 	finish("vale_04_leito.tscn", 64, fy(-3), fy(18.5))
 
 	# C5. Rosto de Pedra: subida vertical pela barba e pelo andaime do Gorm até a boca, depois nariz (Garra), olho (Titã)
@@ -165,6 +185,11 @@ func _run() -> void:
 	deco("deco_marco.png", mx(3), fy(22))
 	deco("deco_migalhas.png", mx(29), fy(10))
 	deco("deco_marco.png", mx(45), fy(-25))
+	# Oficina do Gorm, brilho sutil do Olho do Titã e luz aberta na testa
+	light_shaft(cx(28), fy(-32), fy(-25))
+	_vale_light(Vector2(mx(27), fy(8)), Color(0.96, 0.78, 0.48), 0.34, 165.0, 0.08) # lanterna/oficina do Gorm
+	_vale_light(Vector2(mx(31), fy(-11)), Color(0.45, 0.92, 0.88), 0.36, 180.0, 0.05) # Olho do Titã Remanescente
+	_vale_light(Vector2(mx(44), fy(-20)), Color(0.56, 0.90, 0.92), 0.28, 130.0, 0.06) # Âncora secreta no ouvido
 	finish("vale_05_rosto.tscn", 48, fy(-31), fy(23.5))
 
 	# C6. Ombro: travessia em cima (Seguidor, 3 Gralhas, laje-atalho que cai na C1, vão de 10 com Passada e pedras),
@@ -204,6 +229,10 @@ func _run() -> void:
 	deco("deco_marco.png", mx(6), fy(14))
 	deco("deco_migalhas.png", mx(45), fy(14))
 	deco("deco_anel.png", mx(89), fy(14))
+	light_shaft(cx(25.5), fy(-2), fy(22)) # facho descendo pelo andaime para a cova da clavícula
+	light_shaft(cx(69.5), fy(-2), fy(14)) # luz sobre a laje-atalho
+	_vale_light(Vector2(mx(55), fy(20)), Color(1.0, 0.58, 0.26), 0.38, 190.0, 0.10) # cova âmbar do Sedento
+	_vale_light(Vector2(mx(13.5), fy(15)), Color(0.55, 0.90, 0.94), 0.24, 125.0, 0.06) # bolso da Lasca de Eco
 	finish("vale_06_ombro.tscn", 96, fy(-3), fy(24))
 
 	# C7. Mirante: sala de respiro sem inimigos; beiral de baixo com vão de 10 (Passada) para o Fragmento de Memória;
@@ -222,6 +251,11 @@ func _run() -> void:
 	grass(13, 26, 22, 4, 14.0)
 	deco("deco_marco.png", mx(35), fy(10))
 	deco("deco_sandalias.png", mx(58), fy(10))
+	# Sala de respiro contemplativa: fachos dourados largos e luz serena
+	light_shaft(cx(36), fy(-4), fy(10))
+	light_shaft(cx(56), fy(-4), fy(10))
+	_vale_light(Vector2(mx(46), fy(8)), Color(1.0, 0.88, 0.64), 0.34, 220.0, 0.04)
+	_vale_light(Vector2(mx(10), fy(20)), Color(0.88, 0.84, 0.72), 0.24, 145.0, 0.05)
 	finish("vale_07_mirante.tscn", 72, fy(-5), fy(24))
 	quit()
 
@@ -549,3 +583,14 @@ func area_title(c0: int, c1: int, floor_row: int, title: String, subtitle: Strin
 	rect.size = Vector2(cx(c1 + 1) - cx(c0), 128.0)
 	shape.shape = rect
 	own(shape, a)
+
+func _vale_light(pos: Vector2, col: Color, energy: float, radius: float, flicker := 0.06) -> void:
+	var light := PointLight2D.new()
+	light.name = "LuzVale%d" % room.get_node("Decor").get_child_count()
+	light.set_script(load("res://scripts/world/santuario_warm_light.gd"))
+	light.position = pos
+	light.color = col
+	light.set("base_energy", energy)
+	light.set("radius", radius)
+	light.set("flicker", flicker)
+	own(light, room.get_node("Decor"))

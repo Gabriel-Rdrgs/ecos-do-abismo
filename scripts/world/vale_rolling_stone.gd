@@ -6,6 +6,8 @@ class_name ValeRollingStone
 ## Aceita pogo; golpe PESADO quebra. Mata inimigo que estiver na frente (HazardKill): dá para usar de propósito.
 
 const ART: Texture2D = preload("res://assets/sprites/world/vale/pedra_rola.png")
+const TEX_RING: Texture2D = preload("res://assets/vfx/vfx_onda_pintada.png")
+const TEX_MIST: Texture2D = preload("res://assets/vfx/vfx_nevoa_rastro.png")
 const PIECE_COUNT := 9
 const RADIUS := 26.0
 const SPEED := 235.0
@@ -127,8 +129,10 @@ func shatter() -> void:
 	queue_free()
 
 func _draw() -> void:
-	for i in 3: # o halo laranja: perigo
-		draw_arc(Vector2.ZERO, RADIUS + 1.0 + i * 1.6, 0.0, TAU, 40, Color(0.95, 0.5, 0.2, 0.55 - 0.17 * i), 2.0, true)
+	# Halo laranja pintado (perigo): gira no sentido oposto à pedra
+	draw_set_transform(Vector2.ZERO, -_spin * 0.5)
+	var r := RADIUS + 12.0
+	draw_texture_rect(TEX_RING, Rect2(-r, -r, r * 2.0, r * 2.0), false, Color(1.0, 0.52, 0.18, 0.72))
 	draw_set_transform(Vector2.ZERO, _spin)
 	draw_texture_rect(ART, Rect2(-RADIUS - 1.0, -RADIUS - 1.0, RADIUS * 2.0 + 2.0, RADIUS * 2.0 + 2.0), false)
 
@@ -160,9 +164,10 @@ func _scatter() -> void:
 		get_parent().add_child(p)
 		p.emitting = true
 
-## Poeira e lascas de pedra. `seconds` > 0: cai aos poucos durante esse tempo (o aviso); 0: de uma vez.
+## Poeira pintada de pedra. `seconds` > 0: cai aos poucos durante esse tempo (o aviso); 0: de uma vez.
 static func dust(parent: Node, at: Vector2, amount: int, seconds: float) -> void:
 	var p := CPUParticles2D.new()
+	p.texture = TEX_MIST
 	p.position = at
 	p.z_index = 3
 	p.one_shot = true
@@ -173,12 +178,17 @@ static func dust(parent: Node, at: Vector2, amount: int, seconds: float) -> void
 	p.emission_sphere_radius = 18.0
 	p.direction = Vector2.UP
 	p.spread = 180.0
-	p.gravity = Vector2(0, 420)
+	p.gravity = Vector2(0, 320)
 	p.initial_velocity_min = 10.0 if seconds > 0.0 else 50.0
 	p.initial_velocity_max = 40.0 if seconds > 0.0 else 170.0
-	p.scale_amount_min = 1.5
-	p.scale_amount_max = 4.0
-	p.color = Color(0.72, 0.74, 0.68, 0.9)
+	p.angle_max = 360.0
+	p.scale_amount_min = 0.05
+	p.scale_amount_max = 0.14
+	p.color = Color(0.76, 0.78, 0.72, 0.85)
+	var fade := Gradient.new()
+	fade.colors = PackedColorArray([Color(1, 1, 1, 0.85), Color(1, 1, 1, 0.45), Color(1, 1, 1, 0.0)])
+	fade.offsets = PackedFloat32Array([0.0, 0.55, 1.0])
+	p.color_ramp = fade
 	p.finished.connect(p.queue_free)
 	parent.add_child(p)
 	p.emitting = true

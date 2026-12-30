@@ -20,7 +20,10 @@ var _prompt: WorldPrompt = null
 var _box: DialogBox = null
 var _sprite: Sprite2D = null
 var _anim_t: float = 0.0
+var _breath_t: float = 0.0
 var _demo_index: int = -1
+var _base_scale := Vector2(1.0 / 3.0, 1.0 / 3.0)
+var _base_pos := Vector2(0, -50)
 
 func _ready() -> void:
 	collision_layer = 0
@@ -36,8 +39,8 @@ func _ready() -> void:
 	_sprite.hframes = 4
 	_sprite.vframes = 2
 	_sprite.frame = 0
-	_sprite.scale = Vector2(1.0 / 3.0, 1.0 / 3.0)
-	_sprite.position = Vector2(0, -50)
+	_sprite.scale = _base_scale
+	_sprite.position = _base_pos
 	add_child(_sprite)
 
 	var shape := CollisionShape2D.new()
@@ -57,6 +60,10 @@ func _process(delta: float) -> void:
 	if _sprite == null:
 		return
 	_anim_t += delta
+	_breath_t += delta * (2.6 if _box != null else 1.7)
+	var b := sin(_breath_t) * (0.022 if _box != null else 0.014)
+	_sprite.scale = Vector2(_base_scale.x * (1.0 - b * 0.45), _base_scale.y * (1.0 + b))
+	_sprite.position.y = _base_pos.y - b * 48.0
 	if _demo_index >= 0:
 		var step := int(_anim_t / 0.22)
 		if step >= DEMO_SEQ.size():
@@ -66,6 +73,7 @@ func _process(delta: float) -> void:
 		else:
 			if step == 2 and _demo_index < 2:
 				AudioManager.play(&"vale_pedra_quebra", global_position)
+				ValeRollingStone.dust(get_parent(), global_position + Vector2(18, -6), 14, 0.0)
 			_demo_index = step
 			_sprite.frame = DEMO_SEQ[step]
 	else:
