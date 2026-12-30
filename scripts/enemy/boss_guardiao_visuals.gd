@@ -122,6 +122,9 @@ var _rings: Array[Dictionary] = []
 var _sparks: Array[Dictionary] = []
 var _rng := RandomNumberGenerator.new()
 
+const TEX_RING: Texture2D = preload("res://assets/vfx/vfx_onda_pintada.png")
+const TEX_SPARK: Texture2D = preload("res://assets/vfx/vfx_faisca_pintada.png")
+
 func _ready() -> void:
 	_rng.randomize()
 	sprite.sprite_frames = build_frames()
@@ -136,7 +139,7 @@ func _ready() -> void:
 	_blend_sprite.offset = sprite.offset
 	_blend_sprite.position = sprite.position
 	_blend_sprite.scale = sprite.scale
-	_blend_sprite.z_index = sprite.z_index - 1
+	_blend_sprite.z_index = sprite.z_index + 1
 	_blend_sprite.visible = false
 	add_child(_blend_sprite)
 	_fx_layer = Node2D.new()
@@ -288,17 +291,20 @@ func _draw_fluid_fx() -> void:
 		var ue := 1.0 - pow(1.0 - u, 3.0)
 		var rad := lerpf(float(r["r0"]), float(r["r1"]), ue)
 		var col: Color = r["col"]
-		_fx_layer.draw_set_transform(r["pos"] as Vector2, 0.0, Vector2(1.0, float(r["sy"])))
-		_fx_layer.draw_arc(Vector2.ZERO, rad, 0.0, TAU, 32, Color(col, (1.0 - u) * 0.82), float(r["w"]) * (1.0 - 0.5 * u), true)
+		var d := rad * 2.35
+		_fx_layer.draw_set_transform(r["pos"] as Vector2, u * 0.45, Vector2(1.0, float(r["sy"])))
+		_fx_layer.draw_texture_rect(TEX_RING, Rect2(Vector2(-d, -d) * 0.5, Vector2(d, d)), false, Color(col, (1.0 - u) * 0.85))
 		_fx_layer.draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
 	for s in _sparks:
 		var u := clampf(float(s["t"]) / maxf(float(s["dur"]), 0.01), 0.0, 1.0)
 		var pos: Vector2 = s["pos"]
 		var vel: Vector2 = s["vel"]
 		var col: Color = s["col"]
-		var sz := float(s["sz"]) * (1.0 - 0.5 * u)
-		_fx_layer.draw_line(pos - vel * 0.03, pos, Color(col, (1.0 - u) * 0.7), maxf(sz * 0.9, 1.0), true)
-		_fx_layer.draw_circle(pos, sz * 0.8, Color(1.0, 1.0, 1.0, (1.0 - u) * 0.9))
+		var sz := float(s["sz"]) * 5.2 * (1.0 - 0.45 * u)
+		var ang := vel.angle() + PI * 0.5
+		_fx_layer.draw_set_transform(pos, ang, Vector2(0.85, 1.25))
+		_fx_layer.draw_texture_rect(TEX_SPARK, Rect2(Vector2(-sz, -sz) * 0.5, Vector2(sz, sz)), false, Color(col, (1.0 - u) * 0.92))
+		_fx_layer.draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
 
 ## Toca `anim` para durar `seconds` no total (avisos: só WINDUP_PLAY dele, depois segura).
 func play_timed(anim: StringName, seconds: float) -> void:

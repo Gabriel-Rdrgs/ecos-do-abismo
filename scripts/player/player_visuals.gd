@@ -186,6 +186,10 @@ func _ready() -> void:
 	_last_frame = sprite.frame
 	_last_flip_h = sprite.flip_h
 
+const TEX_RING: Texture2D = preload("res://assets/vfx/vfx_onda_pintada.png")
+const TEX_SPARK: Texture2D = preload("res://assets/vfx/vfx_faisca_pintada.png")
+const TEX_MIST: Texture2D = preload("res://assets/vfx/vfx_nevoa_rastro.png")
+
 func _setup_blend_sprite() -> void:
 	_blend_sprite = Sprite2D.new()
 	_blend_sprite.name = "FrameBlend"
@@ -193,7 +197,7 @@ func _setup_blend_sprite() -> void:
 	_blend_sprite.offset = sprite.offset
 	_blend_sprite.position = sprite.position
 	_blend_sprite.scale = sprite.scale
-	_blend_sprite.z_index = sprite.z_index - 1
+	_blend_sprite.z_index = sprite.z_index + 1
 	_blend_sprite.visible = false
 	player.add_child.call_deferred(_blend_sprite)
 
@@ -361,41 +365,48 @@ func _update_ori_fx(delta: float) -> void:
 		_ori_fx.queue_redraw()
 
 func _draw_ori_fx() -> void:
-	# Fita luminosa afunilada em 60 FPS
+	# Rastro etéreo pintado (névoa luminosa seguindo o manto em 60 FPS — zero linhas geométricas)
 	if _ribbon.size() >= 2:
 		for i in range(_ribbon.size() - 1):
 			var a := _ribbon[i]
 			var b := _ribbon[i + 1]
+			var pa: Vector2 = a["pos"]
+			var pb: Vector2 = b["pos"]
 			var frac := float(i + 1) / float(_ribbon.size())
 			var life := 1.0 - clampf(float(b["t"]) / maxf(float(b["dur"]), 0.01), 0.0, 1.0)
-			var w := float(b["w"]) * frac * life
 			var col: Color = b["col"]
-			if w > 0.4:
-				_ori_fx.draw_line(a["pos"] as Vector2, b["pos"] as Vector2, Color(col, 0.24 * frac * life), w * 1.9, true)
-				_ori_fx.draw_line(a["pos"] as Vector2, b["pos"] as Vector2, Color(1.0, 1.0, 1.0, 0.42 * frac * life), w * 0.55, true)
+			var seg_len := maxf(pa.distance_to(pb), 10.0)
+			var ang := (pb - pa).angle()
+			var mid := (pa + pb) * 0.5
+			var sz := Vector2(seg_len * 2.2, float(b["w"]) * 3.4 * frac * life)
+			if sz.y > 1.5:
+				_ori_fx.draw_set_transform(mid, ang, Vector2.ONE)
+				_ori_fx.draw_texture_rect(TEX_MIST, Rect2(-sz * 0.5, sz), false, Color(col, 0.42 * frac * life))
+				_ori_fx.draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
 
-	# Anéis expansivos suaves
+	# Ondas de energia pintadas à mão
 	for r in _rings:
 		var u := clampf(float(r["t"]) / maxf(float(r["dur"]), 0.01), 0.0, 1.0)
 		var ue := 1.0 - pow(1.0 - u, 3.0)
 		var rad := lerpf(float(r["r0"]), float(r["r1"]), ue)
 		var col: Color = r["col"]
 		var sy := float(r["sy"])
-		_ori_fx.draw_set_transform(r["pos"] as Vector2, 0.0, Vector2(1.0, sy))
-		_ori_fx.draw_arc(Vector2.ZERO, rad, 0.0, TAU, 28, Color(col, (1.0 - u) * 0.78), float(r["w"]) * (1.0 - 0.5 * u), true)
+		var d := rad * 2.35
+		_ori_fx.draw_set_transform(r["pos"] as Vector2, u * 0.55, Vector2(1.0, sy))
+		_ori_fx.draw_texture_rect(TEX_RING, Rect2(Vector2(-d, -d) * 0.5, Vector2(d, d)), false, Color(col, (1.0 - u) * 0.82))
 		_ori_fx.draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
 
-	# Fagulhas com cauda luminosa
+	# Fagulhas pintadas com cauda orgânica alinhada à velocidade
 	for s in _sparks:
 		var u := clampf(float(s["t"]) / maxf(float(s["dur"]), 0.01), 0.0, 1.0)
 		var pos: Vector2 = s["pos"]
 		var vel: Vector2 = s["vel"]
 		var col: Color = s["col"]
-		var sz := float(s["sz"]) * (1.0 - 0.55 * u)
-		var tail := pos - vel * 0.032
-		_ori_fx.draw_line(tail, pos, Color(col, (1.0 - u) * 0.65), maxf(sz * 0.9, 1.0), true)
-		_ori_fx.draw_circle(pos, sz * 1.35, Color(col, (1.0 - u) * 0.3))
-		_ori_fx.draw_circle(pos, sz * 0.7, Color(1.0, 1.0, 1.0, (1.0 - u) * 0.9))
+		var sz := float(s["sz"]) * 5.2 * (1.0 - 0.45 * u)
+		var ang := vel.angle() + PI * 0.5
+		_ori_fx.draw_set_transform(pos, ang, Vector2(0.85, 1.25))
+		_ori_fx.draw_texture_rect(TEX_SPARK, Rect2(Vector2(-sz, -sz) * 0.5, Vector2(sz, sz)), false, Color(col, (1.0 - u) * 0.92))
+		_ori_fx.draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
 
 func _emit_ori_sparks(pos: Vector2, count: int, col: Color, spd_min: float, spd_max: float, bias: Vector2 = Vector2.ZERO) -> void:
 	for i in count:

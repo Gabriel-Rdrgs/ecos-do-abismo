@@ -29,6 +29,17 @@ enum State { IDLE, RUN, JUMP, FALL, ATTACK, DASH, CAST, HURT, DEAD, HEAL, REST }
 @export var move_speed: float = 180.0
 @export var jump_velocity: float = -380.0
 @export var gravity: float = 980.0
+## Curva de movimento estilo Ori: aceleração/frenagem rápida mas sedosa (sem 0→100 seco) e arco de pulo gracioso.
+@export var ground_accel: float = 2600.0
+@export var ground_decel: float = 2800.0
+@export var ground_turn: float = 4200.0
+@export var air_accel: float = 2100.0
+@export var air_decel: float = 1350.0
+@export var air_turn: float = 3100.0
+@export var apex_threshold: float = 75.0
+@export var apex_gravity_mult: float = 0.68
+@export var fall_gravity_mult: float = 1.22
+@export var max_fall_speed: float = 680.0
 
 @export var jump_stamina_cost: float = 10.0
 @export var stamina_recover_rate: float = 20.0
@@ -205,7 +216,12 @@ func _physics_process(delta: float) -> void:
 	if is_dashing:
 		velocity.y = 0.0 # dash reto sem cair (estilo Hollow Knight)
 	elif not is_on_floor():
-		velocity.y += gravity * delta
+		var g_mult := 1.0
+		if absf(velocity.y) < apex_threshold:
+			g_mult = apex_gravity_mult # ápice suave no topo do pulo (estilo Ori)
+		elif velocity.y > 0.0:
+			g_mult = fall_gravity_mult # queda ágil e responsiva
+		velocity.y = minf(velocity.y + gravity * g_mult * delta, max_fall_speed)
 	else:
 		if velocity.y > 0:
 			velocity.y = 0
@@ -230,17 +246,30 @@ func _physics_process(delta: float) -> void:
 			facing_changed.emit(facing_direction)
 
 	if not is_dashing and not is_knocked_back:
-		velocity.x = direction * move_speed
+		var target_vx := direction * move_speed
 		if amber.is_healing:
-			velocity.x *= amber.heal_move_factor # curando: anda bem devagar
-		velocity.x *= combat.move_factor() # golpe pesado no chão: quase parado
+			target_vx *= amber.heal_move_factor # curando: anda bem devagar
+		target_vx *= combat.move_factor() # golpe pesado no chão: quase parado
+		if parry.is_active:
+			target_vx = 0.0 # aparando: firme no lugar
+
 		if combat.is_lunging:
 			velocity.x = combat.lunge_velocity() # pesado das Lâminas Gêmeas: avança
-		if claw.is_kicking():
+		elif claw.is_kicking():
 			velocity.x = claw.kick_velocity() # pulo da parede: o empurrão manda um instante
+		elif parry.is_active:
+			velocity.x = move_toward(velocity.x, 0.0, ground_decel * 1.6 * delta)
+		else:
+			var on_floor := is_on_floor()
+			var rate: float
+			if direction == 0.0:
+				rate = ground_decel if on_floor else air_decel
+			elif velocity.x != 0.0 and signf(direction) != signf(velocity.x):
+				rate = ground_turn if on_floor else air_turn
+			else:
+				rate = ground_accel if on_floor else air_accel
+			velocity.x = move_toward(velocity.x, target_vx, rate * delta)
 		velocity.x += combat.take_recoil(delta) # acertou no ar: um empurrãozinho para trás
-		if parry.is_active:
-			velocity.x = 0.0 # aparando: firme no lugar
 
 	# Curando com o âmbar: nenhuma outra ação até terminar (é o risco de se curar).
 	var busy := amber.is_healing or rester.is_resting or transition.is_active or hazard.is_returning \

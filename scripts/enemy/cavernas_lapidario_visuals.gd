@@ -167,13 +167,17 @@ func _draw_effects() -> void:
 		draw_frame(String(g["anim"]), 0, Color(col, (1.0 - u) * 0.30))
 	draw_offset = saved_off
 
-	# Anéis convergentes/expansivos 60 FPS
+	# Ondas pintadas convergentes/expansivas 60 FPS
+	const TEX_RING: Texture2D = preload("res://assets/vfx/vfx_onda_pintada.png")
 	for r in _rings:
 		var u := clampf(float(r["t"]) / maxf(float(r["dur"]), 0.01), 0.0, 1.0)
 		var ue := 1.0 - pow(1.0 - u, 3.0)
 		var rad := lerpf(float(r["r0"]), float(r["r1"]), ue)
 		var col: Color = r["col"]
-		draw_arc(r["pos"] as Vector2, rad, 0.0, TAU, 28, Color(col, (1.0 - u) * 0.85), float(r["w"]) * (1.0 - 0.5 * u), true)
+		var d := rad * 2.35
+		draw_set_transform(r["pos"] as Vector2, u * 0.45, Vector2.ONE)
+		draw_texture_rect(TEX_RING, Rect2(Vector2(-d, -d) * 0.5, Vector2(d, d)), false, Color(col, (1.0 - u) * 0.85))
+		draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
 
 	# Estilhaços cristalinos 60 FPS
 	for sh in _shards:

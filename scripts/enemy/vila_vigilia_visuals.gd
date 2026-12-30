@@ -297,22 +297,29 @@ func _process(delta: float) -> void:
 	if _fx_layer != null:
 		_fx_layer.queue_redraw()
 
+const TEX_RING: Texture2D = preload("res://assets/vfx/vfx_onda_pintada.png")
+const TEX_SPARK: Texture2D = preload("res://assets/vfx/vfx_faisca_pintada.png")
+
 func _draw_fx() -> void:
 	for r in _rings:
 		var u := clampf(float(r["t"]) / maxf(float(r["dur"]), 0.01), 0.0, 1.0)
 		var ue := 1.0 - pow(1.0 - u, 3.0)
 		var rad := lerpf(float(r["r0"]), float(r["r1"]), ue)
 		var col: Color = r["col"]
-		_fx_layer.draw_set_transform(r["pos"] as Vector2, 0.0, Vector2(1.0, float(r["sy"])))
-		_fx_layer.draw_arc(Vector2.ZERO, rad, 0.0, TAU, 28, Color(col, (1.0 - u) * 0.8), float(r["w"]) * (1.0 - 0.5 * u), true)
+		var d := rad * 2.35
+		_fx_layer.draw_set_transform(r["pos"] as Vector2, u * 0.45, Vector2(1.0, float(r["sy"])))
+		_fx_layer.draw_texture_rect(TEX_RING, Rect2(Vector2(-d, -d) * 0.5, Vector2(d, d)), false, Color(col, (1.0 - u) * 0.84))
 		_fx_layer.draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
 	for s in _sparks:
 		var u := clampf(float(s["t"]) / maxf(float(s["dur"]), 0.01), 0.0, 1.0)
 		var pos: Vector2 = s["pos"]
+		var vel: Vector2 = s["vel"]
 		var col: Color = s["col"]
-		var sz := float(s["sz"]) * (1.0 - 0.5 * u)
-		_fx_layer.draw_circle(pos, sz * 1.3, Color(col, (1.0 - u) * 0.35))
-		_fx_layer.draw_circle(pos, sz * 0.75, Color(1.0, 0.94, 0.78, (1.0 - u) * 0.92))
+		var sz := float(s["sz"]) * 5.0 * (1.0 - 0.45 * u)
+		var ang := vel.angle() + PI * 0.5
+		_fx_layer.draw_set_transform(pos, ang, Vector2(0.85, 1.25))
+		_fx_layer.draw_texture_rect(TEX_SPARK, Rect2(Vector2(-sz, -sz) * 0.5, Vector2(sz, sz)), false, Color(col, (1.0 - u) * 0.9))
+		_fx_layer.draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
 
 ## Só mostra o tranco andando ou de vigia sem fogo na lâmina: o aviso de um golpe nunca some da tela.
 func _flinches() -> bool:

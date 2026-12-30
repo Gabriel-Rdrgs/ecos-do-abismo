@@ -420,6 +420,9 @@ func _draw() -> void:
 		_draw_chain(Vector2(ART_CHAIN_END - 4.0, ART_CHAIN_Y), butt)
 
 
+const TEX_RING: Texture2D = preload("res://assets/vfx/vfx_onda_pintada.png")
+
+
 ## Camada frontal (z_index = 1): rastros de golpe e brilhos de aviso sempre acima do sprite.
 func _draw_fx() -> void:
 	if _boss == null or _boss.is_dead:
@@ -429,8 +432,9 @@ func _draw_fx() -> void:
 		var ue := 1.0 - pow(1.0 - u, 3.0)
 		var rad := lerpf(float(r["r0"]), float(r["r1"]), ue)
 		var col: Color = r["col"]
-		_fx_layer.draw_set_transform(r["pos"] as Vector2, 0.0, Vector2(1.0, float(r["sy"])))
-		_fx_layer.draw_arc(Vector2.ZERO, rad, 0.0, TAU, 32, Color(col, (1.0 - u) * 0.82), float(r["w"]) * (1.0 - 0.5 * u), true)
+		var d := rad * 2.35
+		_fx_layer.draw_set_transform(r["pos"] as Vector2, u * 0.45, Vector2(1.0, float(r["sy"])))
+		_fx_layer.draw_texture_rect(TEX_RING, Rect2(Vector2(-d, -d) * 0.5, Vector2(d, d)), false, Color(col, (1.0 - u) * 0.85))
 		_fx_layer.draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
 	_draw_telegraph_glints()
 	if _smear != Smear.NONE:
