@@ -3,6 +3,7 @@
 ## [Unreleased]
 
 ### Balanceamento de Curas + Chefe Cristal Vivo + Sistema de Quests (30/12)
+- **Ruínas Cinzentas (`build_ruinas_v2.gd`, `07_colosso.txt`):** lápide `ruinas_leito_abismo` movida para cima do degrau do abismo (`cx(8.0), fy(6)`) na Sala 0; antessala do Guardião na Sala 7 limpa — removido o Oco, entulho, cristais e pórtico duplicado que brigava com a porta, separando `PisoSelado` (`cx(57.5)`) e `ArmasQuebradas` (`cx(61.5)`).
 - **Teto global de 15 curas + máx. 1 Veio de Âmbar por área (`PlayerAmber` + `build_cavernas` / `build_vila` / `build_santuario`):** adicionado `MAX_SHARDS = 15` em `PlayerAmber`; removidos os 6 Veios duplicados/excedentes (`S1`, `S5` no Santuário; `V4`, `V5` na Vila; `K3`, `K8` nas Cavernas), deixando **5 Veios nas 6 áreas atuais** (`Ruínas 1`, `Vila 1`, `Cavernas 1`, `Pântano 1`, `Vale 1`, `Santuário 0` → `3 + 5 = 8` curas agora, sobrando 7 para fechar 15 no fim do jogo).
 - **Rework do chefe Cristal Vivo (`CavernasCristalVivo`, `CavernasReflexo`, `CavernasCrystalPillar`, `CavernasBeam`):**
   - **Fim do cheese atrás dos pilares:** `CavernasReflexo` agora atravessa os pilares de cristal da arena sem travar (velocidade `120 → 165`), e cada pilar **trinca com fissura quente no 1º feixe bloqueado e estoura no 2º** (cobertura temporária, não bunker infinito).

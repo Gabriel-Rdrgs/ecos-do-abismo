@@ -40,7 +40,7 @@ func _run() -> void:
 	wall_cs.shape = wall_rect
 	own(abyss_wall, room)
 	own(wall_cs, abyss_wall)
-	lore_stone("ruinas_leito_abismo", mx(9), fy(7))
+	lore_stone("ruinas_leito_abismo", cx(8.0), fy(6))
 	light_shaft(cx(27.5), fy(-8), fy(7))
 	var shaft := room.get_node("DecorBack").get_node_or_null("FachoDeLuz1")
 	if shaft != null:
@@ -328,10 +328,8 @@ func _run() -> void:
 	deco("estatua_colosso.png", cx(24), fy(0), true)
 	deco("estatua_colosso.png", cx(40), fy(-2), true)
 	lore_stone("estela_vagantes", cx(23), fy(0))
-	deco("deco_cristais.png", cx(57), fy(-1))
 	deco("deco_coluna_quebrada.png", cx(42), fy(-2))
 	hang("deco_estandarte.png", cx(30), fy(-12))
-	hang("deco_estandarte.png", cx(58), fy(-12))
 	# Marco: o rosto de um colosso meio enterrado no bloco alto, entre os fossos 2 e 3 (fundo).
 	buried_deco("deco_rosto_colosso.png", cx(37.9), fy(-2), 0.55, 0.62)
 	# Segredo (estilo Hollow Knight): a beirada alta à esquerda (cols 3-5, sobe-se do degrau de pedra)
@@ -482,18 +480,18 @@ func colosso_antechamber() -> void:
 		Color(0.55, 0.55, 0.58, 0.4), Color(0.55, 0.55, 0.58, 0.0)])
 	ash.color_ramp = grad
 	own(ash, room.get_node("Decor"))
-	deco("ruinas_portico_chefe.png", cx(63.2), floor_y, true)
-	deco("deco_entulho.png", cx(59), floor_y)
-	var weapons := Node2D.new()
-	weapons.name = "ArmasQuebradas"
-	weapons.set_script(load("res://scripts/world/broken_weapons.gd"))
-	weapons.position = Vector2(cx(62), floor_y)
-	own(weapons, room.get_node("Decor"))
+	# Antessala limpa (sem entulho nem arco duplicado brigando com a porta da direita):
+	# PisoSelado à esquerda (cx 57.5) e ArmasQuebradas separadas à direita (cx 61.5).
 	var seal := Area2D.new()
 	seal.name = "PisoSelado"
 	seal.set_script(load("res://scripts/world/sealed_floor.gd"))
-	seal.position = Vector2(cx(62), floor_y)
+	seal.position = Vector2(cx(57.5), floor_y)
 	own(seal, room)
+	var weapons := Node2D.new()
+	weapons.name = "ArmasQuebradas"
+	weapons.set_script(load("res://scripts/world/broken_weapons.gd"))
+	weapons.position = Vector2(cx(61.5), floor_y)
+	own(weapons, room.get_node("Decor"))
 	var tremor := Area2D.new()
 	tremor.name = "TremorAntessala"
 	tremor.set_script(load("res://scripts/world/tremor_zone.gd"))
