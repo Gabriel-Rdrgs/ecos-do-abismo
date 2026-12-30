@@ -82,6 +82,11 @@ func _run() -> void:
 	biblio.set("after_flag", "primeira_da_turma_vencida")
 	biblio.set("after_dialog", load("res://data/dialog/escuta_pantano_biblioteca_depois.tres"))
 	listening("pantano_carteira_elowen", 8, 19) # carteira antiga da Elowen (nenhuma página arrancada)
+	room.get_node("Decor/Escuta_pantano_carteira_elowen").set("mark_flag", "carteira_elowen")
+	# Etapa 2 do Ivo (NPC Viajante pós-Rei): sai do esconderijo da M5 e volta a estudar na Academia (M3)
+	npc_spot("LugarIvoAcademia", &"ivo", "vazio", 32, 23)
+	room.get_node("Decor/LugarIvoAcademia").set("needs_flag", "rei_dos_esporos_vencido")
+	room.get_node("Decor/LugarIvoAcademia").set("gone_flag", "ivo_no_santuario")
 	var fonte_arte := room.get_node_or_null("DecorBack/Fonte1") as Sprite2D
 	if fonte_arte != null:
 		fonte_arte.set_script(load("res://scripts/world/pantano_fonte_nivel.gd"))
@@ -651,6 +656,15 @@ func _pantano_light(pos: Vector2, col: Color, energy: float, radius: float, flic
 	light.set("flicker", flicker)
 	own(light, room.get_node("Decor"))
 
+func npc_spot(node_name: String, npc_id: StringName, kind: String, c: int, floor_row: int) -> void:
+	var n := Node2D.new()
+	n.name = node_name
+	n.set_script(load("res://scripts/world/npc_spot.gd"))
+	n.position = Vector2(mx(c), fy(floor_row))
+	own(n, room.get_node("Decor"))
+	n.set("npc_id", npc_id)
+	n.set("kind", kind)
+
 ## Várias peças: cada item é [arquivo, coluna, linha do chão, (atrás?)]. Os cogumelos ficam sempre atrás e mais
 ## escuros: perto de um Fungo (que também é um cogumelo) não podem parecer outro inimigo.
 func _props(list: Array) -> void:
@@ -744,7 +758,8 @@ func _place_ivo() -> void:
 	var seats := cells_of("i")
 	if not seats.is_empty() and ResourceLoader.exists("res://scenes/npc/ivo.tscn"):
 		var c: Vector2i = seats[0]
-		inst("res://scenes/npc/ivo.tscn", room, "Ivo", Vector2(mx(c.x), fy(c.y + 1)))
+		var ivo := inst("res://scenes/npc/ivo.tscn", room, "Ivo", Vector2(mx(c.x), fy(c.y + 1)))
+		ivo.set("gone_flag", "rei_dos_esporos_vencido")
 		marks.erase("i")
 	var books := cells_of("c")
 	if not books.is_empty():

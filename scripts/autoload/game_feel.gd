@@ -6,6 +6,7 @@ extends Node
 ## Quem chama: PlayerCombat (acerto), EnemyBase (morte), PlayerDefense (dano), Player (pouso pesado).
 
 signal shake_requested(strength: float, duration: float)
+signal zoom_punch_requested(amount: float, duration: float)
 
 ## Velocidade do jogo durante o hitstop (0,05 = quase parado, mas sem congelar animações de vez).
 @export var hitstop_time_scale: float = 0.05
@@ -31,6 +32,12 @@ func hitstop(duration: float) -> void:
 
 func shake(strength: float, duration: float) -> void:
 	shake_requested.emit(strength, duration)
+
+## Micro-zoom elástico de impacto (parry, quebra de postura, golpe pesado, morte de chefe).
+func punch_zoom(amount: float, duration: float = 0.2) -> void:
+	if amount <= 0.0 or duration <= 0.0:
+		return
+	zoom_punch_requested.emit(amount, duration)
 
 func _on_timer_timeout() -> void:
 	Engine.time_scale = 1.0

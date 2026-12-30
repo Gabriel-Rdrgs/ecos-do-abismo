@@ -50,12 +50,14 @@ func _ready() -> void:
 
 func _particles(amount: int, lifetime: float) -> CPUParticles2D:
 	var p := CPUParticles2D.new()
+	p.texture = preload("res://assets/vfx/vfx_nevoa_rastro.png")
 	p.amount = amount
 	p.lifetime = lifetime
 	p.gravity = Vector2.ZERO
 	p.use_parent_material = true # soma como luz, como a coluna
-	p.scale_amount_min = 1.5
-	p.scale_amount_max = 3.0
+	p.angle_max = 360.0
+	p.scale_amount_min = 0.03
+	p.scale_amount_max = 0.075
 	var fade := Gradient.new()
 	fade.set_color(0, Color(TEAL, 0.0))
 	fade.set_color(1, Color(TEAL, 0.0))

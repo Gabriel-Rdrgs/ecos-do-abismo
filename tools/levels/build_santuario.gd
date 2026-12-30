@@ -96,6 +96,8 @@ func _run() -> void:
 	candles.position = Vector2(cx(20), fy(24))
 	own(candles, room.get_node("Decor"))
 	npc_spot("LugarElowen", &"elowen", "leitoril", 20, 12)
+	npc_spot("LugarIvo", &"ivo", "vazio", 26, 12) # Ivo se muda para o Leitoril ao lado da Elowen (Rede de NPCs)
+	room.get_node("Decor/LugarIvo").set("needs_flag", "ivo_no_santuario")
 	npc_spot("LugarCartografo", &"cartografo", "banca", 104, 24)
 	npc_spot("LugarMarta", &"marta", "forja", 92, 12) # o 4º lugar: a lanterna acende quando a Marta chega da Mina
 	room.get_node("Decor/LugarMarta").set("needs_flag", "marta_diapasao_de_cristal")

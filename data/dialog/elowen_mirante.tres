@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="DialogData" format=3]
+
+[ext_resource type="Script" path="res://scripts/systems/dialog_data.gd" id="1_dialog"]
+
+[resource]
+script = ExtResource("1_dialog")
+id = "elowen_mirante"
+speaker = "Sábia Elowen"
+lines = PackedStringArray("O passo do gigante parou... dá para ouvir o vento passar limpo entre as pedras.", "É estranho. A gente passa a vida correndo para não sentir o peso, e só descobre o tamanho do mundo quando finalmente para.", "Volto para o Leitoril logo. Se encontrar alguém na Academia que ainda queira aprender sem medo, mande-o para lá.")

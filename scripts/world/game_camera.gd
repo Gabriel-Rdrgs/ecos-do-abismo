@@ -42,12 +42,25 @@ var _view_shift: Vector2 = Vector2.ZERO
 var _view_tween: Tween
 
 var _vel_lead: Vector2 = Vector2.ZERO
+var _punch_tween: Tween
 
 func _ready() -> void:
 	_base_zoom = zoom
 	position_smoothing_enabled = true
 	position_smoothing_speed = 7.5
 	GameFeel.shake_requested.connect(_on_shake_requested)
+	GameFeel.zoom_punch_requested.connect(_on_zoom_punch_requested)
+
+func _on_zoom_punch_requested(amount: float, duration: float) -> void:
+	# Não compete com zooms de cena/misericórdia
+	if (_zoom_tween != null and _zoom_tween.is_running()) or absf(zoom.x - _base_zoom.x) > 0.02:
+		return
+	if _punch_tween != null:
+		_punch_tween.kill()
+	var peak := _base_zoom * (1.0 + clampf(amount, 0.0, 0.12))
+	_punch_tween = create_tween()
+	_punch_tween.tween_property(self, "zoom", peak, duration * 0.25).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	_punch_tween.tween_property(self, "zoom", _base_zoom, duration * 0.75).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 
 ## Golpe de misericórdia: aproxima um pouco e volta no fim da cena.
 func _on_mercy_started(_enemy: EnemyBase) -> void:
@@ -71,7 +84,7 @@ func close_view(seconds: float) -> void:
 	_move_view(_base_zoom, Vector2.ZERO, seconds)
 
 func _move_view(goal: Vector2, shift: Vector2, seconds: float) -> void:
-	for t: Tween in [_zoom_tween, _view_tween]:
+	for t: Tween in [_zoom_tween, _view_tween, _punch_tween]:
 		if t != null:
 			t.kill()
 	_zoom_tween = create_tween().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
@@ -80,6 +93,8 @@ func _move_view(goal: Vector2, shift: Vector2, seconds: float) -> void:
 	_view_tween.tween_property(self, "_view_shift", shift, seconds)
 
 func _zoom_to(goal: Vector2, seconds: float = mercy_zoom_time) -> void:
+	if _punch_tween != null:
+		_punch_tween.kill()
 	if _zoom_tween != null:
 		_zoom_tween.kill()
 	_zoom_tween = create_tween().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)

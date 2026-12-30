@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="DialogData" format=3]
+
+[ext_resource type="Script" path="res://scripts/systems/dialog_data.gd" id="1_dialog"]
+
+[resource]
+script = ExtResource("1_dialog")
+id = "elowen_ivo_no_santuario"
+speaker = "Sábia Elowen"
+lines = PackedStringArray("O menino do Pântano chegou ontem, segurando um caderno molhado como se fosse ouro.", "Dei a ele uma prateleira seca. Ele faz perguntas demais... e isso me lembra por que eu comecei a ler.")

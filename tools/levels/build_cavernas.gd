@@ -171,8 +171,9 @@ func _run() -> void:
 	shaft_up(20, 23, -3, "cavernas_04_laboratorio.tscn", "dos_espelhos", "do_laboratorio")
 	echo_draft(20, 23, fy(2), fy(-4))
 	shaft_down(64, 67, 14, "cavernas_08_descida.tscn", "dos_espelhos", "da_descida", -1)
-	# id próprio: com "elowen" o NpcSpot punha a Elowen do Santuário aqui desde o começo; a etapa 4 usa este
+	# Etapa 4 da Elowen (sistema_quests.md §3.4): após entregar a Água Parada, ela viaja ao Salão dos Espelhos (mecânica de silêncio)
 	npc_spot("LugarElowen", &"elowen_espelhos", "espelho", 36, 14)
+	room.get_node("Decor/LugarElowen").set("needs_flag", "elowen_agua_parada")
 	echo_crystal("k6", 60, 14)
 	# 3º Cristal Dissonante da Nara: escondido no fundo do beco da esquerda, guardado pelo Golem Espelhado.
 	_nara_echo("CristalDissonante3", "nara_eco_3", 5, 14, "\"Era melhor nem voltar...\"")

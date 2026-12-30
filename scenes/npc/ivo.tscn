@@ -9,7 +9,10 @@ radius = 100.0
 [node name="Ivo" type="Node2D"]
 script = ExtResource("1_npc")
 npc_id = "ivo"
-reaction_flags = PackedStringArray("caderno_do_ivo", "pantano_gaiola_vencida")
+reaction_flags = PackedStringArray("caderno_do_ivo", "pantano_gaiola_vencida", "carteira_elowen")
+extra_flag_on_dialog = {
+"ivo_carteira_elowen": "ivo_no_santuario"
+}
 idle_times = Array[float]([0.9, 0.8, 1.1, 0.8])
 
 [node name="Sprite2D" type="Sprite2D" parent="."]

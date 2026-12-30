@@ -29,11 +29,20 @@ const NPCS: Dictionary = {
 	&"cartografo": "res://scenes/npc/calamo.tscn",
 	&"liriel": "res://scenes/npc/liriel.tscn",
 	&"elowen": "res://scenes/npc/elowen.tscn",
+	&"elowen_espelhos": "res://scenes/npc/elowen.tscn",
+	&"elowen_mirante": "res://scenes/npc/elowen.tscn",
 	&"marta": "res://scenes/npc/marta.tscn",
+	&"ivo": "res://scenes/npc/ivo.tscn",
 }
 const NPC_OFFSET := Vector2(-84, 0)
 ## Quem fica em outro lugar: Elowen à direita do atril (à esquerda há a corrente da lanterna).
-const NPC_OFFSETS: Dictionary = {&"elowen": Vector2(76, 0), &"marta": Vector2(-12, 0)}
+const NPC_OFFSETS: Dictionary = {
+	&"elowen": Vector2(76, 0),
+	&"elowen_espelhos": Vector2(0, 0),
+	&"elowen_mirante": Vector2(0, 0),
+	&"marta": Vector2(-12, 0),
+	&"ivo": Vector2(0, 0),
+}
 const LANTERN_LIGHT := Color(1.0, 0.78, 0.45)
 
 var occupied := false
@@ -46,6 +55,23 @@ func _ready() -> void:
 		npc.position = NPC_OFFSETS.get(npc_id, NPC_OFFSET)
 		if kind.begins_with("forja"):
 			_build_forge(npc as TalkingNpc)
+		elif npc_id == &"elowen_espelhos" and npc is TalkingNpc:
+			var t := npc as TalkingNpc
+			var silence_script: GDScript = preload("res://scripts/world/elowen_silence_spot.gd")
+			t.shop_id = ""
+			t.custom_dialog_id = "elowen_espelho_silencio" if GameManager.has_flag("elowen_espelho_silencio") else "elowen_espelho_espera"
+			t.custom_done_flag = ""
+			var spot := Area2D.new()
+			spot.name = "SilencioEspelho"
+			spot.set_script(silence_script)
+			spot.set("npc", t)
+			add_child(spot)
+		elif npc_id == &"elowen_mirante" and npc is TalkingNpc:
+			var t := npc as TalkingNpc
+			t.shop_id = ""
+			t.face_left = false
+			t.custom_dialog_id = "elowen_mirante"
+			t.custom_done_flag = "elowen_mirante_visto"
 		add_child(npc)
 		if kind == "capela": # com a Liriel na Capela, as velas do altar ficam acesas
 			_light_altar()

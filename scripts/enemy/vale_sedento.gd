@@ -45,6 +45,7 @@ var _puddles: Array[Node2D] = []
 var _active_puddle: Node2D = null
 var _puddle_timer: Timer
 var _action_timer: Timer
+var _anti_pogo_cd: float = 0.0
 
 func _ready() -> void:
 	if GameManager.has_flag(DEFEATED_FLAG):
@@ -64,6 +65,7 @@ func is_unparryable_windup() -> bool:
 	return ai_state == AiState.WINDUP and (move == Move.POUNCE or move == Move.SNIFF)
 
 func _ai_process(delta: float) -> void:
+	_anti_pogo_cd = maxf(_anti_pogo_cd - delta, 0.0)
 	_hook_player_amber()
 	if ai_state == AiState.CHASE and target != null and not is_dead and not is_stunned:
 		var dist := absf(target.global_position.x - global_position.x)
@@ -187,6 +189,7 @@ func _heal_self(amount: int) -> void:
 		AudioManager.play(&"sedento_cura", global_position)
 
 func _on_damaged(source_position: Vector2) -> void:
+	var was_licking := is_licking
 	if is_licking:
 		is_licking = false
 		state_timer.stop()
@@ -197,6 +200,27 @@ func _on_damaged(source_position: Vector2) -> void:
 		lick_interrupted.emit()
 		_set_ai_state(AiState.CHASE if target != null else AiState.PATROL)
 	super._on_damaged(source_position)
+	if not is_dead and not is_stunned and not was_licking and _anti_pogo_cd <= 0.0 and source_position.y < global_position.y - 22.0:
+		_anti_pogo_cd = 1.6
+		_trigger_anti_pogo()
+
+## Reação anti-pogo: espirra jato de 3 estilhaços de âmbar fervente para cima.
+func _trigger_anti_pogo() -> void:
+	var parent := get_parent()
+	if parent == null:
+		return
+	var origin := global_position + Vector2(0, -34.0)
+	AudioManager.play(&"sedento_bote_warn", origin)
+	for deg: float in [-120.0, -90.0, -60.0]:
+		var shard := Area2D.new()
+		shard.set_script(preload("res://scripts/projectiles/golem_crystal_shard.gd"))
+		shard.set("damage", bite1_damage)
+		shard.set("speed", 420.0)
+		shard.set("lifetime", 0.48)
+		shard.set("tint", Color(1.0, 0.68, 0.18, 0.96))
+		shard.set("direction", Vector2.RIGHT.rotated(deg_to_rad(deg)))
+		shard.global_position = origin
+		parent.add_child(shard)
 
 func _apply_knockback(source_position: Vector2) -> void:
 	if is_holding or ai_state in [AiState.WINDUP, AiState.ATTACK]:

@@ -17,6 +17,8 @@ signal heard
 ## Com esta marca, a Escuta passa a usar `after_dialog` (ex.: a fonte depois da água entregue).
 @export var after_flag: String = ""
 @export var after_dialog: DialogData
+## Marca opcional da história gravada quando o player ouve a Escuta até o fim (investigação por pistas).
+@export var mark_flag: String = ""
 ## Distância (px) para cada lado em que se ouve.
 @export var radius: float = 96.0
 @export var still_time: float = 2.0
@@ -151,9 +153,15 @@ func _play() -> void:
 		_tween.tween_property(label, "modulate:a", 1.0, FADE_IN)
 		if i < spoken.lines.size() - 1:
 			_tween.tween_interval(LINE_TIME + LETTER_TIME * spoken.lines[i].length())
-	_tween.tween_callback(heard.emit)
+	_tween.tween_callback(_on_heard)
 	_tween.tween_interval(LAST_HOLD)
 	_tween.tween_callback(_stop)
+
+func _on_heard() -> void:
+	if mark_flag != "" and not GameManager.has_flag(mark_flag):
+		GameManager.set_flag(mark_flag)
+		GameManager.save_progress()
+	heard.emit()
 
 ## Acabou ou foi interrompida: as falas somem e a música volta.
 func _stop() -> void:
@@ -220,6 +228,7 @@ func _shift_into_room(center: float, width: float) -> float:
 ## A pista: poeira mais lenta que a do ar da sala, levemente teal, só com o player por perto.
 func _build_motes() -> void:
 	_motes = CPUParticles2D.new()
+	_motes.texture = preload("res://assets/vfx/vfx_nevoa_rastro.png")
 	_motes.amount = MOTES
 	_motes.lifetime = 7.0
 	_motes.preprocess = 7.0
@@ -231,8 +240,9 @@ func _build_motes() -> void:
 	_motes.gravity = Vector2.ZERO
 	_motes.initial_velocity_min = 1.0
 	_motes.initial_velocity_max = 3.0
-	_motes.scale_amount_min = 0.8
-	_motes.scale_amount_max = 1.6
+	_motes.angle_max = 360.0
+	_motes.scale_amount_min = 0.025
+	_motes.scale_amount_max = 0.06
 	_motes.color = Color(0.55, 0.92, 0.88)
 	var ramp := Gradient.new()
 	ramp.offsets = PackedFloat32Array([0.0, 0.3, 0.7, 1.0])

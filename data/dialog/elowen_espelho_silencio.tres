@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="DialogData" format=3]
+
+[ext_resource type="Script" path="res://scripts/systems/dialog_data.gd" id="1_dialog"]
+
+[resource]
+script = ExtResource("1_dialog")
+id = "elowen_espelho_silencio"
+speaker = "Sábia Elowen"
+lines = PackedStringArray("...", "Ninguém nunca ficou parado comigo sem pedir uma explicação.", "Achei que, se eu parasse de falar, o cristal ia me mostrar o que eu esqueci. Mas o silêncio ao seu lado não machuca.", "Obrigada. Quando o vento do Vale acalmar, quero ver o horizonte de lá de cima — mesmo com a venda.")

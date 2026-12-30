@@ -46,17 +46,17 @@ Toda quest nova ou revisada em *Ecos do Abismo* deve escolher **pelo menos um** 
   2. **Descoberta com Habilidade (`Cristal Gentil`):** o único cristal que guardou a voz gentil de quem chamou por ela continua **sozinho no alto do Poço Cristalino (`K3`, atrás da parede lisa da Garra)**.
   3. **Diálogo dinâmico:** Nara reage ao progresso parcial (só os ecos silenciados / só o cristal gentil / ambos concluídos). O desfecho (`nara_desfecho`) só acontece quando o silêncio dos 3 ecos cruéis abre espaço para ela finalmente ouvir o cristal gentil.
 
-### 3.3 Ivo (Pântano `M5` → Academia `M3` → Santuário) — **Planejado (próxima etapa)**
-- **Etapa 1 (já no jogo):** devolver o Caderno do Ivo (`M9 → M5`).
-- **Etapa 2 (NPC Viajante — pós-Rei):** depois da queda do Rei dos Esporos, Ivo sai do esconderijo da `M5` e aparece estudando na **Academia (`M3`)** ao lado dos colegas livres.
-- **Etapa 3 (Rede de NPCs):** se o jogador já leu a Carteira da Elowen (`M3`), pode convidar Ivo para o **Santuário**, onde ele passa a estudar no Leitoril ao lado da Elowen.
+### 3.3 Ivo (Pântano `M5` → Academia `M3` → Santuário) — **Implementado**
+- **Etapa 1 *(no jogo)*:** devolver o Caderno do Ivo (`M9 → M5`).
+- **Etapa 2 *(no jogo — NPC Viajante pós-Rei)*:** depois da queda do Rei dos Esporos (`rei_dos_esporos_vencido`), Ivo sai do esconderijo da `M5` e aparece estudando na **Academia (`M3`, `LugarIvoAcademia`)** ao lado dos colegas livres.
+- **Etapa 3 *(no jogo — Rede de NPCs)*:** se o jogador já ouviu a Carteira da Elowen (`M3`, flag `carteira_elowen`), pode convidar Ivo (`ivo_carteira_elowen` → `ivo_no_santuario`) para o **Santuário**, onde ele passa a estudar no Leitoril (`LugarIvo`) ao lado da Elowen (que reage com `elowen_ivo_no_santuario`).
 
-### 3.4 Elowen (Santuário → Jogo Inteiro) — **Planejado (arco principal de NPC)**
+### 3.4 Elowen (Santuário → Jogo Inteiro) — **Etapas 1–5 implementadas**
 Acompanha o jogador por quase todo o jogo, alternando **1 mecânica diferente por área**:
-1. **Santuário / Torre do Sino** *(já no jogo)*: Pergaminho do escriba.
-2. **Pântano — Fonte (`M3`)** *(já no jogo)*: Água Parada (ela guarda o frasco fechado sem coragem de olhar).
-3. **Pântano — Carteira (`M3`)** *(Investigação)*: o jogador descobre que ela nunca rasgou uma página do próprio caderno (`escuta_pantano_carteira_elowen`), destravando nova conversa no Santuário.
-4. **Cavernas — Salão dos Espelhos (`K6`)** *(NPC Viajante + Silêncio)*: Elowen viaja até `LugarElowen` (`K6`), vendada diante do espelho; a mecânica é **ficar parado em silêncio ao lado dela** até ela entender que não precisa se explicar.
-5. **Vale dos Colossos — Mirante (`C7`)** *(Ação no Mundo)*: após o Veloz parar e o jogador derrubar a laje-atalho (`C6 → C1`), Elowen aparece no Mirante olhando o mundo de longe.
-6. **Cidade Afundada** *(Chefe ligado ao NPC)*: encontro antes da **Arquivista Afogada** (sua antiga mestra) e reação ao **Eco Distorcido**.
-7. **Santuário** *(Desfecho Cruzado)*: tira a venda diante da água parada, destrava a leitura da **cinza da Liriel** e acolhe o **Ivo** no Leitoril.
+1. **Santuário / Torre do Sino** *(no jogo)*: Pergaminho do escriba.
+2. **Pântano — Fonte (`M3`)** *(no jogo)*: Água Parada (ela guarda o frasco fechado sem coragem de olhar).
+3. **Pântano — Carteira (`M3`)** *(no jogo — Investigação)*: ouvir a Escuta `Escuta_pantano_carteira_elowen` grava `carteira_elowen`, destravando `elowen_carteira_elowen` no Santuário e o convite do Ivo.
+4. **Cavernas — Salão dos Espelhos (`K6`)** *(no jogo — NPC Viajante + Silêncio)*: após `elowen_agua_parada`, Elowen viaja até `LugarElowen` (`K6`), vendada diante do espelho; **ficar parado em silêncio ao lado dela por 3 s** (`ElowenSilenceSpot`) dispara `elowen_espelho_silencio`.
+5. **Vale dos Colossos — Mirante (`C7`)** *(no jogo — NPC Viajante)*: após o Veloz parar (`veloz_mao_dada`), Elowen aparece no Mirante (`LugarElowenMirante`, diálogo `elowen_mirante`) olhando o mundo de longe.
+6. **Cidade Afundada** *(planejado — Chefe ligado ao NPC)*: encontro antes da **Arquivista Afogada** (sua antiga mestra) e reação ao **Eco Distorcido**.
+7. **Santuário** *(parcial — Ivo já acolhido no Leitoril; desfecho da venda/Liriel após Cidade Afundada)*.

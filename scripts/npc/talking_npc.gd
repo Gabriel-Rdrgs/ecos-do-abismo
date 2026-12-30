@@ -44,6 +44,13 @@ const RITE_TEXT := "Feche os olhos. Na próxima queda, nada fica para trás."
 @export var work_frame: int = -1
 @export var work_sound: StringName = &""
 @export var work_point := Vector2.ZERO
+## Se esta marca já existe ao entrar na sala, o NPC mudou de lugar e não aparece aqui.
+@export var gone_flag: String = ""
+## Para encontros de NPC viajante fora do hub: abre este diálogo direto (sem loja) e opcionalmente marca custom_done_flag.
+@export var custom_dialog_id: String = ""
+@export var custom_done_flag: String = ""
+## Marca extra gravada quando um diálogo específico termina (ex.: convite do Ivo -> ivo_no_santuario).
+@export var extra_flag_on_dialog: Dictionary = {}
 
 @onready var sprite: Sprite2D = $Sprite2D
 @onready var frame_timer: Timer = $FrameTimer
@@ -63,6 +70,9 @@ var _pop_x: float = 1.0
 var _pop_y: float = 1.0
 
 func _ready() -> void:
+	if gone_flag != "" and GameManager.has_flag(gone_flag):
+		queue_free()
+		return
 	_sheet = (load("res://scripts/npc/%s_sheet.gd" % npc_id) as GDScript).get_script_constant_map()
 	sprite.texture = load("res://assets/sprites/npc/%s.png" % npc_id)
 	sprite.hframes = _cols()
@@ -116,6 +126,9 @@ func _unhandled_input(event: InputEvent) -> void:
 ## Falar (E / Y): com loja e depois do encontro, abre o menu; senão, a conversa (também nos testes).
 func talk() -> void:
 	_pop(0.95, 1.06)
+	if custom_dialog_id != "":
+		open_dialog(custom_dialog_id)
+		return
 	var reaction := pending_reaction()
 	if reaction != "" and GameManager.has_flag(first_talk_id()):
 		open_dialog(reaction)
@@ -228,6 +241,14 @@ func _hold_while_open() -> void:
 func _on_talk_closed(dialog_id: String) -> void:
 	if dialog_id == first_talk_id() or (dialog_id != "" and dialog_id == pending_reaction()):
 		GameManager.set_flag(dialog_id)
+	if custom_done_flag != "" and dialog_id == custom_dialog_id:
+		GameManager.set_flag(custom_done_flag)
+		GameManager.save_progress()
+	if extra_flag_on_dialog.has(dialog_id):
+		var extra := str(extra_flag_on_dialog[dialog_id])
+		if extra != "":
+			GameManager.set_flag(extra)
+			GameManager.save_progress()
 	var talks := NpcTalks.find(npc_id)
 	if talks != null:
 		talks.heard(dialog_id)

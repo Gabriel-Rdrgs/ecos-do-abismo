@@ -251,6 +251,9 @@ func _run() -> void:
 	grass(13, 26, 22, 4, 14.0)
 	deco("deco_marco.png", mx(35), fy(10))
 	deco("deco_sandalias.png", mx(58), fy(10))
+	# Etapa 5 da Elowen (NPC Viajante): aparece no Mirante após o Veloz parar de correr
+	npc_spot("LugarElowenMirante", &"elowen_mirante", "vazio", 50, 10)
+	room.get_node("Decor/LugarElowenMirante").set("needs_flag", "veloz_mao_dada")
 	# Sala de respiro contemplativa: fachos dourados largos e luz serena
 	light_shaft(cx(36), fy(-4), fy(10))
 	light_shaft(cx(56), fy(-4), fy(10))
@@ -594,3 +597,12 @@ func _vale_light(pos: Vector2, col: Color, energy: float, radius: float, flicker
 	light.set("radius", radius)
 	light.set("flicker", flicker)
 	own(light, room.get_node("Decor"))
+
+func npc_spot(node_name: String, npc_id: StringName, kind: String, c: int, floor_row: int) -> void:
+	var n := Node2D.new()
+	n.name = node_name
+	n.set_script(load("res://scripts/world/npc_spot.gd"))
+	n.position = Vector2(mx(c), fy(floor_row))
+	own(n, room.get_node("Decor"))
+	n.set("npc_id", npc_id)
+	n.set("kind", kind)
