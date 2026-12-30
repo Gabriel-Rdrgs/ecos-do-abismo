@@ -106,9 +106,16 @@ var _base_vframes: int
 var _clinging: bool = false
 ## Freando depois da Investida: parado, a pose fica um instante; qualquer outra ação a troca.
 var _charge_stopping: bool = false
-## Fluidez procedural: tempo acumulado, cooldown de rastro fantasma e direção anterior.
+## Fluidez procedural: tempo acumulado, rastros, suavização entre quadros, poeira de passos e micro-avanço.
 var _fluid_time: float = 0.0
 var _ghost_cd: float = 0.0
+var _run_dust_cd: float = 0.0
+var _wall_dust_cd: float = 0.0
+var _lunge_offset: Vector2 = Vector2.ZERO
+var _blend_sprite: Sprite2D
+var _blend_alpha: float = 0.0
+var _last_frame: int = -1
+var _last_flip_h: bool = false
 
 func _ready() -> void:
 	player.state_changed.connect(_on_state_changed)
@@ -166,41 +173,122 @@ func _ready() -> void:
 	_base_texture = sprite.texture
 	_base_vframes = sprite.vframes
 	_on_weapon_changed((player.get_node("Weapons") as PlayerWeapons).current)
+	_setup_blend_sprite()
+	_last_frame = sprite.frame
+	_last_flip_h = sprite.flip_h
+
+func _setup_blend_sprite() -> void:
+	_blend_sprite = Sprite2D.new()
+	_blend_sprite.name = "FrameBlend"
+	_blend_sprite.centered = sprite.centered
+	_blend_sprite.offset = sprite.offset
+	_blend_sprite.position = sprite.position
+	_blend_sprite.scale = sprite.scale
+	_blend_sprite.z_index = sprite.z_index - 1
+	_blend_sprite.visible = false
+	player.add_child.call_deferred(_blend_sprite)
 
 func _process(delta: float) -> void:
 	if player == null or player.is_dead:
+		if _blend_sprite != null:
+			_blend_sprite.visible = false
 		return
 	_fluid_time += delta
-	# Inclinação dinâmica suave (corrida, pulo/queda e recuo)
+
+	# Suavização sutil entre quadros (frame-blending): elimina o salto seco da sprite sheet
+	if _blend_sprite != null and _blend_sprite.is_inside_tree():
+		if _last_frame >= 0 and (sprite.frame != _last_frame or sprite.flip_h != _last_flip_h) and sprite.visible and sprite.self_modulate.a > 0.5:
+			_blend_sprite.texture = sprite.texture
+			_blend_sprite.hframes = sprite.hframes
+			_blend_sprite.vframes = sprite.vframes
+			_blend_sprite.frame = _last_frame
+			_blend_sprite.flip_h = _last_flip_h
+			_blend_sprite.position = sprite.position
+			_blend_sprite.rotation = sprite.rotation
+			_blend_sprite.scale = sprite.scale
+			_blend_alpha = 0.34
+			_blend_sprite.visible = true
+		_last_frame = sprite.frame
+		_last_flip_h = sprite.flip_h
+		if _blend_alpha > 0.0:
+			_blend_alpha = maxf(_blend_alpha - delta * 5.2, 0.0)
+			_blend_sprite.modulate = Color(0.92, 0.98, 1.0, _blend_alpha * sprite.modulate.a)
+			_blend_sprite.position = sprite.position
+			if _blend_alpha <= 0.01:
+				_blend_sprite.visible = false
+
+	# Inclinação dinâmica suave (corrida, arco aéreo, dash, dano)
 	var target_rot := 0.0
 	if not _scripted and not _clinging:
 		match player.state:
 			Player.State.RUN:
-				target_rot = clampf(player.velocity.x * 0.00032, -0.085, 0.085)
+				target_rot = clampf(player.velocity.x * 0.00036, -0.095, 0.095)
 			Player.State.JUMP, Player.State.FALL:
-				target_rot = clampf(player.velocity.x * 0.00028, -0.095, 0.095)
+				target_rot = clampf(player.velocity.x * 0.00032, -0.105, 0.105)
 			Player.State.DASH:
-				target_rot = 0.09 * player.facing_direction
+				target_rot = 0.10 * player.facing_direction
 			Player.State.HURT:
-				target_rot = -0.14 * player.facing_direction
-	sprite.rotation = lerpf(sprite.rotation, target_rot, minf(delta * 14.0, 1.0))
+				target_rot = -0.15 * player.facing_direction
+	sprite.rotation = lerpf(sprite.rotation, target_rot, minf(delta * 15.0, 1.0))
 
-	# Respiração viva sutil no IDLE (sem competir com _squash_tween)
+	# Velocidade da animação de corrida acompanha a velocidade real + balanço de passos + poeira
+	var run_bob_y := 0.0
+	if not _scripted and player.state == Player.State.RUN and player.is_on_floor():
+		var spd_ratio := clampf(absf(player.velocity.x) / 260.0, 0.72, 1.25)
+		if animation_player.current_animation == &"run":
+			animation_player.speed_scale = spd_ratio
+		run_bob_y = -absf(sin(_fluid_time * 14.5)) * 2.2
+		_run_dust_cd -= delta
+		if _run_dust_cd <= 0.0 and absf(player.velocity.x) > 130.0:
+			_run_dust_cd = 0.23
+			_spawn_dust(0.22)
+	else:
+		_run_dust_cd = 0.08
+		if animation_player.current_animation == &"run":
+			animation_player.speed_scale = 1.0
+
+	# Micro-avanço (lunge) e balanço de passo — só fora de cenas coreografadas (mercy)
+	_lunge_offset = _lunge_offset.lerp(Vector2.ZERO, minf(delta * 16.0, 1.0))
+	if not _scripted:
+		sprite.position = _sprite_rest + _lunge_offset + Vector2(0.0, run_bob_y)
+
+	# Escala dinâmica contínua: respiração no IDLE + arco aéreo (stretch subida/queda, flutuação no ápice)
 	var squash_active := _squash_tween != null and _squash_tween.is_valid() and _squash_tween.is_running()
-	if not squash_active and not _scripted and player.state == Player.State.IDLE:
-		var b := sin(_fluid_time * 2.5) * 0.016
-		sprite.scale = Vector2(_base_scale.x * (1.0 - b * 0.6), _base_scale.y * (1.0 + b))
-	elif not squash_active and sprite.scale.distance_to(_base_scale) > 0.001:
-		sprite.scale = sprite.scale.lerp(_base_scale, minf(delta * 12.0, 1.0))
+	if not squash_active and not _scripted:
+		var target_scale := _base_scale
+		if player.state == Player.State.IDLE:
+			var b := sin(_fluid_time * 2.6) * 0.017
+			target_scale = Vector2(_base_scale.x * (1.0 - b * 0.6), _base_scale.y * (1.0 + b))
+		elif player.state == Player.State.JUMP or player.state == Player.State.FALL:
+			var vy := player.velocity.y
+			if absf(vy) < 95.0:
+				# Ápice do pulo: leve flutuação horizontal
+				target_scale = Vector2(_base_scale.x * 1.055, _base_scale.y * 0.95)
+			elif vy < 0.0:
+				var k := clampf(-vy / 500.0, 0.0, 1.0)
+				target_scale = Vector2(_base_scale.x * (1.0 - 0.09 * k), _base_scale.y * (1.0 + 0.11 * k))
+			else:
+				var k := clampf((vy - 120.0) / 600.0, 0.0, 1.0)
+				target_scale = Vector2(_base_scale.x * (1.0 - 0.10 * k), _base_scale.y * (1.0 + 0.12 * k))
+		sprite.scale = sprite.scale.lerp(target_scale, minf(delta * 14.0, 1.0))
+
+	# Poeira contínua ao escorregar na parede com a Garra
+	if _clinging and player.velocity.y > 25.0:
+		_wall_dust_cd -= delta
+		if _wall_dust_cd <= 0.0:
+			_wall_dust_cd = 0.17
+			_spawn_dust(0.24)
+	else:
+		_wall_dust_cd = 0.05
 
 	# Rastros translúcidos contínuos no Dash e na Investida
 	var trail_active := player.state == Player.State.DASH or (_scripted and animation_player.current_animation == &"charge_run")
 	if trail_active:
 		_ghost_cd -= delta
 		if _ghost_cd <= 0.0:
-			_ghost_cd = 0.036 if player.state == Player.State.DASH else 0.045
-			var col := Color(0.55, 0.96, 1.0, 0.38) if player.state == Player.State.DASH else Color(0.95, 0.86, 0.62, 0.38)
-			_spawn_afterimage(col, 0.17)
+			_ghost_cd = 0.032 if player.state == Player.State.DASH else 0.042
+			var col := Color(0.55, 0.96, 1.0, 0.40) if player.state == Player.State.DASH else Color(0.95, 0.86, 0.62, 0.40)
+			_spawn_afterimage(col, 0.18)
 	else:
 		_ghost_cd = 0.0
 
@@ -224,7 +312,7 @@ func _on_weapon_changed(weapon: WeaponData) -> void:
 	_build_timed_animation(weapon.anim_attack_down, weapon.down_frames, weapon.down_hit_index, weapon.recovery,
 			weapon.windup_for(Vector2i.DOWN))
 
-func _on_state_changed(_previous: Player.State, current: Player.State) -> void:
+func _on_state_changed(previous: Player.State, current: Player.State) -> void:
 	if current == Player.State.DEAD:
 		_scripted = false
 		_clinging = false
@@ -250,9 +338,18 @@ func _on_state_changed(_previous: Player.State, current: Player.State) -> void:
 
 	if current == Player.State.DASH:
 		_spawn_dash_trail()
-		_squash(Vector2(1.18, 0.85), 0.14)
+		_squash(Vector2(1.2, 0.84), 0.14)
 	elif current == Player.State.HURT:
 		_squash(Vector2(1.18, 0.84), 0.18)
+	elif current == Player.State.CAST:
+		_lunge_offset = Vector2(-5.5 * player.facing_direction, 0.0)
+		_squash(Vector2(0.92, 1.1), 0.14)
+	elif previous == Player.State.IDLE and current == Player.State.RUN and player.is_on_floor():
+		_squash(Vector2(1.08, 0.93), 0.11)
+		_spawn_dust(0.28)
+	elif previous == Player.State.RUN and current == Player.State.IDLE and player.is_on_floor():
+		_squash(Vector2(1.07, 0.94), 0.11)
+		_spawn_dust(0.24)
 
 func _weapon() -> WeaponData:
 	return (player.get_node("Weapons") as PlayerWeapons).current
@@ -305,13 +402,17 @@ func _on_attack_started(direction: Vector2i) -> void:
 	var heavy := bool(player.get_node("Combat").is_heavy)
 	_spawn_slash(direction, heavy)
 	if heavy:
+		_lunge_offset = Vector2(9.0 * player.facing_direction, 0.0)
 		_squash(Vector2(1.16, 0.88), 0.16)
 		_spawn_afterimage(Color(0.85, 0.96, 1.0, 0.34), 0.16)
 	elif direction == Vector2i.UP:
+		_lunge_offset = Vector2(0.0, -4.5)
 		_squash(Vector2(0.92, 1.1), 0.12)
 	elif direction == Vector2i.DOWN:
+		_lunge_offset = Vector2(0.0, 4.0)
 		_squash(Vector2(0.94, 1.08), 0.12)
 	else:
+		_lunge_offset = Vector2(5.5 * player.facing_direction, 0.0)
 		_squash(Vector2(1.09, 0.93), 0.12)
 
 ## Preparo do golpe pesado: o corpo recua um pouco (espada erguida) e a lâmina acende em teal.
@@ -405,6 +506,8 @@ func _on_clung(_wall_dir: int) -> void:
 	if _scripted:
 		return
 	_clinging = true
+	_squash(Vector2(0.86, 1.14), 0.13)
+	_spawn_dust(0.38)
 	play_scripted(&"cling", &"cling_loop")
 
 func _on_claw_released() -> void:
@@ -412,6 +515,9 @@ func _on_claw_released() -> void:
 		return
 	_clinging = false
 	if not player.is_dead:
+		if player.velocity.y < -80.0:
+			_squash(Vector2(0.85, 1.18), 0.15)
+			_spawn_afterimage(Color(0.65, 0.95, 1.0, 0.35), 0.16)
 		end_scripted()
 
 ## Investida: agachado carregando (agarrado na parede, fica a pose da Garra), correndo, freando.
@@ -424,6 +530,8 @@ func _on_charge_started() -> void:
 
 func _on_charge_launched(_direction: int) -> void:
 	_clinging = false
+	_squash(Vector2(1.22, 0.82), 0.16)
+	_spawn_dust(0.65)
 	if _has_charge_frames():
 		play_scripted(&"charge_run")
 	else:

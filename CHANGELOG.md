@@ -4,7 +4,7 @@
 
 ### Balanceamento de Curas + Chefe Cristal Vivo + Sistema de Quests (30/12)
 - **Padrão Global de Fluidez — Onda 1 (`PlayerVisuals`, `TalkingNpc`, `Calamo`):**
-  - **Eco-Vagante:** respiração sutil no `IDLE`, inclinação dinâmica suave ao correr/pular/levar golpe, *squash & stretch* direcional em golpes leves/pesados, dash, pulo duplo, pogo, parry, dano e troca de direção correndo, além de rastros translúcidos contínuos no dash e na Investida (e rastros pontuais no pulo duplo, pogo, golpe pesado e parry).
+  - **Eco-Vagante:** *frame-blending* sutil entre quadros (`FrameBlend`, elimina o salto seco da folha), respiração sutil no `IDLE`, inclinação dinâmica suave ao correr/pular/levar golpe, corrida com arrancada/frenagem + balanço de passo + poeira rítmica, arco aéreo dinâmico (*stretch* ao subir/cair + flutuação no ápice), Garra com *squash* e poeira ao escorregar na parede, micro-avanço (*lunge* visual) nos golpes e recuo na magia, *squash & stretch* direcional em todas as ações e rastros translúcidos no dash, pulo duplo, Investida, wall-jump, pogo, golpe pesado e parry.
   - **NPCs (`TalkingNpc` e `Calamo`):** respiração orgânica ancorada nos pés (mais viva durante conversas) e *pop* elástico ao notar o jogador, levar susto, falar e bater na bigorna (Marta).
 - **Padrão Global de Fluidez — Onda 2 (`EnemyBase`, `CavernasSpriteVisuals`, `PantanoSpriteVisuals`, `EnemyBasicVisuals`, `EnemyMothVisuals`, `VilaLanterneiroVisuals`):**
   - **`EnemyBase` (100% dos inimigos e chefes):** *squash & stretch* elástico ao levar golpe, tranco de parry, quebra de postura, peso no pouso e giro suave ao mudar de direção.
