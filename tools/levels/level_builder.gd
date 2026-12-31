@@ -322,6 +322,17 @@ func listening(id: String, c: float, floor_row: int, needs_flag := "", sound := 
 	n.set("whisper", load("res://assets/audio/sfx/ia_escuta_%s.wav" % sound))
 	n.set("needs_flag", needs_flag)
 
+## Encontro cômico de Brás, o Invicto (vila, cavernas, pantano ou santuario).
+func bras_encounter(mode: String, c: float, floor_row: int, hits: int = 1, face_left: bool = false) -> void:
+	var n := Node2D.new()
+	n.name = "BrasOInvicto"
+	n.set_script(load("res://scripts/world/bras_encounter.gd"))
+	n.position = Vector2(mx(c), fy(floor_row))
+	own(n, room)
+	n.set("mode", mode)
+	n.set("hits_to_free", hits)
+	n.set("face_left", face_left)
+
 ## Quanto cada decoração afunda no chão (px do jogo, na escala da frente). Montes de pedra têm
 ## pedrinhas soltas embaixo: com o pé exatamente na linha do chão pareciam flutuar (dev, 15/12).
 const DECO_SINK := {"deco_entulho.png": 6.0, "deco_coluna_caida.png": 4.0, "deco_cristais.png": 2.0,

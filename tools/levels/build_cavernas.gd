@@ -45,6 +45,7 @@ func _run() -> void:
 	echo_crystal("k1", 30, 22)
 	falling_crystal(7, 1) # o 1º da área, no degrau da entrada: sem inimigo nem queda por perto (HK, 10.1)
 	crystals([[58, 22, false], [86, 14, false], [36, 1, true], [70, 1, true], [6, -9, false]])
+	bras_encounter("cavernas", 61, 22, 2) # Brás preso num cristal ("meditação em formato de prisma")
 	eco_deposit("DepositoEcoK1", mx(64), fy(22), "cristal_pequeno.png")
 	_nara_echo("CristalDissonante1", "nara_eco_1", 21, 22, "\"Eu só atrapalhava...\"") # escondido no canto esquerdo atrás do Golem
 	calamo_paper("cavernas", 42, 22) # trilha do Cálamo descendo para a K4

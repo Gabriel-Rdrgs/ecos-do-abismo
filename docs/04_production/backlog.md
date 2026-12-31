@@ -390,7 +390,7 @@ Uma fase por sessão, nesta ordem. Fases 1 e 2: bateria completa antes do commit
 - [x] Decidir a proposta de NPCs que participam (`docs/01_game_design/npcs_interativos.md`): aprovada em 19/12
 - [ ] Cássia: teste nas Cavernas (luta interrompida na metade, flag de encontro)
 - [x] Fala da Dália que liga o porão do Carrasco ao filho (fase `carrasco_vencido`): já existe em `vila_dalia_pedido` ("O Coletor levou as coisas do meu menino")
-- [ ] Brás: aparições cômicas e Preceitos (item de lore), nas áreas já prontas
+- [x] Brás: aparições cômicas (Vila V2, Cavernas K1, Pântano M2 + Praça do Santuário) e Preceitos de Brás no inventário (`BrasEncounter`, `data/items/preceitos_de_bras.tres`, `tests/bras_check.gd`) — 31/12
 - [ ] Aliado roteirizado (Teo na Arquivista, Brás na Mãe-Mariposa): cena `ally`, AttackArea Layer 2/Mask 8, HurtBox Layer 4, cai e levanta
 - [ ] Sineta do Chamado: um NPC fixo (`ally_id`) por chefe com relação; Liriel no Senhor da Lótus, Cássia no Titã
 

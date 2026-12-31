@@ -102,6 +102,7 @@ func _run() -> void:
 	npc_spot("LugarMarta", &"marta", "forja", 92, 12) # o 4º lugar: a lanterna acende quando a Marta chega da Mina
 	room.get_node("Decor/LugarMarta").set("needs_flag", "marta_diapasao_de_cristal")
 	lore_stone("estela_santuario", cx(46), fy(24))
+	bras_encounter("santuario", 56, 24, 1, true) # Brás, o Invicto se gabando na Praça após o 1º salvamento
 	for c: int in [12, 24, 36, 86, 98, 110]:
 		pillar(cx(c), fy(24), fy(14)) # arcos sob os terraços
 	deco("estatua_colosso.png", cx(30), fy(12), true)

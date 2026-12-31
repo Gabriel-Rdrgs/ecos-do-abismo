@@ -56,6 +56,7 @@ func _run() -> void:
 		["pantano_livros", 66, 16, true], ["pantano_juncos", 70, 16], ["pantano_cogumelos", 82, 16],
 		["pantano_juncos", 92, 16, true]])
 	_echo_reservoir("eco_charco_beiral", 44, 10, 320)
+	bras_encounter("pantano", 20, 16, 1) # Brás preso nas raízes ("emboscada subterrânea")
 	calamo_paper("pantano", 8, 16) # trilha do Cálamo levando para a Academia (M3)
 	finish_room("pantano_02_charco.tscn", 96)
 

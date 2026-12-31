@@ -27,6 +27,7 @@ const ORDER: Array[String] = [
 	"mapa_pantano", # Pântano da Podridão: vendido pelo Cálamo na Lagoa (M7)
 	"lasca_de_eco", "lasca_pura", "diapasao_de_cristal", # Marta, a Afinadora (WeaponTuning)
 	"cristal_da_nara", # Cavernas de Cristal: arco da Nara (K3 → K4)
+	"preceitos_de_bras", # Brás, o Invicto: aparições cômicas (npcs_interativos.md §1.3)
 ]
 
 static func find(item_id: String) -> ItemData:

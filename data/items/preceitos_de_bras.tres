@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Script" path="res://scripts/systems/item_data.gd" id="1_item"]
+[ext_resource type="Texture2D" path="res://assets/ui/objetos/preceitos_de_bras.png" id="2_icon"]
+
+[resource]
+script = ExtResource("1_item")
+id = "preceitos_de_bras"
+display_name = "Preceitos de Brás"
+icon = ExtResource("2_icon")
+description = "Caderninho amassado ditado por Brás, o Invicto, cada vez que você 'atrapalha a estratégia dele'."
+lore = "Preceito 1: Nunca diga que caiu. Diga que inspecionou o chão de perto.
+Preceito 4: Quem olha para trás vê o próprio passado. Por isso eu ando de costas.
+Preceito 12: Se o chão te engole, finja que era um túnel secreto."
+category = 2
+owned_flag = "preceitos_de_bras"
