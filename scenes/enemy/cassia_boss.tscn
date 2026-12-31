@@ -1,0 +1,84 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/enemy/cassia_boss.gd" id="1_boss"]
+[ext_resource type="Script" path="res://scripts/enemy/cassia_visuals.gd" id="2_vis"]
+[ext_resource type="Script" path="res://scripts/systems/hurt_box.gd" id="3_hurt"]
+[ext_resource type="Script" path="res://scripts/ui/boss_health_bar.gd" id="4_bar"]
+[ext_resource type="Script" path="res://scripts/systems/posture_component.gd" id="5_posture"]
+
+[sub_resource type="RectangleShape2D" id="Shape_body"]
+size = Vector2(28, 66)
+
+[sub_resource type="RectangleShape2D" id="Shape_hurt"]
+size = Vector2(36, 70)
+
+[sub_resource type="RectangleShape2D" id="Shape_atk"]
+size = Vector2(56, 48)
+
+[sub_resource type="CircleShape2D" id="Shape_det"]
+radius = 240.0
+
+[node name="CassiaBoss" type="CharacterBody2D"]
+collision_layer = 2
+collision_mask = 16
+script = ExtResource("1_boss")
+max_hp = 720
+eco_reward = 280
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -33)
+shape = SubResource("Shape_body")
+
+[node name="Visual" type="Node2D" parent="."]
+script = ExtResource("2_vis")
+
+[node name="HurtBox" type="Area2D" parent="."]
+collision_layer = 8
+collision_mask = 0
+script = ExtResource("3_hurt")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HurtBox"]
+position = Vector2(0, -35)
+shape = SubResource("Shape_hurt")
+
+[node name="AttackHitbox" type="Area2D" parent="."]
+position = Vector2(36, -34)
+collision_layer = 32
+collision_mask = 4
+monitoring = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AttackHitbox"]
+shape = SubResource("Shape_atk")
+
+[node name="DetectionArea" type="Area2D" parent="."]
+position = Vector2(0, -32)
+collision_layer = 0
+collision_mask = 1
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DetectionArea"]
+shape = SubResource("Shape_det")
+
+[node name="HitFlashTimer" type="Timer" parent="."]
+wait_time = 0.1
+one_shot = true
+
+[node name="KnockbackTimer" type="Timer" parent="."]
+wait_time = 0.15
+one_shot = true
+
+[node name="StateTimer" type="Timer" parent="."]
+one_shot = true
+
+[node name="DeathTimer" type="Timer" parent="."]
+wait_time = 0.8
+one_shot = true
+
+[node name="Posture" type="Node" parent="."]
+script = ExtResource("5_posture")
+max_posture = 110.0
+stun_time = 1.6
+
+[node name="HealthBar" type="CanvasLayer" parent="."]
+script = ExtResource("4_bar")
+boss_name = "Cássia, a Que Voltou Antes"

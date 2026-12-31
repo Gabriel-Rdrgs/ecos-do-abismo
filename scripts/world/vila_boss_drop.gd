@@ -24,7 +24,10 @@ func _ready() -> void:
 	if boss == null or boss.is_dead:
 		return # chefe vencido antes: a chave fica no lugar de sempre
 	_set_shown(false)
-	boss.died.connect(_on_boss_died)
+	if boss.has_signal(&"test_passed"):
+		boss.connect(&"test_passed", _on_boss_died)
+	else:
+		boss.died.connect(_on_boss_died)
 	_timer = Timer.new()
 	_timer.one_shot = true
 	_timer.timeout.connect(_set_shown.bind(true))

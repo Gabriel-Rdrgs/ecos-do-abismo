@@ -226,6 +226,17 @@ func _run() -> void:
 	memory("FolegoArcano", "folego_arcano", 30, 25)
 	crystals([[24, 13, false], [6, 22, false]], Color(0.65, 0.85, 1.0))
 	listening("cavernas_descida", 25, 25) # pista: o Fôlego Arcano
+	# Duelo-teste de Cássia, a Que Voltou Antes (npcs_interativos.md §1.1): para em 50% HP e deixa Eco Transbordante.
+	var cassia := inst("res://scenes/enemy/cassia_boss.tscn", room, "Cassia", Vector2(mx(18), fy(46)))
+	memory("EcoTransbordante", "eco_transbordante", 18, 46)
+	var drop := Node.new()
+	drop.name = "PremioDaCassia"
+	drop.set_script(load("res://scripts/world/vila_boss_drop.gd"))
+	own(drop, room)
+	drop.set("boss", cassia)
+	drop.set("pickup", room.get_node("Items/EcoTransbordante"))
+	drop.set("owned_flag", "cassia_teste_cavernas")
+	drop.set("appear_delay", 0.6)
 	finish("cavernas_08_descida.tscn", 32, fy(-4), fy(49.5))
 	quit()
 

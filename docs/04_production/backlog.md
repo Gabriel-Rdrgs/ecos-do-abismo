@@ -388,7 +388,7 @@ Uma fase por sessão, nesta ordem. Fases 1 e 2: bateria completa antes do commit
 - [x] Fornalha da Marta (MF1): fria antes dela, acesa depois (23/12)
 - [ ] Lascas de Eco e Lascas Puras nas próximas áreas: hoje há 3 Lascas (uma por área) e nenhuma Pura; uma arma em +5 pede 10 e 1. Manter poucas e espalhadas; **Lasca Pura só no fim do jogo** (dev, 23/12)
 - [x] Decidir a proposta de NPCs que participam (`docs/01_game_design/npcs_interativos.md`): aprovada em 19/12
-- [ ] Cássia: teste nas Cavernas (luta interrompida na metade, flag de encontro)
+- [x] Cássia: teste nas Cavernas (`CassiaBoss`, `CassiaVisuals`, `cassia_sheet.png`, K8 Descida, luta interrompida aos 50% HP, flag `cassia_teste_cavernas`, prêmio `Eco Transbordante`, `tests/cassia_check.gd`) — 31/12
 - [x] Fala da Dália que liga o porão do Carrasco ao filho (fase `carrasco_vencido`): já existe em `vila_dalia_pedido` ("O Coletor levou as coisas do meu menino")
 - [x] Brás: aparições cômicas (Vila V2, Cavernas K1, Pântano M2 + Praça do Santuário) e Preceitos de Brás no inventário (`BrasEncounter`, `data/items/preceitos_de_bras.tres`, `tests/bras_check.gd`) — 31/12
 - [ ] Aliado roteirizado (Teo na Arquivista, Brás na Mãe-Mariposa): cena `ally`, AttackArea Layer 2/Mask 8, HurtBox Layer 4, cai e levanta
