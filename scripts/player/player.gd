@@ -216,6 +216,8 @@ func _ready() -> void:
 func _physics_process(delta: float) -> void:
 	if is_dashing:
 		velocity.y = 0.0 # dash reto sem cair (estilo Hollow Knight)
+	elif combat.is_impact_diving:
+		pass # Queda de Impacto controla a velocidade vertical diretamente
 	elif not is_on_floor():
 		var g_mult := 1.0
 		if absf(velocity.y) < apex_threshold:
@@ -246,7 +248,7 @@ func _physics_process(delta: float) -> void:
 			facing_direction = new_facing
 			facing_changed.emit(facing_direction)
 
-	if not is_dashing and not is_knocked_back:
+	if not is_dashing and not is_knocked_back and not combat.is_impact_diving:
 		if _last_recoil_vx != 0.0 and not is_on_wall():
 			velocity.x -= _last_recoil_vx
 		_last_recoil_vx = 0.0
@@ -279,8 +281,8 @@ func _physics_process(delta: float) -> void:
 		_last_recoil_vx = 0.0
 
 	# Curando com o âmbar: nenhuma outra ação até terminar (é o risco de se curar).
-	var busy := amber.is_healing or rester.is_resting or transition.is_active or hazard.is_returning \
-		or parry.is_active or charge.is_active
+	var busy: bool = amber.is_healing or rester.is_resting or transition.is_active or hazard.is_returning \
+		or parry.is_active or charge.is_active or combat.is_impact_diving
 	var wall_jumped := claw.update(direction, not busy) # Garra: agarra, escorrega, pula da parede
 	var ground_jumped := jump.update(not busy and not wall_jumped)
 	double_jump.update(not busy and not wall_jumped and not ground_jumped)
@@ -293,13 +295,15 @@ func _physics_process(delta: float) -> void:
 	dash.update_buffer(delta, direction, not busy)
 
 	charge.update(delta) # Investida: parado carregando, ou correndo em linha reta
-	combat.update_impact(delta) # Técnica Impacto: segurando o golpe pesado no chão
+	combat.update_impact(delta) # Técnica Impacto: segurando o golpe pesado no chão ou S+K no ar
 	combat.update_attack_area_direction()
 	if hazard.is_returning:
 		velocity = Vector2.ZERO # congelado até reaparecer no chão seguro
 	var was_on_floor := is_on_floor()
 	var fall_speed := velocity.y
 	move_and_slide()
+	if combat.is_impact_diving and is_on_floor():
+		combat.on_impact_dive_landed()
 	hazard.update()
 	if is_on_floor() and not was_on_floor and not hazard.is_returning:
 		landed.emit(fall_speed)

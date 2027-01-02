@@ -188,6 +188,9 @@ func _ready() -> void:
 	animation_player.animation_finished.connect(_on_animation_finished)
 	player.landed.connect(_on_landed)
 	player.jumped.connect(_on_jumped)
+	if player.combat != null:
+		player.combat.impact_dive_started.connect(_on_impact_dive_started)
+		player.combat.impact_dive_landed.connect(_on_impact_dive_landed)
 	_on_facing_changed(player.facing_direction)
 	_base_scale = sprite.scale
 	_base_texture = sprite.texture
@@ -891,6 +894,14 @@ func _on_double_jumped() -> void:
 	var feet := player.global_position + Vector2(0.0, 22.0)
 	_emit_ori_ring(feet, 10.0, 46.0, 0.28, Color(0.58, 0.98, 0.96), 3.0, 0.32)
 	_emit_ori_sparks(feet, 10, Color(0.62, 0.98, 0.96), 65.0, 165.0, Vector2(0.0, 0.25))
+
+func _on_impact_dive_started() -> void:
+	_squash(Vector2(0.76, 1.28), 0.16)
+	_spawn_dust(0.55)
+
+func _on_impact_dive_landed(_pos: Vector2) -> void:
+	_squash(Vector2(1.32, 0.72), 0.20)
+	_spawn_dust(1.0)
 
 func _squash(amount: Vector2, time: float) -> void:
 	if _squash_tween != null:

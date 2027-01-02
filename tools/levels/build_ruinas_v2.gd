@@ -455,6 +455,7 @@ func colosso_antechamber() -> void:
 	_ruinas_light(Vector2(cx(61), floor_y - 72.0), Color(0.52, 0.64, 0.86), 0.34, 160.0, 0.05)
 	var ash := CPUParticles2D.new()
 	ash.name = "CinzaAntessala"
+	ash.texture = load("res://assets/vfx/vfx_nevoa_rastro.png")
 	ash.position = Vector2(cx(61), fy(-9))
 	ash.amount = 16
 	ash.lifetime = 7.0
@@ -466,8 +467,8 @@ func colosso_antechamber() -> void:
 	ash.gravity = Vector2(4.0, 10.0)
 	ash.initial_velocity_min = 8.0
 	ash.initial_velocity_max = 18.0
-	ash.scale_amount_min = 1.2
-	ash.scale_amount_max = 2.4
+	ash.scale_amount_min = 0.03
+	ash.scale_amount_max = 0.07
 	var grad := Gradient.new()
 	grad.offsets = PackedFloat32Array([0.0, 0.15, 0.85, 1.0])
 	grad.colors = PackedColorArray([Color(0.7, 0.7, 0.72, 0.0), Color(0.7, 0.7, 0.72, 0.5),
@@ -475,12 +476,24 @@ func colosso_antechamber() -> void:
 	ash.color_ramp = grad
 	own(ash, room.get_node("Decor"))
 	# Antessala limpa (sem entulho nem arco duplicado brigando com a porta da direita):
-	# PisoSelado à esquerda (cx 57.5) e ArmasQuebradas separadas à direita (cx 61.5).
+	# PisoSelado à esquerda (cx 57.5, cols 56-59) abre a Cripta Subterrânea com Impacto (K carregado ou S+K no ar).
 	var seal := Area2D.new()
 	seal.name = "PisoSelado"
 	seal.set_script(load("res://scripts/world/sealed_floor.gd"))
 	seal.position = Vector2(cx(57.5), floor_y)
+	seal.set("required_ability", &"impacto")
+	seal.set("message", "Piso rachado: use Impacto (segure K ou S+K no ar)")
+	var seal_cells: Array[Vector2i] = []
+	for c: int in range(56, 60):
+		for r: int in [-1, 0]:
+			seal_cells.append(Vector2i(c, r))
+	seal.set("cells", seal_cells)
 	own(seal, room)
+	# Cripta Subterrânea sob o PisoSelado (cols 49-59, chão na linha 5): recompensa de backtracking (Sede Voraz).
+	memory("SedeVoraz", "sede_voraz", 51, 5)
+	_ruinas_light(Vector2(cx(51.5), fy(3.5)), Color(0.78, 0.28, 0.34), 0.42, 165.0, 0.08)
+	deco("deco_cristais.png", cx(50), fy(5))
+	deco("deco_entulho.png", cx(55), fy(5))
 	var weapons := Node2D.new()
 	weapons.name = "ArmasQuebradas"
 	weapons.set_script(load("res://scripts/world/broken_weapons.gd"))

@@ -27,12 +27,19 @@ signal heavy_interrupted
 signal light_windup_started
 ## A armadura do preparo aguentou um golpe (o visual pisca; o golpe continua).
 signal armor_held
-## Técnica Impacto (segurar golpe pesado no chão): começou a carregar, pronto para soltar, acertou o chão.
+## Técnica Impacto (segurar golpe pesado no chão ou S+K no ar): começou a carregar, pronto para soltar, acertou o chão.
 signal impact_charge_started
 signal impact_charged
 signal impact_struck(pos: Vector2)
+signal impact_dive_started
+signal impact_dive_landed(pos: Vector2)
 
 const IMPACT_ABILITY: StringName = &"impacto"
+const DIVE_HANG_TIME: float = 0.14
+const DIVE_SPEED: float = 960.0
+const DIVE_RADIUS: float = 118.0
+const TEX_ONDA: Texture2D = preload("res://assets/vfx/vfx_onda_pintada.png")
+const TEX_FAISCA: Texture2D = preload("res://assets/vfx/vfx_faisca_pintada.png")
 
 ## Pogo bem executado: o golpe para baixo acertou até este tempo (s) depois de começar,
 ## ou seja, o jogador apertou perto de encostar no alvo. Ver CombatCalculator.calculate_pogo_refund.
@@ -106,6 +113,9 @@ var _windup_timer: Timer
 var is_impact_charging: bool = false
 var impact_ready: bool = false
 var is_impact_strike: bool = false
+var is_impact_diving: bool = false
+var _dive_hang: float = 0.0
+var _dive_active: bool = false
 var _impact_held: float = 0.0
 var _impact_glow: CPUParticles2D
 
@@ -234,10 +244,19 @@ func _release_eco_wave() -> void:
     EcoWave.spawn(p, absf(_attack_shape.position.x) + _rect.size.x / 2.0, maxi(roundi(damage * ratio), 1))
 
 ## Golpe pesado: sempre de lado (no chão ou no ar), nunca quica. O dano entra no fim do preparo.
+## Com a Técnica Impacto, segurar Baixo + Pesado no ar dispara a Queda de Impacto (estilo Desolate Dive / Stomp).
 func try_heavy_attack() -> void:
-    if not player.can_attack or player.is_dashing:
+    if not player.can_attack:
         return
     if player.current_stamina < weapon.heavy_stamina_cost:
+        return
+    var p := player as Player
+    if not player.is_on_floor() and p.abilities.has(IMPACT_ABILITY) and Input.is_action_pressed("move_down"):
+        if player.is_dashing:
+            p.dash.cancel(0.0)
+        _start_impact_dive()
+        return
+    if player.is_dashing:
         return
 
     player.can_attack = false
@@ -272,8 +291,51 @@ func _on_windup_timeout() -> void:
         return
     _release_heavy(false)
 
-## Chamado todo quadro de física pelo player.gd: acompanha a carga da Técnica Impacto.
+## Inicia a Queda de Impacto no ar: breve pausa de carga e mergulho vertical que quebra pisos rachados.
+func _start_impact_dive() -> void:
+    player.can_attack = false
+    player.is_attacking = true
+    player._set_stamina(player.current_stamina - weapon.heavy_stamina_cost)
+    is_heavy = true
+    is_heavy_windup = false
+    is_impact_charging = false
+    is_impact_strike = true
+    is_impact_diving = true
+    _dive_hang = DIVE_HANG_TIME
+    _dive_active = false
+    _combo_until = 0
+    attack_direction = Vector2i.DOWN
+    _pogo_used = true
+    _recoil_used = false
+    _mana_given = false
+    player.velocity = Vector2(0.0, -50.0)
+    if _impact_glow != null:
+        _impact_glow.emitting = true
+        _impact_glow.speed_scale = 2.4
+    AudioManager.play(&"investida_pronta", player.global_position)
+    impact_dive_started.emit()
+
+## Chamado todo quadro de física pelo player.gd: acompanha a carga da Técnica Impacto e a Queda de Impacto.
 func update_impact(delta: float) -> void:
+    if is_impact_diving:
+        if player.is_dead:
+            is_impact_diving = false
+            _dive_active = false
+            is_impact_strike = false
+            is_heavy = false
+            player.is_attacking = false
+            if _impact_glow != null:
+                _impact_glow.emitting = false
+            return
+        if _dive_hang > 0.0:
+            _dive_hang = maxf(_dive_hang - delta, 0.0)
+            player.velocity = Vector2(0.0, -24.0 * (_dive_hang / DIVE_HANG_TIME))
+            if _dive_hang <= 0.0:
+                _dive_active = true
+                AudioManager.play(&"dash", player.global_position)
+        else:
+            player.velocity = Vector2(0.0, DIVE_SPEED)
+        return
     if not is_impact_charging:
         return
     if not player.is_on_floor() or player.is_dead:
@@ -288,6 +350,104 @@ func update_impact(delta: float) -> void:
         impact_charged.emit()
     if not Input.is_action_pressed("heavy_attack"):
         _release_heavy(impact_ready)
+
+## Chamado pelo player.gd no quadro em que a Queda de Impacto toca o chão.
+func on_impact_dive_landed() -> void:
+    if not is_impact_diving:
+        return
+    is_impact_diving = false
+    _dive_active = false
+    is_heavy = false
+    player.is_attacking = false
+    if _impact_glow != null:
+        _impact_glow.emitting = false
+        _impact_glow.speed_scale = 1.0
+    # Pequena janela de invulnerabilidade no pouso (estilo Desolate Dive) para não tomar dano de contato
+    var p := player as Player
+    if p.invulnerability_timer != null:
+        p.invulnerability_timer.start(maxf(p.invulnerability_timer.time_left, 0.24))
+    _break_impact_floors()
+    _deal_dive_shockwave()
+    _spawn_dive_shockwave_vfx()
+    AudioManager.play(&"vale_pedra_quebra", player.global_position)
+    GameFeel.hitstop(0.07)
+    GameFeel.shake(9.0, 0.32)
+    GameFeel.punch_zoom(0.06, 0.24)
+    is_impact_strike = false
+    attack_cooldown_timer.wait_time = heavy_recovery * 0.75
+    attack_cooldown_timer.start()
+    impact_struck.emit(player.global_position)
+    impact_dive_landed.emit(player.global_position)
+
+## Dano em área da Queda de Impacto: atinge inimigos e paredes rachadas próximos do ponto de impacto.
+func _deal_dive_shockwave() -> void:
+    var p := player as Player
+    var origin := p.global_position
+    var damage := roundi(CombatCalculator.calculate_heavy_damage(p.stats, weapon) * impact_damage_mult)
+    damage = p.memories.melee_damage(damage)
+    var posture := CombatCalculator.calculate_posture_damage(true, weapon) * impact_posture_mult
+    var parts := { Damage.Type.PHYSICAL: damage }
+    parts.merge(p.buffs.enchant_parts(damage))
+    var hit_any := false
+    var scene := p.get_tree().current_scene
+    if scene == null:
+        return
+    var queue: Array[Node] = [scene]
+    while not queue.is_empty():
+        var n: Node = queue.pop_back()
+        if n is HurtBox and n != p.hurt_box and (n as HurtBox).monitorable:
+            var hb := n as HurtBox
+            if hb.is_in_group(&"pogo_obstacle"):
+                continue
+            var delta_pos := hb.global_position - origin
+            if absf(delta_pos.x) <= DIVE_RADIUS and absf(delta_pos.y) <= 72.0:
+                if hb.get_parent() is BreakableWall:
+                    _crack_open(hb.get_parent() as BreakableWall)
+                hb.take_mixed_damage(parts, origin, posture, true)
+                hit_any = true
+        for ch: Node in n.get_children():
+            queue.append(ch)
+    if hit_any:
+        AudioManager.play(weapon.sfx_heavy_hit, origin)
+
+## Onda de choque pintada à mão (esquerda + direita) e estilhaços dourados no pouso da Queda de Impacto.
+func _spawn_dive_shockwave_vfx() -> void:
+    var parent := player.get_parent()
+    if parent == null:
+        return
+    var feet := player.global_position + Vector2(0.0, 26.0)
+    for dir: float in [-1.0, 1.0]:
+        var wave := Sprite2D.new()
+        wave.texture = TEX_ONDA
+        wave.global_position = feet + Vector2(dir * 16.0, -8.0)
+        wave.scale = Vector2(dir * 0.14, 0.16)
+        wave.modulate = Color(0.98, 0.86, 0.54, 0.92)
+        wave.z_index = 4
+        parent.add_child(wave)
+        var tw := wave.create_tween().set_parallel(true)
+        tw.tween_property(wave, "global_position:x", feet.x + dir * DIVE_RADIUS, 0.24).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_QUAD)
+        tw.tween_property(wave, "scale", Vector2(dir * 0.34, 0.10), 0.24).set_ease(Tween.EASE_OUT)
+        tw.tween_property(wave, "modulate:a", 0.0, 0.24).set_delay(0.04)
+        tw.chain().tween_callback(wave.queue_free)
+    var burst := CPUParticles2D.new()
+    burst.texture = TEX_FAISCA
+    burst.global_position = feet
+    burst.emitting = true
+    burst.one_shot = true
+    burst.explosiveness = 0.92
+    burst.amount = 18
+    burst.lifetime = 0.38
+    burst.direction = Vector2.UP
+    burst.spread = 78.0
+    burst.gravity = Vector2(0.0, 320.0)
+    burst.initial_velocity_min = 90.0
+    burst.initial_velocity_max = 230.0
+    burst.scale_amount_min = 0.04
+    burst.scale_amount_max = 0.10
+    burst.color = Color(0.98, 0.88, 0.58, 0.95)
+    burst.z_index = 4
+    parent.add_child(burst)
+    burst.finished.connect(burst.queue_free)
 
 func _release_heavy(as_impact: bool) -> void:
     is_heavy_windup = false
