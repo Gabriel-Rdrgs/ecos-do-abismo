@@ -153,13 +153,93 @@ func _run() -> void:
 	# a parede tem 2 tiles: a linha 20 fica de pé, senão o beiral das cols. 36–39 flutuava
 	knocking_wall("vila_porao", Rect2i(40, 21, 1, 2), Rect2i(41, 20, 4, 3), -1)
 	listening("vila_janela", 92, 11, "", "medo")
-	finish("vila_02_ruas.tscn", 120, fy(0), fy(26))
+	# --- ONDA 1 (Padrão Cidade das Lágrimas + DS1): Telhados, Arcos Góticos e Oficina do Sineiro ---
+	side_door("ParaCapelaAlta", "telhados_esq", false, 120, 4, "vila_03_capela.tscn", "coro_dir")
+	# Pilares estruturais (top_y = fy(row + 1) para encostar na face de baixo do piso) + arcos góticos pintados
+	pillar(cx(23), fy(23), fy(2))
+	pillar(cx(29), fy(23), fy(0))
+	pillar(cx(53), fy(17), fy(0))
+	pillar(cx(30), fy(-1), fy(-8))
+	pillar(cx(52), fy(-1), fy(-8))
+	pillar(cx(64), fy(13), fy(0))
+	pillar(cx(83), fy(11), fy(0))
+	pillar(cx(94), fy(11), fy(0))
+	var roof_vis := Node2D.new()
+	roof_vis.name = "TelhadosVisual"
+	own(roof_vis, room.get_node("DecorBack"))
+	var arch_tex: Texture2D = load(VILA_ART + "vila_arco_ponte.png")
+	if arch_tex != null:
+		for ax: Array in [[cx(10.5), fy(4), 0.72], [cx(74.0), fy(-1), 0.94], [cx(106.0), fy(-1), 0.96]]:
+			var arch := Sprite2D.new()
+			arch.name = "ArcoTelhado%d" % roof_vis.get_child_count()
+			arch.texture = arch_tex
+			arch.scale = Vector2(float(ax[2]), float(ax[2]))
+			arch.position = Vector2(float(ax[0]), float(ax[1]) + (arch_tex.get_height() * float(ax[2])) * 0.40)
+			arch.modulate = Color(0.76, 0.80, 0.86, 0.95)
+			own(arch, roof_vis)
+	# Interior pintado a óleo da Oficina do Sineiro (cols 26..56, piso -1, teto -9)
+	var oficina_tex: Texture2D = load(VILA_ART + "vila_interior_oficina.png")
+	if oficina_tex != null:
+		var bg_of := Sprite2D.new()
+		bg_of.name = "FundoOficinaSineiro"
+		bg_of.texture = oficina_tex
+		var ow := 30.0 * 32.0
+		var oh := 8.0 * 32.0
+		bg_of.scale = Vector2(ow / float(oficina_tex.get_width()), oh / float(oficina_tex.get_height()))
+		bg_of.position = Vector2(cx(41), fy(-5))
+		bg_of.z_index = -3
+		own(bg_of, roof_vis)
+	# Luz quente das velas + facho frio da janela gótica dentro da Oficina do Sineiro
+	warm_light(Vector2(cx(36), fy(-1) - 42.0), 150.0, 0.44)
+	warm_light(Vector2(cx(48), fy(-1) - 38.0), 130.0, 0.36)
+	light_shaft(cx(41), fy(-9), fy(-1))
+	lore_stone("vila_sineiro", cx(33), fy(-1))
+	# Alçapão rachado no teto da Oficina (cols 38..41, row -9): quebra com Queda de Impacto (S+K) para flanquear por cima!
+	var roof_seal := Area2D.new()
+	roof_seal.name = "PisoSeladoOficina"
+	roof_seal.set_script(load("res://scripts/world/sealed_floor.gd"))
+	roof_seal.position = Vector2(cx(39.5), fy(-9))
+	roof_seal.set("required_ability", &"impacto")
+	roof_seal.set("message", "Telhado rachado: use Queda de Impacto (S+K no ar)")
+	var roof_cells: Array[Vector2i] = [Vector2i(38, -9), Vector2i(39, -9), Vector2i(40, -9), Vector2i(41, -9)]
+	roof_seal.set("cells", roof_cells)
+	own(roof_seal, room)
+	# Telhado da Oficina & Mirante Contemplativo ("Banco com Quirrel"): facho de luz, pássaros, lampião e Fragmento de Memória
+	light_shaft(cx(46), fy(-18), fy(-9))
+	lamp_post(48, -9)
+	perched_birds(cx(52), fy(-9) - 2.0, 3)
+	inst("res://scenes/world/memory_pickup.tscn", room.get_node("Items"), "FragmentoDosTelhados", Vector2(mx(30), fy(-9) - 23.0))
+	lamp_post(74, -1)
+	lamp_post(108, -1)
+	lamp_post(10, 4)
+	# Chuva fina / cinza inclinada ao vento sobre toda a Vila (textura pintada)
+	var rain := CPUParticles2D.new()
+	rain.name = "ChuvaFinaVila"
+	rain.texture = load("res://assets/vfx/vfx_nevoa_rastro.png")
+	rain.position = Vector2(cx(60), fy(-17))
+	rain.amount = 64
+	rain.lifetime = 2.6
+	rain.preprocess = 2.6
+	rain.emission_shape = CPUParticles2D.EMISSION_SHAPE_RECTANGLE
+	rain.emission_rect_extents = Vector2(1950.0, 24.0)
+	rain.direction = Vector2(-0.22, 1.0)
+	rain.spread = 4.0
+	rain.gravity = Vector2(-28.0, 120.0)
+	rain.initial_velocity_min = 320.0
+	rain.initial_velocity_max = 460.0
+	rain.scale_amount_min = 0.025
+	rain.scale_amount_max = 0.055
+	rain.color = Color(0.72, 0.80, 0.88, 0.28)
+	rain.z_index = 2
+	own(rain, room.get_node("Decor"))
+	finish("vila_02_ruas.tscn", 120, fy(-18), fy(26))
 
-	# V3. Capela da Lótus (3 x 1,5 telas): a nave (chão 20) e a torre da capela à esquerda, subida por quatro
-	#     beirais (col. 0–3). No alto, a câmara do sino (Fragmento de Memória) e a porta para a Ponte (V5).
+	# V3. Capela da Lótus (3 x 2 telas): a nave (chão 20), a torre da capela à esquerda, câmara do sino (row 5),
+	#     refúgio secreto da irmã (Âncora escondida) e o novo Coro Alto (row 1) ligando aos Telhados da V2 (laço DS1!).
 	indoor("capela")
 	begin_room("Vila03Capela", "03_capela.txt")
 	door_right(72, 20, "vila_02_ruas.tscn")
+	side_door("ParaTelhadosVila", "coro_dir", true, 72, 1, "vila_02_ruas.tscn", "telhados_esq")
 	door_left(8, "vila_05_ponte.tscn")
 	capela_arch("SaidaCapelaDirProfundidade", cx(72) + 4.0, fy(20), 1)
 	capela_arch("SaidaCapelaEsqProfundidade", cx(0) - 4.0, fy(8), -1)
@@ -179,6 +259,9 @@ func _run() -> void:
 	hang_prop("sino_capela", cx(9) + 16, fy(0), 0.7) # na câmara do sino, em cima da torre
 	light_shaft(cx(40), fy(6), fy(20)) # do teto da nave
 	light_shaft(cx(28), fy(6), fy(20))
+	# Iluminação do Coro Alto (row 1) levando aos Telhados da Vila
+	light_shaft(cx(50), fy(-4), fy(1))
+	warm_light(Vector2(cx(64), fy(1) - 36.0), 120.0, 0.32)
 	moth(36, 12) # sob os fachos de luz da nave
 	moth(11, 10) # guarda a subida vertical da torre do sino
 	# Âncora escondida (dev, 22/12): o refúgio da irmã que "subiu para a torre e levou as velas" (a voz do confessionário)
@@ -191,7 +274,7 @@ func _run() -> void:
 	# Lasca de Eco (Marta): nicho no alto da nave, em cima da porta da direita. Só com a Garra (volta depois).
 	echo_shard_niche("LascaDeEco", 70, 7, 3, 2, [70, 9, 15], Color(0.46, 0.44, 0.43))
 	listening("vila_banco", 63, 20)
-	finish("vila_03_capela.tscn", 72, fy(-1.5), fy(23), cx(73) + 16.0) # fy(23): sem pisar no Porão no mapa (18/12)
+	finish("vila_03_capela.tscn", 72, fy(-5.5), fy(23), cx(73) + 16.0) # fy(23): sem pisar no Porão no mapa (18/12)
 
 	# V4. Porão do Coletor (3 x 1,2 telas + poço): chega-se pela escada da casa do Coletor no patamar do alto do
 	#     poço (col. 64–69, chão 5) e desce-se pelo poço (col. 60–63) até a antessala. Arena (col. 8–49)

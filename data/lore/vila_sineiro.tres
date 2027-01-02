@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="LoreData" format=3]
+
+[ext_resource type="Script" path="res://scripts/systems/lore_data.gd" id="1_lore"]
+
+[resource]
+script = ExtResource("1_lore")
+id = "vila_sineiro"
+title = "Caderno do Sineiro"
+text = "O Conclave mandou fundir sinos maiores para abafar o que sobe das fendas. Mas todo sino que racha canta duas vezes: uma para quem reza na rua, outra para quem já caiu lá embaixo.
+
+Tranquei a oficina por cima quando as janelas da vila se fecharam. Se alguém voltou pelos telhados, o bronze ainda lembra."
+signature = "— Mestre Tobias, último sineiro da Vila"

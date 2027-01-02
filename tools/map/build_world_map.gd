@@ -189,10 +189,20 @@ func _back_exit(rooms: Dictionary, from: String, exit: Dictionary) -> Dictionary
 	var to: String = exit["target"]
 	if not rooms.has(to):
 		return {}
+	var best: Dictionary = {}
+	var best_dist: float = INF
+	var entries: Dictionary = rooms[to]["entries"]
+	var has_entry: bool = entries.has(exit["entry"])
+	var entry_pos: Vector2 = entries[exit["entry"]] if has_entry else Vector2.ZERO
 	for e: Dictionary in rooms[to]["exits"]:
 		if e["target"] == from and e["side"] == OPPOSITE[exit["side"]]:
-			return e
-	return {}
+			if not has_entry:
+				return e
+			var d: float = (e["pos"] as Vector2).distance_to(entry_pos)
+			if d < best_dist:
+				best_dist = d
+				best = e
+	return best
 
 ## Onde fica a origem da sala de destino, dada a origem da sala de saída.
 func _target_origin(rooms: Dictionary, from: String, from_origin: Vector2, exit: Dictionary) -> Variant:
