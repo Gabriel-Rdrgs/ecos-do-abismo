@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dagpg3jcvrijs"
-path="res://.godot/imported/ruinas_interior_relicario.png-940f665593900975f31ca553b6f2bce1.ctex"
+uid="uid://h2arf5oqqqe2"
+path="res://.godot/imported/oficina_perto.png-c0cd6561c0f8429f7ab38058f01c6556.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/sprites/world/ruinas/ruinas_interior_relicario.png"
-dest_files=["res://.godot/imported/ruinas_interior_relicario.png-940f665593900975f31ca553b6f2bce1.ctex"]
+source_file="res://assets/sprites/world/vila/parallax/oficina_perto.png"
+dest_files=["res://.godot/imported/oficina_perto.png-c0cd6561c0f8429f7ab38058f01c6556.ctex"]
 
 [params]
 

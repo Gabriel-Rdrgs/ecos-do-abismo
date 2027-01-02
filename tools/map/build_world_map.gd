@@ -242,6 +242,9 @@ const LONG_SHAFTS := {
 	# a cova da M6 desce a câmera; a Lagoa já entra pela porta da Torre, e o poço não empilha as duas
 	"pantano_06_brejo.tscn->pantano_07_lagoa.tscn": true,
 	"pantano_07_lagoa.tscn->pantano_06_brejo.tscn": true,
+	# passagem interna ligando o 3º andar da Oficina do Sineiro (V6, acima da V2) ao Coro Alto da Capela (V3)
+	"vila_06_oficina.tscn->vila_03_capela.tscn": true,
+	"vila_03_capela.tscn->vila_06_oficina.tscn": true,
 }
 
 static func _is_long_shaft(from: String, to: String) -> bool:

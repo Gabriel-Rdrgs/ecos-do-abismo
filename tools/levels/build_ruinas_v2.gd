@@ -214,7 +214,7 @@ func _run() -> void:
 	moths_s4.position = Vector2(cx(92), fy(-4) - 46.0)
 	moths_s4.set("count", 3)
 	own(moths_s4, room.get_node("Decor"))
-	hang("deco_estandarte.png", cx(88), fy(-19))
+	hang("deco_estandarte.png", cx(88), fy(-18))
 	# Garra numa área antiga (feat/cavernas, aprovado pelo dev 18/12): uma torre desce do teto sobre a
 	# passagem para a sacada (col. 92–95, até a linha -9); a face esquerda é lisa e quem tem a Garra sobe
 	# por ela até o nicho do alto, com um Fragmento de Memória ("r" no mapa). Sem a Garra, o nicho fica
@@ -226,39 +226,7 @@ func _run() -> void:
 	# fora do mapa de letras: um "r" ali trocaria o número do Fragmento da Garra, que já está nos saves
 	inst("res://scenes/world/memory_pickup.tscn", room.get_node("Items"), "FragmentoDaAlcova", Vector2(mx(67), fy(-12) - 23))
 	_ruinas_light(Vector2(cx(67), fy(-13.5)), Color(1.0, 0.78, 0.42), 0.55, 120.0, 0.1)
-	# --- ONDA 2 (Catedral Vertical estilo Cidade das Lágrimas): Relicário dos Colossos (rows -28..-20) ---
-	pillar(cx(30), fy(-20), fy(-27))
-	pillar(cx(52), fy(-20), fy(-27))
-	var rel_vis := Node2D.new()
-	rel_vis.name = "RelicarioVisual"
-	own(rel_vis, room.get_node("DecorBack"))
-	room.get_node("DecorBack").move_child(rel_vis, 0)
-	var rel_tex: Texture2D = load("res://assets/sprites/world/ruinas/ruinas_interior_relicario.png")
-	if rel_tex != null:
-		var bg_rel := Sprite2D.new()
-		bg_rel.name = "FundoRelicarioColossos"
-		bg_rel.texture = rel_tex
-		var rw := 30.0 * 32.0
-		var rh := 8.0 * 32.0
-		bg_rel.scale = Vector2(rw / float(rel_tex.get_width()), rh / float(rel_tex.get_height()))
-		bg_rel.position = Vector2(cx(41), fy(-24))
-		bg_rel.z_index = -3
-		own(bg_rel, rel_vis)
-	light_shaft(cx(41), fy(-28), fy(-20))
-	_ruinas_light(Vector2(cx(41), fy(-22.5)), Color(0.46, 0.88, 0.92), 0.44, 185.0, 0.08)
-	lore_stone("ruinas_relicario", cx(34), fy(-20))
-	eco_deposit("DepositoEcoRelicario", cx(49), fy(-20))
-	inst("res://scenes/world/memory_pickup.tscn", room.get_node("Items"), "FragmentoDoRelicario", Vector2(mx(41), fy(-20) - 23.0))
-	var rel_seal := Area2D.new()
-	rel_seal.name = "PisoSeladoRelicario"
-	rel_seal.set_script(load("res://scripts/world/sealed_floor.gd"))
-	rel_seal.position = Vector2(cx(40.5), fy(-20))
-	rel_seal.set("required_ability", &"impacto")
-	rel_seal.set("message", "Laje antiga: use Queda de Impacto (S+K no ar)")
-	var rel_cells: Array[Vector2i] = [Vector2i(39, -20), Vector2i(40, -20), Vector2i(41, -20), Vector2i(42, -20)]
-	rel_seal.set("cells", rel_cells)
-	own(rel_seal, room)
-	finish("ruinas_04_salao.tscn", 96, fy(-32), fy(12))
+	finish("ruinas_04_salao.tscn", 96, fy(-18), fy(12))
 
 	# 5. Ponte das Correntes (4 telas): o grande abismo. Dois caminhos:
 	#    - principal: a ponte partida em pilares que somem na névoa, com lajes penduradas nos vãos (fixas e que
