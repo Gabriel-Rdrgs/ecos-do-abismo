@@ -98,7 +98,7 @@ func _run() -> void:
 	lamp_post(88, 11)
 	prop("deco_telhas", cx(54), fy(17))
 	lamp_post(52, 17)
-	bras_encounter("vila", 50, 17, 1) # Brás, o Invicto preso em cordas ("testando o nó")
+	bras_encounter("vila", 76, 17, 1) # Brás, o Invicto no lado leste do Terraço B, longe da VozDaFamilia (col 48)
 	eco_deposit("DepositoEcoV2", cx(46), fy(17))
 	prop("deco_lenha", cx(42), fy(17), false, true)
 	prop("deco_oratorio", cx(26), fy(23))
