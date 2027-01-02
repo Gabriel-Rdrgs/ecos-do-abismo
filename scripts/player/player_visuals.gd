@@ -231,8 +231,9 @@ func _setup_aura_light() -> void:
 	_aura_light.name = "EcoAuraLight"
 	_aura_light.position = Vector2(0.0, -4.0)
 	_aura_light.color = Color(0.62, 0.94, 0.96, 1.0)
-	_aura_light.energy = 0.24
-	_aura_light.texture_scale = 2.6
+	_aura_light.energy = 0.16
+	_aura_light.texture_scale = 2.4
+	_aura_light.range_z_max = -1 # ilumina o cenário atrás sem cintilar sobre o Eco-Vagante, inimigos ou névoa da frente
 	var grad := Gradient.new()
 	grad.offsets = PackedFloat32Array([0.0, 0.42, 1.0])
 	grad.colors = PackedColorArray([Color(1.0, 1.0, 1.0, 1.0), Color(0.75, 0.92, 0.95, 0.35), Color(0.0, 0.0, 0.0, 0.0)])

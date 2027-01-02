@@ -27,10 +27,18 @@ func _ready() -> void:
 
 ## Névoas e partículas de ambiente não devem receber PointLight2D (evita cintilação sobre player e inimigos).
 func _unshade_fog() -> void:
+	var unshaded := CanvasItemMaterial.new()
+	unshaded.light_mode = CanvasItemMaterial.LIGHT_MODE_UNSHADED
 	for node: Node in find_children("*", "CanvasItem", true, false):
 		var item := node as CanvasItem
 		if item is CPUParticles2D or item.name.begins_with("Fog") or (item.get_parent() != null and item.get_parent().name.begins_with("Fog")):
 			item.light_mask = 0
+			if item.material == null:
+				item.material = unshaded
+			elif item.material is CanvasItemMaterial:
+				var cm := (item.material as CanvasItemMaterial).duplicate() as CanvasItemMaterial
+				cm.light_mode = CanvasItemMaterial.LIGHT_MODE_UNSHADED
+				item.material = cm
 
 
 func _align() -> void:

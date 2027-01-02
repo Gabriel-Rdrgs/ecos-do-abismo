@@ -232,6 +232,7 @@ func _run() -> void:
 	var rel_vis := Node2D.new()
 	rel_vis.name = "RelicarioVisual"
 	own(rel_vis, room.get_node("DecorBack"))
+	room.get_node("DecorBack").move_child(rel_vis, 0)
 	var rel_tex: Texture2D = load("res://assets/sprites/world/ruinas/ruinas_interior_relicario.png")
 	if rel_tex != null:
 		var bg_rel := Sprite2D.new()

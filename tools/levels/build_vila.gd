@@ -153,31 +153,23 @@ func _run() -> void:
 	# a parede tem 2 tiles: a linha 20 fica de pé, senão o beiral das cols. 36–39 flutuava
 	knocking_wall("vila_porao", Rect2i(40, 21, 1, 2), Rect2i(41, 20, 4, 3), -1)
 	listening("vila_janela", 92, 11, "", "medo")
-	# --- ONDA 1 (Padrão Cidade das Lágrimas + DS1): Telhados, Arcos Góticos e Oficina do Sineiro ---
+	# --- ONDA 1 (Padrão Cidade das Lágrimas + DS1): Telhados Altos e Oficina do Sineiro (rows -11..-3) ---
 	side_door("ParaCapelaAlta", "telhados_esq", false, 120, 4, "vila_03_capela.tscn", "coro_dir")
-	# Pilares estruturais (top_y = fy(row + 1) para encostar na face de baixo do piso) + arcos góticos pintados
+	# Pilares estruturais contínuos descendo até o chão, movidos para trás das fachadas das casas (índice 0 de DecorBack)
+	var db := room.get_node("DecorBack")
+	var pre_count := db.get_child_count()
 	pillar(cx(23), fy(23), fy(2))
-	pillar(cx(29), fy(23), fy(0))
-	pillar(cx(53), fy(17), fy(0))
-	pillar(cx(30), fy(-1), fy(-8))
-	pillar(cx(52), fy(-1), fy(-8))
-	pillar(cx(64), fy(13), fy(0))
-	pillar(cx(83), fy(11), fy(0))
-	pillar(cx(94), fy(11), fy(0))
+	pillar(cx(29), fy(23), fy(-2))
+	pillar(cx(53), fy(17), fy(-2))
+	pillar(cx(30), fy(-3), fy(-10))
+	pillar(cx(52), fy(-3), fy(-10))
+	pillar(cx(64), fy(13), fy(-2))
+	pillar(cx(83), fy(11), fy(-2))
+	pillar(cx(94), fy(11), fy(-2))
 	var roof_vis := Node2D.new()
 	roof_vis.name = "TelhadosVisual"
-	own(roof_vis, room.get_node("DecorBack"))
-	var arch_tex: Texture2D = load(VILA_ART + "vila_arco_ponte.png")
-	if arch_tex != null:
-		for ax: Array in [[cx(10.5), fy(4), 0.72], [cx(74.0), fy(-1), 0.94], [cx(106.0), fy(-1), 0.96]]:
-			var arch := Sprite2D.new()
-			arch.name = "ArcoTelhado%d" % roof_vis.get_child_count()
-			arch.texture = arch_tex
-			arch.scale = Vector2(float(ax[2]), float(ax[2]))
-			arch.position = Vector2(float(ax[0]), float(ax[1]) + (arch_tex.get_height() * float(ax[2])) * 0.40)
-			arch.modulate = Color(0.76, 0.80, 0.86, 0.95)
-			own(arch, roof_vis)
-	# Interior pintado a óleo da Oficina do Sineiro (cols 26..56, piso -1, teto -9)
+	own(roof_vis, db)
+	# Interior pintado a óleo da Oficina do Sineiro (encaixado dentro de cols 26..56, rows -11..-3)
 	var oficina_tex: Texture2D = load(VILA_ART + "vila_interior_oficina.png")
 	if oficina_tex != null:
 		var bg_of := Sprite2D.new()
@@ -186,35 +178,45 @@ func _run() -> void:
 		var ow := 30.0 * 32.0
 		var oh := 8.0 * 32.0
 		bg_of.scale = Vector2(ow / float(oficina_tex.get_width()), oh / float(oficina_tex.get_height()))
-		bg_of.position = Vector2(cx(41), fy(-5))
+		bg_of.position = Vector2(cx(41), fy(-7))
 		bg_of.z_index = -3
 		own(bg_of, roof_vis)
+	# Garante que pilares e fundo da oficina fiquem sempre ATRÁS das fachadas, casas, varais e do Veio de Âmbar
+	var new_nodes: Array[Node] = []
+	for i in range(pre_count, db.get_child_count()):
+		new_nodes.append(db.get_child(i))
+	for i in range(new_nodes.size() - 1, -1, -1):
+		db.move_child(new_nodes[i], 0)
 	# Luz quente das velas + facho frio da janela gótica dentro da Oficina do Sineiro
-	warm_light(Vector2(cx(36), fy(-1) - 42.0), 150.0, 0.44)
-	warm_light(Vector2(cx(48), fy(-1) - 38.0), 130.0, 0.36)
-	light_shaft(cx(41), fy(-9), fy(-1))
-	lore_stone("vila_sineiro", cx(33), fy(-1))
-	# Alçapão rachado no teto da Oficina (cols 38..41, row -9): quebra com Queda de Impacto (S+K) para flanquear por cima!
+	warm_light(Vector2(cx(36), fy(-3) - 42.0), 150.0, 0.44)
+	warm_light(Vector2(cx(48), fy(-3) - 38.0), 130.0, 0.36)
+	light_shaft(cx(41), fy(-11), fy(-3))
+	lore_stone("vila_sineiro", cx(33), fy(-3))
+	# Alçapão rachado no teto da Oficina (cols 38..41, row -11): quebra com Queda de Impacto (S+K) para flanquear por cima!
 	var roof_seal := Area2D.new()
 	roof_seal.name = "PisoSeladoOficina"
 	roof_seal.set_script(load("res://scripts/world/sealed_floor.gd"))
-	roof_seal.position = Vector2(cx(39.5), fy(-9))
+	roof_seal.position = Vector2(cx(39.5), fy(-11))
 	roof_seal.set("required_ability", &"impacto")
 	roof_seal.set("message", "Telhado rachado: use Queda de Impacto (S+K no ar)")
-	var roof_cells: Array[Vector2i] = [Vector2i(38, -9), Vector2i(39, -9), Vector2i(40, -9), Vector2i(41, -9)]
+	var roof_cells: Array[Vector2i] = [Vector2i(38, -11), Vector2i(39, -11), Vector2i(40, -11), Vector2i(41, -11)]
 	roof_seal.set("cells", roof_cells)
 	own(roof_seal, room)
 	# Telhado da Oficina & Mirante Contemplativo ("Banco com Quirrel"): facho de luz, pássaros, lampião e Fragmento de Memória
-	light_shaft(cx(46), fy(-18), fy(-9))
-	lamp_post(48, -9)
-	perched_birds(cx(52), fy(-9) - 2.0, 3)
-	inst("res://scenes/world/memory_pickup.tscn", room.get_node("Items"), "FragmentoDosTelhados", Vector2(mx(30), fy(-9) - 23.0))
-	lamp_post(74, -1)
-	lamp_post(108, -1)
+	light_shaft(cx(46), fy(-18), fy(-11))
+	lamp_post(48, -11)
+	perched_birds(cx(52), fy(-11) - 2.0, 3)
+	inst("res://scenes/world/memory_pickup.tscn", room.get_node("Items"), "FragmentoDosTelhados", Vector2(mx(30), fy(-11) - 23.0))
+	lamp_post(74, -3)
+	lamp_post(108, -3)
 	lamp_post(10, 4)
-	# Chuva fina / cinza inclinada ao vento sobre toda a Vila (textura pintada)
+	# Chuva fina / cinza inclinada ao vento sobre toda a Vila (textura pintada e unshaded para não cintilar)
 	var rain := CPUParticles2D.new()
 	rain.name = "ChuvaFinaVila"
+	rain.light_mask = 0
+	var rain_mat := CanvasItemMaterial.new()
+	rain_mat.light_mode = CanvasItemMaterial.LIGHT_MODE_UNSHADED
+	rain.material = rain_mat
 	rain.texture = load("res://assets/vfx/vfx_nevoa_rastro.png")
 	rain.position = Vector2(cx(60), fy(-17))
 	rain.amount = 64
@@ -229,7 +231,7 @@ func _run() -> void:
 	rain.initial_velocity_max = 460.0
 	rain.scale_amount_min = 0.025
 	rain.scale_amount_max = 0.055
-	rain.color = Color(0.72, 0.80, 0.88, 0.28)
+	rain.color = Color(0.72, 0.80, 0.88, 0.26)
 	rain.z_index = 2
 	own(rain, room.get_node("Decor"))
 	finish("vila_02_ruas.tscn", 120, fy(-18), fy(26))

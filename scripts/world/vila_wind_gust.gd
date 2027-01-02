@@ -91,6 +91,10 @@ func _stop_gust() -> void:
 func _base(name_: String, amount: int, lifetime: float) -> CPUParticles2D:
 	var p := CPUParticles2D.new()
 	p.name = name_
+	p.light_mask = 0
+	var unshaded := CanvasItemMaterial.new()
+	unshaded.light_mode = CanvasItemMaterial.LIGHT_MODE_UNSHADED
+	p.material = unshaded
 	p.emitting = false
 	p.amount = amount
 	p.lifetime = lifetime
