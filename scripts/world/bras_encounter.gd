@@ -82,6 +82,7 @@ func _ready() -> void:
 	_sprite.flip_h = face_left
 	add_child(_sprite)
 	_apply_anim(&"trapped" if trapped else &"idle")
+	GroundShadow.attach(self, 46.0, 10.0, 0.0, 0.46)
 
 	if trapped:
 		_setup_trap_prop()

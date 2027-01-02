@@ -129,6 +129,8 @@ func _ready() -> void:
 	_mercy_timer.one_shot = true
 	add_child(_mercy_timer)
 	_mercy_timer.timeout.connect(_on_mercy_timer_timeout)
+	var is_boss := get_node_or_null("HealthBar") != null
+	GroundShadow.attach(self, 86.0 if is_boss else 52.0, 14.0 if is_boss else 11.0, 0.0, 0.52)
 
 func _physics_process(delta: float) -> void:
 	if not is_on_floor():

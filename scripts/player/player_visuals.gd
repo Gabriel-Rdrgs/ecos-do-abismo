@@ -199,6 +199,7 @@ func _ready() -> void:
 	_setup_blend_sprite()
 	_setup_ori_fx()
 	_setup_aura_light()
+	GroundShadow.attach(player, 48.0, 11.0, 28.0, 0.50)
 	_last_frame = sprite.frame
 	_last_flip_h = sprite.flip_h
 

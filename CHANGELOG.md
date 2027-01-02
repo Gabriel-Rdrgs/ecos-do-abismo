@@ -2,6 +2,16 @@
 
 ## [Unreleased]
 
+### Profundidade 2.5D Global (Sombras no Chão + Primeiro Plano) + Prompts da Cássia (02/01)
+- **Sistema Global de Sombras Projetadas no Chão (`GroundShadow`):**
+  - Criado [`ground_shadow.gd`](file:///home/antigravity/Gabriel-Rdrgs/ecos-do-abismo/scripts/systems/ground_shadow.gd) com `RayCast2D` (`collision_mask = 16`, Layer `"World"`), textura pintada suave (`vfx_nevoa_rastro.png`) e `LIGHT_MODE_UNSHADED` (zero cintilação). A sombra acompanha a superfície do piso abaixo, encolhe/suaviza proporcionalmente à altura no pulo e aplica leve inclinação direcional coerente com a iluminação da `art_bible`.
+  - Integrado automaticamente no **Eco-Vagante** (`PlayerVisuals`), em **100% dos inimigos e chefes** (`EnemyBase`) e em **todos os NPCs** (`TalkingNpc` e `BrasEncounter`).
+- **Camada de Primeiro Plano Inferior 2.5D (`FrontBottom`):**
+  - Gerada a faixa pintada a óleo [`frente_ervas_25d.png`](file:///home/antigravity/Gabriel-Rdrgs/ecos-do-abismo/assets/vfx/ambiente/frente_ervas_25d.png) (`1280×175` RGBA — silhueta de ervas escuras e pedras em primeiro plano com parallax `1.28x`) e aplicada em [`vila_foreground.tscn`](file:///home/antigravity/Gabriel-Rdrgs/ecos-do-abismo/scenes/world/vila/vila_foreground.tscn) e [`santuario_foreground.tscn`](file:///home/antigravity/Gabriel-Rdrgs/ecos-do-abismo/scenes/world/santuario_foreground.tscn).
+  - Validado visualmente via screenshots reais (`xvfb-run`) em `V2` (Vila) e `S2` (Santuário) + suíte completa (`world_map_check`, `bras_check`, `sanctuary_npcs_check`, `vila_dalia_check`, `cassia_check` — **`FALHAS: 0`**).
+- **Documento Completo de Prompts da Rival Cássia (`prompts_arte_cassia.md`):**
+  - Criado [`prompts_arte_cassia.md`](file:///home/antigravity/Gabriel-Rdrgs/ecos-do-abismo/docs/05_ai_handoffs/prompts_arte_cassia.md) com o Style Guide oficial, hiperlinks de referência do GitHub, folha base (`C1`), 7 tiras completas de animação (`idle`, `walk`, `dash`, `slash`, `parry`, `hurt`, `defeat` — `C2–C8`), quadro de vozes ElevenLabs e checklist de integração.
+
 ### Balanceamento de Curas + Chefe Cristal Vivo + Sistema de Quests (30/12)
 - **Padrão Global de Fluidez — Onda 1 (`PlayerVisuals`, `TalkingNpc`, `Calamo`):**
   - **Eco-Vagante:** *frame-blending* sutil entre quadros (`FrameBlend`, elimina o salto seco da folha), respiração sutil no `IDLE`, inclinação dinâmica suave ao correr/pular/levar golpe, corrida com arrancada/frenagem + balanço de passo + poeira rítmica, arco aéreo dinâmico (*stretch* ao subir/cair + flutuação no ápice), Garra com *squash* e poeira ao escorregar na parede, micro-avanço (*lunge* visual) nos golpes e recuo na magia, *squash & stretch* direcional em todas as ações e rastros translúcidos no dash, pulo duplo, Investida, wall-jump, pogo, golpe pesado e parry.

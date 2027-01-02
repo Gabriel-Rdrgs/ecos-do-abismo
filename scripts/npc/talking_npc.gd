@@ -78,6 +78,7 @@ func _ready() -> void:
 	sprite.hframes = _cols()
 	sprite.vframes = 3
 	sprite.centered = false
+	GroundShadow.attach(self, 48.0, 10.0, 0.0, 0.44)
 	sprite.scale = Vector2.ONE * SHEET_SCALE
 	sprite.offset = -(_sheet["ANCHOR"] as Vector2)
 	frame_timer.timeout.connect(_next_frame)
