@@ -30,16 +30,12 @@ void vertex() {
 	node_color = COLOR;
 }
 
-// Serve para ruído (cinza, opaco) e para névoa pintada (branca, com alpha): usa cor × alpha.
-float sample_fog(sampler2D tex, vec2 uv) {
-	vec4 c = texture(tex, uv);
-	return c.r * c.a;
-}
-
 void fragment() {
-	float a = sample_fog(TEXTURE, UV + TIME * drift);
+	vec4 ca = texture(TEXTURE, UV + TIME * drift);
+	float a = ca.r * ca.a;
 	// escala inteira em x (2.0): continua emendando sem costura na repetição
-	float b = sample_fog(TEXTURE, UV * vec2(2.0, 1.0) - TIME * drift * 1.6 + vec2(0.37, 0.0));
+	vec4 cb = texture(TEXTURE, UV * vec2(2.0, 1.0) - TIME * drift * 1.6 + vec2(0.37, 0.0));
+	float b = cb.r * cb.a;
 	float n = smoothstep(cut_low, cut_high, a * 0.6 + b * 0.4);
 	float band = smoothstep(fade_top, fade_full, UV.y);
 	if (fade_bottom < 1.0) {

@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="LoreData" format=3]
+
+[ext_resource type="Script" path="res://scripts/systems/lore_data.gd" id="1_lore"]
+
+[resource]
+script = ExtResource("1_lore")
+id = "ruinas_cripta_limiar"
+title = "Tranca do Limiar"
+text = "Fechamos o portão de cima por dentro para que os Ocos do salão não descessem até a Âncora.
+
+Quem conseguir voltar pelos arcos altos já não precisa ter medo do fosso."
+signature = "— último vigia do Limiar"
